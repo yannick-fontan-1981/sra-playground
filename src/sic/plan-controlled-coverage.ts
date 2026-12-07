@@ -1,7 +1,9 @@
+import { closeParallelTranslation } from './parallel-translation.ts';
 import { contactStanceCost } from './coverage-contact-stance.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import {
   maintained,
+  measuredJointMotion,
   other,
   readCoverage,
   type Coverage,
@@ -116,6 +118,7 @@ export function proposeCoverage(
     c.selection,
     ...(c.discovery ? [c.discovery] : []),
     ...Object.values(c.peerPush ?? {}),
+    ...Object.values(c.jointMotion ?? {}).map(law => measuredJointMotion(law).evidence),
     ...c.observations.flatMap((z) =>
       z
         .filter((o) => o.moved)
@@ -194,6 +197,28 @@ export function proposeCoverage(
       const walkable = (n: number) =>
         ground.has(n) || (n === c.gate && maintained(c, s));
       if (!walkable(to)) continue;
+      const joint = c.jointMotion?.[active];
+      if (joint) {
+        const offset = (n: number) => [n % g.columns - from % g.columns, Math.floor(n / g.columns) - Math.floor(from / g.columns)] as const;
+        const [peerX, peerY] = offset(parked);
+        const targetPeer = neighbor(g, parked, dx, dy);
+        const proposed = new Map<number, number>([[from, to]]);
+        if ((Math.max(Math.abs(peerX), Math.abs(peerY)) <= measuredJointMotion(joint).reach || to === parked && c.peerPush?.[active])
+          && walkable(targetPeer)) proposed.set(parked, targetPeer);
+        for (const body of s.pieces) {
+          const [x, y] = offset(body);
+          const destination = neighbor(g, body, dx, dy);
+          if (affects(laws[active]!, x, y, dx, dy) && ground.has(destination)) proposed.set(body, destination);
+        }
+        const moving = closeParallelTranslation(new Set([...s.subjects, ...s.pieces]), proposed);
+        if (!moving.has(from)) continue;
+        const subjects: [number, number] = [...s.subjects];
+        subjects[active] = to;
+        subjects[other(active)] = moving.get(parked) ?? parked;
+        const pieces = s.pieces.map(body => moving.get(body) ?? body).sort((a, b) => a - b);
+        result.push({state: s, command: op, after: {...s, subjects, pieces}});
+        continue;
+      }
       let nextPeer = parked;
       if (to === parked) {
         if (

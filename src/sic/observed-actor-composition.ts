@@ -1,55 +1,290 @@
+import { findFrameContactTrial } from './frame-contact-trial.ts';
+import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
+import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { colorName } from './contact-discoveries.ts';
-import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
-import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeRecord, NativeReturnAnimation, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCommandLabel } from './public-command-label.ts';
-import { sicObservedGameOver, sicObservedMotionCycle, sicObservedUnplannedMaterialLoss } from '../logos-engine/v6-native-types.ts';
-import { findRelayPlan, forecastRelayReflection, relayTransitionKey, relayControlOccupied, relayControlWeighted, relayGateClosed, relayPlatformAvailable, type RelayDestinationDeficit, type RelayModel, type RelayState, type RelayStep, type RelayPlatform } from './observed-relay-plan.ts';
-import { planHydraulicRelay, planReflectedControlAccess, planSpanApproachFoothold, reflectedControlAccess,
-  releaseForSharedDestinations, reserveSpanApproach } from './observed-hydraulic-relay.ts';
-import { planPlatformRelay, platformAvailable, type PlatformPose, type PlatformRelayModel, type PlatformStep } from './observed-platform-relay.ts';
-import { sicNeedId } from './need-identity.ts';
+import {
+  type RelayDestinationDeficit,
+  findRelayPlan,
+  relayControlOccupied,
+  relayControlWeighted,
+  relayGateClosed,
+  relayPlatformAvailable,
+  relayReflectionTargets,
+  relayTransitionKey,
+  relayTranslationIndependentOfGate,
+  type RelayModel,
+  type RelayState,
+  type RelayStep,
+  type RelayPlatform,
+} from './observed-relay-plan.ts';
+import {
+  type NativeBox,
+  type NativeReturnAnimation,
+  type NativeCommand,
+  type NativeExecution,
+  type NativeFamily,
+  type NativeObservation,
+  type NativeRecord,
+  type NativeRows,
+  sicObservedGameOver,
+  sicObservedMotionCycle,
+  sicObservedRecoverableSupportRoute,
+  sicObservedUnplannedMaterialLoss,
+} from '../logos-engine/v6-native-types.ts';
+import {
+  sitePoint,
+  observeTransport,
+  poseId,
+  readTransport,
+  transportState,
+  type TransportMemory,
+  type TransportStep,
+  type TransportForecast,
+} from './transport-observations.ts';
+import {
+  reflectedControlAccess,
+  reserveSpanApproach,
+  releaseForSharedDestinations,
+  planHydraulicRelay,
+  qualifyHydraulicPrefix,
+} from './observed-hydraulic-relay.ts';
 import { maximumResolutionExplanationLength } from './plan-step.ts';
+import { observedCommandLabel } from './public-command-label.ts';
+import { boardOf, type CargoState, accessBridges, firstCargoMove } from './alignment-exploration.ts';
 import { mechanismDisposition, type ObservedMechanism } from './mechanism-evidence.ts';
-import { accessBridges, boardOf, firstCargoMove, type CargoState } from './alignment-exploration.ts';
+import { lightness, inferFrameRoleGrid, proposeFrameRoles } from './frame-role-hypotheses.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
-import { diagonalAperture } from './visible-reflection.ts';
-import { inferFrameRoleGrid, lightness, proposeFrameRoles } from './frame-role-hypotheses.ts';
-import { coverageGateChanged, coverageOpeningObserved, observeCoverage, readCoverage, registerCoverage, type Coverage } from './controlled-coverage.ts';
-import { inferPieceLaw, proposeCoverage } from './plan-controlled-coverage.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { confirmRemoteBarrier, type RemotePhaseSample } from './remote-phase-barrier.ts';
+import { floorComponent, planCargoHandoff } from './relay-cargo-handoff.ts';
+import { commuteHandoff, handoffWorld, resumeHandoff } from './relay-handoff-search.ts';
+import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import {
+  measurePhaseWitness,
+  compareMeasuredPhase,
+  platformGlyph,
+  measuredPhasePolicy,
+  type PhaseResumePolicy,
+  type PhaseWitness,
+} from './observed-phase-witness.ts';
+import {
+  planPlatformRelay,
+  platformAvailable,
+  type PlatformPose,
+  type PlatformRelayModel,
+  type PlatformStep,
+} from './observed-platform-relay.ts';
+import { sicNeedId } from './need-identity.ts';
 import { chooseTransport } from './compose-transport.ts';
-import { poseId, sitePoint, readTransport, transportState, observeTransport, type TransportMemory, type TransportStep, type TransportForecast, type TransportState } from './transport-observations.ts';
+import { composePlan } from './effect-composer.ts';
+import { isolatesControlChange } from './control-contrast.ts';
+import { orderEffectOffers, recordEffectUsefulness, revisitedEffect, type EffectUsefulnessMemory } from './effect-usefulness.ts';
+import { minimumAssignment } from './minimum-assignment.ts';
+import { planConditionalAccess } from './access-policy.ts';
+import { measuredJointMotion, observeCoverage, readCoverage, registerCoverage, type Coverage } from './controlled-coverage.ts';
+import { proposeCoverage } from './plan-controlled-coverage.ts';
+import { recordTransition, repeatedReturns, reviseSubgoal, type TransitionMemory } from './subgoal-revision.ts';
+import {
+  emptyBattery,
+  inputKey,
+  observeBatteryRecovery,
+  planElementTest,
+  recordBatteryEdge,
+  recordElementTest,
+  recordInterruptedTest,
+  type BatteryDecision,
+  type BatteryMemory,
+  type TestInput,
+} from './element-test-battery.ts';
 
 export const observedActorCompositionId = 'sic_observed_actor_composition';
 
 type Point = readonly [number, number];
 type Cell = string;
-type Actor = { ink: number; cell: Cell; marker: number | null };
-type Shape = { pitch: number; phase: Point; mask: number[]; inks: number[]; floor: number; backing: number; supportAccent?: number };
-type Direction = { action: string; axis: Point; evidence: string };
+type Actor = {
+  ink: number;
+  cell: Cell;
+  marker: number | null;
+};
+type Shape = {
+  pitch: number;
+  phase: Point;
+  mask: number[];
+  inks: number[];
+  floor: number;
+  backing: number;
+  witnessedPeerRim?: true;
+  supportAccent?: number;
+};
+type Direction = {
+  action: string;
+  axis: Point;
+  evidence: string;
+};
 // Capacity is the length of a witnessed displacement, a lower bound.
-type Role = { moved: boolean; contact: boolean; capacity: number; effects: Record<string, string>; controls?: Direction[]; pull?:string; exchanges?: RemoteExchange[];
-  jointMotion?: { reach: number; evidence: string; pieceReach?: number }; exchange?: {actor?:string;cargo?:string;bent?:string} };
-type ExchangePair = readonly [Cell, Cell];
-type RemoteExchange = { action: string; offsets: readonly [Point, Point]; patterns: readonly [string, string]; evidence: string };
-type ExchangeTrial = { cells: ExchangePair; glyphs: readonly [string, string]; sample: RemoteExchange };
-type SupportLaw = { medium: string; pattern: readonly string[]; evidence: string; subject?: readonly string[] };
-type ControlContrast = { control: Cell; gate: Cell };
-type ControlSurvey = { control: Cell; accent: number; ref: string;
-  press?: { support: Cell; passage: Cell; closed: string; evidence: string };
-  opening?: { glyph: string; evidence: string }; crossing?: string };
-type RoleTransfer = { interface: string; motif: string; roles: Record<string, Role>; directions: Direction[]; trigger?: string; triggerEvidence?: string; gateReaction?: string; projectionColor?: string; support?: SupportLaw; goalColor?: string };
+type Role = {
+  moved: boolean;
+  contact: boolean;
+  capacity: number;
+  effects: Record<string, string>;
+  controls?: Direction[];
+  pull?:string;
+  exchange?: {
+  actor?:string;
+  cargo?:string;
+  bent?:string;
+};
+  verifiedPush?:string;
+  parallel?: {radius:number; evidence:string};
+  exchanges?: RemoteExchange[];
+  jointMotion?: { reach: number; evidence: string; pieceReach?: number };
+};
+type SupportLaw = {
+  medium: string;
+  pattern: string[];
+  evidence: string;
+  subject?: readonly string[];
+};
+type RoleTransfer = {
+  loadControlContour?:{appearance:string;evidence:string};
+  interface: string;
+  motif: string;
+  roles: Record<string, Role>;
+  directions: Direction[];
+  verifiedRoster?: {colors:string[]; observation:string; boundary:string};
+  trigger?: string;
+  triggerEvidence?: string;
+  gateReaction?: string;
+  projectionColor?: string;
+  support?: SupportLaw;
+  goalColor?: string;
+};
+type DetachedReflector = {
+  cell: Cell;
+  appearance: string;
+  substrate: string;
+  arms: Point[];
+  opaque: (number | null)[];
+};
+type DetachedMotion = {
+  stage: number;
+  origin: Cell;
+  receiver: Cell;
+  local: Cell[];
+  seats: {cell: Cell; appearance: string}[];
+  activeFrom: Cell;
+  activeTo: Cell;
+  receiverWasControl: boolean;
+  reflector?: DetachedReflector;
+};
+type DetachedStroke = DetachedMotion & {reflector: DetachedReflector; before: string; after: string};
+type DetachedPhaseSite = {cell: Cell; released: string; pressed: string};
+type DetachedRoute = {site: DetachedPhaseSite; route: RelayStep[]};
+type DetachedSupport = {cell: Cell; active: string};
+type DetachedPulse = {reference: string; confirmed: boolean; receiver: Cell | undefined; support: DetachedSupport[]};
+type DetachedControl = {
+  control: Cell;
+  required: Cell;
+  outputs: DetachedPhaseSite[];
+  evidence: string[];
+  release?: string;
+  finished?: DetachedPulse;
+  continuation?: DetachedRoute & {at: string};
+  failed?: Cell[];
+  loaded?: string;
+  retested?: string;
+  finishRoute?: {at: string; route: RelayStep[]};
+  finishFailed?: string;
+};
+type DetachedQuestion = {
+  target: Cell;
+  required: Cell;
+  before: RelayState;
+  after: RelayState;
+  arrives: boolean;
+  payload?: true;
+  pulse?: true;
+  continuation?: DetachedRoute;
+  finish?: {route: RelayStep[]};
+};
+type LoadHeldGate = {
+  control: Cell;
+  weight: string;
+  site: Cell;
+  open: string;
+  evidence: string[];
+  sourceActor: number;
+  retained?: string;
+};
 type History = {
-  epoch: number; shape?: Shape; directions: Direction[]; roles: Record<number, Role>; selections: Record<number, string>; transfer?: RoleTransfer;
-  guarded: string[]; goals: Cell[]; plates: Cell[]; supports: Record<Cell,string>; trigger?: string; gates: Record<Cell,{accent:number;open:boolean}>; switches: Record<Cell,number>;
-  reflectedRoster?: string;
+  openingContactEpoch?: number;
+  loadHeldGate?: LoadHeldGate;
+  detachedStroke?: DetachedStroke;
+  detachedQuestionResults?: Record<Cell,{observation:string;isolated:boolean}>;
+  detachedControlOutput?: DetachedControl;
+  epoch: number;
+  shape?: Shape;
+  directions: Direction[];
+  roles: Record<number, Role>;
+  selections: Record<number, string>;
+  transfer?: RoleTransfer;
+  incompleteRosterReturns?: {state:string; reference:string}[];
+  rosterReviewAt?:string;
+  guarded: string[];
+  goals: Cell[];
+  plates: Cell[];
+  supports: Record<Cell,string>;
+  trigger?: string;
+  gates: Record<Cell,{accent:number;open:boolean}>;
+  switches: Record<Cell,number>;
+  lastPush?: {
+  ink: number;
+  direction: string;
+  object: Cell;
+};
+  obstruction?: {
+  ink: number;
+  stance: Cell;
+  object: Cell;
+};
+  handoffTrial?:string;
+  repeatedTransitions?: TransitionMemory;
+  transportUsefulness?: EffectUsefulnessMemory;
   cooperativeCoverage?: Coverage;
-  transport?: TransportMemory;
-  lastPush?: { ink: number; direction: string; object: Cell };
-  obstruction?: { ink: number; stance: Cell; object: Cell };
-  projectionInk?: number; relayField?: RelayField; relay?: RelayStep[]; relayChecked: string[]; relayLoads?: number[]; seenChain?: boolean; seenPlate?: boolean;
-  relayDestinationDeficit?: RelayDestinationDeficit & { observation: string };
-  motion?: { last: string; visits: string[]; cycle?: string[] };
+  parallelObservations?: Record<number,{radius:number;reference:string}>;
+  mobileSupportMotion?: Record<number,{radius:number;reference:string}>;
+  mobileSupportEntry?: {frame:string;reference:string;pose:RelayState;actor:number};
+  mobileSupportRestart?: {at:string;route:RelayStep[]};
+  mobileSupportRestarted?:true;
+  adjacentSubjectEffect?: string;
+  partiallyObservedControlChain?: true;
+  reflectorMasks?: { arms: Point[]; opaque: (number | null)[] }[];
+  compositeReflectors?: Record<string, ReflectorOnControl & { evidence: string }>;
+  battery?: BatteryMemory;
+  revisionCause?: {signature:string;evidence:string[]};
+  revisionGateLaws?: Record<Cell,{control:Cell;closedWhenPressed:boolean;evidence:string[];axis?:number;provisional?:true}>;
+  revisionGateTrials?: string[];
+  testedPhaseControls?: Record<Cell,string>;
+  phaseBaseline?: {anchor:string;after:string;command:string;reference:string};
+  pendingPhaseStroke?: {control:Cell;gate:Cell;axis:number;closed:string;reference:string};
+  revisionStartMirrors?: string;
+  revisionRestarted?: boolean;
+  revisionResetProof?: string[];
+  revisionRestartAt?: string;
+  barrierSamples?:Record<number,RemotePhaseSample>;
+  barrierMarks?:Record<number,NonNullable<ReturnType<typeof confirmRemoteBarrier>>>;
+  projectionInk?: number;
+  relayField?: RelayField;
+  relay?: RelayStep[];
+  relayChecked: string[];
+  relayLoads?: number[];
+  seenChain?: boolean;
+  seenPlate?: boolean;
+  motion?: {
+  last: string;
+  visits: string[];
+  cycle?: string[];
+};
   recoveredCycles?: string[][];
   triedPlates?: Cell[];
   cargoPattern?: string;
@@ -61,6 +296,51 @@ type History = {
   platformChecked?: string[];
   available?: string[];
   arrangements?:Record<string,string>;
+  destinationGroups?:Cell[][];
+  destinationsByInk?:Record<number,Cell>;
+  mirrorPull?:{
+  ink:number;
+  reflector:Cell;
+  stance:Cell;
+  axis:Point;
+};
+  circuitTrials?:Record<number,string>;
+  circuitTarget?:number;
+  linkedGateRules?:Record<Cell,{control:Cell;closedWhenPressed:boolean}>;
+  hydraulic?:{
+  bindings:Record<number,PlatformBinding>;
+  platforms:RelayPlatform[];
+  evidence?:string;
+  witnesses?:Record<number,PhaseWitness>;
+  observedPhase?:{reference:string;witnesses?:Record<number,PhaseWitness>};
+  medium?:number;
+  responsiveRims?:Record<Cell,{released:string;held:string}>;
+};
+  relayPurpose?:string;
+  materialLoss?:{
+  evidence:string;
+  choice:string;
+  test?:string;
+  route?:string;
+};
+  terminalMovement?:{evidence:string;route:string};
+  rejectedLossChoices?:string[];
+  rejectedLossRoutes?:Record<string,string>;
+  objectTrialClasses?:Record<string,string>;
+  selectedContactIntent?: {at:string;actor:number;test:string;target?:Cell};
+  accessTrials?:Record<Cell,{actor:number; cleared:Cell; reference:string; holder?:GateHolder; phase?:string[]}>;
+  pendingGate?:PendingGate;
+  cargoDestinationTrials?:Record<string,string>;
+  transport?: TransportMemory;
+  relayRefutations?:Record<string,string>;
+  gateGlyphs?:Record<Cell,{closed:string;open:string;accent:number}>;
+  pendingHydraulic?:{control:Cell;gate:Cell;closed:string;support:Cell;evidence:string};
+  nearestReflectionProof?:string;
+  maskedPressureCandidates?:Cell[];
+  reflectedRoster?: string;
+  deferredContact?: { test: string; ink: number; target: Cell; evidence: string };
+  transitions?: TransitionMemory;
+  relayDestinationDeficit?: RelayDestinationDeficit & { observation: string };
   accessAnchor?: Cell;
   pendingCrossing?: AccessPlan;
   selectedObjectTrial?: { readonly observation: string; readonly offer: Offer };
@@ -69,59 +349,145 @@ type History = {
     readonly motion?: string; readonly boundary?: string };
   regionalExchangeTest?: string;
   spanApproach?: Omit<AccessControlTrial,'control'> & { support:Cell; evidence?:string };
-  destinationGroups?:Cell[][];
-  mirrorPull?:{ink:number;reflector:Cell;stance:Cell;axis:Point};
-  circuitTrials?:Record<number,string>;
-  circuitTarget?:number;
-  linkedGateRules?:Record<Cell,{control:Cell;closedWhenPressed:boolean}>;
+  partialGoalInk?: number;
   controlContrasts?: Record<Cell, { control: Cell; closedWhenPressed: boolean; evidence: string; provisional?: true }>;
   controlSurvey?: ControlSurvey;
-  hydraulic?:{bindings:Record<number,PlatformBinding>;platforms:RelayPlatform[];evidence?:Record<Cell,string>;medium?:number;
-    responsiveRims?:Record<Cell,{released:string;held:string}>};
-  relayPurpose?:string;
-  relayRefutations?: Record<string, string>;
   nearestRelayReflection?: string;
   relayPreviewRevision?: string;
-  materialLoss?:{evidence:string;choice:string;test?:string};
   gameOverChoice?:string;
   rejectedGameOverChoices?:string[];
-  rejectedLossChoices?:string[];
   exchangeTrial?: ExchangeTrial;
   contradictedExchanges?: string[];
   interruptedApproach?: InterruptedApproach;
   failedApproaches?: Record<string, FailedApproach[]>;
 };
-type Tile = { pixels: number[]; uniform: boolean; passable: boolean; object: boolean; plate: boolean;
-  mirror: Point[] | null; preview: boolean; gate: {accent:number;open:boolean}|null; plateAccent: number|null };
-type Scene = { actors: Actor[]; active: Actor; tiles: Map<Cell, Tile>; goals: Cell[]; plates: Cell[]; destinationGroups:Cell[][] };
-type ObservedObject = { cell:Cell; glyph:string; kind:'actor'|'load'|'reflector'|'undetermined' };
-type ControlTransfer = { source: Cell; destination: Cell; reflector: Cell; mark: number; subject: string; gates: Cell[] };
-type AccessPlan = { readonly source: NativeBox; readonly footing: NativeBox; readonly landing: NativeBox; readonly evidence: string;
-  readonly region: string; readonly remaining: number; readonly committing: boolean; readonly crossing?: true; readonly completes: boolean };
-type AccessControlTrial = { control: Cell; accent: number; medium: number; panels: readonly { cell: Cell; frame: number }[] };
-type Step = { action: NativeCommand; from: Cell; actor: number; to?: Cell; tile?: string; select?: number; contact?: Cell; relay?: RelayStep; expectedActors?: {ink:number;from:Cell;to:Cell}[];
+type ReflectorOnControl = { accent: number; arms: Point[] };
+type Tile = {
+  pixels: number[];
+  uniform: boolean;
+  passable: boolean;
+  object: boolean;
+  plate: boolean;
+  mirror: Point[] | null;
+  preview: boolean;
+  gate: {accent:number;open:boolean}|null;
+  plateAccent: number|null;
+  reflectorOnControl?: ReflectorOnControl;
+};
+type Scene = {
+  actors: Actor[];
+  active: Actor;
+  tiles: Map<Cell, Tile>;
+  goals: Cell[];
+  plates: Cell[];
+  destinationGroups:Cell[][];
+  destinationsByInk?:Record<number,Cell>;
+  partialGoalInk?:number;
+};
+type ObservedObject = {
+  cell:Cell;
+  glyph:string;
+  kind:'actor'|'load'|'reflector'|'undetermined';
+};
+type AccessTrial = { actor:number; goal:Cell; blocker:Cell };
+type GateHolder = { ink:number; cell:Cell };
+type GateTrial = { cell:Cell; accent:number };
+type PendingGate = { gate:GateTrial; holder:GateHolder; targets:AccessTrial[]; reference:string; pressed:string };
+type ControlTransfer = {
+  source: Cell;
+  destination: Cell;
+  reflector: Cell;
+  mark: number;
+  subject: string;
+  gates: Cell[];
+};
+type Step = {
+  loadHeldTrial?: {at:string;cargo:Cell;landing:Cell;key:string};
+  detachedQuestion?: DetachedQuestion;
+  detachedPayloadSelect?: DetachedRoute;
+  detachedFinishSelection?: {route:RelayStep[]};
+  action: NativeCommand;
+  from: Cell;
+  actor: number;
+  to?: Cell;
+  tile?: string;
+  select?: number;
+  contact?: Cell;
+  relay?: RelayStep;
+  expectedActors?: {ink:number;from:Cell;to:Cell}[];
+  loads?: {
+  from: Cell[];
+  to: Cell[];
+  support?: Cell;
+};
+  reflectorMove?: {
+  from: Cell;
+  to: Cell;
+};
+  controlTransfer?: ControlTransfer;
+  platform?: PlatformStep;
+  pressureTrial?:Cell;
+  roster?: {ink:number;cell:Cell}[];
+  gateHold?:Cell;
+  probeLanding?:{
+  cell:Cell;
+  glyph:string;
+};
+  circuitTrial?:number;
+  supportAccess?:Cell;
+  clearLinkedObstruction?:Cell;
+  transport?: TransportStep;
+  coverage?: TransportForecast;
+  supportTrial?: Cell;
+  subjectTrial?: true;
+  hydraulicTrial?:Cell;
+  hydraulicRelease?:boolean;
+  phaseEvidence?:string;
+  revisionGate?:{control:Cell;gate:Cell;key:string;measurePress?:true};
+  testedPhaseControl?: Cell;
+  testedPhaseRelease?: Cell;
+  phaseReference?: Cell;
+  phaseCompare?: boolean;
   cargoReceipt?: { from: Cell; to: Cell; glyph: string };
-  loads?: { from: Cell[]; to: Cell[]; support?: Cell }; reflectorMove?: { from: Cell; to: Cell }; controlTransfer?: ControlTransfer; platform?: PlatformStep; pressureTrial?:Cell;
   controlContrast?: ControlContrast;
   surveyStep?: 'release' | 'cross';
-  coverage?: TransportForecast; transport?: TransportStep;
-  roster?: {ink:number;cell:Cell}[]; probeLanding?:{cell:Cell;glyph:string}; circuitTrial?:number; supportAccess?:Cell; clearLinkedObstruction?:Cell;
-  exchangeTrial?: ExchangeTrial; accessControlTrial?: AccessControlTrial; };
-type Approach = { kind: 'contact' | 'alignment'; binding: string };
-type TransferAlignment = { mirror: Cell; stance: Cell; destination: Cell; placement?: Cell; gain?: number;
-  distanceToMarks?: number; clear?: readonly Cell[] };
-type InterruptedApproach = { approach: Approach; ink: number; remaining: number; landing: Cell; evidence: string };
-type FailedApproach = { prefix: string[]; interruption: InterruptedApproach };
-type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: string; target?: Cell; destinations?:Cell[]; access?: AccessPlan;
+  exchangeTrial?: ExchangeTrial;
+  accessControlTrial?: AccessControlTrial;
+};
+type Offer = {
+  ink: number;
+  steps: Step[];
+  kind: string;
+  score: number;
+  test?: string;
+  target?: Cell;
+  destinations?:Cell[];
+  cargoDestinations?:Cell[];
+  evidence?:string[];
+  testsAccessTo?:AccessTrial[];
+  gateTrial?:GateTrial;
+  measureGate?:PendingGate;
+  battery?: BatteryDecision;
+  phaseContrast?: boolean;
+  repeatedEffect?: string[];
+  access?: AccessPlan;
   alignment?: TransferAlignment;
   selectionTargets?: readonly Cell[];
   preserveDestination?: Cell;
   supportRoute?: { purpose: string; remaining: number; evidence: readonly string[] };
   continuesSelection?: true;
   unsupportedProjection?: { cell: Cell; medium: number; command: string };
-  contactContrast?: string; exchangeScope?: string; approach?: Approach; resumedApproach?: InterruptedApproach; alternativeTo?: InterruptedApproach };
+  contactContrast?: string;
+  exchangeScope?: string;
+  approach?: Approach;
+  resumedApproach?: InterruptedApproach;
+  alternativeTo?: InterruptedApproach;
+};
 type Proposal = ReturnType<typeof proposed>;
-type Path = { cell: Cell; route: Step[] };
+type Path = {
+  cell: Cell;
+  route: Step[];
+};
 const cardinal: readonly Point[] = [[0,-1], [0,1], [-1,0], [1,0]];
 const key = (p: Point): Cell => p.join(',');
 const point = (cell: Cell): Point => cell.split(',').map(Number) as unknown as Point;
@@ -197,8 +563,321 @@ function backingColor(rows: NativeRows) {
   for(const pixel of edges)counts.set(pixel,(counts.get(pixel)??0)+1);
   return [...counts].sort((a,b)=>b[1]-a[1])[0]![0];
 }
+
+function transportCell(grid:TransportMemory['grid'],site:number):Cell {
+  return key([site%grid.columns,Math.floor(site/grid.columns)]);
+}
+
+function transportPose(m:TransportMemory,scene:Scene,rows:NativeRows) {
+  const visible=readTransport(m,rows), active=m.inks.indexOf(scene.active.ink);
+  if(!visible||active<0)return;
+  return transportState({...m,active:active===0?0:1},visible);
+}
+
+function transportOutcome(m:TransportMemory,scene:Scene,first:NativeRows,second:NativeRows,step:TransportStep,ref:string){
+  const updated=structuredClone(m);
+  observeTransport(updated,first,second,step.command,ref);
+  return transportPose(updated,scene,second);
+}
+
+function hasObservedTransportRoles(h:History) {
+  const roles=Object.entries(h.roles);
+  return roles.some(([ink,role])=>role.verifiedPush
+    &&roles.some(([peer,other])=>peer!==ink&&other.exchange?.cargo));
+}
+
+function learnParallelMotion(h: History, before: Scene, after: Scene, action: NativeCommand, observation: NativeObservation) {
+  const active = before.active;
+  if (active.ink !== after.active.ink || before.actors.length !== after.actors.length
+    || before.plates.some(cell => pressureHeld(before,cell) !== pressureHeld(after,cell))) return;
+  const direction = observedDirections(h,active.ink).find(move => move.action === action.action_ref);
+  if (!direction || next(active.cell,direction.axis) !== after.active.cell) return;
+  const [x,y] = point(active.cell);
+  const joint = before.actors.filter(actor => actor.ink !== active.ink && actor.cell !== after.active.cell
+    && after.actors.some(peer => peer.ink === actor.ink && peer.cell === next(actor.cell,direction.axis)));
+  if (!joint.length) return;
+  const radius = Math.max(...joint.map(actor => {
+    const [px,py] = point(actor.cell);
+    return Math.max(Math.abs(px-x),Math.abs(py-y));
+  }));
+  const observations = h.parallelObservations ??= {};
+  const previous = observations[active.ink];
+  observations[active.ink] = {radius,reference:observation.observation_ref};
+  if (!previous || previous.reference === observation.observation_ref) return;
+  const role = h.roles[active.ink] ??= {moved:false,contact:false,capacity:0,effects:{}};
+  const witnessedRadius = Math.min(radius,previous.radius);
+  if (!role.parallel || role.parallel.radius < witnessedRadius) {
+    role.parallel = {radius:witnessedRadius,evidence:observation.observation_ref};
+  }
+}
+
+function learnDirectionalExchange(h:History,before:Scene,after:Scene,action:string,o:NativeObservation) {
+  const actor=before.active, moved=after.active;
+  if((before.actors.length<3&&!h.transport&&!h.roles[actor.ink]?.exchange)||actor.ink!==moved.ink||actor.cell===moved.cell)return;
+  const dir=observedDirections(h,actor.ink).find(direction=>direction.action===action);
+  if(!dir)return;
+  let axis=dir.axis, bent=false;
+  const visited=new Set<string>();
+  for(let at=next(actor.cell,axis);at!==moved.cell;at=next(at,axis)){
+    const tile=before.tiles.get(at);
+    const mark=[at,...axis].join(',');
+    if(visited.has(mark)||!tile||tile.gate?.open===false||tile.object
+      ||before.actors.some(peer=>peer.cell===at)||background(tile,h.shape!))return;
+    visited.add(mark);
+    if(tile.mirror){
+      const incoming=tile.mirror.findIndex(([x,y])=>x===-axis[0]&&y===-axis[1]);
+      if(incoming<0)return;
+      axis=tile.mirror[1-incoming]!;
+      bent=true;
+    }
+  }
+  const peer=before.actors.find(part=>part.ink!==actor.ink&&part.cell===moved.cell);
+  const load=before.tiles.get(moved.cell);
+  const actorSwap=peer&&after.actors.some(part=>part.ink===peer.ink&&part.cell===actor.cell);
+  const cargoSwap=portable(load)&&tileKey(load)===tileKey(after.tiles.get(actor.cell));
+  if(!actorSwap&&!cargoSwap)return;
+  const role=h.roles[actor.ink]??={moved:false,contact:false,capacity:0,effects:{}};
+  const exchange=role.exchange??={};
+  const roleKey=actorSwap?'actor':'cargo';
+  const newRole=!exchange[roleKey];
+  if(!newRole&&(!bent||exchange.bent))return;
+  exchange[roleKey]??=o.observation_ref;
+  if(bent)exchange.bent??=o.observation_ref;
+  if(h.transfer)h.transfer.roles[color(o,actor.ink)]=role;
+  if(h.relayField&&(newRole||h.relayField.platforms)){
+    delete h.relay;
+    h.relayChecked=[];
+  }
+}
+
+function learnTransport(h:History,before:Scene,after:Scene,first:NativeRows,second:NativeRows,command:NativeCommand,
+  b:NativeObservation,a:NativeObservation,step?:TransportStep) {
+  const ref=a.observation_ref;
+  const shape=h.shape!;
+  if(!h.transport&&command.action_ref==='ACTION6'&&before.actors.length===2&&before.goals.length===2
+    && ![...before.tiles.values()].some(tile=>tile.gate||tile.mirror)
+    && before.active.ink!==after.active.ink&&after.active.marker!==null
+    && before.actors.every(actor=>after.actors.some(peer=>peer.ink===actor.ink&&peer.cell===actor.cell))){
+    const [left,top]=shape.phase, pitch=shape.pitch;
+    const grid={left,top,pitch,columns:Math.floor((first[0]!.length-left)/pitch),rows:Math.floor((first.length-top)/pitch)};
+    const center=point(after.active.cell);
+    const hit=command.data.x!==undefined&&command.data.y!==undefined
+      && Math.floor((command.data.x-left)/pitch)===center[0]&&Math.floor((command.data.y-top)/pitch)===center[1];
+    if(hit){
+      const inks:[number,number]=[before.active.ink,after.active.ink];
+      const mark=after.tiles.get(after.active.cell)!.pixels[after.active.marker]!;
+      const memory:TransportMemory={grid,inks,mark,active:1,selection:ref,motors:{},verified:[false,false],denied:{},
+        goals:before.goals.map(cell=>{const [x,y]=point(cell);return y*grid.columns+x;})};
+      if(readTransport(memory,second))h.transport=memory;
+    }
+  }
+  const m=h.transport;
+  if(!m)return;
+  const op=command.action_ref==='ACTION6'?`ACTION6:${command.data.x},${command.data.y}`:command.action_ref;
+  observeTransport(m,first,second,op,ref);
+  if(m.push?.ref===ref){
+    const ink=m.inks[m.push.side];
+    const role=h.roles[ink]??={moved:false,contact:false,capacity:0,effects:{}};
+    role.contact=true;
+    role.capacity=Math.max(role.capacity,1);
+    role.verifiedPush=ref;
+    role.effects[op]=ref;
+    if(h.transfer)h.transfer.roles[color(a,ink)]=role;
+  }
+  if(m.push?.support&&m.supportSites)for(const site of m.supportSites){
+    const cell=transportCell(m.grid,site);
+    const prior=before.tiles.get(cell), surface=after.tiles.get(cell);
+    if(!surface||tileKey(surface)!==m.push.support)continue;
+    h.supports[cell]=m.push.support;
+    if(h.transfer&&!h.transfer.support&&prior?.uniform&&tileKey(prior)===m.push.material)
+      h.transfer.support={medium:color(b,prior.pixels[0]!),pattern:surface.pixels.map(ink=>color(a,ink)),evidence:ref};
+  }
+  if(step&&m.plan?.[0]?.command===op){
+    const visible=transportPose(m,after,second);
+    if(visible&&poseId(visible)===poseId(step.after))m.plan.shift();
+    else {m.denied[poseId(step.state)+'/'+op]=true;delete m.plan;}
+  }
+}
+
+function learnCooperativeCoverage(h: History, before: Scene, after: Scene, first: NativeRows, second: NativeRows,
+  action: NativeCommand, reference: string, forecast?: TransportForecast) {
+  if (!h.cooperativeCoverage && action.action_ref === 'ACTION6' && before.active.ink !== after.active.ink
+    && before.actors.length === 2 && before.plates.length > 1 && [...before.tiles.values()].some(tile => tile.gate)) {
+    const [left, top] = h.shape!.phase;
+    const pitch = h.shape!.pitch;
+    const box = (cell: Cell): readonly [number, number, number, number] => {
+      const [x, y] = point(cell);
+      const x0 = left + x * pitch, y0 = top + y * pitch;
+      return [x0, y0, x0 + pitch - 1, y0 + pitch - 1];
+    };
+    const support = registerCoverage(first, second, box(before.active.cell), box(after.active.cell), reference);
+    if (support) {
+      support.testContacts = true;
+      h.cooperativeCoverage = support;
+    }
+  }
+  if (h.cooperativeCoverage) observeCoverage(h.cooperativeCoverage, first, second,
+    action.action_ref === 'ACTION6' ? 'ACTION6:' + [action.data.x, action.data.y].join(',') : action.action_ref, reference, forecast);
+}
+
+function cooperativeCoverageOffer(scene: Scene, h: History, o: NativeObservation, rows: NativeRows,
+  remaining: number): Offer | undefined {
+  const c = h.cooperativeCoverage;
+  if (!c) {
+    if (scene.actors.length !== 2 || scene.plates.length < 2 || !Object.values(h.gates).some(gate => !gate.open)
+      || [...scene.tiles.values()].some(tile => tile.mirror) || !o.available_action_refs.includes('ACTION6')) return;
+    const active = scene.active;
+    const peer = scene.actors.find(subject => subject.ink !== active.ink)!;
+    const test = JSON.stringify(['coverage_selection', transportUtilityContext(scene, o, active.ink), active.cell]);
+    if (h.guarded.includes(test)) return;
+    return { ink: active.ink, kind: 'verify_controller_for_cooperative_coverage', score: 0, test,
+      evidence:[o.observation_ref], steps:[{action:address(peer.cell,h.shape!),from:active.cell,actor:active.ink,select:peer.ink}] };
+  }
+  const forecast = proposeCoverage(c, rows, o.available_action_refs, remaining, 1500);
+  if (!forecast) {
+    const state = readCoverage(c, rows);
+    if (!state || c.discovery) return;
+    const actor = scene.active;
+    const otherSide = state.active === 0 ? 1 : 0;
+    const actorReturns = new Set(c.observations[state.active].map(sample => sample.ref));
+    const otherReturns = new Set(c.observations[otherSide].map(sample => sample.ref));
+    const peer = scene.actors.find(subject => subject.ink === c.inks[otherSide]);
+    const test = JSON.stringify(['coverage_comparison', poseId(state), otherSide]);
+    if (peer && actorReturns.size >= otherReturns.size + 2 && !h.guarded.includes(test)
+      && o.available_action_refs.includes('ACTION6')) {
+      return { ink: actor.ink, kind: 'compare_controller_for_cooperative_coverage', score: 0, test,
+        evidence: [c.selection, ...actorReturns],
+        steps: [{ action: address(peer.cell, h.shape!), from: actor.cell, actor: actor.ink, select: peer.ink }] };
+    }
+    const directions = observedDirections(h, actor.ink);
+    const inputs = o.available_action_refs.filter(ref => /^ACTION[1-4]$/.test(ref));
+    let candidate: Offer | undefined;
+    for (const path of walks(scene, h, actor).values()) {
+      if (path.route.length >= remaining) continue;
+      const [x, y] = point(path.cell);
+      const subjects = [...state.subjects] as [number, number];
+      subjects[state.active] = y * c.grid.columns + x;
+      const local = { ...state, subjects };
+      const nearby = state.pieces.filter(site => distance(path.cell, transportCell(c.grid, site)) <= 2);
+      for (const ref of inputs) {
+        if (c.tried[poseId(local) + '/' + ref]) continue;
+        const direction = directions.find(item => item.action === ref);
+        const destination = direction && next(path.cell, direction.axis);
+        const tile = destination && scene.tiles.get(destination);
+        if (tile && (!tile.passable && !tile.object || tile.gate?.open === false)) continue;
+        const score = 20 * nearby.length - 3 * path.route.length + (c.motors[ref] ? 0 : 10);
+        if (!candidate || score > candidate.score) {
+          candidate = { ink: actor.ink, kind: 'measure_motion_for_cooperative_coverage', score,
+            evidence: [c.selection, ...(direction ? [direction.evidence] : [])],
+            steps: [...path.route, {action: command(ref), from: path.cell, actor: actor.ink}] };
+        }
+      }
+    }
+    return candidate;
+  }
+  const [action_ref, site] = forecast.command.split(':');
+  if (!action_ref || !o.available_action_refs.includes(action_ref)) return;
+  const [x, y] = site?.split(',').map(Number) ?? [];
+  const select = action_ref === 'ACTION6' && forecast.from.active !== forecast.expected.active
+    ? c.inks[forecast.expected.active] : undefined;
+  if (action_ref === 'ACTION6' && (select === undefined || x === undefined || y === undefined)) return;
+  const action: NativeCommand = { action_ref, data: x === undefined || y === undefined ? {} : { x, y } };
+  return { ink: scene.active.ink, kind: 'maintain_measured_coverage_between_actors', score: 1000,
+    evidence: forecast.evidence, steps: [{ action, from: scene.active.cell, actor: scene.active.ink,
+      coverage: forecast, ...(select !== undefined ? { select } : {}) }] };
+}
+
+function witnessedTransport(scene:Scene,h:History,o:NativeObservation,rows:NativeRows,remaining:number):Offer|undefined {
+  const m=h.transport;
+  if(!m?.swap||scene.goals.length!==2||scene.actors.length!==2)return;
+  const forecast=chooseTransport(m,rows,remaining,5000);
+  if(!forecast||!m.plan?.length)return;
+  const steps:Step[]=[];
+  for(const step of m.plan.slice(0,Math.min(16,remaining))){
+    const [ref,locus]=step.command.split(':');
+    if(!ref||!o.available_action_refs.includes(ref)||locus&&steps.length)break;
+    const actor=m.inks[step.state.active], from=transportCell(m.grid,step.state.subjects[step.state.active]);
+    if(locus){
+      const [x,y]=locus.split(',').map(Number);
+      if(x===undefined||y===undefined)break;
+      steps.push({action:{action_ref:ref,data:{x,y}},actor,from,select:m.inks[step.after.active],transport:step});
+      break;
+    }
+    steps.push({action:{action_ref:ref,data:{}},actor,from,to:transportCell(m.grid,step.after.subjects[step.after.active]),transport:step});
+  }
+  const first=steps[0]?.transport, last=steps.at(-1)?.transport;
+  if(!first||!last)return;
+  const composed=composePlan<TransportStep['state'],Step>({
+    initial:first.state,key:poseId,
+    goal:{relation:'reach_the_projected_end_of_the_transport_prefix',holds:state=>poseId(state)===poseId(last.after)},
+    budget:{commands:steps.length,states:steps.length+1},
+    choices:state=>steps.flatMap(action=>{
+      const step=action.transport!;
+      const binding=poseId(step.state);
+      if(poseId(state)!==binding)return [];
+      return [{action,after:step.after,evidence:forecast.evidence,
+        requires:[{relation:'current_actor_cargo_and_support_pose',holds:current=>poseId(current)===binding&&!m.denied[binding+'/'+step.command]}],
+        maintains:[{relation:'both_actors_remain_distinct',holds:current=>current.subjects[0]!==current.subjects[1]}]}];
+    }),
+  });
+  if(composed?.effects.length)return {ink:scene.active.ink,steps:composed.effects.map(effect=>effect.action),
+    score:220,kind:'bring_subjects_across_observed_support',destinations:scene.goals,evidence:forecast.evidence};
+}
 function readTile(rows: NativeRows, x: number, y: number, pitch: number) {
   return Array.from({length:pitch*pitch}, (_,i) => rows[y+Math.floor(i/pitch)]![x+i%pitch]!);
+}
+
+function measureTransportExchange(scene:Scene,h:History,o:NativeObservation,remaining:number):Offer|undefined {
+  const m=h.transport;
+  if(!m||m.swap||!m.verified.every(Boolean)||Object.keys(m.motors).length!==4)return;
+  const options:Offer[]=[];
+  for(const actor of scene.actors){
+    const peer=scene.actors.find(other=>other.ink!==actor.ink)!;
+    for(const path of walks(scene,h,actor).values())for(const dir of observedDirections(h,actor.ink)){
+      const adjacent=next(path.cell,dir.axis), entry=scene.tiles.get(adjacent);
+      if(!entry?.uniform||entry.passable||entry.pixels[0]===h.shape!.backing)continue;
+      let contact=adjacent, tile:Tile|undefined=entry;
+      while(tile?.uniform&&tile.pixels[0]!==h.shape!.backing){
+        contact=next(contact,dir.axis);
+        if(contact===peer.cell)break;
+        tile=scene.tiles.get(contact);
+      }
+      if(contact===peer.cell||!tile?.object)continue;
+      const test=JSON.stringify(['measure_exchange',actor.ink,path.cell,dir.action,contact,tileKey(tile)]);
+      if(h.guarded.includes(test))continue;
+      const interaction:Step={action:command(dir.action),actor:actor.ink,from:path.cell,contact,tile:tileKey(tile)};
+      const selected=actor.ink===scene.active.ink;
+      const [x,y]=point(actor.cell), {phase,pitch}=h.shape!;
+      const select:Step={action:{action_ref:'ACTION6',data:{x:phase[0]+x*pitch+Math.floor(pitch/2),y:phase[1]+y*pitch+Math.floor(pitch/2)}},
+        actor:scene.active.ink,from:scene.active.cell,select:actor.ink};
+      options.push({ink:actor.ink,steps:selected?[...path.route,interaction]:[select],kind:'test_observed_object_interaction',
+        test,target:contact,score:100-path.route.length-Number(!selected),evidence:[m.selection,dir.evidence,o.observation_ref]});
+    }
+  }
+  const offer=options.sort((a,b)=>b.score-a.score)[0];
+  const contact=offer?.steps.at(-1);
+  if(!offer||!contact?.contact||!offer.steps[0]?.to)return offer;
+  const actor=scene.active, routes=walks(scene,h,actor);
+  const edges=new Map<Cell,Step[]>();
+  for(const path of routes.values()){
+    const step=path.route.at(-1);
+    if(!step)continue;
+    const exits=edges.get(step.from)??[];
+    exits.push(step);
+    edges.set(step.from,exits);
+  }
+  let {policy}=planConditionalAccess<Cell,Step>({
+    initial:actor.cell,key:cell=>cell,goal:cell=>cell===contact.from,
+    choices:cell=>(edges.get(cell)??[]).map(action=>({action,outcomes:[{observation:action.to!,state:action.to!}]})),
+    budget:{commands:Math.max(0,remaining-1),states:routes.size},
+  });
+  if(!policy)return;
+  const route:Step[]=[];
+  while(policy){
+    route.push(policy.action);
+    policy=policy.branches[policy.action.to!]??null;
+  }
+  return {...offer,steps:[...route,contact]};
 }
 
 function motif(pixels: number[], mask: number[], markedFloor?: number) {
@@ -214,20 +893,36 @@ function motif(pixels: number[], mask: number[], markedFloor?: number) {
   return {ink, floor, marker:accent<0?null:mask[accent]!};
 }
 
-function markedSupport(pixels: number[], mask: number[]) {
-  const outside = pixels.filter((_, index) => !mask.includes(index));
-  if (outside.length < 4) return;
-  const [a, b, c] = outside;
-  const floor = a === b || a === c ? a : b === c ? b : undefined;
-  if (floor === undefined) return;
-  const accents = outside.filter(ink => ink !== floor);
-  return accents.length === 1 ? { floor, accent: accents[0]! } : undefined;
+function selectionRimOwner(pixels: readonly number[], mask: readonly number[], floor: number) {
+  const rim=pixels.filter((_,index)=>!mask.includes(index));
+  const owner=rim.find(ink=>ink!==floor);
+  return owner!==undefined&&rim.includes(floor)&&rim.every(ink=>ink===floor||ink===owner)?owner:undefined;
 }
 
-function spotPair(o: NativeObservation, rows: NativeRows): Shape | undefined {
+function gatePigments(rows: NativeRows, pitch: number, phase: Point, floor: number) {
+  const gates: { frame: number; accent: number }[] = [];
+  for (let y = phase[1]; y + pitch <= rows.length; y += pitch) for (let x = phase[0]; x + pitch <= rows[0]!.length; x += pitch) {
+    const pixels = readTile(rows, x, y, pitch), gate = gateMark(pixels, pitch, floor);
+    if (gate && !gates.some(mark => mark.frame === pixels[0] && mark.accent === gate.accent))
+      gates.push({ frame: pixels[0]!, accent: gate.accent });
+  }
+  return gates;
+}
+
+function occupiedControl(pixels: number[], mask: number[], pitch: number, floor: number,
+  gates: readonly { frame: number; accent: number }[]) {
+  const corners = [0, pitch - 1, pixels.length - pitch, pixels.length - 1];
+  if (corners.some(index => mask.includes(index))
+    || pixels.some((ink, index) => !mask.includes(index) && !corners.includes(index) && ink !== floor)) return;
+  const pigments = corners.map(index => pixels[index]);
+  return gates.find(({ frame, accent }) => pigments.filter(ink => ink === frame).length === 3 && pigments.includes(accent));
+}
+
+function spotSelectableRoster(o: NativeObservation, rows: NativeRows, expand: boolean): Shape | undefined {
   if (!o.available_action_refs.includes('ACTION6') || o.available_action_refs.length<5) return;
-  const proposals = new Map<string, Shape>(), markedProposals = new Map<string, Shape>();
-  const backing = backingColor(rows);
+  const proposals = new Map<string, Shape>();
+  const layered = new Map<string, Shape>();
+  const markedControls = new Map<string, Shape>();
   for (const part of o.entities) {
     const [x,y,right,bottom] = part.bbox, pitch = right-x+1;
     if (part.rectangular || pitch<3 || pitch>7 || pitch%2===0 || pitch!==bottom-y+1 || part.area<pitch+1) continue;
@@ -236,29 +931,75 @@ function spotPair(o: NativeObservation, rows: NativeRows): Shape | undefined {
     if (mask.length!==part.area || mask.length>=pixels.length-2
       || mask.some(index => !mask.includes(pixels.length-1-index))) continue;
     const support = markedSupport(pixels,mask);
-    const anchor = motif(pixels,mask,support?.floor);
-    if (!anchor || anchor.marker!==null) continue;
-    const phase: Point = [x%pitch,y%pitch], peers: { ink: number; floor: number }[] = [];
-    let anchors = 0;
-    for(let v=phase[1];v+pitch<=rows.length;v+=pitch) for(let u=phase[0];u+pitch<=rows[0]!.length;u+=pitch) {
-      const tile = readTile(rows,u,v,pitch);
-      const other = motif(tile,mask);
-      const apparentAnchor = other ?? (support ? motif(tile,mask,markedSupport(tile,mask)?.floor) : null);
-      if (apparentAnchor?.ink === anchor.ink && apparentAnchor.floor === anchor.floor && apparentAnchor.marker === null) anchors++;
-      if (other && other.ink !== anchor.ink && other.marker !== null && markerAxis(other.marker,pitch)) {
-        const compatible = support ? tile[other.marker] === support.accent : other.floor === anchor.floor;
-        if (compatible) peers.push({ ink: other.ink, floor: other.floor });
+    if (support) {
+      const anchor = motif(pixels,mask,support.floor);
+      if (anchor && anchor.marker === null) {
+        const phase: Point = [x % pitch,y % pitch];
+        let anchors = 0;
+        const peers: {ink:number;floor:number}[] = [];
+        for (let v=phase[1];v+pitch<=rows.length;v+=pitch) for (let u=phase[0];u+pitch<=rows[0]!.length;u+=pitch) {
+          const tile=readTile(rows,u,v,pitch);
+          const other=motif(tile,mask);
+          const unmarked=other ?? motif(tile,mask,markedSupport(tile,mask)?.floor);
+          if (unmarked?.ink===anchor.ink && unmarked.floor===support.floor && unmarked.marker===null) anchors++;
+          if (other && other.ink!==anchor.ink && other.marker!==null && markerAxis(other.marker,pitch)
+            && tile[other.marker]===support.accent) peers.push(other);
+        }
+        if (anchors===1 && peers.length===1) {
+          const peer=peers[0]!, inks=[anchor.ink,peer.ink].sort((a,b)=>a-b);
+          markedControls.set(JSON.stringify([pitch,phase,mask,inks]),{pitch,phase,mask,inks,floor:peer.floor,backing:backingColor(rows),supportAccent:support.accent});
+        }
       }
     }
-    const peer = peers[0];
-    if (anchors!==1 || peers.length!==1 || !peer) continue;
-    const inks = [anchor.ink,peer.ink].sort((a,b)=>a-b);
-    const results = support ? markedProposals : proposals;
-    results.set(JSON.stringify([pitch,phase,mask,inks]),{pitch,phase,mask,inks,floor:peer.floor,backing,
-      ...(support ? { supportAccent: support.accent } : {}) });
+    const anchor = motif(pixels,mask);
+    if (!anchor) {
+      const phase: Point = [x % pitch, y % pitch];
+      const peerCandidates: NonNullable<ReturnType<typeof motif>>[] = [];
+      for (let v = phase[1]; v + pitch <= rows.length; v += pitch) for (let u = phase[0]; u + pitch <= rows[0]!.length; u += pitch) {
+        const peer = motif(readTile(rows, u, v, pitch), mask);
+        if (!peer || peer.marker === null || peer.ink === part.palette_value) continue;
+        const middle = (pitch - 1) / 2;
+        if ((peer.marker % pitch === middle) !== (Math.floor(peer.marker / pitch) === middle)) peerCandidates.push(peer);
+      }
+      if (peerCandidates.length !== 1) continue;
+      const peer = peerCandidates[0]!;
+      const body = motif(pixels, mask, peer.floor);
+      if (!body || body.marker !== null || !occupiedControl(pixels, mask, pitch, peer.floor, gatePigments(rows, pitch, phase, peer.floor))) continue;
+      const inks = [body.ink, peer.ink].sort((a, b) => a - b);
+      layered.set(JSON.stringify([pitch, phase, mask, inks]), { pitch, phase, mask, inks, floor: peer.floor, backing: backingColor(rows) });
+      continue;
+    }
+    if (anchor.marker!==null) continue;
+    const phase: Point = [x%pitch,y%pitch], peers: number[] = [];
+    const unmarked = new Map<number,number>();
+    let anchors = 0;
+    for(let v=phase[1];v+pitch<=rows.length;v+=pitch) for(let u=phase[0];u+pitch<=rows[0]!.length;u+=pitch) {
+      const other = motif(readTile(rows,u,v,pitch),mask);
+      if (!other || other.floor!==anchor.floor) continue;
+      if (other.ink===anchor.ink && other.marker===null) anchors++;
+      if (other.marker===null) unmarked.set(other.ink,(unmarked.get(other.ink)??0)+1);
+      if (other.ink!==anchor.ink && other.marker!==null) {
+        const [mx,my] = [other.marker%pitch,Math.floor(other.marker/pitch)], center = (pitch-1)/2;
+        if ((mx===center)!==(my===center)) peers.push(other.ink);
+      }
+    }
+    if (anchors!==1 || peers.length!==1) continue;
+    if (expand && unmarked.has(peers[0]!)) continue;
+    // Geometry establishes the candidate roster. A clicked selection and later
+    // motion are still required before assigning a motor to another body.
+    const visibleInks = expand ? [...unmarked].filter(([, count])=>count===1).map(([ink])=>ink) : [anchor.ink];
+    const inks = [...visibleInks,peers[0]!].sort((a,b)=>a-b);
+    const backing = backingColor(rows);
+    proposals.set(JSON.stringify([pitch,phase,mask,inks]),{pitch,phase,mask,inks,floor:anchor.floor,backing});
   }
-  const candidates = markedProposals.size ? markedProposals : proposals;
-  return candidates.size===1 ? candidates.values().next().value : undefined;
+  if (markedControls.size) return markedControls.size === 1 ? markedControls.values().next().value : undefined;
+  const visible = proposals.size === 1 ? proposals.values().next().value : undefined;
+  if (!layered.size) return visible;
+  const covered = layered.size === 1 ? layered.values().next().value : undefined;
+  if (!expand || !visible || visible.inks.length<3 || !covered || visible.pitch !== covered.pitch || visible.floor !== covered.floor
+    || visible.phase.join(',') !== covered.phase.join(',') || visible.mask.join(',') !== covered.mask.join(',')
+    || !covered.inks.some(ink => visible.inks.includes(ink))) return covered;
+  return { ...visible, inks: [...new Set([...visible.inks, ...covered.inks])].sort((a,b)=>a-b) };
 }
 
 function compatibleRoles(o:NativeObservation,previous:RoleTransfer) {
@@ -267,11 +1008,11 @@ function compatibleRoles(o:NativeObservation,previous:RoleTransfer) {
     ||inputs.every(ref=>known.includes(ref))&&previous.directions.some(dir=>inputs.includes(dir.action));
 }
 
-function rebindKnownActors(o:NativeObservation,rows:NativeRows,previous:RoleTransfer|undefined,current?:Shape):Shape|undefined{
+function rebindKnownActors(o:NativeObservation,rows:NativeRows,previous:RoleTransfer|undefined,current?:Shape,reviewLayered=false):Shape|undefined{
   if(!previous||!compatibleRoles(o,previous))return;
   const [pitch,mask]=JSON.parse(previous.motif) as [number,number[]];
   const backing=current?.backing??backingColor(rows);
-  const lattices=new Map<string,{shape:Shape;marked:number;known:number}>();
+  const lattices=new Map<string,{shape:Shape;marked:number;known:number;activeInk?:number}>();
   const stride=current?pitch:1;
   for(let y=current?.phase[1]??0;y+pitch<=rows.length;y+=stride)for(let x=current?.phase[0]??0;x+pitch<=rows[0]!.length;x+=stride){
     const body=motif(readTile(rows,x,y,pitch),mask);
@@ -281,7 +1022,7 @@ function rebindKnownActors(o:NativeObservation,rows:NativeRows,previous:RoleTran
     const phase:Point=[x%pitch,y%pitch], id=JSON.stringify([phase,body.floor]);
     const lattice=lattices.get(id)??{shape:{pitch,phase,mask,inks:[],floor:body.floor,backing},marked:0,known:0};
     lattice.shape.inks.push(body.ink);
-    if(body.marker!==null)lattice.marked++;
+    if(body.marker!==null){lattice.marked++;lattice.activeInk=body.ink;}
     if(known)lattice.known++;
     lattices.set(id,lattice);
   }
@@ -289,25 +1030,69 @@ function rebindKnownActors(o:NativeObservation,rows:NativeRows,previous:RoleTran
   const selected=distinct.filter(({marked})=>marked===1);
   const matches=selected.length?selected:distinct.filter(({shape,marked})=>marked===0&&shape.inks.length===1);
   if(matches.length===1){
-    const shape=matches[0]!.shape;
+    const {shape,activeInk}=matches[0]!;
+    if(reviewLayered&&activeInk!==undefined&&previous.verifiedRoster&&o.available_action_refs.includes('ACTION6')){
+      // A new level can cover the peer's background before it is selected.
+      // Require its known footprint and bind the overlay to the marked actor.
+      const rimmed=new Map<number,number>();
+      const [phaseX,phaseY]=shape.phase;
+      for(let y=phaseY;y+pitch<=rows.length;y+=pitch)for(let x=phaseX;x+pitch<=rows[0]!.length;x+=pitch){
+        const pixels=readTile(rows,x,y,pitch), body=motif(pixels,mask,shape.floor);
+        if(!body||body.marker!==null||shape.inks.includes(body.ink))continue;
+        const roleColor=color(o,body.ink);
+        if(!previous.verifiedRoster.colors.includes(roleColor)||!previous.roles[roleColor])continue;
+        if(selectionRimOwner(pixels,mask,shape.floor)!==activeInk)continue;
+        rimmed.set(body.ink,(rimmed.get(body.ink)??0)+1);
+      }
+      const peers=[...rimmed].filter(([,count])=>count===1).map(([ink])=>ink);
+      if(peers.length){shape.inks.push(...peers);shape.witnessedPeerRim=true;}
+    }
     shape.inks.sort((a,b)=>a-b);
     return shape;
   }
 }
 
+function diagonalAperture(pixels: number[], pitch: number, floor: number,
+  overlay: readonly number[] = [], pressureInk?:number): Point[] | null {
+  for (const side of [-1,1]) for (const reflection of [-1,1]) {
+    const groups = [new Set<number>(),new Set<number>(),new Set<number>()];
+    for (const [index,value] of pixels.entries()) {
+      if(overlay.includes(index))continue;
+      const x = index%pitch, y = Math.floor(index/pitch);
+      const signed = (reflection===1?x-y:pitch-1-x-y)*side;
+      groups[Math.sign(signed)+1]!.add(signed>0&&value===pressureInk?floor:value);
+    }
+    if (groups.some(group=>group.size!==1) || !groups[2]!.has(floor)
+      || groups[0]!.has(floor) || groups[1]!.has(floor) || pressureInk!==undefined&&(groups[0]!.has(pressureInk)||groups[1]!.has(pressureInk))
+      || [...groups[0]!].some(x=>groups[1]!.has(x))) continue;
+    return [[reflection*side,0],[0,-side]];
+  }
+  return null;
+}
+
 function decode(rows: NativeRows, shape: Shape, history: History): Scene | null {
   const {pitch,phase,mask,floor,inks} = shape, actors: Actor[] = [], tiles = new Map<Cell,Tile>();
   const solidColors = new Map<number,Cell[]>();
+  const overlayOwners = history.relayField?.measuredMobileSupport||shape.witnessedPeerRim ? new Set<number>() : undefined;
   const mid = Math.floor(pitch*pitch/2);
   const pressureCorners=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1];
+  let pigments: ReturnType<typeof gatePigments> | undefined;
   for(let y=phase[1];y+pitch<=rows.length;y+=pitch) for(let x=phase[0];x+pitch<=rows[0]!.length;x+=pitch){
     const cell = key([(x-phase[0])/pitch,(y-phase[1])/pitch]), pixels=readTile(rows,x,y,pitch);
-    const marked=history.plates.includes(cell)||history.supports[cell]||history.platformField?.bindings[encode(cell)]||history.hydraulic?.bindings[encode(cell)];
-    let body=motif(pixels,mask,marked?floor:undefined);
-    if (!body && shape.supportAccent !== undefined && inks.includes(pixels[mid]!)) {
-      const support = markedSupport(pixels,mask);
-      if (support?.accent === shape.supportAccent) body = motif(pixels,mask,support.floor);
-    }
+    const marked=history.plates.includes(cell)||history.supports[cell]||history.gateGlyphs?.[cell]
+      ||history.platformField?.bindings[encode(cell)]||history.hydraulic?.bindings[encode(cell)];
+    const support = shape.supportAccent !== undefined ? markedSupport(pixels,mask) : undefined;
+    const ordinaryBody=motif(pixels,mask,support && support.accent === shape.supportAccent ? support.floor : marked ? floor : undefined);
+    const candidate = !ordinaryBody ? motif(pixels, mask, floor) : null;
+    const control = candidate && inks.includes(candidate.ink)
+      ? occupiedControl(pixels, mask, pitch, floor, pigments ??= gatePigments(rows, pitch, phase, floor)) : undefined;
+    // Selection can repaint the rim of a peer without changing its body.
+    // Bind that rim to the uniquely selected actor before accepting the peer.
+    const rimOwner=overlayOwners&&candidate&&candidate.marker===null&&inks.includes(candidate.ink)
+      ? selectionRimOwner(pixels,mask,floor) : undefined;
+    const overlayOwner=rimOwner!==undefined&&rimOwner!==candidate?.ink&&inks.includes(rimOwner)?rimOwner:undefined;
+    const body = ordinaryBody ?? (control||overlayOwner!==undefined ? candidate : null);
+    if(!ordinaryBody&&!control&&body&&overlayOwner!==undefined)overlayOwners?.add(overlayOwner);
     const uniform=pixels.every(value=>value===pixels[0]);
     if(body && inks.includes(body.ink)) actors.push({ink:body.ink,cell,marker:body.marker});
     const edge = pixels.filter((_,i)=>i%pitch===0 || i%pitch===pitch-1 || i<pitch || i>=pitch*(pitch-1));
@@ -318,22 +1103,31 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
     const rim=corners.find(ink=>corners.filter(other=>other===ink).length>=3);
     const pressureOverlay=history.plates.includes(cell)&&corners.includes(history.switches[cell]!)
       &&rim!==undefined&&rim!==floor;
-    const mirror=!body&&!object&&!uniform
-      ?diagonalAperture(pixels,pitch,floor)??(pressureOverlay?diagonalAperture(pixels,pitch,floor,pressureCorners,rim):null):null;
+    const knownControl=history.plates.includes(cell)?history.switches[cell]:undefined;
+    const acquiredForm=knownControl===undefined||body||uniform?undefined:history.compositeReflectors?.[pixels.join(',')];
+    const partialReflectors=knownControl!==undefined&&!body&&!uniform
+      ? history.reflectorMasks?.filter(pattern=>pattern.opaque.length===pixels.length
+        &&pattern.opaque.every((ink,index)=>ink===null||pixels[index]===ink)) : undefined;
+    const matchedReflector=acquiredForm?.accent===knownControl&&acquiredForm?acquiredForm.arms
+      :partialReflectors?.length===1?partialReflectors[0]!.arms:null;
+    const reflectorOnControl=matchedReflector&&knownControl!==undefined?{accent:knownControl,arms:matchedReflector}:undefined;
+    const moved=hypothesisReflector(history,cell,pixels);
+    const mirror=matchedReflector??(!body&&moved?moved:undefined)??(!body&&!object&&!uniform
+      ?diagonalAperture(pixels,pitch,floor)??(pressureOverlay?diagonalAperture(pixels,pitch,floor,pressureCorners,rim):null):null);
     const onBoard=pixels.filter(value=>value===floor).length;
     const plate=!mirror&&!object && (!body||body.marker===mid) && onBoard>=pixels.length-mask.length
       && mask.every(index=>pixels[index]!==floor)
       && pixels.filter((_,i)=>!mask.includes(i)).every(value=>value===floor);
     const gateProjection=!!history.gates[cell]&&history.projectionInk!==undefined&&mask.every(index=>pixels[index]===history.projectionInk);
     const preview=overlay||gateProjection||!!(body && !inks.includes(body.ink) && body.marker===null && (body.floor===floor||history.goals.includes(cell)));
-    const survey=history.controlSurvey;
-    const observedPassage=survey?.press?.passage===cell?survey.press:undefined;
-    const opening=observedPassage&&survey?.opening;
-    const glyph=opening&&pixels.join(',');
-    const gate=opening&&survey&&observedPassage&&(glyph===opening.glyph||glyph===observedPassage.closed)
-      ? {accent:survey.accent,open:glyph===opening.glyph}:gateMark(pixels,pitch,floor);
+    const gateGlyph=history.gateGlyphs?.[cell], glyph=gateGlyph&&pixels.join(',');
+    const gate=gateMark(pixels,pitch,floor)??(gateGlyph&&(glyph===gateGlyph.closed||glyph===gateGlyph.open)
+      ?{accent:gateGlyph.accent,open:glyph===gateGlyph.open}:null);
+    const retainedCarrier=history.loadHeldGate?.control===cell&&history.loadHeldGate?.weight===pixels.join(',');
     tiles.set(cell,{pixels,uniform,
-      passable:gate?gate.open:onBoard>=Math.ceil(pixels.length/2)||preview||plate,object,plate,mirror,preview,gate,plateAccent:plate?pixels[mid]!:null});
+      passable:gate?gate.open:onBoard>=Math.ceil(pixels.length/2)||preview||plate||!!control,object:!!retainedCarrier||object&&!gateGlyph&&!mirror,plate,mirror,preview,gate,
+      plateAccent:reflectorOnControl?.accent??control?.accent??(plate?pixels[mid]!:null),
+      ...(reflectorOnControl?{reflectorOnControl}:{})});
     const outline = edge.every(value => value===edge[0]) && edge[0]!==floor && pixels[mid]===floor;
     if ((uniform||outline) && pixels[0]!==floor && pixels[0]!==shape.backing) {
       const list = solidColors.get(pixels[0]!) ?? [];
@@ -343,16 +1137,43 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
   }
   const active=actors.filter(actor=>actor.marker!==null);
   if(!active.length&&actors.length===1&&inks.length===1)active.push(actors[0]!);
-  if(actors.length!==inks.length || active.length!==1 || new Set(actors.map(a=>a.ink)).size!==inks.length) return null;
+  if(actors.length!==inks.length || active.length!==1 || new Set(actors.map(a=>a.ink)).size!==inks.length
+    || overlayOwners?.size&&(overlayOwners.size!==1||!overlayOwners.has(active[0]!.ink))) return null;
   const repeated=[...solidColors.values()].filter(cells=>cells.length===actors.length);
   const outlines=repeated.filter(cells=>cells.some(cell=>!tiles.get(cell)?.uniform));
   const soloGoal=history.goalInk===undefined?undefined:solidColors.get(history.goalInk);
   const candidateGoals=actors.length===1?(soloGoal?.length===1?[soloGoal]:[])
     :outlines.length?outlines:repeated.filter(cells=>distance(cells[0]!,cells[1]!)>1);
-  const goals=history.goals.length ? history.goals : candidateGoals.length===1 ? candidateGoals[0]! : [];
   const grouped=actors.length===1?candidateGoals:repeated.filter(group=>group.some(cell=>!tiles.get(cell)?.uniform)
     ||distance(group[0]!,group[1]!)>1);
-  const destinationGroups=history.destinationGroups??grouped;
+  const outlineOf=(ink:number)=>solidColors.get(ink)?.filter(cell=>{
+    const tile=tiles.get(cell)!;
+    return !tile.uniform&&!tile.gate&&!tile.mirror&&tile.plateAccent===null;
+  })??[];
+  let destinationsByInk=history.destinationsByInk;
+  if(destinationsByInk&&!actors.every(actor=>{
+    const target=destinationsByInk![actor.ink];
+    return target&&(outlineOf(actor.ink).includes(target)||actors.some(part=>part.cell===target));
+  }))destinationsByInk=undefined;
+  if(!history.goals.length&&!history.destinationGroups?.length&&actors.length>1&&!grouped.length){
+    const matches=actors.map(actor=>({ink:actor.ink,cells:outlineOf(actor.ink)}));
+    if(matches.every(match=>match.cells.length===1))destinationsByInk=Object.fromEntries(matches.map(match=>[match.ink,match.cells[0]!]));
+  }
+  const previousTypedBindingLost=history.destinationsByInk&&!destinationsByInk;
+  const partial = actors.length > 1 && !grouped.length ? [...solidColors.keys()]
+    .map(ink => ({ink, cells:outlineOf(ink)}))
+    .filter(group => group.cells.length > 0 && group.cells.length < actors.length) : [];
+  const visible = partial.length === 1 ? partial[0] : undefined;
+  const retained = !previousTypedBindingLost && (history.partialGoalInk === undefined || !grouped.length
+    && partial.every(group => group.ink === history.partialGoalInk)
+    && history.goals.every(cell => outlineOf(history.partialGoalInk!).includes(cell) || actors.some(actor => actor.cell === cell)));
+  const goals = destinationsByInk ? actors.map(actor => destinationsByInk![actor.ink]!)
+    : retained && history.goals.length ? history.goals : candidateGoals.length === 1 ? candidateGoals[0]!
+    : grouped.length === 1 ? grouped[0]! : visible?.cells ?? [];
+  const partialGoalInk = destinationsByInk || candidateGoals.length || grouped.length ? undefined
+    : retained && history.goals.length ? history.partialGoalInk : visible?.ink;
+  const destinationGroups = destinationsByInk || partialGoalInk !== undefined ? [goals]
+    : (retained ? history.destinationGroups : undefined) ?? grouped;
   const gateMarks=[...tiles.values()].filter(tile=>tile.gate&&!tile.gate.open)
     .map(tile=>({frame:tile.pixels[0]!,accent:tile.gate!.accent}));
   const corners=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1];
@@ -368,7 +1189,7 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
     if(!tile.plate&&!tile.preview&&!tile.mirror&&!actors.some(actor=>actor.cell===cell)
       && inset(tile.pixels,pitch)===history.cargoPattern)tile.object=true;
   }
-  return {actors,active:active[0]!,tiles,goals,plates,destinationGroups};
+  return {actors,active:active[0]!,tiles,goals,plates,destinationGroups,destinationsByInk,partialGoalInk};
 }
 
 function markerAxis(marker: number | null, pitch: number): Point | null {
@@ -382,6 +1203,38 @@ function address(cell: Cell, shape: Shape): NativeCommand {
   return {action_ref:'ACTION6',data:{x:phase[0]+pitch*x+middle,y:phase[1]+pitch*y+middle}};
 }
 
+function lossRouteFootprint(scene: Scene, actor: number, from: Cell, to: Cell, action: string) {
+  return JSON.stringify([actor,from,to,action,tileKey(scene.tiles.get(to))])+':';
+}
+
+function lossRoute(scene: Scene, actor: number, from: Cell, to: Cell, action: string) {
+  const controls = [...scene.plates].sort().map(cell => [cell, pressureHeld(scene,cell), tileKey(scene.tiles.get(cell))]);
+  return lossRouteFootprint(scene,actor,from,to,action)+JSON.stringify(controls);
+}
+
+function routeLossWasObserved(scene: Scene, h: History, actor: number, from: Cell, to: Cell, action: string) {
+  if (!h.rejectedLossRoutes) return false;
+  if (scene.active.ink===actor && scene.active.cell===from) {
+    return Object.hasOwn(h.rejectedLossRoutes,lossRoute(scene,actor,from,to,action));
+  }
+  // A later step cannot assume that the pressure state at its origin is already revalidated.
+  const footprint = lossRouteFootprint(scene,actor,from,to,action);
+  return Object.keys(h.rejectedLossRoutes).some(key=>key.startsWith(footprint));
+}
+
+function refutedMovement(scene: Scene, h: History, step: Step) {
+  if (!h.rejectedLossRoutes) return false;
+  const action = step.action.action_ref;
+  const direction = step.to ? undefined : observedDirections(h,step.actor).find(dir=>dir.action===action);
+  const destination = step.to ?? (direction && next(step.from,direction.axis));
+  return destination !== undefined && routeLossWasObserved(scene,h,step.actor,step.from,destination,action);
+}
+
+function movementLossRoute(before: Scene, step: Step, action: NativeCommand) {
+  if (!step.to || step.loads || step.relay || step.platform || step.transport || step.supportAccess) return;
+  return lossRoute(before,step.actor,step.from,step.to,action.action_ref);
+}
+
 function walks(scene: Scene, h: History, actor: Actor, bodies?:ReadonlySet<Cell>): Map<Cell,Path> {
   const start = {cell:actor.cell,route:[]};
   const paths = new Map<Cell,Path>([[actor.cell,start]]);
@@ -392,6 +1245,7 @@ function walks(scene: Scene, h: History, actor: Actor, bodies?:ReadonlySet<Cell>
     if (paths.has(dest) || !tile || bodies?.has(dest) || tile.object || tile.mirror || scene.actors.some(a=>a.cell===dest)
       || !tile.plate&&tile.plateAccent!==null
       || !(tile.passable||scene.goals.includes(dest)||supported(scene,h,dest))
+      || routeLossWasObserved(scene,h,actor.ink,cell,dest,direction.action)
       || h.guarded.includes(JSON.stringify([actor.ink,cell,direction.action,tileKey(tile)]))) continue;
     paths.set(dest,{cell:dest,route:[...route,{action:command(direction.action),from:cell,to:dest,actor:actor.ink,tile:tileKey(tile)}]});
   }
@@ -427,7 +1281,13 @@ function gateMark(pixels: number[], pitch: number, floor: number) {
   return {accent,open};
 }
 
-type Alignment = { mirror: Cell; placement: Cell; stance: Cell; destination: Cell; cost: number };
+type Alignment = {
+  mirror: Cell;
+  placement: Cell;
+  stance: Cell;
+  destination: Cell;
+  cost: number;
+};
 const portable = (tile: Tile | undefined) => !!tile && (tile.object || tile.mirror!==null);
 function verifiedExtendedPush(before: Scene,after: Scene,first:Cell,axis:Point){
   let count=0;
@@ -439,6 +1299,45 @@ function verifiedExtendedPush(before: Scene,after: Scene,first:Cell,axis:Point){
     count++;
   }
   return count>1;
+}
+
+function learnProbedCargo(h: History, before: Scene, after: Scene, step: Step, evidence: NativeObservation) {
+  const { active } = before, moved = after.active;
+  if (!step.contact || active.ink !== moved.ink || active.cell === moved.cell) return;
+  const direction = observedDirections(h, active.ink).find(dir => dir.action === step.action.action_ref);
+  if (!direction || next(active.cell, direction.axis) !== moved.cell) return;
+  const cargo = before.tiles.get(step.contact), role = h.roles[active.ink];
+  if (!cargo?.object || !role) return;
+  const sameBody = (initial: Tile, destination: Tile | undefined) => destination?.object
+    && inset(initial.pixels,h.shape!.pitch)===inset(destination.pixels,h.shape!.pitch);
+  if (step.contact === next(active.cell,[-direction.axis[0],-direction.axis[1]])
+    && sameBody(cargo,after.tiles.get(active.cell)) && !sameBody(cargo,after.tiles.get(step.contact))) {
+    if (!role.pull) {
+      role.pull=evidence.observation_ref;
+      delete h.relayField;
+      delete h.relay;
+      h.relayChecked=[];
+    }
+    return;
+  }
+  if (moved.cell !== step.contact) return;
+  let count=0;
+  for (let cell=step.contact; before.tiles.get(cell)?.object; cell=next(cell,direction.axis)) {
+    if (!sameBody(before.tiles.get(cell)!,after.tiles.get(next(cell,direction.axis)))) return;
+    count++;
+  }
+  if (!count) return;
+  const changed=!role.verifiedPush || count>role.capacity;
+  role.contact=true;
+  role.verifiedPush=evidence.observation_ref;
+  role.capacity=Math.max(role.capacity,count);
+  role.effects[step.action.action_ref]=evidence.observation_ref;
+  if (changed) {
+    delete h.relayField;
+    delete h.relay;
+    h.relayChecked=[];
+  }
+  return count;
 }
 
 const background = (tile: Tile | undefined, shape: Shape) => !tile || tile.uniform&&tile.pixels[0]===shape.backing;
@@ -473,79 +1372,6 @@ function controlRay(scene: Scene,h: History,source: Cell,reflector: Cell,arms: P
     const target=scene.tiles.get(destination);
     if(target?.passable||target?.uniform||supported(scene,h,destination)||scene.goals.includes(destination))return destination;
   }
-}
-
-function reflectionAccessOffer(scene: Scene, h: History): Offer | undefined {
-  if (!h.reflectedRoster || !h.trigger || !scene.goals.length) return;
-  const mirrors = [...scene.tiles].filter(([, tile]) => tile.mirror);
-  if (mirrors.length !== 1) return;
-  const [mirror, aperture] = mirrors[0]!;
-  const arms = aperture.mirror!;
-  const footing = (cell: Cell) => {
-    const tile = scene.tiles.get(cell);
-    return !portable(tile) && (tile?.passable && !tile.preview || supported(scene, h, cell) || scene.goals.includes(cell));
-  };
-  const goalBank = new Set(scene.goals), frontier = [...goalBank];
-  for (const cell of frontier) for (const axis of cardinal) {
-    const adjacent = next(cell, axis);
-    if (!goalBank.has(adjacent) && footing(adjacent)) { goalBank.add(adjacent); frontier.push(adjacent); }
-  }
-  const approaches = scene.actors.map(actor => ({ actor, routes: walks(scene, h, actor) }))
-    .filter(({ actor }) => !goalBank.has(actor.cell));
-  if (!approaches.length) return;
-  const projected = (pivot: Cell, view: Scene, occupied: ReadonlySet<Cell> = new Set()) => {
-    const options: { stance: Cell; destination: Cell; gain: number; clear: Cell[] }[] = [];
-    const geometry = { ...view, actors: [] };
-    for (const { routes } of approaches) for (const [stance, path] of routes) {
-      if (stance === pivot || occupied.has(stance) || !footing(stance) || goalBank.has(stance)
-        || path.route.some(step => step.to !== undefined && occupied.has(step.to))) continue;
-      const destination = controlRay(geometry, h, stance, pivot, arms);
-      if (!destination || !goalBank.has(destination)) continue;
-      const lane = new Set(rays(pivot, stance, destination, arms));
-      const clear = scene.actors.flatMap(actor => actor.cell !== stance && lane.has(actor.cell) ? [actor.cell] : []);
-      const distanceToMarks = Math.min(...scene.goals.map(goal => distance(goal, destination)));
-      options.push({ stance, destination, gain: -distanceToMarks, clear });
-    }
-    return options.sort((a, b) => a.clear.length - b.clear.length || b.gain - a.gain)[0];
-  };
-  const current = projected(mirror, scene);
-  if (current) {
-    const launch = approaches.flatMap(({ actor, routes }) => {
-      const route = routes.get(current.stance)?.route;
-      if (!route) return [];
-      const test = JSON.stringify([actor.ink, current.stance, h.trigger, current.destination]);
-      if (h.guarded.includes(test)) return [];
-      const { gain, ...geometry } = current;
-      const alignment = { ...geometry, mirror, distanceToMarks: -gain };
-      if (route.length) return [{ ...atOpportunity(scene, h, actor, route, 'approach_a_visible_transfer_alignment',
-        820 - route.length * 7, test, current.destination), alignment }];
-      if (current.clear.length || !observedProjection(scene, h, current.destination)) return [];
-      const step = { action: command(h.trigger!), from: current.stance, actor: actor.ink, to: current.destination };
-      return [{ ...atOpportunity(scene, h, actor, [step], 'verify_visible_transport_destination', 850, test, current.destination), alignment }];
-    }).sort((a, b) => b.score - a.score)[0];
-    if (launch) return launch;
-  }
-  const trials: Offer[] = [];
-  for (const { actor, routes } of approaches) for (const direction of observedDirections(h, actor.ink)) {
-    const [dx, dy] = direction.axis;
-    const from = next(mirror, [-dx, -dy]), to = next(mirror, direction.axis), route = routes.get(from)?.route;
-    const landing = scene.tiles.get(to);
-    if (!route || !landing?.passable || landing.gate || portable(landing) || landing.plate || landing.preview
-      || scene.actors.some(piece => piece.cell === to)) continue;
-    const test = JSON.stringify(['reach_new_bank_by_moving_reflector', actor.ink, mirror, to, from]);
-    if (h.guarded.includes(test)) continue;
-    const shifted = new Map(scene.tiles);
-    shifted.set(mirror, { ...aperture, mirror: null, passable: true });
-    shifted.set(to, { ...landing, mirror: arms });
-    const result = projected(to, { ...scene, tiles: shifted }, new Set([to]));
-    if (!result || current && (current.clear.length < result.clear.length
-      || current.clear.length === result.clear.length && current.gain >= result.gain)) continue;
-    const offer = atOpportunity(scene, h, actor, [...route, { action: command(direction.action), actor: actor.ink, from,
-      to: mirror, reflectorMove: { from: mirror, to } }], 'test_reflector_move_for_access',
-    700 + result.gain * 3 - route.length * 8 + (h.roles[actor.ink]?.capacity ? 50 : 0), test, result.destination);
-    trials.push({ ...offer, alignment: { ...result, mirror, placement: to } });
-  }
-  return trials.sort((a, b) => b.score - a.score)[0];
 }
 
 function observedProjection(scene: Scene,h: History,cell:Cell) {
@@ -650,12 +1476,12 @@ function pairedTransfer(scene: Scene, h: History, o: NativeObservation): Offer |
   const routes=scene.actors.map(actor=>walks(scene,h,actor));
   const offers:Offer[]=[];
   const active=scene.active;
-  const add=(actor:Actor, steps:Step[], kind:string, score:number, test?:string,target?:Cell,alignment?:TransferAlignment)=>{
+  const add=(actor:Actor, steps:Step[], kind:string, score:number, test?:string,target?:Cell)=>{
     const selection=actor.ink!==active.ink;
     if(!steps.length||selection&&h.guarded.includes(JSON.stringify([active.ink,active.cell,'ACTION6',actor.ink])))return;
     const switchStep:Step={action:address(actor.cell,h.shape!),from:active.cell,actor:active.ink,select:actor.ink};
     offers.push({ink:actor.ink,steps:selection?[switchStep,...steps]:steps,kind,score:score-steps.length-(selection?4:0),
-      ...(test?{test}:{}),...(target?{target}:{}),...(alignment?{alignment}:{})});
+      ...(test?{test}:{}),...(target?{target}:{})});
   };
   const ready=pairs.every(pair=>pair.mirror===pair.placement && scene.actors.some(actor=>actor.cell===pair.stance)
     && scene.tiles.get(pair.destination)?.preview);
@@ -687,7 +1513,7 @@ function pairedTransfer(scene: Scene, h: History, o: NativeObservation): Offer |
           if(!scene.tiles.get(movedMirror)?.passable&&!portable(scene.tiles.get(movedMirror)))continue;
           const test=JSON.stringify([actor.ink,stance,dir.action,pair.mirror,tileKey(tile)]);
           if(!h.guarded.includes(test))add(actor,[...route,{action:command(dir.action),from:stance,actor:actor.ink,
-            tile:tileKey(scene.tiles.get(pair.mirror))}],'prepare_transfer_by_moving_reflector',650,test,pair.mirror,pair);
+            tile:tileKey(scene.tiles.get(pair.mirror))}],'prepare_transfer_by_moving_reflector',650,test,pair.mirror);
         }
       }
       continue;
@@ -696,7 +1522,7 @@ function pairedTransfer(scene: Scene, h: History, o: NativeObservation): Offer |
       for(const [index,actor] of scene.actors.entries()){
         if(pairs.some(other=>other!==pair&&other.stance===actor.cell))continue;
         const route=routes[index]!.get(pair.stance)?.route;
-        if(route) add(actor,route,'occupy_stance_for_joint_transfer',550,undefined,undefined,pair);
+        if(route) add(actor,route,'occupy_stance_for_joint_transfer',550);
       }
     }
   }
@@ -731,6 +1557,44 @@ function matchesSupport(scene:Scene,h:History,o:NativeObservation,cell:Cell) {
   const pattern=h.transfer?.support?.pattern, tile=scene.tiles.get(cell);
   return !!pattern&&!!tile&&pattern.length===tile.pixels.length
     &&tile.pixels.every((ink,i)=>color(o,ink)===pattern[i]);
+}
+
+function rememberMobileSupportEntry(scene:Scene,h:History,o:NativeObservation) {
+  if(h.mobileSupportEntry||!h.hydraulic||!h.shape||!h.transfer?.support||scene.actors.length!==h.shape.inks.length)return;
+  const actor=h.shape.inks.indexOf(scene.active.ink);
+  const roster=h.shape.inks.map(ink=>scene.actors.find(item=>item.ink===ink));
+  if(actor<0||roster.some(item=>!item))return;
+  const supports=sorted([...scene.tiles.keys()].filter(cell=>matchesSupport(scene,h,o,cell)).map(encode));
+  if(!supports.length)return;
+  h.mobileSupportEntry={frame:o.frame_hash,reference:o.observation_ref,actor,pose:{
+    actors:roster.map(item=>encode(item!.cell)),supports,reflectors:relayReflectors(scene).map(item=>item.cell),
+    loads:sorted([...scene.tiles].flatMap(([cell,tile])=>tile.object&&!h.hydraulic!.bindings[encode(cell)]?[encode(cell)]:[])),
+  }};
+}
+
+function learnMobileSupportMotion(h:History,before:Scene,after:Scene,action:NativeCommand,b:NativeObservation,a:NativeObservation) {
+  if(!h.hydraulic||!h.transfer?.support||before.active.ink!==after.active.ink||b.level_epoch!==a.level_epoch)return;
+  const ink=before.active.ink;
+  const direction=observedDirections(h,ink).find(item=>item.action===action.action_ref);
+  if(!direction||next(before.active.cell,direction.axis)!==after.active.cell)return;
+  const from=[...before.tiles.keys()].filter(cell=>matchesSupport(before,h,b,cell)&&!matchesSupport(after,h,a,cell));
+  const to=[...after.tiles.keys()].filter(cell=>matchesSupport(after,h,a,cell)&&!matchesSupport(before,h,b,cell));
+  if(from.length!==1||to.length!==1||next(from[0]!,direction.axis)!==to[0])return;
+  const obscured=(scene:Scene,cell:Cell)=>{
+    const tile=scene.tiles.get(cell);
+    return !tile||tile.preview||tile.object||!!tile.mirror||scene.actors.some(actor=>actor.cell===cell);
+  };
+  if(obscured(before,to[0]!)||obscured(after,from[0]!))return;
+  const [x,y]=point(before.active.cell), [sx,sy]=point(from[0]!);
+  const radius=Math.max(Math.abs(x-sx),Math.abs(y-sy));
+  const previous=h.mobileSupportMotion?.[ink];
+  if(!previous||radius>previous.radius){
+    (h.mobileSupportMotion??={})[ink]={radius,reference:a.observation_ref};
+    h.relayChecked=[];
+    delete h.relay;
+  }
+  delete h.supports[from[0]!];
+  h.supports[to[0]!]=tileKey(after.tiles.get(to[0]!));
 }
 
 function pressureHeld(scene: Scene, cell: Cell) {
@@ -801,46 +1665,6 @@ function hasIndependentRelayControls(scene:Scene,h:History) {
     && new Set(scene.plates.map(cell=>h.switches[cell])).size===scene.plates.length
     && [...scene.tiles.values()].filter(tile=>tile.mirror).length===1
     && Object.values(h.gates).some(gate=>scene.plates.some(cell=>h.switches[cell]===gate.accent));
-}
-
-function independentControlPairs(scene: Scene, h: History): ControlContrast[] {
-  if (!h.trigger || !h.transfer?.support || scene.plates.length < 2) return [];
-  const pairs: ControlContrast[] = [];
-  for (const control of scene.plates) {
-    const accent = h.switches[control];
-    const gates = Object.entries(h.gates).filter(([, gate]) => gate.accent === accent);
-    if (accent === undefined || gates.length !== 1) return [];
-    pairs.push({ control, gate: gates[0]![0] });
-  }
-  return new Set(pairs.map(pair => pair.gate)).size === pairs.length ? pairs : [];
-}
-
-function controlContrastReturn(before: Scene, after: Scene, pair: ControlContrast) {
-  const { control, gate } = pair;
-  if (pressureHeld(before, control) === pressureHeld(after, control)) return 'control_unchanged';
-  if (before.plates.some(other => other !== control && pressureHeld(before, other) !== pressureHeld(after, other))) {
-    return 'other_control_changed';
-  }
-  const prior = before.tiles.get(gate)?.gate;
-  const returned = after.tiles.get(gate)?.gate;
-  if (!prior || !returned || prior.accent !== returned.accent) return 'passage_obscured';
-  return prior.open === returned.open ? 'passage_unchanged' : returned.open ? 'passage_opened' : 'passage_closed';
-}
-
-function observedGateContrast(before: Scene, after: Scene, pair: ControlContrast) {
-  const effect = controlContrastReturn(before, after, pair);
-  if (effect === 'passage_opened' || effect === 'passage_closed') {
-    const held = pressureHeld(after, pair.control);
-    return { closedWhenPressed: (effect === 'passage_closed') === held };
-  }
-}
-
-function possibleGateContrast(before: Scene, after: Scene, pair: ControlContrast, h: History) {
-  if (controlContrastReturn(before, after, pair) !== 'passage_obscured') return;
-  const previous = h.gates[pair.gate], visible = after.tiles.get(pair.gate)?.gate;
-  if (!previous?.open || !portable(before.tiles.get(pair.gate)) || visible?.open !== false
-    || previous.accent !== visible.accent) return;
-  return { closedWhenPressed: pressureHeld(after, pair.control), provisional: true as const };
 }
 
 function prepareRelayControls(scene:Scene,h:History,o:NativeObservation):Offer|undefined{
@@ -977,9 +1801,17 @@ function linkedTransport(scene:Scene,h:History,o:NativeObservation):Offer|undefi
 
 const arrangementKey=(roster:readonly {ink:number;cell:Cell}[])=>
   JSON.stringify([...roster].sort((a,b)=>a.ink-b.ink).map(actor=>[actor.ink,actor.cell]));
+const destinationOccupancy=(roster:readonly {ink:number;cell:Cell}[], cells:readonly Cell[])=>
+  arrangementKey(roster.filter(actor=>cells.includes(actor.cell)));
+const destinationSet=(cells:readonly Cell[])=>JSON.stringify([...cells].sort());
+
+function untestedDestinationBinding(scene:Scene,h:History):Record<number,Cell>|undefined {
+  const bound=scene.destinationsByInk;
+  if(bound&&!h.arrangements?.[arrangementKey(scene.actors.map(actor=>({ink:actor.ink,cell:bound[actor.ink]!})))])return bound;
+}
 
 function arrangeActors(scene:Scene,h:History):Offer|undefined{
-  const candidates=scene.destinationGroups.filter(group=>group.length===scene.actors.length);
+  const candidates=scene.destinationGroups.filter(group=>group.length>0&&group.length<=scene.actors.length);
   if(scene.actors.length<2||!candidates.length||scene.actors.some(actor=>!observedDirections(h,actor.ink).length))return;
   const goals=new Set(candidates.flat()), occupants=new Set(scene.actors.map(actor=>actor.cell));
   const floor=(cell:Cell)=>{
@@ -988,54 +1820,233 @@ function arrangeActors(scene:Scene,h:History):Offer|undefined{
       &&(tile.passable||goals.has(cell)||occupants.has(cell)||supported(scene,h,cell));
   };
   const roster=scene.actors.map(({ink,cell})=>({ink,cell}));
-  type Placement={roster:typeof roster;active:number;steps:Step[]};
-  const pending:Placement[][]=[[{roster,active:scene.active.ink,steps:[]}]];
+  const bound=untestedDestinationBinding(scene,h);
+  // The sum of shortest distances to distinct destinations underestimates
+  // the cost: it leaves out other actors, selecting controls and their limits.
+  const goalDistances=new Map<Cell,Map<number,number>>();
+  const useHeuristic=roster.length>2||!!bound||candidates.some(group=>group.length<roster.length);
+  if(useHeuristic)for(const goal of goals){
+    const distances=new Map([[encode(goal),0]]);
+    for(const [cell,length] of distances)for(const axis of cardinal){
+      const adjacent=next(decodeCell(cell),axis), id=encode(adjacent);
+      if(floor(adjacent)&&!distances.has(id))distances.set(id,length+1);
+    }
+    goalDistances.set(goal,distances);
+  }
+  const estimate=(positions:typeof roster)=>{
+    if(!goalDistances.size)return 0;
+    if(bound)return positions.reduce((total,actor)=>total+(goalDistances.get(bound[actor.ink]!)?.get(encode(actor.cell))??Infinity),0);
+    const cells=positions.map(actor=>encode(actor.cell));
+    return Math.min(...candidates.map(group=>minimumAssignment(cells,group.map(goal=>goalDistances.get(goal)!))));
+  };
+  type Placement={roster:typeof roster;active:number;cost:number;parent?:Placement;step?:Step};
+  const lowest=estimate(roster);
+  if(!Number.isFinite(lowest))return;
+  const pending:Placement[][]=[];
+  pending[lowest]=[{roster,active:scene.active.ink,cost:0}];
   const stateKey=(positions:typeof roster,active:number)=>JSON.stringify([arrangementKey(positions),active]);
   const seen=new Map([[stateKey(roster,scene.active.ink),0]]);
   let inspected=0;
-  for(let cost=0;cost<pending.length&&inspected<6400;cost++)for(const current of pending[cost]??[]){
-    if(seen.get(stateKey(current.roster,current.active))!==cost)continue;
-    if(++inspected>6400)return;
-    const group=candidates.find(cells=>current.roster.every(actor=>cells.includes(actor.cell)));
-    if(current.steps.length&&group&&!h.arrangements?.[arrangementKey(current.roster)]){
-      const ink=current.steps[0]!.actor;
-      const actor=scene.actors.find(part=>part.ink===ink)!;
-      const boundary=current.steps.findIndex(step=>step.actor!==ink);
-      const steps=boundary<0?current.steps:current.steps.slice(0,boundary);
-      return {...atOpportunity(scene,h,actor,steps,'test_complete_destination_arrangement',960-steps.length,
-        arrangementKey(current.roster),steps.at(-1)!.to!),destinations:group};
-    }
-    for(const [index,actor] of current.roster.entries())for(const motor of observedDirections(h,actor.ink)){
-      const to=next(actor.cell,motor.axis);
-      if(!floor(to)||current.roster.some(peer=>peer.cell===to))continue;
-      if(h.roles[actor.ink]?.pull){
-        const rear=next(actor.cell,[-motor.axis[0],-motor.axis[1]]);
-        if(portable(scene.tiles.get(rear))||current.roster.some(peer=>peer.cell===rear))continue;
+  for(let rank=lowest;rank<pending.length&&inspected<6400;rank++){
+    const queue=pending[rank]??[];
+    for(let index=0;useHeuristic?queue.length>0:index<queue.length;index++){
+      const current=useHeuristic?queue.pop()!:queue[index]!;
+      if(seen.get(stateKey(current.roster,current.active))!==current.cost)continue;
+      if(++inspected>6400)return;
+      const group=candidates.find(cells=>bound?current.roster.every(actor=>actor.cell===bound[actor.ink])
+        :cells.every(cell=>current.roster.some(actor=>actor.cell===cell)));
+      if(current.step&&group&&!h.arrangements?.[destinationOccupancy(current.roster,group)]){
+        const route:Step[]=[];
+        for(let node:Placement|undefined=current;node?.step;node=node.parent)route.push(node.step);
+        route.reverse();
+        const ink=route[0]!.actor;
+        const actor=scene.actors.find(part=>part.ink===ink)!;
+        const boundary=route.findIndex(step=>step.actor!==ink);
+        const steps=boundary<0?route:route.slice(0,boundary);
+        const evidence=group.flatMap(goal=>accessEvidence(h,goal,route));
+        return {...atOpportunity(scene,h,actor,steps,'test_complete_destination_arrangement',960-steps.length,
+          destinationOccupancy(current.roster,group),steps.at(-1)!.to!),destinations:group,...(evidence.length?{evidence}:{})};
       }
-      const moved=current.roster.map((part,id)=>id===index?{ink:part.ink,cell:to}:part);
-      const key=stateKey(moved,actor.ink), nextCost=cost+1+Number(actor.ink!==current.active);
-      if((seen.get(key)??Infinity)<=nextCost)continue;
-      seen.set(key,nextCost);
-      (pending[nextCost]??=[]).push({roster:moved,active:actor.ink,steps:[...current.steps,
-        {action:command(motor.action),actor:actor.ink,from:actor.cell,to,roster:current.roster}]});
+      for(const [index,actor] of current.roster.entries())for(const motor of observedDirections(h,actor.ink)){
+        const to=next(actor.cell,motor.axis);
+        if(!floor(to)||current.roster.some(peer=>peer.cell===to))continue;
+        if(h.roles[actor.ink]?.pull){
+          const rear=next(actor.cell,[-motor.axis[0],-motor.axis[1]]);
+          if(portable(scene.tiles.get(rear))||current.roster.some(peer=>peer.cell===rear))continue;
+        }
+        const moved=current.roster.map((part,id)=>id===index?{ink:part.ink,cell:to}:part);
+        const key=stateKey(moved,actor.ink), nextCost=current.cost+1+Number(actor.ink!==current.active);
+        if((seen.get(key)??Infinity)<=nextCost)continue;
+        const nextRank=nextCost+estimate(moved);
+        if(!Number.isFinite(nextRank))continue;
+        seen.set(key,nextCost);
+        (pending[nextRank]??=[]).push({roster:moved,active:actor.ink,cost:nextCost,parent:current,
+          step:{action:command(motor.action),actor:actor.ink,from:actor.cell,to,roster:current.roster}});
+      }
     }
   }
 }
 
-function approachStep(step: Step) {
-  return JSON.stringify([step.actor, step.action.action_ref, step.select, step.from, step.to, step.tile]);
+function accessEvidence(h:History,goal:Cell,route:readonly Step[]):string[] {
+  const opening=h.accessTrials?.[goal];
+  if(!opening||opening.holder||!route.some(step=>step.actor===opening.actor&&step.to===goal))return [];
+  return route.some(step=>step.actor===opening.actor&&(step.from===opening.cleared||step.to===opening.cleared))
+    ?[opening.reference]:[];
 }
 
-function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefined {
+function transitionKey(o:NativeObservation,action:NativeCommand){
+  return JSON.stringify([o.level_epoch,o.frame_hash,o.available_action_refs,action.action_ref,action.data]);
+}
+
+function batteryState(o: NativeObservation) {
+  return JSON.stringify([o.frame_hash, [...o.available_action_refs].sort()]);
+}
+
+function observedBattery(h: History) {
+  const memory = emptyBattery();
+  for (const [key,returns] of Object.entries(h.repeatedTransitions ?? {})) {
+    const [epoch,frame,actions,ref,data] = JSON.parse(key) as [number,string,string[],string,NativeCommand['data']];
+    if (epoch !== h.epoch) continue;
+    const from = JSON.stringify([frame, actions.slice().sort()]);
+    for (const result of returns) {
+      if (!result.availableAfter) continue;
+      const to = JSON.stringify([result.observation,[...result.availableAfter].sort()]);
+      recordBatteryEdge(memory,from,{action_ref:ref,data},to,result.reference);
+    }
+  }
+  return memory;
+}
+
+function batteryInputs(scene: Scene, h: History, o: NativeObservation): (TestInput & { step: Step })[] {
+  const actor = scene.active, directions = observedDirections(h, actor.ink);
+  const inputs: (TestInput & { step: Step })[] = [];
+  for (const ref of o.available_action_refs) {
+    if (ref === 'RESET' || ref === 'UNDO') continue;
+    if (ref === 'ACTION6') {
+      for (const peer of scene.actors) {
+        const step = actorSwitch(scene, h, peer);
+        const reversible = peer.ink === actor.ink || !!(h.selections[actor.ink] && h.selections[peer.ink]);
+        inputs.push({ command: step.action, step, risk: reversible ? 'selection' : 'unmeasured',
+          inverse: reversible ? address(actor.cell, h.shape!) : undefined,
+          ...(peer.ink!==actor.ink?{changesCondition:'selected_actor' as const}:{}),
+          prediction: 'selection_only_changes_the_control_marker_or_also_changes_other_visible_elements' });
+      }
+      continue;
+    }
+    const step: Step = { action: command(ref), from: actor.cell, actor: actor.ink };
+    const axis = directions.find(dir => dir.action === ref)?.axis;
+    const cell = axis && next(actor.cell, axis), tile = cell ? scene.tiles.get(cell) : undefined;
+    const opposite = axis && directions.find(dir => dir.axis[0] === -axis[0] && dir.axis[1] === -axis[1]);
+    const clear = tile?.uniform && tile.passable && !tile.object && !tile.gate && !tile.plate
+      && !scene.actors.some(other => other.cell === cell) && !scene.plates.includes(actor.cell)
+      && !scene.goals.includes(actor.cell) && !scene.goals.includes(cell!);
+    if (axis && tile && !clear) step.contact = cell;
+    inputs.push({ command: step.action, step, inverse: clear && opposite ? command(opposite.action) : undefined,
+      risk: clear && opposite ? 'clear_step' : tile && !clear ? 'manipulation' : 'unmeasured',
+      prediction: clear ? 'only_the_active_actor_moves_or_a_distant_element_also_changes'
+        : cell ? 'contact_changes_the_element_at_'+cell+'_or_it_stays_unchanged'
+        : 'activation_changes_a_visible_element_or_all_observed_elements_stay_unchanged' });
+  }
+  return inputs.filter(input => !refutedMovement(scene, h, input.step)
+    && !h.rejectedLossChoices?.includes(materialChoice(o, input.command)));
+}
+
+function batteryElements(scene: Scene, h: History, o: NativeObservation) {
+  const elements = new Map<string,string>();
+  for (const part of scene.actors)
+    elements.set('actor@'+part.ink, part.cell+(part.ink === scene.active.ink ? ':active' : ':idle'));
+  for (const object of observedObjects(scene, h, o)) {
+    if (object.kind !== 'actor') elements.set(object.kind+'@'+object.cell, object.glyph);
+  }
+  for (const [cell,tile] of scene.tiles) {
+    if (tile.gate) elements.set('gate@'+cell, tile.gate.open ? 'open' : 'closed');
+    if (scene.plates.includes(cell)) elements.set('control@'+cell, String(pressureHeld(scene,cell)));
+    if (scene.goals.includes(cell)) elements.set('destination@'+cell,
+      String(scene.actors.some(part => part.cell === cell) || tile.object));
+    if (tile.preview) elements.set('projection@'+cell, tileKey(tile));
+  }
+  return elements;
+}
+
+function batteryOffer(scene: Scene, h: History, o: NativeObservation, remaining: number, start: boolean, refs: string[]) {
+  if (!start && !h.battery?.pending) return;
+  const inputs = batteryInputs(scene,h,o);
+  const plan = planElementTest(h.battery ?? observedBattery(h), batteryState(o), inputs, remaining, start, refs);
+  if (!plan) return;
+  const input = inputs.find(input => inputKey(input.command) === inputKey(plan.command))!;
+  return { ink:scene.active.ink, steps:[input.step], score:0, kind:plan.phase === 'return'
+    ? 'restore_reference_for_element_tests' : 'compare_element_responses', evidence:plan.evidence, battery:plan };
+}
+
+function recordBatteryOutcome(h: History, before: Scene, after: Scene, b: NativeObservation, a: NativeObservation,
+  action: NativeCommand, decision?: BatteryDecision) {
+  if (!h.battery && !decision) return;
+  const memory = h.battery ??= observedBattery(h);
+  if (!decision) {
+    if (memory.pending?.resumeInput && memory.pending.anchor===batteryState(b)) delete memory.pending;
+    recordBatteryEdge(memory,batteryState(b),action,batteryState(a),a.observation_ref);
+    return;
+  }
+  const prior = batteryElements(before,h,b), observed = batteryElements(after,h,a);
+  const changes: string[] = [];
+  for (const id of new Set([...prior.keys(), ...observed.keys()])) {
+    if (prior.get(id) === observed.get(id)) continue;
+    const explicit = id.startsWith('actor@') || id.startsWith('control@') || id.startsWith('gate@') || id.startsWith('destination@');
+    changes.push(id + (prior.has(id) ? observed.has(id)
+      ? explicit ? ':'+prior.get(id)+'>'+observed.get(id) : ':appearance_changed' : ':no_longer_visible' : ':appeared'));
+  }
+  const actorFootprints=new Set([...before.actors,...after.actors].map(actor=>actor.cell));
+  const describedCells=new Set(changes.flatMap(change=>{
+    const match=/@(-?\d+,-?\d+)(?=:|$)/.exec(change);
+    return match?[match[1]!]:[];
+  }));
+  for(const cell of new Set([...before.tiles.keys(),...after.tiles.keys()])){
+    if(actorFootprints.has(cell)||describedCells.has(cell))continue;
+    if(tileKey(before.tiles.get(cell))!==tileKey(after.tiles.get(cell)))changes.push('visible_surface@'+cell+':appearance_changed');
+  }
+  const beforePositions = before.actors.every(actor => after.actors.some(other => other.ink===actor.ink && other.cell===actor.cell));
+  const otherActorsStayed = before.actors.filter(actor=>actor.ink!==before.active.ink)
+    .every(actor=>after.actors.some(other=>other.ink===actor.ink && other.cell===actor.cell));
+  const condition = changes.length && changes.every(change=>change.startsWith('actor@'))
+    ? before.active.ink!==after.active.ink && beforePositions ? 'selected_actor'
+      : before.active.ink===after.active.ink && otherActorsStayed && before.active.cell!==after.active.cell ? 'actor_position' : undefined
+    : undefined;
+  const activeBefore=point(before.active.cell),activeAfter=point(after.active.cell);
+  const signature=changes.filter(change=>!change.startsWith('actor@'+before.active.ink+':'));
+  if(before.active.ink===after.active.ink){
+    if(before.active.cell!==after.active.cell)signature.push('active_delta:'+
+      (activeAfter[0]-activeBefore[0])+','+(activeAfter[1]-activeBefore[1]));
+  }else signature.push('selected_actor_changes');
+  recordElementTest(memory,decision,batteryState(b),batteryState(a),a.observation_ref,
+    [...prior.keys()],batteryInputs(before,h,b),changes,condition,signature);
+}
+
+function recordRepeatedTransition(h:History,b:NativeObservation,a:NativeObservation,action:NativeCommand){
+  const key=transitionKey(b,action), transitions=h.repeatedTransitions??={};
+  recordTransition(transitions,key,{observation:a.frame_hash,reference:a.observation_ref,availableAfter:a.available_action_refs});
+  const evidence=repeatedReturns(transitions,key);
+  if(evidence&&b.frame_hash!==a.frame_hash)h.revisionCause={signature:a.frame_hash,evidence};
+}
+
+function transportUtilityContext(scene: Scene, o: NativeObservation, actor: number) {
+  const material = [...scene.tiles].filter(([, tile]) => tile.object || tile.mirror || tile.gate)
+    .map(([cell, tile]) => [cell, tileKey(tile)]).sort();
+  const peers = scene.actors.filter(subject => subject.ink !== actor).map(subject => [subject.ink, subject.cell]).sort();
+  const controls = scene.plates.map(cell => [cell, pressureHeld(scene, cell)]).sort();
+  return JSON.stringify([actor, material, peers, controls, [...scene.goals].sort(), [...o.available_action_refs].sort()]);
+}
+
+function draft(scene: Scene, h: History, o: NativeObservation): Offer[] {
   const {active}=scene;
   const role = h.roles[active.ink];
-  const parked=new Set(scene.actors.filter(a=>scene.goals.includes(a.cell)).map(a=>a.ink));
+  const bound=untestedDestinationBinding(scene,h);
+  const parked=new Set(scene.actors.filter(a=>bound?a.cell===bound[a.ink]:scene.goals.includes(a.cell)).map(a=>a.ink));
   const openGoals=scene.goals.filter(cell=>!scene.actors.some(a=>a.cell===cell));
   const aim = (cell:Cell) => Math.min(40,...openGoals.map(goal=>distance(cell,goal)));
-  const offers: Offer[]=[];
-  const inputs = o.available_action_refs.filter(x=>x!=='ACTION6');
   const matchingDestinations = h.shape?.supportAccent !== undefined && o.available_action_refs.includes('ACTION6') && h.roles[scene.active.ink]?.moved
     && scene.actors.length > 1 && scene.goals.length === scene.actors.length ? scene.goals : undefined;
+  const offers: Offer[]=[];
+  const inputs = o.available_action_refs.filter(x=>x!=='ACTION6');
   for(const actor of scene.actors) {
     if (parked.has(actor.ink)) continue;
     const selection = actor.ink===active.ink?[]:[{action:address(actor.cell,h.shape!),from:active.cell,actor:active.ink,select:actor.ink}];
@@ -1043,13 +2054,18 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefine
     if(selection.length&&blockedSelection) continue;
     const bestKnown = h.roles[actor.ink];
     const paths = walks(scene,h,actor);
-    const add=(steps:Step[], kind:string, score:number, test?:string, target?:Cell, approach?:Approach, alignment?:TransferAlignment)=>offers.push({
-      ink:actor.ink,steps:[...selection,...steps],kind,score:score-selection.length*24,...(test?{test}:{}),...(target?{target}:{}),
-      ...(approach?{approach}:{}),...(alignment?{alignment}:{}),
-    });
+    const utilityContext = h.transportUsefulness ? transportUtilityContext(scene, o, actor.ink) : undefined;
+    const add=(steps:Step[], kind:string, score:number, test?:string, target?:Cell,evidence?:string[],repeatedEffect?:string[],approach?:Approach,alignment?:TransferAlignment)=>{
+      if(steps.some(step=>refutedMovement(scene,h,step)))return;
+      offers.push({ink:actor.ink,steps:[...selection,...steps],kind,score:score-selection.length*24,
+        ...(test?{test}:{}),...(target?{target}:{}),...(evidence?{evidence}:{}),...(repeatedEffect?{repeatedEffect}:{}),...(approach?{approach}:{}),...(alignment?{alignment}:{})});
+    };
     for(const goal of openGoals) {
+      if(bound&&bound[actor.ink]!==goal)continue;
       const route=paths.get(goal)?.route;
-      if (route?.length) add(route,'bring_actor_to_unoccupied_destination',1000-route.length);
+      if (route?.length) {
+        add(route,'bring_actor_to_unoccupied_destination',1000-route.length,undefined,undefined,accessEvidence(h,goal,route));
+      }
     }
     for(const {cell,route} of paths.values()) {
       for(const direction of observedDirections(h,actor.ink)) {
@@ -1067,23 +2083,18 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefine
         const knownMedium=medium&&isKnownMedium(landing,h,o);
         const supportAccess=knownMedium&&bestKnown&&bestKnown.capacity>=count
           &&opensAccessByPush(scene,h,actor,cargo,end)?end:undefined;
-        if (knownMedium && !supportAccess) {
-          const law = h.transfer?.support;
-          if (!law?.subject || mechanismDisposition({ evidence: law.evidence, consumptionRisk: true, objectiveGain: false }) === 'reserve') continue;
-        }
+        if(knownMedium&&!supportAccess)continue;
         const continues=h.lastPush?.ink===actor.ink&&h.lastPush.direction===direction.action&&h.lastPush.object===cargo;
         const probe=!bestKnown?.contact;
         const guide=aim(cargo)-aim(end);
         if(!probe && !pressure && !medium && !continues && guide<=0) continue;
         const relevance=probe?90:0;
-        const kind = pressure?'compose_object_with_stationary_mark':count>1?'contrast_capacity_at_a_row_of_objects':'test_reachable_object_contact';
-        const approach: Approach | undefined = kind === 'test_reachable_object_contact' && !supportAccess
-          ? { kind: 'contact', binding: JSON.stringify([cell, cargo, direction.action, tileKey(tile)]) } : undefined;
         add([...route,{action:command(direction.action),from:cell,actor:actor.ink,tile:tileKey(tile),
           ...(supportAccess?{supportAccess,to:cargo,probeLanding:{cell:end,glyph:tileKey(landing)}}:{})}],
-          kind,
+          pressure?'compose_object_with_stationary_mark':count>1?'contrast_capacity_at_a_row_of_objects':'test_reachable_object_contact',
           200+relevance+(pressure?160:0)+(medium?80:0)+(pressure||medium?guide*4:guide*2)
-          +(count>1?70:0)+(continues?45:0)-route.length*7,test,cargo,approach);
+          +(count>1?70:0)+(continues?45:0)-route.length*7,test,cargo,undefined,undefined,
+          !pressure && count===1 && !supportAccess ? {kind:'contact',binding:JSON.stringify([cell,cargo,direction.action,tileKey(tile)])} : undefined);
       }
       if(!bestKnown?.contact || openGoals.some(goal=>distance(goal,cell)<=2)) {
         for(const axis of cardinal){
@@ -1110,18 +2121,18 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefine
         const target=transferTarget(scene,cell,mirror,aperture.mirror);
         if(!target || aim(target)>=aim(cell) || !(scene.tiles.get(target)?.passable||supported(scene,h,target)||scene.goals.includes(target))) continue;
         const gain=aim(cell)-aim(target), rendered=scene.tiles.get(target)?.preview && cell===actor.cell;
-        const approach: Approach = { kind: 'alignment', binding: JSON.stringify([cell, mirror, aperture.mirror, target]) };
+        const repeated = utilityContext && revisitedEffect(h.transportUsefulness, utilityContext, target);
+        const alignment:TransferAlignment={stance:cell,mirror,destination:target};
+        const approach:Approach={kind:'alignment',binding:JSON.stringify([cell,mirror,target])};
         if (route.length && !rendered) {
           const stalledStance=[actor.ink,cell].join(',');
           if(h.recoveredCycles?.some(cycle=>cycle.some(pose=>pose.split('|').includes(stalledStance))))continue;
-          add(route,'approach_a_visible_transfer_alignment',540+gain*3-route.length*4,undefined,target,approach,
-            {mirror,stance:cell,destination:target,gain});
+          add(route,'approach_a_visible_transfer_alignment',540+gain*3-route.length*4,undefined,undefined,undefined,repeated || undefined,approach,alignment);
         } else if(rendered){
           for(const action of h.trigger?[h.trigger]:inputs.filter(name=>!h.directions.some(d=>isDirectional(d,name)))) {
             const test=JSON.stringify([actor.ink,cell,action,target]);
             if (!h.guarded.includes(test)) add([{action:command(action),from:cell,actor:actor.ink,to:target}],
-              'verify_visible_transport_destination',720+gain*5,test,target,approach,
-              {mirror,stance:cell,destination:target,gain});
+              'verify_visible_transport_destination',720+gain*5,test,target,undefined,repeated || undefined);
           }
         }
       }
@@ -1141,36 +2152,62 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefine
       add([{action:command(action),from:actor.cell,actor:actor.ink}],'calibrate_actor_action', (h.directions.length<4?520:0)+(!role?.moved?30:0),test);
     }
   }
-  const ranked = offers.filter(offer => offer.steps.length).sort((a,b) => b.score-a.score || a.steps.length-b.steps.length);
+  const ranked = orderEffectOffers(offers.filter(offer => offer.steps.length),
+    offer => offer.target !== undefined || offer.kind === 'bring_actor_to_unoccupied_destination'
+      || offer.kind === 'approach_a_visible_transfer_alignment');
   const failedHere = h.failedApproaches?.[o.frame_hash];
-  const failed = (offer: Offer) => offer.approach && failedHere?.find(attempt => attempt.prefix.length <= offer.steps.length
-    && attempt.prefix.every((key, i) => key === approachStep(offer.steps[i]!)))?.interruption;
+  const failed = (offer:Offer) => offer.approach && failedHere?.find(attempt => attempt.prefix.length <= offer.steps.length
+    && attempt.prefix.every((key,i) => key === approachStep(offer.steps[i]!)))?.interruption;
   const viable = ranked.filter(offer => !failed(offer));
-  const best = viable[0];
+  const rejected = ranked[0] && failed(ranked[0]);
+  if (rejected && viable[0]) viable[0] = {...viable[0],alternativeTo:rejected};
   const interrupted = h.interruptedApproach;
-  if (interrupted?.evidence === o.observation_ref && best?.kind !== 'bring_actor_to_unoccupied_destination') {
-    const updated = viable.find(offer => offer.ink === interrupted.ink && offer.approach?.kind === interrupted.approach.kind
-      && offer.approach.binding === interrupted.approach.binding && offer.steps.length <= interrupted.remaining);
-    if (updated) return { ...updated, resumedApproach: interrupted };
+  if (interrupted?.evidence === o.observation_ref && viable[0]?.kind !== 'bring_actor_to_unoccupied_destination') {
+    const index=viable.findIndex(offer => offer.ink===interrupted.ink && offer.approach?.kind===interrupted.approach.kind
+      && offer.approach.binding===interrupted.approach.binding && offer.steps.length<=interrupted.remaining);
+    if(index>=0) viable.unshift({...viable.splice(index,1)[0]!,resumedApproach:interrupted});
   }
-  const repeated = ranked[0] && failed(ranked[0]);
-  return best && repeated ? { ...best, alternativeTo: repeated } : best;
+  return viable;
 }
 
 
 type RelayField = {
-  floor: number[]; water: number[]; waterInks: Record<number,number>; plate: number|null; gates: RelayModel['gates']; arms: number[][]; goals: number[];
+  floor: number[];
+  water: number[];
+  waterInks: Record<number,number>;
+  plate: number|null;
+  gates: RelayModel['gates'];
+  arms: number[][];
+  goals: number[];
   unoccupiedControls?: number[];
   heldLoadControls?: number[];
   finishAtPlate?:boolean;
   learnedMobility?:boolean;
+  measuredJointMotion?:boolean;
+  measuredMobileSupport?:boolean;
+  mobileSupportImprint?:string;
+  measuredGround?:boolean;
+  testedActorPlacement?:string;
+  cargoHandoff?:boolean;
+  revisionRelay?:boolean;
+  observedPistons?:RelayModel['observedPistons'];
+  sinkingSubjects?:RelayModel['sinkingSubjects'];
+  observedLoadSupport?: boolean;
   linkedControls?:boolean;
   subjectPatterns?:{glyph:string;interior:string}[];
   settleSubjectOnControl?:boolean;
+  phaseControls?:number[];
   keepSubjectOnControl?:boolean;
   experimentControls?:number[];
+  independentControls?: Record<number,Cell>;
+  rayTransparent?: number[];
+  observedAdjacentResponse?: boolean;
+  trialSubjectOverlay?: boolean;
+  trialSupport?: boolean;
+  allowIntermediatePeerPush?: boolean;
+  trialSubjectMotion?: boolean;
+  cancelAdjacentSubjects?: boolean;
   platforms?:RelayPlatform[];
-  independentControls?: ControlContrast[];
 };
 const encode=(cell:Cell)=>{const [x,y]=point(cell);return x+y*64;};
 const decodeCell=(cell:number)=>key([cell%64,Math.floor(cell/64)]);
@@ -1198,33 +2235,29 @@ function observedObjects(scene:Scene,h:History,o:NativeObservation):ObservedObje
   return objects;
 }
 
-function isRelaySubject(scene:Scene,field:Pick<RelayField,'subjectPatterns'>,cell:Cell,tile:Tile,pitch:number){
+function isRelaySubject(scene:Scene,field:Pick<RelayField,'subjectPatterns'|'trialSubjectOverlay'>,cell:Cell,tile:Tile,pitch:number){
   if(tile.preview||tile.gate||tile.plate||tile.mirror||scene.actors.some(actor=>actor.cell===cell))return false;
-  return field.subjectPatterns?.some(pattern=>pattern.glyph===tileKey(tile)
-    ||scene.plates.includes(cell)&&pattern.interior===inset(tile.pixels,pitch))??false;
+  const cornerOffsets=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1];
+  return field.subjectPatterns?.some(pattern=>{
+    if(pattern.glyph===tileKey(tile))return true;
+    if(pattern.interior!==inset(tile.pixels,pitch))return false;
+    if(scene.plates.includes(cell))return true;
+    if(!field.trialSubjectOverlay||pitch<3)return false;
+    const baseline=pattern.glyph.split(',').map(Number);
+    const changedCorners=cornerOffsets.filter(index=>tile.pixels[index]!==baseline[index]);
+    const changedCount=tile.pixels.reduce((count,ink,index)=>count+Number(ink!==baseline[index]),0);
+    return changedCorners.length>=2&&changedCorners.length===changedCount;
+  })??false;
 }
 
-type PlatformBinding = {frame:number;accent:number;active:boolean};
+type PlatformBinding = {
+  frame:number;
+  accent:number;
+  active:boolean;
+};
 type PlatformField = Omit<PlatformRelayModel,'floor'|'water'> & {
   floor:number[]; water:number[]; bindings:Record<number,PlatformBinding>;
 };
-
-function platformGlyph(tile:Tile|undefined,pitch:number,medium:number,accent:number,allowSharedAccent=false):PlatformBinding|undefined{
-  if(!tile||tile.preview&&!allowSharedAccent||tile.pixels[Math.floor(tile.pixels.length/2)]!==accent)return;
-  const corners=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1],frame=tile.pixels[0]!;
-  if((frame===accent&&!allowSharedAccent)||frame===medium||corners.some(index=>tile.pixels[index]!==frame))return;
-  const mid=Math.floor(tile.pixels.length/2);
-  const sides=tile.pixels.filter((_,index)=>index!==mid&&!corners.includes(index));
-  if(sides.every(color=>color===medium))return {frame,accent,active:false};
-  if(sides.every(color=>color===frame))return {frame,accent,active:true};
-}
-
-function knownResponsiveRim(h:History,cell:Cell,tile:Tile|undefined){
-  const rim=h.hydraulic?.responsiveRims?.[cell];
-  if(!rim)return false;
-  const glyph=tileKey(tile);
-  return rim.held===glyph||rim.released===glyph;
-}
 
 function mediumInk(h:History,o:NativeObservation):number|undefined{
   const stored=h.transfer?.support?.medium;
@@ -1235,112 +2268,6 @@ function mediumInk(h:History,o:NativeObservation):number|undefined{
 
 function isKnownMedium(tile:Tile|undefined,h:History,o:NativeObservation){
   return !!tile?.uniform&&tile.pixels[0]===mediumInk(h,o);
-}
-
-function unsupportedActorProjection(scene: Scene, h: History, observation: NativeObservation) {
-  const shape = h.shape, ink = h.projectionInk, medium = mediumInk(h, observation), command = h.trigger;
-  if (!shape || ink === undefined || medium === undefined || !command) return;
-  const landings = [...scene.tiles].filter(([cell, tile]) => {
-    if (tile.passable || tile.plate || tile.gate || scene.goals.includes(cell) || supported(scene, h, cell)) return false;
-    const glyph = motif(tile.pixels, shape.mask);
-    return glyph?.ink === ink && glyph.floor === medium && glyph.marker === null && !shape.inks.includes(ink);
-  });
-  if (landings.length === 1) return { cell: landings[0]![0], medium, command };
-}
-
-function actorInkAt(rows: NativeRows, [left, top, right, bottom]: NativeBox, ink: number) {
-  return rows.slice(top, bottom + 1).reduce((sum, row) =>
-    sum + row.slice(left, right + 1).filter(value => value === ink).length, 0);
-}
-
-function observedMoverOrigins(scene: Scene, h: History, shape: Shape, observation: NativeObservation) {
-  const found = new Map(scene.actors.map(actor => [actor.ink, actor.cell]));
-  const extra = new Map<number, Cell[]>();
-  for (const [cell, tile] of scene.tiles) {
-    if (tile.uniform || tile.gate || tile.mirror) continue;
-    const glyph = motif(tile.pixels, shape.mask, shape.floor);
-    if (!glyph || found.has(glyph.ink)) continue;
-    const role = h.roles[glyph.ink] ?? h.transfer?.roles[color(observation, glyph.ink)];
-    if (!role?.moved) continue;
-    const locations = extra.get(glyph.ink) ?? [];
-    locations.push(cell);
-    extra.set(glyph.ink, locations);
-  }
-  for (const [ink, cells] of extra) if (cells.length === 1) found.set(ink, cells[0]!);
-  return [...found].map(([ink, cell]) => ({ ink, cell }));
-}
-
-function observeContactAfterArrival(before: NativeObservation, scene: Scene, first: NativeRows, frames: readonly NativeRows[],
-  h: History, shape: Shape, step: Step) {
-  const projection = h.projectionInk;
-  if (projection === undefined || shape.inks.includes(projection)) return;
-  const origins = observedMoverOrigins(scene, h, shape, before);
-  const possible = [...scene.tiles].flatMap(([cell, tile]) => {
-    const glyph = motif(tile.pixels, shape.mask);
-    if (glyph?.ink !== projection || glyph.marker !== null || glyph.floor !== shape.floor) return [];
-    const destination = actorCellFocus(shape, cell, 'Outlined landing');
-    return origins.flatMap(actor => {
-      if (actor.cell === cell || actorInkAt(first, destination.box, actor.ink)) return [];
-      const source = actorCellFocus(shape, actor.cell, 'Starting square of the piece that moved');
-      const frame = frames.findIndex(rows => actorInkAt(rows, source.box, actor.ink) === 0
-        && actorInkAt(rows, destination.box, actor.ink) >= shape.mask.length - 1);
-      return frame < 0 ? [] : [{ cell, source, destination, frame, actor }];
-    });
-  });
-  if (possible.length !== 1) return;
-  const { cell, source, destination, frame, actor } = possible[0]!;
-  const arrival = frames[frame]!;
-  const knownInks = new Set([shape.floor, shape.backing, projection, mediumInk(h, before), ...origins.map(item => item.ink)]);
-  const contacts = cardinal.flatMap(axis => {
-    const adjacent = next(cell, axis), tile = scene.tiles.get(adjacent);
-    if (!tile || tile.uniform || tile.plate || tile.gate || tile.mirror) return [];
-    const neighbor = actorCellFocus(shape, adjacent, 'Neighboring sprite');
-    return [...new Set(tile.pixels)].flatMap(ink => {
-      if (knownInks.has(ink) || actorInkAt(arrival, destination.box, ink) !== 0) return [];
-      const original = actorInkAt(first, neighbor.box, ink);
-      if (original < 2 || original !== actorInkAt(arrival, neighbor.box, ink)) return [];
-      const contact = frames.findIndex((rows, index) => {
-        if (index <= frame) return false;
-        const across = actorInkAt(rows, destination.box, ink);
-        return across >= 2 && original - actorInkAt(rows, neighbor.box, ink) === across;
-      });
-      return contact < 0 ? [] : [{ adjacent, neighbor, ink, contact }];
-    });
-  });
-  const named = actor.ink === step.actor ? '' : `SIC associated the command with the ${appearance(before, step.actor)}. `;
-  const moved = `${named}The animation shows the ${appearance(before, actor.ink)} at the outlined landing at ${boardSquare(cell)}.`;
-  if (contacts.length !== 1) {
-    const resolutionAnimation = observedTrackedRegions(frames, arrival, [source, destination]);
-    return { observed: moved, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
-  }
-  const { adjacent, neighbor, ink, contact } = contacts[0]!;
-  const color = colorName(ink, before.palette ?? []);
-  const resolutionAnimation: NativeReturnAnimation = { beforeFrameIndex: frame, frameIndex: contact,
-    bounds: encloseReturnRegions(destination.box, [neighbor.box]), comparison: 'tracked_sites',
-    focus: [destination, { ...neighbor, label: `Neighboring ${color} sprite` }] };
-  return {
-    observed: `${moved} Later, ${color} pixels appear on the landing as the sprite at ${boardSquare(adjacent)} loses the same number. Landing beside that sprite may be unsafe.`,
-    resolutionAnimation,
-  };
-}
-
-function reportLostLanding(before: NativeObservation, first: NativeRows, second: NativeRows, frames: readonly NativeRows[],
-  h: History, step: Step) {
-  const shape = h.shape;
-  if (!shape || step.action.action_ref !== h.trigger) return;
-  const scene = decode(first, shape, h);
-  if (!scene) return;
-  const projected = unsupportedActorProjection(scene, h, before);
-  if (!projected) return observeContactAfterArrival(before, scene, first, frames, h, shape, step);
-  const { cell: landing, medium } = projected;
-  const focus = [actorCellFocus(shape, step.from, 'Selected piece before the command'),
-    actorCellFocus(shape, landing, 'Outlined landing with no recorded foothold')];
-  const arrival = actorInkAt(first, focus[1]!.box, step.actor) === 0 && actorInkAt(second, focus[1]!.box, step.actor) > 0
-    && actorInkAt(first, focus[0]!.box, step.actor) > 0 && actorInkAt(second, focus[0]!.box, step.actor) === 0;
-  const observed = `The preview pointed to ${boardSquare(landing)} on the ${colorName(medium, before.palette ?? [])} surface, where no known foothold was visible.`
-    + (arrival ? ` The returned image shows the ${appearance(before, step.actor)}’s color at that square.` : '');
-  const resolutionAnimation = observedTrackedRegions(frames, second, focus);
-  return { observed, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
 }
 
 const materialChoice=(o:NativeObservation,action:NativeCommand)=>JSON.stringify([o.frame_hash,action.action_ref,action.data]);
@@ -1376,80 +2303,50 @@ function opensAccessByPush(scene:Scene,h:History,actor:Actor,cargo:Cell,destinat
   return supportOpensObjective({...scene,tiles,actors},h,[destination],destination);
 }
 
-function sharedAccessOffer(scene: Scene, h: History, o: NativeObservation, rows: NativeRows): Offer | undefined {
-  const law = h.transfer?.support;
-  if (!law?.subject || !h.shape || scene.actors.length !== 2 || !scene.goals.length) return;
-  const [pusher] = scene.actors.filter(actor => (h.roles[actor.ink]?.capacity ?? 0) > 0 && !h.roles[actor.ink]?.pull);
-  const [puller] = scene.actors.filter(actor => h.roles[actor.ink]?.pull && !h.roles[actor.ink]?.capacity);
-  if (!pusher || !puller) return;
-  const push = observedDirections(h, pusher.ink), pull = observedDirections(h, puller.ink);
-  const motions = push.filter(direction => pull.some(peer => peer.action === direction.action && key(peer.axis) === key(direction.axis)))
-    .map(({ action, axis: [dx, dy] }) => ({ action, dx, dy }));
-  if (motions.length !== 4) return;
-  const { pitch, phase: [x, y], floor } = h.shape;
-  const grid = { columns: Math.floor(((rows[0]?.length ?? 0) - x) / pitch), rows: Math.floor((rows.length - y) / pitch),
-    cellWidthPx: pitch, cellHeightPx: pitch, originXPx: x, originYPx: y };
-  const box = (cell: Cell): NativeBox => {
-    const [column, row] = point(cell), l = x + column * pitch, t = y + row * pitch;
-    return [l, t, l + pitch - 1, t + pitch - 1];
-  };
-  const board = boardOf({ grid, floor, currentActor: box(scene.active.cell) }, rows, o.available_action_refs, motions);
-  const at = (cell: Cell) => board.index(box(cell));
-  const cellOf = (index: number) => key([index % grid.columns, Math.floor(index / grid.columns)]);
-  const crossing = h.pendingCrossing;
-  if (crossing) {
-    const landing = cellOf(board.index(crossing.landing));
-    const path = walks(scene, h, scene.active).get(landing);
-    if (path?.route.length) return { ink: scene.active.ink, steps: path.route, kind: 'test_the_reserved_crossing', score: 850,
-      access: { ...crossing, committing: false, crossing: true }, target: landing };
-  }
-  const crates = [...scene.tiles].flatMap(([cell, tile]) => portable(tile) && tile.pixels.map(ink => color(o, ink)).join(',') === law.subject!.join(',') ? [at(cell)] : []);
-  if (!crates.length) return;
-  const actors = [at(pusher.cell), at(puller.cell)] as const, active = scene.active.ink === pusher.ink ? 0 : 1;
-  const dry = new Set([...actors, ...crates, ...[...scene.tiles].flatMap(([cell, tile]) => (tile.passable || supported(scene, h, cell))
-    && !tile.object && !tile.mirror && !tile.plate && !tile.gate ? [at(cell)] : []), ...scene.goals.map(at)]);
-  const medium = new Set([...scene.tiles].flatMap(([cell, tile]) => isKnownMedium(tile, h, o) ? [at(cell)] : []));
-  const initial: CargoState = { actors, active, crates, supports: [], cost: 0 };
-  h.accessAnchor ??= scene.active.cell;
-  for (const target of accessBridges(board, [actors[active]], scene.goals.map(at), dry, medium, crates.length).slice(0, 4)) {
-    if (mechanismDisposition({ evidence: law.evidence, consumptionRisk: true, objectiveGain: target.gain > 0 }) !== 'commit') continue;
-    const move = firstCargoMove(board, initial, dry, target.placements, -1, []);
-    if (!move) continue;
-    const actor = move.actor === 0 ? pusher : puller;
-    const source = cellOf(move.from), destination = cellOf(move.to), actorEnd = cellOf(move.end);
-    const [startX, startY] = point(h.accessAnchor), [landX, landY] = point(cellOf(target.landing));
-    const region = [landY < startY ? 'upper' : landY > startY ? 'lower' : '', landX < startX ? 'left' : landX > startX ? 'right' : ''].filter(Boolean).join('-') || 'adjacent';
-    const access = { source: box(source), footing: board.boxes[move.support ? move.to : target.footing]!, landing: board.boxes[target.landing]!,
-      region, evidence: law.evidence, remaining: target.gap + target.placements.length - 1, committing: move.support && active === move.actor,
-      completes: target.placements.length === 1 };
-    const test = JSON.stringify(['shared_access', source, destination, actor.ink, move.action, o.frame_hash]);
-    if (h.guarded.includes(test)) continue;
-    const steps: Step[] = [];
-    let from = actor.cell;
-    for (const step of move.path) {
-      const to = cellOf(board.index(step.position));
-      steps.push({ action: command(step.action), from, to, actor: actor.ink, tile: tileKey(scene.tiles.get(to)) });
-      from = to;
-    }
-    steps.push({ action: command(move.action), from, to: actorEnd, actor: actor.ink, contact: source, tile: tileKey(scene.tiles.get(source)),
-      ...(move.actor === 0 ? { probeLanding: { cell: destination, glyph: tileKey(scene.tiles.get(destination)) } } : {}),
-      ...(move.support ? { supportAccess: destination } : { cargoReceipt: { from: source, to: destination, glyph: tileKey(scene.tiles.get(source)) } }) });
-    return { ink: actor.ink, steps: active === move.actor ? steps : [actorSwitch(scene, h, actor)],
-      kind: access.committing ? 'build_the_reserved_crossing' : 'reserve_a_resource_for_reachable_access', score: 850, test, access };
-  }
+function observedRevisionPiston(h:History,step:Step,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation){
+  const trial=step.revisionGate;
+  const composed=!!(step.relay||step.controlTransfer)&&h.relayField?.revisionRelay;
+  if(!composed&&(!trial||after.active.cell!==step.to
+    ||!pressureHeld(before,trial.control)||pressureHeld(after,trial.control)))return;
+  const accent=trial?h.switches[trial.control]:undefined;
+  const changes=[...after.tiles].flatMap(([cell,tile])=>{
+    const bound=h.revisionGateLaws?.[cell];
+    const sameCircuit=trial?tile.gate?.accent===accent:!!bound&&tile.gate?.accent===h.switches[bound.control]
+      &&(!step.controlTransfer||step.controlTransfer.source===bound.control);
+    if(!tile.gate||tile.gate.open||!sameCircuit||!portable(before.tiles.get(cell)))return [];
+    const axis=bound?.axis??pistonAxis(tile.pixels,h.shape!.pitch,tile.gate.accent);
+    if(axis===undefined)return [];
+    const support=decodeCell(encode(cell)+axis);
+    return isKnownMedium(before.tiles.get(support),h,b)&&matchesSupport(after,h,a,support)?[{cell,axis,support}]:[];
+  });
+  return changes.length===1?changes[0]:undefined;
 }
 
-function unplannedMaterialLoss(h:History,step:Step,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation,
-  verifiedTransportSupports: readonly Cell[] = []){
+function observedTrialSupport(h:History,step:Step,before:Scene,after:Scene){
+  const field=h.relayField;
+  if(!(step.supportTrial||step.subjectTrial)||!field||loadCells(before).length-loadCells(after).length!==1)return;
+  const potential=new Set(field.rayTransparent);
+  const candidates=[...after.tiles].filter(([cell,tile])=>potential.has(encode(cell))
+    && (!step.supportTrial||step.supportTrial===cell)&&before.tiles.get(cell)?.uniform&&alternatingBody(tile)
+    && !isRelaySubject(after,field,cell,tile,h.shape!.pitch)&&!after.actors.some(actor=>actor.cell===cell));
+  if(candidates.length===1&&supportOpensObjective(after,h,[candidates[0]![0]],candidates[0]![0]))return candidates[0]![0];
+}
+
+function unplannedMaterialLoss(h:History,step:Step,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation,trialSupport?:Cell){
   if(!h.transfer?.support)return false;
-  const expected=step.relay?.after.supports??[];
+  const expected=step.transport&&h.transport
+    ?step.transport.after.supports.map(site=>encode(transportCell(h.transport!.grid,site))):step.relay?.after.supports??[];
   const unexpected=[...after.tiles.keys()].filter(cell=>{
     const at=encode(cell);
-    return cell!==step.loads?.support&&cell!==step.supportAccess&&!expected.includes(at)&&!verifiedTransportSupports.includes(cell)
+    return cell!==trialSupport&&cell!==step.loads?.support&&cell!==step.supportAccess&&!expected.includes(at)
       &&(isKnownMedium(before.tiles.get(cell),h,b)||!!h.hydraulic?.bindings[at])
       &&!matchesSupport(before,h,b,cell)&&matchesSupport(after,h,a,cell);
   });
   if(!unexpected.length)return false;
+  const revisionPiston=observedRevisionPiston(h,step,before,after,b,a);
+  if(revisionPiston&&unexpected.length===1&&unexpected[0]===revisionPiston.support)return false;
+  const phase=step.hydraulicTrial&&measuredPistonLoad(before,after,h,b,a,step.hydraulicTrial);
+  if(phase&&unexpected.length===1&&unexpected[0]===phase.support)return false;
   const prior=relayPose(before,h)?.loads.length??loadCells(before).length;
   const remaining=relayPose(after,h)?.loads.length??loadCells(after).length;
   if(remaining>=prior)return false;
@@ -1460,8 +2357,7 @@ function unplannedMaterialLoss(h:History,step:Step,before:Scene,after:Scene,b:Na
   // A controlled experiment may move a load remotely. Keep its new footing
   // only when it demonstrably opens an approach to another usable object or goal.
   const testedControl=step.circuitTrial!==undefined||step.pressureTrial!==undefined;
-  return mechanismDisposition({ evidence: a.observation_ref,
-    unplannedConsumption: !testedControl||unexpected.some(cell=>!supportOpensObjective(after,h,unexpected,cell)) }) === 'recover';
+  return !testedControl||unexpected.some(cell=>!supportOpensObjective(after,h,unexpected,cell));
 }
 
 function observedPlatforms(scene:Scene,h:History,o:NativeObservation){
@@ -1485,6 +2381,194 @@ function observedPlatforms(scene:Scene,h:History,o:NativeObservation){
   }
   if(!platforms.length)return;
   return {bindings,platforms,medium};
+}
+
+function traceSimilarPressureMarks(scene:Scene,h:History,o:NativeObservation) {
+  if(!h.shape||scene.actors.length!==2||!hasObservedTransportRoles(h))return;
+  const center=Math.floor(h.shape.pitch**2/2);
+  const medium=mediumInk(h,o);
+  if(medium!==undefined&&!observedPlatforms(scene,h,o)){
+    const matches=new Map<number,number>();
+    for(const tile of scene.tiles.values()){
+      const accent=tile.pixels[center]!, glyph=platformGlyph(tile,h.shape.pitch,medium,accent);
+      if(glyph&&!glyph.active)matches.set(accent,(matches.get(accent)??0)+1);
+    }
+    const masked=[...scene.tiles].filter(([cell,tile])=>observedProjection(scene,h,cell)
+      &&tile.pixels[center]!==h.projectionInk&&(matches.get(tile.pixels[center]!)??0)>1
+      &&!scene.actors.some(actor=>actor.cell===cell));
+    if(masked.length===1){
+      const [cell,tile]=masked[0]!;
+      if(!scene.plates.includes(cell))scene.plates.push(cell);
+      h.switches[cell]=tile.pixels[center]!;
+      if(!h.maskedPressureCandidates?.includes(cell))(h.maskedPressureCandidates??=[]).push(cell);
+    }
+  }
+  if(!observedPlatforms(scene,h,o))return;
+  const templates=scene.plates.flatMap(cell=>{
+    const tile=scene.tiles.get(cell);
+    return tile?.plate?[tile.pixels]:[];
+  });
+  for(const [cell,tile] of scene.tiles){
+    if(scene.plates.includes(cell)||tile.object||tile.mirror||observedProjection(scene,h,cell)||tile.gate
+      ||scene.actors.some(actor=>actor.cell===cell)||scene.goals.includes(cell))continue;
+    const pigment=tile.pixels[center]!;
+    if(!templates.some(mark=>pigment===mark[center-1]&&mark.every((value,index)=>index===center||value===tile.pixels[index])))continue;
+    scene.plates.push(cell);
+    tile.plate=true;
+    tile.passable=true;
+    tile.preview=false;
+    tile.plateAccent=pigment;
+    h.switches[cell]=pigment;
+  }
+}
+
+function testPlatformPhase(scene:Scene,h:History,o:NativeObservation,remaining:number):Offer|undefined{
+  const pending=h.pendingHydraulic;
+  if(pending&&scene.active.cell===pending.control&&remaining>0){
+    const leave=[...walks(scene,h,scene.active).values()].find(path=>path.route.length===1);
+    if(leave)return {ink:scene.active.ink,steps:[{...leave.route[0]!,hydraulicTrial:pending.control,hydraulicRelease:true}],
+      kind:'test_observed_hydraulic_phase',score:300,evidence:[pending.evidence]};
+  }
+  if(h.hydraulic||scene.actors.length!==2||!h.transfer?.support||!hasObservedTransportRoles(h))return;
+  const hinted=observedPlatforms(scene,h,o);
+  if(!hinted)return;
+  const controls=scene.plates;
+  const options:Offer[]=[];
+  for(const control of controls){
+    if(pressureHeld(scene,control)||h.controlTrials?.[control])continue;
+    for(const actor of scene.actors){
+      const route=walks(scene,h,actor).get(control)?.route;
+      if(!route?.length||route.length>=remaining)continue;
+      const selected=scene.active.ink===actor.ink;
+      const last=route.at(-1)!;
+      const steps=selected?[...route.slice(0,-1),{...last,pressureTrial:control,hydraulicTrial:control}]
+        :[actorSwitch(scene,h,actor)];
+      options.push({ink:actor.ink,steps,kind:'test_observed_hydraulic_phase',score:300-route.length-Number(!selected),
+        target:control,evidence:[h.transfer.support.evidence]});
+    }
+  }
+  return options.sort((a,b)=>b.score-a.score)[0];
+}
+
+function measuredPistonLoad(scene:Scene,after:Scene,h:History,b:NativeObservation,a:NativeObservation,control:Cell) {
+  const accent=h.switches[control];
+  if(accent===undefined||pressureHeld(scene,control)||!pressureHeld(after,control))return;
+  const mid=Math.floor(h.shape!.pitch**2/2);
+  const changes=[...scene.tiles].flatMap(([cell,prior])=>{
+    const surface=after.tiles.get(cell);
+    if(!prior.object||!surface?.object||prior.pixels[0]===accent||surface.pixels[mid]!==prior.pixels[mid]
+      ||!surface.pixels.every((pixel,index)=>index===mid||pixel===accent))return [];
+    const supports=[...after.tiles.keys()].filter(support=>distance(cell,support)===1
+      &&isKnownMedium(scene.tiles.get(support),h,b)&&matchesSupport(after,h,a,support));
+    return supports.length===1?[{control,gate:cell,closed:tileKey(surface),support:supports[0]!,evidence:a.observation_ref}]:[];
+  });
+  if(changes.length===1)return changes[0];
+}
+
+function recordPhaseWitnesses(hydraulic:NonNullable<History['hydraulic']>, before:Scene, after:Scene,
+  control:Cell, marks:readonly RelayPlatform[], evidence:string) {
+  for(const mark of marks){
+    const site=decodeCell(mark.cell);
+    const witness=measurePhaseWitness(mark.control,mark.cell,evidence,tileKey(before.tiles.get(site)),
+      tileKey(after.tiles.get(site)),pressureHeld(after,control)===mark.activeWhenPressed);
+    if(witness)(hydraulic.witnesses??={})[mark.cell]=witness;
+  }
+}
+
+function bindObservedPlatformPhase(before:Scene,after:Scene,h:History,b:NativeObservation,a:NativeObservation) {
+  const hydraulic=h.hydraulic, medium=mediumInk(h,b);
+  if(!hydraulic||hydraulic.evidence||medium===undefined||!h.shape)return;
+  const mayConsume=hasObservedTransportRoles(h)||!!h.mobileSupportMotion;
+  if(mayConsume&&hydraulic.observedPhase){
+    hydraulic.evidence=hydraulic.observedPhase.reference;
+    hydraulic.witnesses=hydraulic.observedPhase.witnesses;
+    delete hydraulic.observedPhase;
+    return;
+  }
+  if(hydraulic.observedPhase)return;
+  const changed=before.plates.filter(cell=>pressureHeld(before,cell)!==pressureHeld(after,cell));
+  if(changed.length!==1)return;
+  const control=changed[0]!, affected=hydraulic.platforms.filter(mark=>mark.control===encode(control));
+  if(affected.length&&affected.every(mark=>{
+    const binding=hydraulic.bindings[mark.cell], cell=decodeCell(mark.cell);
+    if(!binding)return false;
+    const read=(scene:Scene)=>platformGlyph(scene.tiles.get(cell),h.shape!.pitch,medium,binding.accent,binding.frame);
+    const first=read(before), second=read(after);
+    return first?.frame===binding.frame&&second?.frame===binding.frame
+      &&first.active===(pressureHeld(before,control)===mark.activeWhenPressed)
+      &&second.active===(pressureHeld(after,control)===mark.activeWhenPressed)&&first.active!==second.active;
+  })){
+    if(mayConsume){
+      hydraulic.evidence=a.observation_ref;
+      recordPhaseWitnesses(hydraulic,before,after,control,affected,a.observation_ref);
+    }else{
+      const measured={...hydraulic,witnesses:undefined};
+      recordPhaseWitnesses(measured,before,after,control,affected,a.observation_ref);
+      hydraulic.observedPhase={reference:a.observation_ref,witnesses:measured.witnesses};
+    }
+  }
+}
+
+function learnPlatformPhase(scene:Scene,after:Scene,h:History,b:NativeObservation,a:NativeObservation,control:Cell) {
+  const pending=h.pendingHydraulic;
+  if(pending?.control===control&&pressureHeld(scene,control)&&!pressureHeld(after,control)){
+    const tile=after.tiles.get(pending.gate), accent=h.switches[control];
+    if(!tile||accent===undefined||tileKey(tile)===pending.closed||!tile.pixels.includes(h.shape!.floor)
+      ||!matchesSupport(after,h,a,pending.support))return;
+    (h.gateGlyphs??={})[pending.gate]={closed:pending.closed,open:tileKey(tile),accent};
+    h.gates[pending.gate]={accent,open:true};
+    (h.linkedGateRules??={})[pending.gate]={control,closedWhenPressed:true};
+    if(h.transfer)h.transfer.gateReaction=a.observation_ref;
+    h.supports[pending.support]=tileKey(after.tiles.get(pending.support));
+    delete h.pendingHydraulic;
+    delete h.relay;
+    delete h.relayField;
+    h.relayChecked=[];
+    return;
+  }
+  const piston=measuredPistonLoad(scene,after,h,b,a,control);
+  const model=observedPlatforms(scene,h,b);
+  if(pressureHeld(scene,control)===pressureHeld(after,control))return;
+  const relays=model?.platforms.filter(mark=>mark.control===encode(control))??[];
+  const verified=!!model&&relays.length>0&&relays.every(mark=>{
+    const id=decodeCell(mark.cell), prior=model!.bindings[mark.cell]!;
+    const tile=after.tiles.get(id);
+    const next=tile&&platformGlyph(tile,h.shape!.pitch,model!.medium,prior.accent,prior.frame);
+    return !!next&&next.frame===prior.frame&&next.active!==prior.active
+      &&next.active===(pressureHeld(after,control)===mark.activeWhenPressed);
+  });
+  if(piston){
+    h.pendingHydraulic=piston;
+    h.supports[piston.support]=tileKey(after.tiles.get(piston.support));
+  }
+  if(!model&&!piston)return;
+  (h.controlTrials??={})[control]={evidence:a.observation_ref,opens:verified};
+  if(verified&&model){
+    h.hydraulic={bindings:model.bindings,platforms:model.platforms,evidence:a.observation_ref};
+    recordPhaseWitnesses(h.hydraulic,scene,after,control,relays,a.observation_ref);
+    h.maskedPressureCandidates=h.maskedPressureCandidates?.filter(candidate=>candidate!==control);
+  }
+  else if(!piston){
+    const pitch=h.shape!.pitch, mid=Math.floor(pitch*pitch/2), floor=h.shape!.floor;
+    const transitions=[...scene.tiles].flatMap(([cell,prior])=>{
+      const surface=after.tiles.get(cell), frame=prior.pixels[0]!;
+      const corners=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1];
+      if(!prior.object||!surface||surface.uniform||surface.object||surface.preview||after.actors.some(actor=>actor.cell===cell)
+        ||!corners.every(index=>surface.pixels[index]===frame)||surface.pixels[mid]!==floor
+        ||![-pitch,-1,1,pitch].some(offset=>surface.pixels[mid+offset]===floor))return [];
+      return [{cell,closed:tileKey(prior),open:tileKey(surface)}];
+    });
+    const transition=transitions.length===1?transitions[0]:undefined, accent=h.switches[control];
+    if(!transition||accent===undefined)return;
+    const {cell,closed,open}=transition;
+    (h.gateGlyphs??={})[cell]={closed,open,accent};
+    h.gates[cell]={accent,open:true};
+    (h.linkedGateRules??={})[cell]={control,closedWhenPressed:!pressureHeld(after,control)};
+    if(h.transfer)h.transfer.gateReaction=a.observation_ref;
+  }
+  delete h.relay;
+  delete h.relayField;
+  h.relayChecked=[];
 }
 
 function fieldWithPlatforms(scene:Scene,h:History,o:NativeObservation):{field:PlatformField;pose:PlatformPose}|undefined{
@@ -1581,244 +2665,153 @@ function actorSwitch(scene:Scene,h:History,actor:Actor):Step {
   return {action:address(actor.cell,h.shape!),from:scene.active.cell,actor:scene.active.ink,select:actor.ink};
 }
 
-function verifyMovementAfterPreservedSelection(scene: Scene, h: History, observation: NativeObservation, direct?: Offer): Offer | undefined {
-  const selected = h.retainedDestinationTest, actor = scene.active;
-  if (!selected || selected.selected !== actor.ink || scene.goals.includes(actor.cell)
-    || !scene.actors.some(peer => peer.ink === selected.parked && peer.cell === selected.cell)) return;
-  const open = scene.goals.filter(cell => !scene.actors.some(peer => peer.cell === cell));
-  if (!open.length) return;
-  const distanceToGoal = (cell: Cell) => Math.min(...open.map(goal => distance(cell, goal)));
-  if (selected.motion === observation.observation_ref) {
-    const frontier = [...walks(scene, h, actor).values()].sort((a, b) => distanceToGoal(a.cell) - distanceToGoal(b.cell)
-      || a.route.length - b.route.length)[0];
-    if (frontier?.route.length) return { ink: actor.ink, kind: 'approach_frontier_of_preserved_destination', score: 900,
-      steps: frontier.route, target: frontier.cell, preserveDestination: selected.cell };
-    if (direct?.kind === 'calibrate_actor_action' && direct.ink === actor.ink) return { ...direct, preserveDestination: selected.cell };
-    return;
-  }
-  if (selected.evidence !== observation.observation_ref) return;
-  const ranked = observedDirections(h, actor.ink).flatMap(direction => {
-    const cell = next(actor.cell, direction.axis), tile = scene.tiles.get(cell);
-    if (!tile || background(tile, h.shape!) || tile.object || tile.mirror || tile.gate?.open === false
-      || scene.actors.some(peer => peer.cell === cell) || isKnownMedium(tile, h, observation)) return [];
-    const supportedHere = tile.passable || supported(scene, h, cell);
-    return [{ direction, cell, supportedHere, distanceToOpenGoal: distanceToGoal(cell) }];
-  }).sort((a, b) => Number(b.supportedHere) - Number(a.supportedHere) || a.distanceToOpenGoal - b.distanceToOpenGoal);
-  const choice = ranked[0];
-  if (!choice) return;
-  return { ink: actor.ink, kind: 'test_movement_after_preserving_destination', score: 900,
-    steps: [{ action: command(choice.direction.action), actor: actor.ink, from: actor.cell }],
-    preserveDestination: selected.cell, target: choice.cell };
-}
-
-function testControlAfterPreservedFrontier(scene: Scene, h: History, observation: NativeObservation): Offer | undefined {
-  const sample = h.retainedDestinationTest;
-  if (!sample || sample.boundary !== observation.observation_ref || sample.selected !== scene.active.ink
-    || !observation.available_action_refs.includes('ACTION6')) return;
-  const holder = scene.actors.find(actor => actor.ink === sample.parked && actor.cell === sample.cell);
-  if (!holder || h.guarded.includes(JSON.stringify([scene.active.ink, scene.active.cell, 'ACTION6', holder.ink]))) return;
-  const paths = walks(scene, h, holder), pitch = h.shape!.pitch, center = Math.floor(pitch * pitch / 2);
-  const trials: { route: Step[]; candidate: AccessControlTrial }[] = [];
-  for (const { cell: control, route } of paths.values()) {
-    const tile = scene.tiles.get(control);
-    if (!route.length || !(tile?.plate || tile?.preview) || tile.object || scene.goals.includes(control)) continue;
-    const accent = tile.pixels[center]!;
-    const panelsByMedium = new Map<number, { cell: Cell; frame: number }[]>();
-    for (const [cell, panel] of scene.tiles) {
-      if (cell === control || distance(cell, control) > 2 || panel.passable) continue;
-      const medium = panel.pixels[center - 1]!;
-      const glyph = platformGlyph(panel, pitch, medium, accent, true);
-      if (!glyph || glyph.active) continue;
-      const panels = panelsByMedium.get(medium) ?? [];
-      panels.push({ cell, frame: glyph.frame });
-      panelsByMedium.set(medium, panels);
-    }
-    for (const [medium, panels] of panelsByMedium) {
-      if (!panels.some(panel => distance(panel.cell, control) === 1)) continue;
-      trials.push({ route, candidate: { control, accent, medium, panels } });
-    }
-  }
-  const selected = trials.sort((a, b) => b.candidate.panels.length - a.candidate.panels.length || a.route.length - b.route.length)[0];
-  if (!selected) return;
-  const last = selected.route.at(-1)!;
-  return { ink: holder.ink, kind: 'test_matching_control_for_remaining_access', score: 900,
-    steps: [actorSwitch(scene, h, holder), ...selected.route.slice(0, -1), {
-      ...last, pressureTrial: selected.candidate.control, accessControlTrial: selected.candidate,
-    }], target: selected.candidate.control };
-}
-
-function actorStepIsBound(scene: Scene, h: History, observation: NativeObservation, step: Step): boolean {
-  const direction = step.tile && observedDirections(h, step.actor).find(candidate => candidate.action === step.action.action_ref);
-  const destination = step.contact ?? step.to ?? (direction ? next(step.from, direction.axis) : undefined);
-  const choice = materialChoice(observation,step.action);
-  return !h.rejectedLossChoices?.includes(choice) && !h.rejectedGameOverChoices?.includes(choice)
-    && scene.active.ink === step.actor && scene.active.cell === step.from
-    && (step.tile === undefined || !!destination && tileKey(scene.tiles.get(destination)) === step.tile)
-    && (!step.probeLanding || tileKey(scene.tiles.get(step.probeLanding.cell)) === step.probeLanding.glyph
-      && !scene.actors.some(actor => actor.cell === step.probeLanding!.cell))
-    && (!step.loads || scene.tiles.get(step.to!)?.gate?.open !== false
-      && JSON.stringify(loadCells(scene)) === JSON.stringify(step.loads.from));
-}
-
-function testExchangeFromIsolatedRegion(scene: Scene, h: History, o: NativeObservation, remaining: number): Offer | undefined {
-  const deficit = h.relayDestinationDeficit;
-  if (scene.actors.length !== 2 || remaining < 2 || !o.available_action_refs.includes('ACTION6')
-    || !deficit || deficit.observation !== o.observation_ref || h.regionalExchangeTest
-    || scene.goals.includes(scene.active.cell)) return;
-  const actor = scene.actors.find(peer => peer.ink !== scene.active.ink && h.roles[peer.ink]?.exchange?.cargo);
-  if (!actor || scene.goals.includes(actor.cell)
-    || h.guarded.includes(JSON.stringify([scene.active.ink, scene.active.cell, 'ACTION6', actor.ink]))) return;
-  const currentRegion = walks(scene, h, scene.active), otherRegion = walks(scene, h, actor);
-  if (otherRegion.size >= currentRegion.size || [...otherRegion.keys()].some(cell => currentRegion.has(cell))) return;
-  for (const direction of observedDirections(h, actor.ink)) {
-    for (let at = next(actor.cell, direction.axis); ; at = next(at, direction.axis)) {
-      const tile = scene.tiles.get(at);
-      if (!tile || background(tile, h.shape!) || tile.mirror || tile.gate?.open === false
-        || scene.actors.some(peer => peer.cell === at)) break;
-      if (!tile.object) continue;
-      if (distance(actor.cell, at) < 2 || scene.plates.includes(at) || knownResponsiveRim(h, at, tile)
-        || !cardinal.some(axis => currentRegion.has(next(at, axis)))) break;
-      const glyph = tileKey(tile);
-      return { ink: actor.ink, kind: 'test_exchange_from_isolated_region', score: 800, target: at,
-        steps: [actorSwitch(scene,h,actor), { action: command(direction.action), from: actor.cell, actor: actor.ink,
-          to: at, contact: at, tile: glyph, cargoReceipt: { from: at, to: actor.cell, glyph } }] };
-    }
-  }
-}
-
-// The same board can return after another click under a new observation reference.
-const selectionSetupKey = (observation: NativeObservation, test: string) => JSON.stringify(['object_selection', observation.frame_hash, test]);
-
 function atOpportunity(scene:Scene,h:History,actor:Actor,steps:Step[],kind:string,score:number,test:string,target:Cell):Offer {
   return {ink:actor.ink,steps:actor.ink===scene.active.ink?steps:[actorSwitch(scene,h,actor),...steps],kind,score,test,target};
 }
 
-function remoteSwap(before: Scene, after: Scene, excluded?: Cell): ExchangePair | undefined {
-  if (before.active.ink !== after.active.ink || before.actors.length !== after.actors.length
-    || before.actors.some(actor => !after.actors.some(peer => peer.ink === actor.ink && peer.cell === actor.cell && peer.marker === actor.marker))) return;
-  const changed = [...before.tiles].filter(([cell, tile]) => tileKey(tile) !== tileKey(after.tiles.get(cell)));
-  if (changed.length !== 2) return;
-  const [first, left] = changed[0]!, [second, right] = changed[1]!;
-  if (left.uniform || right.uniform || first === excluded || second === excluded
-    || before.actors.some(actor => actor.cell === first || actor.cell === second)) return;
-  if (tileKey(left) === tileKey(after.tiles.get(second)) && tileKey(right) === tileKey(after.tiles.get(first))) return [first, second];
+function accessAfterPush(scene:Scene,h:History,actor:Actor,contact:Cell,landing:Cell,
+  blocked:readonly Cell[],remaining:number):Cell[] {
+  const obstacle=scene.tiles.get(contact)!, ground=scene.tiles.get(landing)!;
+  if(!blocked.length||!obstacle.object||!ground.passable||ground.plate||ground.gate||scene.goals.includes(landing))return [];
+  const occupied={...actor,cell:contact};
+  const tiles=new Map(scene.tiles);
+  tiles.set(contact,{...obstacle,object:false,passable:true});
+  tiles.set(landing,{...ground,object:true});
+  const actors=scene.actors.map(part=>part.ink===actor.ink?occupied:part);
+  const routes=walks({...scene,actors,tiles},h,occupied);
+  return blocked.filter(goal=>(routes.get(goal)?.route.length??Infinity)<=remaining);
 }
 
-const patternColors = (o: NativeObservation, tile: Tile | undefined) => JSON.stringify(tile?.pixels.map(ink => color(o, ink)) ?? []);
-const exchangeTrialKey = (actor: number, sample: RemoteExchange) =>
-  JSON.stringify(['remote_exchange', actor, sample.action, sample.offsets, [...sample.patterns].sort()]);
-
-function observedRemoteTrial(before: Scene, after: Scene, contact: Cell, action: string, o: NativeObservation): ExchangeTrial | undefined {
-  const cells = remoteSwap(before, after, contact);
-  if (!cells) return;
-  const [x, y] = point(before.active.cell);
-  const offset = (cell: Cell): Point => { const [u, v] = point(cell); return [u - x, v - y]; };
-  const [first, second] = cells;
-  return {
-    cells,
-    glyphs: [tileKey(after.tiles.get(first)), tileKey(after.tiles.get(second))],
-    sample: { action, offsets: [offset(first), offset(second)],
-      patterns: [patternColors(o, after.tiles.get(first)), patternColors(o, after.tiles.get(second))], evidence: o.observation_ref },
-  };
-}
-
-function matchingRemoteExchange(scene: Scene, h: History, o: NativeObservation, actor: Actor, stance: Cell, action: string) {
-  return h.roles[actor.ink]?.exchanges?.find(sample => {
-    if (sample.action !== action || h.contradictedExchanges?.includes(exchangeTrialKey(actor.ink, sample))) return false;
-    const first = next(stance, sample.offsets[0]), second = next(stance, sample.offsets[1]);
-    if (scene.actors.some(peer => peer.cell === first || peer.cell === second)) return false;
-    const a = patternColors(o, scene.tiles.get(first)), b = patternColors(o, scene.tiles.get(second));
-    const [left, right] = sample.patterns;
-    return (a === left && b === right) || (a === right && b === left);
-  });
-}
-
-function visibleRemoteExchanges(scene: Scene, h: History, o: NativeObservation, actor: Actor) {
-  const exchanges = new Map<string, string>();
-  const samples = h.roles[actor.ink]?.exchanges;
-  if (!samples?.length) return exchanges;
-  const patterns = new Set(samples.flatMap(sample => sample.patterns));
-  const locations = new Map<string, Cell[]>();
-  for (const [cell, tile] of scene.tiles) {
-    if (tile.uniform || scene.actors.some(peer => peer.cell === cell)) continue;
-    const glyph = patternColors(o, tile);
-    if (!patterns.has(glyph)) continue;
-    const cells = locations.get(glyph) ?? [];
-    cells.push(cell);
-    locations.set(glyph, cells);
-  }
-  for (const sample of samples) {
-    if (h.contradictedExchanges?.includes(exchangeTrialKey(actor.ink, sample))) continue;
-    const [a, b] = sample.patterns.map(pattern => locations.get(pattern));
-    if (a?.length !== 1 || b?.length !== 1) continue;
-    const [[x, y], [u, v]] = sample.offsets;
-    if (next(a[0]!, [u - x, v - y]) === b[0] || next(b[0]!, [u - x, v - y]) === a[0]) {
-      exchanges.set(sample.action, sample.evidence);
+function pressureAccessTrial(scene:Scene,h:History,offers:readonly Offer[],remaining:number):Offer|undefined {
+  if(!scene.goals.length||scene.actors.length<2)return;
+  const bound=untestedDestinationBinding(scene,h);
+  const trials:Offer[]=[];
+  for(const offer of offers){
+    if(offer.kind!=='test_reachable_pressure_composition'||offer.steps.length+1>=remaining||!offer.target)continue;
+    const mark=offer.target, accent=scene.tiles.get(mark)?.plateAccent;
+    if(accent===undefined||accent===null||scene.plates.filter(cell=>scene.tiles.get(cell)?.plateAccent===accent).length!==1)continue;
+    const actors=scene.actors.map(actor=>actor.ink===offer.ink?{...actor,cell:mark}:actor);
+    for(const [cell,tile] of scene.tiles){
+      if(!tile.gate||tile.gate.open||tile.gate.accent!==accent)continue;
+      const projected=withOpenedGate({...scene,actors},cell);
+      const testsAccessTo=actors.flatMap(actor=>{
+        if(actor.ink===offer.ink)return [];
+        const prior=walks(scene,h,actor), paths=walks(projected,h,actor);
+        return scene.goals.flatMap(goal=>{
+          if(bound&&bound[actor.ink]!==goal)return [];
+          const path=paths.get(goal)?.route;
+          return !prior.has(goal)&&path?.some(step=>step.to===cell)&&path.length<=remaining-offer.steps.length-1
+            ?[{actor:actor.ink,goal,blocker:cell}]:[];
+        });
+      });
+      if(testsAccessTo.length)trials.push({...offer,testsAccessTo,gateTrial:{cell,accent},score:offer.score+300});
     }
   }
-  return exchanges;
+  return trials.sort((a,b)=>b.score-a.score||a.steps.length-b.steps.length)[0];
 }
 
-function boundExchange(scene: Scene, trial: ExchangeTrial) {
-  return trial.cells.every((cell, index) => tileKey(scene.tiles.get(cell)) === trial.glyphs[index]);
+function withOpenedGate(scene:Scene,cell:Cell):Scene {
+  const tiles=new Map(scene.tiles), tile=tiles.get(cell)!;
+  tiles.set(cell,{...tile,gate:{...tile.gate!,open:true},passable:true});
+  return {...scene,tiles};
 }
 
-function reversedExchange(before: Scene, after: Scene, trial: ExchangeTrial) {
-  return boundExchange(before, trial) && !!remoteSwap(before, after)?.every((cell, index) => cell === trial.cells[index]);
+function recordAccessTrial(h:History,before:Scene,after:Scene,trials:readonly AccessTrial[],reference:string,holder?:GateHolder,phase?:string[]) {
+  for(const {actor,goal,blocker} of trials){
+    const from=before.actors.find(part=>part.ink===actor), to=after.actors.find(part=>part.ink===actor);
+    if(!from||!to||walks(before,h,from).has(goal))continue;
+    const route=walks(after,h,to).get(goal)?.route;
+    if(route?.some(step=>step.from===blocker||step.to===blocker))
+      (h.accessTrials??={})[goal]={actor,cleared:blocker,reference,...(holder?{holder}:{}),...(phase?{phase}:{})};
+  }
 }
 
-function actorCellFocus(shape: Shape, cell: Cell, label: string) {
-  const { phase, pitch } = shape;
-  const [column, row] = point(cell), left = phase[0] + column * pitch, top = phase[1] + row * pitch;
-  return { label, box: [left, top, left + pitch - 1, top + pitch - 1] as NativeBox };
+function hasHeldGate(scene:Scene,trial:PendingGate,open:boolean):boolean {
+  const gate=scene.tiles.get(trial.gate.cell)?.gate;
+  return gate?.accent===trial.gate.accent&&gate.open===open
+    &&scene.actors.some(actor=>actor.ink===trial.holder.ink&&actor.cell===trial.holder.cell);
 }
 
-function showObservedCells(shape: Shape, scene: Scene, cells: readonly Cell[], frames: readonly NativeRows[]) {
-  if (cells.some(cell => !scene.tiles.has(cell))) return;
-  const visible = cells.map(cell => {
-    const [cx, cy] = point(cell);
-    return { x: shape.phase[0] + cx * shape.pitch, y: shape.phase[1] + cy * shape.pitch, pixels: scene.tiles.get(cell)!.pixels };
-  });
-  const frameIndex = frames.findIndex(frame => visible.every(({ x, y, pixels }) => pixels.every((ink, i) =>
-    frame[y + Math.floor(i / shape.pitch)]?.[x + i % shape.pitch] === ink)));
-  if (frameIndex < 0) return;
-  const xs = visible.map(cell => cell.x), ys = visible.map(cell => cell.y);
-  const bounds: NativeBox = [Math.min(...xs), Math.min(...ys), Math.max(...xs) + shape.pitch - 1, Math.max(...ys) + shape.pitch - 1];
-  return { frameIndex, bounds };
+function observeHeldGateResponse(h:History,trial:PendingGate,before:Scene,after:Scene,reference:string):void {
+  if(!hasHeldGate(before,trial,false))return;
+  if(hasHeldGate(after,trial,true))recordAccessTrial(h,before,after,trial.targets,reference,
+    trial.holder,[...new Set([trial.pressed,trial.reference])]);
+  else if(hasHeldGate(after,trial,false))h.pendingGate={...trial,reference};
 }
 
-function checkLearnedExchange(before: Scene, after: Scene, h: History, o: NativeObservation, action: string) {
-  const actor = before.active;
-  const sample = matchingRemoteExchange(before, h, o, actor, actor.cell, action);
-  if (!sample) return;
-  const first = next(actor.cell, sample.offsets[0]), second = next(actor.cell, sample.offsets[1]);
-  if (after.actors.some(peer => peer.cell === first || peer.cell === second)) return;
-  if (tileKey(before.tiles.get(first)) === tileKey(after.tiles.get(second))
-    && tileKey(before.tiles.get(second)) === tileKey(after.tiles.get(first))) return;
-  (h.contradictedExchanges ??= []).push(exchangeTrialKey(actor.ink, sample));
+function measureHeldGate(scene:Scene,h:History,reference:string,remaining:number):Offer|undefined {
+  const trial=h.pendingGate;
+  if(!trial)return;
+  if(trial.reference!==reference||!hasHeldGate(scene,trial,false)){
+    delete h.pendingGate;
+    return;
+  }
+  if(remaining<2)return;
+  const active=scene.active;
+  let step:Step|undefined;
+  if(active.ink===trial.holder.ink&&h.available?.includes('ACTION6')){
+    const actor=scene.actors.find(part=>trial.targets.some(target=>target.actor===part.ink)
+      &&!h.guarded.includes(JSON.stringify([active.ink,active.cell,'ACTION6',part.ink])));
+    if(actor)step=actorSwitch(scene,h,actor);
+  }else if(trial.targets.some(target=>target.actor===active.ink)){
+    const paths=walks(withOpenedGate(scene,trial.gate.cell),h,active), actual=walks(scene,h,active);
+    const route=trial.targets.flatMap(target=>{
+      const candidate=target.actor===active.ink?paths.get(target.goal)?.route:undefined;
+      return candidate&&candidate.length<=remaining&&candidate.some(move=>move.to===trial.gate.cell)?[candidate]:[];
+    }).sort((a,b)=>a.length-b.length)[0];
+    const next=route?.[0]?.to;
+    if(next&&next!==trial.gate.cell&&actual.get(next)?.route.length===1)step=actual.get(next)!.route[0];
+  }
+  if(!step)return;
+  return {ink:step.select??step.actor,steps:[{...step,roster:[trial.holder]}],kind:'observe_gate_after_holding_pressure',
+    score:900,evidence:[...new Set([trial.pressed,trial.reference])],measureGate:trial};
 }
 
-function reverseExchangeOffer(scene: Scene, h: History, o: NativeObservation): Offer | undefined {
-  const trial = h.exchangeTrial;
-  if (!trial || trial.sample.evidence !== o.observation_ref || !o.available_action_refs.includes(trial.sample.action)
-    || !boundExchange(scene, trial)) return;
-  const { ink, cell } = scene.active;
-  return { ink, kind: 'verify_remote_exchange_reversal', score: 150,
-    steps: [{ action: command(trial.sample.action), actor: ink, from: cell, exchangeTrial: trial }] };
+function continueMeasuredGateAccess(scene:Scene,h:History,remaining:number,phasedOnly=false):Offer|undefined {
+  const offers:Offer[]=[];
+  for(const [goal,{actor:ink,cleared,reference,holder,phase}] of Object.entries(h.accessTrials??{})){
+    if((phasedOnly&&!phase)||!holder||!scene.tiles.get(cleared)?.gate?.open||scene.actors.some(actor=>actor.cell===goal)
+      ||!scene.actors.some(actor=>actor.ink===holder.ink&&actor.cell===holder.cell))continue;
+    const actor=scene.actors.find(part=>part.ink===ink);
+    if(!actor)continue;
+    const route=walks(scene,h,actor).get(goal)?.route;
+    if(!route?.some(step=>step.to===cleared))continue;
+    const steps=actor.ink===scene.active.ink?route:[actorSwitch(scene,h,actor),...route];
+    if(steps.length>remaining)continue;
+    const crossing=steps.findIndex(step=>step.to===cleared);
+    offers.push({ink,kind:'bring_actor_through_measured_gate',steps:steps.map((step,index)=>
+      index<=crossing?{...step,roster:[holder],gateHold:cleared}:step),
+      target:goal,score:1000-steps.length,evidence:[...phase??[],reference]});
+  }
+  if(!offers.length)return;
+  const shortestPrefix=offers.reduce((shortest,offer)=>Math.min(shortest,offer.steps.length),Infinity);
+  type State={offer:number; index:number; actor:number; cell:Cell};
+  const composed=composePlan<State,Step>({initial:{offer:-1,index:0,actor:scene.active.ink,cell:scene.active.cell},
+    key:state=>`${state.offer}/${state.index}`,
+    goal:{relation:'reach_destination_via_attested_gate',holds:state=>state.offer>=0&&state.index===offers[state.offer]!.steps.length},
+    budget:{commands:remaining,states:1+offers.reduce((total,offer)=>total+offer.steps.length,0)},
+    lowerBound:state=>state.offer<0?shortestPrefix:offers[state.offer]!.steps.length-state.index,
+    choices:state=>(state.offer<0?offers.map((_,index)=>index):[state.offer]).flatMap(index=>{
+      const offer=offers[index]!, step=offer.steps[state.index];
+      if(!step||!h.available?.includes(step.action.action_ref))return [];
+      const next=step.select===undefined?step.to:scene.actors.find(actor=>actor.ink===step.select)?.cell;
+      return next===undefined?[]:[{action:step,after:{offer:index,index:state.index+1,actor:step.select??step.actor,cell:next},
+        evidence:offer.evidence,requires:[{relation:'observed_actor_and_attested_gate',holds:before=>
+          before.actor===step.actor&&before.cell===step.from&&(!step.gateHold||scene.tiles.get(step.gateHold)?.gate?.open===true)}]}];
+    })});
+  return composed&&{...offers[composed.end.offer]!,steps:composed.effects.map(effect=>effect.action)};
 }
 
-function testObservedObjects(scene:Scene,h:History,o:NativeObservation,objects:readonly ObservedObject[]):Offer|undefined{
+function testObservedObjects(scene:Scene,h:History,o:NativeObservation,objects:readonly ObservedObject[],remaining:number):Offer|undefined{
   const opportunities:Offer[]=[];
-  let contrast: { score: number; evidence: string } | undefined;
-  const unsupported = unsupportedActorProjection(scene, h, o);
-  let deferredProjectedTest = false;
   const occupied=new Set(objects.map(object=>object.cell));
   const commands=h.available?.filter(ref=>ref!=='ACTION6')??[];
   for(const actor of scene.actors){
     if(actor.ink!==scene.active.ink&&h.guarded.includes(JSON.stringify([scene.active.ink,scene.active.cell,'ACTION6',actor.ink])))continue;
     const reachable=walks(scene,h,actor,occupied);
+    const direct=scene.goals.length?walks(scene,h,actor):undefined;
+    const blocked=scene.goals.filter(goal=>!scene.actors.some(part=>part.cell===goal)&&!direct?.has(goal));
     const directions=observedDirections(h,actor.ink);
-    const knownExchanges = visibleRemoteExchanges(scene, h, o, actor);
     for(const object of objects){
       if(object.cell===actor.cell)continue;
       for(const axis of cardinal){
@@ -1835,37 +2828,45 @@ function testObservedObjects(scene:Scene,h:History,o:NativeObservation,objects:r
             ||toward&&isKnownMedium(tile,h,o)||away&&!tile.passable&&!supported(scene,h,landing)))continue;
           const probeLanding=landing?{cell:landing,glyph:tileKey(tile)}:undefined;
           const test=JSON.stringify(['object_interaction',object.cell,object.glyph,actor.ink,stance,ref,probeLanding?.glyph??null]);
-          if(h.guarded.includes(test)||actor.ink!==scene.active.ink&&h.guarded.includes(selectionSetupKey(o,test)))continue;
-          if (unsupported && ref === unsupported.command && actor.ink === scene.active.ink && stance === scene.active.cell) {
-            deferredProjectedTest = true;
-            continue;
-          }
-          const score = 45 + (object.kind === 'undetermined' ? 20 : 0) - approach.route.length;
-          const remote = !motion && matchingRemoteExchange(scene, h, o, actor, stance, ref);
-          if (remote) {
-            if (!contrast || score > contrast.score) contrast = { score, evidence: remote.evidence };
-            continue;
-          }
-          const exchangeScope = !motion ? knownExchanges.get(ref) : undefined;
-          if (exchangeScope && (!contrast || score > contrast.score)) contrast = { score, evidence: exchangeScope };
+          if(h.guarded.includes(test))continue;
           const contact={action:command(ref),actor:actor.ink,from:stance,contact:object.cell,tile:object.glyph,
             ...(probeLanding?{probeLanding}:{})};
-          const offer = atOpportunity(scene,h,actor,[...approach.route,contact],'test_observed_object_interaction',
-            exchangeScope ? score - 24 : score,test,object.cell);
-          if (exchangeScope) offer.exchangeScope = exchangeScope;
-          opportunities.push(offer);
+          if(refutedMovement(scene,h,contact))continue;
+          const repeated=scene.goals.length>0&&h.objectTrialClasses?.[objectTrialClass(scene,contact,motion)];
+          const stroke=h.detachedStroke;
+          const contrastsStroke=!!(toward&&stroke?.receiverWasControl
+            &&pressureHeld(scene,stroke.receiver)&&stroke.reflector?.cell===object.cell&&!!scene.tiles.get(object.cell)?.mirror);
+          const opportunity=atOpportunity(scene,h,actor,[...approach.route,contact],'test_observed_object_interaction',
+            45+(object.kind==='undetermined'?20:0)-approach.route.length-(repeated?24:0)+(contrastsStroke?500:0),test,object.cell);
+          if(contrastsStroke)opportunity.evidence=[stroke.before,stroke.after];
+          if(toward&&landing&&blocked.length&&opportunity.steps.length<remaining){
+            const targets=accessAfterPush(scene,h,actor,object.cell,landing,blocked,remaining-opportunity.steps.length);
+            if(targets.length){
+              opportunity.testsAccessTo=targets.map(goal=>({actor:actor.ink,goal,blocker:object.cell}));
+              opportunity.score+=300;
+            }
+          }
+          opportunities.push(opportunity);
         }
       }
     }
   }
   opportunities.sort((a,b)=>b.score-a.score||a.steps.length-b.steps.length);
-  const continuation = h.selectedObjectTrial?.observation === o.observation_ref ? h.selectedObjectTrial.offer : undefined;
-  const retained = continuation ? opportunities.filter(offer => offer.ink === continuation.ink && offer.steps[0]?.select === undefined) : [];
-  const chosen = retained.find(offer => offer.test === continuation?.test)
-    ?? retained.find(offer => offer.target === continuation?.target) ?? retained[0] ?? opportunities[0];
-  if (chosen && !chosen.exchangeScope && contrast && contrast.score >= chosen.score) chosen.contactContrast = contrast.evidence;
-  if (chosen && deferredProjectedTest && unsupported) chosen.unsupportedProjection = unsupported;
-  return chosen;
+  const continuation=h.selectedContactIntent;
+  if(continuation?.at===o.observation_ref&&continuation.actor===scene.active.ink){
+    // Recompute the intended test with the new raster and actor. A click
+    // proves control, while the contact itself still needs a fresh guard.
+    const active=opportunities.filter(offer=>offer.ink===continuation.actor&&offer.steps[0]?.select===undefined);
+    return active.find(offer=>offer.test===continuation.test)
+      ??active.find(offer=>offer.target===continuation.target)
+      ??active[0]??opportunities[0];
+  }
+  return opportunities[0];
+}
+
+function objectTrialClass(scene: Scene, step: Step, motion: Point | undefined) {
+  const relative=point(step.contact!).map((value,i)=>value-point(step.from)[i]!);
+  return JSON.stringify([step.actor,step.action.action_ref,relative,motion,tileKey(scene.tiles.get(step.contact!)),step.probeLanding?.glyph]);
 }
 
 function reachableCompositions(scene:Scene,h:History,o:NativeObservation) {
@@ -1892,36 +2893,38 @@ function reachableCompositions(scene:Scene,h:History,o:NativeObservation) {
         const extending=n>1&&n>proved;
         if(extending&&(proved<2||!(landing?.passable||supported(scene,h,last))))continue;
         const kind=extending?'test_extended_chain_capacity':n>1?'test_reachable_chain_composition':'test_reachable_object_composition';
-        pending.push(atOpportunity(scene,h,actor,[...route,{action:command(dir.action),from:cell,actor:actor.ink,tile:tileKey(contact)}],
-          kind,(n>1?85:35)-route.length,test,cargo));
+        const step={action:command(dir.action),from:cell,actor:actor.ink,tile:tileKey(contact)};
+        if(refutedMovement(scene,h,step))continue;
+        pending.push(atOpportunity(scene,h,actor,[...route,step],kind,(n>1?85:35)-route.length,test,cargo));
       }
     }
   }
   return pending.sort((a,b)=>b.score-a.score||a.steps.length-b.steps.length);
 }
 
-function hasComplementaryTransport(scene: Scene,h: History) {
-  return scene.actors.some(actor=>h.roles[actor.ink]?.exchange?.cargo
-    &&scene.actors.some(other=>other.ink!==actor.ink&&h.roles[other.ink]?.effects.push_object));
-}
-
 function relayField(scene:Scene,h:History,o:NativeObservation,objects:readonly ObservedObject[]):RelayField|undefined {
   const traction=scene.actors.some(actor=>h.roles[actor.ink]?.pull);
   const pressureTrial=traction&&scene.plates.length===1;
-  if(scene.goals.length!==2||!h.trigger&&!pressureTrial)return;
-  const mirrors=relayReflectors(scene);
-  if(!mirrors.length)return;
-  const law=h.transfer?.support;
   const hydraulic=h.hydraulic;
+  const measuredMobileSupport=!!hydraulic?.evidence&&scene.actors.some(actor=>h.mobileSupportMotion?.[actor.ink]);
+  if(scene.actors.length<2||scene.goals.length!==scene.actors.length||!h.trigger&&!pressureTrial&&!measuredMobileSupport)return;
+  const mirrors=relayReflectors(scene);
+  if(!mirrors.length&&!measuredMobileSupport)return;
+  const law=h.transfer?.support;
+  const observedRolePair=hasObservedTransportRoles(h);
+  const phaseControls=observedRolePair&&!hydraulic&&observedPlatforms(scene,h,o)
+    ?scene.plates.filter(cell=>!h.controlTrials?.[cell]).map(encode):[];
   const observedGates=Object.entries(h.gates);
+  const measuredJointMotion=scene.actors.some(actor=>h.roles[actor.ink]?.parallel
+    &&scene.actors.some(peer=>peer.ink!==actor.ink&&h.roles[peer.ink]?.verifiedPush));
   const linkedControls=mirrors.length>1;
-  if(linkedControls&&(!traction&&!hasComplementaryTransport(scene,h)||!h.trigger||!h.transfer?.gateReaction||!law||!observedGates.length))return;
+  if(linkedControls&&(!traction&&!observedRolePair&&!measuredJointMotion||!h.trigger||!h.transfer?.gateReaction||!law||!observedGates.length))return;
   const controlConstraints=openRelayControls(scene,h);
   const released=scene.plates.length>0&&observedGates.length>0&&scene.plates.every(cell=>h.releasedControls?.[cell])
     && observedGates.every(([cell,gate])=>scene.tiles.get(cell)?.gate?.open&&scene.plates.some(plate=>h.switches[plate]===gate.accent));
   const bridge=law&&(released||controlConstraints||scene.plates.length===0&&observedGates.length===0)
     && [...scene.tiles.values()].some(tile=>tile.uniform&&color(o,tile.pixels[0]!)===law.medium);
-  const plate=hydraulic?decodeCell(hydraulic.platforms[0]!.control):bridge||linkedControls?null:scene.plates[0]??null;
+  const plate=hydraulic?decodeCell(hydraulic.platforms[0]!.control):bridge||linkedControls||phaseControls.length?null:scene.plates[0]??null;
   let gates:RelayField['gates']=[];
   if(linkedControls||hydraulic){
     for(const [cell,gate] of observedGates){
@@ -1946,7 +2949,7 @@ function relayField(scene:Scene,h:History,o:NativeObservation,objects:readonly O
       .map(([cell,gate])=>({cell:encode(cell),closedWhenPressed:gate.open!==occupied}));
   }else if((released||controlConstraints)&&bridge){
     gates=observedGates.map(([cell])=>({cell:encode(cell),closedWhenPressed:true}));
-  }else if(!bridge){
+  }else if(!bridge&&!phaseControls.length){
     if(plate===null||scene.plates.length!==1||!h.transfer?.gateReaction)return;
     const ink=h.switches[plate];
     const occupied=scene.actors.some(a=>a.cell===plate)||portable(scene.tiles.get(plate));
@@ -1956,22 +2959,25 @@ function relayField(scene:Scene,h:History,o:NativeObservation,objects:readonly O
   }
   const floor:number[]=[],water:number[]=[];
   const waterInks:Record<number,number>={};
+  const supportColors=measuredMobileSupport&&law
+    ? law.pattern.map(ink=>o.palette ? o.palette.indexOf(ink) : Number(ink)) : undefined;
+  const mobileSupportImprint=supportColors?.every(ink=>Number.isInteger(ink)&&ink>=0)
+    ? supportColors.join(',') : undefined;
   const subjectPatterns=!hydraulic&&(linkedControls||plate!==null&&gates.some(gate=>!gate.closedWhenPressed))&&traction&&h.trigger
     ?[...new Map(objects.filter(object=>object.kind==='undetermined'&&!scene.goals.includes(object.cell)&&!scene.plates.includes(object.cell))
       .map(object=>[object.glyph,{glyph:object.glyph,interior:inset(scene.tiles.get(object.cell)!.pixels,h.shape!.pitch)}])).values()]:[];
   const experimentControls=linkedControls&&(subjectPatterns.length||h.circuitTrials)
     ?[...new Set(gates.flatMap(gate=>gate.control===undefined?[]:[gate.control]))]:[];
-  const mapObservedMedium=bridge||traction||hydraulic;
   for(const [cell,tile] of scene.tiles){
     const id=encode(cell);
     if(hydraulic?.bindings[id]){
-      water.push(id);waterInks[id]=hydraulic.medium??mediumInk(h,o)!;
+      water.push(id);waterInks[id]=mediumInk(h,o)!;
       continue;
     }
-    if(background(tile,h.shape!)||knownResponsiveRim(h,cell,tile))continue;
-    const observedMedium=mapObservedMedium&&law&&(tile.uniform||tile.preview)
+    if(background(tile,h.shape!))continue;
+    const observedMedium=(bridge||traction||measuredMobileSupport||hydraulic&&observedRolePair)&&law&&(tile.uniform||tile.preview)
       ?tile.pixels.find(ink=>color(o,ink)===law.medium):undefined;
-    const knownSupport=mapObservedMedium&&law&&law.pattern.length===tile.pixels.length
+    const knownSupport=(bridge||traction||measuredMobileSupport||hydraulic&&observedRolePair)&&law&&law.pattern.length===tile.pixels.length
       && tile.pixels.every((ink,i)=>color(o,ink)===law.pattern[i]);
     if(knownSupport||observedMedium!==undefined){
       const location=encode(cell);
@@ -1989,48 +2995,619 @@ function relayField(scene:Scene,h:History,o:NativeObservation,objects:readonly O
   }
   return {floor,water,waterInks,plate:plate===null?null:encode(plate),gates,arms:mirrors.map(mirror=>mirror.arms),goals:scene.goals.map(encode),
     ...(hydraulic?{platforms:hydraulic.platforms}:{}),
+    ...(phaseControls.length?{phaseControls}:{}),
     ...(linkedControls?{linkedControls:true}:{}),
-    ...(traction?{learnedMobility:true,...(!linkedControls&&pressureTrial&&!h.seenPlate&&!subjectPatterns.length?{finishAtPlate:true}:{})}:{}),
+    ...(measuredJointMotion?{measuredJointMotion:true}:{}),
+    ...(measuredMobileSupport?{measuredMobileSupport:true,mobileSupportImprint,observedLoadSupport:true}:{}),
+    ...(traction||measuredJointMotion||measuredMobileSupport?{learnedMobility:true,...(!linkedControls&&pressureTrial&&!h.seenPlate&&!subjectPatterns.length?{finishAtPlate:true}:{})}:{}),
     ...(subjectPatterns.length?{subjectPatterns,...(plate!==null?{settleSubjectOnControl:true}:{})}:{}),
     ...(experimentControls.length?{experimentControls}:{}),
     ...(bridge&&controlConstraints?controlConstraints:released&&bridge?{unoccupiedControls:scene.plates.map(encode)}:{})};
 }
 
-function independentControlField(scene: Scene, h: History, o: NativeObservation): RelayField | undefined {
-  if (scene.goals.length !== scene.actors.length || !scene.actors.some(actor => h.roles[actor.ink]?.jointMotion)) return;
-  const pairs = independentControlPairs(scene, h);
-  const reflectors = relayReflectors(scene);
-  if (!pairs.length || !reflectors.length) return;
+// Bind only floors and the medium already measured by the transport interface.
+function cargoHandoffField(scene:Scene,h:History,o:NativeObservation):RelayField|undefined {
+  if(!hasObservedTransportRoles(h)||!h.transfer?.support||!h.trigger||scene.goals.length!==2||scene.actors.length!==2)return;
+  const mirrors=relayReflectors(scene),medium=mediumInk(h,o);
+  if(!mirrors.length||medium===undefined)return;
+  const floor:number[]=[],water:number[]=[],waterInks:Record<number,number>={};
+  for(const [cell,tile] of scene.tiles){
+    if(background(tile,h.shape!))continue;
+    const id=encode(cell);
+    if((tile.uniform||tile.preview)&&tile.pixels.includes(medium)){water.push(id);waterInks[id]=medium;}
+    else if(scene.goals.includes(cell)||scene.plates.includes(cell)||portable(tile)||tile.passable||scene.actors.some(a=>a.cell===cell))floor.push(id);
+  }
+  const peer=scene.actors.find(actor=>h.roles[actor.ink]?.exchange?.cargo);
+  if(!peer)return;
+  const land=new Set(floor),room=floorComponent(land,encode(peer.cell));
+  const helper=scene.actors.find(a=>a.ink!==peer.ink)!;
+  const helperRoom=floorComponent(land,encode(helper.cell)),goals=scene.goals.map(encode);
+  if(room.has(encode(helper.cell))||room.size>=helperRoom.size
+    ||goals.some(g=>room.has(g)||helperRoom.has(g))||floorComponent(land,goals[0]!).has(goals[1]!))return;
+  return {floor,water,waterInks,goals:scene.goals.map(encode),plate:null,gates:[],arms:mirrors.map(m=>m.arms),cargoHandoff:true};
+}
+
+function proposeUnmeasuredPhase(scene:Scene,h:History,o:NativeObservation,frontier:readonly Offer[],remaining:number):Offer|undefined{
+  // A distinct reachable control can explain an unbound effect even before a loop.
+  if(!h.hydraulic?.platforms.length||scene.plates.length<2||!hasObservedTransportRoles(h))return;
+  const ownPlatforms=new Set(h.hydraulic.platforms.map(platform=>decodeCell(platform.control)));
+  const pending=h.pendingPhaseStroke;
+  if(pending&&scene.active.cell===pending.control){
+    const departure=[...walks(scene,h,scene.active).values()].find(path=>path.route.length===1)?.route[0];
+    if(departure)return {ink:scene.active.ink,steps:[{...departure,testedPhaseRelease:pending.control}],
+      kind:'verify_distant_response_on_releasing_control',score:401,evidence:[pending.reference]};
+  }
+  const route=frontier.find(offer=>offer.kind==='test_reachable_pressure_composition'&&offer.target
+    &&!ownPlatforms.has(offer.target)&&!h.testedPhaseControls?.[offer.target]);
+  // Reserve a release to verify the return and one further experiment.
+  if(!route?.target||route.steps.length+2>remaining)return;
+  if(route.steps[0]!.select!==undefined)return route;
+  const last=route.steps.at(-1)!;
+  if(last.to!==route.target)return route;
+  const step={...last,testedPhaseControl:route.target};
+  if(route.steps.length!==1){
+    const steps=route.steps.slice(0,-1), reference=steps.at(-1);
+    const paired=reference?.to&&reference.to!==route.target&&inputKey(reference.action)===inputKey(step.action);
+    if(paired){
+      steps[steps.length-1]={...reference,phaseReference:route.target};
+      step.phaseCompare=true;
+    }
+    return {...route,steps:[...steps,step],...(paired?{phaseContrast:true}:{})};
+  }
+  const battery:BatteryDecision={phase:'measure',from:batteryState(o),anchor:batteryState(o),command:step.action,
+    prediction:'pressing_the_observed_control_exposes_a_distant_transition_or_leaves_other_elements_unchanged',
+    hypotheses:['effect_limited_to_the_control','control_changes_a_distant_element'],
+    recovery:'unverified_inverse_may_leave_a_material_change',alternatives:1,evidence:[o.observation_ref]};
+  return {...route,steps:[step],battery,kind:'compare_control_with_distant_elements'};
+}
+
+function recordPhasedComparison(h:History,step:Step,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation){
+  if(!step.phaseReference&&!step.phaseCompare)return;
+  const from=batteryState(b), command=inputKey(step.action);
+  const stored=step.phaseCompare?h.phaseBaseline:undefined;
+  const baseline=stored?.after===from&&stored.command===command?stored:undefined;
+  delete h.phaseBaseline;
+  const decision:BatteryDecision={phase:'measure',from,anchor:baseline?.anchor??from,command:step.action,
+    prediction:'the_same_command_at_a_different_distance_changes_only_the_actor_or_also_a_distant_element',
+    hypotheses:['effect_limited_to_the_actor','control_changes_a_distant_element'],
+    recovery:'release_control_and_verify_what_can_be_restored',alternatives:1,
+    evidence:baseline?[baseline.reference,b.observation_ref]:[b.observation_ref],
+    ...(baseline?{comparison:{anchor:baseline.anchor,evidence:baseline.reference,condition:'actor_position'}}:{})};
+  recordBatteryOutcome(h,before,after,b,a,step.action,decision);
+  if(step.phaseReference&&h.battery?.pending?.condition==='actor_position')
+    h.phaseBaseline={anchor:from,after:batteryState(a),command,reference:a.observation_ref};
+}
+
+function learnControlStroke(h:History,step:Step,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation){
+  const pending=h.pendingPhaseStroke;
+  if(step.testedPhaseRelease&&pending?.control===step.testedPhaseRelease){
+    if(h.battery)observeBatteryRecovery(h.battery,'physical_return',batteryState(a),a.observation_ref);
+    delete h.pendingPhaseStroke;
+    const gate=after.tiles.get(pending.gate),accent=h.switches[pending.control];
+    const pitch=h.shape!.pitch, closed=pending.closed.split(',').map(Number);
+    const corners=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1];
+    const sameFrame=gate&&corners.every(index=>gate.pixels[index]===closed[index])
+      &&gate.pixels[Math.floor(gate.pixels.length/2)]===h.shape!.floor;
+    if(!pressureHeld(after,pending.control)&&gate&&(sameFrame||gate.gate?.open)&&tileKey(gate)!==pending.closed&&accent!==undefined){
+      (h.gateGlyphs??={})[pending.gate]={accent,closed:pending.closed,open:tileKey(gate)};
+      h.gates[pending.gate]={accent,open:true};
+      const evidence=[pending.reference,b.observation_ref,a.observation_ref];
+      (h.revisionGateLaws??={})[pending.gate]={control:pending.control,closedWhenPressed:true,axis:pending.axis,evidence};
+      h.revisionCause={signature:a.frame_hash,evidence};
+      delete h.relayField;
+      delete h.relay;
+      h.relayChecked=[];
+    }
+    return;
+  }
+  const control=step.testedPhaseControl;
+  if(!control||after.active.cell!==control||pressureHeld(before,control)||!pressureHeld(after,control))return;
+  (h.testedPhaseControls??={})[control]=a.observation_ref;
+  const kind=(tile:Tile|undefined)=>tile?.mirror?'reflector':portable(tile)?'load':undefined;
+  const shifts:{gate:Cell;axis:number;closed:string}[]=[];
+  for(const [cell,tile] of before.tiles){
+    if(!portable(tile)||tileKey(tile)===tileKey(after.tiles.get(cell)))continue;
+    for(const direction of cardinal){
+      const axis=toAxis(direction);
+      let current=encode(cell),length=0;
+      for(;length<8;length++,current+=axis){
+        const body=before.tiles.get(decodeCell(current));
+        if(!kind(body))break;
+        const arrival=after.tiles.get(decodeCell(current+axis));
+        if(!arrival||kind(arrival)!==kind(body)||tileKey(body)!==tileKey(arrival)){
+          const dest=decodeCell(current+axis);
+          const sunkReflector=!!body?.mirror&&isKnownMedium(before.tiles.get(dest),h,b)&&isKnownMedium(arrival,h,a)
+            &&!after.tiles.get(decodeCell(current))?.mirror;
+          if(sunkReflector){length++;break;}
+          length=0;break;
+        }
+      }
+      if(length>=2)shifts.push({gate:cell,axis,closed:tileKey(after.tiles.get(cell))});
+    }
+  }
+  if(shifts.length===1)h.pendingPhaseStroke={...shifts[0]!,control,reference:a.observation_ref};
+}
+
+
+function orderedDetachedStroke(before:Scene,after:Scene,h:History,frames:readonly NativeRows[]){
+  const shape=h.shape;
+  if(!shape||frames.length<3||before.active.ink!==after.active.ink||distance(before.active.cell,after.active.cell)!==1)return;
+  const corners=new Set([0,shape.pitch-1,shape.pitch*(shape.pitch-1),shape.pitch**2-1]);
+  const body=(tile:Tile|undefined)=>tile?.pixels.filter((_,i)=>!corners.has(i)).join(',');
+  const facts=new Map<string,DetachedMotion>();
+  const stages=frames.map(rows=>decode(rows,shape,h));
+  for(const [index,part] of stages.entries()){
+    if(!part||part.active.ink!==after.active.ink||part.actors.some(actor=>!after.actors.some(other=>actor.ink===other.ink&&actor.cell===other.cell)))continue;
+    const local=[...before.tiles].filter(([cell,tile])=>tileKey(tile)!==tileKey(part.tiles.get(cell))).map(([cell])=>cell);
+    if(!local.includes(before.active.cell)||!local.includes(after.active.cell))continue;
+    const changed=[...part.tiles].filter(([cell,tile])=>!local.includes(cell)&&tileKey(tile)!==tileKey(after.tiles.get(cell)));
+    for(const [origin,tile] of changed){
+      if(!tile.object||tile.gate||part.actors.some(actor=>actor.cell===origin))continue;
+      const appearance=body(tile);
+      if(!appearance||body(after.tiles.get(origin))===appearance)continue;
+      for(const [receiver,previous] of changed){
+        if(distance(origin,receiver)!==1||body(previous)===appearance)continue;
+        const arrived=after.tiles.get(receiver);
+        if(!arrived?.object||arrived.gate||body(arrived)!==appearance||after.actors.some(actor=>actor.cell===receiver))continue;
+        if(stages.slice(0,index).some(early=>early&&body(early.tiles.get(origin))!==appearance&&body(early.tiles.get(receiver))===appearance))continue;
+        const seats=local.filter(cell=>cell!==before.active.cell&&cell!==after.active.cell)
+          .filter(cell=>tileKey(part.tiles.get(cell))===tileKey(after.tiles.get(cell)))
+          .map(cell=>({cell,appearance:tileKey(after.tiles.get(cell))}));
+        const previousReflector=before.tiles.get(after.active.cell);
+        const start=point(before.active.cell),end=point(after.active.cell);
+        const landed=next(after.active.cell,[end[0]-start[0],end[1]-start[1]]);
+        const stencil=previousReflector?.pixels.map(ink=>ink===shape.floor?null:ink);
+        const stationary=seats.find(seat=>seat.cell===landed);
+        const target=after.tiles.get(landed);
+        const reflector=previousReflector?.mirror&&stencil&&stationary&&target&&!target.mirror
+          &&stencil.every((ink,i)=>ink===null||target.pixels[i]===ink)
+          &&!after.actors.some(a=>a.cell===landed)
+          ? {cell:landed,appearance:stationary.appearance,substrate:tileKey(before.tiles.get(landed)),arms:previousReflector.mirror,opaque:stencil}
+          : undefined;
+        const identified={stage:index,origin,receiver,local,seats,reflector,activeFrom:before.active.cell,activeTo:after.active.cell,
+          receiverWasControl:part.plates.includes(receiver)&&!pressureHeld(part,receiver)&&pressureHeld(after,receiver)};
+        const witness=JSON.stringify([origin,receiver,local]);
+        if(!facts.has(witness))facts.set(witness,identified);
+      }
+    }
+  }
+  return facts.size===1?[...facts.values()][0]:undefined;
+}
+
+function hypothesisReflector(h:History,cell:Cell,pixels:readonly number[]){
+  const part=h.detachedStroke?.receiverWasControl?h.detachedStroke.reflector:undefined;
+  return part?.cell===cell&&part.opaque.every((ink,i)=>ink===null||pixels[i]===ink)?part.arms:undefined;
+}
+
+
+function detachedReflectors(scene:Scene,h:History){
+  const visible=relayReflectors(scene);
+  const witness=h.detachedStroke?.reflector;
+  if(!witness||visible.length)return visible;
+  const matches=[...scene.tiles].filter(([cell,tile])=>!scene.actors.some(actor=>actor.cell===cell)
+    &&witness.opaque.every((ink,i)=>ink===null||ink===tile.pixels[i]));
+  return matches.length===1?[{cell:encode(matches[0]![0]),arms:witness.arms.map(toAxis)}]:visible;
+}
+function detachedControlPose(scene:Scene,h:History):RelayState {
+  return {
+    actors:h.shape!.inks.map(ink=>encode(scene.actors.find(actor=>actor.ink===ink)!.cell)),
+    loads:sorted(loadCells(scene).filter(cell=>{
+      const fact=h.detachedControlOutput;
+      return !fact?.outputs.some(site=>site.cell===cell&&tileKey(scene.tiles.get(cell))===site.pressed)
+        &&!fact?.finished?.support.some(site=>site.cell===cell&&tileKey(scene.tiles.get(cell))===site.active);
+    }).map(encode)),
+    reflectors:detachedReflectors(scene,h).map(mirror=>mirror.cell),
+    supports:sorted([...scene.tiles.keys()].filter(cell=>supported(scene,h,cell)).map(encode)),
+  };
+}
+
+
+async function finishDetachedAccess(scene:Scene,h:History,o:NativeObservation,remaining:number,execution?:NativeExecution):Promise<Offer|undefined>{
+  const fact=h.detachedControlOutput, proof=fact?.finished;
+  if(!fact||!proof?.confirmed||proof.receiver===undefined||fact.finishFailed||remaining<2)return;
+  const state=detachedControlPose(scene,h), held=encode(fact.required), weight=encode(proof.receiver);
+  if(!state.loads.includes(held)||!state.loads.includes(weight))return;
+  const goals=scene.goals.map(encode);
+  if(goals.length!==state.actors.length)return;
+  const actors=h.shape!.inks.map(ink=>scene.actors.find(actor=>actor.ink===ink)!);
+  const continuation=fact.finishRoute?.at===o.observation_ref&&fact.finishRoute.route[0]
+    &&sameRelayPose(state,fact.finishRoute.route[0].before)?fact.finishRoute:undefined;
+  const floor=new Set<number>(),water=new Set<number>(), control=encode(fact.control);
+  const gates=fact.outputs.map(site=>({cell:encode(site.cell),control,closedWhenPressed:true}));
+  for(const [cell,tile] of scene.tiles){
+    if(tile.gate?.open===false)continue;
+    const id=encode(cell);
+    if(state.supports.includes(id)||isKnownMedium(tile,h,o))water.add(id);
+    else if(tile.passable||state.loads.includes(id)||state.actors.includes(id)||scene.plates.includes(cell)
+      ||state.reflectors.includes(id)||goals.includes(id))floor.add(id);
+  }
+  for(const gate of gates)floor.add(gate.cell);
+  const currentSupport=proof.support.filter(site=>tileKey(scene.tiles.get(site.cell))===site.active||state.actors.includes(encode(site.cell)));
+  if(currentSupport.length!==proof.support.length)return;
+  for(const site of currentSupport)floor.add(encode(site.cell));
+  const model={floor,water,gates,plate:null,goals,arms:detachedReflectors(scene,h).map(mirror=>mirror.arms),
+    controls:actors.map(actor=>observedDirections(h,actor.ink).map(d=>({action:d.action,axis:toAxis(d.axis)}))),
+    capacity:actors.map(actor=>h.roles[actor.ink]?.capacity??0),parallel:actors.map(actor=>h.roles[actor.ink]?.parallel?.radius),
+    heldLoadControls:[held,weight],trigger:'',activeActor:actors.findIndex(actor=>actor.ink===scene.active.ink),jointActorsRequireSupport:true};
+  const route=continuation?.route??await findRelayPlan(model,state,{
+    maxNodes:40000,singleStep:true,yieldControl:execution?.yieldControl??(async()=>{}),signal:execution?.signal});
+  if(!route?.length||route.length>remaining)return;
+  const step=route[0]!,actor=actors[step.actor]!;
+  const evidence=[...fact.evidence,proof.reference];
+  if(actor.ink!==scene.active.ink)return {ink:actor.ink,steps:[{...actorSwitch(scene,h,actor),detachedFinishSelection:{route}}],
+    kind:'continue_to_goals_after_held_effect',score:700,evidence};
+  return {ink:actor.ink,steps:[{action:command(step.action),actor:actor.ink,from:actor.cell,to:decodeCell(step.after.actors[step.actor]!),
+    detachedQuestion:{target:proof.receiver,required:fact.required,before:state,after:step.after,arrives:false,finish:{route:route.slice(1)}}}],
+    kind:'continue_to_goals_after_held_effect',score:700,evidence};
+}
+async function prepareDetachedPayload(scene:Scene,h:History,o:NativeObservation,remaining:number,execution?:NativeExecution):Promise<Offer|undefined>{
+  const fact=h.detachedControlOutput;
+  if(!fact?.release||fact.finished||remaining<3||!pressureHeld(scene,fact.required)||pressureHeld(scene,fact.control))return;
+  const state=detachedControlPose(scene,h);
+  const order=h.shape!.inks.map(ink=>scene.actors.find(a=>a.ink===ink)!);
+  const activeIndex=order.findIndex(actor=>actor.ink===scene.active.ink);
+  const guaranteed=encode(fact.required);
+  const pitch=h.shape!.pitch,center=Math.floor(pitch*pitch/2);
+  const modes=fact.outputs.flatMap(site=>{
+    const open=site.released.split(',').map(Number),closed=site.pressed.split(',').map(Number);
+    const frame=open[0],corners=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1];
+    if(frame===undefined||!corners.every(i=>open[i]===frame&&closed[i]===frame)||open[center]!==h.shape!.floor
+      ||closed[center]===h.shape!.floor||closed[center]===frame)return [];
+    const closedRing=closed.every((ink,i)=>i===center||ink===frame);
+    const axis=pistonAxis(open,pitch,frame);
+    return closedRing&&axis!==undefined?[{...site,axis}]:[];
+  });
+  const gates=modes.map(site=>({cell:encode(site.cell),control:encode(fact.control),closedWhenPressed:true}));
+  const targets=modes.filter(site=>!pressureHeld(scene,site.cell)&&tileKey(scene.tiles.get(site.cell))===site.released
+    &&!fact.failed?.includes(site.cell));
+  const continuation=fact.continuation;
+  const trials=[];
+  if(continuation?.at===o.observation_ref&&continuation.route[0]&&sameRelayPose(state,continuation.route[0].before))trials.push(continuation);
+  for(const site of trials.length?[]:targets){
+    const floor=new Set<number>(),water=new Set<number>();
+    const target=encode(site.cell);
+    for(const [cell,tile] of scene.tiles){
+      if(tile.gate?.open===false&&cell!==site.cell)continue;
+      const id=encode(cell);
+      if(state.supports.includes(id)||isKnownMedium(tile,h,o))water.add(id);
+      else if(tile.passable||state.loads.includes(id)||state.actors.includes(id)||scene.plates.includes(cell)||state.reflectors.includes(id))floor.add(id);
+    }
+    for(const gate of gates)floor.add(gate.cell);
+    const route=await findRelayPlan({floor,water,gates:[],plate:null,goals:[target],trialControl:target,
+      arms:detachedReflectors(scene,h).map(m=>m.arms),
+      controls:order.map(actor=>observedDirections(h,actor.ink).map(d=>({action:d.action,axis:toAxis(d.axis)}))),
+      capacity:order.map(actor=>h.roles[actor.ink]?.capacity??0),parallel:order.map(actor=>h.roles[actor.ink]?.parallel?.radius),
+      heldLoadControls:state.loads.includes(guaranteed)?[guaranteed]:[],trigger:'',activeActor:activeIndex,jointActorsRequireSupport:true},
+      state,{maxNodes:18000,singleStep:true,objective:{
+      accept:next=>next.loads.includes(target)&&[...next.actors,...next.loads,...next.reflectors].includes(encode(fact.control)),
+      admit:next=>![...next.actors,...next.loads,...next.reflectors].includes(encode(fact.control))||next.loads.includes(target),
+      rank:next=>Math.min(...next.loads.filter(cell=>cell!==guaranteed).map(cell=>distance(decodeCell(cell),site.cell)),12)*3},yieldControl:execution?.yieldControl??(async()=>{}),signal:execution?.signal});
+    if(route?.length&&route.length<remaining-1&&route.every(step=>step.before.reflectors.every((cell,i)=>step.after.reflectors[i]===cell))
+         &&route.at(-1)?.after.loads.includes(target))trials.push({site,route});
+  }
+  trials.sort((a,b)=>a.route.length-b.route.length);
+  const trial=trials[0];if(!trial)return;
+  const moved=trial.route[0]!, actor=order[moved.actor]!;
+  const evidence=fact.evidence;
+  if(actor.ink!==scene.active.ink)return {ink:actor.ink,steps:[{...actorSwitch(scene,h,actor),detachedPayloadSelect:{site:trial.site,route:trial.route}}],kind:'prepare_payload_test_actor',score:670,evidence};
+  const step:Step={action:command(moved.action),actor:actor.ink,from:actor.cell,to:decodeCell(moved.after.actors[moved.actor]!),
+    detachedQuestion:{target:trial.site.cell,required:fact.required,before:state,after:moved.after,arrives:trial.route.length===1,payload:true,pulse:true,continuation:{site:trial.site,route:trial.route.slice(1)}}};
+  return {ink:actor.ink,steps:[step],kind:'prepare_payload_under_measured_control',score:670,evidence};
+}
+
+async function proposeDetachedControlQuestion(scene:Scene,h:History,o:NativeObservation,remaining:number,execution?:NativeExecution):Promise<Offer|undefined>{
+  const stroke=h.detachedStroke, face=stroke?.reflector?.substrate;
+  if(!h.shape?.witnessedPeerRim||!face||!stroke.receiverWasControl||!pressureHeld(scene,stroke.receiver)||remaining<2)return;
+  const candidates=[...scene.tiles].flatMap(([cell,tile])=>tile.passable&&!tile.object&&!tile.gate
+    &&!scene.plates.includes(cell)&&!pressureHeld(scene,cell)&&tileKey(tile)===face&&(!h.detachedQuestionResults?.[cell]||h.detachedControlOutput?.control===cell&&h.detachedControlOutput.loaded&&!h.detachedControlOutput.retested)?[cell]:[]);
+  if(candidates.length!==1)return;
+  const target=candidates[0]!;
+  const order=h.shape.inks.map(ink=>scene.actors.find(actor=>actor.ink===ink)!);
+  const activeIndex=order.findIndex(actor=>actor.ink===scene.active.ink);
+  const controls=order.map(actor=>h.roles[actor.ink]?.parallel
+    ? observedDirections(h,actor.ink).map(d=>({action:d.action,axis:toAxis(d.axis)}))
+    : []);
+  if(!controls.some(list=>list.length))return;
+  const state=detachedControlPose(scene,h),floor=new Set<number>(),water=new Set<number>();
+  for(const [cell,tile] of scene.tiles){
+    if(tile.gate?.open===false)continue;
+    const id=encode(cell);
+    if(state.supports.includes(id)||isKnownMedium(tile,h,o))water.add(id);
+    else if(tile.passable||state.loads.includes(id)||state.actors.includes(id)||scene.plates.includes(cell)||state.reflectors.includes(id))floor.add(id);
+  }
+  const anchor=encode(stroke.receiver);
+  const plan=await findRelayPlan({floor,water,gates:[],plate:null,goals:[encode(target)],trialControl:encode(target),
+    arms:detachedReflectors(scene,h).map(m=>m.arms),controls,capacity:order.map(actor=>h.roles[actor.ink]?.capacity??0),
+    parallel:order.map(actor=>h.roles[actor.ink]?.parallel?.radius),heldLoadControls:state.loads.includes(anchor)?[anchor]:[],
+    trigger:'',activeActor:activeIndex,jointActorsRequireSupport:true},state,
+    {maxNodes:4000,singleStep:true,yieldControl:execution?.yieldControl??(async()=>{}),signal:execution?.signal});
+  if(!plan?.length||plan.length>remaining)return;
+  const moved=plan[0]!, actor=order[moved.actor]!;
+  if(plan.some(step=>step.before.reflectors.some((cell,i)=>step.after.reflectors[i]!==cell)))return;
+  const witness=[stroke.before,stroke.after];
+  if(actor.ink!==scene.active.ink)return {ink:actor.ink,steps:[actorSwitch(scene,h,actor)],kind:'prepare_control_question',score:615,evidence:witness};
+  const data={target,required:stroke.receiver,before:state,after:moved.after,arrives:plan.length===1};
+  const step={action:command(moved.action),actor:actor.ink,from:actor.cell,to:decodeCell(moved.after.actors[moved.actor]!),detachedQuestion:data};
+  return {ink:actor.ink,steps:[step],kind:'test_control_separate_from_observed_receiver',score:615,evidence:witness};
+}
+
+function transferableControlAppearance(tile:Tile|undefined,shape:Shape){
+  if(!tile||tile.uniform||tile.pixels.length!==shape.pitch**2)return;
+  const symbols=new Map([[shape.floor,0]]);
+  const pattern=tile.pixels.map(ink=>{
+    if(!symbols.has(ink))symbols.set(ink,symbols.size);
+    return symbols.get(ink);
+  });
+  if((symbols.size!==3&&symbols.size!==2)||!pattern.includes(0))return;
+  return pattern.join(',');
+}
+
+function proposeLoadHeldGate(scene:Scene,h:History,o:NativeObservation):Offer|undefined{
+  const witness=h.transfer?.loadControlContour;
+  const actor=scene.active;
+  const shape=h.shape;
+  if(!witness||!h.roles[actor.ink]?.verifiedPush||h.loadHeldGate||h.detachedControlOutput||!shape)return;
+  const options=observedDirections(h,actor.ink).flatMap(direction=>{
+    const cargo=next(actor.cell,direction.axis), landing=next(cargo,direction.axis);
+    const load=scene.tiles.get(cargo),surface=scene.tiles.get(landing);
+    if(!load?.object||load.gate||!surface||surface.object||surface.gate||surface.mirror||scene.actors.some(peer=>peer.cell===landing)
+      ||transferableControlAppearance(surface,shape)!==witness.appearance)return [];
+    const key=JSON.stringify([actor.ink,actor.cell,cargo,landing,tileKey(load),tileKey(surface),direction.action]);
+    if(h.guarded.includes(key))return [];
+    return [{cargo,landing,action:direction.action,evidence:direction.evidence,key}];
+  });
+  if(options.length!==1)return;
+  const trial=options[0]!;
+  const step:Step={action:command(trial.action),from:actor.cell,actor:actor.ink,to:trial.cargo,contact:trial.cargo,
+    loadHeldTrial:{at:o.observation_ref,cargo:trial.cargo,landing:trial.landing,key:trial.key}};
+  return {ink:actor.ink,steps:[step],kind:'test_load_as_persistent_control',score:780,target:trial.landing,evidence:[witness.evidence,trial.evidence]};
+}
+
+function verifyIndependentHolder(scene:Scene,h:History):Offer|undefined{
+  const held=h.loadHeldGate;
+  if(!held||held.retained||tileKey(scene.tiles.get(held.control))!==held.weight||tileKey(scene.tiles.get(held.site))!==held.open)return;
+  const actor=scene.active;
+  const steps=[...walks(scene,h,actor).values()].flatMap(({route})=>{
+    const step=route[0];
+    return route.length===1&&step?.to&&distance(held.control,step.to)>distance(held.control,actor.cell)
+      ?[step]:[];
+  });
+  if(!steps.length)return;
+  return {ink:actor.ink,steps:[steps[0]!],kind:'measure_gate_retained_after_actor_leaves',score:780,evidence:held.evidence};
+}
+function learnLoadHeldGate(h:History,step:Step,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation,frames:readonly NativeRows[]){
+  const trial=step.loadHeldTrial;
+  if(!trial||trial.at!==b.observation_ref)return;
+  h.guarded.push(trial.key);
+  const shape=h.shape!, pitch=shape.pitch, cargo=before.tiles.get(trial.cargo), landed=after.tiles.get(trial.landing);
+  if(!cargo?.object||!landed||inset(cargo.pixels,pitch)!==inset(landed.pixels,pitch)||after.active.cell!==trial.cargo
+    ||after.active.ink!==before.active.ink||after.actors.length!==before.actors.length
+    ||before.actors.some(actor=>actor.ink!==before.active.ink&&!after.actors.some(part=>part.ink===actor.ink&&part.cell===actor.cell)))return;
+  const local=frames.map(rows=>decode(rows,shape,h)).find(scene=>scene&&scene.active.cell===trial.cargo
+    &&inset(scene.tiles.get(trial.landing)?.pixels??[],pitch)===inset(landed.pixels,pitch));
+  if(!local)return;
+  const middle=Math.floor(pitch*pitch/2), corners=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1];
+  const touched=new Set([before.active.cell,trial.cargo,trial.landing]);
+  const sites=[...local.tiles].flatMap(([cell,first])=>{
+    const final=after.tiles.get(cell), start=before.tiles.get(cell);
+    if(!final||!start||touched.has(cell)||after.actors.some(actor=>actor.cell===cell)
+      ||tileKey(start)!==tileKey(first)||tileKey(first)===tileKey(final))return [];
+    const frame=first.pixels[0]!;
+    if(frame===shape.floor||first.pixels[middle]===shape.floor||final.pixels[middle]!==shape.floor
+      ||corners.some(i=>first.pixels[i]!==frame||final.pixels[i]!==frame))return [];
+    const sides=[-pitch,pitch,-1,1].map(offset=>final.pixels[middle+offset]!);
+    return sides.includes(shape.floor)?[{cell,closed:tileKey(first),open:tileKey(final),accent:frame}]:[];
+  });
+  if(sites.length!==1)return;
+  const site=sites[0]!, evidence=[b.observation_ref,a.observation_ref];
+  (h.gateGlyphs??={})[site.cell]=site;
+  h.gates[site.cell]={open:true,accent:site.accent};
+  h.switches[trial.landing]=site.accent;
+  if(!h.plates.includes(trial.landing))h.plates.push(trial.landing);
+  (h.revisionGateLaws??={})[site.cell]={control:trial.landing,closedWhenPressed:false,evidence};
+  (h.linkedGateRules??={})[site.cell]={control:trial.landing,closedWhenPressed:false};
+  h.loadHeldGate={control:trial.landing,weight:tileKey(landed),site:site.cell,open:site.open,evidence,sourceActor:before.active.ink};
+  if(h.transfer)h.transfer.gateReaction=a.observation_ref;
+  delete h.relayField;delete h.relay;h.relayChecked=[];
+}
+
+function revisionGateTrial(scene:Scene,h:History):Offer|undefined{
+  for(const [gate,tile] of scene.tiles){
+    if(!tile.gate||h.revisionGateLaws?.[gate])continue;
+    for(const actor of scene.actors){
+      const control=actor.cell;
+      if(!scene.plates.includes(control)||h.switches[control]!==tile.gate.accent)continue;
+      const key=JSON.stringify([control,gate,actor.ink,tile.gate.open]);
+      if(h.revisionGateTrials?.includes(key))continue;
+      const depart=[...walks(scene,h,actor).values()].find(path=>path.route.length===1)?.route[0];
+      if(!depart)continue;
+      const steps=actor.ink===scene.active.ink
+        ?[{...depart,revisionGate:{control,gate,key}}]
+        :[actorSwitch(scene,h,actor)];
+      return {ink:actor.ink,steps,kind:'test_gate_response_after_repeated_route',score:330};
+    }
+  }
+}
+
+function measureIndependentControls(scene: Scene, h: History, o: NativeObservation, remaining: number): Offer | undefined {
+  const controls = scene.plates.filter(cell => h.switches[cell] !== undefined);
+  const gates = Object.entries(h.gates);
+  if (h.relayField || controls.length < 2 || gates.length < 2 || !h.trigger
+    || new Set(controls.map(control => h.switches[control])).size !== controls.length) return;
+  const offers: Offer[] = [];
+  for (const control of controls) {
+    if (pressureHeld(scene, control)) continue;
+    const matches = gates.filter(([, gate]) => gate.accent === h.switches[control]);
+    const needed = matches.find(([gate]) => !h.revisionGateLaws?.[gate] && scene.tiles.get(gate)?.gate);
+    if (!needed || matches.some(([gate]) => scene.actors.some(actor => actor.cell === gate))) continue;
+    for (const actor of scene.actors) {
+      const test = JSON.stringify(['press', control, needed[0], actor.ink, matches.map(([, gate]) => gate.open)]);
+      if (h.revisionGateTrials?.includes(test)) continue;
+      const heldLoads = loadCells(scene).filter(cell => pressureHeld(scene, cell) && scene.plates.includes(cell));
+      const route = walks(scene, h, actor).get(control)?.route
+        ?? (h.roles[actor.ink]?.verifiedPush ? pressureRoute(scene, h, o, actor, control, 'either', heldLoads, []) : undefined);
+      if (!route?.length || route.length + Number(actor.ink !== scene.active.ink) >= remaining) continue;
+      const last = route.at(-1)!;
+      const steps: Step[] = actor.ink === scene.active.ink
+        ? [...route.slice(0, -1), {...last, revisionGate: {control, gate: needed[0], key: test, measurePress:true}}]
+        : [actorSwitch(scene, h, actor)];
+      offers.push({ink:actor.ink, steps, kind:'measure_effect_of_independent_control', score:400-route.length});
+    }
+  }
+  return offers.sort((a,b)=>b.score-a.score)[0];
+}
+
+function controlChainSubjectPatterns(scene:Scene,h:History,o:NativeObservation){
+  return [...new Set([...scene.tiles].filter(([cell,tile])=>alternatingBody(tile)
+    && !h.supports[cell]&&!matchesSupport(scene,h,o,cell)).map(([,tile])=>tileKey(tile)))]
+    .map(glyph=>({glyph,interior:inset(glyph.split(',').map(Number),h.shape!.pitch)}));
+}
+
+function bindIndependentControls(scene: Scene, h: History, o: NativeObservation, partialChain=false): RelayField | undefined {
+  if (!h.trigger || h.directions.length !== 4 || scene.goals.length !== scene.actors.length
+    || !scene.actors.some(actor => h.roles[actor.ink]?.parallel)) return;
   const gates: RelayModel['gates'] = [];
-  const unmeasured: ControlContrast[] = [];
-  for (const pair of pairs) {
-    const law = h.controlContrasts?.[pair.gate];
-    if (law?.control === pair.control) {
-      gates.push({ cell: encode(pair.gate), control: encode(pair.control), closedWhenPressed: law.closedWhenPressed });
-    } else unmeasured.push(pair);
+  const independentControls: Record<number,Cell> = {};
+  const unmeasured: number[] = [];
+  for (const [cell, gate] of Object.entries(h.gates)) {
+    const law = h.revisionGateLaws?.[cell];
+    const marks = scene.plates.filter(control => h.switches[control] === gate.accent);
+    if (marks.length !== 1) return;
+    if (law) gates.push({cell:encode(cell),control:encode(law.control),closedWhenPressed:law.closedWhenPressed});
+    else {
+      const control = encode(marks[0]!);
+      independentControls[control] = cell;
+      unmeasured.push(control);
+    }
   }
-  const floor: number[] = [], water: number[] = [];
-  const waterInks: Record<number, number> = {};
-  for (const [cell, tile] of scene.tiles) {
-    const site = encode(cell);
-    if (isKnownMedium(tile, h, o) || matchesSupport(scene, h, o, cell)) {
-      water.push(site);
-      const medium = mediumInk(h, o);
-      if (medium !== undefined) waterInks[site] = medium;
-      if (matchesSupport(scene, h, o, cell)) h.supports[cell] = tileKey(tile);
-    } else if (tile.gate ? tile.gate.open || gates.some(gate => gate.cell === site)
-      : tile.passable || !!tile.mirror || portable(tile) || scene.plates.includes(cell) || scene.goals.includes(cell)
-        || scene.actors.some(actor => actor.cell === cell)) floor.push(site);
+  const mirrors = relayReflectors(scene);
+  if (!mirrors.length||!partialChain&&Object.keys(h.gates).length<2) return;
+  const subjectPatterns=partialChain?controlChainSubjectPatterns(scene,h,o):[];
+  const floor = [...scene.tiles].filter(([cell, tile]) => {
+    if (tile.gate) return tile.gate.open || !!h.revisionGateLaws?.[cell];
+    return tile.passable || tile.mirror || portable(tile) || isRelaySubject(scene,{subjectPatterns,trialSubjectOverlay:true},cell,tile,h.shape!.pitch)
+      || scene.plates.includes(cell)
+      || scene.goals.includes(cell) || scene.actors.some(actor => actor.cell === cell);
+  }).map(([cell]) => encode(cell));
+  const rayTransparent = [...scene.tiles].filter(([, tile]) => tile.uniform && !background(tile,h.shape!))
+    .map(([cell]) => encode(cell));
+  const waterInks: Record<number,number> = {};
+  const water = [...scene.tiles].filter(([cell,tile]) => {
+    const knownMedium = h.transfer?.support?.medium;
+    const knownSupport = !!h.supports[cell] && h.supports[cell] === tileKey(tile);
+    if (knownSupport) return true;
+    const sameMedium = knownMedium !== undefined && tile.uniform && color(o,tile.pixels[0]!) === knownMedium;
+    if (sameMedium) waterInks[encode(cell)] = tile.pixels[0]!;
+    return sameMedium;
+  }).map(([cell]) => encode(cell));
+  return {floor,water,waterInks,plate:null,gates,linkedControls:true,learnedMobility:true,
+    arms:mirrors.map(mirror => mirror.arms),goals:scene.goals.map(encode),independentControls,rayTransparent,
+    ...(subjectPatterns.length ? {subjectPatterns,trialSubjectOverlay:true,observedAdjacentResponse:!!h.adjacentSubjectEffect} : {}),
+    ...(unmeasured.length ? {experimentControls:[...new Set(unmeasured)]} : {})};
+}
+
+function recordRevisionGate(h:History,step:Step,before:Scene,after:Scene,b:NativeObservation,a:NativeObservation){
+  const trial=step.revisionGate;
+  if(!trial)return;
+  (h.revisionGateTrials??=[]).push(trial.key);
+  if (after.active.cell !== step.to) return;
+  if (trial.measurePress) {
+    const occupancy = (scene: Scene) => new Map(scene.plates.map(cell => [cell, pressureHeld(scene, cell)]));
+    if (!isolatesControlChange(occupancy(before), occupancy(after), trial.control, true)) return;
+  } else if (after.actors.some(actor => actor.cell === trial.control)) return;
+  const activeAccent=h.switches[trial.control];
+  const changed:{cell:Cell;closedWhenPressed:boolean;axis?:number;provisional?:true}[]=[];
+  for (const [cell, tile] of before.tiles) {
+    const prior = tile.gate, result = after.tiles.get(cell)?.gate;
+    if (!result || result.accent !== activeAccent) continue;
+    if (prior && prior.accent === result.accent && prior.open !== result.open) {
+      changed.push({cell,closedWhenPressed:trial.measurePress ? !result.open : !prior.open,
+        axis:pistonAxis(tile.pixels,h.shape!.pitch,prior.accent)});
+    } else if (trial.measurePress && cell === trial.gate && !prior && tile.object && !result.open && h.gates[cell]?.open) {
+      // The current return proves the closed phase. The covered earlier phase remains a prediction.
+      changed.push({cell,closedWhenPressed:true,provisional:true});
+    }
   }
-  return { floor, water, waterInks, plate: null, gates, arms: reflectors.map(part => part.arms), goals: scene.goals.map(encode),
-    linkedControls: true, learnedMobility: true, independentControls: pairs,
-    ...(unmeasured.length ? { experimentControls: unmeasured.map(pair => encode(pair.control)) } : {}) };
+  const piston=trial.measurePress?undefined:observedRevisionPiston(h,step,before,after,b,a);
+  if(piston&&!changed.some(gate=>gate.cell===piston.cell)){
+    changed.push({cell:piston.cell,closedWhenPressed:false,axis:piston.axis});
+    h.supports[piston.support]=tileKey(after.tiles.get(piston.support));
+  }
+  if (trial.measurePress && h.relayField?.independentControls) {
+    delete h.relayField;
+    delete h.relay;
+    h.relayChecked=[];
+  }
+  if(!changed.length)return;
+  const evidence=[b.observation_ref,a.observation_ref];
+  const laws=h.revisionGateLaws??={};
+  const combined=after.tiles.get(trial.control);
+  if(trial.measurePress&&combined?.reflectorOnControl&&!before.tiles.get(trial.control)?.mirror
+    &&changed.some(gate=>gate.cell===trial.gate)){
+    (h.compositeReflectors??={})[tileKey(combined)]={...combined.reflectorOnControl,evidence:a.observation_ref};
+  }
+  for(const gate of changed)laws[gate.cell]={control:trial.control,closedWhenPressed:gate.closedWhenPressed,evidence,
+    ...(gate.axis===undefined?{}:{axis:gate.axis}),...(gate.provisional?{provisional:true as const}:{})};
+  h.revisionCause={signature:a.frame_hash,evidence};
+}
+
+function pistonAxis(pixels:readonly number[],pitch:number,accent:number){
+  const center=Math.floor(pixels.length/2), mid=Math.floor(pitch/2);
+  const ring=cardinal.map(([x,y])=>pixels[center+mid*(y*pitch+x)]===accent);
+  if(ring.filter(Boolean).length!==3)return;
+  const [x,y]=cardinal[ring.indexOf(false)]!;
+  return -toAxis([x,y]);
+}
+
+function alternatingBody(tile:Tile){
+  const width=Math.sqrt(tile.pixels.length);
+  if(!Number.isInteger(width)||width<3||tile.uniform||tile.mirror||tile.gate||tile.preview)return false;
+  return tile.pixels[0]!==tile.pixels[1]&&tile.pixels.every((ink,index)=>ink===tile.pixels[(index%width+Math.floor(index/width))%2]);
+}
+
+function revisionMirrorKey(scene:Scene){
+  return JSON.stringify(relayReflectors(scene).map(mirror=>[mirror.cell,mirror.arms]));
+}
+
+function revisionRelayField(scene:Scene,h:History,o:NativeObservation):RelayField|undefined{
+  if(!h.trigger||!h.transfer?.triggerEvidence||!h.transfer.support||scene.actors.length!==2||scene.goals.length!==2
+    ||h.directions.length!==4)return;
+  const gates=Object.entries(h.gates).map(([cell])=>{
+    const law=h.revisionGateLaws?.[cell];
+    return law&&{cell:encode(cell),control:encode(law.control),closedWhenPressed:law.closedWhenPressed};
+  });
+  if(gates.some(gate=>!gate))return;
+  const mirrors=relayReflectors(scene), medium=mediumInk(h,o);
+  if(!mirrors.length||medium===undefined)return;
+  const floor:number[]=[],water:number[]=[],waterInks:Record<number,number>={};
+  const support=h.transfer.support;
+  const observedPistons:Record<number,number>={};
+  for(const [cell,law] of Object.entries(h.revisionGateLaws??{}))if(law.axis!==undefined)observedPistons[encode(cell)]=law.axis;
+  const subjectPatterns=[...new Set([...scene.tiles.values()].filter(alternatingBody)
+    .filter(tile=>!tile.pixels.every((ink,i)=>color(o,ink)===support.pattern[i])).map(tileKey))]
+    .map(glyph=>({glyph,interior:''}));
+  for(const [cell,tile] of scene.tiles){
+    if(background(tile,h.shape!))continue;
+    const id=encode(cell);
+    const knownSupport=support.pattern.length===tile.pixels.length&&tile.pixels.every((ink,i)=>color(o,ink)===support.pattern[i]);
+    if(h.hydraulic?.bindings[id]||knownSupport||(tile.uniform||tile.preview)&&tile.pixels.includes(medium)){
+      water.push(id);
+      waterInks[id]=medium;
+      if(knownSupport)h.supports[cell]=tileKey(tile);
+    }else if(tile.passable||tile.mirror||tile.gate||portable(tile)||isRelaySubject(scene,{subjectPatterns},cell,tile,h.shape!.pitch)||scene.goals.includes(cell)||scene.actors.some(actor=>actor.cell===cell)){
+      floor.push(id);
+    }
+  }
+  return {floor,water,waterInks,plate:null,gates:gates.filter(gate=>gate!==undefined),revisionRelay:true,learnedMobility:true,
+    subjectPatterns,observedPistons,sinkingSubjects:true,observedLoadSupport:true,
+    ...(h.hydraulic?.platforms.length?{platforms:h.hydraulic.platforms}:{}),
+    goals:scene.goals.map(encode),arms:mirrors.map(mirror=>mirror.arms)};
 }
 
 function relayPose(scene: Scene,h:History):RelayState|undefined {
   if(!h.relayField)return;
   const field=h.relayField;
-  const mirrors=relayReflectors(scene);
+  const mirrors=field.measuredGround?[]:relayReflectors(scene);
   if(mirrors.length!==field.arms.length||mirrors.some((mirror,i)=>mirror.arms.join(',')!==field.arms[i]!.join(',')))return;
   const reflectors=mirrors.map(mirror=>mirror.cell);
   const actors=h.shape!.inks.map(ink=>encode(scene.actors.find(a=>a.ink===ink)!.cell));
@@ -2038,8 +3615,8 @@ function relayPose(scene: Scene,h:History):RelayState|undefined {
     isRelaySubject(scene,field,cell,tile,h.shape!.pitch)?[encode(cell)]:[])):undefined;
   const loads=sorted([...scene.tiles].filter(([cell,tile])=>{
     const id=encode(cell),binding=h.hydraulic?.bindings[id];
-    return tile.object&&!subjects?.includes(id)&&!knownResponsiveRim(h,cell,tile)
-      &&(!binding||!platformGlyph(tile,h.shape!.pitch,field.waterInks[id]!,binding.accent,binding.frame===binding.accent));
+    return tile.object&&!(h.barrierMarks?.[id]?.closed===tileKey(tile))&&(!field.measuredGround||field.floor.includes(id))&&!subjects?.includes(id)
+      &&(!binding||!platformGlyph(tile,h.shape!.pitch,field.waterInks[id]!,binding.accent));
   }).map(([cell])=>encode(cell)));
   for(const plate of scene.plates) {
     // The control's corner pixels remain on top of a load, not on top
@@ -2050,10 +3627,17 @@ function relayPose(scene: Scene,h:History):RelayState|undefined {
     const center=Math.floor(target.pixels.length/2);
     if(h.relayLoads?.includes(target.pixels[center]!)||stock?.pixels[center]===target.pixels[center])loads.push(cell);
   }
-  const supports=field.water.filter(cell=>{
+  // The moving material can cross a cell whose substrate was not visible
+  // when we measured the terrain. Bind its imprint independently of that map.
+  const supports=field.mobileSupportImprint?[...scene.tiles].flatMap(([id,tile])=>{
+    const cell=encode(id);
+    const occupied=actors.includes(cell)||loads.includes(cell)||reflectors.includes(cell)||subjects?.includes(cell);
+    const visible=!occupied&&!tile.preview&&tileKey(tile)===field.mobileSupportImprint;
+    const knownUnderlay=h.supports[id]===field.mobileSupportImprint
+      && (occupied||supported(scene,h,id));
+    return visible||knownUnderlay?[cell]:[];
+  }):field.water.filter(cell=>{
     const id=decodeCell(cell), tile=scene.tiles.get(id);
-    const binding=h.hydraulic?.bindings[cell];
-    if(binding&&platformGlyph(tile,h.shape!.pitch,field.waterInks[cell]!,binding.accent,binding.frame===binding.accent))return false;
     return !!tile&&!tile.uniform&&!tile.object&&!tile.preview&&!tile.mirror&&!actors.includes(cell)&&!subjects?.includes(cell)&&tile.pixels.every(ink=>ink!==field.waterInks[cell])
       ||!!h.supports[id]&&(actors.includes(cell)||loads.includes(cell)||reflectors.includes(cell)||supported(scene,h,id));
   });
@@ -2063,135 +3647,257 @@ function relayPose(scene: Scene,h:History):RelayState|undefined {
 const relayPoseKey=(pose:RelayState)=>JSON.stringify([pose.actors,pose.loads,pose.reflectors,pose.supports,pose.subjects??[]]);
 const sameRelayPose=(a:RelayState|undefined,b:RelayState)=>!!a&&relayPoseKey(a)===relayPoseKey(b);
 
-function relayAgreement(scene:Scene,h:History,expected:RelayState){
+function controlSites(scene:Scene,h:History):Set<Cell> {
+  const sites=new Set([...scene.plates,...Object.keys(h.gates)]);
+  for(const [cell,tile] of scene.tiles)if(tile.gate||tile.mirror)sites.add(cell);
+  return sites;
+}
+
+function measuredGroundFloor(scene:Scene,h:History):number[] {
+  const excluded=controlSites(scene,h);
+  return [...scene.tiles].flatMap(([cell,tile])=>!excluded.has(cell)&&(tile.passable||tile.object||scene.goals.includes(cell)
+    ||scene.actors.some(actor=>actor.cell===cell))?[encode(cell)]:[]);
+}
+
+function matchingMeasuredGround(scene:Scene,h:History,field:RelayField):boolean {
+  const floor=measuredGroundFloor(scene,h);
+  return floor.length===field.floor.length&&floor.every((cell,index)=>cell===field.floor[index]);
+}
+
+function canPlanOnFixedGround(scene:Scene,h:History):boolean {
+  if(scene.actors.length<2)return false;
+  const excluded=controlSites(scene,h);
+  return !scene.actors.some(actor=>excluded.has(actor.cell))&&!scene.goals.some(goal=>excluded.has(goal))
+    && ![...excluded].some(cell=>{
+      const tile=scene.tiles.get(cell);
+      return tile?.object&&!tile.gate&&!tile.mirror;
+    });
+}
+
+function bindMeasuredGroundRelay(scene:Scene,h:History,testedActorPlacement?:string):void {
+  if(!scene.goals.length||scene.goals.length>scene.actors.length||!canPlanOnFixedGround(scene,h))return;
+  if(h.relayField&&(!h.relayField.measuredGround||!testedActorPlacement||h.relayField.testedActorPlacement||h.relay?.length))return;
+  if(!scene.actors.some(actor=>h.roles[actor.ink]?.verifiedPush||h.roles[actor.ink]?.pull)
+    ||!Array.from(scene.tiles.values()).some(tile=>tile.object))return;
+  h.relayField={floor:measuredGroundFloor(scene,h),goals:scene.goals.map(encode),water:[],waterInks:{},arms:[],plate:null,gates:[],
+    measuredGround:true,learnedMobility:true,...(testedActorPlacement?{testedActorPlacement}:{})};
+  h.relayChecked=[];
+}
+
+function bindCargoDestinationTrial(scene:Scene,h:History):void {
+  if(!scene.goals.length||h.cargoDestinationTrials?.[destinationSet(scene.goals)]
+    ||scene.goals.some(goal=>!scene.actors.some(actor=>actor.cell===goal)))return;
+  const reference=h.arrangements?.[destinationOccupancy(scene.actors,scene.goals)];
+  const cargo=[...scene.tiles.values()].filter(tile=>tile.object&&!tile.gate&&!tile.mirror).length;
+  if(reference&&cargo>=scene.goals.length)bindMeasuredGroundRelay(scene,h,reference);
+}
+
+function learnRemoteBarrier(h:History,before:Scene,after:Scene,step:RelayStep,b:NativeObservation,a:NativeObservation) {
+  const field=h.relayField,real=relayPose(after,h);
+  if(!field?.platforms||!real||!h.hydraulic?.evidence||a.level_epoch!==b.level_epoch
+    ||!sameRelayPose({...real,loads:step.after.loads},step.after))return;
+  const changed=[...new Set([...real.loads,...step.after.loads])].filter(c=>real.loads.includes(c)!==step.after.loads.includes(c));
+  if(changed.length!==1)return;
+  const cell=changed[0]!, controls=[...new Set(field.platforms.map(p=>p.control))].filter(c=>relayControlOccupied(step.before,c)!==relayControlOccupied(step.after,c));
+  if(controls.length!==1||field.platforms.some(mark=>mark.cell===cell)||field.plate===cell
+    ||step.projected.includes(cell)||step.before.loads.includes(cell)!==step.after.loads.includes(cell)
+    ||step.before.actors.includes(cell)||step.after.actors.includes(cell)||step.before.reflectors.includes(cell)||step.after.reflectors.includes(cell))return;
+  const control=controls[0]!,old=before.tiles.get(decodeCell(cell)),next=after.tiles.get(decodeCell(cell));
+  if(!old||!next||!!old.object===!!next.object)return;
+  const sample:RemotePhaseSample={control,cell,pressed:relayControlOccupied(step.after,control),solid:!!next.object,
+    before:tileKey(old),after:tileKey(next),from:b.observation_ref,to:a.observation_ref};
+  const mark=confirmRemoteBarrier(h.barrierSamples?.[cell],sample);
+  (h.barrierSamples??={})[cell]=sample;
+  if(!mark)return;
+  (h.barrierMarks??={})[cell]=mark;
+  if(!field.gates.some(g=>g.cell===cell))field.gates.push({cell,control,closedWhenPressed:mark.closedWhenPressed});
+  if(!field.floor.includes(cell))field.floor.push(cell);
+  h.relayChecked=[];
+}
+
+function relayAgreement(scene:Scene,h:History,expected:RelayState,policy:Readonly<PhaseResumePolicy>,stage:'before'|'after',step?:RelayStep){
   if(!sameRelayPose(relayPose(scene,h),expected))return false;
   const field=h.relayField!;
+  if(field.measuredGround&&(!canPlanOnFixedGround(scene,h)||!matchingMeasuredGround(scene,h,field)))return false;
   const platformsAgree=field.platforms?.every(mark=>{
     if(relayControlOccupied(expected,mark.cell)||expected.supports.includes(mark.cell))return true;
     const cell=decodeCell(mark.cell),tile=scene.tiles.get(cell),binding=h.hydraulic!.bindings[mark.cell]!;
-    const glyph=platformGlyph(tile,h.shape!.pitch,field.waterInks[mark.cell]!,binding.accent,binding.frame===binding.accent);
-    return glyph?.frame===binding.frame&&glyph.active===relayPlatformAvailable(mark,expected)||observedProjection(scene,h,cell);
+    const active=relayPlatformAvailable(mark,expected);
+    const sample=h.hydraulic?.witnesses?.[mark.cell];
+    const witness=policy.capture==='both'||sample?.activeAfter?sample:undefined;
+    return compareMeasuredPhase(witness,mark.control,mark.cell,h.hydraulic?.evidence,
+      tileKey(tile),active,() => {
+        const glyph=platformGlyph(tile,h.shape!.pitch,field.waterInks[mark.cell]!,binding.accent);
+        return glyph?.frame===binding.frame&&glyph.active===active||observedProjection(scene,h,cell);
+      },policy[stage]);
   });
   return platformsAgree!==false&&field.gates.every(gate=>{
-    const seen=scene.tiles.get(decodeCell(gate.cell))?.gate;
+    const tile=scene.tiles.get(decodeCell(gate.cell)), mark=h.barrierMarks?.[gate.cell];
+    if(mark&&!relayControlOccupied(expected,gate.cell))
+      return tileKey(tile)===(relayGateClosed(gate,expected,field.plate)?mark.closed:mark.open);
+    const seen=tile?.gate;
     if(seen)return seen.open!==relayGateClosed(gate,expected,field.plate);
+    if (field.measuredJointMotion&&step&&step.action!==h.trigger) {
+      const ink=h.shape?.inks[step.actor];
+      const direction=ink===undefined?undefined:observedDirections(h,ink).find(item=>item.action===step.action);
+      if (relayTranslationIndependentOfGate(step,gate,field.plate,direction&&toAxis(direction.axis))) return true;
+    }
     return !field.linkedControls&&!field.subjectPatterns||!relayGateClosed(gate,expected,field.plate)
       && (expected.actors.includes(gate.cell)||expected.reflectors.includes(gate.cell)||expected.loads.includes(gate.cell)
         ||scene.tiles.get(decodeCell(gate.cell))?.preview);
   });
 }
 
-function relayModel(scene: Scene,h: History,field: RelayField): RelayModel {
-  const inks=h.shape!.inks;
-  const spare=h.available?.filter(ref=>ref!=='ACTION6'&&!h.directions.some(direction=>direction.action===ref))??[];
-  const complementary=field.linkedControls&&hasComplementaryTransport(scene,h);
-  return {...field,floor:new Set(field.floor),water:new Set(field.water),trigger:h.trigger??(spare.length===1?spare[0]!:'') ,
-    controls:inks.map(ink=>observedDirections(h,ink).map(d=>({action:d.action,axis:toAxis(d.axis)}))),
-    ...(h.relayRefutations?{refutedTransitions:new Set(Object.keys(h.relayRefutations))}:{}),
-    exchanges:inks.map(ink=>h.roles[ink]?.exchange),
-    capacity:inks.map(ink=>{
-      const role=h.roles[ink];
-      if(complementary&&role?.exchange&&!role.effects.push_object)return 0;
-      return role?.capacity||(field.learnedMobility&&!field.independentControls&&!role?.pull?1:0);
-    }),
-    ...(h.nearestRelayReflection||field.learnedMobility?{nearestReflection:true}:{}),
-    ...(field.learnedMobility?{pull:inks.map(ink=>!!h.roles[ink]?.pull),
-      ...(field.plate===null||field.subjectPatterns||field.platforms?{activeActor:inks.indexOf(scene.active.ink)}:{})}:{}),
-    ...(field.independentControls?{jointMotion:inks.map(ink=>{
-      const motion=h.roles[ink]?.jointMotion;
-      return motion&&{peerReach:motion.reach,pieceReach:motion.pieceReach??0};
-    })}:{})};
-}
-
-function relayProjectionMatches(scene: Scene,step: RelayStep) {
-  return step.projected.every(cell=>scene.tiles.get(decodeCell(cell))?.preview
-    ||step.before.actors.includes(cell)||step.before.loads.includes(cell));
-}
-
-function narrowRelayReflection(scene: Scene,h: History,pose: RelayState,model: RelayModel,ref: string) {
-  const occupied=new Set([...pose.actors,...pose.loads,...pose.reflectors,...(pose.subjects??[])]);
-  const visible=[...scene.tiles.keys()].filter(cell=>observedProjection(scene,h,cell)).map(encode);
-  const outlines=(sites: number[])=>sorted(sites.filter(site=>!occupied.has(site))).join(',');
-  const shown=outlines(visible);
-  if(!shown)return;
-  const nearest=outlines(forecastRelayReflection({...model,nearestReflection:true},pose));
-  const all=outlines(forecastRelayReflection({...model,nearestReflection:false},pose));
-  if(shown===nearest&&shown!==all)h.nearestRelayReflection=ref;
-}
-
-function possibleSpanMarkers(scene: Scene, shape: Shape, field: RelayField) {
-  const medium = [...new Set(Object.values(field.waterInks))];
-  const markers = new Set<number>();
-  if (medium.length !== 1) return markers;
-  for (const [cell, tile] of scene.tiles) {
-    const accent = tile.pixels[Math.floor(tile.pixels.length/2)]!;
-    const glyph = platformGlyph(tile,shape.pitch,medium[0]!,accent,true);
-    if (!tile.passable && glyph?.frame === accent && !glyph.active) markers.add(encode(cell));
-  }
-  return markers;
-}
-
-function spanBesideSupport(scene: Scene, shape: Shape, field: RelayField, markers: ReadonlySet<number>, support: Cell) {
-  const seed = cardinal.map(axis => next(support,axis)).find(cell => markers.has(encode(cell)));
-  if (!seed) return undefined;
-  const medium = Object.values(field.waterInks)[0]!;
-  const center = Math.floor(shape.pitch * shape.pitch / 2);
-  const accent = scene.tiles.get(seed)!.pixels[center]!;
-  const region = new Set([seed]);
-  for (const cell of region) for (const axis of cardinal) {
-    const adjacent = next(cell,axis);
-    if (markers.has(encode(adjacent)) && scene.tiles.get(adjacent)?.pixels[center] === accent) region.add(adjacent);
-  }
-  if (region.size < 2 || region.size > 8) return undefined;
-  return { support, accent, medium, panels: [...region].map(cell => ({ cell, frame: accent })) };
-}
-
-async function relayOffer(scene:Scene,h:History,remaining:number,execution?:NativeExecution,observationRef?:string):Promise<Offer|undefined> {
+async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:number,execution?:NativeExecution,handoff=false):Promise<Offer|undefined> {
   const field=h.relayField;
   if(!field||!h.trigger&&!field.learnedMobility)return;
   const pose=relayPose(scene,h);
   if(!pose)return;
-  const first=h.relay?.[0];
-  if(first&&!sameRelayPose(pose,first.before))delete h.relay;
-  else if(first&&(field.platforms||h.relayPurpose===reserveSpanApproach)&&observationRef
-    &&h.shape?.inks[first.actor]===scene.active.ink&&!relayProjectionMatches(scene,first)){
-    narrowRelayReflection(scene,h,pose,relayModel(scene,h,field),observationRef);
-    const ruledOut=h.relayRefutations??={};
-    const key=relayTransitionKey(first.before,first.actor,first.action,first.after);
-    if(!ruledOut[key])h.relayChecked=[];
-    ruledOut[key]=observationRef;
-    h.relayPreviewRevision=observationRef;
-    delete h.relay;
+  const observedRolePair=hasObservedTransportRoles(h);
+  if(h.relay?.length&&!sameRelayPose(pose,h.relay[0]!.before))delete h.relay;
+  const fingerprint=JSON.stringify([relayPoseKey(pose),scene.active.ink]);
+  const spare=h.available?.filter(ref=>ref!=='ACTION6'&&!h.directions.some(direction=>direction.action===ref))??[];
+  const {rayTransparent,...relayField} = field;
+  const model:RelayModel={...relayField,floor:new Set(field.floor),water:new Set(field.water),
+       ...(rayTransparent ? {rayTransparent:new Set(rayTransparent)} : {}),
+       ...(field.observedAdjacentResponse ? {trialSubjectMotion:true,cancelAdjacentSubjects:true} : {}),
+       ...(field.measuredMobileSupport&&field.measuredJointMotion
+         ||field.independentControls&&pose.supports.length&&h.adjacentSubjectEffect
+         ? {jointActorsRequireSupport:true} : {}),
+      trigger:field.measuredGround||!field.arms.length?'':h.trigger??(spare.length===1?spare[0]!:'') ,
+      ...(field.testedActorPlacement?{cargoGoal:true}:{}),
+      controls:h.shape!.inks.map(ink=>observedDirections(h,ink).map(d=>({action:d.action,axis:toAxis(d.axis)}))),
+      capacity:h.shape!.inks.map(ink=>{
+        const role=h.roles[ink];
+        if(field.revisionRelay&&role?.exchange&&!role.verifiedPush)return 0;
+        if((field.measuredGround||field.measuredMobileSupport)&&!role?.verifiedPush)return 0;
+        if(observedRolePair&&field.platforms&&role?.exchange&&!role.verifiedPush)return 0;
+        return role?.capacity||(field.learnedMobility&&!role?.pull?1:0);
+      }),
+      ...(observedRolePair?{exchanges:h.shape!.inks.map(ink=>{
+        const role=h.roles[ink]?.exchange;
+        return role&&{actor:role.actor,cargo:role.cargo,...((field.platforms||field.phaseControls||field.linkedControls||field.cargoHandoff||field.revisionRelay)&&role.bent?{bent:role.bent}:{})};
+      })}:{}),
+      ...(h.relayRefutations?{refuted:new Set(Object.keys(h.relayRefutations))}:{}),
+    ...(field.measuredMobileSupport?{mobileSupports:h.shape!.inks.map(ink=>h.mobileSupportMotion?.[ink]?.radius)}:{}),
+    ...(field.independentControls||field.measuredJointMotion ? {parallel:h.shape!.inks.map(ink => h.roles[ink]?.parallel?.radius)} : {}),
+      ...(field.learnedMobility?{pull:h.shape!.inks.map(ink=>!!h.roles[ink]?.pull),nearestReflection:true,
+        ...(field.plate===null||field.subjectPatterns||field.platforms?{activeActor:h.shape!.inks.indexOf(scene.active.ink)}:{})}: {})};
+  const bound=field.measuredGround?untestedDestinationBinding(scene,h):undefined;
+  if(bound)model.orderedGoals=h.shape!.inks.map(ink=>encode(bound[ink]!));
+  if((field.platforms||field.linkedControls||field.phaseControls)&&observedRolePair){
+    const occupied=new Set([...pose.actors,...pose.loads,...pose.reflectors,...(pose.subjects??[])]);
+    const visible=[...scene.tiles.keys()].filter(cell=>observedProjection(scene,h,cell)&&!occupied.has(encode(cell))).map(encode);
+    const projection=(values:number[])=>values.filter(cell=>!occupied.has(cell)).sort((a,b)=>a-b).join();
+    if(!h.nearestReflectionProof&&visible.length){
+      const nearest=projection(relayReflectionTargets({...model,nearestReflection:true},pose));
+      const full=projection(relayReflectionTargets({...model,nearestReflection:false},pose));
+      if(nearest===projection(visible)&&nearest!==full){
+        h.nearestReflectionProof=o.observation_ref;
+        delete h.relay;
+        h.relayChecked=[];
+      }
+    }
+    if(h.nearestReflectionProof)model.nearestReflection=true;
+    const next=h.relay?.[0];
+    if(next?.projected.some(cell=>!occupied.has(cell)&&!scene.tiles.get(decodeCell(cell))?.preview)){
+      const key=relayTransitionKey(next.before,next.actor,next.action,next.after);
+      (h.relayRefutations??={})[key]=o.observation_ref;
+      model.refuted=new Set(Object.keys(h.relayRefutations));
+      delete h.relay;
+      h.relayChecked=[];
+    }
   }
   if(!h.relay?.length){
-    const fingerprint=JSON.stringify([relayPoseKey(pose),scene.active.ink]);
-    if(h.relayChecked.includes(fingerprint)||h.relayChecked.length>=4)return;
-    const model=relayModel(scene,h,field);
+    if(h.relayChecked.includes(fingerprint)||(!field.independentControls&&h.relayChecked.length>=4))return;
     const search={yieldControl:execution?.yieldControl??(async()=>{}),signal:execution?.signal};
     let route:RelayStep[]|undefined;
     delete h.circuitTarget;
     delete h.relayPurpose;
-    const afterRegionalExchange = h.regionalExchangeTest && h.regionalExchangeTest === observationRef;
-    const markers = afterRegionalExchange ? possibleSpanMarkers(scene,h.shape!,field) : undefined;
-    const opening = markers
-      ? await planSpanApproachFoothold(model,pose,markers,h.shape!.inks.indexOf(scene.active.ink),remaining,search)
-      : undefined;
-    if(opening&&markers){
-      route=opening.steps;
-      h.relayPurpose=opening.purpose;
-      const support=route.at(-1)?.after.supports.find(cell=>!pose.supports.includes(cell));
-      if(support!==undefined)h.spanApproach=spanBesideSupport(scene,h.shape!,field,markers,decodeCell(support));
+    const phaseControls=field.phaseControls?.filter(control=>!relayControlOccupied(pose,control)&&!h.controlTrials?.[decodeCell(control)])??[];
+    if(phaseControls.length){
+      const distanceToPhase=(state:RelayState)=>Math.min(...state.actors.flatMap(actor=>phaseControls.map(control=>distance(decodeCell(actor),decodeCell(control)))));
+      route=await findRelayPlan({...model,observedTargets:phaseControls},pose,{...search,maxNodes:3500,
+        objective:{accept:state=>distanceToPhase(state)===0,rank:distanceToPhase}});
+      if(route?.length){
+        h.circuitTarget=phaseControls.find(control=>route!.at(-1)!.after.actors.includes(control));
+        h.relayPurpose='test_observed_hydraulic_phase';
+      }
     }
-    else if(field.platforms){
+    if(field.platforms){
       const untested=scene.plates.map(encode).filter(cell=>cell!==field.plate&&!h.circuitTrials?.[cell]);
-      const hydraulic=await planHydraulicRelay(model,pose,untested,search);
-      const plan=hydraulic??(h.hydraulic?.medium!==undefined&&h.hydraulic.evidence?.[scene.active.cell]
-        ? await planReflectedControlAccess(model,pose,h.shape!.inks.indexOf(scene.active.ink),
-          new Set([...scene.tiles.keys()].filter(cell=>observedProjection(scene,h,cell)).map(encode)),remaining,search) : undefined);
+      // A held prerequisite can enable a different actor. Replan from the measured
+      // pose and keep all phase, occupancy and ticket guards on the emitted steps.
+      let exhausted=false;
+      const mobileModel={...model,plate:null};
+      const mobileRoute=field.measuredMobileSupport?await findRelayPlan(mobileModel,pose,
+        {...search,maxNodes:96000,onExhausted:()=>{exhausted=true;}}):undefined;
+      const entry=h.mobileSupportEntry;
+      if(exhausted&&entry&&!h.mobileSupportRestarted&&!sameRelayPose(pose,entry.pose)){
+        const fromEntry=await findRelayPlan({...mobileModel,activeActor:entry.actor},entry.pose,{...search,maxNodes:96000});
+        if(fromEntry?.length){
+          let actor=entry.actor, cost=fromEntry.length;
+          for(const step of fromEntry){ if(step.actor!==actor)cost++; actor=step.actor; }
+          if(cost<remaining){
+            h.mobileSupportRestart={at:o.observation_ref,route:fromEntry};
+            return;
+          }
+        }
+      }
+      const existing=field.measuredMobileSupport
+        ?mobileRoute?.length?{steps:mobileRoute,purpose:'compose_observed_mobile_support_and_phase',trial:undefined}:undefined
+        :await planHydraulicRelay(model,pose,untested,search);
+      const ready=!existing&&!execution?.signal?.aborted&&handoff&&model.plate!==null&&pose.actors.includes(model.plate)&&observedRolePair
+        &&h.hydraulic?.evidence&&model.goals.length===2&&pose.actors.length===2;
+      const world=ready?handoffWorld(model,pose):undefined;
+      const attempt=world&&world.peer>=0?resumeHandoff(world,['exchange','peer'],{
+        states:2000,actions:Math.min(remaining,32),width:80,
+      },{partial:true,signal:execution?.signal}):undefined;
+      const cargoTransfer=world&&world.peer>=0&&!attempt?.steps.length
+        ?await planCargoHandoff(model,pose,1000,search):undefined;
+      const plan=attempt?.steps.length?{steps:attempt.steps,purpose:'resume_peer_after_observed_support',trial:undefined}
+        :cargoTransfer?.length?{steps:cargoTransfer,purpose:'release_peer_by_observed_cargo_exchange',trial:undefined}:existing;
       if(plan){
         route=plan.steps;
         h.relayPurpose=plan.purpose;
         if(plan.trial!==undefined)h.circuitTarget=plan.trial;
+      }
+      if(observedRolePair&&!route?.length&&field.plate!==null&&!relayControlOccupied(pose,field.plate)){
+        const control=field.plate;
+        const approach=(state:RelayState)=>Math.min(...state.actors.map(actor=>distance(decodeCell(actor),decodeCell(control))));
+        route=await findRelayPlan({...model,observedTargets:[control]},pose,{...search,maxNodes:6500,
+          objective:{accept:state=>approach(state)===0,rank:approach}});
+        if(route?.length){
+          h.circuitTarget=control;
+          h.relayPurpose='reach_the_controller_of_observed_platforms';
+        }
+      }
+    }
+    // A preparation that changes the scene can consume a position needed
+    // for a later transfer. Compare a continuation from the measured support
+    // before committing another material control experiment.
+    if(!route?.length&&field.independentControls&&pose.supports.length&&h.adjacentSubjectEffect){
+      const alternatives=(field.experimentControls??[]).flatMap(control=>{
+        const gate=field.independentControls![control];
+        const visible=gate&&scene.tiles.get(gate)?.gate;
+        if(!gate||!visible||relayControlOccupied(pose,control))return [];
+        return [{cell:encode(gate),control,closedWhenPressed:visible.open}];
+      });
+      if(alternatives.length){
+        const forecast={...model,floor:new Set([...model.floor,...alternatives.map(gate=>gate.cell)]),
+          gates:[...model.gates,...alternatives]};
+        // Evaluate the effect of every step when a coupled movement can
+        // invalidate another actor's landing or consume a support.
+        const continuation=await findRelayPlan(forecast,pose,{...search,maxNodes:24000,singleStep:true});
+        if(continuation?.length&&continuation.length<=remaining){
+          route=continuation;
+          const firstTest=continuation.find(step=>alternatives.some(gate=>
+            !relayControlOccupied(step.before,gate.control)&&relayControlOccupied(step.after,gate.control)));
+          const plannedGate=firstTest&&alternatives.find(gate=>
+            !relayControlOccupied(firstTest.before,gate.control)&&relayControlOccupied(firstTest.after,gate.control));
+          if(plannedGate)h.circuitTarget=plannedGate.control;
+        }
+        if(execution?.signal?.aborted)return;
       }
     }
     const pending=route?.length?[]:field.experimentControls?.filter(control=>!relayControlWeighted(pose,control))??[];
@@ -2202,24 +3908,101 @@ async function relayOffer(scene:Scene,h:History,remaining:number,execution?:Nati
       if(execution?.signal?.aborted)return;
       if(route?.length){h.circuitTarget=control;break;}
     }
-    if(!route?.length&&!field.platforms){
-      const maxNodes=field.experimentControls?9000:field.settleSubjectOnControl?15000:field.plate===null?150000:75000;
-      route=await findRelayPlan(field.experimentControls?{...model,guidingControls:field.experimentControls}:model,pose,{
-        ...search,maxNodes,onUnreachableDestinations:deficit=>{
-          if(observationRef)h.relayDestinationDeficit={...deficit,observation:observationRef};
-        },
-      });
+    if(field.cargoHandoff){
+      route=await planCargoHandoff(model,pose,0,search);
+      if(route?.length)h.relayPurpose='release_peer_by_observed_cargo_exchange';
+    }
+    if(!field.cargoHandoff&&!route?.length&&(!field.platforms&&!field.phaseControls||field.revisionRelay)){
+      const maxNodes=field.revisionRelay?24000:field.measuredGround?6000:field.experimentControls?9000:field.settleSubjectOnControl?15000:field.plate===null?150000:75000;
+      if(field.revisionRelay){
+        const distanceToGoals=(state:RelayState)=>{
+          const [a,b]=state.actors.map(decodeCell),[x,y]=model.goals.map(decodeCell);
+          return Math.min(distance(a!,x!)+distance(b!,y!),distance(a!,y!)+distance(b!,x!));
+        };
+        for(const cancelAdjacentSubjects of field.subjectPatterns?.length?[false,true]:[false]){
+          route=await findRelayPlan({...model,cancelAdjacentSubjects},pose,{...search,
+            maxNodes:cancelAdjacentSubjects||!field.subjectPatterns?.length?maxNodes:3500,
+            objective:{accept:state=>model.goals.every(goal=>state.actors.includes(goal)),
+              rank:state=>7*distanceToGoals(state)+12*(state.subjects?.length??0)}});
+          if(route?.length||execution?.signal?.aborted)break;
+        }
+      }else route=await findRelayPlan(field.experimentControls?{...model,guidingControls:field.experimentControls}:model,pose,
+        {...search,maxNodes,...(model.jointActorsRequireSupport?{singleStep:true}:{})});
+    }
+    if (field.independentControls && !route?.length && !h.adjacentSubjectEffect && (pose.subjects?.length??0)>1 && remaining>2) {
+      const subjectCount = pose.subjects!.length;
+      const rank = (state:RelayState) => Math.min(...(state.subjects??[]).flatMap((left,i) =>
+        (state.subjects??[]).slice(i+1).map(right => distance(decodeCell(left),decodeCell(right)))), 25);
+      route = await findRelayPlan({...model,trialSubjectMotion:true,cancelAdjacentSubjects:true},pose,{
+        ...search,maxNodes:5000,objective:{accept:state=>(state.subjects?.length??0)<subjectCount,rank}});
+      if (route?.length && route.length<remaining) h.relayPurpose='test_response_when_movable_subjects_meet';
+      else route=undefined;
+    }
+    if (field.independentControls && !route?.length && !h.transfer?.support && pose.loads.length && remaining > 2) {
+      const medium = new Set(field.rayTransparent?.filter(cell => !model.floor.has(cell)) ?? []);
+      const original = new Set(pose.supports);
+      if (medium.size) {
+        const rank = (state:RelayState) => Math.min(...state.actors.flatMap(actor => field.goals
+          .map(goal => distance(decodeCell(actor),decodeCell(goal)))));
+        const holderGate = model.gates.find(gate => gate.control !== undefined && !gate.closedWhenPressed
+          && pose.actors.includes(gate.control) && scene.tiles.get(decodeCell(gate.cell))?.gate?.open === true);
+        const heldBy = holderGate?.control === undefined ? undefined
+          : {actor:pose.actors.indexOf(holderGate.control),cell:holderGate.control};
+        const trialModel = {...model,water:medium,trialSupport:true};
+        const options = {...search,maxNodes:4500,objective:{accept:(state:RelayState)=>state.supports.some(cell=>!original.has(cell)),rank}};
+        if (heldBy) route = await findRelayPlan({...trialModel,heldBy},pose,options);
+        if (!route?.length && !execution?.signal?.aborted) route = await findRelayPlan(trialModel,pose,options);
+        if (route?.length && route.length < remaining) h.relayPurpose='verify_support_created_by_joint_motion';
+        else route=undefined;
+      }
     }
     if(execution?.signal?.aborted)return;
+    if(field.measuredGround&&route?.length){
+      let commands=route.length, active=h.shape!.inks.indexOf(scene.active.ink);
+      for(const step of route){
+        if(step.actor!==active)commands++;
+        active=step.actor;
+      }
+      if(commands>remaining)return;
+    }
+    if(handoff&&route&&route.length>1&&field.platforms&&h.hydraulic?.evidence&&h.circuitTarget===undefined
+      &&(h.relayPurpose==='resume_peer_after_observed_support'||h.relayPurpose==='compose_group_destination_after_access')){
+      const activeActor=h.shape!.inks.indexOf(scene.active.ink);
+      const world=handoffWorld({...model,activeActor},pose);
+      route=commuteHandoff(world,route,80).steps;
+    }
     h.relayChecked.push(fingerprint);
     if(!route?.length)return;
     h.relay=route;
   }
   const line=h.relay;
   const initial=line[0]!, actor=scene.actors.find(a=>a.ink===h.shape!.inks[initial.actor])!;
-  if(scene.active.ink!==actor.ink)return {ink:actor.ink,steps:[actorSwitch(scene,h,actor)],
-    kind:h.relayPurpose===reflectedControlAccess||h.relayPurpose===reserveSpanApproach?h.relayPurpose:'select_actor_for_relay_plan',score:650,
-    ...(field.learnedMobility?{destinations:scene.goals}:{})};
+  const groundEvidence=field.measuredGround?line.flatMap(step=>{
+    if(step.before.loads.every((cell,i)=>step.after.loads[i]===cell))return [];
+    const role=h.roles[h.shape!.inks[step.actor]!];
+    return [role?.verifiedPush,role?.pull].filter(ref=>ref!==undefined);
+  }):[];
+  if(field.cargoHandoff||h.relayPurpose==='resume_peer_after_observed_support'||h.relayPurpose==='release_peer_by_observed_cargo_exchange'){
+    for(const role of Object.values(h.roles))for(const ref of [role.exchange?.cargo,role.exchange?.actor,role.exchange?.bent,role.verifiedPush])if(ref)groundEvidence.push(ref);
+  }
+  for(const gate of field.gates){
+    const mark=h.barrierMarks?.[gate.cell];if(mark)groundEvidence.push(...mark.evidence);
+    const law=h.revisionGateLaws?.[decodeCell(gate.cell)];if(law)groundEvidence.push(...law.evidence);
+    const occupant=gate.control===undefined?undefined:scene.tiles.get(decodeCell(gate.control));
+    const combined=occupant?.reflectorOnControl&&h.compositeReflectors?.[tileKey(occupant)];
+    if(combined)groundEvidence.push(combined.evidence);
+  }
+  if(field.testedActorPlacement)groundEvidence.push(field.testedActorPlacement);
+  if(field.measuredMobileSupport){
+    for(const role of Object.values(h.mobileSupportMotion??{}))groundEvidence.push(role.reference);
+  }
+  if (field.independentControls||field.measuredJointMotion) {
+    for (const role of Object.values(h.roles)) if (role.parallel) groundEvidence.push(role.parallel.evidence);
+  }
+  const evidence=groundEvidence.length?{evidence:[...new Set(groundEvidence)]}:{};
+  const goal=field.testedActorPlacement?{cargoDestinations:scene.goals}:field.learnedMobility?{destinations:scene.goals}:{};
+  if(scene.active.ink!==actor.ink)return {ink:actor.ink,steps:[actorSwitch(scene,h,actor)],kind:'select_actor_for_relay_plan',score:650,
+    ...goal,...evidence};
   const steps:Step[]=[];
   for(const predicted of line){
     if(predicted.actor!==initial.actor||steps.length>=remaining)break;
@@ -2227,145 +4010,32 @@ async function relayOffer(scene:Scene,h:History,remaining:number,execution?:Nati
     const pressure=field.finishAtPlate&&predicted.after.actors.includes(field.plate!);
     const circuitTrial=h.circuitTarget!==undefined&&relayControlOccupied(predicted.after,h.circuitTarget)
       &&(!relayControlOccupied(predicted.before,h.circuitTarget)||predicted===line.at(-1))?h.circuitTarget:undefined;
-    const contrast = circuitTrial === undefined ? undefined : field.independentControls?.find(pair => encode(pair.control) === circuitTrial);
+    const gate = circuitTrial === undefined ? undefined : field.independentControls?.[circuitTrial];
+    const measured = gate && circuitTrial !== undefined
+      ? {control:decodeCell(circuitTrial),gate,key:JSON.stringify(['linked_trial',circuitTrial,gate]),measurePress:true as const}
+      : undefined;
+    const created = h.relayPurpose === 'verify_support_created_by_joint_motion'
+      ? predicted.after.supports.find(cell => !predicted.before.supports.includes(cell)) : undefined;
+    const subjectsMeet = h.relayPurpose === 'test_response_when_movable_subjects_meet'
+      && (predicted.after.subjects?.length??0)<(predicted.before.subjects?.length??0);
     steps.push({action:command(predicted.action),from,actor:actor.ink,to,relay:predicted,...(pressure?{pressureTrial:to}:{}),
-      ...(contrast ? { controlContrast: contrast } : circuitTrial !== undefined ? { circuitTrial } : {})});
-    if(predicted.projected.length||pressure||circuitTrial!==undefined)break;
+      ...(created!==undefined?{supportTrial:decodeCell(created)}:{}),
+      ...(subjectsMeet?{subjectTrial:true as const}:{}),
+      ...(circuitTrial!==undefined&&field.phaseControls?.includes(circuitTrial)?{hydraulicTrial:decodeCell(circuitTrial)}:{}),
+      ...(circuitTrial!==undefined&&!measured?{circuitTrial}:{}),...(measured?{revisionGate:measured}:{})});
+    if(predicted.projected.length||pressure||circuitTrial!==undefined||created!==undefined||subjectsMeet)break;
+  }
+  const phaseEvidence=h.hydraulic?.evidence;
+  if(phaseEvidence&&field.platforms){
+    const planned=steps.map(step=>step.relay!);
+    const qualified=qualifyHydraulicPrefix(planned,field.platforms,phaseEvidence);
+    if(!qualified?.length){delete h.relay;return;}
+    if(qualified!==planned)for(const step of steps)step.phaseEvidence=phaseEvidence;
   }
   return {ink:actor.ink,steps,kind:h.relayPurpose??(h.circuitTarget!==undefined?'test_linked_control_effect':field.settleSubjectOnControl?'compose_subject_with_linked_control':field.finishAtPlate?'prepare_access_to_test_linked_control'
-    :field.learnedMobility?'compose_group_destination_after_access'
+    :field.testedActorPlacement?'bring_cargo_to_observed_destinations':field.learnedMobility?'compose_group_destination_after_access'
     :field.plate===null?'compose_reflection_and_support_access':'compose_reflection_and_linked_gate_access'),score:800,
-    ...(field.learnedMobility?{destinations:scene.goals}:{})};
-}
-
-async function offerControlSurvey(scene: Scene,h: History,o: NativeObservation,objects: readonly ObservedObject[],
-  remaining: number,execution?: NativeExecution): Promise<Offer|undefined> {
-  const shape=h.shape;
-  if(!shape||!h.trigger||!h.transfer?.support)return;
-  const survey=h.controlSurvey;
-  if(survey?.press){
-    if(survey.crossing)return;
-    const paths=walks(scene,h,scene.active);
-    if(survey.opening){
-      const route=paths.get(survey.press.passage)?.route;
-      if(!route?.length||route.length>remaining||scene.tiles.get(survey.press.passage)?.gate?.open!==true)return;
-      const last=route.at(-1)!;
-      return {ink:scene.active.ink,steps:[...route.slice(0,-1),{...last,surveyStep:'cross'}],
-        kind:'test_traversal_of_the_released_passage',target:survey.press.passage,score:800};
-    }
-    if(scene.active.cell!==survey.control)return;
-    const departure=[...paths.values()].filter(path=>path.route.length===1)
-      .sort((a,b)=>distance(a.cell,survey.press!.support)-distance(b.cell,survey.press!.support))[0]?.route[0];
-    if(departure)return {ink:scene.active.ink,steps:[{...departure,surveyStep:'release'}],
-      kind:'compare_release_of_the_tested_control',target:survey.press.passage,score:800};
-    return;
-  }
-  const first=h.relay?.[0];
-  if(survey&&first&&sameRelayPose(relayPose(scene,h),first.before))return relayOffer(scene,h,remaining,execution,o.observation_ref);
-  if(survey){
-    delete h.controlSurvey;
-    delete h.relay;
-    delete h.relayField;
-    delete h.relayPurpose;
-    delete h.circuitTarget;
-  }
-  if(h.relayField||h.hydraulic||h.transfer.gateReaction
-    ||!scene.actors.some(actor=>h.roles[actor.ink]?.exchange?.cargo))return;
-  const observed=observedPlatforms(scene,h,o);
-  if(!observed)return;
-  const middle=Math.floor(shape.pitch**2/2);
-  const marks=scene.plates.flatMap(cell=>{
-    const tile=scene.tiles.get(cell);
-    return tile?.plate?[tile.pixels]:[];
-  });
-  const candidates=[...scene.tiles].filter(([cell,tile])=>tile.passable&&!tile.object&&!tile.gate&&!tile.mirror
-    &&!scene.plates.includes(cell)&&!scene.goals.includes(cell)&&!scene.actors.some(actor=>actor.cell===cell)
-    &&!h.circuitTrials?.[encode(cell)]&&marks.some(mark=>mark[middle]!==tile.pixels[middle]&&mark[middle-1]===tile.pixels[middle]
-      &&mark.every((value,index)=>index===middle||value===tile.pixels[index])));
-  if(candidates.length!==1)return;
-  const [control,tile]=candidates[0]!;
-  const attempted=JSON.stringify(['control survey',o.frame_hash,control]);
-  if(h.guarded.includes(attempted))return;
-  const trial=structuredClone(h);
-  trial.hydraulic={bindings:observed.bindings,platforms:observed.platforms};
-  const terrain=relayField(scene,trial,o,objects);
-  if(!terrain)return;
-  trial.relayField=terrain;
-  const pose=relayPose(scene,trial);
-  if(!pose)return;
-  const {platforms: _unmeasuredPlatforms,...ground}=terrain;
-  const field: RelayField={...ground,plate:null};
-  const model: RelayModel={...field,floor:new Set(field.floor),water:new Set(field.water),trigger:h.trigger,
-    activeActor:shape.inks.indexOf(scene.active.ink),nearestReflection:true,trialControl:encode(control),
-    controls:shape.inks.map(ink=>observedDirections(h,ink).map(direction=>({action:direction.action,axis:toAxis(direction.axis)}))),
-    exchanges:shape.inks.map(ink=>h.roles[ink]?.exchange),capacity:shape.inks.map(ink=>h.roles[ink]?.capacity??0),
-    pull:shape.inks.map(ink=>!!h.roles[ink]?.pull)};
-  const route=await findRelayPlan(model,pose,{yieldControl:execution?.yieldControl??(async()=>{}),signal:execution?.signal,maxNodes:16000});
-  if(execution?.signal?.aborted)return;
-  h.guarded.push(attempted);
-  if(!route?.length)return;
-  h.controlSurvey={control,accent:tile.pixels[middle]!,ref:o.observation_ref};
-  h.relayField=field;
-  h.relay=route;
-  h.circuitTarget=encode(control);
-  h.relayPurpose='prepare_access_to_test_linked_control';
-  return relayOffer(scene,h,remaining,execution,o.observation_ref);
-}
-
-function recordControlSurvey(before: Scene,after: Scene,h: History,b: NativeObservation,a: NativeObservation,
-  step: Step,settled: NativeRows,frames: readonly NativeRows[]) {
-  const survey=h.controlSurvey,shape=h.shape;
-  if(!survey||!shape)return;
-  const control=survey.control;
-  let reviewEvidence:string;
-  let focus:ReadonlyArray<readonly [Cell,string]>;
-  const pressed=step.circuitTrial===encode(control)&&after.active.cell===control;
-  if(pressed){
-    const middle=Math.floor(shape.pitch**2/2);
-    const supports=[...after.tiles.keys()].filter(cell=>isKnownMedium(before.tiles.get(cell),h,b)&&matchesSupport(after,h,a,cell));
-    const changed=[...after.tiles].filter(([cell,tile])=>{
-      const old=before.tiles.get(cell);
-      return old?.object&&tile.object&&old.pixels[middle]===tile.pixels[middle]
-        &&old.pixels[0]!==survey.accent&&tile.pixels.every((ink,index)=>index===middle||ink===survey.accent);
-    });
-    if(supports.length!==1||changed.length!==1||distance(supports[0]!,changed[0]![0])!==1)return;
-    const support=supports[0]!,[passage,closed]=changed[0]!;
-    survey.press={support,passage,closed:tileKey(closed),evidence:a.observation_ref};
-    h.supports[support]=tileKey(after.tiles.get(support));
-    reviewEvidence=`Occupying the mark at ${boardSquare(control)} produced a foothold at ${boardSquare(support)} and changed the object at ${boardSquare(passage)}. Release the mark to check which effects persist.`;
-    focus=[[control,'Tested mark'],[support,'New foothold'],[passage,'Object that changed']];
-  }else if(step.surveyStep==='release'&&survey.press){
-    const {support,passage,closed}=survey.press;
-    const tile=after.tiles.get(passage);
-    if(!pressureHeld(before,control)||pressureHeld(after,control)||!matchesSupport(after,h,a,support)
-      ||!tile||tile.object||!tile.pixels.includes(shape.floor)||tileKey(before.tiles.get(passage))!==closed||tileKey(tile)===closed)return;
-    survey.opening={glyph:tileKey(tile),evidence:a.observation_ref};
-    h.gates[passage]={accent:survey.accent,open:true};
-    h.switches[control]=survey.accent;
-    if(!h.plates.includes(control))h.plates.push(control);
-    (h.releasedControls??={})[control]=a.observation_ref;
-    (h.linkedGateRules??={})[passage]={control,closedWhenPressed:true};
-    if(h.transfer)h.transfer.gateReaction=a.observation_ref;
-    delete h.relay;
-    delete h.relayField;
-    h.relayChecked=[];
-    reviewEvidence=`The piece left the mark at ${boardSquare(control)}. The foothold at ${boardSquare(support)} stayed in place and the marking at ${boardSquare(passage)} took on its open appearance. The next test checks whether a piece can enter it.`;
-    focus=[[control,'Released control'],[support,'Foothold still present'],[passage,'Open appearance']];
-  }else if(step.surveyStep==='cross'&&survey.press&&survey.opening&&after.active.cell===survey.press.passage
-    &&!pressureHeld(after,control)){
-    const {support,passage}=survey.press;
-    survey.crossing=a.observation_ref;
-    const approach=step.from===support?` from the observed foothold at ${boardSquare(support)}`:'';
-    reviewEvidence=`The piece entered ${boardSquare(passage)}${approach}. This verifies access while the control is released.`;
-    focus=step.from===support?[[support,'Foothold used'],[passage,'Piece on the passage']]:[[passage,'Piece on the passage']];
-  }else{
-    if(step.surveyStep&&before.active.cell===after.active.cell)
-      h.guarded.push(JSON.stringify([step.actor,step.from,step.action.action_ref,step.tile]));
-    return;
-  }
-  const witness=observedTrackedRegions(frames,settled,focus.map(([cell,label])=>actorCellFocus(shape,cell,label)));
-  return {reviewEvidence,resolutionFinding:{verdict:'supported' as const,observed:reviewEvidence},
-    ...(witness?{resolutionAnimation:witness}:{})};
+    ...goal,...evidence};
 }
 
 function observeMirrorTraction(h:History,before:Scene,after:Scene,o:NativeObservation,action:string) {
@@ -2404,235 +4074,6 @@ function fresh(epoch: number): History {
   return {epoch,directions:[],roles:{},selections:{},guarded:[],goals:[],plates:[],supports:{},gates:{},switches:{},relayChecked:[]};
 }
 
-function coverageSite(site: number, coverage: Coverage, shape: Shape): Cell {
-  const [x, y] = sitePoint(coverage.grid, site) as [number, number];
-  return key([Math.floor((x - shape.phase[0]) / shape.pitch), Math.floor((y - shape.phase[1]) / shape.pitch)]);
-}
-
-function describeCoverageReturn(o: NativeObservation, field: Coverage, shape: Shape, prior: TransportState, current: TransportState, rows: NativeRows, opening: boolean) {
-  const square = (site: number) => boardSquare(coverageSite(site, field, shape));
-  const movements = current.subjects.flatMap((site, side) => site === prior.subjects[side] ? []
-    : [`The ${appearance(o, field.inks[side]!)} moved from ${square(prior.subjects[side]!)} to ${square(site)}.`]);
-  if (prior.active !== current.active) movements.push(`The selection mark moved to the ${appearance(o, field.inks[current.active])}.`);
-  const left = prior.pieces.filter(site => !current.pieces.includes(site));
-  const reached = current.pieces.filter(site => !prior.pieces.includes(site));
-  const cargo = left.length === 1 && reached.length === 1
-    ? `A movable piece left ${square(left[0]!)} and reached ${square(reached[0]!)}.`
-    : reached.length ? `The movable pieces are now at ${current.pieces.map(square).join(' and ')}.` : 'The movable pieces stayed in place.';
-  const held = field.controls.filter(site => current.pieces.includes(site)).length;
-  const gate = coverageGateChanged(field, rows, current);
-  const passage = opening ? 'The passage changed appearance when the last control was covered.'
-    : gate === false ? 'The passage shows its closed pattern.'
-    : gate ? 'The visible passage differs from its closed pattern.' : 'The passage is partly obscured in this return.';
-  return [...movements, cargo,
-    `${held} of ${field.controls.length} matching controls are occupied.`, passage].join(' ');
-}
-
-const exploratoryCoverage = (step: TransportForecast) => step.purpose === 'measure_direction_for_coverage';
-
-function coverageOffer(h: History, o: NativeObservation, rows: NativeRows, remaining: number): Offer | undefined {
-  const c = h.cooperativeCoverage, shape = h.shape;
-  if (!c || !shape) return;
-  const forecast = proposeCoverage(c, rows, o.available_action_refs, remaining, 1500);
-  if (!forecast) return;
-  const [action_ref, target] = forecast.command.split(':');
-  if (!action_ref || !o.available_action_refs.includes(action_ref)) return;
-  const [x, y] = target?.split(',').map(Number) ?? [];
-  const select = action_ref === 'ACTION6' ? c.inks[forecast.expected.active] : undefined;
-  if (action_ref === 'ACTION6' && (x === undefined || y === undefined || select === c.inks[forecast.from.active])) return;
-  const actor = c.inks[forecast.from.active], from = coverageSite(forecast.from.subjects[forecast.from.active], c, shape);
-  const step: Step = { from, actor, action: { action_ref, data: x === undefined || y === undefined ? {} : { x, y } },
-    ...(select === undefined ? {} : { select }), coverage: forecast };
-  return { ink: actor, steps: [step], kind: forecast.purpose, score: 1000,
-    destinations: c.goals.map(site => coverageSite(site, c, shape)) };
-}
-
-function transportCell(grid:TransportMemory['grid'],site:number):Cell {
-  return key([site%grid.columns,Math.floor(site/grid.columns)]);
-}
-
-
-function transportPose(m:TransportMemory,scene:Scene,rows:NativeRows) {
-  const visible=readTransport(m,rows), active=m.inks.indexOf(scene.active.ink);
-  if(!visible||active<0)return;
-  return transportState({...m,active:active===0?0:1},visible);
-}
-
-
-function transportOutcome(m:TransportMemory,scene:Scene,first:NativeRows,second:NativeRows,step:TransportStep,ref:string){
-  const updated=structuredClone(m);
-  observeTransport(updated,first,second,step.command,ref);
-  return transportPose(updated,scene,second);
-}
-
-
-function learnDirectionalExchange(h:History,before:Scene,after:Scene,action:string,o:NativeObservation) {
-  const actor=before.active, moved=after.active;
-  if((before.actors.length<3&&!h.transport&&!h.roles[actor.ink]?.exchange)||actor.ink!==moved.ink||actor.cell===moved.cell)return;
-  const dir=observedDirections(h,actor.ink).find(direction=>direction.action===action);
-  if(!dir)return;
-  let axis=dir.axis, bent=false;
-  const visited=new Set<string>();
-  for(let at=next(actor.cell,axis);at!==moved.cell;at=next(at,axis)){
-    const tile=before.tiles.get(at);
-    const mark=[at,...axis].join(',');
-    if(visited.has(mark)||!tile||tile.gate?.open===false||tile.object
-      ||before.actors.some(peer=>peer.cell===at)||background(tile,h.shape!))return;
-    visited.add(mark);
-    if(tile.mirror){
-      const incoming=tile.mirror.findIndex(([x,y])=>x===-axis[0]&&y===-axis[1]);
-      if(incoming<0)return;
-      axis=tile.mirror[1-incoming]!;
-      bent=true;
-    }
-  }
-  const peer=before.actors.find(part=>part.ink!==actor.ink&&part.cell===moved.cell);
-  const load=before.tiles.get(moved.cell);
-  const actorSwap=peer&&after.actors.some(part=>part.ink===peer.ink&&part.cell===actor.cell);
-  const cargoSwap=portable(load)&&tileKey(load)===tileKey(after.tiles.get(actor.cell));
-  if(!actorSwap&&!cargoSwap)return;
-  const role=h.roles[actor.ink]??={moved:false,contact:false,capacity:0,effects:{}};
-  const exchange=role.exchange??={};
-  const roleKey=actorSwap?'actor':'cargo';
-  const newRole=!exchange[roleKey];
-  if(!newRole&&(!bent||exchange.bent))return;
-  exchange[roleKey]??=o.observation_ref;
-  if(bent)exchange.bent??=o.observation_ref;
-  if(h.transfer)h.transfer.roles[color(o,actor.ink)]=role;
-  if(h.relayField&&(newRole||h.relayField.platforms)){
-    delete h.relay;
-    h.relayChecked=[];
-  }
-}
-
-function learnTransport(h:History,before:Scene,after:Scene,first:NativeRows,second:NativeRows,command:NativeCommand,
-  b:NativeObservation,a:NativeObservation,step?:TransportStep) {
-  const ref=a.observation_ref;
-  const shape=h.shape!;
-  if(!h.transport&&command.action_ref==='ACTION6'&&before.actors.length===2&&before.goals.length===2
-    && ![...before.tiles.values()].some(tile=>tile.gate||tile.mirror)
-    && before.active.ink!==after.active.ink&&after.active.marker!==null
-    && before.actors.every(actor=>after.actors.some(peer=>peer.ink===actor.ink&&peer.cell===actor.cell))){
-    const [left,top]=shape.phase, pitch=shape.pitch;
-    const grid={left,top,pitch,columns:Math.floor((first[0]!.length-left)/pitch),rows:Math.floor((first.length-top)/pitch)};
-    const center=point(after.active.cell);
-    const hit=command.data.x!==undefined&&command.data.y!==undefined
-      && Math.floor((command.data.x-left)/pitch)===center[0]&&Math.floor((command.data.y-top)/pitch)===center[1];
-    if(hit){
-      const inks:[number,number]=[before.active.ink,after.active.ink];
-      const mark=after.tiles.get(after.active.cell)!.pixels[after.active.marker]!;
-      const memory:TransportMemory={grid,inks,mark,active:1,selection:ref,motors:{},verified:[false,false],denied:{},
-        goals:before.goals.map(cell=>{const [x,y]=point(cell);return y*grid.columns+x;})};
-      if(readTransport(memory,second))h.transport=memory;
-    }
-  }
-  const m=h.transport;
-  if(!m)return;
-  const op=command.action_ref==='ACTION6'?`ACTION6:${command.data.x},${command.data.y}`:command.action_ref;
-  observeTransport(m,first,second,op,ref);
-  if(m.push?.ref===ref){
-    const ink=m.inks[m.push.side];
-    const role=h.roles[ink]??={moved:false,contact:false,capacity:0,effects:{}};
-    role.contact=true;
-    role.capacity=Math.max(role.capacity,1);
-    role.effects[op]=ref;
-    role.effects.push_object??=ref;
-    if(h.transfer)h.transfer.roles[color(a,ink)]=role;
-  }
-  if(m.push?.support&&m.supportSites)for(const site of m.supportSites){
-    const cell=transportCell(m.grid,site);
-    const prior=before.tiles.get(cell), surface=after.tiles.get(cell);
-    if(!surface||tileKey(surface)!==m.push.support)continue;
-    h.supports[cell]=m.push.support;
-    if(h.transfer&&!h.transfer.support&&prior?.uniform&&tileKey(prior)===m.push.material)
-      h.transfer.support={medium:color(b,prior.pixels[0]!),pattern:surface.pixels.map(ink=>color(a,ink)),evidence:ref};
-  }
-  if(step&&m.plan?.[0]?.command===op){
-    const visible=transportPose(m,after,second);
-    if(visible&&poseId(visible)===poseId(step.after))m.plan.shift();
-    else {m.denied[poseId(step.state)+'/'+op]=true;delete m.plan;}
-  }
-}
-
-
-function witnessedTransport(scene: Scene, h: History, o: NativeObservation, rows: NativeRows, remaining: number): Offer | undefined {
-  const model = h.transport;
-  if (!model?.swap || scene.goals.length !== 2 || scene.actors.length !== 2) return;
-  const forecast = chooseTransport(model, rows, remaining, 5000);
-  const plan = model.plan, transport = plan?.[0];
-  if (!forecast || !plan || !transport) return;
-  const [action_ref, locus] = transport.command.split(':');
-  if (!action_ref || !o.available_action_refs.includes(action_ref)) return;
-  const actor = model.inks[transport.state.active];
-  const from = transportCell(model.grid, transport.state.subjects[transport.state.active]);
-  const [x, y] = locus?.split(',').map(Number) ?? [];
-  if (locus && (x === undefined || y === undefined)) return;
-  const step: Step = { actor, from, transport, action: { action_ref, data: x === undefined || y === undefined ? {} : { x, y } },
-    ...(locus ? { select: model.inks[transport.after.active] }
-      : { to: transportCell(model.grid, transport.after.subjects[transport.after.active]) }) };
-  return { ink: scene.active.ink, steps: [step], score: 220, kind: 'bring_subjects_across_observed_support', destinations: scene.goals,
-    supportRoute: { purpose: forecast.purpose, remaining: plan.length, evidence: forecast.evidence } };
-}
-
-function measureTransportExchange(scene:Scene,h:History,o:NativeObservation,remaining:number):Offer|undefined {
-  const m=h.transport;
-  if(!m||m.swap||scene.actors.length!==2||!m.verified.every(Boolean)||Object.keys(m.motors).length!==4)return;
-  const options:Offer[]=[];
-  for(const actor of scene.actors){
-    const peer=scene.actors.find(other=>other.ink!==actor.ink)!;
-    for(const path of walks(scene,h,actor).values())for(const dir of observedDirections(h,actor.ink)){
-      const adjacent=next(path.cell,dir.axis), entry=scene.tiles.get(adjacent);
-      if(!entry?.uniform||entry.passable||entry.pixels[0]===h.shape!.backing)continue;
-      let contact=adjacent, tile:Tile|undefined=entry;
-      while(tile?.uniform&&tile.pixels[0]!==h.shape!.backing){
-        contact=next(contact,dir.axis);
-        if(contact===peer.cell)break;
-        tile=scene.tiles.get(contact);
-      }
-      if(contact===peer.cell||!tile?.object)continue;
-      const test=JSON.stringify(['measure_exchange',actor.ink,path.cell,dir.action,contact,tileKey(tile)]);
-      if(h.guarded.includes(test))continue;
-      const interaction:Step={action:command(dir.action),actor:actor.ink,from:path.cell,contact,tile:tileKey(tile)};
-      const selected=actor.ink===scene.active.ink;
-      const select = actorSwitch(scene, h, actor);
-      options.push({ink:actor.ink,steps:selected?[...path.route,interaction]:[select],kind:'test_observed_object_interaction',
-        test,target:contact,score:100-path.route.length-Number(!selected),
-        supportRoute: { purpose: 'measure_exchange_across_gap', remaining: path.route.length + 1,
-          evidence: [m.selection, dir.evidence, o.observation_ref] } });
-    }
-  }
-  return options.sort((a,b)=>b.score-a.score).find(offer=>offer.steps.length<=remaining);
-}
-
-function coverageBounds(coverage: Coverage, locations: readonly number[]): NativeBox {
-  const sites = locations.map(site => sitePoint(coverage.grid, site));
-  const columns = sites.map(point => point[0]!), rows = sites.map(point => point[1]!);
-  const margin = Math.floor(coverage.grid.pitch / 2);
-  return [Math.min(...columns) - margin, Math.min(...rows) - margin,
-    Math.max(...columns) + margin, Math.max(...rows) + margin];
-}
-
-function occupiedCoverageFrame(coverage: Coverage, frames: readonly NativeRows[]) {
-  const bounds = coverageBounds(coverage, [...coverage.goals, ...coverage.controls, coverage.gate]);
-  const proof = observedCompletionFrame(frames, bounds, frame => {
-    const reading = readCoverage(coverage, frame);
-    return !!reading && coverage.goals.every(site => reading.subjects.includes(site))
-      && coverage.controls.every(site => reading.pieces.includes(site));
-  });
-  return proof ? { resolutionCompletion: proof,
-    reviewEvidence: 'The winning animation shows both pieces on the destination marks while each linked control remains occupied.' } : undefined;
-}
-
-function coverageOpeningFrame(coverage: Coverage, first: NativeRows, frames: readonly NativeRows[]) {
-  const prior = readCoverage(coverage, first);
-  if (!prior) return;
-  const bounds = coverageBounds(coverage, [...coverage.controls, coverage.gate]);
-  return observedCompletionFrame(frames, bounds, frame => {
-    const state = readCoverage(coverage, frame);
-    return !!state && coverageOpeningObserved(coverage, prior, state, first, frame);
-  });
-}
-
 function restoreRoles(h: History, shape: Shape, o: NativeObservation) {
   const commands = [...o.available_action_refs].sort().join(',');
   const motif = JSON.stringify([shape.pitch,shape.mask]);
@@ -2655,328 +4096,105 @@ function restoreRoles(h: History, shape: Shape, o: NativeObservation) {
   const rememberedTrigger=h.trigger??(compatible?previous.trigger:undefined);
   h.transfer={interface:compatible?previous.interface:commands,motif,
     roles:compatible?{...previous.roles,...roles}:roles,directions:h.directions,
+    ...(compatible&&previous.verifiedRoster?{verifiedRoster:previous.verifiedRoster}:{}),
+    ...(compatible&&previous.loadControlContour?{loadControlContour:previous.loadControlContour}:{}),
     ...(rememberedTrigger?{trigger:rememberedTrigger,...(previous?.triggerEvidence?{triggerEvidence:previous.triggerEvidence}:{})}:{}),
     ...(previous?.gateReaction?{gateReaction:previous.gateReaction}:{}),...(previous?.support?{support:previous.support}:{}),
     ...(compatible&&previous.goalColor?{goalColor:previous.goalColor}:{}),
     ...(h.projectionInk!==undefined?{projectionColor:color(o,h.projectionInk)}:{})};
 }
-
-function bindObservedMechanisms(h: History, scene: Scene, o: NativeObservation, mechanisms: readonly ObservedMechanism[]) {
-  if (!h.shape || !h.transfer || !mechanisms.length) return;
-  const { mask, pitch } = h.shape;
-  const silhouette = Array.from({ length: pitch * pitch }, (_, index) => mask.includes(index) ? 1 : 0).join('');
-  const patterns = new Set([...scene.tiles.values()].filter(portable).map(tile => tile.pixels.map(ink => color(o, ink)).join(',')));
-  const compatible = mechanisms.filter(witness => witness.footprint.every(size => size === pitch)
-    && (witness.epoch < o.level_epoch || witness.epoch === o.level_epoch && witness.supportsActor));
-  if (!compatible.length) return;
-  const support = compatible.filter(witness => witness.effect === 'replace_surface' && witness.consumesSubject
-    && witness.context.length === 1 && patterns.has(witness.subject.join(','))
-    && [...scene.tiles.values()].some(tile => tile.uniform && color(o, tile.pixels[0]!) === witness.context[0]));
-  if (!h.transfer.support && support.length === 1) {
-    const witness = support[0]!;
-    h.transfer.support = { medium: witness.context[0]!, pattern: witness.result, subject: witness.subject, evidence: witness.evidence };
-  }
-  for (const witness of support) if (witness.supportsActor) {
-    for (const [cell, tile] of scene.tiles) {
-      if (tile.pixels.length === witness.result.length && tile.pixels.every((ink, index) => color(o, ink) === witness.result[index])) {
-        h.supports[cell] = tileKey(tile);
-      }
-    }
-  }
-  for (const actor of scene.actors) {
-    const tint = color(o, actor.ink);
-    const role = h.roles[actor.ink] ?? { moved: false, contact: false, capacity: 0, effects: {} };
-    for (const witness of compatible) {
-      if (witness.subject[0] !== tint || witness.subject[1] !== silhouette) continue;
-      if (witness.effect === 'translate_actor' && witness.context.length === 1 && o.available_action_refs.includes(witness.context[0]!)) {
-        const axis = witness.result.map(Number) as unknown as Point;
-        if (cardinal.some(candidate => key(candidate) === key(axis))
-          && !(role.controls ?? []).some(known => known.action === witness.context[0] || key(known.axis) === key(axis))) {
-          role.controls = [...(role.controls ?? []), { action: witness.context[0]!, axis, evidence: witness.evidence }];
-          role.moved = true;
-        }
-      }
-      if (!patterns.has(witness.context.join(','))) continue;
-      if (witness.effect === 'push_object') {
-        role.contact = true;
-        role.capacity = Math.max(role.capacity, 1);
-        role.effects.push_object ??= witness.evidence;
-      }
-      if (witness.effect === 'pull_object' && !role.pull) {
-        role.contact = true;
-        role.pull = witness.evidence;
-      }
-    }
-    h.roles[actor.ink] = role;
-    h.transfer.roles[tint] = role;
-  }
+function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_binding?: unknown })[], evidence:string[], h: History) {
+  const strategy=offer.testsAccessTo?'test_effect_to_open_observed_access':offer.kind;
+  const actions=steps.map(step=>step.action), reason=offer.phaseContrast
+    ? 'compare the same command at two distances to test local and distant effects, then verify what releasing the control restores'
+    : offer.battery ? [offer.battery.prediction, offer.battery.recovery].join(' / ').replaceAll('_',' ')
+    : strategy.replaceAll('_',' ');
+  const objectTest=offer.kind==='test_observed_object_interaction'&&offer.target!==undefined;
+  const goal={kind:strategy,scope:o.observation_ref.split(':revision:',1)[0]!,
+    subjects:offer.cargoDestinations?.map(cell=>'cargo_destination@'+cell)??(offer.testsAccessTo?[String(offer.ink),...new Set(offer.testsAccessTo.map(test=>'destination@'+test.goal))]
+      :offer.destinations?.map(cell=>'destination@'+cell)??(objectTest?[String(offer.ink),'object@'+offer.target]:[String(offer.ink)])),
+    parentObjective:'G_official_completion',satisfactionContract:offer.cargoDestinations?'observe_cargo_at_destinations_and_check_official_outcome':offer.testsAccessTo
+      ?'execute_the_contact_and_measure_the_previously_blocked_route':offer.destinations
+      ?'observe_all_matching_destinations_occupied_together_and_check_official_outcome'
+      :objectTest?'execute_contact_with_the_observed_instance_and_measure_its_return':'observe_the_predicted_actor_or_interaction'};
+  const needId=sicNeedId(goal);
+  const id='actor-composition:'+needId;
+  const explainedSteps = steps.map((step, index) => {
+    const survey=h.controlSurvey;
+    const surveyedPassage=survey?.press?.passage;
+    const explanation = step.surveyStep==='release'&&survey&&surveyedPassage ? {
+      why:`Occupying ${boardSquare(survey.control)} changed a foothold and the distant object. Step off the mark to check which of those changes persists.`,
+      expected:`Compare the foothold and the object at ${boardSquare(surveyedPassage)} before and after leaving the mark.`,
+    } : offer.kind==='test_traversal_of_the_released_passage'&&surveyedPassage ? {
+      why:`Releasing the mark left the foothold in place and showed an opening at ${boardSquare(surveyedPassage)}. Follow the route to test access through that square.`,
+      expected:step.to?`Check that the piece reaches ${boardSquare(step.to)} while the mark stays unoccupied.`:undefined,
+    } : survey&&step.circuitTrial===encode(survey.control) ? {
+      why:`The mark at ${boardSquare(survey.control)} shares its outline with a known control. Occupy it to test for an effect on the crossing.`,
+      expected:'Compare nearby surfaces and movable objects before and after occupying the mark.',
+    } : describeActorStep(o, offer, step, index, h);
+    const plannedTest = plannedActorTest(offer, index);
+    const continued = offer.continuesSelection && explanation?.why
+      ? `The click confirmed which piece receives the controls. Continue the intended test with that piece. ${explanation.why}` : explanation?.why;
+    const refutedHere = index === 0 && continued && Object.values(h.relayRefutations ?? {}).includes(o.observation_ref);
+    const revised = refutedHere ? h.relayPreviewRevision===o.observation_ref
+      ? `${h.nearestRelayReflection===o.observation_ref ? 'The visible outline supports only the nearer landing. SIC replans with that restriction.'
+        : 'The visible outline differs from the planned landing. SIC excludes that forecast and replans.'} ${continued}`
+      : `SIC excludes the effect contradicted by the last return and replans from this board. ${continued}` : continued;
+    const deficit = index === 0 && h.relayDestinationDeficit?.observation === o.observation_ref ? h.relayDestinationDeficit : undefined;
+    const topology = deficit
+      ? `With the currently modeled crossings, ${deficit.actors === 0 ? 'no tracked piece can reach' : `only ${deficit.actors} ${deficit.actors === 1 ? 'tracked piece can reach' : 'tracked pieces can reach'}`} the region with ${deficit.goals.length === 1 ? 'the marked site' : 'the marked sites'} at ${deficit.goals.map(cell => boardSquare(decodeCell(cell))).join(' and ')}.`
+      : '';
+    const deferred = index === 0 ? offer.unsupportedProjection : undefined;
+    const deferredWhy = deferred
+      ? `SIC postpones ${observedCommandLabel(deferred.command) ?? deferred.command}. Its outline points to ${boardSquare(deferred.cell)} on the ${colorName(deferred.medium, o.palette ?? [])} surface, where no known foothold is visible.`
+      : '';
+    const why = [topology, deferredWhy, revised].filter(Boolean).join(' ');
+    return { ...step, expected_after: step.to ? point(step.to) : null,
+      resolutionExplanation: explanation || plannedTest || why ? { ...explanation, ...(why ? { why } : {}), ...(plannedTest ? { plannedTest } : {}) } : null };
+  });
+  return {status:'proposed',kind:observedActorCompositionId,actions,steps:explainedSteps,offer,
+    binding:{observation_ref:o.observation_ref,level_epoch:o.level_epoch},routeStartFrame:o.frame_hash,
+    question:{reason,hypothesis_refs:evidence},route_refs:evidence,
+    compositions:[{id,observed:false,open_question:reason,relations:['contributes_to:G_official_completion']}],
+    sicSituationCard:{mode:offer.kind.startsWith('bring_')?'solving':'exploration',strategy,need:reason,situation:reason,evidence},
+    sicLocalDecision:{strategy,objective:{id,label:reason,parent:'G_official_completion'},need:{...goal,id:needId,status:'assigned',evidence}},
+    bundle_template:{operation_key:'OP18',composition_ref:id,objective_ref:'G_official_completion',purpose:reason,
+      preconditions:{},preserve_refs:[],evidence,actions,outcome_guard:{path:['value'],contains:id}}};
 }
+type RemoteExchange = { action: string; offsets: readonly [Point, Point]; patterns: readonly [string, string]; evidence: string };
+
 function appearance(observation: NativeObservation, ink: number): string {
   const name = observation.palette && colorName(ink, observation.palette);
   return name && !name.startsWith('color ') ? name + ' piece' : 'selected piece';
 }
 
+type AccessPlan = { readonly source: NativeBox; readonly footing: NativeBox; readonly landing: NativeBox; readonly evidence: string;
+  readonly region: string; readonly remaining: number; readonly committing: boolean; readonly crossing?: true; readonly completes: boolean };
+
+type AccessControlTrial = { control: Cell; accent: number; medium: number; panels: readonly { cell: Cell; frame: number }[] };
+
+type ControlSurvey = { control: Cell; accent: number; ref: string;
+  press?: { support: Cell; passage: Cell; closed: string; evidence: string };
+  opening?: { glyph: string; evidence: string }; crossing?: string };
+
+type ExchangeTrial = { cells: ExchangePair; glyphs: readonly [string, string]; sample: RemoteExchange };
+
+type ExchangePair = readonly [Cell, Cell];
+
+type InterruptedApproach = { approach: Approach; ink: number; remaining: number; landing: Cell; evidence: string };
+
+type Approach = { kind: 'contact' | 'alignment'; binding: string };
+
+type FailedApproach = { prefix: string[]; interruption: InterruptedApproach };
+
+type ControlContrast = { control: Cell; gate: Cell };
+
+type TransferAlignment = { mirror: Cell; stance: Cell; destination: Cell; placement?: Cell; gain?: number;
+  distanceToMarks?: number; clear?: readonly Cell[] };
+
 function boardSquare(cell: Cell) {
   const [x, y] = point(cell);
   return `row ${y + 1}, column ${x + 1}`;
-}
-
-function reflectionSpan(mirror: Cell, origin: Cell, landing: Cell): string {
-  const [mx, my] = point(mirror);
-  const [ox, oy] = point(origin), [lx, ly] = point(landing);
-  const departure = [ox - mx, oy - my] as const;
-  const arrival = [lx - mx, ly - my] as const;
-  const horizontalDeparture = departure[1] === 0;
-  const offset = horizontalDeparture ? departure[0] : departure[1];
-  const reflected = horizontalDeparture ? arrival[1] : arrival[0];
-  if (!offset || Math.abs(offset) !== Math.abs(reflected) || (horizontalDeparture ? arrival[0] : arrival[1])) return '';
-  const originSide = horizontalDeparture ? (offset > 0 ? 'right' : 'left') : (offset > 0 ? 'below' : 'above');
-  const landingSide = horizontalDeparture ? (reflected > 0 ? 'below' : 'above') : (reflected > 0 ? 'right' : 'left');
-  const relative = (side: string) => side === 'left' || side === 'right' ? `to its ${side}` : `${side} it`;
-  const distance = Math.abs(offset);
-  return ` Starting ${distance} ${distance === 1 ? 'cell' : 'cells'} ${relative(originSide)} would send the piece just as far ${relative(landingSide)}.`;
-}
-
-const relaySquare = (cell: number) => boardSquare(decodeCell(cell));
-const cellsNamed = (cells: readonly number[]) => cells.map(relaySquare).join(' and ');
-
-const controlPlanTitles: Readonly<Record<string, string>> = {
-  [reflectedControlAccess]: 'Use the visible reflection to give the other piece access',
-  [reserveSpanApproach]: 'Build a foothold beside the possible crossing',
-  [releaseForSharedDestinations]: 'Release the control to complete both placements',
-  test_movement_after_preserving_destination: 'Test movement while the other piece stays on its marked destination',
-  approach_frontier_of_preserved_destination: 'Approach the nearest reachable edge with the selected piece',
-  test_matching_control_for_remaining_access: 'Test the mark that may open access to the other destination',
-  test_exchange_from_isolated_region: 'Bring the isolated piece into the shared region by exchange',
-  test_reflector_move_for_access: 'Test moving the diagonal piece to reach the far side',
-  verify_gate_release_on_blocking_object: 'Test whether releasing the marked control clears an obstruction',
-  place_weight_for_shared_gate: 'Keep the linked passage available with an object on the control',
-  hold_relay_gate_with_observed_load: 'Hold the marked control with a movable object',
-  compare_release_of_the_tested_control: 'Measure what changes when the tested mark is released',
-  test_traversal_of_the_released_passage: 'Test whether the opened passage can be entered',
-};
-
-function actorSelectionReason(offer: Offer, index: number, actor: string) {
-  if (offer.kind === 'resume_movement_measurement_after_control_test') {
-    return `The previous click confirmed that the other piece can be selected. Return control to the ${actor}, whose movement is already observed, to measure the remaining directions from its last observed position.`;
-  }
-  if (offer.preserveDestination) {
-    return `A piece already occupies the marked destination at ${boardSquare(offer.preserveDestination)}. Another destination is still open. Test whether clicking the ${actor} transfers control while preserving that placement.`;
-  }
-  if (offer.selectionTargets) {
-    const count = offer.selectionTargets.length;
-    return `The board shows ${count} matching destinations and ${count} similar pieces. The controls already moved one piece. Test whether clicking the ${actor} transfers control before deciding which piece can reach each destination.`;
-  }
-  const intended = offer.steps[index]!.select;
-  const follow = offer.steps.slice(index + 1).filter(step => step.select === undefined && step.actor === intended);
-  const release = follow.find(step => step.clearLinkedObstruction !== undefined);
-  if (release?.clearLinkedObstruction !== undefined) return `The ${actor} occupies the control at ${boardSquare(release.from)}. The planned move takes it away to test whether the obstruction at ${boardSquare(release.clearLinkedObstruction)} clears.`;
-  if (offer.target !== undefined && (offer.kind === 'place_weight_for_shared_gate' || offer.kind === 'hold_relay_gate_with_observed_load')) {
-    return `The route uses the ${actor} to place a movable object on the control at ${boardSquare(offer.target)}. Holding it with an object can leave the passage available while the pieces move elsewhere.`;
-  }
-  const movement = follow.find(step => step.loads?.from.length && step.loads.to.length);
-  if (movement?.loads) {
-    const source = movement.loads.from.find(cell => !movement.loads!.to.includes(cell));
-    const destination = movement.loads.to.find(cell => !movement.loads!.from.includes(cell));
-    if (source && destination) return `The route uses the ${actor} to move the objects, freeing ${boardSquare(source)} and filling ${boardSquare(destination)}. Confirm its selection before trying that move.`;
-  }
-  return follow[0]?.to ? `The next planned move uses the ${actor} to reach ${boardSquare(follow[0].to)}. Check that it receives the controls before starting the move.`
-    : `Select the ${actor} for the next test and confirm that the controls now apply to it.`;
-}
-
-function reflectedRoute(field: RelayField | undefined, relay: RelayStep, origin: number, landing: number) {
-  for (const [index, center] of relay.before.reflectors.entries()) {
-    const arms = field?.arms[index];
-    if (arms?.length !== 2) continue;
-    for (const [departure, arrival] of [arms, [...arms].reverse()]) {
-      const span = (origin - center) / departure!;
-      if (Number.isInteger(span) && span > 0 && center + span * arrival! === landing) {
-        return { center, departure: departure!, arrival: arrival!, span };
-      }
-    }
-  }
-}
-
-type LinkedFieldChange = {
-  cell: number;
-  subject: 'passage' | 'platform';
-  effect: 'open' | 'close' | 'become available' | 'retract';
-};
-
-function groupLinkedFieldChanges(changes: readonly LinkedFieldChange[]) {
-  const grouped = new Map<string, Omit<LinkedFieldChange, 'cell'> & { cells: number[] }>();
-  for (const { cell, subject, effect } of changes) {
-    const key = `${subject}:${effect}`;
-    const group = grouped.get(key) ?? { subject, effect, cells: [] };
-    group.cells.push(cell);
-    grouped.set(key, group);
-  }
-  return [...grouped.values()];
-}
-
-const linkedFieldCount = ({ subject, cells }: ReturnType<typeof groupLinkedFieldChanges>[number]) =>
-  `${cells.length} ${subject}${cells.length === 1 ? '' : 's'}`;
-
-function linkedFieldSites(cells: readonly number[]) {
-  if (cells.length < 2) return cells.map(relaySquare).join(' · ');
-  const ordered = [...cells].sort((a, b) => a - b);
-  const first = ordered[0]!, last = ordered[ordered.length - 1]!;
-  const firstRow = Math.floor(first / 64) + 1, lastRow = Math.floor(last / 64) + 1;
-  const firstColumn = first % 64 + 1, lastColumn = last % 64 + 1;
-  if (ordered.every((cell, index) => cell === first + 64 * index)) return `rows ${firstRow}–${lastRow} in column ${firstColumn}`;
-  if (firstRow === lastRow && ordered.every((cell, index) => cell === first + index)) {
-    return `columns ${firstColumn}–${lastColumn} in row ${firstRow}`;
-  }
-  return ordered.map(relaySquare).join(' · ');
-}
-
-function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string) {
-  const relay = step.relay, platform = step.platform;
-  if (!relay && !platform) return undefined;
-  const trial = step.circuitTrial ?? h.circuitTarget;
-  const transfer = relay?.projected ?? platform?.projected ?? [];
-  const sources = relay?.before.loads ?? platform!.before.loads;
-  const loaded = (relay?.after.loads ?? platform!.after.loads).filter(cell => !sources.includes(cell));
-  const supports = relay?.after.supports.filter(cell => !relay.before.supports.includes(cell)) ?? [];
-  const held = relay && (h.relayField?.platforms ?? []).find(mark => !relay.before.supports.includes(mark.cell)
-    && relayPlatformAvailable(mark, relay.before) && relayControlOccupied(relay.before, mark.control));
-  const relaySuffix = relay && h.relay?.slice(h.relay.indexOf(relay) + 1);
-  const platformSuffix = platform && h.platformPlan?.slice(h.platformPlan.indexOf(platform) + 1);
-  const relayTransfer = relay && relaySuffix?.find(next => next.projected.length
-    && next.before.actors[relay.actor] !== next.after.actors[relay.actor]);
-  const platformTransfer = platformSuffix?.find(next => next.projected.length
-    && next.before.actor !== next.after.actor);
-  const alignment = relayTransfer && relay ? relayTransfer.before.actors[relay.actor] : platformTransfer?.before.actor;
-  const destinations = offer.destinations ?? h.relayField?.goals.map(decodeCell)
-    ?? (h.platformField ? [decodeCell(h.platformField.goal)] : []);
-  const actorLanding = step.to && step.to !== step.from ? encode(step.to) : undefined;
-  const departure = encode(step.from);
-  const swap = relay && actorLanding !== undefined && (
-    (relay.before.loads.includes(actorLanding) && relay.after.loads.includes(departure))
-      ? 'object'
-      : relay.before.actors.some((cell, index) => index !== relay.actor && cell === actorLanding && relay.after.actors[index] === departure)
-        ? 'other piece' : undefined);
-  const reflection = transfer.length === 1 && transfer[0] === actorLanding && actorLanding !== undefined && relay
-    ? reflectedRoute(h.relayField, relay, encode(step.from), actorLanding) : undefined;
-  const purpose = offer.kind === reflectedControlAccess || offer.kind === reserveSpanApproach || offer.kind === releaseForSharedDestinations
-    ? controlPlanTitles[offer.kind]
-    : offer.kind === 'cross_while_the_observed_platforms_are_held' ? 'Reach the far side while the other piece holds the crossing'
-    : offer.kind === 'prepare_reserved_loads_and_hold_crossing' ? 'Put the crossing under control and leave room to move the weights'
-    : offer.kind === 'load_the_platforms_for_permanent_crossing' ? 'Put weights on the temporary crossing'
-      : offer.kind === 'release_control_to_build_permanent_crossing' ? 'Turn the weighted crossing into permanent footholds'
-        : trial !== undefined ? 'Test the effect of holding the linked control'
-          : offer.kind === 'complete_destinations_after_permanent_crossing' ? 'Reach the marked destinations over the stable crossing'
-            : transfer.length ? 'Use the measured reflection to move the aligned pieces' : 'Advance the route to a marked destination';
-  let why: string;
-  if (offer.kind === releaseForSharedDestinations && relay && held && !relayPlatformAvailable(held,relay.after)) {
-    const finalTransfer = h.relay?.find(next => next.projected.length && next.before.actors.some((cell, i) => cell !== next.after.actors[i]));
-    why = `The search found no route to both marked destinations with the control at ${relaySquare(held.control)} held. The selected route releases it${finalTransfer
-      ? ` and uses a later reflection to reach ${cellsNamed(finalTransfer.projected)}` : ''}.`;
-  }
-  else if (offer.kind === reserveSpanApproach && relay) {
-    const projected = h.relay?.at(-1)?.after.supports.find(cell => !relay.before.supports.includes(cell));
-    const gap = projected === undefined ? '' : ` at ${relaySquare(projected)}`;
-    why = supports.length ? `The reflection outline leads to the gap beside the patterned surfaces${gap}. Send the weight there and check whether it becomes a foothold.`
-      : loaded.length ? `Move the weight to ${cellsNamed(loaded)} to line it up with the reflection toward the gap${gap}.`
-        : `Approach the weight while both pieces still share access. The plan places the weight beside the possible crossing${gap} so the other piece can use it later.`;
-  }
-  else if (offer.kind === reflectedControlAccess && actorLanding !== undefined) {
-    const link = h.relay?.at(-1);
-    if (transfer.length) why = `The other piece still has no walking route to the platforms. The visible reflection places the ${actor} at ${relaySquare(actorLanding)}, where the other piece can reach it with its measured exchange. Taking that reflection releases the control at ${boardSquare(step.from)}.`;
-    else if (swap) why = `The two pieces are now aligned. Use the measured exchange to bring the ${actor} to ${relaySquare(actorLanding)}, beyond its previous walking region.`;
-    else {
-      const stance = link?.before.actors[link.actor];
-      const destination = link?.after.actors[link.actor];
-      why = stance !== undefined && destination !== undefined
-        ? `Move the ${actor} to ${relaySquare(stance)} to line it up with the other piece at ${relaySquare(destination)}. This prepares an exchange across the gap.`
-        : `Continue the approach to ${relaySquare(actorLanding)} for the planned exchange.`;
-    }
-  }
-  else if (step.circuitTrial !== undefined) why = held && offer.kind === 'cross_on_held_platforms_and_test_control'
-    ? `The planner found a route to the untested control at ${relaySquare(step.circuitTrial)} with the crossing held. Occupy it to see which passages change.`
-    : `Holding the control at ${relaySquare(step.circuitTrial)} lets SIC compare the passages before and after this test.`;
-  else if (offer.kind === 'cross_while_the_observed_platforms_are_held' && held) why =
-    `The piece at ${relaySquare(held.control)} is holding the control that keeps the platforms available. Send the other piece toward a marked destination while that control stays occupied.`;
-  else if (offer.kind === 'prepare_reserved_loads_and_hold_crossing') {
-    const holder = h.relay?.at(-1)?.actor;
-    const inks = h.shape?.inks ?? [];
-    const assigned = holder === undefined ? undefined : h.roles[inks[holder]!];
-    const control = holder === undefined ? undefined : h.relay?.at(-1)?.after.actors[holder];
-    const pusher = inks.some((ink, index) => index !== holder && h.roles[ink]?.effects.push_object);
-    why = control !== undefined && h.relayField?.platforms?.some(mark=>mark.control===control)
-      && relay?.actor === holder && assigned?.exchange?.cargo && !assigned.effects.push_object && pusher
-      ? `The piece with a measured exchange heads for the control at ${relaySquare(control)}. This keeps the piece with a measured push free to move the weights.`
-      : 'The route needs the linked crossing to stay available while a second piece reaches the weights. This move prepares that arrangement.';
-  }
-  else if (offer.kind === 'load_the_platforms_for_permanent_crossing') why = held
-    ? `The control at ${relaySquare(held.control)} keeps the temporary crossing available. Use that time to position the weights before releasing it.`
-    : 'The plan needs weights on the temporary platforms so the crossing can survive a change of control state.';
-  else if (offer.kind === 'release_control_to_build_permanent_crossing') why = 'The temporary crossing has been loaded. Releasing its control tests whether the weights turn into footholds that stay available.';
-  else if (trial !== undefined) why = `The route reaches the available test at ${relaySquare(trial)}. Earlier steps preserve the access it needs.`;
-  else if (supports.length) why = h.transfer?.support
-    ? 'An earlier placement showed how a weight can form a foothold on a matching surface. This move applies that effect to extend the crossing.'
-    : 'The model predicts that placing a weight here can form a foothold. Test that effect to see whether it extends the route.';
-  else if (swap) why = `Use the measured exchange to switch the ${actor} with the ${swap} at ${boardSquare(step.to!)}. This advances the route toward the marked destinations.`;
-  else if (reflection) why =
-    `From ${boardSquare(step.from)}, the reflection around the diagonal piece at ${relaySquare(reflection.center)} projects the ${actor} to ${boardSquare(step.to!)}${destinations.includes(step.to!) ? ', on a marked destination' : ''}.`;
-  else if (transfer.length) why = `The measured reflection predicts ${transfer.length === 1 ? 'a landing' : 'landings'} at ${cellsNamed(transfer)} from the current arrangement.`;
-  else if (loaded.length) why = `This move prepares the route by shifting the ${loaded.length === 1 ? 'weight' : 'weights'} to ${cellsNamed(loaded)}.`;
-  else if (held && relayControlOccupied(relay!.after, held.control)) why = `The control at ${relaySquare(held.control)} keeps an available crossing in the model. Continue toward a marked destination while it stays held.`;
-  else if (step.to && destinations.includes(step.to)) why = `The measured move reaches the marked destination at ${boardSquare(step.to)}.`;
-  else if (alignment !== undefined) why = `The later reflection needs the ${actor} aligned at ${relaySquare(alignment)}. This move follows the approach to that square.`;
-  else {
-    const endpoint = relay ? relaySuffix?.at(-1)?.after.actors[relay.actor] : platformSuffix?.at(-1)?.after.actor;
-    const path = relay && h.relayField?.gates.find(gate => gate.cell === relay.after.actors[relay.actor]
-      && !relayGateClosed(gate, relay.before, h.relayField!.plate));
-    const peer = relay?.after.actors.find((cell, i) => i !== relay.actor && cell === relay.before.actors[i]);
-    if (path) why = `This move goes through the passage at ${relaySquare(path.cell)}, which is open in the current arrangement.`;
-    else if (endpoint !== undefined && destinations.includes(decodeCell(endpoint))) {
-      const moves = relay ? relaySuffix!.filter(next => next.before.actors[relay.actor] !== next.after.actors[relay.actor]).length
-        : platformSuffix!.filter(next => next.before.actor !== next.after.actor).length;
-      why = `This step takes the ${actor} to ${boardSquare(step.to!)}. The route needs ${moves} more ${moves === 1 ? 'move' : 'moves'} of this piece to reach the marked destination at ${relaySquare(endpoint)}.`;
-    } else if (peer !== undefined) why = `Move the ${actor} to ${boardSquare(step.to!)} while the other piece stays at ${relaySquare(peer)} for this step.`;
-    else why = `The projected route advances through ${boardSquare(step.to!)}${endpoint === undefined ? '' : ` toward ${relaySquare(endpoint)}`}.`;
-  }
-
-  const expected = [step.to === step.from ? `The ${actor} should stay on its present square.`
-    : `Check the ${actor} at ${boardSquare(step.to!)}.`];
-  const otherLandings = transfer.filter(cell => cell !== actorLanding);
-  if (swap) expected.push(`Check that the ${swap} appears at the ${actor}’s previous square, ${boardSquare(step.from)}.`);
-  else if (otherLandings.length) expected.push(`Check the reflected ${otherLandings.length === 1 ? 'piece' : 'pieces'} at ${cellsNamed(otherLandings)}.`);
-  else if (loaded.length) expected.push(`Check the ${loaded.length === 1 ? 'weight' : 'weights'} at ${cellsNamed(loaded)}.`);
-  if (supports.length) expected.push(`Check for ${supports.length === 1 ? 'a stable foothold' : 'stable footholds'} at ${cellsNamed(supports)}.`);
-  const changes: LinkedFieldChange[] = [];
-  if (step.circuitTrial !== undefined || step.pressureTrial) expected.push('Check which passages or platforms change while the control is held.');
-  else if (relay && h.relayField) {
-    for (const gate of h.relayField.gates) {
-      const prior = relayGateClosed(gate, relay.before, h.relayField.plate);
-      if (prior !== relayGateClosed(gate, relay.after, h.relayField.plate)) {
-        changes.push({ cell: gate.cell, subject: 'passage', effect: prior ? 'open' : 'close' });
-      }
-    }
-    for (const mark of h.relayField.platforms ?? []) {
-      const available = relayPlatformAvailable(mark, relay.after);
-      if (!relay.after.supports.includes(mark.cell) && available !== relayPlatformAvailable(mark, relay.before)) {
-        changes.push({ cell: mark.cell, subject: 'platform', effect: available ? 'become available' : 'retract' });
-      }
-    }
-  } else if (platform && h.platformField) {
-    for (const mark of h.platformField.platforms) {
-      const available = platformAvailable(mark, platform.after);
-      if (available !== platformAvailable(mark, platform.before)) {
-        changes.push({ cell: mark.cell, subject: 'platform', effect: available ? 'become available' : 'retract' });
-      }
-    }
-  }
-  const singular = { open: 'opens', close: 'closes', 'become available': 'becomes available', retract: 'retracts' };
-  const detailed = [...expected, ...changes.map(({ cell, subject, effect }) =>
-    `Check whether the ${subject} at ${relaySquare(cell)} ${singular[effect]}.`)].join(' ');
-  if (detailed.length <= maximumResolutionExplanationLength) return { purpose, why, expected: detailed };
-  const groups = groupLinkedFieldChanges(changes);
-  const compact = [...expected, ...groups.map(group =>
-    `Check the ${linkedFieldCount(group)} predicted to ${group.effect} at ${linkedFieldSites(group.cells)}.`)].join(' ');
-  return { purpose, why, expected: compact.length <= maximumResolutionExplanationLength ? compact
-    : [...expected, ...groups.map(group => `Check the ${linkedFieldCount(group)} predicted to ${group.effect}.`)].join(' ') };
 }
 
 function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index: number, h: History) {
@@ -3155,6 +4373,11 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
     const selection = h.selections[step.actor];
     const verifyMovement = selection && !h.roles[step.actor]?.moved;
     const input = observedCommandLabel(step.action.action_ref) ?? 'This command';
+    const contact = h.deferredContact;
+    if (contact) return { mode: 'measurement',
+      why: `The other piece can still approach the object at ${boardSquare(contact.target)}. Test ${input} with the selected piece while its possible moves leave that approach clear.`,
+      expected: 'Measure the displacement, then check that the other piece, object and approach are still visible.',
+      evidence: [contact.evidence] };
     if (offer.preserveDestination) return { mode: 'measurement',
       why: `The selected piece has reached the closest reachable square to the remaining destination. Test ${input} from here before moving the piece already on ${boardSquare(offer.preserveDestination)}.`,
       expected: 'Check whether the selected piece, a visible object or the passage changes, and whether the other destination stays occupied.' };
@@ -3249,201 +4472,532 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
   return undefined;
 }
 
-function changedApproach(p: Proposal, index: number, scene: Scene, observation: NativeObservation): InterruptedApproach | undefined {
-  const step = p.steps[index], upcoming = p.steps[index + 1];
-  const approach = p.offer.approach;
-  if (!approach || observation.state !== 'NOT_FINISHED' || !step?.to || !upcoming?.to || upcoming.tile === undefined
-    || scene.active.cell !== step.to || scene.active.cell !== upcoming.from || scene.active.ink !== upcoming.actor
-    || !scene.tiles.has(upcoming.to) || tileKey(scene.tiles.get(upcoming.to)) === upcoming.tile) return;
-  return { approach, ink: upcoming.actor, remaining: p.offer.steps.length - index - 1,
-    landing: upcoming.to, evidence: observation.observation_ref };
+function coverageSite(site: number, coverage: Coverage, shape: Shape): Cell {
+  const [x, y] = sitePoint(coverage.grid, site) as [number, number];
+  return key([Math.floor((x - shape.phase[0]) / shape.pitch), Math.floor((y - shape.phase[1]) / shape.pitch)]);
 }
 
-const changedApproachResult = 'The next square on the route changed appearance. SIC must check it on the updated board before proceeding.';
+const exploratoryCoverage = (step: TransportForecast) => step.purpose === 'measure_direction_for_coverage';
 
-function describeActorReturn(o: NativeObservation, step: Step, prior: Scene, current: Scene, matched: boolean): string {
-  const actor = prior.actors.find(piece => piece.ink === step.actor);
-  const after = current.actors.find(piece => piece.ink === step.actor);
-  if (step.select !== undefined) return current.active.ink === step.select
-    ? 'The selection mark identified the ' + appearance(o, step.select) + ' after the click.'
-    : 'The selection mark did not identify the intended piece.';
-  if (!actor || !after) return 'The original piece could not be tracked across the two boards.';
-  const [x,y] = point(actor.cell), [nextX,nextY] = point(after.cell);
-  const distance = Math.abs(nextX-x) + Math.abs(nextY-y);
-  const direction = nextX === x ? (nextY > y ? 'down' : 'up') : nextY === y ? (nextX > x ? 'right' : 'left') : null;
-  const name = 'The ' + appearance(o, step.actor);
-  const movement = !distance ? name + ' stayed on its square.'
-    : direction ? name + ' moved ' + distance + (distance === 1 ? ' square ' : ' squares ') + direction + '.'
-      : name + ' changed position.';
-  if (step.expectedActors?.length && matched) return 'Each piece in the projected transfer reached its expected square.';
-  if ((step.loads || step.cargoReceipt || step.reflectorMove) && matched) return movement + ' The object reached its expected position.';
-  if (step.to && after.cell !== step.to) return movement + ' The piece did not reach the predicted square.';
-  if (!distance && actor.marker !== after.marker) return movement + ' Its selection mark changed.';
-  return movement;
+function reflectionSpan(mirror: Cell, origin: Cell, landing: Cell): string {
+  const [mx, my] = point(mirror);
+  const [ox, oy] = point(origin), [lx, ly] = point(landing);
+  const departure = [ox - mx, oy - my] as const;
+  const arrival = [lx - mx, ly - my] as const;
+  const horizontalDeparture = departure[1] === 0;
+  const offset = horizontalDeparture ? departure[0] : departure[1];
+  const reflected = horizontalDeparture ? arrival[1] : arrival[0];
+  if (!offset || Math.abs(offset) !== Math.abs(reflected) || (horizontalDeparture ? arrival[0] : arrival[1])) return '';
+  const originSide = horizontalDeparture ? (offset > 0 ? 'right' : 'left') : (offset > 0 ? 'below' : 'above');
+  const landingSide = horizontalDeparture ? (reflected > 0 ? 'below' : 'above') : (reflected > 0 ? 'right' : 'left');
+  const relative = (side: string) => side === 'left' || side === 'right' ? `to its ${side}` : `${side} it`;
+  const distance = Math.abs(offset);
+  return ` Starting ${distance} ${distance === 1 ? 'cell' : 'cells'} ${relative(originSide)} would send the piece just as far ${relative(landingSide)}.`;
 }
 
-function describeLinkedReturn(o: NativeObservation, h: History, step: Step, prior: Scene, scene: Scene, matched: boolean, relayVerified: boolean) {
-  const movement = describeActorReturn(o, step, prior, scene, matched);
-  const preparation = [movement];
-  const controls = new Set([...prior.plates, ...scene.plates]);
-  for (const control of controls) {
-    const pressed = pressureHeld(scene, control);
-    if (pressed !== pressureHeld(prior, control)) preparation.push(`The control at ${boardSquare(control)} ${pressed ? 'is now held' : 'was released'}.`);
+const cellsNamed = (cells: readonly number[]) => cells.map(relaySquare).join(' and ');
+
+const relaySquare = (cell: number) => boardSquare(decodeCell(cell));
+
+function actorSelectionReason(offer: Offer, index: number, actor: string) {
+  if (offer.kind === 'resume_movement_measurement_after_control_test') {
+    return `The previous click confirmed that the other piece can be selected. Return control to the ${actor}, whose movement is already observed, to measure the remaining directions from its last observed position.`;
   }
+  if (offer.preserveDestination) {
+    return `A piece already occupies the marked destination at ${boardSquare(offer.preserveDestination)}. Another destination is still open. Test whether clicking the ${actor} transfers control while preserving that placement.`;
+  }
+  if (offer.selectionTargets) {
+    const count = offer.selectionTargets.length;
+    return `The board shows ${count} matching destinations and ${count} similar pieces. The controls already moved one piece. Test whether clicking the ${actor} transfers control before deciding which piece can reach each destination.`;
+  }
+  const intended = offer.steps[index]!.select;
+  const follow = offer.steps.slice(index + 1).filter(step => step.select === undefined && step.actor === intended);
+  const release = follow.find(step => step.clearLinkedObstruction !== undefined);
+  if (release?.clearLinkedObstruction !== undefined) return `The ${actor} occupies the control at ${boardSquare(release.from)}. The planned move takes it away to test whether the obstruction at ${boardSquare(release.clearLinkedObstruction)} clears.`;
+  if (offer.target !== undefined && (offer.kind === 'place_weight_for_shared_gate' || offer.kind === 'hold_relay_gate_with_observed_load')) {
+    return `The route uses the ${actor} to place a movable object on the control at ${boardSquare(offer.target)}. Holding it with an object can leave the passage available while the pieces move elsewhere.`;
+  }
+  const movement = follow.find(step => step.loads?.from.length && step.loads.to.length);
+  if (movement?.loads) {
+    const source = movement.loads.from.find(cell => !movement.loads!.to.includes(cell));
+    const destination = movement.loads.to.find(cell => !movement.loads!.from.includes(cell));
+    if (source && destination) return `The route uses the ${actor} to move the objects, freeing ${boardSquare(source)} and filling ${boardSquare(destination)}. Confirm its selection before trying that move.`;
+  }
+  return follow[0]?.to ? `The next planned move uses the ${actor} to reach ${boardSquare(follow[0].to)}. Check that it receives the controls before starting the move.`
+    : `Select the ${actor} for the next test and confirm that the controls now apply to it.`;
+}
+
+function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string) {
+  const relay = step.relay, platform = step.platform;
+  if (!relay && !platform) return undefined;
+  const trial = step.circuitTrial ?? h.circuitTarget;
+  const transfer = relay?.projected ?? platform?.projected ?? [];
+  const sources = relay?.before.loads ?? platform!.before.loads;
+  const loaded = (relay?.after.loads ?? platform!.after.loads).filter(cell => !sources.includes(cell));
+  const supports = relay?.after.supports.filter(cell => !relay.before.supports.includes(cell)) ?? [];
+  const held = relay && (h.relayField?.platforms ?? []).find(mark => !relay.before.supports.includes(mark.cell)
+    && relayPlatformAvailable(mark, relay.before) && relayControlOccupied(relay.before, mark.control));
+  const relaySuffix = relay && h.relay?.slice(h.relay.indexOf(relay) + 1);
+  const platformSuffix = platform && h.platformPlan?.slice(h.platformPlan.indexOf(platform) + 1);
+  const relayTransfer = relay && relaySuffix?.find(next => next.projected.length
+    && next.before.actors[relay.actor] !== next.after.actors[relay.actor]);
+  const platformTransfer = platformSuffix?.find(next => next.projected.length
+    && next.before.actor !== next.after.actor);
+  const alignment = relayTransfer && relay ? relayTransfer.before.actors[relay.actor] : platformTransfer?.before.actor;
+  const destinations = offer.destinations ?? h.relayField?.goals.map(decodeCell)
+    ?? (h.platformField ? [decodeCell(h.platformField.goal)] : []);
+  const actorLanding = step.to && step.to !== step.from ? encode(step.to) : undefined;
+  const departure = encode(step.from);
+  const swap = relay && actorLanding !== undefined && (
+    (relay.before.loads.includes(actorLanding) && relay.after.loads.includes(departure))
+      ? 'object'
+      : relay.before.actors.some((cell, index) => index !== relay.actor && cell === actorLanding && relay.after.actors[index] === departure)
+        ? 'other piece' : undefined);
+  const reflection = transfer.length === 1 && transfer[0] === actorLanding && actorLanding !== undefined && relay
+    ? reflectedRoute(h.relayField, relay, encode(step.from), actorLanding) : undefined;
+  const purpose = offer.kind === reflectedControlAccess || offer.kind === reserveSpanApproach || offer.kind === releaseForSharedDestinations
+    ? controlPlanTitles[offer.kind]
+    : offer.kind === 'cross_while_the_observed_platforms_are_held' ? 'Reach the far side while the other piece holds the crossing'
+    : offer.kind === 'prepare_reserved_loads_and_hold_crossing' ? 'Put the crossing under control and leave room to move the weights'
+    : offer.kind === 'load_the_platforms_for_permanent_crossing' ? 'Put weights on the temporary crossing'
+      : offer.kind === 'release_control_to_build_permanent_crossing' ? 'Turn the weighted crossing into permanent footholds'
+        : trial !== undefined ? 'Test the effect of holding the linked control'
+          : offer.kind === 'complete_destinations_after_permanent_crossing' ? 'Reach the marked destinations over the stable crossing'
+            : transfer.length ? 'Use the measured reflection to move the aligned pieces' : 'Advance the route to a marked destination';
+  let why: string;
+  if (offer.kind === releaseForSharedDestinations && relay && held && !relayPlatformAvailable(held,relay.after)) {
+    const finalTransfer = h.relay?.find(next => next.projected.length && next.before.actors.some((cell, i) => cell !== next.after.actors[i]));
+    why = `The search found no route to both marked destinations with the control at ${relaySquare(held.control)} held. The selected route releases it${finalTransfer
+      ? ` and uses a later reflection to reach ${cellsNamed(finalTransfer.projected)}` : ''}.`;
+  }
+  else if (offer.kind === reserveSpanApproach && relay) {
+    const projected = h.relay?.at(-1)?.after.supports.find(cell => !relay.before.supports.includes(cell));
+    const gap = projected === undefined ? '' : ` at ${relaySquare(projected)}`;
+    why = supports.length ? `The reflection outline leads to the gap beside the patterned surfaces${gap}. Send the weight there and check whether it becomes a foothold.`
+      : loaded.length ? `Move the weight to ${cellsNamed(loaded)} to line it up with the reflection toward the gap${gap}.`
+        : `Approach the weight while both pieces still share access. The plan places the weight beside the possible crossing${gap} so the other piece can use it later.`;
+  }
+  else if (offer.kind === reflectedControlAccess && actorLanding !== undefined) {
+    const link = h.relay?.at(-1);
+    if (transfer.length) why = `The other piece still has no walking route to the platforms. The visible reflection places the ${actor} at ${relaySquare(actorLanding)}, where the other piece can reach it with its measured exchange. Taking that reflection releases the control at ${boardSquare(step.from)}.`;
+    else if (swap) why = `The two pieces are now aligned. Use the measured exchange to bring the ${actor} to ${relaySquare(actorLanding)}, beyond its previous walking region.`;
+    else {
+      const stance = link?.before.actors[link.actor];
+      const destination = link?.after.actors[link.actor];
+      why = stance !== undefined && destination !== undefined
+        ? `Move the ${actor} to ${relaySquare(stance)} to line it up with the other piece at ${relaySquare(destination)}. This prepares an exchange across the gap.`
+        : `Continue the approach to ${relaySquare(actorLanding)} for the planned exchange.`;
+    }
+  }
+  else if (step.circuitTrial !== undefined) why = held && offer.kind === 'cross_on_held_platforms_and_test_control'
+    ? `The planner found a route to the untested control at ${relaySquare(step.circuitTrial)} with the crossing held. Occupy it to see which passages change.`
+    : `Holding the control at ${relaySquare(step.circuitTrial)} lets SIC compare the passages before and after this test.`;
+  else if (offer.kind === 'cross_while_the_observed_platforms_are_held' && held) why =
+    `The piece at ${relaySquare(held.control)} is holding the control that keeps the platforms available. Send the other piece toward a marked destination while that control stays occupied.`;
+  else if (offer.kind === 'prepare_reserved_loads_and_hold_crossing') {
+    const holder = h.relay?.at(-1)?.actor;
+    const inks = h.shape?.inks ?? [];
+    const assigned = holder === undefined ? undefined : h.roles[inks[holder]!];
+    const control = holder === undefined ? undefined : h.relay?.at(-1)?.after.actors[holder];
+    const pusher = inks.some((ink, index) => index !== holder && h.roles[ink]?.effects.push_object);
+    why = control !== undefined && h.relayField?.platforms?.some(mark=>mark.control===control)
+      && relay?.actor === holder && assigned?.exchange?.cargo && !assigned.effects.push_object && pusher
+      ? `The piece with a measured exchange heads for the control at ${relaySquare(control)}. This keeps the piece with a measured push free to move the weights.`
+      : 'The route needs the linked crossing to stay available while a second piece reaches the weights. This move prepares that arrangement.';
+  }
+  else if (offer.kind === 'load_the_platforms_for_permanent_crossing') why = held
+    ? `The control at ${relaySquare(held.control)} keeps the temporary crossing available. Use that time to position the weights before releasing it.`
+    : 'The plan needs weights on the temporary platforms so the crossing can survive a change of control state.';
+  else if (offer.kind === 'release_control_to_build_permanent_crossing') why = 'The temporary crossing has been loaded. Releasing its control tests whether the weights turn into footholds that stay available.';
+  else if (trial !== undefined) why = `The route reaches the available test at ${relaySquare(trial)}. Earlier steps preserve the access it needs.`;
+  else if (supports.length) why = h.transfer?.support
+    ? 'An earlier placement showed how a weight can form a foothold on a matching surface. This move applies that effect to extend the crossing.'
+    : 'The model predicts that placing a weight here can form a foothold. Test that effect to see whether it extends the route.';
+  else if (swap) why = `Use the measured exchange to switch the ${actor} with the ${swap} at ${boardSquare(step.to!)}. This advances the route toward the marked destinations.`;
+  else if (reflection) why =
+    `From ${boardSquare(step.from)}, the reflection around the diagonal piece at ${relaySquare(reflection.center)} projects the ${actor} to ${boardSquare(step.to!)}${destinations.includes(step.to!) ? ', on a marked destination' : ''}.`;
+  else if (transfer.length) why = `The measured reflection predicts ${transfer.length === 1 ? 'a landing' : 'landings'} at ${cellsNamed(transfer)} from the current arrangement.`;
+  else if (loaded.length) why = `This move prepares the route by shifting the ${loaded.length === 1 ? 'weight' : 'weights'} to ${cellsNamed(loaded)}.`;
+  else if (held && relayControlOccupied(relay!.after, held.control)) why = `The control at ${relaySquare(held.control)} keeps an available crossing in the model. Continue toward a marked destination while it stays held.`;
+  else if (step.to && destinations.includes(step.to)) why = `The measured move reaches the marked destination at ${boardSquare(step.to)}.`;
+  else if (alignment !== undefined) why = `The later reflection needs the ${actor} aligned at ${relaySquare(alignment)}. This move follows the approach to that square.`;
+  else {
+    const endpoint = relay ? relaySuffix?.at(-1)?.after.actors[relay.actor] : platformSuffix?.at(-1)?.after.actor;
+    const path = relay && h.relayField?.gates.find(gate => gate.cell === relay.after.actors[relay.actor]
+      && !relayGateClosed(gate, relay.before, h.relayField!.plate));
+    const peer = relay?.after.actors.find((cell, i) => i !== relay.actor && cell === relay.before.actors[i]);
+    if (path) why = `This move goes through the passage at ${relaySquare(path.cell)}, which is open in the current arrangement.`;
+    else if (endpoint !== undefined && destinations.includes(decodeCell(endpoint))) {
+      const moves = relay ? relaySuffix!.filter(next => next.before.actors[relay.actor] !== next.after.actors[relay.actor]).length
+        : platformSuffix!.filter(next => next.before.actor !== next.after.actor).length;
+      why = `This step takes the ${actor} to ${boardSquare(step.to!)}. The route needs ${moves} more ${moves === 1 ? 'move' : 'moves'} of this piece to reach the marked destination at ${relaySquare(endpoint)}.`;
+    } else if (peer !== undefined) why = `Move the ${actor} to ${boardSquare(step.to!)} while the other piece stays at ${relaySquare(peer)} for this step.`;
+    else why = `The projected route advances through ${boardSquare(step.to!)}${endpoint === undefined ? '' : ` toward ${relaySquare(endpoint)}`}.`;
+  }
+
+  const expected = [step.to === step.from ? `The ${actor} should stay on its present square.`
+    : `Check the ${actor} at ${boardSquare(step.to!)}.`];
+  const otherLandings = transfer.filter(cell => cell !== actorLanding);
+  if (swap) expected.push(`Check that the ${swap} appears at the ${actor}’s previous square, ${boardSquare(step.from)}.`);
+  else if (otherLandings.length) expected.push(`Check the reflected ${otherLandings.length === 1 ? 'piece' : 'pieces'} at ${cellsNamed(otherLandings)}.`);
+  else if (loaded.length) expected.push(`Check the ${loaded.length === 1 ? 'weight' : 'weights'} at ${cellsNamed(loaded)}.`);
+  if (supports.length) expected.push(`Check for ${supports.length === 1 ? 'a stable foothold' : 'stable footholds'} at ${cellsNamed(supports)}.`);
   const changes: LinkedFieldChange[] = [];
-  for (const [cell, { gate }] of scene.tiles) {
-    const before = prior.tiles.get(cell)?.gate;
-    if (before && gate && before.accent === gate.accent && before.open !== gate.open) {
-      changes.push({ cell: encode(cell), subject: 'passage', effect: gate.open ? 'open' : 'close' });
+  if (step.circuitTrial !== undefined || step.pressureTrial) expected.push('Check which passages or platforms change while the control is held.');
+  else if (relay && h.relayField) {
+    for (const gate of h.relayField.gates) {
+      const prior = relayGateClosed(gate, relay.before, h.relayField.plate);
+      if (prior !== relayGateClosed(gate, relay.after, h.relayField.plate)) {
+        changes.push({ cell: gate.cell, subject: 'passage', effect: prior ? 'open' : 'close' });
+      }
+    }
+    for (const mark of h.relayField.platforms ?? []) {
+      const available = relayPlatformAvailable(mark, relay.after);
+      if (!relay.after.supports.includes(mark.cell) && available !== relayPlatformAvailable(mark, relay.before)) {
+        changes.push({ cell: mark.cell, subject: 'platform', effect: available ? 'become available' : 'retract' });
+      }
+    }
+  } else if (platform && h.platformField) {
+    for (const mark of h.platformField.platforms) {
+      const available = platformAvailable(mark, platform.after);
+      if (available !== platformAvailable(mark, platform.before)) {
+        changes.push({ cell: mark.cell, subject: 'platform', effect: available ? 'become available' : 'retract' });
+      }
     }
   }
-  const platforms = h.platformField?.platforms ?? h.relayField?.platforms ?? [];
-  for (const mark of platforms) {
-    const cell = decodeCell(mark.cell);
-    const binding = h.platformField?.bindings[mark.cell] ?? h.hydraulic?.bindings[mark.cell];
-    const medium = h.relayField?.waterInks[mark.cell] ?? mediumInk(h, o);
-    if (!binding || medium === undefined || !h.shape) continue;
-    const sharedAccent = binding.frame === binding.accent;
-    const before = platformGlyph(prior.tiles.get(cell), h.shape.pitch, medium, binding.accent, sharedAccent);
-    const after = platformGlyph(scene.tiles.get(cell), h.shape.pitch, medium, binding.accent, sharedAccent);
-    if (before?.frame === binding.frame && after?.frame === binding.frame && before.active !== after.active) {
-      changes.push({ cell: mark.cell, subject: 'platform', effect: after.active ? 'become available' : 'retract' });
-    }
-  }
-  const effects: string[] = [];
-  if (step.relay && relayVerified) {
-    const supports = step.relay.after.supports.filter(cell => !step.relay!.before.supports.includes(cell));
-    if (supports.length) effects.push(`${supports.length === 1 ? 'A new foothold' : 'New footholds'} appeared at ${cellsNamed(supports)}.`);
-  }
-  const verified = step.relay ? relayVerified : matched;
-  if (verified) {
-    const projected = step.relay?.projected ?? step.platform?.projected ?? [];
-    const oldLoads = step.relay?.before.loads ?? step.platform?.before.loads ?? [];
-    const changedLoads = (step.relay?.after.loads ?? step.platform?.after.loads ?? []).filter(cell => !oldLoads.includes(cell));
-    if (changedLoads.length) effects.push(`The ${changedLoads.length === 1 ? 'weight' : 'weights'} reached ${cellsNamed(changedLoads)}.`);
-    else if (projected.length && preparation.length === 1 && !changes.length && !effects.length) {
-      effects.push(`The reflected arrangement matched the projected squares at ${cellsNamed(projected)}.`);
-    }
-  }
-  if (!matched) {
-    const actual = step.relay && relayPose(scene, h);
-    if (actual && step.relay) {
-      const predicted = step.relay.after;
-      const unpredicted = actual.loads.find(cell => !predicted.loads.includes(cell));
-      const unobserved = predicted.loads.find(cell => !actual.loads.includes(cell));
-      const otherActor = actual.actors.findIndex((cell, index) => index !== step.relay!.actor && predicted.actors[index] !== cell);
-      const foothold = actual.supports.find(cell => !predicted.supports.includes(cell));
-      if (unpredicted !== undefined) effects.push(`The return shows a weight-like outline at ${relaySquare(unpredicted)} outside the projected weight positions.`);
-      else if (unobserved !== undefined) effects.push(`The weight forecast at ${relaySquare(unobserved)} could not be tracked in that square.`);
-      else if (otherActor !== -1) effects.push(`The other piece appeared at ${relaySquare(actual.actors[otherActor]!)}, where the plan expected ${relaySquare(predicted.actors[otherActor]!)}.`);
-      else if (foothold !== undefined) effects.push(`The return shows an additional foothold at ${relaySquare(foothold)}.`);
-    }
-    if (step.relay && h.relayField) for (const gate of h.relayField.gates) {
-      const cell = decodeCell(gate.cell), observed = scene.tiles.get(cell)?.gate;
-      const closed = relayGateClosed(gate, step.relay.after, h.relayField.plate);
-      if (observed?.open === closed) effects.push(`The model expected the passage at ${boardSquare(cell)} to be ${closed ? 'closed' : 'open'}. The return shows it ${observed.open ? 'open' : 'closed'}.`);
-    }
-    effects.push(step.relay ? 'The return contradicts this projected step. SIC searches again from the observed arrangement.'
-      : 'The observed arrangement differs from the route forecast. SIC stops this plan.');
-  }
-  const past = { open: 'opened', close: 'closed', 'become available': 'became available', retract: 'retracted' };
+  const singular = { open: 'opens', close: 'closes', 'become available': 'becomes available', retract: 'retracts' };
+  const detailed = [...expected, ...changes.map(({ cell, subject, effect }) =>
+    `Check whether the ${subject} at ${relaySquare(cell)} ${singular[effect]}.`)].join(' ');
+  if (detailed.length <= maximumResolutionExplanationLength) return { purpose, why, expected: detailed };
   const groups = groupLinkedFieldChanges(changes);
-  const compact = [...preparation, ...groups.map(group =>
-    group.cells.length === 1 ? `The ${group.subject} at ${relaySquare(group.cells[0]!)} ${past[group.effect]}.`
-      : `${linkedFieldCount(group)} ${past[group.effect]} at ${linkedFieldSites(group.cells)}.`), ...effects].join(' ');
-  return compact.length <= maximumResolutionExplanationLength || !groups.length ? compact
-    : [...preparation, ...groups.map(group => `${linkedFieldCount(group)} ${past[group.effect]}.`), ...effects].join(' ');
+  const compact = [...expected, ...groups.map(group =>
+    `Check the ${linkedFieldCount(group)} predicted to ${group.effect} at ${linkedFieldSites(group.cells)}.`)].join(' ');
+  return { purpose, why, expected: compact.length <= maximumResolutionExplanationLength ? compact
+    : [...expected, ...groups.map(group => `Check the ${linkedFieldCount(group)} predicted to ${group.effect}.`)].join(' ') };
 }
 
-function witnessedAccessControl(trial: AccessControlTrial, before: Scene, after: Scene, shape: Shape,
-  settled: NativeRows, frames: readonly NativeRows[]) {
-  if (after.active.cell !== trial.control) return;
-  const { control, accent, medium, panels } = trial;
-  const opened = panels.filter(panel => {
-    const initial = platformGlyph(before.tiles.get(panel.cell), shape.pitch, medium, accent, true);
-    const returned = platformGlyph(after.tiles.get(panel.cell), shape.pitch, medium, accent, true);
-    return initial?.frame === panel.frame && !initial.active && returned?.frame === panel.frame && returned.active;
-  });
-  const center = Math.floor(shape.pitch * shape.pitch / 2);
-  const rims = [...before.tiles].flatMap(([cell, initial]) => {
-    const returned = after.tiles.get(cell);
-    if (!initial.object || !returned?.object || initial.pixels[center] !== returned.pixels[center]
-      || initial.pixels[0] === returned.pixels[0]
-      || after.actors.some(actor => actor.cell === cell) || before.actors.some(actor => actor.cell === cell)
-      || !initial.pixels.every((value, index) => index === center || value === initial.pixels[0])
-      || !returned.pixels.every((value, index) => index === center || value === returned.pixels[0])) return [];
-    return [{ cell, released: tileKey(initial), held: tileKey(returned) }];
-  });
-  const rimResponse = rims.length === 1 ? ` The mark at ${boardSquare(rims[0]!.cell)} changed its border in place. Its role remains open.` : '';
-  const observed = opened.length ? `Occupying the mark at ${boardSquare(control)} changed ${opened.length} matching ${opened.length === 1 ? 'surface' : 'surfaces'} from outlined to filled. Traversal remains to be tested.${rimResponse}`
-    : `The piece reached the mark at ${boardSquare(control)}. The return leaves the proposed change to the nearby surfaces unverified.`;
-  const focus = [actorCellFocus(shape, control, 'Tested mark'), ...panels.map(panel => actorCellFocus(shape, panel.cell, 'Matching surface')),
-    ...(rims.length === 1 ? [actorCellFocus(shape, rims[0]!.cell, 'Mark that changed its border')] : [])];
-  const witness = observedTrackedRegions(frames, settled, focus);
-  return { opened, rims, reviewEvidence: observed, resolutionFinding: { verdict: opened.length ? 'supported' as const : 'undecided' as const, observed },
-    ...(witness ? { resolutionAnimation: witness } : {}) };
-}
-
-function witnessedPlatformResponse(before: Scene,after: Scene,h: History,o: NativeObservation,
-  settled: NativeRows,frames: readonly NativeRows[]) {
-  const hydraulic=h.hydraulic,shape=h.shape,medium=hydraulic?.medium??mediumInk(h,o);
-  if(!hydraulic||!shape||medium===undefined)return;
-  const changed=[...new Set(hydraulic.platforms.map(platform=>decodeCell(platform.control)))].filter(cell=>
-    pressureHeld(before,cell)!==pressureHeld(after,cell));
-  if(changed.length!==1)return;
-  const control=changed[0]!,occupied=pressureHeld(after,control);
-  const linked=hydraulic.platforms.filter(mark=>decodeCell(mark.control)===control);
-  if(!linked.every(mark=>{
-    const cell=decodeCell(mark.cell),binding=hydraulic.bindings[mark.cell];
-    if(!binding)return false;
-    const prior=platformGlyph(before.tiles.get(cell),shape.pitch,medium,binding.accent,binding.frame===binding.accent);
-    const returned=platformGlyph(after.tiles.get(cell),shape.pitch,medium,binding.accent,binding.frame===binding.accent);
-    return prior?.frame===binding.frame&&returned?.frame===binding.frame
-      &&prior.active!==returned.active&&returned.active===(occupied===mark.activeWhenPressed);
-  }))return;
-  (hydraulic.evidence??={})[control]=o.observation_ref;
-  const effects=groupLinkedFieldChanges(linked.map(mark=>({cell:mark.cell,subject:'platform',
-    effect:occupied===mark.activeWhenPressed?'become available':'retract'})));
-  const observed=`The control at ${boardSquare(control)} ${occupied?'is now held':'was released'}. `
-    +effects.map(group=>`${linkedFieldCount(group)} ${group.effect==='become available'?'took on an available appearance':'retracted'} at ${linkedFieldSites(group.cells)}.`).join(' ');
-  const focus=[actorCellFocus(shape,control,occupied?'Held control':'Released control'),
-    ...linked.map(mark=>actorCellFocus(shape,decodeCell(mark.cell),'Platform that changed'))];
-  const witness=observedTrackedRegions(frames,settled,focus);
-  return {reviewEvidence:observed,resolutionFinding:{verdict:'supported' as const,observed},
-    ...(witness?{resolutionAnimation:witness}:{})};
-}
-
-function linkedAnimation(h: History, step: Step, before: Scene, after: Scene, frames: readonly NativeRows[]) {
-  if (!h.shape || !frames.length) return;
-  if (step.controlContrast && observedGateContrast(before, after, step.controlContrast)) {
-    const { control, gate } = step.controlContrast;
-    return showObservedCells(h.shape, after, [control, gate], frames);
+function reflectedRoute(field: RelayField | undefined, relay: RelayStep, origin: number, landing: number) {
+  for (const [index, center] of relay.before.reflectors.entries()) {
+    const arms = field?.arms[index];
+    if (arms?.length !== 2) continue;
+    for (const [departure, arrival] of [arms, [...arms].reverse()]) {
+      const span = (origin - center) / departure!;
+      if (Number.isInteger(span) && span > 0 && center + span * arrival! === landing) {
+        return { center, departure: departure!, arrival: arrival!, span };
+      }
+    }
   }
-  if (!step.relay && !step.platform) return;
-  const links = h.relayField?.platforms ?? h.platformField?.platforms ?? [];
-  const relevant = new Set([
-    ...(step.relay?.projected ?? step.platform?.projected ?? []),
-    ...(step.relay?.after.supports ?? []).filter(cell => !step.relay!.before.supports.includes(cell)),
-    ...links.flatMap(mark => [mark.cell, mark.control]),
-    ...(h.relayField?.gates ?? []).map(gate => gate.cell),
-    ...(step.circuitTrial === undefined ? [] : [step.circuitTrial]),
-  ].map(decodeCell));
-  const changed = [...relevant].filter(cell => !before.actors.some(actor => actor.cell === cell)
-    && after.tiles.has(cell) && tileKey(before.tiles.get(cell)) !== tileKey(after.tiles.get(cell)));
-  if (!changed.length) return undefined;
-  return showObservedCells(h.shape, after, [...new Set([before.active.cell, after.active.cell, ...changed])], frames);
 }
 
-function witnessedNarrowReflection(h: History,step: Step,before: Scene,after: Scene,reference: string,
-  settled: NativeRows,frames: readonly NativeRows[]) {
-  const first=before.active,last=after.active;
-  if(!h.shape||h.nearestRelayReflection!==reference||first.ink!==last.ink||first.cell===last.cell
-    ||step.to!==last.cell||!step.relay?.projected.includes(encode(last.cell)))return;
-  const tracked=[actorCellFocus(h.shape,first.cell,'Departure'),actorCellFocus(h.shape,last.cell,'Outlined arrival')];
-  const animation=observedTrackedRegions(frames,settled,tracked);
-  const observed=`The piece reached the nearer outlined landing at ${boardSquare(last.cell)}. The return confirms the revised transfer for this arrangement.`;
-  return {reviewEvidence:observed,resolutionFinding:{verdict:'supported' as const,observed},
-    ...(animation?{resolutionAnimation:animation}:{})};
+const controlPlanTitles: Readonly<Record<string, string>> = {
+  [reflectedControlAccess]: 'Use the visible reflection to give the other piece access',
+  [reserveSpanApproach]: 'Build a foothold beside the possible crossing',
+  [releaseForSharedDestinations]: 'Release the control to complete both placements',
+  test_movement_after_preserving_destination: 'Test movement while the other piece stays on its marked destination',
+  approach_frontier_of_preserved_destination: 'Approach the nearest reachable edge with the selected piece',
+  test_matching_control_for_remaining_access: 'Test the mark that may open access to the other destination',
+  test_exchange_from_isolated_region: 'Bring the isolated piece into the shared region by exchange',
+  test_reflector_move_for_access: 'Test moving the diagonal piece to reach the far side',
+  verify_gate_release_on_blocking_object: 'Test whether releasing the marked control clears an obstruction',
+  place_weight_for_shared_gate: 'Keep the linked passage available with an object on the control',
+  hold_relay_gate_with_observed_load: 'Hold the marked control with a movable object',
+  compare_release_of_the_tested_control: 'Measure what changes when the tested mark is released',
+  test_traversal_of_the_released_passage: 'Test whether the opened passage can be entered',
+};
+
+type LinkedFieldChange = {
+  cell: number;
+  subject: 'passage' | 'platform';
+  effect: 'open' | 'close' | 'become available' | 'retract';
+};
+
+function groupLinkedFieldChanges(changes: readonly LinkedFieldChange[]) {
+  const grouped = new Map<string, Omit<LinkedFieldChange, 'cell'> & { cells: number[] }>();
+  for (const { cell, subject, effect } of changes) {
+    const key = `${subject}:${effect}`;
+    const group = grouped.get(key) ?? { subject, effect, cells: [] };
+    group.cells.push(cell);
+    grouped.set(key, group);
+  }
+  return [...grouped.values()];
+}
+
+const linkedFieldCount = ({ subject, cells }: ReturnType<typeof groupLinkedFieldChanges>[number]) =>
+  `${cells.length} ${subject}${cells.length === 1 ? '' : 's'}`;
+
+function linkedFieldSites(cells: readonly number[]) {
+  if (cells.length < 2) return cells.map(relaySquare).join(' · ');
+  const ordered = [...cells].sort((a, b) => a - b);
+  const first = ordered[0]!, last = ordered[ordered.length - 1]!;
+  const firstRow = Math.floor(first / 64) + 1, lastRow = Math.floor(last / 64) + 1;
+  const firstColumn = first % 64 + 1, lastColumn = last % 64 + 1;
+  if (ordered.every((cell, index) => cell === first + 64 * index)) return `rows ${firstRow}–${lastRow} in column ${firstColumn}`;
+  if (firstRow === lastRow && ordered.every((cell, index) => cell === first + index)) {
+    return `columns ${firstColumn}–${lastColumn} in row ${firstRow}`;
+  }
+  return ordered.map(relaySquare).join(' · ');
+}
+
+function plannedActorTest(offer: Offer, index: number) {
+  const remainingSteps = offer.steps.length - index - 1;
+  if (offer.kind === 'approach_a_visible_transfer_alignment' && offer.alignment) {
+    const { stance, destination } = offer.alignment;
+    return { question: `Does the planned alignment at ${boardSquare(stance)} show a landing preview at ${boardSquare(destination)}?`,
+      setupCommands: remainingSteps };
+  }
+  if (remainingSteps <= 0 || !offer.target) return undefined;
+  const interaction = offer.steps.at(-1);
+  if (!interaction || !(interaction.contact || offer.approach?.kind === 'contact')) return undefined;
+  const input = observedCommandLabel(interaction.action.action_ref) ?? 'the planned command';
+  return { question: `How does the object at ${boardSquare(offer.target)} respond to ${input} from ${boardSquare(interaction.from)}?`,
+    setupCommands: remainingSteps - 1, testPending: true as const };
+}
+
+function reflectionAccessOffer(scene: Scene, h: History): Offer | undefined {
+  if (!h.reflectedRoster || !h.trigger || !scene.goals.length) return;
+  const mirrors = [...scene.tiles].filter(([, tile]) => tile.mirror);
+  if (mirrors.length !== 1) return;
+  const [mirror, aperture] = mirrors[0]!;
+  const arms = aperture.mirror!;
+  const footing = (cell: Cell) => {
+    const tile = scene.tiles.get(cell);
+    return !portable(tile) && (tile?.passable && !tile.preview || supported(scene, h, cell) || scene.goals.includes(cell));
+  };
+  const goalBank = new Set(scene.goals), frontier = [...goalBank];
+  for (const cell of frontier) for (const axis of cardinal) {
+    const adjacent = next(cell, axis);
+    if (!goalBank.has(adjacent) && footing(adjacent)) { goalBank.add(adjacent); frontier.push(adjacent); }
+  }
+  const approaches = scene.actors.map(actor => ({ actor, routes: walks(scene, h, actor) }))
+    .filter(({ actor }) => !goalBank.has(actor.cell));
+  if (!approaches.length) return;
+  const projected = (pivot: Cell, view: Scene, occupied: ReadonlySet<Cell> = new Set()) => {
+    const options: { stance: Cell; destination: Cell; gain: number; clear: Cell[] }[] = [];
+    const geometry = { ...view, actors: [] };
+    for (const { routes } of approaches) for (const [stance, path] of routes) {
+      if (stance === pivot || occupied.has(stance) || !footing(stance) || goalBank.has(stance)
+        || path.route.some(step => step.to !== undefined && occupied.has(step.to))) continue;
+      const destination = controlRay(geometry, h, stance, pivot, arms);
+      if (!destination || !goalBank.has(destination)) continue;
+      const lane = new Set(rays(pivot, stance, destination, arms));
+      const clear = scene.actors.flatMap(actor => actor.cell !== stance && lane.has(actor.cell) ? [actor.cell] : []);
+      const distanceToMarks = Math.min(...scene.goals.map(goal => distance(goal, destination)));
+      options.push({ stance, destination, gain: -distanceToMarks, clear });
+    }
+    return options.sort((a, b) => a.clear.length - b.clear.length || b.gain - a.gain)[0];
+  };
+  const current = projected(mirror, scene);
+  if (current) {
+    const launch = approaches.flatMap(({ actor, routes }) => {
+      const route = routes.get(current.stance)?.route;
+      if (!route) return [];
+      const test = JSON.stringify([actor.ink, current.stance, h.trigger, current.destination]);
+      if (h.guarded.includes(test)) return [];
+      const { gain, ...geometry } = current;
+      const alignment = { ...geometry, mirror, distanceToMarks: -gain };
+      if (route.length) return [{ ...atOpportunity(scene, h, actor, route, 'approach_a_visible_transfer_alignment',
+        820 - route.length * 7, test, current.destination), alignment }];
+      if (current.clear.length || !observedProjection(scene, h, current.destination)) return [];
+      const step = { action: command(h.trigger!), from: current.stance, actor: actor.ink, to: current.destination };
+      return [{ ...atOpportunity(scene, h, actor, [step], 'verify_visible_transport_destination', 850, test, current.destination), alignment }];
+    }).sort((a, b) => b.score - a.score)[0];
+    if (launch) return launch;
+  }
+  const trials: Offer[] = [];
+  for (const { actor, routes } of approaches) for (const direction of observedDirections(h, actor.ink)) {
+    const [dx, dy] = direction.axis;
+    const from = next(mirror, [-dx, -dy]), to = next(mirror, direction.axis), route = routes.get(from)?.route;
+    const landing = scene.tiles.get(to);
+    if (!route || !landing?.passable || landing.gate || portable(landing) || landing.plate || landing.preview
+      || scene.actors.some(piece => piece.cell === to)) continue;
+    const test = JSON.stringify(['reach_new_bank_by_moving_reflector', actor.ink, mirror, to, from]);
+    if (h.guarded.includes(test)) continue;
+    const shifted = new Map(scene.tiles);
+    shifted.set(mirror, { ...aperture, mirror: null, passable: true });
+    shifted.set(to, { ...landing, mirror: arms });
+    const result = projected(to, { ...scene, tiles: shifted }, new Set([to]));
+    if (!result || current && (current.clear.length < result.clear.length
+      || current.clear.length === result.clear.length && current.gain >= result.gain)) continue;
+    const offer = atOpportunity(scene, h, actor, [...route, { action: command(direction.action), actor: actor.ink, from,
+      to: mirror, reflectorMove: { from: mirror, to } }], 'test_reflector_move_for_access',
+    700 + result.gain * 3 - route.length * 8 + (h.roles[actor.ink]?.capacity ? 50 : 0), test, result.destination);
+    trials.push({ ...offer, alignment: { ...result, mirror, placement: to } });
+  }
+  return trials.sort((a, b) => b.score - a.score)[0];
+}
+
+function sharedAccessOffer(scene: Scene, h: History, o: NativeObservation, rows: NativeRows): Offer | undefined {
+  const law = h.transfer?.support;
+  if (!law?.subject || !h.shape || scene.actors.length !== 2 || !scene.goals.length) return;
+  const [pusher] = scene.actors.filter(actor => (h.roles[actor.ink]?.capacity ?? 0) > 0 && !h.roles[actor.ink]?.pull);
+  const [puller] = scene.actors.filter(actor => h.roles[actor.ink]?.pull && !h.roles[actor.ink]?.capacity);
+  if (!pusher || !puller) return;
+  const push = observedDirections(h, pusher.ink), pull = observedDirections(h, puller.ink);
+  const motions = push.filter(direction => pull.some(peer => peer.action === direction.action && key(peer.axis) === key(direction.axis)))
+    .map(({ action, axis: [dx, dy] }) => ({ action, dx, dy }));
+  if (motions.length !== 4) return;
+  const { pitch, phase: [x, y], floor } = h.shape;
+  const grid = { columns: Math.floor(((rows[0]?.length ?? 0) - x) / pitch), rows: Math.floor((rows.length - y) / pitch),
+    cellWidthPx: pitch, cellHeightPx: pitch, originXPx: x, originYPx: y };
+  const box = (cell: Cell): NativeBox => {
+    const [column, row] = point(cell), l = x + column * pitch, t = y + row * pitch;
+    return [l, t, l + pitch - 1, t + pitch - 1];
+  };
+  const board = boardOf({ grid, floor, currentActor: box(scene.active.cell) }, rows, o.available_action_refs, motions);
+  const at = (cell: Cell) => board.index(box(cell));
+  const cellOf = (index: number) => key([index % grid.columns, Math.floor(index / grid.columns)]);
+  const crossing = h.pendingCrossing;
+  if (crossing) {
+    const landing = cellOf(board.index(crossing.landing));
+    const path = walks(scene, h, scene.active).get(landing);
+    if (path?.route.length) return { ink: scene.active.ink, steps: path.route, kind: 'test_the_reserved_crossing', score: 850,
+      access: { ...crossing, committing: false, crossing: true }, target: landing };
+  }
+  const crates = [...scene.tiles].flatMap(([cell, tile]) => portable(tile) && tile.pixels.map(ink => color(o, ink)).join(',') === law.subject!.join(',') ? [at(cell)] : []);
+  if (!crates.length) return;
+  const actors = [at(pusher.cell), at(puller.cell)] as const, active = scene.active.ink === pusher.ink ? 0 : 1;
+  const dry = new Set([...actors, ...crates, ...[...scene.tiles].flatMap(([cell, tile]) => (tile.passable || supported(scene, h, cell))
+    && !tile.object && !tile.mirror && !tile.plate && !tile.gate ? [at(cell)] : []), ...scene.goals.map(at)]);
+  const medium = new Set([...scene.tiles].flatMap(([cell, tile]) => isKnownMedium(tile, h, o) ? [at(cell)] : []));
+  const initial: CargoState = { actors, active, crates, supports: [], cost: 0 };
+  h.accessAnchor ??= scene.active.cell;
+  for (const target of accessBridges(board, [actors[active]], scene.goals.map(at), dry, medium, crates.length).slice(0, 4)) {
+    if (mechanismDisposition({ evidence: law.evidence, consumptionRisk: true, objectiveGain: target.gain > 0 }) !== 'commit') continue;
+    const move = firstCargoMove(board, initial, dry, target.placements, -1, []);
+    if (!move) continue;
+    const actor = move.actor === 0 ? pusher : puller;
+    const source = cellOf(move.from), destination = cellOf(move.to), actorEnd = cellOf(move.end);
+    const [startX, startY] = point(h.accessAnchor), [landX, landY] = point(cellOf(target.landing));
+    const region = [landY < startY ? 'upper' : landY > startY ? 'lower' : '', landX < startX ? 'left' : landX > startX ? 'right' : ''].filter(Boolean).join('-') || 'adjacent';
+    const access = { source: box(source), footing: board.boxes[move.support ? move.to : target.footing]!, landing: board.boxes[target.landing]!,
+      region, evidence: law.evidence, remaining: target.gap + target.placements.length - 1, committing: move.support && active === move.actor,
+      completes: target.placements.length === 1 };
+    const test = JSON.stringify(['shared_access', source, destination, actor.ink, move.action, o.frame_hash]);
+    if (h.guarded.includes(test)) continue;
+    const steps: Step[] = [];
+    let from = actor.cell;
+    for (const step of move.path) {
+      const to = cellOf(board.index(step.position));
+      steps.push({ action: command(step.action), from, to, actor: actor.ink, tile: tileKey(scene.tiles.get(to)) });
+      from = to;
+    }
+    steps.push({ action: command(move.action), from, to: actorEnd, actor: actor.ink, contact: source, tile: tileKey(scene.tiles.get(source)),
+      ...(move.actor === 0 ? { probeLanding: { cell: destination, glyph: tileKey(scene.tiles.get(destination)) } } : {}),
+      ...(move.support ? { supportAccess: destination } : { cargoReceipt: { from: source, to: destination, glyph: tileKey(scene.tiles.get(source)) } }) });
+    return { ink: actor.ink, steps: active === move.actor ? steps : [actorSwitch(scene, h, actor)],
+      kind: access.committing ? 'build_the_reserved_crossing' : 'reserve_a_resource_for_reachable_access', score: 850, test, access };
+  }
+}
+
+const selectionSetupKey = (observation: NativeObservation, test: string) => JSON.stringify(['object_selection', observation.frame_hash, test]);
+
+function actorStepIsBound(scene: Scene, h: History, observation: NativeObservation, step: Step): boolean {
+  const direction = step.tile && observedDirections(h, step.actor).find(candidate => candidate.action === step.action.action_ref);
+  const destination = step.contact ?? step.to ?? (direction ? next(step.from, direction.axis) : undefined);
+  const choice = materialChoice(observation,step.action);
+  return !h.rejectedLossChoices?.includes(choice) && !h.rejectedGameOverChoices?.includes(choice)
+    && scene.active.ink === step.actor && scene.active.cell === step.from
+    && (step.tile === undefined || !!destination && tileKey(scene.tiles.get(destination)) === step.tile)
+    && (!step.probeLanding || tileKey(scene.tiles.get(step.probeLanding.cell)) === step.probeLanding.glyph
+      && !scene.actors.some(actor => actor.cell === step.probeLanding!.cell))
+    && (!step.loads || scene.tiles.get(step.to!)?.gate?.open !== false
+      && JSON.stringify(loadCells(scene)) === JSON.stringify(step.loads.from));
+}
+
+function bindObservedMechanisms(h: History, scene: Scene, o: NativeObservation, mechanisms: readonly ObservedMechanism[]) {
+  if (!h.shape || !h.transfer || !mechanisms.length) return;
+  const { mask, pitch } = h.shape;
+  const silhouette = Array.from({ length: pitch * pitch }, (_, index) => mask.includes(index) ? 1 : 0).join('');
+  const patterns = new Set([...scene.tiles.values()].filter(portable).map(tile => tile.pixels.map(ink => color(o, ink)).join(',')));
+  const compatible = mechanisms.filter(witness => witness.footprint.every(size => size === pitch)
+    && (witness.epoch < o.level_epoch || witness.epoch === o.level_epoch && witness.supportsActor));
+  if (!compatible.length) return;
+  const support = compatible.filter(witness => witness.effect === 'replace_surface' && witness.consumesSubject
+    && witness.context.length === 1 && patterns.has(witness.subject.join(','))
+    && [...scene.tiles.values()].some(tile => tile.uniform && color(o, tile.pixels[0]!) === witness.context[0]));
+  if (!h.transfer.support && support.length === 1) {
+    const witness = support[0]!;
+    h.transfer.support = { medium: witness.context[0]!, pattern: [...witness.result], subject: witness.subject, evidence: witness.evidence };
+  }
+  for (const witness of support) if (witness.supportsActor) {
+    for (const [cell, tile] of scene.tiles) {
+      if (tile.pixels.length === witness.result.length && tile.pixels.every((ink, index) => color(o, ink) === witness.result[index])) {
+        h.supports[cell] = tileKey(tile);
+      }
+    }
+  }
+  for (const actor of scene.actors) {
+    const tint = color(o, actor.ink);
+    const role = h.roles[actor.ink] ?? { moved: false, contact: false, capacity: 0, effects: {} };
+    for (const witness of compatible) {
+      if (witness.subject[0] !== tint || witness.subject[1] !== silhouette) continue;
+      if (witness.effect === 'translate_actor' && witness.context.length === 1 && o.available_action_refs.includes(witness.context[0]!)) {
+        const axis = witness.result.map(Number) as unknown as Point;
+        if (cardinal.some(candidate => key(candidate) === key(axis))
+          && !(role.controls ?? []).some(known => known.action === witness.context[0] || key(known.axis) === key(axis))) {
+          role.controls = [...(role.controls ?? []), { action: witness.context[0]!, axis, evidence: witness.evidence }];
+          role.moved = true;
+        }
+      }
+      if (!patterns.has(witness.context.join(','))) continue;
+      if (witness.effect === 'push_object') {
+        role.contact = true;
+        role.capacity = Math.max(role.capacity, 1);
+        role.effects.push_object ??= witness.evidence;
+      }
+      if (witness.effect === 'pull_object' && !role.pull) {
+        role.contact = true;
+        role.pull = witness.evidence;
+      }
+    }
+    h.roles[actor.ink] = role;
+    h.transfer.roles[tint] = role;
+  }
+}
+
+function brightDestinations(scene: Scene, shape: Shape, palette: readonly string[]) {
+  const repeats = new Map<number, Cell[]>();
+  for (const [cell, tile] of scene.tiles) {
+    const ink = tile.pixels[0]!;
+    if (!tile.uniform || lightness(palette[ink]) <= lightness(palette[shape.floor])) continue;
+    const group = repeats.get(ink) ?? [];
+    group.push(cell);
+    repeats.set(ink, group);
+  }
+  const candidates = [...repeats.values()].filter(group => group.length === scene.actors.length);
+  return candidates.length === 1 ? candidates[0] : undefined;
+}
+
+function applyReflectedRoster(h: History, o: NativeObservation, rows: NativeRows, witness: ObservedMechanism) {
+  if (h.reflectedRoster === witness.evidence) return;
+  const grid = inferFrameRoleGrid(rows), pitch = witness.footprint[0];
+  if (!grid || grid.cellWidthPx !== pitch || grid.cellHeightPx !== pitch) return;
+  const floor = proposeFrameRoles(rows, o.palette ?? [], grid)?.floor?.color;
+  const paletteIndex = (tint: string) => o.palette ? o.palette.indexOf(tint) : Number(tint);
+  const inks = witness.subject.map(paletteIndex);
+  const mask = Array.from(witness.result[0] ?? '').flatMap((value, index) => value === '1' ? [index] : []);
+  const [trigger, evidence] = witness.context;
+  if (floor === undefined || inks.length !== 2 || new Set(inks).size !== 2 || inks.some(ink => !Number.isInteger(ink) || ink < 0)
+    || !mask.length || !trigger || !evidence || !o.available_action_refs.includes(trigger)) return;
+  const shape: Shape = { pitch, phase: [grid.originXPx, grid.originYPx], mask, inks, floor, backing: backingColor(rows) };
+  const projectionInk = paletteIndex(witness.result[1] ?? '');
+  if (!decode(rows, shape, { ...h, goals: [], projectionInk })) return;
+  restoreRoles(h, shape, o);
+  h.goals = [];
+  delete h.destinationGroups;
+  delete h.relay;
+  delete h.relayField;
+  delete h.platformPlan;
+  delete h.platformField;
+  h.reflectedRoster = witness.evidence;
+  h.selections[inks[1]!] = witness.evidence;
+  h.trigger = trigger;
+  h.projectionInk = projectionInk;
+  if (h.transfer) {
+    h.transfer.trigger = trigger;
+    h.transfer.triggerEvidence = evidence;
+    h.transfer.projectionColor = color(o, projectionInk);
+  }
 }
 
 function observeActorCompletion(first: NativeRows, frames: readonly NativeRows[], proposal: Proposal, index: number, h: History, nextLevel?: NativeRows) {
@@ -3522,155 +5076,312 @@ function observeActorCompletion(first: NativeRows, frames: readonly NativeRows[]
     : 'The winning animation shows all of the marked destinations occupied together in one frame.' } : undefined;
 }
 
-function plannedActorTest(offer: Offer, index: number) {
-  const remainingSteps = offer.steps.length - index - 1;
-  if (offer.kind === 'approach_a_visible_transfer_alignment' && offer.alignment) {
-    const { stance, destination } = offer.alignment;
-    return { question: `Does the planned alignment at ${boardSquare(stance)} show a landing preview at ${boardSquare(destination)}?`,
-      setupCommands: remainingSteps };
-  }
-  if (remainingSteps <= 0 || !offer.target) return undefined;
-  const interaction = offer.steps.at(-1);
-  if (!interaction || !(interaction.contact || offer.approach?.kind === 'contact')) return undefined;
-  const input = observedCommandLabel(interaction.action.action_ref) ?? 'the planned command';
-  return { question: `How does the object at ${boardSquare(offer.target)} respond to ${input} from ${boardSquare(interaction.from)}?`,
-    setupCommands: remainingSteps - 1, testPending: true as const };
-}
-
-function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_binding?: unknown })[], evidence:string[], h: History) {
-  const actions=steps.map(step=>step.action), reason=offer.access
-    ? offer.access.crossing ? `Cross to the ${offer.access.region} platform`
-      : offer.access.committing ? `Build the crossing to the ${offer.access.region} platform` : `Reserve a movable object for the ${offer.access.region} platform`
-    : offer.kind === 'calibrate_actor_action' ? 'Learn what this control does to the selected piece'
-      : offer.kind === 'bring_actor_to_unoccupied_destination' ? 'Move a piece toward an empty marked destination'
-        : offer.kind === 'verify_transfer_of_control' ? 'Test whether another piece receives control'
-        : offer.kind === 'resume_movement_measurement_after_control_test' ? 'Resume measuring movement after confirming the second control'
-        : offer.kind === 'bring_subjects_across_observed_support' ? 'Bring both pieces toward the marked destinations across observed footholds'
-        : steps[0]?.exchangeTrial ? 'Check whether the same command reverses the distant exchange'
-          : offer.kind === 'test_observed_object_interaction' ? 'Test how a nearby object responds to a command'
-            : offer.approach?.kind === 'contact' ? 'Test how the object responds to contact'
-              : offer.kind === 'approach_a_visible_transfer_alignment' ? 'Reach a position that could line up a transfer'
-                : offer.kind === 'verify_visible_transport_destination' ? 'Test whether the indicated landing works'
-                  : controlPlanTitles[offer.kind] ?? offer.kind.replaceAll('_',' ');
-  const objectTest=offer.kind==='test_observed_object_interaction'&&offer.target!==undefined;
-  const goal={kind:offer.kind,scope:o.observation_ref.split(':revision:',1)[0]!,
-    subjects:offer.destinations?.map(cell=>'destination@'+cell)??(objectTest?[String(offer.ink),'object@'+offer.target]:[String(offer.ink)]),
-    parentObjective:'G_official_completion',satisfactionContract:offer.destinations
-      ?'observe_all_matching_destinations_occupied_together_and_check_official_outcome'
-      :objectTest?'execute_contact_with_the_observed_instance_and_measure_its_return':'observe_the_predicted_actor_or_interaction'};
-  const needId=sicNeedId(goal);
-  const id='actor-composition:'+needId;
-  const explainedSteps = steps.map((step, index) => {
-    const survey=h.controlSurvey;
-    const surveyedPassage=survey?.press?.passage;
-    const explanation = step.surveyStep==='release'&&survey&&surveyedPassage ? {
-      why:`Occupying ${boardSquare(survey.control)} changed a foothold and the distant object. Step off the mark to check which of those changes persists.`,
-      expected:`Compare the foothold and the object at ${boardSquare(surveyedPassage)} before and after leaving the mark.`,
-    } : offer.kind==='test_traversal_of_the_released_passage'&&surveyedPassage ? {
-      why:`Releasing the mark left the foothold in place and showed an opening at ${boardSquare(surveyedPassage)}. Follow the route to test access through that square.`,
-      expected:step.to?`Check that the piece reaches ${boardSquare(step.to)} while the mark stays unoccupied.`:undefined,
-    } : survey&&step.circuitTrial===encode(survey.control) ? {
-      why:`The mark at ${boardSquare(survey.control)} shares its outline with a known control. Occupy it to test for an effect on the crossing.`,
-      expected:'Compare nearby surfaces and movable objects before and after occupying the mark.',
-    } : describeActorStep(o, offer, step, index, h);
-    const plannedTest = plannedActorTest(offer, index);
-    const continued = offer.continuesSelection && explanation?.why
-      ? `The click confirmed which piece receives the controls. Continue the intended test with that piece. ${explanation.why}` : explanation?.why;
-    const refutedHere = index === 0 && continued && Object.values(h.relayRefutations ?? {}).includes(o.observation_ref);
-    const revised = refutedHere ? h.relayPreviewRevision===o.observation_ref
-      ? `${h.nearestRelayReflection===o.observation_ref ? 'The visible outline supports only the nearer landing. SIC replans with that restriction.'
-        : 'The visible outline differs from the planned landing. SIC excludes that forecast and replans.'} ${continued}`
-      : `SIC excludes the effect contradicted by the last return and replans from this board. ${continued}` : continued;
-    const deficit = index === 0 && h.relayDestinationDeficit?.observation === o.observation_ref ? h.relayDestinationDeficit : undefined;
-    const topology = deficit
-      ? `With the currently modeled crossings, ${deficit.actors === 0 ? 'no tracked piece can reach' : `only ${deficit.actors} ${deficit.actors === 1 ? 'tracked piece can reach' : 'tracked pieces can reach'}`} the region with ${deficit.goals.length === 1 ? 'the marked site' : 'the marked sites'} at ${deficit.goals.map(cell => boardSquare(decodeCell(cell))).join(' and ')}.`
-      : '';
-    const deferred = index === 0 ? offer.unsupportedProjection : undefined;
-    const deferredWhy = deferred
-      ? `SIC postpones ${observedCommandLabel(deferred.command) ?? deferred.command}. Its outline points to ${boardSquare(deferred.cell)} on the ${colorName(deferred.medium, o.palette ?? [])} surface, where no known foothold is visible.`
-      : '';
-    const why = [topology, deferredWhy, revised].filter(Boolean).join(' ');
-    return { ...step, expected_after: step.to ? point(step.to) : null,
-      resolutionExplanation: explanation || plannedTest || why ? { ...explanation, ...(why ? { why } : {}), ...(plannedTest ? { plannedTest } : {}) } : null };
+function occupiedCoverageFrame(coverage: Coverage, frames: readonly NativeRows[]) {
+  const bounds = coverageBounds(coverage, [...coverage.goals, ...coverage.controls, coverage.gate]);
+  const proof = observedCompletionFrame(frames, bounds, frame => {
+    const reading = readCoverage(coverage, frame);
+    return !!reading && coverage.goals.every(site => reading.subjects.includes(site))
+      && coverage.controls.every(site => reading.pieces.includes(site));
   });
-  return {status:'proposed',kind:observedActorCompositionId,actions,steps:explainedSteps,offer,
-    binding:{observation_ref:o.observation_ref,level_epoch:o.level_epoch}, routeStartFrame:o.frame_hash,
-    question:{reason,hypothesis_refs:evidence},route_refs:evidence,
-    compositions:[{id,observed:false,open_question:reason,relations:['contributes_to:G_official_completion']}],
-    sicSituationCard:{mode:offer.kind.startsWith('bring_')?'solving':'exploration',strategy:offer.kind,need:reason,situation:reason,evidence},
-    sicLocalDecision:{strategy:offer.kind,objective:{id,label:reason,parent:'G_official_completion'},need:{...goal,id:needId,status:'assigned',evidence}},
-    bundle_template:{operation_key:'OP18',composition_ref:id,objective_ref:'G_official_completion',purpose:reason,
-      preconditions:{},preserve_refs:[],evidence,actions,outcome_guard:{path:['value'],contains:id}}};
+  return proof ? { resolutionCompletion: proof,
+    reviewEvidence: 'The winning animation shows both pieces on the destination marks while each linked control remains occupied.' } : undefined;
 }
 
-function applyReflectedRoster(h: History, o: NativeObservation, rows: NativeRows, witness: ObservedMechanism) {
-  if (h.reflectedRoster === witness.evidence) return;
-  const grid = inferFrameRoleGrid(rows), pitch = witness.footprint[0];
-  if (!grid || grid.cellWidthPx !== pitch || grid.cellHeightPx !== pitch) return;
-  const floor = proposeFrameRoles(rows, o.palette ?? [], grid)?.floor?.color;
-  const paletteIndex = (tint: string) => o.palette ? o.palette.indexOf(tint) : Number(tint);
-  const inks = witness.subject.map(paletteIndex);
-  const mask = Array.from(witness.result[0] ?? '').flatMap((value, index) => value === '1' ? [index] : []);
-  const [trigger, evidence] = witness.context;
-  if (floor === undefined || inks.length !== 2 || new Set(inks).size !== 2 || inks.some(ink => !Number.isInteger(ink) || ink < 0)
-    || !mask.length || !trigger || !evidence || !o.available_action_refs.includes(trigger)) return;
-  const shape: Shape = { pitch, phase: [grid.originXPx, grid.originYPx], mask, inks, floor, backing: backingColor(rows) };
-  const projectionInk = paletteIndex(witness.result[1] ?? '');
-  if (!decode(rows, shape, { ...h, goals: [], projectionInk })) return;
-  restoreRoles(h, shape, o);
-  h.goals = [];
-  delete h.destinationGroups;
-  delete h.relay;
-  delete h.relayField;
-  delete h.platformPlan;
-  delete h.platformField;
-  h.reflectedRoster = witness.evidence;
-  h.selections[inks[1]!] = witness.evidence;
-  h.trigger = trigger;
-  h.projectionInk = projectionInk;
-  if (h.transfer) {
-    h.transfer.trigger = trigger;
-    h.transfer.triggerEvidence = evidence;
-    h.transfer.projectionColor = color(o, projectionInk);
+function coverageBounds(coverage: Coverage, locations: readonly number[]): NativeBox {
+  const sites = locations.map(site => sitePoint(coverage.grid, site));
+  const columns = sites.map(point => point[0]!), rows = sites.map(point => point[1]!);
+  const margin = Math.floor(coverage.grid.pitch / 2);
+  return [Math.min(...columns) - margin, Math.min(...rows) - margin,
+    Math.max(...columns) + margin, Math.max(...rows) + margin];
+}
+
+function reportLostLanding(before: NativeObservation, first: NativeRows, second: NativeRows, frames: readonly NativeRows[],
+  h: History, step: Step) {
+  const shape = h.shape;
+  if (!shape || step.action.action_ref !== h.trigger) return;
+  const scene = decode(first, shape, h);
+  if (!scene) return;
+  const projected = unsupportedActorProjection(scene, h, before);
+  if (!projected) return observeContactAfterArrival(before, scene, first, frames, h, shape, step);
+  const { cell: landing, medium } = projected;
+  const focus = [actorCellFocus(shape, step.from, 'Selected piece before the command'),
+    actorCellFocus(shape, landing, 'Outlined landing with no recorded foothold')];
+  const arrival = actorInkAt(first, focus[1]!.box, step.actor) === 0 && actorInkAt(second, focus[1]!.box, step.actor) > 0
+    && actorInkAt(first, focus[0]!.box, step.actor) > 0 && actorInkAt(second, focus[0]!.box, step.actor) === 0;
+  const observed = `The preview pointed to ${boardSquare(landing)} on the ${colorName(medium, before.palette ?? [])} surface, where no known foothold was visible.`
+    + (arrival ? ` The returned image shows the ${appearance(before, step.actor)}’s color at that square.` : '');
+  const resolutionAnimation = observedTrackedRegions(frames, second, focus);
+  return { observed, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+}
+
+function unsupportedActorProjection(scene: Scene, h: History, observation: NativeObservation) {
+  const shape = h.shape, ink = h.projectionInk, medium = mediumInk(h, observation), command = h.trigger;
+  if (!shape || ink === undefined || medium === undefined || !command) return;
+  const landings = [...scene.tiles].filter(([cell, tile]) => {
+    if (tile.passable || tile.plate || tile.gate || scene.goals.includes(cell) || supported(scene, h, cell)) return false;
+    const glyph = motif(tile.pixels, shape.mask);
+    return glyph?.ink === ink && glyph.floor === medium && glyph.marker === null && !shape.inks.includes(ink);
+  });
+  if (landings.length === 1) return { cell: landings[0]![0], medium, command };
+}
+
+function observeContactAfterArrival(before: NativeObservation, scene: Scene, first: NativeRows, frames: readonly NativeRows[],
+  h: History, shape: Shape, step: Step) {
+  const projection = h.projectionInk;
+  if (projection === undefined || shape.inks.includes(projection)) return;
+  const origins = observedMoverOrigins(scene, h, shape, before);
+  const possible = [...scene.tiles].flatMap(([cell, tile]) => {
+    const glyph = motif(tile.pixels, shape.mask);
+    if (glyph?.ink !== projection || glyph.marker !== null || glyph.floor !== shape.floor) return [];
+    const destination = actorCellFocus(shape, cell, 'Outlined landing');
+    return origins.flatMap(actor => {
+      if (actor.cell === cell || actorInkAt(first, destination.box, actor.ink)) return [];
+      const source = actorCellFocus(shape, actor.cell, 'Starting square of the piece that moved');
+      const frame = frames.findIndex(rows => actorInkAt(rows, source.box, actor.ink) === 0
+        && actorInkAt(rows, destination.box, actor.ink) >= shape.mask.length - 1);
+      return frame < 0 ? [] : [{ cell, source, destination, frame, actor }];
+    });
+  });
+  if (possible.length !== 1) return;
+  const { cell, source, destination, frame, actor } = possible[0]!;
+  const arrival = frames[frame]!;
+  const knownInks = new Set([shape.floor, shape.backing, projection, mediumInk(h, before), ...origins.map(item => item.ink)]);
+  const contacts = cardinal.flatMap(axis => {
+    const adjacent = next(cell, axis), tile = scene.tiles.get(adjacent);
+    if (!tile || tile.uniform || tile.plate || tile.gate || tile.mirror) return [];
+    const neighbor = actorCellFocus(shape, adjacent, 'Neighboring sprite');
+    return [...new Set(tile.pixels)].flatMap(ink => {
+      if (knownInks.has(ink) || actorInkAt(arrival, destination.box, ink) !== 0) return [];
+      const original = actorInkAt(first, neighbor.box, ink);
+      if (original < 2 || original !== actorInkAt(arrival, neighbor.box, ink)) return [];
+      const contact = frames.findIndex((rows, index) => {
+        if (index <= frame) return false;
+        const across = actorInkAt(rows, destination.box, ink);
+        return across >= 2 && original - actorInkAt(rows, neighbor.box, ink) === across;
+      });
+      return contact < 0 ? [] : [{ adjacent, neighbor, ink, contact }];
+    });
+  });
+  const named = actor.ink === step.actor ? '' : `SIC associated the command with the ${appearance(before, step.actor)}. `;
+  const moved = `${named}The animation shows the ${appearance(before, actor.ink)} at the outlined landing at ${boardSquare(cell)}.`;
+  if (contacts.length !== 1) {
+    const resolutionAnimation = observedTrackedRegions(frames, arrival, [source, destination]);
+    return { observed: moved, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
   }
-}
-
-function brightDestinations(scene: Scene, shape: Shape, palette: readonly string[]) {
-  const repeats = new Map<number, Cell[]>();
-  for (const [cell, tile] of scene.tiles) {
-    const ink = tile.pixels[0]!;
-    if (!tile.uniform || lightness(palette[ink]) <= lightness(palette[shape.floor])) continue;
-    const group = repeats.get(ink) ?? [];
-    group.push(cell);
-    repeats.set(ink, group);
-  }
-  const candidates = [...repeats.values()].filter(group => group.length === scene.actors.length);
-  return candidates.length === 1 ? candidates[0] : undefined;
-}
-
-export function createObservedActorComposition(): NativeFamily<Proposal> {
-  let h=fresh(-1);
+  const { adjacent, neighbor, ink, contact } = contacts[0]!;
+  const color = colorName(ink, before.palette ?? []);
+  const resolutionAnimation: NativeReturnAnimation = { beforeFrameIndex: frame, frameIndex: contact,
+    bounds: encloseReturnRegions(destination.box, [neighbor.box]), comparison: 'tracked_sites',
+    focus: [destination, { ...neighbor, label: `Neighboring ${color} sprite` }] };
   return {
+    observed: `${moved} Later, ${color} pixels appear on the landing as the sprite at ${boardSquare(adjacent)} loses the same number. Landing beside that sprite may be unsafe.`,
+    resolutionAnimation,
+  };
+}
+
+function observedMoverOrigins(scene: Scene, h: History, shape: Shape, observation: NativeObservation) {
+  const found = new Map(scene.actors.map(actor => [actor.ink, actor.cell]));
+  const extra = new Map<number, Cell[]>();
+  for (const [cell, tile] of scene.tiles) {
+    if (tile.uniform || tile.gate || tile.mirror) continue;
+    const glyph = motif(tile.pixels, shape.mask, shape.floor);
+    if (!glyph || found.has(glyph.ink)) continue;
+    const role = h.roles[glyph.ink] ?? h.transfer?.roles[color(observation, glyph.ink)];
+    if (!role?.moved) continue;
+    const locations = extra.get(glyph.ink) ?? [];
+    locations.push(cell);
+    extra.set(glyph.ink, locations);
+  }
+  for (const [ink, cells] of extra) if (cells.length === 1) found.set(ink, cells[0]!);
+  return [...found].map(([ink, cell]) => ({ ink, cell }));
+}
+
+function actorCellFocus(shape: Shape, cell: Cell, label: string) {
+  const { phase, pitch } = shape;
+  const [column, row] = point(cell), left = phase[0] + column * pitch, top = phase[1] + row * pitch;
+  return { label, box: [left, top, left + pitch - 1, top + pitch - 1] as NativeBox };
+}
+
+function actorInkAt(rows: NativeRows, [left, top, right, bottom]: NativeBox, ink: number) {
+  return rows.slice(top, bottom + 1).reduce((sum, row) =>
+    sum + row.slice(left, right + 1).filter(value => value === ink).length, 0);
+}
+
+function checkLearnedExchange(before: Scene, after: Scene, h: History, o: NativeObservation, action: string) {
+  const actor = before.active;
+  const sample = matchingRemoteExchange(before, h, o, actor, actor.cell, action);
+  if (!sample) return;
+  const first = next(actor.cell, sample.offsets[0]), second = next(actor.cell, sample.offsets[1]);
+  if (after.actors.some(peer => peer.cell === first || peer.cell === second)) return;
+  if (tileKey(before.tiles.get(first)) === tileKey(after.tiles.get(second))
+    && tileKey(before.tiles.get(second)) === tileKey(after.tiles.get(first))) return;
+  (h.contradictedExchanges ??= []).push(exchangeTrialKey(actor.ink, sample));
+}
+
+function matchingRemoteExchange(scene: Scene, h: History, o: NativeObservation, actor: Actor, stance: Cell, action: string) {
+  return h.roles[actor.ink]?.exchanges?.find(sample => {
+    if (sample.action !== action || h.contradictedExchanges?.includes(exchangeTrialKey(actor.ink, sample))) return false;
+    const first = next(stance, sample.offsets[0]), second = next(stance, sample.offsets[1]);
+    if (scene.actors.some(peer => peer.cell === first || peer.cell === second)) return false;
+    const a = patternColors(o, scene.tiles.get(first)), b = patternColors(o, scene.tiles.get(second));
+    const [left, right] = sample.patterns;
+    return (a === left && b === right) || (a === right && b === left);
+  });
+}
+
+const exchangeTrialKey = (actor: number, sample: RemoteExchange) =>
+  JSON.stringify(['remote_exchange', actor, sample.action, sample.offsets, [...sample.patterns].sort()]);
+
+const patternColors = (o: NativeObservation, tile: Tile | undefined) => JSON.stringify(tile?.pixels.map(ink => color(o, ink)) ?? []);
+
+function measureBeforeContact(scene: Scene, h: History, direct: Offer | undefined, contact: Offer | undefined) {
+  if (direct?.kind !== 'calibrate_actor_action' || h.directions.length >= cardinal.length || !contact?.test
+    || contact.target === undefined || contact.steps[0]?.select !== contact.ink || !scene.tiles.get(contact.target)?.object) return;
+  // The other actor keeps its approach unless this probe can enter it or move one of its controls.
+  const nearby = cardinal.map(axis => next(scene.active.cell, axis)).filter(cell => {
+    const tile = scene.tiles.get(cell);
+    return tile && !(tile.uniform && tile.pixels[0] === h.shape?.backing);
+  });
+  if (nearby.some(cell => !scene.tiles.get(cell)?.passable || scene.tiles.get(cell)?.object || scene.plates.includes(cell))
+    || scene.plates.includes(scene.active.cell) || nearby.includes(contact.target)
+    || contact.steps.slice(1).some(step => nearby.includes(step.from) || step.to !== undefined && nearby.includes(step.to))) return;
+  return direct;
+}
+
+function markedSupport(pixels: number[], mask: number[]) {
+  const outside = pixels.filter((_, index) => !mask.includes(index));
+  if (outside.length < 4) return;
+  const [a, b, c] = outside;
+  const floor = a === b || a === c ? a : b === c ? b : undefined;
+  if (floor === undefined) return;
+  const accents = outside.filter(ink => ink !== floor);
+  return accents.length === 1 ? { floor, accent: accents[0]! } : undefined;
+}
+
+function reverseExchangeOffer(scene: Scene, h: History, o: NativeObservation): Offer | undefined {
+  const trial = h.exchangeTrial;
+  if (!trial || trial.sample.evidence !== o.observation_ref || !o.available_action_refs.includes(trial.sample.action)
+    || !boundExchange(scene, trial)) return;
+  const { ink, cell } = scene.active;
+  return { ink, kind: 'verify_remote_exchange_reversal', score: 150,
+    steps: [{ action: command(trial.sample.action), actor: ink, from: cell, exchangeTrial: trial }] };
+}
+
+function boundExchange(scene: Scene, trial: ExchangeTrial) {
+  return trial.cells.every((cell, index) => tileKey(scene.tiles.get(cell)) === trial.glyphs[index]);
+}
+
+function observedRemoteTrial(before: Scene, after: Scene, contact: Cell, action: string, o: NativeObservation): ExchangeTrial | undefined {
+  const cells = remoteSwap(before, after, contact);
+  if (!cells) return;
+  const [x, y] = point(before.active.cell);
+  const offset = (cell: Cell): Point => { const [u, v] = point(cell); return [u - x, v - y]; };
+  const [first, second] = cells;
+  return {
+    cells,
+    glyphs: [tileKey(after.tiles.get(first)), tileKey(after.tiles.get(second))],
+    sample: { action, offsets: [offset(first), offset(second)],
+      patterns: [patternColors(o, after.tiles.get(first)), patternColors(o, after.tiles.get(second))], evidence: o.observation_ref },
+  };
+}
+
+function remoteSwap(before: Scene, after: Scene, excluded?: Cell): ExchangePair | undefined {
+  if (before.active.ink !== after.active.ink || before.actors.length !== after.actors.length
+    || before.actors.some(actor => !after.actors.some(peer => peer.ink === actor.ink && peer.cell === actor.cell && peer.marker === actor.marker))) return;
+  const changed = [...before.tiles].filter(([cell, tile]) => tileKey(tile) !== tileKey(after.tiles.get(cell)));
+  if (changed.length !== 2) return;
+  const [first, left] = changed[0]!, [second, right] = changed[1]!;
+  if (left.uniform || right.uniform || first === excluded || second === excluded
+    || before.actors.some(actor => actor.cell === first || actor.cell === second)) return;
+  if (tileKey(left) === tileKey(after.tiles.get(second)) && tileKey(right) === tileKey(after.tiles.get(first))) return [first, second];
+}
+
+function reversedExchange(before: Scene, after: Scene, trial: ExchangeTrial) {
+  return boundExchange(before, trial) && !!remoteSwap(before, after)?.every((cell, index) => cell === trial.cells[index]);
+}
+
+function changedApproach(p: Proposal, index: number, scene: Scene, observation: NativeObservation): InterruptedApproach | undefined {
+  const step = p.steps[index], upcoming = p.steps[index + 1];
+  const approach = p.offer.approach;
+  if (!approach || observation.state !== 'NOT_FINISHED' || !step?.to || !upcoming?.to || upcoming.tile === undefined
+    || scene.active.cell !== step.to || scene.active.cell !== upcoming.from || scene.active.ink !== upcoming.actor
+    || !scene.tiles.has(upcoming.to) || tileKey(scene.tiles.get(upcoming.to)) === upcoming.tile) return;
+  return { approach, ink: upcoming.actor, remaining: p.offer.steps.length - index - 1,
+    landing: upcoming.to, evidence: observation.observation_ref };
+}
+
+function approachStep(step: Step) {
+  return JSON.stringify([step.actor, step.action.action_ref, step.select, step.from, step.to, step.tile]);
+}
+
+const changedApproachResult = 'The next square on the route changed appearance. SIC must check it on the updated board before proceeding.';
+
+function describeActorReturn(o: NativeObservation, step: Step, prior: Scene, current: Scene, matched: boolean): string {
+  const actor = prior.actors.find(piece => piece.ink === step.actor);
+  const after = current.actors.find(piece => piece.ink === step.actor);
+  if (step.select !== undefined) return current.active.ink === step.select
+    ? 'The selection mark identified the ' + appearance(o, step.select) + ' after the click.'
+    : 'The selection mark did not identify the intended piece.';
+  if (!actor || !after) return 'The original piece could not be tracked across the two boards.';
+  const [x,y] = point(actor.cell), [nextX,nextY] = point(after.cell);
+  const distance = Math.abs(nextX-x) + Math.abs(nextY-y);
+  const direction = nextX === x ? (nextY > y ? 'down' : 'up') : nextY === y ? (nextX > x ? 'right' : 'left') : null;
+  const name = 'The ' + appearance(o, step.actor);
+  const movement = !distance ? name + ' stayed on its square.'
+    : direction ? name + ' moved ' + distance + (distance === 1 ? ' square ' : ' squares ') + direction + '.'
+      : name + ' changed position.';
+  if (step.expectedActors?.length && matched) return 'Each piece in the projected transfer reached its expected square.';
+  if ((step.loads || step.cargoReceipt || step.reflectorMove) && matched) return movement + ' The object reached its expected position.';
+  if (step.to && after.cell !== step.to) return movement + ' The piece did not reach the predicted square.';
+  if (!distance && actor.marker !== after.marker) return movement + ' Its selection mark changed.';
+  return movement;
+}
+
+function showObservedCells(shape: Shape, scene: Scene, cells: readonly Cell[], frames: readonly NativeRows[]) {
+  if (cells.some(cell => !scene.tiles.has(cell))) return;
+  const visible = cells.map(cell => {
+    const [cx, cy] = point(cell);
+    return { x: shape.phase[0] + cx * shape.pitch, y: shape.phase[1] + cy * shape.pitch, pixels: scene.tiles.get(cell)!.pixels };
+  });
+  const frameIndex = frames.findIndex(frame => visible.every(({ x, y, pixels }) => pixels.every((ink, i) =>
+    frame[y + Math.floor(i / shape.pitch)]?.[x + i % shape.pitch] === ink)));
+  if (frameIndex < 0) return;
+  const xs = visible.map(cell => cell.x), ys = visible.map(cell => cell.y);
+  const bounds: NativeBox = [Math.min(...xs), Math.min(...ys), Math.max(...xs) + shape.pitch - 1, Math.max(...ys) + shape.pitch - 1];
+  return { frameIndex, bounds };
+}
+
+
+export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy>=measuredPhasePolicy,handoff=true): NativeFamily<Proposal> {
+  let h=fresh(-1);
+  const family: NativeFamily<Proposal> = {
     id:observedActorCompositionId,
+    proposeInGroup(group, o, rows, inputs, remaining, execution) {
+      if (group === observedPressureRecoveryGroup) {
+        // A single contact beside the active piece can distinguish several similar peers.
+        // Let the contact family take that experiment before committing to a roster.
+        if (!h.shape && o.revision === 1 && o.palette && findFrameContactTrial(rows,o.palette,o.available_action_refs,2)) {
+          h.openingContactEpoch = o.level_epoch;
+        }
+        if (h.openingContactEpoch === o.level_epoch) return null;
+      }
+      if (group === observedMechanicsGroup && h.openingContactEpoch !== o.level_epoch) return null;
+      return family.propose(o,rows,inputs,remaining,execution);
+    },
     async propose(o,rows,_,remaining,execution) {
       if (h.epoch!==o.level_epoch) h={...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{})};
+      if(h.battery?.awaitingUndo)observeBatteryRecovery(h.battery,'undo',batteryState(o),o.observation_ref);
       h.available=[...o.available_action_refs];
-      const coverage = coverageOffer(h, o, rows, remaining);
-      if (coverage) {
-        const step = coverage.steps[0]!;
-        const evidence = [...new Set([o.observation_ref, ...step.coverage!.evidence])];
-        const witness = step.action.action_ref === 'ACTION6'
-          ? await ObservedInputDomain.makeLocusWitness(o, rows, [step.action.data.x!, step.action.data.y!],
-            { reason: 'Select the measured controller for the linked placements', evidence }) : undefined;
-        return proposed(o, coverage, witness ? [{ ...step, point_binding: witness }] : coverage.steps, evidence, h);
-      }
       const mechanisms = execution?.readObservedMechanisms?.() ?? [];
       const roster = mechanisms.find(witness => witness.effect === 'selectable_reflection_roster' && witness.epoch === o.level_epoch);
       if (roster) applyReflectedRoster(h, o, rows, roster);
       if(h.trigger&&!h.available.includes(h.trigger))delete h.trigger;
       if(!h.trigger&&h.shape&&h.transfer?.trigger&&compatibleRoles(o,h.transfer)
         && h.available.includes(h.transfer.trigger))h.trigger=h.transfer.trigger;
-      let shape=h.shape??spotPair(o,rows)??rebindKnownActors(o,rows,h.transfer);
+      // Re-enter a measured actor interface before extending it from geometry alone.
+      let shape=h.shape??(h.transfer
+        ? spotSelectableRoster(o,rows,false)??rebindKnownActors(o,rows,h.transfer)??spotSelectableRoster(o,rows,true)
+        : spotSelectableRoster(o,rows,true)??spotSelectableRoster(o,rows,false));
       if (!shape) return null;
       if(shape.inks.length===1&&h.transfer?.goalColor!==undefined){
         const ink=o.palette?o.palette.indexOf(h.transfer.goalColor):Number(h.transfer.goalColor);
@@ -3678,7 +5389,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       }
       let scene=decode(rows,shape,h);
       if(h.shape&&!h.reflectedRoster&&o.state==='NOT_FINISHED'&&(!scene||Object.keys(h.transfer?.roles??{}).length>shape.inks.length)){
-        const rebound=rebindKnownActors(o,rows,h.transfer,h.shape);
+        const rebound=rebindKnownActors(o,rows,h.transfer,h.shape,h.rosterReviewAt===o.observation_ref);
         if(rebound&&rebound.inks.join(',')!==shape.inks.join(',')){
           shape=rebound;
           scene=decode(rows,shape,h);
@@ -3705,50 +5416,131 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         if (goals) { scene.goals = goals; scene.destinationGroups = [goals]; }
       }
       h.goals=scene.goals;
+      if (scene.partialGoalInk === undefined) delete h.partialGoalInk;
+      else h.partialGoalInk=scene.partialGoalInk;
       if(scene.destinationGroups.length)h.destinationGroups=scene.destinationGroups;
-      if(h.transfer&&scene.goals.length>0&&!h.transfer.goalColor){
+      else if(h.destinationsByInk)delete h.destinationGroups;
+      if(scene.destinationsByInk)h.destinationsByInk=scene.destinationsByInk;
+      else delete h.destinationsByInk;
+      if(h.transfer&&scene.goals.length===scene.actors.length&&!h.transfer.goalColor){
         const shades=new Set(scene.goals.map(cell=>scene.tiles.get(cell)!.pixels[0]!));
         if(shades.size===1)h.transfer.goalColor=color(o,[...shades][0]!);
       }
       h.plates=scene.plates;
+      const holdProof=verifyIndependentHolder(scene,h)??proposeLoadHeldGate(scene,h,o);
+      if(holdProof&&remaining>0)return proposed(o,holdProof,holdProof.steps,[o.observation_ref,...holdProof.evidence??[]],h);
       const cargo=[...scene.tiles.values()].find(tile=>tile.object&&!tile.gate);
       if(scene.actors.length>1&&!h.cargoPattern&&cargo)h.cargoPattern=inset(cargo.pixels,shape.pitch);
       for(const [cell,tile] of scene.tiles){
         if(tile.gate)h.gates[cell]=tile.gate;
         if(tile.plateAccent!==null)h.switches[cell]=tile.plateAccent;
       }
-      if(!h.hydraulic&&scene.actors.length>1&&h.trigger&&h.transfer?.support&&h.transfer.gateReaction){
+      traceSimilarPressureMarks(scene,h,o);
+      h.plates=scene.plates;
+      if(!h.hydraulic&&!h.maskedPressureCandidates?.length&&scene.actors.length>1&&h.trigger&&h.transfer?.support&&h.transfer.gateReaction){
         const observed=observedPlatforms(scene,h,o);
         if(observed)h.hydraulic={bindings:observed.bindings,platforms:observed.platforms};
       }
+      rememberMobileSupportEntry(scene,h,o);
       const objects=observedObjects(scene,h,o);
-      const selectedTest = h.selectedObjectTrial?.observation === o.observation_ref ? h.selectedObjectTrial.offer : undefined;
-      const following = selectedTest?.steps[0];
-      if(!h.relayField){
-        const field=relayField(scene,h,o,objects)??independentControlField(scene,h,o);
+      if(h.relayField?.measuredGround&&(!canPlanOnFixedGround(scene,h)||!matchingMeasuredGround(scene,h,h.relayField)
+        ||h.relayField.testedActorPlacement&&h.cargoDestinationTrials?.[destinationSet(scene.goals)])){
+        delete h.relayField;
+        delete h.relay;
+        h.relayChecked=[];
+      }
+      if(h.relayField?.cargoHandoff&&!h.relay?.length){delete h.relayField;h.relayChecked=[];}
+      let early:Offer|undefined;
+      if(handoff&&!h.relayField){
+        const field=cargoHandoffField(scene,h,o);
         if(field){
+          const key=JSON.stringify([scene.actors.map(a=>a.cell),objects.map(o=>o.cell),field.arms]);
+          if(h.handoffTrial!==key){
+            h.handoffTrial=key;
+            h.relayField=field;
+            early=await relayOffer(scene,h,o,remaining,execution,handoff);
+            if(!early){delete h.relayField;h.relayChecked=[];}
+          }
+        }
+      }
+      if(!early&&h.relayField?.cargoHandoff&&h.relay?.length)early=await relayOffer(scene,h,o,remaining,execution,handoff);
+      const revisitGroundRelay=h.relayField?.measuredGround&&!h.relay?.length
+        && (!!h.trigger&&relayReflectors(scene).length>0||!!h.hydraulic?.evidence&&!!h.mobileSupportMotion);
+      const cargoGate=h.loadHeldGate;
+      if(cargoGate?.retained&&!h.relayField&&tileKey(scene.tiles.get(cargoGate.control))===cargoGate.weight
+        &&tileKey(scene.tiles.get(cargoGate.site))===cargoGate.open){
+        const field=revisionRelayField(scene,h,o)??bindIndependentControls(scene,h,o,true);
+        if(field){
+          h.relayField={...field,heldLoadControls:[encode(cargoGate.control)],linkedControls:true,measuredJointMotion:true,trialSupport:true,allowIntermediatePeerPush:true,trialSubjectMotion:true,cancelAdjacentSubjects:true};
+          h.revisionCause={signature:o.frame_hash,evidence:[...cargoGate.evidence,cargoGate.retained]};
+        }
+      }
+      if(!h.relayField||revisitGroundRelay){
+        const subjectPatterns=Object.keys(h.gates).length<2?controlChainSubjectPatterns(scene,h,o):[];
+        const partialChain=!!h.partiallyObservedControlChain||subjectPatterns.length>0&&[...scene.tiles].some(([cell,tile])=>
+          !subjectPatterns.some(pattern=>pattern.glyph===tileKey(tile))
+          &&isRelaySubject(scene,{subjectPatterns,trialSubjectOverlay:true},cell,tile,shape.pitch));
+        const observed=()=>relayField(scene,h,o,objects);
+        const independent=()=>bindIndependentControls(scene,h,o,partialChain);
+        const field=partialChain?independent()??observed():observed()??independent();
+        if(partialChain&&field?.independentControls)h.partiallyObservedControlChain=true;
+        if(field){
+          if(revisitGroundRelay) h.relayChecked=[];
           h.relayField=field;
           const marked=Math.floor(shape.pitch*shape.pitch/2);
           h.relayLoads=[...new Set([...scene.tiles.values()].filter(tile=>tile.object).map(tile=>tile.pixels[marked]!))];
         }
       }
-      const survey=await offerControlSurvey(scene,h,o,objects,remaining,execution);
+      if(h.relayField?.independentControls){
+        const masks=h.reflectorMasks??=[];
+        for(const [cell,tile] of scene.tiles){
+          if(!tile.mirror||tile.preview||scene.plates.includes(cell)||masks.some(mask=>key(mask.arms[0]!)===key(tile.mirror![0]!)
+            &&key(mask.arms[1]!)===key(tile.mirror![1]!)))continue;
+          masks.push({arms:tile.mirror,opaque:tile.pixels.map(ink=>ink===shape.floor?null:ink)});
+        }
+      }
+      h.revisionStartMirrors??=revisionMirrorKey(scene);
+      const revision=h.revisionCause?.signature===o.frame_hash?h.revisionCause
+        :h.revisionResetProof?{signature:o.frame_hash,evidence:h.revisionResetProof}:undefined;
+      const usesMeasuredChain=h.relayField?.independentControls&&h.adjacentSubjectEffect&&h.transfer?.support;
+      if(revision&&!usesMeasuredChain&&!h.relayField?.revisionRelay&&!h.relay?.length){
+        const field=revisionRelayField(scene,h,o);
+        if(field){h.relayField=field;h.relayChecked=[];delete h.revisionResetProof;}
+      }
       const frontier=reachableCompositions(scene,h,o);
       const learningRelay=h.relayField&&!h.relayField.unoccupiedControls&&!h.relayField.learnedMobility;
       const chain=learningRelay&&!h.seenChain?frontier.find(offer=>(offer.kind==='test_reachable_chain_composition'||offer.kind==='test_extended_chain_capacity')):undefined;
       const press=learningRelay&&!h.seenPlate?frontier.find(offer=>offer.kind==='test_reachable_pressure_composition'):undefined;
       const paired=scene.goals.length?pairedTransfer(scene,h,o):undefined;
-      const relay=!survey&&(h.relayField?.linkedControls||h.relayField?.platforms||h.regionalExchangeTest===o.observation_ref
-        ||h.relayPurpose===reserveSpanApproach)?await relayOffer(scene,h,remaining,execution,o.observation_ref):undefined;
-      const planned=survey??await platformOffer(scene,h,o,remaining,execution)??relay??reflectionAccessOffer(scene,h)??sharedAccessOffer(scene,h,o,rows)??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
-        ??chain??press??linkedTransport(scene,h,o)??paired??witnessedTransport(scene,h,o,rows,remaining)??measureTransportExchange(scene,h,o,remaining)
-        ??await relayOffer(scene,h,remaining,execution,o.observation_ref)??arrangeActors(scene,h);
-      const direct=planned?undefined:draft(scene,h,o);
-      const directed=direct&&(direct.resumedApproach||scene.goals.length&&direct.score>155)?direct:undefined;
-      const generic=!planned&&!directed&&h.directions.length>=4?testObservedObjects(scene,h,o,objects):undefined;
+      const temporal=measureHeldGate(scene,h,o.observation_ref,remaining)??continueMeasuredGateAccess(scene,h,remaining,true);
+      if(!temporal)bindCargoDestinationTrial(scene,h);
+      const cargoPlan=!temporal&&h.relayField?.testedActorPlacement?await relayOffer(scene,h,o,remaining,execution,handoff):undefined;
+      const relay=!temporal&&!h.pendingHydraulic&&(h.relayField?.linkedControls||h.relayField?.platforms)
+        ?await relayOffer(scene,h,o,remaining,execution,handoff):undefined;
+      if(h.mobileSupportRestart?.at===o.observation_ref)return null;
+      const measuredContact=verifyIndependentHolder(scene,h)??proposeLoadHeldGate(scene,h,o);
+      const preparedAccess = reflectionAccessOffer(scene,h) ?? sharedAccessOffer(scene,h,o,rows);
+      const planned=preparedAccess??measuredContact??early??temporal??cargoPlan??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
+        ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
+        ??(paired?.kind==='prepare_transfer_by_moving_reflector'?paired:undefined)??measureIndependentControls(scene,h,o,remaining)
+        ??chain??press??linkedTransport(scene,h,o)??paired??witnessedTransport(scene,h,o,rows,remaining)
+        ??cooperativeCoverageOffer(scene,h,o,rows,remaining)??measureTransportExchange(scene,h,o,remaining)
+        ??(h.relayField?.measuredGround&&!h.relay?.length?undefined:await relayOffer(scene,h,o,remaining,execution,handoff))
+        ??continueMeasuredGateAccess(scene,h,remaining)??arrangeActors(scene,h);
+      const directOffers=!planned||revision?draft(scene,h,o):[];
+      const direct=planned?undefined:directOffers[0];
+      const directed=scene.goals.length&&direct&&direct.score>155&&!direct.repeatedEffect?direct:undefined;
+      const searchAccess=!planned&&directed?.kind!=='bring_actor_to_unoccupied_destination';
+      const generic=searchAccess&&h.directions.length>=4?testObservedObjects(scene,h,o,objects,remaining):undefined;
+      const pressure=searchAccess?pressureAccessTrial(scene,h,frontier,remaining):undefined;
+      const experiment=pressure&&pressure.score>(generic?.testsAccessTo?generic.score:0)?pressure:generic?.testsAccessTo?generic:undefined;
+      if(searchAccess&&!experiment)bindMeasuredGroundRelay(scene,h);
+      const composed=searchAccess&&!experiment&&h.relayField?.measuredGround?await relayOffer(scene,h,o,remaining,execution,handoff):undefined;
       const interaction=generic&&(!frontier[0]||generic.score>frontier[0].score)?generic:frontier[0];
-      const continued = following && o.available_action_refs.includes(following.action.action_ref) && actorStepIsBound(scene,h,o,following)
-        ? selectedTest : undefined;
+      const gateTrial=revision?revisionGateTrial(scene,h):undefined;
+      const phaseTrial=!planned?.steps[0]?.relay?proposeUnmeasuredPhase(scene,h,o,frontier,remaining):undefined;
+      const continuing=h.detachedControlOutput?.continuation?.at===o.observation_ref||!!h.detachedControlOutput?.finished?.confirmed;
+      const question=!gateTrial&&!phaseTrial&&(!planned||continuing)?(await finishDetachedAccess(scene,h,o,remaining,execution)??await prepareDetachedPayload(scene,h,o,remaining,execution)??await proposeDetachedControlQuestion(scene,h,o,remaining,execution)):undefined;
       const interrupted = h.interruptedCalibration;
       const priorController = interrupted?.observation === o.observation_ref && direct?.kind === 'calibrate_actor_action'
         && h.directions.length < cardinal.length && o.available_action_refs.includes('ACTION6')
@@ -3756,35 +5548,52 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const resumeCalibration: Offer | undefined = direct && priorController && !h.guarded.includes(JSON.stringify([scene.active.ink, scene.active.cell, 'ACTION6', priorController.ink]))
         ? { ink: priorController.ink, kind: 'resume_movement_measurement_after_control_test', score: direct.score,
           steps: [actorSwitch(scene, h, priorController)] } : undefined;
-      const mobility = !planned && !directed ? verifyMovementAfterPreservedSelection(scene, h, o, direct) : undefined;
-      const access = !planned && !directed ? testControlAfterPreservedFrontier(scene, h, o) : undefined;
-      const exchange = !planned ? testExchangeFromIsolatedRegion(scene,h,o,remaining) : undefined;
-      const offer=[continued,planned,exchange,resumeCalibration,directed,mobility,access,reverseExchangeOffer(scene,h,o),interaction,...frontier,direct].find(candidate=>{
-        if(!candidate)return false;
-        const choice=materialChoice(o,candidate.steps[0]!.action);
-        return !h.rejectedLossChoices?.includes(choice)&&!h.rejectedGameOverChoices?.includes(choice);
-      });
+      const selectedTest = h.selectedObjectTrial?.observation === o.observation_ref ? h.selectedObjectTrial.offer : undefined;
+      const following = selectedTest?.steps[0];
+      const continued = following && o.available_action_refs.includes(following.action.action_ref) && actorStepIsBound(scene,h,o,following)
+        ? selectedTest : undefined;
+      const pending = h.deferredContact;
+      const retained = pending && frontier.find(candidate => candidate.test === pending.test
+        && candidate.ink === pending.ink && candidate.target === pending.target);
+      if (pending && !retained) delete h.deferredContact;
+      const contact = retained ?? interaction;
+      const calibration = !continued && !planned && !continuing ? measureBeforeContact(scene,h,direct,contact) : undefined;
+      const choices=[continued,resumeCalibration,calibration,retained,reverseExchangeOffer(scene,h,o),gateTrial,phaseTrial,continuing?question:undefined,planned,continuing?undefined:question,experiment,composed,directed,interaction,...frontier,direct,...(revision?directOffers:[])];
+      const admissible=choices.filter((candidate):candidate is Offer=>!!candidate
+        &&!refutedMovement(scene,h,candidate.steps[0]!)
+        && !h.rejectedGameOverChoices?.includes(materialChoice(o,candidate.steps[0]!.action))
+        && !h.rejectedLossChoices?.includes(materialChoice(o,candidate.steps[0]!.action)));
+      const decision=reviseSubgoal(admissible,h.repeatedTransitions,candidate=>transitionKey(o,candidate.steps[0]!.action),revision?.evidence);
+      const usual=decision.choice&&decision.evidence
+        ?{...decision.choice,evidence:[...(decision.choice.evidence??[]),...decision.evidence]}:decision.choice;
+      const repeated=usual && repeatedReturns(h.repeatedTransitions,transitionKey(o,usual.steps[0]!.action));
+      const openExperiment=!usual || (usual.kind==='test_unmeasured_command_near_object' && usual.steps.length===1);
+      const plannedContact=usual?.kind==='test_observed_object_interaction' && !usual.testsAccessTo?.length
+        && usual.steps.length===1 && usual.steps[0]!.contact!==undefined;
+      const pendingSurvey=h.battery?.pending;
+      const resumeContact=pendingSurvey?.resumeInput!==undefined && pendingSurvey.anchor===batteryState(o) && !revision && !repeated;
+      const surveyDue=openExperiment||!!repeated||!!revision||!!pendingSurvey;
+      const acquiredPlan=!!(measuredContact||gateTrial||phaseTrial||question||usual?.steps[0]?.relay||usual?.steps[0]?.controlTransfer||usual?.kind==='select_actor_for_relay_plan'||h.revisionResetProof||revision&&usual);
+      const survey=resumeContact || acquiredPlan ? undefined : batteryOffer(scene,h,o,remaining,openExperiment||!!repeated||!!revision||plannedContact,
+        repeated??revision?.evidence??[o.observation_ref]);
+      // Before an optional contact, do an outstanding comparison first when its
+      // observed return route preserves the opportunity to make that contact.
+      const preflight=!!survey && plannedContact && !surveyDue && survey.battery.returnCommands!==undefined;
+      if(preflight)survey.battery.resumeInput=inputKey(usual!.steps[0]!.action);
+      const offer: Offer | undefined = survey && (surveyDue || preflight) ? survey : usual;
       if(!offer || remaining<1) return null;
+      if (decision.choice === calibration && offer === usual && contact?.test && contact.target !== undefined && !h.deferredContact) {
+        h.deferredContact = { test: contact.test, ink: contact.ink, target: contact.target, evidence: o.observation_ref };
+      }
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
-      const preserved = offer.preserveDestination || offer.kind === 'test_matching_control_for_remaining_access' ? h.retainedDestinationTest : undefined;
-      const evidence=[...new Set([o.observation_ref,...observedDirections(h,offer.ink).map(d=>d.evidence),...Object.values(h.selections),...roleEvidence,
-        ...(offer.kind===reserveSpanApproach&&h.regionalExchangeTest?[h.regionalExchangeTest]:[]),
-        ...(h.spanApproach?.evidence?[h.spanApproach.evidence]:[]),
-        ...(preserved ? [preserved.evidence] : []), ...(preserved?.motion ? [preserved.motion] : []), ...(preserved?.boundary ? [preserved.boundary] : []),
-        ...(h.nearestRelayReflection?[h.nearestRelayReflection]:[]),
-        ...(h.relayField?.platforms?Object.values(h.hydraulic?.evidence??{}):[]),
-        ...(offer===survey&&h.controlSurvey?[h.controlSurvey.ref,...(h.controlSurvey.press?[h.controlSurvey.press.evidence]:[]),
-          ...(h.controlSurvey.opening?[h.controlSurvey.opening.evidence]:[])]:[]),
-        ...(h.reflectedRoster ? [h.reflectedRoster] : []), ...(offer.supportRoute?.evidence ?? []),
-        ...Object.values(h.relayRefutations ?? {}).slice(-3),
-        ...Object.values(h.roles).flatMap(role => Object.values(role.exchange ?? {})),
-        ...(offer.resumedApproach ? [offer.resumedApproach.evidence] : []),
-        ...(offer.alternativeTo ? [offer.alternativeTo.evidence] : []),
-        ...(offer.contactContrast ? [offer.contactContrast] : []),...(offer.exchangeScope ? [offer.exchangeScope] : []),
+      const evidence=[...new Set([o.observation_ref,...(offer.evidence??[]),...(h.relayField?.revisionRelay?h.revisionCause?.evidence??[]:[]),...observedDirections(h,offer.ink).map(d=>d.evidence),...Object.values(h.selections),...roleEvidence,
+        ...(offer.supportRoute?.evidence??[]),...(offer.access?[offer.access.evidence]:[]),
+        ...(h.deferredContact && (decision.choice===calibration || decision.choice===retained) ? [h.deferredContact.evidence] : []),
+        ...Object.values(h.roles).flatMap(role=>Object.values(role.exchange??{})),
         ...Object.values(h.roles).flatMap(role=>role.pull?[role.pull]:[]),
         ...Object.values(h.releasedControls??{}),...Object.values(h.circuitTrials??{}),...Object.values(h.controlTrials??{}).map(trial=>trial.evidence),...(h.transfer?.triggerEvidence?[h.transfer.triggerEvidence]:[]),
-        ...Object.values(h.controlContrasts??{}).map(trial=>trial.evidence), ...(h.roles[offer.ink]?.jointMotion ? [h.roles[offer.ink]!.jointMotion!.evidence] : []),
-        ...(h.transfer?.gateReaction?[h.transfer.gateReaction]:[]),...(h.transfer?.support?[h.transfer.support.evidence]:[])])];
+        ...(h.transfer?.gateReaction?[h.transfer.gateReaction]:[]),...(h.transfer?.support?[h.transfer.support.evidence]:[]),
+        ...(h.hydraulic?.evidence?[h.hydraulic.evidence]:[]),...(h.nearestReflectionProof?[h.nearestReflectionProof]:[])])];
       const steps=offer.steps.slice(0,Math.min(remaining,16));
       const first=steps[0]!;
       if(first.select!==undefined){
@@ -3797,26 +5606,30 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       if (h.rejectedGameOverChoices?.includes(materialChoice(o,p.steps[index]!.action))) {
         return { admitted:false, reason:'observed_loss_on_this_board' };
       }
-      const forecast = p.steps[index]?.coverage;
-      if (forecast && h.cooperativeCoverage) {
-        const state = readCoverage(h.cooperativeCoverage, packet.frame_rows);
-        const admitted = p.binding.observation_ref === o.observation_ref && !!state && poseId(state) === poseId(forecast.from);
-        return { admitted, reason: admitted ? 'joint_piece_pose_preserved' : 'joint_piece_pose_changed' };
-      }
+
       const step=p.steps[index]!, scene=h.shape&&decode(packet.frame_rows,h.shape,h);
-      if (p.offer.kind === 'test_observed_object_interaction' && step.action.action_ref === h.trigger && scene
-        && unsupportedActorProjection(scene, h, o)) {
-        return { admitted: false, reason: 'projected_actor_landing_needs_support' };
-      }
-      if (step.transport) {
-        const pose = h.transport && scene && transportPose(h.transport, scene, packet.frame_rows);
-        const admitted = p.binding.observation_ref === o.observation_ref && !!pose && poseId(pose) === poseId(step.transport.state);
-        return { admitted, reason: admitted ? 'transport_pose_bound' : 'transport_pose_changed' };
-      }
-      const admitted=!!scene && actorStepIsBound(scene,h,o,step);
-      const modelBound=!step.relay||!!scene&&relayAgreement(scene,h,step.relay.before)
-        && relayProjectionMatches(scene,step.relay);
+      const destination=step.contact??step.to??(step.tile&&observedDirections(h,step.actor).find(d=>d.action===step.action.action_ref)
+        ?next(step.from,observedDirections(h,step.actor).find(d=>d.action===step.action.action_ref)!.axis):undefined);
+      const admitted=!!scene && (!step.exchangeTrial || boundExchange(scene,step.exchangeTrial)) && (!p.offer.battery || p.offer.battery.from===batteryState(o))
+        && !h.rejectedLossChoices?.includes(materialChoice(o,step.action)) && !refutedMovement(scene,h,step)
+        && scene.active.ink===step.actor&&scene.active.cell===step.from
+        && (step.tile===undefined||!!destination&&tileKey(scene.tiles.get(destination))===step.tile)
+        && (!step.probeLanding||tileKey(scene.tiles.get(step.probeLanding.cell))===step.probeLanding.glyph
+          &&!scene.actors.some(actor=>actor.cell===step.probeLanding!.cell))
+        && (!step.loads||scene.tiles.get(step.to!)?.gate?.open!==false
+          && JSON.stringify(loadCells(scene))===JSON.stringify(step.loads.from));
+      const modelBound=!step.relay||!!scene&&relayAgreement(scene,h,step.relay.before,policy,'before',step.relay)
+        &&(!step.phaseEvidence||step.phaseEvidence===h.hydraulic?.evidence)
+        &&!h.relayRefutations?.[relayTransitionKey(step.relay.before,step.relay.actor,step.relay.action,step.relay.after)]
+        && step.relay.projected.every(cell=>scene.tiles.get(decodeCell(cell))?.preview
+          || step.relay!.before.actors.includes(cell)||step.relay!.before.loads.includes(cell));
       const joint = !step.expectedActors || step.expectedActors.every(actor=>scene?.actors.some(part=>part.ink===actor.ink&&part.cell===actor.from)&&scene.tiles.get(actor.to)?.preview);
+      const pendingAccess=p.offer.testsAccessTo;
+      const accessBound=!pendingAccess||!step.contact||!!(admitted&&scene&&step.probeLanding&&accessAfterPush(scene,h,scene.active,
+        step.contact,step.probeLanding.cell,pendingAccess.map(trial=>trial.goal),Infinity).length);
+      const gateTrial=p.offer.gateTrial, gate=gateTrial&&scene?.tiles.get(gateTrial.cell)?.gate;
+      const gateTrialBound=!gateTrial||step.to!==p.offer.target||!!(gate&&!gate.open&&gate.accent===gateTrial.accent
+        &&scene?.tiles.get(step.to!)?.plateAccent===gateTrial.accent);
       const reflector=step.reflectorMove,transfer=step.controlTransfer;
       const contactBound=!reflector||!!scene?.tiles.get(reflector.from)?.mirror
         && !!scene.tiles.get(reflector.to)?.passable&&!portable(scene.tiles.get(reflector.to))
@@ -3827,74 +5640,50 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const linkedEffectBound=!obstruction||!!scene&&portable(scene.tiles.get(obstruction))
         &&pressureHeld(scene,step.from)&&h.gates[obstruction]?.accent===h.switches[step.from];
       const rosterBound=!step.roster||step.roster.every(actor=>scene?.actors.some(part=>part.ink===actor.ink&&part.cell===actor.cell));
+      const gateHoldBound=!step.gateHold||scene?.tiles.get(step.gateHold)?.gate?.open===true;
+      const measure=p.offer.measureGate;
+      const measurementBound=!measure||!!(scene&&o.observation_ref===measure.reference
+        &&h.pendingGate?.reference===measure.reference&&hasHeldGate(scene,measure,false));
       const platformBound=!platform||!!scene&&!!h.platformField&&platformAgreement(scene,h,o,h.platformField,platform.before)
         && (!platform.projected.length||[...scene.tiles.keys()].filter(cell=>observedProjection(scene,h,cell)).map(encode).sort((a,b)=>a-b).join(',')===platform.projected.join(','));
-      const exchangeBound=!step.exchangeTrial||!!scene&&boundExchange(scene,step.exchangeTrial);
-      const trial=step.accessControlTrial;
-      const trialBound=!trial||!!scene&&trial.panels.every(panel=>{
-        const glyph=platformGlyph(scene.tiles.get(panel.cell),h.shape!.pitch,trial.medium,trial.accent,true);
-        return glyph?.frame===panel.frame&&!glyph.active;
-      });
-      const valid=admitted&&joint&&modelBound&&contactBound&&projectionBound&&platformBound&&rosterBound&&linkedEffectBound&&exchangeBound&&trialBound;
+      const transport=step.transport&&h.transport&&scene&&transportPose(h.transport,scene,packet.frame_rows);
+      const transportBound=!step.transport||!!transport&&poseId(transport)===poseId(step.transport.state);
+      const coverage=step.coverage&&h.cooperativeCoverage&&readCoverage(h.cooperativeCoverage,packet.frame_rows);
+      const coverageBound=!step.coverage||!!coverage&&poseId(coverage)===poseId(step.coverage.from);
+      const press=step.revisionGate?.measurePress ? step.revisionGate : undefined;
+      const visibleGate=press&&scene?.tiles.get(press.gate)?.gate;
+      const knownGate=visibleGate??(press&&h.gates[press.gate]);
+      const controlBound=!press||!!scene && scene.plates.includes(press.control) && !pressureHeld(scene, press.control)
+        && !!knownGate && knownGate.accent === h.switches[press.control]
+        && (!!visibleGate || !scene.actors.some(actor => actor.cell === press.gate));
+      const setup=step.detachedQuestion;
+      const setupBound=!setup||!!scene&&sameRelayPose(detachedControlPose(scene,h),setup.before)&&pressureHeld(scene,setup.required);
+      const valid=admitted&&setupBound&&coverageBound&&controlBound&&joint&&modelBound&&contactBound&&projectionBound&&platformBound&&rosterBound&&linkedEffectBound&&transportBound&&accessBound&&gateTrialBound&&gateHoldBound&&measurementBound;
       return {admitted:valid,reason:valid?'observed_actor_and_local_contact_preserved':'actor_or_contact_changed'};
     },
     after(p,index,b,a,first,second) {
-      if (a.state === 'GAME_OVER' && b.state !== a.state) {
-        return { matched:false, seal_prefix:true, reason:'observed_game_over_contradicts_the_planned_step',
-          observed:'The game reported game over after this action.' };
-      }
       const step=p.steps[index]!;
       const boundary=b.level_epoch!==a.level_epoch||b.levels_completed!==a.levels_completed;
-      if (step.coverage && h.cooperativeCoverage && h.shape) {
-        const field = h.cooperativeCoverage, observed = readCoverage(field, second);
-        if (boundary) return { matched: true, seal_prefix: true, reason: 'official_boundary' };
-        const measuring = exploratoryCoverage(step.coverage);
-        const matched = observed && !measuring ? poseId(observed) === poseId(step.coverage.expected) : null;
-        const opening = !!observed && coverageOpeningObserved(field, step.coverage.from, observed, first, second);
-        return { matched, seal_prefix: true, reason: opening ? 'linked_passage_changed_under_complete_coverage'
-          : measuring && observed ? 'joint_piece_motion_measured'
-          : matched ? 'joint_piece_placement_verified' : 'joint_piece_placement_to_recheck',
-          observed: observed ? describeCoverageReturn(a, field, h.shape, step.coverage.from, observed, second, opening)
-            : 'The positions are partly obscured in this return.' };
-      }
       const scene=h.shape&&decode(second,h.shape,h);
-      if (step.transport) {
-        if (boundary) return { matched: true, seal_prefix: true, reason: 'official_boundary' };
-        const model = h.transport, transport = step.transport;
-        const actual = scene && model && transportOutcome(model, scene, first, second, transport, a.observation_ref);
-        if (!model || !actual) return { matched: false, seal_prefix: true, reason: 'transport_pose_unreadable',
-          observed: 'The returned board did not establish where all the tracked pieces ended.' };
-        const matched = poseId(actual) === poseId(transport.after);
-        const observed = !matched ? 'The returned piece or support positions differ from the forecast. SIC checks the new board before continuing.'
-          : `The tracked positions match the forecast. The active piece is at ${boardSquare(transportCell(model.grid, actual.subjects[actual.active]))}.`;
-        return { matched, seal_prefix: true, reason: 'compare_transport_pose', observed };
-      }
       const prior=!boundary&&scene&&h.shape&&decode(first,h.shape,h);
-      if (!boundary && (!prior || !scene) && h.cooperativeCoverage && h.shape) {
-        const field = h.cooperativeCoverage, earlier = readCoverage(field, first), returned = readCoverage(field, second);
-        if (earlier && returned && poseId(earlier) !== poseId(returned)) return { matched: false, seal_prefix: true,
-          reason: 'approach_changed_joint_piece_positions', observed: describeCoverageReturn(a, field, h.shape, earlier, returned, second,
-            coverageOpeningObserved(field, earlier, returned, first, second))
-            + ' SIC stops the approach and replans with the new positions.' };
+      if(step.transport){
+        const actual=scene&&h.transport&&transportOutcome(h.transport,scene,first,second,step.transport,a.observation_ref);
+        const matched=boundary||!!actual&&poseId(actual)===poseId(step.transport.after);
+        return {matched,seal_prefix:boundary||!matched||index===p.steps.length-1,
+          reason:boundary?'official_boundary':matched?'transport_pose_confirmed':'transport_pose_contradicted'};
       }
-      if(prior&&scene&&unplannedMaterialLoss(h,step,prior,scene,b,a))return {matched:false,seal_prefix:true,reason:sicObservedUnplannedMaterialLoss};
-      if (prior && scene && step.controlContrast) {
-        const pair = step.controlContrast;
-        const effect = controlContrastReturn(prior, scene, pair);
-        const gate = boardSquare(pair.gate), control = boardSquare(pair.control);
-        const possible = possibleGateContrast(prior, scene, pair, h);
-        const observed = {
-          control_unchanged: `The control at ${control} did not become occupied. Its link with the passage remains untested.`,
-          other_control_changed: `More than one control changed state. The animation cannot attribute the passage's response to ${control} alone.`,
-          passage_obscured: possible
-            ? `The passage at ${gate} is visibly closed after the control at ${control} changed state. A piece covered the earlier view, so the link still needs a second check.`
-            : `The passage at ${gate} was partly covered during the comparison. The link remains a hypothesis.`,
-          passage_unchanged: `The control at ${control} became occupied. The visible passage at ${gate} stayed in the same state.`,
-          passage_opened: `Only the control at ${control} changed state. Its matching passage at ${gate} opened.`,
-          passage_closed: `Only the control at ${control} changed state. Its matching passage at ${gate} closed.`,
-        }[effect];
-        return { matched: null, seal_prefix: true, reason: effect, observed };
-      }
+      if(prior&&scene&&unplannedMaterialLoss(h,step,prior,scene,b,a,observedTrialSupport(h,step,prior,scene)))
+        return {matched:false,seal_prefix:true,reason:sicObservedUnplannedMaterialLoss};
+       if(step.supportTrial&&!boundary)return {matched:null,seal_prefix:true,reason:'observe_possible_support_after_displacement'};
+      if(step.subjectTrial&&!boundary)return {matched:null,seal_prefix:true,reason:'observe_response_to_joint_subject_motion'};
+      if(step.coverage){
+         if (!boundary && step.coverage.purpose === 'measure_direction_for_coverage')
+           return { matched: null, seal_prefix: true, reason: 'measure_cooperative_control_effect' };
+         const actual=h.cooperativeCoverage&&readCoverage(h.cooperativeCoverage,second);
+         const matched=boundary||!!actual&&poseId(actual)===poseId(step.coverage.expected);
+         return {matched,seal_prefix:true,
+           reason:boundary?'official_boundary':matched?'cooperative_coverage_confirmed':'cooperative_coverage_refuted'};
+       }
       const moved=scene?.active.cell===step.to && scene?.active.ink===step.actor
         && (!step.supportAccess||matchesSupport(scene,h,a,step.supportAccess))
         && (!step.loads||JSON.stringify(loadCells(scene))===JSON.stringify(step.loads.to)
@@ -3904,7 +5693,10 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         && (!step.reflectorMove||!!scene.tiles.get(step.reflectorMove.to)?.mirror&&!scene.tiles.get(step.reflectorMove.from)?.mirror);
       const selected=scene?.active.ink===step.select && scene?.active.cell!==undefined;
       const joint=step.expectedActors?.every(actor=>scene?.actors.some(part=>part.ink===actor.ink&&part.cell===actor.to));
-      const forecast=step.relay&&scene?relayAgreement(scene,h,step.relay.after):undefined;
+      const question=step.detachedQuestion;
+      const forecast=question&&scene?pressureHeld(scene,question.required)
+        &&(question.arrives?pressureHeld(scene,question.target):sameRelayPose(detachedControlPose(scene,h),question.after))
+        :step.relay&&scene?relayAgreement(scene,h,step.relay.after,policy,'after',step.relay):undefined;
       const control=step.controlTransfer;
       const platform=step.platform;
       const othersStayed=!step.roster||step.roster.every(actor=>actor.ink===step.actor
@@ -3912,99 +5704,228 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const circuitPressed=step.circuitTrial!==undefined&&scene&&step.relay
         &&step.relay.after.actors.every((cell,index)=>scene.actors.some(actor=>actor.ink===h.shape!.inks[index]&&encode(actor.cell)===cell))
         &&(pressureHeld(scene,decodeCell(step.circuitTrial))||!!relayPose(scene,h)?.subjects?.includes(step.circuitTrial));
-      const reversed = !!step.exchangeTrial && !!prior && !!scene && reversedExchange(prior, scene, step.exchangeTrial);
-      const matched=boundary|| (step.exchangeTrial?reversed:step.circuitTrial!==undefined?!!circuitPressed:step.pressureTrial?!!moved
+      if (p.offer.battery && !boundary) {
+        const trial=p.offer.battery;
+        const matched=!!scene && (trial.phase==='measure' || trial.expectedAfter===batteryState(a));
+        return {matched,seal_prefix:true,reason:!scene?'element_observation_incomplete':trial.phase==='measure'
+          ?'element_responses_measured':matched?'return_step_verified':'return_prediction_refuted'};
+      }
+      const reversed = step.exchangeTrial && prior && scene && reversedExchange(prior,scene,step.exchangeTrial);
+      const matched=boundary|| (step.exchangeTrial ? !!reversed : step.circuitTrial!==undefined?!!circuitPressed:step.pressureTrial?!!moved
         :platform?!!scene&&!!h.platformField&&platformAgreement(scene,h,a,h.platformField,platform.after)
         :control?!!scene&&releasedPressure(scene,control)
         :forecast!==undefined?forecast:joint!==undefined?joint:step.select!==undefined?selected:step.to!==undefined?moved&&othersStayed:b.frame_hash!==a.frame_hash);
-      const sealed=boundary||!matched||!!step.pressureTrial||step.circuitTrial!==undefined||step.select!==undefined||step.to===undefined||index===p.steps.length-1;
-      const interruption = matched && prior && scene ? changedApproach(p, index, scene, a) : undefined;
-      const observed = step.exchangeTrial ? (reversed ? 'The same two patterns returned to their starting squares. The selected piece stayed in place.'
-          : 'The two patterns did not visibly return to their starting squares under the same command.')
-        : prior && scene && (step.relay || step.platform) ? describeLinkedReturn(a,h,step,prior,scene,matched,forecast===true)
-        : !boundary && (!prior || !scene) && (step.relay || step.platform || step.contact || step.to)
-          ? 'The returned view leaves the tracking of the pieces unresolved. SIC stops this route and checks the new board.'
-        : !boundary && matched && p.offer.kind === 'verify_visible_transport_destination' && step.to
-          ? `The ${appearance(a, step.actor)} reached the outlined landing at ${boardSquare(step.to)}.`
-        : !boundary && matched && step.reflectorMove && p.offer.kind === 'test_reflector_move_for_access'
-          ? `The diagonal piece moved to ${boardSquare(step.reflectorMove.to)}. SIC can now check the approach to the projected departure square.`
-        : prior && scene && !step.relay && !step.platform && !step.supportAccess && !p.offer.access
-        ? describeActorReturn(a,step,prior,scene,matched) + (interruption ? ' ' + changedApproachResult : '') : undefined;
-      return {matched,seal_prefix:sealed,...(observed ? { observed } : {}),reason:boundary?'official_boundary':matched && step.supportAccess && p.offer.access
+      const interruption = matched && scene ? changedApproach(p,index,scene,a) : undefined;
+      const sealed=!!interruption||boundary||!matched||!!step.pressureTrial||step.circuitTrial!==undefined||step.select!==undefined||step.to===undefined||index===p.steps.length-1;
+      return {matched,seal_prefix:sealed,...(interruption?{observed:changedApproachResult}:{}),reason:boundary?'official_boundary':matched && step.supportAccess && p.offer.access
         ? 'reserved_support_formed' : matched && p.offer.access?.crossing && step.to === p.offer.target
           ? 'reserved_access_reached' : matched?'actor_outcome_observed':'actor_outcome_contradicted'};
     },
-    record(b,a,action,first,second,p,index,frames) {
-      if (a.state === 'GAME_OVER' && b.state !== a.state) {
-        h.gameOverChoice=materialChoice(b,action);
-        const landing = reportLostLanding(b, first, second, frames ?? [], h, p.steps[index]!);
-        return { events: [], reviewEvidence:[landing?.observed, 'SIC will avoid this command if the same arrangement returns.'].filter(Boolean).join(' '),
-          ...(landing?.resolutionAnimation ? { resolutionAnimation: landing.resolutionAnimation } : {}),
-          resolutionFinding:{verdict:'refuted',observed:'The game reported game over after this action.'} };
+    record(b,a,action,first,second,p,index,frames=[]) {
+      const pendingGate=h.pendingGate?.reference===b.observation_ref?h.pendingGate:undefined;
+      if(pendingGate)delete h.pendingGate;
+      if(h.shape&&h.transfer&&a.levels_completed>b.levels_completed){
+        const roster=decode(first,h.shape,h)?.actors ?? [];
+        const colors=roster.map(actor=>color(b,actor.ink)).filter(ink=>h.transfer!.roles[ink]?.moved);
+        if(colors.length>1)h.transfer.verifiedRoster={colors,observation:b.observation_ref,boundary:a.observation_ref};
       }
       const proof = a.levels_completed > b.levels_completed ? (p.steps[index]?.coverage && h.cooperativeCoverage
         ? occupiedCoverageFrame(h.cooperativeCoverage, frames ?? []) : undefined)
         ?? observeActorCompletion(first, frames ?? [], p, index, h, b.level_epoch !== a.level_epoch ? second : undefined) : undefined;
       if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[],...proof};
+
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;
-      let coverageOpening: ReturnType<typeof coverageOpeningFrame>;
-      if (!h.cooperativeCoverage && step.select !== undefined && before && after?.active.ink === step.select) {
-        const { pitch, phase } = h.shape;
-        const box = (cell: Cell): NativeBox => {
-          const [x, y] = point(cell), left = phase[0] + x * pitch, top = phase[1] + y * pitch;
-          return [left, top, left + pitch - 1, top + pitch - 1];
-        };
-        const memory = registerCoverage(first, second, box(before.active.cell), box(after.active.cell), a.observation_ref);
-        if (memory) { memory.testContacts = true; h.cooperativeCoverage = memory; }
+      if(!before) return {events:[],...proof};
+      if (p.offer.battery && (a.state==='GAME_OVER' || !after && a.state==='NOT_FINISHED' && b.levels_completed===a.levels_completed))
+        recordInterruptedTest(h.battery??=observedBattery(h),p.offer.battery,a.observation_ref,
+          a.state==='GAME_OVER'?'game_over':'element_observation_incomplete',
+          [...batteryElements(before,h,b).keys()],batteryInputs(before,h,b));
+      else if(after && a.state==='NOT_FINISHED' && b.levels_completed===a.levels_completed)
+        recordBatteryOutcome(h,before,after,b,a,action,p.offer.battery);
+      if(a.state==='GAME_OVER' && b.state!=='GAME_OVER'){
+        const failedRoute = movementLossRoute(before,step,action);
+        if(failedRoute)h.terminalMovement={evidence:a.observation_ref,route:failedRoute};
+        h.gameOverChoice=materialChoice(b,action);
+        const landing = reportLostLanding(b, first, second, frames ?? [], h, p.steps[index]!);
+        return { events: [], reviewEvidence:[landing?.observed, 'SIC will avoid this command if the same arrangement returns.'].filter(Boolean).join(' '),
+          ...(landing?.resolutionAnimation ? { resolutionAnimation: landing.resolutionAnimation } : {}),
+          resolutionFinding:{verdict:'refuted',observed:'The game reported game over after this action.'} };
+
       }
-      if (h.cooperativeCoverage) {
-        const input = action.action_ref === 'ACTION6' ? `ACTION6:${action.data.x},${action.data.y}` : action.action_ref;
-        const field = h.cooperativeCoverage;
-        observeCoverage(field, first, second, input, a.observation_ref, step.coverage);
-        for (const side of [0, 1] as const) {
-          const motion = field.jointMotion?.[side];
-          if (motion?.evidence !== a.observation_ref) continue;
-          const ink = field.inks[side];
-          const role = h.roles[ink] ??= { moved: true, contact: false, capacity: 0, effects: {} };
-          const range = inferPieceLaw(field.observations[side]);
-          role.jointMotion = { ...motion, ...(range.kind === 'range' ? { pieceReach: range.radius } : {}) };
-          if (h.transfer) h.transfer.roles[color(a, ink)] = role;
+      if(!after) return {events:[],...proof};
+      learnLoadHeldGate(h,step,before,after,b,a,frames);
+      const weight=h.loadHeldGate;
+      if(weight&&!weight.retained&&weight.evidence.at(-1)!==a.observation_ref&&tileKey(after.tiles.get(weight.control))===weight.weight
+        &&tileKey(after.tiles.get(weight.site))===weight.open&&before.active.cell!==after.active.cell
+        &&!after.actors.some(actor=>actor.cell===weight.control)){
+        weight.retained=a.observation_ref;
+      }
+      const learned=h.detachedControlOutput;
+      if(learned&&!learned.release&&pressureHeld(before,learned.control)&&!pressureHeld(after,learned.control)
+        &&pressureHeld(after,learned.required)&&learned.outputs.every(site=>tileKey(after.tiles.get(site.cell))===site.released)){
+        learned.release=a.observation_ref;
+        learned.evidence.push(a.observation_ref);
+        const stencil=transferableControlAppearance(after.tiles.get(learned.control),h.shape);
+        if(h.transfer&&stencil)h.transfer.loadControlContour={appearance:stencil,evidence:a.observation_ref};
+      }
+      if(learned&&step.detachedPayloadSelect){
+        const qualified=after.active.ink===step.select&&sameRelayPose(detachedControlPose(after,h),step.detachedPayloadSelect.route[0]!.before);
+        if(qualified)learned.continuation={...step.detachedPayloadSelect,at:a.observation_ref};
+      }
+      if(learned&&step.detachedFinishSelection){
+        const qualified=after.active.ink===step.select
+          &&sameRelayPose(detachedControlPose(after,h),step.detachedFinishSelection.route[0]!.before);
+        if(qualified)learned.finishRoute={...step.detachedFinishSelection,at:a.observation_ref};
+      }
+      if(learned&&step.detachedQuestion?.finish){
+        const matched=sameRelayPose(detachedControlPose(after,h),step.detachedQuestion.after)
+          &&pressureHeld(after,step.detachedQuestion.required);
+        if(matched&&step.detachedQuestion.finish.route.length)learned.finishRoute={...step.detachedQuestion.finish,at:a.observation_ref};
+        if(!matched)learned.finishFailed=a.observation_ref;
+      }
+      if(step.detachedQuestion?.payload){
+        const {arrives,target,required,after:predicted}=step.detachedQuestion;
+        const actual=detachedControlPose(after,h);
+        const matched=sameRelayPose(actual,predicted)&&pressureHeld(after,required);
+        if(learned&&matched&&!arrives&&step.detachedQuestion.continuation)
+          learned.continuation={...step.detachedQuestion.continuation,at:a.observation_ref};
+        if(learned&&arrives&&step.detachedQuestion.pulse){
+          const controlChanged=!pressureHeld(before,learned.control)&&pressureHeld(after,learned.control);
+          const local=frames.map(rows=>decode(rows,h.shape!,h)).find(part=>part&&sameRelayPose(detachedControlPose(part,h),predicted));
+          const source=local?.tiles.get(target), pitch=h.shape.pitch, medium=mediumInk(h,b);
+          const signature=source?.object?inset(source.pixels,pitch):undefined;
+          const neighbours=cardinal.map(axis=>next(target,axis));
+          const arrivals=!local||signature===undefined?[]:neighbours.filter(cell=>{
+            const result=after.tiles.get(cell);
+            return result?.object&&inset(result.pixels,pitch)===signature&&!local.tiles.get(cell)?.object;
+          });
+          const moved=arrivals.length===1&&!actual.loads.includes(encode(target));
+          const support=local&&medium!==undefined?[...local.tiles].flatMap(([cell,tile])=>{
+            const accent=tile.pixels[Math.floor(pitch*pitch/2)]!,old=platformGlyph(tile,pitch,medium,accent);
+            const current=old?.active===false?platformGlyph(after.tiles.get(cell),pitch,medium,accent,old.frame):undefined;
+            return current?.active&&current.frame===old!.frame?[{cell,active:tileKey(after.tiles.get(cell))}]:[];
+          }):[];
+          learned.finished={reference:a.observation_ref,confirmed:controlChanged&&moved&&support.length===1&&pressureHeld(after,required),
+            receiver:arrivals[0],support};
         }
-        if (!proof && field.opening === a.observation_ref && frames?.length) {
-          coverageOpening = coverageOpeningFrame(field, first, frames);
+        if(learned&&(arrives||!matched)){
+          if(matched&&actual.loads.includes(encode(target)))learned.loaded=a.observation_ref;
+          else (learned.failed??=[]).push(target);
         }
       }
-      const openingWitness = coverageOpening ? { resolutionAnimation: coverageOpening,
-        reviewEvidence: 'The animation shows the changed passage with all matching controls occupied.' } : undefined;
-      if(!before||!after) return {events:[],...proof,...openingWitness};
-      learnTransport(h,before,after,first,second,action,b,a,step.transport);
-      learnDirectionalExchange(h,before,after,action.action_ref,a);
-      const transport = step.transport, model = h.transport;
-      const footprint = transport && model && transportPose(model, after, second);
-      const createdSupports = transport && model && footprint && poseId(footprint) === poseId(transport.after)
-        ? transport.after.supports.filter(site => !transport.state.supports.includes(site)).map(site => transportCell(model.grid, site))
-        : [];
-      if(unplannedMaterialLoss(h,step,before,after,b,a,createdSupports)){
-        h.materialLoss={evidence:a.observation_ref,choice:materialChoice(b,action),...(p.offer.test?{test:p.offer.test}:{})};
-        return {events:[]};
-      }
-      const controlPairs = before.actors.some(actor => h.roles[actor.ink]?.jointMotion) ? independentControlPairs(before, h) : [];
-      for (const pair of controlPairs) {
-        const current = h.controlContrasts?.[pair.gate];
-        const change = observedGateContrast(before, after, pair)
-          ?? (!current ? possibleGateContrast(before, after, pair, h) : undefined);
-        const cancelled = current?.provisional && controlContrastReturn(before, after, pair) === 'passage_unchanged';
-        if (change || cancelled) {
-          if (change) (h.controlContrasts ??= {})[pair.gate] = { control: pair.control, ...change, evidence: a.observation_ref };
-          else delete h.controlContrasts?.[pair.gate];
-          if (h.relayField?.independentControls) {
-            delete h.relayField;
-            delete h.relay;
-            h.relayChecked = [];
+      if(step.detachedQuestion&&!step.detachedQuestion.payload&&!step.detachedQuestion.finish){
+        const {arrives,target,required,after:predicted}=step.detachedQuestion;
+        const failure=!pressureHeld(after,required)||!sameRelayPose(detachedControlPose(after,h),predicted);
+        if(arrives||failure){
+          const stable=before.plates.every(cell=>cell===target||pressureHeld(before,cell)===pressureHeld(after,cell));
+          const isolated=stable&&pressureHeld(after,required)&&pressureHeld(after,target)&&!pressureHeld(before,target);
+          (h.detachedQuestionResults??={})[target]={observation:a.observation_ref,isolated};
+          if(isolated){
+            h.revisionCause={signature:a.frame_hash,evidence:[b.observation_ref,a.observation_ref]};
+            if(learned?.loaded){learned.retested=a.observation_ref;}
+            else if(arrives){
+              const intermediate=frames.map(rows=>decode(rows,h.shape!,h))
+                .find(part=>part&&sameRelayPose(detachedControlPose(part,h),predicted));
+              if(intermediate){
+                const outputs=[...intermediate.tiles].flatMap(([cell,tile])=>{
+                  const ended=after.tiles.get(cell),original=before.tiles.get(cell);
+                  const released=tileKey(tile),pressed=tileKey(ended);
+                  return cell!==target&&released===tileKey(original)&&released!==pressed&&!!ended
+                    &&!after.actors.some(actor=>actor.cell===cell)
+                    ?[{cell,released,pressed}]:[];
+                });
+                if(outputs.length>0&&outputs.length<=4)h.detachedControlOutput={control:target,required,outputs,
+                  evidence:[b.observation_ref,a.observation_ref]};
+              }
+            }
           }
         }
       }
-      const animation = proof ? undefined : linkedAnimation(h, step, before, after, frames ?? []);
+      if(frames.length>=3&&a.levels_completed===b.levels_completed){
+        const detached=orderedDetachedStroke(before,after,h,frames);
+        if(detached){
+          if(detached.reflector&&detached.receiverWasControl)h.detachedStroke={...detached,reflector:detached.reflector,before:b.observation_ref,after:a.observation_ref};
+        }
+      }
+      if (step.subjectTrial && step.relay && h.relayField?.subjectPatterns) {
+        const field = h.relayField;
+        const roster = (scene: Scene) => [...scene.tiles].filter(([cell,tile]) =>
+          isRelaySubject(scene,field,cell,tile,h.shape!.pitch));
+        const beforeRoster = roster(before), afterRoster = roster(after);
+        const lost = beforeRoster.length-afterRoster.length;
+        const visiblyReduced = field.subjectPatterns?.some(pattern => {
+          const count = (members: typeof beforeRoster) => members.filter(([,tile]) => tileKey(tile)===pattern.glyph).length;
+          return count(afterRoster)<count(beforeRoster);
+        });
+        if (lost>=2 && visiblyReduced) h.adjacentSubjectEffect=a.observation_ref;
+        else (h.relayRefutations??={})[relayTransitionKey(step.relay.before,step.relay.actor,step.relay.action,step.relay.after)]=a.observation_ref;
+      }
+      const trialSupport=observedTrialSupport(h,step,before,after);
+      if (step.supportTrial || step.subjectTrial) {
+        if (trialSupport) {
+          const substrate=before.tiles.get(trialSupport)!,surface=after.tiles.get(trialSupport)!;
+          h.supports[trialSupport]=tileKey(surface);
+          if (h.transfer) h.transfer.support={medium:color(b,substrate.pixels[0]!),pattern:surface.pixels.map(ink=>color(a,ink)),evidence:a.observation_ref};
+        } else if (step.supportTrial && step.relay) {
+          (h.relayRefutations??={})[relayTransitionKey(step.relay.before,step.relay.actor,step.relay.action,step.relay.after)]=a.observation_ref;
+        }
+        delete h.relay;
+        delete h.relayField;
+        h.relayChecked=[];
+      }
+      learnTransport(h,before,after,first,second,action,b,a,step.transport);
+      learnCooperativeCoverage(h,before,after,first,second,action,a.observation_ref,step.coverage);
+      const motor = h.cooperativeCoverage?.motors[action.action_ref];
+      if (motor?.ref === a.observation_ref) {
+        const coverage = h.cooperativeCoverage!;
+        const side = coverage.inks.indexOf(before.active.ink) === 0 ? 0 : 1;
+        const parallel = coverage.jointMotion?.[side];
+        const joint = parallel && measuredJointMotion(parallel);
+        if (joint?.evidence === a.observation_ref) {
+          const role = h.roles[before.active.ink] ??= {moved:false,contact:false,capacity:0,effects:{}};
+          role.parallel = {radius:joint.reach,evidence:a.observation_ref};
+        }
+        const axis: Point = [motor.dx, motor.dy];
+        for (const contact of [next(before.active.cell, axis), next(before.active.cell, [-axis[0], -axis[1]])]) {
+          learnProbedCargo(h, before, after, {...step, contact}, a);
+        }
+      }
+      if(h.shape?.witnessedPeerRim&&p.offer.kind==='test_observed_object_interaction'&&p.offer.test
+        &&step.select!==undefined&&step.select!==before.active.ink&&after.active.ink===step.select){
+        h.selectedContactIntent={at:a.observation_ref,actor:step.select,test:p.offer.test,target:p.offer.target};
+      }
+      if (step.select !== undefined && p.offer.test && (p.offer.kind === 'compare_controller_for_cooperative_coverage'
+        || p.offer.kind === 'verify_controller_for_cooperative_coverage')) h.guarded.push(p.offer.test);
+      learnParallelMotion(h,before,after,action,a);
+      learnDirectionalExchange(h,before,after,action.action_ref,a);
+      if(step.hydraulicTrial&&(after.active.cell===step.hydraulicTrial||step.hydraulicRelease))
+        learnPlatformPhase(before,after,h,b,a,step.hydraulicTrial);
+      learnMobileSupportMotion(h,before,after,action,b,a);
+      if(!step.hydraulicTrial)bindObservedPlatformPhase(before,after,h,b,a);
+      if(unplannedMaterialLoss(h,step,before,after,b,a,trialSupport)){
+        const failedRoute = movementLossRoute(before,step,action);
+        h.materialLoss={evidence:a.observation_ref,choice:materialChoice(b,action),...(p.offer.test?{test:p.offer.test}:{}),
+          ...(failedRoute?{route:failedRoute}:{})};
+        return {events:[]};
+      }
+      if(handoff)recordRepeatedTransition(h,b,a,action);
+      if(p.offer.kind==='test_observed_object_interaction'&&!p.offer.testsAccessTo?.length&&step.to!==undefined
+        &&!step.relay&&h.transfer?.verifiedRoster&&before.actors.length<h.transfer.verifiedRoster.colors.length){
+        const prior=h.incompleteRosterReturns;
+        const visits=prior?.at(-1)?.reference===b.observation_ref ? prior.slice(-18) : [{state:batteryState(b),reference:b.observation_ref}];
+        visits.push({state:batteryState(a),reference:a.observation_ref});
+        h.incompleteRosterReturns=visits;
+        if(repeatedShortMotion(visits.map(visit=>visit.state)))h.rosterReviewAt=a.observation_ref;
+      }
+      recordRevisionGate(h,step,before,after,b,a);
+      recordPhasedComparison(h,step,before,after,b,a);
+      learnControlStroke(h,step,before,after,b,a);
+      if(h.relayField?.revisionRelay&&!h.relay?.length&&!h.revisionRestarted&&h.relayChecked.length>=2
+        &&h.revisionStartMirrors!==revisionMirrorKey(after)&&h.revisionGateLaws&&Object.keys(h.revisionGateLaws).length)
+        h.revisionRestartAt=a.observation_ref;
+      if(p.offer.kind==='test_gate_response_after_repeated_route'&&step.select===after.active.ink&&h.revisionCause)
+        h.revisionCause={...h.revisionCause,signature:a.frame_hash};
+      keepMotionEvidence(h,b,a,before,after);
       const interruption = changedApproach(p, index, after, a);
       if (interruption) {
         h.interruptedApproach = interruption;
@@ -4014,12 +5935,21 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
           attempts.push({ prefix, interruption });
         }
       } else delete h.interruptedApproach;
-      keepMotionEvidence(h,b,a,before,after);
-      checkLearnedExchange(before, after, h, b, action.action_ref);
       const actor=before.active, observed=after.active;
+      const measurement=p.offer.measureGate&&pendingGate;
+      if(measurement&&observed.ink===(step.select??step.actor)
+        &&hasHeldGate(before,measurement,false)&&before.actors.every(part=>after.actors.some(end=>end.ink===part.ink
+          &&end.cell===(part.ink===step.actor&&step.to?step.to:part.cell)))){
+        observeHeldGateResponse(h,measurement,before,after,a.observation_ref);
+      }else if(!p.offer.measureGate&&pendingGate&&hasHeldGate(after,pendingGate,true)){
+        observeHeldGateResponse(h,pendingGate,before,after,a.observation_ref);
+      }
       const role=h.roles[actor.ink]??={moved:false,contact:false,capacity:0,effects:{}};
       if(p.offer.destinations&&p.offer.destinations.every(cell=>after.actors.some(part=>part.cell===cell)))
-        (h.arrangements??={})[arrangementKey(after.actors)]=a.observation_ref;
+        (h.arrangements??={})[destinationOccupancy(after.actors,p.offer.destinations)]=a.observation_ref;
+      if(p.offer.cargoDestinations&&p.offer.cargoDestinations.every(cell=>after.tiles.get(cell)?.object)){
+        (h.cargoDestinationTrials??={})[destinationSet(p.offer.cargoDestinations)]=a.observation_ref;
+      }
       const control=step.controlTransfer,reflector=step.reflectorMove;
       if(step.platform){
         if(h.platformField&&platformAgreement(after,h,a,h.platformField,step.platform.after))h.platformPlan?.shift();
@@ -4051,30 +5981,27 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       if(p.offer.access&&p.offer.test&&(step.cargoReceipt||step.supportAccess)
         && (observed.cell!==step.to || (step.supportAccess ? !matchesSupport(after,h,a,step.supportAccess)
           : tileKey(after.tiles.get(step.cargoReceipt!.to)) !== step.cargoReceipt!.glyph))) h.guarded.push(p.offer.test);
+
       if(step.loads&&(observed.cell!==step.to||JSON.stringify(loadCells(after))!==JSON.stringify(step.loads.to)
         || foundation&&!matchesSupport(after,h,a,foundation)))
         h.guarded.push(pressureStepKey(actor.ink,actor.cell,action.action_ref,step.loads.from,before.tiles.get(step.to!)));
       if(step.select!==undefined){
         if(observed.ink===step.select && before.actors.every(part=>after.actors.some(end=>part.ink===end.ink&&part.cell===end.cell))){
           h.selections[observed.ink]=a.observation_ref;
-          if (p.offer.kind === 'verify_transfer_of_control' && p.offer.preserveDestination) {
-            const holder = after.actors.find(peer => peer.cell === p.offer.preserveDestination);
-            if (holder) h.retainedDestinationTest = { cell: holder.cell, selected: observed.ink, parked: holder.ink, evidence: a.observation_ref };
-          }
           if (p.offer.selectionTargets && h.roles[actor.ink]?.moved && !h.roles[observed.ink]?.moved) {
             h.interruptedCalibration = { observation: a.observation_ref, actor: actor.ink };
           }
-          const following = p.offer.steps[1];
-          const retain = p.offer.kind === 'test_observed_object_interaction' && (h.shape.supportAccent !== undefined || h.reflectedRoster);
-          if ((p.offer.kind === 'test_matching_control_for_remaining_access' || p.offer.kind === 'test_exchange_from_isolated_region')
-            && following?.actor === observed.ink
-            && actorStepIsBound(after,h,a,following)) {
-            h.selectedObjectTrial = { observation: a.observation_ref, offer: { ...p.offer, steps: p.offer.steps.slice(1) } };
-          } else if (retain && p.offer.test
+          const rest = p.offer.steps.slice(index + 1), following = rest[0];
+          const contactTrial = p.offer.test && p.offer.target !== undefined;
+          if ((contactTrial || p.offer.kind === 'test_matching_control_for_remaining_access' || p.offer.kind === 'test_exchange_from_isolated_region')
             && following?.actor === observed.ink && following.select === undefined) {
-            if (!actorStepIsBound(after,h,a,following)) h.guarded.push(selectionSetupKey(b,p.offer.test));
-            h.selectedObjectTrial = { observation: a.observation_ref, offer: { ...p.offer, steps: [following], continuesSelection: true } };
+            if (actorStepIsBound(after,h,a,following)) {
+              h.selectedObjectTrial = { observation: a.observation_ref, offer: { ...p.offer, steps: rest, continuesSelection: true } };
+            } else if (p.offer.test) {
+              h.guarded.push(selectionSetupKey(b,p.offer.test));
+            }
           }
+
         }else h.guarded.push(JSON.stringify([actor.ink,actor.cell,'ACTION6',step.select]));
       }else if(p.offer.kind==='calibrate_actor_action'){
         const axis=markerAxis(observed.marker,h.shape.pitch), prior=markerAxis(actor.marker,h.shape.pitch);
@@ -4085,25 +6012,6 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
           h.directions.push({action:action.action_ref,axis,evidence:a.observation_ref});
         }
         if(p.offer.test)h.guarded.push(p.offer.test);
-      }
-      const retained = h.retainedDestinationTest;
-      if (step.select === undefined && p.offer.kind === 'test_matching_control_for_remaining_access'
-        && observed.ink === step.actor && observed.cell === step.to
-        && before.actors.every(peer=>peer.ink===step.actor||after.actors.some(part=>part.ink===peer.ink&&part.cell===peer.cell))) {
-        const rest = p.offer.steps.slice(index + 1), following = rest[0];
-        if (following && actorStepIsBound(after,h,a,following)) {
-          h.selectedObjectTrial = { observation: a.observation_ref, offer: { ...p.offer, steps: rest } };
-        }
-      }
-      if (retained && (p.offer.kind === 'test_movement_after_preserving_destination' || p.offer.kind === 'approach_frontier_of_preserved_destination')
-        && observed.ink === retained.selected && actor.cell !== observed.cell && (!step.to || step.to === observed.cell)
-        && after.actors.some(peer => peer.ink === retained.parked && peer.cell === retained.cell)) {
-        h.retainedDestinationTest = { ...retained, motion: a.observation_ref };
-      }
-      if (retained && p.offer.kind === 'calibrate_actor_action' && p.offer.preserveDestination === retained.cell
-        && observed.ink === retained.selected && actor.cell === observed.cell
-        && after.actors.some(peer => peer.ink === retained.parked && peer.cell === retained.cell)) {
-        h.retainedDestinationTest = { ...retained, boundary: a.observation_ref };
       }
       // A shared input map is a starting hypothesis for a new actor. A witnessed
       // single step can contradict that hypothesis without discarding its peers.
@@ -4121,6 +6029,13 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       if(observed.ink===actor.ink&&observed.cell!==actor.cell) role.moved=true;
       if(step.to&&step.to!==observed.cell){
         h.guarded.push(JSON.stringify([actor.ink,actor.cell,action.action_ref,step.tile??step.to]));
+      }
+      if (p.offer.kind === 'verify_visible_transport_destination' && step.to === observed.cell && observed.ink === actor.ink) {
+        recordEffectUsefulness(h.transportUsefulness ??= {}, {
+          before: transportUtilityContext(before, b, actor.ink), after: transportUtilityContext(after, a, actor.ink),
+          outcome: observed.cell, reference: a.observation_ref, confirmed: true,
+          satisfiesObligation: after.goals.includes(observed.cell) || a.levels_completed !== b.levels_completed,
+        });
       }
       if((p.offer.kind==='verify_visible_transport_destination'&&step.to===observed.cell)||step.expectedActors?.every(expected=>after.actors.some(actor=>actor.ink===expected.ink&&actor.cell===expected.to))){
         h.trigger=action.action_ref;
@@ -4159,11 +6074,16 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         if(h.transfer&&[...after.tiles].some(([cell,tile])=>tile.gate&&tile.gate.open!==before.tiles.get(cell)?.gate?.open))
           h.transfer.gateReaction=a.observation_ref;
       }else if(step.relay){
-        if(relayAgreement(after,h,step.relay.after)){
+        if(handoff)learnRemoteBarrier(h,before,after,step.relay,b,a);
+        if(relayAgreement(after,h,step.relay.after,policy,'after',step.relay)){
+          if(h.relayField?.mobileSupportImprint){
+            for(const site of step.relay.before.supports){
+              if(!step.relay.after.supports.includes(site))delete h.supports[decodeCell(site)];
+            }
+          }
           for(const support of step.relay.after.supports.filter(cell=>!step.relay!.before.supports.includes(cell))){
             const cell=decodeCell(support);
             h.supports[cell]=tileKey(after.tiles.get(cell));
-            if(h.spanApproach?.support===cell)h.spanApproach.evidence=a.observation_ref;
             const substrate=before.tiles.get(cell),surface=after.tiles.get(cell);
             if(h.transfer&&!h.transfer.support&&substrate?.uniform&&surface)
               h.transfer.support={medium:color(b,substrate.pixels[0]!),pattern:surface.pixels.map(ink=>color(a,ink)),evidence:a.observation_ref};
@@ -4195,16 +6115,13 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
           }
         }
         else {
-          delete h.relay;
-          const key = relayTransitionKey(step.relay.before, step.relay.actor, step.relay.action, step.relay.after);
-          const ruledOut = h.relayRefutations ??= {};
-          if (!Object.hasOwn(ruledOut, key)) {
-            ruledOut[key] = a.observation_ref;
-            const unchangedPose = sameRelayPose(relayPose(after,h),step.relay.before);
-            const learnedTransport = h.shape.inks.some(ink => h.roles[ink]?.exchange?.cargo);
-            // Reopen an unchanged position when observed transport can support a different route.
-            if (unchangedPose && learnedTransport) h.relayChecked = [];
+          const {before,actor,action}=step.relay;
+          const key=relayTransitionKey(before,actor,action,step.relay.after);
+          if((h.relayField?.measuredGround||h.relayField?.measuredMobileSupport||hasObservedTransportRoles(h))&&!h.relayRefutations?.[key]){
+            (h.relayRefutations??={})[key]=a.observation_ref;
+            h.relayChecked=[];
           }
+          delete h.relay;
         }
       }
       if(p.offer.kind==='test_reachable_pressure_composition'&&p.offer.target===step.to&&p.offer.test){
@@ -4214,6 +6131,13 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
           && [...before.tiles].some(([cell,tile])=>tile.gate&&after.tiles.get(cell)?.gate
             && tile.gate.open!==after.tiles.get(cell)!.gate!.open))
           h.transfer.gateReaction=a.observation_ref;
+        const trial=p.offer.gateTrial;
+        if(trial&&p.offer.testsAccessTo&&h.seenPlate&&before.tiles.get(trial.cell)?.gate?.open===false){
+          const candidate={gate:trial,holder:{ink:observed.ink,cell:observed.cell},targets:p.offer.testsAccessTo,
+            reference:a.observation_ref,pressed:a.observation_ref};
+          if(hasHeldGate(after,candidate,true))recordAccessTrial(h,before,after,candidate.targets,a.observation_ref,candidate.holder);
+          else if(hasHeldGate(after,candidate,false))h.pendingGate=candidate;
+        }
       }
       if((p.offer.kind==='test_reachable_chain_composition'||p.offer.kind==='test_extended_chain_capacity')&&step.select===undefined&&step.to===undefined)
         h.seenChain=true;
@@ -4243,12 +6167,12 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
               ...(witness ? { resolutionAnimation: witness } : {}) };
           }
         }
-        if (p.offer.contactContrast && !after.actors.some(part => part.cell === step.contact)
-          && tileKey(before.tiles.get(step.contact)) === tileKey(after.tiles.get(step.contact))) {
-          const observed = describeActorReturn(a, step, before, after, false) + ' The nearby object kept its position and appearance.';
-          observeMirrorTraction(h,before,after,a,action.action_ref);
-          return { events: [], resolutionFinding: { verdict: 'undecided', observed } };
-        }
+
+        h.guarded.push(p.offer.test);
+        const motion=observedDirections(h,actor.ink).find(dir=>dir.action===step.action.action_ref)?.axis;
+        (h.objectTrialClasses??={})[objectTrialClass(before,step,motion)]=a.observation_ref;
+        const pushed=learnProbedCargo(h,before,after,step,a);
+        if(pushed===1&&p.offer.testsAccessTo)recordAccessTrial(h,before,after,p.offer.testsAccessTo,a.observation_ref);
       }else if(p.offer.test && step.contact && p.offer.target) {
         const delta=tileKey(before.tiles.get(step.contact))!==tileKey(after.tiles.get(step.contact));
         if(delta){ role.contact=true; role.effects[p.offer.kind+':'+action.action_ref]=a.observation_ref; }
@@ -4266,6 +6190,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
           if(p.offer.kind!=='test_extended_chain_capacity'||verifiedExtendedPush(before,after,cargo,dir.axis))
             role.capacity=Math.max(role.capacity,count);
           role.effects[action.action_ref]=a.observation_ref;
+          if(canPlanOnFixedGround(before,h))learnProbedCargo(h,before,after,{...step,contact:cargo},a);
           const trail=next(cargo,dir.axis);
           if(after.tiles.get(trail)?.object)h.lastPush={ink:actor.ink,direction:action.action_ref,object:trail};
           const prior=before.tiles.get(cursor), outcome=after.tiles.get(cursor);
@@ -4279,112 +6204,57 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
           h.obstruction={ink:actor.ink,stance:actor.cell,object:cargo};
         }
       }
-      observeMirrorTraction(h,before,after,a,action.action_ref);
-      if (!proof && p.offer.kind === 'test_exchange_from_isolated_region' && step.cargoReceipt) {
-        const { from, to, glyph } = step.cargoReceipt;
-        h.regionalExchangeTest = a.observation_ref;
-        const matched = after.active.cell === from && tileKey(after.tiles.get(to)) === glyph;
-        const observed = matched ? `The piece and the object exchanged squares at ${boardSquare(from)} and ${boardSquare(to)}. The selected piece reached the shared region and the object stayed on the board.`
-          : 'The return did not confirm that the piece and the object exchanged squares. SIC checks which contacts remain available.';
-        const witness = showObservedCells(h.shape,after,[from,to],frames);
-        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: matched ? 'supported' : 'refuted', observed },
-          ...(witness ? { resolutionAnimation: witness } : {}) };
-      }
-      const pending = h.spanApproach;
-      const occupiedPossibleControl = pending?.evidence && actor.cell !== observed.cell
-        && !pending.panels.some(panel => panel.cell === observed.cell) ? { ...pending, control: observed.cell } : undefined;
-      const controlTrial = step.accessControlTrial ?? occupiedPossibleControl;
-      const accessWitness = !proof && controlTrial
-        ? witnessedAccessControl(controlTrial, before, after, h.shape, second, frames ?? []) : undefined;
-      if (accessWitness && controlTrial && (step.accessControlTrial || accessWitness.opened.length)) {
-        const { opened, rims, ...receipt } = accessWitness;
-        if (opened.length) {
-          const { control, accent, medium } = controlTrial;
-          const field = h.hydraulic ??= { bindings: {}, platforms: [], medium };
-          if ((field.medium ?? mediumInk(h,a) ?? medium) === medium) {
-            if (!h.plates.includes(control)) h.plates.push(control);
-            h.switches[control] = accent;
-            for (const panel of opened) {
-              const cell = encode(panel.cell);
-              if (field.bindings[cell]) continue;
-              field.bindings[cell] = { frame: panel.frame, accent, active: true };
-              field.platforms.push({ cell, control: encode(control), activeWhenPressed: true });
-            }
-            if(rims.length===1){
-              const {cell,...glyphs}=rims[0]!;
-              (field.responsiveRims??={})[cell]=glyphs;
-            }
-            (field.evidence ??= {})[control] = a.observation_ref;
-            if(occupiedPossibleControl){
-              delete h.spanApproach;
-              delete h.relayField;
-              delete h.relay;
-              h.relayChecked=[];
-            }
-          }
+      if (step.select === undefined && (p.offer.continuesSelection || p.offer.kind === 'test_matching_control_for_remaining_access')
+        && observed.ink === step.actor && observed.cell === step.to
+        && before.actors.every(peer=>peer.ink===step.actor||after.actors.some(part=>part.ink===peer.ink&&part.cell===peer.cell))) {
+        const rest = p.offer.steps.slice(index + 1), following = rest[0];
+        if (following && actorStepIsBound(after,h,a,following)) {
+          h.selectedObjectTrial = { observation: a.observation_ref, offer: { ...p.offer, steps: rest } };
         }
-        return { events: [], ...receipt };
       }
-      const surveyWitness=proof?undefined:recordControlSurvey(before,after,h,b,a,step,second,frames??[]);
-      if(surveyWitness)return {events:[],...surveyWitness};
-      const phaseWitness=proof?undefined:witnessedPlatformResponse(before,after,h,a,second,frames??[]);
-      if(phaseWitness)return {events:[],...phaseWitness};
-      const reflectedWitness=proof?undefined:witnessedNarrowReflection(h,step,before,after,b.observation_ref,second,frames??[]);
-      if(reflectedWitness)return {events:[],...reflectedWitness};
+      observeMirrorTraction(h,before,after,a,action.action_ref);
       if (interruption) {
         const reviewEvidence = describeActorReturn(a, step, before, after, true) + ' ' + changedApproachResult;
         const witness = showObservedCells(h.shape, after, [step.from, after.active.cell, interruption.landing], frames);
         return { events: [], reviewEvidence, ...(witness ? { resolutionAnimation: witness } : {}) };
       }
-      if (!proof && a.levels_completed === b.levels_completed && step.clearLinkedObstruction
-        && pressureHeld(before, step.from) && !pressureHeld(after, step.from)) {
-        const cell = step.clearLinkedObstruction, place = boardSquare(cell);
-        const tile = after.tiles.get(cell);
-        if (tile) {
-          const movement = `The piece left the control at ${boardSquare(step.from)}.`;
-          const reviewEvidence = tile.object
-            ? `${movement} An object still occupies ${place}. This release did not clear that square.`
-            : tile.gate ? `${movement} The object no longer covers ${place}. The marking beneath it now shows a ${tile.gate.open ? 'passable' : 'blocked'} square.`
-              : `${movement} The object no longer occupies ${place}. The return leaves access through that square to be tested.`;
-          const witness = showObservedCells(h.shape, after, [step.from, after.active.cell, cell], frames);
-          return { events: [], reviewEvidence, ...(witness ? { resolutionAnimation: witness } : {}) };
-        }
-      }
-      if (!proof && createdSupports.length) {
-        const sites = createdSupports.map(boardSquare).join(' and ');
-        const reviewEvidence = `A new foothold appeared at ${sites} where the route placed the object, so SIC keeps this board for the crossing.`;
-        const tracked = [...new Set([...createdSupports, step.from, after.active.cell])].map(cell =>
-          actorCellFocus(h.shape!, cell, createdSupports.includes(cell) ? 'New foothold'
-            : cell === after.active.cell ? 'Active piece' : 'Previous position'));
-        const witness = observedTrackedRegions(frames, second, tracked);
-        return { events: [], reviewEvidence, ...(witness ? { resolutionAnimation: witness } : {}) };
-      }
-      const relay = step.relay;
-      const refuted = relay && h.relayRefutations?.[relayTransitionKey(relay.before, relay.actor, relay.action, relay.after)];
-      if (!proof && relay && refuted === a.observation_ref) {
-        const reviewEvidence = describeLinkedReturn(a, h, step, before, after, false, false);
-        const projected = relay.after.actors[relay.actor];
-        const predictedCell = projected === undefined ? step.from : decodeCell(projected);
-        const actualCell = after.actors.find(actor => actor.ink === step.actor)?.cell ?? after.active.cell;
-        const changedSites = [...new Set([...relay.after.loads, ...relay.after.supports])]
-          .filter(site => !relay.before.loads.includes(site) && !relay.before.supports.includes(site)).map(decodeCell);
-        const tracked = [...new Set([actualCell, predictedCell, ...changedSites])].map(cell =>
-          actorCellFocus(h.shape!, cell, cell === actualCell ? 'Observed position' : 'Projected change'));
-        const comparison = observedTrackedRegions(frames, second, tracked);
-        return { events: [], reviewEvidence, resolutionFinding: { verdict: 'refuted', observed: reviewEvidence },
-          ...(comparison ? { resolutionAnimation: comparison } : {}) };
-      }
-      return {events:[],...proof,...(animation ? { resolutionAnimation: animation } : {}),...openingWitness};
+      return {events:[],...proof};
     },
-    observePublicOutcome(b,a,action,first,second) {
+    observePublicOutcome(b,a,command,first,second) {
       if(h.epoch!==b.level_epoch||!h.shape||b.level_epoch!==a.level_epoch)return;
       const before=decode(first,h.shape,h),after=decode(second,h.shape,h);
+      const trial=h.pendingGate;
+      if(trial?.reference===b.observation_ref){
+        delete h.pendingGate;
+        if(before&&after&&a.state==='NOT_FINISHED'&&b.levels_completed===a.levels_completed){
+          observeHeldGateResponse(h,trial,before,after,a.observation_ref);
+        }
+      }
       if(before&&after){
+        if(h.battery && a.state==='NOT_FINISHED' && b.levels_completed===a.levels_completed)
+          recordBatteryEdge(h.battery,batteryState(b),command,batteryState(a),a.observation_ref);
+        if(a.state==='NOT_FINISHED'&&b.levels_completed===a.levels_completed){
+          learnMobileSupportMotion(h,before,after,command,b,a);
+          bindObservedPlatformPhase(before,after,h,b,a);
+        }
+        checkLearnedExchange(before,after,h,b,command.action_ref);
         keepMotionEvidence(h,b,a,before,after);
-        checkLearnedExchange(before, after, h, b, action.action_ref);
+        learnTransport(h,before,after,first,second,command,b,a);
+        learnDirectionalExchange(h,before,after,command.action_ref,a);
       }
     },
+    currentProposalRefusal(o) {
+      const restart=h.mobileSupportRestart, entry=h.mobileSupportEntry;
+      if(!restart||!entry||restart.at!==o.observation_ref)return null;
+      return {status:'unknown',reason:sicObservedRecoverableSupportRoute,observation_ref:o.observation_ref,
+        level_epoch:o.level_epoch,frame_hash:o.frame_hash,release_authority:false,block_unrelated_probe:true,
+        recovery_evidence:{entry:entry.reference,planned_steps:restart.route.length,phase:h.hydraulic?.evidence,
+          motion:Object.values(h.mobileSupportMotion??{}).map(role=>role.reference)}};
+    },
     requestedStopReason(o) {
+      if(h.mobileSupportRestart?.at===o.observation_ref)return sicObservedRecoverableSupportRoute;
+      if(h.revisionRestartAt===o.observation_ref)return sicObservedMotionCycle;
+      if(h.terminalMovement?.evidence===o.observation_ref)return sicObservedGameOver;
       if(h.materialLoss?.evidence===o.observation_ref)return sicObservedUnplannedMaterialLoss;
       const cycle=h.motion?.cycle;
       if(h.epoch===o.level_epoch&&h.motion?.last===o.observation_ref&&cycle
@@ -4392,22 +6262,58 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       return null;
     },
     stateAfterLevelReset(o,_rows,_entry,cause) {
+      if(h.battery?.pending)observeBatteryRecovery(h.battery,'level_reset',batteryState(o),o.observation_ref);
+      if(cause===sicObservedRecoverableSupportRoute&&h.mobileSupportRestart){
+        const base={...fresh(o.level_epoch),transfer:h.transfer,mobileSupportRestarted:true as const,
+          ...(h.battery?{battery:h.battery}:{})};
+        const entry=h.mobileSupportEntry, field=h.relayField;
+        if(!entry||!field?.measuredMobileSupport||!h.shape||o.frame_hash!==entry.frame)return base;
+        const scene=decode(_rows,h.shape,h);
+        if(!scene)return base;
+        const supports:Record<Cell,string>={};
+        for(const site of entry.pose.supports){
+          const cell=decodeCell(site);
+          if(!matchesSupport(scene,h,o,cell))return base;
+          supports[cell]=tileKey(scene.tiles.get(cell));
+        }
+        return {...base,shape:h.shape,roles:h.roles,directions:h.directions,selections:h.selections,
+          trigger:h.trigger,projectionInk:h.projectionInk,hydraulic:h.hydraulic,mobileSupportMotion:h.mobileSupportMotion,
+          relayField:field,relay:h.mobileSupportRestart.route,relayPurpose:'compose_observed_mobile_support_and_phase',supports};
+      }
+      if(cause===sicObservedGameOver&&h.terminalMovement){
+        return {...fresh(o.level_epoch),...(h.battery?{battery:h.battery}:{}),...(h.transfer?{transfer:h.transfer}:{}),
+          ...(h.relayRefutations?{relayRefutations:h.relayRefutations}:{}),
+          rejectedGameOverChoices:[...new Set([...(h.rejectedGameOverChoices??[]),...(h.gameOverChoice ? [h.gameOverChoice] : [])])],
+          rejectedLossRoutes:{...h.rejectedLossRoutes,[h.terminalMovement.route]:h.terminalMovement.evidence}};
+      }
       if(cause===sicObservedGameOver&&h.gameOverChoice){
         return {...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{}),
           rejectedGameOverChoices:[...new Set([...(h.rejectedGameOverChoices??[]),h.gameOverChoice])]};
       }
       if(cause===sicObservedUnplannedMaterialLoss&&h.materialLoss){
-        return {...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{}),
+        return {...fresh(o.level_epoch),...(h.battery?{battery:h.battery}:{}),...(h.transfer?{transfer:h.transfer}:{}),
+          ...(h.relayRefutations?{relayRefutations:h.relayRefutations}:{}),
+          rejectedLossRoutes:{...h.rejectedLossRoutes,...(h.materialLoss.route?{[h.materialLoss.route]:h.materialLoss.evidence}:{})},
           rejectedLossChoices:[...new Set([...(h.rejectedLossChoices??[]),h.materialLoss.choice])]};
       }
+      if(cause===sicObservedMotionCycle&&h.revisionRestartAt){
+        const evidence=Object.values(h.revisionGateLaws??{}).flatMap(law=>law.evidence);
+        return {...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{}),
+          ...(h.battery?{battery:h.battery}:{}),revisionGateLaws:h.revisionGateLaws??{},gates:h.gates,switches:h.switches,
+          ...(h.gateGlyphs?{gateGlyphs:h.gateGlyphs}:{}),revisionRestarted:true,revisionResetProof:evidence};
+      }
       if(cause!==sicObservedMotionCycle||!h.motion?.cycle)return;
-      return {...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{}),
+      return {...fresh(o.level_epoch),...(h.battery?{battery:h.battery}:{}),...(h.transfer?{transfer:h.transfer}:{}),
+        ...(h.relayRefutations?{relayRefutations:h.relayRefutations}:{}),
+        ...(h.rejectedLossRoutes?{rejectedLossRoutes:h.rejectedLossRoutes}:{}),
         recoveredCycles:[...(h.recoveredCycles??[]),h.motion.cycle]};
     },
     stateAfterActionUndo(entry){
       if(!h.materialLoss)return;
       const recovered=structuredClone(entry as unknown as History);
+      if(h.battery)recovered.battery={...structuredClone(h.battery),awaitingUndo:true};
       recovered.rejectedLossChoices=[...new Set([...(h.rejectedLossChoices??[]),h.materialLoss.choice])];
+      recovered.rejectedLossRoutes={...h.rejectedLossRoutes,...(h.materialLoss.route?{[h.materialLoss.route]:h.materialLoss.evidence}:{})};
       if(h.materialLoss.test)recovered.guarded.push(h.materialLoss.test);
       delete recovered.relay;
       recovered.relayChecked=[];
@@ -4416,4 +6322,5 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
     state:()=>h,
     restore(value){ h={...fresh(-1),...structuredClone(value as History)}; },
   };
+  return family;
 }
