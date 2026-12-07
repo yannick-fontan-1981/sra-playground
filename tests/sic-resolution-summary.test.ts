@@ -9,7 +9,7 @@ import { isCompletionProof, ResolutionHistory } from '../src/sic/resolution-summ
 import { observeScopedWinningReaction } from '../src/sic/observed-role-completion.ts';
 import { chooseSwitchingJump, type JumpTile, type SwitchingScene } from '../src/sic/switching-jump-route.ts';
 import { chooseStagedMarkStep } from '../src/sic/staged-marks.ts';
-import { sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
+import { sicObservedRecoverableSupportRoute, sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
 
 test('a deposit explanation uses the same coverage and source order as the command', () => {
   const model = {
@@ -560,6 +560,17 @@ test('summary attributes physical Undo and Reset to the action that consumed the
   assert.match(level!.phases[0]!.result, /consumed movable material/);
   assert.match(level!.phases[0]!.recovery!, /undid the command/);
   assert.match(level!.phases[1]!.recovery!, /reset the level/);
+});
+
+test('summary keeps a reset that retries the observed support route among key decisions', () => {
+  const history = new ResolutionHistory();
+  for (let sequence = 1; sequence <= 20; sequence++) {
+    history.observe({ sessionId: 'trial', level: 3, sequence, command: 4, completed: false });
+    history.capture(receipt(sequence, 3, 'wall_stayed_visible', true), null);
+  }
+  history.recordRecovery('trial', 3, 12, 'reset', sicObservedRecoverableSupportRoute);
+  assert.equal(history.within('trial')[0]?.phases.find(step => step.action === 12)?.recovery,
+    'SIC reset the level to try the route from the level entrance based on the observed foothold effect. The search from the current arrangement had reached its limit.');
 });
 
 function authorized(sequence: number, strategyId: string, index: number, hasReason = true, nativeReason?: string,

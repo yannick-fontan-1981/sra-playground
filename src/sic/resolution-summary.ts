@@ -1,6 +1,6 @@
 import type { NativeBox, NativeProjectedMove, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn, describeMeasuredPatch, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedTransportDeadlock,
+import { sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedRecoverableSupportRoute, sicObservedTransportDeadlock,
   sicObservedUnplannedMaterialLoss, sicObservedWeightShortage } from '../logos-engine/v6-native-types.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
 import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
@@ -377,6 +377,7 @@ const recoveryCause: Readonly<Record<string, string>> = {
   [sicObservedWeightShortage]: 'recover the movable weight needed at the gate',
   [sicObservedCoverageDeadlock]: 'recover pieces that could no longer reach the marked positions',
   [sicObservedTransportDeadlock]: 'recover a movable piece that could no longer reach its destination',
+  [sicObservedRecoverableSupportRoute]: 'try the route from the level entrance based on the observed foothold effect',
 };
 
 const stopCause: Readonly<Record<string, string>> = {
@@ -508,7 +509,9 @@ export class ResolutionHistory {
   recordRecovery(sessionId: string, level: number, sequence: number, method: 'undo' | 'reset', reason: string): void {
     const cause = recoveryCause[reason];
     if (sessionId !== this.session || !cause) return;
-    this.levels.get(level)?.recoveries.set(sequence, `SIC ${method === 'undo' ? 'undid the command' : 'reset the level'} to ${cause}.`);
+    const outcome = `SIC ${method === 'undo' ? 'undid the command' : 'reset the level'} to ${cause}.`;
+    const searchLimit = reason === sicObservedRecoverableSupportRoute ? ' The search from the current arrangement had reached its limit.' : '';
+    this.levels.get(level)?.recoveries.set(sequence, outcome + searchLimit);
   }
 
   recordStop(sessionId: string, level: number, reason: string, evidence?: ResolutionStopEvidence): void {
