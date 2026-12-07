@@ -54,6 +54,7 @@ type History = {
   recoveredCycles?: string[][];
   pendingAlignmentProbe?: { binding: string; actor: number; last: string; sources: string[]; continueTrial?: true; selected?: true };
   completedAlignmentProbes?: Record<string, AlignmentProbeWitness>;
+  sameRegionTransfers?: Record<string, AlignmentProbeWitness>;
   triedPlates?: Cell[];
   cargoPattern?: string;
   releasedControls?: Record<Cell,string>;
@@ -127,7 +128,7 @@ type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: s
   unsupportedProjection?: { cell: Cell; medium: number; command: string };
   contactContrast?: string; exchangeScope?: string; approach?: Approach; resumedApproach?: InterruptedApproach; alternativeTo?: InterruptedApproach;
   earlierAlignmentProbe?: AlignmentProbeWitness };
-type AlignmentProbeWitness = { stance: Cell; destination: Cell; evidence: string };
+type AlignmentProbeWitness = { stance: Cell; destination: Cell; evidence: string; sameRegion?: true };
 type Proposal = ReturnType<typeof proposed>;
 type Path = { cell: Cell; route: Step[] };
 const cardinal: readonly Point[] = [[0,-1], [0,1], [-1,0], [1,0]];
@@ -1043,7 +1044,19 @@ function alignmentProbeKey(observation: NativeObservation, actor: number, bindin
   return JSON.stringify([observation.frame_hash, [...observation.available_action_refs].sort(), actor, binding]);
 }
 
-function recordAlignmentProbe(h: History, offer: Offer, step: Step, before: NativeObservation, after: NativeObservation, scene: Scene) {
+function transferAccessContext(scene: Scene, actor: number) {
+  const peers = scene.actors.filter(piece => piece.ink !== actor).map(piece => [piece.ink, piece.cell]);
+  const mechanisms = [...scene.tiles].flatMap(([cell, tile]) => tile.object || tile.mirror || tile.gate || tile.plateAccent !== null
+    ? [[cell, tile.object ? tileKey(tile) : '', tile.mirror, tile.gate, tile.plate, tile.plateAccent]] : []);
+  return JSON.stringify([peers, scene.goals, scene.plates, mechanisms]);
+}
+
+function sameRegionTransferKey(context: string, observation: NativeObservation, actor: number, binding: string, action: string) {
+  return JSON.stringify([context, [...observation.available_action_refs].sort(), actor, binding, action]);
+}
+
+function recordAlignmentProbe(h: History, offer: Offer, step: Step, before: NativeObservation, after: NativeObservation,
+  prior: Scene, scene: Scene) {
   const pending = h.pendingAlignmentProbe;
   delete h.pendingAlignmentProbe;
   const { approach, alignment, kind, ink } = offer;
@@ -1054,12 +1067,16 @@ function recordAlignmentProbe(h: History, offer: Offer, step: Step, before: Nati
   const source = alignmentProbeKey(before, ink, approach.binding);
   if (kind === 'verify_visible_transport_destination' && step.select === undefined && step.to === alignment.destination
     && scene.active.ink === ink && scene.active.cell === alignment.destination) {
+    const witness = { stance: alignment.stance, destination: alignment.destination, evidence: after.observation_ref };
     const confirmed = h.completedAlignmentProbes ??= {};
-    for (const key of [...sources, source]) {
-      confirmed[key] ??= {
-        stance: alignment.stance, destination: alignment.destination, evidence: after.observation_ref,
-      };
-    }
+    for (const key of [...sources, source]) confirmed[key] ??= witness;
+    const context = transferAccessContext(prior, ink);
+    const regionalKey = sameRegionTransferKey(context, before, ink, approach.binding, step.action.action_ref);
+    const beforeWalk = walks(prior, h, prior.active);
+    const remainedInRegion = !prior.goals.includes(alignment.destination) && beforeWalk.has(alignment.destination)
+      && context === transferAccessContext(scene, ink) && [...walks(scene, h, scene.active).keys()].every(cell => beforeWalk.has(cell));
+    if (remainedInRegion) (h.sameRegionTransfers ??= {})[regionalKey] ??= { ...witness, sameRegion: true };
+    else if (h.sameRegionTransfers) delete h.sameRegionTransfers[regionalKey];
   } else if ((kind === 'approach_a_visible_transfer_alignment' || kind === 'verify_visible_transport_destination')
     && (step.select !== undefined ? scene.active.ink === step.select : scene.active.ink === ink && scene.active.cell === step.to)) {
     h.pendingAlignmentProbe = { binding: approach.binding, actor: ink, last: after.observation_ref,
@@ -1077,6 +1094,7 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefine
   const openGoals=scene.goals.filter(cell=>!scene.actors.some(a=>a.cell===cell));
   const aim = (cell:Cell) => Math.min(40,...openGoals.map(goal=>distance(cell,goal)));
   const offers: Offer[]=[];
+  const localTransfers = new Map<string, AlignmentProbeWitness>();
   const inputs = o.available_action_refs.filter(x=>x!=='ACTION6');
   const matchingDestinations = h.shape?.supportAccent !== undefined && o.available_action_refs.includes('ACTION6') && h.roles[scene.active.ink]?.moved
     && scene.actors.length > 1 && scene.goals.length === scene.actors.length ? scene.goals : undefined;
@@ -1087,6 +1105,7 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefine
     if(selection.length&&blockedSelection) continue;
     const bestKnown = h.roles[actor.ink];
     const paths = walks(scene,h,actor);
+    const context = h.trigger && h.sameRegionTransfers ? transferAccessContext(scene, actor.ink) : undefined;
     const add=(steps:Step[], kind:string, score:number, test?:string, target?:Cell, approach?:Approach, alignment?:TransferAlignment)=>offers.push({
       ink:actor.ink,steps:[...selection,...steps],kind,score:score-selection.length*24,...(test?{test}:{}),...(target?{target}:{}),
       ...(approach?{approach}:{}),...(alignment?{alignment}:{}),
@@ -1155,6 +1174,10 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefine
         if(!target || aim(target)>=aim(cell) || !(scene.tiles.get(target)?.passable||supported(scene,h,target)||scene.goals.includes(target))) continue;
         const gain=aim(cell)-aim(target), rendered=scene.tiles.get(target)?.preview && cell===actor.cell;
         const approach: Approach = { kind: 'alignment', binding: JSON.stringify([cell, mirror, aperture.mirror, target]) };
+        if (context && h.trigger && paths.has(target)) {
+          const known = h.sameRegionTransfers?.[sameRegionTransferKey(context, o, actor.ink, approach.binding, h.trigger)];
+          if (known) localTransfers.set(alignmentProbeKey(o, actor.ink, approach.binding), known);
+        }
         if (route.length && !rendered) {
           const stalledStance=[actor.ink,cell].join(',');
           if(h.recoveredCycles?.some(cycle=>cycle.some(pose=>pose.split('|').includes(stalledStance))))continue;
@@ -1190,8 +1213,11 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefine
   const failed = (offer: Offer) => offer.approach && failedHere?.find(attempt => attempt.prefix.length <= offer.steps.length
     && attempt.prefix.every((key, i) => key === approachStep(offer.steps[i]!)))?.interruption;
   const available = ranked.filter(offer => !failed(offer));
-  const confirmedProbe = (offer: Offer) => offer.approach?.kind === 'alignment'
-    ? h.completedAlignmentProbes?.[alignmentProbeKey(o, offer.ink, offer.approach.binding)] : undefined;
+  const confirmedProbe = (offer: Offer) => {
+    if (offer.approach?.kind !== 'alignment') return undefined;
+    const key = alignmentProbeKey(o, offer.ink, offer.approach.binding);
+    return localTransfers.get(key) ?? h.completedAlignmentProbes?.[key];
+  };
   const unchecked = available.filter(offer => !confirmedProbe(offer));
   const viable = unchecked.length ? unchecked : available;
   const best = viable[0];
@@ -3675,9 +3701,11 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
       ? `A transfer to ${boardSquare(avoided.landing)} ended the level as the sprite at ${boardSquare(avoided.neighbor)} moved onto the landing. SIC changes the reflector alignment before testing another transfer.`
       : '';
     const verified = index === 0 ? offer.earlierAlignmentProbe : undefined;
-    const earlierTest = verified
-      ? `From this same board, SIC already tested the alignment at ${boardSquare(verified.stance)} and reached ${boardSquare(verified.destination)}. SIC gives another option priority.`
-      : '';
+    const earlierTest = verified?.sameRegion
+      ? `The earlier transfer reached ${boardSquare(verified.destination)} and added no reachable cells. The measured movements still give a walking route to that landing, so SIC gives another option priority.`
+      : verified
+        ? `From this same board, SIC already tested the alignment at ${boardSquare(verified.stance)} and reached ${boardSquare(verified.destination)}. SIC gives another option priority.`
+        : '';
     const why = [topology, deferredWhy, observedLoss, earlierTest, revised].filter(Boolean).join(' ');
     const priorEvidence = avoided?.evidence ?? verified?.evidence;
     return { ...step, expected_after: step.to ? point(step.to) : null,
@@ -4116,7 +4144,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         }
       } else {
         delete h.interruptedApproach;
-        recordAlignmentProbe(h, p.offer, step, b, a, after);
+        recordAlignmentProbe(h, p.offer, step, b, a, before, after);
       }
       keepMotionEvidence(h,b,a,before,after);
       checkLearnedExchange(before, after, h, b, action.action_ref);
