@@ -12,6 +12,8 @@ export type RelayModel = {
   unoccupiedControls?: number[];
   heldLoadControls?: number[];
   pull?: boolean[];
+  refutedTransitions?: ReadonlySet<string>;
+  exchanges?: readonly ({actor?:string; cargo?:string; bent?:string}|undefined)[];
   nearestReflection?: boolean;
   finishAtPlate?: boolean;
   settleSubjectOnControl?: boolean;
@@ -135,6 +137,8 @@ function jointMoves(model: RelayModel, state: RelayState, start: number, axis: n
   }
 }
 
+export const relayTransitionKey = (before: RelayState, actor: number, command: string, after: RelayState) =>
+  JSON.stringify([signature(before),actor,command,signature(after)]);
 function branches(model:RelayModel,origin:RelayState, keepPrepared=false):Branch[] {
   const out:Branch[]=[];
   for(const [actor,start] of origin.actors.entries()){
@@ -143,7 +147,7 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false):Branch
     for(const [at,path] of paths) {
       const s=path.at(-1)?.after??origin;
       const emit=(action:string,after:RelayState,projected:number[]=[])=>{
-        out.push({state:after,steps:[...path,{actor,action,before:s,after,projected}]});
+        if (!model.refutedTransitions?.has(relayTransitionKey(s,actor,action,after))) out.push({state:after,steps:[...path,{actor,action,before:s,after,projected}]});
       };
       const pressureChanged=pressed(origin,model.plate)!==pressed(s,model.plate)||model.gates.some(gate=>
         gate.control!==undefined&&pressed(origin,gate.control)!==pressed(s,gate.control));
@@ -162,6 +166,31 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false):Branch
           if (moving.size > 1 && moving.has(at)) {
             const after = shift(model, s, moving);
             if (after) emit(action, after);
+            continue;
+          }
+        }
+        const exchange=model.exchanges?.[actor];
+        if(exchange){
+          let target:number|undefined, ray=axis;
+          const visited = new Set<string>();
+          for(let cell=dest;!blocked(model,s,cell);cell+=ray){
+            const mirror=s.reflectors.indexOf(cell);
+            if(mirror>=0){
+              if(!exchange.bent)break;
+              const mark=cell+':'+ray, arms=model.arms[mirror]!;
+              const turn = arms.includes(-ray) ? arms.find(arm => arm !== -ray) : undefined;
+              if (visited.has(mark) || turn === undefined) break;
+              visited.add(mark);
+              ray = turn;
+              continue;
+            }
+            if(occupied(s,cell)){target=cell;break;}
+          }
+          if(target!==undefined){
+            if(s.actors.includes(target)?exchange.actor:s.loads.includes(target)&&exchange.cargo){
+              const exchanged=shift(model,s,new Map([[at,target],[target,at]]));
+              if(exchanged)emit(action,exchanged);
+            }
             continue;
           }
         }
@@ -188,7 +217,7 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false):Branch
         }
         if(paths.has(dest))continue;
         const after=shift(model,s,new Map([[at,dest]]));
-        if(after)paths.set(dest,[...path,{actor,action,before:s,after,projected:[]}]);
+        if(after&&!model.refutedTransitions?.has(relayTransitionKey(s,actor,action,after)))paths.set(dest,[...path,{actor,action,before:s,after,projected:[]}]);
       }
     }
   }
