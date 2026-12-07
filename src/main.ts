@@ -1782,6 +1782,7 @@ app.innerHTML = `
               <select id="agent-planning"><option value="sic">SIC</option><option value="sic-fallback">SIC Fallback</option></select>
               <div class="agent-run-controls">
                 <button id="agent-run" type="button" class="primary-button">Run to next level</button>
+                <button id="agent-solve-all" type="button" class="primary-button">Solve All</button>
                 <button id="agent-batch" type="button" class="secondary-button">Run 16 actions</button>
                 <button id="agent-prepare" type="button" class="secondary-button" data-sic-prepare>Prepare next action</button>
                 <button id="agent-step" type="button" class="secondary-button">One action</button>
@@ -2146,6 +2147,8 @@ let renderedLevelCount = -1;
 let renderedPalette = '';
 let colors: number[][] = [];
 let agentState: V6AgentSnapshot | null = null;
+let solveAllActive = false;
+let solveAllStopRequested = false;
 let contradictionReview: ContradictionReview | null = null;
 const sicPanel = element<HTMLElement>('#sic-panel');
 bindSicPerspectives(sicPanel);
@@ -2435,28 +2438,31 @@ function updateAgentInterface(): void {
   const needsRestart = Boolean(observation && !state?.sessionId && (observation.level !== 1 || observation.levelsCompleted !== 0));
   const available = mode === 'agent' && ready() && !terminal && grounded && !needsRestart;
   const planning = element<HTMLSelectElement>('#agent-planning');
-  planning.disabled = Boolean(state?.busy) || busy || loading;
+  planning.disabled = solveAllActive || Boolean(state?.busy) || busy || loading;
   const reviewing = Boolean(contradictionReview);
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-sic-prepare]')) {
-    button.disabled = reviewing || !ready() || terminal || !grounded || needsRestart || Boolean(state?.busy || state?.pendingAction)
+    button.disabled = solveAllActive || reviewing || !ready() || terminal || !grounded || needsRestart || Boolean(state?.busy || state?.pendingAction)
       || (mode === 'agent' && !(state?.canStep ?? true));
   }
-  element<HTMLButtonElement>('#agent-step').disabled = reviewing || !available || !(state?.canStep ?? true);
-  element<HTMLButtonElement>('#agent-run').disabled = reviewing || !available || !(state?.canRun ?? true);
-  element<HTMLButtonElement>('#agent-batch').disabled = reviewing || !available || !(state?.canRun ?? true);
+  element<HTMLButtonElement>('#agent-step').disabled = solveAllActive || reviewing || !available || !(state?.canStep ?? true);
+  element<HTMLButtonElement>('#agent-run').disabled = reviewing || solveAllActive || !available || !(state?.canRun ?? true);
+  const solveAllButton = element<HTMLButtonElement>('#agent-solve-all');
+  solveAllButton.textContent = solveAllActive ? solveAllStopRequested ? 'Stopping…' : 'Stop' : 'Solve All';
+  solveAllButton.disabled = solveAllActive ? solveAllStopRequested : reviewing || !available || !(state?.canRun ?? true);
+  element<HTMLButtonElement>('#agent-batch').disabled = solveAllActive || reviewing || !available || !(state?.canRun ?? true);
   element('#agent-sic-review').hidden = selectedGame.code !== 'AS66';
   const reviewToggle = element<HTMLInputElement>('#agent-sic-pause');
   reviewToggle.disabled = reviewing || Boolean(state?.busy);
   const recoveryStop = mode === 'agent' && state?.status === 'stopped' && isRecoveryStop(state.reason) ? state.reason : null;
   const confirm = element<HTMLButtonElement>('#agent-sic-resume');
   confirm.hidden = !reviewing;
-  confirm.disabled = !reviewing || !available || !state?.canRun;
+  confirm.disabled = solveAllActive || !reviewing || !available || !state?.canRun;
   element<HTMLButtonElement>('#agent-pause').disabled = !state?.busy;
   const resetLevel = element<HTMLButtonElement>('#agent-reset-level');
   resetLevel.hidden = mode !== 'agent' || !state?.canResetLevel;
-  resetLevel.disabled = !state?.canResetLevel;
-  element<HTMLButtonElement>('#agent-new-session').disabled = !ready() || Boolean(state?.busy);
-  element<HTMLButtonElement>('#agent-restart').disabled = !ready() || Boolean(state?.busy);
+  resetLevel.disabled = solveAllActive || !state?.canResetLevel;
+  element<HTMLButtonElement>('#agent-new-session').disabled = solveAllActive || !ready() || Boolean(state?.busy);
+  element<HTMLButtonElement>('#agent-restart').disabled = solveAllActive || !ready() || Boolean(state?.busy);
   element('#agent-unsupported').hidden = !needsRestart && !recoveryStop;
   const pausedMessage = state?.message.startsWith('Level completed.') ? 'Level completed.'
     : state?.message.startsWith('One action completed.') ? 'One action completed.'
@@ -2903,6 +2909,7 @@ function focusCanvas(): void {
 }
 
 function setMode(next: 'manual' | 'agent', focusTab = false): void {
+  if (next === 'manual' && solveAllActive) { solveAllStopRequested = true; agent.pause(); }
   if (mode !== next && (observation?.gameCode === 'SS11' || observation?.gameCode === 'SS12' || observation?.gameCode === 'SS13' || observation?.gameCode === 'SS14' || observation?.gameCode === 'SS15' || observation?.gameCode === 'SS16' || observation?.gameCode === 'SS17' || observation?.gameCode === 'SS18' || observation?.gameCode === 'SS19' || observation?.gameCode === 'SS20' || observation?.gameCode === 'SS21' || observation?.gameCode === 'SS22' || observation?.gameCode === 'SS23' || observation?.gameCode === 'SS24' || observation?.gameCode === 'SS25') && interruptibleAnimation) {
     presentationGeneration += 1;
     interruptibleAnimation = false;
@@ -2931,6 +2938,7 @@ function setMode(next: 'manual' | 'agent', focusTab = false): void {
 }
 
 async function selectGame(code: string, historyMode: 'push' | 'replace' | 'none' = 'push', level?: number): Promise<void> {
+  if (solveAllActive) { solveAllStopRequested = true; agent.pause(); }
   agent.invalidate('A new game observation is ready for native reasoning.');
   const game = getGameByCode(code) ?? defaultGame!;
   const directional = isDirectionalNativeGame(game.code);
@@ -3086,8 +3094,45 @@ element('#agent-run').addEventListener('click', () => {
     if (import.meta.env.DEV) element('#agent-panel').dataset.lastRunMilliseconds = String(Math.round(performance.now() - start));
   });
 });
+element('#agent-solve-all').addEventListener('click', () => {
+  if (solveAllActive) {
+    solveAllStopRequested = true;
+    agent.pause();
+    updateAgentInterface();
+    return;
+  }
+  if (contradictionReview || mode !== 'agent' || !agent.snapshot.canRun || !observation) return;
+  solveAllActive = true;
+  solveAllStopRequested = false;
+  const gameCode = selectedGame.code;
+  const generation = selectionGeneration;
+  updateAgentInterface();
+  void (async () => {
+    try {
+      // Every run ends at a witnessed level boundary. Reuse the same worker and
+      // acquired memory; never select a level or restart between runs.
+      while (!solveAllStopRequested && generation === selectionGeneration && selectedGame.code === gameCode) {
+        const before = observation;
+        if (!before || ['WIN', 'LEVEL_COMPLETE', 'GAME_OVER', 'GAMEOVER'].includes(before.state) || !agent.snapshot.canRun) break;
+        await agent.run(600);
+        if (solveAllStopRequested || generation !== selectionGeneration || selectedGame.code !== gameCode) break;
+        const after = observation;
+        const state = agent.snapshot;
+        if (!after || state.status === 'stopped' || state.status === 'error'
+          || ['WIN', 'LEVEL_COMPLETE', 'GAME_OVER', 'GAMEOVER'].includes(after.state)
+          || contradictionReview) break;
+        // A run without a completed level must not silently start another batch.
+        if (after.levelsCompleted <= before.levelsCompleted && after.level <= before.level) break;
+      }
+    } finally {
+      solveAllActive = false;
+      solveAllStopRequested = false;
+      updateAgentInterface();
+    }
+  })();
+});
 element('#agent-batch').addEventListener('click', () => { if (!contradictionReview) void agent.run(16); });
-element('#agent-pause').addEventListener('click', () => agent.pause());
+element('#agent-pause').addEventListener('click', () => { if (solveAllActive) solveAllStopRequested = true; agent.pause(); });
 element('#agent-reset-level').addEventListener('click', () => { contradictionReview = null; void agent.resetLevel(); });
 element('#agent-sic-pause').addEventListener('change', updateAgentInterface);
 element('#agent-sic-resume').addEventListener('click', () => {
