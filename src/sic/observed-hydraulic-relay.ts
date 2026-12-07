@@ -66,6 +66,7 @@ type Execution = { yieldControl:()=>Promise<void>; signal?:AbortSignal };
 
 export const reflectedControlAccess = 'reach_the_other_side_by_reflecting_the_control_holder';
 export const reserveSpanApproach = 'prepare_a_foothold_beside_the_possible_crossing';
+export const releaseForSharedDestinations = 'release_the_control_to_reach_both_destinations';
 
 export async function planSpanApproachFoothold(model: RelayModel, pose: RelayState, markers: ReadonlySet<number>,
   active: number, remaining: number, execution: Execution): Promise<HydraulicPlan | undefined> {
@@ -153,7 +154,12 @@ export async function planHydraulicRelay(model:RelayModel,pose:RelayState,untest
   }
   const steps=await findRelayPlan({...model,...(!temporary.length?{platforms:undefined}:{}),plate:null},pose,
     {...execution,maxNodes:16000});
-  if(steps?.length)return {steps,purpose:temporary.length?'compose_group_destination_after_access':'complete_destinations_after_permanent_crossing'};
+  if(steps?.length){
+    const held=temporary.find(mark=>mark.activeWhenPressed&&pose.actors.includes(mark.control));
+    const releases=held&&steps.some(step=>!relayPlatformAvailable(held,step.after));
+    return {steps,purpose:releases?releaseForSharedDestinations
+      :temporary.length?'compose_group_destination_after_access':'complete_destinations_after_permanent_crossing'};
+  }
 }
 
 async function planHeldSpan(model:RelayModel,pose:RelayState,control:number,
