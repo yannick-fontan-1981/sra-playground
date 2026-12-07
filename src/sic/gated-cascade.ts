@@ -40,6 +40,7 @@ const tilePosition = ([x, y]: NativePoint) => `column ${x + 1}, row ${y + 1}`;
 function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, selectFocus: boolean, start: NativePoint,
   milestone?: CascadeMilestone, path?: CursorStep[] | null, targetFocus?: NativePoint, revealed?: Memory['revealedLink']) {
   if (selectFocus) return {
+    purpose: 'Check which outlined piece the selection control activates',
     why: targetFocus ? `The planned placement needs control of the outlined piece at ${tilePosition(targetFocus)}. SIC tests the next change of focus to reach that piece.`
       : 'The planned placement needs control of another outlined piece. Changing selection lets SIC find out which piece it can move next.',
     expected: 'Look for the selection color to transfer between pieces while their positions stay fixed.',
@@ -63,9 +64,11 @@ function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, se
       { label: 'Junction reached by both branches', box: square(layout.junction) },
       { label: 'Target along the longer branch', box: square(layout.target) }];
     return launch ? {
+      purpose: 'Start the reaction with the earlier branch held back',
       why: `The cursor now occupies ${blocker} on the shorter branch. SIC tests whether holding that arrival back lets the longer branch continue from the junction toward the target at ${target}.${timing}`,
       expected: 'Check which branch reaches the junction and whether the target changes to the activated appearance.', boardFocus, alternatives,
     } : {
+      purpose: 'Move the cursor onto the competing branch',
       why: `Two directed chains enter the same junction. The route moves the cursor to ${blocker} to test whether blocking the earlier arrival leaves the branch aligned with the target at ${target}.`
         + timing
         + (path?.length ? ` The approach takes ${path.length} ${path.length === 1 ? 'move' : 'moves'} from this position.` : ''),
@@ -76,7 +79,15 @@ function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, se
   const covered = preparation?.reveal ?? layout.channel?.covered;
   if (!launch && milestone && milestone.kind !== 'focus') {
     const destination = tilePosition(milestone.at);
+    const transfersFocus = milestone.kind === 'contact' && milestone.moves === 1;
     const purpose = {
+      relay: preparation?.setup?.forceJunction ? 'Place the relay at the shared junction' : 'Place the relay in the gap',
+      guard: 'Place a piece in the path of the competing arrival',
+      clear_route: 'Move a piece out of the planned route',
+      expose_link: 'Move the piece to expose the link beneath it',
+      contact: transfersFocus ? 'Contact the outlined piece to take control' : 'Approach the outlined piece needed for the next placement',
+    }[milestone.kind];
+    const why = {
       relay: layout.setup?.preparation.setup?.forceJunction
         ? `Place the relay on the shared junction at ${destination} so the reaction can reach both branches.`
         : `Place the relay at ${destination} to carry the reaction across the gap.`,
@@ -86,7 +97,7 @@ function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, se
       contact: `Approach the outlined piece at ${destination}. Taking control of it is the next step of the preparation.`,
     }[milestone.kind];
     const distance = milestone.moves ? ` This part of the plan takes ${milestone.moves} ${milestone.moves === 1 ? 'move' : 'moves'} from here.` : '';
-    return { why: purpose + distance, expected: milestone.kind === 'contact' && milestone.moves === 1
+    return { purpose, why: why + distance, expected: transfersFocus
       ? `Check that focus transfers to the outlined piece at ${destination}.`
       : `Check whether the selected piece reaches ${landing}.`,
       boardFocus: [{ label: 'Selected piece before this move', box: square(start) },
@@ -106,6 +117,7 @@ function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, se
           : `A link beneath the piece could connect to ${tilePosition(following)}, where the chain continues toward ${target}.`)
       : `The piece at ${link} covers a square where a link could continue the chain toward ${target}.`;
     return {
+      purpose: atLink ? 'Move the cursor off the square to inspect the hidden link' : 'Approach the piece covering a possible link',
       why: `${reason} ${atLink ? `Move to the free square at ${landing}, outside the proposed chain, to expose the covered square.`
         : `Approach the piece so SIC can move it aside and inspect the square.`}${distance}`,
       expected: atLink
@@ -126,10 +138,11 @@ function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, se
     : setup ? `The proposed route uses the piece at ${tilePosition(setup.gap)} to carry the reaction across a missing link.`
       : revealed ? `The earlier move revealed the link at ${tilePosition(revealed.at)}, pointing to ${tilePosition(revealed.next)}. The measured chain now reaches the target at ${target}.`
         : `The marked links lead toward the target at ${target}.`;
-  return launch ? { why: `${route} Advancing the reaction tests the route to the marked target${layout.targets && layout.targets.length > 1 ? 's' : ''}.`,
+  return launch ? { purpose: 'Start the reaction and check the marked targets',
+    why: `${route} Advancing the reaction tests the route to the marked target${layout.targets && layout.targets.length > 1 ? 's' : ''}.`,
     expected: 'Compare each marked target with its standing appearance and look for the next activated link.',
     ...(revealed ? { primaryEvidence: revealed.evidence } : {}) }
-    : { why: `${route} Moving to ${landing} prepares that route.`,
+    : { purpose: 'Move the selected piece to prepare the reaction', why: `${route} Moving to ${landing} prepares that route.`,
       expected: `Check whether the selected piece reaches ${landing}.` };
 }
 
@@ -540,12 +553,17 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
       const { layout } = local;
       const targets = layout.targets ?? [layout.target];
       const roles = layout.roles;
-      const activated = roles ? targets.filter(at => cascadeTargetState(first, at, roles) !== 'activated'
-        && cascadeTargetState(second, at, roles) === 'activated').length : 0;
+      const pending = roles ? targets.filter(at => cascadeTargetState(first, at, roles) !== 'activated') : targets;
+      const activated = roles ? pending.filter(at => cascadeTargetState(second, at, roles) === 'activated').length : 0;
+      const remaining = pending.length - activated;
       const links = layout.branch.filter(at => channelChanged(first, second, [at])).length;
-      return { events: [], reviewEvidence: activated ? `${activated} ${activated === 1 ? 'target changed' : 'targets changed'} to the expected activated appearance.`
+      const observed = pending.length === 0 ? 'All tracked targets already showed the activated appearance before this command.'
+        : activated ? `${activated} ${activated === 1 ? 'target changed' : 'targets changed'} to the expected activated appearance.${remaining
+          ? ` Activation is still unverified at ${remaining} more ${remaining === 1 ? 'target' : 'targets'}.` : ''}`
         : links ? `The reaction changed ${links} ${links === 1 ? 'cell' : 'cells'} along the projected branch. A new target activation remains unverified.`
-          : 'The return did not show a change along the projected branch. Whether it reaches the target remains open.' };
+          : 'The return did not show a change along the projected branch. Whether it reaches the target remains open.';
+      return { events: [], reviewEvidence: observed,
+        ...(remaining > 0 || pending.length === 0 ? { resolutionFinding: { verdict: 'undecided' as const, observed } } : {}) };
     },
     state: () => ({ state, knowledge }),
     restore(value: NativeRecord) {

@@ -19,7 +19,7 @@ type Witness = { epoch: number; gauges: number; directions: Directions; refs: st
 type Local = { epoch: number; layout: Layout; gain: number[] | null; refs: string[]; stopped: boolean };
 type Step = { action: NativeCommand; shifts: number[] | null; selected: number; box: NativeBox;
   strategy: keyof typeof periodicProfileStrategies; routeLength?: number;
-  next?: { command: string; totals: number[] } };
+  followUp?: { command: string; totals: number[] }[] };
 type Proposal = NativeProposal & { local: Local; current: Sample; step: Step; needId: string };
 
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -134,29 +134,37 @@ function profileCommand(layout: Layout, step: Step) {
 }
 
 function explainStep(layout: Layout, current: Sample, step: Step, gain: number[] | null, inputs: Directions) {
-  const readings = `Gauge heights from left to right are ${gaugeReadings(layout, current.totals)} pixels.`;
+  const readings = `The gauges read ${gaugeReadings(layout, current.totals)} pixels from left to right.`;
   if (!step.shifts) return {
     why: `${readings} Directional controls already move the selected pattern. Test the shared button to learn how it moves the patterns together.`,
     expected: 'Measure the shift of each pattern and check that the same pattern stays selected.',
   };
   const route = step.routeLength === 1 ? 'This measured move reaches every target.'
-    : `This starts the shortest sequence SIC found with the measured controls, in ${step.routeLength} moves.`;
+    : `The shortest route found with the measured controls takes ${step.routeLength} commands.`;
   const reason = step.strategy === 'select_profile_for_residual'
     ? `Select pattern ${step.selected + 1} from the left so the following moves can shift it.`
-    : step.action.action_ref === 'ACTION6' ? 'Use the shared button to shift the patterns together.'
-      : `Shift the selected pattern, number ${step.selected + 1} from the left.`;
+    : step.action.action_ref === 'ACTION6' ? 'Shift the patterns together.'
+      : `Shift pattern ${step.selected + 1} from the left.`;
   const predicted = totalsAfter(layout, current, step.shifts);
   const forecast = gaugeReadings(layout, predicted);
   const difference = (values: number[]) => layout.gauges.reduce((sum, gauge, i) => sum + Math.abs(values[i]! - gauge.height), 0);
   const beforeGap = difference(current.totals), afterGap = difference(predicted);
   const temporaryDetour = afterGap > beforeGap
-    ? ` The first move temporarily increases the total difference from the marked heights from ${beforeGap} to ${afterGap} pixels.` : '';
-  const next = step.next && (temporaryDetour || step.strategy === 'select_profile_for_residual')
-    ? ` The route then projects that SIC will ${step.next.command}, bringing the gauges to ${gaugeReadings(layout, step.next.totals)} pixels.` : '';
+    ? ` The total gap to the marks grows from ${beforeGap} to ${afterGap} pixels on this step.` : '';
+  const followUp = step.followUp ?? [];
+  const next = followUp[0];
+  const commands = followUp.map(item => item.command);
+  const remaining = commands.length > 1 && commands.every(command => command === next?.command)
+    ? `${next!.command} ${commands.length === 2 ? 'twice' : `${commands.length} times`}` : commands.join(' → ');
+  const routeDetail = next && (temporaryDetour || step.strategy === 'select_profile_for_residual')
+    ? followUp.length <= 4
+      ? ` Then ${remaining}. The gauges should reach ${gaugeReadings(layout, followUp.at(-1)!.totals)} pixels.`
+      : ` The next command is to ${next.command}, which is projected to bring the gauges to ${gaugeReadings(layout, next.totals)} pixels.`
+    : '';
   const alternatives = gain && step.routeLength ? compareFirstMoves(layout, current, step, gain, inputs, step.routeLength) : [];
   const tieReason = alternatives.some(move => move.equalLength)
-    ? ' The search found this route first among routes with the same length.' : '';
-  return { why: `${readings} ${reason} ${route}${tieReason}${temporaryDetour}${next}`,
+    ? ' Search order breaks the tie with another shortest route.' : '';
+  return { why: `${readings} ${reason} ${route}${tieReason}${temporaryDetour}${routeDetail}`,
     expected: step.strategy === 'select_profile_for_residual' ? 'The selection should change while all gauge readings stay the same.'
       : `After this move the gauges should read ${forecast} pixels, from left to right.`,
     alternatives: alternatives.map(({ option, reason }) =>
@@ -181,17 +189,20 @@ function profileMoves(layout: Layout, gain: number[], inputs: Directions, select
 function findRoute(layout: Layout, sample: Sample, gain: number[], inputs: Directions, remaining: number,
   limit: number, firstMove?: ReturnType<typeof profileMoves>[number]) {
   const queue: { offsets: number[]; selected: number; depth: number; first: Step | null;
-    next?: { step: Step; offsets: number[] } }[] = [
-    { offsets: gain.map(() => 0), selected: sample.selected, depth: 0, first: null },
+    previous: number; incoming?: Step }[] = [
+    { offsets: gain.map(() => 0), selected: sample.selected, depth: 0, first: null, previous: -1 },
   ];
   const seen = new Set<string>();
   for (let head = 0; head < queue.length; head++) {
     if (head === limit) return { step: null, exhausted: false };
     const current = queue[head]!;
     if (current.first && satisfied(layout, totalsAfter(layout, sample, current.offsets))) {
-      const step = { ...current.first, routeLength: current.depth, ...(current.next ? {
-        next: { command: profileCommand(layout, current.next.step), totals: totalsAfter(layout, sample, current.next.offsets) },
-      } : {}) };
+      const followUp: NonNullable<Step['followUp']> = [];
+      if (!firstMove) for (let parent = head; queue[parent]!.depth > 1; parent = queue[parent]!.previous) {
+        const { incoming, offsets } = queue[parent]!;
+        followUp.push({ command: profileCommand(layout, incoming!), totals: totalsAfter(layout, sample, offsets) });
+      }
+      const step = { ...current.first, routeLength: current.depth, ...(followUp.length ? { followUp: followUp.reverse() } : {}) };
       return { step, exhausted: false };
     }
     if (current.depth >= remaining) continue;
@@ -201,8 +212,7 @@ function findRoute(layout: Layout, sample: Sample, gain: number[], inputs: Direc
       const key = JSON.stringify([offsets, step.selected]);
       if (seen.has(key)) continue;
       seen.add(key);
-      const next = current.depth === 1 ? { step, offsets } : current.next;
-      queue.push({ offsets, selected: step.selected, depth: current.depth + 1, first: current.first ?? step, next });
+      queue.push({ offsets, selected: step.selected, depth: current.depth + 1, first: current.first ?? step, previous: head, incoming: step });
     }
   }
   return { step: null, exhausted: true };

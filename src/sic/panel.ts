@@ -2746,6 +2746,19 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       const action = phase.count === 1 ? `Action ${phase.action} · ${command}` : `Actions ${phase.action}–${phase.latest} · Continue the same plan`;
       heading.textContent = `${action} · ${nativeLabel(phase.title)}`;
       row.append(heading);
+      const execution = phase.execution;
+      const startAction = execution && execution.index > 0 ? phase.action - execution.index : undefined;
+      if (startAction !== undefined && level.timeline.some(step => step.action === startAction
+        && step.execution?.id === execution?.id && step.execution?.index === 0)) {
+        const start = document.createElement('button');
+        start.type = 'button';
+        start.className = 'sic-resolution-evidence-link';
+        start.textContent = `See where this plan began · action ${startAction}`;
+        start.addEventListener('click', () => openAction(startAction, level.level));
+        const line = document.createElement('p');
+        line.append(start);
+        row.append(line);
+      }
       showField(row, 'Why', phase.rationale ?? 'SIC published no reason for choosing this step.');
       if (phase.expected && phase.count === 1) showField(row, 'Expected', phase.expected);
       showField(row, phase.completed ? 'Outcome' : 'Observed', phase.result);
@@ -2811,25 +2824,30 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         }
       }
       if (phase.evidence?.length) {
-        const line = document.createElement('p'), caption = document.createElement('span');
-        caption.className = 'sic-resolution-field';
-        caption.textContent = 'Earlier observations cited';
-        line.append(caption, ' ');
-        phase.evidence.forEach((ref, index) => {
-          if (index) line.append(' · ');
-          const { action, level: sourceLevel } = ref;
-          const label = action === null ? 'Board observation in level ' + sourceLevel
-            : sourceLevel === level.level ? 'Action ' + action : 'Level ' + sourceLevel + ', action ' + action;
-          if (action !== null && levels.some(item => item.level === sourceLevel && item.timeline.some(step => step.action === action))) {
-            const link = document.createElement('button');
-            link.type = 'button';
-            link.className = 'sic-resolution-evidence-link';
-            link.textContent = label;
-            link.addEventListener('click', () => openAction(action, sourceLevel));
-            line.append(link);
-          } else line.append(label);
-        });
-        row.append(line);
+        const primary = phase.evidence.find(ref => ref.primary && ref.action !== null);
+        const showEvidence = (name: string, refs: NonNullable<typeof phase.evidence>) => {
+          if (!refs.length) return;
+          const line = document.createElement('p'), caption = document.createElement('span');
+          caption.className = 'sic-resolution-field';
+          caption.textContent = name;
+          line.append(caption, ' ');
+          refs.forEach(({ action, level: sourceLevel }, index) => {
+            if (index) line.append(' · ');
+            const label = action === null ? 'Board observation in level ' + sourceLevel
+              : sourceLevel === level.level ? 'Action ' + action : 'Level ' + sourceLevel + ', action ' + action;
+            if (action !== null && levels.some(item => item.level === sourceLevel && item.timeline.some(step => step.action === action))) {
+              const link = document.createElement('button');
+              link.type = 'button';
+              link.className = 'sic-resolution-evidence-link';
+              link.textContent = label;
+              link.addEventListener('click', () => openAction(action, sourceLevel));
+              line.append(link);
+            } else line.append(label);
+          });
+          row.append(line);
+        };
+        if (primary) showEvidence('Key earlier observation', [primary]);
+        showEvidence(primary ? 'Other cited observations' : 'Earlier observations cited', phase.evidence.filter(ref => ref !== primary));
       }
       if (phase.contactFindings?.length) {
         const contact = document.createElement('details'), caption = document.createElement('summary');

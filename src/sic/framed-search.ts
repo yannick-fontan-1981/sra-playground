@@ -1,5 +1,5 @@
 import { measureFramedWindow } from '../logos-engine/v6-framed-window-observation.ts';
-import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { ObservedInputDomain, publicFrameHash } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { observedTrackedRegions } from './completion-evidence.ts';
@@ -17,7 +17,9 @@ export const stableReferenceStrategies = {
   P02: 'Repeat the direction that changed the view and preserved the sample',
   P05: 'Test an input to locate the stable sample',
 } as const;
-type State = { epoch: number; priorDirection: string | null; tried: string[]; stopped: boolean; evidence: string[]; image: NativeBox; reference: NativeBox };
+type CheckedView = { key: string; matches: number; ref: string };
+type State = { epoch: number; priorDirection: string | null; tried: string[]; stopped: boolean; evidence: string[]; image: NativeBox; reference: NativeBox;
+  checkedViews?: CheckedView[] };
 type Proposal = NativeProposal & { local: State; command: NativeCommand; attempt: string; needId: string; window: NativeBox | null; repeat: boolean };
 const directions = ['ACTION3', 'ACTION4', 'ACTION1', 'ACTION2'];
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -34,9 +36,12 @@ function explainStableView(width: number, height: number, examined: number, comm
   const sample = `the ${width} × ${height} sample`;
   const primaryEvidence = local.evidence.at(-1);
   const sampleFocus = { label: 'Framed sample to find', box: local.reference };
+  const viewsWithoutMatch = local.checkedViews?.filter(view => view.matches === 0).length ?? 0;
+  const earlierViews = viewsWithoutMatch > 1
+    ? ` The ${viewsWithoutMatch} ${window ? 'earlier' : 'distinct'} views searched for this sample yielded zero exact matches.` : '';
   if (window) return {
     purpose: 'Submit the only exact match for the framed sample',
-    why: `The area beginning at row ${window[1] + 1}, column ${window[0] + 1} is the only one of ${examined} positions that matches ${sample} pixel for pixel. Selecting it tests whether an exact match is the level condition.`,
+    why: `The area beginning at row ${window[1] + 1}, column ${window[0] + 1} is the only one of ${examined} positions that matches ${sample} pixel for pixel. Selecting it tests whether an exact match is the level condition.${earlierViews}`,
     expected: 'If the game accepts this match, the level counter should advance.',
     boardFocus: [sampleFocus, { label: 'Only matching area in the current view', box: window }],
     retainDecisionBoard: true,
@@ -54,7 +59,7 @@ function explainStableView(width: number, height: number, examined: number, comm
   }));
   return {
     purpose: repeat ? 'Search another view for the same framed sample' : 'Test how to reveal a new view of the image',
-    why: `SIC checked ${examined} positions in the larger image and found zero exact matches for ${sample}. A new view could expose the matching part. ${choice}`,
+    why: `SIC checked ${examined} positions in the current image and found zero exact matches for ${sample}.${earlierViews} A new view could expose the matching part. ${choice}`,
     expected: 'Check whether the larger view changes while the framed sample stays fixed. Compare the new view for an exact match if it does.',
     boardFocus: [sampleFocus, { label: 'Larger image already searched', box: local.image }],
     retainDecisionBoard: true,
@@ -82,9 +87,14 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
       const scene = measureFramedWindow(rows, true);
       if (!scene || scene.matches.length > 1) return null;
       const image = scene.image_box as NativeBox, reference = scene.reference_box as NativeBox;
-      const local = prior && equal(prior.image, image) && equal(prior.reference, reference) ? prior
+      const remembered: State = prior && equal(prior.image, image) && equal(prior.reference, reference) ? prior
         : { epoch: observation.level_epoch, priorDirection: null, tried: [], stopped: false, evidence: [], image, reference };
       if (!prior && (scene.reference.length < 4 || scene.reference[0].length < 4)) return null;
+      const viewKey = await publicFrameHash(crop(rows, image));
+      const knownViews = remembered.checkedViews ?? [];
+      const checkedViews = knownViews.some(view => view.key === viewKey) ? knownViews
+        : [...knownViews, { key: viewKey, matches: scene.matches.length, ref: observation.observation_ref }];
+      const local: State = { ...remembered, checkedViews };
       const [width, height] = [scene.reference[0].length as number, scene.reference.length as number];
       const displayPosition = scene.matches[0] as NativePoint | undefined;
       const window = displayPosition ? matchedWindow(image, displayPosition, width, height) : null;
@@ -93,7 +103,9 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
       const supported = [...new Set([...(local.priorDirection ? [local.priorDirection] : []), ...directions])]
         .filter(action => observation.available_action_refs.includes(action) && !local.tried.includes(key(action)));
       const probe = supported[0];
-      const ref = observation.observation_ref, evidence: [string, ...string[]] = [ref, ...local.evidence.filter(value => value !== ref)];
+      const ref = observation.observation_ref;
+      const priorViews = checkedViews.slice(-4).map(view => view.ref);
+      const evidence: [string, ...string[]] = [ref, ...new Set([...local.evidence, ...priorViews].filter(value => value !== ref))];
       const unique = !!window && !local.tried.includes(key('ACTION6'));
       const viewInput: NativeCommand | null = unique ? { action_ref: 'ACTION6', data: { x: point[0], y: point[1] } }
         : !window && probe ? { action_ref: probe, data: {} } : null;
@@ -143,7 +155,7 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
       }
       return { matched: proposal.window ? false : null, seal_prefix: true, reason: proposal.window ? 'exact_window_not_accepted' : 'compare_framed_view_return' };
     },
-    record(before, after, _command, first, second, proposal, _index, frames = []) {
+    async record(before, after, _command, first, second, proposal, _index, frames = []) {
       const { local, window } = proposal;
       if (after.levels_completed > before.levels_completed && window) {
         const [left, top, right, bottom] = local.reference;
@@ -156,14 +168,16 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const { preserved, changed } = compareView(local, first, second);
-      state = { ...local, priorDirection: changed && preserved && !proposal.window ? proposal.command.action_ref : null,
+      const updated: State = { ...local, priorDirection: changed && preserved && !proposal.window ? proposal.command.action_ref : null,
         tried: [...local.tried, proposal.attempt], stopped: !preserved || !!proposal.window,
         evidence: [...local.evidence.slice(-3), after.observation_ref] };
       if (window) {
+        state = updated;
         const observed = 'The click on the measured match did not advance the game in this view.';
         return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'refuted', observed } };
       }
       if (!changed || !preserved) {
+        state = updated;
         const observed = preserved ? 'The larger view and the sample both stayed in place.'
           : 'The framed sample changed during this test, so SIC cannot use this input to search while keeping that sample fixed.';
         return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'refuted', observed } };
@@ -173,9 +187,14 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
         ? scene : null;
       let match = '';
       let found: NativeBox | undefined;
+      let revisited = false;
       if (measured) {
         const matches = measured.matches as NativePoint[];
         const examined = measured.examined_windows as number;
+        const key = await publicFrameHash(crop(second, local.image));
+        const checkedViews = local.checkedViews ?? [];
+        revisited = checkedViews.some(view => view.key === key);
+        if (!revisited) updated.checkedViews = [...checkedViews, { key, matches: matches.length, ref: after.observation_ref }];
         if (matches.length === 1) {
           const [left, top, right, bottom] = local.reference;
           found = matchedWindow(local.image, matches[0]!, right - left - 1, bottom - top - 1);
@@ -186,7 +205,9 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
           match = ` The ${matches.length} exact matches leave the location unresolved.`;
         }
       }
-      const observed = `The larger view changed and the framed sample stayed in place.${match}`;
+      state = updated;
+      const observed = revisited ? `The larger image returned to a view SIC had already checked. The framed sample stayed in place.${match}`
+        : `The larger view changed and the framed sample stayed in place.${match}`;
       const animation = observedTrackedRegions(frames, second, [
         { label: 'Unchanged framed sample', box: local.reference },
         found ? { label: 'Only exact match', box: found } : { label: 'New view searched for the sample', box: local.image },

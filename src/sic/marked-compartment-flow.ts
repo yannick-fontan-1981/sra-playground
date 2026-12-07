@@ -353,19 +353,32 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
       const action: NativeCommand = wait ? { action_ref: 'ACTION5', data: {} } : { action_ref: 'ACTION6', data: { x, y } };
       const actions = [action];
       const outlet = isOutlet(choice);
+      const startsBatchHere = startsBatch(choice), suppliesBatch = sourceAt(choice) >= 0;
+      const hasInput = available(choice);
       const chamberAt = (chamber: Chamber) => `the chamber at row ${chamber.box[1] + 1}, column ${chamber.box[0] + 1}`;
       const outletAt = `the outlet at row ${memory.outlet[1] + 1}, column ${memory.outlet[0] + 1}`;
+      const purpose = wait ? 'Check whether the running process has finished'
+        : outlet ? 'Check whether the previously successful outlet delivers again'
+          : startsBatchHere ? 'Test the batch aligned with the outlet'
+            : suppliesBatch ? 'Supply an unused input to the current batch'
+              : concurrent ? 'Test one input and watch for a response farther along'
+                : hasInput ? 'Test how the marked control affects the visible material'
+                  : 'Check whether the marked control starts a change';
+      const earlierDelivery = !wait && (outlet || (!startsBatchHere && !suppliesBatch && hasInput));
       const stocked = (chamber: Chamber) => {
         const descriptions = chamber.contents.slice(0, 2).map(([ink, pixels]) =>
           `${pixels} ${colorName(ink, observation.palette ?? [])} ${pixels === 1 ? 'pixel' : 'pixels'}`);
         return descriptions.length && chamber.contents.length <= 2 ? descriptions.join(' and ')
           : `${chamber.filled} visible material pixels`;
       };
+      const earlierOutlet = memory.control
+        ? `On the previous board, clicking the separate control at row ${memory.control.box[1] + 1}, column ${memory.control.box[0] + 1} emptied ${outletAt} in the winning animation.`
+        : `On the previous board, clicking the marked chamber at row ${memory.outlet[1] + 1}, column ${memory.outlet[0] + 1} advanced the level. SIC is testing that site again.`;
       let why = wait ? `SIC is waiting for the process in ${chamberAt(choice)} to finish. Give it another turn to check whether the contents or marking change.`
-        : outlet ? `This marked chamber contains ${stocked(choice)}. Running the same outlet previously advanced the level.`
-          : startsBatch(choice) ? `This chamber contains ${stocked(choice)} and lines up with ${outletAt}. SIC tests whether the marked control starts processing the batch.`
-            : sourceAt(choice) >= 0 ? `This marked chamber contains ${stocked(choice)} and is one of the sources selected for the current batch. Its input is still unused.`
-              : available(choice) ? `The marked chamber contains ${stocked(choice)}. SIC tries its control to find out whether this material can move toward ${outletAt}, which previously advanced the level.`
+        : outlet ? `This marked chamber contains ${stocked(choice)}. ${earlierOutlet}`
+          : startsBatchHere ? `This chamber contains ${stocked(choice)} and lines up with ${outletAt}. SIC tests whether the marked control starts processing the batch.`
+            : suppliesBatch ? `This marked chamber contains ${stocked(choice)} and is one of the sources selected for the current batch. Its input is still unused.`
+              : hasInput ? `The marked chamber contains ${stocked(choice)}. SIC tries its control to find out whether this material can move toward ${outletAt}, which previously advanced the level.`
                 : `SIC tries the marked control in ${chamberAt(choice)} to see whether it changes the chamber or makes material available farther along.`;
       const alternative = marked && ordered.slice(ordered.indexOf(marked) + 1)
         .find(chamber => outletControl(scene, memory, chamber, rows) !== null);
@@ -386,7 +399,8 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
           : firstOnBoard ? `Both controls have the same priority. SIC uses the control ${firstOnBoard} to break the tie.`
             : 'Both controls have the same priority and starting position. SIC tries the first one found.');
         why += ` SIC also considered ${chamberAt(alternative)}. ${comparison}`;
-        alternatives = [{ id: `Use ${chamberAt(alternative)}`, applicability: 'applicable', result: 'lower_priority', reason: comparison }];
+        alternatives = [{ id: `Use ${chamberAt(alternative)}`, applicability: 'applicable', result: 'lower_priority',
+          reason: `This chamber contains ${stocked(alternative)}. ${comparison}` }];
       }
       const expected = outlet ? 'The outlet should release its visible contents. Check whether the return also advances the level.'
         : concurrent ? `Check how ${chamberAt(choice)} responds and whether the contents of ${chamberAt(concurrent)} farther along the route change in the same turn.`
@@ -409,7 +423,9 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
         ...(concurrent ? { concurrentRegion: concurrent.box } : {}),
         attempt: wait ? `wait:${pending.waits}:${attemptFor(choice)}` : attemptFor(choice), needId: need.id,
         steps: [{ action, ...(pointBinding ? { point_binding: pointBinding } : {}), expected_after: null,
-          resolutionExplanation: { why, expected, evidence, ...(alternatives ? { alternatives } : {}) } }],
+          resolutionExplanation: { purpose, why, expected, evidence,
+            ...(earlierDelivery ? { primaryEvidence: memory.refs[1] } : {}),
+            ...(alternatives ? { alternatives } : {}) } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Advance material toward the outlet that led to progress',
           situation, mode: strategy === 'deliver_from_confirmed_outlet' ? 'solving' : 'assimilation',

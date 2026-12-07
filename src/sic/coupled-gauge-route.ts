@@ -9,7 +9,7 @@ import { chooseClearanceRoute, clearanceEdge, clearanceMoved, clearanceObserved,
   readClearanceLayout, type ClearanceLayout, type ClearanceMove, type ClearanceProjection, type ExtensionWitness } from './extension-clearance.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
-import { chooseTurningRoute, initialTurningPose, moveTurningPose, projectTurningPose, readTurningLayout, turningEdge, turningObserved,
+import { chooseTurningRoute, initialTurningPose, moveTurningPose, projectTurningPose, readTurningLayout, turningEdge, turningObserved, turningPressAlternatives,
   type TurningLayout, type TurningMove, type TurningPose, type TurnSign } from './turning-extensions.ts';
 
 export const coupledGaugeRouteId = 'sic_route_by_measured_extensions';
@@ -154,6 +154,33 @@ function predictTurning(layout: TurningLayout, step: TurningStep, presses: numbe
       ...(boardFocus.length ? { boardFocus, retainDecisionBoard: true } : {}) };
   }
   return { why, expected: describeBarChanges(a.parts.map(part => part.box), b.parts.map(part => part.box), markers) };
+}
+
+function explainTurningAlternatives(layout: TurningLayout, pose: TurningPose, direction: TurnSign | null,
+  blocked: readonly string[], chosen: TurningMove) {
+  const prior = projectTurningPose(layout, pose);
+  const targets = turningTargets(layout);
+  const reasons = {
+    recorded: 'An earlier return contradicted this press from the same arrangement.',
+    unmeasured: 'The direction of this turn still needs an observation before SIC can predict its effect.',
+    length: 'This press would retract a bar below its minimum length.',
+    folded: 'This turn would leave a linked bar folded into its parent.',
+    marker_outside_bar: 'The model would leave a marker outside the bar carrying it.',
+    outside_field: 'A bar would move beyond the mapped play area.',
+    obstacle: 'A projected bar would run into a mapped obstacle.',
+    overlap: 'Two projected bars would occupy the same space.',
+  };
+  return turningPressAlternatives(layout, pose, direction, blocked, chosen).map(option => {
+    const id = `Press the button at ${position(option.button)}`;
+    if ('reason' in option) return { id, applicability: option.reason === 'unmeasured' ? 'applicable' : 'inapplicable',
+      result: option.reason === 'unmeasured' ? 'lower_priority' : 'no_plan', reason: reasons[option.reason] };
+    const next = option.projection;
+    const movement = describeBarChanges(prior.parts.map(part => part.box), next.parts.map(part => part.box),
+      markerChanges(prior.markers, next.markers, targets));
+    const route = option.reachesTarget ? 'This press is also projected to align all markers immediately.'
+      : 'This press fits the immediate arrangement. The route to the targets found by the search starts with the selected press.';
+    return { id, applicability: 'applicable', result: 'lower_priority', reason: `${movement} ${route}` };
+  });
 }
 
 function matchesAlignedMarker(scene: Scene, start: Layout, end: Layout, first: NativeRows, rows: NativeRows) {
@@ -444,10 +471,15 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       const [x, y] = button.at, action = { action_ref: 'ACTION6', data: { x, y } };
       const next = moveTurningPose(pose, move, hypothesis);
       const step = { move, before: pose, after: next };
+      const alternatives = turns.length === 0
+        ? explainTurningAlternatives(layout, pose, current.direction, current.blocked, move) : [];
       actions.push(action);
       steps.push({ action, point_binding: point, expected_after: probe ? null : projectTurningPose(layout, next),
-        resolutionExplanation: predictTurning(layout, step, route.length - turns.length,
-          probe ? moveTurningPose(pose, move, hypothesis === 1 ? -1 : 1) : undefined) });
+        resolutionExplanation: {
+          ...predictTurning(layout, step, route.length - turns.length,
+            probe ? moveTurningPose(pose, move, hypothesis === 1 ? -1 : 1) : undefined),
+          ...(alternatives.length ? { alternatives } : {}),
+        } });
       turns.push(step);
       pose = next;
     }

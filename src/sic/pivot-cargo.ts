@@ -137,8 +137,10 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
   const deliveredAt = placement ? ` The planned placement is at ${cargoCells(placement)}.` : '';
   const tileCount = move.subject >= 0 ? move.next.cargo[move.subject]!.length : 0;
   const tiles = tileCount === 1 ? 'the tile' : `the ${tileCount} tiles`;
-  const nextGoal = nextInteraction?.intent === 'attach' ? 'Reach the tiles to attach'
-    : nextInteraction?.intent === 'turn' ? 'Reach space for the turn' : 'Reach the receiving cells';
+  const nextGoal = nextInteraction?.intent === 'attach' ? 'Get within reach of the next group of tiles'
+    : nextInteraction?.intent === 'turn' ? 'Carry the attached tiles to a marked turning cell'
+      : nextInteraction?.intent === 'drop' ? 'Bring the attached tiles over their receiving cells'
+        : 'Continue along the planned route';
   const turn = move.intent === 'turn' ? move : nextInteraction?.intent === 'turn' ? nextInteraction : undefined;
   const pivot = turn && (move.intent === 'turn' ? at.actor : stance);
   const rotated = turn?.next.cargo[turn.subject];
@@ -161,19 +163,22 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
     ? compareCargoApproaches(local.layout, at, move.input, stance, approach) : undefined;
   const walk = approach ? ` The approach takes ${moveCount(approach)}.` : '';
   switch (move.intent) {
-    case 'attach': return { why: `The only undelivered group within reach has tiles at ${cargoCells(at.cargo[move.subject]!)}.${deliveredAt || ' Attach it so it can be moved to a compatible receiving area.'}`,
+    case 'attach': return { purpose: 'Attach the nearby group of tiles for transport',
+      why: `The only undelivered group within reach has tiles at ${cargoCells(at.cargo[move.subject]!)}.${deliveredAt || ' Attach it so it can be moved to a compatible receiving area.'}`,
       expected: `Look for a color change on ${tiles} that indicates attachment. Their positions should stay the same.` };
     case 'turn': {
       const rotated = move.next.cargo[move.subject]!;
       const fits = placement && cargoFootprint(placement) === cargoFootprint(rotated)
         && cargoFootprint(placement) !== cargoFootprint(at.cargo[move.subject]!);
-      return { why: `A turn from ${cellPosition(at.actor)} projects the held tiles into free cells at ${cargoCells(rotated)}.${fits
+      return { purpose: 'Turn the attached group around the marked cell',
+        why: `The controlled piece is on a marked turning cell at ${cellPosition(at.actor)}. A turn here puts the held tiles into free cells at ${cargoCells(rotated)}.${fits
         ? ' This orientation fits the receiving cells later in the plan.' : ''}${deliveredAt}`,
         expected: `The controlled piece should stay at ${cellPosition(at.actor)} while ${tiles} turn clockwise around it.`, ...rotationFocus };
     }
-    case 'drop': return { why: `Every held tile is already over a compatible receiving cell at ${cargoCells(move.next.cargo[move.subject]!)}. Releasing places the group while it is aligned.`,
+    case 'drop': return { purpose: 'Release the group over its receiving cells',
+      why: `Every held tile is already over a compatible receiving cell at ${cargoCells(move.next.cargo[move.subject]!)}. Releasing places the group while it is aligned.`,
       expected: 'Look for the attachment color to clear while the tiles stay on the receiving cells.' };
-    case 'move': return { why: (nextInteraction?.intent === 'attach'
+    case 'move': return { purpose: nextGoal, why: (nextInteraction?.intent === 'attach'
       ? `Reach ${destination} so the group at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)} is within reach for attachment.`
       : nextInteraction?.intent === 'turn'
         ? `Carry the attached tiles to ${destination}. Turning there puts them into free cells at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)}.${deliveredAt}`

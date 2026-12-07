@@ -484,9 +484,11 @@ function timedPassageReturn(proposal: Proposal, first: NativeRows, second: Nativ
   const animation = observedCompletionFrame(frames, encloseReturnRegions(passage, [reserve]), frame =>
     openGates(layout, frame).includes(gate) === expectedOpen && readMeter(frame, meter) === turns - 1);
   let extra = '';
+  let unresolved = false;
   if (phase === 'stage_growth' || phase === 'advance_growth' || phase === 'prepare_route') {
     const size = choice.focus[0]?.area ?? 0;
     const largest = Math.max(0, ...readInhabitants(layout, second).filter(sprite => sprite.color === proposal.grower).map(sprite => sprite.area));
+    unresolved = largest <= size && phase !== 'prepare_route';
     extra = largest > size ? ` The largest piece in the tracked growth state now covers ${largest} pixels, up from ${size}.`
       : ' Growth is still unconfirmed.';
   } else if (phase === 'join_candidates' && choice.focus[0]) {
@@ -497,11 +499,13 @@ function timedPassageReturn(proposal: Proposal, first: NativeRows, second: Nativ
   } else if (phase === 'feed_route') {
     const count = (rows: NativeRows) => readInhabitants(layout, rows).filter(sprite => sprite.color === proposal.food).length;
     const prior = count(first), current = count(second);
+    unresolved = prior === current;
     extra = prior === current ? ` The visible resource count stayed at ${prior}. Feeding remains unconfirmed.`
       : ` The visible resource count changed from ${prior} to ${current}.`;
   }
-  return { events: [],
-    reviewEvidence: `The passage at ${gateLocation(gate)} ${expectedOpen ? 'opened' : 'closed'}. The reserve went from ${turns} to ${turns - 1} turns.${extra}`,
+  const observed = `The passage at ${gateLocation(gate)} ${expectedOpen ? 'opened' : 'closed'}. The reserve went from ${turns} to ${turns - 1} turns.${extra}`;
+  return { events: [], reviewEvidence: observed,
+    ...(unresolved ? { resolutionFinding: { verdict: 'undecided' as const, observed } } : {}),
     ...(animation ? { resolutionAnimation: { ...animation, comparison: 'tracked_sites' as const, focus: [
       { label: expectedOpen ? 'Opened passage' : 'Closed passage', box: passage },
       { label: 'Turn spent', box: reserve },

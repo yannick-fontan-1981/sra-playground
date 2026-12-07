@@ -173,6 +173,7 @@ export interface ResolutionEvidenceSource {
   readonly level: number;
   readonly action: number | null;
   readonly observationRef?: string;
+  readonly primary?: true;
 }
 
 export interface ResolutionEvidence {
@@ -560,7 +561,8 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
       ...[...observations.values()].filter(source => source.observationRef !== primary?.observationRef)
         .sort((first, second) => second.revision - first.revision),
     ].slice(0, 8)
-      .map(({ level, observationRef }) => ({ level, action: null, observationRef })),
+      .map(({ level, observationRef }) => ({ level, action: null, observationRef,
+        ...(observationRef === primary?.observationRef ? { primary: true as const } : {}) })),
     alternatives: [...comparedInputs, ...agenda].filter(item => item.result !== 'selected').map(item => ({
       name: navigationPrimitives[item.id as keyof typeof navigationPrimitives]
         ?? situationStrategies[item.id as keyof typeof situationStrategies] ?? item.id,

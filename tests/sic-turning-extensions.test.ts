@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { chooseTurningRoute, initialTurningPose, moveTurningPose, projectTurningPose, turningEdge,
+import { chooseTurningRoute, initialTurningPose, moveTurningPose, projectTurningPose, turningEdge, turningPressAlternatives,
   type TurningLayout } from '../src/sic/turning-extensions.ts';
 
 const button = { box: [0, 24, 2, 26] as const, at: [1, 25] as const };
@@ -36,6 +36,28 @@ test('the search uses a clear turn and excludes one contradicted at the current 
   const obstacles = [...layout.obstacles];
   obstacles[7] = '.'.repeat(15) + '#' + '.'.repeat(14);
   assert.deepEqual(await chooseTurningRoute({ ...layout, obstacles }, start, 1, [], 1), []);
+});
+
+test('the explanation separates an unmeasured turn, a contradicted press and a projected obstruction', () => {
+  const turnButton = { box: [6, 24, 8, 26] as const, at: [7, 25] as const };
+  const separate: TurningLayout = { ...layout, segments: [
+    { ...layout.segments[0]!, buttons: { extend: button } },
+    { ...layout.segments[1]!, buttons: { turn: turnButton } },
+    { ...layout.segments[2]!, buttons: {} },
+  ] };
+  const start = initialTurningPose(separate);
+  const selected = { body: 0, operation: 'extend' as const };
+  const turn = { body: 1, operation: 'turn' as const };
+  assert.deepEqual(turningPressAlternatives(separate, start, null, [], selected),
+    [{ button: turnButton.at, reason: 'unmeasured' }]);
+  assert.deepEqual(turningPressAlternatives(separate, start, 1, [turningEdge(start, turn)], selected),
+    [{ button: turnButton.at, reason: 'recorded' }]);
+  assert.deepEqual(turningPressAlternatives(separate, start, 1, [], selected), [{ button: turnButton.at,
+    projection: projectTurningPose(separate, moveTurningPose(start, turn, 1)), reachesTarget: true }]);
+  const obstacles = [...layout.obstacles];
+  obstacles[7] = '.'.repeat(15) + '#' + '.'.repeat(14);
+  assert.deepEqual(turningPressAlternatives({ ...separate, obstacles }, start, 1, [], selected),
+    [{ button: turnButton.at, reason: 'obstacle' }]);
 });
 
 test('a linked turn skips the orientation towards its parent while keeping another target aligned', async () => {
