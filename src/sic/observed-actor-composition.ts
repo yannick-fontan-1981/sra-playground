@@ -1,6 +1,7 @@
 import { colorName } from './contact-discoveries.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
-import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeRecord, NativeReturnAnimation, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { observedCommandLabel } from './public-command-label.ts';
 import { sicObservedGameOver, sicObservedMotionCycle, sicObservedUnplannedMaterialLoss } from '../logos-engine/v6-native-types.ts';
 import { findRelayPlan, forecastRelayReflection, relayTransitionKey, relayControlOccupied, relayControlWeighted, relayGateClosed, relayPlatformAvailable, type RelayDestinationDeficit, type RelayModel, type RelayState, type RelayStep, type RelayPlatform } from './observed-relay-plan.ts';
@@ -1247,20 +1248,95 @@ function unsupportedActorProjection(scene: Scene, h: History, observation: Nativ
   if (landings.length === 1) return { cell: landings[0]![0], medium, command };
 }
 
+function actorInkAt(rows: NativeRows, [left, top, right, bottom]: NativeBox, ink: number) {
+  return rows.slice(top, bottom + 1).reduce((sum, row) =>
+    sum + row.slice(left, right + 1).filter(value => value === ink).length, 0);
+}
+
+function observedMoverOrigins(scene: Scene, h: History, shape: Shape, observation: NativeObservation) {
+  const found = new Map(scene.actors.map(actor => [actor.ink, actor.cell]));
+  const extra = new Map<number, Cell[]>();
+  for (const [cell, tile] of scene.tiles) {
+    if (tile.uniform || tile.gate || tile.mirror) continue;
+    const glyph = motif(tile.pixels, shape.mask, shape.floor);
+    if (!glyph || found.has(glyph.ink)) continue;
+    const role = h.roles[glyph.ink] ?? h.transfer?.roles[color(observation, glyph.ink)];
+    if (!role?.moved) continue;
+    const locations = extra.get(glyph.ink) ?? [];
+    locations.push(cell);
+    extra.set(glyph.ink, locations);
+  }
+  for (const [ink, cells] of extra) if (cells.length === 1) found.set(ink, cells[0]!);
+  return [...found].map(([ink, cell]) => ({ ink, cell }));
+}
+
+function observeContactAfterArrival(before: NativeObservation, scene: Scene, first: NativeRows, frames: readonly NativeRows[],
+  h: History, shape: Shape, step: Step) {
+  const projection = h.projectionInk;
+  if (projection === undefined || shape.inks.includes(projection)) return;
+  const origins = observedMoverOrigins(scene, h, shape, before);
+  const possible = [...scene.tiles].flatMap(([cell, tile]) => {
+    const glyph = motif(tile.pixels, shape.mask);
+    if (glyph?.ink !== projection || glyph.marker !== null || glyph.floor !== shape.floor) return [];
+    const destination = actorCellFocus(shape, cell, 'Outlined landing');
+    return origins.flatMap(actor => {
+      if (actor.cell === cell || actorInkAt(first, destination.box, actor.ink)) return [];
+      const source = actorCellFocus(shape, actor.cell, 'Starting square of the piece that moved');
+      const frame = frames.findIndex(rows => actorInkAt(rows, source.box, actor.ink) === 0
+        && actorInkAt(rows, destination.box, actor.ink) >= shape.mask.length - 1);
+      return frame < 0 ? [] : [{ cell, source, destination, frame, actor }];
+    });
+  });
+  if (possible.length !== 1) return;
+  const { cell, source, destination, frame, actor } = possible[0]!;
+  const arrival = frames[frame]!;
+  const knownInks = new Set([shape.floor, shape.backing, projection, mediumInk(h, before), ...origins.map(item => item.ink)]);
+  const contacts = cardinal.flatMap(axis => {
+    const adjacent = next(cell, axis), tile = scene.tiles.get(adjacent);
+    if (!tile || tile.uniform || tile.plate || tile.gate || tile.mirror) return [];
+    const neighbor = actorCellFocus(shape, adjacent, 'Neighboring sprite');
+    return [...new Set(tile.pixels)].flatMap(ink => {
+      if (knownInks.has(ink) || actorInkAt(arrival, destination.box, ink) !== 0) return [];
+      const original = actorInkAt(first, neighbor.box, ink);
+      if (original < 2 || original !== actorInkAt(arrival, neighbor.box, ink)) return [];
+      const contact = frames.findIndex((rows, index) => {
+        if (index <= frame) return false;
+        const across = actorInkAt(rows, destination.box, ink);
+        return across >= 2 && original - actorInkAt(rows, neighbor.box, ink) === across;
+      });
+      return contact < 0 ? [] : [{ adjacent, neighbor, ink, contact }];
+    });
+  });
+  const named = actor.ink === step.actor ? '' : `SIC associated the command with the ${appearance(before, step.actor)}. `;
+  const moved = `${named}The animation shows the ${appearance(before, actor.ink)} at the outlined landing at ${boardSquare(cell)}.`;
+  if (contacts.length !== 1) {
+    const resolutionAnimation = observedTrackedRegions(frames, arrival, [source, destination]);
+    return { observed: moved, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+  }
+  const { adjacent, neighbor, ink, contact } = contacts[0]!;
+  const color = colorName(ink, before.palette ?? []);
+  const resolutionAnimation: NativeReturnAnimation = { beforeFrameIndex: frame, frameIndex: contact,
+    bounds: encloseReturnRegions(destination.box, [neighbor.box]), comparison: 'tracked_sites',
+    focus: [destination, { ...neighbor, label: `Neighboring ${color} sprite` }] };
+  return {
+    observed: `${moved} Later, ${color} pixels appear on the landing as the sprite at ${boardSquare(adjacent)} loses the same number. Landing beside that sprite may be unsafe.`,
+    resolutionAnimation,
+  };
+}
+
 function reportLostLanding(before: NativeObservation, first: NativeRows, second: NativeRows, frames: readonly NativeRows[],
   h: History, step: Step) {
   const shape = h.shape;
   if (!shape || step.action.action_ref !== h.trigger) return;
   const scene = decode(first, shape, h);
-  const projected = scene && unsupportedActorProjection(scene, h, before);
-  if (!projected) return;
+  if (!scene) return;
+  const projected = unsupportedActorProjection(scene, h, before);
+  if (!projected) return observeContactAfterArrival(before, scene, first, frames, h, shape, step);
   const { cell: landing, medium } = projected;
   const focus = [actorCellFocus(shape, step.from, 'Selected piece before the command'),
     actorCellFocus(shape, landing, 'Outlined landing with no recorded foothold')];
-  const countInk = (rows: NativeRows, [l, t, r, b]: NativeBox) => rows.slice(t, b + 1)
-    .reduce((sum, row) => sum + row.slice(l, r + 1).filter(value => value === step.actor).length, 0);
-  const arrival = countInk(first, focus[1]!.box) === 0 && countInk(second, focus[1]!.box) > 0
-    && countInk(first, focus[0]!.box) > 0 && countInk(second, focus[0]!.box) === 0;
+  const arrival = actorInkAt(first, focus[1]!.box, step.actor) === 0 && actorInkAt(second, focus[1]!.box, step.actor) > 0
+    && actorInkAt(first, focus[0]!.box, step.actor) > 0 && actorInkAt(second, focus[0]!.box, step.actor) === 0;
   const observed = `The preview pointed to ${boardSquare(landing)} on the ${colorName(medium, before.palette ?? [])} surface, where no known foothold was visible.`
     + (arrival ? ` The returned image shows the ${appearance(before, step.actor)}’s color at that square.` : '');
   const resolutionAnimation = observedTrackedRegions(frames, second, focus);

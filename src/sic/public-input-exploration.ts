@@ -77,7 +77,7 @@ import { canReachPanelMarker, confirmsPanelTranslation, containsBox, learnPanelD
   type PanelTerrain, type PanelTerrainStep, type PanelWalker, type TerrainProjection } from './panel-context-probe.ts';
 import { sameLandingPixels } from './plan-step.ts';
 import { measureReturningAnimation } from './observed-animation.ts';
-import { observeFinalInputReaction, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { observeFinalInputReaction, observedCompletionFrame, observedTrackedRegions, projectedMoveBetween } from './completion-evidence.ts';
 import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { centeredToolRegion, dockingDistance, findPanelDock, measureAlignedTool, measurePanelTransport, panelToolTranslation,
@@ -235,7 +235,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   slotTransfer?: { layout: VisibleSlotLayout; ref: string };
   recheck: { until: number; evidence: readonly string[] } | null };
 type Proposal = NativeProposal & { walkingSeries?:BoundWalkingStep[]; walkingMark?: NativePoint; source: string; candidates: string[]; expected?: string; selectedBox?: NativeBox;
-  repeatedProbe?: { target: NativeBox; kind: 'marker' | 'rectangle' };
+  repeatedProbe?: { target: NativeBox; kind: 'marker' | 'rectangle'; comparison?: NativeBox };
   contextProbe?: { terrain?: NativeBox; actor?: NativeBox };
   landingOutline?: LandingOutline;
   landingPeer?: LandingPeer;
@@ -322,7 +322,11 @@ function observeWinningPanelWalk(proposal: Proposal, walker: PanelWalker, index:
   const destination = panelPosition(step.to);
   if (completion) return { events: [], resolutionCompletion: { ...completion, effectOnly: true as const },
     reviewEvidence: `The animation shows the piece reaching ${destination}${arriving ? ', the planned contact square' : ' on the measured approach'}. The exact winning condition remains open.` };
-  return { events: [], reviewEvidence: arriving
+  return { events: [], ...(arriving ? { resolutionCompletion: { frameIndex: null, effectOnly: true as const,
+    bounds: encloseReturnRegions(step.from, [step.to]),
+    focus: [{ label: 'Controlled piece before the move', box: step.from }, { label: 'Visible target mark', box: step.to }],
+    projectedMove: projectedMoveBetween(step.from, step.to, 'Projected move onto the mark'),
+  } } : {}), reviewEvidence: arriving
     ? `The last move was expected to reach the contact square at ${destination}. The board transition leaves the contact unverified.`
     : `The level advanced during an approach to ${panelPosition(target)}. The predicted next position was ${destination}, which remains unverified in the return.` };
 }
@@ -336,11 +340,15 @@ function observeWinningMarkedWalk(proposal: Proposal, travel: ObservedTravel | u
   const bounds = encloseReturnRegions(step.from, [step.to]);
   const arrival = observedCompletionFrame(active, bounds, frame =>
     walkingReturn(step, first, frame, travelOccupies(travel, frame, step.to) && !travelOccupies(travel, frame, step.from)));
+  const originObserved = travelOccupies(travel, first, step.from);
   return arrival ? { events: [], resolutionCompletion: { ...arrival, effectOnly: true as const },
     reviewEvidence: `The animation shows the piece reaching the mark at ${location} on the command that advanced the level.` }
-    : { events: [], reviewEvidence: `This measured step was expected to put the piece on the mark at ${location}. The contact remains unverified in the available images.`,
-      ...(travelOccupies(travel, first, step.from) ? { resolutionCompletion: { frameIndex: null, effectOnly: true as const, bounds,
+    : { events: [], reviewEvidence: originObserved
+      ? `On the last board, the piece is one measured step from the mark at ${location}. The predicted contact remains unverified in the returned images.`
+      : `SIC projected that this move would reach the mark at ${location}. The predicted contact remains unverified in the returned images.`,
+      ...(originObserved ? { resolutionCompletion: { frameIndex: null, effectOnly: true as const, bounds,
         focus: [{ label: 'Controlled piece before the move', box: step.from }, { label: 'Target tile before the move', box: step.to }],
+        projectedMove: projectedMoveBetween(step.from, step.to, 'Projected move onto the mark'),
       } } : {}) };
 }
 
@@ -620,20 +628,26 @@ function repeatedInteriorMarkers(parts: ReturnType<typeof geometricComponents>, 
   return markers;
 }
 
-function observeRepeatedClick(probe: NonNullable<Proposal['repeatedProbe']>, before: NativeRows, after: NativeRows) {
-  if (before.length !== after.length || !before.every((row, y) => row.length === after[y]?.length)) return undefined;
+function repeatedClickSites(probe: NonNullable<Proposal['repeatedProbe']>, before: NativeRows): NativeBox[] {
   const parts = geometricComponents(before);
   const selected = parts.find(part => sameBox(part.bbox, probe.target));
-  if (!selected) return undefined;
+  if (!selected) return [];
   const width = before[0]!.length;
   const [x, y] = probe.target;
   const markers = probe.kind === 'marker' ? repeatedInteriorMarkers(parts, width, before.length, `${x},${y}`) : null;
   const size = markers ? null : repeatedRectangleSize(selected);
-  const sites = parts.filter(part => part !== selected && (markers
+  return parts.filter(part => part !== selected && (markers
     ? part.area === 1 && markers.has(`${part.bbox[0]},${part.bbox[1]}`)
     : size !== null && repeatedRectangleSize(part) === size)).map(part => part.bbox);
+}
+
+function observeRepeatedClick(probe: NonNullable<Proposal['repeatedProbe']>, before: NativeRows, after: NativeRows) {
+  if (before.length !== after.length || !before.every((row, y) => row.length === after[y]?.length)) return undefined;
+  const sites = repeatedClickSites(probe, before);
+  const requestedComparison = probe.comparison;
+  const comparison = requestedComparison && sites.find(site => sameBox(site, requestedComparison));
   return observedRepeatedInputChange(before, after, probe.target, sites,
-    probe.kind === 'marker' ? 'matching marks' : 'same-sized shapes');
+    probe.kind === 'marker' ? 'matching marks' : 'same-sized shapes', repeatedSitePosition, comparison);
 }
 
 function visibleInputs(observation: NativeObservation, rows: NativeRows, inputs: readonly NativeCommand[], includeRepeated: boolean) {
@@ -1516,8 +1530,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ? explainInputChoice(inputChoice, frontier.depth, lastChange, candidates, observation.palette ?? []) : undefined;
       const repeatedProbe = box && (selected.id === 'test_repeated_marker' ? { target: box, kind: 'marker' as const }
         : selected.id === 'test_repeated_target' ? { target: box, kind: 'rectangle' as const } : undefined);
+      const matchingClickSites = repeatedProbe ? repeatedClickSites(repeatedProbe, rows) : [];
       const repeatedTest = repeatedProbe && (repeatedProbe.kind === 'marker' ? {
-        goal: `The mark at ${repeatedSitePosition(repeatedProbe.target)} belongs to a repeated square pattern.`,
+        goal: `The mark at ${repeatedSitePosition(repeatedProbe.target)} and ${matchingClickSites.length} other marks form repeated squares. They may have related effects.`,
         question: 'Which parts of the board respond to this marked position?',
         expected: 'Check whether the clicked mark changes on its own, other marks respond with it, a different part of the board changes, or the board stays in place.',
       } : {
@@ -1527,8 +1542,19 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       });
       const repeatedChoice = repeatedTest && inputChoice
         ? explainInputChoice(inputChoice, frontier.depth, lastChange, candidates, observation.palette ?? [], repeatedTest) : undefined;
-      const repeatedProbeExplanation = repeatedTest && { why: repeatedTest.goal, expected: repeatedTest.expected,
-        ...repeatedChoice, evidence: [...proof, ...(repeatedChoice?.evidence ?? [])] };
+      const alternativeClickBox = inputChoice?.alternative && candidates.get(inputChoice.alternative)?.box;
+      const matchingAlternative = alternativeClickBox && matchingClickSites.find(site => sameBox(site, alternativeClickBox));
+      const comparisonSite = matchingAlternative || matchingClickSites[0];
+      const repeatedProbeExplanation = repeatedProbe && repeatedTest && { ...repeatedChoice,
+        why: (repeatedChoice?.why ?? repeatedTest.goal) + (matchingAlternative
+          ? ' A later click on the matching site could check whether it produces the same response.' : ''),
+        expected: repeatedTest.expected,
+        purpose: repeatedProbe.kind === 'marker' ? 'Find which parts of the board respond to one of the matching marks'
+          : 'Find out whether a repeated shape responds on its own or with the group',
+        boardFocus: [{ label: 'Click being tested', box: repeatedProbe.target }, ...(comparisonSite ? [{
+          label: matchingAlternative ? 'Matching click considered next' : 'Matching site to compare', box: comparisonSite,
+        }] : [])],
+        evidence: [...proof, ...(repeatedChoice?.evidence ?? [])] };
       const namedProbe = addressedCommandLabel(frontier.action);
       const probeExplanation = namedProbe && selected.id === 'compare_public_input' && (recalledDirection ? {
         why: `${namedProbe} changed the board at the preceding level. ${lastChange?.action.startsWith('ACTION6:')
@@ -1626,7 +1652,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(contextualCommand && (walk || comparison || revealedControl || mechanism || programming || terrainStep)
           ? { panelContinuation: true as const } : {}),
         ...(clickedControl && probe ? { clickedControl } : {}), ...(box && !offer.marker ? { selectedBox: box } : {}),
-        ...(repeatedProbe ? { repeatedProbe } : {}),
+        ...(repeatedProbe ? { repeatedProbe: { ...repeatedProbe, ...(matchingAlternative ? { comparison: matchingAlternative } : {}) } } : {}),
         ...(collectionTrial ? { collectionTrial } : {}),
         ...(workspaceTrial ? { workspaceTrial: workspaceTrial.workspace } : {}),
         ...(approach ? { panelApproach: approach } : {}), ...(comparison ? { panelComparison: comparison } : {}),
