@@ -193,6 +193,7 @@ function explainFrameStep(local: State, leg: Step, from: NativePoint, roomStep: 
   const towardFrame = same(leg.at, origin(local.scene.frame.bbox));
   const direction = publicActionLabels[leg.direction[0]];
   if (local.seated && towardFrame) return {
+    purpose: 'Test whether entering the matching frame advances the level',
     why: `The piece already touches the frame, and touching left the game on the same level. ${direction} points into the frame, testing whether the piece must enter it.`,
     expected: 'Look for the piece’s pattern inside the frame and check whether the level advances.',
     boardFocus: [{ label: 'Piece touching the frame', box: footprint(from, local.scene.side) },
@@ -211,15 +212,21 @@ function explainFrameStep(local: State, leg: Step, from: NativePoint, roomStep: 
       : `${purpose.why} ${direction} is the next mapped step toward the target at ${tilePosition(roomStep.target)}.`;
     return { why: reserve === undefined ? why : `${why} The gauge shows ${reserve} ${reserve === 1 ? 'move' : 'moves'} available.`, expected: next };
   }
-  if (local.seated) return { why: `The piece touched the frame without advancing. ${direction} tests the still-untried tile on the visible floor, starting at ${tilePosition(leg.at)}.`,
+  if (local.seated) return { purpose: 'Test whether the piece can move away from contact',
+    why: `The piece touched the frame without advancing. ${direction} tests the still-untried tile on the visible floor, starting at ${tilePosition(leg.at)}.`,
     expected: 'Check whether the piece moves onto that tile and separates from the frame.' };
   const refused = local.blocked.filter(entry => entry.context === '' && same(entry.at, from));
   const exclusion = refused.length === 0 ? '' : `Earlier returns left the piece in place when SIC tried ${refused.map(entry => publicActionLabels[entry.input]).join(' and ')} from this tile. The route excludes ${refused.length === 1 ? 'that connection' : 'those connections'}.`;
-  const refs = refused.length ? { evidence: [...new Set([...evidence, ...refused.map(entry => entry.evidence)])] } : {};
-  if (trial) return { why: ['The piece and frame share a width and color. SIC needs a measured move toward the frame.', exclusion].filter(Boolean).join(' '),
+  const lastRefusal = refused.at(-1);
+  const refs = lastRefusal ? { primaryEvidence: lastRefusal.evidence,
+    evidence: [...new Set([...evidence, ...refused.map(entry => entry.evidence)])] } : {};
+  if (trial) return { purpose: 'Measure one step toward the matching frame',
+    why: ['The piece and frame share a width and color. SIC needs a measured move toward the frame.', exclusion].filter(Boolean).join(' '),
     expected: `Check whether the same piece moves by one tile to ${tilePosition(leg.at)}.`, ...refs };
   const access = `The shortest projected route through visible floor reaches the contact tile at ${tilePosition(route.contact)}, beside the matching frame, in ${route.remaining} ${route.remaining === 1 ? 'move' : 'moves'}. ${direction} is the next step on that route.`;
-  return { why: [exclusion, access].filter(Boolean).join(' '),
+  const purpose = route.remaining === 1 ? 'Test contact with the matching frame'
+    : lastRefusal ? 'Take a route that avoids the move that was refused' : 'Reach a tile beside the matching frame';
+  return { purpose, why: [exclusion, access].filter(Boolean).join(' '),
     expected: route.remaining === 1 ? `Check whether the piece reaches the tile at ${tilePosition(leg.at)} and touches the frame.`
       : `Check whether the piece reaches the predicted tile starting at ${tilePosition(leg.at)}.`, ...refs };
 }
