@@ -165,6 +165,19 @@ test('a control probe reports the visible return when the engine only records th
   assert.equal(step?.check?.matched, null);
 });
 
+test('a recorded return adds new evidence without repeating a measured sentence', () => {
+  const before = [[0, 0], [0, 0]], after = [[0, 0], [0, 3]];
+  const base = receipt(1, 1, 'observe_response_to_available_input');
+  const history = new ResolutionHistory();
+  history.observe({ sessionId: 'trial', level: 1, sequence: 1, command: base.command, completed: false });
+  history.capture(observeDirectionalReturn(base, before, after, false), null);
+  history.recordEffects('trial', [{ level: 1, action: 1,
+    effect: 'One pixel changed at row 2, column 2. The second frame shows the colored mark.' }]);
+
+  assert.equal(history.within('trial')[0]?.timeline[0]?.result,
+    'One pixel changed at row 2, column 2. The second frame shows the colored mark.');
+});
+
 test('a no-change result identifies the exact click and applies to the tested arrangement', () => {
   const before = [[0, 1], [0, 1]];
   const history = new ResolutionHistory();
