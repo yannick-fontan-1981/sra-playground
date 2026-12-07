@@ -63,10 +63,12 @@ function explainSurfaceStroke(step: SurfaceLeg, goal: readonly number[], footpri
   measuredAttachment: boolean, experiment?: { variants: number; tied: boolean }) {
   const color = colorName(hue, palette), wanted = footprint % 8, position = toolPosition(wanted);
   if (step.current[1] !== hue && step.expected?.[1] === hue) return {
+    purpose: `Set the tool color for the next ${color} mark in the copy`,
     why: `The next planned mark needs ${color}. Choose that swatch before applying it.`,
     expected: `The tool should become ${color} while the work stays as it is.`,
   };
   if (!step.expected) return {
+    purpose: `Learn how to prepare the ${color} mark needed in the copy`,
     why: `The next ${color} mark needs the tool at the ${position}. ` + (experiment?.tied
       ? `This command is among the best for setting up that mark and tests ${experiment.variants} possible responses.`
       : `This command gives the best predicted progress toward that mark across the effects SIC is still considering.`),
@@ -77,12 +79,13 @@ function explainSurfaceStroke(step: SurfaceLeg, goal: readonly number[], footpri
     const before = incorrect(step.current[2], goal), after = incorrect(step.expected[2], goal);
     const method = footprint >= 8 ? measuredAttachment ? 'Reuse the observed smaller stamp' : 'Test whether the smaller stamp leaves the needed mark'
       : `Apply the ${color} mark from the current tool position`;
-    return { why: `${method}. ${after < before ? 'This brings the work closer to the reference.' : 'The copying plan uses this mark before adjusting other areas.'}`,
+    return { purpose: `Apply the ${color} mark on the working surface`,
+      why: `${method}. ${after < before ? `This should reduce the mismatch from ${before} pixels to ${after}.` : 'The copying plan uses this mark before adjusting other areas.'}`,
       expected: `${change} ${change === 1 ? 'pixel should change' : 'pixels should change'}. The work should differ from the reference in ${after} ${after === 1 ? 'pixel' : 'pixels'} afterward.` };
   }
   if (step.expected[0] !== step.current[0]) {
     const next = toolPosition(step.expected[0]);
-    return { why: next === position
+    return { purpose: `Move the tool toward the position for the ${color} mark`, why: next === position
       ? `The next ${color} mark needs the tool at the ${position}. This command sets that position.`
       : `The next ${color} mark needs the tool at the ${position}. The measured controls take it via the ${next} position.`,
     expected: `The tool should reach the ${next} without painting.` };
@@ -262,9 +265,17 @@ export function createSicSurfaceCopy(family = surfaceCopyId): NativeFamily<Propo
       return { status: 'proposed', kind: family, actions, local, current, command, expected, attempt, needId: need.id,
         ...(route.length > 1 ? { route, reference: region(rows, scene.ref) } : {}),
         attachmentPose: stamp ? pose : null,
-        steps: route.map((step, index) => ({ action: step.command, expected_after: route.length > 1 ? step.expected : null,
-          resolutionExplanation: explanations[index]!,
-          ...(pointBinding ? { point_binding: pointBinding } : {}) })),
+        steps: route.map((step, index) => {
+          const explanation = explanations[index]!;
+          return { action: step.command, expected_after: route.length > 1 ? step.expected : null,
+            resolutionExplanation: !prior && index === 0 ? {
+              ...explanation,
+              why: `SIC aims to copy the reference pixel for pixel. ${incorrect(grid, goal)} of ${goal.length} pixels differ. ${explanation.why}`,
+              boardFocus: [{ label: 'Reference image', box: scene.ref }, { label: 'Working surface to change', box: scene.work }],
+              retainDecisionBoard: true,
+            } : explanation,
+            ...(pointBinding ? { point_binding: pointBinding } : {}) };
+        }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),

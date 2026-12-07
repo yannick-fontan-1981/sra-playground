@@ -5,6 +5,8 @@ import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeP
 import { sicNeedId } from './need-identity.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
+import { observedTrackedRegions } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
 
 export const markedCompartmentFlowId = 'sic_follow_observed_compartment_readiness';
 export const markedCompartmentStrategies = {
@@ -21,7 +23,7 @@ type Witness = { epoch: number; mark: number; normal: number; background: number
   outlet: NativeBox; refs: [string, string]; concurrentDelivery?: true; control?: OutletControl };
 type Flow = { sources: NativeBox[]; used: number[]; pending?: { chamber: Chamber; waits: number } };
 type CompartmentReview = Pick<Witness, 'mark' | 'normal' | 'background' | 'chambers'> & {
-  box: NativeBox; filled: number; outlet?: OutletRelease;
+  box: NativeBox; filled: number; contents?: Chamber['contents']; outlet?: OutletRelease;
 };
 type Proposal = NativeProposal & { changedRegion: NativeBox; concurrentRegion?: NativeBox; attempt: string; needId: string;
   sicSituationCard: NativeRecord & { strategy: keyof typeof markedCompartmentStrategies; chamber: NativeBox };
@@ -30,6 +32,23 @@ type Proposal = NativeProposal & { changedRegion: NativeBox; concurrentRegion?: 
 
 const boxKey = (box: NativeBox) => box.join(',');
 const contains = ([left, top, right, bottom]: NativeBox, [x, y]: NativePoint) => x >= left && x <= right && y >= top && y <= bottom;
+
+function describeCompartmentContents(review: CompartmentReview, chamber: Chamber | undefined, palette: readonly string[]) {
+  if (!chamber) return 'The selected area changed. The same compartment could not be matched reliably enough to compare its contents.';
+  const filled = chamber.filled === review.filled ? `The compartment still holds ${chamber.filled} visible material pixels.`
+    : `The contents of the compartment changed from ${review.filled} to ${chamber.filled} visible material pixels.`;
+  if (!review.contents) return filled;
+  const before = new Map(review.contents), after = new Map(chamber.contents);
+  const differences = [...new Set([...before.keys(), ...after.keys()])].flatMap(ink => {
+    const from = before.get(ink) ?? 0, to = after.get(ink) ?? 0;
+    return from === to ? [] : [{ ink, from, to }];
+  }).sort((a, b) => Math.abs(b.to - b.from) - Math.abs(a.to - a.from));
+  const colors = differences.slice(0, 2).map(({ ink, from, to }) =>
+    `${colorName(ink, palette)} went from ${from} to ${to} pixels`);
+  const detail = colors.length ? ` In that compartment, ${colors.join(' and ')}${differences.length > colors.length ? ', alongside other color changes' : ''}.`
+    : ' The measured amount of each color stayed the same.';
+  return filled + detail;
+}
 
 function acceptsPoint(observation: NativeObservation): boolean {
   return observation.available_action_refs.includes('ACTION6') && observation.available_action_refs.includes('ACTION5')
@@ -358,7 +377,7 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
       const expected = outlet ? 'The outlet should release its visible contents. Check whether the return also advances the level.'
         : concurrent ? `Check how ${chamberAt(choice)} responds and whether the contents of ${chamberAt(concurrent)} farther along the route change in the same turn.`
           : `Compare the material and marking of ${chamberAt(choice)} before and after this command, and look for a response in the neighboring chambers.`;
-      const review = { box: choice.box, filled: choice.filled, mark: scene.mark, normal: scene.normal, background: scene.background,
+      const review = { box: choice.box, filled: choice.filled, contents: choice.contents, mark: scene.mark, normal: scene.normal, background: scene.background,
         chambers: memory.chambers, ...(outlet ? { outlet: selected.release ?? { box: choice.box,
           pigments: choice.contents.map(([pigment]) => pigment), empty: [scene.background, scene.normal, scene.mark] } } : {}) };
       const pointBinding = wait ? null : await ObservedInputDomain.makeLocusWitness(observation, rows, selected.choice.point, { reason: label, evidence });
@@ -430,14 +449,18 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
           flow = { sources: proposal.flow.sources, used, ...(pending ? { pending } : {}) };
         }
         if (review && confirmed && before.level_epoch === after.level_epoch) {
-          const downstream = proposal.concurrentRegion && changed(first, second, proposal.concurrentRegion);
+          const downstream = proposal.concurrentRegion && changed(first, second, proposal.concurrentRegion) ? proposal.concurrentRegion : null;
           const returned = await measureContextualCompartments(second, review.mark) as Scene | null;
           const chambers = returned && continuationOf(returned, review) ? returned.frames.filter(chamber => sameChamberSite(chamber.box, review.box)) : [];
-          const filled = chambers.length === 1 ? chambers[0]!.filled : null;
           const observation = proposal.release ? 'The measured outlet released its visible contents.'
-            : filled !== null && filled !== review.filled ? `The contents of the selected compartment changed from ${review.filled} to ${filled} visible material pixels.`
-              : 'The area around the selected compartment changed after the turn.';
-          return { events: [], reviewEvidence: observation + (downstream ? ' The downstream compartment also changed during this turn.' : '') };
+            : describeCompartmentContents(review, chambers.length === 1 ? chambers[0] : undefined, before.palette ?? []);
+          const resolutionAnimation = observedTrackedRegions(frames, second, [
+            { label: 'Selected compartment', box: proposal.changedRegion },
+            ...(downstream ? [{ label: 'Downstream compartment that also changed', box: downstream }] : []),
+          ]);
+          return { events: [], reviewEvidence: observation + (downstream
+            ? ` The downstream compartment at row ${downstream[1] + 1}, column ${downstream[0] + 1} also changed during this turn.` : ''),
+          ...(resolutionAnimation ? { resolutionAnimation } : {}) };
         }
       }
       return { events: [] };

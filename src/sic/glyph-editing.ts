@@ -35,6 +35,9 @@ const trialKey = (action: string, current: WordState) => JSON.stringify([action,
 const symbolSlot = (index: number) => `slot ${index + 1}`;
 const inputName = (action: string) => observedCommandLabel(action) ?? action;
 const ruleSide = (index: number) => `rule ${Math.floor(index / 2) + 1}’s ${index % 2 === 0 ? 'input' : 'output'}`;
+type GlyphEntry = { label: (index: number) => string; singular: string; plural: string; content: string };
+const wordEntry: GlyphEntry = { label: symbolSlot, singular: 'slot', plural: 'slots', content: 'symbol' };
+const ruleEntry: GlyphEntry = { label: ruleSide, singular: 'rule side', plural: 'rule sides', content: 'symbol pattern' };
 const nextEdit = (route: readonly WordLeg[], from: number) => route.slice(from).find(leg => leg.before[1] === leg.after[1]);
 const changedSlots = (before: readonly string[], after: readonly string[]) =>
   before.flatMap((value, index) => value !== after[index] ? [index] : []);
@@ -83,21 +86,31 @@ function explainGlyphStep(before: WordState, expected: WordState | null, goal: r
     expected: `Check for the predicted symbol change at ${label(focus)} while the cursor stays in place.` };
 }
 
-function describeGlyphReturn(before: WordState, observed: WordState | null, goal: readonly string[] | undefined, label: (index: number) => string) {
+function describeGlyphReturn(before: WordState, observed: WordState | null, goal: readonly string[] | undefined, entry: GlyphEntry) {
   if (!observed) return 'The cursor or symbols could not be matched to the same editable area.';
+  const { label, singular, plural, content } = entry;
   const changed = changedSlots(before[0], observed[0]);
   if (!changed.length) return before[1] === observed[1] ? 'The symbols and cursor stayed in place.'
     : `The cursor moved from ${label(before[1])} to ${label(observed[1])}. The symbols stayed the same.`;
-  const names = changed.map(label).join(', ');
-  const agreement = changed.filter(index => goal?.[index] === observed[0][index]);
-  const resolved = agreement.length ? ` The new ${agreement.length === 1 ? 'symbol' : 'symbols'} at ${agreement.map(label).join(', ')} ${agreement.length === 1 ? 'matches' : 'match'} the planned pattern.` : '';
+  const first = changed[0]!;
+  const peer = changed.length === 1 ? before[0].findIndex((value, index) => index !== first && value === observed[0][first]) : -1;
+  const change = changed.length === 1
+    ? `The ${content} at ${label(first)} changed.` + (peer < 0 ? '' : ` It now matches the ${content} seen at ${label(peer)} before the command.`)
+    : `The symbols changed at ${changed.map(label).join(', ')}.`;
+  const cursor = before[1] !== observed[1] ? `The cursor moved to ${label(observed[1])}.` : `The cursor stayed at ${label(before[1])}.`;
   const comparable = goal && goal.length === observed[0].length && goal.length === before[0].length;
-  const remaining = comparable ? changedSlots(goal, observed[0]).length : 0;
-  const comparison = comparable && changedSlots(goal, before[0]).length !== remaining
-    ? (remaining === 0 ? ' The measured pattern now matches in every entry.'
-      : ` ${remaining} ${remaining === 1 ? 'entry still differs' : 'entries still differ'} from the planned pattern.`) : '';
-  return `The symbols changed at ${names}.` + resolved + comparison
-    + (before[1] !== observed[1] ? ` The cursor moved to ${label(observed[1])}.` : '');
+  if (!comparable) {
+    const unchanged = before[0].length - changed.length;
+    return [change, cursor, unchanged > 0
+      ? `The other ${unchanged} ${unchanged === 1 ? singular : plural} kept the same symbols.` : ''].filter(Boolean).join(' ');
+  }
+  const prior = changedSlots(goal, before[0]).length, remaining = changedSlots(goal, observed[0]).length;
+  const fixed = changed.filter(index => goal[index] === observed[0][index]);
+  const agreement = fixed.length === 1 ? `The ${content} at ${label(fixed[0]!)} now matches the plan.`
+    : fixed.length > 1 ? `The new symbols at ${fixed.map(label).join(', ')} match the planned pattern.` : '';
+  const comparison = remaining === 0 ? 'Every entry now matches the planned pattern.'
+    : `${remaining} of ${goal.length} ${plural} still ${remaining === 1 ? 'differs' : 'differ'} from the planned pattern${prior === remaining ? ', as before' : `, compared with ${prior} before the command`}.`;
+  return [change, cursor, remaining ? agreement : '', comparison].filter(Boolean).join(' ');
 }
 
 function glyphReturnAnimation(before: WordState, observed: WordState | null, frames: readonly NativeRows[],
@@ -402,14 +415,14 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
         const matched = observed ? expected ? equal(observed, expected) : null : false;
         const previous = proposal.ruleLegs[index]?.before ?? proposal.current;
         return { matched, seal_prefix: matched !== true, reason: 'compare_rule_sides_cursor_and_fixed_words',
-          observed: describeGlyphReturn(previous, observed, proposal.goal, ruleSide) };
+          observed: describeGlyphReturn(previous, observed, proposal.goal, ruleEntry) };
       }
       const expected = proposal.route?.[index]?.after ?? proposal.expected;
       const observed = await read(second, proposal.local.scene);
       const matched = expected && equal(observed, expected);
       const previous = proposal.route?.[index]?.before ?? proposal.current;
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length, reason: 'compare_local_edit_and_cursor_return',
-        observed: describeGlyphReturn(previous, observed, proposal.local.scene.target, symbolSlot) };
+        observed: describeGlyphReturn(previous, observed, proposal.local.scene.target, wordEntry) };
     },
     async record(before, after, issued, first, second, proposal, index, frames = []) {
       const scored = after.levels_completed > before.levels_completed;
@@ -431,7 +444,7 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
           return { label: ruleSide(side), box: [left, top - bracket.above, right, bottom + bracket.above] };
         });
         return { events: [], ...(resolutionAnimation ? { resolutionAnimation,
-          reviewEvidence: describeGlyphReturn(prior, next, proposal.goal, ruleSide) } : {}) };
+          reviewEvidence: describeGlyphReturn(prior, next, proposal.goal, ruleEntry) } : {}) };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       const local = index > 0 && state?.epoch === proposal.local.epoch ? state : proposal.local;
@@ -466,7 +479,7 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
       const resolutionAnimation = scored ? undefined : glyphReturnAnimation(current, next, frames, second,
         slot => wordSlotRegion(local.scene.editable, local.scene.cursor, slot));
       return { events: [], ...completion, ...(resolutionAnimation ? { resolutionAnimation,
-        reviewEvidence: describeGlyphReturn(current, next, local.scene.target, symbolSlot) } : {}) };
+        reviewEvidence: describeGlyphReturn(current, next, local.scene.target, wordEntry) } : {}) };
     },
     state: () => ({ state, ...(ruleEditor ? { ruleEditor } : {}) }),
     restore(value: NativeRecord) {
