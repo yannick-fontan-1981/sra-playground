@@ -227,16 +227,7 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const goalMarker = `the ${ink} marker matching the start`;
       const locationsAtGoal = `${landingOptions} of the ${offer.edges.length} possible locations`;
       const uncertainReturn = positions.length > 1 || local.unlocatedView ? local.evidence.at(-1) : undefined;
-      const [firstEdge] = offer.edges;
-      const linkInk = firstEdge?.annotation;
-      const markOnEveryNextLink = linkInk !== undefined && held.includes(linkInk)
-        && dependencies.some(node => node.inside === linkInk)
-        && offer.edges.every(edge => edge.annotation === linkInk && !local.open.includes(chartEdgeKey(edge)));
-      const linkColor = markOnEveryNextLink ? colorName(linkInk, observation.palette ?? []) : undefined;
-      const acquiredMark = markOnEveryNextLink ? local.witnessedMarks?.find(([ink]) => ink === linkInk)?.[1] : undefined;
-      const primaryEvidence = uncertainReturn ?? acquiredMark ?? local.chartBoardRef;
-      const supportingEvidence = [...new Set([acquiredMark, local.chartBoardRef]
-        .filter((reference): reference is string => !!reference && reference !== primaryEvidence))];
+      const primaryEvidence = uncertainReturn ?? local.chartBoardRef;
       const room = fresh ? 'the starting room' : 'the inferred room';
       const why = isPrerequisite
         ? `Visit the ${ink} marker before the destination. Its color matches a link and is absent from the visible slots. ${direction} starts the ${offer.distance === 1 ? 'one-move' : `${offer.distance}-move`} route to the marker.`
@@ -286,13 +277,10 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       return { status: 'proposed', kind: family, actions, local, edges: offer.edges, attempt: offer.attempt, needId: need.id, landingOptions,
         ...(goalTarget ? { goalTarget } : {}), ...(isPrerequisite && offer.distance === 1 ? { prerequisiteInk: offer.target.inside! } : {}),
         ...(boardFocus ? { chartBoard: true as const } : {}),
-        steps: [{ action: offer.action, expected_after: null, resolutionExplanation: {
-          why: linkColor ? `${why} The next link is marked ${linkColor}, and a visible slot now holds that color.` : why,
-          expected: linkColor ? `${expected} Check whether the ${linkColor} mark clears from the slot and the matching boundary.` : expected,
-          projectedPaths, alternatives,
+        steps: [{ action: offer.action, expected_after: null, resolutionExplanation: { why, expected, projectedPaths, alternatives,
           ...(boardFocus ? { boardFocus, retainDecisionBoard: true } : {}),
           ...(primaryEvidence ? { primaryEvidence } : {}),
-          ...(supportingEvidence.length ? { evidence: supportingEvidence } : {}),
+          ...(uncertainReturn && local.chartBoardRef && local.chartBoardRef !== uncertainReturn ? { evidence: [local.chartBoardRef] } : {}),
         } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -392,7 +380,10 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         ...(fragment ? { chartFrame: after.frame_hash } : {}),
         ...(proposal.chartBoard ? { chartBoardRef: after.observation_ref } : {}),
         attempts: [...local.attempts, proposal.attempt], evidence: [...new Set([chart.evidence[0]!, ...local.evidence.slice(-3), after.observation_ref])] };
-      const openEvidence = opening ? `The ${colorName(opening.color, before.palette ?? [])} mark disappeared from the inventory. The animation shows the same color disappear from part of the ${opening.side} boundary.` : '';
+      const acquiredMark = opening && !reset
+        ? basis.witnessedMarks?.find(([ink]) => ink === opening.color)?.[1] : undefined;
+      const openEvidence = opening ? `The ${colorName(opening.color, before.palette ?? [])} mark disappeared from the inventory. The animation shows the same color disappear from part of the ${opening.side} boundary.`
+        + (acquiredMark ? ' The earlier test at the marker had added this color to a visible slot.' : '') : '';
       const prerequisiteInk = proposal.prerequisiteInk;
       if (prerequisiteInk !== undefined && gained.includes(prerequisiteInk)) {
         const color = colorName(prerequisiteInk, before.palette ?? []);
@@ -427,7 +418,9 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const width = second[0]?.length;
       const comparedRoom = !reviewEvidence && positions.length > 1 && width && chart.field_bottom > 0
         ? observedTrackedRegions(frames, second, [{ label: 'Unchanged room view', box: [0, 0, width - 1, chart.field_bottom - 1] }]) : undefined;
-      const resolutionAnimation = opening?.animation ?? comparedRoom;
+      const resolutionAnimation = opening?.animation
+        ? { ...opening.animation, ...(acquiredMark ? { supportingObservationRef: acquiredMark } : {}) }
+        : comparedRoom;
       return { events: [], reviewEvidence: observed,
         ...(opening ? { resolutionFinding: { verdict: 'supported', observed } as const }
           : !reviewEvidence ? { resolutionFinding: { verdict: 'undecided', observed } as const } : {}),

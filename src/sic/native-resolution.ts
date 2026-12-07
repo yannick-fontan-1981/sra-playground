@@ -437,16 +437,22 @@ export function readRecordedResolutionReturns(agent: {
       || Number(after[2]) !== Number(before[2]) + 1 || !effect || !/\s/.test(effect)) return [];
     const completionRecord = record(item?.completion), animationRecord = record(item?.animation);
     const completion = readBoardWitness(completionRecord);
-    const supportRef = completionRecord?.supportingObservationRef;
-    const support = completion?.frameIndex === null && completion.effectOnly ? position(supportRef) : null;
-    const supportingObservationRef = typeof supportRef === 'string' && support && support[1] === before[1]
-      && Number(support[2]) <= Number(before[2]) ? supportRef : undefined;
+    const verifiedSupport = (ref: unknown) => {
+      const support = position(ref);
+      return typeof ref === 'string' && support && support[1] === before[1]
+        && Number(support[2]) <= Number(before[2]) ? ref : undefined;
+    };
+    const supportingObservationRef = completion?.frameIndex === null && completion.effectOnly
+      ? verifiedSupport(completionRecord?.supportingObservationRef) : undefined;
     const rawAnimation = readBoardWitness(animationRecord);
     const animationFocus = readBoardFocus(animationRecord?.focus);
+    const animationSupport = animationRecord?.comparison === 'tracked_sites'
+      ? verifiedSupport(animationRecord.supportingObservationRef) : undefined;
     const animation = rawAnimation && rawAnimation.frameIndex !== null
       ? { frameIndex: rawAnimation.frameIndex, bounds: rawAnimation.bounds,
         ...(rawAnimation.beforeFrameIndex !== undefined ? { beforeFrameIndex: rawAnimation.beforeFrameIndex } : {}),
         ...(animationFocus.length ? { focus: animationFocus } : {}),
+        ...(animationSupport ? { supportingObservationRef: animationSupport } : {}),
         ...(animationRecord?.comparison === 'tracked_sites' ? { comparison: 'tracked_sites' as const }
           : animationRecord?.comparison === 'level_transition' ? { comparison: 'level_transition' as const } : {}) } : undefined;
     return [{ level: Number(before[1]), action, effect, observationRef,

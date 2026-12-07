@@ -562,7 +562,8 @@ export class ResolutionHistory {
         const proof = animation?.action === action ? (completion && current.completedAt === action
           ? cropCompletionWitness(completion, animation.before, animation.frames)
           : observed ? cropObservedAnimation(observed, animation.before, animation.frames) : undefined) : undefined;
-        const supportingObservationRef = current.completedAt === action ? completion?.supportingObservationRef : undefined;
+        const supportingObservationRef = current.completedAt === action
+          ? completion?.supportingObservationRef : observed?.supportingObservationRef;
         current.recordedEffects.set(action, { text: effect, ...(proof ? { proof: { action, ...proof } } : {}),
           ...(supportingObservationRef ? { supportingObservationRef } : {}) });
       }
