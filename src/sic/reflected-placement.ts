@@ -5,6 +5,7 @@ import {
 } from '../logos-engine/v6-reflected-cover.ts';
 import { sortedPoints, supportKey, supportPoint } from '../logos-engine/v6-support-measurements.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -117,6 +118,13 @@ function orthogonalReactionAreas(before: OrthogonalWorld, after: OrthogonalWorld
   ]);
   return [...figures, ...([0, 1] as const).flatMap(dim => before.axes[dim] === after.axes[dim] ? []
     : [before, after].map(world => latticeStripe(world.phase, world.pitch, world.size, world.axes[dim], dim)))];
+}
+
+function describeTargetReaction(before: NativeRows, frame: NativeRows, targets: readonly NativeBox[]) {
+  const changed = targets.filter(target => measureChangedRegions(before, frame, [], target).totalPixels > 0).length;
+  return changed
+    ? `In this image, ${changed} of the ${targets.length} marked locations changed appearance.`
+    : 'The marked locations keep their appearance in this image.';
 }
 
 function moveWorld(world: World, owner: Owner, delta: NativePoint): World {
@@ -558,8 +566,10 @@ export function createSicReflectedPlacement(family = reflectedPlacementId): Nati
           if (!expected?.targets.length) return { events: [] };
           const target = orthogonalBox(expected, expected.targets);
           const reaction = observeScopedWinningReaction(before, after, first, rows, frames, [target, ...orthogonalReactionAreas(previous, expected)]);
+          const measured = reaction ? describeTargetReaction(first, frames[reaction.resolutionCompletion.frameIndex]!,
+            expected.targets.map(cell => orthogonalBox(expected, [cell]))) : undefined;
           return { events: [], ...(reaction ? { resolutionCompletion: reaction.resolutionCompletion } : {}),
-            reviewEvidence: `SIC projected that this move would cover ${countProjectedOrthogonalCoverage(expected)} of ${expected.targets.length} marked cells with the piece and its reflections.${reaction ? ` ${reaction.detail}` : ''} The final coverage remains unverified in the return.` };
+            reviewEvidence: `SIC projected that this move would cover ${countProjectedOrthogonalCoverage(expected)} of ${expected.targets.length} marked cells with the piece and its reflections.${measured ? ` ${measured}` : ''} The final coverage remains unverified in the return.` };
         }
         const world = after.level_epoch === before.level_epoch && after.state === before.state
           ? orthogonalReturn(proposal, index, rows) : null;
@@ -604,8 +614,10 @@ export function createSicReflectedPlacement(family = reflectedPlacementId): Nati
         if (!expected?.targets.size || !bounds) return { events: [] };
         const previous = index > 0 && plan.route?.[index - 1] ? decodeReflectedWorld(plan.route[index - 1]!) as World : world;
         const reaction = observeScopedWinningReaction(before, after, first, rows, frames, [bounds, ...reflectedReactionAreas(previous, expected)]);
+        const measured = reaction ? describeTargetReaction(first, frames[reaction.resolutionCompletion.frameIndex]!,
+          [...expected.targets].map(cell => box(expected, new Set([cell]))!)) : undefined;
         return { events: [], ...(reaction ? { resolutionCompletion: reaction.resolutionCompletion } : {}),
-          reviewEvidence: `SIC projected that this move would cover ${countProjectedCoverage(expected)} of ${expected.targets.size} marked cells with the pieces and their reflections.${reaction ? ` ${reaction.detail}` : ''} The final coverage remains unverified in the return.` };
+          reviewEvidence: `SIC projected that this move would cover ${countProjectedCoverage(expected)} of ${expected.targets.size} marked cells with the pieces and their reflections.${measured ? ` ${measured}` : ''} The final coverage remains unverified in the return.` };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const scene = measureReflectedLattice(rows, world, true) as Scene | null;

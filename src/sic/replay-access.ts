@@ -90,10 +90,12 @@ function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | und
     const link = transferForChoice({ ...choice, entry: crossing.entry });
     const entryStep = tick + crossingIndex;
     const pulse = link && recording.paths.find(path => equal(path.contact, link.contact) && path.pulse?.tick === entryStep)?.pulse;
-    const activates = link && pulse ? `The signal measured at the contact at ${location(link.contact)} is due to repeat on step ${entryStep}.`
-      : link ? `A piece is predicted to reach the contact at ${location(link.contact)} and briefly activate the frames on step ${entryStep}.`
-        : `The route predicts a brief activation of the two frames on step ${entryStep}.`;
-    const entry = `The route reaches the entrance at ${location(crossing.entry)} on that step and expects the piece to emerge at ${location(crossing.position)}.`;
+    const delay = crossingIndex === 0 ? 'on this command' : `in ${countLabel(crossingIndex + 1, 'command')}, counting this one`;
+    const activates = link && pulse
+      ? `A brief signal appeared at the contact at ${location(link.contact)} on move ${entryStep} of the recorded route. SIC expects it to repeat ${delay}.`
+      : link ? `SIC expects a piece to reach the contact at ${location(link.contact)} and briefly activate the frames ${delay}.`
+        : `SIC expects the two frames to activate briefly ${delay}.`;
+    const entry = `The route times entry at ${location(crossing.entry)} to coincide with that signal. The projected arrival is ${location(crossing.position)}.`;
     if (choice.entry) return {
       purpose: 'Enter the linked frame while the connection is active',
       why: `${activates} ${entry}`,

@@ -1507,7 +1507,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         const reachesMark = walkingMark && walkingMark[0] === landing[0] && walkingMark[1] === landing[1];
         return { action: step.command, expected_after: step.to, ...(travelExplanation && local.travel ? {
           resolutionExplanation: { why: travelExplanation.why,
-            expected: `Check the controlled piece at ${travelSquare(local.travel.grid, landing)}${reachesMark ? ' and whether contact with the mark opens access or advances the level' : ' after this move'}.`,
+            expected: `Check whether the piece reaches ${travelSquare(local.travel.grid, landing)}. ${reachesMark
+              ? 'If contact changes the board, check whether it opens access or advances the level.'
+              : 'The walk assumes that the rest of the board stays the same.'}`,
             evidence: proof, ...(reachesMark ? {
               boardFocus: [{ label: 'Controlled piece', box: step.from }, { label: 'Marked destination', box: step.to }],
             } : {}) },

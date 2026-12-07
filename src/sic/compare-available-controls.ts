@@ -3,7 +3,7 @@ import type { NativeBox, NativeCommand, NativeFamily, NativeProgramHandle, Nativ
 import { sicNeedId } from './need-identity.ts';
 import { situationChoiceWorkflow } from './situation-choice-workflow.ts';
 import { colorName } from './contact-discoveries.ts';
-import { describeDisplacement, measureDirectionalMotion, type DirectionalMotion } from './observed-translation.ts';
+import { describeDisplacement, measureDirectionalMotion, type ComponentTranslation, type DirectionalMotion } from './observed-translation.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { publicActionLabels } from './public-command-label.ts';
@@ -15,7 +15,8 @@ export const compareAvailableControlsStrategies = {
 } as const;
 const moduleId = 'sic.compare_available_controls';
 export const chooseAvailableControl = moduleId + '.choose';
-type Proposal = NativeProposal & { needId: string; initial: boolean };
+type Proposal = NativeProposal & { needId: string; initial: boolean;
+  comparedMove?: { command: string; translation: ComponentTranslation } };
 
 const diagonalTranslations = (receipt: DirectionalMotion) => receipt.translations.filter(({ displacement }) => displacement.every(value => value !== 0));
 
@@ -69,8 +70,9 @@ export function createSicCompareAvailableControls(): NativeFamily<Proposal> {
         subjects: [...keys], parentObjective: parent, satisfactionContract: 'observe_and_compare_control_returns' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       return { status: 'proposed', kind: compareAvailableControlsId, initial, needId: need.id, actions: [command],
+        ...(!initial && prior && comparison ? { comparedMove: { command: comparison.command, translation: prior } } : {}),
         steps: [{ action: command, expected_after: null, resolutionExplanation: {
-          why: prior && comparison ? `${publicActionLabels[comparison.command]} moved a ${colorName(prior.color, observation.palette ?? [])} shape ${describeDisplacement(prior.displacement)}. Test ${candidate} to see which shape responds and compare its movement with that first return.`
+          why: prior && comparison ? `After ${publicActionLabels[comparison.command]}, SIC found the same ${colorName(prior.color, observation.palette ?? [])} outline ${describeDisplacement(prior.displacement)} from its earlier position. Test ${candidate} to see whether the same outline shifts again or a different shape responds.`
             : `SIC is checking which visible shape each direction can move. ${candidate} comes first in the available control order.${other ? ` Its return gives SIC an observation to compare with ${publicActionLabels[other]}.` : ''}`,
           expected: initial ? 'Compare shape positions in the returned images. Check which shape moves and by how much, or whether the shapes stay in place.'
             : 'Compare the returned position of each shape and check whether the command moved the same shape, moved another, or had no visible effect.',
@@ -108,7 +110,15 @@ export function createSicCompareAvailableControls(): NativeFamily<Proposal> {
         const comparable = receipt.translations.length === 1 ? receipt.translations : diagonalTranslations(receipt);
         if (comparable.length === 1) {
           const { color, displacement, from, to } = comparable[0]!;
-          const observed = `The ${colorName(color, before.palette ?? [])} shape moved ${describeDisplacement(displacement)} after this input.`;
+          const shapeColor = colorName(color, before.palette ?? []);
+          const previous = proposal.comparedMove;
+          const returnedToStart = previous && color === previous.translation.color
+            && from.every((value, index) => value === previous.translation.to[index])
+            && to.every((value, index) => value === previous.translation.from[index]);
+          const shift = describeDisplacement(displacement);
+          const observed = returnedToStart
+            ? `The matching ${shapeColor} outline shifted ${shift} and returned to its position before ${publicActionLabels[previous.command]}.`
+            : `The return shows a matching ${shapeColor} outline ${shift} from its earlier position.`;
           const bounds = encloseReturnRegions(from, [to]);
           const evidence = observedCompletionFrame(frames, bounds, frame => [from, to].every(([l, t, r, b]) =>
             second.slice(t, b + 1).every((row, y) => row.slice(l, r + 1).every((value, x) => frame[t + y]![l + x] === value))));
