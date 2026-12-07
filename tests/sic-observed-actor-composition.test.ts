@@ -219,7 +219,7 @@ test('matched destinations make untested control of a similar piece a priority',
   for (const fixture of [{ pitch: 3, inks: [9, 10], motors: directions }, { pitch: 5, inks: [11, 9], motors: permuted }]) {
     const center = (fixture.pitch - 1) / 2;
     const game = habitat(fixture.pitch, fixture.inks, fixture.motors, 'activation', {
-      destinationGroups: [[[2, 1], [7, 8]]], loadPositions: [], markedPeerSupport: true,
+      destinationGroups: [[[3, 1], [7, 8]]], loadPositions: [], markedPeerSupport: true,
       objects: [{ cell: [5, 6], paint: (x: number, y: number) => x === center || y === center ? 4 : 2 }],
     });
     const family = createObservedActorComposition();
@@ -242,6 +242,21 @@ test('matched destinations make untested control of a similar piece a priority',
     assert.equal(result.matched, true);
     await family.record(moved.observation, selected.observation, click, moved.packet.frame_rows, selected.packet.frame_rows, selection!, 0, []);
     assert.ok(family.state().selections[fixture.inks[1]!]);
+    const resume = await family.propose(selected.observation, selected.packet.frame_rows, [], 22);
+    assert.equal(resume?.sicLocalDecision.strategy, 'resume_movement_measurement_after_control_test');
+    assert.match(resume?.steps[0]?.resolutionExplanation?.why ?? '', /click confirmed that the other piece can be selected/);
+    const restore = resume!.actions[0]!;
+    assert.equal(restore.action_ref, 'ACTION6');
+    assert.notDeepEqual(restore.data, click.data);
+    game.perform(restore);
+    const restored = await game.observed();
+    const resumed = await family.after(resume!, 0, selected.observation, restored.observation, selected.packet.frame_rows, restored.packet.frame_rows);
+    assert.equal(resumed.matched, true);
+    await family.record(selected.observation, restored.observation, restore, selected.packet.frame_rows, restored.packet.frame_rows, resume!, 0, []);
+    const next = await family.propose(restored.observation, restored.packet.frame_rows, [], 21);
+    assert.equal(next?.sicLocalDecision.strategy, 'calibrate_actor_action');
+    assert.notEqual(next?.actions[0]?.action_ref, up.action_ref);
+
   }
 });
 
