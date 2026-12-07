@@ -27,7 +27,8 @@ type Scene = { boxes: NativeBox[]; focus: number[]; universe_ref: string; scope_
   controls: { color: string; bbox: NativeBox; shape: readonly [number, number, unknown]; area: number }[] };
 type Choice = { point: NativePoint; shape?: string; group: number[] };
 type State = { epoch: number; universe: string; possible: number[]; tried: string[]; press: Record<string, string>; navigation: Record<string, string>;
-  posteriorRef?: string | null; lastAttemptRef?: string | null };
+  posteriorRef?: string | null; lastAttemptRef?: string | null;
+  narrowing?: { previousCount: number; response: 'LOCAL' | 'GLOBAL' } | null };
 type SubsetProposal = NativeProposal & { choice: Choice; domain: State; key: string;
   sicLocalDecision: { strategy: Strategy } & NativeRecord };
 const empty: State = { epoch: 0, universe: '', possible: [], tried: [], press: {}, navigation: {} };
@@ -46,7 +47,7 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
   function domain(observation: NativeObservation, scene: Scene): State {
     if (memory.epoch === observation.level_epoch && memory.universe === scene.universe_ref) return memory;
     return { ...memory, epoch: observation.level_epoch, universe: scene.universe_ref,
-      possible: scene.boxes.map((_, i) => i), tried: [], posteriorRef: null, lastAttemptRef: null };
+      possible: scene.boxes.map((_, i) => i), tried: [], posteriorRef: null, lastAttemptRef: null, narrowing: null };
   }
   return {
     id: subsetExperimentId,
@@ -87,6 +88,13 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       const label = labels[strategy], command = { action_ref: 'ACTION6', data: { x, y } };
       const prior = choice.shape && (current.press[choice.shape] ?? current.navigation[choice.shape]);
       const proof = [...new Set([ref, ...(prior ? [prior] : []), ...(current.posteriorRef ? [current.posteriorRef] : [])])];
+      const narrowing = current.narrowing;
+      const revision = strategy === 'confirm_candidate' && current.possible.length === 1 && narrowing
+        && current.posteriorRef && current.posteriorRef === current.lastAttemptRef
+        ? { observationRef: current.posteriorRef,
+          explanation: `The previous animation ${narrowing.response === 'GLOBAL' ? 'spread across the board' : 'stayed within the responding group'}. Under the current rule, only one of the ${narrowing.previousCount} possible answers remains.`,
+          openQuestion: 'Will that cell trigger a board-wide response when tested directly?' }
+        : undefined;
       const inside = current.possible.filter(member => choice.group.includes(member)).length;
       const outside = current.possible.length - inside;
       const other = { separate_candidates: otherSplit, learn_group_control: otherTrial,
@@ -128,7 +136,8 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, choice.point, { reason: label, evidence: proof });
       return { status: 'proposed', kind: subsetExperimentId, choice, domain: current, key: attempt(scene.focus, choice.point),
         actions: [command], steps: [{ action: command, point_binding: witness, expected_after: null,
-          resolutionExplanation: { ...reasons[strategy], evidence: proof, ...(alternatives ? { alternatives } : {}) } }],
+          resolutionExplanation: { ...reasons[strategy], evidence: proof,
+            ...(revision ? { revision, primaryEvidence: revision.observationRef } : {}), ...(alternatives ? { alternatives } : {}) } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         compositions: [{ id, observed: false, open_question: label, relations: [`contributes_to:${objective}`] }],
         question: { reason: label, hypothesis_refs: proof }, route_refs: proof,
@@ -163,6 +172,7 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
         if (remaining.length) {
           memory.possible = remaining;
           memory.posteriorRef = after.observation_ref;
+          memory.narrowing = remaining.length < previousCount ? { previousCount, response: feedback.label } : null;
         }
         const response = feedback.label === 'GLOBAL' ? `The animation spread from ${cells(observed.size)} to all ${scene.boxes.length} cells.`
           : observed.size === 1 ? 'The animation stayed in a single cell.' : `The animation stayed within the ${observed.size} cells that responded first.`;
