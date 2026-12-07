@@ -996,12 +996,13 @@ test('evidence links use the executed level and action after a transition and a 
     proposal: { actions: [{ action_ref: 'ACTION4' }], binding: { observation_ref: resumed }, steps: [{ resolutionExplanation: {
       why: 'The earlier test opened access.',
       evidence: [resumed, reset, won, 'trial:epoch:2:revision:5:frame:future', 'another:epoch:2:revision:2:frame:unrelated'],
+      primaryEvidence: won,
       revision: { observationRef: resumed, explanation: 'The restored route reached the marker.' },
     } }] },
   });
   history.observe({ sessionId, level: 2, sequence: 3, command: 4, completed: false });
   history.capture(receipt(3, 2, 'effect_observed', true), plan);
   const next = history.within(sessionId)[1]?.timeline[1];
-  assert.deepEqual(next?.evidence, [{ level: 2, action: 2 }, { level: 2, action: null }, { level: 1, action: 1 }]);
+  assert.deepEqual(next?.evidence, [{ level: 1, action: 1, primary: true }, { level: 2, action: 2 }, { level: 2, action: null }]);
   assert.deepEqual(next?.revision, { level: 2, action: 2, explanation: 'The restored route reached the marker.' });
 });

@@ -568,15 +568,20 @@ export class ResolutionHistory {
     const resolveSource = (source: ResolutionEvidenceSource, action: number): ResolutionEvidenceSource => {
       if (!source.observationRef) return source;
       const known = this.returnedObservations.get(source.observationRef);
-      return known && known.action < action ? known : { level: source.level, action: null };
+      return known && known.action < action ? { ...known, ...(source.primary ? { primary: true as const } : {}) }
+        : { level: source.level, action: null };
     };
     return [...this.levels].map(([level, record]) => {
       const history = [...record.actionsByNumber.values()];
       const entries = history.map(({ step: captured, priority, measured }, index) => {
-        const evidence = captured.evidence?.map(source => resolveSource(source, captured.action));
+        const evidence = new Map<string, ResolutionEvidenceSource>();
+        for (const source of captured.evidence ?? []) {
+          const resolved = resolveSource(source, captured.action), key = `${resolved.level}:${resolved.action}`;
+          if (!evidence.has(key) || resolved.primary) evidence.set(key, resolved);
+        }
         const revision = captured.revision;
-        const step = evidence?.length || revision ? { ...captured,
-          ...(evidence?.length ? { evidence: [...new Map(evidence.map(source => [`${source.level}:${source.action}`, source])).values()] } : {}),
+        const step = evidence.size || revision ? { ...captured,
+          ...(evidence.size ? { evidence: [...evidence.values()] } : {}),
           ...(revision ? { revision: { explanation: revision.explanation + repeatedGroupClicks(history, index, revision),
             ...(revision.openQuestion ? { openQuestion: revision.openQuestion } : {}),
             ...resolveSource(revision, captured.action) } } : {}),
