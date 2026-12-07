@@ -427,6 +427,7 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
         attempt: wait ? `wait:${pending.waits}:${attemptFor(choice)}` : attemptFor(choice), needId: need.id,
         steps: [{ action, ...(pointBinding ? { point_binding: pointBinding } : {}), expected_after: null,
           resolutionExplanation: { purpose, why, expected, evidence,
+            ...(outlet ? {} : { mode: 'measurement' as const }),
             ...(earlierDelivery ? { primaryEvidence: memory.refs[1] } : {}),
             ...(concurrent ? { boardFocus: [
               { label: 'Compartment whose control will be used', box: choice.box },
