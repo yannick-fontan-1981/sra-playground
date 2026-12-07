@@ -1,6 +1,6 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
-import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { observedCommandLabel } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
 
@@ -116,6 +116,49 @@ function measuredShifts(before: Sample, after: Sample): number[] | null {
     return delta > old.length / 2 ? delta - old.length : delta;
   });
   return shifts.every(shift => shift !== null) ? shifts as number[] : null;
+}
+
+function measuredSelectedShift(layout: Layout, sample: Sample, nextRows: NativeRows) {
+  const next = readSample(nextRows, layout);
+  if (!next || next.selected !== sample.selected) return null;
+  const shifts = measuredShifts(sample, next);
+  const delta = shifts?.[sample.selected];
+  if (!shifts || (delta !== -1 && delta !== 1)
+    || shifts.some((shift, i) => i !== sample.selected && shift !== 0)) return null;
+  return { next, delta };
+}
+
+function hasProfileControls(observation: NativeObservation): boolean {
+  const commands = observation.available_action_refs;
+  return commands.includes('ACTION3') && commands.includes('ACTION4')
+    && commands.includes('ACTION6') && !commands.includes('ACTION1');
+}
+
+/** Describe a public measurement already used to learn the selected direction. */
+export function observeMeasuredProfileDirection(before: NativeObservation, command: NativeCommand,
+  rows: NativeRows, returned: NativeRows, frames: readonly NativeRows[]) {
+  if (!directions.test(command.action_ref) || !hasProfileControls(before)
+    || rows.length !== returned.length || rows[0]?.length !== returned[0]?.length) return undefined;
+  const measured = measure(rows);
+  if (!measured) return undefined;
+  const { layout, sample } = measured;
+  const shift = measuredSelectedShift(layout, sample, returned);
+  if (!shift || !equal(gaugeTargets(returned, layout.bottom + 1, returned[layout.bottom + 1]![0]!), layout.gauges)) return undefined;
+  const pattern = sample.selected + 1;
+  const motion = sample.profiles[sample.selected]!.length === 2
+    ? `Pattern ${pattern} matches a one-column shift. Either direction gives the same visible pattern at this repeat length.`
+    : `Pattern ${pattern} matches a one-column shift ${shift.delta > 0 ? 'right' : 'left'}.`;
+  const from = gaugeReadings(layout, sample.totals), to = gaugeReadings(layout, shift.next.totals);
+  const gauges = layout.gauges.length === 1 ? 'The gauge' : 'From left to right, the gauges';
+  const readings = from === to ? `${gauges} stayed at ${from} pixels.`
+    : `${gauges} changed from ${from} to ${to} pixels.`;
+  const resolutionAnimation = observedTrackedRegions(frames, returned, [
+    { label: 'Band of repeating patterns', box: [0, layout.top, returned[0]!.length - 1, layout.bottom - 1] },
+    ...layout.gauges.map(({ box: [left, , right, bottom] }) =>
+      ({ label: 'Gauge and marked target', box: [left, layout.bottom + 1, right, bottom] as NativeBox })),
+  ]);
+  return { reviewEvidence: `${motion} It stayed selected. The other measured patterns stayed the same. ${readings}`,
+    ...(resolutionAnimation ? { resolutionAnimation } : {}) };
 }
 
 function totalsAfter(layout: Layout, sample: Sample, shifts: number[]): number[] {
@@ -253,8 +296,7 @@ export function createSicPeriodicProfileAlignment(): NativeFamily<Proposal> {
   return {
     id: periodicProfileAlignmentId,
     observePublicOutcome(before, after, action, first, second, frames = []) {
-      if (!before.available_action_refs.includes('ACTION3') || !before.available_action_refs.includes('ACTION4')
-        || !before.available_action_refs.includes('ACTION6') || before.available_action_refs.includes('ACTION1')
+      if (!hasProfileControls(before)
         || (!directions.test(action.action_ref) && (action.action_ref !== 'ACTION6' || (action.data.y ?? Infinity) > 6))) return;
       const measured = measure(first);
       if (!measured) return;
@@ -270,10 +312,9 @@ export function createSicPeriodicProfileAlignment(): NativeFamily<Proposal> {
         return;
       }
       if (before.level_epoch !== after.level_epoch || !directions.test(action.action_ref)) return;
-      const next = readSample(second, layout), shifts = next && measuredShifts(sample, next);
-      if (shifts && next!.selected === sample.selected && Math.abs(shifts[sample.selected]!) === 1
-        && shifts.every((shift, i) => i === sample.selected || shift === 0)) {
-        known = { ...known, [action.action_ref]: shifts[sample.selected]! };
+      const shift = measuredSelectedShift(layout, sample, second);
+      if (shift) {
+        known = { ...known, [action.action_ref]: shift.delta };
         refs = [...refs.slice(-3), after.observation_ref];
       }
     },

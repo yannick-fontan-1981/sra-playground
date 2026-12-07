@@ -85,6 +85,7 @@ import { centeredToolRegion, dockingDistance, findPanelDock, measureAlignedTool,
 import { comparePanelSupportAccess } from './panel-access-comparison.ts';
 import { planPanelBridge, type PanelBridgeTarget } from './panel-bridge-planning.ts';
 import { explainInputChoice, observeInputMovement } from './observed-command-explanation.ts';
+import { observeMeasuredProfileDirection } from './periodic-profile-alignment.ts';
 
 export const publicInputExplorationId = 'sic_public_input_exploration';
 export const projectedPublicEffectsGroup = 'test_projected_public_effect';
@@ -2575,7 +2576,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation && !crossingAnimation
           && before.level_epoch === after.level_epoch && before.state === after.state && before.frame_hash !== after.frame_hash
           && /^ACTION[1-4]$/.test(command.action_ref)
-        ? observeInputMovement(rows, afterRows, frames ?? [], before.palette ?? []) : undefined;
+        ? observeMeasuredProfileDirection(before, command, rows, afterRows, frames ?? [])
+          ?? observeInputMovement(rows, afterRows, frames ?? [], before.palette ?? []) : undefined;
       return completion ? { ...completion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}),
         ...(resolutionFinding ? { resolutionFinding } : {}),
         ...(checkedAnimation ? { resolutionAnimation: checkedAnimation } : {}), ...accessAnimation, ...visibleMovement };
