@@ -93,11 +93,14 @@ function nextGripMilestone(legs: readonly GripLeg[], index: number) {
     const before = legs[i - 1]!.expected, { input, expected } = legs[i]!;
     const when = `${i - index} more ${i - index === 1 ? 'command' : 'commands'}`;
     if (input === 'ACTION5') {
-      if (before.held) return `In ${when}, the plan leaves the carried obstacle at ${location(before.held)}.`;
-      if (expected.held) return `In ${when}, the plan picks up the movable obstacle at ${location(expected.held)}.`;
+      if (before.held) return { index: i, destination: `Stance to set down the obstacle at ${location(before.held)}`,
+        why: `In ${when}, the plan leaves the carried obstacle at ${location(before.held)}.` };
+      if (expected.held) return { index: i, destination: `Stance to pick up the obstacle at ${location(expected.held)}`,
+        why: `In ${when}, the plan picks up the movable obstacle at ${location(expected.held)}.` };
     }
     if (expected.peers.length < before.peers.length) {
-      return `In ${when}, the model projects a contact at ${location(expected.actor)} that leaves ${countVisibleTargets(expected.peers)}.`;
+      return { index: i, destination: `Possible contact at ${location(expected.actor)}`,
+        why: `In ${when}, the model projects a contact at ${location(expected.actor)} that leaves ${countVisibleTargets(expected.peers)}.` };
     }
   }
   return undefined;
@@ -138,7 +141,10 @@ function explainGripStep(previous: GripState, legs: readonly GripLeg[], index: n
   const next = nextGripMilestone(legs, index);
   const route = startsRoute && legs.length > 1
     ? `This is the shortest route SIC found under the retreat model, with ${legs.length} commands to reach all the targets.` : '';
-  const whyWithNext = (why: string) => [route, why, next].filter(Boolean).join(' ');
+  const whyWithNext = (why: string) => [route, why, next?.why].filter(Boolean).join(' ');
+  const path = next ? [previous.actor, ...legs.slice(index, next.index + 1).map(leg => leg.expected.actor)] : [];
+  const projection = next && path.some(point => !same(point, previous.actor))
+    ? { projectedPaths: { destination: next.destination, paths: [path] } } : {};
   if (input === 'ACTION5' && previous.held) {
     const released = previous.held;
     const later = legs.slice(index + 1);
@@ -151,20 +157,27 @@ function explainGripStep(previous: GripState, legs: readonly GripLeg[], index: n
     return {
       why: whyWithNext(`The selected route puts the carried obstacle down at ${location(released)}.${purpose}`),
       expected: `Check that the obstacle remains on ${location(released)} and has its free appearance.`,
+      ...projection,
     };
   }
   if (input === 'ACTION5' && expected.held) return {
     why: whyWithNext(`The obstacle at ${location(expected.held)} is within reach. The selected route uses it while moving toward the targets.`),
     expected: `Check for the change of appearance of the obstacle at ${location(expected.held)} when it becomes carried.`,
+    ...projection,
   };
   const landing = location(expected.actor);
   const contact = expected.peers.length < previous.peers.length;
+  const gapBefore = Math.min(...previous.peers.map(target => dist(previous.actor,target))) / terrain.pitch;
+  const gapAfter = Math.min(...expected.peers.map(target => dist(expected.actor,target))) / terrain.pitch;
+  const gap = !contact && gapBefore !== gapAfter && Number.isInteger(gapBefore) && Number.isInteger(gapAfter)
+    ? ` The projected distance to the nearest target goes from ${gapBefore} to ${gapAfter} ${gapAfter === 1 ? 'square' : 'squares'}.` : '';
   const why = contact ? `The controlled piece can reach ${landing}, where the model predicts the target will have no free square to retreat to.`
     : expected.held ? `The model finds room for the controlled piece at ${landing} and the carried obstacle at ${location(expected.held)}.`
       : `The selected route goes through ${landing} while accounting for the targets’ projected positions.`;
   return {
-    why: whyWithNext([why, contact && describeBlockedRetreat(previous, expected, terrain)].filter(Boolean).join(' ')),
+    why: whyWithNext([why + gap, contact && describeBlockedRetreat(previous, expected, terrain)].filter(Boolean).join(' ')),
     expected: `Check the controlled piece at ${landing}.${expected.held ? ` Check the carried obstacle at ${location(expected.held)}.` : ''} The model predicts ${countVisibleTargets(expected.peers)}.`,
+    ...projection,
   };
 }
 

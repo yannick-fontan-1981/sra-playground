@@ -14,6 +14,7 @@ export type ProgramEdit = { before: NativeRows; after: NativeRows; epoch: number
 export type ProgramWitness = { model: OccurrenceRecord; epoch: number; evidence: string[]; continued?: boolean };
 type Display = { member_box: NativeBox; member_size: number[]; limit: number };
 export type RetainedProgram = { word: number[]; display: Display; roundBase?: number[] };
+type ProgramOption = { region: NativeBox | null; checked: number; cost: { edits: number; runs: number } | null };
 export type ProgramChoice = {
   kind: 'bind_program_bearer' | 'compose_observed_program' | 'run_verified_program' | 'remove_program_operator' | 'probe_respondent_programs';
   action: NativeCommand;
@@ -32,6 +33,7 @@ export type ProgramChoice = {
   markedTerrain?: NativeBox[];
   roundBase?: number[];
   searchCost?: { edits: number; runs: number; deadlineReached: boolean };
+  searchAlternatives?: ProgramOption[];
   prepareReturnProbe?: true;
 };
 
@@ -93,23 +95,38 @@ export function chooseObservedProgram(witness: ProgramWitness, rows: NativeRows,
   const targets = world.filter(object => object !== owner);
   const field = targets.length && programSurface(rows, model, world, owner.base);
   if (!field) return null;
+  const considered = new Map<number | undefined, { checked: number; cost: ProgramOption['cost'] }>();
   const result = searchProgram(word, owner.base, targets, model, field, {
     max_new_actions: Math.min(remaining, 12), deadline: deadlineMs / 1000,
     insertable_labels: activeControls.map(control => control.color),
+    observe_word(firstEdit, cost) {
+      const option = considered.get(firstEdit) ?? { checked: 0, cost: null };
+      option.checked++;
+      const prior = option.cost;
+      if (cost && (!prior || cost.edits + cost.runs < prior.edits + prior.runs
+        || cost.edits + cost.runs === prior.edits + prior.runs && cost.edits < prior.edits)) option.cost = cost;
+      considered.set(firstEdit, option);
+    },
   });
   const plan = result.status === 'proposed' ? result.plan : result.best;
   if (!plan) return null;
   const searchCost = { edits: plan.edits.length as number, runs: plan.prediction.turns.length as number,
     deadlineReached: result.status === 'level_deadline' };
+  const searchAlternatives = [...considered].flatMap<ProgramOption>(([label, option]) => {
+    if (label === plan.edits[0]) return [];
+    if (label === undefined) return [{ region: null, ...option }];
+    const sites = activeControls.filter(control => control.color === label);
+    return sites.length === 1 ? [{ region: sites[0]!.bbox as NativeBox, ...option }] : [];
+  });
   const actor = wordBounds(owner, model);
   const affected = targets.map(target => wordBounds(target, model));
   if (plan.edits.length) {
     const offered = insert(plan.edits[0], 'compose_observed_program', actor);
-    return offered && { ...offered, affected, next: owner.base, searchCost };
+    return offered && { ...offered, affected, next: owner.base, searchCost, searchAlternatives };
   }
   const turn = plan.prediction.turns[0];
   return { kind: 'run_verified_program', action: { action_ref: model.command_ref, data: {} }, region: null, word, display,
-    actor, sceneMembers, affected, next: turn.base, searchCost,
+    actor, sceneMembers, affected, next: turn.base, searchCost, searchAlternatives,
     forecast: targets.map((target, index) => ({ base: target.base, remaining: turn.remaining[index] })) };
 }
 

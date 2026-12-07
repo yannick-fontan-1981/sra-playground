@@ -77,7 +77,7 @@ import { canReachPanelMarker, confirmsPanelTranslation, containsBox, learnPanelD
   type PanelTerrain, type PanelTerrainStep, type PanelWalker, type TerrainProjection } from './panel-context-probe.ts';
 import { sameLandingPixels } from './plan-step.ts';
 import { measureReturningAnimation } from './observed-animation.ts';
-import { observeFinalInputReaction, observedCompletionFrame } from './completion-evidence.ts';
+import { observeFinalInputReaction, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { centeredToolRegion, dockingDistance, findPanelDock, measureAlignedTool, measurePanelTransport, panelToolTranslation,
@@ -2498,12 +2498,27 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       if (!completion) reviewEvidence ??= (proposal.repeatedProbe ? observeRepeatedClick(proposal.repeatedProbe, rows, afterRows) : undefined)
         ?? observeSharedTrialReturn(before, after, command, rows, afterRows);
       const resolutionFinding = !completion ? checkPanelToolMove(proposal, rows, afterRows) : undefined;
-      const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation
+      const outline = proposal.landingOutline;
+      const peer = proposal.landingPeer;
+      const crossingSites = reflected ? [
+        { label: 'Starting solid piece', box: reflected.source },
+        { label: 'Diagonal piece', box: reflected.pivot },
+        { label: 'Formed foothold', box: reflected.landing },
+      ] : outline ? [
+        { label: 'Starting position', box: outline.actor },
+        { label: 'Outlined landing tested', box: outline.landing },
+      ] : peer ? [
+        { label: 'Previously selected piece', box: peer.selected },
+        { label: 'Piece whose selection was tested', box: peer.candidate },
+      ] : [];
+      const crossingAnimation = crossingSites.length ? observedTrackedRegions(frames ?? [], afterRows, crossingSites) : undefined;
+      const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation && !crossingAnimation
           && before.level_epoch === after.level_epoch && before.state === after.state && before.frame_hash !== after.frame_hash
           && /^ACTION[1-4]$/.test(command.action_ref)
         ? observeInputMovement(rows, afterRows, frames ?? [], before.palette ?? []) : undefined;
       return completion ? { ...completion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}),
-        ...(resolutionFinding ? { resolutionFinding } : {}), ...accessAnimation, ...visibleMovement };
+        ...(resolutionFinding ? { resolutionFinding } : {}),
+        ...(crossingAnimation ? { resolutionAnimation: crossingAnimation } : {}), ...accessAnimation, ...visibleMovement };
     },
     requestedStopReason(observation) {
       if (state.fieldLoss?.ref === observation.observation_ref) {
