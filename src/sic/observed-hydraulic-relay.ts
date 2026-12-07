@@ -123,6 +123,13 @@ async function planHeldSpan(model:RelayModel,pose:RelayState,control:number,
     }});
     if(steps?.length)return {steps,purpose:'cross_on_held_platforms_and_test_control',trial:target};
   }
+  if(model.exchanges?.some(Boolean)&&!model.goals.includes(pose.actors[courier]!)){
+    const arrival=(state:RelayState)=>Math.min(...model.goals.map(goal=>distance(state.actors[courier]!,goal)));
+    const steps=await findRelayPlan({...held,observedTargets:model.goals},pose,{...execution,maxNodes:3500,objective:{
+      accept:state=>arrival(state)===0,rank:arrival,
+    }});
+    if(steps?.length)return {steps,purpose:'cross_while_the_observed_platforms_are_held'};
+  }
   if(!span.every(cell=>pose.loads.includes(cell))){
     const estimates=new Map<string,number>();
     const estimate=(state:RelayState)=>{

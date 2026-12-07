@@ -117,6 +117,8 @@ function reflection(m:RelayModel,s:RelayState):{state:RelayState;keys:number[]}|
   if(state)return {state,keys:[...transfers.values()]};
 }
 
+export const forecastRelayReflection = (model:RelayModel,state:RelayState):number[] => reflection(model,state)?.keys??[];
+
 function jointMoves(model: RelayModel, state: RelayState, start: number, axis: number,
   ranges: NonNullable<RelayModel['jointMotion']>[number]) {
   const moving = new Map([[start, start + axis]]);
