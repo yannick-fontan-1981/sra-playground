@@ -96,12 +96,16 @@ function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, se
       guard: `Place the selected piece at ${destination} to hold back a competing arrival at the junction.`,
       clear_route: `Move the selected piece to ${destination} so it leaves the projected route clear.`,
       expose_link: `Move the selected piece to ${destination} to expose the link under it.`,
-      contact: `Approach the outlined piece at ${destination}. Taking control of it is the next step of the preparation.`,
+      contact: preparation?.reveal
+        ? `Approach the outlined piece at ${destination} to take control during the setup for uncovering the link at ${tilePosition(preparation.reveal)}.`
+        : `Approach the outlined piece at ${destination}. Taking control of it is the next step of the preparation.`,
     }[milestone.kind];
     const distance = milestone.moves ? ` This part of the plan takes ${milestone.moves} ${milestone.moves === 1 ? 'move' : 'moves'} from here.` : '';
     return { purpose, why: why + distance, expected: transfersFocus
       ? `Check that focus transfers to the outlined piece at ${destination}.`
       : `Check whether the selected piece reaches ${landing}.`,
+      ...(milestone.path ? { projectedPaths: { destination,
+        paths: [milestone.path.map(([x, y]): NativePoint => [x + 1, y + 1])] } } : {}),
       boardFocus: [{ label: 'Selected piece before this move', box: square(start) },
         { label: 'Next destination in the preparation', box: square(milestone.at) }] };
   }

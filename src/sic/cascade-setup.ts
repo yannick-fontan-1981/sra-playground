@@ -184,11 +184,14 @@ export function planCascadeSetup(board: Board, guards: readonly CascadePeer[], b
 }
 
 type Step = { at: NativePoint; index: number | null };
-export type CascadeMilestone = { at: NativePoint; kind: 'focus' | 'contact' | 'relay' | 'guard' | 'clear_route' | 'expose_link'; moves?: number };
-type Position = { peers: NativePoint[]; active: number; depth: number; first: Step | null; milestone?: CascadeMilestone };
+export type CascadeMilestone = { at: NativePoint; kind: 'focus' | 'contact' | 'relay' | 'guard' | 'clear_route' | 'expose_link';
+  moves?: number; path?: readonly NativePoint[] };
+type Walk = { at: NativePoint; first: Step | null; depth: number; from?: Walk };
+type Position = { peers: NativePoint[]; active: number; depth: number; first: Step | null;
+  milestone?: Omit<CascadeMilestone, 'path'> & { from?: Walk } };
 
 export function placeCascadePeers(peers: readonly CascadePeer[], active: number, guardMark: number, prep: CascadePreparation, pitch: number,
-  tiles: readonly CascadeTile[], shouldStop: () => boolean, canCycleFocus = false) {
+  tiles: readonly CascadeTile[], shouldStop: () => boolean, canCycleFocus = false): { step: Step | null; milestone?: CascadeMilestone } | null {
   const clear = new Set(tiles.map(tile => key(tile.at)));
   const guardIndices = peers.flatMap((peer, i) => peer.mark === guardMark ? [i] : []);
   const bridgeIndex = peers.findIndex(peer => peer.mark !== guardMark);
@@ -221,19 +224,20 @@ export function placeCascadePeers(peers: readonly CascadePeer[], active: number,
   }
   function travelToContact(position: Position) {
     const start = position.peers[position.active]!;
-    const frontier: { at: NativePoint; first: Step | null; depth: number }[] = [{ at: start, first: null, depth: 0 }];
+    const frontier: Walk[] = [{ at: start, first: null, depth: 0 }];
     const visited = new Set([key(start)]);
     const parking = route.has(key(start)) ? directions.map(dir => offset(start, dir, pitch)).filter(at => !route.has(key(at))) : [];
     const goalCells = prep.setup ? position.active === bridgeIndex ? [prep.setup.gap] : [...prep.setup.guards, ...parking]
       : same(start, prep.reveal) ? parking : [];
-    for (const { at, first, depth } of frontier) for (const [index, direction] of directions.entries()) {
+    for (const head of frontier) for (const [index, direction] of directions.entries()) {
+      const { at, first, depth } = head;
       const next = offset(at, direction, pitch), id = key(next);
       if (!clear.has(id) || visited.has(id)) continue;
       const selected = position.peers.findIndex(peer => same(peer, next));
       const step = first ?? { at: next, index };
       if (selected < 0) {
         visited.add(id);
-        frontier.push({ at: next, first: step, depth: depth + 1 });
+        frontier.push({ at: next, first: step, depth: depth + 1, from: head });
       }
       if (selected < 0 && !goalCells.some(goal => same(goal, next))) continue;
       const places = position.peers.slice();
@@ -241,7 +245,7 @@ export function placeCascadePeers(peers: readonly CascadePeer[], active: number,
       const kind = selected >= 0 ? 'contact' : !prep.setup ? 'expose_link' : position.active === bridgeIndex ? 'relay'
         : prep.setup.guards.some(goal => same(goal, next)) ? 'guard' : 'clear_route';
       enqueue({ peers: places, active: selected < 0 ? position.active : selected, depth: position.depth + depth + 1,
-        first: position.first ?? step, milestone: position.milestone ?? { at: next, kind, moves: depth + 1 } });
+        first: position.first ?? step, milestone: position.milestone ?? { at: next, kind, moves: depth + 1, from: head } });
       // Going around a peer can leave the focused piece in a better position for the next move.
     }
   }
@@ -250,7 +254,14 @@ export function placeCascadePeers(peers: readonly CascadePeer[], active: number,
     const rank = Math.min(...queue.keys()), bucket = queue.get(rank)!, current = bucket.pop()!;
     if (!bucket.length) queue.delete(rank);
     if (seen.get(keyPosition(current)) !== current.depth) continue;
-    if (!score(current)) return { step: current.first, milestone: current.milestone };
+    if (!score(current)) {
+      const milestone = current.milestone;
+      if (!milestone?.from) return { step: current.first, milestone };
+      const { from, ...goal } = milestone;
+      const path = [goal.at];
+      for (let point: Walk | undefined = from; point; point = point.from) path.push(point.at);
+      return { step: current.first, milestone: { ...goal, path: path.reverse() } };
+    }
     if (canCycleFocus) for (const [index, at] of current.peers.entries()) {
       if (index === current.active) continue;
       enqueue({ ...current, active: index, depth: current.depth + current.peers.length - 1,
