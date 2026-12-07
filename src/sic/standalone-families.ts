@@ -120,7 +120,7 @@ import { learnMaterialAssemblyId, materialAssemblyId } from './material-assembly
 
 export const standalonePlanningGroups = [
   { id: observedPressureRecoveryGroup, families: [frameContactTrialId, verifyOrderedFeedbackId, observedActorCompositionId, publicInputExplorationId, receptionAccessId, observedRouteInterventionId, observedCarrierReductionId, markedCompartmentFlowId, verifyContactOrderId, navigateRevealedGridId, legendRecolorId] },
-  { id: observedMechanicsGroup, families: [frameContactTrialId, markedCollectionId, visibleConfigurationCoverageId, markedCompartmentFlowId, animationContactId,
+  { id: observedMechanicsGroup, families: [frameContactTrialId, observedActorCompositionId, markedCollectionId, visibleConfigurationCoverageId, markedCompartmentFlowId, animationContactId,
     observedRelayRouteId, observedPrefixQuotasId, observedCarrierReductionId, observedLinePlacementId, observedPolePairId, verifyPreviewPlacementId, learnTransportAccessId,
     learnTurnPostsId, learnDirectionalReceptionId, verifyOrderedFeedbackId,
     verifyInventoryTransferId, learnInventoryTransferId, chartRouteId, framedContactId, coupledGaugeRouteId, reproduceCueId, arrangeTurnPostsId, directionalReceptionId, pairedPassageId,

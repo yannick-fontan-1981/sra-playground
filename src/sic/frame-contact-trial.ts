@@ -39,7 +39,7 @@ function fits(rows: NativeRows, [l, t, r, b]: NativeBox): boolean {
   return l >= 0 && t >= 0 && b < rows.length && r < (rows[0]?.length ?? 0);
 }
 
-export function findFrameContactTrial(rows: NativeRows, palette: readonly string[], allowed: readonly string[]): FrameContactTrial | null {
+export function findFrameContactTrial(rows: NativeRows, palette: readonly string[], allowed: readonly string[], minimumPeers = 1): FrameContactTrial | null {
   const grid = inferFrameRoleGrid(rows);
   const roles = grid && proposeFrameRoles(rows, palette, grid);
   if (!grid || !roles || !roles.cursor || !roles.floor) return null;
@@ -49,9 +49,10 @@ export function findFrameContactTrial(rows: NativeRows, palette: readonly string
   const activeBody = [...cursor.motif.colors].filter(color => color !== floor.color && color !== cursor.highlight);
   // A highlight over the same body colors can be another appearance of the same sprite.
   // Require evidence of a distinct similar actor before trying this opening on its behalf.
-  if (!activeBody.length || !roles.selectable.some(motif => motif !== cursor.motif
+  const peers = roles.selectable.filter(motif => motif !== cursor.motif
     && activeBody.every(color => !motif.colors.has(color))
-    && silhouette(motif.pixels).every((ink, index) => ink === activeSilhouette[index]))) return null;
+    && silhouette(motif.pixels).every((ink, index) => ink === activeSilhouette[index]));
+  if (!activeBody.length || peers.length < minimumPeers) return null;
   const [x, y] = cursor.motif.position;
   const actor: NativeBox = [x, y, x + grid.cellWidthPx - 1, y + grid.cellHeightPx - 1];
   const neighbours = directions.flatMap(({ action_ref, dx, dy }) => {

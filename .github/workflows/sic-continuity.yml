@@ -152,9 +152,53 @@ jobs:
           overwrite: true
           retention-days: 7
 
+  observed-actor-campaigns:
+    name: Complete actor campaign / ${{ matrix.game }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        game: [SS08, SS09]
+    env:
+      GAME: ${{ matrix.game }}
+      SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Verify all eight official levels in one SIC session
+        run: |
+          mkdir -p actor-campaign
+          node scripts/check-sic-chronological.mjs "$GAME" 8 actor-campaign/result.jsonl 1 sic
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const run = JSON.parse(readFileSync('actor-campaign/result.jsonl', 'utf8'));
+          assert.equal(run.code, process.env.GAME);
+          assert.equal(run.mode, 'sic');
+          assert.equal(run.parallelWorkers, 1);
+          assert.equal(run.reason, 'target_levels_completed');
+          assert.equal(run.levels, 8);
+          assert.equal(run.actions, run.authority);
+          assert.deepEqual(run.levelStats.map(row => row.level), [1, 2, 3, 4, 5, 6, 7, 8]);
+          assert.ok(run.levelStats.every(row => row.won && row.actions <= row.budget.actions && row.activeMs <= row.budget.activeTimeMs));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: observed-actor-${{ github.sha }}-${{ matrix.game }}
+          path: actor-campaign/
+          retention-days: 7
+
   executed-series:
     name: Executed series and final reconciliation
-    needs: [contracts, cohort-replays]
+    needs: [contracts, cohort-replays, observed-actor-campaigns]
     if: always()
     runs-on: ubuntu-24.04
     # Only artifact checks and deterministic physical verification run here.
@@ -163,10 +207,12 @@ jobs:
       - name: Require successful contracts and every replay
         env:
           CONTRACTS_RESULT: ${{ needs.contracts.result }}
+          ACTOR_CAMPAIGNS_RESULT: ${{ needs.observed-actor-campaigns.result }}
           REPLAYS_RESULT: ${{ needs.cohort-replays.result }}
         run: |
           test "$CONTRACTS_RESULT" = success
           test "$REPLAYS_RESULT" = success
+          test "$ACTOR_CAMPAIGNS_RESULT" = success
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}

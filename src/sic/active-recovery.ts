@@ -1,3 +1,4 @@
+import { sicObservedRecoverableSupportRoute } from '../logos-engine/v6-native-types.ts';
 import { symbolicDigest } from '../logos-engine/v6-hash.ts';
 import { compileStrategyGraph, type StrategyFact } from './strategy-agenda.ts';
 import { compileFrontierConfiguration, defaultFrontierConfiguration, type FrontierConfiguration } from './frontier-configuration.ts';
@@ -119,8 +120,8 @@ export function contactSituation(choice: { needId: string; evidence: readonly [s
   return { id: 'sic-situation:' + symbolicDigest([contactRecoveryGraph.id, choice.needId]), revision: observationRef, facts };
 }
 
-export function isRecoveryStop(reason: unknown): reason is 'sic_recovery_shadow' | 'rooted_cell_access_unresolved' {
-  return reason === 'sic_recovery_shadow' || reason === 'rooted_cell_access_unresolved';
+export function isRecoveryStop(reason: unknown): reason is 'sic_recovery_shadow' | 'rooted_cell_access_unresolved' | typeof sicObservedRecoverableSupportRoute {
+  return reason === 'sic_recovery_shadow' || reason === 'rooted_cell_access_unresolved' || reason === sicObservedRecoverableSupportRoute;
 }
 
 type ReturnWitness = {
