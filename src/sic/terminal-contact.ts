@@ -1,5 +1,5 @@
 import type { NativeBox, NativeCommand, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { encloseReturnRegions, measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { add, diff, same, size, type XY } from './access-terrain.ts';
 import { aligned, type PartMotion } from './controlled-parts.ts';
 import { cellMatches, spatialControls, surfaceFromVisits } from './calibrate-spatial-controls.ts';
@@ -7,7 +7,7 @@ import { visualLayout, type PreviewLearning, type VisualLayout } from './witness
 import type { Memory, Experiment } from './preparation-experiments.ts';
 import type { SituatedWitness } from './situated-preparation.ts';
 import { observedPatternArrival, projectedMoveBetween } from './completion-evidence.ts';
-import { publicCompletionFrames } from './observed-role-completion.ts';
+import { observeScopedWinningReaction, publicCompletionFrames } from './observed-role-completion.ts';
 
 export type TerminalContact = {
   actor: string;
@@ -104,13 +104,29 @@ export function reviewPreparedContact(trial: Experiment, before: NativeObservati
   const projectedMove = Number.isInteger(dx) && Number.isInteger(dy)
     && destination[0] >= 0 && destination[1] >= 0 && destination[2] < rows[0]!.length && destination[3] < rows.length
     ? projectedMoveBetween(oldBody.bbox, destination, 'Projected move onto the mark') : undefined;
+  const preparation = `Before the winning action, the piece was one projected move from the visible mark${location}.`;
+  const uncertainty = 'The contact remains unverified in the return.';
+  if (visibleMark && projectedMove) {
+    const scope = encloseReturnRegions(oldBody.bbox, [visibleMark.bbox, destination]);
+    const reaction = observeScopedWinningReaction(before, after, rows, returned, frames, [scope],
+      [oldBody.bbox, destination, visibleMark.bbox]);
+    if (reaction) {
+      const frame = frames[reaction.resolutionCompletion.frameIndex]!;
+      const startChanges = measureChangedRegions(rows, frame, [], oldBody.bbox).totalPixels;
+      const landingChanges = measureChangedRegions(rows, frame, [], destination).totalPixels;
+      const changed = (pixels: number) => pixels ? `${pixels} ${pixels === 1 ? 'pixel changed' : 'pixels changed'}` : 'the pixels kept their earlier appearance';
+      return { resolutionCompletion: { ...reaction.resolutionCompletion, focus: [
+        { label: 'Starting footprint', box: oldBody.bbox }, { label: 'Projected contact', box: destination },
+      ] }, reviewEvidence: `${preparation} In this image, ${changed(startChanges)} at the start. At the projected contact, ${changed(landingChanges)}. ${uncertainty}` };
+    }
+  }
   return {
     ...(visibleMark ? { resolutionCompletion: { frameIndex: null, effectOnly: true as const,
       bounds: encloseReturnRegions(oldBody.bbox, projectedMove ? [visibleMark.bbox, destination] : [visibleMark.bbox]),
       focus: [{ label: 'Controlled piece before the move', box: oldBody.bbox }, { label: 'Visible target mark', box: visibleMark.bbox }],
       ...(projectedMove ? { projectedMove } : {}),
     } } : {}),
-    reviewEvidence: `The last board shows the controlled piece one projected move from the visible mark${location}. The contact itself remains unverified in the animation.`,
+    reviewEvidence: `${preparation} ${uncertainty}`,
   };
 }
 
