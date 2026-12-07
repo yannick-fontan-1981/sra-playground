@@ -1,15 +1,17 @@
-import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBoardFocus, NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { GeometricComponent } from '../logos-engine/v6-native-observer.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 
 export function repeatedRectangleSize(part: GeometricComponent): string | null {
   const [left, top, right, bottom] = part.bbox;
   return part.rectangular && right > left && bottom > top ? `${right - left},${bottom - top}` : null;
 }
 
-const boardSitePosition = ([l, t, r, b]: NativeBox) => `board position (${Math.round((l + r) / 2)}, ${Math.round((t + b) / 2)})`;
+export const repeatedSitePosition = ([l, t, r, b]: NativeBox) =>
+  boardPixelLocation(Math.round((l + r) / 2), Math.round((t + b) / 2));
 
 export function observedRepeatedInputChange(before: NativeRows, after: NativeRows, target: NativeBox,
-  sites: readonly NativeBox[], peers: string, position = boardSitePosition): string | undefined {
+  sites: readonly NativeBox[], peers: string, position = repeatedSitePosition) {
   if (!sites.length || before.length !== after.length || !before.every((row, y) => row.length === after[y]?.length)) return undefined;
   const changedWithin = ([l, t, r, b]: NativeBox) => {
     for (let y = t; y <= b; y++) for (let x = l; x <= r; x++) if (before[y]?.[x] !== after[y]?.[x]) return true;
@@ -22,9 +24,19 @@ export function observedRepeatedInputChange(before: NativeRows, after: NativeRow
     ? `${changed.length} of the ${sites.length} other ${peers} showed a change at their original positions, including ${examples}.`
     : `The ${sites.length} other ${peers} looked the same at their original positions.`;
   const compared = [target, ...sites];
-  const outsideChanged = before.some((row, y) => row.some((ink, x) => ink !== after[y]![x]
-    && !compared.some(([l, t, r, b]) => x >= l && x <= r && y >= t && y <= b)));
-  return `${clicked} ${comparison}${outsideChanged ? ' The settled board changed outside these positions.' : ''}`;
+  let outside: NativeBox | undefined;
+  before.some((row, y) => row.some((ink, x) => {
+    if (ink === after[y]![x] || compared.some(([l, t, r, b]) => x >= l && x <= r && y >= t && y <= b)) return false;
+    outside = [x, y, x, y];
+    return true;
+  }));
+  const observed = `${clicked} ${comparison}${outside ? ' The settled board changed outside these positions.' : ''}`;
+  const focus: NativeBoardFocus[] = [{ label: 'Clicked spot', box: target }];
+  focus.push(...changed.slice(0, 2).map(box => ({ label: 'Changed matching site', box })));
+  const unchanged = sites.find(box => !changed.includes(box));
+  if (unchanged) focus.push({ label: 'Unchanged matching site', box: unchanged });
+  if (outside && focus.length < 4) focus.push({ label: 'Visible change elsewhere', box: outside });
+  return { observed, focus };
 }
 
 export function repeatedInputTargets(components: readonly GeometricComponent[], covered: ReadonlySet<GeometricComponent>, limit: number) {

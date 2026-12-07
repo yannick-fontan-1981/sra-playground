@@ -1,6 +1,6 @@
 import { maximumCommittedActions } from './plan-step.ts';
 import { exactJointPath, jointLayers, jointStatePair, measureJointTransport, type JointScene } from '../logos-engine/v6-joint-transport.ts';
-import type { NativeBox, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeCompletionWitness, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
@@ -283,6 +283,7 @@ export function createSicTransportContact(family = transportContactId): NativeFa
           evidence: [state.pushRef, ...state.evidence.slice(-3), after.observation_ref], inputRefs: state.inputRefs };
       }
       let finishExplanation: string | undefined;
+      let lastArrangement: NativeCompletionWitness | undefined;
       const total = geometry.targets.length, occupied = sitesOccupied(geometry, leg.before[1]);
       if (won && leg.push && total > 0 && occupied === total - 1 && sitesOccupied(geometry, leg.predicted[1]) === total) {
         const bounds = encloseReturnRegions(sprite(geometry, leg.before[0]), geometry.targets.map(point => sprite(geometry, point)));
@@ -295,10 +296,24 @@ export function createSicTransportContact(family = transportContactId): NativeFa
         if (witness) return { events: [], resolutionCompletion: witness,
           reviewEvidence: 'The winning animation shows every marked site occupied after the last push.' };
         const remaining = geometry.targets.find(target => !leg.before[1].some(body => equal(body, target)))!;
-        finishExplanation = `Before the push, ${occupied} of ${total} marked sites were occupied. The push targeted the empty mark at ${transportSquare(remaining)}. The return leaves its occupancy unverified.`;
+        const pushedFrom = leg.before[1].find(body => equal(body, leg.predicted[0])
+          && !leg.predicted[1].some(next => equal(next, body)));
+        if (pushedFrom) {
+          const focus = [
+            { label: 'Controlled piece before the push', box: sprite(geometry, leg.before[0]) },
+            { label: 'Piece lined up for the push', box: sprite(geometry, pushedFrom) },
+            { label: 'Last empty mark before the push', box: sprite(geometry, remaining) },
+          ];
+          lastArrangement = { frameIndex: null, effectOnly: true,
+            bounds: encloseReturnRegions(bounds, [focus[1]!.box]), focus };
+        }
+        finishExplanation = `Before the push, ${occupied} of ${total} marked sites were occupied. ${pushedFrom
+          ? `The piece at ${transportSquare(pushedFrom)} was lined up with the empty mark at ${transportSquare(remaining)}.`
+          : `The push targeted the empty mark at ${transportSquare(remaining)}.`} The return leaves its occupancy unverified.`;
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
-        return { events: [], ...(finishExplanation ? { reviewEvidence: finishExplanation } : {}) };
+        return { events: [], ...(finishExplanation ? { reviewEvidence: finishExplanation } : {}),
+          ...(lastArrangement ? { resolutionCompletion: lastArrangement } : {}) };
       }
       if (state.epoch !== before.level_epoch) state = empty(before.level_epoch);
       const scene = proposal.contactBasis ? contactScene(proposal.contactBasis,after,second) : proposal.usesRetainedAppearance && retained
@@ -325,7 +340,7 @@ export function createSicTransportContact(family = transportContactId): NativeFa
         state.refuted.push(contextKey(proposal.geometry,leg.before));
         if(proposal.contactBasis)state={...empty(after.level_epoch),strictEntry:false,refuted:state.refuted};
       }
-      return { events: [], reviewEvidence: finishExplanation
+      return { events: [], ...(lastArrangement ? { resolutionCompletion: lastArrangement } : {}), reviewEvidence: finishExplanation
         ?? 'The return differed from the projected positions. SIC discarded this route from the current arrangement.' };
     },
     state: () => ({ ...state, ...(retained ? { retained } : {}) }),

@@ -118,7 +118,7 @@ export function createSicTrialRepeatedLinearControls(): NativeFamily<Proposal> {
         : destination === proposal.source ? 'click_left_interface_unchanged' : 'click_changed_interface';
       const observed = !proposal.expected && before.level_epoch === after.level_epoch && before.state === after.state
         ? observedRepeatedInputChange(first, second, proposal.target.box, proposal.comparableSites ?? [], 'lines of the same length',
-          box => boardPixelLocation(...lineCenter(box))) : undefined;
+          box => boardPixelLocation(...lineCenter(box)))?.observed : undefined;
       return { matched, seal_prefix: true, reason, ...(observed ? { observed } : {}) };
     },
     record(before, after, _command, _first, _second, proposal) {
