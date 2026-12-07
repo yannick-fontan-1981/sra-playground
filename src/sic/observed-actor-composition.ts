@@ -72,7 +72,8 @@ type History = {
   linkedGateRules?:Record<Cell,{control:Cell;closedWhenPressed:boolean}>;
   controlContrasts?: Record<Cell, { control: Cell; closedWhenPressed: boolean; evidence: string; provisional?: true }>;
   controlSurvey?: ControlSurvey;
-  hydraulic?:{bindings:Record<number,PlatformBinding>;platforms:RelayPlatform[];evidence?:Record<Cell,string>};
+  hydraulic?:{bindings:Record<number,PlatformBinding>;platforms:RelayPlatform[];evidence?:Record<Cell,string>;medium?:number;
+    responsiveRims?:Record<Cell,{released:string;held:string}>};
   relayPurpose?:string;
   relayRefutations?: Record<string, string>;
   nearestRelayReflection?: string;
@@ -1202,13 +1203,20 @@ type PlatformField = Omit<PlatformRelayModel,'floor'|'water'> & {
 };
 
 function platformGlyph(tile:Tile|undefined,pitch:number,medium:number,accent:number,allowSharedAccent=false):PlatformBinding|undefined{
-  if(!tile||tile.preview||tile.pixels[Math.floor(tile.pixels.length/2)]!==accent)return;
+  if(!tile||tile.preview&&!allowSharedAccent||tile.pixels[Math.floor(tile.pixels.length/2)]!==accent)return;
   const corners=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1],frame=tile.pixels[0]!;
   if((frame===accent&&!allowSharedAccent)||frame===medium||corners.some(index=>tile.pixels[index]!==frame))return;
   const mid=Math.floor(tile.pixels.length/2);
   const sides=tile.pixels.filter((_,index)=>index!==mid&&!corners.includes(index));
   if(sides.every(color=>color===medium))return {frame,accent,active:false};
   if(sides.every(color=>color===frame))return {frame,accent,active:true};
+}
+
+function knownResponsiveRim(h:History,cell:Cell,tile:Tile|undefined){
+  const rim=h.hydraulic?.responsiveRims?.[cell];
+  if(!rim)return false;
+  const glyph=tileKey(tile);
+  return rim.held===glyph||rim.released===glyph;
 }
 
 function mediumInk(h:History,o:NativeObservation):number|undefined{
@@ -1810,10 +1818,10 @@ function relayField(scene:Scene,h:History,o:NativeObservation,objects:readonly O
   for(const [cell,tile] of scene.tiles){
     const id=encode(cell);
     if(hydraulic?.bindings[id]){
-      water.push(id);waterInks[id]=mediumInk(h,o)!;
+      water.push(id);waterInks[id]=hydraulic.medium??mediumInk(h,o)!;
       continue;
     }
-    if(background(tile,h.shape!))continue;
+    if(background(tile,h.shape!)||knownResponsiveRim(h,cell,tile))continue;
     const observedMedium=mapObservedMedium&&law&&(tile.uniform||tile.preview)
       ?tile.pixels.find(ink=>color(o,ink)===law.medium):undefined;
     const knownSupport=mapObservedMedium&&law&&law.pattern.length===tile.pixels.length
@@ -1883,7 +1891,8 @@ function relayPose(scene: Scene,h:History):RelayState|undefined {
     isRelaySubject(scene,field,cell,tile,h.shape!.pitch)?[encode(cell)]:[])):undefined;
   const loads=sorted([...scene.tiles].filter(([cell,tile])=>{
     const id=encode(cell),binding=h.hydraulic?.bindings[id];
-    return tile.object&&!subjects?.includes(id)&&(!binding||!platformGlyph(tile,h.shape!.pitch,field.waterInks[id]!,binding.accent));
+    return tile.object&&!subjects?.includes(id)&&!knownResponsiveRim(h,cell,tile)
+      &&(!binding||!platformGlyph(tile,h.shape!.pitch,field.waterInks[id]!,binding.accent,binding.frame===binding.accent));
   }).map(([cell])=>encode(cell)));
   for(const plate of scene.plates) {
     // The control's corner pixels remain on top of a load, not on top
@@ -1896,6 +1905,8 @@ function relayPose(scene: Scene,h:History):RelayState|undefined {
   }
   const supports=field.water.filter(cell=>{
     const id=decodeCell(cell), tile=scene.tiles.get(id);
+    const binding=h.hydraulic?.bindings[cell];
+    if(binding&&platformGlyph(tile,h.shape!.pitch,field.waterInks[cell]!,binding.accent,binding.frame===binding.accent))return false;
     return !!tile&&!tile.uniform&&!tile.object&&!tile.preview&&!tile.mirror&&!actors.includes(cell)&&!subjects?.includes(cell)&&tile.pixels.every(ink=>ink!==field.waterInks[cell])
       ||!!h.supports[id]&&(actors.includes(cell)||loads.includes(cell)||reflectors.includes(cell)||supported(scene,h,id));
   });
@@ -1911,7 +1922,7 @@ function relayAgreement(scene:Scene,h:History,expected:RelayState){
   const platformsAgree=field.platforms?.every(mark=>{
     if(relayControlOccupied(expected,mark.cell)||expected.supports.includes(mark.cell))return true;
     const cell=decodeCell(mark.cell),tile=scene.tiles.get(cell),binding=h.hydraulic!.bindings[mark.cell]!;
-    const glyph=platformGlyph(tile,h.shape!.pitch,field.waterInks[mark.cell]!,binding.accent);
+    const glyph=platformGlyph(tile,h.shape!.pitch,field.waterInks[mark.cell]!,binding.accent,binding.frame===binding.accent);
     return glyph?.frame===binding.frame&&glyph.active===relayPlatformAvailable(mark,expected)||observedProjection(scene,h,cell);
   });
   return platformsAgree!==false&&field.gates.every(gate=>{
@@ -3057,8 +3068,9 @@ function describeLinkedReturn(o: NativeObservation, h: History, step: Step, prio
     const binding = h.platformField?.bindings[mark.cell] ?? h.hydraulic?.bindings[mark.cell];
     const medium = h.relayField?.waterInks[mark.cell] ?? mediumInk(h, o);
     if (!binding || medium === undefined || !h.shape) continue;
-    const before = platformGlyph(prior.tiles.get(cell), h.shape.pitch, medium, binding.accent);
-    const after = platformGlyph(scene.tiles.get(cell), h.shape.pitch, medium, binding.accent);
+    const sharedAccent = binding.frame === binding.accent;
+    const before = platformGlyph(prior.tiles.get(cell), h.shape.pitch, medium, binding.accent, sharedAccent);
+    const after = platformGlyph(scene.tiles.get(cell), h.shape.pitch, medium, binding.accent, sharedAccent);
     if (before?.frame === binding.frame && after?.frame === binding.frame && before.active !== after.active) {
       changes.push({ cell: mark.cell, subject: 'platform', effect: after.active ? 'become available' : 'retract' });
     }
@@ -3079,6 +3091,18 @@ function describeLinkedReturn(o: NativeObservation, h: History, step: Step, prio
     }
   }
   if (!matched) {
+    const actual = step.relay && relayPose(scene, h);
+    if (actual && step.relay) {
+      const predicted = step.relay.after;
+      const unpredicted = actual.loads.find(cell => !predicted.loads.includes(cell));
+      const unobserved = predicted.loads.find(cell => !actual.loads.includes(cell));
+      const otherActor = actual.actors.findIndex((cell, index) => index !== step.relay!.actor && predicted.actors[index] !== cell);
+      const foothold = actual.supports.find(cell => !predicted.supports.includes(cell));
+      if (unpredicted !== undefined) effects.push(`The return shows a weight-like outline at ${relaySquare(unpredicted)} outside the projected weight positions.`);
+      else if (unobserved !== undefined) effects.push(`The weight forecast at ${relaySquare(unobserved)} could not be tracked in that square.`);
+      else if (otherActor !== -1) effects.push(`The other piece appeared at ${relaySquare(actual.actors[otherActor]!)}, where the plan expected ${relaySquare(predicted.actors[otherActor]!)}.`);
+      else if (foothold !== undefined) effects.push(`The return shows an additional foothold at ${relaySquare(foothold)}.`);
+    }
     if (step.relay && h.relayField) for (const gate of h.relayField.gates) {
       const cell = decodeCell(gate.cell), observed = scene.tiles.get(cell)?.gate;
       const closed = relayGateClosed(gate, step.relay.after, h.relayField.plate);
@@ -3105,17 +3129,29 @@ function witnessedAccessControl(trial: AccessControlTrial, before: Scene, after:
     const returned = platformGlyph(after.tiles.get(panel.cell), shape.pitch, medium, accent, true);
     return initial?.frame === panel.frame && !initial.active && returned?.frame === panel.frame && returned.active;
   });
-  const observed = opened.length ? `Occupying the mark at ${boardSquare(control)} changed ${opened.length} matching ${opened.length === 1 ? 'surface' : 'surfaces'} from outlined to filled. Traversal remains to be tested.`
+  const center = Math.floor(shape.pitch * shape.pitch / 2);
+  const rims = [...before.tiles].flatMap(([cell, initial]) => {
+    const returned = after.tiles.get(cell);
+    if (!initial.object || !returned?.object || initial.pixels[center] !== returned.pixels[center]
+      || initial.pixels[0] === returned.pixels[0]
+      || after.actors.some(actor => actor.cell === cell) || before.actors.some(actor => actor.cell === cell)
+      || !initial.pixels.every((value, index) => index === center || value === initial.pixels[0])
+      || !returned.pixels.every((value, index) => index === center || value === returned.pixels[0])) return [];
+    return [{ cell, released: tileKey(initial), held: tileKey(returned) }];
+  });
+  const rimResponse = rims.length === 1 ? ` The mark at ${boardSquare(rims[0]!.cell)} changed its border in place. Its role remains open.` : '';
+  const observed = opened.length ? `Occupying the mark at ${boardSquare(control)} changed ${opened.length} matching ${opened.length === 1 ? 'surface' : 'surfaces'} from outlined to filled. Traversal remains to be tested.${rimResponse}`
     : `The piece reached the mark at ${boardSquare(control)}. The return leaves the proposed change to the nearby surfaces unverified.`;
-  const focus = [actorCellFocus(shape, control, 'Tested mark'), ...panels.map(panel => actorCellFocus(shape, panel.cell, 'Matching surface'))];
+  const focus = [actorCellFocus(shape, control, 'Tested mark'), ...panels.map(panel => actorCellFocus(shape, panel.cell, 'Matching surface')),
+    ...(rims.length === 1 ? [actorCellFocus(shape, rims[0]!.cell, 'Mark that changed its border')] : [])];
   const witness = observedTrackedRegions(frames, settled, focus);
-  return { reviewEvidence: observed, resolutionFinding: { verdict: opened.length ? 'supported' as const : 'undecided' as const, observed },
+  return { opened, rims, reviewEvidence: observed, resolutionFinding: { verdict: opened.length ? 'supported' as const : 'undecided' as const, observed },
     ...(witness ? { resolutionAnimation: witness } : {}) };
 }
 
 function witnessedPlatformResponse(before: Scene,after: Scene,h: History,o: NativeObservation,
   settled: NativeRows,frames: readonly NativeRows[]) {
-  const hydraulic=h.hydraulic,shape=h.shape,medium=mediumInk(h,o);
+  const hydraulic=h.hydraulic,shape=h.shape,medium=hydraulic?.medium??mediumInk(h,o);
   if(!hydraulic||!shape||medium===undefined)return;
   const changed=[...new Set(hydraulic.platforms.map(platform=>decodeCell(platform.control)))].filter(cell=>
     pressureHeld(before,cell)!==pressureHeld(after,cell));
@@ -3125,8 +3161,8 @@ function witnessedPlatformResponse(before: Scene,after: Scene,h: History,o: Nati
   if(!linked.every(mark=>{
     const cell=decodeCell(mark.cell),binding=hydraulic.bindings[mark.cell];
     if(!binding)return false;
-    const prior=platformGlyph(before.tiles.get(cell),shape.pitch,medium,binding.accent);
-    const returned=platformGlyph(after.tiles.get(cell),shape.pitch,medium,binding.accent);
+    const prior=platformGlyph(before.tiles.get(cell),shape.pitch,medium,binding.accent,binding.frame===binding.accent);
+    const returned=platformGlyph(after.tiles.get(cell),shape.pitch,medium,binding.accent,binding.frame===binding.accent);
     return prior?.frame===binding.frame&&returned?.frame===binding.frame
       &&prior.active!==returned.active&&returned.active===(occupied===mark.activeWhenPressed);
   }))return;
@@ -3980,7 +4016,29 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       observeMirrorTraction(h,before,after,a,action.action_ref);
       const accessWitness = !proof && step.accessControlTrial
         ? witnessedAccessControl(step.accessControlTrial, before, after, h.shape, second, frames ?? []) : undefined;
-      if (accessWitness) return { events: [], ...accessWitness };
+      if (accessWitness && step.accessControlTrial) {
+        const { opened, rims, ...receipt } = accessWitness;
+        if (opened.length) {
+          const { control, accent, medium } = step.accessControlTrial;
+          const field = h.hydraulic ??= { bindings: {}, platforms: [], medium };
+          if ((field.medium ?? mediumInk(h,a) ?? medium) === medium) {
+            if (!h.plates.includes(control)) h.plates.push(control);
+            h.switches[control] = accent;
+            for (const panel of opened) {
+              const cell = encode(panel.cell);
+              if (field.bindings[cell]) continue;
+              field.bindings[cell] = { frame: panel.frame, accent, active: true };
+              field.platforms.push({ cell, control: encode(control), activeWhenPressed: true });
+            }
+            if(rims.length===1){
+              const {cell,...glyphs}=rims[0]!;
+              (field.responsiveRims??={})[cell]=glyphs;
+            }
+            (field.evidence ??= {})[control] = a.observation_ref;
+          }
+        }
+        return { events: [], ...receipt };
+      }
       const surveyWitness=proof?undefined:recordControlSurvey(before,after,h,b,a,step,second,frames??[]);
       if(surveyWitness)return {events:[],...surveyWitness};
       const phaseWitness=proof?undefined:witnessedPlatformResponse(before,after,h,a,second,frames??[]);
