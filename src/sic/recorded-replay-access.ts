@@ -25,7 +25,8 @@ export type Recording = { readonly epoch: number; readonly scene: RecordingScene
     readonly considered?: number; readonly alternatives?: readonly { readonly position: NativePoint; readonly moves: number | null }[] };
   readonly stopped: boolean; readonly preparation?: Preparation; readonly preparations?: readonly Preparation[];
   readonly lane?: Lane; readonly lanePreparation?: Preparation;
-  readonly pendingPulse?: Pulse | null; readonly transferPlan?: TransferPlan };
+  readonly pendingPulse?: Pulse | null; readonly transferPlan?: TransferPlan;
+  readonly lastTransfer?: { readonly entrance: NativePoint; readonly arrival: NativePoint; readonly ref: string } };
 export type RecordingChoice = { readonly recording: Recording; readonly command: NativeCommand; readonly expected: NativePoint;
   readonly intent: 'move' | 'commit'; readonly destination: NativePoint; readonly entry?: NativePoint };
 
@@ -552,7 +553,7 @@ export function observeRecording(choice: RecordingChoice, observation: NativeObs
     const contribution = { path: recording.path, contact: recording.node.position, changed: recording.pending, evidence: evidenceRefs,
       ...(prepared ? { prepared } : {}), ...(preparations?.length ? { preparations } : {}),
       ...(recording.pendingPulse ? { pulse: recording.pendingPulse } : {}) };
-    const { pendingPulse: _committed, ...rest } = recording;
+    const { pendingPulse: _committed, lastTransfer: _previousTransfer, ...rest } = recording;
     return { ...rest, paths: [...recording.paths, contribution], path: [actor], node: null, pending: [], route: [], evidence };
   }
   const node = recording.node;
@@ -567,6 +568,7 @@ export function observeRecording(choice: RecordingChoice, observation: NativeObs
     if (!recordingPulseEvidence(choice, before, after, frames)) return null;
     if (!choice.entry) return { ...recording, path: [...recording.path, actor], route: recording.route.slice(1), evidence,
       pendingPulse: { tick, ref } };
+    recording = { ...recording, lastTransfer: { entrance: choice.entry, arrival: actor, ref } };
     if (!recording.transferPlan) return { ...recording, path: [...recording.path, actor], route: recording.route.slice(1), evidence };
   }
   const { preparation } = recording;
