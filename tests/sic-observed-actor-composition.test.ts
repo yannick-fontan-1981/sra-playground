@@ -268,6 +268,23 @@ test('equally plausible matches do not establish a unique second actor', async (
   assert.equal(await family.propose(observation,packet.frame_rows,[],20),null);
 });
 
+test('a unique group of outlined sites can be tested with more actors than sites', async () => {
+  for (const { pitch, inks, motors } of [
+    { pitch: 3, inks: [9,10,14], motors: directions }, { pitch: 5, inks: [14,13,9], motors: permuted },
+  ]) {
+    const sites: Point[] = [[4,4],[6,6]];
+    const family = createObservedActorComposition();
+    const game = habitat(pitch,inks,motors,'activation',{ loadPositions: [], destinationGroups: [sites] });
+    const entry = await game.observed();
+    await family.propose(entry.observation,entry.packet.frame_rows,[],30);
+    assert.deepEqual(family.state().goals,['4,4','6,6']);
+    const rival = habitat(pitch,inks,motors,'activation',{ loadPositions: [], destinationGroups: [sites,[[7,3],[7,5]]] });
+    const changed = await rival.observed();
+    await family.propose(changed.observation,changed.packet.frame_rows,[],30);
+    assert.deepEqual(family.state().goals,[]);
+  }
+});
+
 for (const fixture of [{ pitch: 3, inks: [9,10,14], motors: directions }, { pitch: 5, inks: [14,11,9], motors: permuted }]) {
   test(`finishes independent motion measurements before returning to a reachable contact at pitch ${fixture.pitch}`, async () => {
     const game = habitat(fixture.pitch, fixture.inks, fixture.motors, 'activation', { hideGoals: true, loadPositions: [[2,8]] });

@@ -73,6 +73,7 @@ type History = {
   regionalExchangeTest?: string;
   spanApproach?: Omit<AccessControlTrial,'control'> & { support:Cell; evidence?:string };
   destinationGroups?:Cell[][];
+  partialGoalInk?: number;
   mirrorPull?:{ink:number;reflector:Cell;stance:Cell;axis:Point};
   circuitTrials?:Record<number,string>;
   circuitTarget?:number;
@@ -96,7 +97,7 @@ type History = {
 };
 type Tile = { pixels: number[]; uniform: boolean; passable: boolean; object: boolean; plate: boolean;
   mirror: Point[] | null; preview: boolean; gate: {accent:number;open:boolean}|null; plateAccent: number|null };
-type Scene = { actors: Actor[]; active: Actor; tiles: Map<Cell, Tile>; goals: Cell[]; plates: Cell[]; destinationGroups:Cell[][] };
+type Scene = { actors: Actor[]; active: Actor; tiles: Map<Cell, Tile>; goals: Cell[]; plates: Cell[]; destinationGroups:Cell[][]; partialGoalInk?:number };
 type ObservedObject = { cell:Cell; glyph:string; kind:'actor'|'load'|'reflector'|'undetermined' };
 type ControlTransfer = { source: Cell; destination: Cell; reflector: Cell; mark: number; subject: string; gates: Cell[] };
 type AccessPlan = { readonly source: NativeBox; readonly footing: NativeBox; readonly landing: NativeBox; readonly evidence: string;
@@ -358,10 +359,22 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
   const soloGoal=history.goalInk===undefined?undefined:solidColors.get(history.goalInk);
   const candidateGoals=actors.length===1?(soloGoal?.length===1?[soloGoal]:[])
     :outlines.length?outlines:repeated.filter(cells=>distance(cells[0]!,cells[1]!)>1);
-  const goals=history.goals.length ? history.goals : candidateGoals.length===1 ? candidateGoals[0]! : [];
   const grouped=actors.length===1?candidateGoals:repeated.filter(group=>group.some(cell=>!tiles.get(cell)?.uniform)
     ||distance(group[0]!,group[1]!)>1);
-  const destinationGroups=history.destinationGroups??grouped;
+  const partial = actors.length > 1 && !grouped.length ? [...solidColors].map(([ink,cells]) => ({
+    ink, cells: cells.filter(cell => {
+      const tile = tiles.get(cell)!;
+      return !tile.uniform && !tile.gate && !tile.mirror && !tile.preview && tile.plateAccent === null;
+    }),
+  })).filter(group => group.cells.length > 0 && group.cells.length < actors.length) : [];
+  const visible = partial.length === 1 ? partial[0] : undefined;
+  const retained = history.partialGoalInk === undefined || !grouped.length
+    && partial.every(group => group.ink === history.partialGoalInk)
+    && history.goals.every(cell => visible?.cells.includes(cell) || actors.some(actor => actor.cell === cell));
+  const goals = retained && history.goals.length ? history.goals
+    : candidateGoals.length === 1 ? candidateGoals[0]! : visible?.cells ?? [];
+  const partialGoalInk = retained && history.goals.length ? history.partialGoalInk : visible?.ink;
+  const destinationGroups = partialGoalInk !== undefined ? [goals] : (retained ? history.destinationGroups : undefined) ?? grouped;
   const gateMarks=[...tiles.values()].filter(tile=>tile.gate&&!tile.gate.open)
     .map(tile=>({frame:tile.pixels[0]!,accent:tile.gate!.accent}));
   const corners=[0,pitch-1,pitch*(pitch-1),pitch*pitch-1];
@@ -377,7 +390,7 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
     if(!tile.plate&&!tile.preview&&!tile.mirror&&!actors.some(actor=>actor.cell===cell)
       && inset(tile.pixels,pitch)===history.cargoPattern)tile.object=true;
   }
-  return {actors,active:active[0]!,tiles,goals,plates,destinationGroups};
+  return {actors,active:active[0]!,tiles,goals,plates,destinationGroups,partialGoalInk};
 }
 
 function markerAxis(marker: number | null, pitch: number): Point | null {
@@ -3741,7 +3754,10 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         if (goals) { scene.goals = goals; scene.destinationGroups = [goals]; }
       }
       h.goals=scene.goals;
+      if(scene.partialGoalInk === undefined) delete h.partialGoalInk;
+      else h.partialGoalInk=scene.partialGoalInk;
       if(scene.destinationGroups.length)h.destinationGroups=scene.destinationGroups;
+      else delete h.destinationGroups;
       if(h.transfer&&scene.goals.length>0&&!h.transfer.goalColor){
         const shades=new Set(scene.goals.map(cell=>scene.tiles.get(cell)!.pixels[0]!));
         if(shades.size===1)h.transfer.goalColor=color(o,[...shades][0]!);
