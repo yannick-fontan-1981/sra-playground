@@ -1,3 +1,6 @@
+import { findFrameContactTrial } from './frame-contact-trial.ts';
+import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
+import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { colorName } from './contact-discoveries.ts';
 import {
   type RelayDestinationDeficit,
@@ -214,6 +217,7 @@ type LoadHeldGate = {
   retained?: string;
 };
 type History = {
+  openingContactEpoch?: number;
   loadHeldGate?: LoadHeldGate;
   detachedStroke?: DetachedStroke;
   detachedQuestionResults?: Record<Cell,{observation:string;isolated:boolean}>;
@@ -5350,8 +5354,20 @@ function showObservedCells(shape: Shape, scene: Scene, cells: readonly Cell[], f
 
 export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy>=measuredPhasePolicy,handoff=true): NativeFamily<Proposal> {
   let h=fresh(-1);
-  return {
+  const family: NativeFamily<Proposal> = {
     id:observedActorCompositionId,
+    proposeInGroup(group, o, rows, inputs, remaining, execution) {
+      if (group === observedPressureRecoveryGroup) {
+        // A single contact beside the active piece can distinguish several similar peers.
+        // Let the contact family take that experiment before committing to a roster.
+        if (!h.shape && o.revision === 1 && o.palette && findFrameContactTrial(rows,o.palette,o.available_action_refs,2)) {
+          h.openingContactEpoch = o.level_epoch;
+        }
+        if (h.openingContactEpoch === o.level_epoch) return null;
+      }
+      if (group === observedMechanicsGroup && h.openingContactEpoch !== o.level_epoch) return null;
+      return family.propose(o,rows,inputs,remaining,execution);
+    },
     async propose(o,rows,_,remaining,execution) {
       if (h.epoch!==o.level_epoch) h={...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{})};
       if(h.battery?.awaitingUndo)observeBatteryRecovery(h.battery,'undo',batteryState(o),o.observation_ref);
@@ -6306,4 +6322,5 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
     state:()=>h,
     restore(value){ h={...fresh(-1),...structuredClone(value as History)}; },
   };
+  return family;
 }
