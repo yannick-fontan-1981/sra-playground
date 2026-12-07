@@ -66,13 +66,22 @@ const inventoryPurpose = {
 } as const;
 const inventorySquare = ([row, column]: NativePoint) => `row ${row + 1}, column ${column + 1}`;
 
-function compareInventoryInputs(scene: InventoryRouteScene, previous: InventoryPosition, selected: string, available: readonly string[]) {
+function plannedPassage(map: InventoryRouteScene['map'], route: readonly InventoryRouteStep[], object: number) {
+  return route.find(step => {
+    const gate = map.nodes[step.position.at]!.gate;
+    return step.kind === 'unlock' && gate !== null && (map.gateKeys?.[gate] ?? gate) === object;
+  });
+}
+
+function compareInventoryInputs(scene: InventoryRouteScene, previous: InventoryPosition, selected: InventoryRouteStep,
+  rest: readonly InventoryRouteStep[], available: readonly string[]) {
   const { map } = scene;
   const maximumStride = Math.max(1, ...scene.moves.map(({ delta: [dy, dx] }) => Math.abs(dy) + Math.abs(dx)));
   const refills = map.nodes.filter(node => node.charge);
   const at = (index: number) => inventorySquare(map.nodes[index]!.at);
+  const passage = selected.kind === 'pick' ? plannedPassage(map, rest, previous.objects.indexOf(previous.at)) : undefined;
   return inventoryStarts(map, previous, scene.moves, scene.interaction)
-    .filter(option => option.input !== selected && available.includes(option.input))
+    .filter(option => option.input !== selected.input && available.includes(option.input))
     .map(option => {
       const id = publicActionLabels[option.input] ?? option.input;
       if ('rejected' in option) {
@@ -95,15 +104,26 @@ function compareInventoryInputs(scene: InventoryRouteScene, previous: InventoryP
       const { step } = option, { position } = step;
       const [row, col] = map.nodes[position.at]!.at;
       const destinations = [map.nodes[map.goal]!, ...(position.charged ? [] : refills)];
-      const leastMoves = Math.min(...destinations.map(({ at: [y, x] }) => Math.ceil((Math.abs(row - y) + Math.abs(col - x)) / maximumStride)));
+      const directMoves = ([y, x]: NativePoint) => Math.ceil((Math.abs(row - y) + Math.abs(col - x)) / maximumStride);
+      const leastMoves = Math.min(...destinations.map(node => directMoves(node.at)));
       if (leastMoves > position.energy) return { id, applicability: 'applicable', result: 'no_plan',
         reason: `This leaves ${position.energy} reserve. Even a direct approach needs at least ${leastMoves} moves to reach ${position.charged ? 'the exit' : 'a refill or the exit'}.` };
       const effect = step.kind === 'pick' ? 'It would put the object here into a free slot.'
         : step.kind === 'deposit' ? 'It would free a slot by placing the object here.'
           : step.kind === 'charge' ? 'It would refill the reserve on arrival.'
             : step.kind === 'unlock' ? 'It would use a matching object to enter the passage.' : '';
+      let comparison = `The checked route starts with ${publicActionLabels[selected.input] ?? selected.input}.`;
+      if (passage && position.at !== previous.at) {
+        comparison = `It would leave the object behind. The checked route needs it at the passage at ${at(passage.position.at)}.`;
+      } else if (selected.kind === 'charge' && !position.charged && position.at !== map.goal) {
+        const refillMoves = directMoves(map.nodes[selected.position.at]!.at);
+        const remaining = position.energy - refillMoves;
+        comparison = remaining >= 0
+          ? `Even a direct approach to this same refill would leave at most ${remaining + map.recharge} reserve there. The checked route refills to ${selected.position.energy} immediately.`
+          : 'The reserve would run out before the piece could reach the chosen refill.';
+      }
       return { id, applicability: 'applicable', result: 'lower_priority',
-        reason: `This command would leave the piece at ${at(position.at)} with ${position.energy} reserve.${effect ? ` ${effect}` : ''} The checked route starts with ${publicActionLabels[selected] ?? selected}.` };
+        reason: `This command would leave the piece at ${at(position.at)} with ${position.energy} reserve.${effect ? ` ${effect}` : ''} ${comparison}` };
     });
 }
 
@@ -114,11 +134,7 @@ function explainInventoryStep(scene: InventoryRouteScene, previous: InventoryPos
   const reusable = reusableKeyAt(scene, step) !== null;
   switch (step.kind) {
     case 'pick': {
-      const picked = previous.objects.indexOf(previous.at);
-      const crossing = rest.find(candidate => {
-        const gate = scene.map.nodes[candidate.position.at]!.gate;
-        return candidate.kind === 'unlock' && gate !== null && (scene.map.gateKeys?.[gate] ?? gate) === picked;
-      });
+      const crossing = plannedPassage(scene.map, rest, previous.objects.indexOf(previous.at));
       return { why: crossing
         ? `The planned route uses this object at the matching passage at ${inventorySquare(scene.map.nodes[crossing.position.at]!.at)}. Taking it now uses an available slot.`
         : 'A free slot lets the piece take this object along the planned route.',
@@ -345,7 +361,7 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
     const legs = scene.opaqueSlotInk !== undefined && firstInteraction > 0
       ? route!.slice(0, Math.min(remaining, maximumCommittedActions, firstInteraction)) : [next];
     const actions = legs.map(step => ({ action_ref: step.input, data: {} }));
-    const alternatives = compareInventoryInputs(scene, position, next.input, observation.available_action_refs);
+    const alternatives = compareInventoryInputs(scene, position, next, route!.slice(1), observation.available_action_refs);
     const meter = scene.meter, [l, t, r, b] = scene.slot.bounds;
     const display: NativeBox = [l, t, scene.slots?.at(-1)?.bounds[2] ?? r, b];
     return { status: 'proposed', kind: verifyInventoryTransferId, actions, routeState: { ...local, route: route! }, next, needId: need.id,
