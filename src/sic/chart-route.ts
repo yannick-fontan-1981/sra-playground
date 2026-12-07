@@ -28,7 +28,7 @@ const graph = compileStrategyGraph({ id: 'route_by_visible_links_and_prerequisit
 const directions = { ACTION1: [0, -1], ACTION2: [0, 1], ACTION3: [-1, 0], ACTION4: [1, 0] } as const;
 type Local = { chart: MeasuredChart; positions: ChartPoint[]; open: string[]; visited: string[]; attempts: string[];
   evidence: string[]; frame: string; startFrame?: string; chartFrame?: string; chartRooms?: string[]; chartBoardRef?: string;
-  unlocatedView?: boolean };
+  unlocatedView?: boolean; witnessedMarks?: readonly [ink: number, observation: string][] };
 type Proposal = NativeProposal & { local: Local; edges: ChartEdge[]; attempt: string; needId: string; landingOptions: number;
   goalTarget?: ChartPoint; prerequisiteInk?: number; chartBoard?: true };
 const same = (a: ChartPoint, b: ChartPoint) => a[0] === b[0] && a[1] === b[1];
@@ -227,7 +227,16 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const goalMarker = `the ${ink} marker matching the start`;
       const locationsAtGoal = `${landingOptions} of the ${offer.edges.length} possible locations`;
       const uncertainReturn = positions.length > 1 || local.unlocatedView ? local.evidence.at(-1) : undefined;
-      const primaryEvidence = uncertainReturn ?? local.chartBoardRef;
+      const [firstEdge] = offer.edges;
+      const linkInk = firstEdge?.annotation;
+      const markOnEveryNextLink = linkInk !== undefined && held.includes(linkInk)
+        && dependencies.some(node => node.inside === linkInk)
+        && offer.edges.every(edge => edge.annotation === linkInk && !local.open.includes(chartEdgeKey(edge)));
+      const linkColor = markOnEveryNextLink ? colorName(linkInk, observation.palette ?? []) : undefined;
+      const acquiredMark = markOnEveryNextLink ? local.witnessedMarks?.find(([ink]) => ink === linkInk)?.[1] : undefined;
+      const primaryEvidence = uncertainReturn ?? acquiredMark ?? local.chartBoardRef;
+      const supportingEvidence = [...new Set([acquiredMark, local.chartBoardRef]
+        .filter((reference): reference is string => !!reference && reference !== primaryEvidence))];
       const room = fresh ? 'the starting room' : 'the inferred room';
       const why = isPrerequisite
         ? `Visit the ${ink} marker before the destination. Its color matches a link and is absent from the visible slots. ${direction} starts the ${offer.distance === 1 ? 'one-move' : `${offer.distance}-move`} route to the marker.`
@@ -277,10 +286,13 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       return { status: 'proposed', kind: family, actions, local, edges: offer.edges, attempt: offer.attempt, needId: need.id, landingOptions,
         ...(goalTarget ? { goalTarget } : {}), ...(isPrerequisite && offer.distance === 1 ? { prerequisiteInk: offer.target.inside! } : {}),
         ...(boardFocus ? { chartBoard: true as const } : {}),
-        steps: [{ action: offer.action, expected_after: null, resolutionExplanation: { why, expected, projectedPaths, alternatives,
+        steps: [{ action: offer.action, expected_after: null, resolutionExplanation: {
+          why: linkColor ? `${why} The next link is marked ${linkColor}, and a visible slot now holds that color.` : why,
+          expected: linkColor ? `${expected} Check whether the ${linkColor} mark clears from the slot and the matching boundary.` : expected,
+          projectedPaths, alternatives,
           ...(boardFocus ? { boardFocus, retainDecisionBoard: true } : {}),
           ...(primaryEvidence ? { primaryEvidence } : {}),
-          ...(uncertainReturn && local.chartBoardRef && local.chartBoardRef !== uncertainReturn ? { evidence: [local.chartBoardRef] } : {}),
+          ...(supportingEvidence.length ? { evidence: supportingEvidence } : {}),
         } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -376,6 +388,7 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const updated = accepted.length ? { ...chart, unconfirmed: chart.unconfirmed.filter((key: string) => !accepted.includes(key)) } : chart;
       state = { ...basis, chart: updated, positions, open: [...new Set(open)], visited: [...new Set(visited)], frame: after.frame_hash,
         unlocatedView: changed && !atStart && !witnessedPosition && !opening,
+        witnessedMarks: reset ? [] : (basis.witnessedMarks ?? []).filter(([ink]) => to.includes(ink)),
         ...(fragment ? { chartFrame: after.frame_hash } : {}),
         ...(proposal.chartBoard ? { chartBoardRef: after.observation_ref } : {}),
         attempts: [...local.attempts, proposal.attempt], evidence: [...new Set([chart.evidence[0]!, ...local.evidence.slice(-3), after.observation_ref])] };
@@ -389,6 +402,7 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
             ? [{ label: `Slot that gained ${color}`, box: slot.bbox }] : [];
         });
         if (focus.length) {
+          if (!reset) state.witnessedMarks = [...(state.witnessedMarks ?? []), [prerequisiteInk, after.observation_ref]];
           const animation = observedTrackedRegions(frames, second, focus);
           const observed = `A visible slot gained ${color}, the color predicted from the chosen marker.${local.unlocatedView
             ? ' This supports the route to the marker after the earlier room change left the intermediate position unverified.' : ''}`;
