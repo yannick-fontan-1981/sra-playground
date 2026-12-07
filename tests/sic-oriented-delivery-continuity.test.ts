@@ -306,6 +306,9 @@ test('two plausible owners of a moved crate require a new decision', async () =>
   assert.deepEqual(retained.transports, [], 'The ambiguous ownership must not become a new transport fact');
   assert.equal(retained.sharedEvidence, room.learned.sharedEvidence, 'Previously witnessed cooperation remains documented');
   assert.deepEqual(retained.loaded[room.command], room.direction, 'The independent confirmed own translation is retained');
+  const observed = trace.findLast(event => event.kind === 'sealed_prefix')?.recorded_returns?.[0]?.effect ?? '';
+  assert.match(observed, /reached row 3, column 4 as predicted.*expected part at row 6, column 6 was no longer detected/i);
+  assert.match(observed, /A part was detected at row 6, column 7, where the route expected none/);
 });
 
 

@@ -48,6 +48,8 @@ type TransferOption = { step: Step; cost: number; transfer: TransferRoute };
 type WalkStep = { input: string; before: Scene; after: Scene; cargoBefore: NativePoint | null; cargoAfter: NativePoint | null;
   withdrawnContact?: NativePoint };
 type PeerGuard = { landings: { point: NativePoint; pixels: number[] | null }[][]; floorSamples: string[]; protectedCells: NativePoint[] };
+type PeerPartDifference = { kind: 'unconfirmed_carrier' | 'unexpected_border'; from: NativePoint; to: NativePoint }
+  | { kind: 'unaccounted_parts'; expected: Scene['boxes'] };
 type Proposal = NativeProposal & { local: State; scene: Scene; step: Step; needId: string; attempt: string; walk?: WalkStep[]; peerGuard?: PeerGuard;
   sectorWalk?: true; deliveryWait?: true };
 
@@ -214,7 +216,7 @@ function deliveryReturn(local: State, step: Step, before: Scene, after: Scene, h
   return { events: [], reviewEvidence: `${actor}${kept ? ' The attached part kept the same offset.' : ''}${receiver}` };
 }
 
-function describeWalkDivergence(local: State, walk: WalkStep, scene: Scene, peerGuard?: PeerGuard) {
+function describeWalkDivergence(local: State, walk: WalkStep, scene: Scene, peerGuard?: PeerGuard, peerDifference?: PeerPartDifference) {
   const expected = walk.after, position = deliveryPosition(scene.pose);
   const focus: NativeBoardFocus[] = [{ label: 'Controlled piece on return', box: tileBox(local.geometry, scene.pose) }];
   if (!same(scene.pose, expected.pose)) {
@@ -228,9 +230,6 @@ function describeWalkDivergence(local: State, walk: WalkStep, scene: Scene, peer
   if (scene.face_value !== expected.face_value) {
     return { explanation: `${arrival} Its facing marker showed color ${scene.face_value}. The route expected color ${expected.face_value}.`, focus };
   }
-  const sites = peerGuard ? peerGuard.protectedCells
-    : [...new Set([...Object.keys(expected.boxes), ...Object.keys(scene.boxes)])].map(point);
-  const changed = sites.filter(site => scene.boxes[key(site)] !== expected.boxes[key(site)]);
   const cargo = sceneHeld(scene);
   if (peerGuard && !same(cargo, walk.cargoAfter)) {
     if (cargo) focus.push({ label: 'Observed attached part', box: tileBox(local.geometry, cargo) });
@@ -239,8 +238,20 @@ function describeWalkDivergence(local: State, walk: WalkStep, scene: Scene, peer
     const forecast = walk.cargoAfter ? `an attached part at ${deliveryPosition(walk.cargoAfter)}` : 'the controlled piece to be free';
     return { explanation: `${arrival} ${found} The route expected ${forecast}.`, focus };
   }
+  if (peerDifference && peerDifference.kind !== 'unaccounted_parts') {
+    const { from, to } = peerDifference;
+    focus.push({ label: 'Earlier part site', box: tileBox(local.geometry, from) },
+      { label: 'New part site', box: tileBox(local.geometry, to) });
+    const link = peerDifference.kind === 'unconfirmed_carrier' ? 'SIC has yet to confirm that carrier’s role in moving this part.'
+      : 'The border on return differs from the appearance expected for that carrier’s transport.';
+    return { explanation: `${arrival} A part disappeared at ${deliveryPosition(from)} and one appeared at ${deliveryPosition(to)}. ${link}`, focus };
+  }
+  const expectedParts = peerDifference?.expected ?? expected.boxes;
+  const sites = peerGuard && !peerDifference ? peerGuard.protectedCells
+    : [...new Set([...Object.keys(expectedParts), ...Object.keys(scene.boxes)])].map(point);
+  const changed = sites.filter(site => scene.boxes[key(site)] !== expectedParts[key(site)]);
   const changes = changed.slice(0, 2).map(site => {
-    const forecast = expected.boxes[key(site)], observed = scene.boxes[key(site)];
+    const forecast = expectedParts[key(site)], observed = scene.boxes[key(site)];
     const at = deliveryPosition(site);
     focus.push({ label: `Part check at ${at}`, box: tileBox(local.geometry, site) });
     if (observed === undefined) return `The expected part at ${at} was no longer detected.`;
@@ -1254,7 +1265,7 @@ function protectedRouteCells(actual: Scene, predicted: Scene, guard: PeerGuard):
 }
 
 function peerRouteReturn(proposal: Proposal, walk: WalkStep, before: NativeObservation, after: NativeObservation,
-  old: Scene | null, actual: Scene | null): boolean {
+  old: Scene | null, actual: Scene | null, reportDifference: (difference: PeerPartDifference) => void): boolean {
   const { local, peerGuard } = proposal;
   if (!peerGuard || !matchesOwnRoute(old, walk.before, walk.cargoBefore)
     || !matchesOwnRoute(actual, walk.after, walk.cargoAfter) || !protectedRouteCells(actual, walk.after, peerGuard)) return false;
@@ -1264,23 +1275,32 @@ function peerRouteReturn(proposal: Proposal, walk: WalkStep, before: NativeObser
   if (walk.cargoAfter) expected[key(walk.cargoAfter)] = walk.after.boxes[key(walk.cargoAfter)]!;
   const transportState = { ...local, held: walk.cargoBefore };
   return peerBoxesMatch(transportState, old, actual, expected, transportReturn(before, after, transportState, old, actual),
-    couplingReturns(before, after, transportState, old, actual));
+    couplingReturns(before, after, transportState, old, actual), reportDifference);
 }
 
 function peerBoxesMatch(local: State, old: Scene, actual: Scene, expected: Scene['boxes'],
-  external: ReturnType<typeof transportReturn>, couplings: ReturnType<typeof couplingReturns>): boolean {
+  external: ReturnType<typeof transportReturn>, couplings: ReturnType<typeof couplingReturns>,
+  reportDifference?: (difference: PeerPartDifference) => void): boolean {
   for (const shift of external.shifts) {
     const carrier = external.transports.find(item => same(item.box, shift.to));
-    if (!carrier || !local.transportCarriers?.includes(carrier.carrier)) return false;
-    if (peerShell(local, old, shift.from, carrier.carrier) !== peerShell(local, actual, shift.to, carrier.carrier)) return false;
+    if (!carrier || !local.transportCarriers?.includes(carrier.carrier)) {
+      reportDifference?.({ kind: 'unconfirmed_carrier', ...shift });
+      return false;
+    }
+    if (peerShell(local, old, shift.from, carrier.carrier) !== peerShell(local, actual, shift.to, carrier.carrier)) {
+      reportDifference?.({ kind: 'unexpected_border', ...shift });
+      return false;
+    }
     delete expected[key(shift.from)];
     expected[key(shift.to)] = actual.boxes[key(shift.to)]!;
   }
   for (const change of couplings) {
     expected[key(change.box)] = change.shell;
   }
-  return Object.keys(expected).length === Object.keys(actual.boxes).length
+  const matched = Object.keys(expected).length === Object.keys(actual.boxes).length
     && Object.entries(expected).every(([position, value]) => actual.boxes[position] === value);
+  if (!matched) reportDifference?.({ kind: 'unaccounted_parts', expected });
+  return matched;
 }
 
 function confirmsInterception(proposal: Proposal, rows: NativeRows, scene: Scene | null): boolean {
@@ -1302,7 +1322,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
   let decide: NativeProgramHandle | undefined;
   // The next guard uses the actual public return. Record reconciles the executed prefix.
   const deliveryWaitReturns = new WeakMap<Proposal, { index: number; ref: string; state: State }>();
-  const rejectedWalkReturns = new WeakMap<Proposal, string>();
+  const rejectedWalkReturns = new WeakMap<Proposal, { ref: string; peerDifference?: PeerPartDifference }>();
   return {
     id: family,
     async attachPrograms(registry) {
@@ -1621,18 +1641,21 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           return { matched, seal_prefix: !continues, reason: matched ? 'observed_parallel_delivery_turn' : 'relay_carrier_prediction_contradicted' };
         }
         let matched = false, interceptionReached = false;
+        let peerDifference: PeerPartDifference | undefined;
         if (before.state === after.state && (!local.parallel || !carrierForms(second, local.geometry, local.parallel.ink).length)) {
           const actual = orientedCouplingScene(second, local.geometry, local.color) as Scene | null;
           const old = walk.withdrawnContact || proposal.peerGuard
             ? orientedCouplingScene(first, local.geometry, local.color) as Scene | null : null;
           matched = (!walk.withdrawnContact || returnedContactShell(walk, local, before, after, old, actual) === local.geometry.rest_shell)
-            && (proposal.peerGuard ? peerRouteReturn(proposal, walk, before, after, old, actual) : matchesScene(actual, walk.after));
+            && (proposal.peerGuard
+              ? peerRouteReturn(proposal, walk, before, after, old, actual, difference => { peerDifference = difference; })
+              : matchesScene(actual, walk.after));
           if (matched && actual && proposal.sectorWalk && local.interference) {
             const forms = carrierForms(second, local.geometry, local.interference.ink);
             interceptionReached = forms.length === 1 && distance(forms[0]!.point, actual.pose) <= sectorInterceptionRange;
           }
         }
-        if (!matched) rejectedWalkReturns.set(proposal, after.observation_ref);
+        if (!matched) rejectedWalkReturns.set(proposal, { ref: after.observation_ref, peerDifference });
         return { matched, seal_prefix: !matched || interceptionReached || index + 1 === proposal.actions.length,
           reason: matched ? 'carrier_and_parts_followed_declared_route' : 'carrier_or_parts_diverged' };
       }
@@ -1717,7 +1740,8 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
       const step = walk ? { ...proposal.step, input: walk.input,
         prediction: { pose: walk.after.pose, face: walk.after.face, cargo: walk.cargoAfter } } : proposal.step;
       const scene = orientedCouplingScene(second, local.geometry, local.color) as Scene | null;
-      const rejectedWalk = walk && rejectedWalkReturns.get(proposal) === after.observation_ref ? walk : undefined;
+      const rejected = rejectedWalkReturns.get(proposal);
+      const rejectedWalk = walk && rejected?.ref === after.observation_ref ? walk : undefined;
       if (!scene) return rejectedWalk ? { events: [],
         reviewEvidence: `The route predicted a landing at ${deliveryPosition(rejectedWalk.after.pose)}. SIC could not read the controlled pose and tracked parts together in the returned image.` }
         : { events: [] };
@@ -1729,7 +1753,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
       const next: State = { ...local, count: local.count + 1, invitation: null, refs: [...local.refs.slice(-5), after.observation_ref],
         tried: [...local.tried, index === 0 ? proposal.attempt : JSON.stringify([old.pose, old.face, old.boxes, local.held, action.action_ref])] };
       delete next.routeRevision;
-      const divergence = rejectedWalk ? describeWalkDivergence(local, rejectedWalk, scene, proposal.peerGuard) : undefined;
+      const divergence = rejectedWalk ? describeWalkDivergence(local, rejectedWalk, scene, proposal.peerGuard, rejected?.peerDifference) : undefined;
       if (divergence) next.routeRevision = { observationRef: after.observation_ref, explanation: divergence.explanation };
       const returnWithDivergence = (result: ReturnType<typeof reportContactForecast>) => {
         if (!divergence) return result;
