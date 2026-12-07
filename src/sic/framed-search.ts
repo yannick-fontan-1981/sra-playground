@@ -159,10 +159,10 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
       const { local, window } = proposal;
       if (after.levels_completed > before.levels_completed && window) {
         const [left, top, right, bottom] = local.reference;
-        const sample = crop(first, [left + 1, top + 1, right - 1, bottom - 1]);
-        if (equal(sample, crop(first, window))) return { events: [],
+        const sampleBox: NativeBox = [left + 1, top + 1, right - 1, bottom - 1];
+        if (equal(crop(first, sampleBox), crop(first, window))) return { events: [],
           resolutionCompletion: { frameIndex: null, bounds: encloseReturnRegions(local.reference, [window]), focus: [
-            { label: 'Framed sample', box: local.reference }, { label: 'Only exact match', box: window },
+            { label: 'Sample inside the frame', box: sampleBox }, { label: 'Only exact match', box: window },
           ] },
           reviewEvidence: 'The board at submission shows the framed sample and the same pixel pattern at the clicked position. The game accepted the selection.' };
       }
