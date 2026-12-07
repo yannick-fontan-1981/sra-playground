@@ -2795,11 +2795,14 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         detail.append(caption, renderFocusedFrames([['Board before the command', phase.decisionBoard.rows]], phase.decisionBoard.focus, palette));
         row.append(detail);
       }
-      if (phase.revision) {
-        const { action: source, level: sourceLevel, explanation, openQuestion } = phase.revision;
+      const revision = phase.revision;
+      const linkedRevision = revision && revision.action !== null && levels.some(item =>
+        item.level === revision.level && item.timeline.some(step => step.action === revision.action)) ? revision : undefined;
+      if (revision) {
+        const { action: source, level: sourceLevel, explanation, openQuestion } = revision;
         showField(row, 'Why the plan changed', explanation);
         if (openQuestion) showField(row, 'Still to find out', openQuestion);
-        if (source !== null && levels.some(item => item.level === sourceLevel && item.timeline.some(step => step.action === source))) {
+        if (source !== null && linkedRevision) {
           const revised = document.createElement('button');
           revised.type = 'button';
           revised.className = 'sic-resolution-evidence-link';
@@ -2824,7 +2827,8 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         }
       }
       if (phase.evidence?.length) {
-        const primary = phase.evidence.find(ref => ref.primary && ref.action !== null);
+        const cited = phase.evidence.filter(ref => !linkedRevision || ref.action !== linkedRevision.action || ref.level !== linkedRevision.level);
+        const primary = cited.find(ref => ref.primary && ref.action !== null);
         const showEvidence = (name: string, refs: NonNullable<typeof phase.evidence>) => {
           if (!refs.length) return;
           const line = document.createElement('p'), caption = document.createElement('span');
@@ -2847,7 +2851,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
           row.append(line);
         };
         if (primary) showEvidence('Key earlier observation', [primary]);
-        showEvidence(primary ? 'Other cited observations' : 'Earlier observations cited', phase.evidence.filter(ref => ref !== primary));
+        showEvidence(primary ? 'Other cited observations' : 'Earlier observations cited', cited.filter(ref => ref !== primary));
       }
       if (phase.contactFindings?.length) {
         const contact = document.createElement('details'), caption = document.createElement('summary');
