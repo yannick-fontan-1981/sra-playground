@@ -103,11 +103,12 @@ const endingLabels = {
   reaction: 'Image d’une réaction partielle',
   submission: 'État au moment de la dernière commande',
   transition: 'Transition visible, effet final à vérifier',
+  before: 'Plateau avant la dernière commande, effet final à vérifier',
   projected: 'Effet final encore à vérifier',
   claimed: 'Effet annoncé sans image associée',
   official: 'Verdict officiel seul',
 };
-const endingScores = { animation: 5, reaction: 3, submission: 3, transition: 2, projected: 1, claimed: 0, official: 0 };
+const endingScores = { animation: 5, reaction: 3, submission: 3, transition: 2, before: 2, projected: 1, claimed: 0, official: 0 };
 const unverifiedEnding = /unverified|before the (?:planned|actual)|one projected move|could not be|before .* could be (?:checked|verified)/i;
 
 function rate(level) {
@@ -162,11 +163,11 @@ function rate(level) {
     && transitionFrames.every(frame => typeof frame === 'string' && frame.length > 0);
   const finishingSupport = !done ? null : done.finishingImage
     ?? (done.completionWitness ? 'animation' : done.animationWitness ? 'reaction'
-      : observedTransition ? 'transition' : finishingEvidence === 'official' ? 'official' : unverifiedEnding.test(done.result ?? '') ? 'projected' : 'claimed');
+      : observedTransition ? 'transition' : done.lastObservedArrangement ? 'before' : finishingEvidence === 'official' ? 'official' : unverifiedEnding.test(done.result ?? '') ? 'projected' : 'claimed');
   const completion = finishingSupport === null ? null : endingScores[finishingSupport];
   const finalCheck = done ? { action: done.sequence, expected: done.expected, observed: done.result,
     image: done.completionFrame ?? done.animationFrame ?? done.comparisonFrame
-      ?? (observedTransition ? transitionFrames.join(' / ') : null),
+      ?? (observedTransition ? transitionFrames.join(' / ') : done.lastObservedArrangement ? 'Board before the winning action' : null),
     comparisonOnly: Boolean(done.comparisonFrame && !done.completionFrame && !done.animationFrame),
     returnedFrameCount: done.returnedFrameCount ?? null, onlyNextLevelImage: done.onlyNextLevelImage ?? null } : null;
 
@@ -278,7 +279,7 @@ summary.finishingSupport = Object.fromEntries(Object.keys(endingLabels).map(kind
   kind, reviewedLevels.filter(level => level.finishingSupport === kind).length,
 ]));
 const winsWithoutImage = reviewedLevels.filter(level => level.finalCheck
-  && !['animation', 'reaction', 'submission', 'transition'].includes(level.finishingSupport));
+  && !['animation', 'reaction', 'submission', 'transition', 'before'].includes(level.finishingSupport));
 summary.finishingComparisons = reviewedLevels.filter(level => level.finalCheck?.comparisonOnly).length;
 summary.finishesWithoutImage = {
   total: winsWithoutImage.length,
