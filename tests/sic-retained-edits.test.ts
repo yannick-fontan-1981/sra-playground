@@ -46,7 +46,9 @@ test('retaining a preparation-independent edit predicts the return before the in
     /starting arrangement returns with the added change still in place/);
   const returned = recordRetained(m, returning, at(7), at(8), operand, destination, 3);
   assert.equal(returned.result, 'retained_landing_verified');
-  assert.equal(reviewPreparedControl({ ...returned, retained: returned.detail })?.verdict, 'supported');
+  const review = reviewPreparedControl({ ...returned, retained: returned.detail }, { before: operand, after: destination });
+  assert.equal(review?.verdict, 'supported');
+  assert.match(review?.observed ?? '', /2 connected pixels changed.*added change still in place/);
   assert.equal(m.retained!.active!.prediction!.use, 'ACTION1');
   assert.equal(
     recordRetained(m, returning, at(7), at(8), operand, root, 0).result,

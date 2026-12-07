@@ -1,4 +1,5 @@
-import type { NativeBoardFocus, NativeObservation, NativeRecordResult } from '../logos-engine/v6-native-types.ts';
+import type { NativeBoardFocus, NativeObservation, NativeRecordResult, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { describeMeasuredPatch, measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { groupsOf, resolveRole } from './exchange-roles.ts';
 import type { Experiment, Outcome } from './preparation-experiments.ts';
 import { addressedCommandLabel } from './public-command-label.ts';
@@ -87,18 +88,30 @@ const retainedReturns: Readonly<Record<string, NonNullable<NativeRecordResult['r
   retained_use_changed: { verdict: 'undecided', observed: 'The follow-up input changed the board. The role of the retained change remains open.' },
 };
 
-export function reviewPreparedControl(outcome: Pick<Outcome, 'result' | 'retained' | 'transport'>): NativeRecordResult['resolutionFinding'] {
-  if (outcome.retained) return retainedReturns[outcome.result];
+function measuredChange(before: NativeRows, after: NativeRows) {
+  if (!before[0]?.length || before.length !== after.length || !before.every((row, y) => row.length === after[y]?.length)) return '';
+  const change = measureChangedRegions(before, after);
+  return describeMeasuredPatch(previewChangedRegions(before, after, change)) ?? 'The settled board stayed the same.';
+}
+
+export function reviewPreparedControl(outcome: Pick<Outcome, 'result' | 'retained' | 'transport'>,
+  boards?: { before: NativeRows; after: NativeRows }): NativeRecordResult['resolutionFinding'] {
+  const withChange = (observed: string) => [boards && measuredChange(boards.before, boards.after), observed].filter(Boolean).join(' ');
+  if (outcome.retained) {
+    const result = retainedReturns[outcome.result];
+    return result && { ...result, observed: withChange(result.observed) };
+  }
   const transport = outcome.transport;
   if (!transport || transport.won) return undefined;
-  const { observed, matched, imageMatched } = transport;
+  const { observed, matched, imageMatched, stage } = transport;
   const positions = observed ? `The first piece is at ${position(observed[0])}, and the other is at ${position(observed[1])}.`
     : 'The return leaves the positions of both tracked pieces unconfirmed.';
   const verdict = matched === true ? 'supported' : matched === false && observed ? 'refuted' : 'undecided';
   const check = matched === true ? imageMatched === false
     ? 'The positions match the prediction. The surrounding picture differs from the projected board.'
     : 'The positions match the prediction.'
-    : outcome.result.endsWith('_refuted') ? 'The return differs from the arrangement needed to continue this test.'
-      : 'The final comparison still depends on restoring the starting arrangement.';
-  return { verdict, observed: `${positions} ${check}` };
+    : outcome.result.endsWith('_refuted') ? 'The board differs from the arrangement the plan projected for this step.'
+      : stage === 'setup' ? 'The board reached the earlier preparation. The comparison input is still pending.'
+        : 'The final comparison still depends on restoring the starting arrangement.';
+  return { verdict, observed: withChange(`${positions} ${check}`) };
 }

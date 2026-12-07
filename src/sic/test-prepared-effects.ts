@@ -400,8 +400,6 @@ function preparedExplanation(experiment: Experiment, configurations: Configurati
 }
 
 function measuredPreparationFinding(outcome: Outcome): import('../logos-engine/v6-native-types.ts').NativeRecordResult['resolutionFinding'] {
-  const control = reviewPreparedControl(outcome);
-  if (control) return control;
   const mechanism = outcome.mechanism;
   if (mechanism && !mechanism.won) {
     const { before, actual, premise, matched, stage, trial } = mechanism;
@@ -1068,7 +1066,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const localFinding = outcome && trial.localCapacity && a.level_epoch === b.level_epoch
         && a.state === b.state && a.levels_completed === b.levels_completed ? localComparisonFindings[outcome.result] : undefined;
       const returnFinding = outcome && a.level_epoch === b.level_epoch && a.state === b.state && a.levels_completed === b.levels_completed
-        ? measuredPreparationFinding(outcome) : undefined;
+        ? reviewPreparedControl(outcome, { before: r, after: n }) ?? measuredPreparationFinding(outcome) : undefined;
       const unresolvedPreview = returnFinding?.verdict === 'undecided' && outcome?.witnessedPreview?.status === 'unobserved'
         ? compareUnobservedPreview(outcome.witnessedPreview.forecast, b, n, frames) : undefined;
       const measuredFinding = returnFinding && unresolvedPreview
