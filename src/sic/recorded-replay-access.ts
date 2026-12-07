@@ -45,7 +45,10 @@ export function projectRecordedEffects(state: Recording, landing: NativePoint) {
   const tick = state.path.length;
   const peers = state.paths.map(item => {
     const at = poseAt(item, tick);
-    return { at, holding: tick >= item.path.length - 1 && same(at, item.contact) };
+    const holding = tick >= item.path.length - 1 && same(at, item.contact);
+    const contributesNow = holding && tick === item.path.length - 1 && item.changed.length > 0
+      || item.prepared?.tick === tick || item.preparations?.some(event => event.tick === tick) === true;
+    return { at, holding, contributesNow };
   });
   const before = new Map(supportAt(state.paths, tick - 1).map(change => [key(change.pixel), change.after]));
   const after = new Map(supportAt(state.paths, tick).map(change => [key(change.pixel), change]));
@@ -332,7 +335,7 @@ export function beginRecording(scene: RecordingScene, epoch: number, vectors: Re
       : preparations.length === 1 && !scene.transfer ? { preparation: preparations[0]! } : {})) };
 }
 
-function pathTo(rows: NativeRows, state: Recording, start: NativePoint, goal: NativePoint): Step[] | null {
+function pathTo(rows: NativeRows, state: Recording, start: NativePoint, goal: NativePoint, firstInputs?: ReadonlySet<string>): Step[] | null {
   const { body, nodes, transfer } = state.scene, [w, h] = body.size, width = rows[0]!.length, height = rows.length;
   const startTick = state.lane ? state.path.length - 1 : 0;
   const cap = state.lane ? startTick + 4 * state.lane.points.length : Math.max(0, ...state.paths.map(item => item.path.length - 1));
@@ -374,6 +377,7 @@ function pathTo(rows: NativeRows, state: Recording, start: NativePoint, goal: Na
     const activeLinks = current.tick < cap
       ? timedLinks.get(tick) ?? (transfer && pulses.has(tick) ? [transfer] : undefined) : undefined;
     for (const [input, [dx, dy]] of directions) {
+      if (i === 0 && firstInputs && !firstInputs.has(input)) continue;
       const x = current.position[0] + dx, y = current.position[1] + dy;
       const position: NativePoint = [x, y];
       const active = activeLinks?.find(link => link.frames.some(frame => same(frame, position)));
@@ -407,6 +411,14 @@ function pathTo(rows: NativeRows, state: Recording, start: NativePoint, goal: Na
     }
   }
   return null;
+}
+
+export function compareRecordedFirstMove(rows: NativeRows, choice: RecordingChoice, from: NativePoint, available: readonly string[]) {
+  const { recording, command, destination } = choice;
+  const tested = Object.keys(recording.vectors).filter(input => input !== command.action_ref && available.includes(input));
+  if (!tested.length) return;
+  const route = pathTo(rows, recording, from, destination, new Set(tested));
+  return { tested, first: route?.[0]?.input, moves: route?.length };
 }
 
 export function chooseRecording(observation: NativeObservation, rows: NativeRows, initial: Recording): RecordingChoice | null {
