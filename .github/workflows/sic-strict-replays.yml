@@ -23,7 +23,7 @@ jobs:
           git fetch origin 40508a96681a7d0b5b14dfe9a07acebd3cf7cd45
           mkdir audit
           matrix="$(node scripts/sic-resolution-audit-manifest.mjs audit/manifest.json)"
-          matrix="$(node --input-type=module -e 'import { readFileSync } from "node:fs"; import assert from "node:assert/strict"; const matrix = JSON.parse(readFileSync(0, "utf8")).filter(({ label }) => label === "16"); assert.equal(matrix.length, 1); console.log(JSON.stringify(matrix));' <<< "$matrix")"
+          matrix="$(node --input-type=module -e 'import { readFileSync } from "node:fs"; import assert from "node:assert/strict"; const matrix = JSON.parse(readFileSync(0, "utf8")).filter(({ label }) => label === "02"); assert.equal(matrix.length, 1); console.log(JSON.stringify(matrix));' <<< "$matrix")"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
