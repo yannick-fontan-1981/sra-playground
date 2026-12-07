@@ -85,15 +85,28 @@ function reviewCueArrival(before: NativeObservation, after: NativeObservation, f
   return { reviewEvidence: `${prediction} ${uncertainty}` };
 }
 
-function explainCueStep(local: State, step: Step) {
-  if (step.kind === 'observe') return {
-    why: 'The repeated panel may demonstrate which inputs prepare the moving piece.',
-    expected: 'Watch the panel during the return and note which cells light up.',
+function explainCueStep(local: State, step: Step, rows: NativeRows) {
+  if (step.kind === 'observe' && step.cell) return {
+    why: `The panel has nine squares in an alternating pattern. SIC tests the first square in reading order among the four edge-center squares, at ${boardLocation(step.cell.point)}, to see whether the panel demonstrates a pattern for preparing the moving piece.`,
+    expected: 'Check which input squares change during the return and whether they keep that appearance after the animation.',
+    boardFocus: [{ label: 'Repeated input panel', box: local.scene.panel }, { label: 'First square tested', box: step.cell.box }],
+    retainDecisionBoard: true,
   };
-  if (step.kind === 'reproduce' && step.cell) return {
-    why: `The ${local.scene.visible ? 'visible sample marks' : 'demonstration lit'} the cell at ${boardLocation(step.cell.point)}. Repeating that selection tests the same preparation.`,
-    expected: 'Check whether the selected cell changes and watch for a change in the moving piece.',
-  };
+  if (step.kind === 'reproduce' && step.cell) {
+    const { scene, cues, demonstrationRef } = local;
+    const remaining = cues.filter(index => {
+      const cell = scene.cells[index]!;
+      return colorAt(rows, cell.point) === cell.initial;
+    }).length;
+    return {
+      why: `The ${scene.visible ? 'visible sample marks' : 'demonstration highlighted'} the square at ${boardLocation(step.cell.point)}. ${remaining === 1
+        ? 'This is the last square in that pattern that still shows its starting color.'
+        : `It is the first of ${remaining} marked squares still showing their starting color.`}`,
+      expected: remaining === 1 ? 'Check for a change in the last square and in the moving piece after the full pattern has been entered.'
+        : 'Check whether the selected square changes appearance before copying the next one.',
+      ...(demonstrationRef ? { primaryEvidence: demonstrationRef } : {}),
+    };
+  }
   return {
     why: step.predicted ? 'The piece is prepared. Its measured translation gives the next landing toward the matching region.'
       : 'The piece is prepared, and access depends on which direction it moves after this command.',
@@ -650,9 +663,9 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         ...(actions.length > 1 ? { approach } : {}),
         steps: actions.length > 1 ? approach.map(leg => ({ action: leg.step.action, expected_after: leg.step.predicted,
-          resolutionExplanation: explainCueStep(local, leg.step) }))
+          resolutionExplanation: explainCueStep(local, leg.step, rows) }))
           : [{ action, expected_after: step.predicted ?? null, ...(witness ? { point_binding: witness } : {}),
-            resolutionExplanation: explainCueStep(local, step) }],
+            resolutionExplanation: explainCueStep(local, step, rows) }],
         sicSituationCard: { strategy: selected.id, need: 'Prepare the piece and reach its matching region', situation, evidence, agenda: entries, mode,
           triggerCard: card, panel: scene.panel, target: step.target, actor: local.receiver ?? scene.initialActor, exit: scene.goal,
           ...(scene.visible ? { sampleCells: scene.visible.examples } : { observedCues: local.cues.map(i => scene.cells[i]!.box) }),
@@ -769,12 +782,19 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
         demonstrationRef: step.kind === 'observe' && cues.length ? after.observation_ref : local.demonstrationRef,
         refs: reason ? [...local.refs.slice(-4), after.observation_ref] : local.refs,
         rejected: reason ? local.rejected : [...local.rejected, JSON.stringify([step.action, local.receiver, local.cues.length])] };
-      const reviewEvidence = reason === 'animated_cue_observed' ? `The demonstration highlighted ${cues.length} cells in the input panel.`
+      const cueCells = step.kind === 'observe' ? cues.map(index => local.scene.cells[index]!) : [];
+      const demonstration = cueCells.length ? observedCompletionFrame(frames ?? [], local.scene.panel,
+        frame => cueCells.every(({ point }) => colorAt(frame, point) !== colorAt(first, point))) : undefined;
+      const reviewEvidence = reason === 'animated_cue_observed'
+        ? `The input panel changed at ${cues.length} squares during the demonstration. Those squares returned to their starting colors before the next command.`
         : reason === 'prepared_footprint_observed' ? 'Completing the pattern changed the moving piece.'
           : reason === 'cued_cell_changed' ? 'The selected input cell changed as expected.'
             : reason === 'movement_replanned_from_return' ? 'The piece stopped short of or past the predicted position. SIC replans from the returned position.'
               : reason === 'movement_toward_matching_region' ? 'The piece moved toward the matching region as predicted.' : undefined;
-      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}), ...completion };
+      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}),
+        ...(demonstration ? { resolutionAnimation: { ...demonstration, comparison: 'tracked_sites' as const,
+          focus: cueCells.map(({ box }) => ({ label: 'Square highlighted in the demonstration', box })) } } : {}),
+        ...completion };
     },
     state: () => ({ state, witness, remoteState, resize, shot, transfer, linked, ...(scoredCue ? { scoredCue } : {}) }),
     restore(value: NativeRecord) {
