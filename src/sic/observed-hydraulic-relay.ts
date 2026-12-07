@@ -97,6 +97,8 @@ async function planHeldSpan(model:RelayModel,pose:RelayState,control:number,
   const search={...execution,maxNodes:9500};
   if(!presses||holder<0){
     holder=model.pull?.findIndex((pull,index)=>pull&&model.capacity.some((cap,peer)=>peer!==index&&cap>0))??-1;
+    if(holder<0)holder=model.exchanges?.findIndex((exchange,index)=>!!exchange?.cargo&&model.capacity[index]===0
+      &&model.capacity.some((cap,peer)=>peer!==index&&cap>0))??-1;
     const anchor=holder<0?pose.actors.indexOf(pose.actors.reduce((old,cell)=>distance(cell,control)<distance(old,control)?cell:old)):holder;
     const courier=pose.actors.findIndex((_,index)=>index!==anchor);
     const remainingPushes=(cell:number)=>Math.min(...targets.map(map=>map.get(cell)??Infinity));

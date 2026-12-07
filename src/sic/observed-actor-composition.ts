@@ -1672,6 +1672,11 @@ function reachableCompositions(scene:Scene,h:History,o:NativeObservation) {
   return pending.sort((a,b)=>b.score-a.score||a.steps.length-b.steps.length);
 }
 
+function hasComplementaryTransport(scene: Scene,h: History) {
+  return scene.actors.some(actor=>h.roles[actor.ink]?.exchange?.cargo
+    &&scene.actors.some(other=>other.ink!==actor.ink&&h.roles[other.ink]?.effects.push_object));
+}
+
 function relayField(scene:Scene,h:History,o:NativeObservation,objects:readonly ObservedObject[]):RelayField|undefined {
   const traction=scene.actors.some(actor=>h.roles[actor.ink]?.pull);
   const pressureTrial=traction&&scene.plates.length===1;
@@ -1682,7 +1687,7 @@ function relayField(scene:Scene,h:History,o:NativeObservation,objects:readonly O
   const hydraulic=h.hydraulic;
   const observedGates=Object.entries(h.gates);
   const linkedControls=mirrors.length>1;
-  if(linkedControls&&(!traction||!h.trigger||!h.transfer?.gateReaction||!law||!observedGates.length))return;
+  if(linkedControls&&(!traction&&!hasComplementaryTransport(scene,h)||!h.trigger||!h.transfer?.gateReaction||!law||!observedGates.length))return;
   const controlConstraints=openRelayControls(scene,h);
   const released=scene.plates.length>0&&observedGates.length>0&&scene.plates.every(cell=>h.releasedControls?.[cell])
     && observedGates.every(([cell,gate])=>scene.tiles.get(cell)?.gate?.open&&scene.plates.some(plate=>h.switches[plate]===gate.accent));
@@ -1848,11 +1853,16 @@ function relayAgreement(scene:Scene,h:History,expected:RelayState){
 function relayModel(scene: Scene,h: History,field: RelayField): RelayModel {
   const inks=h.shape!.inks;
   const spare=h.available?.filter(ref=>ref!=='ACTION6'&&!h.directions.some(direction=>direction.action===ref))??[];
+  const complementary=field.linkedControls&&hasComplementaryTransport(scene,h);
   return {...field,floor:new Set(field.floor),water:new Set(field.water),trigger:h.trigger??(spare.length===1?spare[0]!:'') ,
     controls:inks.map(ink=>observedDirections(h,ink).map(d=>({action:d.action,axis:toAxis(d.axis)}))),
     ...(h.relayRefutations?{refutedTransitions:new Set(Object.keys(h.relayRefutations))}:{}),
     exchanges:inks.map(ink=>h.roles[ink]?.exchange),
-    capacity:inks.map(ink=>h.roles[ink]?.capacity||(field.learnedMobility&&!field.independentControls&&!h.roles[ink]?.pull?1:0)),
+    capacity:inks.map(ink=>{
+      const role=h.roles[ink];
+      if(complementary&&role?.exchange&&!role.effects.push_object)return 0;
+      return role?.capacity||(field.learnedMobility&&!field.independentControls&&!role?.pull?1:0);
+    }),
     ...(h.nearestRelayReflection||field.learnedMobility?{nearestReflection:true}:{}),
     ...(field.learnedMobility?{pull:inks.map(ink=>!!h.roles[ink]?.pull),
       ...(field.plate===null||field.subjectPatterns||field.platforms?{activeActor:inks.indexOf(scene.active.ink)}:{})}:{}),
@@ -2248,6 +2258,7 @@ function learnTransport(h:History,before:Scene,after:Scene,first:NativeRows,seco
     role.contact=true;
     role.capacity=Math.max(role.capacity,1);
     role.effects[op]=ref;
+    role.effects.push_object??=ref;
     if(h.transfer)h.transfer.roles[color(a,ink)]=role;
   }
   if(m.push?.support&&m.supportSites)for(const site of m.supportSites){
@@ -2408,10 +2419,10 @@ function bindObservedMechanisms(h: History, scene: Scene, o: NativeObservation, 
         }
       }
       if (!patterns.has(witness.context.join(','))) continue;
-      if (witness.effect === 'push_object' && role.capacity === 0) {
+      if (witness.effect === 'push_object') {
         role.contact = true;
-        role.capacity = 1;
-        role.effects.push_object = witness.evidence;
+        role.capacity = Math.max(role.capacity, 1);
+        role.effects.push_object ??= witness.evidence;
       }
       if (witness.effect === 'pull_object' && !role.pull) {
         role.contact = true;
@@ -2572,7 +2583,17 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
     : `Holding the control at ${relaySquare(step.circuitTrial)} lets SIC compare the passages before and after this test.`;
   else if (offer.kind === 'cross_while_the_observed_platforms_are_held' && held) why =
     `The piece at ${relaySquare(held.control)} is holding the control that keeps the platforms available. Send the other piece toward a marked destination while that control stays occupied.`;
-  else if (offer.kind === 'prepare_reserved_loads_and_hold_crossing') why = 'The route needs the linked crossing to stay available while a second piece reaches the weights. This move prepares that arrangement.';
+  else if (offer.kind === 'prepare_reserved_loads_and_hold_crossing') {
+    const holder = h.relay?.at(-1)?.actor;
+    const inks = h.shape?.inks ?? [];
+    const assigned = holder === undefined ? undefined : h.roles[inks[holder]!];
+    const control = holder === undefined ? undefined : h.relay?.at(-1)?.after.actors[holder];
+    const pusher = inks.some((ink, index) => index !== holder && h.roles[ink]?.effects.push_object);
+    why = control !== undefined && h.relayField?.platforms?.some(mark=>mark.control===control)
+      && relay?.actor === holder && assigned?.exchange?.cargo && !assigned.effects.push_object && pusher
+      ? `The piece with a measured exchange heads for the control at ${relaySquare(control)}. This keeps the piece with a measured push free to move the weights.`
+      : 'The route needs the linked crossing to stay available while a second piece reaches the weights. This move prepares that arrangement.';
+  }
   else if (offer.kind === 'load_the_platforms_for_permanent_crossing') why = held
     ? `The control at ${relaySquare(held.control)} keeps the temporary crossing available. Use that time to position the weights before releasing it.`
     : 'The plan needs weights on the temporary platforms so the crossing can survive a change of control state.';
