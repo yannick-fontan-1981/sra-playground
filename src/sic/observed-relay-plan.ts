@@ -385,8 +385,42 @@ function dequeue(queue:Node[]) {
   return n;
 }
 
+export type RelayDestinationDeficit = { goals: number[]; actors: number };
+
+function unreachableDestinationGroup(model:RelayModel,start:RelayState):RelayDestinationDeficit|undefined {
+  // Every modeled actor move follows a chain of adjacent sites, including
+  // the incoming and outgoing arms of a reflection or a bent exchange.
+  // Permit all supports, potential supports and gate positions here. This is
+  // only a necessary condition and can never certify a crossing by itself.
+  const goals=new Set(model.goals);
+  const domain=new Set([...model.floor,...model.water,...start.supports,...start.actors,...start.reflectors,
+    ...start.loads,...(start.subjects??[]),...model.gates.map(gate=>gate.cell),
+    ...(model.platforms??[]).map(mark=>mark.cell),...goals]);
+  const moves=[1,64,...model.controls.flatMap(inputs=>inputs.map(input=>input.axis)),...model.arms.flat()];
+  const axes=new Set(moves.flatMap(axis=>[axis,-axis]));
+  for(const goal of goals){
+    const reachable=new Set([goal]);
+    for(const cell of reachable)for(const axis of axes){
+      const next=cell+axis;
+      if(domain.has(next))reachable.add(next);
+    }
+    const targets=[...goals].filter(target=>reachable.has(target));
+    for(const target of targets)goals.delete(target);
+    const actors=start.actors.filter(actor=>reachable.has(actor)).length;
+    if(actors<targets.length)return {goals:targets,actors};
+  }
+}
+
 export async function findRelayPlan(model:RelayModel,start:RelayState,options:{maxNodes:number; emphasis?:number; yieldControl:()=>Promise<void>;signal?:AbortSignal;
+  onUnreachableDestinations?:(deficit:RelayDestinationDeficit)=>void;
   objective?: {accept:(pose:RelayState)=>boolean;rank:(pose:RelayState)=>number;admit?:(pose:RelayState)=>boolean}}) {
+  const needsAllDestinations=!options.objective&&model.trialControl===undefined
+    &&(!(model.finishAtPlate||model.settleSubjectOnControl)||model.plate===null);
+  const disconnected=needsAllDestinations?unreachableDestinationGroup(model,start):undefined;
+  if(disconnected){
+    options.onUnreachableDestinations?.(disconnected);
+    return;
+  }
   if(model.trialWeightOnly){
     const direct=directControlSetup(model,start);
     if(direct)return direct;

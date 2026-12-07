@@ -3,7 +3,7 @@ import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { observedCommandLabel } from './public-command-label.ts';
 import { sicObservedMotionCycle, sicObservedUnplannedMaterialLoss } from '../logos-engine/v6-native-types.ts';
-import { findRelayPlan, forecastRelayReflection, relayTransitionKey, relayControlOccupied, relayControlWeighted, relayGateClosed, relayPlatformAvailable, type RelayModel, type RelayState, type RelayStep, type RelayPlatform } from './observed-relay-plan.ts';
+import { findRelayPlan, forecastRelayReflection, relayTransitionKey, relayControlOccupied, relayControlWeighted, relayGateClosed, relayPlatformAvailable, type RelayDestinationDeficit, type RelayModel, type RelayState, type RelayStep, type RelayPlatform } from './observed-relay-plan.ts';
 import { planHydraulicRelay } from './observed-hydraulic-relay.ts';
 import { planPlatformRelay, platformAvailable, type PlatformPose, type PlatformRelayModel, type PlatformStep } from './observed-platform-relay.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -46,6 +46,7 @@ type History = {
   lastPush?: { ink: number; direction: string; object: Cell };
   obstruction?: { ink: number; stance: Cell; object: Cell };
   projectionInk?: number; relayField?: RelayField; relay?: RelayStep[]; relayChecked: string[]; relayLoads?: number[]; seenChain?: boolean; seenPlate?: boolean;
+  relayDestinationDeficit?: RelayDestinationDeficit & { observation: string };
   motion?: { last: string; visits: string[]; cycle?: string[] };
   recoveredCycles?: string[][];
   triedPlates?: Cell[];
@@ -1931,7 +1932,11 @@ async function relayOffer(scene:Scene,h:History,remaining:number,execution?:Nati
     }
     if(!route?.length&&!field.platforms){
       const maxNodes=field.experimentControls?9000:field.settleSubjectOnControl?15000:field.plate===null?150000:75000;
-      route=await findRelayPlan(field.experimentControls?{...model,guidingControls:field.experimentControls}:model,pose,{...search,maxNodes});
+      route=await findRelayPlan(field.experimentControls?{...model,guidingControls:field.experimentControls}:model,pose,{
+        ...search,maxNodes,onUnreachableDestinations:deficit=>{
+          if(observationRef)h.relayDestinationDeficit={...deficit,observation:observationRef};
+        },
+      });
     }
     if(execution?.signal?.aborted)return;
     h.relayChecked.push(fingerprint);
@@ -3186,12 +3191,17 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
     const continued = offer.continuesSelection && explanation?.why
       ? `The click confirmed which piece receives the controls. Continue the intended test with that piece. ${explanation.why}` : explanation?.why;
     const refutedHere = index === 0 && continued && Object.values(h.relayRefutations ?? {}).includes(o.observation_ref);
-    const why = refutedHere ? h.relayPreviewRevision===o.observation_ref
+    const revised = refutedHere ? h.relayPreviewRevision===o.observation_ref
       ? `${h.nearestRelayReflection===o.observation_ref ? 'The visible outline supports only the nearer landing. SIC replans with that restriction.'
         : 'The visible outline differs from the planned landing. SIC excludes that forecast and replans.'} ${continued}`
       : `SIC excludes the effect contradicted by the last return and replans from this board. ${continued}` : continued;
+    const deficit = index === 0 && h.relayDestinationDeficit?.observation === o.observation_ref ? h.relayDestinationDeficit : undefined;
+    const topology = deficit
+      ? `With the currently modeled crossings, ${deficit.actors === 0 ? 'no tracked piece can reach' : `only ${deficit.actors} ${deficit.actors === 1 ? 'tracked piece can reach' : 'tracked pieces can reach'}`} the region with ${deficit.goals.length === 1 ? 'the marked site' : 'the marked sites'} at ${deficit.goals.map(cell => boardSquare(decodeCell(cell))).join(' and ')}.`
+      : '';
+    const why = [topology, revised].filter(Boolean).join(' ');
     return { ...step, expected_after: step.to ? point(step.to) : null,
-      resolutionExplanation: explanation || plannedTest ? { ...explanation, ...(why ? { why } : {}), ...(plannedTest ? { plannedTest } : {}) } : null };
+      resolutionExplanation: explanation || plannedTest || why ? { ...explanation, ...(why ? { why } : {}), ...(plannedTest ? { plannedTest } : {}) } : null };
   });
   return {status:'proposed',kind:observedActorCompositionId,actions,steps:explainedSteps,offer,
     binding:{observation_ref:o.observation_ref,level_epoch:o.level_epoch}, routeStartFrame:o.frame_hash,

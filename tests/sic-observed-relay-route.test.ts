@@ -44,3 +44,19 @@ test('a witnessed exchange stays available from another stance after a specific 
   assert.deepEqual(revised?.at(-1)?.after.actors, [67, 72]);
   assert.deepEqual(revised?.at(-1)?.after.loads, [131]);
 });
+
+test('a disconnected destination rejects only the modeled route, while a possible support admits search', async () => {
+  const start: RelayState = { actors: [65, 70], loads: [66], reflectors: [], supports: [] };
+  const model: RelayModel = {
+    floor: new Set([65, 66, 68, 70]), water: new Set(), gates: [], plate: null,
+    goals: [68, 70], arms: [], controls: [[{ action: 'right', axis: 1 }], []], trigger: '', capacity: [1, 0],
+  };
+  let searched = false;
+  const options = { maxNodes: 30, yieldControl: async () => { searched = true; } };
+  assert.equal(await findRelayPlan(model, start, options), undefined);
+  assert.equal(searched, false);
+  const route = await findRelayPlan({ ...model, water: new Set([67]) }, start, options);
+  assert.equal(searched, true);
+  assert.deepEqual(route?.at(-1)?.after.actors, [68, 70]);
+  assert.deepEqual(route?.at(-1)?.after.supports, [67]);
+});
