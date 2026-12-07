@@ -491,7 +491,11 @@ export function reviewSupplyReturn(choice: SupplyChoice, layout: SupplyLayout, b
   const bounds = encloseReturnRegions(focus[0]!.box, focus.slice(1).map(part => part.box));
   const animation = observedCompletionFrame(frames, bounds, frame =>
     focus.every(part => !changed(frame, after, part.box)));
-  return { reviewEvidence: pieces.join(' '),
+  const destinationUnverified = outcome === 'stock_decreased_without_resolved_storage_rise';
+  if (destinationUnverified) pieces.push('Where the material went remains unverified.');
+  const observed = pieces.join(' ');
+  return { reviewEvidence: observed,
+    ...(destinationUnverified ? { resolutionFinding: { verdict: 'undecided' as const, observed } } : {}),
     ...(animation ? { resolutionAnimation: { ...animation, comparison: 'tracked_sites' as const, focus } } : {}) };
 }
 
