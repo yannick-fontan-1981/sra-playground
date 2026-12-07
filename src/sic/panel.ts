@@ -2879,6 +2879,14 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         if (completesVisibly) detail.className = 'sic-resolution-completion';
         caption.textContent = proof.caption ?? proof.label;
         detail.append(caption, figures);
+        if (proof.label === 'Submitted arrangement' && proof.focus && proof.focus.length > 1) {
+          const closeups = document.createElement('details'), label = document.createElement('summary');
+          closeups.dataset.sicPhase = `${level.level}:${phase.action}:submission-sites`;
+          closeups.open = expanded.get(closeups.dataset.sicPhase) ?? false;
+          label.textContent = 'Inspect the marked sites';
+          closeups.append(label, renderFrames(proof.focus.map(({ label, box }) => [label, cropReturn(proof.before, box, 1)]), palette));
+          detail.append(closeups);
+        }
         row.append(detail);
       }
       const otherProof = dedicatedProof ? null : proof;
