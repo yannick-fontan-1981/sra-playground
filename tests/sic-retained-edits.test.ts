@@ -4,8 +4,9 @@ import { observedEdit, projectEdit, imageKey } from '../src/sic/relative-edits.t
 import { transferDisplacement } from '../src/sic/instrument-sites.ts';
 import { compareSiteArms } from '../src/sic/instrument-experiment.ts';
 import { newRetainedMemory, recordRetained, type RetainedTrial } from '../src/sic/retained-edits.ts';
-import { explainPreparedControl, reviewPreparedControl } from '../src/sic/prepared-control-explanation.ts';
-import { continuePreparedControl, sceneKey, type Memory } from '../src/sic/preparation-experiments.ts';
+import { explainPreparedControl, reviewPreparedControl, showPreparedControlReturn } from '../src/sic/prepared-control-explanation.ts';
+import { continuePreparedControl, sceneKey, type Memory, type Outcome } from '../src/sic/preparation-experiments.ts';
+import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
 import type { NativeObservation } from '../src/logos-engine/v6-native-types.ts';
 import type { XY } from '../src/sic/access-terrain.ts';
 
@@ -62,6 +63,26 @@ test('retaining a preparation-independent edit predicts the return before the in
     'retained_landing_refuted'
   );
   assert.equal(m.retained!.active, null);
+});
+
+test('shows both pieces and the measured difference from an expected return position', async () => {
+  const rows = Array.from({ length: 8 }, () => Array<number>(8).fill(0));
+  rows[2]![2] = rows[2]![3] = 9;
+  rows[5]![5] = rows[6]![5] = 10;
+  const observation = await measureNativeObservation({ frame_rows: rows, frame_hash: 'comparison-return',
+    level: 1, levels_completed: 0, state: 'NOT_FINISHED', available_action_refs: ['ACTION2'] }, 3);
+  const first = observation.entities.find(entity => entity.palette_value === 9)!;
+  const other = observation.entities.find(entity => entity.palette_value === 10)!;
+  const target: XY = [other.position[0] - 2, other.position[1]];
+  const transport = { observed: [first.position, other.position], matched: false, won: false, stage: 'return',
+    plan: { placed: [first.position, target], roles: [first, other].map(entity => ({ signature: entity.signature, fixed: [] })) } } as Outcome['transport'];
+  const animation = showPreparedControlReturn(transport, observation, rows, [rows]);
+  assert.deepEqual(animation?.focus?.map(region => region.label), ['First piece in the return', 'Other piece in the return', 'Other piece’s expected center']);
+  assert.deepEqual(animation?.focus?.at(-1)?.box, [Math.floor(target[0] / 2), Math.floor(target[1] / 2),
+    Math.ceil(target[0] / 2), Math.ceil(target[1] / 2)]);
+  assert.equal(showPreparedControlReturn(transport, observation, rows, []), undefined);
+  const unconfirmed = { ...observation, entities: [first] };
+  assert.equal(showPreparedControlReturn(transport, unconfirmed, rows, [rows]), undefined);
 });
 test('strict inversion rejects a foreign image and calibrated displacements rotate with the control', () => {
   const change = observedEdit([[0, 1]], [[1, 0]])!;

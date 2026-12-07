@@ -1,6 +1,7 @@
 import type { NativeBoardFocus, NativeObservation, NativeRecordResult, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { describeMeasuredPatch, measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { groupsOf, resolveRole } from './exchange-roles.ts';
+import { observedTrackedRegions } from './completion-evidence.ts';
 import type { Experiment, Outcome } from './preparation-experiments.ts';
 import { addressedCommandLabel } from './public-command-label.ts';
 
@@ -126,4 +127,25 @@ export function reviewPreparedControl(outcome: Pick<Outcome, 'result' | 'retaine
       : 'The final comparison still depends on restoring the starting arrangement.';
   }
   return { verdict, observed: withChange(`${positions} ${check}`) };
+}
+
+export function showPreparedControlReturn(transport: Outcome['transport'], observation: NativeObservation,
+  settled: NativeRows, frames: readonly NativeRows[] | undefined): NativeRecordResult['resolutionAnimation'] {
+  if (!frames?.length || !transport?.observed || transport.won) return undefined;
+  const groups = groupsOf(observation);
+  const { plan, observed, matched, stage } = transport;
+  const expected = stage === 'use' ? plan.afterUse : plan.placed;
+  const focus: NativeBoardFocus[] = [];
+  for (const [index, role] of plan.roles.entries()) {
+    const piece = resolveRole(groups, role), [x, y] = observed[index]!;
+    if (!piece || piece.position[0] !== x || piece.position[1] !== y) return undefined;
+    const label = index === 0 ? 'First piece' : 'Other piece';
+    focus.push({ label: `${label} in the return`, box: piece.bbox });
+    const [u, v] = expected[index]!;
+    if (matched === false && (x !== u || y !== v)) {
+      focus.push({ label: `${label}’s expected center`, box: [Math.floor(u / 2), Math.floor(v / 2),
+        Math.ceil(u / 2), Math.ceil(v / 2)] });
+    }
+  }
+  return observedTrackedRegions(frames, settled, focus);
 }

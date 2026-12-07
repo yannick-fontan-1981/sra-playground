@@ -26,7 +26,7 @@ import {observeRelativeMotion} from './relative-motion-learning.ts';
 import {chooseRelativePlan,relativeReceipt} from './relative-motion-plan.ts';
 import type { ConfigurationMemory } from './configuration-trials.ts';
 import { explainConfigurationTrial, reviewConfigurationTrial } from './configuration-trial-explanation.ts';
-import { explainPreparedControl, reviewPreparedControl } from './prepared-control-explanation.ts';
+import { explainPreparedControl, reviewPreparedControl, showPreparedControlReturn } from './prepared-control-explanation.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type {
   NativeFamily,
@@ -1099,6 +1099,8 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
         previewReaction.markerPreserved ? 'The indicated marker keeps its appearance.' : '',
       ].filter(Boolean).join(' ');
       const previewReturn = preview && `SIC projected that the piece at ${previewPosition(preview.from)} would reach the marker at ${previewPosition(preview.indicated)}.${previewChange ? ` ${previewChange}` : ''} The board transition leaves that arrival unverified.`;
+      const returnImage = unresolvedPreview?.resolutionAnimation ?? (!completion && !configurationReview && measuredFinding
+        ? showPreparedControlReturn(outcome?.transport, a, n, frames) : undefined);
       return {
         ...(completion ? { ...completion, reviewEvidence: completion.reviewEvidence
           + (reached && route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') }
@@ -1106,7 +1108,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
             ? { ...(previewReaction ? { resolutionCompletion: previewReaction.resolutionCompletion } : {}),
               reviewEvidence: fallbackReturn ?? previewReturn } : {})),
         ...(finding ? { resolutionFinding: finding } : {}),
-        ...(unresolvedPreview?.resolutionAnimation ? { resolutionAnimation: unresolvedPreview.resolutionAnimation } : {}),
+        ...(returnImage ? { resolutionAnimation: returnImage } : {}),
         events: [
           ...(outcome ? [{ kind: 'sic_preparation_outcome', epoch: b.level_epoch, ...outcome }] : []),
           ...(proof?.ref === a.observation_ref && proof.repair ? [{kind:'sic_control_mobility_lost',
