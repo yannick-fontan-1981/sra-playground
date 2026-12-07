@@ -52,6 +52,8 @@ type History = {
   relayDestinationDeficit?: RelayDestinationDeficit & { observation: string };
   motion?: { last: string; visits: string[]; cycle?: string[] };
   recoveredCycles?: string[][];
+  pendingAlignmentProbe?: { binding: string; actor: number; last: string; sources: string[]; continueTrial?: true; selected?: true };
+  completedAlignmentProbes?: Record<string, AlignmentProbeWitness>;
   triedPlates?: Cell[];
   cargoPattern?: string;
   releasedControls?: Record<Cell,string>;
@@ -123,7 +125,9 @@ type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: s
   supportRoute?: { purpose: string; remaining: number; evidence: readonly string[] };
   continuesSelection?: true;
   unsupportedProjection?: { cell: Cell; medium: number; command: string };
-  contactContrast?: string; exchangeScope?: string; approach?: Approach; resumedApproach?: InterruptedApproach; alternativeTo?: InterruptedApproach };
+  contactContrast?: string; exchangeScope?: string; approach?: Approach; resumedApproach?: InterruptedApproach; alternativeTo?: InterruptedApproach;
+  earlierAlignmentProbe?: AlignmentProbeWitness };
+type AlignmentProbeWitness = { stance: Cell; destination: Cell; evidence: string };
 type Proposal = ReturnType<typeof proposed>;
 type Path = { cell: Cell; route: Step[] };
 const cardinal: readonly Point[] = [[0,-1], [0,1], [-1,0], [1,0]];
@@ -1035,6 +1039,37 @@ function approachStep(step: Step) {
   return JSON.stringify([step.actor, step.action.action_ref, step.select, step.from, step.to, step.tile]);
 }
 
+function alignmentProbeKey(observation: NativeObservation, actor: number, binding: string) {
+  return JSON.stringify([observation.frame_hash, [...observation.available_action_refs].sort(), actor, binding]);
+}
+
+function recordAlignmentProbe(h: History, offer: Offer, step: Step, before: NativeObservation, after: NativeObservation, scene: Scene) {
+  const pending = h.pendingAlignmentProbe;
+  delete h.pendingAlignmentProbe;
+  const { approach, alignment, kind, ink } = offer;
+  if (approach?.kind !== 'alignment' || !alignment || after.state !== 'NOT_FINISHED') return;
+  const continued = pending?.last === before.observation_ref && pending.binding === approach.binding && pending.actor === ink
+    ? pending : undefined;
+  const sources = continued?.sources ?? [];
+  const source = alignmentProbeKey(before, ink, approach.binding);
+  if (kind === 'verify_visible_transport_destination' && step.select === undefined && step.to === alignment.destination
+    && scene.active.ink === ink && scene.active.cell === alignment.destination) {
+    const confirmed = h.completedAlignmentProbes ??= {};
+    for (const key of [...sources, source]) {
+      confirmed[key] ??= {
+        stance: alignment.stance, destination: alignment.destination, evidence: after.observation_ref,
+      };
+    }
+  } else if ((kind === 'approach_a_visible_transfer_alignment' || kind === 'verify_visible_transport_destination')
+    && (step.select !== undefined ? scene.active.ink === step.select : scene.active.ink === ink && scene.active.cell === step.to)) {
+    h.pendingAlignmentProbe = { binding: approach.binding, actor: ink, last: after.observation_ref,
+      sources: [...new Set([...sources, source])],
+      ...(offer.earlierAlignmentProbe || continued?.continueTrial ? { continueTrial: true } : {}),
+      ...(step.select === ink ? { selected: true } : {}),
+    };
+  }
+}
+
 function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefined {
   const {active}=scene;
   const role = h.roles[active.ink];
@@ -1154,16 +1189,29 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer | undefine
   const failedHere = h.failedApproaches?.[o.frame_hash];
   const failed = (offer: Offer) => offer.approach && failedHere?.find(attempt => attempt.prefix.length <= offer.steps.length
     && attempt.prefix.every((key, i) => key === approachStep(offer.steps[i]!)))?.interruption;
-  const viable = ranked.filter(offer => !failed(offer));
+  const available = ranked.filter(offer => !failed(offer));
+  const confirmedProbe = (offer: Offer) => offer.approach?.kind === 'alignment'
+    ? h.completedAlignmentProbes?.[alignmentProbeKey(o, offer.ink, offer.approach.binding)] : undefined;
+  const unchecked = available.filter(offer => !confirmedProbe(offer));
+  const viable = unchecked.length ? unchecked : available;
   const best = viable[0];
+  const earlierAlignmentProbe = best !== available[0] && available[0] ? confirmedProbe(available[0]) : undefined;
+  const pending = h.pendingAlignmentProbe;
+  if (pending?.continueTrial && pending.last === o.observation_ref && pending.actor === active.ink
+    && best?.kind !== 'bring_actor_to_unoccupied_destination') {
+    const continuation = unchecked.find(offer => offer.ink === active.ink && offer.approach?.kind === 'alignment'
+      && offer.approach.binding === pending.binding && offer.steps[0]?.select === undefined);
+    if (continuation) return { ...continuation, ...(pending.selected ? { continuesSelection: true } : {}) };
+  }
   const interrupted = h.interruptedApproach;
   if (interrupted?.evidence === o.observation_ref && best?.kind !== 'bring_actor_to_unoccupied_destination') {
     const updated = viable.find(offer => offer.ink === interrupted.ink && offer.approach?.kind === interrupted.approach.kind
       && offer.approach.binding === interrupted.approach.binding && offer.steps.length <= interrupted.remaining);
-    if (updated) return { ...updated, resumedApproach: interrupted };
+    if (updated) return { ...updated, resumedApproach: interrupted, ...(earlierAlignmentProbe ? { earlierAlignmentProbe } : {}) };
   }
   const repeated = ranked[0] && failed(ranked[0]);
-  return best && repeated ? { ...best, alternativeTo: repeated } : best;
+  return best ? { ...best, ...(repeated ? { alternativeTo: repeated } : {}),
+    ...(earlierAlignmentProbe ? { earlierAlignmentProbe } : {}) } : undefined;
 }
 
 
@@ -3607,7 +3655,7 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
       expected:'Compare nearby surfaces and movable objects before and after occupying the mark.',
     } : describeActorStep(o, offer, step, index, h);
     const plannedTest = plannedActorTest(offer, index);
-    const continued = offer.continuesSelection && explanation?.why
+    const continued = index === 0 && offer.continuesSelection && explanation?.why
       ? `The click confirmed which piece receives the controls. Continue the intended test with that piece. ${explanation.why}` : explanation?.why;
     const refutedHere = index === 0 && continued && Object.values(h.relayRefutations ?? {}).includes(o.observation_ref);
     const revised = refutedHere ? h.relayPreviewRevision===o.observation_ref
@@ -3626,10 +3674,15 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
     const observedLoss = avoided
       ? `A transfer to ${boardSquare(avoided.landing)} ended the level as the sprite at ${boardSquare(avoided.neighbor)} moved onto the landing. SIC changes the reflector alignment before testing another transfer.`
       : '';
-    const why = [topology, deferredWhy, observedLoss, revised].filter(Boolean).join(' ');
-    const lossEvidence = avoided?.evidence ? { primaryEvidence: avoided.evidence } : {};
+    const verified = index === 0 ? offer.earlierAlignmentProbe : undefined;
+    const earlierTest = verified
+      ? `From this same board, SIC already tested the alignment at ${boardSquare(verified.stance)} and reached ${boardSquare(verified.destination)}. SIC gives another option priority.`
+      : '';
+    const why = [topology, deferredWhy, observedLoss, earlierTest, revised].filter(Boolean).join(' ');
+    const priorEvidence = avoided?.evidence ?? verified?.evidence;
     return { ...step, expected_after: step.to ? point(step.to) : null,
-      resolutionExplanation: explanation || plannedTest || why ? { ...explanation, ...lossEvidence, ...(why ? { why } : {}), ...(plannedTest ? { plannedTest } : {}) } : null };
+      resolutionExplanation: explanation || plannedTest || why ? { ...explanation, ...(priorEvidence ? { primaryEvidence: priorEvidence } : {}),
+        ...(why ? { why } : {}), ...(plannedTest ? { plannedTest } : {}) } : null };
   });
   return {status:'proposed',kind:observedActorCompositionId,actions,steps:explainedSteps,offer,
     binding:{observation_ref:o.observation_ref,level_epoch:o.level_epoch}, routeStartFrame:o.frame_hash,
@@ -3816,6 +3869,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         ...Object.values(h.roles).flatMap(role => Object.values(role.exchange ?? {})),
         ...(offer.resumedApproach ? [offer.resumedApproach.evidence] : []),
         ...(offer.alternativeTo ? [offer.alternativeTo.evidence] : []),
+        ...(offer.earlierAlignmentProbe ? [offer.earlierAlignmentProbe.evidence] : []),
         ...(offer.contactContrast ? [offer.contactContrast] : []),...(offer.exchangeScope ? [offer.exchangeScope] : []),
         ...Object.values(h.roles).flatMap(role=>role.pull?[role.pull]:[]),
         ...Object.values(h.releasedControls??{}),...Object.values(h.circuitTrials??{}),...Object.values(h.controlTrials??{}).map(trial=>trial.evidence),...(h.transfer?.triggerEvidence?[h.transfer.triggerEvidence]:[]),
@@ -4053,13 +4107,17 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const animation = proof ? undefined : linkedAnimation(h, step, before, after, frames ?? []);
       const interruption = changedApproach(p, index, after, a);
       if (interruption) {
+        delete h.pendingAlignmentProbe;
         h.interruptedApproach = interruption;
         const attempts = ((h.failedApproaches ??= {})[p.routeStartFrame] ??= []);
         const prefix = p.steps.slice(0, index + 2).map(approachStep);
         if (!attempts.some(attempt => attempt.prefix.length === prefix.length && attempt.prefix.every((key, i) => key === prefix[i]))) {
           attempts.push({ prefix, interruption });
         }
-      } else delete h.interruptedApproach;
+      } else {
+        delete h.interruptedApproach;
+        recordAlignmentProbe(h, p.offer, step, b, a, after);
+      }
       keepMotionEvidence(h,b,a,before,after);
       checkLearnedExchange(before, after, h, b, action.action_ref);
       const actor=before.active, observed=after.active;
