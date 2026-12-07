@@ -49,14 +49,17 @@ test('a room that already revealed a chart can be crossed on the return from a k
   assert.equal(boundary.resolutionAnimation?.frameIndex, 1);
   assert.match(cropObservedAnimation(boundary.resolutionAnimation!, beforeClick, [closed, open])?.beforeLabel ?? '', /Animation frame 1/);
 
-  family.restore({ state: { ...state, positions: [revealed.center, current.center] } });
+  const chartBoardRef = 's:epoch:1:revision:2:frame:chart';
+  const unresolvedRoomRef = 's:epoch:1:revision:3:frame:with-key';
+  family.restore({ state: { ...state, positions: [revealed.center, current.center], chartBoardRef,
+    evidence: [chartBoardRef, unresolvedRoomRef] } });
   const uncertain = await family.propose(observation, rows, [], 4);
   assert.ok(uncertain);
   assert.equal(uncertain.actions[0]?.action_ref, 'ACTION4');
   assert.equal(uncertain.landingOptions, 1);
   const resolution = readNativeResolution({
-    sessionId: 's', sequence: 1, level: 1, phase: 'authorised_not_executed',
-    lastDecision: family.id, proposal: { ...uncertain, binding: { observation_ref: 's:epoch:1:revision:2:frame:with-key' } },
+    sessionId: 's', sequence: 2, level: 1, phase: 'authorised_not_executed',
+    lastDecision: family.id, proposal: { ...uncertain, binding: { observation_ref: unresolvedRoomRef } },
     trace: [{ kind: 'proposal', family: family.id }, { kind: 'before_guard', family: family.id, index: 0, admitted: true }],
   });
   assert.deepEqual(resolution?.resolutionEvidence?.projectedPaths?.paths, [
@@ -64,6 +67,8 @@ test('a room that already revealed a chart can be crossed on the return from a k
   ]);
   assert.match(resolution?.resolutionEvidence?.why ?? '', /1 of the 2 possible locations/);
   assert.match(resolution?.resolutionEvidence?.expected ?? '', /chart room at row 9, column 15/);
+  assert.equal(resolution?.resolutionEvidence?.observations.find(source => source.primary)?.observationRef, unresolvedRoomRef);
+  assert.ok(resolution?.resolutionEvidence?.observations.some(source => source.observationRef === chartBoardRef));
   const officialReturn = { ...observation, level_epoch: 2, levels_completed: 1 };
   const result = await family.record!(observation, officialReturn, uncertain.actions[0]!, rows, rows, uncertain, 0, [rows]);
   assert.match(result.reviewEvidence ?? '', /If the marker triggered the advance, SIC was likely in the chart room at row 9, column 15/);

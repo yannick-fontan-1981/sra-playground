@@ -2,7 +2,7 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { exactJointPath, jointLayers, jointStatePair, measureJointTransport, type JointScene } from '../logos-engine/v6-joint-transport.ts';
 import type { NativeBox, NativeCompletionWitness, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCompletionFrame, projectedMoveBetween } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions, projectedMoveBetween } from './completion-evidence.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
@@ -38,6 +38,7 @@ type PlannedPush = { from: NativePoint; to: NativePoint; stance: NativePoint; bo
 type Proposal = NativeProposal & { geometry: Geometry; route: TransportLeg[]; needId: string; usesRetainedAppearance?: boolean; contactBasis?: ContactBasis };
 type State = { epoch: number; geometry: Geometry | null; evidence: readonly string[]; refuted: string[];
   appearance?: TransportAppearance; usesRetainedAppearance?: boolean; pushRef?: string; inputRefs?: Record<string, string>;
+  pushWitness?: { observationRef: string; filledMark: boolean };
   strictEntry?: boolean; contactHistory?: ContactHistory; contactBasis?: ContactBasis };
 type Transfer = { completed: number; appearance: TransportAppearance; evidence: string[]; inputRefs: Record<string, string> };
 const empty = (epoch = 0): State => ({ epoch, geometry: null, evidence: [], refuted: [] });
@@ -321,6 +322,7 @@ export function createSicTransportContact(family = transportContactId): NativeFa
         const remaining = geometry.targets.find(target => !leg.before[1].some(body => equal(body, target)))!;
         const pushedFrom = leg.before[1].find(body => equal(body, leg.predicted[0])
           && !leg.predicted[1].some(next => equal(next, body)));
+        const earlier = state.epoch === before.level_epoch ? state.pushWitness : undefined;
         if (pushedFrom) {
           const focus = [
             { label: 'Controlled piece before the push', box: sprite(geometry, leg.before[0]) },
@@ -329,11 +331,14 @@ export function createSicTransportContact(family = transportContactId): NativeFa
           ];
           lastArrangement = { frameIndex: null, effectOnly: true,
             bounds: encloseReturnRegions(bounds, [focus[1]!.box]), focus,
+            ...(earlier ? { supportingObservationRef: earlier.observationRef } : {}),
             projectedMove: projectedMoveBetween(focus[1]!.box, focus[2]!.box, 'Projected push into the last empty mark') };
         }
+        const precedent = earlier?.filledMark ? ' An earlier push visibly filled a mark on this level.'
+          : earlier ? ' An earlier push showed that contact moves the piece by one cell on this level.' : '';
         finishExplanation = `Before the push, ${occupied} of ${total} marked sites were occupied. ${pushedFrom
           ? `The piece at ${transportSquare(pushedFrom)} was lined up with the empty mark at ${transportSquare(remaining)}.`
-          : `The push targeted the empty mark at ${transportSquare(remaining)}.`} The return leaves its occupancy unverified.`;
+          : `The push targeted the empty mark at ${transportSquare(remaining)}.`}${precedent} The return leaves the last mark’s occupancy unverified.`;
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
         return { events: [], ...(finishExplanation ? { reviewEvidence: finishExplanation } : {}),
@@ -354,6 +359,25 @@ export function createSicTransportContact(family = transportContactId): NativeFa
           ? measureWithAppearance(first, proposal.geometry, retained.appearance) : measure(first, proposal.geometry.targets);
         const known = earlier ? rememberTransportAppearance(first, earlier) : state.appearance;
         state.appearance = rememberTransportAppearance(second, scene, known);
+        const nextOccupied = leg.push ? sitesOccupied(geometry, leg.predicted[1]) : occupied;
+        const filledMark = nextOccupied > occupied;
+        if (leg.push && (filledMark || !state.pushWitness)) {
+          const from = leg.predicted[0];
+          const to = leg.predicted[1].find(body => !leg.before[1].some(previous => equal(previous, body)));
+          if (to) {
+            state.pushWitness = { observationRef: after.observation_ref, filledMark };
+            const resolutionAnimation = observedTrackedRegions(frames ?? [], second, [
+              { label: 'Controlled piece before the push', box: sprite(geometry, leg.before[0]) },
+              { label: 'Origin of the pushed piece', box: sprite(geometry, from) },
+              { label: filledMark ? 'Newly occupied mark' : 'Where the pushed piece stopped', box: sprite(geometry, to) },
+            ]);
+            const movement = `The push moved the piece from ${transportSquare(from)} to ${transportSquare(to)}.`;
+            const placement = filledMark ? ` The number of occupied marks rose from ${occupied} to ${nextOccupied} of ${total}.` : '';
+            const reused = firstMatch && proposal.usesRetainedAppearance ? 'The new grid confirms the push learned on an earlier level. ' : '';
+            return { events: [], reviewEvidence: `${reused}${movement}${placement}`,
+              ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+          }
+        }
         if (firstMatch && proposal.usesRetainedAppearance && leg.push) return {
           events: [], reviewEvidence: 'The new grid shows the player and one body moving together by one cell after contact.',
         };

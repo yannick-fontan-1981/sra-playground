@@ -379,6 +379,7 @@ export interface RecordedResolutionReturn {
   readonly level: number;
   readonly action: number;
   readonly effect: string;
+  readonly observationRef?: string;
   readonly completion?: NativeCompletionWitness;
   readonly animation?: NativeReturnAnimation;
 }
@@ -429,11 +430,17 @@ export function readRecordedResolutionReturns(agent: {
   return seal.recorded_returns.slice(0, count).flatMap(value => {
     const item = record(value);
     const action = natural(item?.action);
-    const before = position(item?.before), after = position(item?.after);
+    const observationRef = item?.after;
+    const before = position(item?.before), after = position(observationRef);
     const effect = typeof item?.effect === 'string' ? item.effect.trim() : '';
-    if (!action || action > agent.sequence || action <= agent.sequence - count || !before || !after
+    if (!action || action > agent.sequence || action <= agent.sequence - count || !before || !after || typeof observationRef !== 'string'
       || Number(after[2]) !== Number(before[2]) + 1 || !effect || !/\s/.test(effect)) return [];
-    const completion = readBoardWitness(item?.completion), animationRecord = record(item?.animation);
+    const completionRecord = record(item?.completion), animationRecord = record(item?.animation);
+    const completion = readBoardWitness(completionRecord);
+    const supportRef = completionRecord?.supportingObservationRef;
+    const support = completion?.frameIndex === null && completion.effectOnly ? position(supportRef) : null;
+    const supportingObservationRef = typeof supportRef === 'string' && support && support[1] === before[1]
+      && Number(support[2]) <= Number(before[2]) ? supportRef : undefined;
     const rawAnimation = readBoardWitness(animationRecord);
     const animationFocus = readBoardFocus(animationRecord?.focus);
     const animation = rawAnimation && rawAnimation.frameIndex !== null
@@ -442,7 +449,9 @@ export function readRecordedResolutionReturns(agent: {
         ...(animationFocus.length ? { focus: animationFocus } : {}),
         ...(animationRecord?.comparison === 'tracked_sites' ? { comparison: 'tracked_sites' as const }
           : animationRecord?.comparison === 'level_transition' ? { comparison: 'level_transition' as const } : {}) } : undefined;
-    return [{ level: Number(before[1]), action, effect, ...(completion ? { completion } : {}), ...(animation ? { animation } : {}) }];
+    return [{ level: Number(before[1]), action, effect, observationRef,
+      ...(completion ? { completion: supportingObservationRef ? { ...completion, supportingObservationRef } : completion } : {}),
+      ...(animation ? { animation } : {}) }];
   });
 }
 

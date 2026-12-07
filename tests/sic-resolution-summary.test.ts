@@ -416,6 +416,32 @@ test('the last observed arrangement stays distinct from proof of the completed c
   assert.equal(isCompletionProof(proof?.label), false);
 });
 
+test('a projected finish can cite a visible earlier placement from the same prefix', () => {
+  const sessionId = 'trial';
+  const placed = 'trial:epoch:1:revision:2:frame:placed';
+  const next = 'trial:epoch:2:revision:3:frame:next';
+  const read = (supportingObservationRef: string) => readRecordedResolutionReturns({ sessionId, sequence: 2, trace: [{
+    kind: 'sealed_prefix', through_action: 2, acquired_actions: 2, recorded_returns: [
+      { action: 1, before: 'trial:epoch:1:revision:1:frame:start', after: placed, effect: 'A piece filled a mark.',
+        animation: { frameIndex: 0, bounds: [0, 0, 0, 0], comparison: 'tracked_sites' } },
+      { action: 2, before: placed, after: next, effect: 'The last mark remains unverified in this return.',
+        completion: { frameIndex: null, bounds: [0, 0, 0, 0], effectOnly: true, supportingObservationRef } },
+    ],
+  }] });
+  const history = new ResolutionHistory();
+  history.observe({ sessionId, level: 1, sequence: 1, command: 4, completed: false });
+  history.observe({ sessionId, level: 1, sequence: 2, command: 4, completed: true });
+  const returns = read(placed);
+  history.recordEffects(sessionId, [returns[0]!], { action: 1, before: [[1]], frames: [[[2]]] });
+  history.recordEffects(sessionId, [returns[1]!], { action: 2, before: [[2]], frames: [[[9]]] });
+  const [prior, finish] = history.within(sessionId)[0]!.timeline;
+  assert.equal(prior?.proof?.label, 'Observed comparison');
+  assert.equal(finish?.proof?.label, 'Last observed arrangement');
+  assert.deepEqual(finish?.evidence, [{ level: 1, action: 1, primary: true }]);
+  assert.equal(read(next)[1]?.completion?.supportingObservationRef, undefined);
+  assert.equal(read(placed.replace('trial', 'other'))[1]?.completion?.supportingObservationRef, undefined);
+});
+
 test('a completion can compare the settled group to the cleared field in the same animation', () => {
   const sessionId = 'trial', action = 3;
   const history = new ResolutionHistory();

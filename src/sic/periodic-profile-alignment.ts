@@ -191,11 +191,24 @@ function shiftDescription(delta: number) {
     : `shifted ${Math.abs(delta)} ${Math.abs(delta) === 1 ? 'column' : 'columns'} ${delta > 0 ? 'right' : 'left'}`;
 }
 
+const shiftList = new Intl.ListFormat('en', { type: 'conjunction' });
+
+function sharedShiftDescription(shifts: readonly number[]) {
+  const first = shifts[0]!;
+  if (shifts.every(delta => delta === first)) return `Each pattern ${shiftDescription(first)}.`;
+  const direction = Math.sign(first);
+  if (direction && shifts.every(delta => Math.sign(delta) === direction)) {
+    const distances = shiftList.format(shifts.map(delta => String(Math.abs(delta))));
+    return `The patterns shifted ${distances} columns ${direction > 0 ? 'right' : 'left'}, in the order of their selectors.`;
+  }
+  return shifts.map((delta, index) => `Pattern ${index + 1} ${shiftDescription(delta)}.`).join(' ');
+}
+
 function explainStep(state: Local, current: Sample, step: Step, inputs: Directions) {
   const { layout, gain } = state;
   const readings = `The gauges read ${gaugeReadings(layout, current.totals)} pixels from left to right.`;
   if (!step.shifts) return {
-    why: `${readings} Directional controls already move the selected pattern. SIC starts with the right shared button to measure how this kind of control moves the patterns together.`,
+    why: `${readings} Directional controls already move the selected pattern. The two matching buttons could move several patterns together. SIC tests the right one first to measure its effect.`,
     expected: 'Measure the shift of each pattern and check that the same pattern stays selected.',
   };
   const route = step.routeLength === 1 ? 'This measured move reaches every target.'
@@ -203,9 +216,9 @@ function explainStep(state: Local, current: Sample, step: Step, inputs: Directio
   const reason = step.strategy === 'select_profile_for_residual'
     ? `Select pattern ${step.selected + 1} from the left so the following moves can shift it.`
     : step.action.action_ref === 'ACTION6' ? equal(step.box, layout.buttons[0])
-      ? state.leftReverseRef ? 'The earlier left-button test confirmed the reverse shift. Repeat that measured change.'
-        : 'The model predicts that the left shared button reverses the shift measured with the right shared button.'
-      : 'Clicking the right shared button uses the measured shift of the patterns together.'
+      ? state.leftReverseRef ? `Reuse the observed response to the left button. ${sharedShiftDescription(step.shifts)}`
+        : `The earlier test used the right button. ${sharedShiftDescription(gain ?? step.shifts.map(delta => -delta))} SIC tests whether the left button reverses those shifts.`
+      : `Reuse the observed response to the right button. ${sharedShiftDescription(step.shifts)}`
       : `Reuse ${observedCommandLabel(step.action.action_ref) ?? 'the measured direction'} to shift pattern ${step.selected + 1} from the left.`;
   const predicted = totalsAfter(layout, current, step.shifts);
   const forecast = gaugeReadings(layout, predicted);

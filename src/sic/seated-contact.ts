@@ -8,7 +8,7 @@ import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { blockedRouteStep, rememberRouteRefusal, type RouteRefusals } from './route-refusals.ts';
 import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
 import { counterValue, observeLinearCounter, projectedCounterWrite, type LinearCounter } from './linear-counter.ts';
-import { observedPatternArrival, projectedMoveBetween } from './completion-evidence.ts';
+import { observedPatternArrival, observedTrackedRegions, projectedMoveBetween } from './completion-evidence.ts';
 import { publicActionLabels } from './public-command-label.ts';
 import { assessRoomStep, contactDirections as directions, nextRoomStep, roomDirectionConsequences, shiftTile as shift, startRoomRoute,
   tileBox as footprint, type ContactStep as Step, type RoomIntent, type RoomRoute, type RoomStep } from './revealed-compartment-route.ts';
@@ -20,7 +20,7 @@ export const learnFrameAccessId = 'sic_learn_frame_access';
 type Part = ReturnType<typeof geometricComponents>[number];
 type Scene = { piece: Part; frame: Part; floor: Part; side: number };
 type State = { epoch: number; at: NativePoint; scene: Scene; refs: string[]; blocked: RouteRefusals; avoid: string[];
-  seated: boolean; tried: string[]; count: number; roomRoute?: RoomRoute; counter?: LinearCounter | null };
+  seated: boolean; contactRef?: string | null; tried: string[]; count: number; roomRoute?: RoomRoute; counter?: LinearCounter | null };
 type Proposal = NativeProposal & { local: State; path: Step[]; needId: string; roomStep?: RoomStep };
 
 const width = ([l, , r]: NativeBox) => r - l + 1;
@@ -198,6 +198,7 @@ function explainFrameStep(local: State, leg: Step, from: NativePoint, roomStep: 
     expected: 'Look for the piece’s pattern inside the frame and check whether the level advances.',
     boardFocus: [{ label: 'Piece touching the frame', box: footprint(from, local.scene.side) },
       { label: 'Receiving frame', box: local.scene.frame.bbox }],
+    ...(local.contactRef ? { primaryEvidence: local.contactRef } : {}),
   };
   if (roomStep?.probe) return { why: 'This tile could connect the current position to the next visible target, but darkness hides whether it is passable.',
     expected: 'Check where the piece lands. If it stays in place, rule out this step from the current position.' };
@@ -407,29 +408,43 @@ export function createSicVerifyFrameContact(family = verifyFrameContactId, trans
           resolutionCompletion: { frameIndex: null, effectOnly: true, bounds: encloseReturnRegions(frame.bbox, [footprint(local.at, side)]),
             focus: [{ label: 'Piece touching the frame before the move', box: footprint(local.at, side) },
               { label: 'Receiving frame', box: frame.bbox }],
+            ...(local.contactRef ? { supportingObservationRef: local.contactRef } : {}),
             projectedMove: projectedMoveBetween(footprint(local.at, side), frame.bbox, 'Projected move into the receiving frame') },
-          reviewEvidence: 'Before the winning move, the piece touched the receiving frame from the adjacent tile. SIC sent the direction into the frame. The piece’s arrival inside the frame remains unverified.' };
+          reviewEvidence: `${local.contactRef ? 'The earlier return shows the piece touching the frame while the game stayed on the same level.'
+            : 'Before the winning move, the piece touched the receiving frame from the adjacent tile.'} SIC then tested the direction into the frame. The piece’s arrival inside the frame remains unverified.` };
       }
       if (changedLevel) return { events: [] };
       const observed = outcome(second, local, step);
       const { kind: result, at } = observed;
+      const { side, frame } = local.scene;
+      const reachedContact = result === 'contact' && !local.seated;
+      const lastContactRef = reachedContact ? after.observation_ref : local.contactRef ?? null;
       const animation = result === 'blocked' || result === 'redirected'
-        ? observedRouteRefusal(first, second, frames ?? [], local, step, observed) : undefined;
+        ? observedRouteRefusal(first, second, frames ?? [], local, step, observed)
+        : reachedContact ? observedTrackedRegions(frames ?? [], second, [
+          { label: 'Previous position of the piece', box: footprint(local.at, side) },
+          { label: 'Piece at the edge of the frame', box: footprint(at, side) },
+          { label: 'Receiving frame', box: frame.bbox },
+        ]) : undefined;
       const comparison = animation ? { resolutionAnimation: animation } : {};
       if (local.roomRoute && proposal.roomStep) {
         const assessment = assessRoomStep(local.roomRoute, proposal.roomStep, first, second, local.at, at, result);
-        state = { ...local, at, seated: result === 'contact', count: local.count + 1,
+        const seated = result === 'contact';
+        state = { ...local, at, seated, contactRef: seated ? lastContactRef : null, count: local.count + 1,
           roomRoute: assessment?.route ?? { ...local.roomRoute, stopped: true },
           refs: assessment ? [...local.refs.slice(-5), after.observation_ref] : local.refs };
-        const reviewEvidence = assessment ? roomOutcome[assessment.reason]
+        const roomEffect = assessment ? roomOutcome[assessment.reason]
           : 'The return did not establish the expected movement or effect of the room control.';
+        const contactEffect = reachedContact && assessment?.reason !== 'piece_joined_frame_in_remembered_room'
+          ? 'The piece and the receiving frame now touch.' : '';
+        const reviewEvidence = [roomEffect, contactEffect].filter(Boolean).join(' ');
         return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}), ...comparison };
       }
       const moved = result === 'landing' || result === 'contact';
-      const side = local.scene.side;
       const counter = result === 'landing' ? observeLinearCounter(first, second,
         [footprint(local.at, side), footprint(at, side)], local.counter) : undefined;
-      state = { ...local, count: local.count + 1, at, seated: result === 'contact' || local.seated && result === 'changed',
+      const seated = result === 'contact' || local.seated && result === 'changed';
+      state = { ...local, count: local.count + 1, at, seated, contactRef: seated ? lastContactRef : null,
         tried: local.seated && !moved ? [...local.tried, step.direction[0]] : [],
         avoid: local.seated && result === 'redirected' ? [...local.avoid, key(local.at)] : local.avoid,
         refs: moved ? [...local.refs.slice(-5), after.observation_ref] : local.refs,

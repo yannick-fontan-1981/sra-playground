@@ -76,13 +76,15 @@ function contactGoalExplanation(experiment: Experiment, index: number) {
   const nextPush = trial.project.steps.findIndex((candidate, i) => i > index && candidate.role && !candidate.passenger && !candidate.boundary);
   const firstPush = trial.project.steps[nextPush];
   const mark = position(trial.project.site);
-  const precedent = !trial.relay && trial.priorContact ? 'An earlier level advanced after a move aimed at a matching mark. ' : '';
+  const scoring = trial.relay ? undefined : trial.scoringObservationRef;
+  const precedent = scoring ? 'An earlier level advanced after a move aimed at a matching mark. ' : '';
   if (!firstPush) return {
     purpose: 'Follow the planned route to the visible mark',
     why: precedent + (step.to === trial.project.site ? `This is the projected move onto the mark at ${mark}.`
       : `The route goes through ${position(step.to)} to reach the mark at ${mark}.`),
     expected: step.to === trial.project.site ? `Check the controlled piece at ${mark} and whether the level advances.`
       : `Check the controlled piece at ${position(step.to)} before continuing.`,
+    ...(scoring ? { primaryEvidence: scoring } : {}),
     ...(step.to === trial.project.site ? {
       boardFocus: [{ label: 'Controlled piece', box: contactCellBox(trial, step.from) },
         { label: 'Marked destination', box: contactCellBox(trial, step.to) }],
@@ -95,6 +97,7 @@ function contactGoalExplanation(experiment: Experiment, index: number) {
       + (returning ? `The route leaves the contact temporarily to reach the pushing position at ${position(firstPush.from)}.`
         : `The next push needs the controlled piece at ${position(firstPush.from)}, on the opposite side of the object from its projected displacement.`),
     expected: `Check that the controlled piece reaches ${position(step.to)} and the object stays in place for this step.`,
+    ...(scoring ? { primaryEvidence: scoring } : {}),
   };
 }
 const pointLabel = (point: readonly number[]) => '(' + point.join(', ') + ')';
@@ -292,6 +295,7 @@ function preparedExplanation(experiment: Experiment, configurations: Configurati
         : `The measured movements give a ${distance}-move route to a distinctive mark. Its effect is still unknown.`
       : 'This mark matches the color and shape of the one SIC aimed for when an earlier level advanced. SIC is testing whether reaching it advances this level.';
     return { why, expected: 'Check the new position and whether the level advances.',
+      ...(!('basis' in witness) || witness.basis === 'positioned_preparation' ? { primaryEvidence: witness.after } : {}),
       ...(contactBoxes ? { boardFocus: [{ label: 'Controlled piece', box: contactBoxes.piece },
         { label: 'Destination marker', box: contactBoxes.marker }] } : {}) };
   }

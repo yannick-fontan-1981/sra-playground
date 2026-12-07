@@ -75,7 +75,7 @@ type Landmark = { readonly priority: number; readonly step: ResolutionStep; read
 type MutableLevel = { actions: number; decisions: number; reasons: number; checks: number; contradictions: number; completedAt?: number; stop?: string;
   stopEvidenceAction?: number;
   readonly actionsByNumber: Map<number, Landmark>; readonly recoveries: Map<number, string>;
-  readonly recordedEffects: Map<number, { text: string; proof?: ResolutionStep['proof'] }>; };
+  readonly recordedEffects: Map<number, { text: string; proof?: ResolutionStep['proof']; supportingObservationRef?: string }>; };
 
 function repeatedGroupClicks(history: readonly Landmark[], index: number, revision: NonNullable<ResolutionEvidence['revision']>) {
   const tests = revision.groupTests;
@@ -555,13 +555,16 @@ export class ResolutionHistory {
     readonly action: number; readonly before: NativeRows; readonly frames: readonly NativeRows[];
   }): void {
     if (sessionId !== this.session) return;
-    for (const { level, action, effect, completion, animation: observed } of returns) {
+    for (const { level, action, effect, observationRef, completion, animation: observed } of returns) {
       const current = this.levels.get(level);
       if (current?.actionsByNumber.has(action) && !current.recordedEffects.has(action)) {
+        if (observationRef?.startsWith(`${sessionId}:epoch:`)) this.returnedObservations.set(observationRef, { level, action });
         const proof = animation?.action === action ? (completion && current.completedAt === action
           ? cropCompletionWitness(completion, animation.before, animation.frames)
           : observed ? cropObservedAnimation(observed, animation.before, animation.frames) : undefined) : undefined;
-        current.recordedEffects.set(action, { text: effect, ...(proof ? { proof: { action, ...proof } } : {}) });
+        const supportingObservationRef = current.completedAt === action ? completion?.supportingObservationRef : undefined;
+        current.recordedEffects.set(action, { text: effect, ...(proof ? { proof: { action, ...proof } } : {}),
+          ...(supportingObservationRef ? { supportingObservationRef } : {}) });
       }
     }
   }
@@ -577,10 +580,17 @@ export class ResolutionHistory {
     return [...this.levels].map(([level, record]) => {
       const history = [...record.actionsByNumber.values()];
       const entries = history.map(({ step: captured, priority, measured }, index) => {
+        const effect = record.recordedEffects.get(captured.action);
         const evidence = new Map<string, ResolutionEvidenceSource>();
         for (const source of captured.evidence ?? []) {
           const resolved = resolveSource(source, captured.action), key = `${resolved.level}:${resolved.action}`;
           if (!evidence.has(key) || resolved.primary) evidence.set(key, resolved);
+        }
+        const support = effect?.supportingObservationRef && this.returnedObservations.get(effect.supportingObservationRef);
+        if (support && support.level === level && support.action < captured.action) {
+          const key = `${support.level}:${support.action}`;
+          const primary = evidence.get(key)?.primary || ![...evidence.values()].some(source => source.primary);
+          evidence.set(key, { ...support, ...(primary ? { primary: true as const } : {}) });
         }
         const revision = captured.revision;
         const step = evidence.size || revision ? { ...captured,
@@ -590,7 +600,6 @@ export class ResolutionHistory {
             ...resolveSource(revision, captured.action) } } : {}),
         } : captured;
         const recovery = record.recoveries.get(step.action);
-        const effect = record.recordedEffects.get(step.action);
         if (!effect) return { priority, step: recovery ? { ...step, recovery } : step };
         const texts = [...(measured ?? []), effect.text];
         if (step.completed) texts.push('The game recorded another completed level.');

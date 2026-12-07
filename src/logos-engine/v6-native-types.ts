@@ -127,6 +127,8 @@ export interface NativeCompletionWitness {
   readonly focus?: readonly NativeBoardFocus[];
   /** Draw the planned move on the last observed board when the effect is unobserved. */
   readonly projectedMove?: NativeProjectedMove;
+  /** A verified earlier return on this level can support the projected effect. */
+  readonly supportingObservationRef?: string;
 }
 
 export interface NativeAnimationWitness {
