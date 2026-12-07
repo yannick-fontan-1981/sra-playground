@@ -371,8 +371,11 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
         return descriptions.length && chamber.contents.length <= 2 ? descriptions.join(' and ')
           : `${chamber.filled} visible material pixels`;
       };
+      const earlierOutlet = memory.control
+        ? `On the previous board, clicking the separate control at row ${memory.control.box[1] + 1}, column ${memory.control.box[0] + 1} emptied ${outletAt} in the winning animation.`
+        : `On the previous board, clicking the marked chamber at row ${memory.outlet[1] + 1}, column ${memory.outlet[0] + 1} advanced the level. SIC is testing that site again.`;
       let why = wait ? `SIC is waiting for the process in ${chamberAt(choice)} to finish. Give it another turn to check whether the contents or marking change.`
-        : outlet ? `This marked chamber contains ${stocked(choice)}. Running the same outlet previously advanced the level.`
+        : outlet ? `This marked chamber contains ${stocked(choice)}. ${earlierOutlet}`
           : startsBatchHere ? `This chamber contains ${stocked(choice)} and lines up with ${outletAt}. SIC tests whether the marked control starts processing the batch.`
             : suppliesBatch ? `This marked chamber contains ${stocked(choice)} and is one of the sources selected for the current batch. Its input is still unused.`
               : hasInput ? `The marked chamber contains ${stocked(choice)}. SIC tries its control to find out whether this material can move toward ${outletAt}, which previously advanced the level.`
