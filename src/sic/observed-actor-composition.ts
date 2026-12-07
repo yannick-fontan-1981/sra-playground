@@ -5564,7 +5564,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       // observed return route preserves the opportunity to make that contact.
       const preflight=!!survey && plannedContact && !surveyDue && survey.battery.returnCommands!==undefined;
       if(preflight)survey.battery.resumeInput=inputKey(usual!.steps[0]!.action);
-      const offer=survey && (surveyDue || preflight) ? survey : usual;
+      const offer: Offer | undefined = survey && (surveyDue || preflight) ? survey : usual;
       if(!offer || remaining<1) return null;
       if (decision.choice === calibration && offer === usual && contact?.test && contact.target !== undefined && !h.deferredContact) {
         h.deferredContact = { test: contact.test, ink: contact.ink, target: contact.target, evidence: o.observation_ref };
