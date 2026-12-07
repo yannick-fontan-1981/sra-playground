@@ -1846,6 +1846,51 @@ function testExchangeFromIsolatedRegion(scene: Scene, h: History, o: NativeObser
   }
 }
 
+function hasUnassignedCenteredShape(tile: Tile, shape: Shape): boolean {
+  if (tile.uniform || tile.passable || tile.plate || tile.preview || tile.plateAccent !== null) return false;
+  const pixels = tile.pixels;
+  const ink = pixels[Math.floor(pixels.length / 2)]!;
+  if (shape.inks.includes(ink) || ink === shape.backing || ink === shape.floor) return false;
+  if (new Set(pixels).size !== 2) return false;
+  const foreground = pixels.flatMap((pigment, i) => pigment === ink ? [i] : []);
+  return foreground.length >= 3 && foreground.every(i => pixels[pixels.length - 1 - i] === ink);
+}
+
+function testExchangeFromMarkedSurface(scene: Scene, h: History, o: NativeObservation, remaining: number): Offer | undefined {
+  const shape = h.shape;
+  if (!shape?.retainedSupports?.length || !scene.goals.length) return;
+  const offers: Offer[] = [];
+  const distanceToGoal = (at: Cell) => Math.min(...scene.goals.map(goal => distance(at, goal)));
+  for (const actor of scene.actors) {
+    const bound = shape.retainedSupports.find(item => item.ink === actor.ink);
+    if (!bound || !h.roles[actor.ink]?.exchange?.cargo) continue;
+    const origin = scene.tiles.get(actor.cell)!;
+    if (markedSupport(origin.pixels, shape.mask)?.accent !== bound.accent) continue;
+    const selection = actor.ink !== scene.active.ink;
+    if (selection && (remaining < 2 || !o.available_action_refs.includes('ACTION6')
+      || h.guarded.includes(JSON.stringify([scene.active.ink, scene.active.cell, 'ACTION6', actor.ink])))) continue;
+    const walked = walks(scene, h, actor);
+    for (const direction of observedDirections(h, actor.ink)) {
+      for (let at = next(actor.cell, direction.axis); ; at = next(at, direction.axis)) {
+        const tile = scene.tiles.get(at);
+        if (!tile || background(tile, shape) || tile.gate?.open === false || tile.mirror
+          || scene.actors.some(piece => piece.cell === at)) break;
+        const unassigned = !scene.goals.includes(at) && hasUnassignedCenteredShape(tile, shape);
+        if (!tile.object && !unassigned) continue;
+        const gain = distanceToGoal(actor.cell) - distanceToGoal(at);
+        const glyph = tileKey(tile);
+        const test = JSON.stringify(['directional_exchange_from_mark', actor.ink, actor.cell, direction.action, at, glyph]);
+        if (gain > 0 && distance(actor.cell, at) > 1 && !walked.has(at) && !h.guarded.includes(test)) {
+          offers.push(atOpportunity(scene, h, actor, [{ action: command(direction.action), actor: actor.ink,
+            from: actor.cell, to: at, contact: at, tile: glyph }], 'test_exchange_from_marked_surface', gain, test, at));
+        }
+        break;
+      }
+    }
+  }
+  return offers.sort((a, b) => b.score - a.score)[0];
+}
+
 // The same board can return after another click under a new observation reference.
 const selectionSetupKey = (observation: NativeObservation, test: string) => JSON.stringify(['object_selection', observation.frame_hash, test]);
 
@@ -2911,6 +2956,7 @@ const controlPlanTitles: Readonly<Record<string, string>> = {
   approach_frontier_of_preserved_destination: 'Approach the nearest reachable edge with the selected piece',
   test_matching_control_for_remaining_access: 'Test the mark that may open access to the other destination',
   test_exchange_from_isolated_region: 'Bring the isolated piece into the shared region by exchange',
+  test_exchange_from_marked_surface: 'Test the measured exchange to reach the other side',
   test_reflector_move_for_access: 'Test moving the diagonal piece to reach the far side',
   verify_gate_release_on_blocking_object: 'Test whether releasing the marked control clears an obstruction',
   place_weight_for_shared_gate: 'Keep the linked passage available with an object on the control',
@@ -3143,6 +3189,14 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
 }
 
 function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index: number, h: History) {
+  if (offer.kind === 'test_exchange_from_marked_surface' && offer.target) {
+    const target = boardSquare(offer.target), actor = appearance(o, offer.ink);
+    return { mode: 'measurement',
+      why: `The ${actor} has a measured exchange and lines up with the visible shape at ${target}. The modeled walking routes do not reach that square, and it is closer to a marked destination. ${step.select !== undefined
+        ? 'Select the piece to test the exchange from its current position.' : 'Test the direction that points toward that shape.'}`,
+      expected: step.select !== undefined ? 'Check that the selection mark transfers while the pieces stay in place.'
+        : `Check whether the ${actor} appears at ${target}, then inspect what occupies its former square.` };
+  }
   if (offer.kind === 'test_exchange_from_isolated_region') {
     const exchange = offer.steps.at(-1)?.cargoReceipt;
     if (exchange) return {
@@ -3934,7 +3988,8 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
           steps: [actorSwitch(scene, h, priorController)] } : undefined;
       const mobility = !planned && !directed ? verifyMovementAfterPreservedSelection(scene, h, o, direct) : undefined;
       const access = !planned && !directed ? testControlAfterPreservedFrontier(scene, h, o) : undefined;
-      const exchange = !planned ? testExchangeFromIsolatedRegion(scene,h,o,remaining) : undefined;
+      const exchange = !planned ? testExchangeFromIsolatedRegion(scene,h,o,remaining)
+        ?? testExchangeFromMarkedSurface(scene,h,o,remaining) : undefined;
       const offer=[continued,planned,exchange,resumeCalibration,directed,mobility,access,reverseExchangeOffer(scene,h,o),interaction,...frontier,direct]
         .find(candidate=>candidate&&!rejectActorChoice(h,o,candidate.steps[0]!.action,blockedLanding));
       if(!offer || remaining<1) return null;
@@ -4255,7 +4310,8 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
           const following = p.offer.steps[1];
           const retain = p.offer.kind === 'test_observed_object_interaction' && (h.shape.supportAccent !== undefined || h.reflectedRoster);
           const composition = p.offer.kind === 'test_reachable_object_composition';
-          if ((p.offer.kind === 'test_matching_control_for_remaining_access' || p.offer.kind === 'test_exchange_from_isolated_region' || composition)
+          if ((p.offer.kind === 'test_matching_control_for_remaining_access' || p.offer.kind === 'test_exchange_from_isolated_region'
+            || p.offer.kind === 'test_exchange_from_marked_surface' || composition)
             && following?.actor === observed.ink && following.select === undefined) {
             if (actorStepIsBound(after,h,a,following)) {
               h.selectedObjectTrial = { observation: a.observation_ref, offer: { ...p.offer, steps: p.offer.steps.slice(1) } };
@@ -4470,6 +4526,24 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         }
       }
       observeMirrorTraction(h,before,after,a,action.action_ref);
+      if (!proof && p.offer.kind === 'test_exchange_from_marked_surface' && step.contact && p.offer.test) {
+        const target = step.contact;
+        h.guarded.push(p.offer.test);
+        const matched = observed.ink === actor.ink && observed.cell === target;
+        const center = Math.floor(h.shape.pitch * h.shape.pitch / 2);
+        const priorCenter = before.tiles.get(target)?.pixels[center];
+        const origin = after.tiles.get(step.from);
+        const transferredMark = priorCenter === origin?.pixels[center]
+          && priorCenter !== before.tiles.get(step.from)?.pixels[center];
+        const observedText = matched ? `The ${appearance(a, actor.ink)} reached ${boardSquare(target)}. ${transferredMark
+          ? `The former square at ${boardSquare(step.from)} shows the center color that was visible at the arrival square before the command.`
+          : 'The appearance of the former square leaves the other shape’s destination uncertain.'}`
+          : `The ${appearance(a, actor.ink)} did not reach ${boardSquare(target)}. SIC can reconsider the route from the returned positions.`;
+        const witness = showObservedCells(h.shape, after, [...new Set([step.from, target, observed.cell])], frames ?? []);
+        const verdict = !matched ? 'refuted' : transferredMark ? 'supported' : 'undecided';
+        return { events: [], reviewEvidence: observedText, resolutionFinding: { verdict, observed: observedText },
+          ...(witness ? { resolutionAnimation: witness } : {}) };
+      }
       if (!proof && p.offer.kind === 'test_exchange_from_isolated_region' && step.cargoReceipt) {
         const { from, to, glyph } = step.cargoReceipt;
         h.regionalExchangeTest = a.observation_ref;

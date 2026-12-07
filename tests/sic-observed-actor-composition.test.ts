@@ -279,6 +279,52 @@ for (const fixture of [
   }
 });
 
+for (const fixture of [
+  { pitch: 3, inks: [9, 10], motors: directions, source: [2, 7], target: [7, 7], accent: 14, pigment: 11, supports: true },
+  { pitch: 5, inks: [11, 9], motors: permuted, source: [4, 5], target: [7, 5], accent: 12, pigment: 15, supports: false },
+] as const) test(`checks a retained exchange against an unassigned shape at pitch ${fixture.pitch}`, async () => {
+  const { pitch, inks, motors, source, target, accent, pigment, supports } = fixture;
+  const learned = await study(habitat(pitch, inks, motors, 'activation'), inks[1]);
+  learned.state.transfer!.roles[String(inks[1])]!.exchange = { cargo: 'measured-earlier-exchange' };
+  const family = createObservedActorComposition();
+  family.restore(learned.state);
+  const game = habitat(pitch, inks, motors, 'activation', { level: 2, loadPositions: [],
+    markedPeerSupport: true, markedPeerAccent: accent, actorPositions: [[2, 3], source],
+    objects: [{ cell: target, paint: (x, y) => x === y || x + y === pitch - 1 ? pigment : 5 }],
+  });
+  const before = await game.observed();
+  const selection = await family.propose(before.observation, before.packet.frame_rows, [], 20);
+  assert.equal(selection?.offer.kind, 'test_exchange_from_marked_surface');
+  const click = selection!.actions[0]!;
+  assert.equal(click.action_ref, 'ACTION6');
+  game.perform(click);
+  const selected = await game.observed();
+  await family.record(before.observation, selected.observation, click, before.packet.frame_rows,
+    selected.packet.frame_rows, selection!, 0, [selected.packet.frame_rows]);
+  const test = await family.propose(selected.observation, selected.packet.frame_rows, [], 19);
+  assert.equal(test?.offer.kind, 'test_exchange_from_marked_surface');
+  const command = test!.actions[0]!;
+  assert.equal(command.action_ref, motors.find(([, axis]) => same(axis, [1, 0]))?.[0]);
+  assert.equal(test!.steps[0]!.to, target.join(','));
+  assert.equal((await family.before(test!, 0, selected.packet, selected.observation)).admitted, true);
+  const rows = selected.packet.frame_rows.map(row => [...row]);
+  const { phase, mask, floor } = family.state().shape!;
+  const { frame_rows: earlier } = selected.packet;
+  const middle = (pitch - 1) / 2;
+  if (supports) for (let y = 0; y < pitch; y++) for (let x = 0; x < pitch; x++) {
+    const u = phase[0] + source[0] * pitch + x, v = phase[1] + source[1] * pitch + y;
+    const foreground = mask.includes(y * pitch + x);
+    rows[phase[1] + target[1] * pitch + y]![phase[0] + target[0] * pitch + x] = foreground ? earlier[v]![u]! : floor;
+    rows[v]![u] = x === middle && y === middle ? pigment : floor;
+  }
+  const returned = await measureNativeObservation({ ...selected.packet, frame_rows: rows,
+    frame_hash: await publicFrameHash(rows) }, selected.observation.revision + 1, 'actor-fixture');
+  const result = await family.record(selected.observation, returned, command, earlier, rows, test!, 0, [earlier, rows]);
+  assert.equal(result.resolutionFinding?.verdict, supports ? 'supported' : 'refuted');
+  assert.match(result.resolutionFinding?.observed ?? '', supports ? /center color/ : /did not reach/);
+  assert.ok(family.state().guarded.includes(test!.offer.test!));
+});
+
 test('matched destinations make untested control of a similar piece a priority', async () => {
   for (const fixture of [{ pitch: 3, inks: [9, 10], motors: directions }, { pitch: 5, inks: [11, 9], motors: permuted }]) {
     const center = (fixture.pitch - 1) / 2;
