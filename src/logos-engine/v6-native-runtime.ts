@@ -1933,22 +1933,25 @@ export class NativeV6Runtime implements NativeV6Backend {
       const selectedEffect = recordedEffects.get(transition.after.observation_ref);
       // This observation is only for the public summary. Policy and acquired facts use the selected owner's record.
       const scored = transition.after.levels_completed > transition.before.levels_completed;
-      const reaction = !selectedEffect && scored
+      const ownerCompletion = resolutionCompletions.get(transition.after.observation_ref);
+      const beforeOnly = ownerCompletion?.frameIndex === null && ownerCompletion.effectOnly === true;
+      const changedLevel = transition.before.level_epoch !== transition.after.level_epoch || transition.before.level !== transition.after.level;
+      const reaction = scored && (!selectedEffect || beforeOnly && changedLevel)
         ? observeFinalInputReaction(transition.first.frame_rows, transition.second.frame_packet,
           { command: transition.command, palette: transition.before.palette,
-            settledNext: transition.before.level_epoch === transition.after.level_epoch && transition.before.level === transition.after.level
-              ? undefined : transition.second.frame_rows }) : undefined;
-      const witnessedCompletion = resolutionCompletions.get(transition.after.observation_ref) ?? reaction?.resolutionCompletion;
+            settledNext: changedLevel ? transition.second.frame_rows : undefined }) : undefined;
+      const witnessedCompletion = (beforeOnly ? undefined : ownerCompletion) ?? reaction?.resolutionCompletion;
       const settled = scored && !witnessedCompletion
         ? observeSettledWinningResponse(transition.before, transition.after, transition.first.frame_rows,
           transition.second.frame_rows, transition.second.frame_packet, transition.command) : undefined;
-      const completion = witnessedCompletion ?? settled?.resolutionCompletion;
+      const completion = witnessedCompletion ?? settled?.resolutionCompletion ?? ownerCompletion;
       const animation = resolutionAnimations.get(transition.after.observation_ref);
       // A selected owner can supply the crop in its record and the measured
       // wording in its checked outcome. Join them only for the public review.
       const describedAnimation = animation && typeof transition.outcome.observed === 'string' ? transition.outcome.observed.trim() : undefined;
-      const effect = settled ? [selectedEffect, settled.reviewEvidence].filter(Boolean).join(' ')
-        : selectedEffect ?? reaction?.reviewEvidence ?? describedAnimation;
+      const additionalEffect = settled?.reviewEvidence ?? reaction?.reviewEvidence;
+      const effect = additionalEffect ? [selectedEffect, additionalEffect].filter(Boolean).join(' ')
+        : selectedEffect ?? describedAnimation;
       return effect ? [{ action: this.actions - prefix.witnessed.length + offset + 1, before: transition.before.observation_ref,
         after: transition.after.observation_ref, effect, ...(completion ? { completion } : {}), ...(animation ? { animation } : {}) }] : [];
     }) : [];
