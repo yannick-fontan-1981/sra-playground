@@ -64,12 +64,17 @@ export function projectRecordedEffects(state: Recording, landing: NativePoint) {
 
 export function firstRecordedRouteSupport(state: Recording) {
   if (state.lane || !state.paths.length) return;
-  const sources = new Map<Change, { contact: NativePoint; atStep: number; timedShift: boolean }>();
+  const sources = new Map<Change, { contact: NativePoint; atStep: number; timedShift: boolean; ref?: string }>();
   for (const path of state.paths) {
     for (const event of [path.prepared, ...(path.preparations ?? [])]) {
-      if (event) for (const change of event.changes) sources.set(change, { contact: path.contact, atStep: event.tick, timedShift: true });
+      if (event) for (const change of event.changes) {
+        sources.set(change, { contact: path.contact, atStep: event.tick, timedShift: true, ref: event.ref });
+      }
     }
-    for (const change of path.changed) sources.set(change, { contact: path.contact, atStep: path.path.length - 1, timedShift: false });
+    for (const change of path.changed) {
+      const ref = path.evidence.at(-2);
+      sources.set(change, { contact: path.contact, atStep: path.path.length - 1, timedShift: false, ...(ref ? { ref } : {}) });
+    }
   }
   for (const [index, step] of state.route.entries()) {
     if (step.entry || same(step.position, state.scene.goal) || state.scene.nodes.some(node => same(node.position, step.position))) continue;
