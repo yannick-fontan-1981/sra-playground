@@ -343,7 +343,11 @@ export function createSicCatalogueComparison(family = catalogueComparisonId): Na
           : count ? `The shift ruled out ${count} possible ${count === 1 ? 'arrangement' : 'arrangements'} across ${reduced.length} ${reduced.length === 1 ? 'shape' : 'shapes'}.`
           : proposal.choice.preview?.shifts === 1 ? 'The shift was confirmed. Every previous arrangement still fits, so the predicted reduction is unsupported by this view.'
           : 'The immediate shift was confirmed. All previous arrangements still fit. The projected distinction remains open.';
-        return { events: [], ...(after.levels_completed > before.levels_completed ? catalogueCompletion(proposal, frames) : { reviewEvidence: message }) };
+        const stillAmbiguous = result.matched && proposal.choice.kind === 'move' && count === 0;
+        return { events: [], ...(after.levels_completed > before.levels_completed ? catalogueCompletion(proposal, frames) : {
+          reviewEvidence: message,
+          ...(stillAmbiguous ? { resolutionFinding: { verdict: 'undecided' as const, observed: message } } : {}),
+        }) };
       }
       const { local, scene, strategy } = proposal;
       const current = measureOccludedCatalogue(second) as Scene | null;

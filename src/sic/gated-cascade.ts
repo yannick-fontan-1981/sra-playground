@@ -553,12 +553,17 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
       const { layout } = local;
       const targets = layout.targets ?? [layout.target];
       const roles = layout.roles;
-      const activated = roles ? targets.filter(at => cascadeTargetState(first, at, roles) !== 'activated'
-        && cascadeTargetState(second, at, roles) === 'activated').length : 0;
+      const pending = roles ? targets.filter(at => cascadeTargetState(first, at, roles) !== 'activated') : targets;
+      const activated = roles ? pending.filter(at => cascadeTargetState(second, at, roles) === 'activated').length : 0;
+      const remaining = pending.length - activated;
       const links = layout.branch.filter(at => channelChanged(first, second, [at])).length;
-      return { events: [], reviewEvidence: activated ? `${activated} ${activated === 1 ? 'target changed' : 'targets changed'} to the expected activated appearance.`
+      const observed = pending.length === 0 ? 'All tracked targets already showed the activated appearance before this command.'
+        : activated ? `${activated} ${activated === 1 ? 'target changed' : 'targets changed'} to the expected activated appearance.${remaining
+          ? ` Activation is still unverified at ${remaining} more ${remaining === 1 ? 'target' : 'targets'}.` : ''}`
         : links ? `The reaction changed ${links} ${links === 1 ? 'cell' : 'cells'} along the projected branch. A new target activation remains unverified.`
-          : 'The return did not show a change along the projected branch. Whether it reaches the target remains open.' };
+          : 'The return did not show a change along the projected branch. Whether it reaches the target remains open.';
+      return { events: [], reviewEvidence: observed,
+        ...(remaining > 0 || pending.length === 0 ? { resolutionFinding: { verdict: 'undecided' as const, observed } } : {}) };
     },
     state: () => ({ state, knowledge }),
     restore(value: NativeRecord) {
