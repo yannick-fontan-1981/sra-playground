@@ -62,9 +62,8 @@ export function cropCompletionWitness(witness: NativeCompletionWitness,
     if (!coversRegion(before, witness.bounds)) return undefined;
     const focus = cropFocus(witness.bounds, witness.focus);
     return {
-      label: 'Submitted arrangement',
-      ...(witness.effectOnly ? { caption: 'Visible arrangement at submission' } : {}),
-      beforeLabel: 'Board at submission',
+      label: witness.effectOnly ? 'Last observed arrangement' : 'Submitted arrangement',
+      beforeLabel: witness.effectOnly ? 'Board before the winning action' : 'Board at submission',
       before: cropReturn(before, witness.bounds, 1),
       after: null,
       ...(focus.length ? { focus } : {}),

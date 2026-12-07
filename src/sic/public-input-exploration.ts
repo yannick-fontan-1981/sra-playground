@@ -34,7 +34,7 @@ import { observedCommandFrontier, observedCommandKey as commandKey, observedComm
 import { addressedCommandLabel } from './public-command-label.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { matchesCollectionEdit, proposeCollectionTrial, type CollectionTrial } from './collection-experiment.ts';
-import { observedRepeatedInputChange, repeatedInputTargets, repeatedRectangleSize } from './repeated-input-targets.ts';
+import { observedRepeatedInputChange, repeatedInputTargets, repeatedRectangleSize, repeatedSitePosition } from './repeated-input-targets.ts';
 import { annotateTravelMarks, chooseAnnotatedMarkContact, chooseSeparationTrial, chooseTravelTrial, travelOccupies, travelSquare, observedTravelActor, observeTravel,
   readTravelGrid, type MarkContact, type ObservedTravel } from './observed-travel-frontier.ts';
 import { chooseCoverage, coveragePullPremise, coveragePullReturn, coveragePushPremise, coveragePushReturn,
@@ -134,7 +134,7 @@ const explorationLimit = 40;
 const clickLimit = 30;
 const completion = 'G_official_completion';
 
-type VisibleInput = { command: NativeCommand; box: NativeBox | null; marker: boolean; repeated: boolean;
+type VisibleInput = { command: NativeCommand; box: NativeBox | null; marker: boolean; repeated: boolean; markerDistanceToCenter?: number;
   shape?: { color: number; area: number } };
 
 type ClickedControl = { box: NativeBox; point: NativePoint; remaining: string[]; evidence: string; destination: string };
@@ -651,7 +651,9 @@ function visibleInputs(observation: NativeObservation, rows: NativeRows, inputs:
     const { bbox } = part;
     const [x, y] = componentCenterPoint(part);
     const command = { action_ref: 'ACTION6', data: { x, y } };
-    candidates.set(commandKey(command), { command, box: bbox, marker: isMarker(part), repeated: repeated.has(part),
+    const marker = isMarker(part);
+    candidates.set(commandKey(command), { command, box: bbox, marker, repeated: repeated.has(part),
+      ...(marker ? { markerDistanceToCenter: toCenter(part) } : {}),
       shape: { color: part.color, area: part.area } });
   }
   return candidates;
@@ -1510,15 +1512,19 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ? explainInputChoice(inputChoice, frontier.depth, lastChange, candidates, observation.palette ?? []) : undefined;
       const repeatedProbe = box && (selected.id === 'test_repeated_marker' ? { target: box, kind: 'marker' as const }
         : selected.id === 'test_repeated_target' ? { target: box, kind: 'rectangle' as const } : undefined);
-      const repeatedProbeExplanation = repeatedProbe && (repeatedProbe.kind === 'marker' ? {
-        why: `Several squares have the same arrangement of small marks. The mark at ${panelPosition(box)} is an untested member of that pattern.`,
-        expected: 'Check whether the clicked mark changes on its own, other marks respond with it, or the arrangement stays in place.',
-        evidence: proof,
+      const repeatedTest = repeatedProbe && (repeatedProbe.kind === 'marker' ? {
+        goal: `The mark at ${repeatedSitePosition(repeatedProbe.target)} belongs to a repeated square pattern.`,
+        question: 'Which parts of the board respond to this marked position?',
+        expected: 'Check whether the clicked mark changes on its own, other marks respond with it, a different part of the board changes, or the board stays in place.',
       } : {
-        why: `A non-click command and several earlier clicks left the board unchanged. The shape at ${panelPosition(box)} belongs to a repeated group and gives SIC a different click to test.`,
+        goal: `A non-click command and several earlier clicks left the board unchanged. The repeated shape at ${repeatedSitePosition(repeatedProbe.target)} gives SIC a different click to test.`,
+        question: 'Does the repeated shape act on its own or with the other matching shapes?',
         expected: 'Compare the clicked shape and its matching shapes. Check whether the click affects one shape, the group, or another part of the board.',
-        evidence: proof,
       });
+      const repeatedChoice = repeatedTest && inputChoice
+        ? explainInputChoice(inputChoice, frontier.depth, lastChange, candidates, observation.palette ?? [], repeatedTest) : undefined;
+      const repeatedProbeExplanation = repeatedTest && { why: repeatedTest.goal, expected: repeatedTest.expected,
+        ...repeatedChoice, evidence: [...proof, ...(repeatedChoice?.evidence ?? [])] };
       const namedProbe = addressedCommandLabel(frontier.action);
       const probeExplanation = namedProbe && selected.id === 'compare_public_input' && (recalledDirection ? {
         why: `${namedProbe} changed the board at the preceding level. ${lastChange?.action.startsWith('ACTION6:')
@@ -2495,8 +2501,10 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           translations: translations.map(({ from, to, displacement }) => ({ from: from.bbox, to: to.bbox, displacement })),
           evidence: [before.observation_ref, after.observation_ref] });
       }
-      if (!completion) reviewEvidence ??= (proposal.repeatedProbe ? observeRepeatedClick(proposal.repeatedProbe, rows, afterRows) : undefined)
-        ?? observeSharedTrialReturn(before, after, command, rows, afterRows);
+      const repeated = !completion && !reviewEvidence && proposal.repeatedProbe
+        ? observeRepeatedClick(proposal.repeatedProbe, rows, afterRows) : undefined;
+      if (!completion) reviewEvidence ??= repeated?.observed ?? observeSharedTrialReturn(before, after, command, rows, afterRows);
+      const repeatedAnimation = repeated ? observedTrackedRegions(frames ?? [], afterRows, repeated.focus) : undefined;
       const resolutionFinding = !completion ? checkPanelToolMove(proposal, rows, afterRows) : undefined;
       const outline = proposal.landingOutline;
       const peer = proposal.landingPeer;
@@ -2512,13 +2520,14 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         { label: 'Piece whose selection was tested', box: peer.candidate },
       ] : [];
       const crossingAnimation = crossingSites.length ? observedTrackedRegions(frames ?? [], afterRows, crossingSites) : undefined;
+      const checkedAnimation = crossingAnimation ?? repeatedAnimation;
       const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation && !crossingAnimation
           && before.level_epoch === after.level_epoch && before.state === after.state && before.frame_hash !== after.frame_hash
           && /^ACTION[1-4]$/.test(command.action_ref)
         ? observeInputMovement(rows, afterRows, frames ?? [], before.palette ?? []) : undefined;
       return completion ? { ...completion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}),
         ...(resolutionFinding ? { resolutionFinding } : {}),
-        ...(crossingAnimation ? { resolutionAnimation: crossingAnimation } : {}), ...accessAnimation, ...visibleMovement };
+        ...(checkedAnimation ? { resolutionAnimation: checkedAnimation } : {}), ...accessAnimation, ...visibleMovement };
     },
     requestedStopReason(observation) {
       if (state.fieldLoss?.ref === observation.observation_ref) {

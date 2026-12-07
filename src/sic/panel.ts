@@ -2811,13 +2811,14 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         [proof.afterLabel ?? `${proof.label} after action ${proof.action}`, proof.after],
       ] as const : null;
       const figures = proofFrames && (proof?.focus?.length ? renderFocusedFrames(proofFrames, proof.focus, palette) : renderFrames(proofFrames, palette));
-      const dedicatedProof = proof && figures && (proof.label === 'Observed animation' || proof.label === 'Level transition' || (proof.focus?.length && proof.after) || phase.completed
-        && isCompletionProof(proof.label));
+      const completesVisibly = phase.completed && isCompletionProof(proof?.label);
+      const dedicatedProof = proof && figures && (proof.label === 'Observed animation' || proof.label === 'Level transition'
+        || (proof.focus?.length && proof.after) || completesVisibly || phase.completed && proof.label === 'Last observed arrangement');
       if (dedicatedProof) {
         const detail = document.createElement('details'), caption = document.createElement('summary');
         detail.dataset.sicPhase = `${level.level}:${phase.action}:observation`;
         detail.open = expanded.get(detail.dataset.sicPhase) ?? (phase.completed === true);
-        if (phase.completed) detail.className = 'sic-resolution-completion';
+        if (completesVisibly) detail.className = 'sic-resolution-completion';
         caption.textContent = proof.caption ?? proof.label;
         detail.append(caption, figures);
         row.append(detail);

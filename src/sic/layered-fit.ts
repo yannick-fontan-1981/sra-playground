@@ -481,7 +481,7 @@ export function createSicLayeredFit(family = layeredFitId): NativeFamily<Proposa
           evidence: [before.observation_ref, after.observation_ref], ...(step ? { motionStep: step } : {}), ...(blends ? { blends } : {}) };
         const bounds = encloseReturnRegions(scene.canvas, [scene.reference]);
         const total = width(scene.canvas) * height(scene.canvas), starting = referenceMatches(first, first, scene);
-        if (starting === total) return { events: [], resolutionCompletion: { frameIndex: null, bounds, effectOnly: true },
+        if (starting === total) return { events: [], resolutionCompletion: { frameIndex: null, bounds },
           reviewEvidence: 'The assembled colors already matched every reference cell when SIC issued the final command. The game then advanced.' };
         const animation = completionAnimationOnOldBoard(before, after, first, second, frames);
         const counts = animation.map(frame => referenceMatches(frame, first, scene) ?? -1);
