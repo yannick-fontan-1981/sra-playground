@@ -398,8 +398,17 @@ function readBoardWitness(value: unknown): NativeCompletionWitness | undefined {
   if (frameIndex === undefined || bounds[0] > bounds[2] || bounds[1] > bounds[3]) return;
   const focus = frameIndex === null ? readBoardFocus(raw.focus) : [];
   const effectOnly = raw.effectOnly === true ? { effectOnly: true as const } : {};
+  const move = frameIndex === null && effectOnly.effectOnly ? record(raw.projectedMove) : null;
+  const inside = (point: unknown): point is NativePoint => Array.isArray(point) && point.length === 2
+    && point.every(value => natural(value) !== null)
+    && point[0] >= bounds[0] && point[0] <= bounds[2] && point[1] >= bounds[1] && point[1] <= bounds[3];
+  const moveLabel = label(move?.label);
+  const projectedMove = moveLabel && inside(move?.from) && inside(move?.to)
+    && (move.from[0] !== move.to[0] || move.from[1] !== move.to[1])
+    ? { label: moveLabel, from: move.from, to: move.to } : undefined;
   if (raw.beforeFrameIndex === undefined) return { frameIndex, bounds, ...effectOnly,
     ...(focus.length ? { focus } : {}),
+    ...(projectedMove ? { projectedMove } : {}),
     ...(frameIndex !== null && effectOnly.effectOnly && raw.settled === true ? { settled: true as const } : {}) };
   const beforeFrameIndex = natural(raw.beforeFrameIndex);
   if (frameIndex !== null && beforeFrameIndex !== null && beforeFrameIndex < frameIndex) return { frameIndex, beforeFrameIndex, bounds, ...effectOnly };

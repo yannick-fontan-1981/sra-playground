@@ -169,6 +169,7 @@
 .sic-sprites.sic-resolution-board-comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));max-width:360px;align-items:start}
 .sic-resolution-board-comparison .sic-sprite{width:100%}
 .sic-resolution-board-comparison .sic-sprite canvas{width:100%;height:auto;max-width:none}
+.sic-sprite canvas.sic-projected-move{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none}
 .sic-resolution-board-comparison .sic-board-focus-legend{grid-column:1/-1;margin:0}
 .sic-board-focus{--focus-color:#fff;--focus-style:solid}
 .sic-board-focus[data-focus="1"]{--focus-color:#ffe14a;--focus-style:dashed}

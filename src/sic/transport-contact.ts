@@ -2,7 +2,7 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { exactJointPath, jointLayers, jointStatePair, measureJointTransport, type JointScene } from '../logos-engine/v6-joint-transport.ts';
 import type { NativeBox, NativeCompletionWitness, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, projectedMoveBetween } from './completion-evidence.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
@@ -305,7 +305,8 @@ export function createSicTransportContact(family = transportContactId): NativeFa
             { label: 'Last empty mark before the push', box: sprite(geometry, remaining) },
           ];
           lastArrangement = { frameIndex: null, effectOnly: true,
-            bounds: encloseReturnRegions(bounds, [focus[1]!.box]), focus };
+            bounds: encloseReturnRegions(bounds, [focus[1]!.box]), focus,
+            projectedMove: projectedMoveBetween(focus[1]!.box, focus[2]!.box, 'Projected push into the last empty mark') };
         }
         finishExplanation = `Before the push, ${occupied} of ${total} marked sites were occupied. ${pushedFrom
           ? `The piece at ${transportSquare(pushedFrom)} was lined up with the empty mark at ${transportSquare(remaining)}.`

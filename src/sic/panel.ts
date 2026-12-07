@@ -1,6 +1,6 @@
 import type { AgentAction } from '../runtime/contracts.ts';
 import type { NativeClickReturn } from '../logos-engine/v6-native-click-return.ts';
-import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativePoint, NativeProjectedMove, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
 import type { SpaceReturn } from './space-return.ts';
 import type { StckRankTrial } from './stck-stack.ts';
@@ -287,8 +287,40 @@ function renderClickPreview(receipt: NativeClickReturn, palette: readonly string
   return section;
 }
 
+function drawProjectedMove(image: Element, { from, to }: NativeProjectedMove): void {
+  const board = image.querySelector('canvas')!;
+  const overlay = document.createElement('canvas'), scale = 12;
+  overlay.className = 'sic-projected-move';
+  overlay.width = board.width * scale;
+  overlay.height = board.height * scale;
+  overlay.setAttribute('aria-hidden', 'true');
+  const ctx = overlay.getContext('2d');
+  if (!ctx) return;
+  const x = (from[0] + 0.5) * scale, y = (from[1] + 0.5) * scale;
+  const tx = (to[0] + 0.5) * scale, ty = (to[1] + 0.5) * scale;
+  const dx = tx - x, dy = ty - y, length = Math.hypot(dx, dy);
+  if (length === 0) return;
+  const ux = dx / length, uy = dy / length, wing = Math.min(length / 4, 18);
+  ctx.strokeStyle = '#fff';
+  ctx.shadowColor = '#171b21';
+  ctx.shadowBlur = 7;
+  ctx.lineWidth = Math.min(length / 7, 5);
+  ctx.setLineDash([wing, wing * 0.65]);
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(tx, ty);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.moveTo(tx - wing * (ux + uy), ty - wing * (uy - ux));
+  ctx.lineTo(tx, ty);
+  ctx.lineTo(tx - wing * (ux - uy), ty - wing * (uy + ux));
+  ctx.stroke();
+  image.append(overlay);
+}
+
 function renderFocusedFrames(frames: Parameters<typeof renderFrames>[0], focus: NonNullable<ResolutionStep['decisionBoard']>['focus'],
-  palette: readonly string[]): HTMLElement {
+  palette: readonly string[], move?: NativeProjectedMove): HTMLElement {
   const group = renderFrames(frames, palette);
   const images = [...group.querySelectorAll('.sic-sprite')];
   if (!images.length) return group;
@@ -314,7 +346,12 @@ function renderFocusedFrames(frames: Parameters<typeof renderFrames>[0], focus: 
     }
   }
   if (images.length === 1) {
-    group.querySelector('figcaption')?.replaceChildren(legend);
+    const caption = group.querySelector('figcaption');
+    caption?.replaceChildren(legend);
+    if (move) {
+      drawProjectedMove(images[0]!, move);
+      caption?.append(document.createTextNode(move.label + ' · dashed arrow on the board before the command.'));
+    }
     group.classList.add('sic-resolution-decision-board');
   } else {
     group.append(legend);
@@ -2812,7 +2849,8 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         [proof.beforeLabel ?? `${proof.label} before action ${proof.action}`, proof.before],
         [proof.afterLabel ?? `${proof.label} after action ${proof.action}`, proof.after],
       ] as const : null;
-      const figures = proofFrames && (proof?.focus?.length ? renderFocusedFrames(proofFrames, proof.focus, palette) : renderFrames(proofFrames, palette));
+      const figures = proofFrames && (proof?.focus?.length || proof?.projectedMove
+        ? renderFocusedFrames(proofFrames, proof.focus ?? [], palette, proof.projectedMove) : renderFrames(proofFrames, palette));
       const completesVisibly = phase.completed && isCompletionProof(proof?.label);
       const dedicatedProof = proof && figures && (proof.label === 'Observed animation' || proof.label === 'Level transition'
         || (proof.focus?.length && proof.after) || completesVisibly || phase.completed && proof.label === 'Last observed arrangement');

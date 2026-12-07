@@ -106,6 +106,12 @@ export interface NativeBoardFocus {
   readonly box: NativeBox;
 }
 
+export interface NativeProjectedMove {
+  readonly from: NativePoint;
+  readonly to: NativePoint;
+  readonly label: string;
+}
+
 export interface NativeCompletionWitness {
   /** Null witnesses a visible arrangement at submission, rather than a later animation frame. */
   readonly frameIndex: number | null;
@@ -118,6 +124,8 @@ export interface NativeCompletionWitness {
   readonly bounds: NativeBox;
   /** Label the compared regions in an arrangement observed at submission. */
   readonly focus?: readonly NativeBoardFocus[];
+  /** Draw the planned move on the last observed board when the effect is unobserved. */
+  readonly projectedMove?: NativeProjectedMove;
 }
 
 export interface NativeAnimationWitness {

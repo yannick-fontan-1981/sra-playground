@@ -1,4 +1,4 @@
-import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeProjectedMove, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn, describeMeasuredPatch, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedTransportDeadlock,
   sicObservedUnplannedMaterialLoss, sicObservedWeightShortage } from '../logos-engine/v6-native-types.ts';
@@ -40,7 +40,7 @@ export interface ResolutionStep {
   readonly result: string;
   readonly proof?: { readonly action: number; readonly label: string; readonly before: NativeRows; readonly after: NativeRows | null;
     readonly beforeLabel?: string; readonly afterLabel?: string; readonly caption?: string;
-    readonly focus?: ResolutionEvidence['boardFocus'] };
+    readonly focus?: ResolutionEvidence['boardFocus']; readonly projectedMove?: NativeProjectedMove };
 }
 
 export interface ResolutionLevel {
