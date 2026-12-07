@@ -80,8 +80,12 @@ function compareTimedRoutes(network: TimedNetwork, local: State, edit: Point | n
     if (edit && plan.edits[0]?.toggles.some(other => key(other) === id) && !comparisons.eligible.has(id))
       return [alternative(clickAt(point), 'skipped', 'The selected click already projects a change here through the same marked gate group.')];
     const projected = comparisons.byFirstEdit.get(id);
-    if (projected) return [alternative(clickAt(point), projected.matchingOrders ? 'lower_priority' : 'no_plan',
-      summarize(projected) + (projected.matchingOrders ? ' This is the best configuration evaluated starting with this gate.' : ''))];
+    if (projected) {
+      const comparison = projected.matchingOrders === plan.matchingOrders && projected.edits > plan.edits.length
+        ? ' This gives the same timing support with more control changes.'
+        : projected.matchingOrders ? ' This is the best configuration evaluated starting with this gate.' : '';
+      return [alternative(clickAt(point), projected.matchingOrders ? 'lower_priority' : 'no_plan', summarize(projected) + comparison)];
+    }
     if (!edit && plan.matchingOrders === total)
       return [alternative(clickAt(point), 'lower_priority', 'Every compatible route order already predicts a shared arrival. This gate would add a setup command.')];
     return [alternative(clickAt(point), 'skipped', 'The bounded search recorded no timing result for a plan starting with this gate.')];
@@ -221,9 +225,12 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
       const binding = edit ? await ObservedInputDomain.makeLocusWitness(observation, rows, edit, { reason: label, evidence }) : null;
       const baseline = edit && comparisons?.current && timedPlan
         ? ` With the gates as they are now, ${comparisons.current.matchingOrders} of those orders predict a shared arrival. The search favors more matching orders, then fewer changes.` : '';
+      const launchTie = !edit && timedPlan && comparisons && [...comparisons.byFirstEdit.values()].some(candidate =>
+        candidate.matchingOrders === timedPlan.matchingOrders);
+      const launchReason = launchTie ? ' Other evaluated setups give the same timing support. Launching now avoids changing the gates again.' : '';
       const why = timedPlan && local.timing ? `${timedPlan.matchingOrders} of ${local.timing.orders.length} route orders compatible with the animation predict a shared arrival ${timedPlan.edits.length
         ? `after ${timedPlan.edits.length} control ${timedPlan.edits.length === 1 ? 'change' : 'changes'}`
-        : 'with the current controls'}. The projected arrival is at motion step ${timedPlan.ticks.join(' or ')} after launch, ${waits}.${baseline}`
+        : 'with the current controls'}. The projected arrival is at motion step ${timedPlan.ticks.join(' or ')} after launch, ${waits}.${baseline}${launchReason}`
         : edit ? `The pieces approached at different times and the current routes have ${lengths.join(' and ')} steps. Of the marked cells on those approaches, only this one makes both projected lengths equal when removed.`
           : ready ? `The edited routes now have ${lengths[0]} steps each. Launch to see whether equal lengths also produce simultaneous arrivals.`
             : 'The pieces share a receiver. Watch one launch to measure how quickly each piece approaches it before changing the routes.';
