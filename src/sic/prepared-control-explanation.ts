@@ -104,15 +104,26 @@ export function reviewPreparedControl(outcome: Pick<Outcome, 'result' | 'retaine
   }
   const transport = outcome.transport;
   if (!transport || transport.won) return undefined;
-  const { observed, matched, imageMatched, stage } = transport;
+  const { observed, matched, imageMatched, stage, plan } = transport;
   const positions = observed ? `The first piece is at ${position(observed[0])}, and the other is at ${position(observed[1])}.`
     : 'The return leaves the positions of both tracked pieces unconfirmed.';
   const verdict = matched === true ? 'supported' : matched === false && observed ? 'refuted' : 'undecided';
-  const check = matched === true ? imageMatched === false
-    ? 'The positions match the prediction. The surrounding picture differs from the projected board.'
-    : 'The positions match the prediction.'
-    : outcome.result.endsWith('_refuted') ? 'The board differs from the arrangement the plan projected for this step.'
-      : stage === 'setup' ? 'The board reached the earlier preparation. The comparison input is still pending.'
-        : 'The final comparison still depends on restoring the starting arrangement.';
+  let check: string;
+  if (matched === true) {
+    check = imageMatched === false
+      ? 'The positions match the prediction. The surrounding picture differs from the projected board.'
+      : 'The positions match the prediction.';
+  } else if (verdict === 'refuted') {
+    const expected = stage === 'use' ? plan.afterUse : plan.placed;
+    const projection = `SIC expected the first piece at ${position(expected[0])} and the other at ${position(expected[1])}.`;
+    const conclusion = stage === 'use' ? 'This return rules out the predicted response in this arrangement.'
+      : 'This return rules out the planned way back. Which piece would respond after restoring the starting arrangement remains open.';
+    check = `${projection} ${conclusion}`;
+  } else if (outcome.result.endsWith('_refuted')) {
+    check = 'The arrangement needed for the comparison remains unconfirmed, so SIC stops this trial. Which piece would respond remains open.';
+  } else {
+    check = stage === 'setup' ? 'The board reached the earlier preparation. The comparison input is still pending.'
+      : 'The final comparison still depends on restoring the starting arrangement.';
+  }
   return { verdict, observed: withChange(`${positions} ${check}`) };
 }
