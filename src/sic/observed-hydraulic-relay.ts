@@ -65,6 +65,49 @@ type HydraulicPlan = { steps:RelayStep[]; purpose:string; trial?:number };
 type Execution = { yieldControl:()=>Promise<void>; signal?:AbortSignal };
 
 export const reflectedControlAccess = 'reach_the_other_side_by_reflecting_the_control_holder';
+export const reserveSpanApproach = 'prepare_a_foothold_beside_the_possible_crossing';
+
+export async function planSpanApproachFoothold(model: RelayModel, pose: RelayState, markers: ReadonlySet<number>,
+  active: number, remaining: number, execution: Execution): Promise<HydraulicPlan | undefined> {
+  if (pose.actors.length !== 2 || !model.trigger || markers.size < 2 || remaining < 3) return;
+  const terrain = new Set([...model.floor, ...pose.supports]);
+  const shared = bankFrom(terrain, pose.actors[0]!);
+  if (!shared.has(pose.actors[1]!) || model.goals.some(goal => shared.has(goal))) return;
+  const pusher = model.capacity.findIndex((capacity, actor) => capacity > 0 && !model.exchanges?.[actor]?.cargo);
+  if (pusher < 0) return;
+  const peer = 1 - pusher;
+  const explored = new Set([...terrain, ...markers]);
+  const farBank = new Set(model.goals.flatMap(goal => [...bankFrom(explored, goal)]));
+  const edge = [...markers].filter(at => farBank.has(at));
+  const candidates = new Map<number, number[]>();
+  for (const landing of model.water) {
+    if (!edge.some(at => distance(at, landing) === 1) || markers.has(landing) || pose.supports.includes(landing)) continue;
+    for (const [index, mirror] of pose.reflectors.entries()) {
+      const [a, b] = model.arms[index]!;
+      if (a === undefined || b === undefined) continue;
+      for (const [arrival, departure] of [[a,b],[b,a]] as const) {
+        const span = (landing - mirror) / arrival;
+        const stance = mirror + departure * span;
+        if (!Number.isInteger(span) || span < 1 || !shared.has(stance)) continue;
+        const alignments = candidates.get(landing) ?? [];
+        alignments.push(stance);
+        candidates.set(landing, alignments);
+      }
+    }
+  }
+  if (!candidates.size) return;
+  const alignments = [...candidates.values()].flat();
+  const steps = await findRelayPlan({ ...model, activeActor: active, nearestReflection: true,
+    controls: model.controls.map((inputs, actor) => actor === pusher ? inputs : []), finishAtPlate: false },
+  pose, { ...execution, maxNodes: 2600, objective: {
+      accept: state => state.supports.some(cell => candidates.has(cell)),
+      admit: state => state.actors[peer] === pose.actors[peer] && shared.has(state.actors[pusher]!)
+        && state.supports.every(cell => pose.supports.includes(cell) || candidates.has(cell)),
+      rank: state => Math.min(30, ...state.loads.flatMap(load => alignments.map(at => distance(load, at)))) * 3,
+    } });
+  if (!steps?.length || steps.length + Number(pusher !== active) > remaining) return;
+  return { steps, purpose: reserveSpanApproach };
+}
 
 export async function planReflectedControlAccess(model: RelayModel, pose: RelayState, active: number,
   visible: ReadonlySet<number>, remaining: number, execution: Execution): Promise<HydraulicPlan | undefined> {

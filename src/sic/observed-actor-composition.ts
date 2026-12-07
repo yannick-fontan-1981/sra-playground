@@ -4,7 +4,8 @@ import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObs
 import { observedCommandLabel } from './public-command-label.ts';
 import { sicObservedMotionCycle, sicObservedUnplannedMaterialLoss } from '../logos-engine/v6-native-types.ts';
 import { findRelayPlan, forecastRelayReflection, relayTransitionKey, relayControlOccupied, relayControlWeighted, relayGateClosed, relayPlatformAvailable, type RelayDestinationDeficit, type RelayModel, type RelayState, type RelayStep, type RelayPlatform } from './observed-relay-plan.ts';
-import { planHydraulicRelay, planReflectedControlAccess, reflectedControlAccess } from './observed-hydraulic-relay.ts';
+import { planHydraulicRelay, planReflectedControlAccess, planSpanApproachFoothold, reflectedControlAccess,
+  reserveSpanApproach } from './observed-hydraulic-relay.ts';
 import { planPlatformRelay, platformAvailable, type PlatformPose, type PlatformRelayModel, type PlatformStep } from './observed-platform-relay.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumResolutionExplanationLength } from './plan-step.ts';
@@ -65,6 +66,7 @@ type History = {
   interruptedCalibration?: { readonly observation: string; readonly actor: number };
   retainedDestinationTest?: { readonly cell: Cell; readonly selected: number; readonly parked: number; readonly evidence: string;
     readonly motion?: string; readonly boundary?: string };
+  regionalExchangeTest?: string;
   destinationGroups?:Cell[][];
   mirrorPull?:{ink:number;reflector:Cell;stance:Cell;axis:Point};
   circuitTrials?:Record<number,string>;
@@ -1546,6 +1548,32 @@ function actorStepIsBound(scene: Scene, h: History, observation: NativeObservati
       && JSON.stringify(loadCells(scene)) === JSON.stringify(step.loads.from));
 }
 
+function testExchangeFromIsolatedRegion(scene: Scene, h: History, o: NativeObservation, remaining: number): Offer | undefined {
+  const deficit = h.relayDestinationDeficit;
+  if (scene.actors.length !== 2 || remaining < 2 || !o.available_action_refs.includes('ACTION6')
+    || !deficit || deficit.observation !== o.observation_ref || h.regionalExchangeTest
+    || scene.goals.includes(scene.active.cell)) return;
+  const actor = scene.actors.find(peer => peer.ink !== scene.active.ink && h.roles[peer.ink]?.exchange?.cargo);
+  if (!actor || scene.goals.includes(actor.cell)
+    || h.guarded.includes(JSON.stringify([scene.active.ink, scene.active.cell, 'ACTION6', actor.ink]))) return;
+  const currentRegion = walks(scene, h, scene.active), otherRegion = walks(scene, h, actor);
+  if (otherRegion.size >= currentRegion.size || [...otherRegion.keys()].some(cell => currentRegion.has(cell))) return;
+  for (const direction of observedDirections(h, actor.ink)) {
+    for (let at = next(actor.cell, direction.axis); ; at = next(at, direction.axis)) {
+      const tile = scene.tiles.get(at);
+      if (!tile || background(tile, h.shape!) || tile.mirror || tile.gate?.open === false
+        || scene.actors.some(peer => peer.cell === at)) break;
+      if (!tile.object) continue;
+      if (distance(actor.cell, at) < 2 || scene.plates.includes(at) || knownResponsiveRim(h, at, tile)
+        || !cardinal.some(axis => currentRegion.has(next(at, axis)))) break;
+      const glyph = tileKey(tile);
+      return { ink: actor.ink, kind: 'test_exchange_from_isolated_region', score: 800, target: at,
+        steps: [actorSwitch(scene,h,actor), { action: command(direction.action), from: actor.cell, actor: actor.ink,
+          to: at, contact: at, tile: glyph, cargoReceipt: { from: at, to: actor.cell, glyph } }] };
+    }
+  }
+}
+
 // The same board can return after another click under a new observation reference.
 const selectionSetupKey = (observation: NativeObservation, test: string) => JSON.stringify(['object_selection', observation.frame_hash, test]);
 
@@ -1972,6 +2000,18 @@ function narrowRelayReflection(scene: Scene,h: History,pose: RelayState,model: R
   if(shown===nearest&&shown!==all)h.nearestRelayReflection=ref;
 }
 
+function possibleSpanMarkers(scene: Scene, shape: Shape, field: RelayField) {
+  const medium = [...new Set(Object.values(field.waterInks))];
+  const markers = new Set<number>();
+  if (medium.length !== 1) return markers;
+  for (const [cell, tile] of scene.tiles) {
+    const accent = tile.pixels[Math.floor(tile.pixels.length/2)]!;
+    const glyph = platformGlyph(tile,shape.pitch,medium[0]!,accent,true);
+    if (!tile.passable && glyph?.frame === accent && !glyph.active) markers.add(encode(cell));
+  }
+  return markers;
+}
+
 async function relayOffer(scene:Scene,h:History,remaining:number,execution?:NativeExecution,observationRef?:string):Promise<Offer|undefined> {
   const field=h.relayField;
   if(!field||!h.trigger&&!field.learnedMobility)return;
@@ -1979,7 +2019,8 @@ async function relayOffer(scene:Scene,h:History,remaining:number,execution?:Nati
   if(!pose)return;
   const first=h.relay?.[0];
   if(first&&!sameRelayPose(pose,first.before))delete h.relay;
-  else if(first&&field.platforms&&observationRef&&h.shape?.inks[first.actor]===scene.active.ink&&!relayProjectionMatches(scene,first)){
+  else if(first&&(field.platforms||h.relayPurpose===reserveSpanApproach)&&observationRef
+    &&h.shape?.inks[first.actor]===scene.active.ink&&!relayProjectionMatches(scene,first)){
     narrowRelayReflection(scene,h,pose,relayModel(scene,h,field),observationRef);
     const ruledOut=h.relayRefutations??={};
     const key=relayTransitionKey(first.before,first.actor,first.action,first.after);
@@ -1996,7 +2037,11 @@ async function relayOffer(scene:Scene,h:History,remaining:number,execution?:Nati
     let route:RelayStep[]|undefined;
     delete h.circuitTarget;
     delete h.relayPurpose;
-    if(field.platforms){
+    const opening = h.regionalExchangeTest && h.regionalExchangeTest === observationRef
+      ? await planSpanApproachFoothold(model,pose,possibleSpanMarkers(scene,h.shape!,field),h.shape!.inks.indexOf(scene.active.ink),remaining,search)
+      : undefined;
+    if(opening){route=opening.steps;h.relayPurpose=opening.purpose;}
+    else if(field.platforms){
       const untested=scene.plates.map(encode).filter(cell=>cell!==field.plate&&!h.circuitTrials?.[cell]);
       const hydraulic=await planHydraulicRelay(model,pose,untested,search);
       const plan=hydraulic??(h.hydraulic?.medium!==undefined&&h.hydraulic.evidence?.[scene.active.cell]
@@ -2032,7 +2077,7 @@ async function relayOffer(scene:Scene,h:History,remaining:number,execution?:Nati
   const line=h.relay;
   const initial=line[0]!, actor=scene.actors.find(a=>a.ink===h.shape!.inks[initial.actor])!;
   if(scene.active.ink!==actor.ink)return {ink:actor.ink,steps:[actorSwitch(scene,h,actor)],
-    kind:h.relayPurpose===reflectedControlAccess?reflectedControlAccess:'select_actor_for_relay_plan',score:650,
+    kind:h.relayPurpose===reflectedControlAccess||h.relayPurpose===reserveSpanApproach?h.relayPurpose:'select_actor_for_relay_plan',score:650,
     ...(field.learnedMobility?{destinations:scene.goals}:{})};
   const steps:Step[]=[];
   for(const predicted of line){
@@ -2556,9 +2601,11 @@ const cellsNamed = (cells: readonly number[]) => cells.map(relaySquare).join(' a
 
 const controlPlanTitles: Readonly<Record<string, string>> = {
   [reflectedControlAccess]: 'Use the visible reflection to give the other piece access',
+  [reserveSpanApproach]: 'Build a foothold beside the possible crossing',
   test_movement_after_preserving_destination: 'Test movement while the other piece stays on its marked destination',
   approach_frontier_of_preserved_destination: 'Approach the nearest reachable edge with the selected piece',
   test_matching_control_for_remaining_access: 'Test the mark that may open access to the other destination',
+  test_exchange_from_isolated_region: 'Bring the isolated piece into the shared region by exchange',
   test_reflector_move_for_access: 'Test moving the diagonal piece to reach the far side',
   verify_gate_release_on_blocking_object: 'Test whether releasing the marked control clears an obstruction',
   place_weight_for_shared_gate: 'Keep the linked passage available with an object on the control',
@@ -2669,7 +2716,7 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
         ? 'other piece' : undefined);
   const reflection = transfer.length === 1 && transfer[0] === actorLanding && actorLanding !== undefined && relay
     ? reflectedRoute(h.relayField, relay, encode(step.from), actorLanding) : undefined;
-  const purpose = offer.kind === reflectedControlAccess ? controlPlanTitles[reflectedControlAccess]
+  const purpose = offer.kind === reflectedControlAccess || offer.kind === reserveSpanApproach ? controlPlanTitles[offer.kind]
     : offer.kind === 'cross_while_the_observed_platforms_are_held' ? 'Reach the far side while the other piece holds the crossing'
     : offer.kind === 'prepare_reserved_loads_and_hold_crossing' ? 'Put the crossing under control and leave room to move the weights'
     : offer.kind === 'load_the_platforms_for_permanent_crossing' ? 'Put weights on the temporary crossing'
@@ -2678,7 +2725,14 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
           : offer.kind === 'complete_destinations_after_permanent_crossing' ? 'Reach the marked destinations over the stable crossing'
             : transfer.length ? 'Use the measured reflection to move the aligned pieces' : 'Advance the route to a marked destination';
   let why: string;
-  if (offer.kind === reflectedControlAccess && actorLanding !== undefined) {
+  if (offer.kind === reserveSpanApproach && relay) {
+    const projected = h.relay?.at(-1)?.after.supports.find(cell => !relay.before.supports.includes(cell));
+    const gap = projected === undefined ? '' : ` at ${relaySquare(projected)}`;
+    why = supports.length ? `The reflection outline leads to the gap beside the patterned surfaces${gap}. Send the weight there and check whether it becomes a foothold.`
+      : loaded.length ? `Move the weight to ${cellsNamed(loaded)} to line it up with the reflection toward the gap${gap}.`
+        : `Approach the weight while both pieces still share access. The plan places the weight beside the possible crossing${gap} so the other piece can use it later.`;
+  }
+  else if (offer.kind === reflectedControlAccess && actorLanding !== undefined) {
     const link = h.relay?.at(-1);
     if (transfer.length) why = `The other piece still has no walking route to the platforms. The visible reflection places the ${actor} at ${relaySquare(actorLanding)}, where the other piece can reach it with its measured exchange. Taking that reflection releases the control at ${boardSquare(step.from)}.`;
     else if (swap) why = `The two pieces are now aligned. Use the measured exchange to bring the ${actor} to ${relaySquare(actorLanding)}, beyond its previous walking region.`;
@@ -2778,6 +2832,17 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
 }
 
 function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index: number, h: History) {
+  if (offer.kind === 'test_exchange_from_isolated_region') {
+    const exchange = offer.steps.at(-1)?.cargoReceipt;
+    if (exchange) return {
+      mode: 'measurement',
+      why: `The two pieces currently have separate walking regions. The isolated piece has a measured exchange and lines up with the object at ${boardSquare(exchange.from)}. ${step.select !== undefined
+        ? 'Select it to test whether it can enter the region reached by the other piece.'
+        : `Test that exchange to reach the shared region while keeping the object at ${boardSquare(exchange.to)} for later use.`}`,
+      expected: step.select !== undefined ? 'Check that the selection mark transfers while the pieces stay in place.'
+        : `Check that the piece appears at ${boardSquare(exchange.from)} and the object appears at ${boardSquare(exchange.to)}.`,
+    };
+  }
   const accessTrial = offer.steps.at(-1)?.accessControlTrial;
   if (accessTrial) {
     const target = boardSquare(accessTrial.control), count = accessTrial.panels.length;
@@ -2894,6 +2959,8 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
   if (step.select !== undefined) return {
     why: offer.kind === reflectedControlAccess
       ? `The reflection put the first piece across the gap. Select the ${actor}, whose exchange can use that position to reach the other side.`
+      : offer.kind === reserveSpanApproach
+        ? `Both pieces can now reach the same region. Select the ${actor}, whose push can prepare a weight for a foothold beside the possible crossing.`
       : actorSelectionReason(offer, index, actor),
     expected: 'Look for the selection mark on the ' + actor + ' while the pieces stay where they are.',
   };
@@ -3519,7 +3586,8 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const chain=learningRelay&&!h.seenChain?frontier.find(offer=>(offer.kind==='test_reachable_chain_composition'||offer.kind==='test_extended_chain_capacity')):undefined;
       const press=learningRelay&&!h.seenPlate?frontier.find(offer=>offer.kind==='test_reachable_pressure_composition'):undefined;
       const paired=scene.goals.length?pairedTransfer(scene,h,o):undefined;
-      const relay=!survey&&(h.relayField?.linkedControls||h.relayField?.platforms)?await relayOffer(scene,h,remaining,execution,o.observation_ref):undefined;
+      const relay=!survey&&(h.relayField?.linkedControls||h.relayField?.platforms||h.regionalExchangeTest===o.observation_ref
+        ||h.relayPurpose===reserveSpanApproach)?await relayOffer(scene,h,remaining,execution,o.observation_ref):undefined;
       const planned=survey??await platformOffer(scene,h,o,remaining,execution)??relay??reflectionAccessOffer(scene,h)??sharedAccessOffer(scene,h,o,rows)??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
         ??chain??press??linkedTransport(scene,h,o)??paired??witnessedTransport(scene,h,o,rows,remaining)??measureTransportExchange(scene,h,o,remaining)
         ??await relayOffer(scene,h,remaining,execution,o.observation_ref)??arrangeActors(scene,h);
@@ -3538,12 +3606,14 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
           steps: [actorSwitch(scene, h, priorController)] } : undefined;
       const mobility = !planned && !directed ? verifyMovementAfterPreservedSelection(scene, h, o, direct) : undefined;
       const access = !planned && !directed ? testControlAfterPreservedFrontier(scene, h, o) : undefined;
-      const offer=[continued,planned,resumeCalibration,directed,mobility,access,reverseExchangeOffer(scene,h,o),interaction,...frontier,direct].find(candidate=>candidate
+      const exchange = !planned ? testExchangeFromIsolatedRegion(scene,h,o,remaining) : undefined;
+      const offer=[continued,planned,exchange,resumeCalibration,directed,mobility,access,reverseExchangeOffer(scene,h,o),interaction,...frontier,direct].find(candidate=>candidate
         &&!h.rejectedLossChoices?.includes(materialChoice(o,candidate.steps[0]!.action)));
       if(!offer || remaining<1) return null;
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
       const preserved = offer.preserveDestination || offer.kind === 'test_matching_control_for_remaining_access' ? h.retainedDestinationTest : undefined;
       const evidence=[...new Set([o.observation_ref,...observedDirections(h,offer.ink).map(d=>d.evidence),...Object.values(h.selections),...roleEvidence,
+        ...(offer.kind===reserveSpanApproach&&h.regionalExchangeTest?[h.regionalExchangeTest]:[]),
         ...(preserved ? [preserved.evidence] : []), ...(preserved?.motion ? [preserved.motion] : []), ...(preserved?.boundary ? [preserved.boundary] : []),
         ...(h.nearestRelayReflection?[h.nearestRelayReflection]:[]),
         ...(h.relayField?.platforms?Object.values(h.hydraulic?.evidence??{}):[]),
@@ -3822,7 +3892,8 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
           }
           const following = p.offer.steps[1];
           const retain = p.offer.kind === 'test_observed_object_interaction' && (h.shape.supportAccent !== undefined || h.reflectedRoster);
-          if (p.offer.kind === 'test_matching_control_for_remaining_access' && following?.actor === observed.ink
+          if ((p.offer.kind === 'test_matching_control_for_remaining_access' || p.offer.kind === 'test_exchange_from_isolated_region')
+            && following?.actor === observed.ink
             && actorStepIsBound(after,h,a,following)) {
             h.selectedObjectTrial = { observation: a.observation_ref, offer: { ...p.offer, steps: p.offer.steps.slice(1) } };
           } else if (retain && p.offer.test
@@ -4034,6 +4105,16 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         }
       }
       observeMirrorTraction(h,before,after,a,action.action_ref);
+      if (!proof && p.offer.kind === 'test_exchange_from_isolated_region' && step.cargoReceipt) {
+        const { from, to, glyph } = step.cargoReceipt;
+        h.regionalExchangeTest = a.observation_ref;
+        const matched = after.active.cell === from && tileKey(after.tiles.get(to)) === glyph;
+        const observed = matched ? `The piece and the object exchanged squares at ${boardSquare(from)} and ${boardSquare(to)}. The selected piece reached the shared region and the object stayed on the board.`
+          : 'The return did not confirm that the piece and the object exchanged squares. SIC checks which contacts remain available.';
+        const witness = showObservedCells(h.shape,after,[from,to],frames);
+        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: matched ? 'supported' : 'refuted', observed },
+          ...(witness ? { resolutionAnimation: witness } : {}) };
+      }
       const accessWitness = !proof && step.accessControlTrial
         ? witnessedAccessControl(step.accessControlTrial, before, after, h.shape, second, frames ?? []) : undefined;
       if (accessWitness && step.accessControlTrial) {
