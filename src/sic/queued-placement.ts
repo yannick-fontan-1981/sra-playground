@@ -10,6 +10,7 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { observedCommandLabel } from './public-command-label.ts';
+import { colorName } from './contact-discoveries.ts';
 
 export const queuedPlacementId = 'sic_queued_placement';
 export const learnQueuedPlacementId = 'sic_place_after_observed_queue_controls';
@@ -68,6 +69,40 @@ function placementComparison(comparison: QueuedFieldComparison, rules: number, m
     return { id: observedCommandLabel(alternative.firstInput) ?? alternative.firstInput, applicability: 'applicable', result: 'lower_priority',
       reason: `Its best evaluated placement is in column ${alternative.column + 1} in ${alternative.commands} ${alternative.commands === 1 ? 'command' : 'commands'}, with ${describeScore(alternative.rank)}. ${difference}` };
   });
+}
+
+function contrastBestPlacement(comparison: QueuedFieldComparison | undefined, measured: boolean, horizon: boolean) {
+  if (!comparison?.alternatives.length) return '';
+  const { selected, alternatives } = comparison;
+  const best = alternatives.reduce((best, item) => {
+    const criterion = item.rank.findIndex((score, i) => score !== best.rank[i]);
+    return criterion >= 0 && item.rank[criterion]! > best.rank[criterion]! ? item : best;
+  });
+  const other = observedCommandLabel(best.firstInput) ?? best.firstInput;
+  const firstDifference = selected.rank.findIndex((score, i) => score !== best.rank[i]);
+  if (firstDifference === 0) return measured
+    ? ` The best evaluated plan starting with ${other} forecasts ${best.rank[0]} clears in its least favorable case.`
+    : ` The best plan starting with ${other} clears cells immediately under ${best.rank[0]} of the same rules.`;
+  if (firstDifference === 1) {
+    if (!measured) return ` Starting with ${other} works under as many rules and forecasts fewer total clears across them.`;
+    return horizon ? ` Starting with ${other} ties on the lowest forecast and has fewer clears when the rule forecasts are added.`
+      : ` Starting with ${other} ties on the lowest forecast and has a lower average across the evaluated futures.`;
+  }
+  const commands = `${best.commands} ${best.commands === 1 ? 'command' : 'commands'}`;
+  if (firstDifference === 2) return ` Starting with ${other} ties on the clear forecasts and needs ${commands} to place the group, compared with ${selected.commands} for the chosen plan.`;
+  return ` Starting with ${other} ties on the evaluated scores. SIC keeps the placement it encountered first.`;
+}
+
+function measuredLineRule(model: NativeRecord | undefined) {
+  if (!model || typeof model.minimum_line !== 'number' || !Array.isArray(model.directions)) return '';
+  const names = model.directions.map(axis => {
+    if (!Array.isArray(axis)) return '';
+    const [row, column] = axis;
+    return row === 0 ? 'row' : column === 0 ? 'column' : column > 0 ? 'diagonal down and right' : 'diagonal down and left';
+  }).filter(Boolean);
+  if (!names.length) return '';
+  const directions = new Intl.ListFormat('en', { type: 'disjunction' }).format([...new Set(names)]);
+  return ` The measured rule clears runs of ${model.minimum_line} or more matching cells in a ${directions}.`;
 }
 
 function projectPreparation(width: number, rows: readonly number[], empty: number, law: Control | undefined, current: Preparation): Preparation | null {
@@ -256,11 +291,13 @@ export function createSicQueuedPlacement(family = queuedPlacementId): NativeFami
         : clears.length > 1 ? `The remaining rules predict different immediate clears, from ${clears[0]} to ${clears.at(-1)} cells.`
           : 'Watch which occupied cells clear.';
       const alreadyMeasured = !!local?.closure_models?.length;
+      const measuredRules = local?.closure_models as NativeRecord[] | undefined;
+      const rule = measuredRules?.length === 1 ? measuredLineRule(measuredRules[0]) : '';
       const alternatives = comparison ? placementComparison(comparison, directOutcomes.length, alreadyMeasured, !!horizon) : [];
       const reason = horizon
-        ? `Among the placements evaluated, this choice forecasts ${horizon.projected} cleared cells under the least favorable rule, looking up to ${horizon.groups} visible ${horizon.groups === 1 ? 'group' : 'groups'} ahead.`
+        ? `The plan forecasts ${horizon.projected} clears across ${horizon.groups} visible ${horizon.groups === 1 ? 'group' : 'groups'}${measuredRules?.length === 1 ? '' : ' even under the least favorable rule evaluated'}.`
         : alreadyMeasured && direct
-          ? `Among the placements evaluated, this choice forecasts ${direct.rank[0]} cleared cells under the least favorable rule, including the later placements SIC could evaluate.`
+          ? `The lowest forecast clears ${direct.rank[0]} cells for the current group${direct.depth_bound > 1 ? ` and up to ${direct.depth_bound - 1} later ${direct.depth_bound === 2 ? 'group' : 'groups'}` : ''}.`
           : `This placement is forecast to clear cells immediately under ${directOutcomes.filter(outcome => outcome.removed > 0).length} of ${directOutcomes.length} tested rules. SIC favors placements that work under more of those rules.`;
       const probeAlternatives = !first ? [...ambiguous, ...untried].filter(input => input !== action_ref && unmeasuredHere(input)).map(input => ({
         id: observedCommandLabel(input) ?? input, applicability: 'applicable', result: 'lower_priority',
@@ -274,16 +311,18 @@ export function createSicQueuedPlacement(family = queuedPlacementId): NativeFami
         steps: actions.map((action, index) => {
           const change = preparations[index], control = controls[action.action_ref];
           const previousColumn = preparations[index - 1]?.column ?? mark.column;
+          const previousValues: readonly number[] = preparations[index - 1]?.values ?? mark.values;
           const primaryEvidence = control?.evidence?.at(-1);
           const options = index === 0 ? (first ? alternatives : probeAlternatives) : [];
+          const motive = index === 0 ? reason + contrastBestPlacement(comparison, alreadyMeasured, !!horizon) + rule : '';
           const resolutionExplanation = change && control?.kind === 'translate' ? {
-            why: `Shift the group from column ${previousColumn + 1} to ${change.column + 1} to reach the planned placement in column ${placementColumn + 1}. ${reason}`,
+            why: `Shift the group from column ${previousColumn + 1} to ${change.column + 1} to reach the planned placement in column ${placementColumn + 1}. ${motive}`.trim(),
             expected: `The group should shift to column ${change.column + 1} and keep the same order.`,
           } : change && control?.kind === 'reorder' ? {
-            why: `Change the order of the group in column ${change.column + 1} to prepare the arrangement evaluated for column ${placementColumn + 1}. ${reason}`,
+            why: `Change the group from ${previousValues.map(ink => colorName(ink, observation.palette ?? [])).join(', ')} to ${change.values.map(ink => colorName(ink, observation.palette ?? [])).join(', ')} for the planned placement in column ${placementColumn + 1}. ${motive}`.trim(),
             expected: `The group should reorder within column ${change.column + 1} while the settled cells stay in place.`,
           } : control?.kind === 'receive' ? {
-            why: `Place the prepared group in column ${previousColumn + 1}. ${reason}`,
+            why: `Place the prepared group in column ${previousColumn + 1}. ${motive}`.trim(),
             expected: `The group should settle in column ${previousColumn + 1}. ${nextClear}`,
           } : { why: control?.kind === 'reorder' && control.permutations.length > 1
             ? `Earlier returns still fit ${control.permutations.length} ways for ${inputLabel} to reorder the group. SIC tests that ambiguity first, using the group now in column ${mark.column + 1}.`
