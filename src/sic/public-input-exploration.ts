@@ -620,19 +620,22 @@ function repeatedInteriorMarkers(parts: ReturnType<typeof geometricComponents>, 
   return markers;
 }
 
-function observeRepeatedClick(probe: NonNullable<Proposal['repeatedProbe']>, before: NativeRows, after: NativeRows) {
-  if (before.length !== after.length || !before.every((row, y) => row.length === after[y]?.length)) return undefined;
+function repeatedClickSites(probe: NonNullable<Proposal['repeatedProbe']>, before: NativeRows): NativeBox[] {
   const parts = geometricComponents(before);
   const selected = parts.find(part => sameBox(part.bbox, probe.target));
-  if (!selected) return undefined;
+  if (!selected) return [];
   const width = before[0]!.length;
   const [x, y] = probe.target;
   const markers = probe.kind === 'marker' ? repeatedInteriorMarkers(parts, width, before.length, `${x},${y}`) : null;
   const size = markers ? null : repeatedRectangleSize(selected);
-  const sites = parts.filter(part => part !== selected && (markers
+  return parts.filter(part => part !== selected && (markers
     ? part.area === 1 && markers.has(`${part.bbox[0]},${part.bbox[1]}`)
     : size !== null && repeatedRectangleSize(part) === size)).map(part => part.bbox);
-  return observedRepeatedInputChange(before, after, probe.target, sites,
+}
+
+function observeRepeatedClick(probe: NonNullable<Proposal['repeatedProbe']>, before: NativeRows, after: NativeRows) {
+  if (before.length !== after.length || !before.every((row, y) => row.length === after[y]?.length)) return undefined;
+  return observedRepeatedInputChange(before, after, probe.target, repeatedClickSites(probe, before),
     probe.kind === 'marker' ? 'matching marks' : 'same-sized shapes');
 }
 
@@ -1516,8 +1519,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ? explainInputChoice(inputChoice, frontier.depth, lastChange, candidates, observation.palette ?? []) : undefined;
       const repeatedProbe = box && (selected.id === 'test_repeated_marker' ? { target: box, kind: 'marker' as const }
         : selected.id === 'test_repeated_target' ? { target: box, kind: 'rectangle' as const } : undefined);
+      const matchingClickSites = repeatedProbe ? repeatedClickSites(repeatedProbe, rows) : [];
       const repeatedTest = repeatedProbe && (repeatedProbe.kind === 'marker' ? {
-        goal: `The mark at ${repeatedSitePosition(repeatedProbe.target)} belongs to a repeated square pattern.`,
+        goal: `The mark at ${repeatedSitePosition(repeatedProbe.target)} and ${matchingClickSites.length} other marks form repeated squares. They may have related effects.`,
         question: 'Which parts of the board respond to this marked position?',
         expected: 'Check whether the clicked mark changes on its own, other marks respond with it, a different part of the board changes, or the board stays in place.',
       } : {
@@ -1527,8 +1531,19 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       });
       const repeatedChoice = repeatedTest && inputChoice
         ? explainInputChoice(inputChoice, frontier.depth, lastChange, candidates, observation.palette ?? [], repeatedTest) : undefined;
-      const repeatedProbeExplanation = repeatedTest && { why: repeatedTest.goal, expected: repeatedTest.expected,
-        ...repeatedChoice, evidence: [...proof, ...(repeatedChoice?.evidence ?? [])] };
+      const alternativeClickBox = inputChoice?.alternative && candidates.get(inputChoice.alternative)?.box;
+      const matchingAlternative = alternativeClickBox && matchingClickSites.find(site => sameBox(site, alternativeClickBox));
+      const comparisonSite = matchingAlternative || matchingClickSites[0];
+      const repeatedProbeExplanation = repeatedProbe && repeatedTest && { ...repeatedChoice,
+        why: (repeatedChoice?.why ?? repeatedTest.goal) + (matchingAlternative
+          ? ' A later click on the matching site could check whether it produces the same response.' : ''),
+        expected: repeatedTest.expected,
+        purpose: repeatedProbe.kind === 'marker' ? 'Find which parts of the board respond to one of the matching marks'
+          : 'Find out whether a repeated shape responds on its own or with the group',
+        boardFocus: [{ label: 'Click being tested', box: repeatedProbe.target }, ...(comparisonSite ? [{
+          label: matchingAlternative ? 'Matching click considered next' : 'Matching site to compare', box: comparisonSite,
+        }] : [])],
+        evidence: [...proof, ...(repeatedChoice?.evidence ?? [])] };
       const namedProbe = addressedCommandLabel(frontier.action);
       const probeExplanation = namedProbe && selected.id === 'compare_public_input' && (recalledDirection ? {
         why: `${namedProbe} changed the board at the preceding level. ${lastChange?.action.startsWith('ACTION6:')

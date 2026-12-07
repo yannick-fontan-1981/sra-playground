@@ -577,8 +577,14 @@ test('SIC probes repeated interior markers while requiring independent visible a
     assert.equal(proposed.sicSituationCard.strategy, repeated ? 'test_repeated_marker' : 'compare_public_input');
     assert.equal(rows[proposed.actions[0]!.data.y!]![proposed.actions[0]!.data.x!], repeated ? 7 : 3);
     if (repeated) {
-      assert.match(proposed.steps?.[0]?.resolutionExplanation?.expected ?? '', /clicked mark changes on its own, other marks respond/);
       const command = proposed.actions[0]!;
+      const explanation = proposed.steps?.[0]?.resolutionExplanation;
+      assert.equal(explanation?.purpose, 'Find which parts of the board respond to one of the matching marks');
+      assert.match(explanation?.why ?? '', /7 other marks form repeated squares.*may have related effects.*same response/);
+      assert.match(explanation?.expected ?? '', /clicked mark changes on its own, other marks respond/);
+      assert.deepEqual(explanation?.boardFocus?.[0], { label: 'Click being tested',
+        box: [command.data.x, command.data.y, command.data.x, command.data.y] });
+      assert.equal(explanation?.boardFocus?.[1]?.label, 'Matching click considered next');
       const afterRows = rows.map(row => [...row]);
       const [x, y] = command.data.x === 2 && command.data.y === 2 ? [4, 2] : [2, 2];
       afterRows[y]![x] = 9;
