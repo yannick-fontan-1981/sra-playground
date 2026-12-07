@@ -97,6 +97,8 @@ async function planHeldSpan(model:RelayModel,pose:RelayState,control:number,
   const search={...execution,maxNodes:9500};
   if(!presses||holder<0){
     holder=model.pull?.findIndex((pull,index)=>pull&&model.capacity.some((cap,peer)=>peer!==index&&cap>0))??-1;
+    if(holder<0)holder=model.exchanges?.findIndex((exchange,index)=>!!exchange?.cargo&&model.capacity[index]===0
+      &&model.capacity.some((cap,peer)=>peer!==index&&cap>0))??-1;
     const anchor=holder<0?pose.actors.indexOf(pose.actors.reduce((old,cell)=>distance(cell,control)<distance(old,control)?cell:old)):holder;
     const courier=pose.actors.findIndex((_,index)=>index!==anchor);
     const remainingPushes=(cell:number)=>Math.min(...targets.map(map=>map.get(cell)??Infinity));
@@ -122,6 +124,13 @@ async function planHeldSpan(model:RelayModel,pose:RelayState,control:number,
       rank:state=>distance(state.actors[courier]!,target)*2,
     }});
     if(steps?.length)return {steps,purpose:'cross_on_held_platforms_and_test_control',trial:target};
+  }
+  if(model.exchanges?.some(Boolean)&&!model.goals.includes(pose.actors[courier]!)){
+    const arrival=(state:RelayState)=>Math.min(...model.goals.map(goal=>distance(state.actors[courier]!,goal)));
+    const steps=await findRelayPlan({...held,observedTargets:model.goals},pose,{...execution,maxNodes:3500,objective:{
+      accept:state=>arrival(state)===0,rank:arrival,
+    }});
+    if(steps?.length)return {steps,purpose:'cross_while_the_observed_platforms_are_held'};
   }
   if(!span.every(cell=>pose.loads.includes(cell))){
     const estimates=new Map<string,number>();

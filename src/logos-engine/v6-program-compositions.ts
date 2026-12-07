@@ -193,6 +193,7 @@ export interface ProgramSearchOptions {
    * The learned model and the operators already present in any word remain
    * unchanged. Omission preserves the original Python search domain. */
   insertable_labels?: readonly number[];
+  observe_word?: (firstEdit: number | undefined, cost: { edits: number; runs: number } | null) => void;
 }
 
 export function searchProgram(existing: readonly number[], ownBase: readonly number[], targets: readonly R[], model: R, field: R, options: ProgramSearchOptions): R {
@@ -215,6 +216,7 @@ export function searchProgram(existing: readonly number[], ownBase: readonly num
       nodes++;
       if (now() >= options.deadline) return { status: 'level_deadline', nodes, best };
       const word = [...prefix, ...suffix], candidate = simulateProgramWord(word, ownBase, targets, model, field, options.max_new_actions - edits);
+      options.observe_word?.(suffix[0], candidate ? { edits, runs: candidate.turns.length } : null);
       if (candidate) {
         const cost = edits + candidate.turns.length, entry: R = { word, edits: suffix, cost, prediction: candidate };
         if (best === null || cost < best.cost || cost === best.cost && (word.length < best.word.length || word.length === best.word.length && wordOrder(word, best.word) < 0)) best = entry;
