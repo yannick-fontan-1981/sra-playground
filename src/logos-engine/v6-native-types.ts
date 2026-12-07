@@ -123,7 +123,7 @@ export interface NativeCompletionWitness {
   /** This frame matches the settled board after the game is won on the same level. */
   readonly settled?: true;
   readonly bounds: NativeBox;
-  /** Label the compared regions in an arrangement observed at submission. */
+  /** Label the compared regions in the winning evidence. */
   readonly focus?: readonly NativeBoardFocus[];
   /** Draw the planned move on the last observed board when the effect is unobserved. */
   readonly projectedMove?: NativeProjectedMove;

@@ -82,7 +82,7 @@ export function cropCompletionWitness(witness: NativeCompletionWitness,
   if (beforeFrameIndex !== undefined && beforeFrameIndex >= frameIndex) return undefined;
   const baseline = beforeFrameIndex === undefined ? before : frames[beforeFrameIndex];
   if (!baseline) return undefined;
-  const proof = cropObservedAnimation({ frameIndex, bounds: witness.bounds }, baseline, frames);
+  const proof = cropObservedAnimation({ frameIndex, bounds: witness.bounds, focus: witness.focus }, baseline, frames);
   if (!proof) return undefined;
   return {
     ...proof, label: witness.settled ? 'Final board' : 'Completion animation',

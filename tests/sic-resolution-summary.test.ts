@@ -278,7 +278,9 @@ test('a sealed prefix supplies earlier observations without moving them to the w
     { action: 4, before: 'trial:epoch:1:revision:5:frame:c', after: 'trial:epoch:1:revision:6:frame:d',
       effect: 'internal_owner_tag' },
     { action: 5, before: 'trial:epoch:1:revision:6:frame:d', after: 'trial:epoch:2:revision:7:frame:e',
-      effect: 'The moving piece landed on the marked platform.', completion: { frameIndex: 1, bounds: [1, 0, 1, 1] } },
+      effect: 'The moving piece landed on the marked platform.', completion: { frameIndex: 1, bounds: [1, 0, 1, 1], focus: [
+        { label: 'Marked platform', box: [1, 0, 1, 1] }, { label: 'Outside the comparison', box: [0, 0, 0, 1] },
+      ] } },
   ] };
   for (let sequence = 2; sequence <= 5; sequence++) {
     history.observe({ sessionId: 'trial', level: 1, sequence, command: 4, completed: sequence === 5 });
@@ -306,6 +308,7 @@ test('a sealed prefix supplies earlier observations without moving them to the w
   assert.deepEqual(level?.timeline[3]?.proof, {
     action: 5, label: 'Completion animation', beforeLabel: 'Before the winning action',
     afterLabel: 'Animation frame 2 from the winning action', before: [[2], [2]], after: [[4], [5]],
+    focus: [{ label: 'Marked platform', box: [0, 0, 0, 1] }],
   });
 });
 
@@ -419,7 +422,8 @@ test('a completion can compare the settled group to the cleared field in the sam
   const sealedReturn = {
     action, before: 'trial:epoch:1:revision:3:frame:prepared', after: 'trial:epoch:2:revision:4:frame:next',
     effect: reviewEvidence,
-    completion: { frameIndex: 1, beforeFrameIndex: 0, effectOnly: true, bounds: [0, 0, 2, 0] },
+    completion: { frameIndex: 1, beforeFrameIndex: 0, effectOnly: true, bounds: [0, 0, 2, 0],
+      focus: [{ label: 'Marked cells', box: [0, 0, 2, 0] }] },
   };
   const project = (entry: typeof sealedReturn) => readRecordedResolutionReturns({ sessionId, sequence: action, trace: [{
     kind: 'sealed_prefix', through_action: action, acquired_actions: 1, recorded_returns: [entry],
@@ -431,6 +435,7 @@ test('a completion can compare the settled group to the cleared field in the sam
     action, label: 'Completion animation', beforeLabel: 'Animation frame 1 from the winning action',
     afterLabel: 'Animation frame 2 from the winning action', caption: 'Visible reaction before the level changed',
     before: [[1, 1, 1]], after: [[0, 0, 0]],
+    focus: [{ label: 'Marked cells', box: [0, 0, 2, 0] }],
   });
   const outOfOrder = { ...sealedReturn, completion: { ...sealedReturn.completion, beforeFrameIndex: 2 } };
   assert.equal(project(outOfOrder)[0]?.completion, undefined);
