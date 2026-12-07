@@ -16,6 +16,7 @@ import { continueMarkedField, learnMarkedLatticeId, verifyMarkedLatticeId } from
 import { catalogueComparisonId, continueCatalogueViewsGroup } from '../src/sic/catalogue-comparison.ts';
 import { continuePanelChainGroup, verifyPanelConfigurationId } from '../src/sic/panel-matching.ts';
 import { continueCrossingRowsGroup, learnCrossingRowsId, verifyCrossingRowsId } from '../src/sic/crossing-rows.ts';
+import { verifyOrderedFeedbackId } from '../src/sic/feedback-trial.ts';
 
 test('return history expires and fresh progress immediately restores precedence', () => {
   const memory = initialMemory(1);
@@ -60,7 +61,8 @@ test('all original fallback entries retain their order and experiments share the
   const generalExperiment = markerGroup.entryPoints!.indexOf(evidencedPlanGroup);
   assert.equal(markerGroup.families[0], priorGroup.families[0]);
   assert.equal(markerGroup.entryPoints![0], priorGroup.entryPoints?.[0] ?? null);
-  assert.equal(exactContinuation, 1);
+  assert.equal(markerGroup.families[1], verifyOrderedFeedbackId);
+  assert.equal(exactContinuation, 2);
   assert.equal(markerGroup.families[exactContinuation], preparedEffectsId);
   assert.ok(generalExperiment > exactContinuation);
   assert.equal(markerGroup.families[generalExperiment], preparedEffectsId);

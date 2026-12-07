@@ -119,7 +119,7 @@ import { learnCorrespondenceId, learnRepeatedCellsId } from './learn-corresponde
 import { learnMaterialAssemblyId, materialAssemblyId } from './material-assembly.ts';
 
 export const standalonePlanningGroups = [
-  { id: observedPressureRecoveryGroup, families: [frameContactTrialId, observedActorCompositionId, publicInputExplorationId, verifyOrderedFeedbackId, receptionAccessId, observedRouteInterventionId, observedCarrierReductionId, markedCompartmentFlowId, verifyContactOrderId, navigateRevealedGridId, legendRecolorId] },
+  { id: observedPressureRecoveryGroup, families: [frameContactTrialId, verifyOrderedFeedbackId, observedActorCompositionId, publicInputExplorationId, receptionAccessId, observedRouteInterventionId, observedCarrierReductionId, markedCompartmentFlowId, verifyContactOrderId, navigateRevealedGridId, legendRecolorId] },
   { id: observedMechanicsGroup, families: [frameContactTrialId, markedCollectionId, visibleConfigurationCoverageId, markedCompartmentFlowId, animationContactId,
     observedRelayRouteId, observedPrefixQuotasId, observedCarrierReductionId, observedLinePlacementId, observedPolePairId, verifyPreviewPlacementId, learnTransportAccessId,
     learnTurnPostsId, learnDirectionalReceptionId, verifyOrderedFeedbackId,
