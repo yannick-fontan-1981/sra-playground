@@ -77,7 +77,7 @@ import { canReachPanelMarker, confirmsPanelTranslation, containsBox, learnPanelD
   type PanelTerrain, type PanelTerrainStep, type PanelWalker, type TerrainProjection } from './panel-context-probe.ts';
 import { sameLandingPixels } from './plan-step.ts';
 import { measureReturningAnimation } from './observed-animation.ts';
-import { observeFinalInputReaction, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { observeFinalInputReaction, observedCompletionFrame, observedTrackedRegions, projectedMoveBetween } from './completion-evidence.ts';
 import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { centeredToolRegion, dockingDistance, findPanelDock, measureAlignedTool, measurePanelTransport, panelToolTranslation,
@@ -322,7 +322,11 @@ function observeWinningPanelWalk(proposal: Proposal, walker: PanelWalker, index:
   const destination = panelPosition(step.to);
   if (completion) return { events: [], resolutionCompletion: { ...completion, effectOnly: true as const },
     reviewEvidence: `The animation shows the piece reaching ${destination}${arriving ? ', the planned contact square' : ' on the measured approach'}. The exact winning condition remains open.` };
-  return { events: [], reviewEvidence: arriving
+  return { events: [], ...(arriving ? { resolutionCompletion: { frameIndex: null, effectOnly: true as const,
+    bounds: encloseReturnRegions(step.from, [step.to]),
+    focus: [{ label: 'Controlled piece before the move', box: step.from }, { label: 'Visible target mark', box: step.to }],
+    projectedMove: projectedMoveBetween(step.from, step.to, 'Projected move onto the mark'),
+  } } : {}), reviewEvidence: arriving
     ? `The last move was expected to reach the contact square at ${destination}. The board transition leaves the contact unverified.`
     : `The level advanced during an approach to ${panelPosition(target)}. The predicted next position was ${destination}, which remains unverified in the return.` };
 }
@@ -336,11 +340,15 @@ function observeWinningMarkedWalk(proposal: Proposal, travel: ObservedTravel | u
   const bounds = encloseReturnRegions(step.from, [step.to]);
   const arrival = observedCompletionFrame(active, bounds, frame =>
     walkingReturn(step, first, frame, travelOccupies(travel, frame, step.to) && !travelOccupies(travel, frame, step.from)));
+  const originObserved = travelOccupies(travel, first, step.from);
   return arrival ? { events: [], resolutionCompletion: { ...arrival, effectOnly: true as const },
     reviewEvidence: `The animation shows the piece reaching the mark at ${location} on the command that advanced the level.` }
-    : { events: [], reviewEvidence: `This measured step was expected to put the piece on the mark at ${location}. The contact remains unverified in the available images.`,
-      ...(travelOccupies(travel, first, step.from) ? { resolutionCompletion: { frameIndex: null, effectOnly: true as const, bounds,
+    : { events: [], reviewEvidence: originObserved
+      ? `On the last board, the piece is one measured step from the mark at ${location}. The predicted contact remains unverified in the returned images.`
+      : `SIC projected that this move would reach the mark at ${location}. The predicted contact remains unverified in the returned images.`,
+      ...(originObserved ? { resolutionCompletion: { frameIndex: null, effectOnly: true as const, bounds,
         focus: [{ label: 'Controlled piece before the move', box: step.from }, { label: 'Target tile before the move', box: step.to }],
+        projectedMove: projectedMoveBetween(step.from, step.to, 'Projected move onto the mark'),
       } } : {}) };
 }
 

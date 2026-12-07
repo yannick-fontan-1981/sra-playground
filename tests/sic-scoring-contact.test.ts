@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {measureNativeObservation,publicFrameHash} from '../src/logos-engine/v6-native-observer.ts';
 import {newPreviewLearning,observePreviewBindings,visualLayout} from '../src/sic/witnessed-preview-transfer.ts';
-import {offerTerminalContact,measureTerminalContact} from '../src/sic/terminal-contact.ts';
+import {offerTerminalContact,measureTerminalContact,reviewPreparedContact} from '../src/sic/terminal-contact.ts';
 import {witnessedObjective} from '../src/sic/experiment-arbitration.ts';
 import type {Memory} from '../src/sic/preparation-experiments.ts';
 
@@ -31,6 +31,20 @@ test('two measured moves can set up an untested contact without an earlier score
   assert.equal(proposal.a,'ACTION4');assert.equal(witnessedObjective(proposal),false);
   const repeated=await scene(3,3,6,true);
   assert.equal(offerTerminalContact(m,6,repeated.o,repeated.rows,available,true),null);
+
+  const near = await scene(5, 3, 7);
+  const lastMove = offerTerminalContact(m, 7, near.o, near.rows, available, true)!;
+  assert.equal(lastMove.terminalContact?.distance, 1);
+  const nextLevel = await scene(1, 5, 8);
+  const returned = reviewPreparedContact(lastMove, near.o, { ...nextLevel.o, levels_completed: 1 },
+    { action_ref: 'ACTION4', data: {} }, near.rows, nextLevel.rows, [nextLevel.rows], []);
+  const lastBoard = returned?.resolutionCompletion;
+  assert.equal(lastBoard?.frameIndex, null);
+  assert.match(returned?.reviewEvidence ?? '', /contact itself remains unverified/);
+  assert.ok(lastBoard && 'projectedMove' in lastBoard);
+  assert.deepEqual(lastBoard.projectedMove, {
+    label: 'Projected move onto the mark', from: [5, 3], to: [7, 3],
+  });
 });
 
 test('a visible but different landing invalidates the proposed displacement until it is observed again',async()=>{
