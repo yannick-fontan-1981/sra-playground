@@ -179,7 +179,8 @@ function profileCommand(layout: Layout, step: Step) {
 
 function gaugeFocus(layout: Layout, step: Step) {
   const control = step.strategy === 'select_profile_for_residual' || step.action.action_ref !== 'ACTION6' ? 'Pattern selector' : 'Shared control';
-  return [{ label: control, box: step.box }, ...layout.gauges.map((gauge, index) => ({
+  const gauges = [...layout.gauges].sort((left, right) => left.x - right.x);
+  return [{ label: control, box: step.box }, ...gauges.map((gauge, index) => ({
     label: `Gauge ${index + 1}`,
     box: [gauge.box[0], layout.bottom + 1, gauge.box[2], gauge.base] as NativeBox,
   }))];

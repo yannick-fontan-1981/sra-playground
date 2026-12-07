@@ -250,10 +250,21 @@ test('a timed contact reports the other piece separately from the controlled pos
     const after = await room.observe(second, 5);
     const check = await room.family.after(proposal, 0, before, after, first, second);
     assert.equal(check.matched, true, 'The controlled movement is checked independently');
-    const result = await room.family.record(before, after, proposal.actions[0]!, first, second, proposal, 0, []);
+    const result = await room.family.record(before, after, proposal.actions[0]!, first, second, proposal, 0, [second]);
     assert.equal(result?.resolutionFinding?.verdict, outcome.verdict);
     assert.match(result?.resolutionFinding?.observed ?? '', outcome.observed);
-    assert.equal(result?.reviewEvidence, undefined, 'The forecast finding already includes the controlled return');
+    if (outcome.verdict === 'refuted') {
+      assert.equal(result?.reviewEvidence, result?.resolutionFinding?.observed);
+      assert.deepEqual(result?.resolutionAnimation?.focus, [
+        { label: 'Forecast contact square', box: [16, 20, 19, 23] },
+        { label: 'Other moving piece in the return', box: [20, 20, 23, 23] },
+      ]);
+      assert.equal(result?.resolutionAnimation?.frameIndex, 0);
+      assert.equal((room.family.state().state as Record<string, any>).routeRevision?.observationRef, after.observation_ref);
+    } else {
+      assert.equal(result?.reviewEvidence, undefined, 'The forecast finding already includes the controlled return');
+      assert.equal((room.family.state().state as Record<string, any>).routeRevision, undefined);
+    }
   }
 });
 
