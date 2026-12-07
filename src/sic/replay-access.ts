@@ -8,7 +8,7 @@ import { observedCompletionFrame, observedTrackedRegions } from './completion-ev
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
 import { observedCommandLabel } from './public-command-label.ts';
-import { beginRecording, chooseRecording, firstRecordedRouteSupport, linkedTransfers, needsTransferPulse, observeRecording, openSupports,
+import { beginRecording, chooseRecording, compareRecordedFirstMove, firstRecordedRouteSupport, linkedTransfers, needsTransferPulse, observeRecording, openSupports,
   projectRecordedEffects, recordingActor, recordingPulseEvidence, replaySprites,
   transferForChoice, type Recording, type RecordingChoice, type RecordingScene } from './recorded-replay-access.ts';
 
@@ -108,7 +108,7 @@ function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | und
     } else if (choiceBasis.considered === 1) {
       reason = `SIC chose ${goal} as the only contact eligible for this test. ${remaining} left.`;
     } else if (choiceBasis.reachable === 1) {
-      reason = `SIC found one usable route to a contact in the current model. It leads to ${goal} in ${remaining}.`;
+      reason = `Only one candidate contact is reachable in the current model. The chosen route to ${goal} takes ${remaining}.`;
     } else if (choiceBasis.alternative === choiceBasis.moves) {
       reason = `SIC chose ${goal} first in its test order among equally short routes. ${remaining} left.`;
     } else if (choiceBasis.alternative !== undefined) {
@@ -130,7 +130,7 @@ function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | und
   };
 }
 
-function explainRecordedRoute(choice: RecordingChoice, from: NativePoint) {
+function explainRecordedRoute(choice: RecordingChoice, from: NativePoint, firstMove?: ReturnType<typeof compareRecordedFirstMove>) {
   if (choice.intent !== 'move') return {};
   const { recording, destination } = choice;
   const choiceBasis = recording.node ? recording.contactChoice : undefined;
@@ -142,10 +142,27 @@ function explainRecordedRoute(choice: RecordingChoice, from: NativePoint) {
       : moves === choiceBasis.moves ? `This route also takes ${countLabel(moves, 'move')}. SIC chose the first contact in the test order.`
         : `This route takes ${countLabel(moves, 'move')}. The selected contact takes ${countLabel(choiceBasis.moves, 'move')}.`,
   })) : [];
+  let firstMoveReason: string | undefined;
+  if (firstMove) {
+    const tested = firstMove.tested.map(input => observedCommandLabel(input) ?? input).join(', ');
+    const selected = observedCommandLabel(choice.command.action_ref) ?? choice.command.action_ref;
+    const moves = recording.route.length;
+    if (firstMove.first && firstMove.moves !== undefined) {
+      const other = observedCommandLabel(firstMove.first) ?? firstMove.first;
+      const tied = firstMove.moves === moves;
+      firstMoveReason = tied ? `${selected} and ${other} can both start a ${countLabel(moves, 'move')} route. SIC kept the first in its search order.`
+        : `${selected} starts a route of ${countLabel(moves, 'move')}. The shortest one found with a different first move starts with ${other} and takes ${countLabel(firstMove.moves, 'move')}.`;
+      alternatives.push({ id: `Start with ${other}`, applicability: 'applicable', result: 'lower_priority', reason: firstMoveReason });
+    } else {
+      firstMoveReason = `${selected} starts a route of ${countLabel(moves, 'move')}. The search found no route to the same destination starting with ${tested}.`;
+      alternatives.push({ id: `Start with ${tested}`, applicability: 'applicable', result: 'no_plan', reason: firstMoveReason });
+    }
+  }
   const jump = recording.route.findIndex(step => step.entry);
   const walk = jump < 0 ? recording.route : recording.route.slice(0, jump);
   const paths = walk.length ? [[from, ...walk.map(step => step.position)]] : [];
   return {
+    ...(firstMoveReason ? { firstMoveReason } : {}),
     ...(alternatives.length ? { alternatives } : {}),
     ...(paths.length ? { projectedPaths: {
       destination: jump < 0 ? `${recording.node ? 'Contact' : 'Receiver'} at ${location(destination)}` : 'Approach to the linked frame',
@@ -276,10 +293,14 @@ async function proposeRecording(observation: NativeObservation, rows: NativeRows
   const decision = await decide.run({ situation: facts }, { signal: execution?.signal });
   const strategy = knownInteraction ? 'P02' : probing ? 'P05' : 'P07';
   if (decision.result !== strategy) return null;
+  const firstMove = !current.route.length && choice.intent === 'move'
+    ? compareRecordedFirstMove(rows, choice, from, observation.available_action_refs) : undefined;
+  const { firstMoveReason, ...routeExplanation } = explainRecordedRoute(choice, from, firstMove);
   const preparation = recording.preparation;
   const beforeFirstCommit = !!preparation && recording.paths.length === 0;
   const auxiliary = recording.lane?.points[recording.lane.index];
   const transfer = transferForChoice(choice) ?? scene.transfer;
+  const explanation = explainRecording(choice, measuringShift?.block, pulseProbe, transfer);
   const situation = choice.entry && transfer && recording.transferPlan && equal(transfer.contact, recording.transferPlan.auxiliary.contact)
     ? 'Enter the linked frame while the other piece is expected to activate it'
     : choice.entry ? 'Step into the linked frame on the tick of the recorded activation'
@@ -305,8 +326,8 @@ async function proposeRecording(observation: NativeObservation, rows: NativeRows
   return {
     status: 'proposed', kind: family, actions, needId: need.id, recordingChoice: choice,
     binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action: choice.command, expected_after: choice.expected,
-      resolutionExplanation: { ...explainRecording(choice, measuringShift?.block, pulseProbe, transfer),
-        ...explainRecordedRoute(choice, from), evidence } }],
+      resolutionExplanation: { ...explanation,
+        ...routeExplanation, why: [explanation.why, firstMoveReason].filter(Boolean).join(' '), evidence } }],
     sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
       edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
     sicSituationCard: { strategy, need: 'Keep the recorded contacts active while reaching the receiver', situation, evidence, agenda: [],
