@@ -217,6 +217,10 @@ test('an unresolved preview presents the changed silhouette and the indicated si
   assert.equal(comparison.resolutionAnimation?.frameIndex, 1);
   assert.deepEqual(comparison.resolutionAnimation?.focus?.map(region => region.label),
     ['Starting position of the tracked piece', 'Indicated arrival position']);
+  const markerChanged = partial.map(row => [...row]);
+  markerChanged[v.target[1]]![v.target[0]] = 0;
+  assert.match(compareUnobservedPreview(offer, current, markerChanged, [currentRows, markerChanged])?.observed ?? '',
+    /(?:1 of the \d+ pixels|The single pixel) of the arrival marker changed/);
 });
 
 test('an unchanged command refutes duplicate bindings of the same identified interface without erasing another learned role', async () => {
