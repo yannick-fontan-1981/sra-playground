@@ -58,6 +58,29 @@ export function projectRecordedEffects(state: Recording, landing: NativePoint) {
   return { peers, due, preparedLanding };
 }
 
+export function firstRecordedRouteSupport(state: Recording) {
+  if (state.lane || !state.paths.length) return;
+  const sources = new Map<Change, { contact: NativePoint; atStep: number; timedShift: boolean }>();
+  for (const path of state.paths) {
+    for (const event of [path.prepared, ...(path.preparations ?? [])]) {
+      if (event) for (const change of event.changes) sources.set(change, { contact: path.contact, atStep: event.tick, timedShift: true });
+    }
+    for (const change of path.changed) sources.set(change, { contact: path.contact, atStep: path.path.length - 1, timedShift: false });
+  }
+  for (const [index, step] of state.route.entries()) {
+    if (step.entry || same(step.position, state.scene.goal) || state.scene.nodes.some(node => same(node.position, step.position))) continue;
+    const tick = state.path.length + index;
+    const footprint = bodyBox(step.position, state.scene.body.size);
+    const overlay = new Map(supportAt(state.paths, tick).filter(change => inside(footprint, change.pixel))
+      .map(change => [key(change.pixel), change]));
+    const floor = state.scene.body.floor;
+    const opened = [...overlay.values()].find(change => change.before !== floor && change.after === floor);
+    if (!opened) continue;
+    const source = sources.get(opened)!;
+    return { ...source, landing: step.position, index, tick };
+  }
+}
+
 export function linkedTransfers(observation: NativeObservation, body: Body & { readonly palette: number }): TransferLink[] {
   const { quantum, start, size: [w, h] } = body;
   const candidates: TransferLink[] = [];

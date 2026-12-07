@@ -2,9 +2,9 @@ import { measureTypedCarriers, typedReplacementCandidate, typedMaterialDescendan
   typedChildPresent, typedLocalChildMark, typedMaterialDigest, typedSmallParts, novelTypedControls, rotatedTypedMarks,
   currentTypedMarks, typedControlMatches } from '../logos-engine/v6-typed-material-observation.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
-import type { NativeBox, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeReturnAnimation, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBoardFocus, NativeBox, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeReturnAnimation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { pythonEqual } from '../logos-engine/v6-operations.ts';
-import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { encloseReturnRegions, measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { boardPixelLocation } from './public-command-label.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
@@ -75,6 +75,10 @@ function fringeCounts(piece: Piece) {
   return counts;
 }
 
+function observedTurnLabel(turns: number) {
+  return turns === 2 ? 'a half turn' : `a quarter turn ${turns === 1 ? 'clockwise' : 'counterclockwise'}`;
+}
+
 function explainAssemblyStep(strategy: AssemblyStrategy, choice: Choice, local: State) {
   switch (strategy) {
     case 'activate_material_source':
@@ -94,7 +98,7 @@ function explainAssemblyStep(strategy: AssemblyStrategy, choice: Choice, local: 
       const primaryEvidence = local.rotation?.evidence.at(-1) ?? choice.recalled?.evidence.at(-1);
       return { why: turns ? 'The current orientation misses a match already observed. Use the control that was seen turning the marks to bring them toward that orientation.'
         : 'An earlier delivery matched these marks in a different orientation. Test the separate control to see if it turns the selected piece’s marks.',
-      expected: turns ? `The same piece should stay in place while its marks rotate by ${turns === 1 ? 'one quarter turn' : `${turns} quarter turns`} in the measured direction.`
+      expected: turns ? `The same piece should stay in place while its marks make ${observedTurnLabel(turns)}.`
         : 'Look for the same marks at rotated positions within the piece.', ...(primaryEvidence ? { primaryEvidence } : {}) };
     }
     case 'select_produced_piece':
@@ -113,7 +117,7 @@ function explainAssemblyStep(strategy: AssemblyStrategy, choice: Choice, local: 
       const placement = request ? ` The candidate frame is at ${boardPixelLocation(...request.point)}.` : '';
       return { why: reason + placement + allocation, ...(primaryEvidence ? { primaryEvidence } : {}),
         expected: strategy === 'select_produced_piece' ? 'Check for a selection mark around this piece while the piece itself stays in place.'
-          : 'Check whether the piece leaves its original position and the selected frame changes.' };
+          : 'Check whether the piece’s marks leave its original position and appear inside the selected frame.' };
     }
   }
 }
@@ -126,6 +130,11 @@ function externalMark(box: NativeBox, before: NativeRows, after: NativeRows): bo
     changed = true;
   }
   return changed;
+}
+
+function selectionFocus(box: NativeBox, before: NativeRows, after: NativeRows): NativeBoardFocus[] {
+  const measured = measureChangedRegions(before, after);
+  return [{ label: 'Selected piece and its new mark', box: encloseReturnRegions(box, measured.regions.map(region => region.box)) }];
 }
 const patch = (rows: NativeRows, [l, t, r, b]: NativeBox) => rows.slice(t, b + 1).map(row => row.slice(l, r + 1));
 const visibleCore = (child: Child) => typedMaterialDigest(child.marks);
@@ -512,10 +521,14 @@ export function createSicMaterialAssembly(family = materialAssemblyId): NativeFa
       const measurement = { ...config, observed_body_shapes: local.calibrations };
       let reviewEvidence: string | undefined;
       let resolutionAnimation: NativeReturnAnimation | undefined;
-      if (strategy === 'activate_material_source' && choice.source && spawnedCarriers(proposal, before, after, first, second)) {
+      let focus: NativeBoardFocus[] | undefined;
+      let verdict: 'supported' | 'undecided' = 'supported';
+      const created = strategy === 'activate_material_source' && spawnedCarriers(proposal, before, after, first, second);
+      if (choice.source && created) {
         next.sources = local.sources?.filter(source => !same(source.bbox, choice.source!.bbox)) ?? [];
         next.stopped = false;
         reviewEvidence = 'Two marked pieces appeared near the clicked marker. The target frames stayed the same.';
+        focus = [{ label: 'Clicked marker', box: choice.source.bbox }, ...created.map(piece => ({ label: 'New marked piece', box: piece.bbox }))];
       } else if (strategy === 'test_marked_material' && scene) {
         const piece = choice.piece as Piece;
         if (confirmsMark(piece, scene, first, second, after, local.calibrations)) {
@@ -523,23 +536,33 @@ export function createSicMaterialAssembly(family = materialAssemblyId): NativeFa
           next.marked = piece;
           next.stopped = false;
           reviewEvidence = 'A mark appeared around the clicked piece. Its internal marks and the other pieces stayed in place.';
+          focus = selectionFocus(piece.bbox, first, second);
         }
       } else if (strategy === 'combine_compatible_material' && scene) {
         next.replacement = typedReplacementCandidate(scene, second, after, measurement) as Replacement | null;
         next.marked = null;
         next.stopped = !next.replacement;
-        if (next.replacement) reviewEvidence = `${next.replacement.removed.length} pieces disappeared. A new piece contained the marks from each of them.`;
+        if (next.replacement) {
+          const { removed, selected } = next.replacement;
+          reviewEvidence = `${removed.length} pieces disappeared. A new piece contained the marks from each of them.`;
+          focus = [{ label: 'Combined piece', box: selected.bbox }, ...removed.map(piece => ({ label: 'Former position of an input piece', box: piece.bbox }))];
+        }
       } else if (strategy === 'open_replacement_material' && local.replacement) {
         const descendants = typedMaterialDescendants(local.replacement, first, second, after) as Child[];
         next.children = resolveVisibleDescendants(descendants, typedMaterialRequests(second, after,
           local.filled.map(shape)) as Request[], second);
         next.replacement = null;
         next.stopped = !next.children.length;
-        if (next.children.length) reviewEvidence = `${next.children.length} smaller ${next.children.length === 1 ? 'piece was' : 'pieces were'} matched to marks from the combined piece.`;
+        if (next.children.length) {
+          reviewEvidence = `${next.children.length} smaller ${next.children.length === 1 ? 'piece was' : 'pieces were'} matched to marks from the combined piece.`;
+          focus = [{ label: 'Combined piece before the click', box: local.replacement.selected.bbox },
+            ...next.children.map(piece => ({ label: 'Smaller piece with matching marks', box: piece.bbox }))];
+        }
       } else if (strategy === 'select_produced_piece' && choice.child && typedLocalChildMark(choice.child, first, second)) {
         next.selected = choice.child;
         next.stopped = false;
         reviewEvidence = 'The change was confined to the area around the selected piece. Its internal marks stayed in place.';
+        focus = selectionFocus(choice.child.bbox, first, second);
       } else if (strategy === 'orient_produced_core' && choice.child && local.control) {
         const result = observedCoreTurn(choice.child, local.control, first, second, local.rotation?.turns);
         if (result) {
@@ -550,7 +573,8 @@ export function createSicMaterialAssembly(family = materialAssemblyId): NativeFa
           next.control = { ...local.control, projection: patch(second, local.control.bbox) };
           next.rotation = { turns, evidence: [...(local.rotation?.evidence.slice(-2) ?? []), before.observation_ref, after.observation_ref] };
           next.stopped = false;
-          reviewEvidence = `The marks rotated ${turns === 2 ? 'a half turn' : `a quarter turn ${turns === 1 ? 'clockwise' : 'counterclockwise'}`} while the piece stayed in place.`;
+          reviewEvidence = `The marks made ${observedTurnLabel(turns)} while the piece stayed in place.`;
+          focus = [{ label: 'Rotated marks', box: child.bbox }, { label: 'Clicked control', box: local.control.bbox }];
         }
       } else if (strategy === 'deliver_produced_piece' && choice.child && choice.request
         && !typedChildPresent(choice.child, second) && !same(patch(first, choice.request.bbox), patch(second, choice.request.bbox))) {
@@ -570,12 +594,15 @@ export function createSicMaterialAssembly(family = materialAssemblyId): NativeFa
         const observed = arrival
           ? 'The piece’s internal marks appear inside the targeted frame and disappear from their original position.'
             + (local.filled.length ? ' Previously filled frames stay the same.' : '')
-          : 'The selected piece left its original position and the targeted frame changed.';
+          : 'The selected piece left its original position and the targeted frame changed. The returned images leave the arrival of its marks unverified.';
+        if (!arrival) verdict = 'undecided';
         reviewEvidence = `${observed} SIC records this pairing for later pieces with the same marks.`;
       }
       if (learns && !next.stopped && !next.confirmed?.includes(strategy)) next.confirmed = [...(next.confirmed ?? []), strategy];
       state = next;
-      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}), ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+      resolutionAnimation ??= focus && observedTrackedRegions(frames, second, focus);
+      return { events: [], ...(reviewEvidence ? { reviewEvidence, resolutionFinding: { verdict, observed: reviewEvidence } } : {}),
+        ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
     state: () => ({ state, completed }),
     restore(value: NativeRecord) {

@@ -4,6 +4,7 @@ import type { NativeBox, NativeEntity, NativeFamily, NativeObservation, NativePo
 import { supportParts } from '../logos-engine/v6-support-measurements.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { measureAnimatedContact, type AnimatedContact } from './observed-animation.ts';
+import { publicActionLabels } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
 import { chooseRegulatedContact, learnCurveWitness, mayRegulateContact, measureRegulatedAdjustment, regulatedContactStrategies, retainRegulatedReturn,
@@ -41,7 +42,7 @@ const samePoint = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === 
 const position = ([x, y]: NativePoint) => `board position (${x}, ${y})`;
 const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.round((l + r) / 2), Math.round((t + b) / 2)];
 
-function regulatedExplanation(choice: RegulatedChoice, witness: CurveWitness) {
+function regulatedExplanation(choice: RegulatedChoice, witness: CurveWitness, observation: NativeObservation) {
   const { strategy, count, projected } = choice;
   const target = position(center(choice.peer));
   const aim = projected ? position(projected) : 'this aim';
@@ -67,7 +68,34 @@ function regulatedExplanation(choice: RegulatedChoice, witness: CurveWitness) {
       return setting === count && Number.isInteger(x) && Number.isInteger(y) && (x !== projected[0] || y !== projected[1]);
     });
   const why = preceding ? `A previous aim at this setting did not complete the level. ${descriptions[strategy]}` : descriptions[strategy];
-  return { why, expected };
+  const alternatives = [];
+  const deferred = choice.deferredAim;
+  if (deferred) {
+    const reason = deferred.kind === 'unstable'
+      ? `The model finds an aim at ${count} pixels, but its check at ${deferred.lowerSetting} pixels finds no contact. SIC seeks a stronger projection before testing it.`
+      : deferred.kind === 'already_tried' ? `The model points to ${position(deferred.point)}, which SIC already tried at this setting.`
+        : `The current projection offers no supported aim to reach the target at ${count} pixels.`;
+    alternatives.push({ id: 'Test a contact at the current setting', applicability: 'applicable', result: 'no_plan', reason });
+  }
+  if (strategy === 'prepare_obstacle_clearance' && choice.impact) {
+    alternatives.push({ id: `Repeat the aim at ${position(choice.impact.point)} now`, applicability: 'applicable', result: 'no_plan',
+      reason: `The animation ended at an obstacle at this ${count}-pixel setting. The model still projects a blocked path at the same setting.` });
+  }
+  if (strategy === 'compare_nearby_trajectory' && witness.unconfirmedAim) {
+    alternatives.push({ id: `Repeat the earlier aim at ${position(witness.unconfirmedAim.point)}`, applicability: 'applicable', result: 'lower_priority',
+      reason: 'That aim did not complete the level. Keeping the setting and changing the aim tests a different trajectory.' });
+  }
+  if (witness.epoch === observation.level_epoch) {
+    for (const [input, { delta }] of Object.entries(witness.controls)) {
+      if (!delta || input === choice.action.action_ref || !observation.available_action_refs.includes(input) || !publicActionLabels[input]) continue;
+      const measured = `Earlier in this level, this control ${delta > 0 ? 'raised' : 'lowered'} the setting by ${Math.abs(delta)} ${Math.abs(delta) === 1 ? 'pixel' : 'pixels'}.`;
+      const comparison = choice.shot ? 'The selected aim tests the trajectory at the current setting.'
+        : delta < 0 ? 'The current decision needs to measure an increase or test a higher setting.'
+          : 'This provides another measured way to change the setting.';
+      alternatives.push({ id: publicActionLabels[input], applicability: 'applicable', result: 'lower_priority', reason: `${measured} ${comparison}` });
+    }
+  }
+  return { why, expected, alternatives };
 }
 
 function observeWinningContact(first: NativeRows, frames: readonly NativeRows[], source: NativeBox | null, peer: NativeBox | null,
@@ -140,7 +168,7 @@ async function regulatedProposal(observation: NativeObservation, rows: NativeRow
   return { status: 'proposed', kind: family, regulated: choice, actions, needId: need.id,
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
     steps: [{ action, ...(pointBinding ? { point_binding: pointBinding } : {}), expected_after: null,
-      resolutionExplanation: regulatedExplanation(choice, witness) }],
+      resolutionExplanation: regulatedExplanation(choice, witness, observation) }],
     sicSituationCard: { strategy: choice.strategy, need: 'Find a trajectory that reaches the stationary piece',
       situation: label, evidence, agenda: [], mode: choice.shot && !['extend_trajectory_measurement', 'compare_nearby_trajectory'].includes(choice.strategy) ? 'solving' : 'exploration',
       source: choice.source, peer: choice.peer, meter: choice.meter, point: choice.projected ? [...choice.projected, ...choice.projected] : null,
