@@ -47,7 +47,8 @@ import {
 } from './observed-hydraulic-relay.ts';
 import { maximumResolutionExplanationLength } from './plan-step.ts';
 import { observedCommandLabel } from './public-command-label.ts';
-import { type ObservedMechanism } from './mechanism-evidence.ts';
+import { boardOf, type CargoState, accessBridges, firstCargoMove } from './alignment-exploration.ts';
+import { mechanismDisposition, type ObservedMechanism } from './mechanism-evidence.ts';
 import { lightness, inferFrameRoleGrid, proposeFrameRoles } from './frame-role-hypotheses.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -4748,6 +4749,142 @@ function plannedActorTest(offer: Offer, index: number) {
     setupCommands: remainingSteps - 1, testPending: true as const };
 }
 
+function reflectionAccessOffer(scene: Scene, h: History): Offer | undefined {
+  if (!h.reflectedRoster || !h.trigger || !scene.goals.length) return;
+  const mirrors = [...scene.tiles].filter(([, tile]) => tile.mirror);
+  if (mirrors.length !== 1) return;
+  const [mirror, aperture] = mirrors[0]!;
+  const arms = aperture.mirror!;
+  const footing = (cell: Cell) => {
+    const tile = scene.tiles.get(cell);
+    return !portable(tile) && (tile?.passable && !tile.preview || supported(scene, h, cell) || scene.goals.includes(cell));
+  };
+  const goalBank = new Set(scene.goals), frontier = [...goalBank];
+  for (const cell of frontier) for (const axis of cardinal) {
+    const adjacent = next(cell, axis);
+    if (!goalBank.has(adjacent) && footing(adjacent)) { goalBank.add(adjacent); frontier.push(adjacent); }
+  }
+  const approaches = scene.actors.map(actor => ({ actor, routes: walks(scene, h, actor) }))
+    .filter(({ actor }) => !goalBank.has(actor.cell));
+  if (!approaches.length) return;
+  const projected = (pivot: Cell, view: Scene, occupied: ReadonlySet<Cell> = new Set()) => {
+    const options: { stance: Cell; destination: Cell; gain: number; clear: Cell[] }[] = [];
+    const geometry = { ...view, actors: [] };
+    for (const { routes } of approaches) for (const [stance, path] of routes) {
+      if (stance === pivot || occupied.has(stance) || !footing(stance) || goalBank.has(stance)
+        || path.route.some(step => step.to !== undefined && occupied.has(step.to))) continue;
+      const destination = controlRay(geometry, h, stance, pivot, arms);
+      if (!destination || !goalBank.has(destination)) continue;
+      const lane = new Set(rays(pivot, stance, destination, arms));
+      const clear = scene.actors.flatMap(actor => actor.cell !== stance && lane.has(actor.cell) ? [actor.cell] : []);
+      const distanceToMarks = Math.min(...scene.goals.map(goal => distance(goal, destination)));
+      options.push({ stance, destination, gain: -distanceToMarks, clear });
+    }
+    return options.sort((a, b) => a.clear.length - b.clear.length || b.gain - a.gain)[0];
+  };
+  const current = projected(mirror, scene);
+  if (current) {
+    const launch = approaches.flatMap(({ actor, routes }) => {
+      const route = routes.get(current.stance)?.route;
+      if (!route) return [];
+      const test = JSON.stringify([actor.ink, current.stance, h.trigger, current.destination]);
+      if (h.guarded.includes(test)) return [];
+      const { gain, ...geometry } = current;
+      const alignment = { ...geometry, mirror, distanceToMarks: -gain };
+      if (route.length) return [{ ...atOpportunity(scene, h, actor, route, 'approach_a_visible_transfer_alignment',
+        820 - route.length * 7, test, current.destination), alignment }];
+      if (current.clear.length || !observedProjection(scene, h, current.destination)) return [];
+      const step = { action: command(h.trigger!), from: current.stance, actor: actor.ink, to: current.destination };
+      return [{ ...atOpportunity(scene, h, actor, [step], 'verify_visible_transport_destination', 850, test, current.destination), alignment }];
+    }).sort((a, b) => b.score - a.score)[0];
+    if (launch) return launch;
+  }
+  const trials: Offer[] = [];
+  for (const { actor, routes } of approaches) for (const direction of observedDirections(h, actor.ink)) {
+    const [dx, dy] = direction.axis;
+    const from = next(mirror, [-dx, -dy]), to = next(mirror, direction.axis), route = routes.get(from)?.route;
+    const landing = scene.tiles.get(to);
+    if (!route || !landing?.passable || landing.gate || portable(landing) || landing.plate || landing.preview
+      || scene.actors.some(piece => piece.cell === to)) continue;
+    const test = JSON.stringify(['reach_new_bank_by_moving_reflector', actor.ink, mirror, to, from]);
+    if (h.guarded.includes(test)) continue;
+    const shifted = new Map(scene.tiles);
+    shifted.set(mirror, { ...aperture, mirror: null, passable: true });
+    shifted.set(to, { ...landing, mirror: arms });
+    const result = projected(to, { ...scene, tiles: shifted }, new Set([to]));
+    if (!result || current && (current.clear.length < result.clear.length
+      || current.clear.length === result.clear.length && current.gain >= result.gain)) continue;
+    const offer = atOpportunity(scene, h, actor, [...route, { action: command(direction.action), actor: actor.ink, from,
+      to: mirror, reflectorMove: { from: mirror, to } }], 'test_reflector_move_for_access',
+    700 + result.gain * 3 - route.length * 8 + (h.roles[actor.ink]?.capacity ? 50 : 0), test, result.destination);
+    trials.push({ ...offer, alignment: { ...result, mirror, placement: to } });
+  }
+  return trials.sort((a, b) => b.score - a.score)[0];
+}
+
+function sharedAccessOffer(scene: Scene, h: History, o: NativeObservation, rows: NativeRows): Offer | undefined {
+  const law = h.transfer?.support;
+  if (!law?.subject || !h.shape || scene.actors.length !== 2 || !scene.goals.length) return;
+  const [pusher] = scene.actors.filter(actor => (h.roles[actor.ink]?.capacity ?? 0) > 0 && !h.roles[actor.ink]?.pull);
+  const [puller] = scene.actors.filter(actor => h.roles[actor.ink]?.pull && !h.roles[actor.ink]?.capacity);
+  if (!pusher || !puller) return;
+  const push = observedDirections(h, pusher.ink), pull = observedDirections(h, puller.ink);
+  const motions = push.filter(direction => pull.some(peer => peer.action === direction.action && key(peer.axis) === key(direction.axis)))
+    .map(({ action, axis: [dx, dy] }) => ({ action, dx, dy }));
+  if (motions.length !== 4) return;
+  const { pitch, phase: [x, y], floor } = h.shape;
+  const grid = { columns: Math.floor(((rows[0]?.length ?? 0) - x) / pitch), rows: Math.floor((rows.length - y) / pitch),
+    cellWidthPx: pitch, cellHeightPx: pitch, originXPx: x, originYPx: y };
+  const box = (cell: Cell): NativeBox => {
+    const [column, row] = point(cell), l = x + column * pitch, t = y + row * pitch;
+    return [l, t, l + pitch - 1, t + pitch - 1];
+  };
+  const board = boardOf({ grid, floor, currentActor: box(scene.active.cell) }, rows, o.available_action_refs, motions);
+  const at = (cell: Cell) => board.index(box(cell));
+  const cellOf = (index: number) => key([index % grid.columns, Math.floor(index / grid.columns)]);
+  const crossing = h.pendingCrossing;
+  if (crossing) {
+    const landing = cellOf(board.index(crossing.landing));
+    const path = walks(scene, h, scene.active).get(landing);
+    if (path?.route.length) return { ink: scene.active.ink, steps: path.route, kind: 'test_the_reserved_crossing', score: 850,
+      access: { ...crossing, committing: false, crossing: true }, target: landing };
+  }
+  const crates = [...scene.tiles].flatMap(([cell, tile]) => portable(tile) && tile.pixels.map(ink => color(o, ink)).join(',') === law.subject!.join(',') ? [at(cell)] : []);
+  if (!crates.length) return;
+  const actors = [at(pusher.cell), at(puller.cell)] as const, active = scene.active.ink === pusher.ink ? 0 : 1;
+  const dry = new Set([...actors, ...crates, ...[...scene.tiles].flatMap(([cell, tile]) => (tile.passable || supported(scene, h, cell))
+    && !tile.object && !tile.mirror && !tile.plate && !tile.gate ? [at(cell)] : []), ...scene.goals.map(at)]);
+  const medium = new Set([...scene.tiles].flatMap(([cell, tile]) => isKnownMedium(tile, h, o) ? [at(cell)] : []));
+  const initial: CargoState = { actors, active, crates, supports: [], cost: 0 };
+  h.accessAnchor ??= scene.active.cell;
+  for (const target of accessBridges(board, [actors[active]], scene.goals.map(at), dry, medium, crates.length).slice(0, 4)) {
+    if (mechanismDisposition({ evidence: law.evidence, consumptionRisk: true, objectiveGain: target.gain > 0 }) !== 'commit') continue;
+    const move = firstCargoMove(board, initial, dry, target.placements, -1, []);
+    if (!move) continue;
+    const actor = move.actor === 0 ? pusher : puller;
+    const source = cellOf(move.from), destination = cellOf(move.to), actorEnd = cellOf(move.end);
+    const [startX, startY] = point(h.accessAnchor), [landX, landY] = point(cellOf(target.landing));
+    const region = [landY < startY ? 'upper' : landY > startY ? 'lower' : '', landX < startX ? 'left' : landX > startX ? 'right' : ''].filter(Boolean).join('-') || 'adjacent';
+    const access = { source: box(source), footing: board.boxes[move.support ? move.to : target.footing]!, landing: board.boxes[target.landing]!,
+      region, evidence: law.evidence, remaining: target.gap + target.placements.length - 1, committing: move.support && active === move.actor,
+      completes: target.placements.length === 1 };
+    const test = JSON.stringify(['shared_access', source, destination, actor.ink, move.action, o.frame_hash]);
+    if (h.guarded.includes(test)) continue;
+    const steps: Step[] = [];
+    let from = actor.cell;
+    for (const step of move.path) {
+      const to = cellOf(board.index(step.position));
+      steps.push({ action: command(step.action), from, to, actor: actor.ink, tile: tileKey(scene.tiles.get(to)) });
+      from = to;
+    }
+    steps.push({ action: command(move.action), from, to: actorEnd, actor: actor.ink, contact: source, tile: tileKey(scene.tiles.get(source)),
+      ...(move.actor === 0 ? { probeLanding: { cell: destination, glyph: tileKey(scene.tiles.get(destination)) } } : {}),
+      ...(move.support ? { supportAccess: destination } : { cargoReceipt: { from: source, to: destination, glyph: tileKey(scene.tiles.get(source)) } }) });
+    return { ink: actor.ink, steps: active === move.actor ? steps : [actorSwitch(scene, h, actor)],
+      kind: access.committing ? 'build_the_reserved_crossing' : 'reserve_a_resource_for_reachable_access', score: 850, test, access };
+  }
+}
+
 const selectionSetupKey = (observation: NativeObservation, test: string) => JSON.stringify(['object_selection', observation.frame_hash, test]);
 
 function actorStepIsBound(scene: Scene, h: History, observation: NativeObservation, step: Step): boolean {
@@ -5366,7 +5503,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         ?await relayOffer(scene,h,o,remaining,execution,handoff):undefined;
       if(h.mobileSupportRestart?.at===o.observation_ref)return null;
       const measuredContact=verifyIndependentHolder(scene,h)??proposeLoadHeldGate(scene,h,o);
-      const planned=measuredContact??early??temporal??cargoPlan??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
+      const preparedAccess = reflectionAccessOffer(scene,h) ?? sharedAccessOffer(scene,h,o,rows);
+      const planned=preparedAccess??measuredContact??early??temporal??cargoPlan??await platformOffer(scene,h,o,remaining,execution)??relay??testPlatformPhase(scene,h,o,remaining)
         ??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
         ??(paired?.kind==='prepare_transfer_by_moving_reflector'?paired:undefined)??measureIndependentControls(scene,h,o,remaining)
         ??chain??press??linkedTransport(scene,h,o)??paired??witnessedTransport(scene,h,o,rows,remaining)
@@ -5433,6 +5571,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
       const evidence=[...new Set([o.observation_ref,...(offer.evidence??[]),...(h.relayField?.revisionRelay?h.revisionCause?.evidence??[]:[]),...observedDirections(h,offer.ink).map(d=>d.evidence),...Object.values(h.selections),...roleEvidence,
+        ...(offer.supportRoute?.evidence??[]),...(offer.access?[offer.access.evidence]:[]),
         ...(h.deferredContact && (decision.choice===calibration || decision.choice===retained) ? [h.deferredContact.evidence] : []),
         ...Object.values(h.roles).flatMap(role=>Object.values(role.exchange??{})),
         ...Object.values(h.roles).flatMap(role=>role.pull?[role.pull]:[]),
@@ -5533,6 +5672,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         && (!step.supportAccess||matchesSupport(scene,h,a,step.supportAccess))
         && (!step.loads||JSON.stringify(loadCells(scene))===JSON.stringify(step.loads.to)
           && (!step.loads.support||matchesSupport(scene,h,a,step.loads.support)))
+        && (!step.cargoReceipt || tileKey(scene.tiles.get(step.cargoReceipt.to)) === step.cargoReceipt.glyph
+          && tileKey(scene.tiles.get(step.cargoReceipt.from)) !== step.cargoReceipt.glyph)
         && (!step.reflectorMove||!!scene.tiles.get(step.reflectorMove.to)?.mirror&&!scene.tiles.get(step.reflectorMove.from)?.mirror);
       const selected=scene?.active.ink===step.select && scene?.active.cell!==undefined;
       const joint=step.expectedActors?.every(actor=>scene?.actors.some(part=>part.ink===actor.ink&&part.cell===actor.to));
@@ -5560,7 +5701,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         :forecast!==undefined?forecast:joint!==undefined?joint:step.select!==undefined?selected:step.to!==undefined?moved&&othersStayed:b.frame_hash!==a.frame_hash);
       const interruption = matched && scene ? changedApproach(p,index,scene,a) : undefined;
       const sealed=!!interruption||boundary||!matched||!!step.pressureTrial||step.circuitTrial!==undefined||step.select!==undefined||step.to===undefined||index===p.steps.length-1;
-      return {matched,seal_prefix:sealed,...(interruption?{observed:changedApproachResult}:{}),reason:boundary?'official_boundary':matched?'actor_outcome_observed':'actor_outcome_contradicted'};
+      return {matched,seal_prefix:sealed,...(interruption?{observed:changedApproachResult}:{}),reason:boundary?'official_boundary':matched && step.supportAccess && p.offer.access
+        ? 'reserved_support_formed' : matched && p.offer.access?.crossing && step.to === p.offer.target
+          ? 'reserved_access_reached' : matched?'actor_outcome_observed':'actor_outcome_contradicted'};
     },
     record(b,a,action,first,second,p,index,frames=[]) {
       const pendingGate=h.pendingGate?.reference===b.observation_ref?h.pendingGate:undefined;
@@ -5811,7 +5954,18 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         }
       }
       const foundation=step.loads?.support??step.supportAccess;
-      if(foundation&&matchesSupport(after,h,a,foundation))h.supports[foundation]=tileKey(after.tiles.get(foundation));
+      if(foundation&&matchesSupport(after,h,a,foundation)){
+        h.supports[foundation]=tileKey(after.tiles.get(foundation));
+        if (p.offer.access?.completes && step.supportAccess) h.pendingCrossing = p.offer.access;
+      }
+      if (p.offer.access?.crossing && observed.cell === p.offer.target) delete h.pendingCrossing;
+      if (p.offer.access?.crossing && observed.cell !== step.to && step.tile) {
+        h.guarded.push(JSON.stringify([actor.ink, actor.cell, action.action_ref, step.tile]));
+      }
+      if(p.offer.access&&p.offer.test&&(step.cargoReceipt||step.supportAccess)
+        && (observed.cell!==step.to || (step.supportAccess ? !matchesSupport(after,h,a,step.supportAccess)
+          : tileKey(after.tiles.get(step.cargoReceipt!.to)) !== step.cargoReceipt!.glyph))) h.guarded.push(p.offer.test);
+
       if(step.loads&&(observed.cell!==step.to||JSON.stringify(loadCells(after))!==JSON.stringify(step.loads.to)
         || foundation&&!matchesSupport(after,h,a,foundation)))
         h.guarded.push(pressureStepKey(actor.ink,actor.cell,action.action_ref,step.loads.from,before.tiles.get(step.to!)));

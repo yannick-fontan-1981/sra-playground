@@ -505,12 +505,11 @@ function dequeue(queue:Node[]) {
 export type RelayDestinationDeficit = { goals: number[]; actors: number };
 
 function unreachableDestinationGroup(model:RelayModel,start:RelayState):RelayDestinationDeficit|undefined {
-  // Every modeled actor move follows a chain of adjacent sites, including
-  // the incoming and outgoing arms of a reflection or a bent exchange.
-  // Permit all supports, potential supports and gate positions here. This is
-  // only a necessary condition and can never certify a crossing by itself.
+  // A reflection can cross a visible medium that cannot support an actor.
+  // Count its ray cells only when the scene actually offers a reflector and its trigger.
+  const rayCells = model.trigger && start.reflectors.length ? model.rayTransparent ?? [] : [];
   const goals=new Set(model.goals);
-  const domain=new Set([...model.floor,...model.water,...start.supports,...start.actors,...start.reflectors,
+  const domain=new Set([...model.floor,...model.water,...rayCells,...start.supports,...start.actors,...start.reflectors,
     ...start.loads,...(start.subjects??[]),...model.gates.map(gate=>gate.cell),
     ...(model.platforms??[]).map(mark=>mark.cell),...goals]);
   const moves=[1,64,...model.controls.flatMap(inputs=>inputs.map(input=>input.axis)),...model.arms.flat()];

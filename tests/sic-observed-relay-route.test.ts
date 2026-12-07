@@ -60,3 +60,19 @@ test('a disconnected destination rejects only the modeled route, while a possibl
   assert.deepEqual(route?.at(-1)?.after.actors, [68, 70]);
   assert.deepEqual(route?.at(-1)?.after.supports, [67]);
 });
+
+test('a measured reflection can cross transparent cells between disconnected footholds', async () => {
+  for (const [incoming, outgoing] of [[-1,-64],[64,1]] as const) {
+    const mirror = 260, source = mirror + 3 * incoming, destination = mirror + 3 * outgoing;
+    const pose: RelayState = { actors: [source], reflectors: [mirror], supports: [], loads: [] };
+    const model: RelayModel = {
+      floor: new Set([source,mirror,destination]), water: new Set(), gates: [], plate: null,
+      goals: [destination], arms: [[incoming,outgoing]], controls: [[]], capacity: [0], trigger: 'reflect',
+      rayTransparent: new Set([mirror + incoming, mirror + 2 * incoming, mirror + outgoing, mirror + 2 * outgoing]),
+    };
+    const options = { maxNodes: 20, yieldControl: async () => {} };
+    const route = await findRelayPlan(model, pose, options);
+    assert.deepEqual(route?.at(-1)?.after.actors, [destination]);
+    assert.equal(await findRelayPlan({ ...model, rayTransparent: new Set([mirror + incoming]) }, pose, options), undefined);
+  }
+});
