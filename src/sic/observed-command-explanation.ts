@@ -87,7 +87,7 @@ export function explainInputChoice(choice: ObservedCommandChoice, depth: number,
   };
 }
 
-/** Report a unique visible displacement, or a displacement distinct from a shared shift. */
+/** Report distinguishable movements of matched shapes and keep shared shifts descriptive. */
 export function observeInputMovement(before: NativeRows, after: NativeRows, frames: readonly NativeRows[], palette: readonly string[]) {
   const width = before[0]?.length;
   if (!width || before.length !== after.length || width !== after[0]?.length) return;
@@ -100,6 +100,17 @@ export function observeInputMovement(before: NativeRows, after: NativeRows, fram
     const group = shifts.get(key) ?? [];
     group.push(match);
     shifts.set(key, group);
+  }
+  if (matches.length > 1 && shifts.size === 1) {
+    const focus = matches.slice(0, 2).flatMap(({ from, to }, index) => [
+      { label: `Matched shape ${index + 1} before the command`, box: from.bbox },
+      { label: `Matched shape ${index + 1} in the return`, box: to.bbox },
+    ]);
+    const animation = observedTrackedRegions(frames, after, focus);
+    return {
+      reviewEvidence: `SIC matched ${matches.length} shapes that all shifted ${describeDisplacement(matches[0]!.displacement)}. Which shape responds directly to the command remains open in this return.`,
+      ...(animation ? { resolutionAnimation: animation } : {}),
+    };
   }
   const common = [...shifts.values()].find(group => group.length >= 2 && group.length === matches.length - 1);
   if (matches.length > 1 && !common) return;

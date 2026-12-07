@@ -374,10 +374,11 @@ function explainTrackedStep(from: Pair, plan: Plan, local: Memory, route: readon
   };
   const alternatives = leadingReactions(local, actor, from.peer).filter(({ square }) => !same(square, peer));
   const forecast = reactionLabel(local.layout, from.peer, peer);
+  const actorForecast = `the controlled piece will ${same(from.actor, actor) ? 'stay at' : 'reach'} ${location(actor)}`;
   return {
     why: `This direction puts the controlled piece at ${location(actor)}, where the target’s response can be checked. ${nextTest}`,
     expected: alternatives.length ? `The route assumes the target will ${forecast.toLowerCase()}. The other leading forecasts expect it to ${alternatives.map(({ square }) => reactionLabel(local.layout, from.peer, square).toLowerCase()).join(' or ')}. Check where it appears.`
-      : `Check whether the controlled piece reaches ${location(actor)} and the target reaches ${location(peer)} as predicted.`,
+      : `The route predicts ${actorForecast} and the target will ${forecast.toLowerCase()}. Check both positions.`,
     ...changed, ...contact,
     ...(alternatives.length ? { alternatives: alternatives.map(({ square, orders }) => ({
       id: `Target response · ${reactionLabel(local.layout, from.peer, square)}`, applicability: 'applicable', result: 'lower_priority',

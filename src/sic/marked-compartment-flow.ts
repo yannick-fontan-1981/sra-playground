@@ -495,7 +495,8 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
             return matches.length === 1 ? matches[0] : undefined;
           };
           const palette = before.palette ?? [];
-          const observation = proposal.release ? 'The measured outlet released its visible contents.'
+          const progress = after.levels_completed === before.levels_completed ? ' The level counter stayed at its previous value.' : '';
+          const observation = proposal.release ? 'The measured outlet released its visible contents.' + progress
             : describeCompartmentContents(review, chamberAt(review.box), palette);
           const downstreamLabel = downstream && `The downstream compartment at row ${downstream[1] + 1}, column ${downstream[0] + 1}`;
           const downstreamObservation = downstream && downstreamLabel
