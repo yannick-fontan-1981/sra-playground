@@ -597,7 +597,8 @@ test('SIC probes repeated interior markers while requiring independent visible a
       assert.match(result.reviewEvidence ?? '', /kept its appearance.*1 of the 7 other matching marks.*one pixel changed at row 1, column 1/);
       assert.equal(result.resolutionAnimation?.frameIndex, 0);
       assert.deepEqual(result.resolutionAnimation?.focus?.map(site => site.label),
-        ['Clicked spot', 'Changed matching site', 'Unchanged matching site', 'Visible change elsewhere']);
+        ['Clicked spot', 'Matching alternative stayed unchanged', 'Changed matching site', 'Visible change elsewhere']);
+      assert.deepEqual(result.resolutionAnimation?.focus?.[1]?.box, explanation?.boardFocus?.[1]?.box);
     }
   }
 });

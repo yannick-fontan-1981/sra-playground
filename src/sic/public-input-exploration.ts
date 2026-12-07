@@ -235,7 +235,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   slotTransfer?: { layout: VisibleSlotLayout; ref: string };
   recheck: { until: number; evidence: readonly string[] } | null };
 type Proposal = NativeProposal & { walkingSeries?:BoundWalkingStep[]; walkingMark?: NativePoint; source: string; candidates: string[]; expected?: string; selectedBox?: NativeBox;
-  repeatedProbe?: { target: NativeBox; kind: 'marker' | 'rectangle' };
+  repeatedProbe?: { target: NativeBox; kind: 'marker' | 'rectangle'; comparison?: NativeBox };
   contextProbe?: { terrain?: NativeBox; actor?: NativeBox };
   landingOutline?: LandingOutline;
   landingPeer?: LandingPeer;
@@ -635,8 +635,11 @@ function repeatedClickSites(probe: NonNullable<Proposal['repeatedProbe']>, befor
 
 function observeRepeatedClick(probe: NonNullable<Proposal['repeatedProbe']>, before: NativeRows, after: NativeRows) {
   if (before.length !== after.length || !before.every((row, y) => row.length === after[y]?.length)) return undefined;
-  return observedRepeatedInputChange(before, after, probe.target, repeatedClickSites(probe, before),
-    probe.kind === 'marker' ? 'matching marks' : 'same-sized shapes');
+  const sites = repeatedClickSites(probe, before);
+  const requestedComparison = probe.comparison;
+  const comparison = requestedComparison && sites.find(site => sameBox(site, requestedComparison));
+  return observedRepeatedInputChange(before, after, probe.target, sites,
+    probe.kind === 'marker' ? 'matching marks' : 'same-sized shapes', repeatedSitePosition, comparison);
 }
 
 function visibleInputs(observation: NativeObservation, rows: NativeRows, inputs: readonly NativeCommand[], includeRepeated: boolean) {
@@ -1641,7 +1644,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(contextualCommand && (walk || comparison || revealedControl || mechanism || programming || terrainStep)
           ? { panelContinuation: true as const } : {}),
         ...(clickedControl && probe ? { clickedControl } : {}), ...(box && !offer.marker ? { selectedBox: box } : {}),
-        ...(repeatedProbe ? { repeatedProbe } : {}),
+        ...(repeatedProbe ? { repeatedProbe: { ...repeatedProbe, ...(matchingAlternative ? { comparison: matchingAlternative } : {}) } } : {}),
         ...(collectionTrial ? { collectionTrial } : {}),
         ...(workspaceTrial ? { workspaceTrial: workspaceTrial.workspace } : {}),
         ...(approach ? { panelApproach: approach } : {}), ...(comparison ? { panelComparison: comparison } : {}),

@@ -12,7 +12,7 @@ export const repeatedSitePosition = ([l, t, r, b]: NativeBox) =>
   boardPixelLocation(Math.round((l + r) / 2), Math.round((t + b) / 2));
 
 export function observedRepeatedInputChange(before: NativeRows, after: NativeRows, target: NativeBox,
-  sites: readonly NativeBox[], peers: string, position = repeatedSitePosition) {
+  sites: readonly NativeBox[], peers: string, position = repeatedSitePosition, alternative?: NativeBox) {
   if (!sites.length || !before[0]?.length || before.length !== after.length
     || !before.every((row, y) => row.length === after[y]?.length)) return undefined;
   const changedWithin = ([l, t, r, b]: NativeBox) => {
@@ -29,11 +29,21 @@ export function observedRepeatedInputChange(before: NativeRows, after: NativeRow
   const outside = measureChangedRegions(before, after, compared);
   const other = outside.regions[0];
   const description = other && describeMeasuredPatch(previewChangedRegions(before, after, outside));
-  const observed = `${clicked} ${comparison}${description ? ` Elsewhere on the board, ${description[0]!.toLowerCase()}${description.slice(1)}` : ''}`;
+  const elsewhere = description ? `Elsewhere on the board, ${description[0]!.toLowerCase()}${description.slice(1)}`
+    : 'Nothing else changed in the settled image.';
+  const observed = `${clicked} ${comparison} ${elsewhere}`;
   const focus: NativeBoardFocus[] = [{ label: 'Clicked spot', box: target }];
-  const unchanged = sites.find(box => !changed.includes(box));
-  focus.push(...changed.slice(0, other && unchanged ? 1 : 2).map(box => ({ label: 'Changed matching site', box })));
-  if (unchanged) focus.push({ label: 'Unchanged matching site', box: unchanged });
+  const unchanged = sites.find(box => box !== alternative && !changed.includes(box));
+  const otherChanges = changed.filter(box => box !== alternative);
+  if (alternative) {
+    const alternativeChanged = changed.includes(alternative);
+    focus.push({ label: alternativeChanged ? 'Matching alternative changed' : 'Matching alternative stayed unchanged', box: alternative });
+    const example = alternativeChanged ? unchanged ?? otherChanges[0] : otherChanges[0] ?? unchanged;
+    if (example) focus.push({ label: example === unchanged ? 'Unchanged matching site' : 'Changed matching site', box: example });
+  } else {
+    focus.push(...otherChanges.slice(0, other && unchanged ? 1 : 2).map(box => ({ label: 'Changed matching site', box })));
+    if (unchanged) focus.push({ label: 'Unchanged matching site', box: unchanged });
+  }
   if (other) focus.push({ label: 'Visible change elsewhere', box: other.box });
   return { observed, focus };
 }
