@@ -25,7 +25,8 @@ export const observedActorCompositionId = 'sic_observed_actor_composition';
 type Point = readonly [number, number];
 type Cell = string;
 type Actor = { ink: number; cell: Cell; marker: number | null };
-type Shape = { pitch: number; phase: Point; mask: number[]; inks: number[]; floor: number; backing: number; supportAccent?: number };
+type Shape = { pitch: number; phase: Point; mask: number[]; inks: number[]; floor: number; backing: number; supportAccent?: number;
+  retainedSupports?: { ink: number; accent: number }[] };
 type Direction = { action: string; axis: Point; evidence: string };
 // Capacity is the length of a witnessed displacement, a lower bound.
 type Role = { moved: boolean; contact: boolean; capacity: number; effects: Record<string, string>; controls?: Direction[]; pull?:string; exchanges?: RemoteExchange[];
@@ -281,13 +282,24 @@ function rebindKnownActors(o:NativeObservation,rows:NativeRows,previous:RoleTran
   const [pitch,mask]=JSON.parse(previous.motif) as [number,number[]];
   const backing=current?.backing??backingColor(rows);
   const lattices=new Map<string,{shape:Shape;marked:number;known:number}>();
+  const supported = new Map<string, { ink: number; accent: number }[]>();
   const stride=current?pitch:1;
   for(let y=current?.phase[1]??0;y+pitch<=rows.length;y+=stride)for(let x=current?.phase[0]??0;x+pitch<=rows[0]!.length;x+=stride){
-    const body=motif(readTile(rows,x,y,pitch),mask);
+    const pixels = readTile(rows,x,y,pitch), phase: Point = [x%pitch,y%pitch];
+    const body=motif(pixels,mask);
+    if (!body) {
+      const support = markedSupport(pixels,mask);
+      const peer = support && support.floor !== backing && motif(pixels,mask,support.floor);
+      if (peer && peer.marker === null && previous.roles[color(o,peer.ink)]) {
+        const lattice = key(phase), candidates = supported.get(lattice) ?? [];
+        candidates.push({ ink: peer.ink, accent: support!.accent });
+        supported.set(lattice,candidates);
+      }
+    }
     if(!body||body.floor===backing||body.marker!==null&&!markerAxis(body.marker,pitch))continue;
     const known=!!previous.roles[color(o,body.ink)];
     if(!known&&body.marker===null)continue;
-    const phase:Point=[x%pitch,y%pitch], id=JSON.stringify([phase,body.floor]);
+    const id=JSON.stringify([phase,body.floor]);
     const lattice=lattices.get(id)??{shape:{pitch,phase,mask,inks:[],floor:body.floor,backing},marked:0,known:0};
     lattice.shape.inks.push(body.ink);
     if(body.marker!==null)lattice.marked++;
@@ -299,6 +311,14 @@ function rebindKnownActors(o:NativeObservation,rows:NativeRows,previous:RoleTran
   const matches=selected.length?selected:distinct.filter(({shape,marked})=>marked===0&&shape.inks.length===1);
   if(matches.length===1){
     const shape=matches[0]!.shape;
+    const onSupports = supported.get(key(shape.phase)) ?? [];
+    const plain = [...lattices.values()].filter(lattice => key(lattice.shape.phase) === key(shape.phase)).flatMap(lattice => lattice.shape.inks);
+    const unique = onSupports.filter(peer => !plain.includes(peer.ink)
+      && onSupports.filter(candidate => candidate.ink === peer.ink).length === 1);
+    if (unique.length) {
+      shape.inks.push(...unique.map(peer => peer.ink));
+      shape.retainedSupports = unique;
+    }
     shape.inks.sort((a,b)=>a-b);
     return shape;
   }
@@ -316,6 +336,11 @@ function decode(rows: NativeRows, shape: Shape, history: History): Scene | null 
     if (!body && shape.supportAccent !== undefined && inks.includes(pixels[mid]!)) {
       const support = markedSupport(pixels,mask);
       if (support?.accent === shape.supportAccent) body = motif(pixels,mask,support.floor);
+    }
+    if (!body && shape.retainedSupports?.length) {
+      const support = markedSupport(pixels,mask);
+      const peer = support && support.floor !== shape.backing && motif(pixels,mask,support.floor);
+      if (peer && shape.retainedSupports.some(binding => binding.ink === peer.ink && binding.accent === support!.accent)) body = peer;
     }
     const uniform=pixels.every(value=>value===pixels[0]);
     if(body && inks.includes(body.ink)) actors.push({ink:body.ink,cell,marker:body.marker});
@@ -2022,7 +2047,7 @@ function reachableCompositions(scene:Scene,h:History,o:NativeObservation) {
         const landing=scene.tiles.get(last);
         if(background(landing,h.shape!)||landing?.gate&&!landing.gate.open||isKnownMedium(landing,h,o)||scene.actors.some(a=>a.cell===last))continue;
         const test=JSON.stringify(['contact',actor.ink,cargo,dir.action,bodyKeys,tileKey(landing)]);
-        if(h.guarded.includes(test))continue;
+        if(h.guarded.includes(test)||actor.ink!==scene.active.ink&&h.guarded.includes(selectionSetupKey(o,test)))continue;
         const proved=h.roles[actor.ink]?.capacity??0;
         const extending=n>1&&n>proved;
         if(extending&&(proved<2||!(landing?.passable||supported(scene,h,last))))continue;
@@ -4229,10 +4254,12 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
           }
           const following = p.offer.steps[1];
           const retain = p.offer.kind === 'test_observed_object_interaction' && (h.shape.supportAccent !== undefined || h.reflectedRoster);
-          if ((p.offer.kind === 'test_matching_control_for_remaining_access' || p.offer.kind === 'test_exchange_from_isolated_region')
-            && following?.actor === observed.ink
-            && actorStepIsBound(after,h,a,following)) {
-            h.selectedObjectTrial = { observation: a.observation_ref, offer: { ...p.offer, steps: p.offer.steps.slice(1) } };
+          const composition = p.offer.kind === 'test_reachable_object_composition';
+          if ((p.offer.kind === 'test_matching_control_for_remaining_access' || p.offer.kind === 'test_exchange_from_isolated_region' || composition)
+            && following?.actor === observed.ink && following.select === undefined) {
+            if (actorStepIsBound(after,h,a,following)) {
+              h.selectedObjectTrial = { observation: a.observation_ref, offer: { ...p.offer, steps: p.offer.steps.slice(1) } };
+            } else if (composition && p.offer.test) h.guarded.push(selectionSetupKey(b,p.offer.test));
           } else if (retain && p.offer.test
             && following?.actor === observed.ink && following.select === undefined) {
             if (!actorStepIsBound(after,h,a,following)) h.guarded.push(selectionSetupKey(b,p.offer.test));

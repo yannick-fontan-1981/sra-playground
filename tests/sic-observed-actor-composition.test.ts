@@ -41,7 +41,7 @@ test('a relay uses measured joint motion only within reach and on a visible rout
 
 function habitat(pitch: number, inks: readonly number[], commands: readonly [string,Point][],
   secondary: 'withdrawal' | 'activation', options: { rejectSelection?: boolean; duplicatePeer?: boolean; level?: number; offset?: Point; hideGoals?: boolean; pressure?: Point; loadPositions?: readonly Point[]; idleSolo?:boolean; destinationGroups?:readonly (readonly Point[])[]; markedPeerSupport?: boolean;
-    actorPositions?: readonly Point[]; objects?:readonly {cell:Point;paint:(x:number,y:number)=>number}[] } = {}) {
+    actorPositions?: readonly Point[]; markedPeerAccent?: number; objects?:readonly {cell:Point;paint:(x:number,y:number)=>number}[] } = {}) {
   const span = 12, alignment = 1, floor = 2, background = 3, cargoInk = 5, inset = 6;
   const marker = 7, destination = 8;
   const actorOrigins: readonly Point[] = options.actorPositions ?? [[2,3],[2,7],[2,5]];
@@ -73,7 +73,7 @@ function habitat(pitch: number, inks: readonly number[], commands: readonly [str
       tile(p,(x,y)=>{
         if(x!==middle&&y!==middle){
           if(!options.markedPeerSupport||i!==1)return floor;
-          return x===0&&y===0 ? marker : 13;
+          return x===0&&y===0 ? options.markedPeerAccent ?? marker : 13;
         }
         if(i===active&&!(options.idleSolo&&present.size===1)&&x===middle+facing[0]*middle&&y===middle+facing[1]*middle)return marker;
         return inks[i]!;
@@ -243,6 +243,40 @@ test('a click that fails to transfer the selection never proves a second role', 
   assert.ok(result.declinedSelections>0);
   assert.equal(result.state.selections[10],undefined);
   assert.equal(result.contact.size,0);
+});
+
+for (const fixture of [
+  { pitch: 3, inks: [9, 10], motors: directions, peer: [2, 7], accent: 14 },
+  { pitch: 5, inks: [11, 9], motors: permuted, peer: [6, 5], accent: 12 },
+] as const) test(`rebinds a retained actor on a marked surface at pitch ${fixture.pitch}`, async () => {
+  const learned = await study(habitat(fixture.pitch, fixture.inks, fixture.motors, 'activation'), fixture.inks[1]);
+  const middle = (fixture.pitch - 1) / 2;
+  const duplicate = { cell: [7, 7] as const, paint: (x: number, y: number) => x === middle || y === middle
+    ? fixture.inks[1] : x === 0 && y === 0 ? fixture.accent : 13 };
+  for (const ambiguous of [false, true]) {
+    const family = createObservedActorComposition();
+    family.restore(learned.state);
+    const game = habitat(fixture.pitch, fixture.inks, fixture.motors, 'activation', { level: 2, loadPositions: [],
+      markedPeerSupport: true, markedPeerAccent: fixture.accent, actorPositions: [[2, 3], fixture.peer],
+      objects: ambiguous ? [duplicate] : [] });
+    const entry = await game.observed();
+    await family.propose(entry.observation, entry.packet.frame_rows, [], 30);
+    const shape = family.state().shape;
+    assert.ok(shape);
+    assert.equal(shape.inks.includes(fixture.inks[1]), !ambiguous);
+    if (ambiguous) continue;
+    assert.deepEqual(shape.retainedSupports, [{ ink: fixture.inks[1], accent: fixture.accent }]);
+    assert.deepEqual(family.state().roles[fixture.inks[1]]?.effects, learned.state.roles[fixture.inks[1]]?.effects);
+    const click = { action_ref: 'ACTION6', data: {
+      x: shape.phase[0] + fixture.peer[0] * fixture.pitch + middle,
+      y: shape.phase[1] + fixture.peer[1] * fixture.pitch + middle,
+    } };
+    game.perform(click);
+    const selected = await game.observed();
+    await family.observePublicOutcome!(entry.observation, selected.observation, click, entry.packet.frame_rows, selected.packet.frame_rows);
+    const next = await family.propose(selected.observation, selected.packet.frame_rows, [], 29);
+    assert.equal(next?.steps[0]?.actor, fixture.inks[1]);
+  }
 });
 
 test('matched destinations make untested control of a similar piece a priority', async () => {
