@@ -3477,7 +3477,10 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
           const ruledOut = h.relayRefutations ??= {};
           if (!Object.hasOwn(ruledOut, key)) {
             ruledOut[key] = a.observation_ref;
-            h.relayChecked = [];
+            const unchangedPose = sameRelayPose(relayPose(after,h),step.relay.before);
+            const learnedTransport = h.shape.inks.some(ink => h.roles[ink]?.exchange?.cargo);
+            // Reopen an unchanged position when observed transport can support a different route.
+            if (unchangedPose && learnedTransport) h.relayChecked = [];
           }
         }
       }
