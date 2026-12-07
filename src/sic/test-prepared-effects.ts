@@ -27,7 +27,7 @@ import {observeRelativeMotion} from './relative-motion-learning.ts';
 import {chooseRelativePlan,relativeReceipt} from './relative-motion-plan.ts';
 import type { ConfigurationMemory } from './configuration-trials.ts';
 import { explainConfigurationTrial, reviewConfigurationTrial } from './configuration-trial-explanation.ts';
-import { explainPreparedControl, reviewPreparedControl, showPreparedControlReturn } from './prepared-control-explanation.ts';
+import { explainPreparedControl, reviewPreparedControl, showMechanismComparison, showPreparedControlReturn } from './prepared-control-explanation.ts';
 import { showMobilityReturn } from './test-mechanism-mobility.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type {
@@ -1142,6 +1142,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const walkingImage = walkChange && observedTrackedRegions(frames, n, walkChange.focus);
       const returnImage = unresolvedPreview?.resolutionAnimation ?? (!completion && !configurationReview && measuredFinding
         ? showPreparedControlReturn(outcome?.transport, a, n, frames)
+          ?? showMechanismComparison(outcome?.mechanism, a, n, frames)
           ?? (outcome?.mobilityProbe && showMobilityReturn(outcome.mobilityProbe, b, r, n, frames))
           ?? (outcome?.witnessedPreview && showRefutedPreview(outcome.witnessedPreview, b, a, n, frames)) : undefined)
         ?? walkingImage;
