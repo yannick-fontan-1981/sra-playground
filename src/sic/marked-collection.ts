@@ -61,9 +61,34 @@ function commandCost(choice: ProgramChoice) {
     ? 'This was the cheapest option found before the search paused.' : 'This costs the fewest commands among the sequences SIC checked.'}`;
 }
 
-function programAlternatives(choice: ProgramChoice) {
+function programAlternatives(choice: ProgramChoice, witness: ProgramWitness, available: readonly string[]) {
   const chosen = choice.searchCost;
-  if (!chosen) return [];
+  if (!chosen) {
+    if (choice.kind === 'bind_program_bearer') return [{ id: 'Run the empty sequence', applicability: 'applicable', result: 'no_plan',
+      reason: 'The display has no instructions. An empty run cannot reveal which stack carries the mark from a known operator.' }];
+    if (choice.prepareReturnProbe) {
+      const move = witness.model.moves.find((entry: { label: number }) => entry.label === choice.word.at(-1))?.vectors[0];
+      const direction = move && instructionMovement(move[0], move[1]);
+      if (direction) return [{ id: 'Run the single instruction', applicability: 'applicable', result: 'lower_priority',
+        reason: `The current instruction would move the controlled stack ${direction} away from the editing site. Adding the measured reverse move lets the same run end at the starting site.` }];
+    }
+    if (choice.region && choice.contactTrial?.destination) {
+      return [{ id: 'Run the sequence before editing it', applicability: 'applicable', result: 'no_plan',
+        reason: 'The model projects the current instructions stopping before the neighbouring stack reaches the unfamiliar tile. The added instruction prepares that contact test.' }];
+    }
+    const nextRun = choice.scheduled?.findIndex(step => step.kind === 'execute') ?? -1;
+    if (choice.region && nextRun >= 0) {
+      const edits = nextRun + 1;
+      return [{ id: 'Run the sequence before editing it', applicability: 'applicable', result: 'lower_priority',
+        reason: `The next checked run depends on ${edits} remaining ${edits === 1 ? 'edit' : 'edits'}, including this one. Running now would use different instructions.` }];
+    }
+    if (!choice.region && choice.sceneMembers.length && available.includes('ACTION6') && (choice.respondentProbe || choice.scheduled)) {
+      return [{ id: 'Change the top instruction before running', applicability: 'applicable', result: 'lower_priority',
+        reason: choice.respondentProbe ? 'The two current moves are the measured pair that returns the controlled stack to its editing site. An edit would change the pair being tested.'
+          : 'The current sequence already matches the next projected run. Editing it would change the instructions used for the forecast.' }];
+    }
+    return [];
+  }
   return (choice.searchAlternatives ?? []).map(({ region, checked, cost }) => {
     const id = region ? `Add the instruction at board position (${Math.floor((region[0] + region[2]) / 2)}, ${Math.floor((region[1] + region[3]) / 2)})`
       : 'Run the current sequence';
@@ -188,7 +213,7 @@ async function programProposal(observation: NativeObservation, rows: NativeRows,
   const id = `marked-collection:${need.id}`, actions = [choice.action];
   const point = choice.region && [Number(choice.action.data.x), Number(choice.action.data.y)] as NativePoint;
   const pointBinding = point && await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence });
-  const alternatives = programAlternatives(choice);
+  const alternatives = programAlternatives(choice, witness, observation.available_action_refs);
   return { status: 'proposed', kind: markedCollectionId, actions, strategy: choice.kind, expected: null, needId: need.id, followUp: choice,
     steps: [{ action: choice.action, expected_after: choice.respondents ?? choice.respondentProbe?.origin ?? null,
       resolutionExplanation: { why: choice.region ? editReason(choice, witness) : executeReason(choice), expected: programEffect(choice, false), evidence,
