@@ -4,7 +4,7 @@ import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObs
 import { observedCommandLabel } from './public-command-label.ts';
 import { sicObservedMotionCycle, sicObservedUnplannedMaterialLoss } from '../logos-engine/v6-native-types.ts';
 import { findRelayPlan, forecastRelayReflection, relayTransitionKey, relayControlOccupied, relayControlWeighted, relayGateClosed, relayPlatformAvailable, type RelayDestinationDeficit, type RelayModel, type RelayState, type RelayStep, type RelayPlatform } from './observed-relay-plan.ts';
-import { planHydraulicRelay } from './observed-hydraulic-relay.ts';
+import { planHydraulicRelay, planReflectedControlAccess, reflectedControlAccess } from './observed-hydraulic-relay.ts';
 import { planPlatformRelay, platformAvailable, type PlatformPose, type PlatformRelayModel, type PlatformStep } from './observed-platform-relay.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumResolutionExplanationLength } from './plan-step.ts';
@@ -1998,7 +1998,10 @@ async function relayOffer(scene:Scene,h:History,remaining:number,execution?:Nati
     delete h.relayPurpose;
     if(field.platforms){
       const untested=scene.plates.map(encode).filter(cell=>cell!==field.plate&&!h.circuitTrials?.[cell]);
-      const plan=await planHydraulicRelay(model,pose,untested,search);
+      const hydraulic=await planHydraulicRelay(model,pose,untested,search);
+      const plan=hydraulic??(h.hydraulic?.medium!==undefined&&h.hydraulic.evidence?.[scene.active.cell]
+        ? await planReflectedControlAccess(model,pose,h.shape!.inks.indexOf(scene.active.ink),
+          new Set([...scene.tiles.keys()].filter(cell=>observedProjection(scene,h,cell)).map(encode)),remaining,search) : undefined);
       if(plan){
         route=plan.steps;
         h.relayPurpose=plan.purpose;
@@ -2028,7 +2031,8 @@ async function relayOffer(scene:Scene,h:History,remaining:number,execution?:Nati
   }
   const line=h.relay;
   const initial=line[0]!, actor=scene.actors.find(a=>a.ink===h.shape!.inks[initial.actor])!;
-  if(scene.active.ink!==actor.ink)return {ink:actor.ink,steps:[actorSwitch(scene,h,actor)],kind:'select_actor_for_relay_plan',score:650,
+  if(scene.active.ink!==actor.ink)return {ink:actor.ink,steps:[actorSwitch(scene,h,actor)],
+    kind:h.relayPurpose===reflectedControlAccess?reflectedControlAccess:'select_actor_for_relay_plan',score:650,
     ...(field.learnedMobility?{destinations:scene.goals}:{})};
   const steps:Step[]=[];
   for(const predicted of line){
@@ -2551,6 +2555,7 @@ const relaySquare = (cell: number) => boardSquare(decodeCell(cell));
 const cellsNamed = (cells: readonly number[]) => cells.map(relaySquare).join(' and ');
 
 const controlPlanTitles: Readonly<Record<string, string>> = {
+  [reflectedControlAccess]: 'Use the visible reflection to give the other piece access',
   test_movement_after_preserving_destination: 'Test movement while the other piece stays on its marked destination',
   approach_frontier_of_preserved_destination: 'Approach the nearest reachable edge with the selected piece',
   test_matching_control_for_remaining_access: 'Test the mark that may open access to the other destination',
@@ -2664,7 +2669,8 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
         ? 'other piece' : undefined);
   const reflection = transfer.length === 1 && transfer[0] === actorLanding && actorLanding !== undefined && relay
     ? reflectedRoute(h.relayField, relay, encode(step.from), actorLanding) : undefined;
-  const purpose = offer.kind === 'cross_while_the_observed_platforms_are_held' ? 'Reach the far side while the other piece holds the crossing'
+  const purpose = offer.kind === reflectedControlAccess ? controlPlanTitles[reflectedControlAccess]
+    : offer.kind === 'cross_while_the_observed_platforms_are_held' ? 'Reach the far side while the other piece holds the crossing'
     : offer.kind === 'prepare_reserved_loads_and_hold_crossing' ? 'Put the crossing under control and leave room to move the weights'
     : offer.kind === 'load_the_platforms_for_permanent_crossing' ? 'Put weights on the temporary crossing'
       : offer.kind === 'release_control_to_build_permanent_crossing' ? 'Turn the weighted crossing into permanent footholds'
@@ -2672,7 +2678,19 @@ function describeLinkedStep(offer: Offer, step: Step, h: History, actor: string)
           : offer.kind === 'complete_destinations_after_permanent_crossing' ? 'Reach the marked destinations over the stable crossing'
             : transfer.length ? 'Use the measured reflection to move the aligned pieces' : 'Advance the route to a marked destination';
   let why: string;
-  if (step.circuitTrial !== undefined) why = held && offer.kind === 'cross_on_held_platforms_and_test_control'
+  if (offer.kind === reflectedControlAccess && actorLanding !== undefined) {
+    const link = h.relay?.at(-1);
+    if (transfer.length) why = `The other piece still has no walking route to the platforms. The visible reflection places the ${actor} at ${relaySquare(actorLanding)}, where the other piece can reach it with its measured exchange. Taking that reflection releases the control at ${boardSquare(step.from)}.`;
+    else if (swap) why = `The two pieces are now aligned. Use the measured exchange to bring the ${actor} to ${relaySquare(actorLanding)}, beyond its previous walking region.`;
+    else {
+      const stance = link?.before.actors[link.actor];
+      const destination = link?.after.actors[link.actor];
+      why = stance !== undefined && destination !== undefined
+        ? `Move the ${actor} to ${relaySquare(stance)} to line it up with the other piece at ${relaySquare(destination)}. This prepares an exchange across the gap.`
+        : `Continue the approach to ${relaySquare(actorLanding)} for the planned exchange.`;
+    }
+  }
+  else if (step.circuitTrial !== undefined) why = held && offer.kind === 'cross_on_held_platforms_and_test_control'
     ? `The planner found a route to the untested control at ${relaySquare(step.circuitTrial)} with the crossing held. Occupy it to see which passages change.`
     : `Holding the control at ${relaySquare(step.circuitTrial)} lets SIC compare the passages before and after this test.`;
   else if (offer.kind === 'cross_while_the_observed_platforms_are_held' && held) why =
@@ -2874,7 +2892,9 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
     expected: 'Both patterns should return to their original squares. The selected piece should stay where it is.',
   };
   if (step.select !== undefined) return {
-    why: actorSelectionReason(offer, index, actor),
+    why: offer.kind === reflectedControlAccess
+      ? `The reflection put the first piece across the gap. Select the ${actor}, whose exchange can use that position to reach the other side.`
+      : actorSelectionReason(offer, index, actor),
     expected: 'Look for the selection mark on the ' + actor + ' while the pieces stay where they are.',
   };
   if (step.clearLinkedObstruction !== undefined) return {

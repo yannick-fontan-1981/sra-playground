@@ -1,4 +1,4 @@
-import { findRelayPlan, relayPlatformAvailable, type RelayModel, type RelayState, type RelayStep } from './observed-relay-plan.ts';
+import { findRelayPlan, projectRelayReflection, relayPlatformAvailable, type RelayModel, type RelayState, type RelayStep } from './observed-relay-plan.ts';
 
 const axes=[-64,64,-1,1];
 const distance=(a:number,b:number)=>Math.abs(a%64-b%64)+Math.abs((a>>6)-(b>>6));
@@ -63,6 +63,36 @@ function assignment(loads:number[],targets:readonly ReadonlyMap<number,number>[]
 
 type HydraulicPlan = { steps:RelayStep[]; purpose:string; trial?:number };
 type Execution = { yieldControl:()=>Promise<void>; signal?:AbortSignal };
+
+export const reflectedControlAccess = 'reach_the_other_side_by_reflecting_the_control_holder';
+
+export async function planReflectedControlAccess(model: RelayModel, pose: RelayState, active: number,
+  visible: ReadonlySet<number>, remaining: number, execution: Execution): Promise<HydraulicPlan | undefined> {
+  if (pose.actors.length !== 2 || active < 0 || remaining < 2) return;
+  const peer = 1 - active;
+  const control = pose.actors[active]!;
+  const available = (model.platforms ?? []).filter(mark => relayPlatformAvailable(mark, pose));
+  const held = available.filter(mark => mark.control === control && mark.activeWhenPressed && !pose.supports.includes(mark.cell));
+  if (!held.length || !model.exchanges?.[peer]?.actor) return;
+  const peerBank = bankFrom(new Set([...model.floor, ...pose.supports, ...available.map(mark => mark.cell)]), pose.actors[peer]!);
+  if (held.some(mark => peerBank.has(mark.cell)) || model.goals.some(goal => peerBank.has(goal))) return;
+  const reflection = projectRelayReflection(model, pose, active);
+  if (!reflection || reflection.after.actors[active] === control || reflection.after.actors[peer] !== pose.actors[peer]
+    || !reflection.projected.every(cell => visible.has(cell))) return;
+  const destination = reflection.after.actors[active]!;
+  // The projected landing gives the holder a place the disconnected piece can
+  // reach by its already observed exchange. Keep every new move conditional on
+  // the returned pose, including the deliberate release of the old control.
+  if (peerBank.has(destination)) return;
+  const continuation = await findRelayPlan({ ...model, activeActor: active, finishAtPlate: false, trigger: '',
+    controls: model.controls.map((inputs, actor) => actor === peer ? inputs : []), observedTargets: [destination] },
+  reflection.after, { ...execution, maxNodes: 1800, objective: {
+      accept: state => state.actors[peer] === destination, rank: () => 0,
+    } });
+  const last = continuation?.at(-1);
+  if (!continuation || !last || last.after.actors[active] !== last.before.actors[peer] || continuation.length + 2 > remaining) return;
+  return { steps: [reflection, ...continuation], purpose: reflectedControlAccess };
+}
 
 /** Keep the occupied control, its dependent crossing, and the cargo needed to
  * replace that crossing in the same model. Physical changes at an untested
