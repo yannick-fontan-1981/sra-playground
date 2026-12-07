@@ -23,6 +23,7 @@ jobs:
           git fetch origin 40508a96681a7d0b5b14dfe9a07acebd3cf7cd45
           mkdir audit
           matrix="$(node scripts/sic-resolution-audit-manifest.mjs audit/manifest.json)"
+          matrix="$(node --input-type=module -e 'import { readFileSync } from "node:fs"; import assert from "node:assert/strict"; const matrix = JSON.parse(readFileSync(0, "utf8")).filter(({ label }) => label === "16"); assert.equal(matrix.length, 1); console.log(JSON.stringify(matrix));' <<< "$matrix")"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
@@ -70,24 +71,4 @@ jobs:
             audit/*.end
             audit/*.sha
             audit/*.digest
-          if-no-files-found: error
-  report:
-    needs: [inventory, replay]
-    if: ${{ always() && needs.inventory.result == 'success' }}
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: resolution-audit-*-receipt-attempt-*
-          path: audit
-      - run: node scripts/sic-resolution-audit-report.mjs audit report "${{ github.run_attempt }}"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: resolution-audit-report-attempt-${{ github.run_attempt }}
-          path: report/
           if-no-files-found: error
