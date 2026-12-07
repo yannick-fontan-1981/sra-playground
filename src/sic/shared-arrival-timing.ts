@@ -9,6 +9,12 @@ type ClockMark = { point: Point; mark: string };
 export type TimedNetwork = { gates: Gate[]; pads: Map<string, string>; clocks: Map<string, ClockMark>; nodes: Set<string> };
 export type ArrivalTiming = { orders: Point[][]; delays: Record<string, number>; observed: (number | null)[];
   clocks?: Record<string, boolean[]> };
+type ArrivalProjection = { edits: number; matchingOrders: number; example: (number | null)[] };
+export type ArrivalComparisons = {
+  eligible: Set<string>;
+  current?: ArrivalProjection;
+  byFirstEdit: Map<string, ArrivalProjection>;
+};
 const key = (point: Point) => point.join(',');
 const oneStep = (from: string, to: string, pitch: number) => {
   const [x, y] = from.split(',').map(Number) as Point, [u, v] = to.split(',').map(Number) as Point;
@@ -264,9 +270,10 @@ function gateEdits(network: TimedNetwork, effects: GateEffects | undefined, reje
 }
 
 export function planTimedArrival(scene: ConfiguredScene, network: TimedNetwork, timing: ArrivalTiming, remaining: number,
-  effects?: GateEffects, rejected: readonly string[] = [], interrupted: () => boolean = () => false) {
+  effects?: GateEffects, rejected: readonly string[] = [], interrupted: () => boolean = () => false, comparisons?: ArrivalComparisons) {
   let best: { edits: GateEdit[]; ticks: number[]; matchingOrders: number } | null = null;
   const controls = gateEdits(network, effects, rejected);
+  if (comparisons) for (const control of controls) comparisons.eligible.add(key(control.point));
   for (let mask = 0; mask < 2 ** controls.length; mask++) {
     if ((mask & 63) === 0 && interrupted()) return null;
     const edits = controls.filter((_, index) => (mask & (1 << index)) !== 0);
@@ -279,15 +286,27 @@ export function planTimedArrival(scene: ConfiguredScene, network: TimedNetwork, 
     }
     const ticks = new Set<number>(), distances = configuredDistances(nodes, scene.target, scene.grid[0]);
     let matchingOrders = 0;
+    let example: (number | null)[] | undefined;
     for (const order of timing.orders) {
       const arrivals = scene.actors.map(([, x, y]) => {
         const path = configuredRoute(nodes, [x, y], scene.target, order, scene.grid[0], distances);
         return path ? arrivalTicks(path, network, timing)?.at(-1) ?? null : null;
       });
+      if (comparisons) example ??= arrivals;
       const first = arrivals[0];
       if (first != null && arrivals.every(tick => tick === first)) {
         ticks.add(first);
         matchingOrders++;
+      }
+    }
+    if (comparisons && example) {
+      const first = edits[0], id = first && key(first.point);
+      const earlier = id ? comparisons.byFirstEdit.get(id) : undefined;
+      if (!earlier || earlier.matchingOrders < matchingOrders
+        || earlier.matchingOrders === matchingOrders && earlier.edits > edits.length) {
+        const projection = { edits: edits.length, matchingOrders, example };
+        if (id) comparisons.byFirstEdit.set(id, projection);
+        else comparisons.current = projection;
       }
     }
     if (!matchingOrders || (best && (best.matchingOrders > matchingOrders

@@ -1,9 +1,11 @@
 import { configuredCrosses, configuredRoute, configuredScene, type ConfiguredScene } from '../logos-engine/v6-configured-arrivals.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 import { choosePreparedConfiguration, preparedConfigurationFacts, preparedConfigurationModule } from './prepared-configuration-card.ts';
 import { sicNeedId } from './need-identity.ts';
-import { measureArrivalTiming, planTimedArrival, timedNetwork, type ArrivalTiming, type GateEffects } from './shared-arrival-timing.ts';
+import { measureArrivalTiming, planTimedArrival, timedNetwork, type ArrivalComparisons, type ArrivalTiming, type GateEffects, type TimedNetwork } from './shared-arrival-timing.ts';
 import { observeReceiverApproach } from './shared-receiver-evidence.ts';
 
 export const sharedArrivalId = 'sic_shared_arrival';
@@ -36,6 +38,72 @@ const routeLengths = (scene: ConfiguredScene, without?: Point) => {
   if (without) nodes.delete(key(without));
   return scene.actors.map(([, x, y]) => (configuredRoute(nodes, [x, y], scene.target, order, scene.grid[0])?.length ?? 0) - 1);
 };
+
+type ArrivalAlternative = { id: string; applicability: 'applicable'; result: 'lower_priority' | 'no_plan' | 'skipped'; reason: string };
+const alternative = (id: string, result: ArrivalAlternative['result'], reason: string): ArrivalAlternative =>
+  ({ id, applicability: 'applicable', result, reason });
+const clickAt = (point: Point) => `Click ${position(point)}`;
+const launchNow = 'Space · Launch with the current routes';
+
+function compareMarkedRoutes(scene: ConfiguredScene, local: State, edit: Point | null, lengths: number[]) {
+  const alternatives = scene.candidates.flatMap(point => {
+    if (edit && key(point) === key(edit)) return [];
+    if (!scene.base.has(key(point))) return [alternative(clickAt(point), 'no_plan', 'This marked cell is already outside the usable route.')];
+    if (!local.launched) return [alternative(clickAt(point), 'skipped', 'Measure the first arrival times before testing a route edit.')];
+    if (equal(lengths)) return [alternative(clickAt(point), 'lower_priority', 'Both projected routes already have the same length. This edit would change the setup before testing it.')];
+    if (!local.arrivals.some(arrival => arrival.visited.includes(key(point))))
+      return [alternative(clickAt(point), 'skipped', 'The earlier animation does not establish that either piece crossed this mark.')];
+    const sizes = routeLengths(scene, point);
+    return [alternative(clickAt(point), 'no_plan', sizes.some(length => length < 0)
+      ? 'Removing this cell would leave a piece without a visible route to the receiver.'
+      : `Removing this cell gives routes of ${sizes.join(' and ')} steps. Their lengths still differ.`)];
+  });
+  if (edit) alternatives.unshift(alternative(launchNow, 'lower_priority',
+    `The previous launch showed different approach times. With the current routes of ${lengths.join(' and ')} steps, launching again leaves that difference unexplained.`));
+  return alternatives;
+}
+
+function compareTimedRoutes(network: TimedNetwork, local: State, edit: Point | null,
+  plan: ReturnType<typeof planTimedArrival>, comparisons: ArrivalComparisons | undefined) {
+  const total = local.timing?.orders.length ?? 0;
+  const summarize = (candidate: NonNullable<ArrivalComparisons['current']>) => {
+    const edits = `${candidate.edits} control ${candidate.edits === 1 ? 'change' : 'changes'}`;
+    const example = candidate.matchingOrders === 0 && candidate.example.every(tick => tick !== null)
+      ? ` For example, one compatible route order gives arrival steps ${candidate.example.join(', ')}.` : '';
+    return `${candidate.matchingOrders} of ${total} compatible route orders predict a shared arrival after ${edits}.${example}`;
+  };
+  const alternatives = network.gates.flatMap(({ point }) => {
+    const id = key(point);
+    if (edit && key(edit) === id) return [];
+    if (!comparisons || !plan) return [alternative(clickAt(point), 'skipped', 'Launch first to measure travel and pauses before changing this gate.')];
+    if (local.rejected?.includes(id)) return [alternative(clickAt(point), 'no_plan', 'An earlier test of this control left the visible gates unchanged.')];
+    if (edit && plan.edits[0]?.toggles.some(other => key(other) === id) && !comparisons.eligible.has(id))
+      return [alternative(clickAt(point), 'skipped', 'The selected click already projects a change here through the same marked gate group.')];
+    const projected = comparisons.byFirstEdit.get(id);
+    if (projected) return [alternative(clickAt(point), projected.matchingOrders ? 'lower_priority' : 'no_plan',
+      summarize(projected) + (projected.matchingOrders ? ' This is the best configuration evaluated starting with this gate.' : ''))];
+    if (!edit && plan.matchingOrders === total)
+      return [alternative(clickAt(point), 'lower_priority', 'Every compatible route order already predicts a shared arrival. This gate would add a setup command.')];
+    return [alternative(clickAt(point), 'skipped', 'The bounded search recorded no timing result for a plan starting with this gate.')];
+  });
+  if (edit && comparisons?.current) {
+    alternatives.unshift(alternative(launchNow, comparisons.current.matchingOrders ? 'lower_priority' : 'no_plan', summarize(comparisons.current)));
+  }
+  return alternatives;
+}
+
+function witnessedRouteEdit(first: NativeRows, second: NativeRows, frames: readonly NativeRows[], edits: Point[]) {
+  if (!edits.length) return undefined;
+  const focus = edits.map(point => ({ label: `Changed control at ${position(point)}`, box: neighborhood(point) }));
+  const bounds = encloseReturnRegions(focus[0]!.box, focus.slice(1).map(mark => mark.box));
+  const samePatch = (frame: NativeRows, [l, t, r, b]: NativeBox) => {
+    for (let y = t; y <= b; y++) for (let x = l; x <= r; x++) if (frame[y]?.[x] !== second[y]?.[x]) return false;
+    return true;
+  };
+  if (focus.every(({ box }) => samePatch(first, box))) return undefined;
+  const animation = observedCompletionFrame(frames, bounds, frame => focus.every(({ box }) => samePatch(frame, box)));
+  return animation ? { ...animation, comparison: 'tracked_sites' as const, focus } : undefined;
+}
 
 function observeApproaches(proposal: Proposal, frames: readonly NativeRows[]): Arrival[] {
   const [pitch, left, top] = proposal.grid;
@@ -117,8 +185,9 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
           && equal(routeLengths(scene, point))) : [];
       const interrupted = () => !!execution?.signal?.aborted || (execution?.deadlineMs !== undefined
         && (execution.now ?? (() => performance.now()))() >= execution.deadlineMs);
+      const comparisons: ArrivalComparisons | undefined = timed && local.timing ? { eligible: new Set(), byFirstEdit: new Map() } : undefined;
       const timedPlan = timed && local.timing
-        ? planTimedArrival(scene, timed, local.timing, remaining, local.transfer ? local.gateEffects ?? {} : undefined, local.rejected, interrupted) : null;
+        ? planTimedArrival(scene, timed, local.timing, remaining, local.transfer ? local.gateEffects ?? {} : undefined, local.rejected, interrupted, comparisons) : null;
       const edit = timed ? timedPlan?.edits[0]?.point ?? null
         : !local.edited && !equal(lengths) && candidates.length === 1 ? candidates[0]! : null;
       const command: NativeCommand = edit ? { action_ref: 'ACTION6', data: { x: edit[0], y: edit[1] } } : launch;
@@ -150,9 +219,11 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = `shared-arrival:${need.id}`, actions = [command];
       const binding = edit ? await ObservedInputDomain.makeLocusWitness(observation, rows, edit, { reason: label, evidence }) : null;
+      const baseline = edit && comparisons?.current && timedPlan
+        ? ` With the gates as they are now, ${comparisons.current.matchingOrders} of those orders predict a shared arrival. The search favors more matching orders, then fewer changes.` : '';
       const why = timedPlan && local.timing ? `${timedPlan.matchingOrders} of ${local.timing.orders.length} route orders compatible with the animation predict a shared arrival ${timedPlan.edits.length
         ? `after ${timedPlan.edits.length} control ${timedPlan.edits.length === 1 ? 'change' : 'changes'}`
-        : 'with the current controls'}. The projected arrival is at motion step ${timedPlan.ticks.join(' or ')} after launch, ${waits}.`
+        : 'with the current controls'}. The projected arrival is at motion step ${timedPlan.ticks.join(' or ')} after launch, ${waits}.${baseline}`
         : edit ? `The pieces approached at different times and the current routes have ${lengths.join(' and ')} steps. Of the marked cells on those approaches, only this one makes both projected lengths equal when removed.`
           : ready ? `The edited routes now have ${lengths[0]} steps each. Launch to see whether equal lengths also produce simultaneous arrivals.`
             : 'The pieces share a receiver. Watch one launch to measure how quickly each piece approaches it before changing the routes.';
@@ -160,10 +231,11 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
         ? `Check that ${toggles.length > 1 ? `the gates at ${toggles.map(position).join(' and ')} switch` : `the gate at ${position(edit)} switches`} while the pieces stay in their starting positions.`
         : `Check that the cell at ${position(edit)} is removed from the route and both projected lengths become ${routeLengths(scene, edit)[0]} steps.`
         : 'Track when each piece reaches the receiver’s approach in the animation and whether the game advances.';
+      const alternatives = timed ? compareTimedRoutes(timed, local, edit, timedPlan, comparisons) : compareMarkedRoutes(scene, local, edit, lengths);
       return { status: 'proposed', kind: verifySharedArrivalId, actions, strategy: phase, grid: scene.grid, actors: scene.actors,
         receiver: scene.target, edit, needId: need.id, timed: !!timed,
         ...(local.transfer ? { grouped: true, expectedGates: toggles } : {}),
-        steps: [{ action: command, expected_after: null, resolutionExplanation: { why, expected },
+        steps: [{ action: command, expected_after: null, resolutionExplanation: { why, expected, alternatives },
           ...(binding ? { point_binding: binding } : {}) }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -212,6 +284,7 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       if (state.epoch !== before.level_epoch) state = empty(before.level_epoch);
+      let edits: Point[] = [];
       if (proposal.strategy === 'observe_launch' || proposal.strategy === 'test_projected_arrivals') {
         state.launched = true;
         if (proposal.timed) {
@@ -237,6 +310,7 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
         if (proposal.timed) {
           const changed = observedGateEdit(proposal, first, second);
           if (changed?.length && (proposal.grouped || confirmedGateEdit(proposal, changed))) {
+            edits = changed;
             state.editRef = after.observation_ref;
             if (proposal.grouped) state.gateEffects = { ...state.gateEffects, [key(proposal.edit)]: changed };
           } else if (proposal.grouped && changed?.length === 0) {
@@ -245,10 +319,15 @@ export function createSicVerifySharedArrival(): NativeFamily<Proposal> {
         } else {
           state.edited = proposal.edit;
           const scene = configuredScene(second, proposal.grid);
-          if (scene && !scene.base.has(key(proposal.edit)) && equal(routeLengths(scene))) state.editRef = after.observation_ref;
+          if (scene && !scene.base.has(key(proposal.edit)) && equal(routeLengths(scene))) {
+            edits = [proposal.edit];
+            state.editRef = after.observation_ref;
+          }
         }
       } else state.replayed = true;
-      return { events: [], ...(!proposal.edit && !scored ? { reviewEvidence: describeLaunch(proposal, arrivals) } : {}), ...completion };
+      const comparison = witnessedRouteEdit(first, second, frames, edits);
+      return { events: [], ...(!proposal.edit && !scored ? { reviewEvidence: describeLaunch(proposal, arrivals) } : {}),
+        ...(comparison ? { resolutionAnimation: comparison } : {}), ...completion };
     },
     state: () => ({ ...state }),
     restore(value: NativeRecord) { state = structuredClone(value as State); },
