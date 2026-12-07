@@ -4,6 +4,7 @@ import { measureTraceField, traceFieldCenter } from '../logos-engine/v6-trace-fi
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { LocusWitness } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { pointKey } from '../logos-engine/v6-point-set.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { maximumCommittedActions } from './plan-step.ts';
@@ -23,6 +24,59 @@ type Proposal = NativeProposal & { local: State; scene: Scene; from: NativePoint
 const options = { distinguishCellSupport: true };
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const tracePosition = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
+
+function traceChoices(scene: Scene, forbiddenEdges: readonly string[]) {
+  const forbidden = new Set(forbiddenEdges);
+  const edges = scene.allowed_edges_hypothesis as [NativePoint, NativePoint][];
+  const edgeKey = (a: NativePoint, b: NativePoint) => [pointKey(a), pointKey(b)].sort().join('|');
+  const available = new Set(edges.map(([a, b]) => edgeKey(a, b)));
+  const excluded = new Set(edges.flatMap(([a, b], index) => forbidden.has(`e:${index}`) ? [edgeKey(a, b)] : []));
+  const adjacency = new Map<string, string[]>();
+  for (const [a, b] of edges) {
+    if (excluded.has(edgeKey(a, b))) continue;
+    const first = pointKey(a), second = pointKey(b);
+    if (!adjacency.has(first)) adjacency.set(first, []);
+    if (!adjacency.has(second)) adjacency.set(second, []);
+    adjacency.get(first)!.push(second);
+    adjacency.get(second)!.push(first);
+  }
+  const [width, height] = scene.geometry.shape;
+  const endpoint = pointKey(scene.receiver_hypothesis.cell);
+  return (path: readonly NativePoint[], index: number) => {
+    const from = path[index - 1]!, selected = pointKey(path[index]!);
+    const used = new Set(path.slice(0, index).map(pointKey)), remaining = path.slice(index);
+    const unfinished = new Set(remaining.map(pointKey));
+    const alternatives = [];
+    for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]] as const) {
+      const next: NativePoint = [from[0] + dx, from[1] + dy];
+      if (next[0] < 0 || next[0] >= width || next[1] < 0 || next[1] >= height) continue;
+      const key = pointKey(next);
+      if (key === selected) continue;
+      const link = edgeKey(from, next);
+      let reason: string | undefined;
+      if (used.has(key)) {
+        reason = 'The trace already visited this cell. This route allows one visit per cell.';
+      } else if (!available.has(link)) {
+        reason = 'The wider separator is treated as closed in the current model.';
+      } else if (key === endpoint && remaining.length > 1) {
+        reason = `This would reach the end marker with ${remaining.length - 1} cells still uncovered.`;
+      } else if (excluded.has(link)) {
+        reason = 'The remaining cells force other links here. The route search ruled out this connection.';
+      } else {
+        const links = (cell: string) => (adjacency.get(cell) ?? []).filter(neighbor => unfinished.has(neighbor)).length;
+        const required = (cell: string) => cell === key || cell === endpoint ? 1 : 2;
+        const stranded = remaining.find(cell => links(pointKey(cell)) < required(pointKey(cell)));
+        if (stranded) {
+          const strandedKey = pointKey(stranded), count = links(strandedKey);
+          reason = `Starting here would leave ${tracePosition(stranded)} with ${count} remaining ${count === 1 ? 'link' : 'links'}. It needs ${required(strandedKey)} to finish the trace.`;
+        }
+      }
+      alternatives.push({ id: `Click ${tracePosition(next)}`, applicability: 'applicable', result: reason ? 'no_plan' : 'lower_priority',
+        reason: reason ?? 'This neighbor passes the visible local checks. The search found a complete route through the chosen neighbor first.' });
+    }
+    return alternatives;
+  };
+}
 
 function predictedExtension(proposal: Proposal, index: number, before: NativeRows, after: NativeRows) {
   const scene = index === 0 ? proposal.scene : measureTraceField(before, proposal.scene.geometry, options);
@@ -54,7 +108,7 @@ function completedTrace(proposal: Proposal, index: number, first: NativeRows, fr
     }));
   if (witness) return { events: [], resolutionCompletion: witness,
     reviewEvidence: `The winning animation shows the missing link reaching the marked endpoint. The measured trace now connects all ${count + 1} cells in order.` };
-  return { events: [], resolutionCompletion: { frameIndex: null, bounds },
+  return { events: [], resolutionCompletion: { frameIndex: null, bounds, effectOnly: true as const },
     reviewEvidence: `The board at submission shows the trace covering ${count} of ${count + 1} cells, next to the marked endpoint. The last link remains unverified in the animation.` };
 }
 
@@ -102,6 +156,8 @@ export function createSicVerifyTraceCoverage(): NativeFamily<Proposal> {
         }
       }
       const actions = route.map(leg => leg.action);
+      const path = estimate!.path as NativePoint[];
+      const alternativesAt = traceChoices(scene, estimate!.receipt.values.forbidden_edge_refs ?? []);
       const initial: State = local ?? { epoch: observation.level_epoch, geometry: scene.geometry, geometryRef: scene.geometry_ref,
         evidence: [], count: 0, stopped: false };
       const half = Math.floor((scene.geometry.pitch - 2) / 2);
@@ -112,12 +168,18 @@ export function createSicVerifyTraceCoverage(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: verifyTraceCoverageId, actions, local: initial, scene, from, to, needId: need.id,
         ...(route.length > 1 ? { route } : {}),
         steps: route.map((leg, index) => {
-          const count = scene.prefix.length + index, remainingCells = estimate!.path.length - count;
+          const count = scene.prefix.length + index, remainingCells = path.length - count;
+          const alternatives = alternativesAt(path, count);
           return { action: leg.action, expected_after: route.length > 1 ? leg.to : null, point_binding: leg.binding,
             resolutionExplanation: {
-              why: remainingCells === 1 ? `The trace has covered ${count} cells. The marked endpoint is the only remaining cell.`
-                : `The trace has covered ${count} cells. This neighbor keeps a route through the ${remainingCells} remaining cells to the marked endpoint.`,
+              why: remainingCells === 1 ? `The trace covers ${count} of ${path.length} cells. The marked endpoint is the only remaining cell.`
+                : `The trace covers ${count} of ${path.length} cells. The projected route through ${tracePosition(leg.to)} visits the ${remainingCells} remaining cells once and finishes at the marked endpoint.`,
               expected: `The trace should extend to ${tracePosition(leg.to)} while its earlier links stay visible.`,
+              ...(alternatives.length ? { alternatives } : {}),
+              ...(index === 0 && remainingCells > 1 ? { projectedPaths: {
+                destination: `End marker at ${tracePosition(scene.receiver_hypothesis.cell)}`,
+                paths: [path.slice(count - 1).map(cell => traceFieldCenter(scene.geometry, cell))],
+              } } : {}),
             } };
         }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
