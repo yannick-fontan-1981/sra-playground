@@ -110,7 +110,7 @@ export function reviewPreparedContact(trial: Experiment, before: NativeObservati
       focus: [{ label: 'Controlled piece before the move', box: oldBody.bbox }, { label: 'Visible target mark', box: visibleMark.bbox }],
       ...(projectedMove ? { projectedMove } : {}),
     } } : {}),
-    reviewEvidence: `The last board shows the controlled piece one projected move from the visible mark${location}. The contact itself remains unverified in the animation.`,
+    reviewEvidence: `Before the winning action, the piece was one projected move from the visible mark${location}. The contact remains unverified in the return.`,
   };
 }
 

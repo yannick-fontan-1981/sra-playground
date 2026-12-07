@@ -12,6 +12,7 @@ import { chooseLinkedCue, measureLinkedCue, observeLinkedCue, type LinkedCue, ty
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { observeScopedWinningReaction, publicCompletionFrames } from './observed-role-completion.ts';
 import { colorName } from './contact-discoveries.ts';
+import { measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 
 export const reproduceCueId = 'sic_reproduce_cue';
 export const learnAnimatedCueId = 'sic_learn_animated_cue';
@@ -58,14 +59,28 @@ function reviewCueArrival(before: NativeObservation, after: NativeObservation, f
   const resolutionCompletion = observedCompletionFrame(frames, scope,
     frame => visible.has(frame) && matches(frame));
   const location = boardLocation(center(target));
-  if (resolutionCompletion) return { resolutionCompletion,
+  const expectedLocation = boardLocation(center(landing));
+  const focus = [{ label: 'Starting footprint', box: start },
+    { label: resolutionCompletion ? 'Observed landing' : 'Projected landing', box: landing },
+    ...(landing.every((value, index) => value === target[index]) ? [] : [{ label: 'Marked region', box: target }])];
+  if (resolutionCompletion) return { resolutionCompletion: { ...resolutionCompletion, focus },
     reviewEvidence: `The winning animation shows the piece reach the marked region at ${location}.` };
-  const prediction = `The measured movement projected a landing at the marked region at ${location}.`;
+  const prediction = expectedLocation === location
+    ? `The measured movement projected a landing at the centre of the marked region at ${location}.`
+    : `The measured movement projected a landing at ${expectedLocation}, overlapping the marked region centred at ${location}.`;
   const uncertainty = 'The final position remains unverified in the animation.';
   if (before.level_epoch !== after.level_epoch || before.level !== after.level) {
     const reaction = observeScopedWinningReaction(before, after, first, returned, frames, [scope], [start, landing, target]);
-    if (reaction) return { resolutionCompletion: reaction.resolutionCompletion,
-      reviewEvidence: `${prediction} Before the scene changed, the animation showed a local reaction. ${reaction.detail} ${uncertainty}` };
+    if (reaction) {
+      const frame = frames[reaction.resolutionCompletion.frameIndex]!;
+      const areas = [{ label: 'the projected footprint', box: landing }, { label: 'the marked region', box: target },
+        { label: 'the starting footprint', box: start }];
+      const changed = areas.map(({ label, box }) => ({ label, box, pixels: measureChangedRegions(first, frame, [], box).totalPixels }))
+        .find(({ pixels }) => pixels > 0);
+      const stableLanding = changed && changed.box !== landing ? ' The projected footprint keeps its earlier appearance in this image.' : '';
+      const detail = changed ? `This image shows ${changed.pixels} ${changed.pixels === 1 ? 'pixel' : 'pixels'} changing inside ${changed.label}.${stableLanding}` : reaction.detail;
+      return { resolutionCompletion: { ...reaction.resolutionCompletion, focus }, reviewEvidence: `${prediction} ${detail} ${uncertainty}` };
+    }
   }
   return { reviewEvidence: `${prediction} ${uncertainty}` };
 }

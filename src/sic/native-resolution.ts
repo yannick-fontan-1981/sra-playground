@@ -397,7 +397,8 @@ function readBoardWitness(value: unknown): NativeCompletionWitness | undefined {
   const frameIndex = raw.frameIndex === null ? null : natural(raw.frameIndex) ?? undefined;
   const bounds = raw.bounds as unknown as NativeBox;
   if (frameIndex === undefined || bounds[0] > bounds[2] || bounds[1] > bounds[3]) return;
-  const focus = frameIndex === null ? readBoardFocus(raw.focus) : [];
+  const focus = readBoardFocus(raw.focus);
+  const focused = focus.length ? { focus } : {};
   const effectOnly = raw.effectOnly === true ? { effectOnly: true as const } : {};
   const move = frameIndex === null && effectOnly.effectOnly ? record(raw.projectedMove) : null;
   const inside = (point: unknown): point is NativePoint => Array.isArray(point) && point.length === 2
@@ -407,12 +408,11 @@ function readBoardWitness(value: unknown): NativeCompletionWitness | undefined {
   const projectedMove = moveLabel && inside(move?.from) && inside(move?.to)
     && (move.from[0] !== move.to[0] || move.from[1] !== move.to[1])
     ? { label: moveLabel, from: move.from, to: move.to } : undefined;
-  if (raw.beforeFrameIndex === undefined) return { frameIndex, bounds, ...effectOnly,
-    ...(focus.length ? { focus } : {}),
+  if (raw.beforeFrameIndex === undefined) return { frameIndex, bounds, ...effectOnly, ...focused,
     ...(projectedMove ? { projectedMove } : {}),
     ...(frameIndex !== null && effectOnly.effectOnly && raw.settled === true ? { settled: true as const } : {}) };
   const beforeFrameIndex = natural(raw.beforeFrameIndex);
-  if (frameIndex !== null && beforeFrameIndex !== null && beforeFrameIndex < frameIndex) return { frameIndex, beforeFrameIndex, bounds, ...effectOnly };
+  if (frameIndex !== null && beforeFrameIndex !== null && beforeFrameIndex < frameIndex) return { frameIndex, beforeFrameIndex, bounds, ...effectOnly, ...focused };
 }
 
 /** Project only the selected owner's sealed observations for this exact acquisition. */

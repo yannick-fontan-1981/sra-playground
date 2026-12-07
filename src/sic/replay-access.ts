@@ -92,10 +92,10 @@ function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | und
     const pulse = link && recording.paths.find(path => equal(path.contact, link.contact) && path.pulse?.tick === entryStep)?.pulse;
     const delay = crossingIndex === 0 ? 'on this command' : `in ${countLabel(crossingIndex + 1, 'command')}, counting this one`;
     const activates = link && pulse
-      ? `A brief signal appeared at the contact at ${location(link.contact)} on move ${entryStep} of the recorded route. SIC expects it to repeat ${delay}.`
+      ? `The recorded route showed a brief signal at ${location(link.contact)} on move ${entryStep}. It should repeat ${delay}.`
       : link ? `SIC expects a piece to reach the contact at ${location(link.contact)} and briefly activate the frames ${delay}.`
         : `SIC expects the two frames to activate briefly ${delay}.`;
-    const entry = `The route times entry at ${location(crossing.entry)} to coincide with that signal. The projected arrival is ${location(crossing.position)}.`;
+    const entry = `Enter at ${location(crossing.entry)} with the signal active to test arrival at ${location(crossing.position)}.`;
     if (choice.entry) return {
       purpose: 'Enter the linked frame while the connection is active',
       why: `${activates} ${entry}`,
@@ -104,7 +104,7 @@ function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | und
     };
     if (!pulseProbe && !shiftBlock) return {
       purpose: 'Reach the linked entrance in time to cross',
-      why: `${activates} ${entry} This move approaches the entrance via ${location(expected)}.`,
+      why: `${activates} ${entry} This move approaches via ${location(expected)}.`,
       expected: `Check that the moving piece reaches ${location(expected)} before the crossing.`,
       ...(pulse ? { primaryEvidence: pulse.ref } : {}),
     };

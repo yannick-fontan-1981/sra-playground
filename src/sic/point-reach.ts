@@ -5,7 +5,9 @@ import { navigationPrimitives } from './navigation-primitives.ts';
 import { blockedRouteStep, rememberRouteRefusal, type RouteRefusals } from './route-refusals.ts';
 import { sicNeedId } from './need-identity.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observeScopedWinningReaction } from './observed-role-completion.ts';
+import { completionAnimationOnOldBoard, observeScopedWinningReaction } from './observed-role-completion.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
+import { unchangedOutside } from './plan-step.ts';
 
 export const pointReachId = 'sic_point_reach';
 export const verifyPointAccessId = 'sic_verify_measured_point_access';
@@ -152,13 +154,31 @@ export function createSicVerifyPointAccess(): NativeFamily<Proposal> {
         const { layout } = local;
         const start = spriteBox(actor, layout.side), destination = spriteBox(target, layout.side);
         const movement = encloseReturnRegions(start, [destination]);
-        const reaction = observeScopedWinningReaction(before, after, first, second, frames, [movement, layout.goal, layout.reserve],
+        const allowed = [movement, layout.goal, layout.reserve] as const;
+        const bounds = encloseReturnRegions(movement, [layout.goal, layout.reserve]);
+        const oldBoard = completionAnimationOnOldBoard(before, after, first, second, frames);
+        const landing = observedCompletionFrame(oldBoard, bounds, frame => {
+          if (!unchangedOutside(first, frame, allowed)) return false;
+          const actual = pointReachActor(geometricComponents(frame), layout);
+          return !!actual && same(actual, target);
+        });
+        const reaction = !landing && observeScopedWinningReaction(before, after, first, second, frames, allowed,
           [start, destination, layout.goal, layout.reserve]);
-        const frame = reaction && frames[reaction.resolutionCompletion.frameIndex];
-        const spent = frame ? reserve - pointReachReserve(frame, layout) : 0;
-        const cost = spent > 0 ? ` The reserve bar shrank by ${spent} ${spent === 1 ? 'pixel' : 'pixels'} before the scene changed.` : '';
-        return { events: [], ...(reaction ? { resolutionCompletion: reaction.resolutionCompletion } : {}),
-          reviewEvidence: `SIC clicked inside the receiving frame at ${pointLabel(target)}. ${reaction ? reaction.detail + cost + ' ' : ''}The square’s final position remains unverified.` };
+        const proof = landing || (reaction && reaction.resolutionCompletion);
+        const click = `SIC clicked inside the receiving frame at ${pointLabel(target)}.`;
+        if (!proof) return { events: [], reviewEvidence: `${click} The square’s final position remains unverified.` };
+        const frame = frames[proof.frameIndex]!;
+        const pixels = (rows: NativeRows) => rows.slice(destination[1], destination[3] + 1).reduce((count, row) =>
+          count + row.slice(destination[0], destination[2] + 1).filter(ink => ink === layout.color).length, 0);
+        const position = landing ? `The image shows the square at ${pointLabel(target)}.`
+          : `At the projected landing, ${pixels(first)} of ${layout.side ** 2} pixels had the square’s color before the click and ${pixels(frame)} in this image. The square’s final position remains unverified.`;
+        const spent = reserve - pointReachReserve(frame, layout);
+        const gauge = spent === 0 ? 'The reserve bar kept its length in this image.'
+          : `The reserve bar ${spent > 0 ? 'shrank' : 'grew'} by ${Math.abs(spent)} ${Math.abs(spent) === 1 ? 'pixel' : 'pixels'}.`;
+        return { events: [], resolutionCompletion: { ...proof, bounds, focus: [
+          { label: 'Starting square', box: start }, { label: landing ? 'Observed landing' : 'Projected landing', box: destination },
+          { label: 'Reserve bar', box: layout.reserve },
+        ] }, reviewEvidence: `${click} ${position} ${gauge}` };
       }
       const actual = pointReachActor(geometricComponents(second), local.layout), arrived = !!actual && same(actual, target);
       const distance = Math.hypot(actor[0] - target[0], actor[1] - target[1]);
