@@ -537,6 +537,23 @@ function previewMarker(x: ReadOffer, before: NativeObservation) {
   return markers.length === 1 ? markers[0] : undefined;
 }
 
+export function showRefutedPreview(check: ReturnType<typeof measureWitnessedArrival>, before: NativeObservation,
+  after: NativeObservation, returned: NativeRows, frames: readonly NativeRows[] = []) {
+  if (check.status !== 'contradicted' || !check.actualBox) return undefined;
+  const { forecast, actualBox } = check;
+  const tracked = previewBodies(forecast, before), marker = previewMarker(forecast, before);
+  const actual = after.entities.find(entity => poseRole(entity) === forecast.actor
+    && entity.bbox.every((edge, index) => edge === actualBox[index]));
+  if (!tracked || !marker || !actual) return undefined;
+  const stayed = tracked.origin.bbox.every((edge, index) => edge === actual.bbox[index]);
+  const focus: NativeBoardFocus[] = [
+    { label: stayed ? 'Tracked piece before and after' : 'Starting position of the tracked piece', box: tracked.origin.bbox },
+    { label: 'Indicated arrival position', box: marker.bbox },
+  ];
+  if (!stayed) focus.push({ label: 'Observed position of the tracked piece', box: actual.bbox });
+  return observedTrackedRegions(frames, returned, focus);
+}
+
 export function compareUnobservedPreview(x: ReadOffer, before: NativeObservation, returned: NativeRows, frames: readonly NativeRows[]) {
   const tracked = previewBodies(x, before), marker = previewMarker(x, before);
   if (!tracked || returned[tracked.origin.bbox[3]]?.[tracked.origin.bbox[2]] === undefined) return undefined;
