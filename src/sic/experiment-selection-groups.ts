@@ -1,5 +1,5 @@
 import type { NativeSelectionGroup } from '../logos-engine/v6-native-types.ts';
-import { coveragePlanGroup, evidencedPlanGroup, recurrentExperimentGroup, transferredPreviewGroup } from './experiment-arbitration.ts';
+import { continuePreparedControlGroup, coveragePlanGroup, evidencedPlanGroup, recurrentExperimentGroup, transferredPreviewGroup } from './experiment-arbitration.ts';
 import { observedPressureRecoveryGroup, projectedPublicEffectsGroup, publicInputExplorationId } from './public-input-exploration.ts';
 import { compositionFamily, cycleGroup, exhaustedGroup, followCompositionGroup, composeAtReturnGroup } from './test-observed-compositions.ts';
 import { preparedEffectsId } from './test-prepared-effects.ts';
@@ -19,6 +19,8 @@ export function planningGroupsWithExperiments(groups: readonly NativeSelectionGr
     if (group.id !== observedPressureRecoveryGroup && group.id !== 'explore_available_inputs') return group;
     const entries = group.families.map((id, i) => ({ id, entry: group.entryPoints?.[i] ?? null }));
     if (group.id === observedPressureRecoveryGroup) {
+      // Give the confirmed experiment its next measurement after the leading contact guard.
+      entries.splice(1, 0, { id: preparedEffectsId, entry: continuePreparedControlGroup });
       entries.push({ id: verifyMarkedLatticeId, entry: continueMarkedField }, { id: learnMarkedLatticeId, entry: continueMarkedField });
       entries.push({ id: catalogueComparisonId, entry: continueCatalogueViewsGroup });
       entries.push({ id: verifyPanelConfigurationId, entry: continuePanelChainGroup });

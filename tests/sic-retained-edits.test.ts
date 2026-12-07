@@ -5,7 +5,7 @@ import { transferDisplacement } from '../src/sic/instrument-sites.ts';
 import { compareSiteArms } from '../src/sic/instrument-experiment.ts';
 import { newRetainedMemory, recordRetained, type RetainedTrial } from '../src/sic/retained-edits.ts';
 import { explainPreparedControl, reviewPreparedControl } from '../src/sic/prepared-control-explanation.ts';
-import type { Memory } from '../src/sic/preparation-experiments.ts';
+import { continuePreparedControl, sceneKey, type Memory } from '../src/sic/preparation-experiments.ts';
 import type { NativeObservation } from '../src/logos-engine/v6-native-types.ts';
 import type { XY } from '../src/sic/access-terrain.ts';
 
@@ -15,6 +15,7 @@ test('retaining a preparation-independent edit predicts the return before the in
     operand = [[0, 1, 0, 2]],
     destination = [[1, 0, 0, 2]];
   const m = {
+    epoch: 1,
     retained: newRetainedMemory(),
     turns: 15,
     edges: [
@@ -36,12 +37,18 @@ test('retaining a preparation-independent edit predicts the return before the in
     prediction: null,
   };
   const at = (revision: number) =>
-    ({ level_epoch: 'e', state: 'PLAYING', levels_completed: 0, revision }) as NativeObservation;
+    ({ level_epoch: 1, state: 'PLAYING', levels_completed: 0, revision, frame_hash: 'prepared',
+      observation_ref: `trial:${revision}`, available_action_refs: ['ACTION3'] }) as NativeObservation;
   const explanation = explainPreparedControl({ b: start.entry.b.cmd, retained: start }, at(6));
   assert.match(explanation?.why ?? '', /stayed the same after Click at row 1, column 4.*Right changed the arrangement/);
   const probe = recordRetained(m, start, at(6), at(7), site, operand, 2);
   assert.equal(probe.detail.forecast?.image, imageKey(destination));
   const returning = m.retained!.active!;
+  m.scenes = [sceneKey(at(7))];
+  const inputs = [{ action_ref: 'ACTION3', data: {} }];
+  assert.equal(continuePreparedControl(m, at(7), operand, inputs)?.b, 'ACTION3');
+  assert.equal(continuePreparedControl(m, at(8), operand, inputs), null);
+  assert.equal(continuePreparedControl(m, at(7), operand, []), null);
   assert.match(explainPreparedControl({ b: 'ACTION3', retained: returning }, at(7))?.expected ?? '',
     /starting arrangement returns with the added change still in place/);
   const returned = recordRetained(m, returning, at(7), at(8), operand, destination, 3);

@@ -3,6 +3,7 @@ import type { LocalForecast } from './prospective-local-use.ts';
 
 export const coveragePlanGroup='test_or_continue_a_grounded_coverage_plan';
 export const evidencedPlanGroup = 'continue_or_test_a_witnessed_effect';
+export const continuePreparedControlGroup = 'continue_the_verified_control_comparison';
 export const transferredPreviewGroup = 'revalidate_transferred_preview_after_grounded_mechanics';
 export const recurrentExperimentGroup = 'experiment_after_unproductive_returns';
 
