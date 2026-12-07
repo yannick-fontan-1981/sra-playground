@@ -278,6 +278,14 @@ test('a unique group of outlined sites can be tested with more actors than sites
     const entry = await game.observed();
     await family.propose(entry.observation,entry.packet.frame_rows,[],30);
     assert.deepEqual(family.state().goals,['4,4','6,6']);
+    const previous = family.state();
+    const reduced = createObservedActorComposition();
+    // A temporary change of control leaves only one actor recognizable on the new frame.
+    reduced.restore({ ...previous, shape: { ...previous.shape, inks: [inks[0]!] } });
+    const solo = habitat(pitch, [inks[0]!], motors, 'activation', { loadPositions: [], destinationGroups: [sites] });
+    const single = await solo.observed();
+    await reduced.propose(single.observation, single.packet.frame_rows, [], 30);
+    assert.deepEqual(reduced.state().goals, ['4,4','6,6']);
     const rival = habitat(pitch,inks,motors,'activation',{ loadPositions: [], destinationGroups: [sites,[[7,3],[7,5]]] });
     const changed = await rival.observed();
     await family.propose(changed.observation,changed.packet.frame_rows,[],30);

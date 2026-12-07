@@ -25,6 +25,7 @@ export interface FrameContactTrial {
   readonly actor: NativeBox;
   readonly target: NativeBox;
   readonly highlight: number;
+  readonly peerCount?: number;
   readonly targetColors: readonly number[];
   readonly distance: number;
   readonly alternatives: typeof alternatives;
@@ -49,9 +50,10 @@ export function findFrameContactTrial(rows: NativeRows, palette: readonly string
   const activeBody = [...cursor.motif.colors].filter(color => color !== floor.color && color !== cursor.highlight);
   // A highlight over the same body colors can be another appearance of the same sprite.
   // Require evidence of a distinct similar actor before trying this opening on its behalf.
-  if (!activeBody.length || !roles.selectable.some(motif => motif !== cursor.motif
+  const peers = roles.selectable.filter(motif => motif !== cursor.motif
     && activeBody.every(color => !motif.colors.has(color))
-    && silhouette(motif.pixels).every((ink, index) => ink === activeSilhouette[index]))) return null;
+    && silhouette(motif.pixels).every((ink, index) => ink === activeSilhouette[index]));
+  if (!activeBody.length || !peers.length) return null;
   const [x, y] = cursor.motif.position;
   const actor: NativeBox = [x, y, x + grid.cellWidthPx - 1, y + grid.cellHeightPx - 1];
   const neighbours = directions.flatMap(({ action_ref, dx, dy }) => {
@@ -62,7 +64,7 @@ export function findFrameContactTrial(rows: NativeRows, palette: readonly string
     const colors = [...new Set(pixels.filter(color => color !== floor.color))];
     if (!pixels.includes(floor.color) || !colors.length || colors.every(color => color === roles.wall?.color)) return [];
     return [{ actor, target, highlight: cursor.highlight, targetColors: colors, distance: 1, alternatives,
-      actionRef: action_ref, floor: floor.color, dx: moveX, dy: moveY }];
+      peerCount: peers.length, actionRef: action_ref, floor: floor.color, dx: moveX, dy: moveY }];
   });
   const [candidate] = neighbours;
   return candidate && neighbours.length === 1 && allowed.includes(candidate.actionRef) ? candidate : null;
@@ -128,7 +130,7 @@ function assessFollowUp(state: FollowUp, index: number, first: NativeRows, secon
 const samePixels = (a: readonly number[], b: readonly number[]) => a.length === b.length && a.every((value, i) => value === b[i]);
 
 export function createFrameContactTrial(): NativeFamily<ContactProposal> {
-  let exploration: ExplorationScene | null = null;
+  let exploration: (ExplorationScene & { openingPeers?: number }) | null = null;
   let pressureMemory: PressureMemory | null = null;
   let pressureCircuit: PressureCircuit | null = null;
   let mechanisms: readonly ObservedMechanism[] = [];
@@ -168,9 +170,15 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
     observedMechanisms: () => mechanisms.filter(witness => witness.effect !== 'translate_actor'
       || mechanisms.some(role => ['push_object', 'pull_object'].includes(role.effect)
         && witness.subject.join() === role.subject.join())),
-    proposeInGroup(group, observation, rows, inputs, remaining) {
-      if (group === observedPressureRecoveryGroup
-        && (exploration?.epoch !== observation.level_epoch || !exploration.alignment?.traversal) && !circuitFor(observation, rows)) return null;
+    async proposeInGroup(group, observation, rows, inputs, remaining) {
+      if (group === observedPressureRecoveryGroup && !circuitFor(observation, rows)) {
+        const scene = exploration?.epoch === observation.level_epoch ? exploration : null;
+        if (!scene?.alignment?.traversal && (scene?.openingPeers ?? 0) < 2) {
+          if (observation.revision !== 1) return null;
+          const opening = await family.propose(observation, rows, inputs, remaining);
+          return opening && !isFollowUp(opening) && (opening.frameContactTrial.peerCount ?? 0) >= 2 ? opening : null;
+        }
+      }
       return family.propose(observation, rows, inputs, remaining);
     },
     async propose(observation: NativeObservation, rows, _inputs, remaining) {
@@ -349,7 +357,7 @@ export function createFrameContactTrial(): NativeFamily<ContactProposal> {
           floor: discoveries.floor, highlight: proposal.frameContactTrial.highlight,
           grid: discoveries.grid, plateRef: after.observation_ref };
       }
-      exploration = discoveries ? { agenda: discoveries.agenda, grid: discoveries.grid, floor: discoveries.floor,
+      exploration = discoveries ? { openingPeers: proposal.frameContactTrial.peerCount, agenda: discoveries.agenda, grid: discoveries.grid, floor: discoveries.floor,
         currentActor: discoveries.currentActor, actorMarks: discoveries.actorMarks, highlight: proposal.frameContactTrial.highlight,
         epoch: after.level_epoch, attempted: [], footholds: [],
         ...(discoveries.crossings[0] && discoveries.destinations.length ? { alignment: {

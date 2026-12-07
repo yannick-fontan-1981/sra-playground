@@ -18,6 +18,11 @@ type Grid = {
   columns: number;
   rows: number;
 };
+type JointMotion = { reach: number; evidence: string } | { radius: number; refs: string[] };
+
+export function measuredJointMotion(law: JointMotion) {
+  return 'reach' in law ? law : { reach: law.radius, evidence: law.refs[law.refs.length - 1]! };
+}
 export type Motion = { dx: number; dy: number; ref: string };
 export type PieceRelation = {
   x: number;
@@ -46,11 +51,11 @@ export type Coverage = {
   denied: Record<string, true>;
   discovery?: string;
   testContacts?: boolean;
+  jointMotion?: Partial<Record<TransportSide, JointMotion>>;
   prepareStance?: boolean;
   pullCandidate?: TransportSide;
   peerPush?: Partial<Record<TransportSide, string>>;
   refusedPeerPush?: Partial<Record<TransportSide, string>>;
-  jointMotion?: Partial<Record<TransportSide, { reach: number; evidence: string }>>;
   opening?: string;
   plan?: TransportStep[];
 };
@@ -309,7 +314,6 @@ export function readCoverage(
 }
 export const maintained = (c: Coverage, s: TransportState) =>
   c.controls.every((n) => s.pieces.includes(n));
-
 export function coverageGateChanged(c: Coverage, rows: NativeRows, state: TransportState): boolean | undefined {
   if (state.subjects.includes(c.gate) || state.pieces.includes(c.gate)) return;
   const tile = tiles(c.grid, rows)[c.gate];
@@ -348,14 +352,6 @@ export function observeCoverage(
     c.tried[poseId(before) + '/' + op] = true;
     const dx = (end % cols) - (start % cols),
       dy = Math.floor(end / cols) - Math.floor(start / cols);
-    const peerStart = before.subjects[peer], peerEnd = after.subjects[peer];
-    if (side === after.active && Math.abs(dx) + Math.abs(dy) === 1 && end !== peerStart
-      && peerEnd !== peerStart && peerEnd === neighbor(c.grid, peerStart, dx, dy)) {
-      const reach = Math.max(Math.abs(start % cols - peerStart % cols),
-        Math.abs(Math.floor(start / cols) - Math.floor(peerStart / cols)));
-      const witnessed = c.jointMotion ??= {};
-      if ((witnessed[side]?.reach ?? 0) < reach) witnessed[side] = { reach, evidence: ref };
-    }
     const motor = c.motors[op],
       touch =
         motor &&
@@ -371,11 +367,19 @@ export function observeCoverage(
       )
         (c.refusedPeerPush ??= {})[side] = ref;
     }
-    if (
-      side === after.active &&
-      before.subjects[peer] === after.subjects[peer] &&
-      Math.abs(dx) + Math.abs(dy) === 1
-    ) {
+    const peerFrom = before.subjects[peer];
+    const peerTo = after.subjects[peer];
+    const peerStationary = peerFrom === peerTo;
+    const movedTogether = peerTo === neighbor(c.grid, peerFrom, dx, dy);
+    if (side === after.active && Math.abs(dx) + Math.abs(dy) === 1 && (peerStationary || movedTogether)) {
+      if (movedTogether && end !== peerFrom) {
+        const x = Math.abs(start % cols - peerFrom % cols);
+        const y = Math.abs(Math.floor(start / cols) - Math.floor(peerFrom / cols));
+        const samples = (c.jointMotion ??= {});
+        const previous = samples[side];
+        const reach = Math.max(x, y);
+        if (!previous || reach > measuredJointMotion(previous).reach) samples[side] = { reach, evidence: ref };
+      }
       c.motors[op] = { dx, dy, ref };
       const data = c.observations[side];
       for (const p of before.pieces) {
@@ -404,9 +408,7 @@ export function observeCoverage(
       }
     }
   }
-  if (coverageOpeningObserved(c, before, after, b, a)) {
-    c.opening = ref;
-  }
+  if (coverageOpeningObserved(c, before, after, b, a)) c.opening = ref;
   if (f) {
     if (f.purpose === 'measure_direction_for_coverage')
       return c.motors[op]

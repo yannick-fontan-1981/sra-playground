@@ -11,7 +11,7 @@ import type {
 } from './v6-agent-protocol.ts';
 import type { KnowledgeMemory } from '../logos-engine/kernel.ts';
 import { immutableJson } from '../logos-engine/canonical.ts';
-import { isSicLevelRecovery, sicObservedGameOver, sicObservedMotionCycle, sicObservedWeightShortage, sicObservedUnplannedMaterialLoss } from '../logos-engine/v6-native-types.ts';
+import { isSicLevelRecovery, sicObservedGameOver, sicObservedMotionCycle, sicObservedWeightShortage, sicObservedUnplannedMaterialLoss, sicObservedRecoverableSupportRoute } from '../logos-engine/v6-native-types.ts';
 
 export { BrowserV6WorkerClient } from './v6-agent-client.ts';
 
@@ -477,6 +477,7 @@ export class BrowserV6Agent {
     const reason = this.pending?.reason;
     this.state('acting', automatic ? reason === sicObservedGameOver ? 'Resetting after the observed game over…'
       : reason === sicObservedWeightShortage ? 'Resetting to recover a movable weight for the observed gate…'
+      : reason === sicObservedRecoverableSupportRoute ? 'Resetting to reuse the observed support route from the level entrance…'
       : reason === sicObservedMotionCycle ? 'Resetting after repeated movement without progress…'
       : reason === sicObservedUnplannedMaterialLoss ? 'Resetting to recover the lost movable material…'
       : 'Resetting after an observed placement deadlock…' : 'Resetting the current level…');

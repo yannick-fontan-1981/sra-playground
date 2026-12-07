@@ -1,3 +1,6 @@
+import { closeParallelTranslation } from './parallel-translation.ts';
+import { minimumAssignment } from './minimum-assignment.ts';
+
 /** Bounded counterfactual search for a movable relay and opposing gates.
  * This module receives a visible scene and control hypotheses. Only the caller
  * can release a command, after binding it to a fresh observation. */
@@ -8,21 +11,33 @@ export type RelayPlatform = { cell:number; control:number; activeWhenPressed:boo
 type Gate = { cell: number; closedWhenPressed: boolean; control?: number };
 export type RelayModel = {
   floor: Set<number>; water: Set<number>; gates: Gate[]; plate: number | null;
-  goals: number[]; arms: readonly (readonly number[])[]; controls: RelayMotion[][]; capacity: number[]; trigger: string;
+  goals: number[]; orderedGoals?:number[]; cargoGoal?:boolean; arms: readonly (readonly number[])[]; controls: RelayMotion[][]; capacity: number[]; trigger: string;
+  exchanges?: ({actor?:string; cargo?:string; bent?:string}|undefined)[];
+  refuted?: ReadonlySet<string>;
+  refutedTransitions?: ReadonlySet<string>;
   unoccupiedControls?: number[];
   heldLoadControls?: number[];
   pull?: boolean[];
-  refutedTransitions?: ReadonlySet<string>;
-  exchanges?: readonly ({actor?:string; cargo?:string; bent?:string}|undefined)[];
+  parallel?: (number | undefined)[];
+  jointMotion?: readonly ({ peerReach: number; pieceReach: number } | undefined)[];
+  mobileSupports?: (number | undefined)[];
+  jointActorsRequireSupport?: boolean;
+  rayTransparent?: ReadonlySet<number>;
+  trialSupport?: boolean;
+  trialSubjectMotion?: boolean;
+  allowIntermediatePeerPush?: boolean;
   nearestReflection?: boolean;
   finishAtPlate?: boolean;
   settleSubjectOnControl?: boolean;
   keepSubjectOnControl?: boolean;
   activeActor?: number;
   linkedControls?: boolean;
+  observedPistons?: Readonly<Record<number,number>>;
+  sinkingSubjects?:boolean;
+  observedLoadSupport?:boolean;
+  cancelAdjacentSubjects?:boolean;
   trialControl?: number;
   trialWeightOnly?: boolean;
-  jointMotion?: readonly ({ peerReach: number; pieceReach: number } | undefined)[];
   guidingControls?: number[];
   platforms?: RelayPlatform[];
   heldBy?: {actor:number; cell:number};
@@ -36,18 +51,35 @@ export { occupied as relayControlOccupied };
 export const relayControlWeighted = (s:RelayState,cell:number) => s.reflectors.includes(cell)||s.loads.includes(cell)||!!s.subjects?.includes(cell);
 const pressed = (s:RelayState,plate:number|null) => plate!==null&&occupied(s,plate);
 export const relayGateClosed = (gate:Gate,s:RelayState,plate:number|null) => gate.closedWhenPressed===pressed(s,gate.control??plate);
-const blocked = (m:RelayModel,s:RelayState,p:number) => !m.floor.has(p)&&!m.water.has(p)
-  ||m.gates.some(gate=>gate.cell===p&&relayGateClosed(gate,s,m.plate));
+
+/** The gate can remain unmeasured only for a witnessed local translation that leaves it untouched. */
+export function relayTranslationIndependentOfGate(step:RelayStep,gate:Gate,plate:number|null,witnessedAxis:number|undefined):boolean {
+  const from=step.before.actors[step.actor], to=step.after.actors[step.actor];
+  if (witnessedAxis===undefined||![1,64].includes(Math.abs(witnessedAxis))||step.projected.length) return false;
+  if (from===undefined||to===undefined||to-from!==witnessedAxis) return false;
+  if (relayGateClosed(gate,step.before,plate)!==relayGateClosed(gate,step.after,plate)) return false;
+  return [step.before,step.after].every(pose=>!occupied(pose,gate.cell)&&!pose.supports.includes(gate.cell));
+}
+
+const closedGate = (m:RelayModel,s:RelayState,p:number) => m.gates.some(gate=>gate.cell===p&&relayGateClosed(gate,s,m.plate));
+const blocked = (m:RelayModel,s:RelayState,p:number) => !m.floor.has(p)&&!m.water.has(p) || closedGate(m,s,p);
+const blocksRay = (m:RelayModel,s:RelayState,p:number) =>
+  !m.floor.has(p) && !m.water.has(p) && !m.rayTransparent?.has(p) || closedGate(m,s,p);
 export const relayPlatformAvailable=(mark:RelayPlatform,s:RelayState)=>occupied(s,mark.control)===mark.activeWhenPressed;
 const stands = (m:RelayModel,s:RelayState,p:number) => m.floor.has(p)||s.supports.includes(p)
   ||!!m.platforms?.some(mark=>mark.cell===p&&relayPlatformAvailable(mark,s));
 const sorted=(xs:number[])=>xs.sort((a,b)=>a-b);
 const signature=(s:RelayState)=>[...s.actors,-1,...s.reflectors,-1,...s.loads,-1,...s.supports,-1,...(s.subjects??[])].join(',');
+export function relayTransitionKey(state: RelayState, actor: number, action: string, after?: RelayState) {
+  return JSON.stringify(after ? [signature(state), actor, action, signature(after)] : [signature(state), actor, action]);
+}
 const solved=(m:RelayModel,s:RelayState)=>m.trialControl!==undefined?(m.trialWeightOnly?relayControlWeighted(s,m.trialControl):occupied(s,m.trialControl))
   :m.settleSubjectOnControl&&m.plate!==null?!!s.subjects?.includes(m.plate)
-  :m.finishAtPlate&&m.plate!==null?s.actors.includes(m.plate):m.goals.every(goal=>s.actors.includes(goal));
+  :m.finishAtPlate&&m.plate!==null?s.actors.includes(m.plate)
+  :m.cargoGoal?m.goals.every(goal=>s.loads.includes(goal))
+  :m.orderedGoals?m.orderedGoals.every((goal,index)=>s.actors[index]===goal):m.goals.every(goal=>s.actors.includes(goal));
 
-function shift(m:RelayModel,before:RelayState,moves:ReadonlyMap<number,number>) {
+function shift(m:RelayModel,before:RelayState,moves:ReadonlyMap<number,number>,supportMoves?:ReadonlyMap<number,number>) {
   const position=(cell:number)=>moves.get(cell)??cell;
   const reflectors=before.reflectors.map(position);
   // Indistinguishable reflectors share a slot ordering even after displacement.
@@ -57,28 +89,51 @@ function shift(m:RelayModel,before:RelayState,moves:ReadonlyMap<number,number>) 
     if(end-first>1)reflectors.splice(first,end-first,...sorted(reflectors.slice(first,end)));
     first=end;
   }
-  const after:RelayState={actors:before.actors.map(position),loads:before.loads.map(position),reflectors,supports:[...before.supports],
+  const after:RelayState={actors:before.actors.map(position),loads:before.loads.map(position),reflectors,
+    supports:before.supports.map(cell=>supportMoves?.get(cell)??cell),
     ...(before.subjects?{subjects:sorted(before.subjects.map(position))}:{})};
   if(m.heldBy&&after.actors[m.heldBy.actor]!==m.heldBy.cell)return;
   if(m.keepSubjectOnControl&&m.plate!==null&&!after.subjects?.includes(m.plate))return;
-  // An untested body may be hazardous on contact. Use non-contact transport
-  // and keep both cursors clear until an observation supports a closer move.
+  if(m.sinkingSubjects&&after.subjects)after.subjects=after.subjects.filter(p=>stands(m,after,p));
+  // Keep both actors clear of unclassified mobile bodies.
   if(after.subjects?.some(p=>!stands(m,after,p)||after.actors.some(actor=>p===actor||[1,-1,64,-64].includes(p-actor))))return;
+  if(m.cancelAdjacentSubjects&&after.subjects)
+    after.subjects=after.subjects.filter(p=>!after.subjects!.some(q=>[1,-1,64,-64].includes(p-q)));
   if(m.unoccupiedControls?.some(cell=>occupied(after,cell)))return;
   if(m.heldLoadControls?.some(cell=>!after.loads.includes(cell)))return;
   if(!after.actors.every(p=>stands(m,after,p))||!after.reflectors.every(p=>stands(m,after,p)))return;
-  if(m.platforms&&after.loads.some(p=>!stands(m,after,p)&&!m.platforms!.some(mark=>mark.cell===p&&relayPlatformAvailable(mark,before))))return;
+  if(m.platforms&&!m.observedLoadSupport&&after.loads.some(p=>!stands(m,after,p)&&!m.platforms!.some(mark=>mark.cell===p&&relayPlatformAvailable(mark,before))))return;
   after.loads=after.loads.filter(p=>{
     if(stands(m,after,p))return true;
     if(m.water.has(p))after.supports.push(p);
     return false;
   });
-  // Shutting a gate is admitted only when nothing would be struck. The
-  // observed circuit family handles actuator contacts separately.
-  if(m.gates.some(g=>occupied(after,g.cell)&&relayGateClosed(g,after,m.plate)&&!relayGateClosed(g,before,m.plate)))return;
+  const closing=m.gates.filter(g=>occupied(after,g.cell)&&relayGateClosed(g,after,m.plate)&&!relayGateClosed(g,before,m.plate));
+  for(const gate of closing){
+    const axis=m.observedPistons?.[gate.cell];
+    if(axis===undefined)return;
+    // A piston hypothesis can move a verified load. Other struck bodies
+    // require a separate contact model and cannot authorize this projection.
+    if(!after.loads.includes(gate.cell))return;
+    let destination=gate.cell+axis;
+    while(after.loads.includes(destination))destination+=axis;
+    if(blocked(m,after,destination)||occupied(after,destination))return;
+    after.loads=after.loads.filter(cell=>cell!==gate.cell);
+    if(stands(m,after,destination))after.loads.push(destination);
+    else if(m.water.has(destination))after.supports.push(destination);
+  }
   after.loads=sorted(after.loads);
   after.supports=sorted(after.supports);
   return after;
+}
+
+export const forecastRelayReflection = (model:RelayModel,state:RelayState):number[] => reflection(model,state)?.keys??[];
+
+export function projectRelayReflection(model: RelayModel, before: RelayState, actor: number): RelayStep | undefined {
+  if (!model.trigger) return undefined;
+  const result = reflection(model, before);
+  if (!result || model.refutedTransitions?.has(relayTransitionKey(before, actor, model.trigger, result.state))) return undefined;
+  return { actor, action: model.trigger, before, after: result.state, projected: result.keys };
 }
 
 function reflection(m:RelayModel,s:RelayState):{state:RelayState;keys:number[]}|undefined {
@@ -91,7 +146,7 @@ function reflection(m:RelayModel,s:RelayState):{state:RelayState;keys:number[]}|
       let origin=reflector, destination=reflector;
       for(let i=0;i<25;i++){
         origin+=from; destination+=to;
-        if(blocked(m,s,origin)||s.reflectors.includes(origin))break;
+        if(blocksRay(m,s,origin)||s.reflectors.includes(origin))break;
         if(!occupied(s,origin))continue;
         candidates.push({origin,destination,span:i+1,outgoing:to});
         break;
@@ -102,7 +157,7 @@ function reflection(m:RelayModel,s:RelayState):{state:RelayState;keys:number[]}|
       if(m.nearestReflection&&span!==nearest)continue;
       if(!stands(m,s,destination)&&s.actors.includes(origin))return;
       for(let p=reflector+outgoing;;p+=outgoing){
-        if(blocked(m,s,p)||s.reflectors.includes(p))return;
+        if(blocksRay(m,s,p)||s.reflectors.includes(p))return;
         ray.add(p);
         if(p===destination)break;
       }
@@ -117,86 +172,99 @@ function reflection(m:RelayModel,s:RelayState):{state:RelayState;keys:number[]}|
   if(state)return {state,keys:[...transfers.values()]};
 }
 
-export const forecastRelayReflection = (model:RelayModel,state:RelayState):number[] => reflection(model,state)?.keys??[];
+export const relayReflectionTargets=(model:RelayModel,state:RelayState)=>reflection(model,state)?.keys??[];
 
-export function projectRelayReflection(model: RelayModel, before: RelayState, actor: number): RelayStep | undefined {
-  if (!model.trigger) return undefined;
-  const result = reflection(model, before);
-  if (!result || model.refutedTransitions?.has(relayTransitionKey(before, actor, model.trigger, result.state))) return undefined;
-  return { actor, action: model.trigger, before, after: result.state, projected: result.keys };
+function translateUnoccupiedSupports(model:RelayModel,pose:RelayState,at:number,axis:number,radius:number) {
+  const moves=new Map<number,number>();
+  for(const source of pose.supports){
+    const landing=source+axis;
+    const distance=Math.max(Math.abs(source%64-at%64),Math.abs((source>>6)-(at>>6)));
+    if(distance<=radius&&source!==at+axis&&!occupied(pose,source)
+      &&model.water.has(landing)&&!closedGate(model,pose,landing)) moves.set(source,landing);
+  }
+  return closeParallelTranslation(new Set(pose.supports),moves);
 }
 
-function jointMoves(model: RelayModel, state: RelayState, start: number, axis: number,
-  ranges: NonNullable<RelayModel['jointMotion']>[number]) {
-  const moving = new Map([[start, start + axis]]);
-  if (!ranges) return moving;
-  for (const [cells, reach] of [[state.actors, ranges.peerReach], [state.loads, ranges.pieceReach]] as const) {
-    for (const cell of cells) {
-      const horizontal = Math.abs(cell % 64 - start % 64);
-      const vertical = Math.abs(Math.floor(cell / 64) - Math.floor(start / 64));
-      const destination = cell + axis;
-      if (cell !== start && Math.max(horizontal, vertical) <= reach
-        && !blocked(model, state, destination) && stands(model, state, destination)) moving.set(cell, destination);
-    }
-  }
-  for (;;) {
-    const blockedOrigins = [...moving].filter(([, destination]) => occupied(state, destination) && !moving.has(destination));
-    if (!blockedOrigins.length) return moving;
-    for (const [origin] of blockedOrigins) moving.delete(origin);
-  }
-}
-
-export const relayTransitionKey = (before: RelayState, actor: number, command: string, after: RelayState) =>
-  JSON.stringify([signature(before),actor,command,signature(after)]);
-function branches(model:RelayModel,origin:RelayState, keepPrepared=false):Branch[] {
+function branches(model:RelayModel,origin:RelayState, keepPrepared=false, single=false):Branch[] {
   const out:Branch[]=[];
   for(const [actor,start] of origin.actors.entries()){
     const paths=new Map<number,RelayStep[]>([[start,[]]]);
     const controls=model.controls[actor]!;
     for(const [at,path] of paths) {
       const s=path.at(-1)?.after??origin;
+      // All candidates here share the same pose and actor. Build that part
+      // of the persisted refutation key once, independently of the command.
+      const refutedPrefix=model.refuted?.size?JSON.stringify([signature(s),actor]).slice(0,-1)+',':undefined;
+      const refuted=(action:string)=>refutedPrefix!==undefined&&model.refuted!.has(refutedPrefix+JSON.stringify(action)+']');
+      const allowsPrediction = (action: string, after: RelayState) => {
+        if (!model.refuted?.size && !model.refutedTransitions?.size) return true;
+        const key = relayTransitionKey(s, actor, action, after);
+        return !model.refuted?.has(key) && !model.refutedTransitions?.has(key);
+      };
       const emit=(action:string,after:RelayState,projected:number[]=[])=>{
-        if (!model.refutedTransitions?.has(relayTransitionKey(s,actor,action,after))) out.push({state:after,steps:[...path,{actor,action,before:s,after,projected}]});
+        if (!allowsPrediction(action, after)) return;
+        out.push({state:after,steps:[...path,{actor,action,before:s,after,projected}]});
       };
       const pressureChanged=pressed(origin,model.plate)!==pressed(s,model.plate)||model.gates.some(gate=>
-        gate.control!==undefined&&pressed(origin,gate.control)!==pressed(s,gate.control));
-      if(path.length&&(pressureChanged||model.goals.includes(at)||model.observedTargets?.includes(at))){
+        gate.control!==undefined&&pressed(origin,gate.control)!==pressed(s,gate.control))
+        ||!!model.platforms?.some(platform=>pressed(origin,platform.control)!==pressed(s,platform.control));
+      if(path.length&&(pressureChanged||model.trialControl===at||model.goals.includes(at)||model.observedTargets?.includes(at))){
         out.push({state:s,steps:path});
         if(pressureChanged||solved(model,s))continue;
       }
-      const reflected=model.trigger?reflection(model,s):undefined;
+      const reflected=model.trigger&&!refuted(model.trigger)?reflection(model,s):undefined;
       if(reflected)emit(model.trigger,reflected.state,reflected.keys);
       for(const {action,axis} of controls){
+        if(refuted(action))continue;
         const dest=at+axis;
         if(blocked(model,s,dest))continue;
+        const supportRadius=model.mobileSupports?.[actor];
+        const supportMoves=supportRadius===undefined?undefined:translateUnoccupiedSupports(model,s,at,axis,supportRadius);
+        const radius = model.parallel?.[actor];
         const ranges = model.jointMotion?.[actor];
-        if (ranges) {
-          const moving = jointMoves(model, s, at, axis, ranges);
-          if (moving.size > 1 && moving.has(at)) {
-            const after = shift(model, s, moving);
-            if (after) emit(action, after);
+        if (radius !== undefined || ranges) {
+          const moves = new Map([[at,dest]]);
+          for (const body of [...s.actors, ...s.loads, ...(model.trialSubjectMotion ? s.subjects??[] : [])]) {
+            if (body === at) continue;
+            const dx = Math.abs(body % 64 - at % 64);
+            const dy = Math.abs(Math.floor(body / 64) - Math.floor(at / 64));
+            const landing = body+axis;
+            const supportExperiment = model.trialSupport && s.loads.includes(body) && model.water.has(landing);
+            const coupledLanding = model.jointActorsRequireSupport && s.actors.includes(body) && model.water.has(landing);
+            // A coupled body can enter the motion closure before its landing
+            // is checked. It may invalidate the whole transition.
+            const reach = ranges ? (s.loads.includes(body) ? ranges.pieceReach : ranges.peerReach) : radius!;
+            if (Math.max(dx,dy) <= reach && !blocked(model,s,landing)
+              && (stands(model,s,landing) || supportExperiment || coupledLanding)) {
+              moves.set(body,landing);
+            }
+          }
+          const moving = closeParallelTranslation(new Set([...s.actors,...s.loads,...s.reflectors,...(s.subjects??[])]), moves);
+          if (!moving.has(at)) continue;
+          if (moving.size > 1 || supportMoves?.size) {
+            const jointly = shift(model,s,moving,supportMoves);
+            if (jointly) emit(action,jointly);
             continue;
           }
         }
         const exchange=model.exchanges?.[actor];
         if(exchange){
           let target:number|undefined, ray=axis;
-          const visited = new Set<string>();
+          const visited=exchange.bent?new Set<string>():undefined;
           for(let cell=dest;!blocked(model,s,cell);cell+=ray){
             const mirror=s.reflectors.indexOf(cell);
             if(mirror>=0){
               if(!exchange.bent)break;
               const mark=cell+':'+ray, arms=model.arms[mirror]!;
-              const turn = arms.includes(-ray) ? arms.find(arm => arm !== -ray) : undefined;
-              if (visited.has(mark) || turn === undefined) break;
-              visited.add(mark);
-              ray = turn;
+              if(visited!.has(mark)||!arms.includes(-ray))break;
+              visited!.add(mark);
+              ray=arms.find(arm=>arm!==-ray)!;
               continue;
             }
             if(occupied(s,cell)){target=cell;break;}
           }
           if(target!==undefined){
-            if(s.actors.includes(target)?exchange.actor:s.loads.includes(target)&&exchange.cargo){
+            if(s.actors.includes(target)?exchange.actor:(s.loads.includes(target)||!!model.sinkingSubjects&&s.subjects?.includes(target))&&exchange.cargo){
               const exchanged=shift(model,s,new Map([[at,target],[target,at]]));
               if(exchanged)emit(action,exchanged);
             }
@@ -207,13 +275,13 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false):Branch
           const moves=new Map([[at,dest]]);
           let p=dest, count=0;
           for(;occupied(s,p)&&count<model.capacity[actor]!;p+=axis){
-            if(s.actors.includes(p)?!model.goals.includes(p+axis):keepPrepared)break;
+            if(s.actors.includes(p)?!model.allowIntermediatePeerPush&&!model.goals.includes(p+axis):keepPrepared)break;
             if(blocked(model,s,p+axis))break;
             moves.set(p,p+axis);
             count++;
           }
           if(!count||occupied(s,p))continue;
-          const pushed=shift(model,s,moves);
+          const pushed=shift(model,s,moves,supportMoves);
           if(pushed)emit(action,pushed);
           continue;
         }
@@ -224,13 +292,21 @@ function branches(model:RelayModel,origin:RelayState, keepPrepared=false):Branch
           if(pulled)emit(action,pulled);
           continue;
         }
-        if(paths.has(dest))continue;
-        const after=shift(model,s,new Map([[at,dest]]));
-        if(after&&!model.refutedTransitions?.has(relayTransitionKey(s,actor,action,after)))paths.set(dest,[...path,{actor,action,before:s,after,projected:[]}]);
+        if(paths.has(dest)&&!supportMoves?.size)continue;
+        const after=shift(model,s,new Map([[at,dest]]),supportMoves);
+        if(after){
+          if(single||supportMoves?.size)emit(action,after);
+          else if (allowsPrediction(action,after)) paths.set(dest,[...path,{actor,action,before:s,after,projected:[]}]);
+        }
       }
     }
   }
   return out;
+}
+
+/** Single public commands of the same transition model used by the macro planner. */
+export function relaySingleSteps(model:RelayModel, state:RelayState) {
+  return branches(model,state,false,true).map(branch=>branch.steps[0]!);
 }
 
 function distanceMap(model: RelayModel, start:number) {
@@ -268,14 +344,44 @@ function relayStances(model:RelayModel){
 
 function bridgeOrdering(model:RelayModel){
   const field=model.goals.map(goal=>distanceMap({...model,floor:new Set([...model.floor,...model.water])},goal));
-  const [left,right]=field;
   return (s:RelayState)=>{
-    const distance=(known:Map<number,number>,cell:number)=>known.get(cell)??50;
-    const [a,b]=s.actors as [number,number];
-    const total=Math.min(distance(left!,a)+distance(right!,b),distance(left!,b)+distance(right!,a));
+    const total=minimumAssignment(model.cargoGoal?s.loads:s.actors,field,50);
     // A new footing changes traversability. Cargo arriving on existing
     // footing remains a load and can subsequently be pushed farther.
     return total*2.6-Math.min(6,s.supports.length)*4;
+  };
+}
+
+/** Rank a route by the footing it still needs, with the currently attested phase held in the layout. */
+function mobileSupportOrdering(model:RelayModel){
+  const terrain=new Set([...model.floor,...model.water]);
+  const distancesByLayout=new Map<string,Map<number,number>[]>();
+  return (pose:RelayState)=>{
+    const active=model.platforms?.filter(platform=>relayPlatformAvailable(platform,pose)).map(platform=>platform.cell)??[];
+    const key=JSON.stringify([pose.supports,active]);
+    let distances=distancesByLayout.get(key);
+    if(!distances){
+      const dry=new Set([...model.floor,...pose.supports,...active]);
+      distances=model.goals.map(goal=>{
+        const distance=new Map([[goal,0]]);
+        const queue:[number,number][]=[[goal,0]];
+        for(let i=0;i<queue.length;i++){
+          const [cell,cost]=queue[i]!;
+          if(distance.get(cell)!==cost)continue;
+          const nextCost=cost+(dry.has(cell)?1:6);
+          for(const axis of [1,-1,64,-64]){
+            const neighbour=cell+axis;
+            if(!terrain.has(neighbour)||nextCost>=(distance.get(neighbour)??Infinity))continue;
+            distance.set(neighbour,nextCost);
+            queue.push([neighbour,nextCost]);
+          }
+        }
+        return distance;
+      });
+      if(distancesByLayout.size>=768)distancesByLayout.delete(distancesByLayout.keys().next().value!);
+      distancesByLayout.set(key,distances);
+    }
+    return minimumAssignment(pose.actors,distances,50)*2.6;
   };
 }
 
@@ -286,9 +392,14 @@ function ordering(model: RelayModel, emphasis:number) {
     const goal=bridgeOrdering(model);
     return (pose:RelayState)=>goal(pose)+model.guidingControls!.filter(control=>!occupied(pose,control)).length*12;
   }
+  if(model.mobileSupports?.some(radius=>radius!==undefined))return mobileSupportOrdering(model);
   // With independent gates, geometric progress can point through a closed
   // circuit. Use observed action costs, including selection, across relays.
-  if(model.linkedControls||model.settleSubjectOnControl)return ()=>0;
+  if(model.linkedControls||model.settleSubjectOnControl){
+    if(model.goals.length<=2||model.settleSubjectOnControl)return ()=>0;
+    const distances=model.goals.map(goal=>distanceMap({...model,floor:new Set([...model.floor,...model.water])},goal));
+    return (pose:RelayState)=>minimumAssignment(pose.actors,distances,50);
+  }
   if(model.keepSubjectOnControl){
     const goal=bridgeOrdering(model);
     // Once the infrastructure is held, favor command cost. A weak distance
@@ -302,12 +413,11 @@ function ordering(model: RelayModel, emphasis:number) {
   }
   if(model.pull?.some(Boolean))return bridgeOrdering(model);
   if(model.plate===null)return bridgeOrdering(model);
-  const [first,second]=model.goals.map(goal=>distanceMap(model,goal));
+  const goals=model.goals.map(goal=>distanceMap(model,goal));
   const dist=(map:Map<number,number>,p:number)=>map.get(p)??50;
-  const goal=(p:number,q:number)=>Math.min(dist(first!,p)+dist(second!,q),dist(first!,q)+dist(second!,p));
   const templates=relayStances(model).map(t=>({...t,mirrorDistance:distanceMap(model,t.mirror),loadDistance:distanceMap(model,t.load)}));
   return (s:RelayState)=>{
-    const total=goal(s.actors[0]!,s.actors[1]!);
+    const total=minimumAssignment(s.actors,goals,50);
     const logistics=Math.min(25,...templates.map(t=>dist(t.mirrorDistance,s.reflectors[0]!)*1.6+
       Math.min(...s.loads.map(load=>dist(t.loadDistance,load)),model.plate!==null&&s.loads.includes(model.plate)?1:25)));
     return total*0.45+logistics*emphasis;
@@ -419,14 +529,12 @@ function unreachableDestinationGroup(model:RelayModel,start:RelayState):RelayDes
 }
 
 export async function findRelayPlan(model:RelayModel,start:RelayState,options:{maxNodes:number; emphasis?:number; yieldControl:()=>Promise<void>;signal?:AbortSignal;
-  onUnreachableDestinations?:(deficit:RelayDestinationDeficit)=>void;
+  singleStep?:boolean; onExhausted?:()=>void; onUnreachableDestinations?:(deficit:RelayDestinationDeficit)=>void;
   objective?: {accept:(pose:RelayState)=>boolean;rank:(pose:RelayState)=>number;admit?:(pose:RelayState)=>boolean}}) {
-  const needsAllDestinations=!options.objective&&model.trialControl===undefined
-    &&(!(model.finishAtPlate||model.settleSubjectOnControl)||model.plate===null);
-  const disconnected=needsAllDestinations?unreachableDestinationGroup(model,start):undefined;
-  if(disconnected){
-    options.onUnreachableDestinations?.(disconnected);
-    return;
+  if (!options.objective && !model.cargoGoal && model.trialControl === undefined
+    && (!(model.finishAtPlate || model.settleSubjectOnControl) || model.plate === null)) {
+    const deficit = unreachableDestinationGroup(model,start);
+    if (deficit) { options.onUnreachableDestinations?.(deficit); return; }
   }
   if(model.trialWeightOnly){
     const direct=directControlSetup(model,start);
@@ -454,7 +562,7 @@ export async function findRelayPlan(model:RelayModel,start:RelayState,options:{m
         if(route)return [...replayPath(node),...route];
       }
     }
-    for(const branch of branches(model,node.branch.state)){
+    for(const branch of branches(model,node.branch.state,false,options.singleStep)){
       if(options.objective?.admit&&!options.objective.admit(branch.state))continue;
       const actor=branch.steps[0]!.actor;
       const selection=model.activeActor!==undefined&&actor!==active?1:0;
@@ -464,4 +572,5 @@ export async function findRelayPlan(model:RelayModel,start:RelayState,options:{m
       enqueue(queue,{branch,parent:node,cost,priority:cost+rank(branch.state)});
     }
   }
+  if(!queue.length&&!options.signal?.aborted)options.onExhausted?.();
 }
