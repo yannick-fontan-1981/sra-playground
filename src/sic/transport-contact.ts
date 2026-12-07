@@ -36,9 +36,12 @@ type TransportPath = ReturnType<typeof exactJointPath>['path'];
 type TransportStart = ReturnType<typeof exactJointPath>['consideredStarts'][number];
 type PlannedPush = { from: NativePoint; to: NativePoint; stance: NativePoint; body: { end: NativePoint } };
 type Proposal = NativeProposal & { geometry: Geometry; route: TransportLeg[]; needId: string; usesRetainedAppearance?: boolean; contactBasis?: ContactBasis };
+type PushWitness = { observationRef: string; filledMark: boolean };
+type ReadPushWitness = (epoch: number, geometry: Geometry) => PushWitness | undefined;
+type TransportFamily = NativeFamily<Proposal> & { readPushWitness: ReadPushWitness };
 type State = { epoch: number; geometry: Geometry | null; evidence: readonly string[]; refuted: string[];
   appearance?: TransportAppearance; usesRetainedAppearance?: boolean; pushRef?: string; inputRefs?: Record<string, string>;
-  pushWitness?: { observationRef: string; filledMark: boolean };
+  pushWitness?: PushWitness;
   strictEntry?: boolean; contactHistory?: ContactHistory; contactBasis?: ContactBasis };
 type Transfer = { completed: number; appearance: TransportAppearance; evidence: string[]; inputRefs: Record<string, string> };
 const empty = (epoch = 0): State => ({ epoch, geometry: null, evidence: [], refuted: [] });
@@ -151,12 +154,21 @@ function explainTransportStarts(choices: TransportStart[], selected: string, ava
   });
 }
 
-export function createSicTransportContact(family = transportContactId): NativeFamily<Proposal> {
+export function createTransportContactFamilies() {
+  const direct = createSicTransportContact(transportContactId, (epoch, geometry) => learned.readPushWitness(epoch, geometry));
+  const learned = createSicTransportContact(learnTransportAccessId, direct.readPushWitness);
+  return { direct, learned };
+}
+
+function createSicTransportContact(family: string, readPeerPush: ReadPushWitness): TransportFamily {
   const learns = family === learnTransportAccessId;
   let state = empty();
   let retained: Transfer | null = null;
   return {
     id: family,
+    readPushWitness(epoch, geometry) {
+      return state.epoch === epoch && state.geometry && sameGeometry(state.geometry, geometry) ? state.pushWitness : undefined;
+    },
     observePublicOutcome(b,a,c,first,second) {
       if(!learns||b.level_epoch!==a.level_epoch||b.levels_completed!==a.levels_completed||b.state!==a.state)return;
       if(state.epoch!==a.level_epoch)state=empty(a.level_epoch);
@@ -322,7 +334,9 @@ export function createSicTransportContact(family = transportContactId): NativeFa
         const remaining = geometry.targets.find(target => !leg.before[1].some(body => equal(body, target)))!;
         const pushedFrom = leg.before[1].find(body => equal(body, leg.predicted[0])
           && !leg.predicted[1].some(next => equal(next, body)));
-        const earlier = state.epoch === before.level_epoch ? state.pushWitness : undefined;
+        const localPush = this.readPushWitness(before.level_epoch, geometry);
+        const peerPush = localPush?.filledMark ? undefined : readPeerPush(before.level_epoch, geometry);
+        const earlier = peerPush?.filledMark ? peerPush : localPush ?? peerPush;
         if (pushedFrom) {
           const focus = [
             { label: 'Controlled piece before the push', box: sprite(geometry, leg.before[0]) },
