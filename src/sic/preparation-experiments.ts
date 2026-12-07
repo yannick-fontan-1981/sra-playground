@@ -345,6 +345,17 @@ function sceneIndex(m: Memory, o: NativeObservation) {
   }
   return i;
 }
+
+export function continuePreparedControl(m: Memory, o: NativeObservation, rows: NativeRows, inputs: readonly NativeCommand[]): Experiment | null {
+  if (m.epoch !== o.level_epoch) return null;
+  const retained = m.retained?.active?.observedAt === o.observation_ref;
+  const transport = m.contexts?.active?.observedAt === o.observation_ref;
+  if (!retained && !transport) return null;
+  const scene = m.scenes.indexOf(sceneKey(o));
+  if (scene < 0) return null;
+  const available = new Set(inputs.map(observedCommandKey));
+  return retained ? offerRetained(m, scene, available) : offerContext(m, o, rows, available, scene);
+}
 const pos = (e: NativeEntity) => e.position.join(',');
 export function measureEffect(
   before: NativeObservation,
