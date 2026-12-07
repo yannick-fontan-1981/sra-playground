@@ -5,7 +5,7 @@ import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { colorName } from './contact-discoveries.ts';
 import { publicActionLabels } from './public-command-label.ts';
 import { measurePhasedSupport, observePhaseStep, phaseAffectedSupport, phaseFootprint, phaseTerrainChanges, planPhasedSupport,
@@ -50,7 +50,8 @@ type Move = { command: NativeCommand; landing: NativePoint | null; floor: number
 type Proposal = NativeProposal & { strategy: Strategy; local: State; move: Move; needId: string; route?: readonly Move[] };
 type PhaseMemory = { epoch: number; scene: PhasedSupport; refs: string[]; lastRef: string; stopped: boolean };
 type PhaseProposal = NativeProposal & { phased: PhaseMemory; step: PhaseStep; needId: string };
-type CarryMemory = { epoch: number; model: CarriedSupport; refs: string[]; lastRef: string; stopped: boolean };
+type RefusedWalk = { from: NativePoint; landing: NativePoint; observationRef: string };
+type CarryMemory = { epoch: number; model: CarriedSupport; refs: string[]; lastRef: string; stopped: boolean; refusedWalk?: RefusedWalk };
 type CarryProposal = NativeProposal & { carried: CarryMemory; carryStep: CarriedStep; needId: string };
 type RemoteProposal = Proposal | PhaseProposal | CarryProposal;
 const isPhased = (proposal: RemoteProposal): proposal is PhaseProposal => 'phased' in proposal;
@@ -249,7 +250,8 @@ function explainCarriedStep(model: CarriedSupport, step: CarriedStep) {
   }
 }
 
-function carriedReturn(model: CarriedSupport, update: CarriedSupport, step: CarriedStep, measured: CarriedMeasurement) {
+function carriedReturn(model: CarriedSupport, update: CarriedSupport, step: CarriedStep, measured: CarriedMeasurement,
+  refusedWalk: RefusedWalk | undefined, settled: NativeRows, frames: readonly NativeRows[]) {
   const { from, to, toolFrom, toolTo, changedCells, cursorFlashFrame } = measured;
   if ((update.interruptedSwitches?.length ?? 0) > (model.interruptedSwitches?.length ?? 0)) return {
     events: [], resolutionFinding: { verdict: 'refuted' as const,
@@ -260,8 +262,17 @@ function carriedReturn(model: CarriedSupport, update: CarriedSupport, step: Carr
     events: [], resolutionFinding: { verdict: 'refuted' as const,
       observed: `The passage stayed in its current measured layout from ${position(from)}. SIC recorded this position and layout so the route search can avoid repeating the same attempt.` },
   };
-  if (update.blocked.length > model.blocked.length) return { events: [], resolutionFinding: { verdict: 'refuted' as const,
-    observed: `The cursor stayed at ${position(from)}. The route search can now avoid this move with the same landing surface.` } };
+  if (refusedWalk) {
+    const observed = `The cursor stayed at ${position(from)}. It did not reach the predicted landing at ${position(refusedWalk.landing)}. `
+      + 'SIC records this blocked move for the observed landing surface.';
+    const pitch = model.layout.pitch;
+    const resolutionAnimation = observedTrackedRegions(frames, settled, [
+      { label: 'Cursor’s starting position', box: cell(from, pitch) },
+      { label: 'Predicted landing', box: cell(refusedWalk.landing, pitch) },
+    ]);
+    return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'refuted' as const, observed },
+      ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+  }
   let observed: string;
   switch (step.kind) {
     case 'grip': observed = update.grip === 'pending'
@@ -719,10 +730,16 @@ export function createSicRemoteSupportRoute(family = remoteSupportRouteId): Nati
     const parent = 'G_official_completion', goal = { kind: 'open_passage_with_carried_support', scope: ref.split(':revision:', 1)[0]!,
       subjects: ['panel_controls', 'attached_support'], parentObjective: parent, satisfactionContract: 'observe_access_after_repositioning_support' };
     const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = family + ':' + need.id, actions = [action];
+    const refused = prior?.refusedWalk;
+    const revision = refused?.observationRef === ref && carryStep.kind === 'walk' && carryStep.route
+      ? { observationRef: refused.observationRef,
+        explanation: `The cursor stayed at ${position(refused.from)} when SIC tried to reach ${position(refused.landing)}. `
+          + 'The new route leaves out that move on the same landing surface.' }
+      : undefined;
     return { status: 'proposed', kind: family, carried: prior ?? { epoch, model, refs: [], lastRef: ref, stopped: false }, carryStep, needId: need.id,
       actions, binding: { observation_ref: ref, level_epoch: epoch },
       steps: [{ action, expected_after: carryStep.expectedActor ?? carryStep.expectedTool ?? null, ...(binding ? { point_binding: binding } : {}),
-        resolutionExplanation: { ...explainCarriedStep(model, carryStep), evidence } }],
+        resolutionExplanation: { ...explainCarriedStep(model, carryStep), evidence, ...(revision ? { revision } : {}) } }],
       sicSituationCard: { strategy: navigation.selected.id, need: 'Open access by placing the carried support', mode, situation: reason,
         agenda: navigation.entries, triggerCard: navigation.card, evidence },
       question: { reason, hypothesis_refs: evidence }, route_refs: evidence,
@@ -962,9 +979,13 @@ export function createSicRemoteSupportRoute(family = remoteSupportRouteId): Nati
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
         let measured: CarriedMeasurement | undefined;
         const update = observeCarriedStep(carried.model, carryStep, first, second, after.observation_ref, frames, result => { measured = result; });
+        const refusedWalk: RefusedWalk | undefined = carryStep.kind === 'walk' && measured && update && update.blocked.length > carried.model.blocked.length
+          ? { from: measured.from, landing: carryStep.expectedActor, observationRef: after.observation_ref } : undefined;
         carryMemory = { ...carried, model: update ?? carried.model, stopped: !update,
           lastRef: after.observation_ref, refs: [...carried.refs.slice(-7), after.observation_ref] };
-        return completion ?? (update && measured ? carriedReturn(carried.model, update, carryStep, measured) : { events: [] });
+        if (refusedWalk) carryMemory.refusedWalk = refusedWalk;
+        else delete carryMemory.refusedWalk;
+        return completion ?? (update && measured ? carriedReturn(carried.model, update, carryStep, measured, refusedWalk, second, frames) : { events: [] });
       }
       if (isPhased(proposal)) {
         const { phased, step } = proposal;
