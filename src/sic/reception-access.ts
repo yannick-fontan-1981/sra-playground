@@ -2,7 +2,9 @@ import { measureReceptionService, receptionServiceCarriers, receptionServicePath
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { sicNeedId } from './need-identity.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
@@ -182,19 +184,34 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
     const command = { action_ref: step.input, data: {} }, actions = [command], pitch = local.layout.pitch;
     const failure = local.failures.at(-1);
     const comingBack = step.stage === 'approach' || step.stage === 'contact';
+    const palette = observation.palette ?? [];
+    const activeColor = colorName(remembered.supportInk, palette);
+    const inactiveColor = colorName(local.inactiveInk, palette);
+    const targetPosition = boardPixelLocation(...step.target);
+    const activationSource = local.activation > 0 && local.activationWitness && equal(local.activationWitness.target, local.target)
+      ? local.activationWitness.observationRef : undefined;
+    const primaryEvidence = (!comingBack ? activationSource : undefined) ?? remembered.evidence.at(-1);
+    const focus = [
+      ...(local.visible ? [{ label: 'Controlled piece', box: box(local.at, pitch) }] : []),
+      { label: comingBack ? 'Enclosed mark to contact' : `Landing site with the ${activeColor} marking`, box: box(step.target, pitch) },
+      ...(comingBack ? [{ label: `Example of a candidate site, initially ${inactiveColor}`, box: local.layout.support_candidates[0]!.bbox }] : []),
+    ];
     const explanation = {
       why: {
-        approach: 'There is no active support to reach on this board. The visible device is a reachable way to test how a support becomes available again.',
-        contact: 'The device can now be reached in one move. Contact can show whether it moves or changes the distant support.',
-        route: 'After contact, the distant support displayed the marking seen on a previous successful support. Reaching it tests whether it can serve the same purpose.',
-        hold: 'The carrier has reached the marked support. Staying there lets SIC observe whether the moving request arrives without interrupting the test.',
+        approach: `The candidate landing sites started ${inactiveColor}. The earlier successful site was ${activeColor}. SIC approaches the enclosed mark at ${targetPosition} to test whether contact changes that cue.`,
+        contact: `The enclosed mark at ${targetPosition} is one move away. Contact tests whether the mark shifts or a landing site takes on the ${activeColor} marking from the earlier success.`,
+        route: `The landing site at ${targetPosition} ${activationSource ? 'took on' : 'now shows'} the ${activeColor} marking of the earlier successful site. Reaching it tests whether it can receive the moving piece.`,
+        hold: `The controlled piece is at the ${activeColor} landing site at ${targetPosition}. Holding position lets SIC check whether the moving piece arrives there.`,
       }[step.stage],
       expected: {
-        approach: 'The carrier should move one square closer to the device.',
-        contact: 'Look for movement of the device or a change at the distant support.',
-        route: 'The carrier should reach the next square on its way to the marked support. Watch for a return to the starting board.',
-        hold: 'The carrier should remain at the support while the moving request approaches.',
+        approach: 'Check whether the controlled piece moves one square closer to the enclosed mark.',
+        contact: `Look for the mark to move or a landing site to change to ${activeColor}.`,
+        route: 'Check the next square on the route to the landing site. Watch for a return to the starting board.',
+        hold: 'Check whether the controlled piece stays at the landing site while the other piece approaches.',
       }[step.stage],
+      ...(primaryEvidence ? { primaryEvidence } : {}),
+      boardFocus: focus,
+      ...(step.stage === 'contact' ? { retainDecisionBoard: true } : {}),
       ...(failure?.observationRef && comingBack ? { revision: {
         observationRef: failure.observationRef,
         explanation: 'The crossing returned the board to its starting arrangement. The support became inactive, so SIC goes back to the device to test activation again.',
@@ -444,6 +461,20 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
           } else {
             activation = { ...activation, ready: false };
           }
+        }
+        if (activation.activationWitness?.observationRef === after.observation_ref && activation.target && proposal.activation.device) {
+          const color = colorName(remembered.supportInk, before.palette ?? []);
+          const pitch = activation.layout.pitch;
+          const focus = [
+            { label: 'Enclosed mark before contact', box: box(proposal.activation.device, pitch) },
+            { label: `Landing site that became ${color}`, box: box(activation.target, pitch) },
+          ];
+          const comparison = observedTrackedRegions(frames ?? [], second, focus);
+          const site = boardPixelLocation(...activation.target);
+          return { events: [],
+            reviewEvidence: `The enclosed mark disappeared on contact. The landing site at ${site} now shows the ${color} marking of the earlier successful site.`,
+            ...(comparison ? { resolutionAnimation: comparison } : {}),
+          };
         }
         return { events: [], ...(result.evidence ? { reviewEvidence: result.evidence } : {}) };
       }

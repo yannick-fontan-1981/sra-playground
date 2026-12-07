@@ -9,7 +9,9 @@ type Failure = { tick: number; activation: number; site: string; observationRef?
 export type ReceptionActivation = {
   epoch: number; layout: Layout; initialHash: string; start: NativePoint; carrierInk: number; at: NativePoint;
   visible: boolean; device: NativePoint | null; deviceMark: string; firstDevice: NativePoint; walls: string[];
-  inactiveInk: number; target: NativePoint | null; tick: number; activation: number; failures: Failure[]; evidence: string[];
+  inactiveInk: number; target: NativePoint | null; tick: number; activation: number;
+  activationWitness?: { observationRef: string; target: NativePoint | null };
+  failures: Failure[]; evidence: string[];
   requests?: NativeBox[]; ready?: boolean;
 };
 export type ReceptionActivationStep = {
@@ -153,6 +155,7 @@ export function recordReceptionActivation(state: ReceptionActivation, step: Rece
   const ready = !!state.requests && step.stage === 'contact' && !device && supports.length === state.requests.length;
   const activated = step.stage === 'contact' && !device && !state.target && (target || ready);
   return { next: { ...state, tick, target, activation: activated ? tick : state.activation, evidence, device,
+    ...(activated ? { activationWitness: { observationRef: ref, target } } : {}),
     ...(state.requests ? { ready } : {}), at: actor?.anchor ?? step.to, visible: !!actor },
     ...(ready ? { evidence: 'The device disappeared and a support became available for each separate request.' }
       : activated ? { evidence: 'The device disappeared on contact and the distant support took the previously successful marking.' }
