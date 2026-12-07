@@ -21,7 +21,9 @@ type Layout = { pitch: number; cells: NativePoint[]; cursorColor: number; gate: 
   target: NativePoint; branch: NativePoint[]; roles?: CascadeRoles; channel?: { covered: NativePoint | null; floorColor: number };
   setup?: Setup; targets?: NativePoint[]; competingLength?: number };
 type Scene = { layout: Layout; cursor: NativePoint };
+type CascadeAdvance = { ref: string; links: number; activated: number; remaining: number };
 type Memory = { epoch: number; layout: Layout; routeRef: string | null; burstRef: string | null; failed: boolean;
+  latestAdvance?: CascadeAdvance;
   focusRef?: string; focusTrials?: string[]; burstStates?: string[];
   revealedLink?: { at: NativePoint; next: NativePoint; evidence: string } };
 type CursorStep = { ref: string; at: NativePoint };
@@ -144,6 +146,18 @@ function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, se
     ...(revealed ? { primaryEvidence: revealed.evidence } : {}) }
     : { purpose: 'Move the selected piece to prepare the reaction', why: `${route} Moving to ${landing} prepares that route.`,
       expected: `Check whether the selected piece reaches ${landing}.` };
+}
+
+function explainContinuingReaction({ ref, links, activated, remaining }: CascadeAdvance) {
+  const effect = activated
+    ? `${activated} ${activated === 1 ? 'target changed' : 'targets changed'} to the activated appearance on the last advance.`
+    : `${links} ${links === 1 ? 'cell changed' : 'cells changed'} along the projected branch on the last advance.`;
+  const question = remaining > 0 ? 'Check whether another advance changes the next link or activates a remaining target.'
+    : 'Check whether another advance changes a tracked target or completes the level.';
+  return { purpose: 'Continue the reaction after a measured change', why: `${effect} ${question}`,
+    expected: remaining > 0 ? 'Compare the next link and the marked targets whose activation is still unverified.'
+      : 'Compare the tracked targets and check whether the level counter advances.',
+    primaryEvidence: ref };
 }
 
 function domino(point: NativePoint, colors: number[], ink: number): Domino | null {
@@ -434,6 +448,9 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
       const walk = strategy === 'P07' && !layout.setup && !layout.channel
         ? path?.slice(0, Math.min(remaining, maximumCommittedActions)) : null;
       const actions = walk && walk.length > 1 ? walk.map(leg => ({ action_ref: leg.ref, data: {} })) : [action];
+      const earlier = local.latestAdvance;
+      const continuation = launch && !selectFocus && earlier && earlier.ref === local.burstRef
+        ? explainContinuingReaction(earlier) : undefined;
       return {
         status: 'proposed', kind: family, local, scene, next: step.at, launch, needId: need.id,
         ...(selectFocus ? { selectFocus: true } : {}),
@@ -442,7 +459,7 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
         steps: actions.map((action, index) => {
           const at = walk?.[index]?.at ?? step.at;
           return { action, expected_after: interaction ? null : at, ...(focusWitness ? { point_binding: focusWitness } : {}),
-            resolutionExplanation: explainCascadeStep(layout, at, launch && !selectFocus, !!selectFocus, walk?.[index - 1]?.at ?? scene.cursor,
+            resolutionExplanation: continuation ?? explainCascadeStep(layout, at, launch && !selectFocus, !!selectFocus, walk?.[index - 1]?.at ?? scene.cursor,
               prepared?.milestone, path?.slice(index), prepared?.milestone?.kind === 'focus' ? prepared.milestone.at : forced ? prepared?.relay : undefined, revealed) };
         }),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -557,6 +574,9 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
       const activated = roles ? pending.filter(at => cascadeTargetState(second, at, roles) === 'activated').length : 0;
       const remaining = pending.length - activated;
       const links = layout.branch.filter(at => channelChanged(first, second, [at])).length;
+      if (matched && (links > 0 || activated > 0)) {
+        state.latestAdvance = { ref: after.observation_ref, links, activated, remaining };
+      }
       const observed = pending.length === 0 ? 'All tracked targets already showed the activated appearance before this command.'
         : activated ? `${activated} ${activated === 1 ? 'target changed' : 'targets changed'} to the expected activated appearance.${remaining
           ? ` Activation is still unverified at ${remaining} more ${remaining === 1 ? 'target' : 'targets'}.` : ''}`
