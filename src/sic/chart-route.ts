@@ -284,11 +284,12 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         const target = proposal.goalTarget;
         const favored = target && proposal.landingOptions < edges.length ? finishingBranches(edges, target) : [];
         const inference = favored.length
-          ? ` If reaching that marker completes the level, the advance favors ${roomsOnChart(favored)} as the position before the move.`
-          : '';
+          ? `If the marker triggered the advance, SIC was likely in ${roomsOnChart(favored)} before the move.`
+          : 'The advance supports the hypothesis that reaching this marker completes the level.';
         const transition = chartTransition(before, after, first, second, frames);
-        const observed = transition ? ' The transition animation alternates two views.' : '';
-        return { events: [], reviewEvidence: `${direction} was predicted to reach the marker matching the start from ${paths}.${inference}${observed} The returned images leave the landing position open.`,
+        const observed = transition ? 'The transition animation alternates two views without showing where the move ended.'
+          : 'The return provides no position mark that confirms where the move ended.';
+        return { events: [], reviewEvidence: `The chart predicted that ${direction} would reach the marker matching the start from ${paths}. ${inference} ${observed}`,
           ...(transition ? { resolutionAnimation: transition } : {}) };
       }
       const from = chartInventory(first, local.chart);
@@ -351,7 +352,7 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
                 : changed ? positions.length > 1
                   ? `The room display changed. The route leaves ${positions.length} possible chart positions, so the landing is still uncertain.`
                   : 'The room display changed after that input. The chart predicts one location, which still needs a visible position mark.'
-                  : 'The room display stayed the same. The return leaves the position unresolved.');
+                  : `The room display stayed the same. SIC keeps ${positions.length} possible ${positions.length === 1 ? 'position' : 'positions'} because this view cannot confirm whether the move crossed the chart link.`);
       const prerequisiteInk = proposal.prerequisiteInk;
       if (prerequisiteInk !== undefined && gained.includes(prerequisiteInk)) {
         const color = colorName(prerequisiteInk, before.palette ?? []);
