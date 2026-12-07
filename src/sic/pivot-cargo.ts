@@ -1,4 +1,5 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeExecution, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
@@ -53,6 +54,19 @@ function cargoCells(points: readonly NativePoint[]) {
   return cellList.format(positions);
 }
 
+function describeCargoReturn(at: Position, move: Move) {
+  switch (move.intent) {
+    case 'move': {
+      const piece = `The controlled piece reached ${cellPosition(move.next.actor)}.`;
+      return at.held < 0 ? `${piece} The other tiles stayed where they were.`
+        : `${piece} The attached tiles reached ${cargoCells(move.next.cargo[at.held]!)} with the same orientation.`;
+    }
+    case 'attach': return `The tiles at ${cargoCells(move.next.cargo[move.subject]!)} changed color and stayed in place.`;
+    case 'turn': return `The attached tiles turned clockwise to ${cargoCells(move.next.cargo[move.subject]!)}. The controlled piece stayed in place.`;
+    case 'drop': return `The tiles stayed at ${cargoCells(move.next.cargo[move.subject]!)} on the receiving cells, and their attachment color cleared.`;
+  }
+}
+
 function explainCargoStep(local: Memory, move: Move, index: number) {
   const at = local.steps[index - 1]?.next ?? local.at;
   const interactionIndex = local.steps.findIndex((step, i) => i > index && step.intent !== 'move');
@@ -64,6 +78,15 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
   const deliveredAt = placement ? ` The planned placement is at ${cargoCells(placement)}.` : '';
   const tileCount = move.subject >= 0 ? move.next.cargo[move.subject]!.length : 0;
   const tiles = tileCount === 1 ? 'the tile' : `the ${tileCount} tiles`;
+  const nextGoal = nextInteraction?.intent === 'attach' ? 'Reach the tiles to attach'
+    : nextInteraction?.intent === 'turn' ? 'Reach space for the turn' : 'Reach the receiving cells';
+  const projectedPaths = move.intent === 'move' && nextInteraction && destination ? {
+    destination: `${nextGoal} at ${destination}`,
+    paths: [[at.actor, ...local.steps.slice(index, interactionIndex).map(step => step.next.actor)].map(point => {
+      const [left, top] = tileBox(local.layout, point), center = Math.floor(local.layout.pitch / 2);
+      return [left + center, top + center] as NativePoint;
+    })],
+  } : undefined;
   switch (move.intent) {
     case 'attach': return { why: `The only undelivered group within reach has tiles at ${cargoCells(at.cargo[move.subject]!)}.${deliveredAt || ' Attach it so it can be moved to a compatible receiving area.'}`,
       expected: `Look for a color change on ${tiles} that indicates attachment. Their positions should stay the same.` };
@@ -73,19 +96,20 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
         && cargoFootprint(placement) !== cargoFootprint(at.cargo[move.subject]!);
       return { why: `A turn from ${cellPosition(at.actor)} projects the held tiles into free cells at ${cargoCells(rotated)}.${fits
         ? ' This orientation fits the receiving cells later in the plan.' : ''}${deliveredAt}`,
-        expected: `The carrier should stay at ${cellPosition(at.actor)} while ${tiles} turn clockwise around it.` };
+        expected: `The controlled piece should stay at ${cellPosition(at.actor)} while ${tiles} turn clockwise around it.` };
     }
     case 'drop': return { why: `Every held tile is already over a compatible receiving cell at ${cargoCells(move.next.cargo[move.subject]!)}. Releasing places the group while it is aligned.`,
-      expected: 'Look for the held color to clear while the load stays on the pads.' };
+      expected: 'Look for the attachment color to clear while the tiles stay on the receiving cells.' };
     case 'move': return { why: nextInteraction?.intent === 'attach'
-      ? `From ${destination}, the carrier can attach the group at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)}. The approach has ${approach} ${approach === 1 ? 'move' : 'moves'} left.${deliveredAt}`
+      ? `This move reaches ${cellPosition(move.next.actor)} on the way to ${destination}, where the group at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)} can attach to the controlled piece. ${approach} ${approach === 1 ? 'move' : 'moves'} to that position.`
       : nextInteraction?.intent === 'turn'
-        ? `The planned pivot at ${destination} can turn the held tiles into free cells at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)}. This route reaches the pivot in ${approach} ${approach === 1 ? 'move' : 'moves'}.${deliveredAt}`
+        ? `The controlled piece heads toward ${destination} with the attached tiles. From there, a turn puts them into free cells at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)}.${deliveredAt}`
         : nextInteraction?.intent === 'drop'
-          ? `The route fits the held tiles onto the receiving cells at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)} in ${approach} ${approach === 1 ? 'move' : 'moves'}. The carrier can then release the load from ${destination}.`
-          : 'The route advances the carrier with room for the current footprint of the load.',
-    expected: `The carrier should reach ${cellPosition(move.next.actor)}.`
-      + (at.held < 0 ? ' The loads should stay where they are.' : ` The held load should move with it, keeping all ${tileCount} ${tileCount === 1 ? 'tile' : 'tiles'} in the same orientation.`) };
+          ? `The route moves the attached group onto the receiving cells at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)} in ${approach} ${approach === 1 ? 'move' : 'moves'}. From ${destination}, the controlled piece can release it in place.`
+          : 'The route gives the controlled piece and any attached tiles enough space for the next move.',
+    expected: `The controlled piece should reach ${cellPosition(move.next.actor)}.`
+      + (at.held < 0 ? ' The other tiles should stay where they are.' : ` The attached group should move with it, keeping all ${tileCount} ${tileCount === 1 ? 'tile' : 'tiles'} in the same orientation.`),
+    ...(projectedPaths ? { projectedPaths } : {}) };
   }
 }
 
@@ -517,12 +541,7 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
       if (!matched && observeAttachmentSplit(local.layout, at, move, first, second)) {
         return { matched: true, seal_prefix: true, reason: 'attachment_distinguishes_touching_loads' };
       }
-      const observed = matched ? {
-        move: `The carrier reached ${cellPosition(move.next.actor)}. ${at.held >= 0 ? 'The held tiles moved with it.' : 'The loads stayed where they were.'}`,
-        attach: 'The adjacent tiles changed to the carried color while staying in place.',
-        turn: 'The load turned a quarter turn clockwise around the stationary carrier.',
-        drop: 'The load stayed on the pads and changed from its carried color to its released color.',
-      }[move.intent] : undefined;
+      const observed = matched ? describeCargoReturn(at, move) : undefined;
       return { matched, ...(observed ? { observed } : {}), seal_prefix: !matched || index + 1 === proposal.actions.length,
         reason: matched ? { move: 'cargo_translation_confirmed', attach: 'cargo_attachment_confirmed',
           turn: 'cargo_rotation_confirmed', drop: 'cargo_delivery_confirmed' }[move.intent] : 'cargo_projection_contradicted' };
@@ -561,7 +580,21 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
         moves: local.moves || matched && move.intent === 'move',
         interactions: matched && !local.interactions.includes(move.intent) ? [...local.interactions, move.intent] : local.interactions,
         refs: matched ? [...local.refs.slice(-5), after.observation_ref] : local.refs };
-      return { events: [] };
+      const cite = matched && (move.intent !== 'move' || !local.moves);
+      if (!cite) return { events: [] };
+      const { layout } = local;
+      const controlled = { label: 'Controlled piece', box: tileBox(layout, local.at.actor) };
+      const focus = [controlled];
+      if (move.intent === 'move') focus.push({ label: 'Projected position', box: tileBox(layout, move.next.actor) });
+      if (move.subject >= 0) {
+        const box = (points: NativePoint[]) => encloseReturnRegions(tileBox(layout, points[0]!), points.slice(1).map(point => tileBox(layout, point)));
+        const from = local.at.cargo[move.subject]!, to = move.next.cargo[move.subject]!;
+        focus.push({ label: aligned(from, to) ? 'Group of tiles' : 'Starting group of tiles', box: box(from) });
+        if (!aligned(from, to)) focus.push({ label: 'Observed group of tiles', box: box(to) });
+      }
+      const animation = observedCompletionFrame(frames, encloseReturnRegions(controlled.box, focus.slice(1).map(site => site.box)),
+        frame => witnessed(frame, layout, local.at, move));
+      return { events: [], ...(animation ? { resolutionAnimation: { ...animation, comparison: 'tracked_sites', focus } } : {}) };
     },
     state: () => ({ state, witness }),
     restore(value: NativeRecord) {
