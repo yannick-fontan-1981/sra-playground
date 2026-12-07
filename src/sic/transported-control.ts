@@ -30,7 +30,7 @@ type Forecast = {
   reason: string;
   other: string[];
 };
-export type ContextTrial = { plan: Forecast; index: number; first: number };
+export type ContextTrial = { plan: Forecast; index: number; first: number; observedAt?: string };
 export type ContextMemory = {
   active: ContextTrial | null;
   attempts: Record<string, number>;
@@ -301,7 +301,7 @@ export function recordContext(
   state.last = turn;
   if (index === last - 1 && matched && live) state.facts[p.fact] = a.revision;
   if (!admissible && !won && index < last) state.misses[missKey(p)] = (state.misses[missKey(p)] ?? 0) + 1;
-  state.active = admissible && index < last ? { ...t, index: index + 1 } : null;
+  state.active = admissible && index < last ? { ...t, index: index + 1, observedAt: a.observation_ref } : null;
   return {
     result:
       'transport_' +

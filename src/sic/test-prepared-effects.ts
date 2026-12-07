@@ -6,7 +6,7 @@ import {canCompareAnotherPreparation,nextLocalLevel,revisitedChoice,stalledLocal
 import { sicObservedTransportDeadlock } from '../logos-engine/v6-native-types.ts';
 import {rememberRelayControl} from './relay-control.ts';
 import { contactCellBox, proposeRelayContact, observeStrandedTransport, newContactMemory, proposeFrontierContact, recordFrontierContact, inheritFrontierContacts, observeRegionArrival, observeContactDisplacement } from './contact-frontier.ts';
-import { coveragePlanGroup, evidencedPlanGroup, recurrentExperimentGroup, transferredPreviewGroup, hasExperimentOpportunity, isUnwitnessedDirectionalPreparation, mayPursueWitnessedEffect, requiresPreviewRevalidation, witnessedObjective } from './experiment-arbitration.ts';
+import { continuePreparedControlGroup, coveragePlanGroup, evidencedPlanGroup, recurrentExperimentGroup, transferredPreviewGroup, hasExperimentOpportunity, isUnwitnessedDirectionalPreparation, mayPursueWitnessedEffect, requiresPreviewRevalidation, witnessedObjective } from './experiment-arbitration.ts';
 import {acceptPreviewCarry,carryPreviewBindings,compareUnobservedPreview,newPreviewLearning,observePreviewBindings,observeWinningPreviewArrival,observeWinningPreviewReaction,visualLayout} from './witnessed-preview-transfer.ts';
 import {repeatedFrameCommand} from './inverse-frame-experiment.ts';
 import {offerCursorTrial,newCursorMemory,measuredReturnSelection} from './marked-cursor-selection.ts';
@@ -38,6 +38,7 @@ import type {
 import { observedCommandKey } from './observed-command-frontier.ts';
 import {
   initialMemory,
+  continuePreparedControl,
   experimentCommand,
   selectExperiment,
   recordExperiment,
@@ -729,6 +730,8 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       return this.proposeInGroup!(entry, observation, rows, inputs, remaining, execution);
     },
     async proposeInGroup(group, o, rows, inputs, remaining) {
+      const continuation = group === continuePreparedControlGroup ? continuePreparedControl(m, o, rows, inputs) : null;
+      if (group === continuePreparedControlGroup && !continuation) return null;
       const revalidatePreview = group === transferredPreviewGroup;
       if (revalidatePreview) group = evidencedPlanGroup;
       // Read-only refusals preserve the authoritative checkpoint. Helpers that
@@ -791,7 +794,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       for (const op of o.available_action_refs)
         if (op !== 'ACTION6' && !available.some((c) => c.action_ref === op))
           available.push({ action_ref: op, data: {} });
-      const experiment:Experiment|null = contactProject ? {phase:'investigateContactFrontier',origin:-1,a:contactProject.step.op,b:contactProject.step.op,refs:[],rule:contactProject.project.purpose,contactProject} : cooperative ? {phase:'composeObservedTransport',origin:-1,a:cooperative.command,b:cooperative.command,
+      const experiment:Experiment|null = continuation ?? (contactProject ? {phase:'investigateContactFrontier',origin:-1,a:contactProject.step.op,b:contactProject.step.op,refs:[],rule:contactProject.project.purpose,contactProject} : cooperative ? {phase:'composeObservedTransport',origin:-1,a:cooperative.command,b:cooperative.command,
         refs:[],rule:cooperative.purpose,cooperative} : landmark ? {phase:'testLandmarkPlacement',origin:-1,a:landmark.command,b:landmark.command,refs:[],
         rule:landmark.joint?'prepare_every_indicated_arrival_before_the_common_operation':landmark.partnerTest?'retry_a_blocked_movement_after_changing_the_partner_placement':'compare_two_arrivals_with_a_preserved_first_contact',landmark,...(cursor?{cursorTrial:cursor}:{})} : cursor ? {
         phase:cursor.stage==='select'?'selectMarkedCursor':cursor.stage==='advance'?'advanceSelectedCursor':cursor.stage==='reroute'?'repairSelectedCursor':'verifyMarkedCursor',origin:-1,a:cursor.command,b:cursor.command,
@@ -799,7 +802,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
           cursor.stage==='verify'?'test_whether_the_same_input_moves_the_clicked_body_while_the_old_body_stays':
           cursor.contrast?'compare_which_subject_responds_to_a_witnessed_motor_after_selection':
           'a_distinctive_colored_mark_on_a_homologous_piece_may_identify_the_controlled_cursor',refs:[],cursorTrial:cursor,
-      } : relative ? {phase:'useRelativePlacement',origin:-1,a:relative.op,b:relative.op,rule:'open_a_route_by_changing_a_relative_placement',refs:[],relative} : selectExperiment(workingMemory(),o,available,group===exhaustedGroup,rows,localOpportunity,configurationOpportunity);
+      } : relative ? {phase:'useRelativePlacement',origin:-1,a:relative.op,b:relative.op,rule:'open_a_route_by_changing_a_relative_placement',refs:[],relative} : selectExperiment(workingMemory(),o,available,group===exhaustedGroup,rows,localOpportunity,configurationOpportunity));
       if(!landmark&&!cursor&&group===recurrentExperimentGroup&&!hasExperimentOpportunity(m)&&!experiment?.localCapacity&&!experiment?.configurationTrial)return null;
       if (group === evidencedPlanGroup && revalidatePreview !== requiresPreviewRevalidation(experiment)) return null;
       if (!experiment || (!contactProject && !cooperative && !landmark && !cursor && group === evidencedPlanGroup && !witnessedObjective(experiment))) return null;
