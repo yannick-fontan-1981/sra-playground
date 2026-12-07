@@ -47,3 +47,10 @@ export function walkingPremise(step: BoundWalkingStep, rows: NativeRows) {
 export function walkingReturn(step: WalkingStep, first: NativeRows, next: NativeRows, arrived: boolean) {
   return arrived && unchangedOutside(first, next, [step.from, step.to]);
 }
+
+export function describeInterruptedWalk(arrived: boolean, expected = 'the projected square', observed?: string) {
+  const change = arrived ? `The piece reached ${expected}, and part of the board outside the two walking squares also changed.`
+    : observed ? `The return shows a matching piece at ${observed}. The route expected it at ${expected}.`
+    : `The return leaves the move to ${expected} unverified.`;
+  return `${change} SIC stops this stretch of the route to reassess.`;
+}
