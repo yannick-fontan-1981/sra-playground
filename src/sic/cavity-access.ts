@@ -1,8 +1,8 @@
 import { measureOpenCavityStopGeometry, rectangularOpenComplements } from '../logos-engine/v6-cavity-measurements.ts';
 import { supportParts, supportResidualCorrespondences } from '../logos-engine/v6-support-measurements.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
+import { describeMeasuredPatch, encloseReturnRegions, measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { sicNeedId } from './need-identity.ts';
 import { acquireTemporalOpening, intersectsBox, movingOpeningMask, planTemporalCavity } from './temporal-cavity.ts';
@@ -221,6 +221,31 @@ export function observeSlideOpenings(local: JointSlide, step: JointSlideStep, be
   const preceding = slideBox(local, [wrap(x - 2 * dx, board.width), wrap(y - 2 * dy, board.height)]);
   const proof = paintedOpeningContact(before, active, board.colored.ink, origins[0]!.box, colored, edge, preceding);
   return proof ? { proof, contactOnly: true } : undefined;
+}
+
+export function reviewSettledOpenings(before: NativeRows, settled: NativeRows, frames: readonly NativeRows[],
+  openings: readonly NativeBox[], sameBoard: boolean) {
+  if (!openings.length) return undefined;
+  const changed: NativeBox[] = [], unchanged: NativeBox[] = [];
+  for (const opening of openings) {
+    const [left, top, right, bottom] = opening;
+    const changedInside = !sameBoard && before.slice(top, bottom + 1).some((row, y) =>
+      row.slice(left, right + 1).some((pixel, x) => pixel !== settled[top + y]?.[left + x]));
+    (changedInside ? changed : unchanged).push(opening);
+  }
+  const changedText = changed.length === 1 ? 'One candidate opening changed appearance'
+    : `${changed.length} candidate openings changed appearance`;
+  const unchangedText = unchanged.length === 1 ? 'one candidate opening kept its appearance'
+    : `${unchanged.length} candidate openings kept their appearance`;
+  const result = changed.length && unchanged.length ? `${changedText} and ${unchangedText}`
+    : changed.length ? changedText : `${unchangedText[0]!.toUpperCase()}${unchangedText.slice(1)}`;
+  const focus = [
+    ...changed.slice(0, 1).map(box => ({ label: 'Candidate opening with a visible change', box })),
+    ...unchanged.slice(0, 1).map(box => ({ label: 'Candidate opening with the same appearance', box })),
+  ];
+  const animation = observedTrackedRegions(frames, settled, focus);
+  return { reviewEvidence: `${result} on the settled board.`,
+    ...(animation ? { resolutionAnimation: animation } : {}) };
 }
 
 function observeMeasuredOpening(before: NativeRows, frames: readonly NativeRows[], local: State, openings: readonly NativeBox[]) {
@@ -610,9 +635,12 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
           : 'The settled board matches an arrangement SIC had already observed.'
         : '';
       if (checksSlot) {
-        const limitation = 'The return has no clear view of a piece entering the opening. Whether it can receive the piece remains open.';
-        const observed = [movement?.reviewEvidence, repeatEvidence, limitation].filter(Boolean).join(' ');
-        return { events, ...movement, reviewEvidence: observed, resolutionFinding: { verdict: 'undecided', observed } };
+        const openings = reviewSettledOpenings(first, second, frames, proposal.reviewOpenings ?? [], sameBoard);
+        const limitation = 'The animation leaves it unclear whether a piece entered an opening.';
+        const observed = [movement?.reviewEvidence, openings?.reviewEvidence, repeatEvidence, limitation].filter(Boolean).join(' ');
+        const animation = movement?.resolutionAnimation ?? openings?.resolutionAnimation;
+        return { events, ...(animation ? { resolutionAnimation: animation } : {}),
+          reviewEvidence: observed, resolutionFinding: { verdict: 'undecided', observed } };
       }
       if (withinScene && proposal.measuresDirection && !movement) {
         const measured = state.directions[command.action_ref];
@@ -621,9 +649,12 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
           const direction = row ? (row < 0 ? 'up' : 'down') : (column < 0 ? 'left' : 'right');
           return { events, reviewEvidence: `The ordered animation frames show the matching piece moving ${direction} during the slide.` };
         }
+        const matchingBounds = first.length === second.length && first.every((row, y) => row.length === second[y]?.length);
+        const change = !sameBoard && matchingBounds && first[0]?.length
+          ? describeMeasuredPatch(previewChangedRegions(first, second, measureChangedRegions(first, second))) : undefined;
         return { events, reviewEvidence: sameBoard
           ? 'The settled board matches its starting arrangement. This return leaves the slide direction unconfirmed.'
-          : 'The board changed. SIC could not identify a matching piece and establish its direction from this return.' };
+          : `${change ?? 'The board changed.'} SIC could not identify a matching piece and establish its direction from this return.` };
       }
       return { events, ...movement, ...(repeatEvidence ? { reviewEvidence: repeatEvidence } : {}) };
     },
