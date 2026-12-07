@@ -33,15 +33,19 @@ function explainStableView(width: number, height: number, examined: number, comm
   window: NativeBox | null, repeat: boolean, options: readonly string[], local: State) {
   const sample = `the ${width} × ${height} sample`;
   const primaryEvidence = local.evidence.at(-1);
+  const sampleFocus = { label: 'Framed sample to find', box: local.reference };
   if (window) return {
-    why: `The area beginning at row ${window[1] + 1}, column ${window[0] + 1} is the only one of ${examined} positions that matches ${sample} pixel for pixel.`,
-    expected: 'If finding the sample is the level condition, clicking inside its only match should advance the game.',
+    purpose: 'Submit the only exact match for the framed sample',
+    why: `The area beginning at row ${window[1] + 1}, column ${window[0] + 1} is the only one of ${examined} positions that matches ${sample} pixel for pixel. Selecting it tests whether an exact match is the level condition.`,
+    expected: 'If the game accepts this match, the level counter should advance.',
+    boardFocus: [sampleFocus, { label: 'Only matching area in the current view', box: window }],
+    retainDecisionBoard: true,
     ...(primaryEvidence ? { primaryEvidence } : {}),
   };
   const direction = publicActionLabels[command.action_ref] ?? command.action_ref;
   const choice = repeat
     ? `${direction} already changed the larger view while the sample stayed fixed. SIC repeats that direction to bring a different view into comparison.`
-    : options.length > 1 ? `SIC uses its test order and tries ${direction} first. It has no measured effect that favors any of the ${options.length} untried directions in this view.`
+    : options.length > 1 ? `The ${options.length} untried directions have equal priority here, so SIC tries ${direction} first in its test order.`
       : `${direction} is the remaining direction to test on this view.`;
   const alternatives = options.filter(action => action !== command.action_ref).map(action => ({
     id: publicActionLabels[action] ?? action, applicability: 'applicable', result: 'lower_priority',
@@ -49,8 +53,11 @@ function explainStableView(width: number, height: number, examined: number, comm
       : `This direction remains untested in the current view. ${direction} comes first in the test order.`,
   }));
   return {
-    why: `The aim is to find ${sample} in the larger image. The current view has zero exact matches across ${examined} positions. ${choice}`,
+    purpose: repeat ? 'Search another view for the same framed sample' : 'Test how to reveal a new view of the image',
+    why: `SIC checked ${examined} positions in the larger image and found zero exact matches for ${sample}. A new view could expose the matching part. ${choice}`,
     expected: 'Check whether the larger view changes while the framed sample stays fixed. Compare the new view for an exact match if it does.',
+    boardFocus: [sampleFocus, { label: 'Larger image already searched', box: local.image }],
+    retainDecisionBoard: true,
     alternatives, ...(repeat && primaryEvidence ? { primaryEvidence } : {}),
   };
 }
