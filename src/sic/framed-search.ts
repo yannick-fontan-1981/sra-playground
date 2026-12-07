@@ -37,7 +37,8 @@ function explainStableView(width: number, height: number, examined: number, comm
   const primaryEvidence = local.evidence.at(-1);
   const sampleFocus = { label: 'Framed sample to find', box: local.reference };
   const viewsWithoutMatch = local.checkedViews?.filter(view => view.matches === 0).length ?? 0;
-  const earlierViews = viewsWithoutMatch > 1 ? ` None of the ${viewsWithoutMatch} distinct views checked for this sample contained an exact match.` : '';
+  const earlierViews = viewsWithoutMatch > 1
+    ? ` The ${viewsWithoutMatch} ${window ? 'earlier' : 'distinct'} views searched for this sample yielded zero exact matches.` : '';
   if (window) return {
     purpose: 'Submit the only exact match for the framed sample',
     why: `The area beginning at row ${window[1] + 1}, column ${window[0] + 1} is the only one of ${examined} positions that matches ${sample} pixel for pixel. Selecting it tests whether an exact match is the level condition.${earlierViews}`,
