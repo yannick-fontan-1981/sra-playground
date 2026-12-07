@@ -174,15 +174,17 @@ async function read(rows: NativeRows, scene: Scene): Promise<WordState | null> {
   return at === null ? null : [await wordGlyphs(rows, scene.editable, scene.ink), at];
 }
 
-function closedCycle(edges: ReadonlyMap<string, string>, start: string) {
-  const visited = new Set<string>();
+function editCycleSize(edges: ReadonlyMap<string, string>, start: string) {
+  const visited = new Map<string, number>();
   let node = start;
   while (edges.has(node) && !visited.has(node)) {
-    visited.add(node);
+    visited.set(node, visited.size);
     node = edges.get(node)!;
   }
-  return visited.has(node);
+  const cycleEntry = visited.get(node);
+  return cycleEntry === undefined ? 0 : visited.size - cycleEntry;
 }
+const closedCycle = (edges: ReadonlyMap<string, string>, start: string) => editCycleSize(edges, start) > 0;
 
 export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
   let state: State | null = null;
@@ -373,8 +375,14 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
           const priority = openCycle
             ? 'SIC measures a missing step in a partly known edit cycle first.'
             : 'SIC takes the first unmeasured command in command order.';
+          const testMatchingSymbol = openCycle && !projected && word[at] === scene.target[at];
+          const why = testMatchingSymbol
+            ? `The symbol in ${symbolSlot(at)} already matches. SIC continues from that symbol to learn the next step of an edit it can use on the other slots.`
+            : `${explanation.why} ${priority}`;
           return { action: item, expected_after: null,
-            resolutionExplanation: { ...explanation, why: `${explanation.why} ${priority}`, alternatives } };
+            resolutionExplanation: { ...explanation, why,
+              ...(openCycle && !projected ? { expected: `Check which symbol follows the current one in ${symbolSlot(at)} and whether the cursor stays in place.` } : {}),
+              alternatives } };
         }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -451,9 +459,12 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
       const current = proposal.route?.[index]?.before ?? proposal.current, next = await read(second, local.scene), action = issued.action_ref;
       const edits = { ...local.edits }, directions = { ...local.directions }, blocked = [...local.blocked];
       const [word, at] = current;
+      let measured: 'symbol' | 'cursor' | undefined;
+      let completedCycle = 0;
       if (next) {
         const [out, focus] = next, changed = word.flatMap((glyph, index) => out[index] !== glyph ? [index] : []);
         if (out.length === word.length && focus === at && changed.length === 1 && changed[0] === at) {
+          measured = 'symbol';
           delete directions[action];
           let edges = new Map(edits[action]);
           if (edges.has(word[at]!) && edges.get(word[at]!) !== out[at]) edges = new Map();
@@ -466,9 +477,11 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
             if (inverse.size === opposite.size && [...edges].every(([a, b]) => inverse.get(a) === b)) edges = inverse;
           }
           edits[action] = [...edges];
+          if (!closedCycle(new Map(local.edits[action]), word[at]!)) completedCycle = editCycleSize(edges, word[at]!);
         } else if (equal(word, out) && focus !== at) {
           const delta = modulo(focus - at, word.length);
           if (delta === 1 || delta === word.length - 1) {
+            measured = 'cursor';
             delete edits[action];
             directions[action] = delta === 1 ? 1 : -1;
           }
@@ -478,8 +491,18 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
         evidence: [...local.evidence.slice(-4), after.observation_ref] };
       const resolutionAnimation = scored ? undefined : glyphReturnAnimation(current, next, frames, second,
         slot => wordSlotRegion(local.scene.editable, local.scene.cursor, slot));
+      const observed = describeGlyphReturn(current, next, local.scene.target, wordEntry);
+      if (!scored && !proposal.expected && !proposal.route) {
+        const finding = measured === 'cursor' ? 'This measures how the command moves the cursor.'
+          : completedCycle > 0 ? `Together with earlier returns, this gives SIC a cycle of ${completedCycle} symbols for this command.`
+            : measured === 'symbol' ? 'This measures one symbol change for the edit cycle.'
+              : 'This return leaves the command’s effect on the focused symbol undecided.';
+        const reviewEvidence = `${observed} ${finding}`;
+        return { events: [], reviewEvidence, resolutionFinding: { verdict: measured ? 'supported' : 'undecided', observed: reviewEvidence },
+          ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+      }
       return { events: [], ...completion, ...(resolutionAnimation ? { resolutionAnimation,
-        reviewEvidence: describeGlyphReturn(current, next, local.scene.target, wordEntry) } : {}) };
+        reviewEvidence: observed } : {}) };
     },
     state: () => ({ state, ...(ruleEditor ? { ruleEditor } : {}) }),
     restore(value: NativeRecord) {

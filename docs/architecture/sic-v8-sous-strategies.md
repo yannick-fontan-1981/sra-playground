@@ -44,6 +44,8 @@ Pour le contrôle manquant, AS66 mémorise l’essai par niveau, géométrie de 
 
 Le contrat mis en œuvre identifie le besoin d’établir l’effet d’une commande pour l’objectif courant. Il vérifie que la situation est liée à l’observation courante, que l’objectif a un appui, que la commande est disponible et que son effet reste inconnu dans ce contexte sans essai préalable. Les trois producteurs alimentent ce même contrat avec leurs preuves. SIC publie la sous-stratégie seulement si le plan est effectivement libéré. Les vérifications du retour restent assurées par le producteur qui sait mesurer cet effet. Les anciens détecteurs spécialisés restent des producteurs d’indices à migrer.
 
+SIC traite d’abord le contrôle du contact et la reprise d’une entrée ordonnée dont l’interface a déjà été éprouvée. Si la comparaison suivante est liée à la dernière observation, SIC la poursuit avant les nouveaux essais. La préparation est réutilisable tant que son retour correspond à la configuration courante et que la commande de comparaison reste disponible. Une autre observation ou un changement de niveau ferme cette reprise immédiate.
+
 La généralisation de la curiosité et de la reprise complète après contradiction demande un second témoin. Les autres entrées de l’inventaire restent à décomposer avec leurs modules source et leurs retours.
 
 ## Réglage d’une expérience discriminante

@@ -5,7 +5,7 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { motionIntoFootprint } from './observed-translation.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
-import { boardPixelLocation } from './public-command-label.ts';
+import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
 
 export const nestedPassageId = 'sic_nested_passage';
 export const learnNestedPassageId = 'sic_connect_openings_after_observed_motion';
@@ -371,8 +371,13 @@ function projectedConnection(layout: Layout, end: Position, selected: number) {
   });
   const points = cells.filter((at, index) => !index || index === cells.length - 1
     || !same(sub(at, cells[index - 1]!), sub(cells[index + 1]!, at))).map(center);
-  return { ...(opening ? { opening: boardPixelLocation(...center(opening)) } : {}),
+  return { opening: opening && center(opening),
     projectedPaths: { destination: 'the exit after the room moves', paths: [points], connection: true as const } };
+}
+
+function openingAt(opening: NativePoint, layout: Layout, end: Position, position: Position, selected: number) {
+  const [dx, dy] = sub(position.rooms[selected]!, end.rooms[selected]!);
+  return add(opening, [dx * layout.pitch, dy * layout.pitch]);
 }
 
 export function createSicNestedPassage(family = nestedPassageId): NativeFamily<Proposal> {
@@ -433,19 +438,47 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
       const end = immediate?.end ?? route?.at(-1)?.position;
       const projection = end && projectedConnection(layout, end, move.position.selected);
       const commands = immediate?.commands ?? route?.length ?? 0;
-      const placement = `${immediate ? 'A shortest route in the current model uses' : 'The search found a route using'} ${commands} ${commands === 1 ? 'command' : 'commands'} to align the openings.`
-        + (projection?.opening ? ` The projected passage goes through this room’s opening at ${projection.opening}.` : '');
+      const projectedOpening = projection?.opening;
+      const selected = move.position.selected;
+      const nextOpening = end && projectedOpening && openingAt(projectedOpening, layout, end, move.position, selected);
+      const currentOpening = end && projectedOpening && openingAt(projectedOpening, layout, end, position, selected);
+      const placement = `${immediate ? 'The shortest modeled route uses' : 'The retained route has'} ${commands} ${commands === 1 ? 'command' : 'commands'} to align the openings.`;
+      const reachesOpening = nextOpening && projectedOpening && same(nextOpening, projectedOpening);
+      const openingMove = nextOpening && projectedOpening && (reachesOpening
+        ? ` This puts the room’s opening at ${boardPixelLocation(...nextOpening)}, where the projected passage crosses its wall.`
+        : ` This moves its opening to ${boardPixelLocation(...nextOpening)}. The projected passage uses it at ${boardPixelLocation(...projectedOpening)} after the remaining moves.`);
       const why = move.click ? `The route needs to move the ${room.width} × ${room.height} room separately from its enclosing room. Select it before moving its openings. ${placement}`
         : move.input === 'ACTION5' ? 'The measured openings already give the source a continuous route to the exit. Test that connection with the rooms in place.'
-          : `This move shifts the ${room.width} × ${room.height} room${direction ? ` ${direction}` : ''} as part of the arrangement that connects the source to the exit. ${placement}`;
+          : `Move the ${room.width} × ${room.height} room${direction ? ` ${direction}` : ''} to prepare a connection from the source to the exit.${openingMove || ''} ${placement}`;
+      const alternatives = immediate && move.input !== 'ACTION5' ? dirs.filter(([input]) => input !== move.input).map(([input, dx, dy]) => {
+        const other = translated(layout, position, dx, dy);
+        const rejected = other && local.rejected.includes(positionKey(position) + '/' + positionKey(other));
+        const suitable = other && !rejected;
+        const alternativeOpening = suitable && end && projectedOpening && position.selected === selected
+          ? openingAt(projectedOpening, layout, end, other, selected) : undefined;
+        return { id: `Move ${publicActionLabels[input]}`, applicability: suitable ? 'applicable' : 'inapplicable',
+          result: suitable ? 'lower_priority' : 'skipped',
+          reason: rejected ? 'An earlier return contradicted this room placement from the same arrangement.'
+            : !other ? 'The selected room cannot occupy that footprint within its enclosing walls and the other rooms.'
+              : alternativeOpening ? `This would place the same opening at ${boardPixelLocation(...alternativeOpening)}. The model found its first shortest route with the chosen opening placement.`
+                : 'This placement fits the enclosing room. SIC found a shortest connection starting with the chosen command.' };
+      }) : undefined;
+      const openingBounds: NativeBox | undefined = currentOpening && [currentOpening[0] - Math.floor(p / 2),
+        currentOpening[1] - Math.floor(p / 2), currentOpening[0] + Math.ceil(p / 2) - 1, currentOpening[1] + Math.ceil(p / 2) - 1];
+      const choice = direction && alternatives?.every(item => item.applicability === 'inapplicable')
+        ? ` ${publicActionLabels[move.input]} is the only usable shift of this room from its current position.` : '';
       return {
         status: 'proposed', kind: family, local, move, needId: need.id, attempt: positionKey(position) + '/' + positionKey(move.position),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, expected_after: move.position.rooms, resolutionExplanation: { why,
+        steps: [{ action, expected_after: move.position.rooms, resolutionExplanation: { why: why + choice,
           ...(projection ? { projectedPaths: projection.projectedPaths } : {}),
+          ...(alternatives ? { alternatives } : {}),
+          ...(openingBounds && move.input !== 'ACTION5' ? { boardFocus: [{ label: 'Opening used by the projected passage, at its current position',
+            box: openingBounds }], retainDecisionBoard: true } : {}),
           expected: move.click ? 'The chosen room should become highlighted and the walls should stay in place.'
             : move.input === 'ACTION5' ? 'Check whether a path appears from the source to the exit.'
-              : `The selected room and its contents should shift together by one cell${direction ? ` ${direction}` : ''}. Check the new alignment of its openings.` },
+              : `The selected room and its contents should shift together by one cell${direction ? ` ${direction}` : ''}.${nextOpening
+                ? ` Check whether the opening reaches ${boardPixelLocation(...nextOpening)}.` : ' Check the new alignment of its openings.'}` },
           ...(witness ? { point_binding: witness } : {}) }],
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: situationFacts } } : {}),

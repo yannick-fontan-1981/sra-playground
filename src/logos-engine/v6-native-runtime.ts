@@ -169,7 +169,7 @@ import { preparationReturns } from '../sic/preparation-experiments.ts';
 import { decidePlanContinuation, maximumCommittedActions } from '../sic/plan-step.ts';
 import { groupTestsExhausted } from '../sic/group-test-exhaustion.ts';
 import { planningGroupsWithExperiments } from '../sic/experiment-selection-groups.ts';
-import { recurrentExperimentGroup } from '../sic/experiment-arbitration.ts';
+import { continuePreparedControlGroup, recurrentExperimentGroup } from '../sic/experiment-arbitration.ts';
 import { sourceFieldRelations } from '../sic/compose-field-relations.ts';
 import { retainMissingControlTrial } from '../sic/missing-control-strategy.ts';
 import { defaultFrontierConfiguration } from '../sic/frontier-configuration.ts';
@@ -910,6 +910,13 @@ export class NativeV6Runtime implements NativeV6Backend {
           : family.proposeInGroup
           ? await family.proposeInGroup(group.id, this.observation, this.current.frame_rows, this.planning.inputs, this.remaining(), this.planning.execution)
           : await family.propose(this.observation, this.current.frame_rows, this.planning.inputs, this.remaining(), this.planning.execution);
+        if (proposal && entry === continuePreparedControlGroup) {
+          const continuation = proposal.prepared_control_continuation;
+          const command = proposal.actions[0];
+          if (!continuation || continuation.observation_ref !== this.observation.observation_ref
+            || continuation.level_epoch !== this.observation.level_epoch || !command
+            || v6Canonical(continuation.command) !== v6Canonical(command)) continue;
+        }
         if (proposal?.requires_current_service_witness === true) {
           const admitted = await this.admitCurrentRequiredService(family, proposal);
           if (!admitted) {

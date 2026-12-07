@@ -13,7 +13,7 @@ type Prediction = {
   next: string | null;
   support: number | null;
 };
-export type RetainedTrial = { entry: Entry; index: number; prediction: Prediction | null };
+export type RetainedTrial = { entry: Entry; index: number; prediction: Prediction | null; observedAt?: string };
 export type RetainedMemory = {
   active: RetainedTrial | null;
   tried: Record<string, number>;
@@ -152,6 +152,6 @@ export function recordRetained(
           : 'use_changed';
   state.last = m.turns;
   state.tried[key(e)] = a.revision;
-  state.active = keep ? { entry: e, index: k + 1, prediction: p } : null;
+  state.active = keep ? { entry: e, index: k + 1, prediction: p, observedAt: a.observation_ref } : null;
   return { result: 'retained_' + outcome, detail: { trial: t, forecast: p, won, ref: a.revision } };
 }
