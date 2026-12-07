@@ -391,6 +391,24 @@ function address(cell: Cell, shape: Shape): NativeCommand {
   return {action_ref:'ACTION6',data:{x:phase[0]+pitch*x+middle,y:phase[1]+pitch*y+middle}};
 }
 
+function alignedExchangePeer(scene: Scene, h: History, actor: Actor, from: Cell, axis: Point,
+  bodies?: ReadonlySet<Cell>): Actor | undefined {
+  if (!h.shape || !h.roles[actor.ink]?.exchange?.actor) return;
+  const [x, y] = point(from);
+  const aligned = scene.actors.filter(peer => {
+    if (peer.ink === actor.ink) return false;
+    const [u, v] = point(peer.cell), dx = u - x, dy = v - y;
+    return axis[0] ? dy === 0 && Math.sign(dx) === axis[0] : dx === 0 && Math.sign(dy) === axis[1];
+  });
+  if (!aligned.length) return;
+  for (let at = next(from, axis); ; at = next(at, axis)) {
+    const peer = aligned.find(part => part.cell === at);
+    if (peer) return peer;
+    const tile = scene.tiles.get(at);
+    if (!tile || background(tile, h.shape) || tile.gate?.open === false || tile.object || tile.mirror || bodies?.has(at)) return;
+  }
+}
+
 function walks(scene: Scene, h: History, actor: Actor, bodies?:ReadonlySet<Cell>): Map<Cell,Path> {
   const start = {cell:actor.cell,route:[]};
   const paths = new Map<Cell,Path>([[actor.cell,start]]);
@@ -401,7 +419,8 @@ function walks(scene: Scene, h: History, actor: Actor, bodies?:ReadonlySet<Cell>
     if (paths.has(dest) || !tile || bodies?.has(dest) || tile.object || tile.mirror || scene.actors.some(a=>a.cell===dest)
       || !tile.plate&&tile.plateAccent!==null
       || !(tile.passable||scene.goals.includes(dest)||supported(scene,h,dest))
-      || h.guarded.includes(JSON.stringify([actor.ink,cell,direction.action,tileKey(tile)]))) continue;
+      || h.guarded.includes(JSON.stringify([actor.ink,cell,direction.action,tileKey(tile)]))
+      || alignedExchangePeer(scene,h,actor,cell,direction.axis,bodies)) continue;
     paths.set(dest,{cell:dest,route:[...route,{action:command(direction.action),from:cell,to:dest,actor:actor.ink,tile:tileKey(tile)}]});
   }
   return paths;
@@ -2575,7 +2594,10 @@ function transportOutcome(m:TransportMemory,scene:Scene,first:NativeRows,second:
 
 function learnDirectionalExchange(h:History,before:Scene,after:Scene,action:string,o:NativeObservation) {
   const actor=before.active, moved=after.active;
-  if((before.actors.length<3&&!h.transport&&!h.roles[actor.ink]?.exchange)||actor.ink!==moved.ink||actor.cell===moved.cell)return;
+  if(actor.ink!==moved.ink||actor.cell===moved.cell)return;
+  const peer=before.actors.find(part=>part.ink!==actor.ink&&part.cell===moved.cell);
+  const actorSwap=peer&&after.actors.some(part=>part.ink===peer.ink&&part.cell===actor.cell);
+  if(before.actors.length<3&&!h.transport&&!h.roles[actor.ink]?.exchange&&!actorSwap)return;
   const dir=observedDirections(h,actor.ink).find(direction=>direction.action===action);
   if(!dir)return;
   let axis=dir.axis, bent=false;
@@ -2593,23 +2615,23 @@ function learnDirectionalExchange(h:History,before:Scene,after:Scene,action:stri
       bent=true;
     }
   }
-  const peer=before.actors.find(part=>part.ink!==actor.ink&&part.cell===moved.cell);
   const load=before.tiles.get(moved.cell);
-  const actorSwap=peer&&after.actors.some(part=>part.ink===peer.ink&&part.cell===actor.cell);
   const cargoSwap=portable(load)&&tileKey(load)===tileKey(after.tiles.get(actor.cell));
   if(!actorSwap&&!cargoSwap)return;
   const role=h.roles[actor.ink]??={moved:false,contact:false,capacity:0,effects:{}};
   const exchange=role.exchange??={};
   const roleKey=actorSwap?'actor':'cargo';
   const newRole=!exchange[roleKey];
-  if(!newRole&&(!bent||exchange.bent))return;
-  exchange[roleKey]??=o.observation_ref;
-  if(bent)exchange.bent??=o.observation_ref;
-  if(h.transfer)h.transfer.roles[color(o,actor.ink)]=role;
-  if(h.relayField&&(newRole||h.relayField.platforms)){
-    delete h.relay;
-    h.relayChecked=[];
+  if(newRole||(bent&&!exchange.bent)){
+    exchange[roleKey]??=o.observation_ref;
+    if(bent)exchange.bent??=o.observation_ref;
+    if(h.transfer)h.transfer.roles[color(o,actor.ink)]=role;
+    if(h.relayField&&(newRole||h.relayField.platforms)){
+      delete h.relay;
+      h.relayChecked=[];
+    }
   }
+  if (actorSwap && peer) return { actor, peer, newRole };
 }
 
 function learnTransport(h:History,before:Scene,after:Scene,first:NativeRows,second:NativeRows,command:NativeCommand,
@@ -4106,7 +4128,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         reviewEvidence: 'The animation shows the changed passage with all matching controls occupied.' } : undefined;
       if(!before||!after) return {events:[],...proof,...openingWitness};
       learnTransport(h,before,after,first,second,action,b,a,step.transport);
-      learnDirectionalExchange(h,before,after,action.action_ref,a);
+      const directionalExchange = learnDirectionalExchange(h,before,after,action.action_ref,a);
       const transport = step.transport, model = h.transport;
       const footprint = transport && model && transportPose(model, after, second);
       const createdSupports = transport && model && footprint && poseId(footprint) === poseId(transport.after)
@@ -4459,6 +4481,20 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       }
       const surveyWitness=proof?undefined:recordControlSurvey(before,after,h,b,a,step,second,frames??[]);
       if(surveyWitness)return {events:[],...surveyWitness};
+      if (directionalExchange && !proof && b.state === a.state && (directionalExchange.newRole || (step.to && step.to !== after.active.cell))) {
+        const { actor, peer, newRole } = directionalExchange;
+        const input = observedCommandLabel(action.action_ref) ?? 'The input';
+        const missed = step.to !== undefined && step.to !== peer.cell;
+        const observed = `${input} exchanged the two pieces. The ${appearance(a, actor.ink)} reached ${boardSquare(peer.cell)} and the ${appearance(a, peer.ink)} took its starting square at ${boardSquare(actor.cell)}. ${missed
+          ? `The exchange bypassed the planned walking square at ${boardSquare(step.to!)}.`
+          : newRole ? 'This is the first observed exchange for this piece.' : 'This matches a previously observed exchange.'}`;
+        const animation = observedTrackedRegions(frames ?? [], second, [
+          actorCellFocus(h.shape, peer.cell, 'Arrival of the controlled piece'),
+          actorCellFocus(h.shape, actor.cell, 'Arrival of the other piece'),
+        ]);
+        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: missed ? 'refuted' : 'supported', observed },
+          ...(animation ? { resolutionAnimation: animation } : {}) };
+      }
       const phaseWitness=proof?undefined:witnessedPlatformResponse(before,after,h,a,second,frames??[]);
       if(phaseWitness)return {events:[],...phaseWitness};
       const reflectedWitness=proof?undefined:witnessedNarrowReflection(h,step,before,after,b.observation_ref,second,frames??[]);
