@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { NativeObservation, NativePoint } from '../src/logos-engine/v6-native-types.ts';
-import { beginRecording, chooseRecording, observeRecording, projectRecordedEffects, recordingPulseEvidence,
+import { beginRecording, chooseRecording, firstRecordedRouteSupport, observeRecording, projectRecordedEffects, recordingPulseEvidence,
   type RecordingScene } from '../src/sic/recorded-replay-access.ts';
 
 const start: NativePoint = [1, 1], entrance: NativePoint = [4, 1], landing: NativePoint = [10, 1];
@@ -106,7 +106,7 @@ test('one recording preserves distinct ticks for two obstacle shifts before hold
   assert.deepEqual(hold.expected, heldContact);
   const opened = structuredClone(secondShift);
   opened[0]![13] = 1;
-  const held = observeRecording(hold, observation(heldContact), secondShift, opened)!;
+  const held = observeRecording(hold, { ...observation(heldContact), observation_ref: 'contact opened the passage' }, secondShift, opened)!;
 
   const commit = chooseRecording(observation(heldContact), opened, held)!;
   assert.equal(commit.intent, 'commit');
@@ -125,6 +125,9 @@ test('one recording preserves distinct ticks for two obstacle shifts before hold
   const secondReplay = projectRecordedEffects({ ...saved, path: [start, firstContact] }, [10, 4]);
   assert.deepEqual(secondReplay.peers, [{ at: secondContact, holding: false, contributesNow: true }]);
   assert.deepEqual(secondReplay.preparedLanding?.pixel, [10, 4]);
+  assert.equal(firstRecordedRouteSupport({ ...saved, route: [{ input: 'ACTION4', position: [7, 1] }] })?.ref, 'first-shift');
+  assert.equal(firstRecordedRouteSupport({ ...saved, path: [start, firstContact, secondContact],
+    route: [{ input: 'ACTION4', position: [13, 0] }] })?.ref, 'contact opened the passage');
 });
 
 test('track an independent lane operator separately and verify its change to a linked block', () => {
