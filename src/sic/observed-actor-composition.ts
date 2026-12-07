@@ -35,6 +35,7 @@ type RemoteExchange = { action: string; offsets: readonly [Point, Point]; patter
 type ExchangeTrial = { cells: ExchangePair; glyphs: readonly [string, string]; sample: RemoteExchange };
 type SupportLaw = { medium: string; pattern: readonly string[]; evidence: string; subject?: readonly string[] };
 type ControlContrast = { control: Cell; gate: Cell };
+type FatalLandingContact = { actor: number; landing: Cell; neighbor: Cell; appearance: readonly [string, string]; evidence?: string };
 type ControlSurvey = { control: Cell; accent: number; ref: string;
   press?: { support: Cell; passage: Cell; closed: string; evidence: string };
   opening?: { glyph: string; evidence: string }; crossing?: string };
@@ -84,6 +85,8 @@ type History = {
   relayPreviewRevision?: string;
   materialLoss?:{evidence:string;choice:string;test?:string};
   gameOverChoice?:string;
+  gameOverObservation?:string;
+  fatalLandingContacts?: FatalLandingContact[];
   rejectedGameOverChoices?:string[];
   rejectedLossChoices?:string[];
   exchangeTrial?: ExchangeTrial;
@@ -113,6 +116,7 @@ type TransferAlignment = { mirror: Cell; stance: Cell; destination: Cell; placem
 type InterruptedApproach = { approach: Approach; ink: number; remaining: number; landing: Cell; evidence: string };
 type FailedApproach = { prefix: string[]; interruption: InterruptedApproach };
 type Offer = { ink: number; steps: Step[]; kind: string; score: number; test?: string; target?: Cell; destinations?:Cell[]; access?: AccessPlan;
+  avoidsFatalLanding?: FatalLandingContact;
   alignment?: TransferAlignment;
   selectionTargets?: readonly Cell[];
   preserveDestination?: Cell;
@@ -568,7 +572,7 @@ function releasedPressure(scene: Scene,transfer: ControlTransfer) {
     && transfer.gates.some(cell=>scene.tiles.get(cell)?.gate?.open===true);
 }
 
-function releaseBlockedControl(scene: Scene,h: History): Offer | undefined {
+function releaseBlockedControl(scene: Scene,h: History,o: NativeObservation, blockedLanding: FatalLandingContact | undefined): Offer | undefined {
   if(!h.trigger||h.projectionInk===undefined||!h.transfer?.gateReaction)return;
   const reflectors=[...scene.tiles].filter(([,tile])=>tile.mirror);
   if(!reflectors.length)return;
@@ -613,7 +617,12 @@ function releaseBlockedControl(scene: Scene,h: History): Offer | undefined {
       }
     }
   }
-  return offers.sort((a,b)=>b.score-a.score||a.steps.length-b.steps.length)[0];
+  const ranked = offers.sort((a,b)=>b.score-a.score||a.steps.length-b.steps.length);
+  const selected = ranked.find(offer=>!rejectActorChoice(h,o,offer.steps[0]!.action,blockedLanding));
+  if (selected && blockedLanding && ranked[0]?.steps[0]?.action.action_ref === h.trigger) {
+    return { ...selected, avoidsFatalLanding: blockedLanding };
+  }
+  return selected;
 }
 
 function alignments(scene: Scene, h: History) {
@@ -1321,7 +1330,24 @@ function observeContactAfterArrival(before: NativeObservation, scene: Scene, fir
   return {
     observed: `${moved} Later, ${color} pixels appear on the landing as the sprite at ${boardSquare(adjacent)} loses the same number. Landing beside that sprite may be unsafe.`,
     resolutionAnimation,
+    fatalContact: { actor: actor.ink, landing: cell, neighbor: adjacent,
+      appearance: [tileKey(scene.tiles.get(cell)), tileKey(scene.tiles.get(adjacent))],
+    } as FatalLandingContact,
   };
+}
+
+function witnessedFatalContact(scene: Scene, h: History, observation: NativeObservation) {
+  const { shape, projectionInk } = h;
+  if (!shape || projectionInk === undefined || !h.fatalLandingContacts?.length) return undefined;
+  const outlined = [...scene.tiles].filter(([, tile]) => {
+    const glyph = motif(tile.pixels, shape.mask);
+    return glyph?.ink === projectionInk && glyph.marker === null && glyph.floor === shape.floor;
+  });
+  if (outlined.length !== 1) return undefined;
+  const movers = observedMoverOrigins(scene, h, shape, observation);
+  return h.fatalLandingContacts.find(contact => outlined[0]![0] === contact.landing && [contact.landing, contact.neighbor]
+    .every((cell, index) => tileKey(scene.tiles.get(cell)) === contact.appearance[index])
+    && movers.some(mover => mover.ink === contact.actor));
 }
 
 function reportLostLanding(before: NativeObservation, first: NativeRows, second: NativeRows, frames: readonly NativeRows[],
@@ -1344,6 +1370,13 @@ function reportLostLanding(before: NativeObservation, first: NativeRows, second:
 }
 
 const materialChoice=(o:NativeObservation,action:NativeCommand)=>JSON.stringify([o.frame_hash,action.action_ref,action.data]);
+
+function rejectActorChoice(h: History, o: NativeObservation, action: NativeCommand, contact?: FatalLandingContact) {
+  if (contact && action.action_ref === h.trigger) return true;
+  if (!h.rejectedLossChoices?.length && !h.rejectedGameOverChoices?.length) return false;
+  const choice = materialChoice(o, action);
+  return h.rejectedLossChoices?.includes(choice) || h.rejectedGameOverChoices?.includes(choice);
+}
 
 function supportOpensObjective(scene:Scene,h:History,newSupports:readonly Cell[],required:Cell){
   const points=[...scene.goals,...scene.plates];
@@ -3589,9 +3622,14 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
     const deferredWhy = deferred
       ? `SIC postpones ${observedCommandLabel(deferred.command) ?? deferred.command}. Its outline points to ${boardSquare(deferred.cell)} on the ${colorName(deferred.medium, o.palette ?? [])} surface, where no known foothold is visible.`
       : '';
-    const why = [topology, deferredWhy, revised].filter(Boolean).join(' ');
+    const avoided = index === 0 ? offer.avoidsFatalLanding : undefined;
+    const observedLoss = avoided
+      ? `A transfer to ${boardSquare(avoided.landing)} ended the level as the sprite at ${boardSquare(avoided.neighbor)} moved onto the landing. SIC changes the reflector alignment before testing another transfer.`
+      : '';
+    const why = [topology, deferredWhy, observedLoss, revised].filter(Boolean).join(' ');
+    const lossEvidence = avoided?.evidence ? { primaryEvidence: avoided.evidence } : {};
     return { ...step, expected_after: step.to ? point(step.to) : null,
-      resolutionExplanation: explanation || plannedTest || why ? { ...explanation, ...(why ? { why } : {}), ...(plannedTest ? { plannedTest } : {}) } : null };
+      resolutionExplanation: explanation || plannedTest || why ? { ...explanation, ...lossEvidence, ...(why ? { why } : {}), ...(plannedTest ? { plannedTest } : {}) } : null };
   });
   return {status:'proposed',kind:observedActorCompositionId,actions,steps:explainedSteps,offer,
     binding:{observation_ref:o.observation_ref,level_epoch:o.level_epoch}, routeStartFrame:o.frame_hash,
@@ -3740,7 +3778,8 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const paired=scene.goals.length?pairedTransfer(scene,h,o):undefined;
       const relay=!survey&&(h.relayField?.linkedControls||h.relayField?.platforms||h.regionalExchangeTest===o.observation_ref
         ||h.relayPurpose===reserveSpanApproach)?await relayOffer(scene,h,remaining,execution,o.observation_ref):undefined;
-      const planned=survey??await platformOffer(scene,h,o,remaining,execution)??relay??reflectionAccessOffer(scene,h)??sharedAccessOffer(scene,h,o,rows)??releaseBlockedControl(scene,h)??prepareRelayControls(scene,h,o)
+      const blockedLanding = witnessedFatalContact(scene, h, o);
+      const planned=survey??await platformOffer(scene,h,o,remaining,execution)??relay??reflectionAccessOffer(scene,h)??sharedAccessOffer(scene,h,o,rows)??releaseBlockedControl(scene,h,o,blockedLanding)??prepareRelayControls(scene,h,o)
         ??chain??press??linkedTransport(scene,h,o)??paired??witnessedTransport(scene,h,o,rows,remaining)??measureTransportExchange(scene,h,o,remaining)
         ??await relayOffer(scene,h,remaining,execution,o.observation_ref)??arrangeActors(scene,h);
       const direct=planned?undefined:draft(scene,h,o);
@@ -3759,11 +3798,8 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       const mobility = !planned && !directed ? verifyMovementAfterPreservedSelection(scene, h, o, direct) : undefined;
       const access = !planned && !directed ? testControlAfterPreservedFrontier(scene, h, o) : undefined;
       const exchange = !planned ? testExchangeFromIsolatedRegion(scene,h,o,remaining) : undefined;
-      const offer=[continued,planned,exchange,resumeCalibration,directed,mobility,access,reverseExchangeOffer(scene,h,o),interaction,...frontier,direct].find(candidate=>{
-        if(!candidate)return false;
-        const choice=materialChoice(o,candidate.steps[0]!.action);
-        return !h.rejectedLossChoices?.includes(choice)&&!h.rejectedGameOverChoices?.includes(choice);
-      });
+      const offer=[continued,planned,exchange,resumeCalibration,directed,mobility,access,reverseExchangeOffer(scene,h,o),interaction,...frontier,direct]
+        .find(candidate=>candidate&&!rejectActorChoice(h,o,candidate.steps[0]!.action,blockedLanding));
       if(!offer || remaining<1) return null;
       const roleEvidence=Object.values(h.roles[offer.ink]?.effects??{});
       const preserved = offer.preserveDestination || offer.kind === 'test_matching_control_for_remaining_access' ? h.retainedDestinationTest : undefined;
@@ -3804,6 +3840,9 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
         return { admitted, reason: admitted ? 'joint_piece_pose_preserved' : 'joint_piece_pose_changed' };
       }
       const step=p.steps[index]!, scene=h.shape&&decode(packet.frame_rows,h.shape,h);
+      if (step.action.action_ref === h.trigger && scene && witnessedFatalContact(scene,h,o)) {
+        return { admitted: false, reason: 'projected_landing_repeats_an_observed_loss' };
+      }
       if (p.offer.kind === 'test_observed_object_interaction' && step.action.action_ref === h.trigger && scene
         && unsupportedActorProjection(scene, h, o)) {
         return { admitted: false, reason: 'projected_actor_landing_needs_support' };
@@ -3937,7 +3976,14 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
     record(b,a,action,first,second,p,index,frames) {
       if (a.state === 'GAME_OVER' && b.state !== a.state) {
         h.gameOverChoice=materialChoice(b,action);
+        h.gameOverObservation=a.observation_ref;
         const landing = reportLostLanding(b, first, second, frames ?? [], h, p.steps[index]!);
+        const fatalContact = landing?.fatalContact;
+        if (fatalContact && !h.fatalLandingContacts?.some(item => item.actor === fatalContact.actor
+          && item.landing === fatalContact.landing && item.neighbor === fatalContact.neighbor
+          && item.appearance.every((value, index) => value === fatalContact.appearance[index]))) {
+          h.fatalLandingContacts = [...(h.fatalLandingContacts ?? []).slice(-15), { ...fatalContact, evidence: a.observation_ref }];
+        }
         return { events: [], reviewEvidence:[landing?.observed, 'SIC will avoid this command if the same arrangement returns.'].filter(Boolean).join(' '),
           ...(landing?.resolutionAnimation ? { resolutionAnimation: landing.resolutionAnimation } : {}),
           resolutionFinding:{verdict:'refuted',observed:'The game reported game over after this action.'} };
@@ -4385,6 +4431,7 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       }
     },
     requestedStopReason(o) {
+      if (h.gameOverObservation === o.observation_ref) return sicObservedGameOver;
       if(h.materialLoss?.evidence===o.observation_ref)return sicObservedUnplannedMaterialLoss;
       const cycle=h.motion?.cycle;
       if(h.epoch===o.level_epoch&&h.motion?.last===o.observation_ref&&cycle
@@ -4392,22 +4439,29 @@ export function createObservedActorComposition(): NativeFamily<Proposal> {
       return null;
     },
     stateAfterLevelReset(o,_rows,_entry,cause) {
+      const retainedLosses = {
+        ...(h.fatalLandingContacts ? { fatalLandingContacts: h.fatalLandingContacts } : {}),
+        ...(h.rejectedGameOverChoices ? { rejectedGameOverChoices: h.rejectedGameOverChoices } : {}),
+        ...(h.rejectedLossChoices ? { rejectedLossChoices: h.rejectedLossChoices } : {}),
+      };
       if(cause===sicObservedGameOver&&h.gameOverChoice){
-        return {...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{}),
+        return {...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{}),...retainedLosses,
           rejectedGameOverChoices:[...new Set([...(h.rejectedGameOverChoices??[]),h.gameOverChoice])]};
       }
       if(cause===sicObservedUnplannedMaterialLoss&&h.materialLoss){
-        return {...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{}),
+        return {...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{}),...retainedLosses,
           rejectedLossChoices:[...new Set([...(h.rejectedLossChoices??[]),h.materialLoss.choice])]};
       }
       if(cause!==sicObservedMotionCycle||!h.motion?.cycle)return;
-      return {...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{}),
+      return {...fresh(o.level_epoch),...(h.transfer?{transfer:h.transfer}:{}),...retainedLosses,
         recoveredCycles:[...(h.recoveredCycles??[]),h.motion.cycle]};
     },
     stateAfterActionUndo(entry){
       if(!h.materialLoss)return;
       const recovered=structuredClone(entry as unknown as History);
       recovered.rejectedLossChoices=[...new Set([...(h.rejectedLossChoices??[]),h.materialLoss.choice])];
+      if(h.fatalLandingContacts)recovered.fatalLandingContacts=structuredClone(h.fatalLandingContacts);
+      if(h.rejectedGameOverChoices)recovered.rejectedGameOverChoices=[...h.rejectedGameOverChoices];
       if(h.materialLoss.test)recovered.guarded.push(h.materialLoss.test);
       delete recovered.relay;
       recovered.relayChecked=[];

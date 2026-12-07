@@ -910,6 +910,15 @@ export class NativeV6Runtime implements NativeV6Backend {
           : family.proposeInGroup
           ? await family.proposeInGroup(group.id, this.observation, this.current.frame_rows, this.planning.inputs, this.remaining(), this.planning.execution)
           : await family.propose(this.observation, this.current.frame_rows, this.planning.inputs, this.remaining(), this.planning.execution);
+        const firstCommand = proposal?.status === 'proposed' && proposal.actions[0];
+        const lossAction = firstCommand && this.fatalCommands.size
+          ? this.fatalCommands.get(this.fatalCommandKey(this.observation, firstCommand)) : undefined;
+        if (lossAction !== undefined) {
+          this.note({ kind: 'native_proposal_refusal', family: family.id, group: group.id, entry: entry ?? null,
+            observation_ref: this.observation.observation_ref, reason: 'observed_fatal_choice', loss_action: lossAction,
+            release_authority: false });
+          continue;
+        }
         if (proposal?.requires_current_service_witness === true) {
           const admitted = await this.admitCurrentRequiredService(family, proposal);
           if (!admitted) {
