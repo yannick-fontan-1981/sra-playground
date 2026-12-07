@@ -47,10 +47,10 @@ export function explainInputChoice(choice: ObservedCommandChoice, depth: number,
   const target = depth === 0 ? candidates?.get(choice.probe) : undefined;
   const peer = depth === 0 && choice.alternative ? candidates?.get(choice.alternative) : undefined;
   const purpose = test ?? questionForInput(choice.probe, probe, target, palette);
-  const location = depth ? `The closest previously observed arrangement where ${probe} remains untested is ${distance} away.`
+  const location = depth ? `The closest known board with a pending test of ${probe} is ${distance} away.`
     : purpose.goal;
-  const tied = choice.witnessedReturns === 0 ? `SIC has recorded no tests of ${probe} or ${alternate} in the boards it checked.`
-    : `SIC has recorded the same number of tests for ${probe} and ${alternate} (${choice.witnessedReturns} each).`;
+  const tied = choice.witnessedReturns === 0 ? `This comparison has no recorded tests of ${probe} or ${alternate}.`
+    : `This comparison has counted the same number of tests for ${probe} and ${alternate} (${choice.witnessedReturns} each).`;
   const markerFirst = (candidate?: CommandChoiceTarget) => target?.markerDistanceToCenter !== undefined
     && candidate?.markerDistanceToCenter !== undefined && target.markerDistanceToCenter < candidate.markerDistanceToCenter;
   const visibleOrder = markerFirst(peer) ? 'The test order tries the mark closer to the center of the visible board first.'
@@ -59,18 +59,18 @@ export function explainInputChoice(choice: ObservedCommandChoice, depth: number,
     ? `The test order puts the larger visible shape first (${target.shape.area} versus ${peer.shape.area} pixels).`
     : `The test order breaks the tie by putting ${probe} first.`;
   const prior = change && addressedCommandLabel(change.action);
-  const comparison = choice.criterion === 'only' ? `${probe} is the only untried command at that distance.`
+  const comparison = choice.criterion === 'only' ? `${probe} is the only remaining input in this comparison at that distance.`
     : choice.criterion === 'deferred' && prior ? `${prior} changed the board. ${alternate} might undo that change, so SIC tests ${probe} first.`
-    : choice.criterion === 'fewer_returns' ? `SIC has recorded fewer tests of ${probe} than ${alternate} across explored boards (${choice.witnessedReturns} vs ${choice.alternativeReturns}).`
+    : choice.criterion === 'fewer_returns' ? `This comparison has counted fewer tests of ${probe} than ${alternate} (${choice.witnessedReturns} vs ${choice.alternativeReturns}).`
     : `${tied} ${visibleOrder}`;
   const alternatives = choice.nearestAlternatives.flatMap(candidate => {
     const name = addressedCommandLabel(candidate.action);
     if (!name) return [];
     const reason = candidate.deferred ? (prior ? `This direction could undo the change observed after ${prior}.`
       : 'SIC deferred this command in the current arrangement.')
-      : candidate.returns > choice.witnessedReturns ? `${candidate.returns} recorded ${candidate.returns === 1 ? 'test' : 'tests'} across explored boards. SIC tests ${probe} first because it has ${choice.witnessedReturns}.`
+      : candidate.returns > choice.witnessedReturns ? `${candidate.returns} recorded ${candidate.returns === 1 ? 'test' : 'tests'} in this comparison. SIC tests ${probe} first because it has ${choice.witnessedReturns}.`
         : depth === 0 && markerFirst(candidates?.get(candidate.action)) ? 'This mark has the same number of tests and is farther from the center of the board.'
-        : `SIC has recorded the same number of tests for this input and ${probe}. This input comes later in the test order.`;
+        : `This comparison has counted the same number of tests for this input and ${probe}. This input comes later in the test order.`;
     return [{ id: name, applicability: 'applicable', result: 'lower_priority', reason }];
   });
   const further = choice.otherInputs > alternatives.length
