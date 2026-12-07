@@ -8,7 +8,10 @@ type Point = [number, number];
 export interface JointScene { scale: number; offset: Point; floor: Set<string>; boxes: Set<string>; targets: Set<string>; player: Point; wall_count: number; sprite_count: number }
 export type JointState = [Point, Set<string>];
 type JointStart = { action: string } & (
-  { kind: 'blocked' } | { kind: 'cannot_reach_target'; destination: Point } | { kind: 'walk' | 'push'; landing: Point });
+  { kind: 'blocked'; at: Point; obstruction: 'unmapped_floor' | 'occupied'; pushing: boolean }
+  | { kind: 'cannot_reach_target'; destination: Point }
+  | { kind: 'walk'; landing: Point }
+  | { kind: 'push'; landing: Point; destination: Point; markedBefore: boolean; markedAfter: boolean });
 const key = (p: readonly number[]): string => p.join(',');
 const point = (s: string): Point => s.split(',').map(Number) as Point;
 const compare = (a: readonly number[], b: readonly number[]): number => { for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) return a[i]! - b[i]!; return a.length - b.length; };
@@ -95,13 +98,25 @@ export function exactJointPath(scene: JointScene, directions: R, deadline: numbe
     for (const [action, direction] of Object.entries(directions)) {
       const result = jointSuccessor(state, direction, floor);
       if (!result) {
-        if (cursor === 0) consideredStarts.push({ action, kind: 'blocked' });
+        if (cursor === 0) {
+          const [dx, dy] = direction as Point;
+          const ahead: Point = [state[0][0] + dx, state[0][1] + dy];
+          const pushing = floor.has(key(ahead)) && state[1].has(key(ahead));
+          const at: Point = pushing ? [ahead[0] + dx, ahead[1] + dy] : ahead;
+          consideredStarts.push({ action, kind: 'blocked', at, pushing,
+            obstruction: floor.has(key(at)) ? 'occupied' : 'unmapped_floor' });
+        }
         continue;
       }
       const [next, push] = result, k = stateKey(next);
       const allowed = subset(next[1], safe);
       if (cursor === 0) {
-        if (allowed) consideredStarts.push({ action, kind: push ? 'push' : 'walk', landing: next[0] });
+        if (allowed && push) {
+          const [dx, dy] = direction as Point, landing = next[0];
+          const destination: Point = [landing[0] + dx, landing[1] + dy];
+          consideredStarts.push({ action, kind: 'push', landing, destination,
+            markedBefore: targets.has(key(landing)), markedAfter: targets.has(key(destination)) });
+        } else if (allowed) consideredStarts.push({ action, kind: 'walk', landing: next[0] });
         else {
           const body = [...next[1]].find(position => !safe.has(position));
           if (body) consideredStarts.push({ action, kind: 'cannot_reach_target', destination: point(body) });

@@ -120,14 +120,24 @@ function explainTransportStep(geometry: Geometry, leg: TransportLeg, movesToPush
 }
 
 function explainTransportStarts(choices: TransportStart[], selected: string, available: readonly string[]) {
-  return choices.filter(choice => choice.action !== selected && available.includes(choice.action)).map(choice => ({
-    id: publicActionLabels[choice.action],
-    applicability: choice.kind === 'blocked' ? 'inapplicable' : 'applicable',
-    result: choice.kind === 'blocked' || choice.kind === 'cannot_reach_target' ? 'no_plan' : 'lower_priority',
-    reason: choice.kind === 'blocked' ? 'The mapped floor and the current piece positions leave no legal move in this direction.'
-      : choice.kind === 'cannot_reach_target' ? `This push would leave a piece at ${transportSquare(choice.destination)}. The mapped positions for pushing give it no route to any marked site.`
-        : `This starts by ${choice.kind === 'push' ? 'pushing the piece at' : 'walking to'} ${transportSquare(choice.landing)}. The search found a complete arrangement first through ${publicActionLabels[selected]}.`,
-  }));
+  return choices.filter(choice => choice.action !== selected && available.includes(choice.action)).map(choice => {
+    const id = publicActionLabels[choice.action] ?? choice.action;
+    if (choice.kind === 'blocked') {
+      const blocker = choice.obstruction === 'occupied' ? 'already occupied by another piece' : 'outside the mapped floor';
+      const move = choice.pushing ? 'The pushed piece would need' : 'The controlled piece would need';
+      return { id, applicability: 'inapplicable', result: 'no_plan',
+        reason: `${move} ${transportSquare(choice.at)}. That cell is ${blocker}.` };
+    }
+    if (choice.kind === 'cannot_reach_target') return { id, applicability: 'applicable', result: 'no_plan',
+      reason: `This push would leave a piece at ${transportSquare(choice.destination)}. The mapped positions for pushing give it no route to any marked site.` };
+    const search = `The search found a complete arrangement first through ${publicActionLabels[selected] ?? selected}.`;
+    const destination = choice.kind === 'walk' ? `The controlled piece would reach ${transportSquare(choice.landing)} and leave all other pieces in place.`
+      : `This push would move the piece from ${transportSquare(choice.landing)} to ${transportSquare(choice.destination)}.`;
+    const mark = choice.kind === 'push' && choice.markedBefore !== choice.markedAfter
+      ? choice.markedAfter ? ' That would fill a marked site.' : ' That would free a marked site.'
+      : '';
+    return { id, applicability: 'applicable', result: 'lower_priority', reason: `${destination}${mark} ${search}` };
+  });
 }
 
 export function createSicTransportContact(family = transportContactId): NativeFamily<Proposal> {
@@ -238,10 +248,13 @@ export function createSicTransportContact(family = transportContactId): NativeFa
         ...(usesRetainedAppearance ? { usesRetainedAppearance: true } : {}),
         steps: commands.map((action, index) => {
           const nextPush = route.slice(index).findIndex(([, pushing]) => pushing);
+          const explanation = explainTransportStep(geometry, legs[index]!, nextPush,
+            nextPush >= 0 ? pushes.get(index + nextPush) : undefined, !induced && index === 0 ? route.length : undefined);
+          const onlyStart = index === 0 && alternatives.length && alternatives.every(option => option.result === 'no_plan');
           return { action, expected_after: legs[index]!.predicted,
             resolutionExplanation: {
-              ...explainTransportStep(geometry, legs[index]!, nextPush,
-                nextPush >= 0 ? pushes.get(index + nextPush) : undefined, !induced && index === 0 ? route.length : undefined),
+              ...explanation,
+              ...(onlyStart ? { why: `${explanation.why} Every other available direction either hits an obstruction or leaves a piece where it cannot be pushed to a marked site.` } : {}),
               ...(index === 0 && alternatives.length ? { alternatives } : {}),
               ...(index === 0 && routePoints.length > 2
                 ? { projectedPaths: { destination: 'Fill all marked sites', paths: [routePoints] } } : {}),
