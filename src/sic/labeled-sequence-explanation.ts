@@ -69,10 +69,10 @@ export function explainLabeledRule(compatible: readonly Rule[], predicates: read
   return undefined;
 }
 
-export function measureLabeledSequenceProgress(first: NativeRows, returned: NativeRows, query: NativeBox,
+export function measureLabeledSequenceProgress(first: NativeRows, returned: NativeRows, query: NativeBox | null,
   labels: readonly number[], submitted: number) {
   if (!first[0]?.length || first.length !== returned.length || first.some((row, y) => row.length !== returned[y]?.length)) return;
-  const { regions } = measureChangedRegions(first, returned, [query]);
+  const { regions } = measureChangedRegions(first, returned, query ? [query] : []);
   if (regions.length !== 1) return;
   const { box, pixels } = regions[0]!;
   const [left, top, right, bottom] = box;

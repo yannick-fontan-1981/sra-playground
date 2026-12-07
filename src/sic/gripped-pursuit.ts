@@ -11,6 +11,7 @@ const same = ([x, y]: NativePoint, [u, v]: NativePoint) => x === u && y === v;
 const sorted = (points: NativePoint[]) => points.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
 const shift = ([x, y]: NativePoint, [, dx, dy]: PursuitDirection, pitch: number): NativePoint => [x + dx * pitch, y + dy * pitch];
 const has = (points: NativePoint[], at: NativePoint) => points.some(point => same(point, at));
+const gripActions = [...pursuitDirections, undefined];
 
 function retreatAfterContact(actor: NativePoint, peers: NativePoint[], obstacles: NativePoint[], terrain: GripTerrain,
   order: readonly PursuitDirection[]): NativePoint[] | null {
@@ -74,17 +75,29 @@ function projectGrip(state: GripState, terrain: GripTerrain, order: readonly Pur
 export const gripStateMatches = (a: GripState, b: GripState) => stateKey(a) === stateKey(b);
 export const gripTrialKey = (state: GripState, input: GripInput) => stateKey(state) + '/' + input;
 
+export function grippedPursuitAlternatives(state: GripState, terrain: GripTerrain, order: readonly PursuitDirection[],
+  selected: GripInput, rejected: ReadonlySet<string>, available: readonly string[]) {
+  return gripActions.flatMap(direction => {
+    const input = direction?.[0] ?? 'ACTION5';
+    if (input === selected || !available.includes(input)) return [];
+    const actorLanding = direction && shift(state.actor, direction, terrain.pitch);
+    const carriedLanding = direction && state.held && shift(state.held, direction, terrain.pitch);
+    const contradicted = rejected.has(gripTrialKey(state, input));
+    const expected = contradicted ? null : projectGrip(state, terrain, order, direction);
+    return [{ input, expected, contradicted, actorLanding, carriedLanding }];
+  });
+}
+
 export function planGrippedPursuit(start: GripState, terrain: GripTerrain, order: readonly PursuitDirection[],
   rejected: ReadonlySet<string>, remaining: number, interrupted: () => boolean = () => false): GripLeg[] | null {
   type Search = { at: GripState; input: GripInput; parent: number; depth: number };
   const nodes: Search[] = [{ at: start, input: 'ACTION5', parent: -1, depth: 0 }];
   const seen = new Set([stateKey(start)]);
-  const actions = [...pursuitDirections, undefined];
   for (let i = 0; i < nodes.length && i < 262_144; i++) {
     if (i % 512 === 0 && interrupted()) return null;
     const { at, depth } = nodes[i]!;
     if (depth >= remaining) break;
-    for (const direction of actions) {
+    for (const direction of gripActions) {
       const input = direction?.[0] ?? 'ACTION5';
       if (rejected.size && rejected.has(gripTrialKey(at, input))) continue;
       const expected = projectGrip(at, terrain, order, direction);

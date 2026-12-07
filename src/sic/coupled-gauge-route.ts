@@ -275,6 +275,12 @@ function project(base: Layout, effects: readonly Effect[], lengths: readonly num
   return { bodies, marker: [x, y] };
 }
 
+function routeObstruction(scene: Scene, layout: Layout): 'field' | 'divider' | undefined {
+  const pieces = [...layout.bodies, dot(layout.marker)];
+  if (pieces.some(box => !inside(box, scene.field))) return 'field';
+  if (pieces.some(box => overlaps(box, scene.divider))) return 'divider';
+}
+
 function findRoute(memory: Memory): readonly Move[] {
   const { scene, measured, lengths } = memory;
   if (!measured.some(effect => effect.carried.length)) return [];
@@ -295,12 +301,32 @@ function findRoute(memory: Memory): readonly Move[] {
       const next = movedBy(node.lengths, move), key = next.join(',');
       if (next[index]! < 0 || seen.has(key)) continue;
       seen.add(key);
-      const { bodies, marker } = project(scene.base, measured, next);
-      if ([...bodies, dot(marker)].some(box => !inside(box, scene.field) || overlaps(box, scene.divider))) continue;
+      if (routeObstruction(scene, project(scene.base, measured, next))) continue;
       queue.push({ lengths: next, parent: i, move });
     }
   }
   return [];
+}
+
+function routeAlternatives(memory: Memory, selected: Move) {
+  const { scene, measured, lengths, blocked } = memory;
+  return measured.flatMap(({ expand }, index) => ([1, -1] as const).flatMap(delta => {
+    if (index === selected.index && delta === selected.delta) return [];
+    const move = { index, delta };
+    const button = scene.controls[index]!.buttons[delta === 1 ? expand : otherButton(expand)];
+    const id = `Press the button at ${position(button.point)}`;
+    const next = movedBy(lengths, move);
+    const layout = project(scene.base, measured, next);
+    const obstruction = routeObstruction(scene, layout);
+    const reason = blocked.includes(edgeKey(lengths, move)) ? 'An earlier return contradicted the predicted movement in this arrangement.'
+      : next[index]! < 0 ? 'This would shorten the bar past the length observed before its first extension.'
+        : obstruction === 'field' ? 'The projected movement would carry part of the assembly outside the mapped field.'
+          : obstruction === 'divider' ? 'The projected movement would put part of the assembly into the divider.'
+            : undefined;
+    if (reason) return [{ id, applicability: 'inapplicable', result: 'no_plan', reason }];
+    return [{ id, applicability: 'applicable', result: 'lower_priority',
+      reason: `This press keeps the assembly clear for one step and would move the marker to ${position(layout.marker)}. The selected press continues a shortest route found to the target.` }];
+  }));
 }
 
 function planStep(memory: Memory): Step | null {
@@ -566,14 +592,15 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
           : 'The first button left the bars and marker in place. The other button shares the color of the same bar. Testing it from this arrangement can show whether the two controls have different effects.'
         : step.kind === 'reverse'
           ? 'The previous press extended the bar and moved the marker. Test its companion button before planning to use that motion in reverse.'
-          : `This measured movement keeps the bars clear of the divider on the route to the target at ${position(scene.target)}. ${routeLength(memory.route.length)}`;
+          : `A shortest route to the target at ${position(scene.target)} starts by ${step.move?.delta === 1 ? 'extending' : 'shortening'} the bar at ${position([barLeft, barTop])}. The projected movement keeps the bars clear of the divider. ${routeLength(memory.route.length)}`;
       const change = step.expected && describeBarChanges(changedBars(layout.bodies, step.expected.bodies),
         markerChanges([layout.marker], [step.expected.marker], [scene.target]));
       const companion = scene.controls[step.index]!.buttons[otherButton(step.button)];
       const alternatives = step.kind === 'measure' ? [{ id: `Press the other button at ${position(companion.point)}`,
         applicability: 'applicable', result: 'lower_priority', reason: memory.ineffective === null
           ? 'The color links both buttons to the same bar. Their effects are unmeasured here. The order in which SIC detected them breaks the tie.'
-          : 'Its recorded press left the bars and marker in place. The other button still has a response to measure.' }] : [];
+          : 'Its recorded press left the bars and marker in place. The other button still has a response to measure.' }]
+        : step.move ? routeAlternatives(memory, step.move) : [];
       return {
         status: 'proposed', kind: coupledGaugeRouteId, memory, step, needId: need.id, actions: [action],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },

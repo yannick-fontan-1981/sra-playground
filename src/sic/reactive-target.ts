@@ -14,7 +14,8 @@ import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { publicActionLabels } from './public-command-label.ts';
 import { planPursuit, projectPursuit, pursuitDirections, pursuitStateKey, pursuitTrialKey, readPursuitState,
   type PursuitDirection, type PursuitMove, type PursuitRoles, type PursuitState } from './pursuit-forecast.ts';
-import { gripStateMatches, gripTrialKey, planGrippedPursuit, readGripState, type GripLeg, type GripState, type GripTerrain } from './gripped-pursuit.ts';
+import { grippedPursuitAlternatives, gripStateMatches, gripTrialKey, planGrippedPursuit, readGripState,
+  type GripLeg, type GripState, type GripTerrain } from './gripped-pursuit.ts';
 
 export const reactiveTargetId = 'sic_reactive_target';
 export const verifyReactiveMotionId = 'sic_verify_reactive_motion';
@@ -109,6 +110,27 @@ function describeBlockedRetreat(previous: GripState, expected: GripState, terrai
   return [blocked.length ? `${blocked.length === 1 ? 'A movable obstacle blocks' : 'Movable obstacles block'} ${blocked.map(location).join(' and ')}.` : '',
     occupied.length ? `${occupied.length === 1 ? 'Another target occupies' : 'Other targets occupy'} ${occupied.map(location).join(' and ')}.` : '',
     !exits.length ? 'There is no adjacent square in the mapped passage.' : ''].filter(Boolean).join(' ');
+}
+
+function explainGripAlternatives(current: GripState, alternatives: ReturnType<typeof grippedPursuitAlternatives>, terrain: GripTerrain) {
+  return alternatives.map(({ input, expected, contradicted, actorLanding, carriedLanding }) => {
+    const id = publicActionLabels[input];
+    if (expected) {
+      const projected = input === 'ACTION5' && (current.held || expected.held)
+        ? current.held ? `Set the obstacle down at ${location(current.held)}.` : `Pick up the adjacent obstacle at ${location(expected.held!)}.`
+        : `Move the controlled piece to ${location(expected.actor)}.${expected.held ? ` The carried obstacle would reach ${location(expected.held)}.` : ''}`;
+      return { id, applicability: 'applicable', result: 'lower_priority',
+        reason: `${projected} The model leaves ${countVisibleTargets(expected.peers)}. The selected command continues the route to all targets.` };
+    }
+    const reason = contradicted ? 'A previous return contradicted this forecast in the same arrangement.'
+      : input === 'ACTION5' ? 'The model calls for exactly one adjacent obstacle to pick up.'
+        : actorLanding && !terrain.cells[key(actorLanding)] ? `The controlled piece would leave the mapped passage at ${location(actorLanding)}.`
+          : carriedLanding && (!terrain.cells[key(carriedLanding)] || current.obstacles.some(point => same(point, carriedLanding))
+            || current.peers.some(point => same(point, carriedLanding))) ? `The carried obstacle needs a free passage square at ${location(carriedLanding)}.`
+            : actorLanding && current.obstacles.some(point => same(point, actorLanding)) ? `The obstacle at ${location(actorLanding)} blocks this projected move.`
+              : 'The current model could not project a usable next arrangement.';
+    return { id, applicability: 'inapplicable', result: 'no_plan', reason };
+  });
 }
 
 function explainGripStep(previous: GripState, legs: readonly GripLeg[], index: number, terrain: GripTerrain, startsRoute: boolean) {
@@ -474,10 +496,17 @@ export function createSicVerifyReactiveMotion(family = verifyReactiveMotionId): 
               satisfactionContract: 'official_progress_after_checked_interception' };
             const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
             const id = 'gripped-pursuit:' + need.id;
+            const rejected = new Set(local.rejected), retreatOrder = witness.order;
             return { status: 'proposed', kind: family, actions, grip: { local, observed: observed.state, legs }, needId: need.id,
               binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-              steps: actions.map((action, index) => ({ action, expected_after: legs[index]!.expected,
-                resolutionExplanation: explainGripStep(legs[index - 1]?.expected ?? observed.state, legs, index, terrain, index === 0 && !cached.length) })),
+              steps: actions.map((action, index) => {
+                const leg = legs[index]!, previous = legs[index - 1]?.expected ?? observed.state;
+                const options = grippedPursuitAlternatives(previous, terrain, retreatOrder, leg.input, rejected, observation.available_action_refs);
+                return { action, expected_after: leg.expected, resolutionExplanation: {
+                  ...explainGripStep(previous, legs, index, terrain, index === 0 && !cached.length),
+                  alternatives: explainGripAlternatives(previous, options, terrain),
+                } };
+              }),
               sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
                 edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
               sicSituationCard: { strategy, need: 'Reach the fleeing sprite using the available space', situation, evidence, agenda: [], mode,
