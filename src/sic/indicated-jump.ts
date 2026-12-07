@@ -25,14 +25,14 @@ const within = ([l, t, r, b]: NativeBox, [x, y]: NativePoint) => l <= x && x <= 
 const gcd = (a: number, b: number): number => b ? gcd(b, a % b) : a;
 const jumpCount = (count: number) => `${count} ${count === 1 ? 'jump' : 'jumps'}`;
 const jumpLocation = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
+const heading = ([x, y]: NativePoint) => x < 0 ? 'left' : x > 0 ? 'right' : y < 0 ? 'up' : 'down';
 
 function describeJumpReturn(from: Arrow | undefined, next: Scene | null, target: NativePoint) {
   if (!next || !from) return `SIC aimed for ${jumpLocation(target)}. The return leaves the arrow and its landing unverified.`;
   const { point, face } = next.actor;
   if (same(point, from.point)) return `The arrow stayed at ${jumpLocation(point)}. The projected landing was ${jumpLocation(target)}.`;
   if (!same(point, target)) return `The arrow reached ${jumpLocation(point)}. SIC had projected a landing at ${jumpLocation(target)}.`;
-  const heading = face[0] < 0 ? 'left' : face[0] > 0 ? 'right' : face[1] < 0 ? 'up' : 'down';
-  return `The arrow landed at ${jumpLocation(point)} as expected. It ${same(face, from.face) ? 'still points' : 'now points'} ${heading}, which determines the next landings SIC can test.`;
+  return `The arrow landed at ${jumpLocation(point)} as expected. It ${same(face, from.face) ? 'still points' : 'now points'} ${heading(face)}, which determines the next landings SIC can test.`;
 }
 
 function readArrow(component: Component): Arrow | null {
@@ -89,20 +89,19 @@ function inRay(from: Arrow, to: NativePoint, pitch: number): boolean {
   return (sx ? !dy && dx * sx > 0 : !dx && dy * sy > 0) && (Math.abs(dx) + Math.abs(dy)) % pitch === 0;
 }
 
-function pathLength(scene: Scene, start: NativePoint): number {
-  if (same(start, scene.terminal)) return 0;
-  const queue = [{ point: start, length: 0 }], seen = new Set([key(start)]);
+function routeToExit(scene: Scene, start: NativePoint): readonly NativePoint[] | undefined {
+  if (same(start, scene.terminal)) return [start];
+  const queue = [{ point: start, path: [start] }], seen = new Set([key(start)]);
   for (const entry of queue) {
     const arrow = scene.arrows.find(arrow => same(arrow.point, entry.point));
     if (!arrow) continue;
     for (const { point } of [...scene.arrows, { point: scene.terminal }]) {
       if (seen.has(key(point)) || !inRay(arrow, point, scene.pitch)) continue;
-      if (same(point, scene.terminal)) return entry.length + 1;
+      if (same(point, scene.terminal)) return [...entry.path, point];
       seen.add(key(point));
-      queue.push({ point, length: entry.length + 1 });
+      queue.push({ point, path: [...entry.path, point] });
     }
   }
-  return Infinity;
 }
 
 function outlineAt(rows: NativeRows, [left, top, right, bottom]: NativeBox, ink: number) {
@@ -159,7 +158,9 @@ export function createSicIndicatedJump(family = indicatedJumpId): NativeFamily<P
       if (inRay(scene.actor, scene.terminal, scene.pitch) && (local.highlight !== null || !candidates.length)) candidates.push(scene.terminal);
       const attempt = (point: NativePoint) => attemptKey(scene.actor, point);
       const available = candidates.filter(point => !local.tried.includes(attempt(point)));
-      available.sort((a, b) => pathLength(scene, a) - pathLength(scene, b) || distance(a, scene.actor.point) - distance(b, scene.actor.point));
+      const routes = new Map(available.map(point => [key(point), routeToExit(scene, point)]));
+      const jumps = (point: NativePoint) => routes.get(key(point))?.length ?? Infinity;
+      available.sort((a, b) => jumps(a) - jumps(b) || distance(a, scene.actor.point) - distance(b, scene.actor.point));
       const point = available[0];
       if (!point) return null;
       const ref = observation.observation_ref, evidence: [string, ...string[]] = [ref, ...local.refs.filter(value => value !== ref)];
@@ -181,15 +182,28 @@ export function createSicIndicatedJump(family = indicatedJumpId): NativeFamily<P
       const id = 'indicated-jump:' + need.id, action = { action_ref: 'ACTION6', data: { x: point[0], y: point[1] } }, actions = [action];
       const focus = [...scene.arrows].find(arrow => same(arrow.point, point))?.box ?? [point[0], point[1], point[0], point[1]];
       const [x, y] = scene.terminal;
-      const left = pathLength(scene, point);
+      const route = routes.get(key(point));
       const terminal = same(point, scene.terminal);
+      const nextArrow = scene.arrows.find(arrow => same(arrow.point, point));
+      const nextSite = route?.[1];
       const why = terminal ? 'The current arrow points straight at the distinct exit marker. Click it to test whether arrival completes the level.'
-        : Number.isFinite(left) ? `This marked landing is in the direction of the current arrow and leaves ${jumpCount(left)} to the exit on the shortest visible route.`
+        : route && nextArrow && nextSite ? `The current arrow points ${heading(scene.actor.face)} to this marked landing. Its arrow points ${heading(nextArrow.face)} toward ${jumpLocation(nextSite)}. The visible arrows suggest a route to the exit in ${jumpCount(route.length)}, including this jump.`
           : 'This landing is marked in the direction of the current arrow. Reaching it lets SIC test how the next arrow guides a jump.';
+      const alternatives = available.slice(1).map(other => {
+        const cost = jumps(other), selected = jumps(point);
+        return { id: `Click ${jumpLocation(other)}`, applicability: 'applicable', result: 'lower_priority',
+          reason: !Number.isFinite(cost) ? 'This marked landing is available to test. Its visible arrows give no projected route to the exit.'
+            : cost > selected ? `This route projects ${jumpCount(cost)} including this jump, compared with ${jumpCount(selected)} for the chosen route.`
+              : distance(other, scene.actor.point) > distance(point, scene.actor.point)
+                ? `Both routes project ${jumpCount(cost)}. The chosen landing is closer to the current arrow.`
+                : `Both routes project ${jumpCount(cost)} and start equally far away. The chosen landing came first in the search order.` };
+      });
       const steps = [{ action, expected_after: local.refs.length ? point : null, point_binding: pointBinding,
         resolutionExplanation: { why, expected: terminal ? 'Check whether the selection outline surrounds the exit marker and the game advances.'
-          : 'Check whether the selection outline moves to the clicked arrow.' } }];
-      const nextArrow = scene.arrows.find(arrow => same(arrow.point, point));
+          : nextArrow ? `Check whether the outline moves to ${jumpLocation(point)} and leaves the selected arrow pointing ${heading(nextArrow.face)}.`
+            : 'Check whether the selection outline moves to the clicked arrow.',
+        ...(route && !terminal ? { projectedPaths: { destination: `Exit at ${jumpLocation(scene.terminal)}`, paths: [[scene.actor.point, ...route]] } } : {}),
+        ...(alternatives.length ? { alternatives } : {}) } }];
       const terminalAttempt = nextArrow && attemptKey(nextArrow, scene.terminal);
       if (strategy === 'P07' && remaining > 1 && local.count < 23 && local.highlight !== null && nextArrow
         && inRay(nextArrow, scene.terminal, scene.pitch) && !local.tried.includes(terminalAttempt!)) {
@@ -248,7 +262,22 @@ export function createSicIndicatedJump(family = indicatedJumpId): NativeFamily<P
       const attempt = from ? attemptKey(from, target) : proposal.attempt;
       state = { ...local, count: local.count + 1, tried: [...local.tried, attempt],
         refs: moved ? [...local.refs.slice(-5), after.observation_ref] : local.refs };
-      return completion ?? { events: [], reviewEvidence: describeJumpReturn(from, next, target) };
+      if (completion) return completion;
+      const earlierArrow = proposal.scene.arrows.find(arrow => same(arrow.point, target));
+      const changedHeading = moved && earlierArrow && next && !same(earlierArrow.face, next.actor.face);
+      const observed = describeJumpReturn(from, next, target)
+        + (changedHeading ? ` The earlier board suggested ${heading(earlierArrow.face)}, so this return changes the projected route.` : '');
+      if (!from || !next) return { events: [], reviewEvidence: observed };
+      const bounds = encloseReturnRegions(from.box, [next.actor.box]);
+      const animation = moved ? observedCompletionFrame(frames, bounds, frame => {
+        const shown = measure(frame, local.ring);
+        return !!shown && same(shown.actor.point, target) && same(shown.actor.face, next.actor.face);
+      }) : undefined;
+      return { events: [], reviewEvidence: observed,
+        resolutionFinding: { verdict: moved && !changedHeading ? 'supported' : 'refuted', observed },
+        ...(animation ? { resolutionAnimation: { ...animation, comparison: 'tracked_sites', focus: [
+          { label: 'Previous arrow', box: from.box }, { label: 'Observed landing', box: next.actor.box },
+        ] } } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },
