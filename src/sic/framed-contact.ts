@@ -3,7 +3,7 @@ import { ObservedMeter } from '../logos-engine/v6-inventory-caller-context.ts';
 import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { sicNeedId } from './need-identity.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { completionAnimationOnOldBoard, observeAnchoredWinningReaction, observeScopedWinningReaction } from './observed-role-completion.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
@@ -98,6 +98,31 @@ function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, effectKnown: b
     expected: step.wait ? 'Check which options become available while the piece waits in place.'
       : `Check the piece at ${position(step.to)}. ${effect ?? (effectKnown
         ? 'Check the forecast motif on the display.' : 'Check the map and the movement reserve after the step.')}` };
+}
+
+function reviewFogStep(local: FogGlyphRoute, observed: NonNullable<ReturnType<typeof observeFogGlyphStep>>,
+  returned: NativeRows, frames: readonly NativeRows[] = []) {
+  const { state, evidence } = observed;
+  if (evidence === 'fog_reserve_restored') {
+    const { row, left, right } = local.carry.memory.reserve;
+    const dots = local.carry.oriented?.dots;
+    const gauge: NativeBox = dots?.length ? [Math.min(...dots), row, Math.max(...dots), row] : [left, row, right - 1, row];
+    const reserve = state.units > local.units ? `The gauge rose from ${moves(local.units)} to ${moves(state.units)}.`
+      : `The gauge showed ${moves(state.units)} after contact.`;
+    return {
+      reviewEvidence: `The piece reached the refill at ${position(state.at)}. ${reserve}`,
+      resolutionAnimation: observedTrackedRegions(frames, returned, [{ label: 'Movement gauge', box: gauge }]),
+    };
+  }
+  if (evidence === 'fog_rotation_contact_measured') {
+    const target = state.target?.glyph;
+    const aligned = target && state.glyph.mask === target.mask && state.glyph.ink === target.ink && state.glyph.turn === target.turn;
+    return {
+      reviewEvidence: `The display made the same turn measured earlier.${aligned ? ' The resulting motif matches the remembered exit.' : ''}`,
+      resolutionAnimation: observedTrackedRegions(frames, returned, [{ label: 'Displayed motif', box: local.carry.display.box }]),
+    };
+  }
+  return { reviewEvidence: evidence };
 }
 
 function explainFramedWalk(plan: Plan | null, managed: ManagedFramedPlan | null, step: WalkStep | undefined, index: number, inset: boolean) {
@@ -922,7 +947,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         const { local, step } = proposal.fogGlyph;
         const observed = observeFogGlyphStep(second, local, step, after.observation_ref);
         fogGlyph = observed?.state ?? { ...local, stopped: true };
-        return { events: [], ...(observed ? { reviewEvidence: observed.evidence } : {}) };
+        return { events: [], ...(observed ? reviewFogStep(local, observed, second, frames) : {}) };
       }
       if (proposal.glyphWorkshop) {
         const { local, step } = proposal.glyphWorkshop;
