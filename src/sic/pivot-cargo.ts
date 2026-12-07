@@ -73,6 +73,8 @@ function cargoClearance(floor: ReadonlySet<string>, at: Position) {
   return (point: NativePoint) => floor.has(key(point)) && !fixed.has(key(point));
 }
 
+const moveCount = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
+
 function compareCargoApproaches(layout: Layout, at: Position, selected: string, stance: NativePoint, plannedMoves: number) {
   const floor = new Set(layout.floor);
   const free = cargoClearance(floor, at);
@@ -95,10 +97,10 @@ function compareCargoApproaches(layout: Layout, at: Position, selected: string, 
       reachable.push(adjacent);
     }
   }
-  const moveCount = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
   let shortestAlternative = Infinity;
+  let otherStarts: string[] = [];
   const alternatives = directions.filter(([input]) => input !== selected).map(([input, dx, dy]) => {
-    const id = publicActionLabels[input];
+    const id = publicActionLabels[input] ?? input;
     const landing = shift(at.actor, dx, dy);
     const blocked = !free(landing) ? landing : blockedTile(landing);
     if (blocked) return { id, applicability: 'inapplicable', result: 'no_plan',
@@ -108,15 +110,19 @@ function compareCargoApproaches(layout: Layout, at: Position, selected: string, 
     if (remaining === undefined) return { id, applicability: 'applicable', result: 'no_plan',
       reason: 'The move fits here. The mapped free cells give this arrangement no route to the planned position for the next interaction.' };
     const count = remaining + 1;
-    shortestAlternative = Math.min(shortestAlternative, count);
+    if (count < shortestAlternative) { shortestAlternative = count; otherStarts = [id]; }
+    else if (count === shortestAlternative) otherStarts.push(id);
     return { id, applicability: 'applicable', result: 'lower_priority', reason: count === plannedMoves
-      ? `This route reaches the same place for the next action in ${moveCount(count)}. It ties the current plan on this segment.`
+      ? `This route reaches the same position in ${moveCount(count)} and leaves the same arrangement for the next action.`
       : `This route reaches the same place for the next action in ${moveCount(count)}. The current plan reaches it in ${moveCount(plannedMoves)}.` };
   });
-  const why = shortestAlternative === Infinity ? 'This is the only direction that gives a route to that position with the current arrangement.'
-    : shortestAlternative > plannedMoves ? `This approach takes ${moveCount(plannedMoves)}. With the current footprint, the shortest walk that starts another way takes ${moveCount(shortestAlternative)}.`
-      : '';
-  return { alternatives, why };
+  const start = otherStarts.join(' or ');
+  const comparison = shortestAlternative === Infinity
+    ? 'Only this direction leads to that position with the current arrangement.'
+    : shortestAlternative === plannedMoves
+      ? `Starting with ${start} can reach the same arrangement in the same number of moves.`
+      : `The shortest route to the same position starting with ${start} takes ${moveCount(shortestAlternative)}.`;
+  return { alternatives, comparison };
 }
 
 function explainCargoStep(local: Memory, move: Move, index: number) {
@@ -142,6 +148,7 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
   } : undefined;
   const comparison = move.intent === 'move' && index === 0 && stance && approach
     ? compareCargoApproaches(local.layout, at, move.input, stance, approach) : undefined;
+  const walk = approach ? ` The approach takes ${moveCount(approach)}.` : '';
   switch (move.intent) {
     case 'attach': return { why: `The only undelivered group within reach has tiles at ${cargoCells(at.cargo[move.subject]!)}.${deliveredAt || ' Attach it so it can be moved to a compatible receiving area.'}`,
       expected: `Look for a color change on ${tiles} that indicates attachment. Their positions should stay the same.` };
@@ -156,13 +163,13 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
     case 'drop': return { why: `Every held tile is already over a compatible receiving cell at ${cargoCells(move.next.cargo[move.subject]!)}. Releasing places the group while it is aligned.`,
       expected: 'Look for the attachment color to clear while the tiles stay on the receiving cells.' };
     case 'move': return { why: (nextInteraction?.intent === 'attach'
-      ? `This move reaches ${cellPosition(move.next.actor)} on the way to ${destination}, where the group at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)} can attach to the controlled piece. ${approach} ${approach === 1 ? 'move' : 'moves'} to that position.`
+      ? `Reach ${destination} so the group at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)} is within reach for attachment.`
       : nextInteraction?.intent === 'turn'
-        ? `The controlled piece heads toward ${destination} with the attached tiles. From there, a turn puts them into free cells at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)}.${deliveredAt}`
+        ? `Carry the attached tiles to ${destination}. Turning there puts them into free cells at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)}.${deliveredAt}`
         : nextInteraction?.intent === 'drop'
-          ? `The route moves the attached group onto the receiving cells at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)} in ${approach} ${approach === 1 ? 'move' : 'moves'}. From ${destination}, the controlled piece can release it in place.`
+          ? `Move the attached group onto the receiving cells at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)}. From ${destination}, the controlled piece can release it in place.`
           : 'The route gives the controlled piece and any attached tiles enough space for the next move.')
-      + (comparison?.why ? ` ${comparison.why}` : ''),
+      + walk + (comparison ? ` ${comparison.comparison}` : ''),
     expected: `The controlled piece should reach ${cellPosition(move.next.actor)}.`
       + (at.held < 0 ? ' The other tiles should stay where they are.' : ` The attached group should move with it, keeping all ${tileCount} ${tileCount === 1 ? 'tile' : 'tiles'} in the same orientation.`),
     ...(projectedPaths ? { projectedPaths } : {}),

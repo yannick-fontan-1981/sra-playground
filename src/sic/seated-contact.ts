@@ -8,7 +8,7 @@ import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { blockedRouteStep, rememberRouteRefusal, type RouteRefusals } from './route-refusals.ts';
 import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
 import { counterValue, observeLinearCounter, projectedCounterWrite, type LinearCounter } from './linear-counter.ts';
-import { observedPatternArrival } from './completion-evidence.ts';
+import { observedPatternArrival, projectedMoveBetween } from './completion-evidence.ts';
 import { publicActionLabels } from './public-command-label.ts';
 import { assessRoomStep, contactDirections as directions, nextRoomStep, roomDirectionConsequences, shiftTile as shift, startRoomRoute,
   tileBox as footprint, type ContactStep as Step, type RoomIntent, type RoomRoute, type RoomStep } from './revealed-compartment-route.ts';
@@ -399,7 +399,8 @@ export function createSicVerifyFrameContact(family = verifyFrameContactId, trans
         if (changedLevel && local.seated && outcome(first, local, { ...step, at: local.at }).kind === 'contact') return { events: [],
           resolutionCompletion: { frameIndex: null, effectOnly: true, bounds: encloseReturnRegions(frame.bbox, [footprint(local.at, side)]),
             focus: [{ label: 'Piece touching the frame before the move', box: footprint(local.at, side) },
-              { label: 'Receiving frame', box: frame.bbox }] },
+              { label: 'Receiving frame', box: frame.bbox }],
+            projectedMove: projectedMoveBetween(footprint(local.at, side), frame.bbox, 'Projected move into the receiving frame') },
           reviewEvidence: 'Before the winning move, the piece touched the receiving frame from the adjacent tile. SIC sent the direction into the frame. The piece’s arrival inside the frame remains unverified.' };
       }
       if (changedLevel) return { events: [] };

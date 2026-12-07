@@ -1,4 +1,4 @@
-import type { NativeAnimationWitness, NativeBoardFocus, NativeBox, NativeCommand, NativeCompletionWitness, NativeObservation, NativePoint, NativeReturnAnimation, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeAnimationWitness, NativeBoardFocus, NativeBox, NativeCommand, NativeCompletionWitness, NativeObservation, NativePoint, NativeProjectedMove, NativeReturnAnimation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn, describeMeasuredPatch, encloseReturnRegions, measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { measureComponentTranslations } from './observed-translation.ts';
@@ -56,17 +56,26 @@ function cropFocus([left, top, right, bottom]: NativeBox, focus: readonly Native
       ? [{ label, box: [l - left, t - top, r - left, b - top] as NativeBox }] : []) ?? [];
 }
 
+export function projectedMoveBetween(from: NativeBox, to: NativeBox, label: string): NativeProjectedMove {
+  const middlePixel = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
+  return { from: middlePixel(from), to: middlePixel(to), label };
+}
+
 export function cropCompletionWitness(witness: NativeCompletionWitness,
   before: NativeRows, frames: readonly NativeRows[]) {
   if (witness.frameIndex === null) {
     if (!coversRegion(before, witness.bounds)) return undefined;
     const focus = cropFocus(witness.bounds, witness.focus);
+    const move = witness.projectedMove;
+    const [left, top] = witness.bounds;
+    const local = ([x, y]: NativePoint): NativePoint => [x - left, y - top];
     return {
       label: witness.effectOnly ? 'Last observed arrangement' : 'Submitted arrangement',
       beforeLabel: witness.effectOnly ? 'Board before the winning action' : 'Board at submission',
       before: cropReturn(before, witness.bounds, 1),
       after: null,
       ...(focus.length ? { focus } : {}),
+      ...(move ? { projectedMove: { label: move.label, from: local(move.from), to: local(move.to) } } : {}),
     };
   }
   const { frameIndex, beforeFrameIndex } = witness;

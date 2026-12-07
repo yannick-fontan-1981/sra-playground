@@ -373,15 +373,16 @@ test('the last observed arrangement stays distinct from proof of the completed c
     kind: 'sealed_prefix', through_action: action, acquired_actions: 1, recorded_returns: [{
       action, before: 'trial:epoch:1:revision:4:frame:prepared', after: 'trial:epoch:2:revision:5:frame:next',
       effect: 'The pushed piece was lined up with the empty mark, whose occupancy remains unverified.',
-      completion: { frameIndex: null, effectOnly: true, bounds: [1, 0, 2, 0], focus: [
-        { label: 'Piece before the push', box: [1, 0, 1, 0] }, { label: 'Last empty mark', box: [2, 0, 2, 0] },
-      ] },
+      completion: { frameIndex: null, effectOnly: true, bounds: [1, 0, 2, 0],
+        projectedMove: { label: 'Projected push into the last empty mark', from: [1, 0], to: [2, 0] },
+        focus: [{ label: 'Piece before the push', box: [1, 0, 1, 0] }, { label: 'Last empty mark', box: [2, 0, 2, 0] }] },
     }],
   }] });
   history.recordEffects(sessionId, recorded, { action, before: [[0, 1, 2]], frames: [[[9, 9, 9]]] });
   const proof = history.within(sessionId)[0]?.timeline[0]?.proof;
   assert.deepEqual(proof, {
     action, label: 'Last observed arrangement', beforeLabel: 'Board before the winning action', before: [[1, 2]], after: null,
+    projectedMove: { label: 'Projected push into the last empty mark', from: [0, 0], to: [1, 0] },
     focus: [{ label: 'Piece before the push', box: [0, 0, 0, 0] }, { label: 'Last empty mark', box: [1, 0, 1, 0] }],
   });
   assert.equal(isCompletionProof(proof?.label), false);
