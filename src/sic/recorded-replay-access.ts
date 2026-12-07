@@ -45,7 +45,10 @@ export function projectRecordedEffects(state: Recording, landing: NativePoint) {
   const tick = state.path.length;
   const peers = state.paths.map(item => {
     const at = poseAt(item, tick);
-    return { at, holding: tick >= item.path.length - 1 && same(at, item.contact) };
+    const holding = tick >= item.path.length - 1 && same(at, item.contact);
+    const contributesNow = holding && tick === item.path.length - 1 && item.changed.length > 0
+      || item.prepared?.tick === tick || item.preparations?.some(event => event.tick === tick) === true;
+    return { at, holding, contributesNow };
   });
   const before = new Map(supportAt(state.paths, tick - 1).map(change => [key(change.pixel), change.after]));
   const after = new Map(supportAt(state.paths, tick).map(change => [key(change.pixel), change]));

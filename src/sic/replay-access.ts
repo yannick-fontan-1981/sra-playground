@@ -189,6 +189,10 @@ function recordingReturn(choice: RecordingChoice, observed: Recording, before: N
   const animation = changedRegion && observedTrackedRegions(frames, after, [
     { label: 'Controlled piece', box: box(choice.expected, previous.scene.body.size) },
     { label: 'Terrain changed during the replay', box: changedRegion },
+    ...[...peers.values()].filter(peer => peer.contributesNow).map(peer => ({
+      label: peer.holding ? 'Replayed piece holding the contact' : 'Replayed piece at the recorded shift',
+      box: box(peer.at, previous.scene.body.size),
+    })),
   ]);
   return { events: [], reviewEvidence: details.join(' '), ...(animation ? { resolutionAnimation: animation } : {}) };
 }
