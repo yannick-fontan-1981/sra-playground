@@ -8,6 +8,7 @@ import { continueMarkedField, learnMarkedLatticeId, verifyMarkedLatticeId } from
 import { catalogueComparisonId, continueCatalogueViewsGroup } from './catalogue-comparison.ts';
 import { continuePanelChainGroup, verifyPanelConfigurationId } from './panel-matching.ts';
 import { continueCrossingRowsGroup, learnCrossingRowsId, verifyCrossingRowsId } from './crossing-rows.ts';
+import { verifyOrderedFeedbackId } from './feedback-trial.ts';
 
 export function planningGroupsWithExperiments(groups: readonly NativeSelectionGroup[], prioritizeCoverage = false, withdrawPrimaryFamily = true): NativeSelectionGroup[] {
   const projected = { id: projectedPublicEffectsGroup, families: [compositionFamily,publicInputExplorationId], entryPoints:[fieldGroup,null] };
@@ -19,8 +20,9 @@ export function planningGroupsWithExperiments(groups: readonly NativeSelectionGr
     if (group.id !== observedPressureRecoveryGroup && group.id !== 'explore_available_inputs') return group;
     const entries = group.families.map((id, i) => ({ id, entry: group.entryPoints?.[i] ?? null }));
     if (group.id === observedPressureRecoveryGroup) {
-      // Give the confirmed experiment its next measurement after the leading contact guard.
-      entries.splice(1, 0, { id: preparedEffectsId, entry: continuePreparedControlGroup });
+      // Preserve the contact guard and any verified ordered entry before the exact comparison.
+      const orderedOwner = entries.findIndex(item => item.id === verifyOrderedFeedbackId);
+      entries.splice(Math.max(orderedOwner, 0) + 1, 0, { id: preparedEffectsId, entry: continuePreparedControlGroup });
       entries.push({ id: verifyMarkedLatticeId, entry: continueMarkedField }, { id: learnMarkedLatticeId, entry: continueMarkedField });
       entries.push({ id: catalogueComparisonId, entry: continueCatalogueViewsGroup });
       entries.push({ id: verifyPanelConfigurationId, entry: continuePanelChainGroup });
