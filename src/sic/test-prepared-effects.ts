@@ -27,6 +27,7 @@ import {chooseRelativePlan,relativeReceipt} from './relative-motion-plan.ts';
 import type { ConfigurationMemory } from './configuration-trials.ts';
 import { explainConfigurationTrial, reviewConfigurationTrial } from './configuration-trial-explanation.ts';
 import { explainPreparedControl, reviewPreparedControl, showPreparedControlReturn } from './prepared-control-explanation.ts';
+import { showMobilityReturn } from './test-mechanism-mobility.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type {
   NativeFamily,
@@ -427,6 +428,16 @@ function measuredPreparationFinding(outcome: Outcome): import('../logos-engine/v
       ? [`from ${pointLabel(part.at)} to ${pointLabel(part.actual)}`] : []);
     if (moved.length) return { verdict: 'supported', observed: `The command moved ${moved.length} tracked ${moved.length === 1 ? 'part' : 'parts'} ${moved.join(' and ')}.` };
     if (mobility.outcomes.every(part => part.status === 'still')) return { verdict: 'refuted', observed: 'All tracked parts stayed in place after this command.' };
+    const observed = mobility.outcomes.find(part => part.status === 'unobserved');
+    if (observed) {
+      const stationary = mobility.outcomes.filter(part => part.status === 'still').length;
+      const known = stationary === 1 ? 'One tracked part stayed in place. '
+        : stationary > 1 ? `${stationary} tracked parts stayed in place. ` : '';
+      const reason = observed.matchingCount !== observed.previousCount
+        ? `The number of matching shapes changed from ${observed.previousCount} to ${observed.matchingCount}.`
+        : 'The other matching shapes could not be located in their earlier positions.';
+      return { verdict: 'undecided', observed: `${known}SIC could not follow the part that started at ${previewPosition(observed.at)}. ${reason}` };
+    }
     return { verdict: 'undecided', observed: 'The return did not identify a moved part among the candidates.' };
   }
   const indicator = outcome.unreadIndicator;
@@ -1100,7 +1111,8 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       ].filter(Boolean).join(' ');
       const previewReturn = preview && `SIC projected that the piece at ${previewPosition(preview.from)} would reach the marker at ${previewPosition(preview.indicated)}.${previewChange ? ` ${previewChange}` : ''} The board transition leaves that arrival unverified.`;
       const returnImage = unresolvedPreview?.resolutionAnimation ?? (!completion && !configurationReview && measuredFinding
-        ? showPreparedControlReturn(outcome?.transport, a, n, frames) : undefined);
+        ? showPreparedControlReturn(outcome?.transport, a, n, frames)
+          ?? (outcome?.mobilityProbe && showMobilityReturn(outcome.mobilityProbe, b, r, n, frames)) : undefined);
       return {
         ...(completion ? { ...completion, reviewEvidence: completion.reviewEvidence
           + (reached && route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') }
