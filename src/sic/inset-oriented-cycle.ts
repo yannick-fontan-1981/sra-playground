@@ -9,7 +9,7 @@ type Request = { at: NativePoint; wanted: OrientedGlyph };
 type Layout = CompositeCycleState['layout'] & { orientation: NativePoint; orientationStamp: number[]; wanted: OrientedGlyph;
   requests?: Request[]; colorStations?: NativePoint[] };
 export type OrientedCycleState = CompositeCycleState & { layout: Layout; transitions: GlyphTransitions; rotation?: number;
-  accepted?: string[]; pendingExit?: NativePoint; colorEffects?: Record<string, GlyphTransitions['color']> };
+  rotationEvidence?: string; accepted?: string[]; pendingExit?: NativePoint; colorEffects?: Record<string, GlyphTransitions['color']> };
 type Input = typeof cycleMoves[number][0];
 type Site = { point: NativePoint; purpose: CompositeCycleStep['purpose']; charge: number; wanted?: OrientedGlyph };
 type Segment = { site: number; length: number; action: Input; step: NativePoint; legs: CycleRouteLeg[] };
@@ -78,7 +78,8 @@ export function readOrientedCycle(rows: NativeRows, memory: CompositeCycleEviden
     shape, color, orientation, orientationStamp, exit, charges, wanted, anchorInk, displayGround,
     ...(multiple ? { requests: exits, colorStations } : {}) };
   return { epoch, layout, at, transitions, spent: 0, seen: [], refs: [memory.ref], stopped: false,
-    ...(rotation && same(rotation.stamp, orientationStamp) ? { rotation: rotation.advance } : {}) };
+    ...(rotation && same(rotation.stamp, orientationStamp)
+      ? { rotation: rotation.advance, rotationEvidence: rotation.evidence } : {}) };
 }
 
 function currentGlyph(rows: NativeRows, layout: Layout) {
@@ -186,7 +187,8 @@ export function chooseOrientedCycleStep(rows: NativeRows, state: OrientedCycleSt
   return finishing ?? probe;
 }
 
-export function observeOrientedCycleStep(first: NativeRows, second: NativeRows, state: OrientedCycleState, step: CompositeCycleStep) {
+export function observeOrientedCycleStep(first: NativeRows, second: NativeRows, state: OrientedCycleState, step: CompositeCycleStep,
+  observationRef?: string) {
   const { layout } = state;
   if (!same(pixelsAt(second, step.step, layout.pitch), layout.body)) return null;
   const before = currentGlyph(first, layout), after = currentGlyph(second, layout);
@@ -206,7 +208,8 @@ export function observeOrientedCycleStep(first: NativeRows, second: NativeRows, 
     && pixelsAt(second, pending, layout.pitch).every(ink => ink === layout.floor) ? pointKey(pending) : null;
   const station = pointKey(step.step);
   const next: OrientedCycleState = { ...state, at: step.step, transitions,
-    ...(turn ? { rotation: turn } : {}), spent: recharge ? state.spent | (1 << step.charge) : state.spent,
+    ...(turn ? { rotation: turn, rotationEvidence: observationRef ?? (state.rotation === turn ? state.rotationEvidence : undefined) } : {}),
+    spent: recharge ? state.spent | (1 << step.charge) : state.spent,
     ...(layout.requests && colorStation ? {
       colorEffects: { ...state.colorEffects, [station]: { ...state.colorEffects?.[station], [before.ink]: after.ink } },
     } : {}),

@@ -1542,6 +1542,10 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           && before.available_action_refs.every(ref => observation.available_action_refs.includes(ref)) ? true : null)
         : null;
       const repeatedDirection = previousDirection?.command === command.action_ref ? addressedCommandLabel(command.action_ref) : undefined;
+      const priorFamily = previousDirection?.family;
+      const comparisonScope = priorFamily && priorFamily !== publicInputExplorationId
+        ? 'That command came from a separate control test. SIC ranks inputs using this comparison’s own test record.'
+        : '';
       const frontierTest = inputChoice && frontier.depth > 0 && frontier.first?.destination
         ? addressedCommandLabel(inputChoice.probe) : undefined;
       const comparisonExplanation = inputExplanation && frontierTest && frontier.first ? {
@@ -1553,7 +1557,11 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       } : inputExplanation && repeatedDirection && previousDirection ? {
         ...inputExplanation,
         purpose: `Repeat ${repeatedDirection} on the same visible board`,
-        why: `The preceding ${repeatedDirection} returned to the same visible board with the same commands. ${inputExplanation.why}`,
+        why: [
+          `The preceding ${repeatedDirection} returned to the same visible board with the same commands.`,
+          comparisonScope,
+          inputExplanation.why,
+        ].filter(Boolean).join(' '),
         primaryEvidence: previousDirection.afterRef,
       } : inputExplanation;
       const repeatedProbe = box && (selected.id === 'test_repeated_marker' ? { target: box, kind: 'marker' as const }

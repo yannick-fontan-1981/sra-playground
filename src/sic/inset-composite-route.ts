@@ -8,7 +8,7 @@ type Glyph = CycleGlyph;
 export type GlyphTransitions = { shape: Record<string, string>; color: Record<number, number> };
 export type CompositeCycleEvidence = { epoch: number; ref: string; pitch: number; floor: number; gauge: CycleGauge;
   body: number[]; patternStation: number[]; exitRim: number; fullReserve: number; display: CycleState['layout']['symbol'];
-  observed?: { transitions: GlyphTransitions; anchorInk: number; rotation?: { advance: number; stamp: number[] } } };
+  observed?: { transitions: GlyphTransitions; anchorInk: number; rotation?: { advance: number; stamp: number[]; evidence?: string } } };
 type Layout = CompositeCycleEvidence & { points: NativePoint[]; shape: NativePoint; color: NativePoint;
   exit: NativePoint; charges: NativePoint[]; displayGround: number; anchorInk: number; wanted: Glyph };
 export type CompositeCycleState = { epoch: number; layout: Layout; at: NativePoint; spent: number; seen: string[]; refs: string[]; stopped: boolean;

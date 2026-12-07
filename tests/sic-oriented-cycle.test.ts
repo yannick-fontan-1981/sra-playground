@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { carryOrientedFogGlyph, chooseFogGlyphStep, observeFogGlyphStep, readFogGlyphRoute } from '../src/sic/fog-glyph-route.ts';
+import { carryOrientedFogGlyph, chooseFogGlyphStep, fogGlyphAlignmentContacts, observeFogGlyphStep, readFogGlyphRoute } from '../src/sic/fog-glyph-route.ts';
 import { chooseOrientedCycleStep, observeOrientedCycleStep, type OrientedCycleState } from '../src/sic/inset-oriented-cycle.ts';
 
 const moves = ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4'];
@@ -106,6 +106,7 @@ test('a matching request is confirmed only when its marker disappears after depa
 test('partial visibility preserves the oriented motif and counts only the learned reserve dots', () => {
   const { rows, state } = cycleFixture();
   state.rotation = 1;
+  state.rotationEvidence = 'turn-measured';
   state.layout.gauge.dots = [1, 3, 5, 7];
   state.colorEffects = { left: { 10: 11, 12: 13 }, right: { 10: 14, 12: 13 } };
   rows[0]![3] = 15;
@@ -120,6 +121,7 @@ test('partial visibility preserves the oriented motif and counts only the learne
   const carry = carryOrientedFogGlyph(state, rows, 'exit-confirmed');
   assert.ok(carry);
   assert.deepEqual(carry.oriented?.colors, { 12: 13 });
+  assert.equal(carry.rotationWitness, 'turn-measured');
   assert.equal(readFogGlyphRoute(rows, carry, 2, 'background-without-occlusion'), null);
   rows[8]![4] = 3;
   const fog = readFogGlyphRoute(rows, carry, 2, 'fog-entry');
@@ -127,6 +129,12 @@ test('partial visibility preserves the oriented motif and counts only the learne
   assert.equal(fog.units, 3);
   assert.deepEqual(fog.target?.at, [12, 4]);
   assert.deepEqual(fog.target?.glyph, fog.glyph);
+  assert.equal(fog.target?.evidence, 'fog-entry');
+  assert.equal(fogGlyphAlignmentContacts(fog), undefined);
+  assert.equal(typeof fog.glyph.turn, 'number');
+  const halfTurn = { ...fog.glyph, turn: (fog.glyph.turn! + 2) % 4 };
+  assert.equal(fogGlyphAlignmentContacts({ ...fog, glyph: halfTurn }), 2);
+  assert.equal(fogGlyphAlignmentContacts({ ...fog, glyph: { ...halfTurn, ink: halfTurn.ink + 1 } }), undefined);
   const step = chooseFogGlyphStep(fog, moves, 8);
   assert.equal(step?.need, 'exit');
   assert.deepEqual(step?.to, [8, 4]);
@@ -141,4 +149,5 @@ test('partial visibility preserves the oriented motif and counts only the learne
   const measured = observeFogGlyphStep(next, fog, step, 'moved');
   assert.equal(measured?.matched, true);
   assert.equal(measured.state.units, 2);
+  assert.equal(measured.state.target?.evidence, 'fog-entry');
 });

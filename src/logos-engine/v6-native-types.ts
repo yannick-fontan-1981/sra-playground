@@ -196,6 +196,7 @@ export interface NativeExecution {
     readonly beforeRef: string;
     readonly afterRef: string;
     readonly levelEpoch: number;
+    readonly family?: string;
     readonly command: string;
     readonly scene: T;
   } | null;
