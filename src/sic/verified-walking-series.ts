@@ -1,4 +1,5 @@
-import type { NativeBox, NativeCommand, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBoardFocus, NativeBox, NativeCommand, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { describeMeasuredPatch, measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
 
 export type WalkingStep = { command: NativeCommand; from: NativeBox; to: NativeBox };
@@ -53,4 +54,32 @@ export function describeInterruptedWalk(arrived: boolean, expected = 'the projec
     : observed ? `The return shows a matching piece at ${observed}. The route expected it at ${expected}.`
     : `The return leaves the move to ${expected} unverified.`;
   return `${change} SIC stops this stretch of the route to reassess.`;
+}
+
+export function reviewInterruptedWalk(step: WalkingStep, first: NativeRows, next: NativeRows, arrived: boolean,
+  expected = 'the projected square', observed?: string): { observed: string; focus?: readonly NativeBoardFocus[] } {
+  const width = first[0]?.length;
+  if (arrived && width && first.length === next.length && first.every(row => row.length === width)
+    && next.every(row => row.length === width)) {
+    const changes = measureChangedRegions(first, next, [step.from, step.to]);
+    const largest = changes.regions[0];
+    const detail = largest && describeMeasuredPatch(previewChangedRegions(first, next, changes));
+    if (largest && detail) return {
+      observed: `The piece reached ${expected}. SIC stops this stretch of the route because of a change outside the departure and arrival squares. In board pixels, ${detail[0]!.toLowerCase()}${detail.slice(1)}`,
+      focus: [
+        { label: 'Departure square', box: step.from },
+        { label: 'Reached square', box: step.to },
+        { label: 'Largest change elsewhere', box: largest.box },
+      ],
+    };
+  }
+  return { observed: describeInterruptedWalk(arrived, expected, observed) };
+}
+
+export function walkingRevision(interruptionRef: string | undefined, currentRef: string) {
+  if (interruptionRef === currentRef) return {
+    observationRef: interruptionRef,
+    explanation: 'The previous move reached its square. A separate area changed during the same command. SIC checked the approach again from the returned board.',
+  };
+  return undefined;
 }

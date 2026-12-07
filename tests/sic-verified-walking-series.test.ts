@@ -2,8 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   bindWalkingSeries,
+  reviewInterruptedWalk,
   walkingPremise,
   walkingReturn,
+  walkingRevision,
   type WalkingStep,
 } from '../src/sic/verified-walking-series.ts';
 import { decidePlanContinuation } from '../src/sic/plan-step.ts';
@@ -37,6 +39,13 @@ test('guards stop on a changed destination, unexpected public effect, lost actor
   changed[0]![8] = 7;
   const matched = walkingReturn(step, old, changed, true);
   assert.equal(matched, false);
+  const review = reviewInterruptedWalk(step, old, changed, true, 'row 1, column 2');
+  assert.match(review.observed, /reached row 1, column 2/);
+  assert.match(review.observed, /In board pixels, one pixel changed at row 1, column 9/);
+  assert.deepEqual(review.focus?.map(({ box }) => box), [step.from, step.to, [8, 0, 8, 0]]);
+  assert.equal(reviewInterruptedWalk(step, old, changed, false).focus, undefined);
+  assert.equal(walkingRevision('return-after-walk', 'later-board'), undefined);
+  assert.equal(walkingRevision('return-after-walk', 'return-after-walk')?.observationRef, 'return-after-walk');
   const base = {
     boundary: false,
     matched: true,

@@ -157,12 +157,15 @@ function explainContinuingReaction({ ref, effect, links, activated, remaining }:
   const observed = effect ?? (activated
     ? `${activated} ${activated === 1 ? 'target changed' : 'targets changed'} to the activated appearance on the last advance.`
     : `${links} ${links === 1 ? 'cell changed' : 'cells changed'} along the projected branch on the last advance.`);
-  const question = remaining > 0 ? 'Check whether another advance changes the next link or activates a remaining target.'
-    : 'Check whether another advance changes a tracked target or completes the level.';
   const route = revealed ? describeRevealedRoute(revealed, target) + ' ' : '';
-  return { purpose: 'Continue the reaction after a measured change', why: `${route}${observed} ${question}`,
-    expected: remaining > 0 ? 'Compare the next link and the marked targets whose activation is still unverified.'
-      : 'Compare the tracked targets and check whether the level counter advances.',
+  const followUp = effect
+    ? 'SIC keeps the setup for one more advance to test whether the observed change reaches the projected chain.'
+    : remaining > 0 ? `SIC keeps the setup because the last advance changed the board and ${remaining === 1
+      ? 'one marked target still needs a visible change' : `${remaining} marked targets still need a visible change`}.`
+      : 'SIC advances the same setup again to test whether the existing target activations are enough to complete the level.';
+  return { purpose: 'Continue the reaction after a measured change', why: `${route}${observed} ${followUp}`,
+    expected: remaining > 0 ? 'Look for another change along the projected chain or a new activation at a marked target.'
+      : 'Check whether the tracked targets stay activated and whether the level counter advances.',
     primaryEvidence: ref };
 }
 
@@ -578,9 +581,11 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
       const targets = layout.targets ?? [layout.target];
       const roles = layout.roles;
       const pending = roles ? targets.filter(at => cascadeTargetState(first, at, roles) !== 'activated') : targets;
-      const activated = roles ? pending.filter(at => cascadeTargetState(second, at, roles) === 'activated').length : 0;
+      const newlyActivated = roles ? pending.filter(at => cascadeTargetState(second, at, roles) === 'activated') : [];
+      const activated = newlyActivated.length;
       const remaining = pending.length - activated;
-      const links = layout.branch.filter(at => channelChanged(first, second, [at])).length;
+      const changedBranch = layout.branch.filter(at => channelChanged(first, second, [at]));
+      const links = changedBranch.length;
       const offBranch = matched && !links && !activated && !layout.channel && !layout.setup
         ? observeOffBranchChange(first, second, layout) : undefined;
       const effect = activated ? `${activated} ${activated === 1 ? 'target changed' : 'targets changed'} to the expected activated appearance.`
@@ -590,7 +595,16 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
         : activated ? `${effect}${remaining ? ` Activation is still unverified at ${remaining} more ${remaining === 1 ? 'target' : 'targets'}.` : ''}`
         : effect ? `${effect} A new target activation remains unverified.`
           : 'The return did not show a change along the projected branch. Whether it reaches the target remains open.';
-      const resolutionAnimation = offBranch && observedTrackedRegions(frames, second, offBranch.focus);
+      const changedSites = changedBranch.filter(at => !targets.some(target => same(at, target))).slice(0, 2);
+      const activatedSite = newlyActivated[0];
+      const unverifiedSite = pending.find(at => !newlyActivated.some(found => same(at, found)));
+      const focus = offBranch?.focus ?? [
+        ...changedSites.map(at => ({ label: 'Changed square on the projected chain', box: square(at) })),
+        ...(activatedSite ? [{ label: 'Newly activated target', box: square(activatedSite) }] : []),
+        ...(unverifiedSite && changedSites.length + Number(!!activatedSite) < 3
+          ? [{ label: 'Target whose activation is still unverified', box: square(unverifiedSite) }] : []),
+      ];
+      const resolutionAnimation = effect && observedTrackedRegions(frames, second, focus);
       return { events: [], reviewEvidence: observed,
         ...(resolutionAnimation ? { resolutionAnimation } : {}),
         ...(remaining > 0 || pending.length === 0 ? { resolutionFinding: { verdict: 'undecided' as const, observed } } : {}) };
