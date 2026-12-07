@@ -1516,7 +1516,7 @@ function renderProjectedRoute(frame: NativeRows, palette: readonly string[], sta
   return figure;
 }
 
-function renderProjectedPaths({ destination, paths }: NonNullable<ResolutionStep['projectedPaths']>): HTMLElement {
+function renderProjectedPaths({ destination, paths, connection }: NonNullable<ResolutionStep['projectedPaths']>): HTMLElement {
   const figure = document.createElement('figure'), canvas = document.createElement('canvas');
   const caption = document.createElement('figcaption');
   figure.className = 'sic-projected-route';
@@ -1528,7 +1528,8 @@ function renderProjectedPaths({ destination, paths }: NonNullable<ResolutionStep
   canvas.height = Math.ceil(height * scale) + margin * 2;
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', `${paths.length} projected ${paths.length === 1 ? 'route' : 'routes'} to ${destination}.`);
-  caption.textContent = 'Chart routes before the move. Circles mark possible starts, arrows show the chosen move, and dashes mark the remaining route to the square.';
+  caption.textContent = connection ? 'The dashed line shows the passage predicted after the room moves. The circle marks the source and the square marks the exit.'
+    : 'Routes considered before the move. Circles mark possible starts, arrows show the first move on each route, and dashes mark the remaining route.';
   figure.append(canvas, caption);
   const ctx = canvas.getContext('2d');
   if (!ctx) return figure;
@@ -1540,13 +1541,14 @@ function renderProjectedPaths({ destination, paths }: NonNullable<ResolutionStep
   ctx.setLineDash([5, 4]);
   for (const path of paths) {
     ctx.beginPath();
-    ctx.moveTo(...place(path[1]!));
-    for (const point of path.slice(2)) ctx.lineTo(...place(point));
+    const start = connection ? 0 : 1;
+    ctx.moveTo(...place(path[start]!));
+    for (const point of path.slice(start + 1)) ctx.lineTo(...place(point));
     ctx.stroke();
   }
   ctx.setLineDash([]);
   ctx.strokeStyle = '#fff';
-  for (const path of paths) {
+  for (const path of connection ? [] : paths) {
     const [x, y] = place(path[0]!), [toX, toY] = place(path[1]!);
     const dx = toX - x, dy = toY - y, length = Math.hypot(dx, dy);
     if (!length) continue;
@@ -2731,7 +2733,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         const detail = document.createElement('details'), caption = document.createElement('summary');
         detail.dataset.sicPhase = `${level.level}:${phase.action}:projection`;
         detail.open = expanded.get(detail.dataset.sicPhase) ?? (phase.completed === true);
-        caption.textContent = 'Route considered before this move';
+        caption.textContent = phase.projectedPaths.connection ? 'Projected passage after moving the rooms' : 'Route considered before this move';
         detail.append(caption, renderProjectedPaths(phase.projectedPaths));
         row.append(detail);
       }
