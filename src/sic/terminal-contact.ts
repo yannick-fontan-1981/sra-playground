@@ -6,7 +6,7 @@ import { cellMatches, spatialControls, surfaceFromVisits } from './calibrate-spa
 import { visualLayout, type PreviewLearning, type VisualLayout } from './witnessed-preview-transfer.ts';
 import type { Memory, Experiment } from './preparation-experiments.ts';
 import type { SituatedWitness } from './situated-preparation.ts';
-import { observedPatternArrival } from './completion-evidence.ts';
+import { observedPatternArrival, projectedMoveBetween } from './completion-evidence.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 
 export type TerminalContact = {
@@ -101,10 +101,14 @@ export function reviewPreparedContact(trial: Experiment, before: NativeObservati
   };
   const visibleMark = marks?.length === 1 ? before.entities.find(entity => entity.signature === marks[0]!.form
     && entity.bbox.every((coordinate, i) => coordinate === marks[0]!.box[i])) : undefined;
+  const projectedMove = Number.isInteger(dx) && Number.isInteger(dy)
+    && destination[0] >= 0 && destination[1] >= 0 && destination[2] < rows[0]!.length && destination[3] < rows.length
+    ? projectedMoveBetween(oldBody.bbox, destination, 'Projected move onto the mark') : undefined;
   return {
     ...(visibleMark ? { resolutionCompletion: { frameIndex: null, effectOnly: true as const,
-      bounds: encloseReturnRegions(oldBody.bbox, [visibleMark.bbox]),
+      bounds: encloseReturnRegions(oldBody.bbox, projectedMove ? [visibleMark.bbox, destination] : [visibleMark.bbox]),
       focus: [{ label: 'Controlled piece before the move', box: oldBody.bbox }, { label: 'Visible target mark', box: visibleMark.bbox }],
+      ...(projectedMove ? { projectedMove } : {}),
     } } : {}),
     reviewEvidence: `The last board shows the controlled piece one projected move from the visible mark${location}. The contact itself remains unverified in the animation.`,
   };
