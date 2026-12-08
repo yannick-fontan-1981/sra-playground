@@ -70,7 +70,11 @@ const moves = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
 
 function describeRouteBudget(budget: ManagedRouteBudget, target: NativePoint, distance: number, units: number, index: number) {
   const next = Math.max(1, budget.nextSteps - index), total = Math.max(1, distance - index);
-  const end = budget.end === 'exit' ? 'to the exit' : 'through the color change to a refill';
+  const end = {
+    exit: 'to the exit',
+    refill_after_color: 'through the color change to a refill',
+    station_test: 'to the next unverified station contact',
+  }[budget.end];
   const gauge = `The reserve covers ${moves(Math.max(0, units - index))}.`;
   const stops = budget.refills.filter(refill => refill.steps > index);
   const reachesRefillNext = stops.some(refill => refill.steps === budget.nextSteps && pointKey(refill.at) === pointKey(target));
@@ -179,6 +183,22 @@ function explainFramedWalk(plan: Plan | null, managed: ManagedFramedPlan | null,
 function explainCycleChoice(step: CycleStep | CompositeCycleStep | GlyphRouteStep | GlyphWorkshopStep,
   landing: NativePoint, index: number, known: { rotation: boolean; shape: boolean; color: boolean }) {
   const target = position(step.target);
+  if ('tracking' in step && step.tracking) {
+    const { role, visits, candidates, lastSeen } = step.tracking;
+    const need = {
+      shape: 'The displayed outline needs to change to match a remaining target.',
+      color: 'The displayed outline matches a remaining target, so SIC looks for the color station.',
+      rotation: 'A rotation could align the displayed outline with a remaining target.',
+    }[role];
+    const options = candidates === 1 ? 'This is the only candidate landing for the next sample.'
+      : `SIC ranks ${candidates} candidate landings by prior visits${lastSeen ? ` and proximity to the station last seen at ${position(lastSeen)}` : ''}, with penalties for using a refill early or crossing the known shape station when preserving its outline.`;
+    const history = visits ? `It has been visited ${visits} ${visits === 1 ? 'time' : 'times'} in this session.`
+      : 'It is unvisited in this session.';
+    return {
+      why: `${need} ${options} SIC samples ${target} next. ${history}`,
+      expected: `Check the piece at ${position(landing)} and record the stations’ next positions.`,
+    };
+  }
   const budget = 'budget' in step ? step.budget : undefined;
   const distance = Math.max(1, step.distance - index);
   const route = budget
@@ -983,7 +1003,12 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         const result = returned?.beforeRef === before.observation_ref && returned.afterRef === after.observation_ref
           ? returned.result : observeGlyphWorkshop(first, second, current, workshopLeg(step, index), after.observation_ref);
         glyphWorkshop = result?.state ?? { ...current, stopped: true };
-        return { events: [], ...(result?.evidence ? { reviewEvidence: result.evidence } : {}) };
+        if (!result?.evidence) return { events: [] };
+        const { reserve } = current.layout;
+        const animation = result.state.layout.reserve.cost !== reserve.cost ? observedTrackedRegions(frames ?? [], second, [
+          { label: 'Movement gauge', box: [reserve.left, reserve.row, reserve.right - 1, reserve.row] },
+        ]) : undefined;
+        return { events: [], reviewEvidence: result.evidence, ...(animation ? { resolutionAnimation: animation } : {}) };
       }
       if (proposal.glyphRoute) {
         const { local, step } = proposal.glyphRoute;

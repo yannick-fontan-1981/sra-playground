@@ -5,7 +5,7 @@ import { geometricComponents, rotateMask } from '../logos-engine/v6-native-obser
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cycleMoves, type CycleRouteLeg, type CycleStep } from './inset-cycle-route.ts';
 import { knownManagedWalk, managedRouteBudget, pixelsAt, pointKey, reserveSteps, type BodyOnSurface, type FramedReserve, type FramedRotation, type FramedTransport,
-  type ManagedRouteBudget } from './managed-framed-access.ts';
+  type ManagedRefill, type ManagedRouteBudget } from './managed-framed-access.ts';
 
 type Direction = CycleStep['action'];
 export type Glyph = { mask: string; ink: number };
@@ -194,15 +194,17 @@ function chooseMovingGlyphRoute(rows: NativeRows, state: GlyphRouteState, curren
   const rotations = new Map<string, string>();
   type Leg = Pick<GlyphRouteStep, 'action' | 'step' | 'entry' | 'effect' | 'rotationAfter'>;
   type Node = { at: NativePoint; mask: string; ink: number; phase: number; units: number; spent: number; depth: number;
-    first?: Leg; charge?: NativePoint; walk: GlyphWalkLeg[] };
-  const queue: Node[] = [{ at: state.at, ...current, phase: cycle.length - 1, units, spent, depth: 0, walk: [] }];
+    first?: Leg; refills: readonly ManagedRefill[]; walk: GlyphWalkLeg[] };
+  const queue: Node[] = [{ at: state.at, ...current, phase: cycle.length - 1, units, spent, depth: 0, walk: [], refills: [] }];
   const best = new Map<string, number>();
   let frontier: { plan: GlyphRouteStep; score: number } | undefined;
-  const route = (leg: Leg, target: NativePoint, purpose: GlyphRouteStep['purpose'], distance: number, walk: GlyphWalkLeg[]): GlyphRouteStep => {
+  const route = (leg: Leg, target: NativePoint, purpose: GlyphRouteStep['purpose'], distance: number, node: Node,
+    refills: readonly ManagedRefill[], end: 'exit' | 'station_test', targetSteps = distance): GlyphRouteStep => {
     const contact = leg.effect === 'shape' ? 'test_shape' : leg.effect === 'color' ? 'test_color'
       : leg.effect === 'rotation' ? 'test_rotation' : leg.effect === 'charge' ? 'recharge' : leg.effect === 'transport' ? 'transport' : null;
     return { ...leg, target: contact ? leg.step : target, purpose: contact ?? purpose, units, distance,
-      ...(walk.length > 1 ? { walk } : {}) };
+      budget: { nextSteps: contact ? 1 : targetSteps, end, refills },
+      ...(node.walk.length > 1 ? { walk: node.walk } : {}) };
   };
   for (let i = 0; i < queue.length && i < 35_000; i++) {
     const node = queue[i]!;
@@ -216,8 +218,9 @@ function chooseMovingGlyphRoute(rows: NativeRows, state: GlyphRouteState, curren
         : same(edge.entry, edge.step) ? null : 'transport';
       const first = node.first ?? { ...edge, effect, rotationAfter: station }, nextDepth = node.depth + 1, used = node.spent | chargesNow;
       const left = chargesNow ? capacity : node.units - 1;
+      const refills = chargesNow ? [...node.refills, { at: edge.step, steps: nextDepth, before: node.units, after: left }] : node.refills;
       if (same(edge.step, layout.exit)) {
-        if (exact) return route(first, layout.exit, 'exit', nextDepth, node.walk);
+        if (exact) return route(first, layout.exit, 'exit', nextDepth, node, refills, 'exit');
         continue;
       }
       if (left <= 0) continue;
@@ -227,11 +230,13 @@ function chooseMovingGlyphRoute(rows: NativeRows, state: GlyphRouteState, curren
       if (!nextMask || nextInk < 0) {
         if (!aligned.has(node.mask)) aligned.set(node.mask, sameShape(node.mask));
         if (shape && aligned.get(node.mask) || color && node.ink === wanted.ink) continue;
-        const nextCharge = node.charge;
+        const nextCharge = node.refills[0];
         const score = nextDepth - left * 0.35 + (shape && node.ink !== wanted.ink ? 4 : 0);
-        const target = first.effect === 'charge' ? first.step : nextCharge ?? edge.step;
+        const target = first.effect === 'charge' ? first.step : nextCharge?.at ?? edge.step;
         const purpose = nextCharge || first.effect === 'charge' ? 'recharge' : shape ? 'test_shape' : 'test_color';
-        if (!frontier || score < frontier.score) frontier = { plan: route(first, target, purpose, nextDepth, node.walk), score };
+        if (!frontier || score < frontier.score) {
+          frontier = { plan: route(first, target, purpose, nextDepth, node, refills, 'station_test', nextCharge?.steps), score };
+        }
         continue;
       }
       if (turn) {
@@ -244,7 +249,7 @@ function chooseMovingGlyphRoute(rows: NativeRows, state: GlyphRouteState, curren
       const walk = effect === null && !visitedByStation.has(landing) && node.walk.length === node.depth && node.depth < 8
         ? [...node.walk, { action: edge.action, step: edge.step, rotationAfter: station }] : node.walk;
       queue.push({ at: edge.step, mask: nextMask, ink: nextInk, phase, units: left, spent: used, depth: nextDepth,
-        first, walk, charge: node.charge ?? (chargesNow ? edge.step : undefined) });
+        first, walk, refills });
     }
   }
   return frontier?.plan ?? null;

@@ -11,9 +11,10 @@ export type FramedTransport = { from: NativePoint; action: string; landing: Nati
 export type FramedReserve = { row: number; left: number; right: number; active: number; depleted: number; cost: number; samples: number };
 export type BodyOnSurface = { at: NativePoint; pitch: number; floor: number };
 export type ManagedRouteLeg = { command: string; from: NativePoint; to: NativePoint; remaining_after: number };
+export type ManagedRefill = { at: NativePoint; steps: number; before: number; after: number };
 export type ManagedRouteBudget = {
-  nextSteps: number; end: 'exit' | 'refill_after_color';
-  refills: { at: NativePoint; steps: number; before: number; after: number }[];
+  nextSteps: number; end: 'exit' | 'refill_after_color' | 'station_test';
+  refills: readonly ManagedRefill[];
 };
 type ManagedBudgetSource = {
   objective: 'aligned_peer' | 'feature_then_recovery';
