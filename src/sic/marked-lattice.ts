@@ -6,6 +6,7 @@ import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { boardPixelLocation } from './public-command-label.ts';
+import { colorName } from './contact-discoveries.ts';
 import { assessMarkerStep, markerDirections, markerWalkMatches, nextMarkerStep, readMarkerField, readMobileMarker, retainMarkerStep,
   type MarkerField, type MarkerLeg, type MarkerStep } from './observed-marker-field.ts';
 import { assessRendezvous, nextRendezvousStep, readRendezvousField, retainRendezvous,
@@ -373,7 +374,11 @@ export function createSicVerifyMarkedLattice(family = verifyMarkedLatticeId): Na
       state = { ...local, at: landing ?? local.at, visited: matched && !landing ? [...local.visited, target] : local.visited,
         stopped: !matched, count: local.count + 1, evidence: [...local.evidence.slice(-4), after.observation_ref],
         ...(matched && landing ? { movements: [...new Set([...(local.movements ?? []), command.action_ref])] } : {}) };
-      return { events: [] };
+      if (!matched || landing) return { events: [] };
+      const box = local.markers[target]!;
+      const reviewEvidence = describeFixedMarkerPress(box, local.at, first, second, after.palette ?? before.palette ?? []);
+      const resolutionAnimation = observedTrackedRegions(frames ?? [], second, [{ label: 'Marker before and after the press', box }]);
+      return { events: [], reviewEvidence, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
     state: () => ({ state, measured, transfer, ...(patrol ? { patrol } : {}) }),
     restore(value: NativeRecord) {
@@ -383,6 +388,25 @@ export function createSicVerifyMarkedLattice(family = verifyMarkedLatticeId): Na
       transfer = structuredClone((value.transfer as Transfer | undefined) ?? null);
     },
   };
+}
+
+function describeFixedMarkerPress([left, top, right, bottom]: NativeBox, position: NativePoint,
+  before: NativeRows, after: NativeRows, palette: readonly string[]) {
+  const changes = new Map<string, { from: number; to: number; count: number }>();
+  let pixels = 0;
+  for (let row = top; row <= bottom; row++) for (let col = left; col <= right; col++) {
+    const from = before[row]?.[col], to = after[row]?.[col];
+    if (from === undefined || to === undefined || from === to) continue;
+    const key = `${from},${to}`;
+    const change = changes.get(key) ?? { from, to, count: 0 };
+    change.count++;
+    changes.set(key, change);
+    pixels++;
+  }
+  const main = [...changes.values()].sort((a, b) => b.count - a.count)[0];
+  const color = (ink: number) => colorName(ink, palette);
+  const detail = main ? ` ${main.count} ${main.count === 1 ? 'pixel turned' : 'pixels turned'} from ${color(main.from)} to ${color(main.to)}.` : '';
+  return `The cursor stayed at ${site(position)} and the press changed ${pixels} ${pixels === 1 ? 'pixel' : 'pixels'} of the marker.${detail} The game stayed on the same level.`;
 }
 
 function observed({ local, landing, target }: Pick<LegacyProposal, 'local' | 'landing' | 'target'>, first: NativeRows, second: NativeRows): boolean {

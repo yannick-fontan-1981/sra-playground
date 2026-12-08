@@ -12,6 +12,7 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { readPopulationZones, populationZoneTargets, type PopulationZone } from './population-zones.ts';
+import { colorName } from './contact-discoveries.ts';
 
 export const populationPlacementId = 'sic_population_placement';
 export const verifyReferencePlacementId = 'sic_verify_reference_placement';
@@ -106,7 +107,7 @@ function explainReferenceStep(scene: Scene, choice: Choice, support: Support | n
           ? 'The earlier assignment still leaves a distinct reachable destination for every other piece.'
           : 'That assignment leaves a distinct reachable destination for every other piece.'}`
           : `The measured direction should move the piece from ${referenceSquare(choice.cell)} to ${referenceSquare(expected)}.`;
-  return { why, expected: `Check for the piece at board pixel (${point.x}, ${point.y}) and compare the colors of any neighboring pieces.` };
+  return { why, expected: `Check for the piece at ${referenceSquare(expected)} and compare the colors of its neighbors.` };
 }
 
 function observeReferenceMatch(scene: Scene, first: NativeRows, frames: readonly NativeRows[]) {
@@ -714,7 +715,18 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
         ...(exhaustedSupport ? { support: null, rejectedSupport: [...(local.rejectedSupport ?? []), supportAttempt(local.scene, local.support!.cells)] } : {}),
         ...(assignment || local.assignment ? { assignment } : {}),
         probes: (local.probes ?? 0) + Number(strategy === 'test_selected_displacement' || contradicted) };
-      return { events: [], ...(neighbors.length ? { reviewEvidence: 'A stationary neighbor changed appearance after the selected piece moved' } : {}) };
+      if (!measured || !destination) return { events: [] };
+      const appearance = (scene: Scene, cell: Cell) => scene.bodies.find(body => key(body.cell) === key(cell))!.appearance;
+      const color = (ink: number) => colorName(ink, after.palette ?? before.palette ?? []);
+      const movement = `The ${color(appearance(local.scene, choice.cell))} piece moved from ${referenceSquare(choice.cell)} to ${referenceSquare(destination)}.`;
+      const changes = neighbors.slice(0, 2).map(cell => `The piece at ${referenceSquare(cell)} stayed there and changed from ${color(appearance(local.scene, cell))} to ${color(appearance(measured.next, cell))}.`);
+      const further = neighbors.length > 2 ? ` ${neighbors.length - 2} other stationary neighbors also changed color.` : '';
+      const reviewEvidence = [movement, ...changes].join(' ') + further;
+      const focus = [{ label: 'Piece before the move', box: cellBox(local.scene, choice.cell) },
+        { label: 'Piece after the move', box: cellBox(local.scene, destination) },
+        ...neighbors.slice(0, 2).map(cell => ({ label: `Neighbor at ${referenceSquare(cell)}`, box: cellBox(local.scene, cell) }))];
+      const resolutionAnimation = observedTrackedRegions(animation ?? [], second, focus);
+      return { events: [], reviewEvidence, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
     state: () => ({ state, witness }),
     restore(value: NativeRecord) {

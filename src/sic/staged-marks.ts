@@ -4,6 +4,7 @@ import type { NativeBoardFocus, NativeBox, NativeCommand, NativeExecution, Nativ
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
 import { choosePreparedConfiguration, preparedConfigurationFacts, preparedConfigurationModule } from './prepared-configuration-card.ts';
 import type { AgendaEntry } from './strategy-agenda.ts';
 import { assessSpanStep, beamBox, distributedSpanLoad, measureSpan, nextSpanStep, observedSpanPlacement, planSpan, readSpanPose, spanStock,
@@ -84,23 +85,33 @@ function newMarkedLayer(before: Scene, after: Scene) {
   return after.layers.find(layer => !before.layers.some(old => same(old.box, layer.box) && old.marks.length === layer.marks.length));
 }
 
-function stagedMarkComparison({ choice, scene, local }: MarksProposal, confirmed: string | null,
-  settled: NativeRows, frames: readonly NativeRows[] | undefined) {
-  if (!choice.selectedMark || !frames?.length
-    || confirmed !== 'new_marked_layer_observed' && confirmed !== 'preview_alignment_observed') return undefined;
-  const after = readStagedMarks(geometricComponents(settled), local.model);
-  if (!after) return undefined;
-  const focus: NativeBoardFocus[] = [{ label: 'Selected source mark', box: choice.selectedMark },
-    ...(choice.otherMarks ?? []).map(box => ({ label: 'Other missing source mark', box })),
-    { label: 'Outline before the command', box: scene.preview }];
+function reviewStagedMarkReturn({ choice, scene }: MarksProposal, confirmed: string | null, after: Scene,
+  settled: NativeRows, frames: readonly NativeRows[], palette: readonly string[]) {
+  const source = choice.selectedMark;
+  const focus: NativeBoardFocus[] = [
+    ...(source ? [{ label: 'Selected source mark', box: source }] : []),
+    { label: 'Outline before the command', box: scene.preview },
+  ];
+  let reviewEvidence: string;
   if (confirmed === 'new_marked_layer_observed') {
     const layer = newMarkedLayer(scene, after);
-    if (!layer) return undefined;
-    focus.push({ label: 'New marked layer', box: layer.box });
-  } else {
+    if (!layer) return {};
+    const marks = layer.marks.map(mark => ({ box: mark.box, color: colorName(mark.color, palette) }));
+    const corresponding = source && marks.find(mark => coversX(mark.box, source) || coversX(source, mark.box));
+    reviewEvidence = corresponding
+      ? `The new layer carries a ${corresponding.color} mark at ${markPosition(corresponding.box)}, aligned with the source mark at ${markPosition(source!)}.`
+      : `The new layer carries ${marks.map(mark => `a ${mark.color} mark at ${markPosition(mark.box)}`).join(' and ')}.`;
+    focus.push({ label: 'New marked layer', box: layer.box },
+      ...(corresponding ? [{ label: 'Mark visible in the new layer', box: corresponding.box }] : []));
+  } else if (confirmed === 'preview_alignment_observed') {
+    reviewEvidence = 'The outline moved to cover the selected mark horizontally.';
+    for (const box of choice.otherMarks ?? []) focus.push({ label: 'Other missing source mark', box });
     focus.push({ label: 'Outline after alignment', box: after.preview });
-  }
-  return observedTrackedRegions(frames, settled, focus);
+  } else if (confirmed === 'preview_narrowed_and_marks_preserved') {
+    return { reviewEvidence: 'The outline narrowed and the combined marks stayed visible in their layer.' };
+  } else return {};
+  const resolutionAnimation = observedTrackedRegions(frames, settled, focus);
+  return { reviewEvidence, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
 }
 
 export function chooseStagedMarkStep({ preview, layers }: Scene, local: Pick<State, 'model' | 'resizeRef' | 'rejected'>): Choice | null {
@@ -417,17 +428,14 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
         }
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
-      const confirmed = checkStagedMarkStep(proposal, second);
+      const returned = readStagedMarks(geometricComponents(second), local.model);
+      const confirmed = returned ? assessStagedMarkReturn(proposal, returned) : null;
       state = { ...local,
         refs: confirmed ? [...local.refs.slice(-4), after.observation_ref] : local.refs,
         ...measureMarkEffects(proposal, first, second, after.observation_ref, confirmed),
         resizeRef: choice.input === 'ACTION2' && confirmed ? after.observation_ref : local.resizeRef,
         rejected: confirmed ? local.rejected : [...local.rejected, scene.preview.join(',')] };
-      const observed = confirmed === 'preview_alignment_observed' ? 'The outline moved to cover the selected mark horizontally.'
-        : confirmed === 'new_marked_layer_observed' ? 'A new marked layer appeared.'
-          : confirmed === 'preview_narrowed_and_marks_preserved' ? 'The outline narrowed and the combined marks stayed visible in their layer.' : undefined;
-      const comparison = stagedMarkComparison(proposal, confirmed, second, frames);
-      return { events: [], ...(observed ? { reviewEvidence: observed } : {}), ...(comparison ? { resolutionAnimation: comparison } : {}) };
+      return { events: [], ...(returned ? reviewStagedMarkReturn(proposal, confirmed, returned, second, frames ?? [], after.palette ?? []) : {}) };
     },
     state: () => ({ state, learned, planning }),
     restore(value: NativeRecord) {
@@ -438,9 +446,14 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
   };
 }
 
-export function checkStagedMarkStep({ local, scene: before, choice }: { scene: Scene; choice: Choice; local: Pick<State, 'model'> }, rows: NativeRows): string | null {
-  const after = readStagedMarks(geometricComponents(rows), local.model);
-  if (!after) return null;
+type MarkStepCheck = { scene: Scene; choice: Choice; local: Pick<State, 'model'> };
+
+export function checkStagedMarkStep(proposal: MarkStepCheck, rows: NativeRows): string | null {
+  const returned = readStagedMarks(geometricComponents(rows), proposal.local.model);
+  return returned ? assessStagedMarkReturn(proposal, returned) : null;
+}
+
+function assessStagedMarkReturn({ local, scene: before, choice }: MarkStepCheck, after: Scene): string | null {
   if (choice.click) return !same(before.preview, after.preview) && coversX(after.preview, choice.target) ? 'preview_alignment_observed' : null;
   if (choice.input === 'ACTION2') {
     const combined = before.layers.find(layer => new Set(layer.marks.map(mark => mark.color)).size === local.model.donors.length);
