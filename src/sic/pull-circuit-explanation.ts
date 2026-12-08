@@ -43,8 +43,10 @@ export function explainCoverageMovementStep(steps: readonly CoverageMovementStep
   const gained = marks.filter(mark => returned.includes(mark) && !prior.includes(mark));
   const moved = returned.find(cell => !prior.includes(cell)), origin = prior.find(cell => !returned.includes(cell));
   const future = steps.slice(index + 1).find(next => next.before.arrangement !== next.after.arrangement);
+  const futureBody = future?.before.arrangement.split(';').find(cell => !future.after.arrangement.split(';').includes(cell));
   let purpose = 'Approach the next position in the placement route';
-  let why = future ? `This walk prepares the next ${motion} from ${square(future.before.actor, grid)}.`
+  let why = future ? `This walk prepares the next ${motion} from ${square(future.before.actor, grid)}${futureBody
+    ? ` to move the piece at ${square(futureBody, grid)}` : ''}.`
     : `The route uses ${square(step.after.actor, grid)} while the placed pieces hold their positions.`;
   if (gained.length) {
     purpose = 'Leave a piece on a marked control';
@@ -61,8 +63,11 @@ export function explainCoverageMovementStep(steps: readonly CoverageMovementStep
     return [x! + half, y! + half];
   }) : undefined;
   return { purpose, why, expected: `The controlled piece should reach ${square(step.after.actor, grid)}. ${current} of the ${marks.length} marked controls should hold a movable piece.`,
-    evidence, ...(path && future ? { projectedPaths: { destination: `the next ${motion} position at ${square(future.before.actor, grid)}`,
-      paths: [path] } } : {}) };
+    evidence, ...(path && future ? {
+      projectedPaths: { destination: `the next ${motion} position at ${square(future.before.actor, grid)}`, paths: [path] },
+      boardFocus: [{ label: `Position for the next ${motion}`, box: box(future.before.actor, grid.pitch) },
+        ...(futureBody ? [{ label: `Movable piece for the next ${motion}`, box: box(futureBody, grid.pitch) }] : [])],
+    } : {}) };
 }
 
 export function describeCoveragePullReturn(step: CoverageMovementStep, marks: string[],
