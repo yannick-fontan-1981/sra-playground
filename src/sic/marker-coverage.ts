@@ -6,7 +6,7 @@ import {
 import { PointSet, type Point } from '../logos-engine/v6-point-set.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { colorName } from './contact-discoveries.ts';
 import { markerAcquisitionRisk, markerContactKey, measureMarkerMaterialRegions, nextMarkerMaterialMove, type MaterialContact } from './marker-material-route.ts';
@@ -14,7 +14,7 @@ import { sicNeedId } from './need-identity.ts';
 import { describeAxisTranslation } from './plan-step.ts';
 import { addressedCommandLabel, boardPixelLocation } from './public-command-label.ts';
 import { measureUnassignedMaterial, rememberExposedMarkers } from './marker-layers.ts';
-import { describeMarkerRouteStarts, describeStopReturn, isStopProposal, observeStopCompletion, observeStopPlacement, proposeStopPlacement, stopProjectionMatches,
+import { describeMarkerRouteStarts, describeStopReturn, isStopProposal, observeStopCompletion, observeStopPlacement, observeStopSelection, proposeStopPlacement, stopProjectionMatches,
   type StopControls, type StopMemory, type StopProposal } from './marker-stop-planning.ts';
 
 export const markerCoverageId = 'sic_marker_coverage';
@@ -112,16 +112,44 @@ function explainMarkerStep(step: Step, active: number | null, placement: Placeme
   expected: 'Compare the highlight and the adjacent pieces before and after the input.', evidence };
 }
 
-function describeMarkerReturn(measured: ConstellationEvidence, step: Step, rows: NativeRows, matched: boolean | null) {
+function advancedMarkerFit(measured: ConstellationEvidence, step: Step) {
+  const { active, bodies, model } = measured;
+  if (active === null || !step.expected_after || step.materialContact) return;
+  const piece = bodies[active]!, target = model?.targets.get(piece.color);
+  if (!target?.size) return;
+  const from = constellationBodyPixels(piece, step.poses?.[active] ?? step.cursor);
+  const to = constellationBodyPixels(piece, step.expected_after[active]!);
+  const covered = [...target].filter(point => to.has(point));
+  if (!covered.some(point => !from.has(point))) return;
+  return { from, to, covered, total: target.size, color: piece.color };
+}
+
+function describeMarkerReturn(measured: ConstellationEvidence, step: Step, rows: NativeRows, matched: boolean | null,
+  palette: readonly string[]) {
   if (matched === true && measured.active !== null && step.expected_after) {
     const next = step.expected_after[measured.active]!, from = step.poses?.[measured.active] ?? step.cursor;
     const shift = describeAxisTranslation(from, next);
-    return `The selected piece ${shift ? `moved ${shift}` : `reached ${position(next)}`} and the other tracked pieces fit their previous positions.`;
+    const fit = advancedMarkerFit(measured, step);
+    const count = fit && (fit.total === 1 ? 'the' : fit.covered.length === fit.total ? `all ${fit.total}` : `${fit.covered.length} of ${fit.total}`);
+    const coverage = fit ? ` Its returned outline matches a placement covering ${count} known ${colorName(fit.color, palette)} ${fit.total === 1 ? 'marker' : 'markers'}.` : '';
+    return `The selected piece ${shift ? `moved ${shift}` : `reached ${position(next)}`} and the other tracked pieces fit their previous positions.${coverage}`;
   }
   if (matched === false) return 'The visible shapes or selection differ from the projected arrangement. SIC stops this route.';
   const focus = measured.model && constellationFocus(rows, measured.model);
   return focus && !samePoint(focus, step.cursor) ? `The highlight moved from ${position(step.cursor)} to ${position(focus)}. SIC uses that observation to check which piece responds.`
     : focus ? 'The highlight stayed in the same position. SIC checks whether the input changed the surrounding pieces.' : undefined;
+}
+
+function observeMarkerFit(measured: ConstellationEvidence, step: Step, rows: NativeRows, frames: readonly NativeRows[]) {
+  const fit = advancedMarkerFit(measured, step);
+  if (!fit || !frames.length) return;
+  const { model, active, bodies } = measured, poses = step.expected_after!;
+  if (!model || active === null || !constellationAgreement(rows, model, bodies, poses, poses[active]!, active)) return;
+  return observedTrackedRegions(frames, rows, [
+    { label: 'Selected piece before the move', box: bounds(fit.from)! },
+    { label: 'Selected piece after the move', box: bounds(fit.to)! },
+    { label: 'Known matching markers under the returned outline', box: bounds(fit.covered)! },
+  ]);
 }
 
 function observeMarkerCompletion(measured: ConstellationEvidence, step: Step, frames: readonly NativeRows[]) {
@@ -446,7 +474,7 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
       if (step.materialContact?.expected && result.matched) return { matched: false, seal_prefix: true, reason: 'material_contact_without_color_change',
         observed: 'The piece reached the projected position and kept its old visible color. SIC sets this contact aside.' };
       return { matched: result.matched, seal_prefix: result.seal_prefix, reason: result.reason,
-        observed: describeMarkerReturn(measured, step, second, result.matched) };
+        observed: describeMarkerReturn(measured, step, second, result.matched, after.palette ?? []) };
     },
     async record(before, after, command, first, second, proposal, index, frames = []) {
       const proof = after.levels_completed > before.levels_completed
@@ -458,13 +486,16 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
         const local = index > 0 && stopMemory?.epoch === before.level_epoch ? stopMemory : proposal.stopMemory;
         const step = proposal.stopSteps[index]!;
         stopMemory = observeStopPlacement(local, step, second, after.observation_ref);
+        const selection = stopMemory.scene === step.expected ? observeStopSelection(local.scene, step.expected, second, frames) : undefined;
         return { events: [], ...(stopMemory.layout.contactReturns !== local.layout.contactReturns
-          ? { reviewEvidence: 'The return identifies which source supplied the color, while the contour matches the projection.' } : {}), ...proof };
+          ? { reviewEvidence: 'The return identifies which source supplied the color, while the contour matches the projection.' } : {}),
+          ...(selection ? { resolutionAnimation: selection } : {}), ...proof };
       }
       const retained = index > 0 && count === proposal.count + index && snapshot?.epoch === before.level_epoch;
       const measured = measurements(retained ? snapshot : proposal.measured);
       const step = proposal.steps[index]!, contact = step.materialContact;
       rememberExposedMarkers(after, second, measured, step.expected_after ?? undefined);
+      const fit = !proof ? observeMarkerFit(measured, step, second, frames) : undefined;
       dismissedContacts = proposal.dismissedContacts ?? [];
       if (contact && measured.active !== null) {
         if (contactObserved(measured, step, second)) {
@@ -478,7 +509,7 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
       measured.events = [];
       snapshot = measured.state();
       count = proposal.count + index + 1;
-      return { events: [], ...proof };
+      return { events: [], ...(fit ? { resolutionAnimation: fit } : {}), ...proof };
     },
     state: () => ({ snapshot, count, dismissedContacts, ...(stopMemory ? { stopMemory } : {}) }),
     restore(value) {

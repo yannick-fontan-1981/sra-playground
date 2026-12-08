@@ -1,6 +1,6 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { observedPatternArrival } from './completion-evidence.ts';
+import { observedPatternArrival, observedTrackedRegions } from './completion-evidence.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
@@ -269,6 +269,11 @@ function route(reading: Reading, grid: Grid, protectInitialMove = false, destina
 
 function coordinate(index: number, grid: Grid): NativePoint {
   return [index % grid.columns, Math.floor(index / grid.columns)];
+}
+
+function gridLocation(index: number, grid: Grid): string {
+  const [x, y] = coordinate(index, grid);
+  return `row ${y + 1}, column ${x + 1}`;
 }
 
 function axisDistance(a: number, b: number, grid: Grid): number {
@@ -566,8 +571,7 @@ function acquireNavigationStep(local: State, choice: Choice, after: NativeObserv
     refs: [...local.refs.slice(-4), after.observation_ref],
     consecutiveWaits: choice.kind === 'wait' ? local.consecutiveWaits + 1 : 0 };
   const opened = timing && local.last.closedDoors?.some(cell => !next.closedDoors?.includes(cell));
-  return { state, ...(reset ? { reviewEvidence: 'The return restored the starting position and pulse reserve.' }
-    : ejected ? { reviewEvidence: 'The move entered the marked cell and the return showed the carrier slide to a new landing.' }
+  return { state, ejected, ...(reset ? { reviewEvidence: 'The return restored the starting position and pulse reserve.' }
     : opened ? { reviewEvidence: 'The pulse changed a closed passage into an opening.' } : {}) };
 }
 
@@ -672,7 +676,7 @@ function navigationChoice(proposal: Proposal, index: number): Choice {
 function explainNavigationStep({ grid, last }: State, choice: Choice, destination: number, from: number, leg?: Walk) {
   const next = leg?.target ?? choice.target, entrance = leg?.entry ?? choice.entry ?? next;
   const goal = destination === grid.goal ? 'the exit' : 'the next marked passage';
-  const location = (index: number) => `row ${Math.floor(index / grid.columns) + 1}, column ${index % grid.columns + 1}`;
+  const location = (index: number) => gridLocation(index, grid);
   if (choice.kind === 'pulse' && !leg) return {
     why: last.closedDoors?.includes(entrance) ? 'A closed passage blocks this approach. A pulse can test whether the passage opens.'
       : grid.mechanisms?.pads[entrance] ? `The directional marker at ${location(entrance)} is visible. A pulse can reveal more of the area before entering it.`
@@ -685,10 +689,17 @@ function explainNavigationStep({ grid, last }: State, choice: Choice, destinatio
     expected: 'Check that the piece holds position, and compare the obstacle’s old and new positions.',
   };
   const marker = grid.mechanisms?.pads[entrance];
-  if (marker) return {
-    why: `The route reaches a directional marker at ${location(entrance)}. Its landing determines whether the route toward ${goal} can continue.`,
-    expected: `Observe the landing after contact with the marker and compare it with ${location(next)}.`,
-  };
+  if (marker) {
+    const knownLanding = last.landings?.[entrance];
+    const direction = marker[0] ? marker[0] < 0 ? 'left' : 'right' : marker[1] < 0 ? 'up' : 'down';
+    return knownLanding === undefined ? {
+      why: `The route toward ${goal} passes through the marker at ${location(entrance)}. It points ${direction}, so SIC tests whether it redirects the piece and where it lands.`,
+      expected: 'Look for the piece on the marker, then check whether it stays there or continues in the indicated direction.',
+    } : {
+      why: `The marker at ${location(entrance)} previously led to ${location(knownLanding)}. The current route uses that landing to continue toward ${goal}.`,
+      expected: `Check whether the piece again lands at ${location(knownLanding)} after crossing the marker.`,
+    };
+  }
   const gap = axisDistance(next, destination, grid);
   const reason = gap < axisDistance(from, destination, grid)
     ? `The known opening at ${location(next)} brings the piece closer to ${goal}.`
@@ -946,9 +957,31 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
       if (!acquired) return { events: [] };
       state = acquired.state;
       const returned = acquired.state.last;
+      if (acquired.ejected) {
+        const { grid } = local, entry = choice.entry ?? choice.target, landing = returned.position;
+        const next = { ...returned, nextHazards: nextNavigationHazards(state, second) };
+        const destination = navigationDestination(state);
+        const path = route(next, grid, false, destination, state.timing?.clock);
+        const firstStep = path?.[0];
+        const nextCell = firstStep && (firstStep.entry ?? firstStep.target);
+        const continuation = nextCell === undefined
+          ? path ? ' The landing reaches the route’s current target.' : ' The updated map has no candidate route from the landing to the current target.'
+          : knownWalkCell(state, next, nextCell, 1) && !next.closedDoors?.includes(nextCell)
+            ? ` The updated route can approach the observed open tile at ${gridLocation(nextCell, grid)}.`
+            : ` The updated route first needs to check the tile at ${gridLocation(nextCell, grid)}.`;
+        const comparison = observedTrackedRegions(frames, second, [
+          { label: 'Directional marker entered', box: tile(grid, entry) },
+          { label: 'Observed landing', box: tile(grid, landing) },
+        ]);
+        const entryFrame = frames.findIndex(frame => showsActor(frame, grid, entry));
+        const resolutionAnimation = comparison && entryFrame >= 0 && entryFrame < comparison.frameIndex
+          ? { ...comparison, beforeFrameIndex: entryFrame } : comparison;
+        return { events: [], reviewEvidence: `The animation shows the piece enter the marker at ${gridLocation(entry, grid)} and slide to ${gridLocation(landing, grid)}.${continuation}`,
+          ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+      }
       const revealed = choice.kind === 'pulse' ? Object.keys(returned.memory).filter(key => local.last.memory[Number(key)] === undefined).length : 0;
       const reviewEvidence = acquired.reviewEvidence ?? (choice.kind === 'pulse'
-        ? `The return revealed ${revealed} previously unknown ${revealed === 1 ? 'tile' : 'tiles'} and left ${returned.charges} pulses.`
+        ? `The return revealed ${revealed} previously unknown ${revealed === 1 ? 'tile' : 'tiles'} and left ${returned.charges} ${returned.charges === 1 ? 'pulse' : 'pulses'}.`
         : choice.kind === 'wait' ? returned.position === local.last.position
           ? before.frame_hash === after.frame_hash ? 'The return showed the same positions.' : 'The controlled piece stayed in place as the scene changed.'
           : undefined
