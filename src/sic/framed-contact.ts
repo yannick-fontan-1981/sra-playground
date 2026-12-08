@@ -74,6 +74,7 @@ function describeRouteBudget(budget: ManagedRouteBudget, target: NativePoint, di
     exit: 'to the exit',
     refill_after_color: 'through the color change to a refill',
     station_test: 'to the next unverified station contact',
+    station_contact: 'to the station',
   }[budget.end];
   const gauge = `The reserve covers ${moves(Math.max(0, units - index))}.`;
   const stops = budget.refills.filter(refill => refill.steps > index);
@@ -454,6 +455,8 @@ function cycleProposal(family: string, plan: { cycle: NonNullable<Proposal['cycl
   const moving = 'glyphRoute' in plan ? plan.glyphRoute.local.rotation : undefined;
   const observedCycle = moving?.period ? [moving.rule.evidence, ...moving.witnesses.slice(-2 * moving.period)] : [];
   const evidence: [string, ...string[]] = [ref, ...new Set([...local.refs, ...observedCycle].filter(value => value !== ref))];
+  const rotationEvidence = step.purpose === 'test_rotation' && 'composite' in plan && hasOrientation(plan.composite.local)
+    ? plan.composite.local.rotationEvidence : undefined;
   const facts = { input: step.action, expected: step.step, evidence };
   const inContact = pointKey(step.step) === pointKey(step.target);
   const choice = resolveNavigationPrimitives({ mode: mode ?? 'assimilation', evidence,
@@ -495,7 +498,9 @@ function cycleProposal(family: string, plan: { cycle: NonNullable<Proposal['cycl
       const landing = walk[index]?.step ?? step.step;
       return { action: command, expected_after: landing,
         ...(actions.length > 1 ? { landingBefore: pixelsAt(rows, landing, local.layout.pitch) } : {}),
-        resolutionExplanation: { ...explainCycleChoice(step, landing, index, known), evidence } };
+        resolutionExplanation: { ...explainCycleChoice(step, landing, index, known),
+          evidence: rotationEvidence && !evidence.includes(rotationEvidence) ? [...evidence, rotationEvidence] : evidence,
+          ...(rotationEvidence ? { primaryEvidence: rotationEvidence } : {}) } };
     }),
     sicSituationCard: { strategy, need: 'Match the symbol and reach the exit within the reserve',
       situation: `${reason}. Reserve for ${step.units} moves. Current route ${step.distance} moves.`, evidence,
@@ -1033,6 +1038,15 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         if (hasOrientation(local)) {
           const observed = observeOrientedCycleStep(first, second, local, step, after.observation_ref);
           composite = { ...(observed?.state ?? local), stopped: !observed, refs: [...local.refs.slice(-5), after.observation_ref] };
+          if (observed?.reason === 'recharge_preserved_all_glyph_properties') {
+            const gauge = local.layout.gauge, from = readCycleReserve(first, gauge), to = readCycleReserve(second, gauge);
+            const reviewEvidence = `After contact at ${position(observed.state.at)}, the reserve ${to > from
+              ? `rose from ${moves(from)} to ${moves(to)}` : `showed ${moves(to)}`}. The displayed motif stayed the same.`;
+            const animation = observedTrackedRegions(frames ?? [], second, [{
+              label: 'Movement gauge', box: [Math.min(...gauge.dots), gauge.line, Math.max(...gauge.dots), gauge.line],
+            }]);
+            return { events: [], reviewEvidence, ...(animation ? { resolutionAnimation: animation } : {}) };
+          }
           if (observed?.reason === 'rotation_preserved_shape_and_color') {
             const { point: [x, y], side, scale } = local.layout.display, size = side * scale;
             const animation = observedTrackedRegions(frames ?? [], second, [

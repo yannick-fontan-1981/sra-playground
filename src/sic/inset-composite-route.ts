@@ -1,7 +1,7 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cycleMoves, readCycleReserve, type CycleGauge, type CycleRouteLeg, type CycleState, type CycleStep } from './inset-cycle-route.ts';
-import { pixelsAt, pointKey } from './managed-framed-access.ts';
+import { pixelsAt, pointKey, type ManagedRefill, type ManagedRouteBudget } from './managed-framed-access.ts';
 
 export type CycleGlyph = { mask: string; ink: number };
 type Glyph = CycleGlyph;
@@ -13,9 +13,11 @@ type Layout = CompositeCycleEvidence & { points: NativePoint[]; shape: NativePoi
   exit: NativePoint; charges: NativePoint[]; displayGround: number; anchorInk: number; wanted: Glyph };
 export type CompositeCycleState = { epoch: number; layout: Layout; at: NativePoint; spent: number; seen: string[]; refs: string[]; stopped: boolean;
   transitions?: GlyphTransitions };
-export type CompositeCycleStep = Omit<CycleStep, 'purpose'> & { purpose: CycleStep['purpose'] | 'test_color' | 'test_rotation'; charge: number };
+export type CompositeCycleStep = Omit<CycleStep, 'purpose'> & {
+  purpose: CycleStep['purpose'] | 'test_color' | 'test_rotation'; charge: number; budget?: ManagedRouteBudget;
+};
 type Flight = { at: NativePoint; reserve: number; spent: number; distance: number; walk: CycleRouteLeg[];
-  first?: Pick<CompositeCycleStep, 'action' | 'step' | 'charge'> };
+  first?: Pick<CompositeCycleStep, 'action' | 'step' | 'charge'>; refills?: readonly ManagedRefill[] };
 export const sameCyclePixels = (a: readonly number[], b: readonly number[]) => a.length === b.length && a.every((value, i) => value === b[i]);
 const same = sameCyclePixels;
 const cyclicGlyphKey = ({ mask, ink }: Glyph) => mask + ':' + ink;
@@ -136,11 +138,14 @@ export function chooseCompositeCycleStep(rows: NativeRows, state: CompositeCycle
       const collecting = charge >= 0 && !(item.spent & (1 << charge));
       const nextSpent = collecting ? item.spent | (1 << charge) : item.spent;
       const reserve = collecting ? layout.fullReserve : item.reserve - 1;
+      const distance = item.distance + 1;
+      const refills = collecting ? [...(item.refills ?? []), { at: step, steps: distance, before: item.reserve, after: reserve }] : item.refills;
       const first = item.first ?? { action, step, charge: collecting ? charge : -1 };
       const purpose = goals.get(signature);
       if (purpose === 'exit' || (purpose && reserve > 0 && canLeave(step, reserve, nextSpent))) {
         const charging = first.charge >= 0;
-        return { ...first, purpose: charging ? 'recharge' : purpose, target: charging ? first.step : step, units, distance: item.distance + 1,
+        return { ...first, purpose: charging ? 'recharge' : purpose, target: charging ? first.step : step, units, distance,
+          budget: { nextSteps: charging ? 1 : distance, end: purpose === 'exit' ? 'exit' : 'station_contact', refills: refills ?? [] },
           walk: item.walk };
       }
       if (stops.has(signature) || reserve <= 0) continue;
@@ -148,7 +153,7 @@ export function chooseCompositeCycleStep(rows: NativeRows, state: CompositeCycle
       if ((bestEnergy.get(key) ?? -1) >= reserve) continue;
       bestEnergy.set(key, reserve);
       const walk = collecting || item.walk.length !== item.distance ? item.walk : [...item.walk, { action, step }];
-      queue.push({ at: step, reserve, spent: nextSpent, distance: item.distance + 1, first, walk });
+      queue.push({ at: step, reserve, spent: nextSpent, distance, first, walk, refills });
     }
   }
   return null;

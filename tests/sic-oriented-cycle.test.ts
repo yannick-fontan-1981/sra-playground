@@ -33,6 +33,7 @@ test('a capsule is reachable only while a unit of reserve remains on arrival', (
   const step = chooseOrientedCycleStep(rows, state, moves, 8);
   assert.deepEqual(step, {
     action: 'ACTION4', step: [8, 4], target: [8, 4], purpose: 'recharge', units: 2, distance: 2, charge: 0, walk: [],
+    budget: { nextSteps: 1, end: 'exit', refills: [{ at: [8, 4], steps: 1, before: 2, after: 4 }] },
   });
   assert.ok(step);
   const next = structuredClone(rows);
