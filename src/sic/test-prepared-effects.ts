@@ -1180,7 +1180,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const baselineFinding = unchangedBaseline ? { verdict: 'supported' as const,
         observed: 'The command left the settled board unchanged, matching the earlier test from the starting arrangement.' } : undefined;
       const selectionFinding = outcome?.cursorFocus ? cursorFindings[outcome.result] : undefined;
-      const finding = localFinding ?? measuredFinding ?? configurationReview?.resolutionFinding ?? baselineFinding ?? selectionFinding
+      const earlierFinding = localFinding ?? measuredFinding ?? configurationReview?.resolutionFinding ?? baselineFinding ?? selectionFinding
         ?? (outcome ? (trial.cursorTrial ? cursorFindings : comparisonFindings)[outcome.result] : undefined);
       const route = trial.contactProject?.project;
       const reached = route?.purpose === 'reach_goal' ? reviewRouteCompletion?.(b, a, r, frames) : undefined;
@@ -1197,6 +1197,10 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const frontierReturn = b.state === a.state && b.level_epoch === a.level_epoch
         ? contactReturn(trial.contactProject, contactOutcome ?? outcome?.result) : undefined;
       const transfer = frontierReturn ? trial.contactProject : undefined;
+      const relayVerdict = contactOutcome === 'parked_subject_transferred' ? 'supported'
+        : contactOutcome === 'relay_deposit_observed' || contactOutcome === 'relay_prediction_refuted' ? 'undecided' : undefined;
+      const finding = earlierFinding ?? (transfer?.relay && relayVerdict && frontierReturn
+        ? { verdict: relayVerdict, observed: frontierReturn } : undefined);
       const { passenger, placed, to } = transfer?.step ?? {};
       const contactImage = transfer && passenger && placed !== undefined && to !== undefined
         ? observedTrackedRegions(frames ?? [], n, [

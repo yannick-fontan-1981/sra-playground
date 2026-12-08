@@ -145,11 +145,13 @@ export function explainPullCircuitStep(plan: PullCircuitPlan, index: number, evi
     const laterEffect = later < 0 ? undefined : changes(field, plan.steps[later - 1]!.after, plan.steps[later]!.after);
     const laterGate = laterEffect && gateEffects(laterEffect, grid, false);
     const linkedGate = laterEffect && [...laterEffect.opened, ...laterEffect.closed];
-    const linkedPlacement = linkedGate?.length === 1 && laterEffect?.pressed.find(mark =>
-      linkedGate[0]!.marks.includes(mark) && plan.steps[later]!.after.bodies.includes(mark));
-    const consequence = linkedPlacement && laterGate
-      ? `Later, the model projects that placing a piece on the control at ${square(linkedPlacement, grid)} changes its barrier. ${laterGate}`
-      : laterGate ? `The route later changes another control arrangement. ${laterGate}` : '';
+    const changedMarks = laterEffect && linkedGate?.length === 1
+      ? [...laterEffect.pressed, ...laterEffect.released].filter(mark => linkedGate[0]!.marks.includes(mark)) : [];
+    const changedMark = changedMarks.length === 1 ? changedMarks[0] : undefined;
+    const linkedControl = changedMark && laterEffect?.pressed.includes(changedMark) ? 'occupies' : 'releases';
+    const consequence = laterGate && changedMark
+      ? `Later the route ${linkedControl} the linked control at ${square(changedMark, grid)}. ${laterGate}`
+      : laterGate ? `A later step is projected to change the barrier. ${laterGate}` : '';
     why = [`This move takes the controlled piece to ${square(after.actor, grid)} on the approach.`,
       interaction, placements.length ? 'A movable piece can keep its control held after the controlled piece walks away.' : '',
       nextGate, consequence]

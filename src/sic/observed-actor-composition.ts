@@ -4446,8 +4446,12 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
     if (keepsOpen) return {
       why: `Fill the remaining control and see whether the passage at ${gate} changes when all the matching controls are occupied.`,
       expected: `Check whether the movable pieces reach ${plan.expected.pieces.map(square).join(' and ')} and whether the passage changes.` };
+    const placed = changedPieces.map(square).join(' and ');
+    const projection = changedPieces.length === 1
+      ? `The model projects that one movable piece will reach ${placed}.`
+      : `The model projects movable pieces at ${placed}.`;
     return {
-      why: changedPieces.length ? `The measured interaction can move a piece toward the controls at ${targets}. This step places it at ${changedPieces.map(square).join(' and ')}.`
+      why: changedPieces.length ? `${projection} This placement prepares the controls at ${targets}, which the plan aims to hold together.`
         : `Reach ${to} to line up the next placement on the controls at ${targets}.`,
       expected: `Check the selected piece at ${to} and the movable pieces at ${plan.expected.pieces.map(square).join(' and ')}.` };
   }
@@ -4636,12 +4640,21 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
     };
   }
   if (offer.kind === 'verify_visible_transport_destination') {
-    const mirror = offer.alignment?.mirror;
+    const mirror = offer.alignment?.mirror, site = step.to ?? offer.target;
+    const origin = boardSquare(step.from), predicted = site ? boardSquare(site) : undefined;
+    const fromHere = predicted
+      ? `The visible outline at ${predicted} suggests a transfer from ${origin}. Test whether the ${actor} reaches it.`
+      : `The visible outline suggests a landing from ${origin}. Test whether the ${actor} reaches the outlined square.`;
     return {
-      why: mirror && step.to
-        ? `The visible outline at ${boardSquare(step.to)} matches the transfer projected from ${boardSquare(step.from)} around the diagonal piece at ${boardSquare(mirror)}.${reflectionSpan(mirror, step.from, step.to)} Test whether the piece reaches that square.`
-        : 'A visible pattern marks a possible landing square. SIC can try the transfer from this position and check whether the piece actually arrives there.',
-      expected: `Compare the ${actor}’s actual position with the indicated landing square.`,
+      why: mirror && site
+        ? `The visible outline at ${boardSquare(site)} matches the transfer projected from ${origin} around the diagonal piece at ${boardSquare(mirror)}.${reflectionSpan(mirror, step.from, site)} Test whether the piece reaches that square.`
+        : fromHere,
+      expected: predicted ? `Check whether the ${actor} arrives at ${predicted}.`
+        : `Compare the ${actor}’s actual position with the indicated landing square.`,
+      ...(site && h.shape ? { retainDecisionBoard: true,
+        boardFocus: [actorCellFocus(h.shape, step.from, 'Piece before testing the transfer'),
+          ...(mirror ? [actorCellFocus(h.shape, mirror, 'Diagonal piece used in the projection')] : []),
+          actorCellFocus(h.shape, site, 'Projected landing shown by the outline')] } : {}),
     };
   }
   if (landing && offer.alignment) {
@@ -5722,10 +5735,12 @@ function observedHeldPassage(observation: NativeObservation, step: Step, offer: 
 }
 
 function observedPassagesAfterLoadShift(step: Step, before: Scene, after: Scene, h: History): CompositionReturn | undefined {
-  const load = projectedLoadChange(step);
-  if (!load || !h.shape || !step.loads) return undefined;
+  const prior = step.relay?.before.loads, projected = step.relay?.after.loads;
+  const from = step.loads ? projectedLoadChange(step)?.from : prior?.filter(cell => !projected?.includes(cell)).map(decodeCell);
+  if (!h.shape || !from?.length && !step.loads?.support) return undefined;
   const beforeLoads = loadCells(before), afterLoads = loadCells(after);
-  if (!load.from.some(cell => beforeLoads.includes(cell) && !afterLoads.includes(cell)) && !step.loads.support) return undefined;
+  const shifted = from?.some(cell => beforeLoads.includes(cell) && !afterLoads.includes(cell));
+  if (!shifted && !step.loads?.support) return undefined;
   const sites = [...new Set([
     ...(h.relayField?.gates.map(gate => decodeCell(gate.cell)) ?? []),
     ...Object.keys(h.gates) as Cell[],
@@ -5734,7 +5749,9 @@ function observedPassagesAfterLoadShift(step: Step, before: Scene, after: Scene,
     const previous = before.tiles.get(cell)?.gate, current = after.tiles.get(cell)?.gate;
     return previous && current ? [{ cell, open: current.open, changed: previous.open !== current.open }] : [];
   });
-  if (!passages.length) return undefined;
+  if (!passages.length) {
+    return step.relay ? { observed: 'The effect on passage access remains unverified in this return.', focus: [] } : undefined;
+  }
   const changes = passages.filter(site => site.changed);
   const shown = changes.length ? changes : passages;
   const observed = shown.slice(0, 3).map(({ cell, open, changed }) =>
@@ -5787,13 +5804,35 @@ function describeCompositionReturn(observation: NativeObservation, step: Step, o
   return findings.length ? { observed: findings.join(' '), focus } : undefined;
 }
 
-function describeCoverageReturn(field: Coverage, shape: Shape, first: NativeRows, second: NativeRows): CompositionReturn | undefined {
+function describeCoverageReturn(field: Coverage, shape: Shape, observation: NativeObservation,
+  first: NativeRows, second: NativeRows, actorsAlreadyDescribed: boolean): CompositionReturn | undefined {
   const before = readCoverage(field, first), after = readCoverage(field, second);
   if (!before || !after) return undefined;
   const square = (site: number) => boardSquare(coverageSite(site, field, shape));
-  const focus = field.controls.map(control => actorCellFocus(shape, coverageSite(control, field, shape), 'Linked control'));
-  const findings = field.controls.map(control =>
-    `The control at ${square(control)} ${after.pieces.includes(control) ? 'holds a movable piece' : 'is clear of movable pieces'}.`);
+  const boxAt = (site: number, label: string) => actorCellFocus(shape, coverageSite(site, field, shape), label);
+  const focus = field.controls.map(control => boxAt(control, 'Linked control'));
+  const findings: string[] = [];
+  if (!actorsAlreadyDescribed) {
+    const name = (side: 0 | 1) => `${colorName(field.inks[side], observation.palette ?? [])} piece`;
+    if (before.active !== after.active) {
+      findings.push(`The selection mark moved from the ${name(before.active)} to the ${name(after.active)} at ${square(after.subjects[after.active])}.`);
+    }
+    for (const side of [0, 1] as const) {
+      const origin = before.subjects[side], location = after.subjects[side];
+      if (side !== before.active && origin === location && before.active === after.active) continue;
+      findings.push(origin === location ? `The ${name(side)} stayed at ${square(location)}.`
+        : `The ${name(side)} moved from ${square(origin)} to ${square(location)}.`);
+      focus.push(boxAt(location, `Returned position of the ${name(side)}`));
+      if (origin !== location) focus.push(boxAt(origin, `Starting position of the ${name(side)}`));
+    }
+  }
+  const away = after.pieces.filter(site => !field.controls.includes(site));
+  if (away.length) {
+    findings.push(`${away.length === 1 ? 'A movable piece is' : 'Movable pieces are'} at ${away.map(square).join(' and ')}.`);
+    focus.push(...away.map(site => boxAt(site, 'Movable piece away from a control')));
+  }
+  findings.push(...field.controls.map(control =>
+    `The control at ${square(control)} ${after.pieces.includes(control) ? 'holds a movable piece' : 'is clear of movable pieces'}.`));
   const gate = coverageGateChanged(field, second, after);
   const prior = coverageGateChanged(field, first, before);
   const appearance = gate === undefined ? 'is covered in the return, so its appearance remains unverified'
@@ -6713,7 +6752,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if (sameBoard) {
         const actor = describeCompositionReturn(a, step, p.offer, index, before, after, h.shape, h);
         const coverage = step.coverage && h.cooperativeCoverage
-          ? describeCoverageReturn(h.cooperativeCoverage, h.shape, first, second) : undefined;
+          ? describeCoverageReturn(h.cooperativeCoverage, h.shape, a, first, second, !!actor) : undefined;
         if (actor || coverage) {
           const reviewEvidence = [actor?.observed, coverage?.observed].filter(Boolean).join(' ');
           const comparison = observedTrackedRegions(frames, second, [...(actor?.focus ?? []), ...(coverage?.focus ?? [])]);
