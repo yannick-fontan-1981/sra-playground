@@ -4,7 +4,7 @@ import { lineWindows, NativeLineSearchDomainError, NativeLineSearchWorkBoundErro
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBoardFocus, NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 import type { AgendaEntry } from './strategy-agenda.ts';
 
@@ -34,6 +34,11 @@ const sameShape = (geometry: CellPatchGeometry, shape?: readonly number[]) =>
 function cellBounds(geometry: CellPatchGeometry, [column, row]: NativePoint): NativeBox {
   const left = geometry.origin[0]! + column * geometry.pitch[0]!, top = geometry.origin[1]! + row * geometry.pitch[1]!;
   return [left, top, left + geometry.size[0]! - 1, top + geometry.size[1]! - 1];
+}
+
+function fieldBounds(geometry: CellPatchGeometry): NativeBox {
+  const [, , right, bottom] = cellBounds(geometry, [geometry.shape[0]! - 1, geometry.shape[1]! - 1]);
+  return [geometry.origin[0]!, geometry.origin[1]!, right, bottom];
 }
 
 function cellColors(geometry: CellPatchGeometry, point: NativePoint, rows: NativeRows): string {
@@ -204,8 +209,8 @@ function comparePlacements(field: Field, selected: RankedPlacement, ranked: read
 }
 
 function independentField(a: CellPatchGeometry, b: CellPatchGeometry): boolean {
-  const [, , ar, ab] = cellBounds(a, [a.shape[0]! - 1, a.shape[1]! - 1]);
-  const [, , br, bb] = cellBounds(b, [b.shape[0]! - 1, b.shape[1]! - 1]);
+  const [, , ar, ab] = fieldBounds(a);
+  const [, , br, bb] = fieldBounds(b);
   return ar < b.origin[0]! || br < a.origin[0]! || ab < b.origin[1]! || bb < a.origin[1]!;
 }
 
@@ -391,6 +396,14 @@ export function createSicObservedLinePlacement(): NativeFamily<Proposal> {
           needsConfirmation: true, earlierFields: [...earlierFields, { geometry: state.geometry, initial: state.initial }] };
       } else if (matched === true) {
         local.model = { ...(verified ?? proposal.model), refs: [...proposal.model.refs.slice(-4), before.observation_ref, after.observation_ref] };
+      }
+      if (next && matched === true && !completion) {
+        const proof = observedTrackedRegions(frames, second, [
+          { box: fieldBounds(proposal.field.geometry), label: 'Grid containing the played square' },
+          { box: cellBounds(proposal.field.geometry, proposal.point), label: 'Observed mark' },
+          { box: fieldBounds(next.field.geometry), label: 'Separate grid with vacant squares' },
+        ]);
+        if (proof) return { events: [], resolutionAnimation: proof };
       }
       if (proposal.witnessReply && reply && !completion) {
         const field = proposal.field;
