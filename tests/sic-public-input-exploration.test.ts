@@ -254,12 +254,12 @@ test('a terrain control retest describes its prior region and the measured retur
   const proposal = await family.propose(before, rows, inputs, 1);
   assert.ok(proposal);
   assert.deepEqual(proposal.actions, [command]);
-  assert.match(proposal.steps?.[0]?.resolutionExplanation?.expected ?? '', /area around board position.*piece stays/);
+  assert.match(proposal.steps?.[0]?.resolutionExplanation?.expected ?? '', /area around row 10, column 12.*piece stays at row 6, column 6/);
   const returned = rows.map(row => [...row]);
   returned[9]![10] = 3;
   const after = await observe(returned, 2);
   const verdict = await family.after(proposal, 0, before, after, rows, returned);
-  assert.match(verdict.observed ?? '', /area around board position.*changed.*piece stayed/);
+  assert.match(verdict.observed ?? '', /area around row 10, column 12.*changed.*piece stayed at row 6, column 6/);
 });
 
 test('a moved tool receives a forecast verdict while an unresolved return remains open', async () => {

@@ -31,7 +31,7 @@ import { measureComponentTranslations } from './observed-translation.ts';
 import { componentCenterPoint } from './interior-shape-targets.ts';
 import { observedCommandFrontier, observedCommandKey as commandKey, observedCommandState as interfaceKey, oppositeDirection, rememberCommandReturn,
   stationaryCommandEvidence, type ObservedCommandChoice, type ObservedCommandGraph } from './observed-command-frontier.ts';
-import { addressedCommandLabel } from './public-command-label.ts';
+import { addressedCommandLabel, boardPixelLocation } from './public-command-label.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { matchesCollectionEdit, proposeCollectionTrial, type CollectionTrial } from './collection-experiment.ts';
 import { observedRepeatedInputChange, repeatedInputTargets, repeatedRectangleSize, repeatedSitePosition } from './repeated-input-targets.ts';
@@ -285,7 +285,7 @@ export function currentControlledMotion(state: NativeRecord, observation: Native
 }
 
 function panelPosition([left, top, right, bottom]: NativeBox) {
-  return `board position (${Math.round((left + right) / 2)}, ${Math.round((top + bottom) / 2)})`;
+  return boardPixelLocation(Math.round((left + right) / 2), Math.round((top + bottom) / 2));
 }
 
 function shiftedPanelBox([left, top, right, bottom]: NativeBox, [x, y]: NativePoint): NativeBox {

@@ -21,7 +21,8 @@ export type MarkerField = {
 };
 export type MarkerLeg = { command: NativeCommand; from: NativePoint; landing: NativePoint };
 type MarkerWalk = { legs: MarkerLeg[]; anchor: NativeBox; pixels: string };
-export type MarkerStep = { target: Target; landing: NativePoint | null; command: NativeCommand; followsMobile?: true; walk?: MarkerWalk };
+export type MarkerStep = { target: Target; landing: NativePoint | null; command: NativeCommand; followsMobile?: true; walk?: MarkerWalk;
+  markerChoice?: { moves: number; retained: boolean; tie: boolean } };
 type Result = { kind: 'moved' | 'blocked' | 'calibrated' | 'acquired' | 'tested' | 'mode_changed' | 'contradicted'; counter: string[] }
   | { kind: 'prepared'; counter: string[]; preparation: string[] };
 
@@ -241,12 +242,16 @@ export function nextMarkerStep(state: MarkerField, rows: NativeRows, inputs: rea
     queue.push(next);
   }
   let target = retained && nodes.has(key(retained.point)) ? retained : null;
+  let tie = false;
   if (!target && !state.calibration && scene.calibrator) target = { kind: 'calibration', point: [scene.calibrator[0], scene.calibrator[1]] };
   const operation = inputs.find(command => command.action_ref === 'ACTION5');
   if (!target) {
-    const marker = markerPoints(scene, rows).filter(point => nodes.has(key(point)) && !state.tried.includes(attempt(state.modeChanges, point)))
-      .sort((a, b) => nodes.get(key(a))!.distance - nodes.get(key(b))!.distance || a[1] - b[1] || a[0] - b[0])[0];
-    if (marker) target = { kind: 'marker', point: marker };
+    const [marker, other] = markerPoints(scene, rows).filter(point => nodes.has(key(point)) && !state.tried.includes(attempt(state.modeChanges, point)))
+      .sort((a, b) => nodes.get(key(a))!.distance - nodes.get(key(b))!.distance || a[1] - b[1] || a[0] - b[0]);
+    if (marker) {
+      target = { kind: 'marker', point: marker };
+      tie = !!other && nodes.get(key(marker))!.distance === nodes.get(key(other))!.distance;
+    }
     else if (changedCounter(state.initialCounter, state.counter) < scene.counter.length) {
       if (state.mobile && operation) {
         const rendezvous = approachMobileMarker(state, moves, sites, operation);
@@ -263,9 +268,10 @@ export function nextMarkerStep(state: MarkerField, rows: NativeRows, inputs: rea
   if (!target) return null;
   const path = nodes.get(key(target.point));
   if (!path) return null;
-  if (!path.first) return operation ? { target, command: operation, landing: null } : null;
+  const markerChoice = target.kind === 'marker' ? { markerChoice: { moves: path.distance, retained: target === retained, tie } } : {};
+  if (!path.first) return operation ? { target, command: operation, landing: null, ...markerChoice } : null;
   const { command, landing } = path.first;
-  const step = { target, command, landing };
+  const step = { target, command, landing, ...markerChoice };
   // A static target remains selected between moves. Recheck its appearance at
   // every release and stop before the first direction whose effect is unknown.
   const limit = Math.min(remaining, maximumCommittedActions, 96 - state.count);

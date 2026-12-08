@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { nextRendezvousStep, type RendezvousField } from '../src/sic/marker-rendezvous.ts';
-import { assessMarkerStep, readMarkerField, retainMarkerStep, type MarkerField, type MarkerStep } from '../src/sic/observed-marker-field.ts';
+import { assessMarkerStep, nextMarkerStep, readMarkerField, retainMarkerStep, type MarkerField, type MarkerStep } from '../src/sic/observed-marker-field.ts';
 import { continueMarkedField, createSicVerifyMarkedLattice } from '../src/sic/marked-lattice.ts';
 import { NativeKnowledgeStore } from '../src/logos-engine/v6-knowledge-store.ts';
 import type { NativeBox, NativeFamily, NativeObservation, NativePoint } from '../src/logos-engine/v6-native-types.ts';
@@ -87,6 +87,20 @@ test('recover the board pitch from sparse markers and relearn the patrol after a
   const retained = retainMarkerStep(traveling, switchMode, result, 'switched', after);
   assert.equal(retained.mobile?.tag, field.mobile?.tag);
   assert.deepEqual(retained.mobile?.history, [nextPatrol]);
+});
+
+test('marker distance and tie describe the chosen route without changing the separate control proposal', () => {
+  const { rows, control, markers } = sampleMarkedField();
+  const field = readMarkerField(rows, 1, ['visible'], []);
+  assert.ok(field);
+  const inputs = ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4', 'ACTION5'].map(action_ref => ({ action_ref, data: {} }));
+  const first = nextMarkerStep({ ...field, calibration: 'measured' }, rows, inputs);
+  assert.deepEqual(first?.target.point, markers[0]);
+  assert.deepEqual(first?.markerChoice, { moves: 2, retained: false, tie: true });
+
+  const separate = nextMarkerStep({ ...field, target: { kind: 'mode', point: control } }, rows, inputs);
+  assert.equal(separate?.target.kind, 'mode');
+  assert.ok(separate && !Object.hasOwn(separate, 'markerChoice'));
 });
 
 for (const relocated of [false, true]) test('a witnessed marker field resumes in a compatible layout' + (relocated ? ' after relocation and recoloring' : ''), async () => {
