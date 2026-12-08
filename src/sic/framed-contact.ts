@@ -11,7 +11,7 @@ import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } fr
 import { measureInsetContact } from './inset-contact.ts';
 import { measureDirectionalMotion, type DirectionalMotion } from './observed-translation.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
-import { chooseManagedFramedPlan, chooseManagedTransitPlan, framedResidual, measureManagedRefill, observedFramedRotation, observeFramedReserve,
+import { chooseManagedFramedPlan, chooseManagedTransitPlan, framedResidual, measureManagedRefill, measureManagedReserve, observedFramedRotation, observeFramedReserve,
   pixelsAt, pointKey, reserveSteps, stripUnits, type FramedReserve, type FramedRotation, type FramedTransport, type ManagedFramedPlan,
   type ManagedRouteBudget } from './managed-framed-access.ts';
 import { chooseCycleStep, cycleSubject, learnCycleGauge, observeCycleStep, readCycleLayout, readCycleReserve, readCycleSymbol,
@@ -438,6 +438,27 @@ function sameLanding(first: NativeRows, second: NativeRows, { at, pitch, floor, 
   if (endpoint.length !== prior.length) return false;
   if (endpoint.every((pixel, index) => pixel === prior[index]) && vacancy.some((pixel, index) => pixel !== prior[index])) return true;
   return vacancy.every((pixel, index) => pixel === (beneath?.[index] ?? floor)) && endpoint.some(pixel => colors.includes(pixel));
+}
+
+function reviewFramedArrival(first: NativeRows, returned: NativeRows, frames: readonly NativeRows[], body: Body,
+  landing: NativePoint, plan: Plan, managed: ManagedFramedPlan | undefined, reserveBand?: FramedReserve, effect?: string) {
+  const { at, pitch } = body;
+  const prior = pixelsAt(first, at, pitch), endpoint = pixelsAt(returned, landing, pitch);
+  const sameMotif = prior.length === endpoint.length && endpoint.every((ink, index) => ink === prior[index]);
+  const arrival = `The tracked piece reached ${position(landing)}.${sameMotif ? ' Its visible motif stayed the same.' : ''}`;
+  const testedExit = plan.contact && pointKey(landing) === pointKey(plan.target) && (!managed || managed.obligation === 'exit');
+  const gauge = managed ? measureManagedReserve(first, returned, managed) : reserveBand && {
+    from: reserveSteps(first, reserveBand), to: reserveSteps(returned, reserveBand),
+    gauge: [reserveBand.left, reserveBand.row, reserveBand.right - 1, reserveBand.row] satisfies NativeBox,
+  };
+  const reserve = gauge && (gauge.from === gauge.to ? `The gauge still covers ${moves(gauge.to)}.`
+    : `The gauge changed from ${moves(gauge.from)} to ${moves(gauge.to)}.`);
+  const focus = [{ label: 'Tracked piece before the command', box: footprint(at, pitch) },
+    { label: 'Observed position of the tracked piece', box: footprint(landing, pitch) }];
+  if (gauge) focus.push({ label: 'Movement gauge', box: gauge.gauge });
+  return { events: [], reviewEvidence: [arrival, effect, testedExit && 'After the contact, the game stayed on this level.', reserve]
+    .filter(Boolean).join(' '),
+    resolutionAnimation: observedTrackedRegions(frames, returned, focus) };
 }
 
 function observedTransport(first: NativeRows, second: NativeRows, { at, pitch }: Body, ordinary: NativePoint): NativePoint | null {
@@ -1205,7 +1226,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         if (state.body && proposal.inset && state.body.pitch !== proposal.inset.body[2] - proposal.inset.body[0] + 1) state.body = null;
         if (state.body) state.confirmedMoves = [...new Set([...(state.confirmedMoves ?? []), proposal.action])];
       } else if (proposal.plan) {
-        const { plan } = proposal, { at, pitch } = state.body;
+        const { plan } = proposal, body = state.body, { at, pitch } = body;
         const key = pointKey(plan.landing);
         if (key === pointKey(plan.target)) state.tested.push(`${plan.contact}:${key}`);
         const prior = pixelsAt(first, at, pitch), vacancy = pixelsAt(second, at, pitch);
@@ -1235,7 +1256,8 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
                 transport: 'The animated response reached the projected landing.',
                 exit: 'Contact advanced the level.',
               };
-              return { events: [], reviewEvidence: evidence[proposal.managed.effect] };
+              return reviewFramedArrival(first, second, frames, body, plan.landing, plan, proposal.managed, state.reserveBand,
+                evidence[proposal.managed.effect]);
             }
           } else if (!state.rotation && proposal.pair && !plan.contact && key === pointKey(plan.target)) {
             const [next] = await morphologyPairs(second, 'eligible_components');
@@ -1243,6 +1265,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
               pixelsAt(first, plan.landing, pitch), after.observation_ref);
             if (rotation) state.rotation = rotation;
           }
+          return reviewFramedArrival(first, second, frames, body, plan.landing, plan, proposal.managed, state.reserveBand);
         } else {
           const displaced = frames.length > 1 ? observedTransport(first, second, state.body, plan.landing) : null;
           if (displaced) {
@@ -1251,7 +1274,8 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
             state.transports = [...previous, edge];
             state.body = { ...state.body, at: displaced, evidence: edge.evidence };
             state.beneath = pixelsAt(first, displaced, pitch);
-            return { events: [], reviewEvidence: 'The animated response transported the same piece to a different verified landing.' };
+            return reviewFramedArrival(first, second, frames, body, displaced, plan, proposal.managed, state.reserveBand,
+              'The animated response transported the same piece to a different landing from the one projected.');
           }
           state.blocked.push(key);
           if (vacancy.some((pixel, index) => pixel !== prior[index])) state.body = null;
