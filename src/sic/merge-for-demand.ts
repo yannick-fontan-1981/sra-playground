@@ -747,18 +747,30 @@ function describeContactReturn(local: ContactDemand, choice: ContactChoice, worl
 }
 
 type JointProducts = NonNullable<MixedChoice['joint']>['pieces'];
-function describeMixedApproach(choice: MixedChoice, result: ReturnType<typeof observeMixedDemand>): ObservedMaterial | undefined {
+function describeMixedApproach(choice: MixedChoice, result: ReturnType<typeof observeMixedDemand>,
+  before: NativeObservation): ObservedMaterial | undefined {
   const detail = result.approachObservation;
   if (!detail) return undefined;
   const [x, y] = choice.target;
-  const target = choice.receiver ? 'the receiver’s center' : 'the point the click was aimed toward';
+  const member = choice.focus[0]!;
+  const palette = before.palette ?? [];
+  const name = member.stamp ? `${colorName(member.ink, palette)} patterned piece`
+    : describeSquare(member.ink, width(member.box), palette);
+  const square = choice.intent === 'redirect_contact'
+    ? before.entities.find(entity => solidSquare(entity) && same(center(entity.bbox), choice.target))
+    : undefined;
+  const target = choice.receiver ? 'the receiver’s center' : square
+    ? `the earlier center of the ${describeSquare(square.palette_value, width(square.bbox), palette)}`
+    : `the intended point at ${locateContactPiece(choice.target)}`;
+  const contact = choice.intent === 'redirect_contact'
+    ? ' The return confirms the approach. Whether contact changes the square is still open.' : '';
   return {
-    observed: `The matching piece’s center is now ${pixelGap(detail.afterGap)} from ${target}. The selected starting position was ${pixelGap(detail.beforeGap)} away.`,
+    observed: `The ${name} reached ${locateContactPiece(center(detail.returned))}. Its distance to ${target} fell from ${pixelGap(detail.beforeGap)} to ${pixelGap(detail.afterGap)}.${contact}`,
     focus: [
-      { label: 'Selected starting position', box: detail.start },
-      { label: 'Matching piece after the click', box: detail.returned },
-      { label: choice.receiver ? 'Receiver' : 'Intended point',
-        box: choice.receiver ?? [Math.floor(x), Math.floor(y), Math.ceil(x), Math.ceil(y)] },
+      { label: `Earlier position of the ${name}`, box: detail.start },
+      { label: `Observed position of the ${name}`, box: detail.returned },
+      { label: choice.receiver ? 'Receiver' : square ? 'Square chosen for the contact' : 'Intended point',
+        box: choice.receiver ?? square?.bbox ?? [Math.floor(x), Math.floor(y), Math.ceil(x), Math.ceil(y)] },
     ],
   };
 }
@@ -1007,7 +1019,7 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       if (isMixedProposal(proposal)) {
         const result = transfer && observeMixedDemand(proposal.mixed, proposal.mixedChoice, after, second, transfer);
-        const approach = result && describeMixedApproach(proposal.mixedChoice, result);
+        const approach = result && describeMixedApproach(proposal.mixedChoice, result, before);
         const observed = result?.jointObservation ? describeJointReturn(proposal, result.jointObservation, before.palette ?? [])
           : approach ? approach.observed : result?.matched ? {
           intermediate_glyph_observed: 'The two inputs gave way to the intermediate shape.',
@@ -1051,7 +1063,7 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
         const result = observeMixedDemand(proposal.mixed, proposal.mixedChoice, after, _second, transfer);
         const motion = calibrateMixedMotion(result.local, proposal.mixedChoice, _first, frames, transfer, after);
         mixed = motion ? { ...result.local, motion } : result.local;
-        const approach = describeMixedApproach(proposal.mixedChoice, result);
+        const approach = describeMixedApproach(proposal.mixedChoice, result, before);
         const proof = result.jointObservation ? observedTrackedRegions(frames, _second, [
           ...result.jointObservation.pieces.map(piece => ({ label: `Returned ${jointProductName(piece, before.palette ?? [])}`, box: piece.box })),
           ...proposal.mixed.layout.receivers.map((box, i) => ({ label: `Receiving area ${i + 1}`, box })),
