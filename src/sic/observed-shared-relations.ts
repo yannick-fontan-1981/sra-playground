@@ -3,6 +3,8 @@ import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.t
 import type { NativeBox, NativeCommand, NativeEntity, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
+import { colorName } from './contact-discoveries.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 
 export const observedSharedRelationsId = 'sic_adjust_observed_shared_relations';
 export const observedSharedRelationsStrategies = {
@@ -13,7 +15,8 @@ type Part = Pick<NativeEntity, 'bbox' | 'area' | 'mask' | 'palette_value'>;
 type Grid = { columns: number[]; rows: number[]; pitch: number; wall: number };
 type Cell = { column: number; row: number; box: NativeBox };
 type Room = Cell & { pigment: number; position: NativePoint; destination: NativePoint | null };
-type PanelSetting = { relation: string; point: NativePoint; switchBox: NativeBox; sign: number };
+type PanelSetting = { relation: string; point: NativePoint; switchBox: NativeBox; sign: number;
+  samples: readonly [NativeBox, NativeBox] };
 type Neighbor = { first: number; second: number; axis: 0 | 1 };
 type Relation = Neighbor & { setting: number };
 type Scene = { grid: Grid; rooms: Room[]; settings: PanelSetting[]; relations: Relation[]; actorSize: number };
@@ -100,7 +103,7 @@ function measurePanel(part: Part, solids: Part[], rows: NativeRows): PanelSettin
     while (end < range + pitch - 1 && cross(end + 1) === value) end++;
     if (end - start < 2) return null;
     settings.push({ relation: pair(a.palette_value, b.palette_value), point: [x, y],
-      switchBox: axis === 0 ? [x, start, x, end] : [start, y, end, y], sign });
+      switchBox: axis === 0 ? [x, start, x, end] : [start, y, end, y], sign, samples: [a.bbox, b.bbox] });
   }
   return settings;
 }
@@ -229,22 +232,28 @@ function countRoomPositions(scene: Scene, positions: readonly NativePoint[]) {
 
 const movedRoomCount = (moved: number) => moved === 1 ? 'One piece' : moved ? `${moved} pieces` : 'No pieces';
 
-function sharedRelationExplanation(scene: Scene, selected: number, expected: NativePoint[], flips: number, evidence: string[]) {
+function sharedRelationExplanation(scene: Scene, selected: number, expected: NativePoint[], flips: number, evidence: string[],
+  palette: readonly string[]) {
   const pairs = scene.relations.filter(relation => relation.setting === selected).length;
   const { moved, seated, targets } = countRoomPositions(scene, expected);
-  const { point: [x, y], sign } = scene.settings[selected]!;
+  const control = scene.settings[selected]!, { point: [x, y], sign } = control;
   const direction = sign > 0 ? 'away from each other' : 'toward each other';
+  const colors = control.relation.split(',').map(ink => colorName(Number(ink), palette)).join(' and ');
+  const order = flips > 1 ? ' SIC starts with the first control in panel order within that combination.' : '';
   return {
-    why: `The model predicts that changing the control at (${x}, ${y}) makes ${pairs === 1 ? 'one neighbouring pair' : `${pairs} neighbouring pairs`} with the sample colors tend to move ${direction}. The route to fill all ${targets} frames uses ${flips === 1 ? 'one control change' : `${flips} control changes`}, the fewest the model found.`,
+    why: `The small panel shows the ${colors} samples on either side of the control at ${boardPixelLocation(x, y)}. Changing it is predicted to make ${pairs === 1 ? 'one neighbouring pair' : `${pairs} neighbouring pairs`} of those colors tend to move ${direction}. The plan fills all ${targets} frames in ${flips === 1 ? 'one control change' : `${flips} control changes`}, the fewest found.${order}`,
     expected: `${movedRoomCount(moved)} should move after the control changes. ${seated} of the ${targets} framed positions should then be occupied.`,
     evidence,
+    boardFocus: [{ label: 'Control between the sample pieces', box: control.switchBox },
+      ...control.samples.map(box => ({ label: 'Sample piece in the small panel', box }))],
+    retainDecisionBoard: true,
   };
 }
 
 function observedRelationOutcome(scene: Scene, result: Scene | null, matched: boolean) {
   if (!result) return 'The return could not be matched to the measured grid and relation settings.';
   const { moved, seated, targets } = countRoomPositions(scene, result.rooms.map(room => room.position));
-  if (matched) return `The selected switch changed. ${movedRoomCount(moved)} moved as projected, and ${seated} of the ${targets} framed positions are occupied.`;
+  if (matched) return `The selected control reversed the arrangement of the two samples. ${movedRoomCount(moved)} moved as projected, and ${seated} of the ${targets} framed positions are occupied.`;
   return `${movedRoomCount(moved)} moved and ${seated} of the ${targets} framed positions are occupied. The switch or piece positions differ from the projection.`;
 }
 
@@ -338,7 +347,7 @@ export function projectRecalledRelation(transfer: RelationsAcquisition, previous
   const target = scene.rooms.find((room, i) => room.destination && !same(room.position, expected[i]!));
   const evidence = [...new Set([...witness.refs, ...previous?.refs ?? []])];
   return { scene, selected, expected, flips, control, target: target?.box ?? control.switchBox,
-    evidence, explanation: sharedRelationExplanation(scene, selected, expected, flips, evidence),
+    evidence, explanation: sharedRelationExplanation(scene, selected, expected, flips, evidence, observation.palette ?? []),
     novelty: !previous && transfer.training?.scene.rooms.length !== scene.rooms.length };
 }
 
@@ -387,7 +396,7 @@ export function createSicObservedSharedRelations(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: observedSharedRelationsId, actions, scene, selected, expected, refs: evidence, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, point_binding: binding, expected_after: expected,
-          resolutionExplanation: sharedRelationExplanation(scene, selected, expected, flips, evidence) }],
+          resolutionExplanation: sharedRelationExplanation(scene, selected, expected, flips, evidence, observation.palette ?? []) }],
         sicSituationCard: { strategy, mode: 'solving', need: 'Settle the pieces in the visible frames', situation: label, agenda: [], evidence,
           control: control.switchBox, actors: affected.map(room => region(room.position, scene.actorSize)),
           destinations: affected.flatMap(room => room.destination ? [region(room.destination, scene.grid.pitch / 2 - 1)] : []) },
