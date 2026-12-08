@@ -469,6 +469,7 @@ type Offer = {
   measureGate?:PendingGate;
   battery?: BatteryDecision;
   phaseContrast?: boolean;
+  calibration?: { mark: number | null; firstEligible: boolean };
   repeatedEffect?: string[];
   access?: AccessPlan;
   alignment?: TransferAlignment;
@@ -2061,8 +2062,10 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer[] {
     const utilityContext = h.transportUsefulness ? transportUtilityContext(scene, o, actor.ink) : undefined;
     const add=(steps:Step[], kind:string, score:number, test?:string, target?:Cell,evidence?:string[],repeatedEffect?:string[],approach?:Approach,alignment?:TransferAlignment)=>{
       if(steps.some(step=>refutedMovement(scene,h,step)))return;
-      offers.push({ink:actor.ink,steps:[...selection,...steps],kind,score:score-selection.length*24,
-        ...(test?{test}:{}),...(target?{target}:{}),...(evidence?{evidence}:{}),...(repeatedEffect?{repeatedEffect}:{}),...(approach?{approach}:{}),...(alignment?{alignment}:{})});
+      const offer: Offer = {ink:actor.ink,steps:[...selection,...steps],kind,score:score-selection.length*24,
+        ...(test?{test}:{}),...(target?{target}:{}),...(evidence?{evidence}:{}),...(repeatedEffect?{repeatedEffect}:{}),...(approach?{approach}:{}),...(alignment?{alignment}:{})};
+      offers.push(offer);
+      return offer;
     };
     for(const goal of openGoals) {
       if(bound&&bound[actor.ink]!==goal)continue;
@@ -2149,11 +2152,17 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer[] {
         score: 1020, ...(selectionTargets ? { selectionTargets } : {}), ...(preserveDestination ? { preserveDestination } : {}) });
       else add([],'verify_transfer_of_control',bestKnown?.contact?80:155);
     }
-    if (actor.ink===active.ink) for (const action of inputs) {
-      const direction=h.directions.find(d=>isDirectional(d,action));
-      const test=JSON.stringify([actor.ink,actor.cell,action,'calibration']);
-      if(direction || h.guarded.includes(test)) continue;
-      add([{action:command(action),from:actor.cell,actor:actor.ink}],'calibrate_actor_action', (h.directions.length<4?520:0)+(!role?.moved?30:0),test);
+    if (actor.ink===active.ink) {
+      let firstEligible = true;
+      for (const action of inputs) {
+        const direction=h.directions.find(d=>isDirectional(d,action));
+        const test=JSON.stringify([actor.ink,actor.cell,action,'calibration']);
+        if(direction || h.guarded.includes(test)) continue;
+        const offer = add([{action:command(action),from:actor.cell,actor:actor.ink}],'calibrate_actor_action', (h.directions.length<4?520:0)+(!role?.moved?30:0),test);
+        if (!offer) continue;
+        offer.calibration = { mark: actor.marker, firstEligible };
+        firstEligible = false;
+      }
     }
   }
   const ranked = orderEffectOffers(offers.filter(offer => offer.steps.length),
@@ -4172,6 +4181,15 @@ function appearance(observation: NativeObservation, ink: number): string {
   return name && !name.startsWith('color ') ? name + ' piece' : 'selected piece';
 }
 
+function describeCalibrationReturn(observation: NativeObservation, before: Actor, after: Actor): string {
+  if (after.ink !== before.ink) return `The selection transferred to the piece at ${boardSquare(after.cell)}.`;
+  const piece = appearance(observation, before.ink);
+  if (after.cell !== before.cell) return `The ${piece} moved from ${boardSquare(before.cell)} to ${boardSquare(after.cell)}.`;
+  const position = `The ${piece} stayed at ${boardSquare(after.cell)}.`;
+  if (before.marker !== after.marker) return `${position} Its selection mark changed.`;
+  return `${position} This trial leaves its movement direction open.`;
+}
+
 type AccessPlan = { readonly source: NativeBox; readonly footing: NativeBox; readonly landing: NativeBox; readonly evidence: string;
   readonly region: string; readonly remaining: number; readonly committing: boolean; readonly crossing?: true; readonly completes: boolean };
 
@@ -4459,10 +4477,16 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
     if (offer.preserveDestination) return { mode: 'measurement',
       why: `The selected piece has reached the closest reachable square to the remaining destination. Test ${input} from here before moving the piece already on ${boardSquare(offer.preserveDestination)}.`,
       expected: 'Check whether the selected piece, a visible object or the passage changes, and whether the other destination stays occupied.' };
+    const calibration = offer.calibration;
+    const cue = verifyMovement ? `An earlier click put the selection mark on the ${actor}.`
+      : !calibration ? `SIC is tracking the ${actor} as the selected piece.`
+        : calibration.mark === null ? `The ${actor} is the only piece that matches the detected controllable shape.`
+          : `A ${colorName(calibration.mark, o.palette ?? [])} mark singles out the ${actor} as the likely recipient of the controls.`;
+    const choice = calibration?.firstEligible
+      ? `${input} comes first in the available input order among commands whose movement is still unmeasured and which SIC can test here.`
+      : `SIC tries ${input} to measure how this piece responds from its current square.`;
     return { mode: 'measurement',
-      why: verifyMovement
-        ? `An earlier click put the selection mark on the ${actor}. SIC uses ${input} to test an unmeasured direction and check whether this piece moves.`
-        : `The board identifies the ${actor} as active. SIC uses ${input} to measure an unknown direction from this arrangement.`,
+      why: `${cue} ${choice}`,
       expected: `Watch where the ${actor} goes, or whether its selection mark changes while it stays put.`,
       ...(verifyMovement ? { evidence: [selection] } : {}),
     };
@@ -5834,7 +5858,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         :forecast!==undefined?forecast:joint!==undefined?joint:step.select!==undefined?selected:step.to!==undefined?moved&&othersStayed:b.frame_hash!==a.frame_hash);
       const interruption = matched && scene ? changedApproach(p,index,scene,a) : undefined;
       const sealed=!!interruption||boundary||!matched||!!step.pressureTrial||step.circuitTrial!==undefined||step.select!==undefined||step.to===undefined||index===p.steps.length-1;
-      return {matched,seal_prefix:sealed,...(interruption?{observed:changedApproachResult}:{}),reason:boundary?'official_boundary':matched && step.supportAccess && p.offer.access
+      const observed = interruption ? changedApproachResult : p.offer.kind === 'calibrate_actor_action'
+        && prior && scene && prior.active.ink === step.actor ? describeCalibrationReturn(a, prior.active, scene.active) : undefined;
+      return {matched,seal_prefix:sealed,...(observed?{observed}:{}),reason:boundary?'official_boundary':matched && step.supportAccess && p.offer.access
         ? 'reserved_support_formed' : matched && p.offer.access?.crossing && step.to === p.offer.target
           ? 'reserved_access_reached' : matched?'actor_outcome_observed':'actor_outcome_contradicted'};
     },
