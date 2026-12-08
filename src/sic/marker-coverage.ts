@@ -12,7 +12,7 @@ import { colorName } from './contact-discoveries.ts';
 import { markerAcquisitionRisk, markerContactKey, measureMarkerMaterialRegions, nextMarkerMaterialMove, type MaterialContact } from './marker-material-route.ts';
 import { sicNeedId } from './need-identity.ts';
 import { describeAxisTranslation } from './plan-step.ts';
-import { addressedCommandLabel } from './public-command-label.ts';
+import { addressedCommandLabel, boardPixelLocation } from './public-command-label.ts';
 import { measureUnassignedMaterial, rememberExposedMarkers } from './marker-layers.ts';
 import { describeMarkerRouteStarts, describeStopReturn, isStopProposal, observeStopCompletion, observeStopPlacement, proposeStopPlacement, stopProjectionMatches,
   type StopControls, type StopMemory, type StopProposal } from './marker-stop-planning.ts';
@@ -35,7 +35,7 @@ const phaseLabels = {
 
 type Step = { action: NativeCommand; cursor: Point; mode: 'acquire' | 'calibrate' | 'cycle' | 'move';
   poses?: readonly Point[]; expected_after: readonly Point[] | null; acquisition_focus_projection?: Point; unobserved_support_pixels?: number;
-  materialContact?: MaterialContact };
+  materialContact?: MaterialContact; oppositeUnmeasured?: true };
 type PlacementExplanation = { pose: Point; markers: number; color: string };
 type RigidProposal = NativeProposal & { steps: readonly Step[]; measured: NativeRecord; count: number; needId: string; dismissedContacts?: readonly string[] };
 type Proposal = RigidProposal | StopProposal;
@@ -43,7 +43,7 @@ type Proposal = RigidProposal | StopProposal;
 const command = (action_ref: string): NativeCommand => ({ action_ref, data: {} });
 const samePoint = (a: Point, b: Point) => a[0] === b[0] && a[1] === b[1];
 const distance = ([x, y]: Point) => Math.abs(x) + Math.abs(y);
-const position = ([x, y]: Point) => `board position (${x}, ${y})`;
+const position = ([x, y]: Point) => boardPixelLocation(x, y);
 const location = ([l, t, r, b]: NativeBox) => position([Math.round((l + r) / 2), Math.round((t + b) / 2)]);
 function bounds(points: Iterable<Point>): NativeBox | null {
   const entries = [...points];
@@ -77,7 +77,7 @@ function contactObserved(measured: ConstellationEvidence, step: Step, rows: Nati
 }
 
 function explainMarkerStep(step: Step, active: number | null, placement: PlacementExplanation | undefined, colorSource: NativeBox | undefined,
-  knownSelector: boolean, evidence: string[]) {
+  knownSelector: boolean, focusColor: string, evidence: string[]) {
   if (step.materialContact) return {
     why: `The projected move touches the color source at ${location(step.materialContact.region.box)}. ${placement
       ? `The piece needs ${placement.color} to cover its ${placement.markers} matching markers.` : 'The piece needs a matching color to cover its assigned markers.'}`,
@@ -96,14 +96,19 @@ function explainMarkerStep(step: Step, active: number | null, placement: Placeme
         ? ' Part of the projected outline extends beyond the observed play area.' : ''}`, evidence,
     };
   }
+  const input = addressedCommandLabel(step.action.action_ref) ?? step.action.action_ref;
   if (step.mode === 'cycle') return {
     why: knownSelector ? 'The route needs control of a different piece. An earlier test associated this input with a change of selection.'
-      : 'The directional controls are measured. SIC tests a remaining input to see if it selects another piece.',
+      : `The directional controls are measured. ${input} is the first available command without a measured displacement, so SIC tests whether it selects another piece.`,
     expected: 'Check which piece receives the selection highlight before trying its movement controls.', evidence,
   };
-  return { why: step.acquisition_focus_projection ? 'The measured displacement moves the highlight to a new position where SIC can compare which pixels follow it.'
-    : step.mode === 'calibrate' ? 'The selected piece is identified and this available input still needs a movement measurement.'
-      : 'A highlight suggests where control is focused. SIC tests an available input there to identify which shape responds.',
+  const unmeasured = `${input} comes first among the unmeasured commands SIC can test from here.`;
+  return { why: step.acquisition_focus_projection
+    ? `An earlier test measured how ${input} moves the highlight. From here it should reach ${position(step.acquisition_focus_projection)}, where SIC can compare which pixels follow it.`
+    : step.oppositeUnmeasured
+      ? `${input} has a measured displacement with no observed opposite. SIC repeats it from this untested position to check which movements are possible here.`
+      : step.mode === 'calibrate' ? `SIC has identified the selected piece and needs to measure its remaining controls. ${unmeasured}`
+        : `A single ${focusColor} pixel at ${position(step.cursor)} may mark which piece receives the controls. ${unmeasured}`,
   expected: 'Compare the highlight and the adjacent pieces before and after the input.', evidence };
 }
 
@@ -172,7 +177,8 @@ export function nextMarkerProbe(measured: ConstellationEvidence, rows: NativeRow
     const vectors = [...measured.motion.values()];
     const input = unknown ?? [...measured.motion].find(([key, vector]) =>
       inputs.includes(key) && untried(key) && !vectors.some(other => samePoint(other, [-vector[0], -vector[1]])))?.[0];
-    return input ? { action: command(input), cursor, mode: 'calibrate', expected_after: null } : null;
+    return input ? { action: command(input), cursor, mode: 'calibrate', expected_after: null,
+      ...(!unknown ? { oppositeUnmeasured: true } : {}) } : null;
   }
   const input = measured.selector ?? inputs.find(key => !measured.motion.has(key));
   return input && inputs.includes(input) ? { action: command(input), cursor, mode: 'cycle', expected_after: null } : null;
@@ -386,9 +392,10 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = 'marker-coverage:' + need.id, steps = route.length ? route : [step];
       const actions = steps.map(leg => leg.action);
+      const focusColor = colorName(model.focus_color, observation.palette ?? []);
       return { status: 'proposed', kind: verifyMarkerPlacementId, actions,
         steps: steps.map((leg, index) => {
-          const explanation = explainMarkerStep(leg, active, placement, colorSource, measured.selector === leg.action.action_ref, evidence);
+          const explanation = explainMarkerStep(leg, active, placement, colorSource, measured.selector === leg.action.action_ref, focusColor, evidence);
           const compared = comparisons[index];
           return { ...leg, resolutionExplanation: compared ? { ...explanation, why: `${explanation.why} ${compared.why}`,
             ...(compared.alternatives.length ? { alternatives: compared.alternatives } : {}) } : explanation };
