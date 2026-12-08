@@ -5609,6 +5609,34 @@ function approachStep(step: Step) {
 
 const changedApproachResult = 'The next square on the route changed appearance. SIC must check it on the updated board before proceeding.';
 
+function describeSelectionCheck(observation: NativeObservation, prior: Scene, current: Scene | null, target: number,
+  rows: NativeRows, shape: Shape) {
+  const name = (ink: number) => `${colorName(ink, observation.palette ?? [])} piece`;
+  if (current?.active.marker != null) {
+    const { active } = current;
+    const retained = prior.actors.every(piece => current.actors.some(returned => returned.ink === piece.ink && returned.cell === piece.cell));
+    return [`The selection mark is on the ${name(active.ink)} at ${boardSquare(active.cell)}.`,
+      prior.active.ink !== active.ink ? `It left the ${name(prior.active.ink)}.` : '',
+      retained ? 'The pieces stayed on their squares.' : ''].filter(Boolean).join(' ');
+  }
+  const clicked = prior.actors.find(actor => actor.ink === target);
+  const former = prior.active;
+  if (!clicked || clicked.marker !== null || former.marker === null || clicked.cell === former.cell) return undefined;
+  const at = (cell: Cell) => {
+    const [x, y, right, bottom] = actorCellBounds(shape, cell);
+    return rows[y]?.[x] === undefined || rows[bottom]?.[right] === undefined
+      ? undefined : motif(readTile(rows, x, y, shape.pitch), shape.mask, shape.floor);
+  };
+  const oldMark = prior.tiles.get(former.cell)?.pixels[former.marker];
+  const receiver = at(clicked.cell), source = at(former.cell);
+  if (oldMark === undefined || receiver?.ink !== clicked.ink || receiver.marker === null
+    || source?.ink !== former.ink || source.marker !== null) return undefined;
+  const [left, top] = actorCellBounds(shape, clicked.cell);
+  const markerInk = rows[top + Math.floor(receiver.marker / shape.pitch)]?.[left + receiver.marker % shape.pitch];
+  return markerInk === oldMark
+    ? `The selection mark appeared on the ${name(clicked.ink)} at ${boardSquare(clicked.cell)}. It left the ${name(former.ink)} at ${boardSquare(former.cell)}.`
+    : undefined;
+}
 function describeActorReturn(o: NativeObservation, step: Step, prior: Scene, current: Scene, matched: boolean): string {
   const actor = prior.actors.find(piece => piece.ink === step.actor);
   const after = current.actors.find(piece => piece.ink === step.actor);
@@ -5735,11 +5763,12 @@ function observedHeldPassage(observation: NativeObservation, step: Step, offer: 
 }
 
 function observedPassagesAfterLoadShift(step: Step, before: Scene, after: Scene, h: History): CompositionReturn | undefined {
-  const prior = step.relay?.before.loads, projected = step.relay?.after.loads;
+  const transfer = step.relay ?? step.platform;
+  const prior = transfer?.before.loads, projected = transfer?.after.loads;
   const from = step.loads ? projectedLoadChange(step)?.from : prior?.filter(cell => !projected?.includes(cell)).map(decodeCell);
   if (!h.shape || !from?.length && !step.loads?.support) return undefined;
-  const beforeLoads = loadCells(before), afterLoads = loadCells(after);
-  const shifted = from?.some(cell => beforeLoads.includes(cell) && !afterLoads.includes(cell));
+  const shifted = from?.some(cell => portable(before.tiles.get(cell))
+    && tileKey(before.tiles.get(cell)) !== tileKey(after.tiles.get(cell)));
   if (!shifted && !step.loads?.support) return undefined;
   const sites = [...new Set([
     ...(h.relayField?.gates.map(gate => decodeCell(gate.cell)) ?? []),
@@ -5750,7 +5779,7 @@ function observedPassagesAfterLoadShift(step: Step, before: Scene, after: Scene,
     return previous && current ? [{ cell, open: current.open, changed: previous.open !== current.open }] : [];
   });
   if (!passages.length) {
-    return step.relay ? { observed: 'The effect on passage access remains unverified in this return.', focus: [] } : undefined;
+    return transfer ? { observed: 'The effect on passage access remains unverified in this return.', focus: [] } : undefined;
   }
   const changes = passages.filter(site => site.changed);
   const shown = changes.length ? changes : passages;
@@ -6229,8 +6258,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         :forecast!==undefined?forecast:joint!==undefined?joint:step.select!==undefined?selected:step.to!==undefined?moved&&othersStayed:b.frame_hash!==a.frame_hash);
       const interruption = matched && scene ? changedApproach(p,index,scene,a) : undefined;
       const sealed=!!interruption||boundary||!matched||!!step.pressureTrial||step.circuitTrial!==undefined||step.select!==undefined||step.to===undefined||index===p.steps.length-1;
-      const observed = interruption ? changedApproachResult : p.offer.kind === 'calibrate_actor_action'
-        && prior && scene && prior.active.ink === step.actor ? describeCalibrationReturn(a, prior.active, scene.active) : undefined;
+      const selection = !boundary && step.select !== undefined && prior && h.shape
+        ? describeSelectionCheck(a, prior, scene, step.select, second, h.shape) : undefined;
+      const observed = interruption ? changedApproachResult : selection ?? (p.offer.kind === 'calibrate_actor_action'
+        && prior && scene && prior.active.ink === step.actor ? describeCalibrationReturn(a, prior.active, scene.active) : undefined);
       return {matched,seal_prefix:sealed,...(observed?{observed}:{}),reason:boundary?'official_boundary':matched && step.supportAccess && p.offer.access
         ? 'reserved_support_formed' : matched && p.offer.access?.crossing && step.to === p.offer.target
           ? 'reserved_access_reached' : matched?'actor_outcome_observed':'actor_outcome_contradicted'};

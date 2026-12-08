@@ -1199,8 +1199,14 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const transfer = frontierReturn ? trial.contactProject : undefined;
       const relayVerdict = contactOutcome === 'parked_subject_transferred' ? 'supported'
         : contactOutcome === 'relay_deposit_observed' || contactOutcome === 'relay_prediction_refuted' ? 'undecided' : undefined;
+      const sameInputs = trial.frontier && b.available_action_refs.length === a.available_action_refs.length
+        && b.available_action_refs.every(input => a.available_action_refs.includes(input));
+      const stationaryFinding = sameInputs && b.frame_hash === a.frame_hash && b.state === a.state
+        && b.level_epoch === a.level_epoch ? { verdict: 'undecided' as const,
+          observed: `The before and after boards match in the settled images. The same ${a.available_action_refs.length} commands are available. The settled return leaves the effect of this input open.` }
+        : undefined;
       const finding = earlierFinding ?? (transfer?.relay && relayVerdict && frontierReturn
-        ? { verdict: relayVerdict, observed: frontierReturn } : undefined);
+        ? { verdict: relayVerdict, observed: frontierReturn } : stationaryFinding);
       const { passenger, placed, to } = transfer?.step ?? {};
       const contactImage = transfer && passenger && placed !== undefined && to !== undefined
         ? observedTrackedRegions(frames ?? [], n, [
