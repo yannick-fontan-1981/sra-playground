@@ -3,6 +3,7 @@ import { measuredMetricScene } from '../logos-engine/v6-metric-composition.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeEntity, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicNeedId } from './need-identity.ts';
+import { observedCommandLabel } from './public-command-label.ts';
 import { chooseStackStep, comparePatternMoves, readStackExample, type PatternExample, type PatternGrid as Grid,
   type PatternMove, type PatternPiece as Piece, type PatternPiles, type PatternStep } from './pattern-stacks.ts';
 
@@ -21,8 +22,9 @@ type Scan = { edges: number[]; colors: NativePoint; line: number };
 type Preview = { color: number; box: NativeBox };
 type Scene = { grid: Grid; preview: Preview[]; pieces: Piece[]; goals: Record<number, NativePoint> };
 type Moves = Record<string, NativePoint>;
-type Training = { epoch: number; scene: Scene; controls: Moves; refs: string[] };
-type Witness = { epoch: number; score: number; controls: Moves; refs: string[] };
+type ControlEvidence = Record<string, string>;
+type Training = { epoch: number; scene: Scene; controls: Moves; refs: string[]; controlEvidence?: ControlEvidence };
+type Witness = { epoch: number; score: number; controls: Moves; refs: string[]; controlEvidence?: ControlEvidence };
 type MetricControlProof = { floor: string; score: number; moves: Record<string, { delta: NativePoint; refs: string[] }> };
 type Local = { epoch: number; scene: Scene; refs: string[]; contradicted: boolean };
 type OrdinaryProposal = NativeProposal & { scene: Scene; piece: Piece; destination: NativePoint | null; covered?: Piece; refs: string[]; needId: string };
@@ -58,7 +60,7 @@ function comparePreviewOptions(chosen: PatternMove, alternative?: PatternMove) {
 }
 
 function previewStepExplanation(intent: PatternStep['intent'], chosen: PatternMove,
-  covered?: Piece, alternative?: PatternMove) {
+  covered?: Piece, alternative?: PatternMove, controlEvidence?: ControlEvidence) {
   const { piece, goal, move } = chosen;
   const destination = namedCell(goal);
   const why = {
@@ -69,12 +71,17 @@ function previewStepExplanation(intent: PatternStep['intent'], chosen: PatternMo
   }[intent];
   const comparison = comparePreviewOptions(chosen, alternative);
   const selection = piece.selected ? '' : ' The piece needs to be selected before a direction can move it.';
+  const measured = piece.selected ? controlEvidence?.[move.command] : undefined;
+  const input = observedCommandLabel(move.command);
+  const nextStep = measured && input
+    ? ` The measured response to ${input} predicts a move from ${namedCell(piece.cell)} to ${namedCell(move.step)}.` : '';
   return {
-    why: `${why}${selection}${comparison ? ` ${comparison.reason}` : ''}`,
+    why: `${why}${selection}${nextStep}${comparison ? ` ${comparison.reason}` : ''}`,
     expected: !piece.selected ? `The selection mark should move to the piece at ${namedCell(piece.cell)}. The pieces should stay in place.`
       : covered ? `Check which color is visible when both pieces occupy ${namedCell(move.step)}.`
       : intent === 'uncover' ? `Check that the top piece reaches ${namedCell(move.step)} and look for a piece at its former position.`
       : `The selected piece should reach ${namedCell(move.step)} while the unrelated pieces keep their positions.`,
+    ...(measured ? { primaryEvidence: measured } : {}),
     ...(comparison ? { alternatives: [comparison] } : {}),
   };
 }
@@ -359,7 +366,7 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
     return { status: 'proposed', kind: observedPatternLayoutId, actions, stack, pieces, choice, destination, refs: evidence, needId: need.id,
       binding: { observation_ref: ref, level_epoch: observation.level_epoch },
       steps: [{ action, ...(point ? { point_binding: point } : {}), expected_after: destination,
-        resolutionExplanation: previewStepExplanation(intent, choice, covered, alternative) }],
+        resolutionExplanation: previewStepExplanation(intent, choice, covered, alternative, retained.controlEvidence) }],
       sicSituationCard: { strategy, need: 'Match the visible pieces to the example', situation: label,
         mode: intent === 'uncover' ? 'exploration' : piece.selected ? 'solving' : 'assimilation', evidence, agenda: [], focus,
         destination: cellBox(grid, choice.goal), example: goals.find(sample => same(sample.cell, choice.goal))?.box ?? null,
@@ -387,7 +394,8 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
           return current && current.length === pieces.length
             && !!singleChange(pieces, current, selected) && goalSatisfied(scene, current);
         })) {
-          witness = { epoch: after.level_epoch, score: after.levels_completed, controls: prior.controls, refs: [...prior.refs, after.observation_ref] };
+          witness = { epoch: after.level_epoch, score: after.levels_completed, controls: prior.controls,
+            refs: [...prior.refs, after.observation_ref], controlEvidence: prior.controlEvidence };
         }
         return;
       }
@@ -402,7 +410,9 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
         return;
       }
       controls[action.action_ref] = delta;
-      training = { epoch: before.level_epoch, scene, controls, refs: [...new Set([...(prior?.refs ?? []).slice(-3), before.observation_ref, after.observation_ref])] };
+      training = { epoch: before.level_epoch, scene, controls,
+        refs: [...new Set([...(prior?.refs ?? []).slice(-3), before.observation_ref, after.observation_ref])],
+        controlEvidence: { ...prior?.controlEvidence, [action.action_ref]: after.observation_ref } };
     },
     async propose(observation, rows, _inputs, remaining) {
       if (remaining < 1 || !observation.available_action_refs.includes('ACTION6')) return null;
@@ -413,7 +423,8 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
         if (moves.length !== 4 || new Set(moves.map(([, move]) => key(move.delta))).size !== 4) return null;
         const retained = { epoch: observation.level_epoch, score: observation.levels_completed,
           controls: Object.fromEntries(moves.map(([input, move]) => [input, move.delta])),
-          refs: [...new Set(moves.flatMap(([, move]) => move.refs))] };
+          refs: [...new Set(moves.flatMap(([, move]) => move.refs))],
+          controlEvidence: Object.fromEntries(moves.map(([input, move]) => [input, move.refs.at(-1)!])) };
         const proposal = await offerStack(observation, rows, retained, metricControls.floor);
         if (proposal) witness = retained;
         return proposal;
@@ -447,7 +458,8 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
         ...(piece.selected && covered ? { covered } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, ...(binding ? { point_binding: binding } : {}), expected_after: destination,
-          resolutionExplanation: previewStepExplanation(scene.goals[piece.color] ? 'align' : 'park', next, covered, alternative) }],
+          resolutionExplanation: previewStepExplanation(scene.goals[piece.color] ? 'align' : 'park', next, covered, alternative,
+            witness.controlEvidence) }],
         sicSituationCard: { strategy, need: 'Match the arrangement shown in the example', situation: label,
           mode: piece.selected ? covered ? 'exploration' : 'solving' : 'assimilation', evidence, agenda: [], focus,
           destination: cellBox(scene.grid, target), example: scene.preview.find(sample => sample.color === piece.color)?.box ?? null,
