@@ -97,7 +97,7 @@ test('a changed actuator or a contradictory release does not erase the independe
   assert.ok(proposal);
   const explanation = ((proposal.steps as { resolutionExplanation?: { primaryEvidence?: string; why?: string } }[])[0])?.resolutionExplanation;
   assert.equal(explanation?.primaryEvidence, after.observation_ref);
-  assert.match(explanation?.why ?? '', /separate control at row 13, column 32 emptied the outlet at row 11, column 46 in the winning animation/);
+  assert.match(explanation?.why ?? '', /In the earlier winning animation, the outlet at row 11, column 46 emptied after a click on the separate control at row 13, column 32/);
   assert.equal((await family.after(proposal, 0, after, await t.observe(changed, 3, 2), next, changed)).matched, false);
   await family.record(after, await t.observe(changed, 3, 2), t.command(1), next, changed, proposal, 0, []);
   assert.deepEqual(family.state().witness, witness);
