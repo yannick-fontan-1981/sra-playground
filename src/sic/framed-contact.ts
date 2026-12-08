@@ -1019,8 +1019,8 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         const { local, step } = proposal.glyphRoute;
         const result = observeGlyphRoute(first, second, local, step, after.observation_ref);
         if (result) glyphRoute = result.state;
+        const { reserve } = local.layout;
         if (result?.matched && result.reason === 'recharge_observed') {
-          const { reserve } = local.layout;
           const beforeUnits = reserveSteps(first, reserve), afterUnits = reserveSteps(second, reserve);
           if (afterUnits > beforeUnits) {
             const observed = `Contact at ${position(result.state.at)} raised the measured reserve from ${moves(beforeUnits)} to ${moves(afterUnits)}.`;
@@ -1031,7 +1031,10 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
               ...(animation ? { resolutionAnimation: animation } : {}) };
           }
         }
-        return { events: [], reviewEvidence: result?.evidence };
+        const animation = result && result.state.layout.reserve.cost !== reserve.cost ? observedTrackedRegions(frames ?? [], second, [
+          { label: 'Movement gauge', box: [reserve.left, reserve.row, reserve.right - 1, reserve.row] },
+        ]) : undefined;
+        return { events: [], reviewEvidence: result?.evidence, ...(animation ? { resolutionAnimation: animation } : {}) };
       }
       if (proposal.composite) {
         const { local, step } = proposal.composite;
