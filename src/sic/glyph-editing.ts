@@ -289,7 +289,12 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
         const leg = ruleLegs[i], projected = leg?.after ?? expected;
         const prior = leg?.before ?? current;
         const explanation = explainGlyphStep(prior, projected, goalSequence, ruleSide, nextEdit(ruleLegs, i + 1), targetReason);
-        const probeWhy = explainRuleProbe(choice, prior[1], item.action_ref);
+        const focus = ruleSide(prior[1]);
+        const verification = !projected && differences && !choice.exploration
+          ? `The selected table that matches the fixed example still needs changes${prior[0][prior[1]] !== choice.goal[prior[1]]
+            ? ` at ${focus}` : ''}. The proposed route starts with ${inputName(item.action_ref)}. SIC tests its effect at ${focus} before relying on it.`
+          : null;
+        const probeWhy = explainRuleProbe(choice, prior[1], item.action_ref) ?? verification;
         return { action: item, expected_after: projected,
           resolutionExplanation: i === 0 && ruleChoiceExplanation ? { ...explanation,
             why: probeWhy ?? `${explanation.why} ${ruleChoiceExplanation.why}`, alternatives: ruleChoiceExplanation.alternatives,
