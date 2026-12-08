@@ -9,8 +9,8 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { measureStackedBranchLayout, placeStackedBranches, stackedBranchBox, stackedBranchSelection,
   verifyStackedBranchLayout, type StackedBranchLayout } from './stacked-branch-layout.ts';
 import { arrangeDirectedBranches, directedBranchBox, directedBranchOpenings, directedBranchSelection, directedBranchWalk, measureDirectedBranchLayout,
-  placeDirectedBranches, projectDirectedBranches, verifyDirectedBranches, type DirectedBranchLayout } from './directed-branch-layout.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+  placeDirectedBranches, projectDirectedBranches, verifyDirectedBranches, type DirectedBranchLayout, type DirectedBranchWitness } from './directed-branch-layout.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { explainOrderedControlProbe } from './ordered-control-probe.ts';
 
@@ -188,18 +188,27 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
       subjects: ['sources', 'directional_receiver_openings', 'branching_and_turning_contributors'], parentObjective: parent,
       satisfactionContract: 'official_progress_after_directional_receivers_fill' };
     const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = 'branch-alignment:' + need.id;
+    const location = (cell: number) => gridSquare([cell % layout.width, Math.floor(cell / layout.width)]);
+    const planned = current === undefined ? null : location(placements[current]!);
+    const witness: DirectedBranchWitness | undefined = current === undefined ? undefined : { piece: current };
+    const finalFlow = witness ? projectDirectedBranches(layout, placements, witness) : undefined;
+    const deflection = witness?.deflection;
+    const emission = witness?.emission;
+    const outletLocations = finalFlow ? [...finalFlow.served].map(i => location(layout.targets[i]!.opening)) : [];
+    const flowReason = [
+      ...(emission === undefined ? [] : [`After launch, the model starts a second flow at ${location(emission)}.`]),
+      ...(deflection ? [`The model sends flow from ${location(deflection.approach)} against the piece at ${location(deflection.obstacle)}, then toward ${deflection.exits.map(location).join(' and ')}.`] : []),
+      ...(outletLocations.length ? [`The completed arrangement projects arrivals at ${outletLocations.join(' and ')}.`] : []),
+    ].join(' ');
     const steps = actions.map((action, i) => {
       const projection = moving ? projectDirectedBranches(layout, moves[i]!.positions) : undefined;
-      const planned = current === undefined ? null : gridSquare([placements[current]! % layout.width, Math.floor(placements[current]! / layout.width)]);
       const landing = current === undefined ? undefined : moves[i]!.positions[current];
-      const why = subject?.emitter ? `Align the bar with the second source at ${planned}.`
-        : subject?.turn ? `The corner needs to reach ${planned} to turn the next branch toward the sideways opening.`
-          : `Align the straight bar at ${planned} to guide flow toward the openings.`;
       const description = launching ? launchExplanation(layout.targets.length) : moving ? {
-        why, expected: projection && landing !== undefined
-          ? `Check the moving piece at ${gridSquare([landing % layout.width, Math.floor(landing / layout.width)])}. The projected flow reaches ${projection.served.size} of the ${layout.targets.length} openings.`
+        why: `Move the ${subject?.emitter ? 'marked bar' : subject?.turn ? 'corner' : 'straight bar'} toward its planned position at ${planned}. ${flowReason}`.trim(),
+        expected: projection && landing !== undefined
+          ? `Check the moving piece at ${location(landing)}. If released from this arrangement, the modeled flow reaches ${projection.served.size} of ${layout.targets.length} openings. SIC continues preparing the layout before launch.`
           : 'Check the bar’s new position before projecting where the flow can go.',
-      } : { why: `The next change in the branch layout needs the piece planned for ${planned}.`,
+      } : { why: `Select the piece planned for ${planned}. ${flowReason}`.trim(),
         expected: 'Confirm that the selection moves to that piece while the arrangement stays fixed.' };
       return { action, expected_after: launching ? null : moves[i],
         resolutionExplanation: { ...description, evidence }, ...(pointBinding ? { point_binding: pointBinding } : {}) };
@@ -493,8 +502,15 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
         if (proposal.launch || before.level_epoch !== after.level_epoch) return { events: [] };
         if (!matched) return { events: [], reviewEvidence: 'The expected piece positions and highlight could not be confirmed.' };
         const gridPoint = (position: number): NativePoint => [position % local.layout.width, Math.floor(position / local.layout.width)];
-        return { events: [], reviewEvidence: describeBranchReturn([local.positions.map(gridPoint), local.focused],
-          [move.positions.map(gridPoint), move.focused], gridSquare) };
+        const evidence = describeBranchReturn([local.positions.map(gridPoint), local.focused],
+          [move.positions.map(gridPoint), move.focused], gridSquare);
+        const { layout } = local;
+        const shape = layout.pieces[move.focused]!.offsets;
+        const focus = [{ box: directedBranchBox(layout, local.positions[move.focused]!, shape), label: 'Piece before the action' },
+          { box: directedBranchBox(layout, move.positions[move.focused]!, shape), label: 'Piece after the action' }];
+        const resolutionAnimation = local.positions[move.focused] === move.positions[move.focused] ? undefined
+          : observedTrackedRegions(frames ?? [], second, focus);
+        return { events: [], reviewEvidence: evidence, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
       }
       if (isStacked(proposal)) {
         const { layout, positions, focused } = proposal.stackedPlan;

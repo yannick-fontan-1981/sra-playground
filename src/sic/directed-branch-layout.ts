@@ -15,6 +15,11 @@ type Layout = DirectedBranchLayout;
 type RasterPart = { at: number; width: number; height: number; offsets: NativePoint[]; ink: number };
 type Front = { at: number; direction: number };
 type Projection = { served: Set<number>; escaped: number; trace: number[] };
+export type DirectedBranchWitness = {
+  piece: number;
+  emission?: number;
+  deflection?: { approach: number; obstacle: number; exits: number[] };
+};
 const key = (point: NativePoint) => point.join(',');
 
 const point = (layout: Pick<Layout, 'width'>, cell: number): NativePoint => [cell % layout.width, Math.floor(cell / layout.width)];
@@ -161,7 +166,7 @@ export function verifyDirectedBranches(rows: NativeRows, layout: Layout, positio
   return true;
 }
 
-export function projectDirectedBranches(layout: Layout, positions: readonly number[]): Projection | null {
+export function projectDirectedBranches(layout: Layout, positions: readonly number[], witness?: DirectedBranchWitness): Projection | null {
   const board = occupy(layout, positions);
   if (!board) return null;
   const trace = new Set<number>(), served = new Set<number>(), used = new Uint8Array(board.length);
@@ -173,6 +178,7 @@ export function projectDirectedBranches(layout: Layout, positions: readonly numb
     const at = offset(layout, offset(layout, positions[i]!, piece.emitter), orthogonal[2]);
     if (at < 0 || board[at] || fronts.some(front => front.at === at)) continue;
     fronts.push({ at, direction: 2 }); trace.add(at);
+    if (witness?.piece === i) witness.emission = at;
   }
   for (const source of fronts) used[source.at] = 1;
   if (paired) for (const source of fronts) paired[source.at] = paired[source.at]! | 1 << source.direction;
@@ -197,11 +203,16 @@ export function projectDirectedBranches(layout: Layout, positions: readonly numb
       const sides = mixed ? direction % 2 ? [0,2] : [3,1] : [(direction + 1) % 4, (direction + 3) % 4];
       const exits = sides.map(side => offset(layout, at, orthogonal[side]!));
       const elbow = obstacle > 0 && layout.pieces[obstacle - 1]!.turn;
+      const inspect = witness && obstacle === witness.piece + 1 && !witness.deflection;
+      const earlierFronts = pending.length;
       for (const [i, exit] of exits.entries()) {
         if (exit < 0) continue;
         const turn = elbow && board[exits[1 - i]!] === obstacle && board[exit] === 0;
         advance(exit, turn ? sides[i]! : direction);
       }
+      if (inspect && pending.length > earlierFronts) witness.deflection = {
+        approach: at, obstacle: next, exits: pending.slice(earlierFronts).map(front => front.at),
+      };
     }
     fronts = pending;
   }

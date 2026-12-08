@@ -534,8 +534,9 @@ function routeMotive(scene: Scene, memory: Memory, choice: Choice) {
 function explainRouteStep(observation: NativeObservation, scene: Scene, memory: Memory, choice: Choice) {
   const why = routeMotive(scene, memory, choice);
   const { grid } = memory;
-  const marked = choice.carrier === null ? 'Check where the marked piece goes.' : choice.carrier === scene.carrier
-    ? 'The marked piece should stay in place.' : 'The marked piece should move to the projected square.';
+  const marked = choice.carrier === null ? 'Check where the piece headed for the outline goes.' : choice.carrier === scene.carrier
+    ? 'The piece headed for the outline should stay in place.'
+    : `The piece headed for the outline should advance to ${fieldLocation(grid, choice.carrier)}.`;
   let expected = `The cursor should reach row ${row(grid, choice.actor) + 1}, column ${column(grid, choice.actor) + 1}. ${marked}`;
   if (choice.toggle) {
     const effect = choice.kind === 'contain' || choice.kind === 'cage_interceptor'
@@ -553,9 +554,9 @@ function explainRouteStep(observation: NativeObservation, scene: Scene, memory: 
 }
 
 function observedRouteReturn(scene: Scene, next: Scene, choice: Choice, grid: Grid, matched: boolean | null) {
-  const motion = next.carrier === scene.carrier ? 'The marked piece stayed in place.'
-    : next.carrier === scene.cue ? 'The marked piece moved to its announced square.'
-      : `The marked piece moved to row ${row(grid, next.carrier) + 1}, column ${column(grid, next.carrier) + 1}.`;
+  const motion = next.carrier === scene.carrier ? 'The piece headed for the outline stayed in place.'
+    : next.carrier === scene.cue ? `The piece headed for the outline moved to its announced square at ${fieldLocation(grid, next.carrier)}.`
+      : `The piece headed for the outline moved to ${fieldLocation(grid, next.carrier)}.`;
   if (!choice.toggle) {
     const landing = `The cursor reached ${fieldLocation(grid, next.actor)}.`;
     const rival = choice.rival && next.rivals.find(piece => piece.id === choice.rival!.id);
@@ -563,9 +564,13 @@ function observedRouteReturn(scene: Scene, next: Scene, choice: Choice, grid: Gr
       const position = fieldLocation(grid, rival.cell);
       const response = rival.cell === choice.rival!.cell ? `The rival stayed at ${position}.` : `The rival moved to ${position}.`;
       const cue = rival.cue === null ? '' : ` Its marker now points to ${fieldLocation(grid, rival.cue)}.`;
-      return `${landing} ${response}${cue} SIC checks its position again before trying containment.`;
+      return `${landing} ${motion} ${response}${cue} SIC checks the rival’s position again before trying containment.`;
     }
-    if (choice.kind === 'open') return `${landing} The wall at ${fieldLocation(grid, choice.target)} ${next.walls.includes(choice.target) ? 'is still in place; opening it is the next test' : 'is now open'}.`;
+    if (choice.kind === 'open') {
+      const wall = next.actor === choice.target ? 'The wall on that square' : `The wall at ${fieldLocation(grid, choice.target)}`;
+      const access = next.walls.includes(choice.target) ? 'is still closed. Opening it is the next test.' : 'is now open.';
+      return `${landing} ${wall} ${access} ${motion}`;
+    }
     return `${landing} ${motion}`;
   }
   if (choice.kind === 'contain' || choice.kind === 'cage_interceptor') {

@@ -470,21 +470,24 @@ export function explainChannelOpening(layout: Layout, threads: Thread[], step: C
   const { pair, completes, merging } = step;
   const { clicks } = threads.find(thread => thread.pair === pair)!;
   const left = closedChannelCells(layout, threads, step, rows)!.length;
-  const outletsLabel = pair.branches?.length ? 'outlets' : 'outlet';
-  const target = `the ${outletsLabel} marked with ${pair.other ? 'the proposed mixture' : 'the source’s color'}`;
+  const sinks = outlets(pair);
+  const outletsLabel = sinks.length > 1 ? 'outlets' : 'outlet';
+  const mixture = colorName(pair.color, palette);
+  const locations = sinks.length === 1 ? channelCell(sinks[0]!.point)
+    : `board positions ${sinks.map(({ point }) => `(${point.join(', ')})`).join(', ')}`;
+  const target = `the ${outletsLabel} at ${locations}`;
   const aim = left === 1 ? `This is the last closed cell on the planned route to ${target}.`
     : `${closedCells(left)} remain on the planned route to ${target}.`;
   const reason = left < clicks.length ? 'Earlier openings established the connection up to this point.'
     : tested ? 'Earlier selections opened cells, so the same action can start this connection.'
     : 'Selecting this cell tests whether the planned connection can be opened.';
   const joined = merging && pair.other;
-  const mixture = colorName(pair.color, palette);
   const neighbors = joined && otherOutlets(layout, pair).length ? ' Check whether the other outlets keep their colors.' : '';
   return {
     why: joined ? `The ${colorName(pair.from.color, palette)} and ${colorName(joined.color, palette)} source paths meet at this cell. ${aim}` : `${aim} ${reason}`,
     expected: joined ? `Check whether the selected cell opens and the predicted ${mixture} mixture appears.${neighbors}`
-      : completes ? `The selected cell should open and the marked ${outletsLabel} of this connection should take the planned color.`
-      : `The selected cell at ${channelCell(step.tile.point)} should open. The plan then has ${closedCells(left - 1)} left before the marked ${outletsLabel}.`,
+      : completes ? `The selected cell should open and ${target} should turn ${mixture}.`
+      : `The selected cell at ${channelCell(step.tile.point)} should open. The plan then has ${closedCells(left - 1)} left before ${target}.`,
   };
 }
 
