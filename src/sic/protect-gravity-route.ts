@@ -2,12 +2,13 @@ import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-nat
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
-import { cameraRowShift, chooseGravityReversal, gravityAttempt, gravityReturn, gravityStateKey, gravityTerrain, gravityTile, gravityTileBox,
+import { cameraRowShift, chooseGravityReversal, gravityAttempt, gravityReturn, gravityStateKey, gravityTerrain, gravityTile, gravityTileBox, solidGravityTile,
   observeGravityPropagation,
   readReversibleGravity, startingGravity, type GravityHistory, type GravityStep, type GravityView } from './reversible-gravity.ts';
 import { canPlanSupportChain, planSupportChain } from './gravity-support-route.ts';
 import { planPropagatingGravity } from './gravity-propagation-route.ts';
 import { observeProtectedLanding, observeReversibleArrival } from './gravity-completion.ts';
+import { observedTrackedRegions } from './completion-evidence.ts';
 
 export const protectGravityRouteId = 'sic_protect_gravity_route';
 
@@ -120,6 +121,39 @@ function describeReversal(proposal: ReversibleProposal, checked: ReturnType<type
   const aligned = result.alignedThroughMemory ? ' Previously observed terrain confirms the landing.'
     : result.alignedThroughAnimation ? ' Matching terrain in the animation confirms the landing.' : '';
   return `${edit}${position}${column}${support}${aligned}`;
+}
+
+function describeFrontier(proposal: ReversibleProposal, checked: NonNullable<ReturnType<typeof observedReversal>>) {
+  const { advance, view, reversal: { memory } } = proposal;
+  if (!checked.result.matched || advance.edit || !advance.frontier && advance.landing >= 0 && advance.landing < view.tiles.length) return undefined;
+  const { next, result } = checked;
+  const { width } = next, previousStart = memory.rowOrigin, previousEnd = previousStart + view.tiles.length / width;
+  const origin = previousStart + result.shift, rowCount = next.tiles.length / width;
+  const newRows = Array.from({ length: rowCount }, (_, row) => row).filter(row => origin + row < previousStart || origin + row >= previousEnd);
+  if (!newRows.length) return { observed: 'The return stayed within the earlier view of the terrain.', focus: [] };
+  const oldAbove = newRows.filter(row => origin + row < previousStart);
+  const oldBelow = newRows.filter(row => origin + row >= previousEnd);
+  const bands = [[oldAbove, 'above'], [oldBelow, 'below']] as const;
+  const spans = bands.filter(([rows]) => rows.length).map(([rows, side]) =>
+    `${rows.length} ${rows.length === 1 ? 'row' : 'rows'} ${side}`);
+  const newlyMapped = newRows.flatMap(row => Array.from({ length: width }, (_, column) => ({ row, column })))
+    .filter(({ row, column }) => !Object.hasOwn(memory.terrain, [column, origin + row].join(',')));
+  const newTiles = newlyMapped.map(({ row, column }) => next.tiles[row * width + column]);
+  const solid = newTiles.filter(solidGravityTile).length, hazards = newTiles.filter(tile => tile === 'danger').length;
+  const count = (n: number, name: string) => `${n} ${name} ${n === 1 ? 'cell' : 'cells'}`;
+  const features = [solid ? count(solid, 'solid') : '', hazards ? count(hazards, 'hazard') : '',
+    newTiles.includes('exit') ? 'the exit marker' : ''].filter(Boolean);
+  const newCells = newlyMapped.length ? `SIC had not mapped ${newlyMapped.length} ${newlyMapped.length === 1 ? 'cell' : 'cells'} in that terrain before.`
+    : 'SIC had already mapped those cells on an earlier pass.';
+  const named = features.length ? ` The newly mapped cells include ${new Intl.ListFormat('en').format(features)}.` : '';
+  const focus = bands.flatMap(([rows, side]) => {
+    if (!rows.length) return [];
+    const [left, top] = gravityTileBox(next, rows[0]! * width);
+    const [, , right, bottom] = gravityTileBox(next, (rows.at(-1)! + 1) * width - 1);
+    return [{ label: `Terrain now visible ${side} the previous view`, box: [left, top, right, bottom] as NativeBox }];
+  });
+  return { observed: `The returned view includes ${spans.join(' and ')} the previous view. ${newCells}${named}`,
+    focus: [...focus, { label: 'Piece after the fall', box: next.actor }] };
 }
 
 const width = ([l, , r]: NativeBox) => r - l + 1;
@@ -531,6 +565,12 @@ export function createSicProtectGravityRoute(): NativeFamily<Proposal> {
           highest: Math.min(memory.highest, landing), lowest: Math.max(memory.lowest, landing),
           seen: [...new Set([...memory.seen, gravityStateKey(next, origin, direction)])],
           denied: result.matched ? memory.denied : [...memory.denied.slice(-16), gravityAttempt(view, advance, memory)] } };
+        const frontier = describeFrontier(proposal, checked);
+        if (frontier && !proof) {
+          const reviewEvidence = `${describeReversal(proposal, checked)} ${frontier.observed}`;
+          const comparison = observedTrackedRegions(frames, second, frontier.focus);
+          return { events: [], reviewEvidence, ...(comparison ? { resolutionAnimation: comparison } : {}) };
+        }
         return { events: [], ...(checked.spreadingInk !== undefined
           ? { reviewEvidence: 'The center cleared and material appeared in adjacent cells without a reversal of gravity.' } : {}), ...proof };
       }

@@ -345,7 +345,7 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
         const recalled = transfer?.kind === 'channel' && transfer.pitch === plan.layout.pitch ? transfer : null;
         if (tile) return { command: click(center(tile.tile.box)), box: tile.tile.box, goal: tile.pair.to.box,
           label: evidence.length ? 'Open the next cell on the route to the matching endpoint' : 'Test whether selecting a closed cell opens a channel',
-          explanation: explainChannelOpening(plan.layout, plan.threads, tile, rows, (prior?.spent ?? 0) > 0),
+          explanation: explainChannelOpening(plan.layout, plan.threads, tile, rows, (prior?.spent ?? 0) > 0, observation.palette),
           objective: 'connect_visible_endpoint_pairs', evidence: recalled && !evidence.length ? recalled.refs : evidence,
           ...(recalled && !evidence.length ? { recurring: 'Open a channel cell and verify its connection' } : {}),
           ...(recalled && plan.layout.pairs.some(pair => pair.other || pair.branches?.length)
@@ -558,7 +558,7 @@ export async function assessFallbackProjection(projection: FallbackProjection, f
     const { layout, threads } = memory.plan;
     const matched = matchesChannelOpening(first, second, layout, tile);
     return { matched, memory: state({ ...memory, spent: memory.spent + 1 }, !matched),
-      ...(matched ? { observed: observeChannelOpening(first, second, layout, tile, threads) } : {}) };
+      ...(matched ? { observed: observeChannelOpening(first, second, layout, tile, threads, after.palette) } : {}) };
   }
   const { memory, scene, offer, target } = check;
   const next = measureProfileTransfer(after, second, false, scene.receiverAnchor);
