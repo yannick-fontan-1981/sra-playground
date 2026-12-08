@@ -136,6 +136,13 @@ function measureInput(parts: Part[], h: number, allowVisible: boolean) {
   return checkerboards.length === 1 ? checkerboards[0] : allowVisible && candidates.length === 1 ? candidates[0] : null;
 }
 
+function positionInRecipe(sample: NativeBox, recipe: NativeBox): NativePoint {
+  const [x, y] = center(sample), size = width(sample), pitch = width(recipe) / 3;
+  return [(x - recipe[0] + size / 2) / pitch, (y - recipe[1] + size / 2) / pitch];
+}
+
+const recipeCellIndex = ([x, y]: NativePoint) => Math.floor(y) * 3 + Math.floor(x);
+
 function measureExamples(parts: Part[], { panel, panelColor, cells }: NonNullable<ReturnType<typeof measureInput>>): Recipe[] {
   return parts.flatMap(preview => {
     const box = preview.bbox;
@@ -145,13 +152,9 @@ function measureExamples(parts: Part[], { panel, panelColor, cells }: NonNullabl
     const size = width(examples[0]?.bbox ?? box);
     if (!cueSubset(examples, cells) || width(box) < 3 * size
       || !examples.every(p => p.color === examples[0]!.color && width(p.bbox) === size)) return [];
-    const pitch = width(box) / 3;
-    const positions = examples.map(({ bbox }) => {
-      const [x, y] = center(bbox);
-      return [(x - box[0] + size / 2) / pitch, (y - box[1] + size / 2) / pitch];
-    });
+    const positions = examples.map(({ bbox }) => positionInRecipe(bbox, box));
     if (!positions.every(point => point.every(coordinate => Math.abs(coordinate % 1 - 0.5) <= 0.25))) return [];
-    const cue = positions.map(([x, y]) => Math.floor(y!) * 3 + Math.floor(x!));
+    const cue = positions.map(recipeCellIndex);
     if (new Set(cue).size !== cue.length) return [];
     return [{ box, cells: cue.sort((a, b) => a - b), examples: examples.map(p => p.bbox), ink: examples[0]!.color }];
   });
@@ -461,6 +464,9 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
     const step = chooseLinkedCue(route, rows, available, remaining);
     if (!step) return null;
     const { action, click, expected, work } = step, { scene, pose } = route, target = scene.routes[step.target]!;
+    const recipe = step.kind === 'copy' && work && click ? scene.recipes[work] : undefined;
+    const panelIndex = recipe && click ? scene.cells.findIndex(cell => cell.box.every((value, index) => value === click[index])) : -1;
+    const sample = recipe && panelIndex >= 0 ? recipe.examples.find(box => recipeCellIndex(positionInRecipe(box, recipe.box)) === panelIndex) : undefined;
     const evidence: [string, ...string[]] = [ref, ...route.refs.filter(value => value !== ref)];
     const mode = execution?.reasoningMode ?? 'assimilation';
     const offer = { input: action.action_ref, expected: center(click ?? expected?.box ?? pose.box), evidence };
@@ -496,8 +502,8 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
         expected: 'Check the landing and whether the reserve increases after contact.' },
       exit: { why: `The route can use ${route.cleared.length} verified ${route.cleared.length === 1 ? 'opening' : 'openings'} to approach the exit.`,
         expected: 'Check the next position of the piece and any progress at the exit.' },
-      copy: { why: click ? `The visible pattern requires the marked input at ${boardLocation(center(click))}.`
-        : 'The visible pattern identifies the next input.',
+      copy: { why: click && sample ? `The small pattern has a mark at ${boardLocation(center(sample))}. The same position in the larger panel is at ${boardLocation(center(click))}. SIC presses the first remaining marked square to copy the pattern.`
+        : 'SIC presses the first remaining marked square on the panel to copy the visible pattern.',
         expected: 'Check that this input changes and retains the earlier selections.' },
       select: { why: 'The next route step requires the effect associated with this measured pattern.',
         expected: 'Check that the corresponding panel inputs are available for copying.' },

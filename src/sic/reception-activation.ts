@@ -157,7 +157,7 @@ export function recordReceptionActivation(state: ReceptionActivation, step: Rece
   return { next: { ...state, tick, target, activation: activated ? tick : state.activation, evidence, device,
     ...(activated ? { activationWitness: { observationRef: ref, target } } : {}),
     ...(state.requests ? { ready } : {}), at: actor?.anchor ?? step.to, visible: !!actor },
-    ...(ready ? { evidence: 'The device disappeared and a support became available for each separate request.' }
-      : activated ? { evidence: 'The device disappeared on contact and the distant support took the previously successful marking.' }
-      : changed ? { evidence: 'The contacted body shifted by one cell. The support is still inactive.' } : {}) };
+    ...(ready ? { evidence: 'The enclosed mark disappeared. There is a marked landing site for each separate request.' }
+      : activated ? { evidence: 'The enclosed mark disappeared on contact and the distant landing site took on the marking seen at the earlier successful site.' }
+      : changed ? { evidence: 'The enclosed mark shifted by one cell.' + (supports.length ? '' : ' The landing sites still lack the successful marking.') } : {}) };
 }

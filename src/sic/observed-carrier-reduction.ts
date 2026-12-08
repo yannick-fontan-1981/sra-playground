@@ -8,6 +8,7 @@ import { sicNeedId } from './need-identity.ts';
 import { acquireCarrierView, carrierView, reconcileCarrierTraffic, unpackCarrierView,
   type CarrierBoundaryTraffic, type CarrierView } from './carrier-camera.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
 import { observeFinalReduction } from './reduction-completion.ts';
 import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
@@ -61,7 +62,7 @@ function nextSupportedJump(scene: ReductionScene, segment: Segment, stage: Choic
 function visibleBoardPosition({ model, view }: Pick<State, 'model' | 'view'>, point: ReductionPoint) {
   const [l, t, r, b] = boxFor(model, point, view?.offset);
   return l >= 0 && t >= 0 && r < model.width && b < model.height
-    ? `board position (${Math.floor((l + r + 1) / 2)}, ${Math.floor((t + b + 1) / 2)})` : null;
+    ? boardPixelLocation(Math.floor((l + r + 1) / 2), Math.floor((t + b + 1) / 2)) : null;
 }
 
 function boardPlace(location: Pick<State, 'model' | 'view'>, point: ReductionPoint) {
@@ -157,11 +158,15 @@ function describeCarrierChoice(choice: Choice, local: State, before: Packed, seg
   };
   if (choice.stage === 'move') {
     const preparation = jump ? describeJumpPreparation(local, before, jump, index) : undefined;
+    const motion = local.controls[choice.command.action_ref];
+    const knownMovement = motion && `An earlier test showed that this command moves the outlined platform along the rail to the ${directionName(motion.vector)}.`;
+    const goal = segment.purpose === 'survey_ingress' ? 'The rail continues beyond the visible board. SIC follows the loaded platform to see what arrives along it.'
+      : [preparation, revealGoal].filter(Boolean).join(' ') || 'SIC follows a route built from measured rail moves and jump landings.';
     return {
-      why: segment.purpose === 'survey_ingress' ? 'The rail continues beyond the visible board. SIC follows the loaded platform to see what arrives along it.'
-        : [preparation, revealGoal].filter(Boolean).join(' ') || 'SIC follows a route built from measured rail moves and jump landings.',
+      why: [knownMovement, goal].filter(Boolean).join(' '),
       expected: describePlatformMotion(before, choice.effect, local)
         ?? 'Check which outlines move along their rails and whether any piece rides with them.',
+      ...(motion ? { primaryEvidence: motion.ref } : {}),
     };
   }
   const start = boardPlace(local, choice.source!);

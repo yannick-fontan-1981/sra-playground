@@ -25,6 +25,7 @@ type State = { epoch: number; geometry: Geometry; color: number; held: NativePoi
   free: Record<string, NativePoint>; loaded: Record<string, NativePoint>; tried: string[]; refs: string[]; count: number;
   transports?: readonly Transport[]; sharedEvidence?: string; transportCarriers?: string[]; transportCouplings?: readonly TransportCoupling[];
   contactAppearance?: ContactAppearance; releasedContact?: { point: NativePoint; ink: number; sources: readonly string[] };
+  ownTransportRef?: string;
   relay?: Relay; sectorNetwork?: SectorNetwork; passage?: DeliveryPassage; waits?: number; stalledWaits?: number; stopped?: boolean;
   interference?: { ink: number; ref: string }; interceptionRef?: string; interceptedInk?: number;
   rendezvousWaits?: number; transferEvidence?: { part: NativePoint; ref: string }; parallel?: ParallelDelivery;
@@ -126,10 +127,10 @@ function explainDeliveryChoice(local: State, scene: Scene, step: Step, index: nu
       return `The part is already over the receiving cell at ${deliveryPosition(receiver)}. Releasing it tests whether it stays there in its resting state.`;
     }
     const required = actions - index;
-    const stance = approach && index === 0
+    const stance = approach && !held
       ? same(scene.pose, approach) && same(add(scene.pose, scene.face), part)
         ? ' The controlled piece is already facing the part from the required position.'
-        : ` First approach the part from ${deliveryPosition(approach)}.`
+        : ` Approach ${deliveryPosition(approach)} to put the part in front for an attachment test.`
       : '';
     const comparison = index > 0 ? '' : count === 1 ? ' This is the only complete route the model found.'
       : ` It has the fewest commands among ${count} routes the model could complete.`;
@@ -1466,8 +1467,9 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
         && (step.interceptApproach || step.intercept) && step.target
         && (!same(step.target, priorContact.expected) || (step.interceptApproach?.forecastTurns ?? 0) > 1);
       const revision = (priorContact ? revisedContact : step.delivery || step.transfer || step.route?.length) ? priorRevision : undefined;
+      const deliveryMotionRef = step.intent === 'motion' && step.delivery ? local.ownTransportRef : undefined;
       const evidence: [string, ...string[]] = [ref, ...new Set([...local.refs, local.sharedEvidence, local.interference?.ref, local.interceptionRef, parallel?.ref,
-        local.transferEvidence?.ref,
+        local.transferEvidence?.ref, deliveryMotionRef,
         ...(relay?.evidence ?? []), ...reserved.flatMap(item => item.sources), ...(local.transportCouplings ?? []).flatMap(role => role.sources),
         ...(local.contactAppearance?.sources ?? [])]
         .filter((value): value is string => !!value && value !== ref))];
@@ -1507,7 +1509,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           : relay && local.held ? 'Move the part to the shared strip while the player stays on its side'
         : step.intent === 'attach' ? 'Test whether the object in front attaches'
         : step.intent === 'release' ? 'Test whether the part stays in its receiving cell'
-          : local.held ? 'Move while checking that the part keeps its offset' : 'Approach the next part and bring it in front of the carrier');
+          : local.held ? 'Move while checking that the part keeps its offset' : 'Approach the next part to test contact from the front');
       const objective = { kind: 'fill_receiving_region_with_oriented_parts', scope: ref.split(':revision:', 1)[0]!,
         subjects: ['oriented_carrier', 'part_in_front', 'receiving_region'], parentObjective: parent,
         satisfactionContract: 'official_progress_after_depositing_compatible_parts' };
@@ -1571,7 +1573,9 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
             : step.intent === 'attach' ? 'The part in front should change at the contact while the controlled piece stays in place.'
             : step.intent === 'release' ? `The part should remain${step.target ? ` at ${deliveryPosition(step.target)}` : ' in place'} after detaching.`
             : deliveryMovement(origin, motion) + partsForecast;
-          const why = explainDeliveryChoice(local, origin, step, index, !!known, observation.palette ?? []);
+          const transportRef = index === 0 ? deliveryMotionRef : undefined;
+          const explanation = explainDeliveryChoice(local, origin, step, index, !!known, observation.palette ?? []);
+          const why = transportRef ? `An earlier move showed an attached part following the controlled piece. ${explanation}` : explanation;
           const alternatives = index === 0 ? explainDeliveryAlternatives(step) : [];
           const delivery = index === 0 ? step.delivery : undefined;
           const reachesApproach = delivery?.approach && motion && same(motion.pose, delivery.approach);
@@ -1584,6 +1588,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
               ? [{ label: 'Proposed receiving cell', box: tileBox(geometry, delivery.receiver) }] : []),
           ] : [];
           return { action, expected_after, resolutionExplanation: { why, expected, evidence,
+            ...(transportRef ? { primaryEvidence: transportRef } : {}),
             ...(deliveryFocus.length ? { boardFocus: deliveryFocus, retainDecisionBoard: true } : {}),
             ...(index === 0 && revision ? { revision: { ...revision,
               explanation: `${revision.explanation} SIC recalculated the route from the returned board.` } } : {}),
@@ -1868,6 +1873,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
         if (cargo) {
           next.held = cargo;
           next.loaded = { ...local.loaded, [action.action_ref]: delta };
+          next.ownTransportRef ??= after.observation_ref;
         } else next.held = null;
       } else if (moved) next.free = { ...local.free, [action.action_ref]: delta };
       if (!next.held && changed.length === 1 && changed[0] === key(ahead)) next.invitation = ahead;

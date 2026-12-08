@@ -171,11 +171,11 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
       access: step.stage === 'approach' || step.stage === 'route' ? input : null });
     if (!selected) return null;
     const situation = {
-      approach: 'Approach the isolated device while no matching support is active',
-      contact: 'Test whether contact shifts the device or activates a distant support',
+      approach: 'Approach the enclosed mark to test how a landing site becomes available',
+      contact: 'Test whether the mark moves or a landing site changes color',
       route: local.failures.length ? 'Reach the activated support at a different time after the crossing failed'
         : 'Reach the support whose marking changed after contact',
-      hold: 'Keep the carrier at the activated support while the moving request approaches',
+      hold: 'Keep the controlled piece at the marked landing site to test a meeting',
     }[step.stage];
     const objective = { kind: local.target ? 'reach_activated_reception' : 'activate_reception_by_contact', scope: ref.split(':revision:', 1)[0]!,
       subjects: [local.requests ? 'visible_requests' : 'visible_request', 'contact_device', 'reception_support'], parentObjective: parent,
@@ -214,7 +214,7 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
       ...(step.stage === 'contact' ? { retainDecisionBoard: true } : {}),
       ...(failure?.observationRef && comingBack ? { revision: {
         observationRef: failure.observationRef,
-        explanation: 'The crossing returned the board to its starting arrangement. The support became inactive, so SIC goes back to the device to test activation again.',
+        explanation: 'The crossing returned the board to its starting arrangement. The landing site lost the marking linked to the earlier success, so SIC returns to the enclosed mark to test activation again.',
         openQuestion: 'The return alone leaves open whether the route or the timing caused the failed crossing.',
       } } : {}),
     };
@@ -392,9 +392,11 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
         const actors = receptionServiceCarriers(second, local.layout);
         const observed = actors.find(body => equal(body.anchor, step.to)) ?? actors.find(body => body.color === local.carrierInk);
         const matched = reset ? false : observed ? equal(observed.anchor, step.to) : null;
+        const position = observed && boardPixelLocation(observed.anchor[0]!, observed.anchor[1]!);
         const description = !reset && observed ? step.stage === 'approach' && matched && !equal(local.at, step.to)
-          ? 'The carrier moved one square closer to the inactive device.'
-          : equal(local.at, observed.anchor) ? `The carrier stayed at ${where(observed.anchor)}.` : `The carrier reached ${where(observed.anchor)}.` : undefined;
+          ? 'The controlled piece moved one square closer to the enclosed mark.'
+          : equal(local.at, observed.anchor) ? `The controlled piece stayed at ${position}.`
+            : `The controlled piece reached ${position}.` : undefined;
         return { matched, seal_prefix: true, reason: reset ? 'crossing_restored_start' : matched ? 'carrier_projection_observed'
           : 'carrier_position_unconfirmed',
           ...(description ? { observed: description } : {}) };
