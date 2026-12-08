@@ -52,7 +52,8 @@ type Inset = NonNullable<ReturnType<typeof measureInsetContact>>;
 type State = { epoch: number; body: Body | null; target: NativeBox | null; surface: NativeBox | null; inset: Inset | null; beneath: number[] | null;
   trials: Direction[]; blocked: string[]; tested: string[]; crossed: string[]; count: number;
   score?: number; rotation?: FramedRotation; confirmedMoves?: Direction[]; lastPair?: MorphologyPair; reserveContradicted?: boolean;
-  transports?: FramedTransport[]; reserveBand?: FramedReserve };
+  transports?: FramedTransport[]; reserveBand?: FramedReserve; reserveCue?: ReserveCue };
+type ReserveCue = { band: FramedReserve; moves: number; pixelsLeft: number; firstRef: string };
 type Transfer = { epoch: number; rotation: FramedRotation; confirmedMoves: Direction[]; victory: string };
 type WalkStep = { command: Direction; from: NativePoint; landing: NativePoint; beneath: number[];
   remainingReserve?: number; terminalContact?: true };
@@ -440,9 +441,20 @@ function sameLanding(first: NativeRows, second: NativeRows, { at, pitch, floor, 
   return vacancy.every((pixel, index) => pixel === (beneath?.[index] ?? floor)) && endpoint.some(pixel => colors.includes(pixel));
 }
 
+function trackReserveCue(first: NativeRows, returned: NativeRows, surface: NativeBox, ref: string, prior?: ReserveCue): ReserveCue | undefined {
+  const band = observeFramedReserve(first, returned, surface);
+  if (!band) return undefined;
+  const { row, left, right, active, depleted, cost } = band;
+  const activePixels = (rows: NativeRows) => rows[row]!.slice(left, right).filter(pixel => pixel === active).length;
+  const from = activePixels(first), pixelsLeft = activePixels(returned);
+  if (from - pixelsLeft !== cost) return undefined;
+  const sameStrip = prior && prior.pixelsLeft === from && prior.band.row === row && prior.band.left === left
+    && prior.band.right === right && prior.band.active === active && prior.band.depleted === depleted && prior.band.cost === cost;
+  return { band, pixelsLeft, moves: sameStrip ? prior.moves + 1 : 1, firstRef: sameStrip ? prior.firstRef : ref };
+}
 function reviewFramedArrival(first: NativeRows, returned: NativeRows, frames: readonly NativeRows[], body: Body,
   landing: NativePoint, plan: Plan, managed: ManagedFramedPlan | undefined, reserveBand?: FramedReserve, effect?: string,
-  surface?: NativeBox | null) {
+  cue?: ReserveCue) {
   const { at, pitch } = body;
   const prior = pixelsAt(first, at, pitch), endpoint = pixelsAt(returned, landing, pitch);
   const sameMotif = prior.length === endpoint.length && endpoint.every((ink, index) => ink === prior[index]);
@@ -452,18 +464,24 @@ function reviewFramedArrival(first: NativeRows, returned: NativeRows, frames: re
     from: reserveSteps(first, reserveBand), to: reserveSteps(returned, reserveBand),
     gauge: [reserveBand.left, reserveBand.row, reserveBand.right - 1, reserveBand.row] satisfies NativeBox,
   };
-  const candidate = !gauge && surface ? observeFramedReserve(first, returned, surface) : undefined;
+  const candidate = gauge ? undefined : cue;
+  const strip = candidate?.band;
   const reserve = gauge ? (gauge.from === gauge.to ? `The gauge still covers ${moves(gauge.to)}.`
     : `The gauge changed from ${moves(gauge.from)} to ${moves(gauge.to)}.`)
-    : candidate ? `A color strip below the board lost ${candidate.cost} active ${candidate.cost === 1 ? 'pixel' : 'pixels'}. Its link to the movement reserve remains open.` : undefined;
+    : candidate && strip ? candidate.moves > 1
+      ? `The strip has lost ${strip.cost} active ${strip.cost === 1 ? 'pixel' : 'pixels'} per measured move across ${candidate.moves} moves. This supports a movement-reserve hypothesis. It has ${candidate.pixelsLeft} active pixels left.`
+      : `A color strip below the board lost ${strip.cost} active ${strip.cost === 1 ? 'pixel' : 'pixels'}. Its link to the movement reserve remains open.`
+      : undefined;
   const focus = [{ label: 'Tracked piece before the command', box: footprint(at, pitch) },
     { label: 'Observed position of the tracked piece', box: footprint(landing, pitch) }];
   if (gauge) focus.push({ label: 'Movement gauge', box: gauge.gauge });
-  else if (candidate) focus.push({ label: 'Color strip that changed',
-    box: [candidate.left, candidate.row, candidate.right - 1, candidate.row] });
+  else if (strip) focus.push({ label: 'Color strip that changed',
+    box: [strip.left, strip.row, strip.right - 1, strip.row] });
+  const animation = observedTrackedRegions(frames, returned, focus);
   return { events: [], reviewEvidence: [arrival, effect, testedExit && 'After the contact, the game stayed on this level.', reserve]
     .filter(Boolean).join(' '),
-    resolutionAnimation: observedTrackedRegions(frames, returned, focus) };
+    resolutionAnimation: animation && candidate && candidate.moves > 1
+      ? { ...animation, supportingObservationRef: candidate.firstRef } : animation };
 }
 
 function observedTransport(first: NativeRows, second: NativeRows, { at, pitch }: Body, ordinary: NativePoint): NativePoint | null {
@@ -1248,6 +1266,10 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         if (key === pointKey(plan.target)) state.tested.push(`${plan.contact}:${key}`);
         const prior = pixelsAt(first, at, pitch), vacancy = pixelsAt(second, at, pitch);
         if (sameLanding(first, second, state.body, plan.landing, state.beneath)) {
+          const cue = !state.reserveBand && proposal.surface && key !== pointKey(at)
+            ? trackReserveCue(first, second, proposal.surface, after.observation_ref, state.reserveCue) : undefined;
+          if (cue) state.reserveCue = cue;
+          else delete state.reserveCue;
           if (proposal.inset && !plan.contact && key === pointKey(plan.target)) state.crossed.push(key);
           state.body = { ...state.body, at: plan.landing, evidence: after.observation_ref };
           state.beneath = proposal.beneath ?? null;
@@ -1274,7 +1296,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
                 exit: 'Contact advanced the level.',
               };
               return reviewFramedArrival(first, second, frames, body, plan.landing, plan, proposal.managed, state.reserveBand,
-                evidence[proposal.managed.effect], proposal.surface);
+                evidence[proposal.managed.effect], cue);
             }
           } else if (!state.rotation && proposal.pair && !plan.contact && key === pointKey(plan.target)) {
             const [next] = await morphologyPairs(second, 'eligible_components');
@@ -1282,8 +1304,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
               pixelsAt(first, plan.landing, pitch), after.observation_ref);
             if (rotation) state.rotation = rotation;
           }
-          return reviewFramedArrival(first, second, frames, body, plan.landing, plan, proposal.managed, state.reserveBand, undefined,
-            proposal.surface);
+          return reviewFramedArrival(first, second, frames, body, plan.landing, plan, proposal.managed, state.reserveBand, undefined, cue);
         } else {
           const displaced = frames.length > 1 ? observedTransport(first, second, state.body, plan.landing) : null;
           if (displaced) {

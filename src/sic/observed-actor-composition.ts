@@ -4508,7 +4508,7 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
   if (offer.kind === 'measure_gate_retained_after_actor_leaves' && h.loadHeldGate && landing) {
     const { control, site, evidence } = h.loadHeldGate;
     const shape = h.shape;
-    return { mode: 'measurement',
+    return { mode: 'measurement', purpose: 'Check whether the object holds the passage open',
       why: `An earlier push put an object on the control at ${boardSquare(control)} and the passage at ${boardSquare(site)} opened. The ${actor} can take a measured step to ${landing}, farther from the control, to test whether the object keeps the passage open as the piece moves away.`,
       expected: `Check the ${actor} at ${landing}, the object on the control and the open appearance of the passage.`,
       evidence, primaryEvidence: evidence.at(-1),
