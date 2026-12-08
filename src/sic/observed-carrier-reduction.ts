@@ -217,6 +217,10 @@ function observedRailLoads(before: Packed, after: Packed, moves: readonly { from
   return followed.length > 1 ? `${followed.length} platforms moved together with a tracked piece or support on each.` : '';
 }
 
+function projectedOffscreenRailChanges(before: Packed, choice: Choice, local: State) {
+  return (choice.effect?.[1] ?? []).filter(point => !hasPosition(before[1], point) && !visibleBoardPosition(local, point)).length;
+}
+
 function describeRailPositionChanges(before: Packed, after: Packed, local: State, prior: State, choice: Choice) {
   const arrivals = after[1].filter(point => !hasPosition(before[1], point));
   const departures = before[1].filter(point => !hasPosition(after[1], point));
@@ -225,7 +229,7 @@ function describeRailPositionChanges(before: Packed, after: Packed, local: State
     return location ? [location] : [];
   });
   const visibleDepartures = departures.filter(point => visibleBoardPosition(prior, point) && visibleBoardPosition(local, point));
-  const hidden = (choice.effect?.[1] ?? []).filter(point => !hasPosition(before[1], point) && !visibleBoardPosition(local, point)).length;
+  const hidden = projectedOffscreenRailChanges(before, choice, local);
   const entered = visibleArrivals.length === 1 ? `A rail outline is visible at ${visibleArrivals[0]} in the return.`
     : visibleArrivals.length > 1 ? `${visibleArrivals.length} new visible positions show rail outlines, including ${visibleArrivals[0]}.` : '';
   const left = visibleDepartures.length === 1 ? 'One previously occupied rail position is visibly empty.'
@@ -741,9 +745,11 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
         const next = reconcileCarrierTraffic(second, after, model, view, choice.effect, vector, local.traffic, local.followVacated);
         const selected = choice.stage !== 'select' || visibleSelection(model, choice.addressed!, first, second, view.offset);
         const matched = !next || !selected ? false : next.matches;
-        const observation = !next ? 'The return could not be aligned with the mapped rails. The next move needs a fresh check.'
+        const returnedView = next && { ...local, model: next.nextModel, view: next.view };
+        const partial = matched === true && returnedView && choice.stage === 'move' && projectedOffscreenRailChanges(start, choice, returnedView) > 0;
+        const observation = !next || !returnedView ? 'The return could not be aligned with the mapped rails. The next move needs a fresh check.'
           : !selected ? 'The click did not show the selection needed for the jump.'
-          : describeCarrierReturn(start, packed(unpackCarrierView(next.view)), choice, { ...local, model: next.nextModel, view: next.view }, matched,
+          : describeCarrierReturn(start, packed(unpackCarrierView(next.view)), choice, returnedView, matched,
             next.cameraChanged ? local : undefined);
         const arrivals = next?.loadedArrivals.length ? `${next.loadedArrivals.length === 1 ? 'One platform arrived' : `${next.loadedArrivals.length} platforms arrived`} carrying a piece.`
           : next?.enteringCarriers ? `${next.enteringCarriers} ${next.enteringCarriers === 1 ? 'rail outline entered' : 'rail outlines entered'} the visible area.` : undefined;
@@ -751,6 +757,7 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
         const observed = [observation, next?.cameraChanged ? 'The view shifted along the rails.' : undefined, arrivals, discoveries].filter(Boolean).join(' ');
         return { matched, seal_prefix: !proposal.directionalSeries || matched !== true || !!next?.cameraChanged || !!next?.newPegs || !!next?.enteringCarriers || !!next?.leavingCarriers,
           ...(observed ? { observed } : {}),
+          ...(partial ? { experimentVerdict: 'undecided' as const } : {}),
           reason: !next ? 'camera_registration_ambiguous' : !selected || matched === false
           ? 'tracked_population_or_carrier_motion_refuted' : next.enteringCarriers ? 'carrier_arrived_from_outside_the_observed_rails'
             : next.leavingCarriers ? 'carrier_left_toward_unobserved_rails' : next.newPegs ? 'camera_registered_and_new_pieces_observed'

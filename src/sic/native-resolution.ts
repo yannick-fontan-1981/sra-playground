@@ -605,7 +605,7 @@ export function readNativeResolution(agent: {
       : event.action === agent.sequence && event.observation_ref.startsWith(currentLevelRef)));
   const finding = result && reverse.find(event => event?.kind === 'sic_resolution_finding'
     && event.observation_ref === result.observation_ref && event.family === result.family && event.index === result.index);
-  const verdict = finding?.verdict;
+  const verdict = finding?.verdict ?? result?.experimentVerdict;
   const experimentVerdict = verdict === 'supported' || verdict === 'refuted' || verdict === 'undecided' ? verdict : undefined;
   const observed = explanationText(finding?.observed) ?? explanationText(result?.observed);
   const boardFingerprint = typeof result?.observation_ref === 'string'

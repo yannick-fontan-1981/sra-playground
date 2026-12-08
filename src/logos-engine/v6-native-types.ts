@@ -100,6 +100,8 @@ export interface NativeAfterResult {
   readonly reason: string;
   /** A bounded description of an actual public measurement, when the checker can report one. */
   readonly observed?: string;
+  /** Public verdict when the checked evidence establishes less than the whole projected effect. */
+  readonly experimentVerdict?: 'undecided';
 }
 
 export interface NativeBoardFocus {

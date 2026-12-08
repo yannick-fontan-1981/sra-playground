@@ -851,6 +851,17 @@ test('a finding must belong to the exact action return before it can explain wha
   assert.equal(level?.timeline[0]?.result, correct.observed);
 });
 
+test('a matched plan step can leave part of its visible effect open before the plan finishes', () => {
+  const observation_ref = 'trial:epoch:2:revision:4:frame:board';
+  const observed = 'One rail outline changed position in view. Another position is projected beyond the board.';
+  const native = readNativeResolution({ sessionId: 'trial', sequence: 3, level: 2, lastDecision: 'rail', proposal: null,
+    phase: 'acquired', trace: [{ kind: 'actual_outcome', observation_ref, family: 'rail', index: 1, matched: true,
+      reason: 'visible_positions_matched', observed, experimentVerdict: 'undecided' }] });
+  assert.equal(native?.outcome?.matched, true);
+  assert.equal(native?.outcome?.experimentVerdict, 'undecided');
+  assert.equal(native?.outcome?.observed, observed);
+});
+
 test('completion looks at the disappearing board and keeps the winning condition provisional', () => {
   const board = (tops: readonly number[]) => Array.from({ length: 24 }, (_, y) =>
     Array.from({ length: 28 }, (_, x) => {
