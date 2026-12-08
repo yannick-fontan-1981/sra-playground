@@ -418,13 +418,16 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
         const rays = projected && branchPropagated(projected[0].map(position => position[model.tangent] / model.unit), model);
         const predicted = rays ? model.goals.filter(goal => rays.has(goal)).length : undefined;
         const launchDescription = launching ? launchExplanation(model.goals.length) : null;
+        const priorLaunch = launching ? local.recalledEvidence?.at(-1) : undefined;
         const description = launchDescription ? {
           ...launchDescription,
           why: `${launchDescription.why} ${probeExplanation!.why}`,
           alternatives: probeExplanation!.alternatives,
+          ...(priorLaunch ? { primaryEvidence: priorLaunch } : {}),
         } : projected ? {
-          why: `The branch layout uses the bar starting at ${boardPoint(planned)} to split the flow toward the marked openings.`,
-          expected: `Check the bar at ${boardPoint(projected[0][index]!)}. The projected flow from that arrangement reaches ${predicted} of ${model.goals.length} openings.`,
+          why: `The bar needs to reach ${boardPoint(planned)} to direct the branches toward the marked openings. This move prepares that alignment.`,
+          expected: `Check the bar at ${boardPoint(projected[0][index]!)}. The geometry at that position projects ${predicted} of ${model.goals.length} openings. The launch will test the flow.`,
+          ...(local.controlEvidence?.[input.action_ref] ? { primaryEvidence: local.controlEvidence[input.action_ref] } : {}),
         } : selecting ? {
           why: `The next alignment needs the bar at ${boardPoint(positions[index]!)} to move toward ${boardPoint(planned)}.`,
           expected: 'Check that the highlight moves to that bar before moving it.',

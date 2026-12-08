@@ -123,6 +123,7 @@ type Direction = {
   axis: Point;
   evidence: string;
 };
+type CalibrationMove = { actor: number; command: string; from: Cell; to: Cell; evidence: string };
 // Capacity is the length of a witnessed displacement, a lower bound.
 type Role = {
   moved: boolean;
@@ -227,6 +228,7 @@ type History = {
   epoch: number;
   shape?: Shape;
   directions: Direction[];
+  lastCalibrationMove?: CalibrationMove;
   roles: Record<number, Role>;
   selections: Record<number, string>;
   transfer?: RoleTransfer;
@@ -472,7 +474,7 @@ type Offer = {
   controlCheck?: { control: Cell; passage: Cell };
   battery?: BatteryDecision;
   phaseContrast?: boolean;
-  calibration?: { mark: number | null; firstEligible: boolean };
+  calibration?: { mark: number | null; firstEligible: boolean; reversal?: CalibrationMove };
   plannedAlignment?: TransferAlignment;
   repeatedEffect?: string[];
   access?: AccessPlan;
@@ -494,6 +496,7 @@ type Path = {
   route: Step[];
 };
 const cardinal: readonly Point[] = [[0,-1], [0,1], [-1,0], [1,0]];
+const oppositeDirectionLabel: Readonly<Record<string, string>> = { ACTION1: 'ACTION2', ACTION2: 'ACTION1', ACTION3: 'ACTION4', ACTION4: 'ACTION3' };
 const key = (p: Point): Cell => p.join(',');
 const point = (cell: Cell): Point => cell.split(',').map(Number) as unknown as Point;
 const next = (cell: Cell, [dx,dy]: Point): Cell => {
@@ -2164,7 +2167,10 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer[] {
         if(direction || h.guarded.includes(test)) continue;
         const offer = add([{action:command(action),from:actor.cell,actor:actor.ink}],'calibrate_actor_action', (h.directions.length<4?520:0)+(!role?.moved?30:0),test);
         if (!offer) continue;
-        offer.calibration = { mark: actor.marker, firstEligible };
+        const last = h.lastCalibrationMove;
+        const reversal = last?.evidence === o.observation_ref && last.actor === actor.ink && last.to === actor.cell
+          && oppositeDirectionLabel[last.command] === action ? last : undefined;
+        offer.calibration = { mark: actor.marker, firstEligible, ...(reversal ? { reversal } : {}) };
         firstEligible = false;
       }
     }
@@ -4622,10 +4628,15 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
     const choice = calibration?.firstEligible
       ? `${input} comes first in the available input order among commands whose movement is still unmeasured and which SIC can test here.`
       : `SIC tries ${input} to measure how this piece responds from its current square.`;
+    const reversal = calibration?.reversal;
+    const previous = reversal && (observedCommandLabel(reversal.command) ?? 'The previous command');
     return { mode: 'measurement',
-      why: `${cue} ${choice}`,
-      expected: `Compare the ${actor} and its selection mark. The command could move the piece, change the mark or leave both as they are.`,
-      ...(h.shape ? { boardFocus: [actorCellFocus(h.shape, step.from, 'Piece and selection mark under test')], retainDecisionBoard: true } : {}),
+      why: `${cue} ${choice}${reversal ? ` ${previous} moved the piece here from ${boardSquare(reversal.from)}. The opposite command label gives SIC a return to test.` : ''}`,
+      expected: reversal ? `Check whether the ${actor} returns to ${boardSquare(reversal.from)}. If it stays in place, check its selection mark.`
+        : `Compare the ${actor} and its selection mark. The command could move the piece, change the mark or leave both as they are.`,
+      ...(h.shape ? { boardFocus: [actorCellFocus(h.shape, step.from, 'Piece and selection mark under test'),
+        ...(reversal ? [actorCellFocus(h.shape, reversal.from, 'Earlier position to test revisiting')] : [])], retainDecisionBoard: true } : {}),
+      ...(reversal ? { primaryEvidence: reversal.evidence } : {}),
       ...(verifyMovement ? { evidence: [selection] } : {}),
     };
   }
@@ -4733,6 +4744,11 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
         : 'check whether the piece can enter its square or move the object';
     return { why: `At ${stance}, the piece will be beside the object at ${target}. Follow this route to ${test}. It has ${commandsLeft} remaining.`,
       expected: `Check that the ${actor} reaches ${landing} and the object stays at ${target} during the approach.` };
+  }
+  if (landing && target && (offer.kind === 'contrast_capacity_at_a_row_of_objects' || offer.kind === 'test_reachable_chain_composition')) {
+    const stance = boardSquare(offer.steps.at(-1)!.from);
+    return { why: `Several objects line up from ${target}. The route reaches ${stance} to test how many one contact can move together. It has ${commandsLeft} remaining.`,
+      expected: `Check that the ${actor} reaches ${landing}. The objects are still waiting for the contact test.` };
   }
   if (landing) return {
     why: (offer.exchangeScope ? 'The command already produced a distant exchange. This route changes where it is tested. '
@@ -5850,7 +5866,10 @@ function describeCompositionReturn(observation: NativeObservation, step: Step, o
     if (after.active.cell !== before.active.cell || after.active.ink !== before.active.ink) {
       focus.push(actorCellFocus(shape, after.active.cell, 'Selected piece in the return'));
     }
-    return { observed: describeCalibrationReturn(observation, before.active, after.active), focus };
+    const reversal = offer.calibration?.reversal;
+    const returned = reversal && after.active.ink === step.actor && after.active.cell === reversal.from;
+    const observed = describeCalibrationReturn(observation, before.active, after.active);
+    return { observed: returned ? `${observed} The piece returned to its position before ${observedCommandLabel(reversal.command) ?? 'the previous move'}.` : observed, focus };
   }
   if (step.select !== undefined) {
     const { active } = after;
@@ -6629,6 +6648,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }else if(p.offer.kind==='calibrate_actor_action'){
         const axis=markerAxis(observed.marker,h.shape.pitch), prior=markerAxis(actor.marker,h.shape.pitch);
         const moved=observed.cell!==actor.cell;
+        if (observed.ink === actor.ink && distance(actor.cell, observed.cell) === 1) {
+          h.lastCalibrationMove = { actor: actor.ink, command: action.action_ref, from: actor.cell, to: observed.cell, evidence: a.observation_ref };
+        }
         if (axis&&(moved||JSON.stringify(prior)!==JSON.stringify(axis))
           && (moved?next(actor.cell,axis)===observed.cell:true)
           && !h.directions.some(d=>d.action===action.action_ref||key(d.axis)===key(axis))) {

@@ -1644,7 +1644,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         expected: 'Watch which piece responds and whether the move changes the visible panel controls.',
         ...(changedByClick ? { primaryEvidence: changedByClick.evidence } : {}),
       } : frontier === panelProbe ? pendingNonPoint ? {
-        why: `A click was the last panel input. Try ${namedProbe} to see how the current board responds to a different kind of input.`,
+        why: `The last click tested a panel control. Try ${namedProbe} to see whether it can move a piece or change a control from this arrangement.`,
         expected: 'Check whether this input moves a piece, changes a control, or leaves the board in place.',
       } : {
         why: `This visible panel control has no measured effect in the current state. ${namedProbe} tests that control before assuming a function for it.`,
@@ -2741,8 +2741,12 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         { label: 'Piece whose selection was tested', box: peer.candidate },
       ] : [];
       const crossingAnimation = crossingSites.length ? observedTrackedRegions(frames ?? [], afterRows, crossingSites) : undefined;
+      const unchangedPanel = !completion && proposal.panelTest && proposal.panel && before.level_epoch === after.level_epoch
+        && before.state === after.state && !changedWithin(rows, afterRows, proposal.panel.area)
+        ? observedTrackedRegions(frames ?? [], afterRows, [{ label: 'Settled playing surface', box: proposal.panel.area },
+          { label: 'Visible controls after the command', box: proposal.panel.panel }]) : undefined;
       const checkedAnimation = carryAnimation ?? exchangeAnimation ?? coverageReturn?.animation ?? crossingAnimation ?? repeatedAnimation ?? markerAnimation ?? retestAnimation ?? rankedTravel?.animation
-        ?? (fallbackObservation && proposal.fallbackProjection ? observeFallbackAnimation(proposal.fallbackProjection, afterRows, frames ?? []) : undefined);
+        ?? (fallbackObservation && proposal.fallbackProjection ? observeFallbackAnimation(proposal.fallbackProjection, afterRows, frames ?? []) : undefined) ?? unchangedPanel;
       const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation && !crossingAnimation && !coverageReturn?.animation && !exchangeAnimation && !carryAnimation
           && before.level_epoch === after.level_epoch && before.state === after.state && before.frame_hash !== after.frame_hash
           && /^ACTION[1-4]$/.test(command.action_ref)
