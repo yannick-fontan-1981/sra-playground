@@ -2306,7 +2306,7 @@ const agent = new BrowserV6Agent({
       for (const effect of recorded) {
         const action = effect.action === last.sequence ? last : pendingSicReturns.find(item => item.sequence === effect.action);
         resolutionHistory.recordEffects(last.sessionId, [effect], action ? { action: action.sequence, before: action.before.frame,
-          frames: action.next.frames.length ? action.next.frames : [action.next.frame] } : undefined);
+          frames: action.next.frames.length ? action.next.frames : [action.next.frame], settled: action.next.frame } : undefined);
       }
     }
     if (state.status === 'stopped' && state.sessionId && state.reason) {

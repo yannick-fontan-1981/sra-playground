@@ -455,7 +455,10 @@ export function readRecordedResolutionReturns(agent: {
         ...(animationFocus.length ? { focus: animationFocus } : {}),
         ...(animationSupport ? { supportingObservationRef: animationSupport } : {}),
         ...(animationRecord?.comparison === 'tracked_sites' ? { comparison: 'tracked_sites' as const }
-          : animationRecord?.comparison === 'level_transition' ? { comparison: 'level_transition' as const } : {}) } : undefined;
+          : animationRecord?.comparison === 'level_transition' ? { comparison: 'level_transition' as const } : {}) }
+      : rawAnimation?.frameIndex === null && animationRecord?.comparison === 'settled_board'
+        && before[1] === after[1] && animationFocus.length
+        ? { frameIndex: null, bounds: rawAnimation.bounds, focus: animationFocus, comparison: 'settled_board' as const } : undefined;
     return [{ level: Number(before[1]), action, effect, observationRef,
       ...(completion ? { completion: supportingObservationRef ? { ...completion, supportingObservationRef } : completion } : {}),
       ...(animation ? { animation } : {}) }];

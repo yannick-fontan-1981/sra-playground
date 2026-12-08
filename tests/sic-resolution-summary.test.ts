@@ -554,6 +554,25 @@ test('a tracked comparison keeps the same labeled locations on both cropped fram
   });
 });
 
+test('a settled comparison uses the returned board even when the animation differs', () => {
+  const sessionId = 'trial', action = 2, history = new ResolutionHistory();
+  history.observe({ sessionId, level: 1, sequence: action, command: 4, completed: false });
+  const returns = readRecordedResolutionReturns({ sessionId, sequence: action, trace: [{
+    kind: 'sealed_prefix', through_action: action, acquired_actions: 1, recorded_returns: [{
+      action, before: 'trial:epoch:1:revision:2:frame:before', after: 'trial:epoch:1:revision:3:frame:after',
+      effect: 'The settled playing surface stayed the same.',
+      animation: { frameIndex: null, bounds: [0, 0, 1, 0], comparison: 'settled_board',
+        focus: [{ label: 'Playing surface', box: [0, 0, 1, 0] }] },
+    }],
+  }] });
+  const before = [[2, 2]], settled = [[2, 2]];
+  history.recordEffects(sessionId, returns, { action, before, frames: [[[2, 5]]], settled });
+  const proof = history.within(sessionId)[0]?.timeline[0]?.proof;
+  assert.equal(proof?.label, 'Settled comparison');
+  assert.equal(proof?.afterLabel, 'Settled board after the tested action');
+  assert.deepEqual(proof?.after, settled);
+});
+
 test('a winning action can show unchanged sites without treating them as proof of the projected effect', () => {
   const sessionId = 'trial', action = 2, history = new ResolutionHistory();
   history.observe({ sessionId, level: 1, sequence: action, command: 6, completed: true });

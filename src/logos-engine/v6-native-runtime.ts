@@ -1842,7 +1842,10 @@ export class NativeV6Runtime implements NativeV6Backend {
           }
         }
         const animation = record?.resolutionAnimation;
-        if (animation && transition.second.frame_packet[animation.frameIndex]) {
+        if (animation && (animation.frameIndex === null
+          ? transition.before.level_epoch === transition.after.level_epoch
+            && transition.before.state === transition.after.state && transition.second.frame_rows.length > 0
+          : transition.second.frame_packet[animation.frameIndex])) {
           resolutionAnimations.set(transition.after.observation_ref, animation);
         }
       }

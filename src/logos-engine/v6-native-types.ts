@@ -138,14 +138,20 @@ export interface NativeAnimationWitness {
   readonly bounds: NativeBox;
 }
 
-export interface NativeReturnAnimation extends NativeAnimationWitness {
+export type NativeReturnAnimation = (NativeAnimationWitness & {
   readonly comparison?: 'tracked_sites' | 'level_transition';
   readonly beforeFrameIndex?: number;
+} | {
+  readonly frameIndex: null;
+  readonly bounds: NativeBox;
+  readonly comparison: 'settled_board';
+  readonly beforeFrameIndex?: never;
+}) & {
   /** The same board regions can be compared in the two displayed frames. */
   readonly focus?: readonly NativeBoardFocus[];
   /** A visible earlier result on this level supports the observed effect. */
   readonly supportingObservationRef?: string;
-}
+};
 
 export interface NativeRecordResult extends NativeRecord {
   readonly events: readonly unknown[];
