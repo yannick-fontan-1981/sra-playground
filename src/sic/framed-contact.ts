@@ -10,7 +10,7 @@ import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } fr
 import { measureInsetContact } from './inset-contact.ts';
 import { measureDirectionalMotion, type DirectionalMotion } from './observed-translation.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
-import { chooseManagedFramedPlan, chooseManagedTransitPlan, framedResidual, observedFramedRotation, observeFramedReserve,
+import { chooseManagedFramedPlan, chooseManagedTransitPlan, framedResidual, measureManagedRefill, observedFramedRotation, observeFramedReserve,
   pixelsAt, pointKey, reserveSteps, stripUnits, type FramedReserve, type FramedRotation, type FramedTransport, type ManagedFramedPlan,
   type ManagedRouteBudget } from './managed-framed-access.ts';
 import { chooseCycleStep, cycleSubject, learnCycleGauge, observeCycleStep, readCycleLayout, readCycleReserve, readCycleSymbol,
@@ -70,24 +70,27 @@ const moves = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
 
 function describeRouteBudget(budget: ManagedRouteBudget, target: NativePoint, distance: number, units: number, index: number) {
   const next = Math.max(1, budget.nextSteps - index), total = Math.max(1, distance - index);
+  const available = Math.max(0, units - index);
   const end = {
     exit: 'to the exit',
     refill_after_color: 'through the color change to a refill',
     station_test: 'to the next unverified station contact',
     station_contact: 'to the station',
   }[budget.end];
-  const gauge = `The reserve covers ${moves(Math.max(0, units - index))}.`;
+  const gauge = `The reserve covers ${moves(available)}.`;
   const stops = budget.refills.filter(refill => refill.steps > index);
   const reachesRefillNext = stops.some(refill => refill.steps === budget.nextSteps && pointKey(refill.at) === pointKey(target));
-  const first = next === total ? `The projected route ${end} at ${position(target)} takes ${moves(total)}.`
-    : `The ${reachesRefillNext ? 'refill' : 'next planned stop'} at ${position(target)} is ${moves(next)} away.`;
-  const full = next === total ? '' : `The full projected route ${end} takes ${moves(total)}.`;
+  const reachableRefill = reachesRefillNext && next <= available;
+  const first = reachableRefill ? `The refill at ${position(target)} is reachable in ${moves(next)} with ${moves(available)} in reserve.`
+    : next === total ? `The projected route ${end} at ${position(budget.endAt ?? target)} takes ${moves(total)}.`
+      : `The ${reachesRefillNext ? 'refill' : 'next planned stop'} at ${position(target)} is ${moves(next)} away.`;
+  const full = next === total ? '' : `The full projected route ${end}${budget.endAt ? ` at ${position(budget.endAt)}` : ''} takes ${moves(total)}.`;
   const refills = stops.map(refill => {
     const rise = `the reserve is projected to rise from ${moves(refill.before)} to ${moves(refill.after)}`;
     return reachesRefillNext && refill.steps === budget.nextSteps ? `On contact, ${rise}.`
       : `At the refill at ${position(refill.at)}, ${moves(refill.steps - index)} from here, ${rise} on contact.`;
   });
-  return [first, gauge, full, ...refills].filter(Boolean).join(' ');
+  return [first, reachableRefill ? '' : gauge, full, ...refills].filter(Boolean).join(' ');
 }
 
 function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, effectKnown: boolean) {
@@ -1131,6 +1134,15 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
             const effect = await managedEffect(proposal, second);
             if (effect && !effect.matched) state.reserveContradicted = true;
             if (effect?.matched && proposal.managed.effect) {
+              if (proposal.managed.effect === 'recharge') {
+                const measurement = measureManagedRefill(first, second, proposal.managed);
+                if (measurement) {
+                  const observed = `Contact at ${position(plan.landing)} raised the movement reserve from ${moves(measurement.from)} to ${moves(measurement.to)}.`;
+                  const animation = observedTrackedRegions(frames, second, [{ label: 'Movement gauge', box: measurement.gauge }]);
+                  return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed },
+                    ...(animation ? { resolutionAnimation: animation } : {}) };
+                }
+              }
               const evidence = {
                 recharge: 'Contact restored the visible reserve.',
                 rotation: 'Contact applied the predicted rotation.',

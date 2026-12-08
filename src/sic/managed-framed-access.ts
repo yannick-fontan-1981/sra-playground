@@ -14,6 +14,7 @@ export type ManagedRouteLeg = { command: string; from: NativePoint; to: NativePo
 export type ManagedRefill = { at: NativePoint; steps: number; before: number; after: number };
 export type ManagedRouteBudget = {
   nextSteps: number; end: 'exit' | 'refill_after_color' | 'station_test' | 'station_contact';
+  endAt?: NativePoint;
   refills: readonly ManagedRefill[];
 };
 type ManagedBudgetSource = {
@@ -35,6 +36,7 @@ export function managedRouteBudget(plan: ManagedBudgetSource, nextSteps = plan.n
   return {
     nextSteps,
     end: plan.objective === 'aligned_peer' ? 'exit' : 'refill_after_color',
+    endAt: plan.conditional_path.at(-1)?.to,
     refills: plan.conditional_path.flatMap((leg, index) => leg.charge ? [{
       at: leg.to, steps: index + 1, before: leg.remaining_before, after: leg.remaining_after,
     }] : []),
@@ -84,6 +86,26 @@ export function stripUnits(rows: NativeRows, meter: Forecast) {
 
 export function reserveSteps(rows: NativeRows, reserve: FramedReserve) {
   return Math.floor(rows[reserve.row]!.slice(reserve.left, reserve.right).filter(value => value === reserve.active).length / reserve.cost);
+}
+
+export function measureManagedRefill(first: NativeRows, second: NativeRows, plan: ManagedFramedPlan) {
+  if (plan.reserveBand) {
+    const band = plan.reserveBand;
+    const from = reserveSteps(first, band), to = reserveSteps(second, band);
+    if (to > from) return { from, to, gauge: [band.left, band.row, band.right - 1, band.row] satisfies NativeBox };
+    return undefined;
+  }
+  const [axis, line, , anchor, edge] = plan.meter.measured_strip ?? [];
+  const rate = plan.meter.loss_per_step;
+  if ((axis !== 'x' && axis !== 'y') || (anchor !== 'lo' && anchor !== 'hi')
+    || !Number.isSafeInteger(line) || !Number.isSafeInteger(edge) || !Number.isSafeInteger(rate) || rate < 1) return undefined;
+  const beforeUnits = stripUnits(first, plan.meter), afterUnits = stripUnits(second, plan.meter);
+  if (!beforeUnits && plan.reserve > 0) return undefined;
+  const from = Math.floor(beforeUnits / rate), to = Math.floor(afterUnits / rate);
+  if (to <= from) return undefined;
+  const start = anchor === 'lo' ? edge : edge - afterUnits, end = start + afterUnits - 1;
+  const gauge: NativeBox = axis === 'x' ? [start, line, end, line] : [line, start, line, end];
+  return { from, to, gauge };
 }
 
 export function observeFramedReserve(first: NativeRows, second: NativeRows, surface: NativeBox, known?: FramedReserve): FramedReserve | null {
