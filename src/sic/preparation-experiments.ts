@@ -30,6 +30,7 @@ import { witnessManipulation, type Manipulation } from './return-programs.ts';
 import {newExchangeMemory,exchangeOffer,observeExchange,recordExchange,type ExchangeMemory,type ExchangeTrial} from './placed-exchange.ts';
 import { newDelayedMemory, selectDelayed, recordDelayed, type DelayedTrial, type DelayedMemory } from './distinguishing-suffix.ts';
 import type {
+  NativeBoardFocus,
   NativeCommand,
   NativeEntity,
   NativeObservation,
@@ -239,6 +240,7 @@ export type Outcome = {
   cueSearch?:Pick<CueTest,'binding'|'probe'|'target'|'routing'> & {visible:boolean};
   mobilityProbe?:ReturnType<typeof measureMobility>;
   mechanism?:ReturnType<typeof finishMechanism>;
+  cursorFocus?: readonly NativeBoardFocus[];
   unreadIndicator?:ReturnType<typeof measureUnreadIndicator>;
   witnessedPreview?:ReturnType<typeof checkWitnessedPreview>;
   occupancy?:Record<string,unknown>;
@@ -953,8 +955,10 @@ export function recordExperiment(
     op = observedCommandKey(cmd),
     effect = measureEffect(b, a, rows, next);
   const local=m.localCapacity??=newLocalMemory();
+  let cursorFocus: readonly NativeBoardFocus[] | undefined;
   const cursorResult=b.available_action_refs.includes('ACTION6')
-    ? recordCursorTrial(m.cursorSelection??=newCursorMemory(),b,a,rows,next,op,x?.cursorTrial) : undefined;
+    ? recordCursorTrial(m.cursorSelection??=newCursorMemory(),b,a,rows,next,op,x?.cursorTrial,
+      x?.cursorTrial ? focus => { cursorFocus = focus; } : undefined) : undefined;
   const sameBoard=b.level_epoch===a.level_epoch && a.levels_completed===b.levels_completed && b.state===a.state;
   const placementResult=m.landmarkMemory && sameBoard && (x?.landmark||x?.cursorTrial||m.landmarkMemory.handoff)
     ? observePlacement(m.landmarkMemory,x?.landmark,visualLayout(a,next),cursorResult,x?.cursorTrial,visualLayout(b,rows),m.cursorSelection?.pending,a.observation_ref,next):undefined;
@@ -1112,7 +1116,7 @@ export function recordExperiment(
       failed?'configuration_prediction_refuted':'configuration_observed'};
   }
   if(x.landmark)return {...out,result:a.levels_completed>b.levels_completed?'joint_placement_official':placementResult??'joint_placement_ended_at_boundary'};
-  if(x.cursorTrial)return {...out,result:cursorResult??'cursor_trial_ended_at_boundary'};
+  if(x.cursorTrial)return {...out,result:cursorResult??'cursor_trial_ended_at_boundary',...(cursorFocus ? {cursorFocus} : {})};
   if(x.condition) {
     const {result,detail}=placementReceipt(m,x.condition,edge.t,b,a);
     return {...out,result,condition:detail};
