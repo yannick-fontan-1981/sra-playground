@@ -66,10 +66,12 @@ function replayCheck(recording: Recording, landing: NativePoint) {
   const projection = projectRecordedEffects(recording, landing);
   const peers = projection.peers.filter(peer => !equal(peer.at, landing)).map(peer => peer.holding
     ? `a piece holding the contact at ${location(peer.at)}` : `a replayed piece at ${location(peer.at)}`);
+  const shared = projection.peers.filter(peer => equal(peer.at, landing)).length;
   const due = projection.due[0];
   const check = [peers.join(' and '),
     due ? `${countLabel(projection.due.length, 'exposed terrain pixel')} changing, including ${location(due.pixel)}` : ''].filter(Boolean);
-  return { check, peers, support: projection.preparedLanding?.pixel };
+  const overlap = shared ? `SIC projects ${countLabel(shared, 'recorded route')} reaching the same square on replay step ${recording.path.length}.` : '';
+  return { check, peers, overlap, support: projection.preparedLanding?.pixel };
 }
 
 function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | undefined, pulseProbe: boolean,
@@ -162,7 +164,7 @@ function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | und
     why: [reason, contactTest, dependency ?? (replay.support
       ? `This landing uses ground at ${location(replay.support)} that an earlier recording is predicted to restore.`
       : replay.peers.length ? `At replay step ${tick}, SIC expects ${replay.peers.join(' and ')} while the controlled piece lands at ${location(expected)}.`
-        : movement)].filter(Boolean).join(' '),
+        : movement), replay.overlap].filter(Boolean).join(' '),
     expected: [`Check the controlled piece at ${location(expected)}.`,
       ...(arrivesAtContact && watched ? [`Compare the connected part near ${location(watched)} before and after contact.`] : []),
       ...replay.check.map(check => `Also check for ${check}.`)].join(' '),
@@ -231,6 +233,7 @@ function recordingReturn(choice: RecordingChoice, observed: Recording, before: N
   const landing = `The controlled piece reached ${location(choice.expected)}.`;
   if (retained) return confirmed(`${landing} The distant segment stayed displaced after the piece left its contact.`);
   const projection = projectRecordedEffects(previous, choice.expected);
+  const overlaps = projection.peers.some(peer => equal(peer.at, choice.expected));
   const peers = new Map(projection.peers.filter(peer => !equal(peer.at, choice.expected)).map(peer => [positionKey(peer.at), peer]));
   const positions = [...peers.values()].map(({ at, holding }) => holding
     ? `a recorded piece at the contact at ${location(at)}` : `a recorded piece at ${location(at)}`);
@@ -238,12 +241,13 @@ function recordingReturn(choice: RecordingChoice, observed: Recording, before: N
   const opened = visibleChange.filter(change => change.after === previous.scene.body.floor);
   const details = [landing];
   if (positions.length) details.push(`Replay step ${previous.path.length} shows ${positions.join(' and ')}.`);
+  if (overlaps) details.push('A recorded route predicts the same square. The settled view shows a single footprint there.');
   if (opened.length) details.push(`${countLabel(opened.length, 'exposed pixel')} changed to floor, including ${location(opened[0]!.pixel)}.`);
   const otherChange = visibleChange.length - opened.length;
   if (otherChange) details.push(`${countLabel(otherChange, 'other exposed pixel')} changed as projected.`);
   const changedRegion = peerBounds(visibleChange.map(change => change.pixel));
   const orderedPeers = [...peers.values()].sort((a, b) => Number(b.contributesNow) - Number(a.contributesNow));
-  const animation = (changedRegion || orderedPeers.length > 0) && observedTrackedRegions(frames, after, [
+  const animation = (changedRegion || orderedPeers.length > 0 || overlaps) && observedTrackedRegions(frames, after, [
     { label: 'Controlled piece', box: box(choice.expected, previous.scene.body.size) },
     ...(changedRegion ? [{ label: 'Terrain changed during the replay', box: changedRegion }] : []),
     ...orderedPeers.slice(0, changedRegion ? 2 : 3).map(peer => ({
