@@ -673,7 +673,8 @@ function navigationChoice(proposal: Proposal, index: number): Choice {
     ...(leg.entry === undefined ? {} : { entry: leg.entry }) } : { ...proposal.choice, action: proposal.actions[index]! };
 }
 
-function explainNavigationStep({ grid, last }: State, choice: Choice, destination: number, from: number, leg?: Walk) {
+function explainNavigationStep({ grid, last }: State, choice: Choice, destination: number, from: number,
+  leg?: Walk, candidateRoute?: readonly Walk[] | null) {
   const next = leg?.target ?? choice.target, entrance = leg?.entry ?? choice.entry ?? next;
   const goal = destination === grid.goal ? 'the exit' : 'the next marked passage';
   const location = (index: number) => gridLocation(index, grid);
@@ -704,10 +705,22 @@ function explainNavigationStep({ grid, last }: State, choice: Choice, destinatio
   const reason = gap < axisDistance(from, destination, grid)
     ? `The known opening at ${location(next)} brings the piece closer to ${goal}.`
     : `The route to ${goal} uses the measured opening at ${location(next)} as a detour around the direct approach.`;
+  if (choice.uncertain && !leg) {
+    const first = candidateRoute?.[0];
+    const route = first && first.action === choice.action.action_ref && first.target === next && first.entry === choice.entry
+      ? candidateRoute : undefined;
+    const unknown = route?.filter(step => last.memory[step.target] === undefined).length;
+    const why = route && unknown ? `The model ranks routes by movement, unknown tiles and recorded danger. Its lowest-cost route to ${goal} takes ${route.length} ${route.length === 1 ? 'move' : 'moves'} through ${unknown} unverified ${unknown === 1 ? 'tile' : 'tiles'}. It starts by testing entry at ${location(entrance)}.`
+      : `Entry at ${location(entrance)} is unverified. SIC tests this step toward ${goal} before relying on it.`;
+    return {
+      why,
+      expected: `Check whether the piece enters ${location(entrance)}. A successful entry confirms this step of the route.`,
+      boardFocus: [{ label: 'Unverified entrance', box: tile(grid, entrance) },
+        { label: 'Destination of the route', box: tile(grid, destination) }],
+    };
+  }
   return {
-    why: choice.uncertain && !leg ? `It is still unclear whether the piece can enter ${location(next)} on the approach to ${goal}.`
-      : next === grid.goal ? 'The exit is the next tile on the measured route.'
-        : reason,
+    why: next === grid.goal ? 'The exit is the next tile on the measured route.' : reason,
     expected: next === grid.goal ? 'Check the piece at the marked exit and whether the game advances.'
       : `Check that the piece reaches ${location(next)} and the next part of the route stays open.`,
   };
@@ -809,7 +822,7 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         steps: actions.map((action, index) => ({ action, expected_after: choice.kind === 'move' ? tile(grid, walk[index]?.target ?? choice.target) : null,
           resolutionExplanation: explainNavigationStep(local, choice, destination, walk[index - 1]?.target ?? last.position,
-            index === 0 && conditionalExit ? undefined : walk[index]) })),
+            index === 0 && conditionalExit ? undefined : walk[index], path) })),
         sicSituationCard: { strategy: selected.id, need: 'Find a passable route to the exit', situation, evidence, agenda: entries, mode,
           triggerCard: card, actor: tile(grid, last.position), target, exit: tile(grid, grid.goal),
           obstacle: last.obstacle === null ? null : tile(grid, last.obstacle),
@@ -983,6 +996,16 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
         return { events: [], reviewEvidence: observed,
           resolutionFinding: { verdict: changedLanding ? 'refuted' : 'supported', observed },
           ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+      }
+      if (!acquired.reviewEvidence && choice.kind === 'move' && choice.uncertain && returned.position === choice.target
+        && local.last.position !== returned.position) {
+        const { grid } = local;
+        const observed = `The piece entered ${gridLocation(returned.position, grid)}. The return confirms that this step of the route is passable.`;
+        const proof = observedTrackedRegions(frames, second, [
+          { label: 'Piece before the command', box: tile(grid, local.last.position) },
+          { label: 'Observed entry', box: tile(grid, returned.position) },
+        ]);
+        return { events: [], reviewEvidence: observed, ...(proof ? { resolutionAnimation: proof } : {}) };
       }
       const revealed = choice.kind === 'pulse' ? Object.keys(returned.memory).filter(key => local.last.memory[Number(key)] === undefined).length : 0;
       const reviewEvidence = acquired.reviewEvidence ?? (choice.kind === 'pulse'

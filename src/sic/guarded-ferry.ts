@@ -192,11 +192,20 @@ export function explainGuardedFerryLeg(run: GuardedFerry, plan: readonly FerryLe
       const dropSite = next?.role === 'release' && at.held !== null ? run.ferry.cargo[at.held]?.centers[at.bank] : undefined;
       const futurePickup = next?.role === 'release' ? plan.slice(nextIndex + 1).find(step => step.role === 'take') : undefined;
       const nextPassenger = futurePickup?.expect.held == null ? undefined : name(futurePickup.expect.held);
+      const afterCrossing = next?.role === 'cross' ? plan.findIndex((step, i) => i > nextIndex && step.role !== 'move') : -1;
+      const transfer = plan[afterCrossing];
+      const crossDrop = transfer?.role === 'release' && at.held !== null ? run.ferry.cargo[at.held]?.centers[transfer.expect.bank] : undefined;
+      const crossPickup = transfer?.role === 'take' && transfer.expect.held !== null ? name(transfer.expect.held) : undefined;
+      const crossingPurpose = crossDrop ? `set down the ${onBoard} at the site centered at ${boardPixelLocation(...crossDrop)}`
+        : crossPickup ? `pick up the ${crossPickup}` : undefined;
+      const farSideMoves = afterCrossing - nextIndex - 1;
       const target = pickup ? `reach the ${pickup}` : dropSite
         ? `set down the ${onBoard} at the site centered at ${boardPixelLocation(...dropSite)}`
         : departure ? `reach the crossing departure at ${boardPixelLocation(...departure)}` : 'reach the crossing';
       const follow = nextPassenger ? ` The release frees the controlled piece to pick up the ${nextPassenger}.`
-        : next?.role === 'cross' ? ` The route crosses to the ${crossingSide(next.expect.bank)} from that row.` : '';
+        : next?.role === 'cross' && crossingPurpose ? ` From that departure, the route can cross and ${crossingPurpose}${farSideMoves
+          ? ` after ${stepCount(farSideMoves)} on the far side` : ' immediately on the far side'}.`
+          : next?.role === 'cross' ? ` The route crosses to the ${crossingSide(next.expect.bank)} from that row.` : '';
       const landing = boardPixelLocation(...leg.expect.actor);
       return {
         purpose: pickup ? `Move into reach of the ${pickup}` : onBoard ? `Move the ${onBoard} toward the next transfer point`
