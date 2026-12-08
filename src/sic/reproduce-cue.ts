@@ -352,6 +352,29 @@ function describeCueCell({ point, initial }: Pick<Cell, 'point' | 'initial'>, ro
     : `The input at ${boardLocation(point)} changed from ${colorName(initial, palette)} to ${colorName(returned, palette)} as expected.`;
 }
 
+function describePreparedCue(scene: Scene, cell: Cell | undefined, received: NativeBox, first: NativeRows, second: NativeRows,
+  frames: readonly NativeRows[], palette: readonly string[]) {
+  const previous = controlled(first, scene);
+  const dimensions = (box: NativeBox) => `${width(box)} × ${height(box)} pixels`;
+  const resized = previous && (width(previous) !== width(received) || height(previous) !== height(received));
+  const startingPoint = previous ? boardLocation(center(previous)) : undefined;
+  const endpoint = boardLocation(center(received));
+  const shape = resized ? `The piece’s footprint changed from ${dimensions(previous)} to ${dimensions(received)}.`
+    : startingPoint && startingPoint !== endpoint
+      ? `The piece moved from ${startingPoint} to ${endpoint} and kept its ${dimensions(received)} footprint.`
+      : `The prepared piece measures ${dimensions(received)} and is centered at ${endpoint}.`;
+  const previousColor = cell ? colorAt(first, cell.point) : undefined;
+  const selected = cell && previousColor !== undefined && previousColor !== colorAt(second, cell.point)
+    ? describeCueCell({ point: cell.point, initial: previousColor }, second, palette) : undefined;
+  const resolutionAnimation = observedTrackedRegions(frames, second, [
+    ...(cell ? [{ label: 'Last input of the copied pattern', box: cell.box }] : []),
+    ...(previous ? [{ label: 'Piece before the command', box: previous }] : []),
+    { label: 'Prepared piece after the command', box: received },
+  ]);
+  return { reviewEvidence: [selected, shape].filter(Boolean).join(' '),
+    ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+}
+
 function describeLinkedReturn(outcome: NonNullable<ReturnType<typeof observeLinkedCue>>, step: LinkedCueStep,
   rows: NativeRows, palette: readonly string[] = []) {
   const { run, reason } = outcome;
@@ -812,12 +835,31 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
       const cueCells = step.kind === 'observe' ? cues.map(index => local.scene.cells[index]!) : [];
       const demonstration = cueCells.length ? observedCompletionFrame(frames ?? [], local.scene.panel,
         frame => cueCells.every(({ point }) => colorAt(frame, point) !== colorAt(first, point))) : undefined;
+      if (reason === 'prepared_footprint_observed' && receiver) {
+        return { events: [], ...describePreparedCue(local.scene, step.cell, receiver, first, second, frames ?? [], after.palette ?? []), ...completion };
+      }
+      if (reason === 'cued_cell_changed' && step.cell) {
+        const { point, box } = step.cell;
+        const original = colorAt(first, point);
+        const changed = original === undefined ? undefined : describeCueCell({ point, initial: original }, second, after.palette ?? []);
+        const sample = local.cues.map(i => local.scene.cells[i]!);
+        const active = sample.filter(input => {
+          const color = colorAt(second, input.point);
+          return color !== undefined && color !== input.initial;
+        }).length;
+        const progress = `${active} of ${local.cues.length} indicated input squares now differ from their starting colors.`;
+        const focus = [{ label: 'Copied input square', box },
+          ...sample.filter(input => input.point[0] !== point[0] || input.point[1] !== point[1])
+            .map(input => ({ label: 'Other square in the sample', box: input.box }))];
+        const comparison = observedTrackedRegions(frames ?? [], second, focus);
+        return { events: [], reviewEvidence: [changed, progress].filter(Boolean).join(' '),
+          ...(comparison ? { resolutionAnimation: comparison } : {}), ...completion };
+      }
       const reviewEvidence = reason === 'animated_cue_observed'
         ? `The input panel changed at ${cues.length} squares during the demonstration. Those squares returned to their starting colors before the next command.`
-        : reason === 'prepared_footprint_observed' ? 'Completing the pattern changed the moving piece.'
-          : reason === 'cued_cell_changed' ? 'The selected input cell changed as expected.'
-            : reason === 'movement_replanned_from_return' ? 'The piece stopped short of or past the predicted position. SIC replans from the returned position.'
-              : reason === 'movement_toward_matching_region' ? 'The piece moved toward the matching region as predicted.' : undefined;
+        : reason === 'movement_replanned_from_return' ? 'The piece stopped short of or past the predicted position. SIC replans from the returned position.'
+          : reason === 'movement_toward_matching_region' && receiver
+            ? `The piece reached ${boardLocation(center(receiver))} on the approach to the matching region.` : undefined;
       return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}),
         ...(demonstration ? { resolutionAnimation: { ...demonstration, comparison: 'tracked_sites' as const,
           focus: cueCells.map(({ box }) => ({ label: 'Square highlighted in the demonstration', box })) } } : {}),

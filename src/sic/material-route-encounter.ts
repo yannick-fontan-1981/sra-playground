@@ -151,7 +151,7 @@ export function observeCombinedEncounter(step: EncounterStep, actor: Alternating
 }
 
 export function describeCombinedEncounter(step: EncounterStep, actor: AlternatingActor, rows: NativeRows,
-  frames: readonly NativeRows[], returned: EncounterMemory | null) {
+  frames: readonly NativeRows[], returned: EncounterMemory | null, previousContact?: { at: Point; floor: number | null }) {
   const focusAt = ([y, x]: Point, label: string): NativeBoardFocus =>
     ({ label, box: [x, y, x + actor.size - 1, y + actor.size - 1] });
   const pieces = alternatingOverlays(rows).filter(piece => piece.size === actor.size);
@@ -182,9 +182,18 @@ export function describeCombinedEncounter(step: EncounterStep, actor: Alternatin
   const contact = step.current.patrols.find(track => same(track.position, step.to));
   const contactText = contact && returned.patrols.length < step.current.patrols.length
     ? 'The controlled piece now covers the contacted patrol’s previous tile. A departure can reveal what remains underneath.' : '';
+  const vacated = previousContact && !same(previousContact.at, returned.at) ? previousContact : undefined;
+  const cleared = vacated && vacated.floor !== null && JSON.stringify(alternatingHistogram(rows, bounds(vacated.at, actor.size)))
+    === JSON.stringify([[vacated.floor, actor.size ** 2]]);
+  const departureText = vacated ? cleared
+    ? `Leaving ${positionName(vacated.at)} exposed the same open floor as the route. The contacted patrol is no longer on that tile.`
+    : visible(vacated.at, returned.patrolBody)
+      ? `A patrol marker is visible on the vacated tile at ${positionName(vacated.at)}. Its identity remains open.`
+      : `The controlled piece left ${positionName(vacated.at)}. The exposed tile could not be classified as open floor.` : '';
   const terrain = [focusAt(step.current.at, 'Starting position of the controlled piece'), focusAt(returned.at, 'Controlled piece after the command'),
     ...(step.measuringPatrols ? step.current.patrols.map(({ position }) => focusAt(position, `Earlier patrol position ${positionName(position)}`)) : []),
     ...patrols.map(at => focusAt(at, `Patrol marker at ${positionName(at)}`)), ...(pursuer ? [focusAt(returned.pursuer, 'Pursuing piece')] : [])];
+  if (vacated) terrain[0] = focusAt(vacated.at, 'Contact tile exposed when the controlled piece left');
   const animation = observedTrackedRegions(frames, rows, terrain);
   const phaseFrame = animation && step.measuringPatrols
     ? frames.slice(0, animation.frameIndex).findIndex(frame =>
@@ -192,6 +201,6 @@ export function describeCombinedEncounter(step: EncounterStep, actor: Alternatin
       && observesPositions(step.current, actor.size, frame)) : -1;
   const phaseText = phaseFrame >= 0 ? 'In the first image of the comparison, the controlled piece has arrived while the patrols are still at their earlier positions.' : '';
   const resolutionAnimation = animation && phaseFrame >= 0 ? { ...animation, beforeFrameIndex: phaseFrame } : animation;
-  return { reviewEvidence: [actorText, phaseText, patrolText + covered, pursuitText, contactText].filter(Boolean).join(' ').trim(),
+  return { reviewEvidence: [actorText, phaseText, patrolText + covered, pursuitText, departureText, contactText].filter(Boolean).join(' ').trim(),
     ...(resolutionAnimation ? { resolutionAnimation } : {}) };
 }

@@ -41,6 +41,7 @@ type State = { epoch: number; size: number; histogram: number[][]; samples: Move
   calibration?: Calibration; pendingContact?: Contact | null; removals?: Removal[]; guardedTransfer?: boolean;
   patrol?: PatrolMemory; patrolProfile?: number[][]; patrolGroup?: PatrolGroupMemory; guardWatch?: GuardWatch;
   pursuitProfile?: PursuitProfile; diversion?: GuardDiversion; encounter?: EncounterMemory;
+  encounterContact?: { at: AlternatingPosition; ref: string } | null;
   completed?: { readonly nextEpoch: number; readonly score: number; readonly evidence: string } };
 type Choice = { input: string; to: AlternatingBox | null; ordinary: boolean; floor: number | null;
   guarded?: boolean; contact?: boolean; patrol?: PatrolStep; patrolGroup?: PatrolGroupStep; watch?: GuardWatchStep;
@@ -57,7 +58,7 @@ const patrolPositionList = new Intl.ListFormat('en', { type: 'conjunction' });
 const moves = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
 
 function explainConnectedStep({ actor, choice }: WalkStep, label: string, options: {
-  shortest?: number; fromFrontier: boolean; repeatsMotion: boolean;
+  shortest?: number; fromFrontier: boolean; repeatsMotion: boolean; leavingContact?: AlternatingPosition;
 }) {
   if (!choice.to) return {
     why: options.fromFrontier ? 'An earlier observed move leads back to a tile with an untested input.'
@@ -72,7 +73,8 @@ function explainConnectedStep({ actor, choice }: WalkStep, label: string, option
     const { measuringPatrols, learning, current, expected } = choice.encounter;
     const predicted = expected.patrols.length ? ` The forecast places the patrols at ${patrolPositionList.format(expected.patrols.map(track => patrolPosition(track.position)))}.` : '';
     const pursuit = same(current.pursuer, expected.pursuer) ? 'stays at' : 'moves to';
-    const check = `Check that the controlled piece reaches ${target}.${predicted} Check whether the pursuer ${pursuit} ${patrolPosition(expected.pursuer)}.`;
+    const exposed = options.leavingContact ? ` Check what is visible on the previous contact tile at ${patrolPosition(options.leavingContact)}.` : '';
+    const check = `Check that the controlled piece reaches ${target}.${predicted} Check whether the pursuer ${pursuit} ${patrolPosition(expected.pursuer)}.${exposed}`;
     if (measuringPatrols) return {
       why: 'This tile is outside the observed positions, facing tiles and adjacent tiles of the guards. From there SIC can check whether the controlled piece arrives before the patrols advance.',
       expected: check,
@@ -336,6 +338,7 @@ export function createSicVerifyConnectedRoute(family = verifyConnectedRouteId): 
             shortest: choice === planned && !choice.guarded && route?.length ? route.length - index : undefined,
             fromFrontier: choice === revisit,
             repeatsMotion: choice.input === local.repeat && local.evidence.length > 0,
+            leavingContact: index === 0 && local.encounterContact?.ref === ref ? local.encounterContact.at : undefined,
           }) })),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -445,8 +448,12 @@ export function createSicVerifyConnectedRoute(family = verifyConnectedRouteId): 
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       if (choice.encounter) {
         const encounter = observeCombinedEncounter(choice.encounter, actor, second, frames, after.observation_ref);
-        state = { ...local, count: local.count + 1, stopped: !encounter, ...(encounter ? { encounter } : {}) };
-        return { events: [], ...describeCombinedEncounter(choice.encounter, actor, second, frames, encounter) };
+        const previous = local.encounterContact?.ref === before.observation_ref && same(local.encounterContact.at, choice.encounter.current.at)
+          ? { at: local.encounterContact.at, floor: choice.floor } : undefined;
+        const encounterContact = encounter && encounter.patrols.length < choice.encounter.current.patrols.length
+          ? { at: encounter.at, ref: after.observation_ref } : null;
+        state = { ...local, count: local.count + 1, stopped: !encounter, ...(encounter ? { encounter } : {}), encounterContact };
+        return { events: [], ...describeCombinedEncounter(choice.encounter, actor, second, frames, encounter, previous) };
       }
       if (choice.watch && choice.floor !== null) {
         const returned = observeGuardWatch(choice.watch, actor, first, second, choice.floor, after.observation_ref);
