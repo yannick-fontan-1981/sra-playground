@@ -4834,6 +4834,9 @@ function actorSelectionReason(offer: Offer, index: number, actor: string, h: His
   if (offer.target && offer.kind === 'test_displacement_on_withdrawal') {
     return `Select the ${actor} to test whether the object at ${boardSquare(offer.target)} follows when this piece steps away.`;
   }
+  if (offer.target && offer.kind === 'test_observed_object_interaction') {
+    return `The ${actor} can approach the object at ${boardSquare(offer.target)} using the measured controls. Select this piece to test whether contact allows entry or moves the object.`;
+  }
   const movement = follow.find(step => step.loads?.from.length && step.loads.to.length);
   if (movement?.loads) {
     const source = movement.loads.from.find(cell => !movement.loads!.to.includes(cell));
@@ -5726,7 +5729,7 @@ function describeContactObject(step: Step, offer: Offer, index: number, before: 
   const sources = projected?.from ?? priorLoads?.filter(cell => !nextLoads?.includes(cell)).map(decodeCell);
   const destinations = projected?.to ?? nextLoads?.filter(cell => !priorLoads?.includes(cell)).map(decodeCell);
   const approach = step.to && (offer.kind === 'test_displacement_on_withdrawal' || offer.kind === 'test_reachable_object_contact'
-    || offer.kind === 'test_unmeasured_command_near_object') ? offer.target : undefined;
+    || offer.kind === 'test_reachable_object_composition' || offer.kind === 'test_unmeasured_command_near_object') ? offer.target : undefined;
   const nextContact = step.loads && !projected
     ? offer.steps.slice(index + 1).map(projectedLoadChange).find(change => change?.from.length === 1)?.from[0] : undefined;
   const contact = step.reflectorMove?.from ?? step.cargoReceipt?.from ?? step.contact
@@ -5854,10 +5857,14 @@ function describeCompositionReturn(observation: NativeObservation, step: Step, o
   }
   const predicted = compositionPositions(step, shape);
   if (!predicted.size && !step.contact && !step.cargoReceipt && !step.reflectorMove && !step.loads) return undefined;
+  const predictedLanding = predicted.get(step.actor);
+  const actualLanding = after.actors.find(piece => piece.ink === step.actor)?.cell;
+  const contrastPeers = offer.kind === 'test_reachable_pressure_composition' && predictedLanding !== undefined
+    && actualLanding !== undefined && actualLanding !== predictedLanding;
   for (const piece of before.actors) {
     const actual = after.actors.find(other => other.ink === piece.ink);
     const expected = predicted.get(piece.ink);
-    if (!actual || piece.ink !== step.actor && !expected && piece.cell === actual.cell) continue;
+    if (!actual || piece.ink !== step.actor && !expected && piece.cell === actual.cell && !contrastPeers) continue;
     const outcome = piece.cell === actual.cell ? `stayed at ${boardSquare(actual.cell)}`
       : `moved from ${boardSquare(piece.cell)} to ${boardSquare(actual.cell)}`;
     findings.push(`The ${name(piece.ink)} ${outcome}.`);

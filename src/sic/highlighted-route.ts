@@ -385,7 +385,7 @@ function exitEvidence(proposal: Proposal, index: number, first: NativeRows, fram
   });
   if (partial && partial.frameIndex !== null) return { events: [],
     resolutionCompletion: { frameIndex: partial.frameIndex, bounds, effectOnly: true },
-    reviewEvidence: `The starting pattern changed. At the exit, ${matching} of the piece’s ${total} colored pixels match the projected landing. The unmatched positions keep the exit’s earlier appearance.` };
+    reviewEvidence: `The starting pattern changed. At the exit, ${matching} of the piece’s ${total} colored pixels match the projected landing. The remaining pixels retain the exit’s earlier appearance, leaving full arrival unverified.` };
   if (goal.color === memory.highlight) return { events: [], resolutionCompletion: { frameIndex: null, bounds },
     reviewEvidence: 'The board at submission shows the marked exit available as a highlighted jump. The arrival itself remains unverified in the animation.' };
   return undefined;

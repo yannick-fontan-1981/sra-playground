@@ -238,7 +238,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   recheck: { until: number; evidence: readonly string[] } | null };
 type Proposal = NativeProposal & { walkingSeries?:BoundWalkingStep[]; walkingMark?: NativePoint; source: string; candidates: string[]; expected?: string; selectedBox?: NativeBox;
   replayedInput?: { test: string; setupCommands: number };
-  rankedTravel?: { grid: ObservedTravel['grid']; actor: string; target: NativePoint; test?: 'control' | 'direction' };
+  rankedTravel?: { grid: ObservedTravel['grid']; actor: string; target: NativePoint; test?: 'control' | 'direction'; projectedLanding?: NativePoint };
   repeatedProbe?: { target: NativeBox; kind: 'marker' | 'rectangle'; comparison?: NativeBox };
   contextProbe?: { terrain?: NativeBox; actor?: NativeBox };
   landingOutline?: LandingOutline;
@@ -1766,6 +1766,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           'rankedContact' in travel && travel.rankedContact || travel.purpose === 'switch'
           || travel.purpose === 'contact' && /^ACTION[1-4]$/.test(command.action_ref) && !local.travel.moves[command.action_ref])
           ? { rankedTravel: { grid: local.travel.grid, actor: local.travel.actor, target: travel.target,
+            ...('projectedLanding' in travel && travel.projectedLanding ? { projectedLanding: travel.projectedLanding } : {}),
             ...(travel.purpose === 'switch' ? { test: 'control' as const }
               : !local.travel.moves[command.action_ref] ? { test: 'direction' as const } : {}) } } : {}),
         ...(frontierTest && comparisonExplanation && resolutionExplanation === comparisonExplanation
@@ -2560,7 +2561,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ? `The solid piece left ${panelPosition(reflected.source)} and a patterned foothold appeared at ${panelPosition(reflected.landing)}. Both positions lie ${reflected.distance} ${reflected.distance === 1 ? 'cell' : 'cells'} from the same diagonal piece on perpendicular lines.`
         : fallbackObservation ?? (!proposal.coveragePullSeries ? coverageReturn?.observed : undefined);
       const rankedTravel = !reviewEvidence && !scored && before.level_epoch === after.level_epoch && before.state === after.state && proposal.rankedTravel
-        ? reviewRankedTravel(proposal.rankedTravel.grid, proposal.rankedTravel.actor, proposal.rankedTravel.target, rows, afterRows, frames ?? [], proposal.rankedTravel.test)
+        ? reviewRankedTravel(proposal.rankedTravel.grid, proposal.rankedTravel.actor, proposal.rankedTravel.target, rows, afterRows, frames ?? [],
+          proposal.rankedTravel.test, proposal.rankedTravel.projectedLanding)
         : undefined;
       if (rankedTravel) reviewEvidence = rankedTravel.reviewEvidence;
       if (proposal.panel && action.startsWith('ACTION6:')) {
@@ -2722,7 +2724,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ? observeRepeatedClick(proposal.repeatedProbe, rows, afterRows) : undefined;
       if (!completion) reviewEvidence ??= repeated?.observed ?? observeSharedTrialReturn(before, after, command, rows, afterRows);
       const repeatedAnimation = repeated ? observedTrackedRegions(frames ?? [], afterRows, repeated.focus) : undefined;
-      const resolutionFinding = !completion ? markerFinding ?? checkPanelToolMove(proposal, rows, afterRows) : undefined;
+      const resolutionFinding = !completion ? markerFinding ?? checkPanelToolMove(proposal, rows, afterRows)
+        ?? rankedTravel?.resolutionFinding : undefined;
       const outline = proposal.landingOutline;
       const peer = proposal.landingPeer;
       const crossingSites = reflected ? [

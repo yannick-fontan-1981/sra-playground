@@ -441,7 +441,8 @@ function sameLanding(first: NativeRows, second: NativeRows, { at, pitch, floor, 
 }
 
 function reviewFramedArrival(first: NativeRows, returned: NativeRows, frames: readonly NativeRows[], body: Body,
-  landing: NativePoint, plan: Plan, managed: ManagedFramedPlan | undefined, reserveBand?: FramedReserve, effect?: string) {
+  landing: NativePoint, plan: Plan, managed: ManagedFramedPlan | undefined, reserveBand?: FramedReserve, effect?: string,
+  surface?: NativeBox | null) {
   const { at, pitch } = body;
   const prior = pixelsAt(first, at, pitch), endpoint = pixelsAt(returned, landing, pitch);
   const sameMotif = prior.length === endpoint.length && endpoint.every((ink, index) => ink === prior[index]);
@@ -451,11 +452,15 @@ function reviewFramedArrival(first: NativeRows, returned: NativeRows, frames: re
     from: reserveSteps(first, reserveBand), to: reserveSteps(returned, reserveBand),
     gauge: [reserveBand.left, reserveBand.row, reserveBand.right - 1, reserveBand.row] satisfies NativeBox,
   };
-  const reserve = gauge && (gauge.from === gauge.to ? `The gauge still covers ${moves(gauge.to)}.`
-    : `The gauge changed from ${moves(gauge.from)} to ${moves(gauge.to)}.`);
+  const candidate = !gauge && surface ? observeFramedReserve(first, returned, surface) : undefined;
+  const reserve = gauge ? (gauge.from === gauge.to ? `The gauge still covers ${moves(gauge.to)}.`
+    : `The gauge changed from ${moves(gauge.from)} to ${moves(gauge.to)}.`)
+    : candidate ? `A color strip below the board lost ${candidate.cost} active ${candidate.cost === 1 ? 'pixel' : 'pixels'}. Its link to the movement reserve remains open.` : undefined;
   const focus = [{ label: 'Tracked piece before the command', box: footprint(at, pitch) },
     { label: 'Observed position of the tracked piece', box: footprint(landing, pitch) }];
   if (gauge) focus.push({ label: 'Movement gauge', box: gauge.gauge });
+  else if (candidate) focus.push({ label: 'Color strip that changed',
+    box: [candidate.left, candidate.row, candidate.right - 1, candidate.row] });
   return { events: [], reviewEvidence: [arrival, effect, testedExit && 'After the contact, the game stayed on this level.', reserve]
     .filter(Boolean).join(' '),
     resolutionAnimation: observedTrackedRegions(frames, returned, focus) };
@@ -1269,7 +1274,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
                 exit: 'Contact advanced the level.',
               };
               return reviewFramedArrival(first, second, frames, body, plan.landing, plan, proposal.managed, state.reserveBand,
-                evidence[proposal.managed.effect]);
+                evidence[proposal.managed.effect], proposal.surface);
             }
           } else if (!state.rotation && proposal.pair && !plan.contact && key === pointKey(plan.target)) {
             const [next] = await morphologyPairs(second, 'eligible_components');
@@ -1277,7 +1282,8 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
               pixelsAt(first, plan.landing, pitch), after.observation_ref);
             if (rotation) state.rotation = rotation;
           }
-          return reviewFramedArrival(first, second, frames, body, plan.landing, plan, proposal.managed, state.reserveBand);
+          return reviewFramedArrival(first, second, frames, body, plan.landing, plan, proposal.managed, state.reserveBand, undefined,
+            proposal.surface);
         } else {
           const displaced = frames.length > 1 ? observedTransport(first, second, state.body, plan.landing) : null;
           if (displaced) {

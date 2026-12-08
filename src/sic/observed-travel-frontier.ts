@@ -15,7 +15,7 @@ export type ObservedTravel = { grid: Grid; actor: string | null; supports: strin
   completed: string[]; switches: Record<string, string | null>; pendingSelection?: string; refs: string[]; stalled: number };
 export type TravelTrial = { approach?: WalkingStep[]; command: NativeCommand; target: NativePoint; evidence: string[];
   purpose: 'approach' | 'contact' | 'switch' | 'select' | 'approach_object' | 'separate_object'; experiment?: string;
-  rankedContact?: true;
+  rankedContact?: true; projectedLanding?: NativePoint;
   explanation?: { why: string; expected: string } };
 export type MarkContact = { command: NativeCommand; target: string; expected: string; evidence: string[] };
 
@@ -286,7 +286,7 @@ export function observedTravelActor(travel: ObservedTravel | undefined, rows: Na
 }
 
 export function reviewRankedTravel(grid: Grid, actor: string, target: NativePoint, before: NativeRows, after: NativeRows,
-  frames: readonly NativeRows[], test?: 'control' | 'direction') {
+  frames: readonly NativeRows[], test?: 'control' | 'direction', projectedLanding?: NativePoint) {
   const initial = read(before, grid), returned = read(after, grid);
   const { pieces: starts } = initial, { pieces: arrivals } = returned;
   const left = starts.filter(piece => !arrivals.includes(piece));
@@ -307,14 +307,18 @@ export function reviewRankedTravel(grid: Grid, actor: string, target: NativePoin
   }).sort((a, b) => distance(a, target) - distance(b, target)) : [];
   const floor = open[0];
   const access = floor ? ` The square at ${travelSquare(grid, floor)} took on the mapped floor color. Entry remains a separate test.`
-    : test === 'control' && arrival !== tested ? ' A newly open square on the route remains unverified.' : '';
+    : test === 'control' && arrival !== tested ? ' Access beyond this landing remains to be tested.' : '';
   const box = ([x, y]: NativePoint): NativeBox => [x, y, x + grid.pitch - 1, y + grid.pitch - 1];
   const focus = [{ label: 'Starting position', box: box(point(actor)) },
     ...(arrival && actor !== arrival ? [{ label: 'Observed arrival', box: box(point(arrival)) }] : []),
     ...(test !== 'direction' && arrival !== tested ? [{ label: 'Planned test square', box: box(target) }] : []),
     ...(floor ? [{ label: 'Square with newly visible floor color', box: box(floor) }] : [])];
   const animation = observedTrackedRegions(frames, after, focus);
-  return { reviewEvidence: movement + contact + access, animation };
+  const observed = movement + contact + access;
+  const resolutionFinding = projectedLanding ? {
+    verdict: !arrival ? 'undecided' as const : arrival === key(projectedLanding) ? 'supported' as const : 'refuted' as const, observed,
+  } : undefined;
+  return { reviewEvidence: observed, animation, resolutionFinding };
 }
 
 export function observeTravel(previous: ObservedTravel | undefined, before: NativeRows, after: NativeRows,
@@ -503,6 +507,7 @@ export function chooseTravelTrial(state: ObservedTravel | undefined, rows: Nativ
         ? `The measured directions give a route to the visible mark at ${destination}. A reachable mark takes priority over testing an unconfirmed landing.`
         : `SIC chooses ${destination} as the next place to test. ${score}${comparison}`;
     return { approach, command: active.first, target,
+      ...(reuse ? { projectedLanding: point(reuse) } : {}),
       ...(rankedContact ? { rankedContact: true as const } : {}),
       purpose: active.first === switchCommand ? 'switch' : active.goal ? 'approach' : 'contact', evidence,
       explanation: { why, expected: reuse
