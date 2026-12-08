@@ -6,7 +6,7 @@ import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.t
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
-import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
+import { describeAxisTranslation, maximumCommittedActions, unchangedOutside } from './plan-step.ts';
 import { observedCommandLabel } from './public-command-label.ts';
 import { beginRecording, chooseRecording, compareRecordedFirstMove, firstRecordedRouteSupport, linkedTransfers, needsTransferPulse, observeRecording, openSupports,
   projectRecordedEffects, recordingActor, recordingPulseEvidence, replaySprites,
@@ -69,7 +69,7 @@ function replayCheck(recording: Recording, landing: NativePoint) {
   const due = projection.due[0];
   const check = [peers.join(' and '),
     due ? `${countLabel(projection.due.length, 'exposed terrain pixel')} changing, including ${location(due.pixel)}` : ''].filter(Boolean);
-  return { check, support: projection.preparedLanding?.pixel, hasRecordings: projection.peers.length > 0 };
+  return { check, peers, support: projection.preparedLanding?.pixel };
 }
 
 function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | undefined, pulseProbe: boolean,
@@ -142,6 +142,12 @@ function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | und
     reason = `With the recorded routes in place, the controlled piece heads to ${goal} with ${remaining} left.`;
   }
   const support = firstRecordedRouteSupport(recording);
+  const origin = recording.path.at(-1);
+  const input = choice.command.action_ref;
+  const vector = recording.vectors[input];
+  const displacement = origin && vector && equal(add(origin, vector), expected) ? describeAxisTranslation(origin, expected) : null;
+  const movementRef = displacement ? recording.controlEvidence?.[input] : undefined;
+  const movement = displacement ? `${observedCommandLabel(input) ?? input} was measured to move the piece ${displacement}. From ${location(origin!)}, that reaches ${location(expected)}.` : '';
   const watched = recording.node?.peer_support[0];
   const arrivesAtContact = !!recording.node && equal(expected, destination);
   const contactTest = watched && (arrivesAtContact || !choiceBasis || recording.route.length === choiceBasis.moves)
@@ -152,11 +158,11 @@ function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | und
       : `That landing uses floor opened when the recorded piece reaches ${location(support.contact)} on step ${support.atStep}.`);
   return {
     ...(recentCrossing && !recording.node ? { purpose: 'Continue from the verified crossing to the destination', primaryEvidence: recentCrossing.ref }
-      : support?.ref ? { primaryEvidence: support.ref } : {}),
+      : support?.ref ? { primaryEvidence: support.ref } : movementRef ? { primaryEvidence: movementRef } : {}),
     why: [reason, contactTest, dependency ?? (replay.support
       ? `This landing uses ground at ${location(replay.support)} that an earlier recording is predicted to restore.`
-      : replay.hasRecordings ? `This landing fits the measured geometry and the recorded pieces’ positions on step ${tick}.`
-        : 'The next landing follows the geometry and direction commands already measured.')].filter(Boolean).join(' '),
+      : replay.peers.length ? `At replay step ${tick}, SIC expects ${replay.peers.join(' and ')} while the controlled piece lands at ${location(expected)}.`
+        : movement)].filter(Boolean).join(' '),
     expected: [`Check the controlled piece at ${location(expected)}.`,
       ...(arrivesAtContact && watched ? [`Compare the connected part near ${location(watched)} before and after contact.`] : []),
       ...replay.check.map(check => `Also check for ${check}.`)].join(' '),
@@ -236,11 +242,13 @@ function recordingReturn(choice: RecordingChoice, observed: Recording, before: N
   const otherChange = visibleChange.length - opened.length;
   if (otherChange) details.push(`${countLabel(otherChange, 'other exposed pixel')} changed as projected.`);
   const changedRegion = peerBounds(visibleChange.map(change => change.pixel));
-  const animation = changedRegion && observedTrackedRegions(frames, after, [
+  const orderedPeers = [...peers.values()].sort((a, b) => Number(b.contributesNow) - Number(a.contributesNow));
+  const animation = (changedRegion || orderedPeers.length > 0) && observedTrackedRegions(frames, after, [
     { label: 'Controlled piece', box: box(choice.expected, previous.scene.body.size) },
-    { label: 'Terrain changed during the replay', box: changedRegion },
-    ...[...peers.values()].filter(peer => peer.contributesNow).map(peer => ({
-      label: peer.holding ? 'Replayed piece holding the contact' : 'Replayed piece at the recorded shift',
+    ...(changedRegion ? [{ label: 'Terrain changed during the replay', box: changedRegion }] : []),
+    ...orderedPeers.slice(0, changedRegion ? 2 : 3).map(peer => ({
+      label: peer.holding ? 'Replayed piece holding the contact'
+        : peer.contributesNow ? 'Replayed piece at the recorded shift' : 'Replayed piece at this step',
       box: box(peer.at, previous.scene.body.size),
     })),
   ]);
@@ -348,7 +356,8 @@ async function proposeRecording(observation: NativeObservation, rows: NativeRows
     : auxiliary && recording.paths.length === scene.slots.length - 1 ? 'Cross while the other piece is expected to hold the passage open'
     : recording.node ? 'Reach another contact while checking the replayed paths'
       : 'Reach the receiver while the recorded contacts keep the passages open';
-  const evidence: [string, ...string[]] = [ref, ...new Set([...recording.paths.flatMap(item => item.evidence), ...recording.evidence]
+  const evidence: [string, ...string[]] = [ref, ...new Set([...recording.paths.flatMap(item => item.evidence), ...recording.evidence,
+    ...Object.values(recording.controlEvidence ?? {})]
     .filter(item => item !== ref))];
   const parent = 'G_official_completion';
   const objective = { kind: 'coordinate_recorded_contributions_to_access_receiver', scope: ref.split(':revision:', 1)[0]!,
@@ -400,11 +409,11 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
       if (scene.slots.length > 2) {
         let current: Recording | null = null;
         if (recording?.epoch === epoch - 1 && !recording.stopped) {
-          current = beginRecording(scene, epoch, recording.vectors, recording.phase, recording.evidence, rows, observation);
+          current = beginRecording(scene, epoch, recording.vectors, recording.phase, recording.evidence, rows, observation, recording.controlEvidence);
         } else if (state?.epoch === epoch - 1 && state.replay && !state.stopped && state.scene.body.quantum === scene.body.quantum) {
           const evidence = [state.phaseEvidence, ...Object.values(state.controlEvidence ?? {}), ...state.evidence]
             .filter((ref): ref is string => !!ref);
-          current = beginRecording(scene, epoch, state.controls, state.replay, [...new Set(evidence)], rows, observation);
+          current = beginRecording(scene, epoch, state.controls, state.replay, [...new Set(evidence)], rows, observation, state.controlEvidence);
         }
         return current && decide ? proposeRecording(observation, rows, current, decide, execution, family) : null;
       }
@@ -652,7 +661,10 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       if (isRecorded(proposal)) {
         const choice = proposal.recordingChoice, observed = observeRecording(choice, after, first, second, frames);
-        recording = observed ?? { ...choice.recording, stopped: true };
+        const prior = choice.recording, from = prior.path.at(-1), to = observed?.path.at(-1), vector = prior.vectors[command.action_ref];
+        recording = observed && choice.intent === 'move' && !choice.entry && from && to && vector && equal(add(from, vector), to)
+          ? { ...observed, controlEvidence: { ...prior.controlEvidence, [command.action_ref]: after.observation_ref } }
+          : observed ?? { ...prior, stopped: true };
         return completion ?? (observed ? recordingReturn(choice, observed, first, second, frames) : { events: [] });
       }
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local;

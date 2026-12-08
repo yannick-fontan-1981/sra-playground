@@ -117,14 +117,20 @@ function mechanismExplanation(trial: NonNullable<Experiment['mechanism']>, offse
   if (!step) return undefined;
   const actor = previewPosition(step.to);
   if (step.stage === 'move') {
-    const later = plan.steps.slice(index).find(next => next.stage !== 'move');
+    const remaining = plan.steps.slice(index);
+    const nextTest = remaining.findIndex(next => next.stage !== 'move');
+    const later = remaining[nextTest];
     if (!later) return undefined;
     const destination = previewPosition(later.p);
+    const walk = remaining.slice(0, nextTest);
+    const pixels = [step.p, ...walk.map(leg => leg.to)].map(([x, y]) => [Math.floor(x / 2), Math.floor(y / 2)] as const);
     const access = plan.arrival ? ` The planned placement prepares an access test at ${previewPosition(plan.arrival)}.` : '';
+    const setup = `This is the first of ${walk.length} ${walk.length === 1 ? 'remaining approach move' : 'remaining approach moves'} before the test.`;
     return {
-      why: later.stage === 'write' ? `Approach ${destination} to test moving the part at ${previewPosition(later.c)} to ${previewPosition(later.placed)}.${access}`
-        : `Reach ${destination} to test the next command in this prepared arrangement.`,
+      why: later.stage === 'write' ? `Approach ${destination} to test moving the part at ${previewPosition(later.c)} to ${previewPosition(later.placed)}. ${setup}${access}`
+        : `Reach ${destination} to test the next command in this prepared arrangement. ${setup}`,
       expected: `Check whether the controlled piece reaches ${actor} and the part stays at ${previewPosition(step.c)}.`,
+      ...(pixels.length <= 256 ? { projectedPaths: { destination: `Position for the test at ${destination}`, paths: [pixels] } } : {}),
     };
   }
   if (step.stage === 'write') {

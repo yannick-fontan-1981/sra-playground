@@ -19,6 +19,7 @@ type Contribution = { readonly path: readonly NativePoint[]; readonly contact: N
   readonly evidence: readonly string[]; readonly prepared?: TimedPreparation; readonly preparations?: readonly TimedPreparation[]; readonly pulse?: Pulse };
 type Step = { readonly input: string; readonly position: NativePoint; readonly entry?: NativePoint };
 export type Recording = { readonly epoch: number; readonly scene: RecordingScene; readonly vectors: Readonly<Record<string, NativePoint>>;
+  readonly controlEvidence?: Readonly<Record<string, string>>;
   readonly phase: string; readonly paths: readonly Contribution[]; readonly path: readonly NativePoint[];
   readonly node: Node | null; readonly route: readonly Step[]; readonly pending: readonly Change[]; readonly evidence: readonly string[];
   readonly contactChoice?: { readonly reachable: number; readonly moves: number; readonly alternative?: number;
@@ -325,7 +326,8 @@ function measureTransferPlan(scene: RecordingScene, rows: NativeRows, observatio
 }
 
 export function beginRecording(scene: RecordingScene, epoch: number, vectors: Readonly<Record<string, NativePoint>>,
-  phase: string, evidence: readonly string[], rows: NativeRows, observation?: NativeObservation): Recording | null {
+  phase: string, evidence: readonly string[], rows: NativeRows, observation?: NativeObservation,
+  controlEvidence?: Recording['controlEvidence']): Recording | null {
   const valid = Object.entries(vectors).filter(([input, [x, y]]) => input !== phase &&
     (x === 0 || y === 0) && Math.abs(x) + Math.abs(y) === scene.body.quantum);
   if (new Set(valid.map(([, delta]) => key(delta))).size !== 4 || !evidence.length) return null;
@@ -337,6 +339,7 @@ export function beginRecording(scene: RecordingScene, epoch: number, vectors: Re
     ? measureLane(scene, rows, observation, preparations, valid.map(([, delta]) => delta)) : null;
   return { scene: recordingScene, epoch, phase, vectors: Object.fromEntries(valid), paths: [], path: [scene.body.start],
     node: null, route: [], pending: [], evidence, stopped: false,
+    ...(controlEvidence ? { controlEvidence } : {}),
     ...(transferPlan ?? lane ?? (preparations.length > 1 ? { preparations }
       : preparations.length === 1 && !scene.transfer ? { preparation: preparations[0]! } : {})) };
 }
