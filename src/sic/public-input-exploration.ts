@@ -52,7 +52,7 @@ import { admitFieldCarry, assessFieldResourceLoss, checkFieldCarryReturn, descri
   fieldResourceRestored, observeFieldCarry, observeFieldCarryCompletion, observeFieldConsumption, planFieldCarry, planFieldRecoveryProbe,
   type FieldCarryMemory, type FieldCarryPlan, type FieldResourceConsumption,
   type FieldResourceLoss } from './observed-field-carry.ts';
-import { assessExchange, chooseExchange, describeBoundExchangeReturn, describeExchangeSeriesReturn, explainBoundExchangeStep,
+import { assessExchange, chooseExchange, describeBoundExchangeReturn, describeExchangeSeriesReturn, exchangeReturnAnimation, explainBoundExchangeStep,
   explainExchangeSeriesStep, explainExchangeTrialStep, matchesBoundExchange, matchesExchangeSeries, observeExchange, observeExchangeArrival, observeExchangeThreat,
   observeLocalExchangeArrival, planBoundExchange, rememberExchangeVictory, witnessedExchangeStep, type BoundExchange, type BoundExchangePlan, type ExchangePlan, type ExchangeThreat,
   type ExchangeTransfer, type ObservedExchange } from './observed-exchange.ts';
@@ -1513,6 +1513,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const exchangePlan = selectedExchange && {
         command: selectedExchange.command, goal: selectedExchange.goal, focus: selectedExchange.focus, subjects: selectedExchange.subjects,
         ...(selectedExchange.partner ? { partner: selectedExchange.partner } : {}), prediction: selectedExchange.prediction, evidence: selectedExchange.evidence,
+        route: selectedExchange.route,
       };
       const exchangeExplanation = exchangePlan && local.travel ? explainExchangeTrialStep(exchangePlan, local.travel.grid, proof) : undefined;
       const walkTarget = approach?.target.marker ?? contact?.target.box;
@@ -1543,7 +1544,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
             expected: `Check the piece at ${panelPosition(step.to)} and watch for any change to the visible controls.`, evidence: proof },
         } : {}) }))
         : exchangeSeries ? exchangeSeries.steps.map((step, index) => ({ action: { action_ref: step.command, data: {} }, expected_after: visibleCellBox(step.pose.actor),
-          resolutionExplanation: explainExchangeSeriesStep(exchangeSeries, index, proof) }))
+          resolutionExplanation: explainExchangeSeriesStep(exchangeSeries, index, proof, exchangePlan) }))
         : (pushSeries ?? pullSeries?.steps ?? contactSeries?.steps)?.map((step, index) => ({
           action: step.command, expected_after: visibleCellBox(step.after.actor),
           ...((pushSeries || pullSeries) && selectedCoverage && local.travel ? {
@@ -2183,8 +2184,12 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         enterEpoch(before.level_epoch);
         if (after.levels_completed === before.levels_completed) {
           const witnessed = witnessedExchangeStep(boundExchange, index, afterRows, after.observation_ref);
-          if (witnessed) state.exchangeBinding = witnessed;
-          else {
+          if (witnessed) {
+            state.exchangeBinding = witnessed;
+            const previous = boundExchange.steps[index - 1]?.after ?? boundExchange.pose;
+            const animation = exchangeReturnAnimation(previous, witnessed.pose, boundExchange.roles.grid.pitch, afterRows, frames ?? []);
+            if (animation) return { events: [], resolutionAnimation: animation };
+          } else {
             delete state.exchangeBinding;
             state.exchangeRefuted = true;
           }
@@ -2254,6 +2259,17 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const coverageReturn = !scored && before.level_epoch === after.level_epoch && before.state === after.state
         && (proposal.coveragePlacement || proposal.checkCoverageExit || proposal.coveragePushSeries || proposal.coveragePullSeries)
         ? reviewCoverageMovement(state.coverage, state.travel, rows, afterRows, frames ?? []) : undefined;
+      const exchangeSeries = proposal.exchangeSeries;
+      const exchangeStep = exchangeSeries?.steps[index];
+      let exchangeAnimation: ReturnType<typeof exchangeReturnAnimation>;
+      if (!scored && before.level_epoch === after.level_epoch && before.state === after.state) {
+        if (exchangeSeries && exchangeStep && matchesExchangeSeries(exchangeSeries, exchangeStep.pose, afterRows)) {
+          exchangeAnimation = exchangeReturnAnimation(exchangeSeries.steps[index - 1]?.pose ?? exchangeSeries.start,
+            exchangeStep.pose, exchangeSeries.grid.pitch, afterRows, frames ?? []);
+        } else if (!exchangeSeries && proposal.exchangePlan) {
+          exchangeAnimation = assessExchange(state.exchange, state.travel, rows, afterRows, proposal.exchangePlan, frames ?? [])?.animation;
+        }
+      }
       const coverageCompletion = proposal.checkCoverageExit && scored
         ? observeCoverageCompletion(state.coverage, state.travel, command, rows, frames ?? []) : undefined;
       const carryCompletion = carry && scored ? observeFieldCarryCompletion(carry, index, rows, frames ?? []) : undefined;
@@ -2687,9 +2703,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         { label: 'Piece whose selection was tested', box: peer.candidate },
       ] : [];
       const crossingAnimation = crossingSites.length ? observedTrackedRegions(frames ?? [], afterRows, crossingSites) : undefined;
-      const checkedAnimation = coverageReturn?.animation ?? crossingAnimation ?? repeatedAnimation ?? markerAnimation ?? retestAnimation ?? rankedTravel?.animation
+      const checkedAnimation = exchangeAnimation ?? coverageReturn?.animation ?? crossingAnimation ?? repeatedAnimation ?? markerAnimation ?? retestAnimation ?? rankedTravel?.animation
         ?? (fallbackObservation && proposal.fallbackProjection ? observeFallbackAnimation(proposal.fallbackProjection, afterRows, frames ?? []) : undefined);
-      const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation && !crossingAnimation && !coverageReturn?.animation
+      const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation && !crossingAnimation && !coverageReturn?.animation && !exchangeAnimation
           && before.level_epoch === after.level_epoch && before.state === after.state && before.frame_hash !== after.frame_hash
           && /^ACTION[1-4]$/.test(command.action_ref)
         ? observeMeasuredProfileDirection(before, command, rows, afterRows, frames ?? [])
