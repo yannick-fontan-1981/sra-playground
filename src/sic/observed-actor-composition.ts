@@ -4491,6 +4491,24 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
       revision: { observationRef: offer.alternativeTo.evidence, explanation: 'The new plan takes a different sequence of commands before the unverified step.' },
     };
   }
+  if (step.loadHeldTrial) {
+    const { cargo, landing } = step.loadHeldTrial;
+    return { mode: 'measurement',
+      why: `A measured push can put the object at ${boardSquare(cargo)} onto the marked square at ${boardSquare(landing)}. That mark resembles a control seen earlier. Check whether an object can hold it and change a distant passage.`,
+      expected: `Compare the object’s appearance at ${boardSquare(landing)} and look for a passage that changes away from the contact.`,
+      ...(offer.evidence?.length ? { evidence: offer.evidence, primaryEvidence: offer.evidence[0] } : {}) };
+  }
+  if (offer.kind === 'measure_gate_retained_after_actor_leaves' && h.loadHeldGate && landing) {
+    const { control, site, evidence } = h.loadHeldGate;
+    const shape = h.shape;
+    return { mode: 'measurement',
+      why: `An earlier push put an object on the control at ${boardSquare(control)} and the passage at ${boardSquare(site)} opened. The ${actor} can take a measured step to ${landing}, farther from the control, to test whether the object keeps the passage open as the piece moves away.`,
+      expected: `Check the ${actor} at ${landing}, the object on the control and the open appearance of the passage.`,
+      evidence, primaryEvidence: evidence.at(-1),
+      ...(shape ? { boardFocus: [actorCellFocus(shape, step.from, 'Piece before moving away'),
+        actorCellFocus(shape, control, 'Control occupied by an object'),
+        actorCellFocus(shape, site, 'Passage that opened after the push')], retainDecisionBoard: true } : {}) };
+  }
   if (offer.controlCheck && !step.revisionGate) {
     const { control, passage } = offer.controlCheck;
     const aim = `The mark at ${boardSquare(control)} shares a color with the passage at ${boardSquare(passage)}. SIC needs to test whether occupying the mark changes that passage.`;
@@ -5682,6 +5700,27 @@ function observedControlChange(step: Step, offer: Offer, before: Scene, after: S
   return { observed: findings.join(' '), focus };
 }
 
+function observedHeldPassage(observation: NativeObservation, step: Step, offer: Offer, after: Scene, h: History): CompositionReturn | undefined {
+  const held = h.loadHeldGate, shape = h.shape;
+  if (!held || !shape) return undefined;
+  const placed = step.loadHeldTrial && held.evidence.at(-1) === observation.observation_ref;
+  const departed = offer.kind === 'measure_gate_retained_after_actor_leaves';
+  if (!placed && !departed) return undefined;
+  const onControl = tileKey(after.tiles.get(held.control)) === held.weight;
+  const appearance = tileKey(after.tiles.get(held.site));
+  const open = appearance === held.open, closed = appearance === h.gateGlyphs?.[held.site]?.closed;
+  const retained = departed && held.retained === observation.observation_ref;
+  const control = onControl ? `The tracked object is on the control at ${boardSquare(held.control)}.`
+    : `The object’s position on the control at ${boardSquare(held.control)} remains unverified.`;
+  const passage = open ? `The passage at ${boardSquare(held.site)} ${placed ? 'shows its newly opened appearance'
+    : retained ? 'kept its open appearance as the piece moved away' : 'shows the measured open appearance'}.`
+    : closed ? `The passage at ${boardSquare(held.site)} shows its closed appearance.`
+      : `The open appearance of the passage at ${boardSquare(held.site)} remains unverified.`;
+  return { observed: `${control} ${passage}`,
+    focus: [actorCellFocus(shape, held.control, 'Control after the command'),
+      actorCellFocus(shape, held.site, 'Passage after the command')] };
+}
+
 function describeCompositionReturn(observation: NativeObservation, step: Step, offer: Offer, index: number, before: Scene, after: Scene,
   shape: Shape, h: History): CompositionReturn | undefined {
   if (offer.battery || step.transport || step.supportTrial || step.subjectTrial) return undefined;
@@ -5716,7 +5755,8 @@ function describeCompositionReturn(observation: NativeObservation, step: Step, o
       focus.push(actorCellFocus(shape, expected, `Predicted position of the ${name(piece.ink)}`));
     }
   }
-  for (const result of [describeContactObject(step, offer, index, before, after, shape), observedControlChange(step, offer, before, after, h)]) {
+  for (const result of [describeContactObject(step, offer, index, before, after, shape), observedControlChange(step, offer, before, after, h),
+    observedHeldPassage(observation, step, offer, after, h)]) {
     if (!result) continue;
     findings.push(result.observed);
     focus.push(...result.focus);
