@@ -49,7 +49,7 @@ import { matchesPullCircuit, observePullCircuitBinding, planPullCircuit, provesP
 import { describeCoveragePullReturn, describePullCircuitReturn, explainCoverageMovementStep, explainPullCircuitStep,
   observePullCircuitCompletion, observePullCircuitInteraction } from './pull-circuit-explanation.ts';
 import { admitFieldCarry, assessFieldResourceLoss, checkFieldCarryReturn, describeFieldCarryReturn, explainFieldCarrySteps,
-  fieldResourceRestored, observeFieldCarry, observeFieldCarryCompletion, observeFieldConsumption, planFieldCarry, planFieldRecoveryProbe,
+  fieldResourceRestored, observeFieldCarry, observeFieldCarryAnimation, observeFieldCarryCompletion, observeFieldConsumption, planFieldCarry, planFieldRecoveryProbe,
   type FieldCarryMemory, type FieldCarryPlan, type FieldResourceConsumption,
   type FieldResourceLoss } from './observed-field-carry.ts';
 import { assessExchange, chooseExchange, describeBoundExchangeReturn, describeExchangeSeriesReturn, exchangeReturnAnimation, explainBoundExchangeStep,
@@ -2166,8 +2166,12 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
     async record(before, after, command, rows, afterRows, proposal, index, frames) {
       acquireFieldCarry(before, after, command, rows, afterRows, proposal.fieldCarryPlan?.marks);
       const carry = proposal.fieldCarryPlan;
+      let carryAnimation: ReturnType<typeof observeFieldCarryAnimation>;
       if (carry && !carry.observe && before.level_epoch === after.level_epoch) {
         const matched = checkFieldCarryReturn(carry, index, rows, afterRows);
+        if (matched && before.state === after.state && before.levels_completed === after.levels_completed) {
+          carryAnimation = observeFieldCarryAnimation(carry, index, rows, afterRows, frames ?? []);
+        }
         enterEpoch(before.level_epoch);
         if (carry.bridge?.probeAt === index) {
           if (!carry.bridge.linked || !matched) {
@@ -2703,9 +2707,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         { label: 'Piece whose selection was tested', box: peer.candidate },
       ] : [];
       const crossingAnimation = crossingSites.length ? observedTrackedRegions(frames ?? [], afterRows, crossingSites) : undefined;
-      const checkedAnimation = exchangeAnimation ?? coverageReturn?.animation ?? crossingAnimation ?? repeatedAnimation ?? markerAnimation ?? retestAnimation ?? rankedTravel?.animation
+      const checkedAnimation = carryAnimation ?? exchangeAnimation ?? coverageReturn?.animation ?? crossingAnimation ?? repeatedAnimation ?? markerAnimation ?? retestAnimation ?? rankedTravel?.animation
         ?? (fallbackObservation && proposal.fallbackProjection ? observeFallbackAnimation(proposal.fallbackProjection, afterRows, frames ?? []) : undefined);
-      const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation && !crossingAnimation && !coverageReturn?.animation && !exchangeAnimation
+      const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation && !crossingAnimation && !coverageReturn?.animation && !exchangeAnimation && !carryAnimation
           && before.level_epoch === after.level_epoch && before.state === after.state && before.frame_hash !== after.frame_hash
           && /^ACTION[1-4]$/.test(command.action_ref)
         ? observeMeasuredProfileDirection(before, command, rows, afterRows, frames ?? [])
