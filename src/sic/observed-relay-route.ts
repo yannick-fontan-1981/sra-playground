@@ -3,6 +3,7 @@ import type { NativeCommand, NativeFamily, NativeObservation, NativePoint, Nativ
 import { currentRelayControl, inferRelayBindings, planRelayRoute, readRelayScene, recordRelayCalibration, relayPhase, relaySelection, retainScoredRelay, sameRelayLayout,
   type RelayCalibration, type RelayLeg, type RelayRoute, type RelayScene, type RelayWitness } from './relay-configuration.ts';
 import { sicNeedId } from './need-identity.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 
 export const observedRelayRouteId = 'sic_configure_observed_relay_route';
 export const observedRelayStrategies = {
@@ -80,10 +81,13 @@ function explainRelayChoice(decision: Decision, state: Local, linkedControl: boo
   };
   const { turns, leg } = decision;
   if (!turns || !leg) return undefined;
-  const bearing = receiverDirection(leg), target = bearing ? `the next receiver ${bearing}` : 'the next receiver';
-  const comparison = turns.chosen === turns.other ? `Both directions take ${turns.chosen} turns. SIC uses the forward control in a tie.`
-    : `This direction takes ${turns.chosen} ${turns.chosen === 1 ? 'turn' : 'turns'} to align with ${target}. The other direction takes ${turns.other}.`;
-  return { why: comparison, expected: 'Check that the relay changes to the next heading expected for this turn.' };
+  const bearing = receiverDirection(leg), reference = boardPixelLocation(...leg.receiver.point);
+  const target = bearing ? `the receiver ${bearing} (${reference})` : `the receiver at ${reference}`;
+  const comparison = turns.chosen === turns.other
+    ? `Both directions take ${turns.chosen} turns to align with ${target}. SIC uses the forward control in a tie.`
+    : `This direction aligns with ${target} in ${turns.chosen} ${turns.chosen === 1 ? 'turn' : 'turns'}. The other direction takes ${turns.other}.`;
+  return { why: comparison, expected: 'Check whether the relay takes the predicted next heading.', retainDecisionBoard: true,
+    boardFocus: [{ label: 'Relay being turned', box: leg.body.bbox }, { label: 'Receiver for this stage', box: leg.receiver.bbox }] };
 }
 
 function inspectRelayReturn(proposal: Pick<Proposal, 'decision' | 'local'>, witness: RelayWitness, first: NativeRows, second: NativeRows): Result {

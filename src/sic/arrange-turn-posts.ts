@@ -7,6 +7,7 @@ import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { returningTranslation } from './observed-animation.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 
 export const arrangeTurnPostsId = 'sic_arrange_turn_posts';
 export const learnTurnPostsId = 'sic_redirect_observed_autonomous_motion';
@@ -233,7 +234,7 @@ function box(point: NativePoint, radius: number): NativeBox {
 }
 
 const exitEdge = (scene: Scene) => ['right', 'bottom', 'left', 'top'][scene.exitHeading]!;
-const positionLabel = ([x, y]: NativePoint) => `(${x}, ${y})`;
+const positionLabel = ([x, y]: NativePoint) => boardPixelLocation(x, y);
 
 function explainTurnPostStep(local: State, choice: Choice) {
   const { scene } = local;
@@ -252,7 +253,7 @@ function explainTurnPostStep(local: State, choice: Choice) {
     expected: 'Check for the selection marks around this post while the posts stay in place.',
   };
   return {
-    why: `The planned route uses a ${post.quarters * 90}° turn at the post position ${destination}. Placing this post there prepares that turn.`,
+    why: `The ${post.quarters * 90}° turn in the planned route needs this post at ${destination}.`,
     expected: `The selected post should appear at ${destination} while the other posts stay in place.`,
   };
 }
