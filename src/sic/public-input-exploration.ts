@@ -142,7 +142,7 @@ type ClickedControl = { box: NativeBox; point: NativePoint; remaining: string[];
 type RevealedControl = { command: NativeCommand; box: NativeBox; contact: NativeBox; before: string; observation: string; ink?: number };
 type AnimatedPanelControl = { control: RevealedControl; region: NativeBox; frames: number[]; evidence: string; tested: string[];
   dock?: NativeBox; changedAtDock?: string; held?: { tool: NativeBox; support: NativeBox }; transport?: string;
-  transportReturns?: ObservedCommandGraph; bridgeTarget?: PanelBridgeTarget };
+  transportReturns?: ObservedCommandGraph; bridgeTarget?: PanelBridgeTarget; lastTestRef?: string };
 type PanelMechanismMotion = { footing: RevealedControl; delta: NativePoint | null; tool: string; evidence: string };
 type ObservedMarkerProgram = { selector: PanelEffect; source: KnownPanelSource; from: string; code: string | null; evidence: string };
 type PanelAccessGoal = { peer: NativeBox; source: KnownPanelSource; tool: string;
@@ -266,6 +266,7 @@ type Proposal = NativeProposal & { walkingSeries?:BoundWalkingStep[]; walkingMar
   clickedControl?: ClickedControl; collectionTrial?: CollectionTrial; workspaceTrial?: NativeBox; needId: string;
   panel?: Pick<VisibleCommandPanel, 'area' | 'panel'>; panelTest?: string; panelContinuation?: true;
   panelApproach?: PanelApproach; panelComparison?: PanelMarkerTrial; panelContact?: PanelContactApproach;
+  markerProgramming?: NonNullable<ReturnType<typeof selectMarkerProgram>>;
   revealedControl?: RevealedControl; retestedControl?: AnimatedPanelControl; terrainStep?: PanelTerrainStep;
   mechanismMove?: { motion: PanelMechanismMotion; trial: string; toolFrom: NativeBox; toolTo: NativeBox };
   transportMove?: { tool: string; expected?: string }; accessGoal?: PanelAccessGoal;
@@ -698,6 +699,24 @@ function panelTestKey(command: string, rows: NativeRows, box: NativeBox | null |
   if (!box || !command.startsWith('ACTION6:')) return command;
   const [left, top, right, bottom] = box;
   return `${command}:${rows.slice(top, bottom + 1).map(row => row.slice(left, right + 1).join(',')).join('/')}`;
+}
+
+function comparePreviousControlTest(control: AnimatedPanelControl, rows: NativeRows) {
+  const key = commandKey(control.control.command), prefix = key + ':';
+  const previous = control.tested.at(-1);
+  if (!previous?.startsWith(prefix)) return;
+  const prior = previous.slice(prefix.length).split(/[,/]/);
+  const current = panelTestKey(key, rows, control.region).slice(prefix.length).split(/[,/]/);
+  const [left, top, right, bottom] = control.region, width = right - left + 1;
+  if (prior.length !== current.length || prior.length !== width * (bottom - top + 1)) return;
+  let count = 0, l = right, t = bottom, r = left, b = top;
+  for (let index = 0; index < current.length; index++) {
+    if (prior[index] === current[index]) continue;
+    const x = left + index % width, y = top + Math.floor(index / width);
+    l = Math.min(l, x); t = Math.min(t, y); r = Math.max(r, x); b = Math.max(b, y);
+    count++;
+  }
+  return count ? { box: [l, t, r, b] as NativeBox, count } : undefined;
 }
 
 export function createSicPublicInputExploration(fallback = false): NativeFamily<Proposal> {
@@ -1616,6 +1635,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         expected: 'Check where the controlled piece and the other pieces end up and which controls are now held.',
         evidence: proof,
       } : undefined;
+      const controlChange = revealedControl && retestedControl ? comparePreviousControlTest(retestedControl, rows) : undefined;
       const panelExplanation = contextualCommand === frontier.action && (comparison ? {
         why: `The piece is on the matching marker at ${panelPosition(comparison.marker)}. Testing the panel control here checks whether the marker determines where the piece lands.`,
         expected: comparison.peer ? `Check whether the piece reaches the projected landing at ${panelPosition(comparison.peer)}.`
@@ -1632,12 +1652,25 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         why: `Earlier use measured a movement of the tool from this footing. The same movement would bring it closer to the visible support at ${panelPosition(alignment.mechanism.dock)}.`,
         expected: `Check whether the tool reaches ${panelPosition(mechanismMove.toolTo)}.`,
       } : revealedControl ? {
-        why: retestedControl ? 'The animated part changed its visible position or appearance. Retest the same control in the updated arrangement.'
+        why: retestedControl ? (controlChange
+          ? `${controlChange.count} ${controlChange.count === 1 ? 'pixel near' : 'pixels near'} ${panelPosition(controlChange.box)} differ from the previous test. Repeat the click at ${panelPosition(revealedControl.box)} to see whether its earlier temporary effect persists in this arrangement.`
+          : `The earlier click affected the region at ${panelPosition(retestedControl.region)} during the animation. Repeat it here to check the effect in the current arrangement.`)
           : `Contact at ${panelPosition(revealedControl.contact)} revealed a new command on the panel. Test it to identify which part of the board it affects.`,
-        expected: 'Compare the panel, the nearby piece, and the playing surface after the command.',
+        expected: retestedControl ? `Check whether the change near ${panelPosition(retestedControl.region)} persists when the animation ends.`
+          : 'Compare the panel, the nearby piece, and the playing surface after the command.',
+        ...(retestedControl ? {
+          primaryEvidence: retestedControl.lastTestRef ?? retestedControl.evidence,
+          boardFocus: [{ label: 'Control being retested', box: revealedControl.box },
+            { label: 'Area changed since the prior test', box: controlChange?.box ?? retestedControl.region }],
+        } : {}),
       } : programming ? {
-        why: 'This selector previously gave the source marker the pattern of a different destination. Try it again to check whether it can prepare the next landing.',
-        expected: `Compare the source marker at ${panelPosition(programming.program.source.marker)} with the projected destination pattern.`,
+        why: `The recorded selector changes lead from the source mark at ${panelPosition(programming.program.source.marker)} to the pattern at ${panelPosition(programming.peer)}. SIC chooses the nearest untested destination it can prepare this way, in ${programming.depth} ${programming.depth === 1 ? 'click' : 'clicks'}.`,
+        expected: programming.depth === 1
+          ? `Check whether the source mark now matches the mark at ${panelPosition(programming.peer)}.`
+          : 'Check whether the source mark takes the first pattern on the projected sequence.',
+        primaryEvidence: programming.program.evidence,
+        boardFocus: [{ label: 'Source mark', box: programming.program.source.marker },
+          { label: 'Proposed destination mark', box: programming.peer }],
       } : contextProbe?.terrain ? {
         why: `This control changed the playing surface near ${panelPosition(contextProbe.terrain)} earlier. The piece has reached a new configuration, so SIC tests the control with the surface now in this state.`,
         expected: `Check how the area around ${panelPosition(contextProbe.terrain)} changes${contextProbe.actor
@@ -1695,6 +1728,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(approach ? { panelApproach: approach } : {}), ...(comparison ? { panelComparison: comparison } : {}),
         ...(contact ? { panelContact: contact } : {}), ...(revealedControl ? { revealedControl } : {}),
         ...(revealedControl && retestedControl ? { retestedControl } : {}),
+        ...(programming && contextualCommand === frontier.action ? { markerProgramming: programming } : {}),
         ...(terrainStep ? { terrainStep } : {}),
         ...(contextProbe ? { contextProbe } : {}),
         ...(mechanismMove ? { mechanismMove } : {}),
@@ -2545,6 +2579,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           }
         }
       }
+      let retestAnimation: NativeRecordResult['resolutionAnimation'];
       if (proposal.revealedControl) {
         delete state.revealedPanelControl;
         if (state.revealedPanelControls) state.revealedPanelControls = state.revealedPanelControls.filter(item =>
@@ -2572,7 +2607,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
             const held = aligned && changedWithin(rows, afterRows, aligned) ? measureAlignedTool(afterRows, proposal.panel.area, aligned) : undefined;
             const changedAtDock = held ? after.observation_ref : known?.changedAtDock;
             controls[action] = { control: proposal.revealedControl, region: held?.tool ?? region, frames: animation?.frames ?? known!.frames,
-              evidence: animation ? after.observation_ref : known!.evidence,
+              evidence: animation ? after.observation_ref : known!.evidence, lastTestRef: after.observation_ref,
               ...(dock ? { dock } : {}), ...(changedAtDock ? { changedAtDock } : {}),
               ...(held ? { held } : {}),
               tested: [...new Set([...tested, panelTestKey(action, rows, region)])] };
@@ -2580,9 +2615,38 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           events.push({ kind: 'sic_panel_revealed_control_return', command: action,
             contact: proposal.revealedControl.contact, control: proposal.revealedControl.box,
             changed, ...(animation ? { animation } : {}), evidence: [before.observation_ref, after.observation_ref] });
-          reviewEvidence ??= animation ? `The piece flashed in frames ${animation.frames.join(', ')} and returned to its starting appearance.`
+          const frameIndex = animation ? animation.frames[0]! - 1 : -1;
+          if (animation && proposal.retestedControl && frames[frameIndex]) retestAnimation = {
+            frameIndex, bounds: animation.box, comparison: 'tracked_sites',
+            focus: [{ label: 'Area that changed during the animation', box: animation.box }],
+          };
+          reviewEvidence ??= animation ? 'The settled playing surface and panel stayed the same.'
             : changed ? 'The new control changed the visible state.' : 'The tested control left the visible state unchanged.';
         }
+      }
+      let markerAnimation: NativeRecordResult['resolutionAnimation'];
+      let markerFinding: NativeRecordResult['resolutionFinding'];
+      const markerProgram = proposal.markerProgramming;
+      if (!completion && markerProgram && before.level_epoch === after.level_epoch && before.state === after.state) {
+        const marker = markerProgram.program.source.marker, peer = markerProgram.peer;
+        const pattern = panelMarkerCode(afterRows, marker), destination = panelMarkerCode(afterRows, peer);
+        const reading = panelPosition(marker);
+        if (!pattern || (markerProgram.depth === 1 && !destination)) {
+          const observed = `The return leaves the comparison between the source at ${reading} and the destination mark uncertain.`;
+          markerFinding = { verdict: 'undecided', observed };
+        } else if (pattern === markerProgram.program.code && (markerProgram.depth > 1 || destination === pattern)) {
+          const observed = destination === pattern
+            ? `The source mark at ${reading} now matches the destination mark at ${panelPosition(peer)}. The next transfer can test the landing.`
+            : `The source mark at ${reading} shows the predicted first pattern. The match with the destination is still to be checked.`;
+          markerFinding = { verdict: 'supported', observed };
+        } else {
+          const observed = `The source mark at ${reading} did not take the projected pattern.`;
+          markerFinding = { verdict: 'refuted', observed };
+        }
+        reviewEvidence = markerFinding.observed;
+        markerAnimation = observedTrackedRegions(frames ?? [], afterRows, [
+          { label: 'Returned source mark', box: marker }, { label: 'Proposed destination mark', box: peer },
+        ]);
       }
       if (proposal.panel && proposal.panelTest && command.action_ref === 'ACTION6') {
         const { area } = proposal.panel;
@@ -2596,7 +2660,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ? observeRepeatedClick(proposal.repeatedProbe, rows, afterRows) : undefined;
       if (!completion) reviewEvidence ??= repeated?.observed ?? observeSharedTrialReturn(before, after, command, rows, afterRows);
       const repeatedAnimation = repeated ? observedTrackedRegions(frames ?? [], afterRows, repeated.focus) : undefined;
-      const resolutionFinding = !completion ? checkPanelToolMove(proposal, rows, afterRows) : undefined;
+      const resolutionFinding = !completion ? markerFinding ?? checkPanelToolMove(proposal, rows, afterRows) : undefined;
       const outline = proposal.landingOutline;
       const peer = proposal.landingPeer;
       const crossingSites = reflected ? [
@@ -2611,7 +2675,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         { label: 'Piece whose selection was tested', box: peer.candidate },
       ] : [];
       const crossingAnimation = crossingSites.length ? observedTrackedRegions(frames ?? [], afterRows, crossingSites) : undefined;
-      const checkedAnimation = crossingAnimation ?? repeatedAnimation;
+      const checkedAnimation = crossingAnimation ?? repeatedAnimation ?? markerAnimation ?? retestAnimation;
       const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation && !crossingAnimation
           && before.level_epoch === after.level_epoch && before.state === after.state && before.frame_hash !== after.frame_hash
           && /^ACTION[1-4]$/.test(command.action_ref)

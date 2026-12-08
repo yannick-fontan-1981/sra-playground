@@ -208,7 +208,7 @@ export function explainGuardedFerryLeg(run: GuardedFerry, plan: readonly FerryLe
           : `The ${passenger} is the nearest passenger within reach. The plan picks it up here so it can be moved${next?.role === 'cross' ? ` to the ${crossingSide(next.expect.bank)}` : ''}.`,
         expected: `Check that the ${passenger} leaves its waiting position and appears next to the carrier.`,
         ...(ref ? { evidence: [ref], primaryEvidence: ref, revision: { observationRef: ref,
-          explanation: 'The plan changes the order of the deliveries to avoid repeating the pairing that led to the reset.' } } : {}),
+          explanation: 'SIC treats the pairing as a possible cause of the earlier reset. The new delivery order avoids leaving the two passengers together without the carrier.' } } : {}),
       };
     }
     case 'cross': {

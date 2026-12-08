@@ -11,6 +11,16 @@ export type FramedTransport = { from: NativePoint; action: string; landing: Nati
 export type FramedReserve = { row: number; left: number; right: number; active: number; depleted: number; cost: number; samples: number };
 export type BodyOnSurface = { at: NativePoint; pitch: number; floor: number };
 export type ManagedRouteLeg = { command: string; from: NativePoint; to: NativePoint; remaining_after: number };
+export type ManagedRefill = { at: NativePoint; steps: number; before: number; after: number };
+export type ManagedRouteBudget = {
+  nextSteps: number; end: 'exit' | 'refill_after_color' | 'station_test';
+  refills: readonly ManagedRefill[];
+};
+type ManagedBudgetSource = {
+  objective: 'aligned_peer' | 'feature_then_recovery';
+  next_composition: { steps_to_obligation: number };
+  conditional_path: readonly (ManagedRouteLeg & { charge?: string; remaining_before: number })[];
+};
 export type ManagedFramedPlan = {
   command: string; landing: NativePoint; target: NativePoint; contact: boolean;
   obligation: 'rotation' | 'recharge' | 'exit' | 'color' | 'transport';
@@ -18,8 +28,18 @@ export type ManagedFramedPlan = {
   reserve: number; orientationAfter: number; steps: number; recharges: number;
   targetBox: NativeBox; meter: NonNullable<ReturnType<ObservedMeter['forecast']>>;
   reserveBand?: FramedReserve; colorAfter?: number; mobileIndex?: number;
-  walk: ManagedRouteLeg[];
+  walk: ManagedRouteLeg[]; budget?: ManagedRouteBudget;
 };
+
+export function managedRouteBudget(plan: ManagedBudgetSource, nextSteps = plan.next_composition.steps_to_obligation): ManagedRouteBudget {
+  return {
+    nextSteps,
+    end: plan.objective === 'aligned_peer' ? 'exit' : 'refill_after_color',
+    refills: plan.conditional_path.flatMap((leg, index) => leg.charge ? [{
+      at: leg.to, steps: index + 1, before: leg.remaining_before, after: leg.remaining_after,
+    }] : []),
+  };
+}
 
 export function knownManagedWalk(path: readonly (ManagedRouteLeg & Record<string, unknown>)[]): ManagedRouteLeg[] {
   const walk: ManagedRouteLeg[] = [];
@@ -128,7 +148,8 @@ export function chooseManagedFramedPlan(rows: NativeRows, parts: Parameters<type
     obligation: target.charge ? 'recharge' : target.modifier ? 'rotation' : 'exit',
     effect: step.charge ? 'recharge' : step.modifier ? 'rotation' : step.peer ? 'exit' : null,
     reserve: step.remaining_before, orientationAfter: step.orientation_after,
-    steps: selected.primitive_count, recharges: selected.charge_order.length, targetBox, meter, walk: knownManagedWalk(selected.conditional_path),
+    steps: selected.primitive_count, recharges: selected.charge_order.length, targetBox, meter,
+    walk: knownManagedWalk(selected.conditional_path), budget: managedRouteBudget(selected),
   };
 }
 
@@ -231,6 +252,6 @@ export function chooseManagedTransitPlan(rows: NativeRows, parts: Parameters<typ
       : target.modifier ? 'rotation' : 'exit',
     reserve: step.remaining_before, orientationAfter: step.orientation_after, steps: planned.primitive_count,
     recharges: planned.charge_order.length, targetBox, meter, reserveBand: reserve, colorAfter: step.color_after, mobileIndex,
-    walk: knownManagedWalk(planned.conditional_path),
+    walk: knownManagedWalk(planned.conditional_path), budget: managedRouteBudget(planned),
   };
 }

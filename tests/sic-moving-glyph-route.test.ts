@@ -21,7 +21,7 @@ test('the joint station cycle is measured through occlusion using separated repe
   assert.equal(measureGlyphStationCycle(history), undefined);
 });
 
-test('tracking before the station period is known publishes valid retained state', () => {
+test('tracking before the station period is known explains a revised gauge estimate and retains valid state', () => {
   const frame = (x: number, reserve: number) => {
     const rows = Array.from({ length: 10 }, () => Array<number>(10).fill(0));
     rows[1]![1] = 7;
@@ -33,17 +33,19 @@ test('tracking before the station period is known publishes valid retained state
     epoch: 1, at: [0,3], refs: [], history: [[]], shapes: [], colors: [], landings: [], acquired: 0, spent: 0, blocked: [], visits: [],
     layout: {
       epoch: 0, evidence: 'previous-win', pitch: 3, actor: Array<number>(9).fill(2), floor: 0, peerScale: 1,
-      bandInks: [], directions: ['ACTION4'], reserve: { row: 9, left: 0, right: 6, active: 1, depleted: 0, cost: 1, samples: 1 },
+      bandInks: [], directions: ['ACTION4'], reserve: { row: 9, left: 0, right: 6, active: 1, depleted: 0, cost: 2, samples: 1 },
       display: { point: [0,0], scale: 1, side: 3 }, shownBox: [0,0,2,2], exit: [6,3], exitBox: [6,3,8,5],
       positions: [[0,3],[3,3]], cells: [[0,3],[3,3]], goals: [], stations: [], charges: [], turn: 1,
     },
   };
   const observed = observeGlyphWorkshop(frame(0, 6), frame(3, 5), state, {
-    action: 'ACTION4', entry: [3,3], step: [3,3], effect: null, purpose: 'track_stations', target: [3,3], units: 6, distance: 1, goal: 0,
+    action: 'ACTION4', entry: [3,3], step: [3,3], effect: null, purpose: 'track_stations', target: [3,3], units: 3, distance: 1, goal: 0,
   }, 'after-move');
   assert.ok(observed?.matched);
   assert.deepEqual(retainNativeJson(observed.state).at, [3,3]);
   assert.equal(Object.hasOwn(observed.state, 'cycle'), false);
+  assert.equal(observed.state.layout.reserve.cost, 1);
+  assert.match(observed.evidence ?? '', /previous estimate used 2 pixels per move.*used 1 pixel.*covers 5 moves/i);
 });
 
 const left: NativePoint = [0, 6], middle: NativePoint = [3, 6], right: NativePoint = [6, 6];
@@ -94,6 +96,9 @@ test('moving rotation retains both visits to the middle and verifies phase befor
   const plan = chooseGlyphRoute(frame(adjacent, left, 16), { ...state, at: adjacent }, directions, 'current', 16);
   assert.deepEqual(plan?.rotationAfter, middle);
   assert.equal(plan?.effect, 'rotation');
+  assert.equal(plan?.budget?.nextSteps, 1);
+  assert.equal(plan?.budget?.end, 'exit');
+  assert.ok(plan && plan.distance > 1);
 
   const walk: GlyphRouteStep = { action: 'ACTION4', step: adjacent, entry: adjacent, target: exit,
     units: 16, distance: 1, purpose: 'exit', effect: null, rotationAfter: middle };

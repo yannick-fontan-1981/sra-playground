@@ -25,6 +25,7 @@ type Leg = Pick<GlyphRouteStep, 'action' | 'entry' | 'step' | 'effect'>;
 type WalkLeg = Pick<Leg, 'action' | 'entry' | 'step'> & { expected: Glyph };
 export type GlyphWorkshopStep = Omit<GlyphRouteStep, 'purpose' | 'walk'> & {
   purpose: GlyphRouteStep['purpose'] | 'track_stations'; goal: number; expected?: Glyph; walk?: WalkLeg[];
+  tracking?: { role: Role; visits: number; candidates: number; lastSeen?: NativePoint };
 };
 
 const equal = (a: readonly number[], b: readonly number[]) => a.length === b.length && a.every((value, i) => value === b[i]);
@@ -180,7 +181,9 @@ export function chooseGlyphWorkshopStep(rows: NativeRows, state: GlyphWorkshopSt
         + (focus ? distanceBetween(edge.step, focus) / layout.pitch * 0.35 : 0) }))
       .sort((a, b) => a.count - b.count);
     const move = options[0]?.edge;
-    return move ? { ...move, effect: null, purpose: 'track_stations', target: move.step, units, distance: 1, goal } : null;
+    return move ? { ...move, effect: null, purpose: 'track_stations', target: move.step, units, distance: 1, goal,
+      tracking: { role: desired, visits: visits.get(pointKey(move.step)) ?? 0, candidates: options.length,
+        ...(focus ? { lastSeen: focus } : {}) } } : null;
   }
   type Node = { at: NativePoint; glyph: Glyph; phase: number; left: number; used: number; acquired: number; depth: number;
     first?: GlyphWorkshopStep; nextGoal?: number; walk: WalkLeg[] };
@@ -279,14 +282,18 @@ export function observeGlyphWorkshop(first: NativeRows, second: NativeRows, stat
       : !moved ? 'direction_blocked' : !phaseMatches ? 'station_phase_changed' : 'framed_piece_landing_observed';
   const spot = `row ${landed[1] + 1}, column ${landed[0] + 1}`;
   const units = Math.floor(reservePixels(second, layout) / observedCost);
-  const measuredReserve = `The reserve now covers ${units} ${units === 1 ? 'move' : 'moves'}.`;
+  const revisedCost = observedCost !== layout.reserve.cost;
+  const rate = (cost: number) => `${cost} ${cost === 1 ? 'pixel' : 'pixels'} per move`;
+  const gaugeUpdate = revisedCost ? `The previous estimate used ${rate(layout.reserve.cost)}. This move used ${debit} ${debit === 1 ? 'pixel' : 'pixels'} from the gauge. ` : '';
+  const measuredReserve = `${gaugeUpdate}The reserve now covers ${units} ${units === 1 ? 'move' : 'moves'}.`;
   const evidence = found >= 0 ? 'The matching frame disappeared after the piece entered its cell.'
     : tookCharge ? `The reserve returned to full after contact. ${measuredReserve}`
       : witnessed ? `Contact with the moving station changed the glyph's ${role}. ${measuredReserve}`
         : transferred ? `The piece landed at ${spot}, beyond the cell it entered. ${measuredReserve}`
           : !moved ? `The piece stayed at ${spot}.`
-            : !phaseMatches ? `The piece reached ${spot}. The stations’ positions disagreed with the projected phase.`
-              : !changed ? `The piece reached ${spot} with the same displayed motif. ${measuredReserve}` : undefined;
+            : !phaseMatches ? `The piece reached ${spot}. The stations’ positions disagreed with the projected phase.${revisedCost ? ' ' + measuredReserve : ''}`
+              : !changed ? `The piece reached ${spot} with the same displayed motif. ${measuredReserve}`
+                : revisedCost ? `The piece reached ${spot} and the displayed motif changed. ${measuredReserve}` : undefined;
   const { cycle: _cycle, ...previous } = state;
   return { matched, reason, evidence, state: {
     ...previous, layout: observedCost === layout.reserve.cost ? layout : { ...layout, reserve: { ...layout.reserve, cost: observedCost } },

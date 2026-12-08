@@ -69,6 +69,7 @@ for (const varied of [false, true]) test('native passenger transport retains kno
       if (explanation.why.includes('Crossing alone would leave')) {
         assert.ok(proposal.guarded.hazardRefs.some((ref: string) => explanation.evidence.includes(ref)), 'The return cites the observation that established the unsafe pair');
         assert.ok(proposal.guarded.hazardRefs.includes(explanation.primaryEvidence ?? ''), 'The pairing constraint opens its particular reset observation');
+        assert.match(explanation.revision?.explanation ?? '', /possible cause/, 'The revised plan preserves the uncertainty of the observed reset');
         explainedReturn = true;
       }
       if (proposal?.guarded?.at.held !== null && proposal?.actions.length > 1) carriedContinuation = true;
