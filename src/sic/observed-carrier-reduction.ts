@@ -61,7 +61,7 @@ function nextSupportedJump(scene: ReductionScene, segment: Segment, stage: Choic
 
 function visibleBoardPosition({ model, view }: Pick<State, 'model' | 'view'>, point: ReductionPoint) {
   const [l, t, r, b] = boxFor(model, point, view?.offset);
-  return l >= 0 && t >= 0 && r < model.width && b < model.height
+  return l >= 0 && t >= 1 && r < model.width && b < model.height
     ? boardPixelLocation(Math.floor((l + r + 1) / 2), Math.floor((t + b + 1) / 2)) : null;
 }
 
@@ -217,32 +217,52 @@ function observedRailLoads(before: Packed, after: Packed, moves: readonly { from
   return followed.length > 1 ? `${followed.length} platforms moved together with a tracked piece or support on each.` : '';
 }
 
+function describeRailPositionChanges(before: Packed, after: Packed, local: State, prior: State, choice: Choice) {
+  const arrivals = after[1].filter(point => !hasPosition(before[1], point));
+  const departures = before[1].filter(point => !hasPosition(after[1], point));
+  const visibleArrivals = arrivals.flatMap(point => {
+    const location = visibleBoardPosition(local, point);
+    return location ? [location] : [];
+  });
+  const visibleDepartures = departures.filter(point => visibleBoardPosition(prior, point) && visibleBoardPosition(local, point));
+  const hidden = (choice.effect?.[1] ?? []).filter(point => !hasPosition(before[1], point) && !visibleBoardPosition(local, point)).length;
+  const entered = visibleArrivals.length === 1 ? `A rail outline is visible at ${visibleArrivals[0]} in the return.`
+    : visibleArrivals.length > 1 ? `${visibleArrivals.length} new visible positions show rail outlines, including ${visibleArrivals[0]}.` : '';
+  const left = visibleDepartures.length === 1 ? 'One previously occupied rail position is visibly empty.'
+    : visibleDepartures.length > 1 ? `${visibleDepartures.length} previously occupied rail positions are visibly empty.` : '';
+  const projected = hidden === 1 ? 'The model projects one additional position change beyond the current view.'
+    : hidden > 1 ? `The model projects ${hidden} additional position changes beyond the current view.` : '';
+  return [left, entered, projected].filter(Boolean).join(' ') || undefined;
+}
+
 function describeCarrierReturn(before: Packed, after: Packed, choice: Choice, local: State, matched: boolean | null,
   priorView?: State): string | undefined {
   if (choice.stage === 'select') return matched ? `The selection appeared at ${boardPlace(local, choice.source!)}. The piece is ready for the planned jump.`
     : 'The click did not show the selection needed for the jump.';
   if (choice.stage === 'move' || choice.stage === 'probe') {
     const name = choice.stage === 'probe' ? 'outlined piece' : 'rail platform';
+    const prior = priorView ?? local;
     if (before[1].length !== 1 || after[1].length !== 1) {
-      if (before[1].length === 0 || after[1].length === 0) return undefined;
-      if (same(before[1], after[1])) return 'The visible rail outlines stayed in the same positions.';
+      if (!before[1].length || !after[1].length) return describeRailPositionChanges(before, after, local, prior, choice);
+      if (same(before[1], after[1])) return before[1].some(point => visibleBoardPosition(prior, point) && visibleBoardPosition(local, point))
+        ? 'The rail outlines visible in both views stayed in the same positions on the map.' : undefined;
       const [x, y] = before[1][0]!, [u, v] = after[1][0]!, offset: ReductionPoint = [u - x, v - y];
       const squares = Math.abs(offset[0]) + Math.abs(offset[1]);
       if (squares > 0 && (offset[0] === 0 || offset[1] === 0) && before[1].length === after[1].length
         && before[1].every(([a, b]) => hasPosition(after[1], [a + offset[0], b + offset[1]]))) {
         const moves = before[1].map(from => ({ from, to: [from[0] + offset[0], from[1] + offset[1]] as ReductionPoint }));
-        const moved = `The ${before[1].length} tracked rail outlines shifted ${squares} ${squares === 1 ? 'square' : 'squares'} ${directionName(offset)} together${priorView ? ' on the mapped rails' : ''}.`;
-        return [moved, observedRailLoads(before, after, moves, local, priorView)].filter(Boolean).join(' ');
+        const visible = moves.filter(({ from, to }) => visibleBoardPosition(prior, from) && visibleBoardPosition(local, to));
+        if (visible.length === moves.length) {
+          const moved = `The ${moves.length} tracked rail outlines shifted ${squares} ${squares === 1 ? 'square' : 'squares'} ${directionName(offset)} together${priorView ? ' on the mapped rails' : ''}.`;
+          return [moved, observedRailLoads(before, after, visible, local, priorView)].filter(Boolean).join(' ');
+        }
       }
-      const arrivals = after[1].filter(point => !hasPosition(before[1], point));
-      const departures = before[1].filter(point => !hasPosition(after[1], point));
-      if (!arrivals.length) return `The tracked rail outlines went from ${before[1].length} positions to ${after[1].length}.`;
-      const count = (n: number, singular: string, plural: string) => `${n} ${n === 1 ? singular : plural}`;
-      const emptied = departures.length ? `${count(departures.length, 'previous rail position is', 'previous rail positions are')} now empty.`
-        : 'The earlier rail positions are still occupied.';
-      return `${emptied} ${count(arrivals.length, 'new position shows', 'new positions show')} a rail outline, including ${boardPlace(local, arrivals[0]!)}.`;
+      return describeRailPositionChanges(before, after, local, prior, choice);
     }
     const from = before[1][0]!, to = after[1][0]!, [x, y] = from, [u, v] = to;
+    if (!visibleBoardPosition(prior, from) || !visibleBoardPosition(local, to)) {
+      return describeRailPositionChanges(before, after, local, prior, choice);
+    }
     if (x === u && y === v) return `The ${name} stayed on the same square.`;
     const steps = Math.abs(u - x) + Math.abs(v - y);
     const moved = x === u || y === v ? `${steps} ${steps === 1 ? 'square' : 'squares'} ${directionName([u - x, v - y])}`
