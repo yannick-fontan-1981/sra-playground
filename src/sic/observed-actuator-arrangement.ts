@@ -13,15 +13,19 @@ export const observedActuatorArrangementId = 'sic_compose_observed_actuator_effe
 type Point = RelativeArrangementPoint;
 type Axis = 0 | 1;
 type Gains = [number | null, number | null];
+type GainRefs = [string | null, string | null];
 type SelectedPad = RelativeArrangementPad & { selected: RelativeArrangementCell };
 type Select = { kind: 'select'; point: Point; piece: Point; goal?: Point; measuredRoute?: true };
 type Learn = { kind: 'learn'; point: Point; axis: Axis; pad: string; marker: Point; goal?: Point };
-type Place = { kind: 'place'; point: Point; pad: string; marker: Point; expected: Point; goal: Point };
+type Place = { kind: 'place'; point: Point; pad: string; marker: Point; expected: Point; goal: Point;
+  routeClicks: number; arrangementClicks?: number; arrangementTie?: true };
 type Choice = Select | Learn | Place;
 type Memory = { epoch: number; scope: string; gains: Record<string, Gains>; pieces: Record<string, SelectedPad[]>;
   rejected: string[]; refs: string[]; blocked: boolean; destination?: ReturnType<typeof translatedRelativeArrangementTargets>[number];
+  gainRefs?: Record<string, GainRefs>;
   grid?: Pick<RelativeArrangementLayout, 'board' | 'size'> };
-type Witness = { epoch: number; score: number; refs: string[]; shape?: Point; gains?: Record<string, Gains> };
+type Witness = { epoch: number; score: number; refs: string[]; shape?: Point; gains?: Record<string, Gains>;
+  gainRefs?: Record<string, GainRefs> };
 type Proposal = NativeProposal & { layout: RelativeArrangementLayout; memory: Memory; choice: Choice; needId: string };
 type Waypoint = { point: Point; pad: string; marker: Point; expected: Point };
 type Route = { at: Point; markers: Point[]; depth: number; first: Waypoint | null };
@@ -120,8 +124,8 @@ function chooseTowardDestination(layout: RelativeArrangementLayout, memory: Memo
   if (!layout.selected || !equal(layout.selected.xy, object.xy)) {
     return { kind: 'select', point: object.point, piece: object.xy, goal: next.to };
   }
-  const measured = routesFor(layout, memory, object, { partial: true }).get(pointKey(next.to))?.first;
-  if (measured) return { kind: 'place', ...measured, goal: next.to };
+  const measured = routesFor(layout, memory, object, { partial: true }).get(pointKey(next.to));
+  if (measured?.first) return { kind: 'place', ...measured.first, goal: next.to, routeClicks: measured.depth };
   for (const pad of activePads(layout)) for (const axis of [0, 1] as const) {
     const residual = next.to[axis] - object.xy[axis];
     if (!residual || gainsFor(memory, object.value, pad.ref)[axis] !== null) continue;
@@ -147,6 +151,7 @@ function choose(layout: RelativeArrangementLayout, memory: Memory): Choice | nul
   const paths = new Map(layout.objects.map(object => [pointKey(object.xy), routesFor(layout, memory, object)]));
   function chooseReachable(targets: ReturnType<typeof translatedRelativeArrangementTargets>): Choice | null {
     let chosen: Choice | null = null, bestCost = Infinity, bestPairs: RelativeArrangementPair[] = [];
+    let arrangementTie = false;
     for (const { pairs } of relativeArrangementAssignments(layout, targets, 720)) {
       const ordered = [...pairs].sort(byPlacement);
       const trips = ordered.map(pair => ({ pair, route: paths.get(pointKey(pair.from))?.get(pointKey(pair.to)) }));
@@ -155,19 +160,21 @@ function choose(layout: RelativeArrangementLayout, memory: Memory): Choice | nul
       if (cost > bestCost || cost === 0) continue;
       if (cost === bestCost) {
         const firstDifference = ordered.map((pair, i) => byPlacement(pair, bestPairs[i]!)).find(order => order !== 0);
+        if (firstDifference !== undefined) arrangementTie = true;
         if (firstDifference === undefined || firstDifference > 0) continue;
       }
       const moving = trips.find(trip => trip.route!.first && layout.selected && equal(layout.selected.xy, trip.pair.from))
         ?? trips.find(trip => trip.route!.first);
       if (!moving) continue;
+      if (cost < bestCost) arrangementTie = false;
       bestCost = cost;
       bestPairs = ordered;
       chosen = layout.selected && equal(layout.selected.xy, moving.pair.from)
-        ? { kind: 'place', ...moving.route!.first!, goal: moving.pair.to }
+        ? { kind: 'place', ...moving.route!.first!, goal: moving.pair.to, routeClicks: moving.route!.depth, arrangementClicks: cost }
         : { kind: 'select', point: objects.get(pointKey(moving.pair.from))!.point, piece: moving.pair.from,
           goal: moving.pair.to, measuredRoute: true };
     }
-    return chosen;
+    return chosen?.kind === 'place' && arrangementTie ? { ...chosen, arrangementTie: true } : chosen;
   }
   const anchored = chooseReachable(translatedRelativeArrangementTargets(layout));
   if (anchored) return anchored;
@@ -175,6 +182,17 @@ function choose(layout: RelativeArrangementLayout, memory: Memory): Choice | nul
   const reachable = layout.objects.filter(object => object.value === anchor.value).flatMap(object =>
     [...paths.get(pointKey(object.xy))!.values()].map(route => ({ xy: route.at, value: object.value })));
   return chooseReachable(translatedRelativeArrangementTargets(layout, reachable));
+}
+
+function describePlacement(choice: Place, marker: Point | undefined) {
+  const cause = marker
+    ? `Moving the control mark from ${cellName(marker)} to ${cellName(choice.marker)} in its panel should put the selected piece at ${cellName(choice.expected)}.`
+    : `The measured effect of this click should put the selected piece at ${cellName(choice.expected)}.`;
+  const route = `The arrangement needs this piece at ${cellName(choice.goal)}. SIC found a route there in ${choice.routeClicks} ${choice.routeClicks === 1 ? 'click' : 'clicks'} using measured controls.`;
+  const comparison = choice.arrangementClicks === undefined ? ''
+    : ` Of the reachable arrangements compared, this one uses the fewest clicks in total (${choice.arrangementClicks}).${choice.arrangementTie
+      ? ' Equal totals are ordered by the first differing piece position and then its destination, using row and column order.' : ''}`;
+  return `${route}${comparison} ${cause}`;
 }
 
 function layoutBox(layout: RelativeArrangementLayout, [column, row]: NativePoint): NativeBox {
@@ -246,11 +264,18 @@ export function createSicObservedActuatorArrangement(): NativeFamily<Proposal> {
       const nearby = goals.sort((a, b) => b.already_preserved.length - a.already_preserved.length)[0];
       const memory = rememberSelection(prior ?? { epoch: observation.level_epoch, scope: layout.scope_ref,
         gains: transferred ?? {}, pieces: {}, rejected: [], refs: witness.refs, blocked: false,
+        ...(transferred && witness.gainRefs ? { gainRefs: Object.fromEntries(Object.entries(witness.gainRefs)
+          .filter(([key]) => Object.hasOwn(transferred, key))) } : {}),
         ...(nearby?.already_preserved.length && nearby.remove.length ? { destination: nearby } : {}) }, layout);
       const choice = choose(layout, memory);
       if (!choice) return null;
       const [x, y] = choice.point, ref = observation.observation_ref, parent = 'G_official_completion';
-      const evidence: [string, ...string[]] = [ref, ...new Set(memory.refs.filter(value => value !== ref))];
+      const marker = choice.kind === 'place' ? activePads(layout).find(pad => pad.ref === choice.pad)?.selected.xy : undefined;
+      const gainRefs = choice.kind === 'place' && marker && layout.selected
+        ? memory.gainRefs?.[gainKey(layout.selected.value, choice.pad)]?.filter(
+          (value, axis): value is string => value !== null && marker[axis] !== choice.marker[axis]) ?? []
+        : [];
+      const evidence: [string, ...string[]] = [ref, ...new Set([...gainRefs, ...memory.refs].filter(value => value !== ref))];
       const reason = choice.kind === 'select' ? choice.measuredRoute ? 'Select a piece with a measured route to its place in the arrangement'
         : choice.goal ? 'Keep the matching pieces in place and select a displaced piece'
         : 'Select the piece and read its current controls'
@@ -263,7 +288,7 @@ export function createSicObservedActuatorArrangement(): NativeFamily<Proposal> {
         : choice.goal ? `This piece needs to reach ${cellName(choice.goal)} for the chosen arrangement. The destination is free and selection lets SIC address the controls for this piece.`
           : 'SIC still needs a measurement for this piece. Selecting it exposes the markers for its controls.')
         : choice.kind === 'learn' ? `The ${axis} effect of this control is still open for the selected piece.${choice.goal ? ` This test moves the control along the axis of the missing position at ${cellName(choice.goal)}.` : ''}`
-          : `The measured marker displacement gives a route toward ${cellName(choice.goal)}. The first step projects a landing at ${cellName(choice.expected)}.`;
+          : describePlacement(choice, marker);
       const expected = choice.kind === 'select' ? `The selection changes to ${cellName(choice.piece)} and the pieces retain their visible positions.`
         : choice.kind === 'learn' ? `The control marker moves along the ${axis} axis. Measure the piece displacement on that axis while its other coordinate stays fixed.`
           : `The selected piece lands at ${cellName(choice.expected)} and the other pieces keep their positions.`;
@@ -304,7 +329,7 @@ export function createSicObservedActuatorArrangement(): NativeFamily<Proposal> {
       const { layout, choice, memory } = proposal;
       if (after.levels_completed > before.levels_completed) {
         witness = { epoch: after.level_epoch, score: after.levels_completed, refs: [...memory.refs.slice(-5), after.observation_ref],
-          shape: layout.shape, gains: memory.gains };
+          shape: layout.shape, gains: memory.gains, ...(memory.gainRefs ? { gainRefs: memory.gainRefs } : {}) };
         const completion = !reachesLegend(layout, first) ? observedCompletionFrame(frames,
           encloseReturnRegions(layout.board, [layout.legend.box]), frame => reachesLegend(layout, frame)) : undefined;
         return { events: [], ...(completion ? { resolutionCompletion: completion,
@@ -313,6 +338,7 @@ export function createSicObservedActuatorArrangement(): NativeFamily<Proposal> {
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const next = readArrangement(after, second, layout), matched = verifyChoice(layout, next, choice);
       const update = { ...memory, pieces: { ...memory.pieces }, gains: { ...memory.gains },
+        gainRefs: { ...memory.gainRefs },
         grid: { board: layout.board, size: layout.size },
         refs: [...memory.refs.slice(-6), after.observation_ref], blocked: !next || choice.kind === 'select' && !matched };
       if (next?.selected && layout.selected && choice.kind !== 'select') {
@@ -325,10 +351,16 @@ export function createSicObservedActuatorArrangement(): NativeFamily<Proposal> {
           const measured: Gains = [...(gains[label] ?? [null, null])];
           measured[axis] = coefficient;
           gains[label] = measured;
+          const sources: GainRefs = [...(update.gainRefs[label] ?? [null, null])];
+          sources[axis] = after.observation_ref;
+          update.gainRefs[label] = sources;
         }
         if (!matched) {
           update.rejected = [...memory.rejected.slice(-31), trialKey(old, choice.pad, oldPad.selected.xy, choice.marker)];
-          if (choice.kind === 'place') delete gains[label];
+          if (choice.kind === 'place') {
+            delete gains[label];
+            delete update.gainRefs[label];
+          }
         }
       }
       state = next ? rememberSelection(update, next) : update;
