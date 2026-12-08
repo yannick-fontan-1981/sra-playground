@@ -4,7 +4,8 @@ import { centeredMorphologyEnclosures } from '../logos-engine/v6-morphology-meas
 import { geometricComponents, rotateMask } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cycleMoves, type CycleRouteLeg, type CycleStep } from './inset-cycle-route.ts';
-import { knownManagedWalk, pixelsAt, pointKey, reserveSteps, type BodyOnSurface, type FramedReserve, type FramedRotation, type FramedTransport } from './managed-framed-access.ts';
+import { knownManagedWalk, managedRouteBudget, pixelsAt, pointKey, reserveSteps, type BodyOnSurface, type FramedReserve, type FramedRotation, type FramedTransport,
+  type ManagedRouteBudget } from './managed-framed-access.ts';
 
 type Direction = CycleStep['action'];
 export type Glyph = { mask: string; ink: number };
@@ -31,7 +32,7 @@ type GlyphWalkLeg = CycleRouteLeg & { rotationAfter?: NativePoint };
 export type GlyphRouteStep = Omit<CycleStep, 'purpose' | 'walk'> & {
   purpose: CycleStep['purpose'] | 'test_color' | 'test_rotation' | 'transport'; entry: NativePoint;
   effect: 'shape' | 'color' | 'rotation' | 'charge' | 'transport' | null;
-  rotationAfter?: NativePoint; walk?: GlyphWalkLeg[];
+  rotationAfter?: NativePoint; walk?: GlyphWalkLeg[]; budget?: ManagedRouteBudget;
 };
 
 const same = (a: readonly number[], b: readonly number[]) => a.length === b.length && a.every((value, i) => value === b[i]);
@@ -285,7 +286,8 @@ export function chooseGlyphRoute(rows: NativeRows, state: GlyphRouteState, avail
   const walk = state.rotation && state.rotation.sites.length > 1 ? []
     : knownManagedWalk(plan.conditional_path).map(leg => ({ action: leg.command as Direction, step: leg.to }));
   return { action: first.command, step: first.to, target: effect === 'transport' ? first.to : goal.to,
-    entry, effect, purpose, units, distance: plan.primitive_count, walk };
+    entry, effect, purpose, units, distance: plan.primitive_count, walk,
+    budget: managedRouteBudget(plan, effect === 'transport' ? 1 : goal.steps_to_obligation) };
 }
 
 export function observeGlyphRoute(first: NativeRows, second: NativeRows, local: GlyphRouteState, step: GlyphRouteStep, ref: string) {
