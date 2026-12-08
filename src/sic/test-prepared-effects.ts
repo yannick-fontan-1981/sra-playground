@@ -116,6 +116,7 @@ function mechanismExplanation(trial: NonNullable<Experiment['mechanism']>, offse
   const { plan } = trial, index = trial.index + offset, step = plan.steps[index];
   if (!step) return undefined;
   const actor = previewPosition(step.to);
+  const landing = plan.pitch ? `the cell centered at ${actor}` : actor;
   if (step.stage === 'move') {
     const remaining = plan.steps.slice(index);
     const nextTest = remaining.findIndex(next => next.stage !== 'move');
@@ -129,7 +130,7 @@ function mechanismExplanation(trial: NonNullable<Experiment['mechanism']>, offse
     return {
       why: later.stage === 'write' ? `Approach ${destination} to test moving the part at ${previewPosition(later.c)} to ${previewPosition(later.placed)}. ${setup}${access}`
         : `Reach ${destination} to test the next command in this prepared arrangement. ${setup}`,
-      expected: `Check whether the controlled piece reaches ${actor} and the part stays at ${previewPosition(step.c)}.`,
+      expected: `Check whether the controlled piece reaches ${landing} and the part stays ${plan.pitch ? 'in its current cell' : `at ${previewPosition(step.c)}`}.`,
       ...(pixels.length <= 256 ? { projectedPaths: { destination: `Position for the test at ${destination}`, paths: [pixels] } } : {}),
     };
   }
@@ -140,11 +141,11 @@ function mechanismExplanation(trial: NonNullable<Experiment['mechanism']>, offse
     const reason = index === plan.steps.findIndex(next => next.stage === 'write') ? trial.cause.tag === 'projected_access_limit'
       ? 'The projected route stops short. ' : 'The earlier route stalled. ' : '';
     return { why: `${reason}This contact tests moving the part ${shift ? shift + ' ' : ''}to ${to}.${access}`,
-      expected: `Check the part at ${to} and the controlled piece at ${actor}.` };
+      expected: `Check the part ${plan.pitch ? `in the cell centered at ${to}` : `at ${to}`} and whether the controlled piece reaches ${landing}.` };
   }
   return { why: step.stage === 'read' ? `The part is placed at ${previewPosition(step.c)}. This command tests whether that arrangement lets the controlled piece reach ${actor}.`
     : `From ${previewPosition(step.p)}, this command tests whether the reached position can be used to get to ${actor}.`,
-    expected: `Check the controlled piece at ${actor}.` };
+    expected: `Check whether the controlled piece reaches ${landing}.` };
 }
 
 function mechanismRevision(last: Memory['lastMechanismRefutation'], trial: Experiment['mechanism'], currentRef: string) {
@@ -437,7 +438,10 @@ function measuredPreparationFinding(outcome: Outcome): import('../logos-engine/v
     const actor = motion('The controlled piece', before.actor, actual.actor);
     const comparePart = stage === 'write' || stage === 'move';
     const part = stage === 'write' || comparePart && !matched ? motion('The part', before.site, actual.site) : '';
-    const observed = [part, actor].filter(Boolean).join(' ');
+    const matchedCell = matched && trial.plan.pitch && actual.actor
+      && actual.actor.some((value, index) => value !== step.to[index])
+      ? `Its measured center is within the planned cell centered at ${previewPosition(step.to)}.` : '';
+    const observed = [part, actor, matchedCell].filter(Boolean).join(' ');
     if (matched) return { verdict: 'supported', observed };
     const expected = comparePart ? `The projection placed the part at ${previewPosition(step.placed)} and the controlled piece at ${previewPosition(step.to)}.`
       : `The predicted position of the controlled piece was ${previewPosition(step.to)}.`;
