@@ -318,7 +318,7 @@ function darkResourceStep(route: RoomRoute, from: NativePoint, resources: RoomRe
   };
   const lights = controls.filter(isLight), gates = controls.filter(control => !isLight(control) && !control.active);
   if (goalMapped && gates.length === 0) {
-    const exit = go([goal], 'exit', 'The exit is mapped and the surveyed gate controls are active. SIC projects the remaining approach through tiles that are still dark.');
+    const exit = go([goal], 'exit', 'The exit is mapped and the observed gate controls are active. SIC projects the remaining approach through tiles that are still dark.');
     if (exit) return exit;
   }
   if (!free) return approach(lights.filter(light => light.active && mapped.has(light.identity[0])), 'release',

@@ -186,7 +186,7 @@ const roomExperiment = {
     expected: 'Look for the distant room to become visible and for a lighting slot to be used.' },
   open: { why: 'The route needs this connection between rooms. Test whether the wall control opens the passage while keeping lighting capacity available.',
     expected: 'Check whether the barrier opens and whether the number of free lighting slots stays the same.' },
-  exit: { why: 'The route uses the floor seen during the surveys and the connections that have opened.',
+  exit: { why: 'The route heads to the receiving frame to test progress at the exit.',
     expected: 'Compare the next landing with the recorded floor on the way to the exit.' },
 } satisfies Record<RoomIntent, { why: string; expected: string }>;
 
@@ -217,7 +217,8 @@ function explainRoomApproach(local: State, step: RoomStep, intent: RoomIntent) {
 
   const evidence = local.roomEvidence ?? [];
   const floor = evidence.find(item => item.floor.includes(key(step.at)));
-  const openings = observedPassages(room).flatMap(point => {
+  const passages = observedPassages(room);
+  const openings = passages.flatMap(point => {
     const next = landings.findIndex(tile => same(tile, point));
     return next < 0 ? [] : [{ point, moves: next + 1, proof: evidence.find(item => item.openings.includes(key(point))) }];
   }).sort((a, b) => a.moves - b.moves);
@@ -225,16 +226,20 @@ function explainRoomApproach(local: State, step: RoomStep, intent: RoomIntent) {
     ? `This step reaches the opened passage at ${tilePosition(point)}.`
     : `The route reaches the opened passage at ${tilePosition(point)} in ${moves} moves.`);
   const floorOrigin = !step.probe && !step.contact && floor && !openings.some(opening => opening.moves === 1)
-    ? floor.survey ? 'The next tile was recorded when the room was lit.' : 'An earlier move confirmed the floor on the next tile.'
+    ? floor.survey ? 'The next tile was recorded during a room survey.' : 'An earlier move confirmed the floor on the next tile.'
     : '';
+  const entry = step.probe ? passages.find(point => same(point, local.at)) ?? passages[0] : undefined;
+  const entryProof = entry && evidence.find(item => item.openings.includes(key(entry)));
   const primaryEvidence = [...new Set([...openings.flatMap(item => item.proof ? [item.proof.ref] : []),
-    ...(floor && floorOrigin ? [floor.ref] : [])])];
+    ...(entryProof ? [entryProof.ref] : []), ...(floor && floorOrigin ? [floor.ref] : [])])];
   const uncertainty = step.probe ? [`The tile at ${tilePosition(step.at)} is still dark. This move tests whether it is passable.`,
-    'At equal distance, the dark-route search tries steps farther from the starting tile first.'] : [];
-  const reason = step.reason ?? (intent === 'exit' ? `The destination is the exit at ${position}.` : purpose.why);
-  const why = [reason, move, cost, reserve, ...access, floorOrigin, ...uncertainty].filter(Boolean).join(' ');
+    'Among equally short approaches, the search favors steps farther from the level’s starting position.'] : [];
+  const entryReason = entry && !openings.some(opening => same(entry, opening.point))
+    ? `The opening at ${tilePosition(entry)} enabled the search through dark tiles.` : '';
+  const why = [step.reason ?? purpose.why, move, cost, reserve, ...access, floorOrigin, entryReason, ...uncertainty].filter(Boolean).join(' ');
   const boardFocus = [{ label: intent === 'exit' ? 'Exit' : intent === 'refill' ? 'Refill' : 'Control to reach', box: footprint(step.target, side) },
     ...(step.probe ? [{ label: 'Dark tile under test', box: footprint(step.at, side) }] : []),
+    ...(entryReason && entry ? [{ label: 'Earlier opening enabling the search', box: footprint(entry, side) }] : []),
     ...openings.slice(0, 2).map(({ point }) => ({ label: 'Earlier opening on this route', box: footprint(point, side) }))];
   const positionOnBoard = ([x, y]: NativePoint): NativePoint => [x + Math.floor(side / 2), y + Math.floor(side / 2)];
   const expected = step.probe ? `Check whether the piece reaches the tile at ${tilePosition(step.at)} or stays on its starting tile.`
@@ -493,8 +498,10 @@ export function createSicVerifyFrameContact(family = verifyFrameContactId, trans
         const contactEffect = reachedContact && assessment?.reason !== 'piece_joined_frame_in_remembered_room'
           ? 'The piece and the receiving frame now touch.' : '';
         const reviewEvidence = [roomEffect, contactEffect].filter(Boolean).join(' ');
-        const surveyedRoom = witness?.survey && assessment?.route.rooms.find(room =>
-          room.floor.some(tile => witness.floor.includes(key(tile))));
+        const roomBefore = local.roomRoute;
+        const surveyInk = roomBefore.resources?.controls.find(control => same(control.point, proposal.roomStep!.target))?.identity[0];
+        const surveyedRoom = witness?.survey && assessment?.route.rooms.find(room => (surveyInk === undefined || room.ink === surveyInk)
+          && !roomBefore.rooms.some(old => old.ink === room.ink && old.box.every((bound, index) => bound === room.box[index])));
         const returnedRoom = passage ? { label: 'Opened passage', box: footprint(passage, side) }
           : surveyedRoom ? { label: 'Room revealed by the control', box: surveyedRoom.box } : null;
         const returnProof = returnedRoom ? observedTrackedRegions(frames ?? [], second, [
