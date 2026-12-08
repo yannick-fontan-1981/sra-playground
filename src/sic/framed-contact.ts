@@ -1166,6 +1166,18 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
             ]);
             return { events: [], reviewEvidence: observed.evidence, resolutionAnimation: animation };
           }
+          if (observed?.reason === 'step_preserved_all_glyph_properties' || observed?.reason === 'matched_exit_removed') {
+            const { pitch, gauge, display } = local.layout;
+            const at = observed.state.at;
+            const from = readCycleReserve(first, gauge), to = readCycleReserve(second, gauge);
+            const request = observed.state.pendingExit ? ' The piece is now at a request matching the displayed motif.' : '';
+            const reviewEvidence = `The piece reached ${position(at)} with its displayed shape, color and orientation preserved. The gauge changed from ${moves(from)} to ${moves(to)}.${request}${observed.evidence ? ' ' + observed.evidence : ''}`;
+            const focus = [{ label: 'Piece before the command', box: footprint(local.at, pitch) },
+              { label: 'Observed position of the piece', box: footprint(at, pitch) },
+              { label: 'Displayed motif', box: footprint(display.point, display.side * display.scale) },
+              { label: 'Movement gauge', box: [Math.min(...gauge.dots), gauge.line, Math.max(...gauge.dots), gauge.line] as NativeBox }];
+            return { events: [], reviewEvidence, resolutionAnimation: observedTrackedRegions(frames ?? [], second, focus) };
+          }
           return { events: [], ...(observed?.evidence ? { reviewEvidence: observed.evidence } : {}) };
         }
         const observed = observeCompositeCycleStep(first, second, local, step);

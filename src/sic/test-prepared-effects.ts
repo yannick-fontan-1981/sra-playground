@@ -336,7 +336,7 @@ function preparedExplanation(experiment: Experiment, configurations: Configurati
     const location = best && previewPosition(best.at);
     const peers = mobility.sites.length - 1;
     const input = observedCommandLabel(mobility.op) ?? 'This control';
-    const color = best && mobilityPartColor(best, o);
+    const color = best && mobilityPartColor(best, observation);
     const part = color ? `the ${color} part` : 'the part';
     const tie = (mobility.selection?.tied ?? 0) > 1 ? ' It is first in the input order among the equally ranked options.' : '';
     const reason = mobility.selection?.repeatedInput
