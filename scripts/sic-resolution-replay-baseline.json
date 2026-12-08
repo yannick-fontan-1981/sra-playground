@@ -1,0 +1,550 @@
+{
+  "reference": "48077216176",
+  "games": {
+    "AMZE": {
+      "levels": 6,
+      "commands": 34,
+      "digest": "b0ea70ddf5369b2006f697463a74dc9ee938349b550cd9552f869a92d3bf4db5"
+    },
+    "AR25": {
+      "levels": 8,
+      "commands": 255,
+      "digest": "abb0d4f9e4fdea18ba7d1a83541d78af3cd20280a236e27a5183f757c226701a"
+    },
+    "AS66": {
+      "levels": 9,
+      "commands": 161,
+      "digest": "e1956227cef236c509818ba6fedb68192b6a481c5dce014e7b99075c4b426c30"
+    },
+    "BP35": {
+      "levels": 9,
+      "commands": 397,
+      "digest": "76352fe341eb7d0f557c96395d5f6a15143e638f15dc91a90d5b51284cdd06df"
+    },
+    "CASC": {
+      "levels": 6,
+      "commands": 95,
+      "digest": "d980d266371602b2a661099402e0c41b978dfcc62ec52bf58014a31c83fb7d9c"
+    },
+    "CATL": {
+      "levels": 6,
+      "commands": 48,
+      "digest": "3d42bec2b1d63a64c41e56c5ed95146260ffc0ce3addb2d225abb4a1b174a7ab"
+    },
+    "CATR": {
+      "levels": 6,
+      "commands": 121,
+      "digest": "0d9bc2c8ae0780cbba4e05349c76033061e370358b196a3a9ef738aedaf7c40a"
+    },
+    "CAVA": {
+      "levels": 6,
+      "commands": 83,
+      "digest": "0b3d04fbf608985c252ac8d022483b45e378a7e353743750ad4b364c3a4cec42"
+    },
+    "CD82": {
+      "levels": 6,
+      "commands": 111,
+      "digest": "899f3783f4bf9dd007a1940e9e27d71d6d7af7be511a6fb28890e2af42bfdb3c"
+    },
+    "CGWL": {
+      "levels": 6,
+      "commands": 167,
+      "digest": "8d6ef514d3632fdafb29fccb03f43e409ccf88555a2bde2cc5755f031932c05a"
+    },
+    "CLRS": {
+      "levels": 6,
+      "commands": 84,
+      "digest": "a7a693f63daf9b8ae7fde0c7ed7b39edf5ede8a77a5f724ab71c0112162bba6f"
+    },
+    "CN04": {
+      "levels": 6,
+      "commands": 240,
+      "digest": "335dcaab2f6bf118ffbca92b274c1ae645525a8515ddb2724df157711dfd0c36"
+    },
+    "COLM": {
+      "levels": 6,
+      "commands": 103,
+      "digest": "ba8a7aaa3fa1e260350559b4f9ee851a96af5fcc03131409185e30b0a367fae6"
+    },
+    "COMB": {
+      "levels": 6,
+      "commands": 90,
+      "digest": "b1ef205d3f65dca10ed619c79ed318795cfde048088def9e20bcb113faba6dd0"
+    },
+    "CONN": {
+      "levels": 6,
+      "commands": 66,
+      "digest": "8e2e214ef4a95ebf960d963b931b8c94b4344441ce00d623e69e107118f96d38"
+    },
+    "CRAF": {
+      "levels": 6,
+      "commands": 106,
+      "digest": "015e4011d42285de5c70f2b4897289e8e4b2e3bf4a113d96063ba3974e72adf7"
+    },
+    "CWSE": {
+      "levels": 6,
+      "commands": 195,
+      "digest": "34315eb802694226c32633b356b67cec52c838aab6e53981ad44cf6a65cd0947"
+    },
+    "DAME": {
+      "levels": 6,
+      "commands": 65,
+      "digest": "abbe0bc22772e445fc70411243d28419e3916bd369cee8fc9d5cbc99aae13eb7"
+    },
+    "DC22": {
+      "levels": 6,
+      "commands": 630,
+      "digest": "cdd9aaeebf00ffd594939f80c7dae406dbed544a1dbf9d75cba22a22faf18e0e"
+    },
+    "DICO": {
+      "levels": 6,
+      "commands": 71,
+      "digest": "9c27101dc6e66f45c8c509977a2e272c18fc4427cd87a4e7d0a24ca57dc67ad4"
+    },
+    "DNOI": {
+      "levels": 6,
+      "commands": 59,
+      "digest": "1caac4db8c6acd82383a4b78ad743961df3b89c921b99ce1cf7d8aa1c641e3e3"
+    },
+    "ELAS": {
+      "levels": 6,
+      "commands": 268,
+      "digest": "6e63ed4b1484ffe8b857a7951a7c6c1590bf83c9d76d49e542f986c0b2643de5"
+    },
+    "ESCT": {
+      "levels": 6,
+      "commands": 118,
+      "digest": "2434e7e3bd97c65ef3dc54504bb5048efb1e496d1ab77ef0e5366e12a8345ebe"
+    },
+    "ETAG": {
+      "levels": 6,
+      "commands": 274,
+      "digest": "5c93db7da7a25ceeea87ade0674380e35f9a3612e75e425c9dbdc68194864c83"
+    },
+    "EVAS": {
+      "levels": 6,
+      "commands": 86,
+      "digest": "02334cc8a382801108d4329cb76fb9f9c5331796e2614f443e1a40d8431ad4d6"
+    },
+    "FITE": {
+      "levels": 6,
+      "commands": 64,
+      "digest": "1f3d1d5c0252ca8ad5c3c71e52407a7b227a2be2540d1689a83d4ac0d5fbbc60"
+    },
+    "FOGW": {
+      "levels": 6,
+      "commands": 173,
+      "digest": "25a6e7fc56a6dad6b0f08e2fb2689fe1f903e1c5aaf40a334b077d664f2cc22f"
+    },
+    "FT09": {
+      "levels": 6,
+      "commands": 75,
+      "digest": "c48b72768a99b45db9c8200268472ee0c5e65bbdf6908988a34d0c04f2ea9cb6"
+    },
+    "FUIT": {
+      "levels": 6,
+      "commands": 190,
+      "digest": "28bdda9746fedde79ad11e0fbb431a63892dc9442c62bf471142c48b640d00a0"
+    },
+    "G50T": {
+      "levels": 7,
+      "commands": 301,
+      "digest": "6f712d77f9e6b07ff49693d117684f6ca8b4b4b81fe2e390076b9e6a821b88b5"
+    },
+    "GABA": {
+      "levels": 6,
+      "commands": 447,
+      "digest": "9280f46fc2f0aeff42b30c6f6aed384366f4e0340bd5742002744d1658d21228"
+    },
+    "GARE": {
+      "levels": 6,
+      "commands": 56,
+      "digest": "ed92811f4c8707c6abcba2da54234c29e9acbb99236bd5812f6e563e1190f3f1"
+    },
+    "GIGO": {
+      "levels": 6,
+      "commands": 70,
+      "digest": "5d922c8f71c3042794ba39b9fba021f264d3a7e25b56e1fc73bbe424d3e2f7f6"
+    },
+    "GLOB": {
+      "levels": 6,
+      "commands": 79,
+      "digest": "4264ca044d94b0bfac6d0387b6ed2e0723b5849797b58685a30b28fd1a03c8ae"
+    },
+    "GMAP": {
+      "levels": 6,
+      "commands": 69,
+      "digest": "d54920a1e817bb07d536cd96fa95780424245d6f40d29882d8b6fb5f873147a9"
+    },
+    "GORI": {
+      "levels": 6,
+      "commands": 46,
+      "digest": "147ebd867489824a4e9c077d68f9bc5f296681397f895c87fa893af06651727c"
+    },
+    "GRAV": {
+      "levels": 6,
+      "commands": 80,
+      "digest": "61e3d19880a21c686dd7aa00720f80faf06bcc717a9f8a30df6621b03d8bee01"
+    },
+    "GRIL": {
+      "levels": 6,
+      "commands": 74,
+      "digest": "3a64177fbdfd16d2e36b0467c10807650395b26ca3ad363492fd8b37c4d43488"
+    },
+    "HANO": {
+      "levels": 4,
+      "commands": 60,
+      "digest": "2d0e6d0c296a312b05462aeff57600b828a80936d4fec25bf075a7c3ce1d1ccb"
+    },
+    "HOLE": {
+      "levels": 6,
+      "commands": 78,
+      "digest": "fec186056a3f979472d389a5ce4c97c809222fc7995764da24c758398a8ab126"
+    },
+    "HPDL": {
+      "levels": 6,
+      "commands": 54,
+      "digest": "f32b088b7816da151ab4d35715bda1f7a9221bc7795471d3df8cc896bf9ac98d"
+    },
+    "ISOS": {
+      "levels": 6,
+      "commands": 33,
+      "digest": "1ff3a24299f066d941d3de2ceffb8d4f8f90fded9bde2f143603c03dd17d6d1c"
+    },
+    "KA59": {
+      "levels": 7,
+      "commands": 311,
+      "digest": "a424b834b567213423d67ab08403faadcfc66f0fda0ee184b3d8c41b90b9e036"
+    },
+    "KATA": {
+      "levels": 6,
+      "commands": 144,
+      "digest": "268ac117c6def41641858f0695dc44a8f9733a4f634bd2ffbfce527e23cf8da2"
+    },
+    "KEYD": {
+      "levels": 6,
+      "commands": 153,
+      "digest": "00e19a9c74017b336fbe52f8789c3f56ccfe0c74fd30e8a5cf0253b1f96942e7"
+    },
+    "KLOT": {
+      "levels": 6,
+      "commands": 100,
+      "digest": "f755e1012ef4e2088d44a4a13f0c395a715692314f647c913b183f9c77c9bbb6"
+    },
+    "LF52": {
+      "levels": 10,
+      "commands": 713,
+      "digest": "43f13b30d57fb491fc95cfc05867a05f6f250199e8384e80aeb47fba85013cb5"
+    },
+    "LIFE": {
+      "levels": 6,
+      "commands": 139,
+      "digest": "b80e70cb42e7f2e3e37379d4ad37698a2ffbb2c927756fb54113c80c94073164"
+    },
+    "LKEY": {
+      "levels": 6,
+      "commands": 119,
+      "digest": "69becf4304b651a16a79c297e1e10823a6e9bf7555f5ef485763faf9f572e362"
+    },
+    "LOGI": {
+      "levels": 6,
+      "commands": 30,
+      "digest": "2240204cd96540af1ec8e1f77b173ee87ad671f1ad8ce91187e459f54cce34ec"
+    },
+    "LP85": {
+      "levels": 8,
+      "commands": 189,
+      "digest": "dbae37355665f4eb7f202fa1841f2656ec71bbbca23317c6d79cc6e5bda62fe5"
+    },
+    "LS19": {
+      "levels": 8,
+      "commands": 332,
+      "digest": "3c9508893c782a153943ad4cd07d534c3e2bdc4dfec35d7400162e24fd8c64e4"
+    },
+    "LS20": {
+      "levels": 7,
+      "commands": 393,
+      "digest": "d765bc01d96385851afaa539d9798ee57526779be6f1e7bffe41fd2aa8515cc3"
+    },
+    "M0R0": {
+      "levels": 6,
+      "commands": 210,
+      "digest": "0dc32058984efc6b71974bb13451c06d812b4882e237f3c5636814d3347142f3"
+    },
+    "MEMO": {
+      "levels": 6,
+      "commands": 60,
+      "digest": "79d4c00be861fba0ed390f3e80384eea14c2d511e9d52c40590a2bb65289ffe2"
+    },
+    "MIND": {
+      "levels": 6,
+      "commands": 93,
+      "digest": "7986cce3c6560d5106bac92ee85252927b2453a3ca226d9790d714130ea8625b"
+    },
+    "MOTO": {
+      "levels": 6,
+      "commands": 57,
+      "digest": "da87354c4fb55c8eb927645de01ad3620e0c834c463482abbe021267c472197d"
+    },
+    "ONDE": {
+      "levels": 6,
+      "commands": 44,
+      "digest": "31731cf5a61ed8d1bc84ace78ed6cfa19bd1a3a0b58989faba928b3577fd179e"
+    },
+    "PIPE": {
+      "levels": 6,
+      "commands": 84,
+      "digest": "0019be8ac30ad0d866adc1f83a395b108bbef9cb5cf648392dd85b58fbb33f77"
+    },
+    "POLA": {
+      "levels": 6,
+      "commands": 40,
+      "digest": "b8fef3706a50be4c3b9357dda3af0d7a977bd4349068afcbc7ee601b459ba453"
+    },
+    "PORT": {
+      "levels": 6,
+      "commands": 116,
+      "digest": "453d70b961295209d3841df36875f04030ebc79b7df56665a019a2ab1ee64d5c"
+    },
+    "PRTL": {
+      "levels": 6,
+      "commands": 108,
+      "digest": "5d23460501f1d98038bb20ad106b3cdd2396a0181ef8019a6d98ca5124c6e67d"
+    },
+    "R11L": {
+      "levels": 6,
+      "commands": 97,
+      "digest": "c1a8451dca6ee77269c3bade7c739915b714956c1ee7eb8f0fe06d8880ad9baa"
+    },
+    "RE86": {
+      "levels": 8,
+      "commands": 561,
+      "digest": "8f24d245f7f8261115b490ef7c3a79356b871090e93a3f6675356ceae8ec0f87"
+    },
+    "RECR": {
+      "levels": 6,
+      "commands": 134,
+      "digest": "23b8f5f18bdfc7a4f6f43ee52bc7f0dd85ae38366eb557d414a13d0fbf2a311c"
+    },
+    "REGN": {
+      "levels": 6,
+      "commands": 132,
+      "digest": "7d244bc161ff35d5e04fc108b81edfdd65e44404198afa8d18e8235512d0c239"
+    },
+    "REWI": {
+      "levels": 6,
+      "commands": 31,
+      "digest": "f558e26f9f4ff830154627d4f774b990af6782a1b76fd0a53264356a35bf19bd"
+    },
+    "RSWP": {
+      "levels": 6,
+      "commands": 110,
+      "digest": "e07916775af4d7c07854972170a2ca358c5a801321ce4649ad197a940c41fa29"
+    },
+    "S5I5": {
+      "levels": 8,
+      "commands": 252,
+      "digest": "c78bd4e2462ccf0cab659375ab4f986185b4da1fa502283f65a122bc3debaa32"
+    },
+    "SB26": {
+      "levels": 8,
+      "commands": 124,
+      "digest": "c3d28f06d7b38c7f9dd2ef37fe1281eb20b280243770b41dc65a442b34baf10d"
+    },
+    "SC25": {
+      "levels": 6,
+      "commands": 153,
+      "digest": "f32e0adb5ecb11a0fd343a43bcfbfa285e12799437243b654e26d0a8263d0af6"
+    },
+    "SELE": {
+      "levels": 6,
+      "commands": 117,
+      "digest": "fea84e7d3a792e3fb197869f5372ad2b9531ad1bb4ea7382f0b1eb2bf3e7da0d"
+    },
+    "SEQN": {
+      "levels": 6,
+      "commands": 46,
+      "digest": "a37dd1a16896878dcada8e1deb8881eb18793c20bfec966131f47e8d9e1e0019"
+    },
+    "SERI": {
+      "levels": 6,
+      "commands": 54,
+      "digest": "71139aef72038addfae9d796c1fe5b2a92cf79b8fb4e2882f22759082c18adda"
+    },
+    "SIGN": {
+      "levels": 6,
+      "commands": 271,
+      "digest": "1460487d9466d34304c1cf8580bf1d08354481516659cb87fcc7718a12786103"
+    },
+    "SK48": {
+      "levels": 8,
+      "commands": 348,
+      "digest": "d9b697a6c0d711814d8b03b5b0d04d42963e3d87785d0793aadaafbf360302b6"
+    },
+    "SKBN": {
+      "levels": 6,
+      "commands": 109,
+      "digest": "58dfe17156e6b48ddd3c866a03083f631c7f1399acb5694316b9bd4ae084bc82"
+    },
+    "SMLP": {
+      "levels": 6,
+      "commands": 59,
+      "digest": "2e62ffa12bea0e4beae632d787e79a145301e622bdb5f2613b0dbb56a8ac8eb4"
+    },
+    "SNAR": {
+      "levels": 6,
+      "commands": 163,
+      "digest": "2adedab8a59de0a5133b803e0751aa5b06761e3f9aeea6148a349583f7e097b6"
+    },
+    "SP80": {
+      "levels": 6,
+      "commands": 110,
+      "digest": "ead0e657ba76b7d27cf24e6112a55b3ec3561103d30cd78c776b88bdb74e8ec8"
+    },
+    "SPOR": {
+      "levels": 6,
+      "commands": 121,
+      "digest": "9e36f6ef94cd1d3d405f87f000a91010a8e0baeee4405c854b31616510f95e2a"
+    },
+    "SS01": {
+      "levels": 8,
+      "commands": 444,
+      "digest": "83404f1b82d5863cebb46ef45c0d690732a45ee9f3a1c607aa8f0ae65b70a796"
+    },
+    "SS02": {
+      "levels": 8,
+      "commands": 546,
+      "digest": "03bbf482cba5139391cc634dafa983ff6e4466cba6f296101bf054d9a6c22e14"
+    },
+    "SS03": {
+      "levels": 8,
+      "commands": 491,
+      "digest": "1d303e5e8f6e4a6868457e7e11df839184479671ff2230cf19289560fdab40c3"
+    },
+    "SS04": {
+      "levels": 8,
+      "commands": 443,
+      "digest": "d4978782394382de4f3652a6acd334023b2c79cfe8ec249b368c42e7e233bc69"
+    },
+    "SS05": {
+      "levels": 8,
+      "commands": 393,
+      "digest": "8dcb3c06866e873fb62531c888812e78c78a41c6df73022d28c62d69514d326e"
+    },
+    "SS06": {
+      "levels": 8,
+      "commands": 405,
+      "digest": "14917b2f2de5493e2b1b468c63a574f8d977ad6895fe5341327df929fcfd2be8"
+    },
+    "SS07": {
+      "levels": 8,
+      "commands": 549,
+      "digest": "f1e29c9565ebdd79fefdff75b9b32b2d27bf59063852a924ece88d572580689d"
+    },
+    "SS08": {
+      "levels": 8,
+      "commands": 463,
+      "digest": "52a1d3b67c696459a4f068b33e6f7be679c4dcc15ff8a79e6fd60c0182fc2e35"
+    },
+    "SS09": {
+      "levels": 8,
+      "commands": 739,
+      "digest": "1d5142eebdc8de59be4cf3a5e0e4eeeaee7e04b1d43d85086aa6585a02992ba8"
+    },
+    "STCK": {
+      "levels": 6,
+      "commands": 52,
+      "digest": "01c9389d9c6c83ba66d235bc10cba2929beecff67a33a38a5c1787f023ea1b08"
+    },
+    "SU15": {
+      "levels": 9,
+      "commands": 122,
+      "digest": "333d68a365480a224400e54ed928a282e28c8e99438d73bf785701e748a23c70"
+    },
+    "SWCH": {
+      "levels": 6,
+      "commands": 198,
+      "digest": "7f941503a1946b4b2a2400a695221a266f10567ec4fc2f9d63a4e291da038bd5"
+    },
+    "SYME": {
+      "levels": 6,
+      "commands": 78,
+      "digest": "c5e9c73e48308845e21f9418855464e607e0a06bdc896b1389cb67ab2b0ddb9f"
+    },
+    "TEQU": {
+      "levels": 6,
+      "commands": 106,
+      "digest": "579a5217851fd8afeea87728afbfbeed697e5ba9cb6e169fbff40fd15c270e6d"
+    },
+    "THER": {
+      "levels": 6,
+      "commands": 47,
+      "digest": "b71b29db58b02ae209f25cd9675c23359fe3a4bd9f9c18005f166c9167e6f8cc"
+    },
+    "TICT": {
+      "levels": 6,
+      "commands": 58,
+      "digest": "13faea82459b298db754ae911c63a98a9fd5dc2f49ade2ed2293a34fe39a2093"
+    },
+    "TN36": {
+      "levels": 7,
+      "commands": 138,
+      "digest": "49b995670ef2a22c67b5b18c20f46a811f03e789035f409135d449a3fb92fed7"
+    },
+    "TR87": {
+      "levels": 6,
+      "commands": 199,
+      "digest": "16ff99e107ad871e80bf3bf409ab700657208dcc8920109ab98f662627813d32"
+    },
+    "TRCP": {
+      "levels": 6,
+      "commands": 240,
+      "digest": "797e95fc44c27dc1570dc450213a334dfccbea4dcd891993f219da1f64dcdd49"
+    },
+    "TRIA": {
+      "levels": 6,
+      "commands": 119,
+      "digest": "6e9c90505e5203aa8777a09509020823ed491b2fa7892bf60d7bf847fc1951e0"
+    },
+    "TU93": {
+      "levels": 9,
+      "commands": 205,
+      "digest": "70a48ace2c9a17857e771e69b6bfe09eb0f989cccf44c6f0cac4145d0a9a1fa7"
+    },
+    "UPST": {
+      "levels": 6,
+      "commands": 72,
+      "digest": "757de50310cdebee0906b9851ad6ff4a69cf4ab255939ef1632ffdad0d9dab20"
+    },
+    "VALV": {
+      "levels": 6,
+      "commands": 57,
+      "digest": "0e6f918ce4f06c82be17007e99723e4bd98e58604d543435575f2e693e2b32e4"
+    },
+    "VC33": {
+      "levels": 7,
+      "commands": 192,
+      "digest": "c23a09371f2c06e117a5d85a3c57b33d23096e467676ed0e1b82e74f90b5989d"
+    },
+    "VOIS": {
+      "levels": 6,
+      "commands": 196,
+      "digest": "5ac5525ff7b9b0bc376b82ace0cc5d8a3ab3d0618fb1939233fca18f958fcd0b"
+    },
+    "WA30": {
+      "levels": 9,
+      "commands": 613,
+      "digest": "55edb7a783eb2de79325ae73d5fa9c05e732b14aaf1336a38e118baf37df09cf"
+    },
+    "WEAV": {
+      "levels": 6,
+      "commands": 199,
+      "digest": "d398e3d33b4314c400ab9ca655b15aae591061b82e3ea416a219c3e970555462"
+    },
+    "ZIPP": {
+      "levels": 6,
+      "commands": 101,
+      "digest": "6700483caad0f07452f9661d9bf3b0ca33dd52b429c7721c7b9a92f9d501f15f"
+    }
+  }
+}
