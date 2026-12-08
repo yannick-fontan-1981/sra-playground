@@ -204,7 +204,7 @@ export function planPatrolGroup(graph: AlternatingTopology, actor: AlternatingAc
   return probe && next.length > 1 ? { ...probe, learning: true } : null;
 }
 
-function visiblePatrols(rows: NativeRows, actor: AlternatingActor, histogram: number[][]): Point[] {
+export function visiblePatrols(rows: NativeRows, actor: AlternatingActor, histogram: number[][]): Point[] {
   return alternatingOverlays(rows).flatMap(candidate => candidate.size === actor.size && histogramMatches(candidate.histogram, histogram)
     ? [[candidate.bbox[0], candidate.bbox[1]] as Point] : []);
 }

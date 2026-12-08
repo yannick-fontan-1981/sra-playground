@@ -1,7 +1,8 @@
 import { alternatingHistogram, alternatingOverlays, type AlternatingActor, type AlternatingBox,
   type AlternatingPosition as Point } from '../logos-engine/v6-alternating-graph-observation.ts';
 import type { AlternatingGuard, AlternatingTopology } from '../logos-engine/v6-alternating-graph-questions.ts';
-import type { NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBoardFocus, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { observedTrackedRegions } from './completion-evidence.ts';
 import type { PursuitProfile } from './material-route-diversion.ts';
 import { guardSightline } from './material-route-watch.ts';
 
@@ -23,6 +24,8 @@ const opposite = ([y, x]: Point): Point => [-y, -x];
 const connected = (graph: AlternatingTopology, a: Point, b: Point) => graph.edges.get(key(a))?.has(key(b)) === true;
 const bounds = ([y, x]: Point, size: number): AlternatingBox => [y, x, y + size - 1, x + size - 1];
 const body = (histogram: number[][], size: number) => histogram.find(([, count]) => count === size ** 2 - 1)?.[0];
+const positionName = ([y, x]: Point) => `(${x}, ${y})`;
+const positionList = new Intl.ListFormat('en', { type: 'conjunction' });
 
 function initialize(graph: AlternatingTopology, actor: AlternatingActor, profile: PursuitProfile, removals: readonly Removal[]): EncounterMemory | null {
   const followers = graph.guards.filter(guard => body(guard.histogram, actor.size) === profile.body);
@@ -145,4 +148,50 @@ export function observeCombinedEncounter(step: EncounterStep, actor: Alternating
   if (!arrived(rows) || !observesPositions(step.expected, actor.size, rows)) return null;
   if (step.measuringPatrols && !frames.some(frame => arrived(frame) && observesPositions(step.current, actor.size, frame))) return null;
   return { ...step.expected, evidence: [...step.current.evidence.slice(-5), ref] };
+}
+
+export function describeCombinedEncounter(step: EncounterStep, actor: AlternatingActor, rows: NativeRows,
+  frames: readonly NativeRows[], returned: EncounterMemory | null) {
+  const focusAt = ([y, x]: Point, label: string): NativeBoardFocus =>
+    ({ label, box: [x, y, x + actor.size - 1, y + actor.size - 1] });
+  const pieces = alternatingOverlays(rows).filter(piece => piece.size === actor.size);
+  if (!returned) {
+    const matches = pieces.filter(piece => JSON.stringify(piece.histogram) === JSON.stringify(actor.histogram));
+    const position = matches.length === 1 ? [matches[0]!.bbox[0], matches[0]!.bbox[1]] as Point : undefined;
+    const focus = [focusAt(step.to, 'Projected position of the controlled piece')];
+    if (position) focus.push(focusAt(position, 'Controlled piece in the return'));
+    const resolutionAnimation = observedTrackedRegions(frames, rows, focus);
+    return { reviewEvidence: `${position ? `The controlled piece was visible at ${positionName(position)}.`
+      : 'The controlled piece could not be identified in the settled image.'} The positions or timing of the other pieces did not confirm this forecast. SIC stops this route.`,
+      ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+  }
+  const visible = (at: Point, ink: number) => pieces.some(piece => same([piece.bbox[0], piece.bbox[1]], at)
+    && body(piece.histogram, actor.size) === ink);
+  const patrols = [...new Map(returned.patrols.map(track => [key(track.position), track.position])).values()]
+    .filter(point => visible(point, returned.patrolBody) && !returned.fixed.some(guard => same(point, guard.position))
+      && !(same(point, returned.pursuer) && returned.pursuerBody === returned.patrolBody));
+  const pursuer = visible(returned.pursuer, returned.pursuerBody) && !returned.fixed.some(guard => same(guard.position, returned.pursuer)
+    && body(guard.histogram, actor.size) === returned.pursuerBody)
+    && !(returned.patrolBody === returned.pursuerBody && returned.patrols.some(track => same(track.position, returned.pursuer)));
+  const actorText = `The controlled piece reached ${positionName(returned.at)}.`;
+  const patrolText = patrols.length ? `${patrols.length === 1 ? 'A patrol marker was' : `${patrols.length} patrol markers were`} visible at ${positionList.format(patrols.map(positionName))}.` : '';
+  const covered = patrols.length < returned.patrols.length ? ' Some predicted patrol positions remain unverified as individual pieces.' : '';
+  const pursuit = same(step.current.pursuer, returned.pursuer) ? 'stayed at' : 'moved to';
+  const pursuitText = pursuer ? `The pursuer ${pursuit} ${positionName(returned.pursuer)}.`
+    : 'The pursuer could not be distinguished separately at its projected position.';
+  const contact = step.current.patrols.find(track => same(track.position, step.to));
+  const contactText = contact && returned.patrols.length < step.current.patrols.length
+    ? 'The controlled piece now covers the contacted patrol’s previous tile. A departure can reveal what remains underneath.' : '';
+  const terrain = [focusAt(step.current.at, 'Starting position of the controlled piece'), focusAt(returned.at, 'Controlled piece after the command'),
+    ...(step.measuringPatrols ? step.current.patrols.map(({ position }) => focusAt(position, `Earlier patrol position ${positionName(position)}`)) : []),
+    ...patrols.map(at => focusAt(at, `Patrol marker at ${positionName(at)}`)), ...(pursuer ? [focusAt(returned.pursuer, 'Pursuing piece')] : [])];
+  const animation = observedTrackedRegions(frames, rows, terrain);
+  const phaseFrame = animation && step.measuringPatrols
+    ? frames.slice(0, animation.frameIndex).findIndex(frame =>
+      JSON.stringify(alternatingHistogram(frame, bounds(step.to, actor.size))) === JSON.stringify(actor.histogram)
+      && observesPositions(step.current, actor.size, frame)) : -1;
+  const phaseText = phaseFrame >= 0 ? 'In the first image of the comparison, the controlled piece has arrived while the patrols are still at their earlier positions.' : '';
+  const resolutionAnimation = animation && phaseFrame >= 0 ? { ...animation, beforeFrameIndex: phaseFrame } : animation;
+  return { reviewEvidence: [actorText, phaseText, patrolText + covered, pursuitText, contactText].filter(Boolean).join(' ').trim(),
+    ...(resolutionAnimation ? { resolutionAnimation } : {}) };
 }
