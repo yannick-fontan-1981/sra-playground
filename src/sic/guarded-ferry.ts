@@ -1,6 +1,7 @@
 import { center, contains, find_body } from '../logos-engine/v6-object-binding-geometry.ts';
 import type { NativeBox, NativeEntity, NativeObservation, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { deliveryPigment, startRecoveredDelivery, type DeliveryModel } from './sequential-ferry.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 
 type Bank = 0 | 1;
 type Passenger = { ink: number; area: number; shape: NativeBox; berths: readonly [NativeBox, NativeBox]; centers: readonly [NativePoint, NativePoint] };
@@ -9,7 +10,8 @@ type Hazard = readonly [number, number];
 type Ferry = { model: DeliveryModel; graph: Record<string, Record<string, NativePoint>>; cargo: Passenger[]; radius: number;
   pickup: number; initial: Arrangement; firstFrame: string };
 export type GuardedFerry = { epoch: number; ferry: Ferry; at: Arrangement; frame: string; hazards: Hazard[];
-  hazardRefs?: string[]; radius: number; rejected: string[]; refs: string[]; heldBox?: NativeBox; plan: FerryLeg[]; stopped: boolean };
+  hazardRefs?: string[]; radius: number; rejected: string[]; refs: string[]; heldBox?: NativeBox;
+  transportEvidence?: { pickup: string; movement?: string }; plan: FerryLeg[]; stopped: boolean };
 type FerryLeg = { input: string; expect: Arrangement; role: 'move' | 'take' | 'release' | 'cross' };
 const key = (point: NativePoint) => point.join(',');
 const same = (a: readonly number[], b: readonly number[]) => a.length === b.length && a.every((v, i) => v === b[i]);
@@ -182,18 +184,28 @@ export function explainGuardedFerryLeg(run: GuardedFerry, plan: readonly FerryLe
   const onBoard = at.held === null ? null : name(at.held);
   const crossingSide = (bank: Bank) => bank === 0 ? 'starting side' : 'receiving side';
   const stepCount = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
+  const transportRef = onBoard && (run.transportEvidence?.movement ?? run.transportEvidence?.pickup);
   switch (leg.role) {
     case 'move': {
       const pickup = next?.role === 'take' && next.expect.held !== null ? name(next.expect.held) : null;
-      const target = pickup ? `reach the ${pickup}` : next?.role === 'release' && onBoard
-        ? `reach the place where the ${onBoard} can be set down` : 'reach the crossing';
+      const departure = plan[nextIndex - 1]?.expect.actor;
+      const dropSite = next?.role === 'release' && at.held !== null ? run.ferry.cargo[at.held]?.centers[at.bank] : undefined;
+      const futurePickup = next?.role === 'release' ? plan.slice(nextIndex + 1).find(step => step.role === 'take') : undefined;
+      const nextPassenger = futurePickup?.expect.held == null ? undefined : name(futurePickup.expect.held);
+      const target = pickup ? `reach the ${pickup}` : dropSite
+        ? `set down the ${onBoard} at the site centered at ${boardPixelLocation(...dropSite)}`
+        : departure ? `reach the crossing departure at ${boardPixelLocation(...departure)}` : 'reach the crossing';
+      const follow = nextPassenger ? ` The release frees the controlled piece to pick up the ${nextPassenger}.`
+        : next?.role === 'cross' ? ` The route crosses to the ${crossingSide(next.expect.bank)} from that row.` : '';
+      const landing = boardPixelLocation(...leg.expect.actor);
       return {
         purpose: pickup ? `Move into reach of the ${pickup}` : onBoard ? `Move the ${onBoard} toward the next transfer point`
           : next ? 'Move into position for the crossing' : 'Reach the final position in the route',
-        why: next ? `The current plan uses ${stepCount(nextIndex - index)} to ${target}. This step uses a movement SIC has already measured.`
+        why: next ? `The current plan uses ${stepCount(nextIndex - index)} to ${target}.${follow} This step uses a movement SIC has already measured.`
           : 'A measured move reaches the last position in the current plan.',
-        expected: onBoard ? `Check that the controlled piece and the ${onBoard} move together and the other passengers stay in place.`
-          : 'Check that the controlled piece reaches the next position while the passengers stay in place.',
+        expected: onBoard ? `Check that the controlled piece’s center reaches ${landing}, the ${onBoard} moves with it and the other passengers stay in place.`
+          : `Check that the controlled piece’s center reaches ${landing} while the passengers stay in place.`,
+        ...(transportRef ? { evidence: [transportRef], primaryEvidence: transportRef } : {}),
       };
     }
     case 'take': {
@@ -257,7 +269,7 @@ export function observeGuardedFerry(run: GuardedFerry, leg: FerryLeg, after: Nat
     const added = learned && !run.hazards.some(pair => pairKey(pair) === pairKey(learned));
     const hazards = added ? [...run.hazards, learned] : run.hazards;
     const hazardRefs = added ? [...(run.hazardRefs ?? []), after.observation_ref] : run.hazardRefs;
-    const { heldBox: _discarded, ...rest } = retained;
+    const { heldBox: _discarded, transportEvidence: _earlierTransport, ...rest } = retained;
     return { run: { ...rest, at: ferry.initial, hazards, ...(hazardRefs?.length ? { hazardRefs } : {}), radius, plan: [],
       rejected: [...run.rejected, positionKey(at) + '/' + leg.input] }, reason: learned ? 'animated_reset_identified_an_unsafe_pair' : 'animated_reset_rejected_transition',
       ...(learned ? { resetPair: learned } : {}) };
@@ -292,7 +304,10 @@ export function observeGuardedFerry(run: GuardedFerry, leg: FerryLeg, after: Nat
     }
     return deliveryPigment(rows, passenger.berths[bank], passenger.ink) + hidden >= Math.ceil(passenger.area / 2);
   })) return null;
-  const { heldBox: _discarded, ...rest } = retained;
-  return { run: { ...rest, at: expect, ...(heldBox ? { heldBox } : {}), plan: run.plan.slice(1) },
+  const { heldBox: _discarded, transportEvidence: earlierTransport, ...rest } = retained;
+  const transportEvidence = role === 'take' ? { pickup: after.observation_ref }
+    : heldBox && earlierTransport ? { ...earlierTransport, movement: earlierTransport.movement ?? after.observation_ref } : undefined;
+  return { run: { ...rest, at: expect, ...(heldBox ? { heldBox } : {}),
+    ...(transportEvidence ? { transportEvidence } : {}), plan: run.plan.slice(1) },
     reason: role === 'take' ? 'pickup_and_transport_offset_observed' : role === 'release' ? 'release_in_matching_berth_observed' : 'actor_and_cargo_positions_confirmed' };
 }

@@ -6,6 +6,7 @@ import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } fro
 import { colorName } from './contact-discoveries.ts';
 import { sicNeedId } from './need-identity.ts';
 import { bindTranslationLanding, maximumCommittedActions, sameLandingPixels, type MeasuredLanding } from './plan-step.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { chooseTransport, transportModule } from './transport-motion-card.ts';
 import { assessDelivery, deliveryPigment, nextDeliveryStep, startRecoveredDelivery, type Crossing, type DeliveryModel,
@@ -156,15 +157,14 @@ function verifiedFerryReturn(run: GuardedFerry, observation: NativeObservation, 
   const held = leg.expect.held;
   const side = leg.expect.bank === 0 ? 'starting side' : 'receiving side';
   const heldSite = returned.heldBox ? ` at ${deliveryPosition(returned.heldBox)}` : '';
-  const actor = find_body(observation, run.ferry.model.actor) as NativeEntity | null;
-  const landing = actor ? ` at ${deliveryPosition(actor.bbox)}` : '';
+  const landing = boardPixelLocation(...returned.at.actor);
   switch (leg.role) {
     case 'take': return `The ${named(held!)} left its waiting position and appeared beside the controlled piece${heldSite}.`;
     case 'release': return `The ${named(run.at.held!)} appeared in its matching position on the ${side}. The controlled piece was empty after the release.`;
-    case 'cross': return held !== null ? `The controlled piece reached the ${side}${landing}. The ${named(held)} crossed with it${heldSite}.`
-      : `The controlled piece reached the ${side}${landing} empty. The passengers remained in their expected positions.`;
-    case 'move': return held !== null ? `The controlled piece reached its next position${landing}. The ${named(held)} moved with it${heldSite}.`
-      : `The controlled piece reached its next position${landing}. The passengers remained where the plan expected them.`;
+    case 'cross': return held !== null ? `The controlled piece reached the ${side}, with its center at ${landing}. The ${named(held)} crossed with it${heldSite}.`
+      : `The controlled piece reached the ${side} empty, with its center at ${landing}. The passengers remained in their expected positions.`;
+    case 'move': return held !== null ? `The controlled piece’s center reached ${landing}. The ${named(held)} moved with it${heldSite}.`
+      : `The controlled piece’s center reached ${landing}. The passengers remained where the plan expected them.`;
   }
 }
 
