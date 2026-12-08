@@ -35,7 +35,7 @@ import { addressedCommandLabel, boardPixelLocation } from './public-command-labe
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { matchesCollectionEdit, proposeCollectionTrial, type CollectionTrial } from './collection-experiment.ts';
 import { observedRepeatedInputChange, repeatedInputTargets, repeatedRectangleSize, repeatedSitePosition } from './repeated-input-targets.ts';
-import { annotateTravelMarks, chooseAnnotatedMarkContact, chooseSeparationTrial, chooseTravelTrial, travelOccupies, travelSquare, observedTravelActor, observeTravel,
+import { annotateTravelMarks, chooseAnnotatedMarkContact, chooseSeparationTrial, chooseTravelTrial, travelOccupies, travelSquare, observedTravelActor, observeTravel, reviewRankedTravel,
   readTravelGrid, type MarkContact, type ObservedTravel } from './observed-travel-frontier.ts';
 import { chooseCoverage, coveragePullPremise, coveragePullReturn, coveragePushPremise, coveragePushReturn,
   describeCoveragePullRefutation, hasObservedCoverage,
@@ -238,6 +238,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   recheck: { until: number; evidence: readonly string[] } | null };
 type Proposal = NativeProposal & { walkingSeries?:BoundWalkingStep[]; walkingMark?: NativePoint; source: string; candidates: string[]; expected?: string; selectedBox?: NativeBox;
   replayedInput?: { test: string; setupCommands: number };
+  rankedTravel?: { grid: ObservedTravel['grid']; actor: string; target: NativePoint };
   repeatedProbe?: { target: NativeBox; kind: 'marker' | 'rectangle'; comparison?: NativeBox };
   contextProbe?: { terrain?: NativeBox; actor?: NativeBox };
   landingOutline?: LandingOutline;
@@ -1736,6 +1737,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(transport?.bridge ? { bridgeTarget: { tool: transport.motion.tool, target: transport.bridge.target } } : {}),
         ...(opening ? { accessGoal: opening.goal } : {}),
         ...(frontier.first?.destination ? { expected: frontier.first.destination } : {}),
+        ...(frontier === travelFrontier && travel && 'rankedContact' in travel && travel.rankedContact && local.travel?.actor
+          ? { rankedTravel: { grid: local.travel.grid, actor: local.travel.actor, target: travel.target } } : {}),
         ...(frontierTest && comparisonExplanation && resolutionExplanation === comparisonExplanation
           ? { replayedInput: { test: frontierTest, setupCommands: frontier.depth - 1 } } : {}),
         steps: (coverageExplanation && steps ? steps.map(step => ({ ...step, resolutionExplanation: coverageExplanation })) : steps)
@@ -2501,6 +2504,10 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       let reviewEvidence: string | undefined = reflected
         ? `The solid piece left ${panelPosition(reflected.source)} and a patterned foothold appeared at ${panelPosition(reflected.landing)}. Both positions lie ${reflected.distance} ${reflected.distance === 1 ? 'cell' : 'cells'} from the same diagonal piece on perpendicular lines.`
         : fallbackObservation;
+      const rankedTravel = !reviewEvidence && !scored && before.level_epoch === after.level_epoch && before.state === after.state && proposal.rankedTravel
+        ? reviewRankedTravel(proposal.rankedTravel.grid, proposal.rankedTravel.actor, proposal.rankedTravel.target, rows, afterRows, frames ?? [])
+        : undefined;
+      if (rankedTravel) reviewEvidence = rankedTravel.reviewEvidence;
       if (proposal.panel && action.startsWith('ACTION6:')) {
         for (const [tool, item] of Object.entries(state.animatedPanelControls ?? {})) {
           const held = item.held;
@@ -2675,7 +2682,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         { label: 'Piece whose selection was tested', box: peer.candidate },
       ] : [];
       const crossingAnimation = crossingSites.length ? observedTrackedRegions(frames ?? [], afterRows, crossingSites) : undefined;
-      const checkedAnimation = crossingAnimation ?? repeatedAnimation ?? markerAnimation ?? retestAnimation
+      const checkedAnimation = crossingAnimation ?? repeatedAnimation ?? markerAnimation ?? retestAnimation ?? rankedTravel?.animation
         ?? (fallbackObservation && proposal.fallbackProjection ? observeFallbackAnimation(proposal.fallbackProjection, afterRows, frames ?? []) : undefined);
       const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation && !crossingAnimation
           && before.level_epoch === after.level_epoch && before.state === after.state && before.frame_hash !== after.frame_hash

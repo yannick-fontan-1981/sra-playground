@@ -62,7 +62,7 @@ function fieldExplanation(field: MarkerField, step: MarkerStep, landing: NativeP
             ? `SIC keeps the marker at ${site(target.point)} because it is still reachable and its effect on the counter is open.${remaining} Pressing on it can show whether a slot fills.`
             : `The marker at ${site(target.point)} has the shortest route among reachable marker tests.${remaining}${markerChoice?.tie
               ? ' Equally short routes are ordered by row and then column of the marker.' : ''} Pressing on it can show whether a slot fills.`;
-  const expected = landing ? `Check that the cursor reaches ${site(landing)} and the counter keeps its current value.${expectedMarker}`
+  const expected = landing ? `Check that the cursor reaches ${boardPixelLocation(...landing)} and the counter keeps its current value.${expectedMarker}`
     : target.kind === 'calibration' ? 'Check for a change below the field while the markers and the counter stay as they are.'
       : target.kind === 'mode' ? 'Compare which markers are visible before and after pressing the control.'
         : 'Check whether an empty counter slot fills or a preparation indicator appears while the cursor stays on the marker.';

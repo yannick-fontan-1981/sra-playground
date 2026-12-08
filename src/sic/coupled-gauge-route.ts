@@ -557,9 +557,10 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       const [left, top] = geometry.boxes[index]!;
       return position([left, top]);
     };
-    const alternatives = clearancePressAlternatives(layout, current.lengths, current.blocked, move).map(other => {
+    const otherPresses = clearancePressAlternatives(layout, current.lengths, current.blocked, move);
+    const alternatives = otherPresses.map(other => {
       const reason = other.kind === 'fits' ? `${describeBarChanges(geometry.boxes, other.projected.boxes,
-        markerChanges(clearanceMarkers(layout, geometry), clearanceMarkers(layout, other.projected), layout.targets.map(({ at }) => at)))} The prepared route starts with the selected control.`
+        markerChanges(clearanceMarkers(layout, geometry), clearanceMarkers(layout, other.projected), layout.targets.map(({ at }) => at)))} This comparison checks the immediate press. SIC starts with the control on the complete route it found.`
         : other.kind === 'overlap' ? `The model predicts an overlap between the bars currently starting at ${barPosition(other.bars[0])} and ${barPosition(other.bars[1])}.`
           : other.kind === 'contradicted' ? 'The earlier return from this arrangement contradicted the predicted movement.'
             : 'The projected extension would exceed the mapped field or leave a bar with no length.';
@@ -571,6 +572,14 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       : move.receivers ? `This control changes ${barText(move.receivers.length)} together. The projected motion keeps their paths clear.`
         : target ? `This press is on a collision-free route to the target at ${position(target.at)}.`
           : `The marked bars need a clear path. This press first changes the bar starting at ${barPosition(move.body)} to make room along the route.`;
+    const clearPresses = otherPresses.filter(other => other.kind === 'fits').length;
+    const conflicts = otherPresses.filter(other => other.kind === 'overlap').length;
+    const comparison = [
+      clearPresses ? `${clearPresses} other ${clearPresses === 1 ? 'button gives' : 'buttons give'} a clear immediate move.` : '',
+      conflicts ? `${conflicts} ${conflicts === 1 ? 'other button would cause' : 'other buttons would cause'} bars to overlap.` : '',
+    ].filter(Boolean).join(' ');
+    const routeReason = current.route.length ? 'This is the next press of the complete route SIC found earlier.'
+      : 'SIC searches by number of presses and starts with the first complete route it finds.';
     const parent = 'G_official_completion';
     const objective = { kind: 'clear_corridors_for_marked_extensions', scope: ref.split(':revision:', 1)[0]!,
       subjects: layout.targets.map(goal => goal.at.join(',')), parentObjective: parent, satisfactionContract: 'official_progress_after_all_markers_align' };
@@ -579,7 +588,7 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
     return { status: 'proposed', kind: coupledGaugeRouteId, clearance: { ...current, route }, expected, move, needId: need.id, actions: [action],
       binding: { observation_ref: ref, level_epoch: epoch },
       steps: [{ action, point_binding: witness, expected_after: expected, resolutionExplanation: {
-        why: `${why} ${routeLength(route.length)}`,
+        why: [why, routeReason, routeLength(route.length), comparison].filter(Boolean).join(' '),
         expected: describeBarChanges(geometry.boxes, expected.boxes, markers),
         ...(alternatives.length ? { alternatives } : {}),
       } }],
