@@ -21,8 +21,8 @@ export const carryToFrameStrategies = {
   carry_toward_frame: 'Move the carried object toward its matching frame',
   test_delivery_at_frame: 'Test the same interaction when the object reaches the frame',
   move_to_next_pickup: 'Approach the next matched object on the departure side',
-  verify_pickup: 'Take the object and verify its new position relative to the carrier',
-  align_for_next_pickup: 'Position the carrier while preserving its hold',
+  verify_pickup: 'Test pickup and verify the object’s new position',
+  align_for_next_pickup: 'Position the controlled piece while keeping the object beside it',
   cross_with_cargo: 'Cross the previously observed gap while carrying the object',
   deposit_in_receiver: 'Place the object in its own receiver',
   return_without_cargo: 'Return for the remaining object after verifying the deposit',
@@ -89,7 +89,7 @@ const deliveryPosition = ([left, top]: NativeBox) => `row ${top + 1}, column ${l
 
 function explainSequentialDelivery(step: DeliveryStep, object: string, nextPickup: string | null,
   actor: NativeBox, frame: NativeBox) {
-  const together = `Check that the carrier and the ${object} move together.`;
+  const together = `Check that the controlled piece and the ${object} move together.`;
   switch (step.phase) {
     case 'approach': return {
       purpose: `Move into reach of the ${object}`,
@@ -105,40 +105,41 @@ function explainSequentialDelivery(step: DeliveryStep, object: string, nextPicku
     };
     case 'align': return {
       purpose: nextPickup ? 'Line up the crossing with the next pickup' : `Get to the crossing while holding the ${object}`,
-      why: nextPickup ? `The carrier is holding the ${object}. Choosing this crossing height leaves the ${nextPickup} within reach after the return trip.`
-        : `The ${object} is already held. This measured move puts the carrier at the departure point of the crossing.`,
+      why: nextPickup ? `The ${object} is held beside the controlled piece. This crossing height leaves the ${nextPickup} within reach after the return trip.`
+        : `The ${object} is already held. This measured move puts the controlled piece at the departure point of the crossing.`,
       expected: together,
     };
     case 'cross': return {
       purpose: `Carry the ${object} to its receiver`,
-      why: `SIC measured this crossing earlier. The carrier is in position and can try to use the same passage with the ${object}.`,
-      expected: `Check that the carrier crosses and the ${object} appears by its receiver on the other side.`,
+      why: `SIC measured this crossing earlier. The controlled piece is in position to use the same passage with the ${object}.`,
+      expected: `Check that the controlled piece crosses and the ${object} appears by its receiver on the other side.`,
     };
     case 'release': return {
       purpose: `Place the ${object} in its receiver`,
-      why: `The carrier has brought the ${object} to its matching receiver. The plan releases it here before attempting another crossing.`,
+      why: `The ${object} has reached its matching receiver. The plan releases it here before attempting another crossing.`,
       expected: `Check that the receiver retains the ${object} or that the game credits the completed level.`,
     };
     case 'return': return {
       purpose: `Return empty to collect the ${object}`,
       why: `A delivery is already in place, and the ${object} is still waiting on the starting side. The earlier crossing can be used in reverse.`,
-      expected: 'Check that the carrier returns and the delivered object stays at its receiver.',
+      expected: 'Check that the controlled piece returns and the delivered object stays at its receiver.',
     };
   }
 }
 
-function verifiedSequentialReturn({ deliveries, transfer }: MultiProposal, observation: NativeObservation) {
+function verifiedSequentialReturn({ deliveries, transfer }: MultiProposal, observation: NativeObservation, returned: DeliveryState) {
   const { cargo, delivered } = deliveries;
   const name = objectName(observation, cargo.map(item => item.object.palette_value), delivered, 'object');
   const landing = deliveryPosition(transfer.expect);
   const pickup = deliveryPosition(cargo[delivered]!.object.bbox);
+  const cargoPosition = returned.held && deliveryPosition(returned.held);
   switch (transfer.phase) {
     case 'approach': return `The controlled piece reached ${landing}. The ${name} stayed at ${pickup}.`;
     case 'take': return `The ${name} left its pickup point at ${pickup} and appeared beside the controlled piece.`;
-    case 'align': return `The carrier reached ${landing} and the ${name} moved with it.`;
-    case 'cross': return `The carrier reached ${landing} across the gap. The ${name} appeared beside it.`;
+    case 'align': return `The controlled piece reached ${landing}. The ${name} moved with it${cargoPosition ? ` to ${cargoPosition}` : ''}.`;
+    case 'cross': return `The controlled piece reached ${landing} across the gap. The ${name} appeared beside it${cargoPosition ? ` at ${cargoPosition}` : ''}.`;
     case 'release': return `After release, the ${name} was inside the matching receiver at ${deliveryPosition(transfer.target)}.`;
-    case 'return': return `The carrier came back to ${landing}. The previously delivered objects remained in their receivers.`;
+    case 'return': return `The controlled piece came back to ${landing}. The previously delivered objects remained in their receivers.`;
   }
 }
 
@@ -148,19 +149,22 @@ function describeDisplacement([dx, dy]: NativePoint) {
   return [dx && offset(dx, 'left', 'right'), dy && offset(dy, 'up', 'down')].filter(Boolean).join(' and ');
 }
 
-function verifiedFerryReturn(run: GuardedFerry, observation: NativeObservation) {
+function verifiedFerryReturn(run: GuardedFerry, observation: NativeObservation, returned: GuardedFerry) {
   const leg = run.plan[0]!;
   const inks = run.ferry.cargo.map(passenger => passenger.ink);
   const named = (index: number) => objectName(observation, inks, index, 'passenger');
   const held = leg.expect.held;
   const side = leg.expect.bank === 0 ? 'starting side' : 'receiving side';
+  const heldSite = returned.heldBox ? ` at ${deliveryPosition(returned.heldBox)}` : '';
+  const actor = find_body(observation, run.ferry.model.actor) as NativeEntity | null;
+  const landing = actor ? ` at ${deliveryPosition(actor.bbox)}` : '';
   switch (leg.role) {
-    case 'take': return `The ${named(held!)} left its waiting position and appeared beside the carrier.`;
-    case 'release': return `The ${named(run.at.held!)} appeared in its matching position on the ${side}. The carrier was empty after the release.`;
-    case 'cross': return held !== null ? `The carrier and the ${named(held)} reached the ${side} together.`
-      : `The empty carrier reached the ${side}. The passengers remained in their expected positions.`;
-    case 'move': return held !== null ? `The carrier and the ${named(held)} moved together to the next position.`
-      : 'The carrier reached the next position. The passengers remained where the plan expected them.';
+    case 'take': return `The ${named(held!)} left its waiting position and appeared beside the controlled piece${heldSite}.`;
+    case 'release': return `The ${named(run.at.held!)} appeared in its matching position on the ${side}. The controlled piece was empty after the release.`;
+    case 'cross': return held !== null ? `The controlled piece reached the ${side}${landing}. The ${named(held)} crossed with it${heldSite}.`
+      : `The controlled piece reached the ${side}${landing} empty. The passengers remained in their expected positions.`;
+    case 'move': return held !== null ? `The controlled piece reached its next position${landing}. The ${named(held)} moved with it${heldSite}.`
+      : `The controlled piece reached its next position${landing}. The passengers remained where the plan expected them.`;
   }
 }
 
@@ -207,7 +211,8 @@ function multipleProposal(family: string, observation: NativeObservation, delive
   const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = family + ':' + need.id;
   const action = { action_ref: transfer.command, data: {} };
   return { status: 'proposed', kind: family, deliveries, actor, transfer, needId: need.id, actions: [action],
-    steps: [{ action, expected_after: transfer.expect, resolutionExplanation: { ...explanation, evidence } }],
+    steps: [{ action, expected_after: transfer.expect, resolutionExplanation: { ...explanation, evidence,
+      ...(deliveries.held && deliveries.refs.length ? { primaryEvidence: deliveries.refs.at(-1) } : {}) } }],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
     sicSituationCard: { strategy, need: 'Deliver each object while preserving completed deliveries', situation: reason, mode: 'solving',
       evidence, agenda: [], actor, object: deliveries.held ?? active.object.bbox, frame: active.frame.bbox, target: transfer.target,
@@ -232,7 +237,7 @@ function guardedProposal(family: string, observation: NativeObservation, run: Gu
   const index = run.at.held ?? leg.expect.held;
   const cargo = index === null ? null : run.ferry.cargo[index];
   const label = leg.role === 'take' && run.at.bank === 1 ? 'Take back the passenger already on the receiving bank'
-    : leg.role === 'release' && run.at.bank === 0 ? 'Set down the passenger to free the carrier for another crossing'
+    : leg.role === 'release' && run.at.bank === 0 ? 'Set down the passenger to prepare another crossing'
       : carryToFrameStrategies[strategy];
   const objective = { kind: 'deliver_passengers_with_observed_safety_constraints', scope: ref.split(':revision:', 1)[0]!,
     subjects: run.ferry.cargo.map(item => item.berths[1].join(',')), parentObjective: parent,
@@ -481,13 +486,13 @@ export function createSicCarryToFrame(family = carryToFrameId): NativeFamily<Pro
         }
         return { matched: !!proof, seal_prefix: !proof || index + 1 >= proposal.actions.length,
           reason: proof?.reason ?? 'check_ferry_return_for_a_contradiction',
-          observed: proof && run ? verifiedFerryReturn(run, after)
+          observed: proof && run ? verifiedFerryReturn(run, after, proof.run)
             : 'The returned board did not verify the expected carrier position and passenger arrangement.' };
       }
       if (isMulti(proposal)) {
         const proof = assessDelivery(proposal.deliveries, proposal.transfer, after, first, second, proposal.actor);
         return { matched: proof !== null, seal_prefix: true, reason: proof?.reason ?? 'delivery_return_contradicted',
-          observed: proof ? verifiedSequentialReturn(proposal, after)
+          observed: proof ? verifiedSequentialReturn(proposal, after, proof.state)
             : 'The expected carrier position or delivery arrangement could not be verified on the returned board.' };
       }
       const leg = proposal.walk?.[index];
@@ -535,6 +540,25 @@ export function createSicCarryToFrame(family = carryToFrameId): NativeFamily<Pro
           const observed = 'The animation returned the board to its starting layout. The planned arrangement did not hold, and the cause is still open.';
           return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'refuted', observed } };
         }
+        if (proof) {
+          const actor = find_body(after, run.ferry.model.actor) as NativeEntity | null;
+          if (actor) {
+            const focus = [{ label: 'Controlled piece at return', box: actor.bbox }];
+            const start = find_body(before, run.ferry.model.actor) as NativeEntity | null;
+            if (start && !equal(start.bbox, actor.bbox)) focus.push({ label: 'Controlled piece before the command', box: start.bbox });
+            const leg = run.plan[0]!;
+            if (run.heldBox) focus.push({ label: 'Held passenger before the command', box: run.heldBox });
+            if (proof.run.heldBox) focus.push({ label: 'Held passenger at return', box: proof.run.heldBox });
+            if (leg.role === 'take' && leg.expect.held !== null) {
+              focus.push({ label: 'Passenger’s waiting position', box: run.ferry.cargo[leg.expect.held]!.berths[run.at.bank] });
+            }
+            if (leg.role === 'release' && run.at.held !== null) {
+              focus.push({ label: 'Passenger after being set down', box: run.ferry.cargo[run.at.held]!.berths[run.at.bank] });
+            }
+            const animation = observedTrackedRegions(frames ?? [], second, focus);
+            if (animation) return { events: [], resolutionAnimation: animation };
+          }
+        }
         return { events: [] };
       }
       if (isMulti(proposal)) {
@@ -551,6 +575,19 @@ export function createSicCarryToFrame(family = carryToFrameId): NativeFamily<Pro
         } else if (before.level_epoch === after.level_epoch && before.state === after.state) {
           const proof = assessDelivery(proposal.deliveries, proposal.transfer, after, first, second, proposal.actor);
           multiple = { epoch: before.level_epoch, deliveries: proof?.state ?? { ...proposal.deliveries, stopped: true } };
+          if (proof) {
+            const focus = [{ label: 'Controlled piece at return', box: proposal.transfer.expect },
+              { label: 'Controlled piece before the command', box: proposal.actor }];
+            const { cargo, delivered, held } = proposal.deliveries;
+            if (held) focus.push({ label: 'Held object before the command', box: held });
+            if (proposal.transfer.phase === 'take') focus.push({ label: 'Original pickup site', box: cargo[delivered]!.object.bbox });
+            if (proof.state.held) focus.push({ label: 'Held object at return', box: proof.state.held });
+            if (proof.state.delivered > delivered) {
+              focus.push({ label: 'Object in the matching receiver', box: cargo[delivered]!.frame.interior_bbox });
+            }
+            const animation = observedTrackedRegions(frames ?? [], second, focus);
+            if (animation) return { events: [], resolutionAnimation: animation };
+          }
         }
         return { events: [] };
       }

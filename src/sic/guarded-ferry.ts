@@ -192,8 +192,8 @@ export function explainGuardedFerryLeg(run: GuardedFerry, plan: readonly FerryLe
           : next ? 'Move into position for the crossing' : 'Reach the final position in the route',
         why: next ? `The current plan uses ${stepCount(nextIndex - index)} to ${target}. This step uses a movement SIC has already measured.`
           : 'A measured move reaches the last position in the current plan.',
-        expected: onBoard ? `Check that the carrier and the ${onBoard} move together and the other passengers stay in place.`
-          : 'Check that the carrier reaches the next position while the passengers stay in place.',
+        expected: onBoard ? `Check that the controlled piece and the ${onBoard} move together and the other passengers stay in place.`
+          : 'Check that the controlled piece reaches the next position while the passengers stay in place.',
       };
     }
     case 'take': {
@@ -204,21 +204,21 @@ export function explainGuardedFerryLeg(run: GuardedFerry, plan: readonly FerryLe
       const ref = pair && run.hazardRefs?.[run.hazards.indexOf(pair)];
       return {
         purpose: at.bank === 1 ? `Take the ${passenger} back from the receiving side` : `Pick up the ${passenger}`,
-        why: pair ? `Crossing alone would leave the ${name(pair[0])} and the ${name(pair[1])} together without the carrier. That arrangement was predicted before an earlier reset. Taking the ${passenger} on this crossing keeps the pair from being left together.`
+        why: pair ? `Crossing alone would leave the ${name(pair[0])} and the ${name(pair[1])} together. That arrangement was predicted before an earlier reset. Taking the ${passenger} on this crossing keeps the two apart.`
           : `The ${passenger} is the nearest passenger within reach. The plan picks it up here so it can be moved${next?.role === 'cross' ? ` to the ${crossingSide(next.expect.bank)}` : ''}.`,
-        expected: `Check that the ${passenger} leaves its waiting position and appears next to the carrier.`,
+        expected: `Check that the ${passenger} leaves its waiting position and appears next to the controlled piece.`,
         ...(ref ? { evidence: [ref], primaryEvidence: ref, revision: { observationRef: ref,
-          explanation: 'SIC treats the pairing as a possible cause of the earlier reset. The new delivery order avoids leaving the two passengers together without the carrier.' } } : {}),
+          explanation: 'SIC treats the pairing as a possible cause of the earlier reset. The new delivery order keeps the pair apart or keeps the controlled piece nearby.' } } : {}),
       };
     }
     case 'cross': {
       const side = crossingSide(leg.expect.bank);
       return {
-        purpose: onBoard ? `Carry the ${onBoard} to the ${side}` : `Cross to the ${side} with the carrier empty`,
+        purpose: onBoard ? `Carry the ${onBoard} to the ${side}` : `Cross to the ${side} empty`,
         why: onBoard ? `SIC has observed this crossing. The current plan uses it while holding the ${onBoard}, with the other passengers in the predicted arrangement.`
-          : 'SIC has observed this crossing. The carrier can use it empty in the current plan because the passengers can stay in their predicted positions.',
-        expected: onBoard ? `Check that both the carrier and the ${onBoard} arrive on the ${side}.`
-          : `Check that the carrier arrives on the ${side} and the passengers stay in place.`,
+          : 'SIC has observed this crossing. The controlled piece can use it empty because the passengers can stay in their planned positions.',
+        expected: onBoard ? `Check that both the controlled piece and the ${onBoard} arrive on the ${side}.`
+          : `Check that the controlled piece arrives on the ${side} and the passengers stay in place.`,
       };
     }
     case 'release': {
@@ -228,11 +228,11 @@ export function explainGuardedFerryLeg(run: GuardedFerry, plan: readonly FerryLe
       return {
         purpose: `Set down the ${passenger} on the ${crossingSide(at.bank)}`,
         why: wins(leg.expect) ? 'The plan predicts that this release leaves all passengers on the receiving side.'
-          : pickup ? `Setting down the ${passenger} frees the carrier to ${next?.role === 'cross'
+          : pickup ? `Setting down the ${passenger} frees the controlled piece to ${next?.role === 'cross'
             ? `cross to the ${crossingSide(next.expect.bank)} for` : 'pick up'} the ${pickup} next.`
-            : `The plan leaves the ${passenger} on this side and continues with the carrier empty.`,
+            : `The plan sets down the ${passenger} on this side so the controlled piece can travel empty.`,
         expected: wins(leg.expect) ? `Check whether the ${passenger} reaches its place and the game credits the completed level.`
-          : `Check that the ${passenger} appears in its matching position on this side and the carrier is free.`,
+          : `Check that the ${passenger} appears in its matching position on this side and the controlled piece is free.`,
       };
     }
   }
