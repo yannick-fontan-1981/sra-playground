@@ -207,21 +207,35 @@ function measureSourceAxis(rows: NativeRows, previous: Source, box: NativeBox, s
   return candidates.length === 1 ? candidates[0]! : null;
 }
 
-function observedReach(frames: readonly NativeRows[], source: Source, box: NativeBox, side: Axis, step: number) {
+function outwardExtent(rows: NativeRows, source: Source, box: NativeBox, side: Axis) {
   const ink = source.inks[side], axis = source.axis;
-  const spans = frames.map(rows => {
-    const sign = side === 0 ? 1 : -1;
-    const front = sign > 0 ? box[axis + 2]! : box[axis];
-    for (let length = 1; length <= Math.max(rows.length, rows[0]!.length); length++) {
-      const p = front + sign * length;
-      if (axis === 0 && (p < 0 || p >= rows[0]!.length) || axis === 1 && (p < 0 || p >= rows.length)) return length - 1;
-      const span = axis === 0 ? boxValues(rows, [p, box[1], p, box[3]]) : boxValues(rows, [box[0], p, box[2], p]);
-      if (!span.length || span.some(value => value !== ink)) return length - 1;
-    }
-    return 0;
-  });
-  const length = Math.max(0, ...spans);
+  const sign = side === 0 ? 1 : -1;
+  const front = sign > 0 ? box[axis + 2]! : box[axis];
+  for (let length = 1; length <= Math.max(rows.length, rows[0]!.length); length++) {
+    const p = front + sign * length;
+    if (axis === 0 && (p < 0 || p >= rows[0]!.length) || axis === 1 && (p < 0 || p >= rows.length)) return length - 1;
+    const span = axis === 0 ? boxValues(rows, [p, box[1], p, box[3]]) : boxValues(rows, [box[0], p, box[2], p]);
+    if (!span.length || span.some(value => value !== ink)) return length - 1;
+  }
+  return 0;
+}
+
+function observedReach(frames: readonly NativeRows[], source: Source, box: NativeBox, side: Axis, step: number) {
+  const length = Math.max(0, ...frames.map(rows => outwardExtent(rows, source, box, side)));
   return length > 0 && length % step === 0 ? length / step : null;
+}
+
+export function observedPeriodicExtension(route: PeriodicContactRoute, index: number, before: NativeRows, frames: readonly NativeRows[]) {
+  const source = route.sources[index], rhythm = route.rhythms[index], position = route.pose.sources[index];
+  if (!source || !rhythm?.reach || position === undefined || !frames.length) return;
+  const box = periodicContactBox(route, position, source.size);
+  const extents = frames.map(rows => outwardExtent(rows, source, box, rhythm.side));
+  const length = Math.max(0, ...extents);
+  if (length <= outwardExtent(before, source, box, rhythm.side) || length > rhythm.reach * route.step) return;
+  const extended: [number, number, number, number] = [...box];
+  if (rhythm.side === 0) extended[source.axis + 2]! += length;
+  else extended[source.axis] -= length;
+  return { frameIndex: extents.indexOf(length), box, extended, length };
 }
 
 const phaseAt = (source: Source, side: Axis, step: number, split: number) => side === 0 ? split : source.size[source.axis] * step - split;

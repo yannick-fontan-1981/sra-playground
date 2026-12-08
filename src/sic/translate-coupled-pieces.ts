@@ -10,7 +10,7 @@ import { describeAxisTranslation, maximumCommittedActions, nextPlanMilestone, un
 import { contactBox, identifyContactRoute, identifyMaskedContactRoute, identifyRelayContactRoute, observeContactRoute, planContacts, selectionPoint,
   type ContactCalibration, type ContactRoute, type ContactRouteMove } from './rectangular-contact-route.ts';
 import { calibratedPeriodicContact, choosePeriodicSample, matchesPeriodicContact, matchesPeriodicPlacements, measurePeriodicContact, observePeriodicContact,
-  periodicContactBox, planPeriodicContact, projectPeriodicSnapshot,
+  observedPeriodicExtension, periodicContactBox, planPeriodicContact, projectPeriodicSnapshot,
   type PeriodicContactRoute, type PeriodicContactMove, type PeriodicPose } from './periodic-contact-route.ts';
 import { planPeriodicRelay } from './periodic-relay-planner.ts';
 import { boardPixelLocation } from './public-command-label.ts';
@@ -94,7 +94,11 @@ function periodicContactTarget(route: PeriodicContactRoute, move: PeriodicContac
     const index = move.carrierContact;
     return periodicContactBox(route, from.carriers[index]!, route.carriers?.[index]?.size);
   }
-  if (move.payloadContact !== undefined && from.payloads) return periodicContactBox(route, from.payloads[move.payloadContact]!);
+  if (move.payloadContact !== undefined && from.payloads) {
+    const { mask } = route.payloads![move.payloadContact]!;
+    const size = [1 + Math.max(...mask.map(([x]) => x)), 1 + Math.max(...mask.map(([, y]) => y))] as const;
+    return periodicContactBox(route, from.payloads[move.payloadContact]!, size);
+  }
   const index = move.contact ?? move.automatic[0];
   return index === undefined ? undefined : periodicContactBox(route, from.sources[index]!, route.sources[index]!.size);
 }
@@ -129,10 +133,17 @@ function describePeriodicSample(before: PeriodicContactRoute, after: PeriodicCon
   return [movement, ...fronts].join(' ');
 }
 
-function explainTimedStep(route: PeriodicContactRoute, move: PeriodicContactMove, timed: boolean, reason: string,
+function explainTimedStep(route: PeriodicContactRoute, move: PeriodicContactMove, timed: boolean,
   path: readonly PeriodicContactMove[], index: number) {
-  if (!timed) return { why: `${reason}. The rhythm determines when the direct route can be used.`,
-    expected: 'Compare where the controlled piece lands and how far the nearby edges extend or retract.' };
+  if (!timed) {
+    const pending = route.rhythms.filter(rhythm => !rhythm?.period || !rhythm.reach).length;
+    const need = pending === 1 ? 'One front still needs a measure of its cycle or reach.' : `${pending} fronts still need a measure of their cycles or reach.`;
+    const why = path[0] === move ? 'This move follows the proposed approach without testing a contact yet.'
+      : route.pose.actor === move.pose.actor ? 'This input can keep the controlled piece in place so SIC can compare the fronts from the same position.'
+        : 'This input gives a contact-free move to keep measuring the fronts.';
+    return { why: `${need} ${why}`,
+      expected: 'Compare where the controlled piece lands and how far the nearby edges extend or retract.' };
+  }
   const where = (cell: number) => {
     const [x, y] = periodicContactBox(route, cell);
     return boardPixelLocation(x, y);
@@ -147,11 +158,16 @@ function explainTimedStep(route: PeriodicContactRoute, move: PeriodicContactMove
         : move.contact !== null ? `The contacted pusher should move to ${where(pose.sources[move.contact]!)}, clearing its prior position.`
           : `${shift ? `The piece should move ${shift} to ${where(pose.actor)}` : `The piece should ${pose.actor === before.actor ? 'stay at' : 'reach'} ${where(pose.actor)}`} as the moving edges advance.`;
   if (distinctPeriodicStep(move)) {
+    const source = periodicContactTarget(route, move, before);
+    const predicted = periodicContactTarget(route, move, pose);
+    const site = source && boardPixelLocation(source[0], source[1]);
+    const target = predicted && boardPixelLocation(predicted[0], predicted[1]);
+    const payload = move.payloadContact === undefined ? undefined : route.payloads?.[move.payloadContact];
     const why = move.direction[0] === 'ACTION6' ? `The next leg starts from the piece at ${where(pose.actor)}. Give it the direction controls before moving.`
-      : move.carrierContact !== undefined ? 'This contact can reposition the other piece while keeping the current piece under control for the next move.'
-        : move.payloadContact !== undefined ? 'The shaped piece and its opening are lined up. This approach gives the controlled piece a way to move it into place.'
-          : move.contact !== null ? 'The pusher blocks its current stretch of the route. The projected contact sends it to the other side and clears that space.'
-            : 'The moving edge is projected to reach the piece at this point in its cycle. The plan uses that motion to advance the piece.';
+      : move.carrierContact !== undefined ? `This contact is projected to move the other piece from ${site} to ${target}, with control staying on the current piece.`
+        : payload ? `Contact with the shaped piece at ${site} moves it toward its matching opening at ${where(payload.goal)} in the projection.`
+          : move.contact !== null ? `The moving piece at ${site} blocks this line. The model sends it to ${target} on contact so the approach can use the cleared square.`
+            : `The measured cycle predicts that the front at ${site} extends on this command. The route uses that extension to bring the controlled piece to ${where(pose.actor)}.`;
     return { why, expected };
   }
   const next = nextPlanMilestone(path, index, distinctPeriodicStep);
@@ -163,7 +179,8 @@ function explainTimedStep(route: PeriodicContactRoute, move: PeriodicContactMove
     ? `The plan moves this piece through the available gap in ${turns(next.moves - 1)} before selecting the other piece.`
     : next?.step.automatic.length
       ? `The approach uses the gap so the moving edge${site ? ` at ${site}` : ''} can carry the controlled piece in ${turns(next.moves)}.`
-      : next ? `The measured timing lets the piece use this gap. The route makes its next contact${site ? ` at ${site}` : ''} in ${turns(next.moves)}, including the contact.`
+      : next ? `${pose.actor === before.actor ? `Keep the piece at ${where(pose.actor)} while the fronts advance.`
+        : `The model predicts a clear approach to ${where(pose.actor)} as the fronts advance.`} The route then reaches its next contact${site ? ` at ${site}` : ''} in ${turns(next.moves)}, counting this command.`
         : `The measured rhythm keeps a route available for the remaining ${turns(path.length - index)} to fit the pieces into their openings.`;
   return { why, expected, ...(contact ? { boardFocus: [
     { label: 'Controlled piece at this step', box: periodicContactBox(route, before.actor, route.carriers?.[before.selected!]?.size) },
@@ -452,7 +469,7 @@ async function proposePeriodicRoute(id: string, observation: NativeObservation, 
     periodicMoves: batch, needId: need.id, actions,
     binding: { observation_ref: ref, level_epoch: route.epoch },
     steps: actions.map((action, i) => ({ action, expected_after: timed ? batch[i]!.pose : null,
-      resolutionExplanation: explainTimedStep(route, batch[i]!, timed, reason, path, i),
+      resolutionExplanation: explainTimedStep(route, batch[i]!, timed, path, i),
       ...(witness ? { point_binding: witness } : {}) })),
     sicSituationCard: { strategy: choice.selected.id, need: 'Reach the matching opening through periodic contact', situation: reason,
       evidence, agenda: choice.entries, mode, triggerCard: choice.card,
@@ -617,9 +634,23 @@ export function createSicTranslateCoupledPieces(id = translateCoupledPiecesId): 
           };
           const position = where(observed.pose.actor);
           if (prediction.direction[0] === 'ACTION6') return `The selection marker moved to the piece at ${position}.`;
-          if (prediction.payloadContact !== undefined) return `The shaped piece reached ${where(observed.pose.payloads![prediction.payloadContact]!)}.`;
-          if (prediction.carrierContact !== undefined) return `The contacted piece reached ${where(observed.pose.carriers![prediction.carrierContact]!)}.`;
-          if (prediction.contact !== null) return `The contacted pusher reached ${where(observed.pose.sources[prediction.contact]!)}.`;
+          if (prediction.payloadContact !== undefined) {
+            const at = observed.pose.payloads![prediction.payloadContact]!;
+            const goal = observed.payloads![prediction.payloadContact]!.goal;
+            return `The shaped piece reached ${where(at)}.${at === goal ? ' It is in its matching opening.' : ` Its opening is at ${where(goal)}.`}`;
+          }
+          if (prediction.carrierContact !== undefined) return `The contacted piece reached ${where(observed.pose.carriers![prediction.carrierContact]!)}. The selection marker remains on the piece at ${position}.`;
+          if (prediction.contact !== null) {
+            const [, dx, dy] = prediction.direction;
+            const pressed = local.pose.actor + dx + dy * local.size[0];
+            const [x, y] = periodicContactBox(observed, pressed);
+            const clear = observed.sources.every(({ size }, index) => {
+              const [l, t, r, b] = periodicContactBox(observed, observed.pose.sources[index]!, size);
+              return x < l || x > r || y < t || y > b;
+            });
+            return `The moving piece reached ${where(observed.pose.sources[prediction.contact]!)}.${clear
+              ? ` The contact square at ${where(pressed)} is clear of the moving pieces.` : ''}`;
+          }
           const movement = observed.pose.actor === local.pose.actor ? `The controlled piece stayed at ${position}.` : `The controlled piece reached ${position}.`;
           const wrapped = observed.pose.phases.filter((phase, i) => phase === 0 && (local.pose.phases[i] ?? 0) > 0).length;
           const timing = wrapped
@@ -695,11 +726,26 @@ export function createSicTranslateCoupledPieces(id = translateCoupledPiecesId): 
           const proof = observedTrackedRegions(frames, second, focus);
           if (proof) return { events: [], resolutionAnimation: proof };
         }
-        if (observed && prediction && !distinctPeriodicStep(prediction)) {
+        if (observed && prediction) {
           const origin = periodicContactBox(local, local.pose.actor, local.carriers?.[local.pose.selected!]?.size);
           const stop = periodicContactBox(observed, observed.pose.actor, observed.carriers?.[observed.pose.selected!]?.size);
-          const focus = [{ label: 'Controlled piece before the move', box: origin }, { label: 'Observed landing', box: stop },
-            ...nearbyPeriodicFronts(observed, observed.pose, stop).map(({ box }) => ({ label: 'Nearby moving front after the move', box }))];
+          const focus = [{ label: 'Controlled piece before the move', box: origin }, { label: 'Controlled piece after the move', box: stop }];
+          const contact = periodicContactTarget(local, prediction, local.pose);
+          const moved = periodicContactTarget(observed, prediction, observed.pose);
+          if (contact && moved) focus.push({ label: 'Contact site before the command', box: contact },
+            { label: 'Tracked front or piece after the command', box: moved });
+          else if (!distinctPeriodicStep(prediction)) {
+            focus.push(...nearbyPeriodicFronts(observed, observed.pose, stop).map(({ box }) => ({ label: 'Nearby moving front after the move', box })));
+          }
+          const extension = prediction.automatic.flatMap(source => observedPeriodicExtension(observed, source, first, frames) ?? [])[0];
+          if (extension) {
+            focus.push({ label: 'Observed extent of the moving front', box: extension.extended });
+            const start = extension.frameIndex + 1;
+            const settled = observedTrackedRegions(frames.slice(start), second, focus);
+            if (settled) return { events: [], resolutionAnimation: { ...settled, frameIndex: settled.frameIndex + start,
+              beforeFrameIndex: extension.frameIndex },
+              reviewEvidence: `An animation frame shows the front at ${boardPixelLocation(extension.box[0], extension.box[1])} extending ${extension.length} ${extension.length === 1 ? 'pixel' : 'pixels'} beyond its resting outline.` };
+          }
           const proof = observedTrackedRegions(frames, second, focus);
           if (proof) return { events: [], resolutionAnimation: proof };
         }

@@ -468,6 +468,7 @@ type Offer = {
   testsAccessTo?:AccessTrial[];
   gateTrial?:GateTrial;
   measureGate?:PendingGate;
+  controlCheck?: { control: Cell; passage: Cell };
   battery?: BatteryDecision;
   phaseContrast?: boolean;
   calibration?: { mark: number | null; firstEligible: boolean };
@@ -3465,7 +3466,8 @@ function measureIndependentControls(scene: Scene, h: History, o: NativeObservati
       const steps: Step[] = actor.ink === scene.active.ink
         ? [...route.slice(0, -1), {...last, revisionGate: {control, gate: needed[0], key: test, measurePress:true}}]
         : [actorSwitch(scene, h, actor)];
-      offers.push({ink:actor.ink, steps, kind:'measure_effect_of_independent_control', score:400-route.length});
+      offers.push({ink:actor.ink, steps, kind:'measure_effect_of_independent_control', score:400-route.length,
+        controlCheck: { control, passage: needed[0] } });
     }
   }
   return offers.sort((a,b)=>b.score-a.score)[0];
@@ -4321,9 +4323,17 @@ function objectRouteExplanation(offer: Offer, step: Step, index: number, actor: 
   ] : undefined;
   const visual = focus?.length ? { boardFocus: focus, retainDecisionBoard: true } : {};
   const controlledPassage = passage?.sites.length === 1 ? `the passage at ${boardSquare(passage.sites[0]!)}` : 'the passage';
+  const target = offer.target && boardSquare(offer.target);
   const objective = control ? (passage?.evidence.length
-    ? ` The plan uses the control at ${boardSquare(control)} to keep ${controlledPassage} accessible while the pieces move elsewhere.`
-    : ` The plan places an object on the control at ${boardSquare(control)} so it can check whether ${controlledPassage} stays available.`) : '';
+    ? ` The earlier test links this control at ${boardSquare(control)} to ${controlledPassage}. The plan uses an object to hold the control while the pieces move elsewhere.`
+    : ` The plan puts an object on the control at ${boardSquare(control)} to test whether that can make ${controlledPassage} available.`)
+    : !target ? ''
+      : offer.kind === 'test_independent_pressure_before_transport'
+        ? ` This prepares a test at the unoccupied control at ${target} to see which route it affects.`
+        : offer.kind === 'prepare_actor_and_load_path_to_linked_control'
+          ? ` The plan prepares the piece to stand at ${target}, the position projected for the transfer.`
+          : offer.kind === 'align_reflector_with_occupied_control'
+            ? ` The diagonal piece is being aligned for a transfer from the occupied control at ${target}.` : '';
   const landing = step.to && boardSquare(step.to);
   const actorCheck = landing ? `Check that the ${actor} reaches ${landing}.` : `Check the ${actor}’s position.`;
   const evidence = passage?.evidence;
@@ -4481,6 +4491,16 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
       revision: { observationRef: offer.alternativeTo.evidence, explanation: 'The new plan takes a different sequence of commands before the unverified step.' },
     };
   }
+  if (offer.controlCheck && !step.revisionGate) {
+    const { control, passage } = offer.controlCheck;
+    const aim = `The mark at ${boardSquare(control)} shares a color with the passage at ${boardSquare(passage)}. SIC needs to test whether occupying the mark changes that passage.`;
+    const selection = step.select === undefined ? h.selections[step.actor] : undefined;
+    return { why: `${aim} ${step.select !== undefined ? `Select the ${actor} to approach the mark.`
+      : `Move the ${actor} along the route toward the mark.`}`,
+      expected: step.select !== undefined ? `Look for the selection mark on the ${actor}.`
+        : `Check the ${actor} at ${landing ?? boardSquare(control)} before the control test.`,
+      ...(selection ? { evidence: [selection], primaryEvidence: selection } : {}) };
+  }
   if (step.exchangeTrial) return {
     mode: 'measurement',
     why: 'The previous command made two distant patterns trade places while the selected piece and the nearby object stayed in place. Repeat the command once from the same square to check whether it reverses that exchange.',
@@ -4618,6 +4638,13 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
         : ' This alignment prepares one of the transfers the plan needs to make together.'}`;
     return { why: `${why} This route has ${commandsLeft} remaining.`,
       expected: `Check that the ${actor} reaches ${landing}. When the pieces are in place, look for a landing preview at ${arrival}.` };
+  }
+  if (landing && target && offer.kind === 'align_reflector_with_occupied_control') {
+    const nextSlide = offer.steps.slice(index + 1).find(candidate => candidate.reflectorMove);
+    if (nextSlide?.reflectorMove) return {
+      why: `The ${actor} approaches the diagonal piece at ${boardSquare(nextSlide.reflectorMove.from)} to prepare a transfer from the occupied control at ${target}.`,
+      expected: `Check that the ${actor} reaches ${landing} and the diagonal piece stays where it is during the approach.`,
+    };
   }
   if (landing && target && (offer.kind === 'test_displacement_on_withdrawal' || offer.kind === 'test_reachable_object_contact'
     || offer.kind === 'test_unmeasured_command_near_object')) {
@@ -5618,7 +5645,15 @@ function describeContactObject(step: Step, offer: Offer, index: number, before: 
     focus.push(actorCellFocus(shape, landing, `${name} after the command`));
     return { observed: `The pattern from ${boardSquare(contact)} appeared at ${boardSquare(landing)}.`, focus };
   }
-  if (target) focus.push(actorCellFocus(shape, target, `Predicted position of the ${name}`));
+  if (target) {
+    focus.push(actorCellFocus(shape, target, `Predicted position of the ${name}`));
+    const appears = before.tiles.get(contact)?.object && !current?.object
+      && !before.tiles.get(target)?.object && after.tiles.get(target)?.object;
+    if (appears && step.loads && sources?.length === 1 && destinations?.length === 1
+      && JSON.stringify(loadCells(after)) === JSON.stringify(step.loads.to)) {
+      return { observed: `A movable object left ${boardSquare(contact)} and a movable object appeared at ${boardSquare(target)} as projected. Its visible pattern at the destination differs from the starting pattern.`, focus };
+    }
+  }
   return { observed: `The pattern at ${boardSquare(contact)} changed. The ${name}’s new position remains unverified.`, focus };
 }
 
