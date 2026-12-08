@@ -53,7 +53,7 @@ import { observedCommandLabel } from './public-command-label.ts';
 import { boardOf, type CargoState, accessBridges, firstCargoMove } from './alignment-exploration.ts';
 import { mechanismDisposition, type ObservedMechanism } from './mechanism-evidence.ts';
 import { lightness, inferFrameRoleGrid, proposeFrameRoles } from './frame-role-hypotheses.ts';
-import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions, projectedMoveBetween } from './completion-evidence.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { confirmRemoteBarrier, type RemotePhaseSample } from './remote-phase-barrier.ts';
 import { floorComponent, planCargoHandoff } from './relay-cargo-handoff.ts';
@@ -5204,11 +5204,24 @@ function observeActorCompletion(first: NativeRows, frames: readonly NativeRows[]
     : 'The winning animation shows all of the marked destinations occupied together in one frame.' } : undefined;
 }
 
-function describeUnverifiedActorArrival(proposal: Proposal, index: number, history: History) {
+function describeUnverifiedActorArrival(first: NativeRows, proposal: Proposal, index: number, history: History) {
   const step = proposal.steps[index];
   const destination = step?.to;
   if (!destination || destination === step.from || !actorDestinations(proposal.offer, history).includes(destination)) return;
-  return { reviewEvidence: `The last move was projected to place the controlled piece on the mark at ${boardSquare(destination)}. The images of the return leave that arrival unverified before the game advanced.` };
+  const reviewEvidence = `The last move was projected to place the controlled piece on the mark at ${boardSquare(destination)}. The images of the return leave that arrival unverified before the game advanced.`;
+  const shape = history.shape;
+  const scene = shape && decode(first, shape, history);
+  if (!shape || !scene?.tiles.has(destination) || !scene.actors.some(actor => actor.ink === step.actor && actor.cell === step.from)) {
+    return { reviewEvidence };
+  }
+  const origin = actorCellBounds(shape, step.from), goal = actorCellBounds(shape, destination);
+  return {
+    reviewEvidence,
+    resolutionCompletion: { frameIndex: null, effectOnly: true as const, bounds: encloseReturnRegions(origin, [goal]),
+      focus: [{ label: 'Controlled piece before the move', box: origin },
+        { label: scene.goals.includes(destination) ? 'Marked destination before the move' : 'Projected destination', box: goal }],
+      projectedMove: projectedMoveBetween(origin, goal, 'Projected final move') },
+  };
 }
 
 function occupiedCoverageFrame(coverage: Coverage, frames: readonly NativeRows[]) {
@@ -5875,7 +5888,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const proof = a.levels_completed > b.levels_completed ? (p.steps[index]?.coverage && h.cooperativeCoverage
         ? occupiedCoverageFrame(h.cooperativeCoverage, frames ?? []) : undefined)
         ?? observeActorCompletion(first, frames ?? [], p, index, h, b.level_epoch !== a.level_epoch ? second : undefined)
-        ?? describeUnverifiedActorArrival(p, index, h) : undefined;
+        ?? describeUnverifiedActorArrival(first, p, index, h) : undefined;
       if(!h.shape||b.level_epoch!==a.level_epoch)return {events:[],...proof};
 
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;
