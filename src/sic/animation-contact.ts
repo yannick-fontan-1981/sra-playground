@@ -1,10 +1,11 @@
 import { animatedCrossInvitation } from '../logos-engine/v6-animated-contact.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeEntity, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { supportParts } from '../logos-engine/v6-support-measurements.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { measureAnimatedContact, type AnimatedContact } from './observed-animation.ts';
-import { publicActionLabels } from './public-command-label.ts';
+import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
 import { chooseRegulatedContact, learnCurveWitness, mayRegulateContact, measureRegulatedAdjustment, regulatedContactStrategies, retainRegulatedReturn,
@@ -42,13 +43,48 @@ const samePoint = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === 
 const position = ([x, y]: NativePoint) => `board position (${x}, ${y})`;
 const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.round((l + r) / 2), Math.round((t + b) / 2)];
 
+function measuredTrajectoryApproach(first: NativeRows, frames: readonly NativeRows[], peer: NativeBox, curve: CurveWitness) {
+  const [left, top, right, bottom] = peer;
+  const target = supportParts(first).find(({ bbox }) => bbox.left === left && bbox.top === top && bbox.right === right && bbox.bottom === bottom);
+  if (!target) return undefined;
+  const targetPixels = target.pixels as readonly NativePoint[];
+  const track = curve.model.track as readonly { pixels: readonly NativePoint[]; value: number;
+    bbox: { left: number; top: number; right: number; bottom: number } }[];
+  let closest: { frameIndex: number; squaredGap: number; box: NativeBox } | undefined;
+  for (const [frameIndex, sample] of track.entries()) {
+    const frame = frames[frameIndex];
+    if (!frame || !sample.pixels.every(([y, x]) => frame[y]?.[x] === sample.value)) continue;
+    let squaredGap = Infinity;
+    for (const [y, x] of sample.pixels) for (const [ty, tx] of targetPixels) {
+      squaredGap = Math.min(squaredGap, (y - ty) ** 2 + (x - tx) ** 2);
+    }
+    if (squaredGap < (closest?.squaredGap ?? Infinity)) {
+      const { left: l, top: t, right: r, bottom: b } = sample.bbox;
+      closest = { frameIndex, squaredGap, box: [l, t, r, b] };
+    }
+  }
+  if (!closest) return undefined;
+  const { frameIndex, squaredGap, box } = closest;
+  const gap = Number(Math.sqrt(squaredGap).toFixed(1));
+  const at = boardPixelLocation(...center(box));
+  const observed = gap ? `The closest recorded piece is at ${at}, ${gap} ${gap === 1 ? 'pixel' : 'pixels'} from the target’s earlier pixels. The level stayed the same.`
+    : `At ${at}, the recorded piece reaches pixels the target occupied before the command. The level stayed the same and the effect of the contact remains open.`;
+  return { reviewEvidence: observed, resolutionFinding: { verdict: 'undecided' as const, observed },
+    resolutionAnimation: { frameIndex, bounds: encloseReturnRegions(peer, [box]), comparison: 'tracked_sites' as const,
+      focus: [{ label: 'Target before the action', box: peer }, { label: 'Closest recorded part of the trajectory', box }] } };
+}
+
 function regulatedExplanation(choice: RegulatedChoice, witness: CurveWitness, observation: NativeObservation) {
   const { strategy, count, projected } = choice;
   const target = position(center(choice.peer));
   const aim = projected ? position(projected) : 'this aim';
+  const trial = witness.animatedTrial;
+  const lastAim = trial?.aim;
+  const earlierImage = lastAim?.count === count && trial?.epoch === observation.level_epoch
+    ? `The animation from the aim at ${position(lastAim.point)} showed motion and left contact with the target unverified.` : '';
   const descriptions: Record<RegulatedChoice['strategy'], string> = {
     measure_trajectory_adjustment: `The gauge is filled to ${count} pixels. Test an available input to see whether it changes this setting independently of the pieces.`,
-    raise_trajectory_clearance: `The current ${count}-pixel setting has yet to yield a verified route to the target. This input raised the gauge before, so it can test a higher setting.`,
+    raise_trajectory_clearance: `${earlierImage || `The current ${count}-pixel setting has yet to yield a verified route to the target.`} This input raised the gauge before, so it can test a higher setting.`,
     test_regulated_contact: `At the current ${count}-pixel setting, the measured path projects a contact with the target at ${target} when aimed at ${aim}.`
       + (choice.avoidedPortals?.length ? ' The projected path stays clear of the visible portals.' : ''),
     verify_relocated_source: `The layout admits more than one candidate source. This aim tests the projection from the piece at ${position(center(choice.source))} toward ${target}.`,
@@ -292,6 +328,9 @@ export function createSicAnimationContact(family = animationContactId, transferO
         const old = curve;
         curve = retainRegulatedReturn(curve, proposal.regulated, before, after, first, second, frames, transferObservedContact);
         const impact = curve.impact?.evidence === after.observation_ref ? curve.impact : null;
+        const approach = !scored && proposal.regulated.shot && !impact && curve.model !== old.model
+          ? measuredTrajectoryApproach(first, frames, proposal.regulated.peer, curve) : undefined;
+        if (approach) return { events: [], ...approach };
         const reviewEvidence = !scored && proposal.regulated.shot
           ? impact ? `The recorded path ended by the obstacle at ${position(center(impact.obstacle))}. The game stayed on this level.`
             : curve.model !== old.model ? `The animation gave ${curve.model.track.length} track positions. This shot did not advance the level.`

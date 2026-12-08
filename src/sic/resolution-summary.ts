@@ -552,7 +552,7 @@ export class ResolutionHistory {
   }
 
   recordEffects(sessionId: string, returns: readonly RecordedResolutionReturn[], animation?: {
-    readonly action: number; readonly before: NativeRows; readonly frames: readonly NativeRows[];
+    readonly action: number; readonly before: NativeRows; readonly frames: readonly NativeRows[]; readonly settled?: NativeRows;
   }): void {
     if (sessionId !== this.session) return;
     for (const { level, action, effect, observationRef, completion, animation: observed } of returns) {
@@ -561,7 +561,7 @@ export class ResolutionHistory {
         if (observationRef?.startsWith(`${sessionId}:epoch:`)) this.returnedObservations.set(observationRef, { level, action });
         const proof = animation?.action === action ? (completion && current.completedAt === action
           ? cropCompletionWitness(completion, animation.before, animation.frames)
-          : observed ? cropObservedAnimation(observed, animation.before, animation.frames) : undefined) : undefined;
+          : observed ? cropObservedAnimation(observed, animation.before, animation.frames, animation.settled) : undefined) : undefined;
         const supportingObservationRef = current.completedAt === action
           ? completion?.supportingObservationRef : observed?.supportingObservationRef;
         current.recordedEffects.set(action, { text: effect, ...(proof ? { proof: { action, ...proof } } : {}),
@@ -606,7 +606,7 @@ export class ResolutionHistory {
         if (step.completed) texts.push('The game recorded another completed level.');
         return { priority: Math.max(priority, effect.proof ? 101 : 82), step: { ...step,
           ...(recovery ? { recovery } : {}),
-          ...(effect.proof ? { proof: effect.proof, decisionBoard: undefined } : {}),
+          ...(effect.proof ? { proof: effect.proof, ...(step.completed ? { decisionBoard: undefined } : {}) } : {}),
           recordedEffect: true as const,
           result: mergeReturnSentences(texts),
         } };

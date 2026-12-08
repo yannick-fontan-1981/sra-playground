@@ -2,7 +2,7 @@ import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-nat
 import type { NativeBox, NativeEntity, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal,
   NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { findLinkedGoal } from './linked-midpoint.ts';
@@ -26,6 +26,8 @@ type Memory = { readonly epoch: number; readonly scene: Scene; readonly groups: 
   readonly route: readonly Move[]; readonly denied: readonly string[]; readonly stopped: boolean };
 type Proposal = NativeProposal & { readonly local: Memory; readonly index: number; readonly move: Move; readonly selecting: boolean;
   readonly prediction: NativePoint; readonly needId: string };
+type Mismatch = { kind: 'piece_position' | 'piece_colors' | 'active_marker' | 'earlier_contact' | 'earlier_marker' | 'pickup' | 'contact';
+  at: NativePoint; actual?: NativePoint };
 
 const same = (a: NativePoint | undefined, b: NativePoint) => !!a && a[0] === b[0] && a[1] === b[1];
 const key = ([x, y]: NativePoint) => `${x},${y}`;
@@ -315,8 +317,8 @@ function identify(observation: NativeObservation, rows: NativeRows, allowPattern
   return recovered;
 }
 
-function matchesScene(observation: NativeObservation | null, rows: NativeRows, local: Memory, points: readonly NativePoint[],
-  focus: number, target?: NativePoint, touching = false) {
+function linkedSceneMismatch(observation: NativeObservation | null, rows: NativeRows, local: Memory, points: readonly NativePoint[],
+  focus: number, target?: NativePoint, touching = false): Mismatch | null {
   const { scene } = local, radius = (scene.side - 1) / 2, width = rows[0]!.length;
   const projected = local.groups.map((group, index) => ({ group, anchors: index === focus ? points : group.anchors }));
   const covered = new Set<number>();
@@ -324,20 +326,21 @@ function matchesScene(observation: NativeObservation | null, rows: NativeRows, l
   for (const { group, anchors } of projected) {
     const predictedCenter = centroid(anchors);
     if (!group.bodyMask?.length && !group.bodyPattern?.length) {
-      if (observation) {
-        if (!same(body(observation, scene.side, group.color), predictedCenter)) return false;
-      } else {
+      let actual: NativePoint | undefined;
+      if (observation) actual = body(observation, scene.side, group.color);
+      else {
         const bodies = animationParts!.filter(part => part.color === group.color && span(part.bbox, 0) === scene.side
           && span(part.bbox, 1) === scene.side && part.area >= scene.side * (scene.side - 1));
-        if (bodies.length !== 1 || !same(center(bodies[0]!.bbox), predictedCenter)) return false;
+        if (bodies.length === 1) actual = center(bodies[0]!.bbox);
       }
+      if (!same(actual, predictedCenter)) return { kind: 'piece_position', at: predictedCenter, actual };
       continue;
     }
     const [x, y] = predictedCenter;
     const pattern = group.bodyPattern ?? group.bodyMask!.map(([dx, dy]) => [dx, dy, group.color] as const);
     for (const [dx, dy, ink] of pattern) {
       const col = x - radius + dx, row = y - radius + dy;
-      if (rows[row]?.[col] !== ink) return false;
+      if (rows[row]?.[col] !== ink) return { kind: 'piece_colors', at: predictedCenter };
       covered.add(row * width + col);
     }
   }
@@ -350,12 +353,21 @@ function matchesScene(observation: NativeObservation | null, rows: NativeRows, l
     const required = Math.min(Math.ceil(exposed.length * 3 / 4), Math.max(1, exposed.length - 1));
     return colors.some(color => exposed.filter(([dx, dy]) => rows[top + dy]?.[left + dx] === color).length >= required);
   };
-  if (target && !touching && !visibleAnchor(target, [scene.activeColor], true)) return false;
-  return projected.every(({ group, anchors }, index) => {
-    if (group.contactColor !== null) return group.marks.every(([x, y]) => rows[y]?.[x] === group.contactColor);
-    // Contact recolors the target and may redraw a control that overlaps it.
-    return (index === focus && touching) || anchors.every(point => visibleAnchor(point, scene.selectorColors));
-  });
+  if (target && !touching && !visibleAnchor(target, [scene.activeColor], true)) return { kind: 'active_marker', at: target };
+  for (const [index, { group, anchors }] of projected.entries()) {
+    if (group.contactColor !== null) {
+      if (group.marks.some(([x, y]) => rows[y]?.[x] !== group.contactColor)) return { kind: 'earlier_contact', at: group.goal };
+    } else if (index !== focus || !touching) {
+      // Contact recolors the target and may redraw a control that overlaps it.
+      const missing = anchors.find(point => !visibleAnchor(point, scene.selectorColors));
+      if (missing) return { kind: 'earlier_marker', at: missing };
+    }
+  }
+  return null;
+}
+
+function matchesScene(...args: Parameters<typeof linkedSceneMismatch>) {
+  return linkedSceneMismatch(...args) === null;
 }
 
 function pickupMatchesSource(rows: NativeRows, local: Memory, pickup: Pickup, mask: readonly NativePoint[], radius: number) {
@@ -384,19 +396,54 @@ function verifyMove(proposal: Proposal, observation: NativeObservation | null, f
     const actualColors = uniformQuarters(acquired, radius);
     const expected = beforeColors && pickup.quarters.map((color, i) => color === group.color ? beforeColors[i] : color);
     const groups = local.groups.map((item, i) => i === index ? { ...item, bodyPattern: acquired } : item);
-    const matched = !!beforeColors && !!expected && !!actualColors && pickupMatchesSource(first, local, pickup, mask, radius)
-      && expected.every((color, i) => color === actualColors[i]) && expected.some((color, i) => color !== beforeColors[i])
-      && matchesScene(observation, second, { ...local, groups }, points, index, points[move.index]);
-    return { points, matched, contactColor: null, acquired: matched ? acquired : null };
+    const measured = !!beforeColors && !!expected && !!actualColors && pickupMatchesSource(first, local, pickup, mask, radius)
+      && expected.every((color, i) => color === actualColors[i]) && expected.some((color, i) => color !== beforeColors[i]);
+    const mismatch: Mismatch | null = measured ? linkedSceneMismatch(observation, second, { ...local, groups }, points, index, points[move.index])
+      : { kind: 'pickup', at: prediction };
+    return { points, matched: mismatch === null, contactColor: null, acquired: mismatch ? null : acquired, mismatch };
   }
   const touching = !selecting && !pickup && same(prediction, group.goal);
-  const geometry = matchesScene(observation, second, local, points, index, points[move.index], touching);
-  if (!touching) return { points, matched: geometry, contactColor: null };
+  const mismatch = linkedSceneMismatch(observation, second, local, points, index, points[move.index], touching);
+  if (mismatch || !touching) return { points, matched: mismatch === null, contactColor: null, mismatch };
   const [x, y] = group.marks[0]!;
   const color = second[y]?.[x];
-  const contact = geometry && color !== undefined && group.marks.every(([mx, my]) => second[my]?.[mx] === color) &&
+  const contact = color !== undefined && group.marks.every(([mx, my]) => second[my]?.[mx] === color) &&
     group.marks.some(([mx, my]) => first[my]?.[mx] !== color);
-  return { points, matched: contact, contactColor: contact ? color : null };
+  return { points, matched: contact, contactColor: contact ? color : null,
+    mismatch: contact ? null : { kind: 'contact', at: group.goal } as const };
+}
+
+function describeLinkedMismatch(mismatch: Mismatch) {
+  const at = location(mismatch.at);
+  switch (mismatch.kind) {
+    case 'piece_position': return mismatch.actual ? `The piece is centered at ${location(mismatch.actual)}. Its projected center was ${at}.`
+      : `A piece with the expected shape and color could not be uniquely located at the projected center at ${at}.`;
+    case 'piece_colors': return `The expected pattern of colors is missing at the projected center at ${at}.`;
+    case 'active_marker': return `The return does not confirm an active marker at the projected placement at ${at}.`;
+    case 'earlier_contact': return `The contact at ${at} lost its confirmed shade.`;
+    case 'earlier_marker': return `The return could not confirm a linked marker at its projected position at ${at}.`;
+    case 'pickup': return `The return did not confirm the projected color pickup at ${at}.`;
+    case 'contact': return `The destination at ${at} did not show the expected uniform change of shade on its marks.`;
+  }
+}
+
+function linkedReturnEvidence(proposal: Proposal, mismatch: Mismatch, retained: boolean, rows: NativeRows, frames: readonly NativeRows[]) {
+  const { local, index, prediction, move } = proposal;
+  const group = local.groups[index]!, radius = (local.scene.side - 1) / 2, original = group.anchors[move.index]!;
+  const differentProjectedCenter = !same(prediction, centroid(group.anchors));
+  const marker = retained && hasAnchor(rows, local.scene, original, [local.scene.activeColor]);
+  const observed = marker && differentProjectedCenter
+    ? `The active marker stayed at ${location(original)}. The linked piece stayed at ${location(centroid(group.anchors))}. The plan projected its center at ${location(prediction)}.`
+    : describeLinkedMismatch(mismatch);
+  const recovery = retained ? ' SIC rules out this marker placement and searches for another.' : '';
+  const focus = retained ? [{ label: 'Earlier marker position', box: areaBox(original, radius) },
+    { label: 'Tried marker placement', box: areaBox(move.point, radius) },
+    { label: 'Observed linked piece', box: areaBox(centroid(group.anchors), radius) },
+    { label: 'Projected center', box: areaBox(prediction, radius) }]
+    : [{ label: 'Position checked in the return', box: areaBox(mismatch.at, radius) },
+      ...(mismatch.actual ? [{ label: 'Observed center', box: areaBox(mismatch.actual, radius) }] : [])];
+  const proof = observedTrackedRegions(frames, rows, focus);
+  return { reviewEvidence: `${observed}${recovery}`, ...(proof ? { resolutionAnimation: proof } : {}) };
 }
 
 function planRoute(rows: NativeRows, local: Memory, groupIndex: number, active: NativePoint | undefined): readonly Move[] {
@@ -629,8 +676,9 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
           possibleContact,
           'The final position remains unverified.'].filter(Boolean).join(' ') };
       }
-      const { points, matched, contactColor, acquired } = verifyMove(proposal, after, first, second);
+      const { points, matched, contactColor, acquired, mismatch } = verifyMove(proposal, after, first, second);
       const touching = contactColor !== null;
+      const retained = !matched && !selecting && local.denied.length < 8 && matchesScene(after, second, local, [], -1);
       if (matched && selecting) state = local;
       else if (matched) {
         const ref = after.observation_ref;
@@ -638,11 +686,11 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
           ? { ...item, anchors: points, confirmedAt: ref, contactAt: touching ? ref : null, contactColor,
             ...(acquired ? { bodyPattern: acquired, pickups: item.pickups!.slice(1), pickupRef: ref } : {}) } : item);
         state = { ...local, groups, route: touching || acquired ? [] : local.route.slice(1), focus: touching ? null : index };
-      } else if (!selecting && local.denied.length < 8 && matchesScene(after, second, local, [], -1)) {
+      } else if (retained) {
         state = { ...local, denied: [...local.denied, deniedKey(group.anchors, move)], route: [] };
       } else state = { ...local, stopped: true };
-      return { events: [], reviewEvidence: !matched ? 'The return did not match the predicted positions, colors or preserved contacts.'
-        : selecting ? 'The selected marker changed and the central pieces stayed in place.'
+      if (mismatch) return { events: [], ...linkedReturnEvidence(proposal, mismatch, retained, second, frames ?? []) };
+      return { events: [], reviewEvidence: selecting ? `The marker at ${location(group.anchors[move.index]!)} became active and the central pieces stayed in place.`
           : touching ? 'The central piece reached its destination and the target changed shade. The other contacts stayed in place.'
             : acquired ? 'The central piece gained the expected colors and kept the others.'
               : 'The piece moved to the projected center of its linked markers.' };

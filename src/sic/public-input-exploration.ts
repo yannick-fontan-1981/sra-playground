@@ -18,7 +18,7 @@ import { observeSurvivalTrialCompletion } from './observed-survival.ts';
 import { acquireDisplayReturn, type DisplayAcquisition } from './display-coupling.ts';
 import { acquireCompartmentReturn, type CompartmentAcquisition } from './compartment-growth.ts';
 import { acquireCaptureReturn, type CaptureRecollection } from './observed-capture-transfer.ts';
-import { assessFallbackProjection, chooseFallbackProjection, observeFallbackCompletion, retainFallbackLevelKnowledge, type FallbackLevelTransfer, type FallbackProjection, type FallbackProjectionMemory } from './fallback-projections.ts';
+import { assessFallbackProjection, chooseFallbackProjection, observeFallbackAnimation, observeFallbackCompletion, retainFallbackLevelKnowledge, type FallbackLevelTransfer, type FallbackProjection, type FallbackProjectionMemory } from './fallback-projections.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { configuredScene } from '../logos-engine/v6-configured-arrivals.ts';
 import { observeReceiverApproach } from './shared-receiver-evidence.ts';
@@ -35,11 +35,11 @@ import { addressedCommandLabel, boardPixelLocation } from './public-command-labe
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { matchesCollectionEdit, proposeCollectionTrial, type CollectionTrial } from './collection-experiment.ts';
 import { observedRepeatedInputChange, repeatedInputTargets, repeatedRectangleSize, repeatedSitePosition } from './repeated-input-targets.ts';
-import { annotateTravelMarks, chooseAnnotatedMarkContact, chooseSeparationTrial, chooseTravelTrial, travelOccupies, travelSquare, observedTravelActor, observeTravel,
+import { annotateTravelMarks, chooseAnnotatedMarkContact, chooseSeparationTrial, chooseTravelTrial, travelOccupies, travelSquare, observedTravelActor, observeTravel, reviewRankedTravel,
   readTravelGrid, type MarkContact, type ObservedTravel } from './observed-travel-frontier.ts';
 import { chooseCoverage, coveragePullPremise, coveragePullReturn, coveragePushPremise, coveragePushReturn,
   describeCoveragePullRefutation, hasObservedCoverage,
-  observeCoverage, observeCoverageCompletion, observedCoverageDeadlock, rememberCoverageWin, retainCoverageAfterReset,
+  observeCoverage, observeCoverageCompletion, observedCoverageDeadlock, rememberCoverageWin, retainCoverageAfterReset, reviewCoverageMovement,
   type CoverageLearning, type CoverageMovementStep, type CoveragePullSeries, type CoverageTransfer, type PullStep } from './observed-coverage.ts';
 import { choosePushAccess, explainPushAccessStep, matchesPushAccess, observePushAccess, observedPushAccessStep, observePushAccessAnimation,
   observePushAccessCompletion, pushAccessBindingAfter, pushAccessBox, rebindPushAccess, rememberPushAccess,
@@ -49,10 +49,10 @@ import { matchesPullCircuit, observePullCircuitBinding, planPullCircuit, provesP
 import { describeCoveragePullReturn, describePullCircuitReturn, explainCoverageMovementStep, explainPullCircuitStep,
   observePullCircuitCompletion, observePullCircuitInteraction } from './pull-circuit-explanation.ts';
 import { admitFieldCarry, assessFieldResourceLoss, checkFieldCarryReturn, describeFieldCarryReturn, explainFieldCarrySteps,
-  fieldResourceRestored, observeFieldCarry, observeFieldCarryCompletion, observeFieldConsumption, planFieldCarry, planFieldRecoveryProbe,
+  fieldResourceRestored, observeFieldCarry, observeFieldCarryAnimation, observeFieldCarryCompletion, observeFieldConsumption, planFieldCarry, planFieldRecoveryProbe,
   type FieldCarryMemory, type FieldCarryPlan, type FieldResourceConsumption,
   type FieldResourceLoss } from './observed-field-carry.ts';
-import { assessExchange, chooseExchange, describeBoundExchangeReturn, describeExchangeSeriesReturn, explainBoundExchangeStep,
+import { assessExchange, chooseExchange, describeBoundExchangeReturn, describeExchangeSeriesReturn, exchangeReturnAnimation, explainBoundExchangeStep,
   explainExchangeSeriesStep, explainExchangeTrialStep, matchesBoundExchange, matchesExchangeSeries, observeExchange, observeExchangeArrival, observeExchangeThreat,
   observeLocalExchangeArrival, planBoundExchange, rememberExchangeVictory, witnessedExchangeStep, type BoundExchange, type BoundExchangePlan, type ExchangePlan, type ExchangeThreat,
   type ExchangeTransfer, type ObservedExchange } from './observed-exchange.ts';
@@ -77,9 +77,9 @@ import { canReachPanelMarker, confirmsPanelTranslation, containsBox, learnPanelD
   type PanelTerrain, type PanelTerrainStep, type PanelWalker, type TerrainProjection } from './panel-context-probe.ts';
 import { sameLandingPixels } from './plan-step.ts';
 import { measureReturningAnimation } from './observed-animation.ts';
-import { observeFinalInputReaction, observedCompletionFrame, observedTrackedRegions, projectedMoveBetween } from './completion-evidence.ts';
+import { observeFinalInputReaction, observedCompletionFrame, observedSettledRegions, observedTrackedRegions, projectedMoveBetween } from './completion-evidence.ts';
 import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
-import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { encloseReturnRegions, measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { centeredToolRegion, dockingDistance, findPanelDock, measureAlignedTool, measurePanelTransport, panelToolTranslation,
   panelTransportPose, unchangedPanelTransport } from './panel-mechanism-probe.ts';
 import { comparePanelSupportAccess } from './panel-access-comparison.ts';
@@ -163,7 +163,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   fieldLoss?: FieldResourceLoss & { ref: string };
   fieldRecovered?: string[];
   fieldRefutedLoss?: { source: string; action: string };
-  lastChange: { destination: string; action: string; evidence: string } | null;
+  lastChange: { destination: string; action: string; evidence: string; clickEffect?: string } | null;
   clickedControl?: ClickedControl;
   controlledPiece?: ControlledMotion;
   directionHadLocalEffect?: true;
@@ -238,6 +238,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   recheck: { until: number; evidence: readonly string[] } | null };
 type Proposal = NativeProposal & { walkingSeries?:BoundWalkingStep[]; walkingMark?: NativePoint; source: string; candidates: string[]; expected?: string; selectedBox?: NativeBox;
   replayedInput?: { test: string; setupCommands: number };
+  rankedTravel?: { grid: ObservedTravel['grid']; actor: string; target: NativePoint; test?: 'control' | 'direction'; projectedLanding?: NativePoint };
   repeatedProbe?: { target: NativeBox; kind: 'marker' | 'rectangle'; comparison?: NativeBox };
   contextProbe?: { terrain?: NativeBox; actor?: NativeBox };
   landingOutline?: LandingOutline;
@@ -368,6 +369,20 @@ function panelChangeBounds(before: NativeRows, after: NativeRows, [l, t, r, b]: 
     left = Math.min(left, x); top = Math.min(top, y); right = Math.max(right, x); bottom = Math.max(bottom, y);
   }
   return right >= left ? [left, top, right, bottom] : undefined;
+}
+
+function describeContextClick(before: NativeRows, after: NativeRows, panel: VisibleCommandPanel | null, walker?: PanelWalker) {
+  if (panel && walker) {
+    const from = panelActor(walker, before, panel.area), to = panelActor(walker, after, panel.area);
+    if (from && to && !sameBox(from, to)) return `moved the tracked piece from ${panelPosition(from)} to ${panelPosition(to)}`;
+  }
+  if (before.length !== after.length || before.some((row, y) => row.length !== after[y]?.length)) return;
+  const region = measureChangedRegions(before, after, [], panel?.area).regions[0];
+  if (region) {
+    const [left, top] = region.box;
+    return `changed the ${panel ? 'playing surface' : 'board'}, with the largest changed region beginning at ${boardPixelLocation(left, top)}`;
+  }
+  if (panel && changedWithin(before, after, panel.panel)) return 'changed the visible controls while the playing surface stayed the same';
 }
 
 function terrainTestKey(rows: NativeRows, effect: PanelEffect) {
@@ -1365,9 +1380,12 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const travelTarget: NativeBox | undefined = travel && local.travel && travelEvidence.length
         ? [travel.target[0], travel.target[1], travel.target[0] + local.travel.grid.pitch - 1,
           travel.target[1] + local.travel.grid.pitch - 1] : undefined;
+      const changedByClick = lastChange?.action.startsWith('ACTION6:') ? lastChange : null;
+      const priorDirectionEvidence = recalledDirection?.refs[recalledDirection.inputs.indexOf(frontier.action)];
       const proof: [string, ...string[]] = [ref, ...(selectedOutline ? [selectedOutline.evidence] : []), ...(frontier.first ? [frontier.first.evidence] : []),
         ...(support ? [support.mechanism.evidence] : []),
         ...(selectedPeer ? [selectedPeer.evidence] : []),
+        ...(recalledDirection && changedByClick ? [changedByClick.evidence] : []),
         ...(recalledDirection?.refs ?? []).filter(item => item !== ref),
         ...(selectedJoint?.evidence ?? []).filter(item => item !== ref),
         ...(selectedProjection?.evidence ?? []).filter(item => item !== ref),
@@ -1439,7 +1457,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       }[selectedPressure.goal];
       const markLabel = selectedMark ? 'Reach an untested marked cell and observe what changes on contact' : undefined;
       const label = selectedOutline ? 'Test the newly visible landing outline' : selectedPeer ? 'Test whether another piece can prepare a longer transfer'
-        : recalledDirection ? 'Recheck a previously effective direction after stationary click returns' : selectedFocus ? 'Test the single outlined control and see where the emphasis moves'
+        : recalledDirection ? changedByClick ? 'Retest a measured direction on the changed board' : 'Retest a measured direction after clicks leave the board unchanged'
+          : selectedFocus ? 'Test the single outlined control and see where the emphasis moves'
         : selectedJoint ? 'Bring the pieces together using their measured joint movements'
           : selectedProjection ? 'label' in selectedProjection ? selectedProjection.label : 'intent' in selectedProjection
             ? selectedProjection.intent === 'place' ? 'Place the active piece using the measured midpoint'
@@ -1512,6 +1531,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const exchangePlan = selectedExchange && {
         command: selectedExchange.command, goal: selectedExchange.goal, focus: selectedExchange.focus, subjects: selectedExchange.subjects,
         ...(selectedExchange.partner ? { partner: selectedExchange.partner } : {}), prediction: selectedExchange.prediction, evidence: selectedExchange.evidence,
+        route: selectedExchange.route,
       };
       const exchangeExplanation = exchangePlan && local.travel ? explainExchangeTrialStep(exchangePlan, local.travel.grid, proof) : undefined;
       const walkTarget = approach?.target.marker ?? contact?.target.box;
@@ -1542,7 +1562,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
             expected: `Check the piece at ${panelPosition(step.to)} and watch for any change to the visible controls.`, evidence: proof },
         } : {}) }))
         : exchangeSeries ? exchangeSeries.steps.map((step, index) => ({ action: { action_ref: step.command, data: {} }, expected_after: visibleCellBox(step.pose.actor),
-          resolutionExplanation: explainExchangeSeriesStep(exchangeSeries, index, proof) }))
+          resolutionExplanation: explainExchangeSeriesStep(exchangeSeries, index, proof, exchangePlan) }))
         : (pushSeries ?? pullSeries?.steps ?? contactSeries?.steps)?.map((step, index) => ({
           action: step.command, expected_after: visibleCellBox(step.after.actor),
           ...((pushSeries || pullSeries) && selectedCoverage && local.travel ? {
@@ -1611,23 +1631,29 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         }] : [])],
         evidence: [...proof, ...(repeatedChoice?.evidence ?? [])] };
       const namedProbe = addressedCommandLabel(frontier.action);
+      const clickLabel = changedByClick && addressedCommandLabel(changedByClick.action);
+      const clickReason = changedByClick && clickLabel && `${clickLabel.replace(/^Click /, 'The click ')} ${changedByClick.clickEffect ?? 'changed the visible arrangement'}.`;
       const probeExplanation = namedProbe && selected.id === 'compare_public_input' && (recalledDirection ? {
-        why: `${namedProbe} changed the board at the preceding level. ${lastChange?.action.startsWith('ACTION6:')
-          ? 'A recent click changed the arrangement, so SIC rechecks that direction here.'
+        why: `An earlier test at the preceding level showed that ${namedProbe} changed the board. ${clickReason
+          ? `${clickReason} SIC checks whether ${namedProbe} still has an effect in this arrangement.`
           : 'Several clicks left this board unchanged, so SIC rechecks a direction that previously had an effect.'}`,
         expected: 'Check whether a piece moves, a control changes, or the current arrangement stays in place.',
+        ...(priorDirectionEvidence ? { primaryEvidence: priorDirectionEvidence } : {}),
       } : frontier === directionalProbe ? {
-        why: `The previous panel click changed the board. Check ${namedProbe} in this changed arrangement before trying more panel controls.`,
+        why: `${clickReason || 'The previous panel click changed the board.'} Check ${namedProbe} in the changed arrangement before trying more panel controls.`,
         expected: 'Watch which piece responds and whether the move changes the visible panel controls.',
+        ...(changedByClick ? { primaryEvidence: changedByClick.evidence } : {}),
       } : frontier === panelProbe ? pendingNonPoint ? {
-        why: `A click was the last panel input. Try ${namedProbe} to see how the current board responds to a different kind of input.`,
+        why: `The last click tested a panel control. Try ${namedProbe} to see whether it can move a piece or change a control from this arrangement.`,
         expected: 'Check whether this input moves a piece, changes a control, or leaves the board in place.',
       } : {
         why: `This visible panel control has no measured effect in the current state. ${namedProbe} tests that control before assuming a function for it.`,
         expected: 'Check what changes around this control and elsewhere on the board.',
       } : undefined);
+      const exit = selectedCoverage?.exit.split(',');
+      const exitSquare = exit && local.travel ? travelSquare(local.travel.grid, [Number(exit[0]), Number(exit[1])]) : undefined;
       const coverageExplanation = selectedCoverage?.covered && !selectedCoverage.verifyBarrier ? {
-        why: 'Each of the ' + selectedCoverage.marks.length + ' pressure marks is occupied by a movable piece. SIC can follow the route toward the visible exit and check whether that arrangement is sufficient.',
+        why: `All ${selectedCoverage.marks.length} marked squares hold movable pieces. Follow the route toward the visible exit${exitSquare ? ` at ${exitSquare}` : ''} to test whether this arrangement is sufficient.`,
         expected: 'Check the next position of the controlled piece and whether the pressure marks remain occupied.',
       } : undefined;
       const placementExplanation = selectedCoverage && !selectedCoverage.covered && !selectedCoverage.verifyBarrier ? {
@@ -1644,6 +1670,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         why: composed ? `This panel control has a measured effect on the ground leading to the marker at ${panelPosition(composed.target.marker)}. Reuse that change from the current position.`
           : `This panel control previously changed the ground near ${panelPosition(terrainStep.region)}. Check that return before advancing the route.`,
         expected: `Compare the predicted ground change near ${panelPosition(terrainStep.region)} and verify the piece stays at ${panelPosition(terrainStep.actor)}.`,
+        primaryEvidence: terrainStep.evidence,
       } : transportMove && transport?.mechanism.held ? {
         why: transport.bridge ? 'The attached support is positioned for another step toward the crossing. The tool and support previously moved together under this control.'
           : 'The visible control can act on the tool from this footing. Test whether the tool still carries its attached support from the current position.',
@@ -1736,6 +1763,13 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(transport?.bridge ? { bridgeTarget: { tool: transport.motion.tool, target: transport.bridge.target } } : {}),
         ...(opening ? { accessGoal: opening.goal } : {}),
         ...(frontier.first?.destination ? { expected: frontier.first.destination } : {}),
+        ...(frontier === travelFrontier && travel && local.travel?.actor && (
+          'rankedContact' in travel && travel.rankedContact || travel.purpose === 'switch'
+          || travel.purpose === 'contact' && /^ACTION[1-4]$/.test(command.action_ref) && !local.travel.moves[command.action_ref])
+          ? { rankedTravel: { grid: local.travel.grid, actor: local.travel.actor, target: travel.target,
+            ...('projectedLanding' in travel && travel.projectedLanding ? { projectedLanding: travel.projectedLanding } : {}),
+            ...(travel.purpose === 'switch' ? { test: 'control' as const }
+              : !local.travel.moves[command.action_ref] ? { test: 'direction' as const } : {}) } } : {}),
         ...(frontierTest && comparisonExplanation && resolutionExplanation === comparisonExplanation
           ? { replayedInput: { test: frontierTest, setupCommands: frontier.depth - 1 } } : {}),
         steps: (coverageExplanation && steps ? steps.map(step => ({ ...step, resolutionExplanation: coverageExplanation })) : steps)
@@ -2160,8 +2194,12 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
     async record(before, after, command, rows, afterRows, proposal, index, frames) {
       acquireFieldCarry(before, after, command, rows, afterRows, proposal.fieldCarryPlan?.marks);
       const carry = proposal.fieldCarryPlan;
+      let carryAnimation: ReturnType<typeof observeFieldCarryAnimation>;
       if (carry && !carry.observe && before.level_epoch === after.level_epoch) {
         const matched = checkFieldCarryReturn(carry, index, rows, afterRows);
+        if (matched && before.state === after.state && before.levels_completed === after.levels_completed) {
+          carryAnimation = observeFieldCarryAnimation(carry, index, rows, afterRows, frames ?? []);
+        }
         enterEpoch(before.level_epoch);
         if (carry.bridge?.probeAt === index) {
           if (!carry.bridge.linked || !matched) {
@@ -2178,8 +2216,12 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         enterEpoch(before.level_epoch);
         if (after.levels_completed === before.levels_completed) {
           const witnessed = witnessedExchangeStep(boundExchange, index, afterRows, after.observation_ref);
-          if (witnessed) state.exchangeBinding = witnessed;
-          else {
+          if (witnessed) {
+            state.exchangeBinding = witnessed;
+            const previous = boundExchange.steps[index - 1]?.after ?? boundExchange.pose;
+            const animation = exchangeReturnAnimation(previous, witnessed.pose, boundExchange.roles.grid.pitch, afterRows, frames ?? []);
+            if (animation) return { events: [], resolutionAnimation: animation };
+          } else {
             delete state.exchangeBinding;
             state.exchangeRefuted = true;
           }
@@ -2246,6 +2288,20 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       }
       const scored = after.levels_completed > before.levels_completed;
       const accessCompletion = access && scored ? observePushAccessCompletion(access, index, access.roles, access.travel, rows, frames ?? []) : undefined;
+      const coverageReturn = !scored && before.level_epoch === after.level_epoch && before.state === after.state
+        && (proposal.coveragePlacement || proposal.checkCoverageExit || proposal.coveragePushSeries || proposal.coveragePullSeries)
+        ? reviewCoverageMovement(state.coverage, state.travel, rows, afterRows, frames ?? []) : undefined;
+      const exchangeSeries = proposal.exchangeSeries;
+      const exchangeStep = exchangeSeries?.steps[index];
+      let exchangeAnimation: ReturnType<typeof exchangeReturnAnimation>;
+      if (!scored && before.level_epoch === after.level_epoch && before.state === after.state) {
+        if (exchangeSeries && exchangeStep && matchesExchangeSeries(exchangeSeries, exchangeStep.pose, afterRows)) {
+          exchangeAnimation = exchangeReturnAnimation(exchangeSeries.steps[index - 1]?.pose ?? exchangeSeries.start,
+            exchangeStep.pose, exchangeSeries.grid.pitch, afterRows, frames ?? []);
+        } else if (!exchangeSeries && proposal.exchangePlan) {
+          exchangeAnimation = assessExchange(state.exchange, state.travel, rows, afterRows, proposal.exchangePlan, frames ?? [])?.animation;
+        }
+      }
       const coverageCompletion = proposal.checkCoverageExit && scored
         ? observeCoverageCompletion(state.coverage, state.travel, command, rows, frames ?? []) : undefined;
       const carryCompletion = carry && scored ? observeFieldCarryCompletion(carry, index, rows, frames ?? []) : undefined;
@@ -2440,7 +2496,11 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         };
       }
       rememberCommandReturn(state.transitions, source, destination, action, after.observation_ref, proposal.panel ? null : undefined);
-      state.lastChange = destination === source ? null : { destination, action, evidence: after.observation_ref };
+      const clickEffect = destination !== source && command.action_ref === 'ACTION6'
+        && (panel || state.directionTransfer?.epoch === before.level_epoch - 1)
+        ? describeContextClick(rows, afterRows, panel, state.panelWalker) : undefined;
+      state.lastChange = destination === source ? null : { destination, action, evidence: after.observation_ref,
+        ...(clickEffect ? { clickEffect } : {}) };
       const events: NativeRecord[] = motionReceipt ? [{ kind: 'sic_selected_piece_motion', ...motionReceipt }] : [];
       const reflected = command.action_ref === 'ACTION5' && before.frame_hash !== after.frame_hash && !proposal.landingOutline
         ? measureReflectedSupport(rows, afterRows, before.palette ?? []) : undefined;
@@ -2500,7 +2560,12 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       }
       let reviewEvidence: string | undefined = reflected
         ? `The solid piece left ${panelPosition(reflected.source)} and a patterned foothold appeared at ${panelPosition(reflected.landing)}. Both positions lie ${reflected.distance} ${reflected.distance === 1 ? 'cell' : 'cells'} from the same diagonal piece on perpendicular lines.`
-        : fallbackObservation;
+        : fallbackObservation ?? (!proposal.coveragePullSeries ? coverageReturn?.observed : undefined);
+      const rankedTravel = !reviewEvidence && !scored && before.level_epoch === after.level_epoch && before.state === after.state && proposal.rankedTravel
+        ? reviewRankedTravel(proposal.rankedTravel.grid, proposal.rankedTravel.actor, proposal.rankedTravel.target, rows, afterRows, frames ?? [],
+          proposal.rankedTravel.test, proposal.rankedTravel.projectedLanding)
+        : undefined;
+      if (rankedTravel) reviewEvidence = rankedTravel.reviewEvidence;
       if (proposal.panel && action.startsWith('ACTION6:')) {
         for (const [tool, item] of Object.entries(state.animatedPanelControls ?? {})) {
           const held = item.held;
@@ -2660,7 +2725,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ? observeRepeatedClick(proposal.repeatedProbe, rows, afterRows) : undefined;
       if (!completion) reviewEvidence ??= repeated?.observed ?? observeSharedTrialReturn(before, after, command, rows, afterRows);
       const repeatedAnimation = repeated ? observedTrackedRegions(frames ?? [], afterRows, repeated.focus) : undefined;
-      const resolutionFinding = !completion ? markerFinding ?? checkPanelToolMove(proposal, rows, afterRows) : undefined;
+      const resolutionFinding = !completion ? markerFinding ?? checkPanelToolMove(proposal, rows, afterRows)
+        ?? rankedTravel?.resolutionFinding : undefined;
       const outline = proposal.landingOutline;
       const peer = proposal.landingPeer;
       const crossingSites = reflected ? [
@@ -2675,8 +2741,19 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         { label: 'Piece whose selection was tested', box: peer.candidate },
       ] : [];
       const crossingAnimation = crossingSites.length ? observedTrackedRegions(frames ?? [], afterRows, crossingSites) : undefined;
-      const checkedAnimation = crossingAnimation ?? repeatedAnimation ?? markerAnimation ?? retestAnimation;
-      const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation && !crossingAnimation
+      let unchangedSurface: NativeRecordResult['resolutionAnimation'];
+      if (!completion && proposal.panelTest && proposal.panel && before.level_epoch === after.level_epoch
+        && before.state === after.state && !changedWithin(rows, afterRows, proposal.panel.area)) {
+        const { area, panel } = proposal.panel;
+        unchangedSurface = observedSettledRegions(rows, afterRows, [{ label: 'Settled playing surface', box: area },
+          { label: 'Visible controls after the command', box: panel }]);
+        const controlsChanged = changedWithin(rows, afterRows, panel);
+        reviewEvidence ??= controlsChanged ? 'The visible controls changed while the settled playing surface stayed the same.'
+          : 'The settled playing surface and the visible controls stayed the same.';
+      }
+      const checkedAnimation = carryAnimation ?? exchangeAnimation ?? coverageReturn?.animation ?? crossingAnimation ?? repeatedAnimation ?? markerAnimation ?? retestAnimation ?? rankedTravel?.animation
+        ?? (fallbackObservation && proposal.fallbackProjection ? observeFallbackAnimation(proposal.fallbackProjection, afterRows, frames ?? []) : undefined) ?? unchangedSurface;
+      const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation && !crossingAnimation && !coverageReturn?.animation && !exchangeAnimation && !carryAnimation
           && before.level_epoch === after.level_epoch && before.state === after.state && before.frame_hash !== after.frame_hash
           && /^ACTION[1-4]$/.test(command.action_ref)
         ? observeMeasuredProfileDirection(before, command, rows, afterRows, frames ?? [])

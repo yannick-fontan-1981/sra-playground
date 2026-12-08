@@ -13,7 +13,7 @@ export type LinkedSupports = Transfer & {
 };
 export type SupportChoice = {
   kind: 'select' | 'place' | 'walk' | 'settle' | 'take' | 'drop'; input: string;
-  target: NativeBox; index: number; reason: string; point?: NativePoint; destination?: number;
+  target: NativeBox; index: number; reason: string; point?: NativePoint; destination?: number; selectionSurface?: NativeBox;
 };
 type Return = { actor: NativeBox; room: number; selected: number; carried: boolean; cubes: NativeBox[];
   occupied: boolean[]; links: number[]; open: boolean };
@@ -132,7 +132,7 @@ export function chooseLinkedSupport(rows: NativeRows, scene: LinkedSupports) {
   const [x] = center(actor);
   const choiceAt = (kind: SupportChoice['kind'], input: string, target: NativeBox, reason: string,
     point?: NativePoint, index = 0, destination?: number) => ({
-    actor, cubes, occupied, open,
+    actor, cubes, occupied, open, carried,
     choice: { kind, input, target, reason, index, ...(point ? { point } : {}), ...(destination === undefined ? {} : { destination }) },
   });
   const walk = (target: NativeBox, reason: string, toward = Math.sign(center(target)[0] - x), destination?: number) =>
@@ -186,9 +186,9 @@ export function chooseLinkedSupport(rows: NativeRows, scene: LinkedSupports) {
   const pending = route.changes[0];
   if (pending) {
     const { key, part, index } = pending, button = scene.buttons[key]!.button;
-    return key === selected
-      ? choiceAt('place', 'ACTION6', part.box, 'Place one end of the link to the compartment needed for the next support', part.point, index)
-      : choiceAt('select', 'ACTION6', button, 'Select the portal slot that can change without moving the other end', click(button), key);
+    if (key === selected) return choiceAt('place', 'ACTION6', part.box, 'Place one end of the link to the compartment needed for the next support', part.point, index);
+    const selection = choiceAt('select', 'ACTION6', button, 'Select the portal slot that can change without moving the other end', click(button), key);
+    return { ...selection, choice: { ...selection.choice, selectionSurface: part.box } };
   }
   const { entry } = route;
   if (!entry.normal[0] && x > entry.box[0] + 1 && x < entry.box[2] - 1) return settle(entry.box, destination);
@@ -196,25 +196,26 @@ export function chooseLinkedSupport(rows: NativeRows, scene: LinkedSupports) {
     entry.normal[0] ? -entry.normal[0] : Math.sign(center(entry.box)[0] - x), destination);
 }
 
-export function checkLinkedSupport(scene: LinkedSupports, choice: SupportChoice, first: NativeRows, second: NativeRows): string | null {
+export function checkLinkedSupport(scene: LinkedSupports, choice: SupportChoice, first: NativeRows, second: NativeRows) {
   const before = observe(first, scene), after = observe(second, scene);
   if (!before || !after || before.occupied.some((value, i) => value && !after.occupied[i])) return null;
+  const evidence = (reason: string) => ({ reason, before, after });
   if (choice.kind === 'take') return after.carried && !before.carried && after.cubes.length + 1 === before.cubes.length
-    && before.cubes.some(box => same(box, choice.target)) && !after.cubes.some(box => same(box, choice.target)) ? 'free_load_retrieved' : null;
+    && before.cubes.some(box => same(box, choice.target)) && !after.cubes.some(box => same(box, choice.target)) ? evidence('free_load_retrieved') : null;
   if (choice.kind === 'drop') {
     if (!before.carried || after.carried || after.cubes.length !== before.cubes.length + 1
       || !after.occupied[scene.plates.findIndex(box => same(box, choice.target))]) return null;
-    if (after.occupied.every(Boolean)) return after.open ? 'loads_hold_exit_passage_open' : null;
-    return 'load_holds_required_support';
+    if (after.occupied.every(Boolean)) return after.open ? evidence('loads_hold_exit_passage_open') : null;
+    return evidence('load_holds_required_support');
   }
   if (before.carried !== after.carried || before.cubes.length !== after.cubes.length) return null;
   if (choice.kind === 'select') return same(before.actor, after.actor) && same(before.links, after.links)
-    && after.selected === choice.index ? 'opening_control_selected' : null;
+    && after.selected === choice.index ? evidence('opening_control_selected') : null;
   if (choice.kind === 'place') return same(before.actor, after.actor) && after.links[after.selected] === choice.index
-    && before.links[1 - before.selected] === after.links[1 - after.selected] ? 'required_opening_present' : null;
+    && before.links[1 - before.selected] === after.links[1 - after.selected] ? evidence('required_opening_present') : null;
   if (!same(before.links, after.links) || same(before.actor, after.actor)) return null;
-  if (before.room !== after.room && after.room === choice.destination) return 'linked_crossing_observed';
+  if (before.room !== after.room && after.room === choice.destination) return evidence('linked_crossing_observed');
   if (before.room !== after.room && !(before.occupied.every(Boolean) && before.open)) return null;
-  if (choice.kind === 'settle') return after.actor[1] !== before.actor[1] ? 'fall_progress_observed' : null;
-  return 'support_route_progress_observed';
+  if (choice.kind === 'settle') return after.actor[1] !== before.actor[1] ? evidence('fall_progress_observed') : null;
+  return evidence('support_route_progress_observed');
 }

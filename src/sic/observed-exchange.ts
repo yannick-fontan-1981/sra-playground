@@ -1,6 +1,6 @@
 import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { readTravelGrid, travelSquare, type ObservedTravel } from './observed-travel-frontier.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 
@@ -23,7 +23,8 @@ export type ObservedExchange = {
   lastTransport?: { ref: string; gate: string; control: string; support: string };
 };
 export type ExchangePlan = { command: NativeCommand; goal: 'test_transport' | 'reach_exit' | 'hold_control';
-  subjects: string[]; focus: string; partner?: string; prediction: Prediction; evidence: string[]; series?: ExchangeSeries };
+  subjects: string[]; focus: string; partner?: string; prediction: Prediction; evidence: string[]; series?: ExchangeSeries;
+  route?: readonly (Prediction & { certain: boolean })[] };
 type ExchangeSeries = { start: Pose; steps: Prediction[]; grid: ObservedTravel['grid']; layout: Layout; body: string;
   terrain: Record<string, string> };
 export type ExchangeTransfer = Pick<ObservedTravel, 'grid' | 'moves'> & {
@@ -232,7 +233,7 @@ function witnessedSupport(local: ObservedExchange, travel: ObservedTravel, befor
 }
 
 export function assessExchange(local: ObservedExchange | undefined, travel: ObservedTravel | undefined,
-  before: NativeRows, after: NativeRows, plan: ExchangePlan) {
+  before: NativeRows, after: NativeRows, plan: ExchangePlan, frames?: readonly NativeRows[]) {
   if (!local || !travel?.actor) return;
   const first = readTravelGrid(before, travel.grid).cells, second = readTravelGrid(after, travel.grid);
   if (second.pieces.length !== 1) return;
@@ -247,8 +248,27 @@ export function assessExchange(local: ObservedExchange | undefined, travel: Obse
   const detail = transported
     ? ` The movable piece left the barrier at ${square(transported.gate)} and a foothold appeared at ${square(transported.support)}.`
     : exchangeMovement(start, returned).swap ? ` The movable piece took the controlled piece’s previous square at ${square(start.actor)}.`
-      : heldControl ? ` A movable piece is now holding the control at ${square(plan.subjects[0]!)}.` : '';
-  return { matched: satisfied || poseKey(returned) === poseKey(plan.prediction.pose), satisfied, observed: arrival + detail };
+      : heldControl ? ` A movable piece is now holding the control at ${square(plan.subjects[0]!)}.`
+        : stationaryExchangePieces(start, returned, travel.grid);
+  return { matched: satisfied || poseKey(returned) === poseKey(plan.prediction.pose), satisfied, observed: arrival + detail,
+    animation: frames && exchangeReturnAnimation(start, returned, travel.grid.pitch, after, frames) };
+}
+
+function exchangeDestination(plan: ExchangePlan, grid: ObservedTravel['grid']) {
+  const square = (cell: string) => travelSquare(grid, point(cell));
+  const [target, control] = plan.subjects;
+  if (plan.goal === 'test_transport') return `the linked control at ${square(control!)} for the barrier at ${square(target!)}`;
+  return `the ${plan.goal === 'reach_exit' ? 'exit' : 'marked control'} at ${square(target!)}`;
+}
+
+function exchangeProjection(start: string, remaining: readonly Pose[], grid: ObservedTravel['grid'], destination: string) {
+  if (!remaining.length) return {};
+  const half = Math.floor(grid.pitch / 2);
+  const path: NativePoint[] = [start, ...remaining.slice(0, 255).map(pose => pose.actor)].map(actor => {
+    const [x, y] = point(actor);
+    return [x + half, y + half];
+  });
+  return { projectedPaths: { destination, paths: [path] } };
 }
 
 export function explainExchangeTrialStep(plan: ExchangePlan, grid: ObservedTravel['grid'], evidence: readonly string[]) {
@@ -258,13 +278,18 @@ export function explainExchangeTrialStep(plan: ExchangePlan, grid: ObservedTrave
   const purpose = plan.goal === 'test_transport'
     ? `The plan places a movable piece on the barrier at ${square(target!)} and brings the controlled piece to ${square(control!)} to test the linked control.`
     : plan.goal === 'hold_control' ? `The plan leaves a movable piece holding the marked control at ${square(target!)}.`
-      : `The plan follows the measured route toward the identified exit at ${square(target!)}.`;
+      : plan.route ? `The projected route reaches ${exchangeDestination(plan, grid)} in ${plan.route.length} ${plan.route.length === 1 ? 'move' : 'moves'}.`
+        : `The plan follows the measured route toward the identified exit at ${square(target!)}.`;
   const origin = square(plan.focus), destination = square(pose.actor);
   const movement = plan.partner
     ? ` Check whether the movable piece takes the square the controlled piece leaves at ${origin}.` : '';
   const transport = plan.goal === 'test_transport' && pose.actor === control && pose.pieces.includes(target!)
     ? ' Then look for the movable piece leaving the barrier and a new foothold beyond it.' : '';
-  return { why: purpose, expected: `Check whether the controlled piece reaches ${destination}.${movement}${transport}`, evidence };
+  const advancing = plan.route && plan.goal === 'reach_exit'
+    ? ` The next move ${plan.partner ? 'exchanges places with the piece' : 'aims for the square'} at ${destination}.` : '';
+  const uncertain = plan.route?.[0]?.certain === false ? ' The first move tests an uncertain interaction.' : '';
+  return { why: purpose + advancing + uncertain, expected: `Check whether the controlled piece reaches ${destination}.${movement}${transport}`, evidence,
+    ...exchangeProjection(plan.focus, plan.route?.map(step => step.pose) ?? [], grid, exchangeDestination(plan, grid)) };
 }
 
 export function rememberExchangeVictory(local: ObservedExchange | undefined, travel: ObservedTravel | undefined,
@@ -516,6 +541,21 @@ function observedExchangeMovement(before: Pose, after: Pose) {
   return arrival + transfer + support;
 }
 
+function stationaryExchangePieces(before: Pose, after: Pose, grid: ObservedTravel['grid']) {
+  if (!before.pieces.length || before.pieces.length !== after.pieces.length || before.pieces.some(cell => !after.pieces.includes(cell))) return '';
+  return before.pieces.length === 1 ? ` The movable piece stayed at ${travelSquare(grid, point(before.pieces[0]!))}.`
+    : ' The movable pieces kept their positions.';
+}
+
+export function exchangeReturnAnimation(before: Pose, after: Pose, pitch: number, rows: NativeRows, frames: readonly NativeRows[]) {
+  const focus = [{ label: 'Controlled piece at return', box: cellBox(after.actor, pitch) }];
+  if (before.actor !== after.actor) focus.push({ label: 'Controlled piece before the command', box: cellBox(before.actor, pitch) });
+  for (const piece of after.pieces) {
+    focus.push({ label: before.pieces.includes(piece) ? 'Movable piece still in place' : 'Movable piece at return', box: cellBox(piece, pitch) });
+  }
+  return observedTrackedRegions(frames, rows, focus);
+}
+
 export function explainBoundExchangeStep(plan: BoundExchangePlan, index: number, evidence: string[]) {
   const previous = plan.steps[index - 1]?.after ?? plan.pose, next = plan.steps[index]!.after;
   const { field, pressureTarget, bridgeTarget } = plan;
@@ -526,6 +566,11 @@ export function explainBoundExchangeStep(plan: BoundExchangePlan, index: number,
   const finishesAtExit = plan.steps.at(-1)?.after.actor === field.exit;
   const preservedControl = pressureTarget && !field.unresolvedControls?.includes(pressureTarget)
     && previous.pieces.includes(pressureTarget) && next.pieces.includes(pressureTarget);
+  const openFloor = field.floor.includes(next.actor) && !held(previous, next.actor) && !previous.threats?.includes(next.actor);
+  const square = (cell: string) => travelSquare(plan.roles.grid, point(cell));
+  const approach = openFloor && stationaryExchangePieces(previous, next, plan.roles.grid)
+    ? `The square at ${square(next.actor)} is free in the measured layout, so SIC can walk there while the movable pieces stay in place.`
+    : `The route goes through the square at ${square(next.actor)}.`;
   const [x, y] = point(next.actor);
   const clearance = field.threat && next.threats?.length
     ? Math.min(...next.threats.map(cell => {
@@ -538,7 +583,7 @@ export function explainBoundExchangeStep(plan: BoundExchangePlan, index: number,
   const walkingReason = passage && doorOpen(passage, previous)
     ? `The passage at (${next.actor}) is open in the current arrangement. This move takes the controlled piece through it.`
     : safeLanding ?? (finishesAtExit
-      ? `This step goes through ${cellName(next.actor)} toward the identified exit at (${field.exit}). The route has ${remaining} ${remaining === 1 ? 'move' : 'moves'} left.`
+      ? `${approach} The exit at ${square(field.exit)} is ${remaining} ${remaining === 1 ? 'move' : 'moves'} farther along the route.`
       : preservedControl
         ? `The weight keeps the linked control at (${pressureTarget}) pressed while the controlled piece crosses ${cellName(next.actor)} on the route to the exit at (${field.exit}).`
         : `This step goes through ${cellName(next.actor)} toward the next interaction in the projected route.`);
@@ -557,7 +602,9 @@ export function explainBoundExchangeStep(plan: BoundExchangePlan, index: number,
   const door = opening ? ` Check whether the passage at (${opening[0]}) opens.`
     : closing ? ` Check whether the passage at (${closing[0]}) closes.` : '';
   const support = footing && (swap || threatSwap) ? ` Check for a new foothold on ${cellName(footing)}.` : '';
-  return { why, expected: `${projectedExchange(previous, next)}${door}${support}`, evidence };
+  const goal = finishesAtExit ? `the exit at ${travelSquare(plan.roles.grid, point(field.exit))}` : 'the next planned interaction';
+  return { why, expected: `${projectedExchange(previous, next)}${door}${support}`, evidence,
+    ...exchangeProjection(previous.actor, plan.steps.slice(index).map(step => step.after), plan.roles.grid, goal) };
 }
 
 export function describeBoundExchangeReturn(plan: BoundExchangePlan, index: number, witnessed: BoundExchange | undefined) {
@@ -574,20 +621,24 @@ export function describeBoundExchangeReturn(plan: BoundExchangePlan, index: numb
   });
   const discovered = plan.revealControl && index === plan.steps.length - 1
     ? 'Holding the control revealed enough of the mechanism to bind it to the changed passage.' : '';
-  return [motion, ...doors, discovered].filter(Boolean).join(' ');
+  return [motion + stationaryExchangePieces(before, after, plan.roles.grid), ...doors, discovered].filter(Boolean).join(' ');
 }
 
-export function explainExchangeSeriesStep(series: ExchangeSeries, index: number, evidence: string[]) {
+export function explainExchangeSeriesStep(series: ExchangeSeries, index: number, evidence: string[], plan?: ExchangePlan) {
   const before = series.steps[index - 1]?.pose ?? series.start, next = series.steps[index]!.pose;
   const { swap } = exchangeMovement(before, next);
-  return { why: swap ? 'The previous tests measured that the two pieces take each other’s positions. This exchange advances the selected route.'
-    : 'This measured direction reaches the next position on the selected route while keeping the other pieces in place.',
-  expected: projectedExchange(before, next), evidence };
+  const target = plan ? exchangeDestination(plan, series.grid) : 'the next planned interaction';
+  const arrival = travelSquare(series.grid, point(next.actor));
+  const why = swap ? `The measured exchange takes the controlled piece to ${arrival} on the route toward ${target}.`
+    : `This walk reaches ${arrival} on the route toward ${target} while keeping the movable pieces in place.`;
+  return { why, expected: projectedExchange(before, next), evidence,
+    ...exchangeProjection(before.actor, (plan?.route ?? series.steps).slice(index).map(step => step.pose), series.grid, target) };
 }
 
 export function describeExchangeSeriesReturn(series: ExchangeSeries, index: number, matched: boolean) {
   if (!matched) return 'The observed arrangement differs from the projected positions or terrain. SIC stops the route.';
-  return observedExchangeMovement(series.steps[index - 1]?.pose ?? series.start, series.steps[index]!.pose);
+  const before = series.steps[index - 1]?.pose ?? series.start, after = series.steps[index]!.pose;
+  return observedExchangeMovement(before, after) + stationaryExchangePieces(before, after, series.grid);
 }
 
 export function observeExchangeArrival(plan: BoundExchangePlan, index: number, frames: readonly NativeRows[]) {
@@ -839,7 +890,7 @@ export function chooseExchange(local: ObservedExchange | undefined, travel: Obse
         const series = prepareExchangeSeries(local!, travel!, cells, initial, route, remaining);
         return { command: { action_ref: command, data: {} }, goal, subjects, focus: initial.actor,
           ...(initial.pieces.includes(expected.actor) ? { partner: expected.actor } : {}), prediction: { command, pose: expected }, evidence,
-          ...(series ? { series } : {}) };
+          ...(series ? { series } : {}), route };
       }
       for (const move of moves) for (const { pose: candidate, certain } of project(pose, move)) {
         const key = poseKey(candidate);

@@ -20,7 +20,7 @@ type Witness = { epoch: number; gauges: number; directions: Directions; refs: st
 type Local = { epoch: number; layout: Layout; gain: number[] | null; refs: string[]; stopped: boolean; gainRef?: string; leftReverseRef?: string };
 type Step = { action: NativeCommand; shifts: number[] | null; selected: number; box: NativeBox;
   strategy: keyof typeof periodicProfileStrategies; routeLength?: number;
-  followUp?: { command: string; totals: number[] }[] };
+  followUp?: { command: string; totals: number[]; usesLeftControl: boolean }[] };
 type Proposal = NativeProposal & { local: Local; current: Sample; step: Step; needId: string };
 
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -204,6 +204,9 @@ function sharedShiftDescription(shifts: readonly number[]) {
   return shifts.map((delta, index) => `Pattern ${index + 1} ${shiftDescription(delta)}.`).join(' ');
 }
 
+const usesLeftControl = (layout: Layout, step: Step) => step.strategy === 'align_profile_sums'
+  && step.action.action_ref === 'ACTION6' && equal(step.box, layout.buttons[0]);
+
 function explainStep(state: Local, current: Sample, step: Step, inputs: Directions) {
   const { layout, gain } = state;
   const readings = `The gauges read ${gaugeReadings(layout, current.totals)} pixels from left to right.`;
@@ -211,13 +214,18 @@ function explainStep(state: Local, current: Sample, step: Step, inputs: Directio
     why: `${readings} Directional controls already move the selected pattern. The two matching buttons could move several patterns together. SIC tests the right one first to measure its effect.`,
     expected: 'Measure the shift of each pattern and check that the same pattern stays selected.',
   };
-  const route = step.routeLength === 1 ? 'This measured move reaches every target.'
-    : `The shortest route found with the measured controls takes ${step.routeLength} commands.`;
+  const usesUnverifiedReverse = usesLeftControl(layout, step) && !state.leftReverseRef;
+  const routeDependsOnReverse = !state.leftReverseRef && (usesUnverifiedReverse || step.followUp?.some(move => move.usesLeftControl));
+  const route = routeDependsOnReverse ? (step.routeLength === 1
+    ? 'If the left control reverses the measured shifts, this move would bring every gauge to its target.'
+    : `The shortest route the model found takes ${step.routeLength} commands if the left control reverses the measured shifts.`)
+    : step.routeLength === 1 ? 'This measured move reaches every target.'
+      : `The shortest route found with the measured controls takes ${step.routeLength} commands.`;
   const reason = step.strategy === 'select_profile_for_residual'
     ? `Select pattern ${step.selected + 1} from the left so the following moves can shift it.`
     : step.action.action_ref === 'ACTION6' ? equal(step.box, layout.buttons[0])
       ? state.leftReverseRef ? `Reuse the observed response to the left button. ${sharedShiftDescription(step.shifts)}`
-        : `The earlier test used the right button. ${sharedShiftDescription(gain ?? step.shifts.map(delta => -delta))} SIC tests whether the left button reverses those shifts.`
+        : `An observed click on the right control shifted the patterns. ${sharedShiftDescription(gain ?? step.shifts.map(delta => -delta))} SIC tests whether the matching control on the left reverses those shifts.`
       : `Reuse the observed response to the right button. ${sharedShiftDescription(step.shifts)}`
       : `Reuse ${observedCommandLabel(step.action.action_ref) ?? 'the measured direction'} to shift pattern ${step.selected + 1} from the left.`;
   const predicted = totalsAfter(layout, current, step.shifts);
@@ -241,7 +249,8 @@ function explainStep(state: Local, current: Sample, step: Step, inputs: Directio
     ? ' Search order breaks the tie with another shortest route.' : '';
   return { why: `${readings} ${reason} ${route}${tieReason}${temporaryDetour}${routeDetail}`,
     expected: step.strategy === 'select_profile_for_residual' ? 'The selection should change while all gauge readings stay the same.'
-      : `After this move the gauges should read ${forecast} pixels, from left to right.`,
+      : usesUnverifiedReverse ? `If the shifts reverse, the gauges should read ${forecast} pixels, from left to right.`
+        : `After this move the gauges should read ${forecast} pixels, from left to right.`,
     alternatives: alternatives.map(({ option, reason }) =>
       ({ id: profileCommand(layout, option), applicability: 'applicable', result: 'lower_priority', reason })) };
 }
@@ -275,7 +284,8 @@ function findRoute(layout: Layout, sample: Sample, gain: number[], inputs: Direc
       const followUp: NonNullable<Step['followUp']> = [];
       if (!firstMove) for (let parent = head; queue[parent]!.depth > 1; parent = queue[parent]!.previous) {
         const { incoming, offsets } = queue[parent]!;
-        followUp.push({ command: profileCommand(layout, incoming!), totals: totalsAfter(layout, sample, offsets) });
+        followUp.push({ command: profileCommand(layout, incoming!), totals: totalsAfter(layout, sample, offsets),
+          usesLeftControl: usesLeftControl(layout, incoming!) });
       }
       const step = { ...current.first, routeLength: current.depth, ...(followUp.length ? { followUp: followUp.reverse() } : {}) };
       return { step, exhausted: false };
@@ -366,7 +376,9 @@ export function createSicPeriodicProfileAlignment(): NativeFamily<Proposal> {
       const state: Local = prior ?? { epoch: observation.level_epoch, layout, gain: null, refs: witness.refs, stopped: false };
       const step = chooseStep(layout, current, state.gain, inputs, remaining);
       if (!step) return null;
-      const label = periodicProfileStrategies[step.strategy], ref = observation.observation_ref, parent = 'G_official_completion';
+      const label = usesLeftControl(layout, step) && !state.leftReverseRef ? 'Test whether the left control reverses the measured shift'
+        : periodicProfileStrategies[step.strategy];
+      const ref = observation.observation_ref, parent = 'G_official_completion';
       const evidence: [string, ...string[]] = [ref, ...state.refs.filter(value => value !== ref)];
       const point = center(step.box);
       const binding = step.action.action_ref === 'ACTION6' ? await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence }) : null;
@@ -431,8 +443,12 @@ export function createSicPeriodicProfileAlignment(): NativeFamily<Proposal> {
           const focus = gaugeFocus(layout, proposal.step);
           const bounds = encloseReturnRegions(focus[0]!.box, focus.slice(1).map(region => region.box));
           const image = observedCompletionFrame(frames, bounds, frame => frame === frames[closing]);
-          if (image) return { events: [], resolutionCompletion: { ...image, focus },
-            reviewEvidence: `The winning animation shows every gauge reaching its marked height. From left to right, the readings are ${gaugeReadings(layout, layout.gauges.map(gauge => gauge.height))} pixels.` };
+          if (image) {
+            const shifts = shiftReturn(proposal, readSample(frames[closing]!, layout));
+            const motion = shifts && proposal.step.action.action_ref === 'ACTION6' ? `${sharedShiftDescription(shifts)} ` : '';
+            return { events: [], resolutionCompletion: { ...image, focus },
+              reviewEvidence: `${motion}The winning animation shows every gauge reaching its marked height. From left to right, the readings are ${gaugeReadings(layout, layout.gauges.map(gauge => gauge.height))} pixels.` };
+          }
         }
         return { events: [] };
       }

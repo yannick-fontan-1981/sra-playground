@@ -16,7 +16,7 @@ type RouteStep = { command: NativeCommand; from: NativeBox; to: NativeBox; landi
 type WalkProjection<T> = { target: T; route: RouteStep[]; evidence: string[]; field?: NativeBox };
 type TerrainReturn = { before: number[]; after: number[] | null; evidence: string };
 export type PanelTerrain = { command: NativeCommand; region: NativeBox; returns: TerrainReturn[] };
-export type PanelTerrainStep = { command: NativeCommand; actor: NativeBox; region: NativeBox; before: number[]; after: number[] };
+export type PanelTerrainStep = { command: NativeCommand; actor: NativeBox; region: NativeBox; before: number[]; after: number[]; evidence: string };
 export type TerrainProjection = { distance: number; evidence: string[]; route: RouteStep[]; change?: PanelTerrainStep };
 
 export const containsBox = (outer: NativeBox, inner: NativeBox) =>
@@ -300,7 +300,7 @@ export function projectPanelTerrain(walker: PanelWalker, rows: NativeRows, field
       path.reverse();
       const first = path[0]?.change;
       if (first?.after) return { distance: node.depth, evidence: [...evidence], route: [],
-        change: { command: model.command, actor, region: model.region, before: first.before, after: first.after } };
+        change: { command: model.command, actor, region: model.region, before: first.before, after: first.after, evidence: first.evidence } };
       const route: RouteStep[] = [];
       for (const step of path) {
         if (step.change || route.length >= maximumCommittedActions) break;

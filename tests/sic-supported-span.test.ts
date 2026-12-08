@@ -14,10 +14,11 @@ const bridge = [beam(0, 6, 5), beam(7, 6, 5), beam(1, 4, 4), beam(7, 4, 4), beam
 
 test('routes an off-center bridge load to the lower branches when the fixed support no longer covers it', () => {
   const initial = distributedSpanLoad(layout, bridge);
-  const shifted = distributedSpanLoad(layout, [...bridge, beam(6, 0, 5)]);
+  const shifted = distributedSpanLoad(layout, [...bridge, beam(6, 0, 5)], 4);
   assert.ok(initial && shifted);
   assert.deepEqual(initial.beams[4], { x: 6, onFixture: true });
   assert.equal(shifted.beams[4]?.onFixture, false);
+  assert.deepEqual(shifted.beams[4]?.bearings, [[3, 5], [7, 9]]);
   assert.ok(shifted.beams[4]!.x > 7);
   assert.ok(shifted.pressure > initial.pressure);
 });

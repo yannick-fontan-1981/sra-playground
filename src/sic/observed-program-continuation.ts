@@ -32,6 +32,7 @@ export type ProgramChoice = {
   contactTrial?: { palette: number[]; pending: boolean; destination?: NativeBox };
   markedTerrain?: NativeBox[];
   roundBase?: number[];
+  closedRound?: ScheduledProgramStep['closedRound'];
   searchCost?: { edits: number; runs: number; deadlineReached: boolean };
   searchAlternatives?: ProgramOption[];
   prepareReturnProbe?: true;
@@ -196,7 +197,8 @@ export function chooseRespondentProgram(witness: ProgramWitness, rows: NativeRow
       const shape = model.layer.shape as number[][];
       return [x, y, x + Math.max(...shape.map(point => point[0]!)), y + Math.max(...shape.map(point => point[1]!))];
     });
-    const evidence = { ...(markedTerrain?.length ? { markedTerrain } : {}), ...(step.closedRound ? { roundBase: step.base } : {}) };
+    const evidence = { ...(markedTerrain?.length ? { markedTerrain } : {}),
+      ...(step.closedRound ? { roundBase: step.base, closedRound: step.closedRound } : {}) };
     if (step.kind === 'execute') return { ...common, kind: 'run_verified_program', action: { action_ref: model.command_ref, data: {} },
       region: null, word, next: null, respondents: step.forecasts, scheduled: route!.slice(1), ...evidence };
     if (!layout || !available.includes('ACTION6')) return null;

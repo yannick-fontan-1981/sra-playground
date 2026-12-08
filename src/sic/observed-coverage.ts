@@ -1,8 +1,8 @@
 import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 export { sicObservedCoverageDeadlock as observedCoverageDeadlock } from '../logos-engine/v6-native-types.ts';
-import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
-import { readTravelCell, readTravelGrid, type ObservedTravel } from './observed-travel-frontier.ts';
+import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { readTravelCell, readTravelGrid, travelSquare, type ObservedTravel } from './observed-travel-frontier.ts';
 import { maximumCommittedActions, unchangedOutside } from './plan-step.ts';
 
 type Cells = ReturnType<typeof readTravelGrid>['cells'];
@@ -65,6 +65,42 @@ export function hasObservedCoverage(local: CoverageLearning | undefined, travel:
   if (!local?.layout || !local.body || !travel) return false;
   const bodies = bodiesAt(readTravelGrid(rows, travel.grid).cells, local.body, local.layout);
   return local.layout.marks.every(mark => bodies.includes(mark));
+}
+
+export function reviewCoverageMovement(local: CoverageLearning | undefined, travel: ObservedTravel | undefined,
+  before: NativeRows, after: NativeRows, frames: readonly NativeRows[]) {
+  if (!local?.layout || !local.body || !travel) return;
+  const { grid } = travel, { layout, body } = local;
+  const start = readTravelGrid(before, grid), finish = readTravelGrid(after, grid);
+  if (start.pieces.length !== 1 || finish.pieces.length !== 1) return;
+  const origin = start.pieces[0]!, arrival = finish.pieces[0]!;
+  const initial = bodiesAt(start.cells, body, layout), returned = bodiesAt(finish.cells, body, layout);
+  const vacated = initial.filter(cell => !returned.includes(cell)), gained = returned.filter(cell => !initial.includes(cell));
+  const held = layout.marks.filter(cell => returned.includes(cell));
+  const square = (cell: string) => travelSquare(grid, at(cell));
+  const box = (cell: string): NativeBox => {
+    const [x, y] = at(cell);
+    return [x, y, x + grid.pitch - 1, y + grid.pitch - 1];
+  };
+  const focus = [{ label: 'Controlled piece at return', box: box(arrival) }];
+  if (origin !== arrival) focus.push({ label: 'Controlled piece before the command', box: box(origin) });
+  const motion = origin === arrival ? `The controlled piece stayed at ${square(arrival)}.` : `The controlled piece reached ${square(arrival)}.`;
+  let pieces = '';
+  if (vacated.length === 1 && gained.length === 1) {
+    const from = vacated[0]!, to = gained[0]!;
+    pieces = ` A movable piece left ${square(from)} and appeared at ${square(to)}.`;
+    focus.push({ label: 'Movable piece before the command', box: box(from) }, { label: 'Movable piece at return', box: box(to) });
+  } else if (!vacated.length && !gained.length && initial.length) {
+    pieces = ' The movable pieces stayed in place.';
+  }
+  const occupied = held.length && layout.marks.length <= 3
+    ? ` at ${new Intl.ListFormat('en').format(held.map(square))}` : '';
+  const marked = layout.marks.length
+    ? ` Movable pieces occupy ${held.length} of ${layout.marks.length} marked squares${occupied}.` : '';
+  for (const mark of layout.marks) {
+    focus.push({ label: held.includes(mark) ? 'Occupied marked square' : 'Unoccupied marked square', box: box(mark) });
+  }
+  return { observed: motion + pieces + marked, animation: observedTrackedRegions(frames, after, focus) };
 }
 
 export function rememberCoverageWin(local: CoverageLearning | undefined, travel: ObservedTravel | undefined,

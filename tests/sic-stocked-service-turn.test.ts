@@ -12,6 +12,7 @@ test('two workers may reserve distinct copies of the same material in one turn',
   const turn = planWorkshopTurn(shop, starting, 4, stop);
   assert.deepEqual(turn?.jobs.map(job => job?.kind), ['rewrite', 'rewrite']);
   assert.deepEqual(turn?.expected.stock, [[0, 2]]);
+  assert.deepEqual(turn?.search, { turns: 4, favoredRemainingWork: false });
   assert.equal(planWorkshopTurn(shop, starting, 3, stop), null);
 });
 
@@ -19,6 +20,7 @@ test('a cooling furnace remains unavailable and consumes at most one crate when 
   const warm = { stock: [[0, 2]], workers, hot: [true] };
   const pause = planWorkshopTurn(shop, warm, 4, stop);
   assert.deepEqual(pause?.jobs, [null, null]);
+  assert.deepEqual(pause?.search, { turns: 4, favoredRemainingWork: false });
   assert.deepEqual(pause?.expected, { stock: [[0, 2]], workers, hot: [false] });
   const ready = planWorkshopTurn(shop, pause!.expected, 3, stop);
   assert.equal(ready?.jobs.filter(job => job?.kind === 'burn').length, 1);

@@ -4,6 +4,7 @@ import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { observedCommandKey } from './observed-command-frontier.ts';
 import { measureComponentTranslations } from './observed-translation.ts';
+import { observedTrackedRegions } from './completion-evidence.ts';
 
 type Move = { delta: NativePoint; ref: string };
 type Grid = { pitch: number; phase: NativePoint; ink: number; floor: number; signature?: string;
@@ -14,6 +15,7 @@ export type ObservedTravel = { grid: Grid; actor: string | null; supports: strin
   completed: string[]; switches: Record<string, string | null>; pendingSelection?: string; refs: string[]; stalled: number };
 export type TravelTrial = { approach?: WalkingStep[]; command: NativeCommand; target: NativePoint; evidence: string[];
   purpose: 'approach' | 'contact' | 'switch' | 'select' | 'approach_object' | 'separate_object'; experiment?: string;
+  rankedContact?: true; projectedLanding?: NativePoint;
   explanation?: { why: string; expected: string } };
 export type MarkContact = { command: NativeCommand; target: string; expected: string; evidence: string[] };
 
@@ -283,6 +285,42 @@ export function observedTravelActor(travel: ObservedTravel | undefined, rows: Na
   return pieces.length === 1 ? pieces[0] : undefined;
 }
 
+export function reviewRankedTravel(grid: Grid, actor: string, target: NativePoint, before: NativeRows, after: NativeRows,
+  frames: readonly NativeRows[], test?: 'control' | 'direction', projectedLanding?: NativePoint) {
+  const initial = read(before, grid), returned = read(after, grid);
+  const { pieces: starts } = initial, { pieces: arrivals } = returned;
+  const left = starts.filter(piece => !arrivals.includes(piece));
+  const entered = arrivals.filter(piece => !starts.includes(piece));
+  const single = starts.length === 1 && starts[0] === actor && arrivals.length === 1;
+  const arrival = single ? arrivals[0] : test && left.length === 1 && left[0] === actor && entered.length === 1 ? entered[0] : undefined;
+  if (!arrival && !test) return;
+  const tested = key(target);
+  const movement = arrival === actor ? `The controlled piece stayed at ${travelSquare(grid, point(actor))}.`
+    : arrival ? `The controlled piece moved from ${travelSquare(grid, point(actor))} to ${travelSquare(grid, point(arrival))}.`
+      : 'The controlled piece’s returned position remains unverified.';
+  const contact = test === 'direction' ? '' : arrival === tested ? ' It reached the planned test square.'
+    : ` The planned destination is at ${travelSquare(grid, target)}.`;
+  const open = test === 'control' ? [...initial.cells].flatMap(([position, pixels]) => {
+    const now = returned.cells.get(position);
+    return now && !starts.includes(position) && !arrivals.includes(position)
+      && dominant(pixels, grid.ink) !== grid.floor && dominant(now, grid.ink) === grid.floor ? [point(position)] : [];
+  }).sort((a, b) => distance(a, target) - distance(b, target)) : [];
+  const floor = open[0];
+  const access = floor ? ` The square at ${travelSquare(grid, floor)} took on the mapped floor color. Entry remains a separate test.`
+    : test === 'control' && arrival !== tested ? ' Access beyond this landing remains to be tested.' : '';
+  const box = ([x, y]: NativePoint): NativeBox => [x, y, x + grid.pitch - 1, y + grid.pitch - 1];
+  const focus = [{ label: 'Starting position', box: box(point(actor)) },
+    ...(arrival && actor !== arrival ? [{ label: 'Observed arrival', box: box(point(arrival)) }] : []),
+    ...(test !== 'direction' && arrival !== tested ? [{ label: 'Planned test square', box: box(target) }] : []),
+    ...(floor ? [{ label: 'Square with newly visible floor color', box: box(floor) }] : [])];
+  const animation = observedTrackedRegions(frames, after, focus);
+  const observed = movement + contact + access;
+  const resolutionFinding = projectedLanding ? {
+    verdict: !arrival ? 'undecided' as const : arrival === key(projectedLanding) ? 'supported' as const : 'refuted' as const, observed,
+  } : undefined;
+  return { reviewEvidence: observed, animation, resolutionFinding };
+}
+
 export function observeTravel(previous: ObservedTravel | undefined, before: NativeRows, after: NativeRows,
   command: NativeCommand, ref: string): ObservedTravel | undefined {
   const action = command.action_ref;
@@ -373,16 +411,22 @@ export function chooseTravelTrial(state: ObservedTravel | undefined, rows: Nativ
       && (pixels.includes(grid.floor) || altered.has(cell)) ? 4 : Infinity;
   };
   type Path = { at: string; first: NativeCommand | null; cost: number; parent?:Path; via?:NativeCommand };
+  type Candidate = { first: NativeCommand; cell: string; score: number; goal: boolean; path?: Path;
+    cost: number; near: number; switchBonus: number };
   const visited = new Set(state.visited);
   const canTestSwitch = (cell: string) => !!switchCommand && altered.has(cell) && !(cell in switches);
   function route(origin: string) {
     const open: Path[] = [{ at: origin, first: null, cost: 0 }];
     const costs = new Map([[origin, 0]]);
-    let best: { first: NativeCommand; cell: string; score: number; goal: boolean; path?:Path } | undefined;
+    let best: Candidate | undefined;
+    const candidates = new Map<string, Candidate>();
     const offer = (first: NativeCommand, cell: string, cost: number, goal: boolean, path?:Path) => {
       const near = Math.min(...goals.map(target => distance(point(cell), point(target)))) / grid.pitch;
-      const score = cost + 4 * near - (canTestSwitch(cell) ? 4 : 0);
-      if (!best || goal && !best.goal || goal === best.goal && score < best.score) best = { first, cell, score, goal, path };
+      const switchBonus = canTestSwitch(cell) ? 4 : 0;
+      const score = cost + 4 * near - switchBonus;
+      const candidate = { first, cell, score, goal, path, cost, near, switchBonus };
+      if (!best || goal && !best.goal || goal === best.goal && score < best.score) best = candidate;
+      if (origin === actor && !goal && score < (candidates.get(cell)?.score ?? Infinity)) candidates.set(cell, candidate);
     };
     for (let i = 0; i < open.length; i++) {
       const node = open[i]!;
@@ -414,7 +458,11 @@ export function chooseTravelTrial(state: ObservedTravel | undefined, rows: Nativ
         open.push({ at: landing, first: node.first ?? switchCommand, cost: node.cost + 2, parent:node, via:switchCommand });
       }
     }
-    return best;
+    if (!best) return undefined;
+    let runner: Candidate | undefined;
+    if (!best.goal) for (const candidate of candidates.values())
+      if (candidate.cell !== best.cell && (!runner || candidate.score < runner.score)) runner = candidate;
+    return { ...best, runner };
   }
   const active = state.completed.includes(actor) ? undefined : route(actor);
   if (switchCommand && !active?.goal && canTestSwitch(actor)) {
@@ -445,15 +493,26 @@ export function chooseTravelTrial(state: ObservedTravel | undefined, rows: Nativ
       if(frontier>=0)approach.splice(frontier);
     }
     const target = point(active.cell), destination = position(target);
+    const rankedContact = active.first !== switchCommand && !active.goal;
+    const score = `Its travel cost is ${active.cost} points. The nearest mark is ${active.near} ${active.near === 1 ? 'cell' : 'cells'} away, at four points per cell.${active.switchBonus
+      ? ' A possible control test subtracts four points.' : ''}`;
+    const runner = active.runner;
+    const comparison = runner ? ` The total is ${active.score}, compared with ${runner.score} at ${position(point(runner.cell))}, the next-ranked candidate.${runner.score === active.score
+      ? ' SIC keeps the first candidate found when scores tie.' : ''}` : '';
+    const reuse = active.first === switchCommand ? switches[actor] : undefined;
     const why = active.first === switchCommand
-      ? `The measured effect of this control offers a route toward ${destination}.`
+      ? reuse ? `An earlier use of this control moved the piece from ${position(start)} to ${position(point(reuse))}. Reusing that landing starts the projected route toward ${destination}.`
+        : `This control can test a different way to reach ${destination}. SIC will compare the controlled piece and the passage after the command.`
       : active.goal
         ? `The measured directions give a route to the visible mark at ${destination}. A reachable mark takes priority over testing an unconfirmed landing.`
-        : `The search chooses ${destination} as the next place to test, weighing travel cost and distance to the visible marks.`;
+        : `SIC chooses ${destination} as the next place to test. ${score}${comparison}`;
     return { approach, command: active.first, target,
+      ...(reuse ? { projectedLanding: point(reuse) } : {}),
+      ...(rankedContact ? { rankedContact: true as const } : {}),
       purpose: active.first === switchCommand ? 'switch' : active.goal ? 'approach' : 'contact', evidence,
-      explanation: { why, expected: active.goal
-        ? 'Check the controlled piece’s next position and whether reaching the mark changes access.'
+      explanation: { why, expected: reuse
+        ? `Check whether the controlled piece again lands at ${position(point(reuse))}. The destination at ${destination} remains a later test.`
+        : active.goal ? 'Check the controlled piece’s next position and whether reaching the mark changes access.'
         : 'Check where the controlled piece lands and what changes on the board.' } };
   }
 }

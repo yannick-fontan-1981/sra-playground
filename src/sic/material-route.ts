@@ -6,14 +6,14 @@ import type { NativeBox, NativeFamily, NativeProgramHandle, NativeProposal, Nati
 import { sicNeedId } from './need-identity.ts';
 import { describeAxisTranslation, maximumCommittedActions } from './plan-step.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
-import { movedPatrol, observePatrolGroup, observePatrolReturn, planPatrolGroup, planPatrolStep, recognizesPatrolGroup,
+import { movedPatrol, observePatrolGroup, observePatrolReturn, patrolPositionBeforeAdvance, planPatrolGroup, planPatrolStep, recognizesPatrolGroup, visiblePatrols,
   type PatrolGroupMemory, type PatrolGroupStep, type PatrolMemory, type PatrolStep } from './material-route-patrol.ts';
 import { observeGuardWatch, planGuardWatch, type GuardWatch, type GuardWatchStep } from './material-route-watch.ts';
 import { observeGuardDiversion, planGuardDiversion, type GuardDiversion, type GuardDiversionStep,
   type PursuitProfile } from './material-route-diversion.ts';
-import { observeCombinedEncounter, planCombinedEncounter, type EncounterMemory, type EncounterStep } from './material-route-encounter.ts';
+import { describeCombinedEncounter, observeCombinedEncounter, planCombinedEncounter, type EncounterMemory, type EncounterStep } from './material-route-encounter.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
-import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
+import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { observeScopedWinningReaction } from './observed-role-completion.ts';
 
 export const materialRouteId = 'sic_material_route';
@@ -41,6 +41,7 @@ type State = { epoch: number; size: number; histogram: number[][]; samples: Move
   calibration?: Calibration; pendingContact?: Contact | null; removals?: Removal[]; guardedTransfer?: boolean;
   patrol?: PatrolMemory; patrolProfile?: number[][]; patrolGroup?: PatrolGroupMemory; guardWatch?: GuardWatch;
   pursuitProfile?: PursuitProfile; diversion?: GuardDiversion; encounter?: EncounterMemory;
+  encounterContact?: { at: AlternatingPosition; ref: string } | null;
   completed?: { readonly nextEpoch: number; readonly score: number; readonly evidence: string } };
 type Choice = { input: string; to: AlternatingBox | null; ordinary: boolean; floor: number | null;
   guarded?: boolean; contact?: boolean; patrol?: PatrolStep; patrolGroup?: PatrolGroupStep; watch?: GuardWatchStep;
@@ -52,10 +53,30 @@ const same = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.st
 const location = (actor: AlternatingActor) => actor.bbox.slice(0, 2).join(',');
 const displayBox = ([t, l, b, r]: AlternatingBox): NativeBox => [l, t, r, b];
 const tilePosition = ([top, left]: AlternatingBox) => `(${left}, ${top})`;
+const patrolPosition = ([top, left]: AlternatingPosition) => `(${left}, ${top})`;
+const patrolPositionList = new Intl.ListFormat('en', { type: 'conjunction' });
 const moves = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
 
+function connectedRoutePositions(actor: AlternatingActor, route: readonly string[], controls: Readonly<Record<string, AlternatingPosition>>) {
+  let [top, left] = actor.bbox;
+  const path: AlternatingPosition[] = [[top, left]];
+  for (const input of route) {
+    const delta = controls[input];
+    if (!delta) return undefined;
+    top += delta[0];
+    left += delta[1];
+    path.push([top, left]);
+  }
+  return path;
+}
+
+function pieceBounds([top, left]: AlternatingPosition, size: number): NativeBox {
+  return [left, top, left + size - 1, top + size - 1];
+}
+
 function explainConnectedStep({ actor, choice }: WalkStep, label: string, options: {
-  shortest?: number; fromFrontier: boolean; repeatsMotion: boolean;
+  shortest?: number; projected?: readonly AlternatingPosition[]; fromFrontier: boolean; repeatsMotion: boolean;
+  leavingContact?: AlternatingPosition;
 }) {
   if (!choice.to) return {
     why: options.fromFrontier ? 'An earlier observed move leads back to a tile with an untested input.'
@@ -66,20 +87,80 @@ function explainConnectedStep({ actor, choice }: WalkStep, label: string, option
   const target = tilePosition(choice.to);
   const [top, left] = actor.bbox, [nextTop, nextLeft] = choice.to;
   const displacement = describeAxisTranslation([left, top], [nextLeft, nextTop]);
+  if (choice.encounter) {
+    const { measuringPatrols, learning, current, expected } = choice.encounter;
+    const predicted = expected.patrols.length ? ` The forecast places the patrols at ${patrolPositionList.format(expected.patrols.map(track => patrolPosition(track.position)))}.` : '';
+    const pursuit = same(current.pursuer, expected.pursuer) ? 'stays at' : 'moves to';
+    const exposed = options.leavingContact ? ` Check what is visible on the previous contact tile at ${patrolPosition(options.leavingContact)}.` : '';
+    const check = `Check that the controlled piece reaches ${target}.${predicted} Check whether the pursuer ${pursuit} ${patrolPosition(expected.pursuer)}.${exposed}`;
+    if (measuringPatrols) return {
+      why: 'This tile is outside the observed positions, facing tiles and adjacent tiles of the guards. From there SIC can check whether the controlled piece arrives before the patrols advance.',
+      expected: check,
+    };
+    if (learning) return {
+      why: `Approaching the patrol at ${target} from the side avoids its facing tile. The other patrols and the pursuer are projected clear of that contact. Check whether the contacted patrol remains visible.`,
+      expected: check,
+    };
+    return {
+      why: `The route uses ${target} because the tracked patrols and the pursuer are projected clear of that tile when this command runs.`,
+      expected: check,
+    };
+  }
   if (choice.contact || choice.watch?.capture || choice.diversion?.capture || choice.patrolGroup?.capture || choice.patrol?.capture) return {
     why: 'A previous side contact exposed an open tile on departure. This approach tests whether the same effect can clear the next tile.',
     expected: `Check whether the controlled piece enters the tile at ${target}. The next departure can show whether the other piece is still there.`,
   };
-  if (choice.encounter || choice.watch || choice.diversion || choice.patrolGroup || choice.patrol) return {
+  if (choice.watch) {
+    const { guard, alternatives, evidence } = choice.watch;
+    const current = patrolPosition(guard.position);
+    const next = alternatives.filter(at => !same(at, guard.position));
+    const options = next.length ? `The guard at ${current} could stay there or move to ${patrolPositionList.format(next.map(patrolPosition))}.`
+      : `The guard can occupy ${current} on this turn.`;
+    const earlier = evidence.at(-1);
+    return { why: `${options} The planned landing at ${target} is clear of those tiles.`,
+      expected: `Check the controlled piece at ${target} and locate the guard after this command.`,
+      boardFocus: [{ label: 'Planned landing of the controlled piece', box: displayBox(choice.to) },
+        { label: 'Current guard position', box: displayBox(guard.bbox) },
+        ...next.slice(0, 2).map(at => ({ label: `Possible guard position ${patrolPosition(at)}`, box: pieceBounds(at, actor.size) }))],
+      ...(earlier ? { primaryEvidence: earlier } : {}) };
+  }
+  if (choice.diversion || choice.patrolGroup || choice.patrol) return {
     why: `${label}. The selected tile can be checked against the projected movement of the other pieces.`,
     expected: `Check the controlled piece at ${target} and compare the positions and markings of the other pieces on their turn.`,
   };
+  const destination = options.projected?.at(-1), shortest = options.shortest;
+  const goal = destination ? `the distinct piece at ${patrolPosition(destination)}` : 'the distinct piece';
+  const centers = options.projected?.map(([y, x]) =>
+    [x + Math.floor(actor.size / 2), y + Math.floor(actor.size / 2)]);
   return {
-    why: options.shortest === undefined ? `${label}. The next tile fits the observed connections and guard positions.`
-      : options.shortest === 1 ? 'The distinct piece is one measured connection away. This input tests the final arrival.'
-        : `The shortest route found among the measured connections reaches the distinct piece in ${moves(options.shortest)}. This is its next step.`,
+    why: shortest === undefined ? `${label}. The next tile fits the observed connections and guard positions.`
+      : shortest === 1 ? `This measured step tests arrival at ${goal}.`
+        : `The shortest route found among the measured connections reaches ${goal} in ${moves(shortest)}.`,
     expected: `The controlled piece should ${displacement ? `move ${displacement} to` : 'reach'} ${target}${choice.ordinary ? ' while the surrounding tiles stay in place' : ''}.`,
+    ...(centers && centers.length > 1 ? { projectedPaths: { destination: goal, paths: [centers] } } : {}),
   };
+}
+
+function patrolReview(actor: AlternatingActor, to: AlternatingPosition, after: NativeRows, frames: readonly NativeRows[],
+  positions: readonly AlternatingPosition[], observation: string,
+  phase?: { beforeFrameIndex: number; positions: readonly AlternatingPosition[] }) {
+  const focus = [
+    { label: 'Controlled piece before the command', box: displayBox(actor.bbox) },
+    { label: 'Controlled piece after the command', box: pieceBounds(to, actor.size) },
+    ...positions.map(at => ({ label: `Patrol at ${patrolPosition(at)}`, box: pieceBounds(at, actor.size) })),
+    ...(phase && phase.beforeFrameIndex >= 0 ? phase.positions.map(at =>
+      ({ label: `Earlier patrol position at ${patrolPosition(at)}`, box: pieceBounds(at, actor.size) })) : []),
+  ];
+  const animation = observedTrackedRegions(frames, after, focus);
+  const moved = phase && !same(phase.positions.map(patrolPosition).sort(), positions.map(patrolPosition).sort());
+  const timed = moved && animation && phase.beforeFrameIndex >= 0 && phase.beforeFrameIndex < animation.frameIndex
+    ? { ...animation, beforeFrameIndex: phase.beforeFrameIndex } : undefined;
+  const timing = timed
+    ? ` At that arrival, frame ${timed.beforeFrameIndex + 1} still shows the patrols on their earlier tiles. Frame ${timed.frameIndex + 1} shows their new positions.`
+    : phase ? ' The order of the movements within this return remains open.' : '';
+  const resolutionAnimation = timed ?? animation;
+  return { reviewEvidence: `The controlled piece reached ${patrolPosition(to)}. ${observation}${timing}`,
+    ...(resolutionAnimation ? { resolutionAnimation } : {}) };
 }
 
 function frontierStep(edges: readonly Edge[], here: string, available: readonly string[]): Edge | null {
@@ -294,6 +375,7 @@ export function createSicVerifyConnectedRoute(family = verifyConnectedRouteId): 
       }
       const walk = prefix.length > 1 ? prefix : undefined;
       const actions = walk?.map(step => ({ action_ref: step.choice.input, data: {} })) ?? [{ action_ref: choice.input, data: {} }];
+      const projected = choice === planned && !choice.guarded && route?.length ? connectedRoutePositions(actor, route, controls) : undefined;
       return { status: 'proposed', kind: family, actions, local: calibration ? { ...local, calibration } : local, actor, choice, needId: need.id,
         ...(walk ? { walk } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -301,8 +383,10 @@ export function createSicVerifyConnectedRoute(family = verifyConnectedRouteId): 
           ?? (choice.ordinary || choice.guarded ? choice.to : null),
           resolutionExplanation: explainConnectedStep(walk?.[index] ?? { actor, choice }, label, {
             shortest: choice === planned && !choice.guarded && route?.length ? route.length - index : undefined,
+            projected: projected?.slice(index),
             fromFrontier: choice === revisit,
             repeatsMotion: choice.input === local.repeat && local.evidence.length > 0,
+            leavingContact: index === 0 && local.encounterContact?.ref === ref ? local.encounterContact.at : undefined,
           }) })),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -412,15 +496,29 @@ export function createSicVerifyConnectedRoute(family = verifyConnectedRouteId): 
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       if (choice.encounter) {
         const encounter = observeCombinedEncounter(choice.encounter, actor, second, frames, after.observation_ref);
-        state = { ...local, count: local.count + 1, stopped: !encounter, ...(encounter ? { encounter } : {}) };
-        return { events: [] };
+        const previous = local.encounterContact?.ref === before.observation_ref && same(local.encounterContact.at, choice.encounter.current.at)
+          ? { at: local.encounterContact.at, floor: choice.floor } : undefined;
+        const encounterContact = encounter && encounter.patrols.length < choice.encounter.current.patrols.length
+          ? { at: encounter.at, ref: after.observation_ref } : null;
+        state = { ...local, count: local.count + 1, stopped: !encounter, ...(encounter ? { encounter } : {}), encounterContact };
+        return { events: [], ...describeCombinedEncounter(choice.encounter, actor, second, frames, encounter, previous) };
       }
       if (choice.watch && choice.floor !== null) {
         const returned = observeGuardWatch(choice.watch, actor, first, second, choice.floor, after.observation_ref);
         state = { ...local, count: local.count + 1, stopped: !returned, ...(returned ? { guardWatch: returned.watch } : {}) };
-        return { events: [], ...(returned?.reason === 'guard_marker_changed_in_place'
-          ? { reviewEvidence: 'The controlled piece moved as predicted. The other guard changed its marker without moving.' }
-          : returned?.reason === 'guard_movement_observed' ? { reviewEvidence: 'The guard also moved. Its possible next tiles will be checked before the next command.' } : {}) };
+        if (!returned) return { events: [], reviewEvidence: 'The return left the pieces’ expected positions unresolved. SIC stops to reassess the route.' };
+        const { position, reason } = returned, from = choice.watch.guard.position, to = choice.watch.to;
+        const guard = reason === 'guard_movement_observed'
+          ? `The guard moved from ${patrolPosition(from)} to ${patrolPosition(position)}.`
+          : `The guard stayed at ${patrolPosition(position)}.${reason === 'guard_marker_changed_in_place' ? ' Its marker changed.' : ''}`;
+        const resolutionAnimation = observedTrackedRegions(frames ?? [], second, [
+          { label: 'Starting tile of the controlled piece', box: displayBox(actor.bbox) },
+          { label: 'Observed landing of the controlled piece', box: pieceBounds(to, actor.size) },
+          { label: reason === 'guard_movement_observed' ? 'Previous guard position' : 'Guard position', box: pieceBounds(from, actor.size) },
+          ...(reason === 'guard_movement_observed' ? [{ label: 'Observed guard position', box: pieceBounds(position, actor.size) }] : []),
+        ]);
+        return { events: [], reviewEvidence: `The controlled piece reached ${patrolPosition(to)}. ${guard}`,
+          ...(resolutionAnimation ? { resolutionAnimation } : {}) };
       }
       if (choice.diversion && choice.floor !== null) {
         const diversion = observeGuardDiversion(choice.diversion, actor, second, choice.floor, after.observation_ref);
@@ -432,14 +530,25 @@ export function createSicVerifyConnectedRoute(family = verifyConnectedRouteId): 
         const patrolGroup = observePatrolGroup(choice.patrolGroup, actor, second, frames, after.observation_ref);
         state = { ...local, count: local.count + 1, stopped: !patrolGroup,
           ...(patrolGroup ? { patrolGroup, evidence: [...local.evidence.slice(-5), after.observation_ref] } : {}) };
-        return { events: [] };
+        if (!patrolGroup) return { events: [], reviewEvidence: 'The returned positions did not confirm a compatible patrol formation. SIC stops this route.' };
+        const positions = visiblePatrols(second, actor, patrolGroup.histogram);
+        const detail = positions.length ? `The visible patrol markers were at ${patrolPositionList.format(positions.map(patrolPosition))}.`
+          : 'The settled image did not distinguish any of the patrol markers.';
+        const phase = choice.patrolGroup.learning ? {
+          beforeFrameIndex: patrolPositionBeforeAdvance(choice.patrolGroup, actor, frames),
+          positions: choice.patrolGroup.positions,
+        } : undefined;
+        return { events: [], ...patrolReview(actor, choice.patrolGroup.to, second, frames, positions, detail, phase) };
       }
       if (choice.patrol) {
         const at = movedPatrol(choice.patrol, actor, second);
         const patrol = at && observePatrolReturn(choice.patrol, actor, at, frames, local.patrol, after.observation_ref);
         state = { ...local, count: local.count + 1, stopped: !patrol,
           ...(patrol ? { patrol, evidence: [...local.evidence.slice(-5), after.observation_ref] } : {}) };
-        return { events: [] };
+        if (!at || !patrol) return { events: [], reviewEvidence: 'The positions or timing did not confirm the expected patrol movement. SIC stops this route.' };
+        const from = choice.patrol.obstacle.position;
+        return { events: [], ...patrolReview(actor, choice.patrol.to, second, frames, [at],
+          `The patrol moved from ${patrolPosition(from)} to ${patrolPosition(at)}.`) };
       }
       const matches = alternatingOverlays(second).filter(next => next.size === actor.size && same(next.histogram, actor.histogram));
       const next = matches.length === 1 ? matches[0]! : null;
@@ -462,11 +571,21 @@ export function createSicVerifyConnectedRoute(family = verifyConnectedRouteId): 
         ...(guard || local.pendingContact ? { pendingContact } : {}),
         ...(revealed ? { removals: [...(local.removals ?? []).slice(-7), revealed] } : {}),
         stopped: !next || (delta.some(Boolean) && !moved) || !matched };
-      if (revealed) return { events: [], reviewEvidence: 'The covered tile became visible when the controlled piece left. It shows the same open surface as the surrounding route.' };
+      if (revealed && next && local.pendingContact) {
+        const exposed = local.pendingContact.guard.bbox;
+        const resolutionAnimation = observedTrackedRegions(frames ?? [], second, [
+          { label: 'Observed landing of the controlled piece', box: displayBox(next.bbox) },
+          { label: 'Open floor exposed after departure', box: displayBox(exposed) },
+        ]);
+        return { events: [],
+          reviewEvidence: `The controlled piece reached ${tilePosition(next.bbox)}. The tile at ${tilePosition(exposed)} became visible and showed the same open floor as the route.`,
+          ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+      }
       if (next && moved && !choice.contact && matched) {
         const [top, left] = actor.bbox, [nextTop, nextLeft] = next.bbox;
         const displacement = describeAxisTranslation([left, top], [nextLeft, nextTop]);
-        return { events: [], reviewEvidence: `The controlled piece moved ${displacement ?? `to ${tilePosition(next.bbox)}`}.${choice.ordinary ? ' The surrounding tiles kept their layout.' : ''}` };
+        const arrival = displacement ? `moved ${displacement} to` : 'reached';
+        return { events: [], reviewEvidence: `The controlled piece ${arrival} ${tilePosition(next.bbox)}.${choice.ordinary ? ' The surrounding tiles kept their layout.' : ''}` };
       }
       return { events: [] };
     },

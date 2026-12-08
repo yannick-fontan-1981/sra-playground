@@ -4,10 +4,12 @@ import { acquireFacetSeed, facetCompoundPlan, type FacetCompoundCache, type Face
   type FacetPortableMethod } from '../logos-engine/v6-facet-examples-compound.ts';
 import type { NativeBox, NativeFamily, NativeObservation, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { countChangesInside } from './workspace-click.ts';
+import { boardPixelLocation } from './public-command-label.ts';
+import { colorName } from './contact-discoveries.ts';
 
 export const facetGrowthId = 'sic_facet_growth';
 export const learnFacetGrowthId = 'sic_learn_facet_growth';
@@ -43,6 +45,15 @@ const compoundSearch: FacetCompoundConfiguration = {
 const layeredSearch = { maximumUnits: 10, maximumStates: 256_000 };
 const sameShape = (a: FacetProjection['offer']['support'], b: FacetProjection['offer']['support']) =>
   JSON.stringify(facetShape(a)) === JSON.stringify(facetShape(b));
+
+function compoundSeedFocus(projection: FacetProjection) {
+  const compound = projection.compound;
+  if (compound?.prefix !== 0 || !compound.expected_colored_pixels.length) return undefined;
+  const [start, ...rest] = compound.expected_colored_pixels.map(([x, y]): NativeBox => [x, y, x, y]);
+  const seed = encloseReturnRegions(start!, rest);
+  return { seed, sites: [{ label: 'Visible example', box: projection.example_box },
+    { label: 'Area for the first piece', box: seed }, { label: 'Reference to assemble', box: compound.reference.box }] };
+}
 
 function observedRise({ projection, local }: Proposal, before: NativeObservation, after: NativeObservation, first: NativeRows, second: NativeRows) {
   if (before.frame_hash === after.frame_hash || !countChangesInside(first, second, projection.world)) return null;
@@ -165,12 +176,16 @@ export function createSicFacetGrowth(family = facetGrowthId, transferObservedFac
       const binding = await ObservedInputDomain.makeLocusWitness(observation, rows, [x, y], { reason: label, evidence });
       const rise = local.rise;
       const remainingUnits = compound ? compound.solution.placements.length - current : 0;
+      const seed = empty ? compoundSeedFocus(projection) : undefined;
       const explanation = compound ? {
         why: covered ? 'The next part belongs in front of a part already placed there. This face remains available to add the front part.'
           : side && !knownSide ? 'The matched reference has a branch here. This exposed side gives SIC a way to test adding it.'
-            : empty ? 'The empty area matches the example outline and leaves room for the planned parts.'
+            : seed ? `The outline at ${boardPixelLocation(projection.example_box[0], projection.example_box[1])} supplies the shape of the first piece. The empty area at ${boardPixelLocation(seed.seed[0], seed.seed[1])} fits it and leaves room to assemble the reference at ${boardPixelLocation(compound.reference.box[0], compound.reference.box[1])}.`
+              : empty ? 'The empty area matches the example outline and leaves room for the planned parts.'
               : `A similar face already produced the expected change. The arrangement still needs ${remainingUnits} ${remainingUnits === 1 ? 'part' : 'parts'} from the planned sequence.`,
-        expected: 'Compare the new faces and colors with the planned arrangement in the workspace.',
+        expected: seed ? `Look for the first piece at ${boardPixelLocation(seed.seed[0], seed.seed[1])} and compare its outline and colors with the example.`
+          : 'Compare the new faces and colors with the planned arrangement in the workspace.',
+        ...(seed ? { boardFocus: seed.sites, retainDecisionBoard: true } : {}),
       } : strategy === 'repeat_verified_extension' && rise !== null ? {
         why: `The previous click raised the top and extended the sides by ${rise} pixels. The sides are still shorter than those in the reference.`,
         expected: `Check whether the same face raises the top by another ${rise} pixels while the sides keep their width and base.`,
@@ -231,6 +246,16 @@ export function createSicFacetGrowth(family = facetGrowthId, transferObservedFac
         state = { ...local, count: local.count + 1, stopped: !confirmed,
           ports: confirmed ? [...new Set([...(local.ports ?? []), port])] : local.ports ?? [],
           evidence: [...local.evidence.slice(-5), after.observation_ref] };
+        const seed = confirmed ? compoundSeedFocus(projection) : undefined;
+        if (seed) {
+          const inks = [...new Set(projection.compound.expected_colored_pixels.map(([, , ink]) => ink))];
+          const palette = after.palette ?? before.palette ?? [];
+          const remaining = projection.compound.solution.placements.length - 1;
+          const colors = new Intl.ListFormat('en').format(inks.map(ink => colorName(ink, palette)));
+          const reviewEvidence = `The first piece appeared at ${boardPixelLocation(seed.seed[0], seed.seed[1])}. Its visible outline and its ${colors} faces match the projection.${remaining ? ` The modeled assembly still needs ${remaining} more ${remaining === 1 ? 'piece' : 'pieces'}.` : ''}`;
+          const resolutionAnimation = observedTrackedRegions(frames ?? [], second, seed.sites);
+          return { events: [], reviewEvidence, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+        }
         return { events: [] };
       }
       const rise = observedRise(proposal, before, after, first, second);

@@ -44,6 +44,7 @@ export type FogGlyphRoute = {
   target: Target | null;
   bands: Record<string, Band>;
   landings: Record<string, NativePoint>;
+  landingEvidence?: Record<string, string>;
   spent: string[];
   visited: string[];
   tried: string[];
@@ -56,13 +57,14 @@ export type FogGlyphRoute = {
   stopped?: true;
 };
 
-type Edge = { action: Direction; entry: NativePoint; to: NativePoint; band?: Band; wait?: true };
+type Edge = { action: Direction; entry: NativePoint; to: NativePoint; band?: Band; wait?: true; transferEvidence?: string };
 export type FogGlyphStep = Edge & {
   need: 'discover_exit' | 'recharge' | 'shape' | 'color' | 'rotation' | 'exit' | 'discover_station';
   target: NativePoint;
   effect: Role | 'charge' | 'transport' | null;
   rotationConfidence?: number;
   refills?: readonly NativePoint[];
+  revealEstimate?: number;
   units: number;
   distance: number;
 };
@@ -120,6 +122,12 @@ export function fogGlyphAlignmentContacts(local: FogGlyphRoute): number | undefi
   if (!target || match(local.glyph, target)) return undefined;
   const { delta } = local.carry.rotation;
   return [1, 2, 3].find(contacts => match(turned(local.glyph, delta * contacts), target));
+}
+
+export function fogGlyphOutlineMatches(local: FogGlyphRoute): boolean | undefined {
+  const target = local.target?.glyph;
+  if (!target) return undefined;
+  return local.carry.oriented ? local.glyph.mask === target.mask : symmetry(local.glyph.mask, target.mask);
 }
 
 export function fogGlyphPrediction(local: FogGlyphRoute, step: FogGlyphStep): { glyph: Glyph; refs: string[] } | null {
@@ -287,7 +295,7 @@ export function chooseFogGlyphStep(state: FogGlyphRoute, available: readonly str
   const chargeBits = new Map(chargeSites.map((site, i) => [pointKey(site), 1n << BigInt(i)]));
   const move = cycleMoves.filter(([action]) => available.includes(action) && directions.includes(action));
   if (state.stopped || !move.length || units < 1 || remaining < 1) return null;
-  const matchingShape = target && (state.carry.oriented ? glyph.mask === target.glyph.mask : symmetry(glyph.mask, target.glyph.mask));
+  const matchingShape = fogGlyphOutlineMatches(state);
   const need: FogGlyphStep['need'] = !target ? 'discover_exit' : !matchingShape ? 'shape'
     : glyph.ink !== target.glyph.ink ? 'color' : !match(glyph, target.glyph) ? 'rotation' : 'exit';
   const models = need === 'rotation' && !state.carry.oriented ? modeledRotation(state) : [];
@@ -301,7 +309,8 @@ export function chooseFogGlyphStep(state: FogGlyphRoute, available: readonly str
     const band = strips[key], landing = landings[key];
     if (band && !landing) return [{ action, entry, to: entry, band }];
     if (atlas[key] === 'wall' || !atlas[key]) return atlas[key] === 'wall' && models.length ? [{ action, entry, to: from, wait: true }] : [];
-    return [{ action, entry, to: landing ?? entry }];
+    const transferEvidence = landing && state.landingEvidence?.[key];
+    return [{ action, entry, to: landing ?? entry, ...(transferEvidence ? { transferEvidence } : {}) }];
   });
 
   let exact: { rank: number; step: FogGlyphStep } | null = null;
@@ -349,7 +358,7 @@ export function chooseFogGlyphStep(state: FogGlyphRoute, available: readonly str
         const rank = (edge.band ? 13 : reveal) / (1 + routeCost / 5) + 1.7 * closer
           + Math.min(0, next.units - 8) - next.spill / 10;
         if ((rank > 0 || !observed) && rank > (exploration?.rank ?? -Infinity))
-          exploration = { rank, step: propose(next, target ? 'discover_station' : 'discover_exit', edge.to, actualEffect) };
+          exploration = { rank, step: { ...propose(next, target ? 'discover_station' : 'discover_exit', edge.to, actualEffect), revealEstimate: reveal } };
       }
       if (edge.band || !viable || tile === 'exit' || compatibleSite) continue;
       const signature = key + '/' + next.consumed + (models.length ? '/' + depth % 24 : '');
@@ -394,6 +403,7 @@ export function observeFogGlyphStep(rows: NativeRows, local: FogGlyphRoute, step
     visited: local.visited.includes(position) ? local.visited : [...local.visited, position],
     spent: charged ? [...local.spent, position] : local.spent,
     landings: transport ? { ...local.landings, [pointKey(step.entry)]: at } : local.landings,
+    ...(transport ? { landingEvidence: { ...local.landingEvidence, [pointKey(step.entry)]: ref } } : {}),
     tried: !match(next, glyph) || role !== 'shape' && role !== 'color' && role !== 'rotation' ? local.tried
       : [...local.tried, position + '/' + glyphKey(glyph)],
     blocked: blockedMove ? [...local.blocked, edgeKey(local.at, step.action)] : local.blocked,

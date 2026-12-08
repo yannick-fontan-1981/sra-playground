@@ -3,7 +3,7 @@ import { codeBits, codeMaskRotation, codePosition, decodeCodeWord, encodeCodeWor
 import { geometricComponents, ObservedInputDomain, projection } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { choosePreparedConfiguration, preparedConfigurationFacts, preparedConfigurationModule } from './prepared-configuration-card.ts';
@@ -35,6 +35,22 @@ type ProgramLeg = { program: CodeWord[]; edit: CodeWord[] | null; run: string; r
 type Proposal = NativeProposal & ProgramLeg & { local: State; start: Pose; edits?: ProgramLeg[]; needId: string; example?: number };
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
+function programSetting(scene: Scene, action: NativeCommand) {
+  const { x, y } = action.data;
+  return x === undefined || y === undefined ? undefined
+    : scene.columns.flat().find(([l, t, r, b]) => x >= l && x <= r && y >= t && y <= b);
+}
+
+function describeProgramEdit(scene: Scene, action: NativeCommand, first: NativeRows, second: NativeRows) {
+  const setting = programSetting(scene, action);
+  const stable = 'The other settings kept their state and the piece stayed in place.';
+  if (!setting) return `The selected setting changed. ${stable}`;
+  const [x, y] = center(setting);
+  const names = ['off', 'on'];
+  const was = names[scene.values.indexOf(first[y]?.[x] ?? -1)], now = names[scene.values.indexOf(second[y]?.[x] ?? -1)];
+  const change = was && now && was !== now ? ` changed from ${was} to ${now}` : ' changed';
+  return `The setting at ${boardPixelLocation(x, y)}${change}. ${stable}`;
+}
 const cell = ([x, y]: NativePoint, { origin: [l, t], size }: Scene, scale = 1): NativeBox =>
   [l + x * size, t + y * size, l + (x + scale) * size - 1, t + (y + scale) * size - 1];
 
@@ -73,8 +89,8 @@ function switchPattern(word: string, switchCount: number) {
   const bits = BigInt(word);
   const on = Array.from({ length: switchCount }, (_, index) => index + 1).filter(index =>
     (bits & (1n << BigInt(switchCount - index))) !== 0n);
-  if (!on.length) return 'all switches off';
-  return `${on.length === 1 ? 'switch' : 'switches'} ${listPatterns.format(on.map(String))} on`;
+  if (!on.length) return 'all settings off';
+  return `${on.length === 1 ? 'setting' : 'settings'} ${listPatterns.format(on.map(String))} on`;
 }
 
 function unknownEffects(local: State, words: string[]) {
@@ -127,7 +143,7 @@ function programMeasurement(local: State, program: CodeWord[], evidence: string[
     return {
       purpose: `Run demonstrator ${index + 1} to measure its instructions`,
       why: `Demonstrator ${index + 1} is the first untried example in the visible order. ${pendingDemonstratorEffect(local, example, rows)}`,
-      expected: 'Compare the example piece before and after each highlighted instruction. Check that the main piece and its switches stay fixed.',
+      expected: 'Compare the example piece before and after each highlighted instruction. Check that the main piece and its settings stay fixed.',
       evidence,
       ...(alternatives.length ? { alternatives } : {}),
     };
@@ -164,8 +180,8 @@ function programExplanation(local: State, wanted: CodeWord[] | null, restart: Na
       return local.scene.columns[index]!.flatMap((_, switchIndex) => {
         const changed = differences & (1n << BigInt(width - switchIndex - 1));
         if (!changed || index === column && switchIndex === bit) return [];
-        return [{ id: `Edit switch ${switchIndex + 1} in instruction ${index + 1}`, applicability: 'applicable', result: 'lower_priority',
-          reason: 'This switch also needs to change. SIC edits in instruction order, starting at the top of each instruction.' }];
+        return [{ id: `Edit setting ${switchIndex + 1} in instruction ${index + 1}`, applicability: 'applicable', result: 'lower_priority',
+          reason: 'This setting also needs to change. SIC edits in instruction order, starting at the top of each instruction.' }];
       });
     });
     const count = otherEdits.length + 1;
@@ -173,13 +189,13 @@ function programExplanation(local: State, wanted: CodeWord[] | null, restart: Na
     const next = (BigInt(word) & (1n << BigInt(width - bit - 1))) !== 0n ? 'on' : 'off';
     const selected = local.scene.columns[column]![bit]!;
     return { why: `Instruction ${column + 1} needs ${targetPattern} to ${operation} on the route to ${destination}. `
-        + `The first setting that differs is switch ${bit + 1} in that column, at ${boardPixelLocation(...center(selected))}.${timing}`,
-      expected: `Switch ${bit + 1} from the top turns ${next} in instruction ${column + 1}. The other switches and the piece stay in place.`,
+        + `The first difference is at ${boardPixelLocation(...center(selected))}. This setting is ${next === 'on' ? 'off' : 'on'}.${timing}`,
+      expected: `Setting ${bit + 1} from the top turns ${next} in instruction ${column + 1}. The other settings and the piece stay in place.`,
       evidence, ...(effect?.ref || local.wait?.word === word ? { primaryEvidence: effect?.ref ?? local.wait?.ref } : {}),
       boardFocus: [{ label: 'Setting to change', box: selected }],
       retainDecisionBoard: true,
       alternatives: [...otherEdits.slice(0, 3), { id: 'Run the current main program', applicability: 'inapplicable', result: 'skipped',
-        reason: `The current program still differs from the measured route by ${count} ${count === 1 ? 'switch' : 'switches'}. SIC edits those settings before testing the route.` }],
+        reason: `The current program needs ${count} ${count === 1 ? 'edit' : 'edits'} to match the measured route. SIC makes them before testing the route.` }],
     };
   }
   const sequence = projectedInstructionSequence(local, wanted);
@@ -437,7 +453,7 @@ export function createSicVerifyProgramConfiguration(family = verifyProgramConfig
           && same(proposal.start, codePose(packet.frame_rows, scene));
       return { admitted, reason: admitted ? 'current_program_bound' : 'current_program_changed' };
     },
-    after(proposal, index, before, after, _first, second) {
+    after(proposal, index, before, after, first, second) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true,
         reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
       if (proposal.example !== undefined) {
@@ -454,8 +470,8 @@ export function createSicVerifyProgramConfiguration(family = verifyProgramConfig
       const matched = leg.edit ? editMatches({ ...proposal, edit: leg.edit }, second) : null;
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length, reason: matched === null ? 'observe_program_trace'
         : matched ? 'program_edit_observed' : 'program_edit_contradicted',
-        ...(matched === null ? {} : { observed: matched ? 'The requested switch changed. Every other switch and the piece kept its previous state.'
-          : 'The switch pattern or the piece differed from the projection. SIC stopped editing the remaining instructions.' }) };
+        ...(matched === null ? {} : { observed: matched ? describeProgramEdit(proposal.local.scene, proposal.actions[index]!, first, second)
+          : 'The displayed settings or the piece differed from the projection. SIC stopped editing the remaining instructions.' }) };
     },
     record(before, after, _command, first, second, proposal, index, frames) {
       const leg = proposal.edits?.[index] ?? proposal;
@@ -484,7 +500,12 @@ export function createSicVerifyProgramConfiguration(family = verifyProgramConfig
       if (edit) {
         const confirmed = editMatches({ ...proposal, edit }, second);
         state = { ...local, stopped: !confirmed, count: local.count + 1, ...(confirmed ? { editRef: after.observation_ref } : {}) };
-        return { events: [] };
+        const setting = confirmed && programSetting(local.scene, proposal.actions[index]!);
+        const animation = setting && observedTrackedRegions(frames ?? [], second, [
+          { label: 'Setting changed by the click', box: setting },
+          { label: 'Piece that stayed in place', box: cell(proposal.start.at, local.scene, proposal.start.scale) },
+        ]);
+        return { events: [], ...(animation ? { resolutionAnimation: animation } : {}) };
       }
       const effects = { ...local.effects }, rejected = new Set(local.rejected);
       const example = proposal.example === undefined ? undefined : local.scene.examples?.[proposal.example];

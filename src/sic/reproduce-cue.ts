@@ -5,13 +5,14 @@ import { sicNeedId } from './need-identity.ts';
 import { measureAnimatedCells } from './observed-animation.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { bindTranslationLanding, maximumCommittedActions, sameLandingPixels, unchangedOutside, type MeasuredLanding } from './plan-step.ts';
-import { aimCommands, aimPoseMatches, aimRoute, hasAimedRay, overlaps, readAdaptableRemote, readAimPose, readGauge,
+import { aimCommands, aimPoseMatches, aimRoute, hasAimedRay, observedAimLane, overlaps, readAdaptableRemote, readAimPose, readGauge,
   readRemoteRoute, remoteFlightObserved, remoteOpeningObserved,
   type AimCommand, type AimPose, type AimWitness, type RemoteRoute, type ResizeWitness } from './remote-effect-route.ts';
 import { chooseLinkedCue, measureLinkedCue, observeLinkedCue, type LinkedCue, type LinkedCueStep } from './linked-cue-route.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { observeScopedWinningReaction, publicCompletionFrames } from './observed-role-completion.ts';
 import { colorName } from './contact-discoveries.ts';
+import { observedCommandLabel } from './public-command-label.ts';
 import { measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 
 export const reproduceCueId = 'sic_reproduce_cue';
@@ -31,9 +32,9 @@ type Recipe = { box: NativeBox; cells: number[]; examples: NativeBox[]; ink: num
 type Adaptation = { resizeRecipe: Recipe; shotRecipe: Recipe; fineRoute: RemoteRoute; pose: AimPose; finePose: AimPose;
   gauge: NativeBox; fill: number; inputs: Cell[]; active: Cell[]; resized: boolean; replenished: boolean; refs: string[] };
 type RemoteState = { epoch: number; route: RemoteRoute; panel: NativeBox; cells: Cell[]; samples: NativeBox[];
-  opened: boolean; stopped: boolean; refs: string[]; lastRef: string; recipe: number[]; adaptation?: Adaptation };
+  opened: boolean; stopped: boolean; refs: string[]; lastRef: string; recipe: number[]; example?: Recipe; adaptation?: Adaptation };
 type RemoteStep = { kind: 'aim' | 'copy' | 'launch' | 'exit' | 'select' | 'resize' | 'recover'; action: NativeCommand;
-  pose: AimPose; expected: AimPose; cell?: Cell; recipe?: Recipe };
+  pose: AimPose; expected: AimPose; cell?: Cell; recipe?: Recipe; alignment?: { pose: AimPose; moves: number } };
 type RemoteProposal = NativeProposal & { remote: RemoteState; aiming: RemoteStep; needId: string };
 type LinkedProposal = NativeProposal & { linked: LinkedCue; linkedStep: LinkedCueStep; needId: string };
 type CueProposal = Proposal | RemoteProposal | LinkedProposal;
@@ -107,11 +108,20 @@ function explainCueStep(local: State, step: Step, rows: NativeRows) {
       ...(demonstrationRef ? { primaryEvidence: demonstrationRef } : {}),
     };
   }
+  if (step.predicted) {
+    const landing = boardLocation(center(step.predicted));
+    if (overlaps(step.predicted, step.target)) return {
+      why: 'The measured movement projects the prepared piece onto the matching region. This command tests what contact does.',
+      expected: `Check the prepared piece at ${landing} and whether contact grants access.`,
+    };
+    return {
+      why: 'The piece is prepared. The measured movement gives the next step toward the matching region.',
+      expected: `Check the prepared piece at ${landing}. The route still has to reach the matching region.`,
+    };
+  }
   return {
-    why: step.predicted ? 'The piece is prepared. Its measured translation gives the next landing toward the matching region.'
-      : 'The piece is prepared, and access depends on which direction it moves after this command.',
-    expected: step.predicted ? `Check the prepared piece at ${boardLocation(center(step.predicted))} and whether contact grants access.`
-      : 'Compare its new position with the matching region and record the displacement.',
+    why: 'The piece is prepared, and access depends on which direction it moves after this command.',
+    expected: 'Compare its new position with the matching region and record the displacement.',
   };
 }
 
@@ -294,9 +304,11 @@ function chooseRemote(local: RemoteState, rows: NativeRows, available: readonly 
     return { kind: unresolved.length === 1 ? 'launch' : 'copy', action: { action_ref: 'ACTION6', data: { x, y } },
       pose, expected: pose, cell };
   }
-  const plan = aimRoute(rows, local.route, pose, available, local.opened ? 'exit' : 'aim', remaining);
+  const plan = aimRoute(rows, local.route, pose, available, local.opened ? 'exit' : 'aim', remaining, false, !local.opened);
   if (!plan) return null;
-  return { kind: local.opened ? 'exit' : 'aim', action: { action_ref: plan.action, data: {} }, pose, expected: plan.pose };
+  const end = plan.path?.at(-1);
+  return { kind: local.opened ? 'exit' : 'aim', action: { action_ref: plan.action, data: {} }, pose, expected: plan.pose,
+    ...(end ? { alignment: { pose: end, moves: plan.distance } } : {}) };
 }
 
 function chooseAdaptedRemote(local: RemoteState, adapted: Adaptation, rows: NativeRows, available: readonly string[],
@@ -307,9 +319,11 @@ function chooseAdaptedRemote(local: RemoteState, adapted: Adaptation, rows: Nati
   const needsAim = resized && !local.opened && !hasAimedRay(rows, route, pose);
   if (needsAim || local.opened) {
     const goal = needsAim ? 'aim' : replenished ? 'exit' : 'supply';
-    const plan = aimRoute(rows, route, pose, available, goal, remaining);
+    const plan = aimRoute(rows, route, pose, available, goal, remaining, false, needsAim);
     if (!plan) return null;
-    return { kind: goal === 'supply' ? 'recover' : goal, action: { action_ref: plan.action, data: {} }, pose, expected: plan.pose };
+    const end = plan.path?.at(-1);
+    return { kind: goal === 'supply' ? 'recover' : goal, action: { action_ref: plan.action, data: {} }, pose, expected: plan.pose,
+      ...(end ? { alignment: { pose: end, moves: plan.distance } } : {}) };
   }
   if (!active.length) {
     const recipe = resized ? adapted.shotRecipe : adapted.resizeRecipe;
@@ -352,13 +366,98 @@ function describeCueCell({ point, initial }: Pick<Cell, 'point' | 'initial'>, ro
     : `The input at ${boardLocation(point)} changed from ${colorName(initial, palette)} to ${colorName(returned, palette)} as expected.`;
 }
 
+function remoteCueSample(remote: RemoteState, cell: Cell) {
+  const adapted = remote.adaptation;
+  const recipe = adapted ? adapted.resized ? adapted.shotRecipe : adapted.resizeRecipe : remote.example;
+  if (!recipe) return undefined;
+  const match = ({ point }: Cell) => point[0] === cell.point[0] && point[1] === cell.point[1];
+  const index = adapted ? adapted.inputs.findIndex(match) : remote.recipe[remote.cells.findIndex(match)];
+  return recipe.examples.find(mark => recipeCellIndex(positionInRecipe(mark, recipe.box)) === index);
+}
+
+function describePreparedCue(scene: Scene, cell: Cell | undefined, received: NativeBox, first: NativeRows, second: NativeRows,
+  frames: readonly NativeRows[], palette: readonly string[]) {
+  const previous = controlled(first, scene);
+  const dimensions = (box: NativeBox) => `${width(box)} × ${height(box)} pixels`;
+  const resized = previous && (width(previous) !== width(received) || height(previous) !== height(received));
+  const startingPoint = previous ? boardLocation(center(previous)) : undefined;
+  const endpoint = boardLocation(center(received));
+  const shape = resized ? `The piece’s footprint changed from ${dimensions(previous)} to ${dimensions(received)}.`
+    : startingPoint && startingPoint !== endpoint
+      ? `The piece moved from ${startingPoint} to ${endpoint} and its footprint remained ${dimensions(received)}.`
+      : `The prepared piece measures ${dimensions(received)} and is centered at ${endpoint}.`;
+  const previousColor = cell ? colorAt(first, cell.point) : undefined;
+  const selected = cell && previousColor !== undefined && previousColor !== colorAt(second, cell.point)
+    ? describeCueCell({ point: cell.point, initial: previousColor }, second, palette) : undefined;
+  const resolutionAnimation = observedTrackedRegions(frames, second, [
+    ...(cell ? [{ label: 'Last input of the copied pattern', box: cell.box }] : []),
+    ...(previous ? [{ label: 'Piece before the command', box: previous }] : []),
+    { label: 'Prepared piece after the command', box: received },
+  ]);
+  return { reviewEvidence: [selected, shape].filter(Boolean).join(' '),
+    ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+}
+
+function explainLinkedApproach(route: LinkedCue, step: LinkedCueStep) {
+  const { scene } = route;
+  const position = (box: NativeBox) => boardLocation(center(box));
+  const path = step.path ?? [];
+  const moves = (n: number) => `${n} ${n === 1 ? 'move' : 'moves'}`;
+  const remaining = Math.max(0, path.length - 1);
+  const expected = step.expected
+    ? `Check that the piece reaches ${position(step.expected.box)} facing ${observedCommandLabel(step.expected.heading)?.toLowerCase()}.`
+    : 'Compare the returned position and heading to the planned move.';
+  const projectedPaths = (destination: string) => path.length > 1
+    ? { projectedPaths: { destination, paths: [path.map(({ box }) => center(box))] } } : {};
+  if (step.kind === 'aim') {
+    const site = scene.routes[step.target]!, arrival = path.at(-1);
+    const other = step.alternative;
+    const alternative = other ? `The route to the inset at ${position(scene.routes[other.target]!.target)} takes ${moves(other.distance)}.` : '';
+    const comparison = other && other.distance === remaining
+      ? `${alternative} Both approaches take the same number of moves, so SIC keeps the first inset it considered.`
+      : other ? `${alternative} SIC chooses the shorter approach.`
+        : path.length > 1 ? 'This is the only pending inset with a reachable aiming position within the available moves.' : '';
+    const aim = arrival
+      ? `The approach takes ${moves(remaining)}. From ${position(arrival.box)}, facing ${observedCommandLabel(arrival.heading)?.toLowerCase()}, the piece will have a clear line to the inset.`
+      : 'This move prepares a clear line to the inset.';
+    return {
+      why: [`The inset at ${position(site.target)} is linked to the barrier at ${position(site.barrier)}.`, aim, comparison].filter(Boolean).join(' '),
+      expected,
+      boardFocus: [{ label: 'Inset to aim at', box: site.target }, { label: 'Linked barrier', box: site.barrier },
+        ...(arrival ? [{ label: 'Position for aiming', box: arrival.box }] : [])],
+      ...projectedPaths(`Position for aiming at the inset at ${position(site.target)}`),
+    };
+  }
+  const openings = route.cleared.map(index => ({ box: scene.routes[index]!.barrier, ref: route.openingRefs?.[index] }));
+  const through = openings.map(opening => ({ ...opening, step: path.slice(1).findIndex(pose => overlaps(pose.box, opening.box)) + 1 }))
+    .filter(opening => opening.step > 0).sort((a, b) => a.step - b.step)[0];
+  const verified = openings.length ? `SIC verified ${openings.length === 1 ? 'an opening' : 'openings'} at ${openings.map(opening => position(opening.box)).join(' and ')}.` : '';
+  const approaches = remaining ? `The route to the exit at ${position(scene.exit)} has ${moves(remaining)} left.`
+    : `Continue toward the exit at ${position(scene.exit)}.`;
+  const crossing = through ? through.step === 1 ? `This move reaches the opening at ${position(through.box)}.`
+    : `This route reaches the opening at ${position(through.box)} in ${moves(through.step)}.` : '';
+  const evidence = openings.flatMap(opening => opening.ref ? [opening.ref] : []);
+  const primaryEvidence = through?.ref ? [through.ref, ...evidence.filter(ref => ref !== through.ref)] : evidence;
+  return {
+    why: [verified, approaches, crossing].filter(Boolean).join(' '),
+    expected,
+    boardFocus: [{ label: 'Exit', box: scene.exit },
+      ...openings.map(opening => ({ label: 'Verified opening', box: opening.box }))],
+    evidence,
+    ...(primaryEvidence.length ? { primaryEvidence } : {}),
+    ...projectedPaths(`Exit at ${position(scene.exit)}`),
+  };
+}
+
 function describeLinkedReturn(outcome: NonNullable<ReturnType<typeof observeLinkedCue>>, step: LinkedCueStep,
   rows: NativeRows, palette: readonly string[] = []) {
   const { run, reason } = outcome;
   const where = boardLocation(center(run.pose.box));
   switch (reason) {
-    case 'visible_effect_reached_inset_and_removed_its_barrier':
-      return 'The projectile reached the inset and removed the matching barrier on the receiving platform.';
+    case 'visible_effect_reached_inset_and_removed_its_barrier': {
+      const site = run.scene.routes[step.target]!;
+      return `The launch reached the inset at ${boardLocation(center(site.target))}. The linked barrier cleared at ${boardLocation(center(site.barrier))}.`;
+    }
     case 'visible_recipe_selected': {
       const cells = run.activation?.pending.length;
       return cells ? `The selected example shows ${cells} ${cells === 1 ? 'cell' : 'cells'} to reproduce. The piece stayed in position.` : undefined;
@@ -387,7 +486,7 @@ function describeRemoteReturn(reason: string | null, { remote, aiming }: RemoteP
   if (reason === 'recipe_cell_activation_confirmed' && aiming.cell) {
     const changed = describeCueCell(aiming.cell, second, palette);
     if (!changed) return undefined;
-    const previous = remote.adaptation?.active ?? [];
+    const previous = (remote.adaptation?.active ?? remote.cells).filter(({ point, initial }) => colorAt(first, point) !== initial);
     const preserved = previous.every(({ point }) => colorAt(first, point) === colorAt(second, point));
     const otherSelections = !previous.length ? '' : preserved
       ? ' The previously selected cells kept their colors.' : ' At least one previously selected cell also changed.';
@@ -395,7 +494,11 @@ function describeRemoteReturn(reason: string | null, { remote, aiming }: RemoteP
   }
   if (reason === 'recipe_selection_confirmed' && aiming.recipe)
     return `The ${aiming.recipe.cells.length} input cells from the example changed color. The other input cells kept their starting colors.`;
-  if (reason === 'movement_and_heading_confirmed') return `The piece reached ${where} and faces ${heading}, as planned for the line to the inset.`;
+  if (reason === 'movement_and_heading_confirmed') {
+    const clear = observedAimLane(second, remote.route, aiming.expected);
+    return `The piece reached ${where} and faces ${heading}.${clear
+      ? ` The line to the inset at ${boardLocation(center(remote.route.target))} is clear.` : ' The route still needs a clear line to the inset.'}`;
+  }
   if (reason === 'movement_through_opened_route_confirmed') return `The piece reached ${where} on the route through the opened passage.`;
   if (reason === 'contact_and_reserve_increase_confirmed') return `The piece reached the supply at ${where} and the reserve gauge increased.`;
   if (reason === 'movement_toward_reserve_confirmed') return `The piece reached ${where} on the approach to the supply.`;
@@ -494,7 +597,8 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
       launch: `The piece faces the inset at ${boardLocation(center(target.target))}, linked to the barrier at ${boardLocation(center(target.barrier))}. This pattern prepares that aimed effect.`,
       transfer: 'The route continues in another area. This pattern was measured moving the piece between areas.',
     }[work];
-    const resolutionExplanation = step.kind === 'apply' ? {
+    const resolutionExplanation = step.kind === 'aim' || step.kind === 'exit' ? explainLinkedApproach(route, step)
+      : step.kind === 'apply' ? {
       why: work === 'resize' ? 'The marked cells for the size change are set. A smaller footprint can fit the next alignment.'
         : work === 'launch' ? 'The marked cells are set and the moving piece is aimed at the inset linked to the barrier.'
           : 'The transfer pattern is set. The next route depends on which platform receives the piece.',
@@ -502,12 +606,8 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
         : work === 'launch' ? 'Follow the effect in the return and check whether the barrier clears.'
           : 'Locate the piece after the transfer and check whether it reached the intended platform.',
     } : {
-      aim: { why: 'The barrier is still visible. This move prepares a clear line to the inset that can affect it.',
-        expected: 'Compare the returned position and heading to the planned line.' },
       recover: { why: 'The remaining route needs more reserve. The observed refill is on the receiving platform.',
         expected: 'Check the landing and whether the reserve increases after contact.' },
-      exit: { why: `The route can use ${route.cleared.length} verified ${route.cleared.length === 1 ? 'opening' : 'openings'} to approach the exit.`,
-        expected: 'Check the next position of the piece and any progress at the exit.' },
       copy: { why: click && sample ? `The small pattern has a mark at ${boardLocation(center(sample))}. The same position in the larger panel is at ${boardLocation(center(click))}. SIC presses the first remaining marked square to copy the pattern.`
         : 'SIC presses the first remaining marked square on the panel to copy the visible pattern.',
         expected: 'Check that this input changes and retains the earlier selections.' },
@@ -550,7 +650,7 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
       if (!input) return null;
       if (sample && route) {
         remote = { epoch, route, panel: input.panel, cells: sample.cells.map(i => input.cells[i]!), samples: sample.examples,
-          opened: false, stopped: false, refs: [], lastRef: ref, recipe: sample.cells };
+          opened: false, stopped: false, refs: [], lastRef: ref, recipe: sample.cells, example: sample };
       } else if (resize && shot?.epoch === epoch && samples.length > 1) {
         const matching = (cells: number[]) => samples.filter(s => s.cells.join() === cells.join());
         const resizeCards = matching(resize.cells), shotCards = matching(shot.cells);
@@ -594,13 +694,37 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
       subjects: [center(route.target).join(','), center(route.barrier).join(','), center(route.exit).join(',')],
       parentObjective: parent, satisfactionContract: 'official_progress_after_opening_and_access' };
     const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence }, id = family + ':' + need.id;
+    const inset = boardLocation(center(route.target)), barrier = boardLocation(center(route.barrier));
+    const direction = observedCommandLabel(expected.heading)?.toLowerCase();
+    const alignment = aiming.alignment;
+    const lane = alignment && observedAimLane(rows, route, alignment.pose);
+    const sample = cell && remoteCueSample(remote, cell);
+    const preparingSize = remote.adaptation && !remote.adaptation.resized;
+    const launchRecipe = remote.adaptation?.shotRecipe ?? remote.example;
+    const requiredMarks = launchRecipe?.cells.length ?? remote.recipe.length;
+    const pattern = `The input pattern copies ${requiredMarks} marked ${requiredMarks === 1 ? 'square' : 'squares'} from the example.`;
     const resolutionExplanation = {
-      aim: { why: 'The distant barrier is still closed. Changing the position or heading prepares a clear line to its linked inset.',
-        expected: 'Check the position and direction of the moving piece.' },
-      copy: { why: 'The visible example marks this input as part of the pattern that prepares the next effect.',
-        expected: 'Check that the selected cell changes and earlier selections stay in place.' },
-      launch: { why: 'The piece is aligned with the inset and the matching input pattern is ready.',
-        expected: 'Watch the effect travel to the inset and check whether the remote barrier disappears.' },
+      aim: { why: alignment
+        ? `The route needs a clear line to the inset at ${inset} before SIC can test the distant barrier at ${barrier}. In ${alignment.moves} ${alignment.moves === 1 ? 'move' : 'moves'}, the route reaches ${boardLocation(center(alignment.pose.box))} facing ${observedCommandLabel(alignment.pose.heading)?.toLowerCase()}.`
+        : `Move to prepare a line toward the inset at ${inset}, which SIC will test against the barrier at ${barrier}.`,
+        expected: `Check whether the piece reaches ${boardLocation(center(expected.box))} facing ${direction}.`,
+        boardFocus: [{ label: 'Moving piece', box: pose.box }, { label: 'Inset to aim at', box: route.target },
+          { label: 'Distant barrier to test', box: route.barrier }, ...(lane ? [{ label: 'Projected clear line', box: lane }] : [])],
+        retainDecisionBoard: true },
+      copy: { why: cell && sample
+        ? `The small example marks ${boardLocation(center(sample))}. Copy that mark into the panel at ${boardLocation(cell.point)}. ${preparingSize
+          ? 'This pattern prepares the smaller footprint needed for alignment.'
+          : `Completing the pattern lets SIC test the aimed effect on the inset at ${inset} and the barrier at ${barrier}.`}`
+        : `Copy the next marked input to prepare ${preparingSize ? 'the smaller footprint' : `the test of the inset at ${inset}`}.`,
+        expected: 'Check that the selected cell changes and earlier selections stay in place.',
+        ...(sample && cell ? { boardFocus: [{ label: 'Mark on the small example', box: sample }, { label: 'Matching input square', box: cell.box }],
+          retainDecisionBoard: true } : {}) },
+      launch: { why: `The piece faces the inset at ${inset}. ${pattern} Send the effect and check whether it clears the barrier at ${barrier}.`,
+        expected: 'Watch the effect travel to the inset and check whether the remote barrier disappears.',
+        boardFocus: [{ label: 'Input panel holding the copied pattern', box: remote.panel },
+          ...(launchRecipe ? [{ label: 'Example pattern', box: launchRecipe.box }] : []),
+          { label: 'Inset to aim at', box: route.target }, { label: 'Distant barrier', box: route.barrier }],
+        retainDecisionBoard: true },
       exit: { why: 'The return already showed that the barrier cleared. This step advances through that opening toward the exit.',
         expected: 'Check the landing and whether the game advances at the framed exit.' },
       select: { why: remote.adaptation?.resized ? 'The narrower piece is ready. It now needs the input pattern that produces the aimed effect.'
@@ -738,9 +862,19 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
               && !aimPoseMatches(frame, route.scene[route.size], route.pose)) : undefined;
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
         const outcome = observeLinkedCue(proposal.linked, proposal.linkedStep, first, second, frames);
-        linked = { ...(outcome?.run ?? proposal.linked), stopped: !outcome, lastRef: after.observation_ref,
-          refs: outcome ? [...proposal.linked.refs.slice(-12), after.observation_ref] : proposal.linked.refs };
+        const opened = outcome?.reason === 'visible_effect_reached_inset_and_removed_its_barrier';
+        linked = { ...(outcome?.run ?? route), stopped: !outcome, lastRef: after.observation_ref,
+          refs: outcome ? [...route.refs.slice(-12), after.observation_ref] : route.refs,
+          ...(opened ? { openingRefs: { ...route.openingRefs, [step.target]: after.observation_ref } } : {}) };
         const reviewEvidence = outcome && describeLinkedReturn(outcome, step, second, after.palette);
+        if (opened && reviewEvidence) {
+          const site = route.scene.routes[step.target]!;
+          const animation = observedTrackedRegions(frames ?? [], second, [
+            { label: 'Inset reached by the launch', box: site.target }, { label: 'Opening after the barrier cleared', box: site.barrier },
+          ]);
+          return { events: [], reviewEvidence, resolutionFinding: { verdict: 'supported', observed: reviewEvidence },
+            ...(animation ? { resolutionAnimation: animation } : {}) };
+        }
         if (outcome?.reason === 'visible_recipe_selected' && step.work && reviewEvidence) {
           const animation = observedTrackedRegions(frames ?? [], second, [
             { label: 'Selected example', box: route.scene.recipes[step.work].box },
@@ -773,9 +907,20 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
         remoteState = { ...remote, ...(adaptation ? { adaptation } : {}), route: resized && adapted ? adapted.fineRoute : remote.route,
           opened: remote.opened || flight, stopped: !confirmed,
           refs: confirmed ? [...remote.refs.slice(-5), after.observation_ref] : remote.refs, lastRef: after.observation_ref };
-        const reviewEvidence = flight ? 'The visible effect travelled to the inset before the distant passage opened.'
+        const reviewEvidence = flight ? `The visible effect travelled to the inset at ${boardLocation(center(remote.route.target))} before the barrier at ${boardLocation(center(remote.route.barrier))} cleared.`
           : describeRemoteReturn(reason, proposal, first, second, after.palette);
-        return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}), ...completion };
+        const lane = reason === 'movement_and_heading_confirmed' && observedAimLane(second, remote.route, aiming.expected);
+        const sample = aiming.cell && remoteCueSample(remote, aiming.cell);
+        const focus = flight ? [{ label: 'Inset reached', box: remote.route.target }, { label: 'Barrier cleared', box: remote.route.barrier }]
+          : reason === 'movement_and_heading_confirmed' ? [{ label: 'Piece before the move', box: aiming.pose.box },
+            { label: 'Piece after the move', box: aiming.expected.box },
+            ...(lane ? [{ label: 'Clear line to the inset', box: lane }, { label: 'Inset', box: remote.route.target }] : [])]
+          : reason === 'recipe_cell_activation_confirmed' && aiming.cell ? [{ label: 'Input that changed', box: aiming.cell.box },
+            ...(sample ? [{ label: 'Corresponding mark in the example', box: sample }] : [])] : [];
+        const animation = observedTrackedRegions(frames ?? [], second, focus);
+        return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}),
+          ...(flight && reviewEvidence ? { resolutionFinding: { verdict: 'supported', observed: reviewEvidence } } : {}),
+          ...(animation ? { resolutionAnimation: animation } : {}), ...completion };
       }
       const bound = cueStep(proposal, index, index > 0 && state?.epoch === proposal.local.epoch ? state : proposal.local);
       const { local, step } = bound;
@@ -812,12 +957,31 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
       const cueCells = step.kind === 'observe' ? cues.map(index => local.scene.cells[index]!) : [];
       const demonstration = cueCells.length ? observedCompletionFrame(frames ?? [], local.scene.panel,
         frame => cueCells.every(({ point }) => colorAt(frame, point) !== colorAt(first, point))) : undefined;
+      if (reason === 'prepared_footprint_observed' && receiver) {
+        return { events: [], ...describePreparedCue(local.scene, step.cell, receiver, first, second, frames ?? [], after.palette ?? []), ...completion };
+      }
+      if (reason === 'cued_cell_changed' && step.cell) {
+        const { point, box } = step.cell;
+        const original = colorAt(first, point);
+        const changed = original === undefined ? undefined : describeCueCell({ point, initial: original }, second, after.palette ?? []);
+        const sample = local.cues.map(i => local.scene.cells[i]!);
+        const active = sample.filter(input => {
+          const color = colorAt(second, input.point);
+          return color !== undefined && color !== input.initial;
+        }).length;
+        const progress = `${active} of ${local.cues.length} indicated input squares now differ from their starting colors.`;
+        const focus = [{ label: 'Copied input square', box },
+          ...sample.filter(input => input.point[0] !== point[0] || input.point[1] !== point[1])
+            .map(input => ({ label: 'Other square in the sample', box: input.box }))];
+        const comparison = observedTrackedRegions(frames ?? [], second, focus);
+        return { events: [], reviewEvidence: [changed, progress].filter(Boolean).join(' '),
+          ...(comparison ? { resolutionAnimation: comparison } : {}), ...completion };
+      }
       const reviewEvidence = reason === 'animated_cue_observed'
         ? `The input panel changed at ${cues.length} squares during the demonstration. Those squares returned to their starting colors before the next command.`
-        : reason === 'prepared_footprint_observed' ? 'Completing the pattern changed the moving piece.'
-          : reason === 'cued_cell_changed' ? 'The selected input cell changed as expected.'
-            : reason === 'movement_replanned_from_return' ? 'The piece stopped short of or past the predicted position. SIC replans from the returned position.'
-              : reason === 'movement_toward_matching_region' ? 'The piece moved toward the matching region as predicted.' : undefined;
+        : reason === 'movement_replanned_from_return' ? 'The piece stopped short of or past the predicted position. SIC replans from the returned position.'
+          : reason === 'movement_toward_matching_region' && receiver
+            ? `The piece reached ${boardLocation(center(receiver))} on the approach to the matching region.` : undefined;
       return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}),
         ...(demonstration ? { resolutionAnimation: { ...demonstration, comparison: 'tracked_sites' as const,
           focus: cueCells.map(({ box }) => ({ label: 'Square highlighted in the demonstration', box })) } } : {}),

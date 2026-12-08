@@ -140,5 +140,7 @@ export function observeInputMovement(before: NativeRows, after: NativeRows, fram
   const animation = observedTrackedRegions(frames, after, focus);
   const change = `A matching ${color} shape appears ${describeDisplacement(movement.displacement)} from its previous position.`;
   const shift = common ? ` ${common.length} other matched shapes share a shift of ${describeDisplacement(common[0]!.displacement)}.` : '';
-  return { reviewEvidence: change + shift, ...(animation ? { resolutionAnimation: animation } : {}) };
+  const inference = common ? ' Which shape responds directly to the command remains open.'
+    : ' Whether this command directly controls the shape remains open.';
+  return { reviewEvidence: change + shift + inference, ...(animation ? { resolutionAnimation: animation } : {}) };
 }

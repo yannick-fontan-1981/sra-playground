@@ -6,9 +6,10 @@ export type ProgramBody = { base: number[]; word: Word };
 export type ProgramTurn = { base: number[]; targets: ProgramBody[] };
 export type RespondentTerrain = { marked: NativePoint[]; unknown: NativePoint[] };
 export type RespondentContext = { initial: ProgramTurn; points: number[][]; sites: number[][]; evidence: string[]; terrain?: RespondentTerrain };
+export type ClosedRoundForecast = { initialLayers: number; minimumReduction: number; editCount: number };
 export type ScheduledProgramStep = {
   kind: 'insert' | 'remove' | 'execute'; label?: number; before: Word; word: Word;
-  base: number[]; forecasts: ProgramTurn[]; markedTerrain?: NativePoint[]; closedRound?: true;
+  base: number[]; forecasts: ProgramTurn[]; markedTerrain?: NativePoint[]; closedRound?: ClosedRoundForecast;
 };
 type Body = { at: string; word: Word };
 type Turn = { at: string; targets: Body[] };
@@ -284,7 +285,8 @@ export function planClosedRespondentRound(model: OccurrenceRecord, context: Resp
   const selected = result.best;
   if (!selected) return null;
   const plan: ScheduledProgramStep[] = [];
-  const base = context.initial.base, details = { closedRound: true as const,
+  const base = context.initial.base, details = {
+    closedRound: { initialLayers: initial, minimumReduction: selected.damage, editCount: selected.cost - 1 },
     ...(context.terrain?.marked.length ? { markedTerrain: context.terrain.marked } : {}) };
   const before = appendProgramEdits(plan, current, selected.change, base, details);
   plan.push({ kind: 'execute', before, word: before, base, forecasts: forecastsFor(selected.turns), ...details });

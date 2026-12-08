@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { AlternatingActor } from '../src/logos-engine/v6-alternating-graph-observation.ts';
 import type { AlternatingTopology } from '../src/logos-engine/v6-alternating-graph-questions.ts';
+import { retainNativeJson } from '../src/logos-engine/v6-native-owned.ts';
+import type { NativeObservation } from '../src/logos-engine/v6-native-types.ts';
+import { createSicVerifyConnectedRoute } from '../src/sic/material-route.ts';
 import { planPatrolGroup, planPatrolStep, type PatrolGroupMemory, type PatrolMemory } from '../src/sic/material-route-patrol.ts';
 import { planGuardWatch } from '../src/sic/material-route-watch.ts';
 import { planGuardDiversion, type GuardDiversion } from '../src/sic/material-route-diversion.ts';
@@ -23,6 +26,37 @@ test('a patrol can obscure a predicted pursuer while an unrelated stale guard st
   assert.deepEqual(observeCombinedEncounter(step, actor, rows, [], 'return')?.pursuer, [8, 8]);
   paint(14, 2, 8);
   assert.equal(observeCombinedEncounter(step, actor, rows, [], 'return'), null);
+});
+
+test('leaving a patrol contact shows the open tile and retains a valid state for the next command', async () => {
+  const board = (left: number) => {
+    const rows = Array.from({ length: 20 }, () => Array<number>(20).fill(0));
+    for (let y = 2; y <= 4; y++) rows[y]!.fill(4, left, left + 3);
+    rows[3]![left + 2] = 15;
+    for (let y = 8; y <= 10; y++) rows[y]!.fill(12, 8, 11);
+    rows[9]![10] = 15;
+    return rows;
+  };
+  const actor: AlternatingActor = { size: 3, bbox: [2, 2, 4, 4], histogram: [[4, 8], [15, 1]] };
+  const current: EncounterMemory = { at: [2, 2], target: [14, 8], fixed: [], fixedBodies: [],
+    patrols: [{ position: [8, 8], heading: [0, 6] }], patrolBody: 12, pursuer: [8, 8], pursuerBody: 13,
+    trigger: [], trail: [], evidence: ['contact'] };
+  const expected: EncounterMemory = { ...current, at: [2, 8] };
+  const command = { action_ref: 'ACTION4', data: {} };
+  const choice = { input: 'ACTION4', to: [2, 8, 4, 10] as const, ordinary: false, floor: 0,
+    encounter: { input: 'ACTION4', to: expected.at, current, expected, learning: false, measuringPatrols: false } };
+  const local = { epoch: 1, size: 3, histogram: actor.histogram, samples: [], edges: [], evidence: [],
+    lastMoved: null, repeat: null, count: 1, stopped: false, encounter: current, encounterContact: { at: current.at, ref: 'contact' } };
+  const family = createSicVerifyConnectedRoute();
+  const before = { level_epoch: 1, state: 'NOT_FINISHED', levels_completed: 0, observation_ref: 'contact' } as NativeObservation;
+  const after = { ...before, observation_ref: 'departure' };
+  const returned = board(8);
+  const result = await family.record!(before, after, command, board(2), returned,
+    { status: 'proposed', kind: family.id, actions: [command], local, choice, actor, needId: 'route' }, 0, [returned]);
+  assert.match(result?.reviewEvidence ?? '', /Leaving \(2, 2\) exposed the same open floor/);
+  const retained = retainNativeJson(family.state()).state;
+  assert.ok(retained && typeof retained === 'object' && 'encounterContact' in retained);
+  assert.equal(retained.encounterContact, null);
 });
 
 test('an unfamiliar guard excludes its adjacent tiles from the immediate move', () => {

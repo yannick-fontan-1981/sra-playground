@@ -1,6 +1,6 @@
 import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
+import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { findCompositionFrontier } from './composition-frontier.ts';
 import { findBridgeRoute, projectBridge, type BridgeChart, type BridgePose } from './field-bridge-route.ts';
 import { findLinkedRoute } from './field-linked-route.ts';
@@ -42,7 +42,7 @@ export type FieldCarryPlan = {
   reflectionTrial?: true;
   routeGates?: Gate[];
   gateProbe?: true;
-  bridge?: { key: string; probeAt?: number; linked?: true; canSpend?: boolean };
+  bridge?: { key: string; probeAt?: number; linked?: true; canSpend?: boolean; controls?: readonly Cell[]; commands: number };
 };
 
 const pitch = 3;
@@ -724,7 +724,8 @@ function planLinkedField(scene: Scene, rows: NativeRows, memory: FieldCarryMemor
   return { memory, steps, start: chart.pose, target: route.target, marks: scene.marks, evidence, observe: false,
     label: route.placement ? 'Keep a movable object on the required access control'
       : 'Use the verified reflection and crossing to reach the next area',
-    bridge: { key, linked: true, canSpend: route.canSpend,
+    bridge: { key, linked: true, canSpend: route.canSpend, commands: route.path.length,
+      ...(route.placement ? { controls: route.placement } : {}),
       ...(route.placement && steps.length === route.path.length ? { probeAt: steps.length - 1 } : {}) } };
 }
 
@@ -739,7 +740,8 @@ function planBridge(scene: Scene, rows: NativeRows, memory: FieldCarryMemory, mo
   return { memory, steps, start: chart.pose, target: route.steps.at(-1)!.after.actor,
     label: route.probe ? 'Test the reachable controls for a new crossing'
       : 'Move the floating support into place and cross on it',
-    marks: scene.marks, evidence, observe: false, bridge: { key: route.key,
+    marks: scene.marks, evidence, observe: false, bridge: { key: route.key, commands: route.steps.length,
+      ...(route.controls ? { controls: route.controls } : {}),
       ...(route.probe && steps.length === route.steps.length ? { probeAt: steps.length - 1 } : {}) } };
 }
 
@@ -904,11 +906,7 @@ export function observeFieldCarryCompletion(plan: FieldCarryPlan, index: number,
   const scene = picture(before, plan.memory, plan.marks);
   const expected = plan.steps[index]?.after.actor;
   if (!scene || scene.actor === scene.exit || expected !== scene.exit) return undefined;
-  const box = (cell: Cell): NativeBox => {
-    const [x, y] = point(cell);
-    return [x, y, x + pitch - 1, y + pitch - 1];
-  };
-  const bounds = encloseReturnRegions(box(scene.actor), [box(scene.exit)]);
+  const bounds = encloseReturnRegions(fieldBox(scene.actor), [fieldBox(scene.exit)]);
   const boundary = firstSceneChange(before, frames);
   const proof = observedCompletionFrame(boundary < 0 ? frames : frames.slice(0, boundary), bounds,
     frame => subject(frame, plan.memory.profile)?.actor === scene.exit);
@@ -916,21 +914,84 @@ export function observeFieldCarryCompletion(plan: FieldCarryPlan, index: number,
     : undefined;
 }
 
+function fieldBox(cell: Cell): NativeBox {
+  const [x, y] = point(cell);
+  return [x, y, x + pitch - 1, y + pitch - 1];
+}
+
+function outlineBox(cell: Cell, profile: Profile, rows: NativeRows): NativeBox {
+  const [left, top, right, bottom] = fieldBox(cell), margin = profile.radius * pitch;
+  return [Math.max(0, left - margin), Math.max(0, top - margin),
+    Math.min(rows[0]!.length - 1, right + margin), Math.min(rows.length - 1, bottom + margin)];
+}
+
 function squareName(cell: Cell, profile: Profile) {
   const [x, y] = point(cell);
   return `row ${(y - profile.phase[1]) / pitch + 1}, column ${(x - profile.phase[0]) / pitch + 1}`;
+}
+
+function fieldControlName(cells: readonly Cell[], profile: Profile) {
+  const sites = cells.map(cell => squareName(cell, profile)).join(' and ');
+  return `${cells.length === 1 ? 'the control' : 'the linked controls'} at ${sites}`;
 }
 
 function fieldStep(plan: FieldCarryPlan, index: number) {
   const before: Pose | BridgePose = plan.steps[index - 1]?.after ?? plan.start;
   const step = plan.steps[index]!, after = step.after;
   const placed = after.bodies.filter(cell => !before.bodies.includes(cell));
+  const vacated = before.bodies.filter(cell => !after.bodies.includes(cell));
   const previousSupports: Cell[] = 'supports' in before && Array.isArray(before.supports) ? before.supports : [];
   const supports: Cell[] = 'supports' in after && Array.isArray(after.supports) ? after.supports : [];
   const movedSupport = supports.some(cell => !previousSupports.includes(cell));
   const addedSupport = supports.length > previousSupports.length;
   const onSupport = supports.includes(after.actor);
-  return { before, step, after, placed, movedSupport, addedSupport, onSupport };
+  const supportAt = supports.find(cell => !previousSupports.includes(cell));
+  return { before, step, after, placed, vacated, supportAt, movedSupport, addedSupport, onSupport };
+}
+
+const heldFieldMarks = (marks: Marks, pose: Pose) => Object.keys(marks)
+  .filter(mark => mark === pose.actor || pose.bodies.includes(mark));
+const fieldMarkSites = (marks: readonly Cell[], profile: Profile) =>
+  new Intl.ListFormat('en').format(marks.map(mark => squareName(mark, profile)));
+
+export function observeFieldCarryAnimation(plan: FieldCarryPlan, index: number, first: NativeRows, second: NativeRows,
+  frames: readonly NativeRows[]) {
+  const { before, after, supportAt } = fieldStep(plan, index);
+  const testedControl = plan.bridge?.probeAt === index || plan.testControl && index === plan.steps.length - 1;
+  const testedComposition = plan.composition?.at === index;
+  const measured = testedControl || testedComposition ? picture(second, plan.memory, plan.marks) : undefined;
+  const actual = testedControl || testedComposition ? measured : after;
+  if (!actual) return undefined;
+  const focus = [{ label: 'Outline at return', box: outlineBox(actual.actor, plan.memory.profile, second) }];
+  if (before.actor !== actual.actor) focus.push({ label: 'Outlined piece before the command', box: fieldBox(before.actor) });
+  for (const cell of actual.bodies.filter(body => !before.bodies.includes(body))) {
+    focus.push({ label: 'Movable piece at return', box: fieldBox(cell) });
+  }
+  for (const cell of before.bodies.filter(body => !actual.bodies.includes(body))) {
+    focus.push({ label: 'Previous position of a movable piece', box: fieldBox(cell) });
+  }
+  const holds = heldFieldMarks(plan.marks, actual);
+  for (const mark of new Set([...heldFieldMarks(plan.marks, before), ...holds])) {
+    focus.push({ label: holds.includes(mark) ? 'Occupied marked control' : 'Released marked control', box: fieldBox(mark) });
+  }
+  if (supportAt) focus.push({ label: 'Crossing support at return', box: fieldBox(supportAt) });
+  if (testedControl && measured) {
+    const initial = picture(first, plan.memory, plan.marks);
+    if (initial) {
+      const support = newSupport(initial, measured, plan.memory);
+      if (support) focus.push({ label: 'New crossing support', box: fieldBox(support.supportAt) });
+      for (const gate of measured.gates) {
+        if (initial.gates.some(before => before.at === gate.at && before.closed !== gate.closed)) {
+          focus.push({ label: gate.closed ? 'Barrier closed' : 'Barrier opened', box: fieldBox(gate.at) });
+        }
+      }
+    }
+  }
+  if (testedComposition && plan.composition) {
+    for (const cell of plan.composition.target) focus.push({ label: 'Tested contact site', box: fieldBox(cell) });
+    for (const cell of plan.composition.opens ?? []) focus.push({ label: 'Linked barrier opened', box: fieldBox(cell) });
+  }
+  return observedTrackedRegions(frames, second, focus);
 }
 
 function explainFieldCarryStep(plan: FieldCarryPlan, index: number, exit: Cell | undefined) {
@@ -954,18 +1015,26 @@ function explainFieldCarryStep(plan: FieldCarryPlan, index: number, exit: Cell |
     leave_range: 'SIC needs to measure another direction. Moving the outline out of reach of the weight keeps the control held during that test.',
     test_control: 'The marked control is reachable. SIC can approach it while leaving the other pieces in place and measure what access changes.',
     reach_reflection: 'This route reaches a position from which the observed paired landing connects to the exit area.',
-    reach_exit: 'The measured local movements give the outlined piece a route to the exit while the held controls stay occupied.',
+    reach_exit: 'The measured local movements give the outlined piece a route to the exit.',
   };
   let why = plan.localRoute ? localReasons[plan.localRoute.purpose] : 'The observed piece positions support continuing the projected route.';
+  if (plan.localRoute?.purpose === 'reach_exit') {
+    const previouslyHeld = heldFieldMarks(plan.marks, before);
+    const held = heldFieldMarks(plan.marks, after).filter(mark => previouslyHeld.includes(mark));
+    if (held.length) why += ` This step keeps the ${held.length === 1 ? 'mark' : 'marks'} at ${fieldMarkSites(held, plan.memory.profile)} occupied.`;
+  }
   let purpose = plan.label;
-  let check = placed.length ? `Check the new positions of the movable pieces and the outlined piece at ${where}.`
-    : `Check that the outlined piece reaches ${where} and the movable pieces keep their positions.`;
+  let check = `Check that the outlined piece reaches ${where} and the movable pieces keep their positions.`;
+  if (placed.length === 1) check = `Check the outlined piece at ${where} and the moved piece at ${squareName(placed[0]!, plan.memory.profile)}.`;
+  else if (placed.length) check = `Check the new positions of the movable pieces and the outlined piece at ${where}.`;
   const pairedLanding = plan.reflectionTrial || step.action.action_ref === plan.memory.mirror?.action;
+  const control = plan.bridge?.controls?.length ? fieldControlName(plan.bridge.controls, plan.memory.profile) : undefined;
   if (plan.gateProbe) {
     why = 'The previous holder of the control is no longer available. This route tests whether the controlled piece can hold the control itself.';
     check = 'Check the controlled piece’s position and whether the passage responds to the occupied mark.';
   } else if (plan.bridge?.probeAt === index || plan.testControl && index === plan.steps.length - 1) {
-    why = 'The control is reachable, and its visible return can establish whether it provides a new crossing or changes access.';
+    why = control ? `The projected occupation of ${control} lets SIC test whether it creates a crossing support or changes a barrier.`
+      : 'The control is reachable, and its visible return can establish whether it provides a new crossing or changes access.';
     check = 'Compare the crossing supports and the barrier state after activating the control.';
   } else if (pairedLanding && before.actor !== after.actor) {
     purpose = 'Use the observed paired landing';
@@ -1002,11 +1071,15 @@ function explainFieldCarryStep(plan: FieldCarryPlan, index: number, exit: Cell |
     }
   } else if (placed.some(cell => plan.marks[cell])) {
     purpose = 'Place a movable piece on the marked control';
-    why = 'This movement carries a piece within the moving outline onto the control so it can continue holding that mark.';
-  } else if (plan.bridge?.linked && plan.bridge.key.startsWith('hold_access:')) {
-    why = 'The crossing depends on an occupied access control. These moves put a piece in position to hold that control.';
+    why = `The outline is projected to carry a piece onto ${fieldControlName(placed.filter(cell => plan.marks[cell]), plan.memory.profile)} so it keeps the mark occupied.`;
+  } else if (plan.bridge && control) {
+    const remaining = plan.bridge.commands - index;
+    const duration = `${remaining} ${remaining === 1 ? 'command' : 'commands'} including this one`;
+    why = plan.bridge.linked ? `The route goes through ${where} to place a piece on ${control}. The projected placement takes ${duration}.`
+      : `The route goes through ${where} to occupy ${control} and test whether a crossing appears. The projected approach takes ${duration}.`;
   } else if (plan.bridge) {
-    why = 'A continuous route depends on reaching the side where the next measured movement can position or use the crossing support.';
+    const remaining = plan.bridge.commands - index, destination = squareName(plan.target, plan.memory.profile);
+    why = `The crossing route goes through ${where} toward ${destination}. The projected route has ${remaining} ${remaining === 1 ? 'command' : 'commands'} left including this one.`;
   } else if (placed.length) {
     why += ' A piece within the outline moves with the controlled piece in this step.';
   }
@@ -1024,7 +1097,7 @@ export function explainFieldCarrySteps(plan: FieldCarryPlan, rows: NativeRows) {
 
 export function describeFieldCarryReturn(plan: FieldCarryPlan, index: number, first: NativeRows, second: NativeRows,
   matched: boolean) {
-  const { before, after, placed, movedSupport, addedSupport, onSupport } = fieldStep(plan, index);
+  const { before, after, placed, vacated, supportAt, movedSupport, addedSupport, onSupport } = fieldStep(plan, index);
   const profile = plan.memory.profile;
   if (plan.observe) {
     const returned = subject(second, profile);
@@ -1035,7 +1108,13 @@ export function describeFieldCarryReturn(plan: FieldCarryPlan, index: number, fi
   if (!matched) return 'The visible piece positions or access conditions differ from the projection. SIC stops this route to compare the returned board.';
   if (plan.bridge?.probeAt === index || plan.testControl && index === plan.steps.length - 1) {
     const prior = picture(first, plan.memory, plan.marks), next = picture(second, plan.memory, plan.marks);
-    if (prior && next && newSupport(prior, next, plan.memory)) return 'The tested control revealed a support that can be used to cross.';
+    if (prior && next) {
+      const support = newSupport(prior, next, plan.memory);
+      if (support) return `The tested control revealed a crossing support at ${squareName(support.supportAt, profile)}.`;
+      const oldGates = new Map(prior.gates.map(gate => [gate.at, gate.closed]));
+      const reactions = next.gates.filter(gate => oldGates.has(gate.at) && oldGates.get(gate.at) !== gate.closed);
+      if (reactions.length) return reactions.map(gate => `The barrier at ${squareName(gate.at, profile)} ${gate.closed ? 'closed' : 'opened'}.`).join(' ');
+    }
     return 'The tested control changed the visible access condition of a barrier.';
   }
   if (plan.composition?.at === index) {
@@ -1048,13 +1127,17 @@ export function describeFieldCarryReturn(plan: FieldCarryPlan, index: number, fi
     return 'The two pieces reached the intended contact arrangement.';
   }
   const landing = `The outlined piece reached ${squareName(after.actor, profile)}.`;
-  if (addedSupport) return `${landing} A new crossing support is visible in the projected square.`;
-  if (movedSupport) return `${landing} The crossing support shifted to its projected position.`;
-  if (onSupport) return `${landing} The piece now occupies the crossing support.`;
-  const occupied = Object.keys(plan.marks).filter(mark => after.bodies.includes(mark)).length;
-  const markResult = occupied ? ` Movable pieces hold ${occupied} ${occupied === 1 ? 'marked control' : 'marked controls'}.` : '';
-  const movement = placed.length ? `Movable pieces occupy ${placed.length} new ${placed.length === 1 ? 'square' : 'squares'}.`
+  const occupied = heldFieldMarks(plan.marks, after);
+  const markResult = occupied.length ? ` The return shows the ${occupied.length === 1 ? 'mark' : 'marks'} at ${fieldMarkSites(occupied, profile)} occupied.`
+    : Object.keys(plan.marks).length ? ' The tracked controls are free at the return.' : '';
+  if (addedSupport && supportAt) return `${landing} A new crossing support appeared at ${squareName(supportAt, profile)}.${markResult}`;
+  if (movedSupport && supportAt) return `${landing} The crossing support shifted to ${squareName(supportAt, profile)}.${markResult}`;
+  if (onSupport) return `${landing} The piece now occupies the crossing support.${markResult}`;
+  let movement = placed.length ? `Movable pieces occupy ${placed.length} new squares.`
     : after.bodies.length < before.bodies.length ? 'Fewer separate movable pieces are visible after this step.'
       : 'The movable pieces kept their positions.';
+  if (placed.length === 1) movement = vacated.length === 1
+    ? `A movable piece left ${squareName(vacated[0]!, profile)} and appeared at ${squareName(placed[0]!, profile)}.`
+    : `A movable piece appeared at ${squareName(placed[0]!, profile)}.`;
   return `${landing} ${movement}${markResult}`;
 }

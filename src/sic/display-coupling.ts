@@ -8,8 +8,10 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { chooseCascade, measureLogicCascade, readCascade, type Cascade, type CascadeChoice, type CascadeReading } from './logic-cascade.ts';
 import type { ReasoningMode } from './reasoning-mode.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { boardPixelLocation } from './public-command-label.ts';
+import { colorName } from './contact-discoveries.ts';
+import { countChangesInside } from './workspace-click.ts';
 
 export const displayCouplingId = 'sic_display_coupling';
 export const displayCouplingStrategies = {
@@ -297,10 +299,13 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
       const strategy = selected.id, label = displayCouplingStrategies[strategy], parent = 'G_official_completion';
       const alignment = option.repeated ? `Its center is ${option.distance / 2} pixels horizontally from an indicator with a less common value.`
         : `Among the controls that project a new setting, this one is closest to an indicator with a less common value, at ${option.distance / 2} pixels horizontally.`;
-      const why = candidate && analogy ? `The previously successful pattern put an active control every ${analogy.period} positions. This setting still differs from that pattern.`
+      const wanted = candidate && analogy ? expectedSwitch(option.index, controls.length, analogy) : undefined;
+      const controlSite = boardPixelLocation(...option.point);
+      const why = candidate && analogy ? `The earlier successful arrangement put an active control every ${analogy.period} positions from the ${analogy.fromRight ? 'right' : 'left'} edge. The control at ${controlSite} should be ${wanted ? 'active' : 'inactive'} in that pattern. It is the first available mismatch from the same edge.`
         : local.coupled ? `An earlier click changed both its own control and the remote row. ${alignment}`
           : `${alignment} A click can test whether that alignment corresponds to an interaction.`;
-      const expected = 'Compare the color of the selected control and the values in the separate indicator row after the click.';
+      const expected = wanted === undefined ? 'Compare the color of the selected control and the values in the separate indicator row after the click.'
+        : `Check whether the control at ${controlSite} ${wanted ? 'takes the active color' : 'returns to the starting color'} and compare the separate indicator row.`;
       const objective = { kind: 'learn_remote_indicator_effect', scope: ref.split(':revision:', 1)[0]!, subjects: ['switches', 'separate_indicators'],
         parentObjective: parent, satisfactionContract: 'observe_how_switches_change_separate_indicators_and_confirm_progress' };
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
@@ -382,10 +387,24 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
         spacing: localChanges.length === 1 && localChanges[0] === index ? local.spacing ?? null : null,
         attempts: [...local.attempts, proposal.attempt], inert: unchanged ? [...local.inert, index] : local.inert,
         visited: [...local.visited, JSON.stringify(proposal.controls)], evidence: [...local.evidence.slice(-4), after.observation_ref] };
-      return { events: [{ status: coupled ? 'remote_indicator_change_observed' : unchanged ? 'no_visible_change' : 'other_visible_change',
-        control: index, changed_indicators: remoteChanges, evidence: [before.observation_ref, after.observation_ref] }],
-      ...(coupled ? { reviewEvidence: `The clicked control changed color. ${remoteChanges.length} of the ${local.receivers.length} separate indicators changed too.` }
-        : unchanged ? { reviewEvidence: 'The visible board returned to the same configuration after this click.' } : {}) };
+      const events = [{ status: coupled ? 'remote_indicator_change_observed' : unchanged ? 'no_visible_change' : 'other_visible_change',
+        control: index, changed_indicators: remoteChanges, evidence: [before.observation_ref, after.observation_ref] }];
+      const box = local.controls[index]!;
+      const [left, top, right, bottom] = box;
+      const site = boardPixelLocation(Math.floor((left + right) / 2), Math.floor((top + bottom) / 2));
+      const ink = controls?.[index], priorInk = proposal.controls[index]!;
+      const palette = after.palette ?? before.palette ?? [];
+      const changed = countChangesInside(first, second, box);
+      const localDetail = ink === undefined
+        ? changed ? `The control at ${site} changed across ${changed} pixels. Its returned color could not be measured as one value.`
+          : `The control at ${site} kept its visible pattern.`
+        : ink === priorInk ? `The control at ${site} kept its ${colorName(ink, palette)} color.`
+          : `The control at ${site} changed from ${colorName(priorInk, palette)} to ${colorName(ink, palette)}.`;
+      const remoteDetail = receivers ? `${remoteChanges.length} of the ${receivers.length} separate indicators changed color.`
+        : 'The returned indicator row could not be read as the same set of values.';
+      const focus = [{ label: 'Selected control', box }, { label: 'Separate indicator row', box: encloseReturnRegions(local.receivers[0]!, local.receivers.slice(1)) }];
+      const resolutionAnimation = observedTrackedRegions(frames, second, focus);
+      return { events, reviewEvidence: `${localDetail} ${remoteDetail}`, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
     state: () => ({ state, scored, cascade }),
     restore(value: NativeRecord) {

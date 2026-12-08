@@ -12,9 +12,10 @@ type Scene = { panel: NativeBox; cells: CueCell[]; recipes: Record<Work, CueReci
 type Recovery = { target: number; box: NativeBox };
 export type LinkedCue = { scene: Scene; pose: AimPose; size: 'small' | 'large'; trips: number; cleared: number[]; replenished: boolean;
   activation: Activation | null; refs: string[]; epoch: number; lastRef: string; stopped?: boolean;
-  recovery?: Recovery; visits?: string[] };
+  recovery?: Recovery; visits?: string[]; openingRefs?: Record<number, string> };
 export type LinkedCueStep = { kind: 'select' | 'copy' | 'apply' | 'aim' | 'recover' | 'exit'; action: NativeCommand;
-  work?: Work; target: number; activation?: Activation; click?: NativeBox; expected?: AimPose };
+  work?: Work; target: number; activation?: Activation; click?: NativeBox; expected?: AimPose;
+  path?: readonly AimPose[]; alternative?: { target: number; distance: number } };
 
 const width = ([l, , r]: NativeBox) => r - l + 1;
 const height = ([, t, , b]: NativeBox) => b - t + 1;
@@ -120,32 +121,42 @@ function expectedGrowth(run: LinkedCue): AimPose {
   return { box: square(snap(x, largeAnchor[0]), snap(y, largeAnchor[1]), large.side), heading: run.pose.heading };
 }
 
+function linkedPath(rows: NativeRows, route: RemoteRoute, pose: AimPose, available: readonly string[],
+  goal: 'aim' | 'exit' | 'supply', remaining: number) {
+  return aimRoute(rows, route, pose, available, goal, remaining, false, true);
+}
+
+function routeMove(kind: 'aim' | 'recover' | 'exit', target: number, plan: NonNullable<ReturnType<typeof aimRoute>>,
+  alternative?: { target: number; distance: number }): LinkedCueStep {
+  return { kind, target, action: { action_ref: plan.action, data: {} }, expected: plan.pose,
+    ...(plan.path ? { path: plan.path } : {}),
+    ...(alternative ? { alternative: { target: alternative.target, distance: alternative.distance } } : {}) };
+}
+
 function chooseLinkedStage(run: LinkedCue, rows: NativeRows, available: readonly string[], remaining: number): LinkedCueStep | null {
   const { scene, pose, recovery } = run, witness = scene[run.size];
   const route = scene.routes[0]!;
-  const move = (kind: 'aim' | 'recover' | 'exit', target: number, plan: NonNullable<ReturnType<typeof aimRoute>>): LinkedCueStep =>
-    ({ kind, target, action: { action_ref: plan.action, data: {} }, expected: plan.pose });
   const grown = run.size === 'small' ? expectedGrowth(run).box : null;
   const canGrow = !!grown && covers(route.field, grown) && pixelTest(grown, (x, y) => rows[y]?.[x] === route.floor
     || contains(pose.box, x, y) || !!recovery && contains(recovery.box, x, y));
   if (recovery) {
     const plan = aimRoute(rows, { ...route, witness, supply: recovery.box }, pose, available, 'supply', remaining);
-    if (plan) return move('recover', recovery.target, plan);
+    if (plan) return routeMove('recover', recovery.target, plan);
     return canGrow && overlaps(grown, recovery.box) ? openRecipe(run, rows, 'resize') : null;
   }
   if (run.cleared.length === scene.routes.length) {
-    const exit = aimRoute(rows, { ...route, witness }, pose, available, 'exit', remaining);
-    if (exit) return move('exit', 0, exit);
+    const exit = linkedPath(rows, { ...route, witness }, pose, available, 'exit', remaining);
+    if (exit) return routeMove('exit', 0, exit);
   }
   const pending = scene.routes.flatMap<{ target: number; plan: ReturnType<typeof aimRoute>; distance: number }>((item, target) => {
     if (run.cleared.includes(target)) return [];
     const directed = { ...item, witness };
     if (hasAimedRay(rows, directed, pose)) return [{ target, plan: null, distance: 0 }];
-    const plan = aimRoute(rows, directed, pose, available, 'aim', remaining);
+    const plan = linkedPath(rows, directed, pose, available, 'aim', remaining);
     return plan ? [{ target, plan, distance: plan.distance }] : [];
   }).sort((a, b) => a.distance - b.distance);
-  const next = pending[0];
-  if (next?.plan) return move('aim', next.target, next.plan);
+  const [next, alternative] = pending;
+  if (next?.plan) return routeMove('aim', next.target, next.plan, alternative);
   if (next) return openRecipe(run, rows, 'launch', next.target);
   if (run.size === 'small') return canGrow ? openRecipe(run, rows, 'resize') : null;
   return openRecipe(run, rows, 'transfer');
@@ -158,16 +169,16 @@ export function chooseLinkedCue(run: LinkedCue, rows: NativeRows, available: rea
   if (!run.trips) return openRecipe(run, rows, run.size === 'large' ? 'resize' : 'transfer');
   if (!scene.supply) return chooseLinkedStage(run, rows, available, remaining);
   if (run.trips > 1) {
-    const exit = aimRoute(rows, { ...scene.routes[0]!, witness: scene.large }, pose, available, 'exit', remaining);
-    return exit ? { kind: 'exit', action: { action_ref: exit.action, data: {} }, target: 0, expected: exit.pose } : null;
+    const exit = linkedPath(rows, { ...scene.routes[0]!, witness: scene.large }, pose, available, 'exit', remaining);
+    return exit ? routeMove('exit', 0, exit) : null;
   }
   const pending = scene.routes.flatMap<{ target: number; plan: ReturnType<typeof aimRoute>; distance: number }>((route, target) => {
     if (run.cleared.includes(target)) return [];
-    const plan = hasAimedRay(rows, route, pose) ? null : aimRoute(rows, route, pose, available, 'aim', remaining);
+    const plan = hasAimedRay(rows, route, pose) ? null : linkedPath(rows, route, pose, available, 'aim', remaining);
     return plan ? [{ target, plan, distance: plan.distance }] : hasAimedRay(rows, route, pose) ? [{ target, plan, distance: 0 }] : [];
   }).sort((a, b) => a.distance - b.distance);
-  const next = pending[0];
-  if (next?.plan) return { kind: 'aim', action: { action_ref: next.plan.action, data: {} }, target: next.target, expected: next.plan.pose };
+  const [next, alternative] = pending;
+  if (next?.plan) return routeMove('aim', next.target, next.plan, alternative);
   if (next) return openRecipe(run, rows, 'launch', next.target);
   if (run.cleared.length !== scene.routes.length) return null;
   if (!run.replenished) {

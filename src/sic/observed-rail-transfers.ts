@@ -1,6 +1,6 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -16,10 +16,12 @@ type Board = { grid: Grid; trains: Train[]; rails: Cell[]; arms: (Cell & { dy: n
 type Witness = { epoch: number; grid: Grid; wins: number; evidence: string[] };
 type Move = { train: number; rail: Cell; col: number; travel: number };
 type Projection = { trains: Train[]; stock: Board['stock']; exposed: number; filled: number; disturbed: number; transfers: number; arms: Cell[] };
+type TransferEvidence = { source: Cell; arm: Cell; destination: Cell; load: string; fills: boolean; exposes: boolean };
 type Route = { moves: Move[]; purpose: 'expose' | 'fill' };
 type Choice = { move: Move; prediction: Projection; continuation?: Route };
 type RailSelection = 'retained' | 'immediate' | 'preparation';
-type Proposal = NativeProposal & { move: Move; projection: Projection; needId: string; grid: Grid; continuation?: Route };
+type Proposal = NativeProposal & { move: Move; projection: Projection; needId: string; grid: Grid; continuation?: Route;
+  effect?: TransferEvidence };
 
 const key = ({ col, row }: Cell) => `${col},${row}`;
 const at = (grid: Grid, { col, row }: Cell): NativePoint =>
@@ -139,7 +141,7 @@ function moves(board: Board): Move[] {
   });
 }
 
-function project(board: Board, move: Move): Projection | null {
+function project(board: Board, move: Move, evidence?: TransferEvidence[]): Projection | null {
   const trains = board.trains.map(train => ({ ...train, bays: train.bays.map(bay => ({ ...bay })) }));
   const stock = board.stock.map(crate => ({ ...crate }));
   trains[move.train]!.col = move.col;
@@ -156,11 +158,20 @@ function project(board: Board, move: Move): Projection | null {
     const wave = board.arms.flatMap(({ row, col, dy }) => {
       const source = key({ row: row - dy, col }), from = slots.get(source) ?? parked.get(source);
       const to = slots.get(key({ row: row + dy, col }));
-      return from?.box && to && !to.box ? [{ from, to, arm: { row, col } }] : [];
+      return from?.box && to && !to.box ? [{ from, to, arm: { row, col }, dy }] : [];
     });
     if (!wave.length) break;
     if (new Set(wave.map(entry => entry.from)).size !== wave.length || new Set(wave.map(entry => entry.to)).size !== wave.length) return null;
-    for (const { from, to, arm } of wave) { to.box = from.box; from.box = null; transfers++; used.set(key(arm), arm); }
+    for (const { from, to, arm, dy } of wave) {
+      if (evidence && from.box) evidence.push({
+        source: { row: arm.row - dy, col: arm.col }, arm, destination: { row: arm.row + dy, col: arm.col },
+        load: from.box, fills: from.box === to.slot, exposes: 'slot' in from && from.slot === 'hidden',
+      });
+      to.box = from.box;
+      from.box = null;
+      transfers++;
+      used.set(key(arm), arm);
+    }
   }
   const bays = trains.flatMap(train => train.bays);
   return { trains, stock, transfers, arms: [...used.values()],
@@ -274,6 +285,25 @@ function matches(board: Board, projection: Projection) {
 
 const countOf = (count: number, single: string) => count === 1 ? `one ${single}` : `${count} ${single}s`;
 const railLocation = ({ row, col }: Cell) => `row ${row + 1}, column ${col + 1}`;
+function projectedBay(trains: readonly Train[], { row, col }: Cell) {
+  const train = trains.find(train => train.row === row && col > train.col && col < train.col + train.length);
+  return train?.bays[col - train.col - 1];
+}
+
+function railTransferEvidence(board: Board, { move, prediction }: Choice) {
+  if (!prediction.transfers) return;
+  const trace: TransferEvidence[] = [];
+  project(board, move, trace);
+  const settled = trace.filter(effect => projectedBay(prediction.trains, effect.destination)?.box === effect.load).reverse();
+  return settled.find(effect => effect.fills)
+    ?? settled.find(effect => effect.exposes && !projectedBay(prediction.trains, effect.source)?.box);
+}
+
+function transferFocus(grid: Grid, effect: TransferEvidence) {
+  return [{ label: effect.exposes ? 'Slot to uncover' : 'Load position at the projected alignment', box: box(grid, effect.source) },
+    { label: 'Transfer arm', box: box(grid, effect.arm) },
+    { label: effect.fills ? 'Matching receiving slot' : 'Position for the removed load', box: box(grid, effect.destination) }];
+}
 const compareRailEffects = (a: Choice, b: Choice) => b.prediction.filled - a.prediction.filled || b.prediction.exposed - a.prediction.exposed
   || a.prediction.disturbed - b.prediction.disturbed || b.prediction.transfers - a.prediction.transfers
   || a.move.travel - b.move.travel || a.move.rail.row - b.move.rail.row;
@@ -289,12 +319,13 @@ function railPreference(selected: Choice, alternative?: Choice) {
   return 'The projected effects and travel are tied. The search uses the earlier rail in its order.';
 }
 
-function explainRailMove(choice: Choice, board: Board, selection: RailSelection, options: readonly Choice[]) {
+function explainRailMove(choice: Choice, board: Board, selection: RailSelection, options: readonly Choice[], effect?: TransferEvidence) {
   const { move, prediction, continuation } = choice;
   const direction = move.col < board.trains[move.train]!.col ? 'left' : 'right';
-  const effects = prediction.filled ? `This alignment should let a transfer arm move a matching shape into ${countOf(prediction.filled, 'receiving slot')}.`
+  const named = effect && `The arm at ${railLocation(effect.arm)} is expected to move the load from ${railLocation(effect.source)} to ${railLocation(effect.destination)}${effect.fills ? ', filling its matching slot' : ', uncovering the slot beneath it'}.`;
+  const effects = named ?? (prediction.filled ? `This alignment should let a transfer arm move a matching shape into ${countOf(prediction.filled, 'receiving slot')}.`
     : prediction.exposed ? `This alignment should give a transfer arm somewhere to put the obstructing load and uncover ${countOf(prediction.exposed, 'slot')}.`
-      : `After this shift, the prepared route needs ${countOf(continuation?.moves.length ?? 0, 'move')} to ${continuation?.purpose === 'expose' ? 'uncover a slot' : 'bring a matching shape to a slot'}.`;
+      : `After this shift, the prepared route needs ${countOf(continuation?.moves.length ?? 0, 'move')} to ${continuation?.purpose === 'expose' ? 'uncover a slot' : 'bring a matching shape to a slot'}.`);
   const shift = `Check whether the train moves ${countOf(move.travel, 'rail cell')} to the ${direction}, with its rear at ${railLocation({ col: move.col, row: move.rail.row })}.`;
   const arm = prediction.arms[0];
   const expected = arm ? `${shift} Look for ${countOf(prediction.transfers, 'load transfer')}, including at the arm at ${railLocation(arm)}.`
@@ -313,7 +344,8 @@ function explainRailMove(choice: Choice, board: Board, selection: RailSelection,
     return { id: `Use the rail at ${railLocation(other.rail)}`, applicability: 'applicable', result: 'lower_priority',
       reason: forecast + preserving + distance };
   });
-  return { why: `${effects} ${priority}`, expected, ...(alternatives.length ? { alternatives } : {}) };
+  return { why: `${effects} ${priority}`, expected, ...(alternatives.length ? { alternatives } : {}),
+    ...(effect ? { boardFocus: transferFocus(board.grid, effect) } : {}) };
 }
 
 function observeCompletedTransfer({ grid, projection }: Proposal, first: NativeRows, frames: readonly NativeRows[]) {
@@ -385,10 +417,12 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
         subjects: ['rail', 'transfer_arms', 'receiver_slots'], parentObjective: parent,
         satisfactionContract: 'predicted_train_and_load_placement_confirmed' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = observedRailTransfersId + ':' + need.id;
+      const effect = railTransferEvidence(board, choice);
       return { status: 'proposed', kind: observedRailTransfersId, actions, move, grid, projection: prediction, needId: need.id,
+        ...(effect ? { effect } : {}),
         ...(next ? { continuation: next } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: [{ action, expected_after: null, point_binding: pointBinding, resolutionExplanation: explainRailMove(choice, board, selection, options) }],
+        steps: [{ action, expected_after: null, point_binding: pointBinding, resolutionExplanation: explainRailMove(choice, board, selection, options, effect) }],
         sicSituationCard: { strategy, need: 'Move loads into compatible receiving slots', mode, situation, evidence, agenda: nav.entries,
           triggerCard: nav.card, target: box(grid, move.rail), train: box(grid, board.trains[move.train]!, board.trains[move.train]!.length),
           transfers: prediction.transfers, arms: prediction.arms.map(arm => box(grid, arm)) },
@@ -427,6 +461,15 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
         witness = { ...witness, evidence: [...witness.evidence.slice(-4), after.observation_ref] };
       }
       const slotEffects = [filled && `${countOf(filled, 'slot')} filled`, exposed && `${countOf(exposed, 'slot')} uncovered`].filter(Boolean);
+      const { effect } = proposal;
+      if (effect) {
+        const destination = railLocation(effect.destination), source = railLocation(effect.source);
+        const observed = effect.fills ? `A load with the expected shape occupies its matching slot at ${destination}.`
+          : `The slot at ${source} is exposed, and a matching load is in the receiving position at ${destination}.`;
+        const proof = observedTrackedRegions(frames, second, transferFocus(proposal.grid, effect));
+        return { events: [], reviewEvidence: `The train reached its projected position. ${observed}`,
+          ...(proof ? { resolutionAnimation: proof } : {}) };
+      }
       return { events: [], reviewEvidence: slotEffects.length
         ? `The train and load positions match the projection, with ${slotEffects.join(' and ')}.`
         : transfers ? 'The train and transferred loads reached their projected positions.'

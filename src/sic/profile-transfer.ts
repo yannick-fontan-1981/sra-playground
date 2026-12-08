@@ -52,7 +52,8 @@ export type ProfileTransferEvidence = { completed: number; used: string[]; evide
 type Work = { focus: number; held: boolean; profiles: number[][]; acquired: boolean[] };
 type Preparation = { phase: Strategy; command: NativeCommand; target: number; projected: Work; tool?: NativeBox; shift?: Shift;
   ordering?: { support: string; probe: boolean; transferred?: RankOrder; compareHeights?: true };
-  complement?: string; inversion?: string; nextReceiver?: number };
+  complement?: string; inversion?: string; nextReceiver?: number; movesToFit?: number;
+  plannedProbe?: { row: number; heights: number[]; compareHeights: boolean } };
 type PreparedStep = { scene: Scene; preparation: Preparation };
 type Proposal = NativeProposal & { local: State; scene: Scene; strategy: Strategy; target: number; attempt: string; needId: string;
   preparation?: Preparation; continuation?: PreparedStep[] };
@@ -114,21 +115,36 @@ function compareProfileInputs(scene: Scene, chosen: NativeCommand, inputs: reado
   });
 }
 
-function explainProfileStep(scene: Scene, phase: Strategy, target: number, preparation?: Preparation | null, label?: string) {
+function explainProfileStep(scene: Scene, phase: Strategy, target: number, command: NativeCommand,
+  preparation?: Preparation | null, label?: string) {
   const { bands, focus } = scene;
   const destination = preparation?.nextReceiver ?? target;
   const pattern = bands[focus]!.profile.values;
   const inRow = preparation?.projected.focus ?? target;
   const receiver = bands[destination]!.receiver.values;
-  const context = preparation?.nextReceiver !== undefined
-    ? ` The plan leads to the open receiver in ${station(destination)}, whose tooth heights are ${heights(receiver)}.` : '';
+  const needs = !receiverFilled(bands[destination]!.receiver);
+  const probe = preparation?.plannedProbe;
+  const fit = preparation?.movesToFit;
+  const context = probe
+    ? ` The plan takes a profile with heights ${heights(probe.heights)} to the tool in ${station(probe.row)}. SIC will check ${probe.compareHeights
+      ? 'which heights the tool changes and whether it reorders the teeth' : 'whether the tool reorders the teeth while preserving their heights'}.`
+    : needs && fit
+      ? ` The projected route reaches a fit in ${fit} ${fit === 1 ? 'command' : 'commands'} at the open receiver in ${station(destination)}, which needs heights ${heights(receiver)}.`
+      : '';
   switch (phase) {
     case 'locate_compatible_profile': {
       const row = preparation ? inRow : bands.findIndex(band => equal(band.profile.values, bands[target]!.receiver.values));
-      const matched = row >= 0 && equal(bands[row]!.profile.values, receiver);
+      const matched = needs && row >= 0 && equal(bands[row]!.profile.values, receiver);
+      const next = preparation?.projected.focus ?? focus + (command.action_ref === 'ACTION1' ? -1 : 1);
+      const candidate = bands[next]?.profile.values;
+      const difference = candidate?.findIndex((height, index) => height !== receiver[index]) ?? -1;
+      const link = needs && !probe && difference >= 0 && candidate?.length === receiver.length
+        ? ` Tooth ${difference + 1} has height ${candidate[difference]}. The receiver needs ${receiver[difference]} there.` : '';
+      const selection = candidate ? `Move the selection to the profile in ${station(next)}, with heights ${heights(candidate)}.${context}${link}`
+        : `Check which profile this direction selects.${context}`;
       return { why: matched ? `The profile in ${station(row)} has the same tooth heights as the open receiver, ${heights(receiver)}.`
-        : 'Move the selection toward a profile that can be prepared for the next receiver.' + context,
-      expected: row >= 0 ? `The selection should move to ${station(row)} while the profiles stay in place.`
+        : selection,
+      expected: candidate ? `The selection should move to ${station(next)} while the profiles stay in place.`
         : 'Check whether the selection moves while the profiles stay in place.' };
     }
     case 'test_profile_carry': return {
@@ -136,8 +152,8 @@ function explainProfileStep(scene: Scene, phase: Strategy, target: number, prepa
       expected: 'Check for the grip mark on that profile while the heights stay the same.',
     };
     case 'carry_profile_to_receiver_band': return {
-      why: equal(pattern, receiver) ? `The held profile already has the required heights, ${heights(receiver)}. Move it toward its receiver.`
-        : 'Move the held profile along the preparation route.' + context,
+      why: needs && equal(pattern, receiver) && !probe ? `The held profile has the required heights, ${heights(receiver)}. Carry it to ${station(inRow)} toward its receiver.`
+        : `Carry the profile with heights ${heights(pattern)} to ${station(inRow)}.${context}`,
       expected: `The same profile should be carried to ${station(inRow)}, with its tooth heights unchanged.`,
     };
     case 'fit_carried_profile': return {
@@ -164,9 +180,14 @@ function describeProfileReturn(scene: Scene, next: Scene, confirmed: boolean) {
   if (next.bands.length !== scene.bands.length) return 'The number of visible profiles or receivers changed. SIC must measure the rows again.';
   const arrivals = next.bands.flatMap(({ receiver }, index) => receiverFilled(receiver) && !receiverFilled(scene.bands[index]!.receiver) ? [index] : []);
   if (arrivals.length) return `The cuts disappeared from the ${arrivals.map(station).join(' and ')} receiver.`;
-  if (next.focus !== scene.focus) return scene.held && next.held
-    ? `The grip and profile reached ${station(next.focus)}. The carried tooth heights are ${heights(next.bands[next.focus]!.profile.values)}.`
-    : `The selection moved to ${station(next.focus)}.`;
+  if (next.focus !== scene.focus) {
+    const selected = next.bands[next.focus]!.profile;
+    const unchanged = next.bands.every(({ profile }, index) => equal(profile.box, scene.bands[index]!.profile.box)
+      && equal(profile.values, scene.bands[index]!.profile.values));
+    return scene.held && next.held
+      ? `The grip and profile reached ${station(next.focus)}. The carried tooth heights are ${heights(selected.values)}.`
+      : `The selection moved to ${station(next.focus)}, whose profile has heights ${heights(selected.values)}.${unchanged ? ' All profiles kept their positions and heights.' : ''}`;
+  }
   if (next.held !== scene.held) return next.held ? 'The grip mark appeared on the selected profile.' : 'The grip mark cleared.';
   const from = scene.bands[scene.focus]!.profile.values, to = next.bands[next.focus]!.profile.values;
   if (!equal(from, to)) return `The held profile changed from ${heights(from)} to ${heights(to)}.`;
@@ -327,8 +348,8 @@ export function prepareProfile(scene: Scene, inputs: readonly NativeCommand[], p
     const current = heightMultiset(profile), inverse = complement === null ? null : heightMultiset(complementProfile(profile));
     return multisets.some((wanted, i) => !acquired[i] && (wanted === current || wanted === inverse));
   }
-  const queue: { current: Work; first: Preparation | null; depth: number; nextReceiver: number | null }[] = [
-    { current: workshopState(scene), first: null, depth: 0, nextReceiver: null },
+  const queue: { current: Work; first: Preparation | null; depth: number; nextFit: { receiver: number; depth: number } | null }[] = [
+    { current: workshopState(scene), first: null, depth: 0, nextFit: null },
   ];
   // Until the next fit, inactive profiles do not constrain the carried profile or its tools.
   const searchKey = (work: Work) => JSON.stringify(compareHeights && work.held
@@ -337,11 +358,11 @@ export function prepareProfile(scene: Scene, inputs: readonly NativeCommand[], p
   let probe: Preparation | null = null, progress: Preparation | null = null;
   const startingReceipts = queue[0]!.current.acquired;
   const alreadyAcquired = startingReceipts.filter(Boolean).length;
-  for (const { current, first, depth, nextReceiver } of queue) {
-    const explained = first && nextReceiver !== null ? { ...first, nextReceiver } : first;
+  for (const { current, first, depth, nextFit } of queue) {
+    const explained = first && nextFit ? { ...first, nextReceiver: nextFit.receiver, movesToFit: nextFit.depth } : first;
     if (scene.receiverAnchor && first) {
       const target = current.acquired.findIndex((acquired, index) => acquired && !startingReceipts[index]);
-      if (target >= 0) return { ...first, target, nextReceiver: target };
+      if (target >= 0) return { ...first, target, nextReceiver: target, movesToFit: nextFit?.depth ?? depth };
     }
     if (current.acquired.every(Boolean)) return explained;
     if (canReorder && !progress && first && current.acquired.filter(Boolean).length > alreadyAcquired) progress = explained;
@@ -356,7 +377,7 @@ export function prepareProfile(scene: Scene, inputs: readonly NativeCommand[], p
       if (seen.has(id)) return;
       seen.add(id);
       queue.push({ current: projected, first: prepare(phase, command, target, projected, tool, ordering, complementSupport, inversion), depth: depth + 1,
-        nextReceiver: nextReceiver ?? (phase === 'fit_carried_profile' ? target : null) });
+        nextFit: nextFit ?? (phase === 'fit_carried_profile' ? { receiver: target, depth: depth + 1 } : null) });
     };
     const { focus, held, profiles, acquired } = current;
     for (const [next, ref] of [[focus - 1, 'ACTION1'], [focus + 1, 'ACTION2']] as const) {
@@ -390,7 +411,8 @@ export function prepareProfile(scene: Scene, inputs: readonly NativeCommand[], p
           add('test_framed_profile_tool', transform, target < 0 ? focus : target, { ...current, profiles: changed }, tool,
             undefined, undefined, support);
         } else if (!probe) {
-          probe = prepare('test_framed_profile_tool', transform, focus, current, tool, { support, probe: true, compareHeights: true });
+          probe = { ...prepare('test_framed_profile_tool', transform, focus, current, tool, { support, probe: true, compareHeights: true }),
+            ...(first ? { plannedProbe: { row: focus, heights: profile, compareHeights: true } } : {}) };
         }
         continue;
       }
@@ -416,8 +438,11 @@ export function prepareProfile(scene: Scene, inputs: readonly NativeCommand[], p
         const multiset = heightMultiset(profile);
         const target = needed.findIndex((wanted, i) => !acquired[i] && multisets[i] === multiset && !equal(wanted, profile));
         const compare = compareHeights && complementaryTool.includes(tool);
-        if (target >= 0 || compare) probe = prepare('test_framed_profile_tool', transform, target < 0 ? focus : target, current, tool,
-          { support, probe: true, ...(compare ? { compareHeights: true } : {}) });
+        if (target >= 0 || compare) probe = {
+          ...prepare('test_framed_profile_tool', transform, target < 0 ? focus : target, current, tool,
+            { support, probe: true, ...(compare ? { compareHeights: true } : {}) }),
+          ...(first ? { plannedProbe: { row: focus, heights: profile, compareHeights: compare } } : {}),
+        };
       }
       continue;
     }
@@ -556,7 +581,7 @@ export function createSicVerifyProfileTransfer(): NativeFamily<Proposal> {
         const step = continuation.length > 1 ? continuation[index] : undefined;
         const context = step?.scene ?? scene, prepared = step?.preparation ?? preparation;
         const destination = prepared?.nextReceiver ?? step?.preparation.target ?? target;
-        return { ...explainProfileStep(context, step?.preparation.phase ?? phase, step?.preparation.target ?? target, prepared,
+        return { ...explainProfileStep(context, step?.preparation.phase ?? phase, step?.preparation.target ?? target, actions[index]!, prepared,
           index === 0 ? label : undefined),
         alternatives: compareProfileInputs(context, actions[index]!, inputs, destination, acquired?.toolControl) };
       });

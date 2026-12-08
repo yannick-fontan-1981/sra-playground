@@ -24,8 +24,8 @@ export type SlideBoundary = {
 };
 
 /** Ordered, consecutive body positions are in column/row order. A missing body breaks the track. */
-export function measureSlideBoundary(positions: readonly (NativePoint | null)[], bounds: NativeBox,
-  width: number, height: number, direction: NativePoint, ref: string): SlideBoundary | null {
+export function measureSlideBoundarySample(positions: readonly (NativePoint | null)[], bounds: NativeBox,
+  width: number, height: number, direction: NativePoint) {
   const [left, top, right, bottom] = bounds;
   const columns = (right - left + 1) / width, rows = (bottom - top + 1) / height;
   const [dc, dr] = direction;
@@ -36,15 +36,23 @@ export function measureSlideBoundary(positions: readonly (NativePoint | null)[],
   if (length < 3) return null;
   const normal = (a?: number[] | null, b?: number[] | null) => !!a && !!b
     && a[other] === b[other] && b[axis]! - a[axis]! === sign;
-  const crossed = cells.some((a, index) => {
+  const crossed = cells.findIndex((a, index) => {
     const b = cells[index + 1];
     if (!a || !b || a[other] !== b[other]) return false;
     return a[axis] === (sign > 0 ? length - 1 : 0) && b[axis] === (sign > 0 ? 0 : length - 1)
       && (normal(cells[index - 1], a) || normal(b, cells[index + 2]));
   });
-  return crossed ? { claim_ref: ref, directed_edge_pair_ref: `edge_pair:${dr}:${dc}`,
+  return crossed < 0 ? null : { beforeIndex: crossed, afterIndex: crossed + 1, departure: positions[crossed]!, arrival: positions[crossed + 1]! };
+}
+
+export function measureSlideBoundary(positions: readonly (NativePoint | null)[], bounds: NativeBox,
+  width: number, height: number, direction: NativePoint, ref: string): SlideBoundary | null {
+  if (!measureSlideBoundarySample(positions, bounds, width, height, direction)) return null;
+  const [left, top, right, bottom] = bounds, [dc, dr] = direction;
+  const columns = (right - left + 1) / width, rows = (bottom - top + 1) / height;
+  return { claim_ref: ref, directed_edge_pair_ref: `edge_pair:${dr}:${dc}`,
     playable_origin_row: top, playable_origin_column: left, playable_row_count: rows, playable_column_count: columns,
-    cell_row_pitch: height, cell_column_pitch: width } : null;
+    cell_row_pitch: height, cell_column_pitch: width };
 }
 
 export function slideBoundaryMatches(fact: SlideBoundary, [left, top, right, bottom]: NativeBox, width: number, height: number) {

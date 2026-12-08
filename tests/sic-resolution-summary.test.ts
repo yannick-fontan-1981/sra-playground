@@ -362,9 +362,16 @@ test('a recorded reference board is still available when reviewing an earlier co
         } }] } });
     const history = new ResolutionHistory();
     history.observe({ sessionId, level: 1, sequence: 3, command: 4, completed: false });
-    history.capture(receipt(3, 1, 'compared_chart_return'), plan, [[2, 1, 7, 0]]);
+    const before = [[2, 1, 7, 0]];
+    history.capture(receipt(3, 1, 'compared_chart_return'), plan, before);
+    history.recordEffects(sessionId, [{ level: 1, action: 3, effect: 'The piece reached the next tile.',
+      animation: { frameIndex: 0, bounds: [1, 0, 3, 0], comparison: 'tracked_sites' } }], {
+      action: 3, before, frames: [[[2, 1, 0, 7]]],
+    });
     history.observe({ sessionId, level: 2, sequence: 5, command: 4, completed: false });
-    return history.within(sessionId)[0]?.timeline[0]?.decisionBoard;
+    const review = history.within(sessionId)[0]?.timeline[0];
+    assert.equal(review?.proof?.label, 'Observed comparison');
+    return review?.decisionBoard;
   };
   assert.deepEqual(captureReference(true), {
     rows: [[2, 1, 7, 0]], focus: [{ label: 'Matching marker on the chart', box: [2, 0, 2, 0] }],
@@ -545,6 +552,25 @@ test('a tracked comparison keeps the same labeled locations on both cropped fram
     afterLabel: 'Animation frame 1 from the tested action', before: [[6, 0, 0], [0, 2, 2]], after: [[6, 0, 0], [0, 3, 3]],
     focus: [{ label: 'Control', box: [0, 0, 0, 0] }, { label: 'Passage', box: [1, 1, 2, 1] }],
   });
+});
+
+test('a settled comparison uses the returned board even when the animation differs', () => {
+  const sessionId = 'trial', action = 2, history = new ResolutionHistory();
+  history.observe({ sessionId, level: 1, sequence: action, command: 4, completed: false });
+  const returns = readRecordedResolutionReturns({ sessionId, sequence: action, trace: [{
+    kind: 'sealed_prefix', through_action: action, acquired_actions: 1, recorded_returns: [{
+      action, before: 'trial:epoch:1:revision:2:frame:before', after: 'trial:epoch:1:revision:3:frame:after',
+      effect: 'The settled playing surface stayed the same.',
+      animation: { frameIndex: null, bounds: [0, 0, 1, 0], comparison: 'settled_board',
+        focus: [{ label: 'Playing surface', box: [0, 0, 1, 0] }] },
+    }],
+  }] });
+  const before = [[2, 2]], settled = [[2, 2]];
+  history.recordEffects(sessionId, returns, { action, before, frames: [[[2, 5]]], settled });
+  const proof = history.within(sessionId)[0]?.timeline[0]?.proof;
+  assert.equal(proof?.label, 'Settled comparison');
+  assert.equal(proof?.afterLabel, 'Settled board after the tested action');
+  assert.deepEqual(proof?.after, settled);
 });
 
 test('a winning action can show unchanged sites without treating them as proof of the projected effect', () => {
@@ -849,6 +875,17 @@ test('a finding must belong to the exact action return before it can explain wha
   assert.equal(level?.checks, 1);
   assert.equal(level?.contradictions, 1);
   assert.equal(level?.timeline[0]?.result, correct.observed);
+});
+
+test('a matched plan step can leave part of its visible effect open before the plan finishes', () => {
+  const observation_ref = 'trial:epoch:2:revision:4:frame:board';
+  const observed = 'One rail outline changed position in view. Another position is projected beyond the board.';
+  const native = readNativeResolution({ sessionId: 'trial', sequence: 3, level: 2, lastDecision: 'rail', proposal: null,
+    phase: 'acquired', trace: [{ kind: 'actual_outcome', observation_ref, family: 'rail', index: 1, matched: true,
+      reason: 'visible_positions_matched', observed, experimentVerdict: 'undecided' }] });
+  assert.equal(native?.outcome?.matched, true);
+  assert.equal(native?.outcome?.experimentVerdict, 'undecided');
+  assert.equal(native?.outcome?.observed, observed);
 });
 
 test('completion looks at the disappearing board and keeps the winning condition provisional', () => {

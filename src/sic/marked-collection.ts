@@ -4,12 +4,13 @@ import { programWorld } from '../logos-engine/v6-program-composition-access.ts';
 import { programFullMatch } from '../logos-engine/v6-program-respondent-observations.ts';
 import type { NativeBoardFocus, NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { collectionValues, matchesCollectionEdit, measureCollection } from './collection-experiment.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
 import { programTrialDisplayMatches } from './program-contact-trial.ts';
 import { chooseObservedProgram, chooseRespondentProgram, learnObservedProgram, learnRespondentContext, observedRespondentTurn, verifyObservedProgram, wordBounds,
   type ProgramChoice, type ProgramEdit, type ProgramWitness, type RetainedProgram } from './observed-program-continuation.ts';
-import type { RespondentContext, ScheduledProgramStep } from './respondent-program-planner.ts';
+import type { ProgramBody, RespondentContext, ScheduledProgramStep } from './respondent-program-planner.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
 
 export const markedCollectionId = 'sic_marked_collection';
@@ -101,38 +102,85 @@ function programAlternatives(choice: ProgramChoice, witness: ProgramWitness, ava
   });
 }
 
+function editorPosition([l, t, r, b]: NativeBox) {
+  return boardPixelLocation(Math.floor((l + r) / 2), Math.floor((t + b) / 2));
+}
+
+const stackSite = ([x, y]: readonly number[]) => boardPixelLocation(x!, y!);
+const totalLayers = (stacks: readonly ProgramBody[]) => stacks.reduce((sum, stack) => sum + stack.word.length, 0);
+
+function otherStacksAtStart(choice: ProgramChoice, witness: ProgramWitness, board: NativeRows): ProgramBody[] {
+  return programWorld(board, witness.model).filter(stack => {
+    const bounds = wordBounds(stack, witness.model);
+    return choice.affected.some(box => box.every((value, index) => value === bounds[index]));
+  }) as ProgramBody[];
+}
+
+function layersAtSite(stacks: readonly ProgramBody[], [x, y]: readonly number[]) {
+  return stacks.find(({ base }) => base[0] === x && base[1] === y)?.word.length ?? 0;
+}
+
+function roundPurpose(choice: ProgramChoice) {
+  if (!choice.roundBase || !choice.closedRound) return undefined;
+  const { initialLayers, minimumReduction, editCount } = choice.closedRound;
+  const endingLayers = initialLayers - minimumReduction;
+  const site = stackSite(choice.roundBase);
+  if (!choice.region) return `Run the prepared sequence. The forecast uses ${layerCount(initialLayers)} before editing. It predicts at most ${endingLayers} remaining as the controlled stack returns to ${site}.`;
+  const edit = editCount - (choice.scheduled?.filter(step => step.kind !== 'execute').length ?? 0);
+  return `Edit ${edit} of ${editCount}. Of the sequences checked, this left the fewest layers in its least favorable forecast (${endingLayers} of ${initialLayers}) and returned to ${site} for more edits.`;
+}
+
 function editReason(choice: ProgramChoice, witness: ProgramWitness) {
   if (choice.kind === 'bind_program_bearer') return 'The sequence is empty. This control has produced a measured move before. Adding its mark gives SIC a pattern to look for on the stack that carries the sequence.';
   if (choice.prepareReturnProbe) return 'This instruction reverses the movement already in the sequence. After both run, SIC can compare the other stacks while keeping the same editing site.';
-  if (choice.contactTrial?.pending) return 'The known interaction control is gone and this is the only unfamiliar control. The planned route brings a neighbouring stack within reach, so this addition can test what the new control does.';
-  if (choice.contactTrial?.destination) return 'This known move positions the controlled stack for the contact test with the unfamiliar tile. The effect of the new control remains a hypothesis.';
-  if (choice.roundBase) return choice.kind === 'remove_program_operator'
-    ? 'The next sequence can reduce a neighbouring stack and bring the controlled stack back to this editing site. Removing the top instruction makes room for the required changes.'
-    : 'This addition is part of the chosen round. The model projects a reduction in a neighbouring stack and a return to the same editing site for further changes.';
+  const label = choice.word[0];
+  const move = witness.model.moves.find((item: { label: number }) => item.label === label);
+  const vector = move?.vectors.length === 1 ? move.vectors[0] : undefined;
+  const direction = vector && instructionMovement(vector[0], vector[1]);
+  const site = editorPosition(choice.region!);
+  if (choice.contactTrial?.destination) {
+    const destination = editorPosition(choice.contactTrial.destination);
+    if (choice.contactTrial.pending) return `Add the unfamiliar instruction at ${site}. Running the prepared sequence will test whether a neighbouring stack moves toward the tile at ${destination}.`;
+    const change = direction ? `Add the instruction at ${site} to move the controlled stack ${direction} during the run.`
+      : `Add the instruction at ${site} to prepare the contact.`;
+    return `${change} The planned test asks whether the neighbouring stack can reach the tile at ${destination}. Its effect is still open.`;
+  }
+  if (choice.roundBase) {
+    const edit = choice.kind === 'remove_program_operator' ? 'Remove the top instruction.'
+      : direction ? `Add the move ${direction} for the run.` : `Add the instruction at ${site} for the run.`;
+    return `${edit} ${roundPurpose(choice) ?? 'The planned run is meant to reduce the other stacks and bring the controlled stack back to the editing site.'}`;
+  }
   if (choice.markedTerrain) return 'This edit is part of a sequence that keeps the controlled stack on measured support while approaching the unfamiliar tile with another stack.';
   if (choice.kind === 'remove_program_operator') return 'The existing top instruction differs from the sequence SIC projected. This edit keeps the shared instructions below it.';
-  const label = choice.word[0];
-  const vector = witness.model.moves.find((move: { label: number; vectors: number[][] }) => move.label === label)?.vectors[0];
-  const direction = vector && instructionMovement(vector[0], vector[1]);
-  const effect = label === witness.model.interaction.label ? 'This instruction lets the controlled stack reduce a neighbouring stack on contact.'
-    : `This instruction moves the controlled stack${direction ? ` ${direction}` : ''} toward a neighbouring stack.`;
+  const effect = label === witness.model.interaction.label
+    ? `Add the instruction at ${site} that can reduce a neighbouring stack on contact when run.`
+    : `Add the instruction at ${site} to move the controlled stack${direction ? ` ${direction}` : ''} toward a neighbouring stack during the run.`;
   return effect + commandCost(choice);
 }
 
 function executeReason(choice: ProgramChoice) {
   if (choice.respondentProbe) return 'The two measured moves cancel. SIC can observe what the other stacks do during the run and still be able to edit the sequence from the starting site.';
-  if (choice.contactTrial?.destination) return 'The sequence brings the stacks into the planned contact. Running it can show whether the new instruction moves the neighbouring stack toward the unfamiliar tile.';
-  if (choice.roundBase) return 'The edits are in place. The remaining forecasts agree that the round can reduce a neighbouring stack and return the controlled stack to this editing site.';
+  if (choice.contactTrial?.destination) return `The sequence brings the stacks into contact. Run it to see whether the unfamiliar instruction moves the neighbouring stack toward the tile at ${editorPosition(choice.contactTrial.destination)}.`;
+  if (choice.roundBase) return roundPurpose(choice) ?? 'The remaining forecasts agree on reducing the other stacks and returning to the editing site.';
   if (choice.markedTerrain) return 'The edited sequence can run while keeping the controlled stack on measured support. Check which of the projected reactions to the unfamiliar tiles occurs.';
   if (choice.respondents?.length) return 'The sequence matches the planned instructions. Its projected run accounts for the observed responses of the other stacks.';
   return `The current sequence already approaches and reduces the neighbouring stacks in the model. Running it needs no further edits.${commandCost(choice)}`;
 }
 
-function programEffect(choice: ProgramChoice, observation: boolean, board?: NativeRows, witness?: ProgramWitness) {
+function programEffect(choice: ProgramChoice, observation: boolean, board?: NativeRows, witness?: ProgramWitness, before?: NativeRows) {
   const prefix = observation ? 'SIC found' : 'Look for';
-  if (choice.region) return `${prefix} ${layerCount(choice.word.length)} in the edited sequence.${choice.next ? ' The controlled stack stays at its editing position.' : ''}`;
+  if (choice.region) {
+    const edited = observation ? `The instruction display now has ${layerCount(choice.word.length)}.`
+      : `Check that the instruction display has ${layerCount(choice.word.length)} after the edit.`;
+    const anchor = choice.next && boardPixelLocation(choice.next[0]!, choice.next[1]!);
+    return anchor ? `${edited} The controlled stack ${observation ? 'stayed' : 'should stay'} at its editing position at ${anchor}.` : edited;
+  }
   if (choice.respondentProbe) return `${prefix} the controlled stack back at the editing site.${observation ? '' : ' Compare both the positions and the sequences carried by the other stacks.'}`;
   if (choice.contactTrial?.destination) return `${prefix} a change in the neighbouring stack at or toward the unfamiliar tile. The tile’s effect is open.`;
+  if (!observation && choice.roundBase && choice.closedRound) {
+    const { initialLayers, minimumReduction } = choice.closedRound;
+    return `Check that the controlled stack returns to ${stackSite(choice.roundBase)} and at most ${layerCount(initialLayers - minimumReduction)} remain across the other stacks.`;
+  }
   if (choice.forecast) {
     const counts = choice.forecast.map(({ remaining }) => remaining);
     if (counts.every(remaining => remaining === 0)) return `${prefix} the controlled stack at its projected stop. ${observation
@@ -141,10 +189,42 @@ function programEffect(choice: ProgramChoice, observation: boolean, board?: Nati
       : `the projected counts on the other stacks (${counts.map(layerCount).join(', ')})`}.`;
   }
   if (choice.respondents?.length) {
-    const targets = board && witness ? observedRespondentTurn(choice, witness, board)?.targets : undefined;
+    const turn = board && witness ? observedRespondentTurn(choice, witness, board) : undefined;
     const position = choice.roundBase ? 'the editing site' : 'its projected stop';
-    if (targets) return `SIC found the controlled stack at ${position}. ${targets.length === 0
-      ? 'No other stack was visible in the measured field.' : `The other stacks had the projected layer counts (${targets.map(({ word }) => word.length).join(', ')}).`}`;
+    if (turn) {
+      const { targets } = turn;
+      const controlled = `The controlled stack ${choice.roundBase ? 'returned to its editing site' : 'reached its projected stop'} at ${stackSite(turn.base)}.`;
+      const initial = before && witness ? otherStacksAtStart(choice, witness, before) : undefined;
+      const beforeLayers = initial && totalLayers(initial);
+      const afterLayers = totalLayers(targets);
+      const changed = initial?.filter(stack => layersAtSite(targets, stack.base) !== stack.word.length);
+      const round = choice.closedRound;
+      if (round && beforeLayers !== undefined && beforeLayers !== round.initialLayers) {
+        const difference = changed?.find(stack => {
+          const remaining = layersAtSite(targets, stack.base);
+          return remaining > 0 && remaining < stack.word.length;
+        });
+        const measured = `The forecast used ${layerCount(round.initialLayers)} before editing. SIC counted ${beforeLayers} just before the run and ${afterLayers} at the return.`;
+        const site = difference ? ` At ${stackSite(difference.base)}, ${difference.word.length} layers became ${layersAtSite(targets, difference.base)}.` : '';
+        return `${controlled} ${measured}${site}`;
+      }
+      const totals = beforeLayers !== undefined && beforeLayers !== afterLayers
+        ? ` The other stacks went from ${layerCount(beforeLayers)} to ${layerCount(afterLayers)} in total.` : '';
+      const result = controlled + totals;
+      if (targets.length === 0) return `${result} No other stack was visible in the measured field.`;
+      if (changed?.length === 1) {
+        const source = changed[0]!;
+        const remaining = layersAtSite(targets, source.base);
+        if (remaining > 0) return `${result} At ${stackSite(source.base)}, the stack went from ${layerCount(source.word.length)} to ${layerCount(remaining)}.`;
+        if (targets.length === 1) {
+          const found = targets[0]!;
+          return `${result} No stack remained at ${stackSite(source.base)}. Observed ${layerCount(found.word.length)} at ${stackSite(found.base)}.`;
+        }
+      }
+      if (targets.length > 3) return `${result} SIC measured ${layerCount(afterLayers)} across ${targets.length} other stacks.`;
+      const sites = targets.map(stack => `${layerCount(stack.word.length)} at ${stackSite(stack.base)}`);
+      return `${result} Observed ${new Intl.ListFormat('en').format(sites)}.`;
+    }
     return `${prefix} the controlled stack at ${position} and one of the projected arrangements of the other stacks.`;
   }
   return `${prefix} the recorded pattern on the controlled stack.`;
@@ -198,7 +278,8 @@ function contactReturn(first: NativeRows, frames: readonly NativeRows[], witness
 async function programProposal(observation: NativeObservation, rows: NativeRows, witness: ProgramWitness, choice: ProgramChoice): Promise<Proposal> {
   const ref = observation.observation_ref, parent = 'G_official_completion';
   const evidence: [string, ...string[]] = [ref, ...witness.evidence.filter(value => value !== ref)];
-  const label = choice.contactTrial?.destination ? 'Test whether the new operator moves a neighbouring piece toward the unfamiliar tile'
+  const label = choice.contactTrial?.destination ? choice.region ? 'Prepare an instruction for the contact test'
+    : 'Test whether the new instruction moves a neighbouring stack toward the unfamiliar tile'
     : choice.roundBase ? choice.kind === 'run_verified_program'
       ? 'Compare the respondent turns and verify the return to the editing site'
       : 'Prepare a round that reduces a respondent stack and returns to the editing site'
@@ -307,7 +388,7 @@ export function createSicMarkedCollection(): NativeFamily<Proposal> {
       const admitted = index === 0 && proposal.binding?.observation_ref === observation.observation_ref;
       return { admitted, reason: admitted ? 'marked_collection_bound' : 'marked_collection_changed' };
     },
-    after(proposal, _index, before, after, _first, second) {
+    after(proposal, _index, before, after, first, second) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true,
         reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
       if (proposal.followUp && state.program) {
@@ -315,7 +396,7 @@ export function createSicMarkedCollection(): NativeFamily<Proposal> {
         const matched = before.level_epoch === after.level_epoch && verifyObservedProgram(choice, state.program, second);
         return { matched, seal_prefix: true, reason: !matched ? 'program_projection_contradicted' : choice.respondentProbe
           ? 'bearer_returned_to_the_editing_site' : 'program_projection_confirmed',
-          observed: matched ? programEffect(choice, true, second, state.program) : 'The return differs from the projected edit or stack arrangement. SIC stopped this sequence to reassess.' };
+          observed: matched ? programEffect(choice, true, second, state.program, first) : 'The return differs from the projected edit or stack arrangement. SIC stopped this sequence to reassess.' };
       }
       const matched = proposal.expected ? matchesCollectionEdit(second, proposal.expected) : null;
       return { matched, seal_prefix: true, reason: matched === null ? 'observe_edited_collection_effect'
@@ -347,7 +428,7 @@ export function createSicMarkedCollection(): NativeFamily<Proposal> {
           } else if (choice) {
             const proof = programReturns(first, frames, local.program, choice);
             if (proof) return { events: [], resolutionCompletion: proof,
-              reviewEvidence: programEffect(choice, true, proof.frameIndex == null ? undefined : frames[proof.frameIndex], local.program) };
+              reviewEvidence: programEffect(choice, true, proof.frameIndex == null ? undefined : frames[proof.frameIndex], local.program, first) };
           }
         }
         return { events: [] };
@@ -362,6 +443,13 @@ export function createSicMarkedCollection(): NativeFamily<Proposal> {
           ...(retained ? { retained } : {}), ...(choice.scheduled ? { scheduled: choice.scheduled } : {}),
           ...(respondents ? { respondents, program: { ...local.program, evidence: [...local.program.evidence, ...respondents.evidence] } } : {}) };
         if (choice.roundBase && !choice.scheduled?.length) delete state.scheduled;
+        if (matched && choice.region) {
+          const focus = [{ label: 'Edited instruction display', box: choice.display.member_box },
+            { label: 'Clicked control', box: choice.region },
+            ...(choice.actor ? [{ label: 'Controlled stack on the editing square', box: choice.actor }] : [])];
+          const proof = observedTrackedRegions(frames, second, focus);
+          return { events: [], ...(proof ? { resolutionAnimation: proof } : {}) };
+        }
         if (respondents && choice.respondentProbe && choice.actor) {
           const { origin, next } = choice.respondentProbe;
           const dx = next[0]! - origin[0]!, dy = next[1]! - origin[1]!;
@@ -371,6 +459,10 @@ export function createSicMarkedCollection(): NativeFamily<Proposal> {
             && !programFullMatch(frame, local.program!.model, origin, choice.word));
           return { events: [], reviewEvidence: 'The animation also matched the other stacks and showed the order in which they responded. SIC uses that order to project later runs.',
             ...(witness?.frameIndex != null ? { resolutionAnimation: { frameIndex: witness.frameIndex, bounds } } : {}) };
+        }
+        if (matched && choice.respondents?.length) {
+          const proof = programReturns(first, frames ?? [], local.program, choice);
+          if (proof) return { events: [], resolutionAnimation: proof };
         }
         return { events: [] };
       }

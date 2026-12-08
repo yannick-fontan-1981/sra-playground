@@ -7,7 +7,8 @@ type Workshop = { marker: number; places: NativePoint[]; slots: number[]; fuel: 
 export type WorkshopLayout = { rooms: Workshop[]; materials: number[]; unit: number };
 export type WorkshopState = { stock: number[][]; workers: number[]; hot: boolean[] };
 type Work = { input: number; kind: 'burn' | 'rewrite' | 'move'; target: number };
-export type WorkshopTurn = { jobs: (Work | null)[]; expected: WorkshopState };
+type PreparedWorkshopTurn = { jobs: (Work | null)[]; expected: WorkshopState };
+export type WorkshopTurn = PreparedWorkshopTurn & { search?: { turns: number; favoredRemainingWork: boolean } };
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const tile = (rows: NativeRows, [x, y]: NativePoint, unit: number) =>
   rows.slice(y, y + unit).flatMap(line => line.slice(x, x + unit));
@@ -85,7 +86,7 @@ export function planWorkshopTurn(layout: WorkshopLayout, start: WorkshopState, m
       }
     }
   }
-  type Node = { state: WorkshopState; depth: number; first?: WorkshopTurn };
+  type Node = { state: WorkshopState; depth: number; first?: PreparedWorkshopTurn };
   type PendingNode = Node & { estimate: number; work: number };
   let pending = new Map<number, PendingNode[]>(), prioritizeRemaining = false;
   const seen = new Map<string, number>();
@@ -127,7 +128,9 @@ export function planWorkshopTurn(layout: WorkshopLayout, start: WorkshopState, m
     const best = Math.min(...pending.keys()), bucket = pending.get(best)!, node = bucket.pop()!;
     if (!bucket.length) pending.delete(best);
     const { stock, workers, hot } = node.state;
-    if (node.first && stock.every(counts => counts.every(n => n === 0))) return node.first;
+    if (node.first && stock.every(counts => counts.every(n => n === 0))) return {
+      ...node.first, search: { turns: node.depth, favoredRemainingWork: prioritizeRemaining },
+    };
     if (node.depth >= maxTurns || seen.get(key(node.state)) !== node.depth) continue;
     const options = workers.map(r => {
       const room = rooms[r]!, result: (Work | null)[] = [null];

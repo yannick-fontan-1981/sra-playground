@@ -271,6 +271,7 @@ const full = (rows: NativeRows, basin: Basin): boolean => {
 };
 const quantity = (n: number, unit: string) => `${n} ${unit}${n === 1 ? '' : 's'}`;
 const position = ([x, y]: NativePoint) => `column ${x + 1}, row ${y + 1}`;
+const boxPosition = ([left, top, right, bottom]: NativeBox) => position([Math.floor((left + right) / 2), Math.floor((top + bottom) / 2)]);
 const receiverStates = (rows: NativeRows, layout: SupplyLayout) =>
   layout.receivers.map(basin => ({ basin, open: open(rows, basin.gate, layout), full: full(rows, basin) }));
 
@@ -343,8 +344,9 @@ export function chooseSupplyCommand(rows: NativeRows, layout: SupplyLayout): Exp
     const { gate, peers } = layout.inlet, enabled = open(rows, gate, layout);
     if (enabled === null || peers.some(peer => open(rows, peer, layout) !== false)) return null;
     if (!enabled) return { kind: 'open_relay', target: gate, explanation: {
-      why: 'The inlet linked to storage is closed and the other inlet branches are already isolated.',
-      expected: 'The selected inlet opens while the other branches stay isolated.',
+      why: `Open the inlet at ${position(gate.point)} to prepare a transfer into storage at ${boxPosition(layout.relay.box)}.${peers.length
+        ? peers.length === 1 ? ' The other inlet branch is already isolated.' : ` The other ${quantity(peers.length, 'inlet branch')} are already isolated.` : ''}`,
+      expected: 'Check that this inlet opens, its peer branches stay closed and the source and storage retain their current contents.',
     } };
   }
   if (!layout.stored && !layout.buffered) {
@@ -459,7 +461,14 @@ export function reviewSupplyReturn(choice: SupplyChoice, layout: SupplyLayout, b
     const close = choice.kind === 'close_loss' || choice.kind === 'protect_receiver';
     const receiver = layout.receivers.find(basin => sameBox(basin.gate.bbox, choice.target.bbox));
     if (receiver) focus.push({ label: 'Receiver contents', box: receiver.box });
-    pieces.push(`The access at ${position(choice.target.point)} ${close ? 'closed' : 'opened'} and the measured contents stayed in place.`);
+    const inlet = choice.kind === 'open_relay' && !layout.stored && layout.buffered ? layout.inlet : undefined;
+    if (inlet && !layout.stored) {
+      const [source] = countShift(layout.stock.box, layout.stock.palette);
+      const [empty] = countShift(layout.relay.box, layout.relay.empty);
+      focus.push({ label: 'Inlet relay', box: inlet.box }, { label: 'Storage contents', box: layout.relay.box },
+        { label: 'Source contents', box: layout.stock.box });
+      pieces.push(`The inlet at ${position(choice.target.point)} opened. Storage at ${boxPosition(layout.relay.box)} still has ${quantity(empty, 'empty pixel')}, and ${quantity(source, 'pixel')} of material remained at the source. The other receiver contents stayed in place.`);
+    } else pieces.push(`The access at ${position(choice.target.point)} ${close ? 'closed' : 'opened'} and the measured contents stayed in place.`);
   } else {
     const source = choice.kind === 'release_store' ? choice.store : !layout.stored ? layout.stock : undefined;
     if (source) {

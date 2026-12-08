@@ -18,6 +18,7 @@ import {
   type RelayPlatform,
 } from './observed-relay-plan.ts';
 import {
+  type NativeBoardFocus,
   type NativeBox,
   type NativeReturnAnimation,
   type NativeCommand,
@@ -40,6 +41,7 @@ import {
   type TransportMemory,
   type TransportStep,
   type TransportForecast,
+  sameSites,
 } from './transport-observations.ts';
 import {
   reflectedControlAccess,
@@ -81,7 +83,7 @@ import { isolatesControlChange } from './control-contrast.ts';
 import { orderEffectOffers, recordEffectUsefulness, revisitedEffect, type EffectUsefulnessMemory } from './effect-usefulness.ts';
 import { minimumAssignment } from './minimum-assignment.ts';
 import { planConditionalAccess } from './access-policy.ts';
-import { measuredJointMotion, observeCoverage, readCoverage, registerCoverage, type Coverage } from './controlled-coverage.ts';
+import { coverageGateChanged, measuredJointMotion, observeCoverage, readCoverage, registerCoverage, type Coverage } from './controlled-coverage.ts';
 import { proposeCoverage } from './plan-controlled-coverage.ts';
 import { recordTransition, repeatedReturns, reviseSubgoal, type TransitionMemory } from './subgoal-revision.ts';
 import {
@@ -121,6 +123,7 @@ type Direction = {
   axis: Point;
   evidence: string;
 };
+type CalibrationMove = { actor: number; command: string; from: Cell; to: Cell; evidence: string };
 // Capacity is the length of a witnessed displacement, a lower bound.
 type Role = {
   moved: boolean;
@@ -225,6 +228,7 @@ type History = {
   epoch: number;
   shape?: Shape;
   directions: Direction[];
+  lastCalibrationMove?: CalibrationMove;
   roles: Record<number, Role>;
   selections: Record<number, string>;
   transfer?: RoleTransfer;
@@ -467,9 +471,11 @@ type Offer = {
   testsAccessTo?:AccessTrial[];
   gateTrial?:GateTrial;
   measureGate?:PendingGate;
+  controlCheck?: { control: Cell; passage: Cell };
   battery?: BatteryDecision;
   phaseContrast?: boolean;
-  calibration?: { mark: number | null; firstEligible: boolean };
+  calibration?: { mark: number | null; firstEligible: boolean; reversal?: CalibrationMove };
+  plannedAlignment?: TransferAlignment;
   repeatedEffect?: string[];
   access?: AccessPlan;
   alignment?: TransferAlignment;
@@ -490,6 +496,7 @@ type Path = {
   route: Step[];
 };
 const cardinal: readonly Point[] = [[0,-1], [0,1], [-1,0], [1,0]];
+const oppositeDirectionLabel: Readonly<Record<string, string>> = { ACTION1: 'ACTION2', ACTION2: 'ACTION1', ACTION3: 'ACTION4', ACTION4: 'ACTION3' };
 const key = (p: Point): Cell => p.join(',');
 const point = (cell: Cell): Point => cell.split(',').map(Number) as unknown as Point;
 const next = (cell: Cell, [dx,dy]: Point): Cell => {
@@ -1477,12 +1484,12 @@ function pairedTransfer(scene: Scene, h: History, o: NativeObservation): Offer |
   const routes=scene.actors.map(actor=>walks(scene,h,actor));
   const offers:Offer[]=[];
   const active=scene.active;
-  const add=(actor:Actor, steps:Step[], kind:string, score:number, test?:string,target?:Cell)=>{
+  const add=(actor:Actor, steps:Step[], kind:string, score:number, test?:string,target?:Cell, plannedAlignment?:TransferAlignment)=>{
     const selection=actor.ink!==active.ink;
     if(!steps.length||selection&&h.guarded.includes(JSON.stringify([active.ink,active.cell,'ACTION6',actor.ink])))return;
     const switchStep:Step={action:address(actor.cell,h.shape!),from:active.cell,actor:active.ink,select:actor.ink};
     offers.push({ink:actor.ink,steps:selection?[switchStep,...steps]:steps,kind,score:score-steps.length-(selection?4:0),
-      ...(test?{test}:{}),...(target?{target}:{})});
+      ...(test?{test}:{}),...(target?{target}:{}),...(plannedAlignment ? { plannedAlignment } : {})});
   };
   const ready=pairs.every(pair=>pair.mirror===pair.placement && scene.actors.some(actor=>actor.cell===pair.stance)
     && scene.tiles.get(pair.destination)?.preview);
@@ -1514,7 +1521,7 @@ function pairedTransfer(scene: Scene, h: History, o: NativeObservation): Offer |
           if(!scene.tiles.get(movedMirror)?.passable&&!portable(scene.tiles.get(movedMirror)))continue;
           const test=JSON.stringify([actor.ink,stance,dir.action,pair.mirror,tileKey(tile)]);
           if(!h.guarded.includes(test))add(actor,[...route,{action:command(dir.action),from:stance,actor:actor.ink,
-            tile:tileKey(scene.tiles.get(pair.mirror))}],'prepare_transfer_by_moving_reflector',650,test,pair.mirror);
+            tile:tileKey(scene.tiles.get(pair.mirror))}],'prepare_transfer_by_moving_reflector',650,test,pair.mirror,pair);
         }
       }
       continue;
@@ -1523,7 +1530,7 @@ function pairedTransfer(scene: Scene, h: History, o: NativeObservation): Offer |
       for(const [index,actor] of scene.actors.entries()){
         if(pairs.some(other=>other!==pair&&other.stance===actor.cell))continue;
         const route=routes[index]!.get(pair.stance)?.route;
-        if(route) add(actor,route,'occupy_stance_for_joint_transfer',550);
+        if(route) add(actor,route,'occupy_stance_for_joint_transfer',550,undefined,undefined,pair);
       }
     }
   }
@@ -2160,7 +2167,10 @@ function draft(scene: Scene, h: History, o: NativeObservation): Offer[] {
         if(direction || h.guarded.includes(test)) continue;
         const offer = add([{action:command(action),from:actor.cell,actor:actor.ink}],'calibrate_actor_action', (h.directions.length<4?520:0)+(!role?.moved?30:0),test);
         if (!offer) continue;
-        offer.calibration = { mark: actor.marker, firstEligible };
+        const last = h.lastCalibrationMove;
+        const reversal = last?.evidence === o.observation_ref && last.actor === actor.ink && last.to === actor.cell
+          && oppositeDirectionLabel[last.command] === action ? last : undefined;
+        offer.calibration = { mark: actor.marker, firstEligible, ...(reversal ? { reversal } : {}) };
         firstEligible = false;
       }
     }
@@ -3048,7 +3058,8 @@ function proposeUnmeasuredPhase(scene:Scene,h:History,o:NativeObservation,fronti
   if(pending&&scene.active.cell===pending.control){
     const departure=[...walks(scene,h,scene.active).values()].find(path=>path.route.length===1)?.route[0];
     if(departure)return {ink:scene.active.ink,steps:[{...departure,testedPhaseRelease:pending.control}],
-      kind:'verify_distant_response_on_releasing_control',score:401,evidence:[pending.reference]};
+      kind:'verify_distant_response_on_releasing_control',score:401,evidence:[pending.reference],
+      controlCheck: { control: pending.control, passage: pending.gate }};
   }
   const route=frontier.find(offer=>offer.kind==='test_reachable_pressure_composition'&&offer.target
     &&!ownPlatforms.has(offer.target)&&!h.testedPhaseControls?.[offer.target]);
@@ -3437,7 +3448,7 @@ function revisionGateTrial(scene:Scene,h:History):Offer|undefined{
       const steps=actor.ink===scene.active.ink
         ?[{...depart,revisionGate:{control,gate,key}}]
         :[actorSwitch(scene,h,actor)];
-      return {ink:actor.ink,steps,kind:'test_gate_response_after_repeated_route',score:330};
+      return {ink:actor.ink,steps,kind:'test_gate_response_after_repeated_route',score:330,controlCheck:{control,passage:gate}};
     }
   }
 }
@@ -3464,7 +3475,8 @@ function measureIndependentControls(scene: Scene, h: History, o: NativeObservati
       const steps: Step[] = actor.ink === scene.active.ink
         ? [...route.slice(0, -1), {...last, revisionGate: {control, gate: needed[0], key: test, measurePress:true}}]
         : [actorSwitch(scene, h, actor)];
-      offers.push({ink:actor.ink, steps, kind:'measure_effect_of_independent_control', score:400-route.length});
+      offers.push({ink:actor.ink, steps, kind:'measure_effect_of_independent_control', score:400-route.length,
+        controlCheck: { control, passage: needed[0] } });
     }
   }
   return offers.sort((a,b)=>b.score-a.score)[0];
@@ -4187,7 +4199,7 @@ function describeCalibrationReturn(observation: NativeObservation, before: Actor
   if (after.cell !== before.cell) return `The ${piece} moved from ${boardSquare(before.cell)} to ${boardSquare(after.cell)}.`;
   const position = `The ${piece} stayed at ${boardSquare(after.cell)}.`;
   if (before.marker !== after.marker) return `${position} Its selection mark changed.`;
-  return `${position} This trial leaves its movement direction open.`;
+  return `${position} Its selection mark also stayed the same. The trial gives SIC no movement direction for this command.`;
 }
 
 type AccessPlan = { readonly source: NativeBox; readonly footing: NativeBox; readonly landing: NativeBox; readonly evidence: string;
@@ -4279,6 +4291,81 @@ function describeBatteryStep(trial: BatteryDecision, step: Step, actor: string) 
   return { ...test, why: test.why + recovery + counter, mode: 'measurement', evidence: trial.evidence };
 }
 
+function projectedLoadChange(step: Step) {
+  if (step.reflectorMove) return { from: [step.reflectorMove.from], to: [step.reflectorMove.to] };
+  if (step.cargoReceipt) return { from: [step.cargoReceipt.from], to: [step.cargoReceipt.to] };
+  if (!step.loads) return undefined;
+  const { from, to, support } = step.loads;
+  const released = from.filter(cell => !to.includes(cell));
+  const occupied = to.filter(cell => !from.includes(cell));
+  if (support) occupied.push(support);
+  return released.length || occupied.length ? { from: released, to: occupied } : undefined;
+}
+
+const weightControl = (offer: Offer) => offer.kind === 'place_weight_for_shared_gate' || offer.kind === 'hold_relay_gate_with_observed_load'
+  ? offer.target : undefined;
+
+function controlPassage(control: Cell, h: History) {
+  const held = h.loadHeldGate;
+  if (held?.control === control) return { sites: [held.site], evidence: held.evidence };
+  const effects = Object.entries(h.revisionGateLaws ?? {}).filter(([, law]) =>
+    law.control === control && !law.closedWhenPressed && !law.provisional);
+  if (effects.length) return { sites: effects.map(([site]) => site as Cell), evidence: effects.flatMap(([, law]) => law.evidence) };
+  const accent = h.switches[control];
+  return { sites: Object.entries(h.gates).filter(([, gate]) => gate.accent === accent).map(([site]) => site as Cell), evidence: [] };
+}
+
+function objectRouteExplanation(offer: Offer, step: Step, index: number, actor: string, h: History) {
+  const projected = projectedLoadChange(step);
+  const control = weightControl(offer);
+  const passage = control ? controlPassage(control, h) : undefined;
+  const later = projected ? undefined : offer.steps.slice(index + 1).find(candidate => projectedLoadChange(candidate));
+  const contact = later && projectedLoadChange(later);
+  const positions = (cells: readonly Cell[]) => cells.slice(0, 3).map(boardSquare).join(' and ');
+  const source = projected?.from[0] ?? contact?.from[0];
+  const destination = projected?.to[0] ?? contact?.to[0];
+  const focus = h.shape && (source || control) ? [
+    actorCellFocus(h.shape, step.from, 'Controlled piece'),
+    ...(source ? [actorCellFocus(h.shape, source, 'Object before the projected move')] : []),
+    ...(destination ? [actorCellFocus(h.shape, destination, 'Projected object position')] : []),
+    ...(control && control !== destination ? [actorCellFocus(h.shape, control, 'Control the plan aims to hold')] : []),
+  ] : undefined;
+  const visual = focus?.length ? { boardFocus: focus, retainDecisionBoard: true } : {};
+  const controlledPassage = passage?.sites.length === 1 ? `the passage at ${boardSquare(passage.sites[0]!)}` : 'the passage';
+  const target = offer.target && boardSquare(offer.target);
+  const objective = control ? (passage?.evidence.length
+    ? ` The earlier test links this control at ${boardSquare(control)} to ${controlledPassage}. The plan uses an object to hold the control while the pieces move elsewhere.`
+    : ` The plan puts an object on the control at ${boardSquare(control)} to test whether that can make ${controlledPassage} available.`)
+    : !target ? ''
+      : offer.kind === 'test_independent_pressure_before_transport'
+        ? ` This prepares a test at the unoccupied control at ${target} to see which route it affects.`
+        : offer.kind === 'prepare_actor_and_load_path_to_linked_control'
+          ? ` The plan prepares the piece to stand at ${target}, the position projected for the transfer.`
+          : offer.kind === 'align_reflector_with_occupied_control'
+            ? ` The diagonal piece is being aligned for a transfer from the occupied control at ${target}.` : '';
+  const landing = step.to && boardSquare(step.to);
+  const actorCheck = landing ? `Check that the ${actor} reaches ${landing}.` : `Check the ${actor}’s position.`;
+  const evidence = passage?.evidence;
+  const cite = evidence?.length ? { evidence, primaryEvidence: evidence.at(-1) } : {};
+  if (projected) {
+    const { from, to } = projected;
+    const single = from.length === 1 && to.length === 1;
+    const change = step.loads?.support ? `use a movable object to make a foothold at ${boardSquare(step.loads.support)}`
+      : single ? `move the object from ${positions(from)} to ${positions(to)}`
+      : from.length && to.length ? `clear the tracked objects from ${positions(from)} and occupy ${positions(to)}`
+        : from.length ? `move the tracked object away from ${positions(from)}` : `put an object at ${positions(to)}`;
+    const check = single && !step.loads?.support
+      ? `Compare the object’s appearance at ${positions(from)} and ${positions(to)}.`
+      : 'Compare which of the projected object positions changed and what now occupies them.';
+    return { why: `This command is projected to ${change}.${objective}`, expected: `${actorCheck} ${check}`, ...cite, ...visual };
+  }
+  const approach = contact?.from.length === 1 && later
+    ? `From ${boardSquare(later.from)}, the ${actor} can try moving the object at ${boardSquare(contact.from[0]!)}. This command approaches that position.`
+    : landing ? `Move the ${actor} to ${landing} along the planned route.` : `Continue the route with the ${actor} selected.`;
+  return { why: approach + objective,
+    expected: `${actorCheck} Check that the movable objects stay on their recorded squares during this move.`, ...cite, ...visual };
+}
+
 function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index: number, h: History) {
   if (offer.kind === 'test_exchange_from_isolated_region') {
     const exchange = offer.steps.at(-1)?.cargoReceipt;
@@ -4368,8 +4455,12 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
     if (keepsOpen) return {
       why: `Fill the remaining control and see whether the passage at ${gate} changes when all the matching controls are occupied.`,
       expected: `Check whether the movable pieces reach ${plan.expected.pieces.map(square).join(' and ')} and whether the passage changes.` };
+    const placed = changedPieces.map(square).join(' and ');
+    const projection = changedPieces.length === 1
+      ? `The model projects that one movable piece will reach ${placed}.`
+      : `The model projects movable pieces at ${placed}.`;
     return {
-      why: changedPieces.length ? `The measured interaction can move a piece toward the controls at ${targets}. This step places it at ${changedPieces.map(square).join(' and ')}.`
+      why: changedPieces.length ? `${projection} This placement prepares the controls at ${targets}, which the plan aims to hold together.`
         : `Reach ${to} to line up the next placement on the controls at ${targets}.`,
       expected: `Check the selected piece at ${to} and the movable pieces at ${plan.expected.pieces.map(square).join(' and ')}.` };
   }
@@ -4413,19 +4504,71 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
       revision: { observationRef: offer.alternativeTo.evidence, explanation: 'The new plan takes a different sequence of commands before the unverified step.' },
     };
   }
+  if (step.loadHeldTrial) {
+    const { cargo, landing } = step.loadHeldTrial;
+    return { mode: 'measurement',
+      why: `A measured push can put the object at ${boardSquare(cargo)} onto the marked square at ${boardSquare(landing)}. That mark resembles a control seen earlier. Check whether an object can hold it and change a distant passage.`,
+      expected: `Compare the object’s appearance at ${boardSquare(landing)} and look for a passage that changes away from the contact.`,
+      ...(offer.evidence?.length ? { evidence: offer.evidence, primaryEvidence: offer.evidence[0] } : {}) };
+  }
+  if (offer.kind === 'measure_gate_retained_after_actor_leaves' && h.loadHeldGate && landing) {
+    const { control, site, evidence } = h.loadHeldGate;
+    const shape = h.shape;
+    return { mode: 'measurement', purpose: 'Check whether the object holds the passage open',
+      why: `An earlier push put an object on the control at ${boardSquare(control)} and the passage at ${boardSquare(site)} opened. The ${actor} can take a measured step to ${landing}, farther from the control, to test whether the object keeps the passage open as the piece moves away.`,
+      expected: `Check the ${actor} at ${landing}, the object on the control and the open appearance of the passage.`,
+      evidence, primaryEvidence: evidence.at(-1),
+      ...(shape ? { boardFocus: [actorCellFocus(shape, step.from, 'Piece before moving away'),
+        actorCellFocus(shape, control, 'Control occupied by an object'),
+        actorCellFocus(shape, site, 'Passage that opened after the push')], retainDecisionBoard: true } : {}) };
+  }
+  if (step.testedPhaseRelease && offer.controlCheck && landing) {
+    const { control, passage } = offer.controlCheck;
+    return { mode: 'measurement',
+      why: `The passage at ${boardSquare(passage)} changed when the piece occupied the control at ${boardSquare(control)}. Releasing that control tests whether the passage changes back.`,
+      expected: `Check the ${actor} at ${landing} and compare the passage with its appearance while the control was held.`,
+      ...(offer.evidence?.length ? { evidence: offer.evidence, primaryEvidence: offer.evidence[0] } : {}) };
+  }
+  if (offer.kind === 'test_gate_response_after_repeated_route' && offer.controlCheck) {
+    const { control, passage } = offer.controlCheck;
+    const site = boardSquare(control), opening = boardSquare(passage);
+    return step.select !== undefined ? {
+      why: `The ${actor} is on the control at ${site}, which shares a color with the passage at ${opening}. Select this piece so it can release the control.`,
+      expected: `Check that the selection mark moves to the ${actor} while both pieces stay in place.`,
+    } : {
+      mode: 'measurement',
+      why: `The control at ${site} and the passage at ${opening} share a color. Move off the control to test whether releasing it changes this passage.`,
+      expected: `Check the ${actor} at ${landing ?? site} and compare the passage with its appearance while the control was held.`,
+    };
+  }
+  if (offer.controlCheck && !step.revisionGate) {
+    const { control, passage } = offer.controlCheck;
+    const aim = `The mark at ${boardSquare(control)} shares a color with the passage at ${boardSquare(passage)}. SIC needs to test whether occupying the mark changes that passage.`;
+    const selection = step.select === undefined ? h.selections[step.actor] : undefined;
+    return { why: `${aim} ${step.select !== undefined ? `Select the ${actor} to approach the mark.`
+      : `Move the ${actor} along the route toward the mark.`}`,
+      expected: step.select !== undefined ? `Look for the selection mark on the ${actor}.`
+        : `Check the ${actor} at ${landing ?? boardSquare(control)} before the control test.`,
+      ...(selection ? { evidence: [selection], primaryEvidence: selection } : {}) };
+  }
   if (step.exchangeTrial) return {
     mode: 'measurement',
     why: 'The previous command made two distant patterns trade places while the selected piece and the nearby object stayed in place. Repeat the command once from the same square to check whether it reverses that exchange.',
     expected: 'Both patterns should return to their original squares. The selected piece should stay where it is.',
   };
-  if (step.select !== undefined) return {
-    why: offer.kind === reflectedControlAccess
-      ? `The reflection put the first piece across the gap. Select the ${actor}, whose exchange can use that position to reach the other side.`
-      : offer.kind === reserveSpanApproach
-        ? `Both pieces can now reach the same region. Select the ${actor}, whose push can prepare a weight for a foothold beside the possible crossing.`
-      : actorSelectionReason(offer, index, actor, h),
-    expected: 'Look for the selection mark on the ' + actor + ' while the pieces stay where they are.',
-  };
+  if (step.select !== undefined) {
+    const control = weightControl(offer);
+    const pressure = control ? controlPassage(control, h) : undefined;
+    return {
+      why: offer.kind === reflectedControlAccess
+        ? `The reflection put the first piece across the gap. Select the ${actor}, whose exchange can use that position to reach the other side.`
+        : offer.kind === reserveSpanApproach
+          ? `Both pieces can now reach the same region. Select the ${actor}, whose push can prepare a weight for a foothold beside the possible crossing.`
+          : actorSelectionReason(offer, index, actor, h),
+      expected: 'Look for the selection mark on the ' + actor + ' while the pieces stay where they are.',
+      ...(pressure?.evidence.length ? { evidence: pressure.evidence, primaryEvidence: pressure.evidence.at(-1) } : {}),
+    };
+  }
   if (step.clearLinkedObstruction !== undefined) return {
     why: `The occupied control at ${boardSquare(step.from)} is linked to the obstructed square at ${boardSquare(step.clearLinkedObstruction)}. Moving its occupant away tests whether the obstruction depends on the control.`,
     expected: `Check that the ${actor} leaves the control${landing ? ` for ${landing}` : ''}. Compare the object and the surface at ${boardSquare(step.clearLinkedObstruction)} after the change.`,
@@ -4485,9 +4628,15 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
     const choice = calibration?.firstEligible
       ? `${input} comes first in the available input order among commands whose movement is still unmeasured and which SIC can test here.`
       : `SIC tries ${input} to measure how this piece responds from its current square.`;
+    const reversal = calibration?.reversal;
+    const previous = reversal && (observedCommandLabel(reversal.command) ?? 'The previous command');
     return { mode: 'measurement',
-      why: `${cue} ${choice}`,
-      expected: `Watch where the ${actor} goes, or whether its selection mark changes while it stays put.`,
+      why: `${cue} ${choice}${reversal ? ` ${previous} moved the piece here from ${boardSquare(reversal.from)}. The opposite command label gives SIC a return to test.` : ''}`,
+      expected: reversal ? `Check whether the ${actor} returns to ${boardSquare(reversal.from)}. If it stays in place, check its selection mark.`
+        : `Compare the ${actor} and its selection mark. The command could move the piece, change the mark or leave both as they are.`,
+      ...(h.shape ? { boardFocus: [actorCellFocus(h.shape, step.from, 'Piece and selection mark under test'),
+        ...(reversal ? [actorCellFocus(h.shape, reversal.from, 'Earlier position to test revisiting')] : [])], retainDecisionBoard: true } : {}),
+      ...(reversal ? { primaryEvidence: reversal.evidence } : {}),
       ...(verifyMovement ? { evidence: [selection] } : {}),
     };
   }
@@ -4503,10 +4652,14 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
     why: 'The plan predicts that one interaction can move several pieces. That is worth checking before planning their routes separately.',
     expected: 'Check the landing position of each piece involved in the transfer.',
   };
-  if (step.loads || step.cargoReceipt || step.reflectorMove) return {
-    why: 'The selected piece is in position to try moving an object the next part of the plan depends on.',
-    expected: 'Compare where the selected piece and the object end up. Check that the object leaves its original position.',
-  };
+  if (step.loads || step.cargoReceipt || step.reflectorMove) return objectRouteExplanation(offer, step, index, actor, h);
+  if (offer.kind === 'release_tested_relay_control' && landing) {
+    const passage = controlPassage(step.from, h);
+    return { why: `Move the ${actor} off the control at ${boardSquare(step.from)} to test what changes when the control is released.`,
+      expected: `Check the ${actor} at ${landing} and compare ${passage.sites.length === 1
+        ? `the passage at ${boardSquare(passage.sites[0]!)}` : 'the nearby passages'} after the control is released.`,
+      ...(passage.evidence.length ? { evidence: passage.evidence } : {}) };
+  }
   if (step.circuitTrial !== undefined || step.pressureTrial || step.controlTransfer) return {
     why: 'SIC can reach the marked control and change what occupies it. This tests a possible link with a blocked route.',
     expected: 'Check which piece holds the mark and whether a passage changes.',
@@ -4521,13 +4674,30 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
     };
   }
   if (offer.kind === 'verify_visible_transport_destination') {
-    const mirror = offer.alignment?.mirror;
+    const mirror = offer.alignment?.mirror, site = step.to ?? offer.target;
+    const origin = boardSquare(step.from), predicted = site ? boardSquare(site) : undefined;
+    const fromHere = predicted
+      ? `The visible outline at ${predicted} suggests a transfer from ${origin}. Test whether the ${actor} reaches it.`
+      : `The visible outline suggests a landing from ${origin}. Test whether the ${actor} reaches the outlined square.`;
     return {
-      why: mirror && step.to
-        ? `The visible outline at ${boardSquare(step.to)} matches the transfer projected from ${boardSquare(step.from)} around the diagonal piece at ${boardSquare(mirror)}.${reflectionSpan(mirror, step.from, step.to)} Test whether the piece reaches that square.`
-        : 'A visible pattern marks a possible landing square. SIC can try the transfer from this position and check whether the piece actually arrives there.',
-      expected: `Compare the ${actor}’s actual position with the indicated landing square.`,
+      why: mirror && site
+        ? `The visible outline at ${boardSquare(site)} matches the transfer projected from ${origin} around the diagonal piece at ${boardSquare(mirror)}.${reflectionSpan(mirror, step.from, site)} Test whether the piece reaches that square.`
+        : fromHere,
+      expected: predicted ? `Check whether the ${actor} arrives at ${predicted}.`
+        : `Compare the ${actor}’s actual position with the indicated landing square.`,
+      ...(site && h.shape ? { retainDecisionBoard: true,
+        boardFocus: [actorCellFocus(h.shape, step.from, 'Piece before testing the transfer'),
+          ...(mirror ? [actorCellFocus(h.shape, mirror, 'Diagonal piece used in the projection')] : []),
+          actorCellFocus(h.shape, site, 'Projected landing shown by the outline')] } : {}),
     };
+  }
+  if (landing && offer.plannedAlignment) {
+    const { mirror, stance, placement, destination } = offer.plannedAlignment;
+    const purpose = offer.kind === 'prepare_transfer_by_moving_reflector'
+      ? `The projected transfer to ${boardSquare(destination)} needs the diagonal piece moved from ${boardSquare(mirror)} toward ${boardSquare(placement ?? mirror)}.`
+      : `The planned joint transfer needs a piece at ${boardSquare(stance)} to project a landing at ${boardSquare(destination)} around the diagonal piece at ${boardSquare(mirror)}.`;
+    return { why: `${purpose} The next step goes through ${landing}, with ${commandsLeft} remaining in this preparation.`,
+      expected: `Check that the ${actor} reaches ${landing}.` };
   }
   if (landing && offer.alignment) {
     const { mirror, stance, destination, placement, gain, distanceToMarks } = offer.alignment;
@@ -4542,14 +4712,43 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
     return { why: `${why} This route has ${commandsLeft} remaining.`,
       expected: `Check that the ${actor} reaches ${landing}. When the pieces are in place, look for a landing preview at ${arrival}.` };
   }
+  if (landing && target && offer.kind === 'align_reflector_with_occupied_control') {
+    const nextSlide = offer.steps.slice(index + 1).find(candidate => candidate.reflectorMove);
+    if (nextSlide?.reflectorMove) return {
+      why: `The ${actor} approaches the diagonal piece at ${boardSquare(nextSlide.reflectorMove.from)} to prepare a transfer from the occupied control at ${target}.`,
+      expected: `Check that the ${actor} reaches ${landing} and the diagonal piece stays where it is during the approach.`,
+    };
+  }
+  if (landing && offer.kind === 'test_observed_hydraulic_phase' && (step.hydraulicTrial || offer.target)) {
+    const control = (step.hydraulicTrial ?? offer.target)!;
+    const site = boardSquare(control);
+    return { ...(step.hydraulicTrial ? { mode: 'measurement' as const } : {}),
+      why: step.hydraulicRelease ? `The ${actor} is on the control at ${site}. Stepping off tests whether any temporary supports retract.`
+        : step.hydraulicTrial ? `The marked control at ${site} is in reach. Occupy it to test whether nearby surfaces become available.`
+        : `Reach ${landing} on the approach to the control at ${site}. Occupying it will test whether it makes nearby surfaces available.`,
+      expected: `Check that the ${actor} reaches ${landing}.${step.hydraulicTrial ? ' Compare the visible supports after the change in control occupancy.' : ''}` };
+  }
+  if (landing && target && (offer.kind === 'test_reachable_relay_control' || offer.kind === 'test_reachable_pressure_composition')) {
+    const control = offer.target!, passages = controlPassage(control, h), passage = passages.sites.length === 1 ? passages.sites[0] : undefined;
+    const effect = passage ? `test whether occupying the control changes the passage at ${boardSquare(passage)}`
+      : 'compare which supports or passages respond when the control is occupied';
+    return { why: `The next step reaches ${landing} on the approach to the control at ${target}. The route lets SIC ${effect}. It has ${commandsLeft} remaining.`,
+      expected: `Check that the ${actor} reaches ${landing}.${step.to === control ? ' Compare the visible passage after the piece occupies the control.' : ''}`,
+      ...(passages.evidence.length ? { evidence: passages.evidence, primaryEvidence: passages.evidence.at(-1) } : {}) };
+  }
   if (landing && target && (offer.kind === 'test_displacement_on_withdrawal' || offer.kind === 'test_reachable_object_contact'
-    || offer.kind === 'test_unmeasured_command_near_object')) {
+    || offer.kind === 'test_reachable_object_composition' || offer.kind === 'test_unmeasured_command_near_object')) {
     const stance = boardSquare(offer.steps.at(-1)!.from);
     const test = offer.kind === 'test_displacement_on_withdrawal' ? 'check whether the object follows a step away'
       : offer.kind === 'test_unmeasured_command_near_object' ? 'test what the unmeasured command does next to it'
         : 'check whether the piece can enter its square or move the object';
     return { why: `At ${stance}, the piece will be beside the object at ${target}. Follow this route to ${test}. It has ${commandsLeft} remaining.`,
       expected: `Check that the ${actor} reaches ${landing} and the object stays at ${target} during the approach.` };
+  }
+  if (landing && target && (offer.kind === 'contrast_capacity_at_a_row_of_objects' || offer.kind === 'test_reachable_chain_composition')) {
+    const stance = boardSquare(offer.steps.at(-1)!.from);
+    return { why: `Several objects line up from ${target}. The route reaches ${stance} to test how many one contact can move together. It has ${commandsLeft} remaining.`,
+      expected: `Check that the ${actor} reaches ${landing}. The objects are still waiting for the contact test.` };
   }
   if (landing) return {
     why: (offer.exchangeScope ? 'The command already produced a distant exchange. This route changes where it is tested. '
@@ -4639,8 +4838,22 @@ function actorSelectionReason(offer: Offer, index: number, actor: string, h: His
   const follow = offer.steps.slice(index + 1).filter(step => step.select === undefined && step.actor === intended);
   const release = follow.find(step => step.clearLinkedObstruction !== undefined);
   if (release?.clearLinkedObstruction !== undefined) return `The ${actor} occupies the control at ${boardSquare(release.from)}. The planned move takes it away to test whether the obstruction at ${boardSquare(release.clearLinkedObstruction)} clears.`;
-  if (offer.target !== undefined && (offer.kind === 'place_weight_for_shared_gate' || offer.kind === 'hold_relay_gate_with_observed_load')) {
-    return `The route uses the ${actor} to place a movable object on the control at ${boardSquare(offer.target)}. Holding it with an object can leave the passage available while the pieces move elsewhere.`;
+  const control = weightControl(offer);
+  if (control) {
+    const passage = controlPassage(control, h);
+    const contact = follow.map(step => projectedLoadChange(step)).find(change => change?.from.length === 1);
+    const object = contact ? `the object at ${boardSquare(contact.from[0]!)}` : 'a movable object';
+    const site = passage.sites.length === 1 ? ` at ${boardSquare(passage.sites[0]!)}` : '';
+    const purpose = passage.evidence.length ? `The earlier control test provides evidence for keeping the passage${site} accessible.`
+      : `The marked control is a candidate for keeping the passage${site} accessible while the pieces move elsewhere.`;
+    return `Select the ${actor} so it can place ${object} on the control at ${boardSquare(control)}. ${purpose}`;
+  }
+  if (offer.target && offer.kind === 'test_displacement_on_withdrawal') {
+    return `Select the ${actor} to test whether the object at ${boardSquare(offer.target)} follows when this piece steps away.`;
+  }
+  if (offer.target && (offer.kind === 'test_observed_object_interaction' || offer.kind === 'test_reachable_object_contact'
+    || offer.kind === 'test_reachable_object_composition')) {
+    return `The ${actor} can approach the object at ${boardSquare(offer.target)} using the measured controls. Select this piece to test whether contact allows entry or moves the object.`;
   }
   const movement = follow.find(step => step.loads?.from.length && step.loads.to.length);
   if (movement?.loads) {
@@ -5464,6 +5677,34 @@ function approachStep(step: Step) {
 
 const changedApproachResult = 'The next square on the route changed appearance. SIC must check it on the updated board before proceeding.';
 
+function describeSelectionCheck(observation: NativeObservation, prior: Scene, current: Scene | null, target: number,
+  rows: NativeRows, shape: Shape) {
+  const name = (ink: number) => `${colorName(ink, observation.palette ?? [])} piece`;
+  if (current?.active.marker != null) {
+    const { active } = current;
+    const retained = prior.actors.every(piece => current.actors.some(returned => returned.ink === piece.ink && returned.cell === piece.cell));
+    return [`The selection mark is on the ${name(active.ink)} at ${boardSquare(active.cell)}.`,
+      prior.active.ink !== active.ink ? `It left the ${name(prior.active.ink)}.` : '',
+      retained ? 'The pieces stayed on their squares.' : ''].filter(Boolean).join(' ');
+  }
+  const clicked = prior.actors.find(actor => actor.ink === target);
+  const former = prior.active;
+  if (!clicked || clicked.marker !== null || former.marker === null || clicked.cell === former.cell) return undefined;
+  const at = (cell: Cell) => {
+    const [x, y, right, bottom] = actorCellBounds(shape, cell);
+    return rows[y]?.[x] === undefined || rows[bottom]?.[right] === undefined
+      ? undefined : motif(readTile(rows, x, y, shape.pitch), shape.mask, shape.floor);
+  };
+  const oldMark = prior.tiles.get(former.cell)?.pixels[former.marker];
+  const receiver = at(clicked.cell), source = at(former.cell);
+  if (oldMark === undefined || receiver?.ink !== clicked.ink || receiver.marker === null
+    || source?.ink !== former.ink || source.marker !== null) return undefined;
+  const [left, top] = actorCellBounds(shape, clicked.cell);
+  const markerInk = rows[top + Math.floor(receiver.marker / shape.pitch)]?.[left + receiver.marker % shape.pitch];
+  return markerInk === oldMark
+    ? `The selection mark appeared on the ${name(clicked.ink)} at ${boardSquare(clicked.cell)}. It left the ${name(former.ink)} at ${boardSquare(former.cell)}.`
+    : undefined;
+}
 function describeActorReturn(o: NativeObservation, step: Step, prior: Scene, current: Scene, matched: boolean): string {
   const actor = prior.actors.find(piece => piece.ink === step.actor);
   const after = current.actors.find(piece => piece.ink === step.actor);
@@ -5483,6 +5724,234 @@ function describeActorReturn(o: NativeObservation, step: Step, prior: Scene, cur
   if (step.to && after.cell !== step.to) return movement + ' The piece did not reach the predicted square.';
   if (!distance && actor.marker !== after.marker) return movement + ' Its selection mark changed.';
   return movement;
+}
+
+type CompositionReturn = { observed: string; focus: NativeBoardFocus[] };
+
+function compositionPositions(step: Step, shape: Shape) {
+  const positions = new Map<number, Cell>();
+  if (step.to) positions.set(step.actor, step.to);
+  for (const piece of step.roster ?? []) if (piece.ink !== step.actor) positions.set(piece.ink, piece.cell);
+  step.relay?.after.actors.forEach((cell, index) => {
+    const ink = shape.inks[index];
+    if (ink !== undefined) positions.set(ink, decodeCell(cell));
+  });
+  for (const piece of step.expectedActors ?? []) positions.set(piece.ink, piece.to);
+  return positions;
+}
+
+function describeContactObject(step: Step, offer: Offer, index: number, before: Scene, after: Scene, shape: Shape): CompositionReturn | undefined {
+  const priorLoads = step.relay?.before.loads ?? step.platform?.before.loads;
+  const nextLoads = step.relay?.after.loads ?? step.platform?.after.loads;
+  const projected = projectedLoadChange(step);
+  const sources = projected?.from ?? priorLoads?.filter(cell => !nextLoads?.includes(cell)).map(decodeCell);
+  const destinations = projected?.to ?? nextLoads?.filter(cell => !priorLoads?.includes(cell)).map(decodeCell);
+  const approach = step.to && (offer.kind === 'test_displacement_on_withdrawal' || offer.kind === 'test_reachable_object_contact'
+    || offer.kind === 'test_reachable_object_composition' || offer.kind === 'test_unmeasured_command_near_object') ? offer.target : undefined;
+  const nextContact = step.loads && !projected
+    ? offer.steps.slice(index + 1).map(projectedLoadChange).find(change => change?.from.length === 1)?.from[0] : undefined;
+  const contact = step.reflectorMove?.from ?? step.cargoReceipt?.from ?? step.contact
+    ?? (sources?.length === 1 ? sources[0] : undefined) ?? approach ?? nextContact;
+  const tile = contact ? before.tiles.get(contact) : undefined;
+  if (!contact || !portable(tile)) return undefined;
+  const pattern = tileKey(tile);
+  const current = after.tiles.get(contact);
+  const name = tile?.mirror ? 'diagonal piece' : 'patterned object';
+  if (tileKey(current) === pattern && !after.actors.some(piece => piece.cell === contact)) {
+    return { observed: `The ${name} stayed at ${boardSquare(contact)}.`,
+      focus: [actorCellFocus(shape, contact, `Unmoved ${name}`)] };
+  }
+  const target = step.reflectorMove?.to ?? step.cargoReceipt?.to ?? step.probeLanding?.cell
+    ?? (destinations?.length === 1 ? destinations[0] : undefined);
+  const candidates = target ? [target] : step.contact ? [...after.tiles.keys()] : [];
+  const found = candidates.filter(cell => tileKey(after.tiles.get(cell)) === pattern
+    && tileKey(before.tiles.get(cell)) !== pattern && !after.actors.some(piece => piece.cell === cell));
+  const landing = found.length === 1 ? found[0] : undefined;
+  const focus = [actorCellFocus(shape, contact, `${name} before the command`)];
+  if (landing) {
+    focus.push(actorCellFocus(shape, landing, `${name} after the command`));
+    return { observed: `The pattern from ${boardSquare(contact)} appeared at ${boardSquare(landing)}.`, focus };
+  }
+  if (target) {
+    focus.push(actorCellFocus(shape, target, `Predicted position of the ${name}`));
+    const appears = before.tiles.get(contact)?.object && !current?.object
+      && !before.tiles.get(target)?.object && after.tiles.get(target)?.object;
+    if (appears && step.loads && sources?.length === 1 && destinations?.length === 1
+      && JSON.stringify(loadCells(after)) === JSON.stringify(step.loads.to)) {
+      return { observed: `A movable object left ${boardSquare(contact)} and a movable object appeared at ${boardSquare(target)} as projected. Its visible pattern at the destination differs from the starting pattern.`, focus };
+    }
+  }
+  return { observed: `The pattern at ${boardSquare(contact)} changed. The ${name}’s new position remains unverified.`, focus };
+}
+
+function observedControlChange(step: Step, offer: Offer, before: Scene, after: Scene, h: History): CompositionReturn | undefined {
+  const release = offer.kind === 'release_tested_relay_control';
+  const control = release ? step.from : weightControl(offer);
+  if (!control || !h.shape || !before.tiles.has(control) || !after.tiles.has(control)) return undefined;
+  const checked = release || step.loads?.from.includes(control) !== step.loads?.to.includes(control);
+  if (!checked) return undefined;
+  const findings: string[] = [];
+  const label = `The control at ${boardSquare(control)}`;
+  if (portable(after.tiles.get(control)) && !after.actors.some(actor => actor.cell === control))
+    findings.push(`${label} holds a movable object in the return.`);
+  else if (after.actors.some(actor => actor.cell === control)) findings.push(`${label} is occupied by a piece.`);
+  else if (release && pressureHeld(before, control)) findings.push(`${label} is clear in the return.`);
+  else return undefined;
+  const focus = [actorCellFocus(h.shape, control, 'Control checked after the command')];
+  for (const site of controlPassage(control, h).sites) {
+    const prior = before.tiles.get(site)?.gate, current = after.tiles.get(site)?.gate;
+    if (!current) continue;
+    const status = prior && prior.open !== current.open ? (current.open ? 'opened' : 'closed')
+      : current.open ? 'is visibly open' : 'is visibly closed';
+    findings.push(`The passage at ${boardSquare(site)} ${status}.`);
+    focus.push(actorCellFocus(h.shape, site, 'Passage checked after the command'));
+  }
+  return { observed: findings.join(' '), focus };
+}
+
+function observedHeldPassage(observation: NativeObservation, step: Step, offer: Offer, after: Scene, h: History): CompositionReturn | undefined {
+  const held = h.loadHeldGate, shape = h.shape;
+  if (!held || !shape) return undefined;
+  const placed = step.loadHeldTrial && held.evidence.at(-1) === observation.observation_ref;
+  const departed = offer.kind === 'measure_gate_retained_after_actor_leaves';
+  if (!placed && !departed) return undefined;
+  const onControl = tileKey(after.tiles.get(held.control)) === held.weight;
+  const appearance = tileKey(after.tiles.get(held.site));
+  const open = appearance === held.open, closed = appearance === h.gateGlyphs?.[held.site]?.closed;
+  const retained = departed && held.retained === observation.observation_ref;
+  const control = onControl ? `The tracked object is on the control at ${boardSquare(held.control)}.`
+    : `The object’s position on the control at ${boardSquare(held.control)} remains unverified.`;
+  const passage = open ? `The passage at ${boardSquare(held.site)} ${placed ? 'shows its newly opened appearance'
+    : retained ? 'kept its open appearance as the piece moved away' : 'shows the measured open appearance'}.`
+    : closed ? `The passage at ${boardSquare(held.site)} shows its closed appearance.`
+      : `The open appearance of the passage at ${boardSquare(held.site)} remains unverified.`;
+  return { observed: `${control} ${passage}`,
+    focus: [actorCellFocus(shape, held.control, 'Control after the command'),
+      actorCellFocus(shape, held.site, 'Passage after the command')] };
+}
+
+function observedPassagesAfterLoadShift(step: Step, before: Scene, after: Scene, h: History): CompositionReturn | undefined {
+  const transfer = step.relay ?? step.platform;
+  const prior = transfer?.before.loads, projected = transfer?.after.loads;
+  const from = step.loads ? projectedLoadChange(step)?.from : prior?.filter(cell => !projected?.includes(cell)).map(decodeCell);
+  if (!h.shape || !from?.length && !step.loads?.support) return undefined;
+  const shifted = from?.some(cell => portable(before.tiles.get(cell))
+    && tileKey(before.tiles.get(cell)) !== tileKey(after.tiles.get(cell)));
+  if (!shifted && !step.loads?.support) return undefined;
+  const sites = [...new Set([
+    ...(h.relayField?.gates.map(gate => decodeCell(gate.cell)) ?? []),
+    ...Object.keys(h.gates) as Cell[],
+  ])];
+  const passages = sites.flatMap(cell => {
+    const previous = before.tiles.get(cell)?.gate, current = after.tiles.get(cell)?.gate;
+    return previous && current ? [{ cell, open: current.open, changed: previous.open !== current.open }] : [];
+  });
+  if (!passages.length) {
+    return transfer ? { observed: 'The effect on passage access remains unverified in this return.', focus: [] } : undefined;
+  }
+  const changes = passages.filter(site => site.changed);
+  const shown = changes.length ? changes : passages;
+  const observed = shown.slice(0, 3).map(({ cell, open, changed }) =>
+    `The passage at ${boardSquare(cell)} ${changed ? open ? 'opened' : 'closed' : open ? 'stayed open' : 'stayed closed'}.`).join(' ');
+  return { observed, focus: shown.slice(0, 3).map(({ cell }) => actorCellFocus(h.shape!, cell, 'Passage compared after moving the weight')) };
+}
+function describeCompositionReturn(observation: NativeObservation, step: Step, offer: Offer, index: number, before: Scene, after: Scene,
+  shape: Shape, h: History): CompositionReturn | undefined {
+  if (offer.battery || step.transport || step.supportTrial || step.subjectTrial) return undefined;
+  const name = (ink: number) => `${colorName(ink, observation.palette ?? [])} piece`;
+  const focus: NativeBoardFocus[] = [];
+  const findings: string[] = [];
+  if (offer.kind === 'calibrate_actor_action' && step.select === undefined && before.active.ink === step.actor) {
+    focus.push(actorCellFocus(shape, before.active.cell, 'Selected piece before this command'));
+    if (after.active.cell !== before.active.cell || after.active.ink !== before.active.ink) {
+      focus.push(actorCellFocus(shape, after.active.cell, 'Selected piece in the return'));
+    }
+    const reversal = offer.calibration?.reversal;
+    const returned = reversal && after.active.ink === step.actor && after.active.cell === reversal.from;
+    const observed = describeCalibrationReturn(observation, before.active, after.active);
+    return { observed: returned ? `${observed} The piece returned to its position before ${observedCommandLabel(reversal.command) ?? 'the previous move'}.` : observed, focus };
+  }
+  if (step.select !== undefined) {
+    const { active } = after;
+    if (active.marker === null) return undefined;
+    findings.push(`The selection mark is on the ${name(active.ink)} at ${boardSquare(active.cell)}.`);
+    if (before.active.ink !== active.ink) findings.push(`It left the ${name(before.active.ink)}.`);
+    if (active.ink !== step.select) findings.push(`The click was aimed at the ${name(step.select)}.`);
+    if (before.actors.every(piece => after.actors.some(other => other.ink === piece.ink && other.cell === piece.cell)))
+      findings.push('The pieces stayed on their squares.');
+    focus.push(actorCellFocus(shape, before.active.cell, 'Selection before the click'),
+      actorCellFocus(shape, active.cell, 'Selection after the click'));
+    return { observed: findings.join(' '), focus };
+  }
+  const predicted = compositionPositions(step, shape);
+  if (!predicted.size && !step.contact && !step.cargoReceipt && !step.reflectorMove && !step.loads) return undefined;
+  const predictedLanding = predicted.get(step.actor);
+  const actualLanding = after.actors.find(piece => piece.ink === step.actor)?.cell;
+  const contrastPeers = offer.kind === 'test_reachable_pressure_composition' && predictedLanding !== undefined
+    && actualLanding !== undefined && actualLanding !== predictedLanding;
+  for (const piece of before.actors) {
+    const actual = after.actors.find(other => other.ink === piece.ink);
+    const expected = predicted.get(piece.ink);
+    if (!actual || piece.ink !== step.actor && !expected && piece.cell === actual.cell && !contrastPeers) continue;
+    const outcome = piece.cell === actual.cell ? `stayed at ${boardSquare(actual.cell)}`
+      : `moved from ${boardSquare(piece.cell)} to ${boardSquare(actual.cell)}`;
+    findings.push(`The ${name(piece.ink)} ${outcome}.`);
+    focus.push(actorCellFocus(shape, piece.cell, piece.cell === actual.cell ? name(piece.ink) : `${name(piece.ink)} before the command`));
+    if (piece.cell !== actual.cell) focus.push(actorCellFocus(shape, actual.cell, `${name(piece.ink)} after the command`));
+    if (expected && actual.cell !== expected) {
+      findings.push(`Its predicted position was ${boardSquare(expected)}.`);
+      focus.push(actorCellFocus(shape, expected, `Predicted position of the ${name(piece.ink)}`));
+    }
+  }
+  const heldPassage = observedHeldPassage(observation, step, offer, after, h);
+  const object = step.loadHeldTrial && heldPassage ? undefined : describeContactObject(step, offer, index, before, after, shape);
+  const observedControl = observedControlChange(step, offer, before, after, h) ?? (!heldPassage
+    ? observedPassagesAfterLoadShift(step, before, after, h) : undefined);
+  for (const result of [object, observedControl, heldPassage]) {
+    if (!result) continue;
+    findings.push(result.observed);
+    focus.push(...result.focus);
+  }
+  return findings.length ? { observed: findings.join(' '), focus } : undefined;
+}
+
+function describeCoverageReturn(field: Coverage, shape: Shape, observation: NativeObservation,
+  first: NativeRows, second: NativeRows, actorsAlreadyDescribed: boolean): CompositionReturn | undefined {
+  const before = readCoverage(field, first), after = readCoverage(field, second);
+  if (!before || !after) return undefined;
+  const square = (site: number) => boardSquare(coverageSite(site, field, shape));
+  const boxAt = (site: number, label: string) => actorCellFocus(shape, coverageSite(site, field, shape), label);
+  const focus = field.controls.map(control => boxAt(control, 'Linked control'));
+  const findings: string[] = [];
+  if (!actorsAlreadyDescribed) {
+    const name = (side: 0 | 1) => `${colorName(field.inks[side], observation.palette ?? [])} piece`;
+    if (before.active !== after.active) {
+      findings.push(`The selection mark moved from the ${name(before.active)} to the ${name(after.active)} at ${square(after.subjects[after.active])}.`);
+    }
+    for (const side of [0, 1] as const) {
+      const origin = before.subjects[side], location = after.subjects[side];
+      if (side !== before.active && origin === location && before.active === after.active) continue;
+      findings.push(origin === location ? `The ${name(side)} stayed at ${square(location)}.`
+        : `The ${name(side)} moved from ${square(origin)} to ${square(location)}.`);
+      focus.push(boxAt(location, `Returned position of the ${name(side)}`));
+      if (origin !== location) focus.push(boxAt(origin, `Starting position of the ${name(side)}`));
+    }
+  }
+  const away = after.pieces.filter(site => !field.controls.includes(site));
+  if (away.length) {
+    findings.push(`${away.length === 1 ? 'A movable piece is' : 'Movable pieces are'} at ${away.map(square).join(' and ')}.`);
+    focus.push(...away.map(site => boxAt(site, 'Movable piece away from a control')));
+  }
+  findings.push(...field.controls.map(control =>
+    `The control at ${square(control)} ${after.pieces.includes(control) ? 'holds a movable piece' : 'is clear of movable pieces'}.`));
+  const gate = coverageGateChanged(field, second, after);
+  const prior = coverageGateChanged(field, first, before);
+  const appearance = gate === undefined ? 'is covered in the return, so its appearance remains unverified'
+    : gate ? prior === false ? 'changed from its closed appearance' : 'shows a different pattern from its closed appearance'
+      : prior ? 'returned to its closed appearance' : 'shows its closed appearance';
+  findings.push(`The passage at ${square(field.gate)} ${appearance}.`);
+  focus.push(actorCellFocus(shape, coverageSite(field.gate, field, shape), 'Linked passage'));
+  return { observed: findings.join(' '), focus };
 }
 
 function showObservedCells(shape: Shape, scene: Scene, cells: readonly Cell[], frames: readonly NativeRows[]) {
@@ -5815,10 +6284,21 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const scene=h.shape&&decode(second,h.shape,h);
       const prior=!boundary&&scene&&h.shape&&decode(first,h.shape,h);
       if(step.transport){
-        const actual=scene&&h.transport&&transportOutcome(h.transport,scene,first,second,step.transport,a.observation_ref);
+        const transport = h.transport, before = step.transport.state;
+        const actual = scene && transport && transportOutcome(transport, scene, first, second, step.transport, a.observation_ref);
         const matched=boundary||!!actual&&poseId(actual)===poseId(step.transport.after);
+        let observed: string | undefined;
+        if (!boundary && step.select !== undefined && actual && transport && scene?.active.marker != null) {
+          const name = (side: 0 | 1) => `${colorName(transport.inks[side], a.palette ?? [])} piece`;
+          const selectedAt = boardSquare(transportCell(transport.grid, actual.subjects[actual.active]));
+          const mark = `The selection mark is on the ${name(actual.active)} at ${selectedAt}.`;
+          const transfer = before.active !== actual.active ? ` It left the ${name(before.active)}.` : '';
+          const stationary = sameSites(before.subjects, actual.subjects) ? ' Both pieces stayed on their squares.' : '';
+          observed = mark + transfer + stationary;
+        }
         return {matched,seal_prefix:boundary||!matched||index===p.steps.length-1,
-          reason:boundary?'official_boundary':matched?'transport_pose_confirmed':'transport_pose_contradicted'};
+          reason:boundary?'official_boundary':matched?'transport_pose_confirmed':'transport_pose_contradicted',
+          ...(observed ? { observed } : {}) };
       }
       if(prior&&scene&&unplannedMaterialLoss(h,step,prior,scene,b,a,observedTrialSupport(h,step,prior,scene)))
         return {matched:false,seal_prefix:true,reason:sicObservedUnplannedMaterialLoss};
@@ -5871,8 +6351,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         :forecast!==undefined?forecast:joint!==undefined?joint:step.select!==undefined?selected:step.to!==undefined?moved&&othersStayed:b.frame_hash!==a.frame_hash);
       const interruption = matched && scene ? changedApproach(p,index,scene,a) : undefined;
       const sealed=!!interruption||boundary||!matched||!!step.pressureTrial||step.circuitTrial!==undefined||step.select!==undefined||step.to===undefined||index===p.steps.length-1;
-      const observed = interruption ? changedApproachResult : p.offer.kind === 'calibrate_actor_action'
-        && prior && scene && prior.active.ink === step.actor ? describeCalibrationReturn(a, prior.active, scene.active) : undefined;
+      const selection = !boundary && step.select !== undefined && prior && h.shape
+        ? describeSelectionCheck(a, prior, scene, step.select, second, h.shape) : undefined;
+      const observed = interruption ? changedApproachResult : selection ?? (p.offer.kind === 'calibrate_actor_action'
+        && prior && scene && prior.active.ink === step.actor ? describeCalibrationReturn(a, prior.active, scene.active) : undefined);
       return {matched,seal_prefix:sealed,...(observed?{observed}:{}),reason:boundary?'official_boundary':matched && step.supportAccess && p.offer.access
         ? 'reserved_support_formed' : matched && p.offer.access?.crossing && step.to === p.offer.target
           ? 'reserved_access_reached' : matched?'actor_outcome_observed':'actor_outcome_contradicted'};
@@ -5893,6 +6375,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
 
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;
       if(!before) return {events:[],...proof};
+      const sameBoard = b.levels_completed === a.levels_completed && b.state === a.state;
       let changedTestSites: readonly Cell[] | undefined;
       if (p.offer.battery && (a.state==='GAME_OVER' || !after && a.state==='NOT_FINISHED' && b.levels_completed===a.levels_completed))
         recordInterruptedTest(h.battery??=observedBattery(h),p.offer.battery,a.observation_ref,
@@ -5910,7 +6393,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           resolutionFinding:{verdict:'refuted',observed:'The game reported game over after this action.'} };
 
       }
-      if(!after) return {events:[],...proof};
+      if(!after) return {events:[],...proof, ...(sameBoard && (step.select !== undefined || step.expectedActors?.length)
+        ? { reviewEvidence: 'SIC could not identify the tracked pieces in the final image. Their projected positions remain unverified.' } : {})};
       learnLoadHeldGate(h,step,before,after,b,a,frames);
       const weight=h.loadHeldGate;
       if(weight&&!weight.retained&&weight.evidence.at(-1)!==a.observation_ref&&tileKey(after.tiles.get(weight.control))===weight.weight
@@ -6164,6 +6648,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }else if(p.offer.kind==='calibrate_actor_action'){
         const axis=markerAxis(observed.marker,h.shape.pitch), prior=markerAxis(actor.marker,h.shape.pitch);
         const moved=observed.cell!==actor.cell;
+        if (observed.ink === actor.ink && distance(actor.cell, observed.cell) === 1) {
+          h.lastCalibrationMove = { actor: actor.ink, command: action.action_ref, from: actor.cell, to: observed.cell, evidence: a.observation_ref };
+        }
         if (axis&&(moved||JSON.stringify(prior)!==JSON.stringify(axis))
           && (moved?next(actor.cell,axis)===observed.cell:true)
           && !h.directions.some(d=>d.action===action.action_ref||key(d.axis)===key(axis))) {
@@ -6388,6 +6875,16 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           focus: [{ label: 'Piece before this command', box: actorCellBounds(h.shape, step.from) },
             ...(after.active.cell === step.from ? [] : [{ label: 'Controlled piece in the return', box: actorCellBounds(h.shape, after.active.cell) }]),
             { label: 'Changed site in the return', box: actorCellBounds(h.shape, firstSite) }] } } : {}), ...proof };
+      }
+      if (sameBoard) {
+        const actor = describeCompositionReturn(a, step, p.offer, index, before, after, h.shape, h);
+        const coverage = step.coverage && h.cooperativeCoverage
+          ? describeCoverageReturn(h.cooperativeCoverage, h.shape, a, first, second, !!actor) : undefined;
+        if (actor || coverage) {
+          const reviewEvidence = [actor?.observed, coverage?.observed].filter(Boolean).join(' ');
+          const comparison = observedTrackedRegions(frames, second, [...(actor?.focus ?? []), ...(coverage?.focus ?? [])]);
+          return { events: [], reviewEvidence, ...(comparison ? { resolutionAnimation: comparison } : {}) };
+        }
       }
       return {events:[],...proof};
     },

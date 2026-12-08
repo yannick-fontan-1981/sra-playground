@@ -3,7 +3,7 @@ import { framedPatterns, type FramedPattern } from '../logos-engine/v6-geometric
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
+import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { acquireSupplyCalibration, bindSupply, chooseSupplyCommand, compareSupplyControls, consolidateSupply, observeDirectSupplyDelivery,
@@ -62,6 +62,33 @@ const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 const matches = (a: Snapshot, b: Snapshot) => Object.keys(a).every(id => a[id]?.appearance_digest === b[id]?.appearance_digest);
 const locate = (pattern: FramedPattern): Target => ({ bbox: pattern.bbox, point: pattern.center });
 const position = ([x, y]: NativePoint) => `column ${x + 1}, row ${y + 1}`;
+
+function fieldPosition({ bbox: [l, t, r, b] }: Field) {
+  return position([Math.floor((l + r) / 2), Math.floor((t + b) / 2)]);
+}
+
+function pixelSpan([minimum, maximum]: readonly [number, number]) {
+  return minimum === maximum ? `${minimum} ${minimum === 1 ? 'pixel' : 'pixels'}` : `${minimum} to ${maximum} pixels`;
+}
+
+function describeFieldTrial(next: State, phase: 'discover' | 'repeat') {
+  const from = next.history.at(-2)!, to = next.history.at(-1)!;
+  const initial = fieldDirections(next.history[0]!, next.history[1]!);
+  const measured = fieldDirections(from, to);
+  return next.fields.map(field => {
+    const at = fieldPosition(field), earlier = from[field.id], returned = to[field.id];
+    if (earlier.appearance_digest === returned.appearance_digest) return `The field at ${at} kept its appearance.`;
+    if (returned.opaque_replacement) return `The field at ${at} shows a new color. Its filled span remains unverified for this return.`;
+    if (earlier.opaque_replacement) return `The field at ${at} shows a measurable filled span of ${pixelSpan(returned.pixel_extent_interval)} again.`;
+    const previous = pixelSpan(earlier.pixel_extent_interval), current = pixelSpan(returned.pixel_extent_interval);
+    const span = previous === current ? `The field at ${at} changed appearance while its filled span stayed at ${current}.`
+      : `The field at ${at} changed its filled span from ${previous} to ${current}.`;
+    const change = measured[field.id];
+    const agreement = phase === 'repeat' && (change === -1 || change === 1) && change === initial[field.id]
+      ? ` This repeats the earlier ${change > 0 ? 'increase' : 'decrease'}.` : '';
+    return span + agreement;
+  }).join(' ');
+}
 
 function explainIsolation(phase: Phase, target: Target, local: State) {
   const at = position(target.point);
@@ -302,15 +329,21 @@ export function createSicFieldIsolation(family = fieldIsolationId): NativeFamily
         }
       }
       state = next;
-      const reviewEvidence = next.stopped ? 'The observed fields or control did not match the current prediction.' : {
-        discover: `${next.fields.length} separate fields changed after the click.`,
-        repeat: 'The same input changed the tracked fields again in a compatible direction or changed their appearance.',
+      const measuredTrial = (phase === 'discover' || phase === 'repeat') && next.history.length >= 2;
+      const reviewEvidence = measuredTrial ? describeFieldTrial(next, phase)
+        : next.stopped ? 'The observed fields or control did not match the current prediction.' : {
+        discover: 'The return did not identify enough separate fields to track the effect.',
+        repeat: 'The return did not establish a comparison with the first click.',
         reverse: 'The tracked fields returned to their appearances after the first click.',
         restore: 'The fields returned to their starting appearances. An aligned control was found for one field.',
         isolate: 'The aligned control turned while the contents of the fields stayed fixed.',
         serve: 'The measured input changed the active contents while the isolated field kept its previous appearance.',
       }[phase];
-      return { events: [], reviewEvidence };
+      const proof = next.fields.length ? observedTrackedRegions(frames ?? [], second, [
+        { label: 'Tested control', box: target.bbox },
+        ...next.fields.map(field => ({ label: `Field at ${fieldPosition(field)}`, box: field.bbox })),
+      ]) : undefined;
+      return { events: [], reviewEvidence, ...(proof ? { resolutionAnimation: proof } : {}) };
     },
     state: () => ({ state, supply, distribution }),
     restore(value: NativeRecord) {

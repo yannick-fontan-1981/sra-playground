@@ -2832,7 +2832,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       if (phase.decisionBoard) {
         const detail = document.createElement('details'), caption = document.createElement('summary');
         detail.dataset.sicPhase = `${level.level}:${phase.action}:decision-board`;
-        detail.open = expanded.get(detail.dataset.sicPhase) ?? true;
+        detail.open = expanded.get(detail.dataset.sicPhase) ?? !phase.proof;
         caption.textContent = 'Board used to choose this move';
         detail.append(caption, renderFocusedFrames([['Board before the command', phase.decisionBoard.rows]], phase.decisionBoard.focus, palette));
         row.append(detail);
@@ -2878,7 +2878,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
           ? cited.find(ref => ref.level === level.level && ref.action === preceding.action && !ref.primary && !ref.supportsReturn)
           : undefined;
         const decisionEvidence = cited.filter(ref => !ref.supportsReturn);
-        const primary = decisionEvidence.find(ref => ref.primary && ref.action !== null);
+        const primary = decisionEvidence.filter(ref => ref.primary && ref.action !== null);
         const showEvidence = (name: string, refs: NonNullable<typeof phase.evidence>) => {
           if (!refs.length) return;
           const line = document.createElement('p'), caption = document.createElement('span');
@@ -2902,9 +2902,9 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         };
         showEvidence('Earlier evidence for this result', cited.filter(ref => ref.supportsReturn));
         if (precedingRefutation) showEvidence('Previous result that refuted a prediction', [precedingRefutation]);
-        if (primary) showEvidence('Key earlier observation', [primary]);
-        showEvidence(primary ? 'Other cited observations' : 'Earlier observations cited',
-          decisionEvidence.filter(ref => ref !== primary && ref !== precedingRefutation));
+        showEvidence(primary.length === 1 ? 'Key earlier observation' : 'Key earlier observations', primary);
+        showEvidence(primary.length ? 'Other cited observations' : 'Earlier observations cited',
+          decisionEvidence.filter(ref => !primary.includes(ref) && ref !== precedingRefutation));
       }
       if (phase.contactFindings?.length) {
         const contact = document.createElement('details'), caption = document.createElement('summary');
