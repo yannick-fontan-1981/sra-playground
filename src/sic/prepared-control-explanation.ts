@@ -154,7 +154,7 @@ export function showPreparedControlReturn(transport: Outcome['transport'], obser
 
 export function showMechanismComparison(mechanism: Outcome['mechanism'], observation: NativeObservation,
   settled: NativeRows, frames: readonly NativeRows[] | undefined): NativeRecordResult['resolutionAnimation'] {
-  if (!mechanism?.premise || mechanism.won || mechanism.matched || !frames?.length) return undefined;
+  if (!mechanism?.premise || mechanism.won || !frames?.length) return undefined;
   const { actual, stage, trial: { plan, index } } = mechanism;
   const step = plan.steps[index]!;
   const checks = [
@@ -162,6 +162,8 @@ export function showMechanismComparison(mechanism: Outcome['mechanism'], observa
     ...((stage === 'write' || stage === 'move')
       ? [{ name: 'Mechanism part', role: plan.c, actual: actual.site, expected: step.placed }] : []),
   ];
+  const differs = (check: typeof checks[number]) => check.actual?.some((value, index) => value !== check.expected[index]);
+  if (mechanism.matched && !checks.some(differs)) return undefined;
   const focus: NativeBoardFocus[] = [];
   for (const check of checks) {
     if (!check.actual) return undefined;
@@ -172,9 +174,9 @@ export function showMechanismComparison(mechanism: Outcome['mechanism'], observa
     });
     if (pieces.length !== 1) return undefined;
     focus.push({ label: `${check.name} in the return`, box: pieces[0]!.bbox });
-    if (!cellMatches(check.actual, check.expected, plan.pitch)) {
+    if (mechanism.matched ? differs(check) : !cellMatches(check.actual, check.expected, plan.pitch)) {
       const [u, v] = check.expected;
-      focus.push({ label: `Projected position of the ${check.name.toLowerCase()}`,
+      focus.push({ label: `${mechanism.matched ? 'Projected center' : 'Projected position'} of the ${check.name.toLowerCase()}`,
         box: [Math.floor(u / 2), Math.floor(v / 2), Math.ceil(u / 2), Math.ceil(v / 2)] });
     }
   }

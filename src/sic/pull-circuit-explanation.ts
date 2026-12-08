@@ -1,4 +1,4 @@
-import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
 import type { CoverageMovementStep, CoveragePullSeries } from './observed-coverage.ts';
@@ -43,8 +43,10 @@ export function explainCoverageMovementStep(steps: readonly CoverageMovementStep
   const gained = marks.filter(mark => returned.includes(mark) && !prior.includes(mark));
   const moved = returned.find(cell => !prior.includes(cell)), origin = prior.find(cell => !returned.includes(cell));
   const future = steps.slice(index + 1).find(next => next.before.arrangement !== next.after.arrangement);
+  const futureBody = future?.before.arrangement.split(';').find(cell => !future.after.arrangement.split(';').includes(cell));
   let purpose = 'Approach the next position in the placement route';
-  let why = future ? `This walk prepares the next ${motion} from ${square(future.before.actor, grid)}.`
+  let why = future ? `This walk prepares the next ${motion} from ${square(future.before.actor, grid)}${futureBody
+    ? ` to move the piece at ${square(futureBody, grid)}` : ''}.`
     : `The route uses ${square(step.after.actor, grid)} while the placed pieces hold their positions.`;
   if (gained.length) {
     purpose = 'Leave a piece on a marked control';
@@ -54,15 +56,27 @@ export function explainCoverageMovementStep(steps: readonly CoverageMovementStep
     why = `The measured ${motion} repositions the piece from ${square(origin, grid)} to ${square(moved, grid)} for a later placement on the marks.`;
   }
   const current = marks.filter(mark => returned.includes(mark)).length;
+  const approach = future && step.before.arrangement === step.after.arrangement ? steps.slice(index, steps.indexOf(future)) : undefined;
+  const path = approach?.length ? [step.before.actor, ...approach.map(move => move.after.actor)].map((cell): NativePoint => {
+    const half = Math.floor(grid.pitch / 2);
+    const [x, y] = cell.split(',').map(Number);
+    return [x! + half, y! + half];
+  }) : undefined;
   return { purpose, why, expected: `The controlled piece should reach ${square(step.after.actor, grid)}. ${current} of the ${marks.length} marked controls should hold a movable piece.`,
-    evidence };
+    evidence, ...(path && future ? {
+      projectedPaths: { destination: `the next ${motion} position at ${square(future.before.actor, grid)}`, paths: [path] },
+      boardFocus: [{ label: `Position for the next ${motion}`, box: box(future.before.actor, grid.pitch) },
+        ...(futureBody ? [{ label: `Movable piece for the next ${motion}`, box: box(futureBody, grid.pitch) }] : [])],
+    } : {}) };
 }
 
 export function describeCoveragePullReturn(step: CoverageMovementStep, marks: string[],
   grid: PullCircuitPlan['roles']['grid']) {
-  const current = step.after.arrangement.split(';'), heldMarks = marks.filter(mark => current.includes(mark)).length;
-  const movement = step.before.arrangement === step.after.arrangement ? 'The movable pieces kept their positions.'
-    : 'A movable piece followed into the square the controlled piece left.';
+  const previous = step.before.arrangement.split(';'), current = step.after.arrangement.split(';');
+  const from = previous.find(cell => !current.includes(cell)), to = current.find(cell => !previous.includes(cell));
+  const heldMarks = marks.filter(mark => current.includes(mark)).length;
+  const movement = from && to ? `A movable piece followed from ${square(from, grid)} to ${square(to, grid)}.`
+    : 'The movable pieces kept their positions.';
   const placement = marks.length ? ` ${heldMarks} of the ${marks.length} marked controls hold a movable piece.` : '';
   return `The controlled piece reached ${square(step.after.actor, grid)}. ${movement}${placement}`;
 }
@@ -126,10 +140,21 @@ export function explainPullCircuitStep(plan: PullCircuitPlan, index: number, evi
         ? `${upcoming.pressed.includes(control) ? 'press' : 'release'} the control at ${square(control, grid)}`
         : 'test the projected barrier change'}.`;
     const nextGate = gateEffects(upcoming, grid, false);
-    const later = !nextGate && plan.steps.slice(approach + 1).find(step => step.after.closed.some((closed, gate) => closed !== next.closed[gate]));
-    const laterGate = later && gateEffects(changes(field, next, later.after), grid, false);
-    why = [interaction, placements.length ? 'A movable piece can keep its control held after the controlled piece walks away.' : '',
-      nextGate, laterGate ? `Later in this route, ${laterGate[0]!.toLowerCase() + laterGate.slice(1)}` : '']
+    const later = nextGate ? -1 : plan.steps.findIndex(({ after }, at) => at > approach
+      && after.closed.some((closed, gate) => closed !== plan.steps[at - 1]!.after.closed[gate]));
+    const laterEffect = later < 0 ? undefined : changes(field, plan.steps[later - 1]!.after, plan.steps[later]!.after);
+    const laterGate = laterEffect && gateEffects(laterEffect, grid, false);
+    const linkedGate = laterEffect && [...laterEffect.opened, ...laterEffect.closed];
+    const changedMarks = laterEffect && linkedGate?.length === 1
+      ? [...laterEffect.pressed, ...laterEffect.released].filter(mark => linkedGate[0]!.marks.includes(mark)) : [];
+    const changedMark = changedMarks.length === 1 ? changedMarks[0] : undefined;
+    const linkedControl = changedMark && laterEffect?.pressed.includes(changedMark) ? 'occupies' : 'releases';
+    const consequence = laterGate && changedMark
+      ? `Later the route ${linkedControl} the linked control at ${square(changedMark, grid)}. ${laterGate}`
+      : laterGate ? `A later step is projected to change the barrier. ${laterGate}` : '';
+    why = [`This move takes the controlled piece to ${square(after.actor, grid)} on the approach.`,
+      interaction, placements.length ? 'A movable piece can keep its control held after the controlled piece walks away.' : '',
+      nextGate, consequence]
       .filter(Boolean).join(' ');
   }
   if (after.actor === field.goal) {

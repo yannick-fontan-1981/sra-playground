@@ -19,7 +19,7 @@ export const remoteSupportRouteStrategies = {
   test_supported_translation: 'Identify which piece moves across the visible support',
   test_remote_support_control: 'Test whether the control changes a distant passage',
   follow_supported_route: 'Move along a passage on the current layout',
-  change_support_to_continue: 'Switch the passage layout to continue toward the target',
+  change_support_to_continue: 'Use the measured control to prepare the next landing',
 } as const;
 const graph = compileStrategyGraph({ id: 'reach_target_across_switchable_supports', version: 1, order: 'FALLBACK',
   priorities: ['change_support_to_continue', 'follow_supported_route', 'test_remote_support_control', 'test_supported_translation'],
@@ -278,9 +278,25 @@ function carriedReturn(model: CarriedSupport, update: CarriedSupport, step: Carr
     case 'grip': observed = update.grip === 'pending'
       ? 'The tool changed shape while the cursor and support stayed put. A joint movement is still needed to confirm the grip.'
       : 'The tool kept the same shape at this alignment. The grip remains unconfirmed.'; break;
-    case 'button': observed = same(toolFrom, toolTo) ? `The tool stayed at ${position(toolFrom)}. The result is recorded for this command at this position.`
-      : update.grip === 'held' ? `The tool and support moved together. The tool reached ${position(toolTo)} while the cursor stayed at ${position(to)}.`
-        : `The tool reached ${position(toolTo)} while the support and cursor stayed put.`; break;
+    case 'button': {
+      const sites = measured.buttonSites;
+      if (!sites) return { events: [] };
+      const start = origin(sites.support[0]), finish = origin(sites.support[1]);
+      const cursor = `The cursor settled at its starting position, ${position(to)}.`;
+      if (same(toolFrom, toolTo)) {
+        observed = `On the settled board the tool remains at ${position(toolFrom)} and the support remains at ${position(start)}. ${cursor}`;
+        break;
+      }
+      const tool = `The tool moved from ${position(toolFrom)} to ${position(toolTo)}.`;
+      const support = same(start, finish) ? `The support stayed at ${position(start)}.`
+        : `The support moved with it, from ${position(start)} to ${position(finish)}.`;
+      const proof = observedTrackedRegions(frames, settled, [
+        { label: 'Tool position before and after', box: encloseReturnRegions(sites.tool[0], [sites.tool[1]]) },
+        { label: 'Support position before and after', box: encloseReturnRegions(sites.support[0], [sites.support[1]]) },
+        { label: 'Cursor’s unchanged position', box: cell(to, model.layout.pitch) },
+      ]);
+      return { events: [], reviewEvidence: `${tool} ${support} ${cursor}`, ...(proof ? { resolutionAnimation: proof } : {}) };
+    }
     case 'switch': {
       const cycle = update.switchCycles?.find(item => item.index === step.index);
       const priorCycle = model.switchCycles?.find(item => item.index === step.index);
@@ -333,13 +349,20 @@ function explainPhasedStep(scene: PhasedSupport, step: PhaseStep, route: readonl
     const laterLanding = !supportedByChange && laterPhase
       ? supportedLanding(finalUse, phaseTerrainChanges(scene, scene.position, laterPhase)) : undefined;
     const next = route[1];
+    const delayedSupport = laterLanding && laterPhase ? {
+      box: phaseFootprint(scene.terrain, laterLanding.next.cell),
+      phase: laterPhase.phases[step.control]! + 1,
+    } : undefined;
     const onward = supportedByChange ? ` This layout adds ground support for the planned landing at ${at(supportedByChange.next.cell)}.`
-      : laterLanding && laterPhase ? ` The route uses this control ${finalUse + 1} times in succession to reach measured layout ${laterPhase.phases[step.control]! + 1}, which adds support at ${at(laterLanding.next.cell)}.`
+      : delayedSupport ? ` From here the plan uses this control ${finalUse + 1} times, including this click. In measured layout ${delayedSupport.phase}, the planned landing at ${position(origin(delayedSupport.box))} gains support.`
         : next && 'direction' in next ? ` The next move then leads to ${at(next.next.cell)}.` : '';
     const details = terrainChangeDetails(changes);
+    const foot = supportedByChange ? phaseFootprint(scene.terrain, supportedByChange.next.cell) : delayedSupport?.box;
     return {
-      why: `The route to ${target} uses the measured layout ${layout} reached by the control at ${on}. The cursor’s current cell stays supported.${onward}`,
+      why: `This click advances the control at ${on} from measured layout ${scene.position.phases[step.control]! + 1} to layout ${layout}. The cursor stays supported at ${landing} while the route toward ${target} is prepared.${onward}`,
       expected: `Check for measured layout ${layout} with the cursor still at ${landing}.${details ? ` ${details}` : ''}`,
+      ...(foot ? { boardFocus: [{ label: 'Footing while the layout changes', box: phaseFootprint(scene.terrain, step.next.cell) },
+        { label: delayedSupport ? `Landing supported in layout ${delayedSupport.phase}` : 'Landing supported by this click', box: foot }] } : {}),
     };
   }
   if ('portal' in step) return {
@@ -359,7 +382,7 @@ function explainPhasedStep(scene: PhasedSupport, step: PhaseStep, route: readonl
       .some(change => change.cell === scene.position.cell && change.wasSupported && !change.isSupported);
     purpose = 'Reach a foothold before switching the terrain';
     destination = `Foothold at ${stop}`;
-    approach = `The cursor can stay supported at ${stop} while the remote control at ${control} changes the terrain.`
+    approach = `After ${walking.length} ${walking.length === 1 ? 'move' : 'moves'}, including this one, the cursor can wait at ${stop} while the control at ${control} changes the terrain.`
       + (losesSupport ? ' That change would remove support from the cursor’s current position.' : '');
   } else if (interaction && 'portal' in interaction) {
     purpose = 'Reach the patterned pad for the measured transfer';
@@ -370,7 +393,7 @@ function explainPhasedStep(scene: PhasedSupport, step: PhaseStep, route: readonl
     .map(({ cell }) => center(phaseFootprint(scene.terrain, cell)));
   return {
     purpose,
-    why: `${approach} The current layout supports the whole cursor at ${landing}. The shortest route SIC found to the target takes ${route.length} more ${route.length === 1 ? 'command' : 'commands'}.`,
+    why: `The current layout supports this move to ${landing}. ${approach} The shortest route SIC found to the target takes ${route.length} ${route.length === 1 ? 'command' : 'commands'} from here.`,
     expected: `The cursor should land at ${landing} with the terrain in the same layout.`,
     ...(points.length > 1 && points.length <= 256 ? { projectedPaths: { destination, paths: [points] } } : {}),
   };
@@ -1020,7 +1043,18 @@ export function createSicRemoteSupportRoute(family = remoteSupportRouteId): Nati
         const update = observePhaseStep(phased.scene, step, second);
         phaseMemory = { ...phased, scene: update ?? phased.scene, stopped: !update,
           lastRef: after.observation_ref, refs: update ? [...phased.refs.slice(-7), after.observation_ref] : phased.refs };
-        return completion ?? (update ? { events: [], reviewEvidence: phaseReturn(scene, step, update) } : { events: [] });
+        if (completion || !update) return completion ?? { events: [] };
+        const reviewEvidence = phaseReturn(scene, step, update);
+        if (!('control' in step) || step.probing) return { events: [], reviewEvidence };
+        const changes = phaseTerrainChanges(scene, scene.position, step.next);
+        const gains = changes.find(edit => !edit.wasSupported && edit.isSupported);
+        const losses = changes.find(edit => edit.wasSupported && !edit.isSupported);
+        const focus = [{ label: 'Cursor’s unchanged footing', box: phaseFootprint(scene.terrain, step.next.cell) },
+          { label: 'Control used to change the layout', box: scene.controls[step.control]! }];
+        for (const edit of [gains, losses]) if (edit)
+          focus.push({ label: edit.isSupported ? 'Cell that gains support' : 'Cell that loses support', box: phaseFootprint(scene.terrain, edit.cell) });
+        const proof = observedTrackedRegions(frames, second, focus);
+        return { events: [], reviewEvidence, ...(proof ? { resolutionAnimation: proof } : {}) };
       }
       const { local, move } = projectedStep(proposal, index, index > 0 && state?.epoch === proposal.local.epoch ? state : proposal.local);
       const { actor, target, scene } = local;

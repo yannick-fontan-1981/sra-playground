@@ -4,8 +4,10 @@ import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.t
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
-import { assessMarkerStep, markerDirections, markerWalkMatches, nextMarkerStep, readMarkerField, retainMarkerStep,
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { boardPixelLocation } from './public-command-label.ts';
+import { colorName } from './contact-discoveries.ts';
+import { assessMarkerStep, markerDirections, markerWalkMatches, nextMarkerStep, readMarkerField, readMobileMarker, retainMarkerStep,
   type MarkerField, type MarkerLeg, type MarkerStep } from './observed-marker-field.ts';
 import { assessRendezvous, nextRendezvousStep, readRendezvousField, retainRendezvous,
   type RendezvousField, type RendezvousStep } from './marker-rendezvous.ts';
@@ -40,22 +42,63 @@ const filled = (initial: readonly string[], current: readonly string[]) => initi
 
 function fieldExplanation(field: MarkerField, step: MarkerStep, landing: NativePoint | null, completedMoves = 0) {
   const { target, markerChoice } = step;
+  const { mobile } = field;
   const moves = (markerChoice?.moves ?? 0) - completedMoves;
   const remaining = moves > 0 ? ` The route to it takes ${moves} more ${moves === 1 ? 'move' : 'moves'}.` : '';
+  const cycle = mobile?.cycle;
+  const { mobileContact: timing, mobileSample: sample } = step;
+  const contact = boardPixelLocation(...target.point);
+  const firstMarker = cycle?.positions[cycle.phase] ?? mobile?.history.at(-1);
+  const mobileWhy = cycle && timing
+    ? `No untested fixed marker is reachable, and the counter has an empty slot. The marker repeats a ${cycle.positions.length}-turn track. SIC can ${timing.turns
+      ? `reach its first available pause at ${contact} in ${timing.turns} ${timing.turns === 1 ? 'move' : 'moves'}`
+      : `try contact now at ${contact}`}. The track puts the marker there before and after the press.`
+    : sample ? `The counter still has an empty slot and the moving marker is the remaining candidate. SIC heads to ${boardPixelLocation(...sample.point)}, the nearest reachable position outside the recorded marker positions, in ${sample.moves} ${sample.moves === 1 ? 'move' : 'moves'}. Each step gives another observation to check for a repeating track.`
+      : 'No untested fixed marker is reachable. SIC takes another step to measure the route of the moving marker.';
+  const expectedMarker = timing ? ` The track puts the marker at ${boardPixelLocation(...timing.next)} on the next turn.`
+    : sample && firstMarker ? ` Record the marker’s next position and compare it with its last recorded position at ${boardPixelLocation(...firstMarker)}.` : '';
   const why = field.prepared ? 'The previous activation changed the preparation indicator. Stay on this marker to see whether a second press fills a slot.'
-    : step.followsMobile ? `The moving marker is the remaining candidate. ${field.mobile?.cycle
-      ? 'The repeated positions give a place and time to try contact.' : 'Check another position to learn its route.'}`
+    : step.followsMobile ? mobileWhy
       : target.kind === 'calibration' ? 'The separate control is reachable while the counter is empty. Its return can reveal a change to the controls.'
         : target.kind === 'mode' ? 'The current group has no untested reachable markers and the counter still has empty slots. Try the separate control for another group.'
           : markerChoice?.retained
             ? `SIC keeps the marker at ${site(target.point)} because it is still reachable and its effect on the counter is open.${remaining} Pressing on it can show whether a slot fills.`
             : `The marker at ${site(target.point)} has the shortest route among reachable marker tests.${remaining}${markerChoice?.tie
               ? ' Equally short routes are ordered by row and then column of the marker.' : ''} Pressing on it can show whether a slot fills.`;
-  const expected = landing ? `Check that the cursor reaches ${site(landing)} and the counter keeps its current value.`
+  const expected = landing ? `Check that the cursor reaches ${boardPixelLocation(...landing)} and the counter keeps its current value.${expectedMarker}`
     : target.kind === 'calibration' ? 'Check for a change below the field while the markers and the counter stay as they are.'
       : target.kind === 'mode' ? 'Compare which markers are visible before and after pressing the control.'
         : 'Check whether an empty counter slot fills or a preparation indicator appears while the cursor stays on the marker.';
-  return { why, expected };
+  const reference = field.prepared?.evidence ?? (step.followsMobile ? mobile?.cycleRef : undefined);
+  const box = ([x, y]: NativePoint): NativeBox => [x, y, x + field.scene.extent - 1, y + field.scene.extent - 1];
+  const focus = step.followsMobile ? [
+    ...(firstMarker ? [{ label: 'Last recorded marker position', box: box(firstMarker) }] : []),
+    ...(timing ? [{ label: 'Projected pause for contact', box: box(target.point) }] : []),
+    ...(sample ? [{ label: 'Selected position for sampling the track', box: box(sample.point) }] : []),
+  ] : [];
+  return { why, expected, ...(reference ? { evidence: [...new Set([...field.evidence, reference])], primaryEvidence: reference } : {}),
+    ...(focus.length ? { boardFocus: focus, retainDecisionBoard: true } : {}) };
+}
+
+function reviewMobileField(before: MarkerField, after: MarkerField, step: MarkerStep,
+  result: ReturnType<typeof assessMarkerStep>, rows: NativeRows, frames: readonly NativeRows[]) {
+  const learnedCycle = !before.mobile?.cycle && after.mobile?.cycle;
+  if (!step.followsMobile && !learnedCycle) return {};
+  if (result.kind !== 'moved' && result.kind !== 'prepared' && result.kind !== 'tested') return {};
+  const visible = readMobileMarker(after.scene, rows);
+  const actual = visible && visible.tag === before.mobile?.tag ? visible.at : null;
+  const marker = actual ? `The moving marker was visible at ${boardPixelLocation(...actual)}.`
+    : step.mobileContact && step.mobileContact.next.every((value, i) => value === after.at[i])
+      ? 'The cursor covers the predicted marker square. The marker itself could not be measured separately.' : '';
+  const track = learnedCycle ? `The recorded track repeated after ${learnedCycle.positions.length} turns.` : '';
+  const reviewEvidence = [marker, track].filter(Boolean).join(' ');
+  const box = ([x, y]: NativePoint): NativeBox => [x, y, x + after.scene.extent - 1, y + after.scene.extent - 1];
+  const focus = [{ label: 'Cursor after the test', box: box(after.at) },
+    ...(actual ? [{ label: 'Moving marker after the test', box: box(actual) }] : []),
+    ...(result.kind === 'prepared' && after.scene.preparation?.length ? [{ label: 'Preparation indicator',
+      box: encloseReturnRegions(after.scene.preparation[0]!, after.scene.preparation.slice(1)) }] : [])];
+  const proof = observedTrackedRegions(frames, rows, focus);
+  return { ...(reviewEvidence ? { reviewEvidence } : {}), ...(proof ? { resolutionAnimation: proof } : {}) };
 }
 
 function assessContactCompletion(proposal: Proposal, first: NativeRows, frames: readonly NativeRows[]) {
@@ -281,10 +324,10 @@ export function createSicVerifyMarkedLattice(family = verifyMarkedLatticeId): Na
         const field = leg ? { ...proposal.field, at: leg.from } : proposal.field;
         const step = leg ? { ...proposal.step, command: leg.command, landing: leg.landing } : proposal.step;
         const result = assessMarkerStep(field, step, first, second);
-        const observed = result.kind === 'moved' ? `The cursor reached ${site(step.landing!)} and the counter stayed the same.`
-          : result.kind === 'blocked' ? `The cursor stayed at ${site(field.at)}. This direction is blocked from the current cell.`
+        const observed = result.kind === 'moved' ? `The cursor reached ${boardPixelLocation(...step.landing!)} and the counter stayed the same.`
+          : result.kind === 'blocked' ? `The cursor stayed at ${boardPixelLocation(...field.at)}. This direction is blocked from the current cell.`
             : result.kind === 'acquired' ? `A counter slot filled. The counter now shows ${filled(field.initialCounter, result.counter)} of ${field.scene.counter.length}.`
-              : result.kind === 'prepared' ? 'A preparation indicator changed while the counter stayed the same. The cursor can stay on the marker for another press.'
+              : result.kind === 'prepared' ? 'A preparation indicator changed while the counter stayed the same. The cursor can stay here for another press.'
                 : result.kind === 'calibrated' ? 'The panel below the field changed. The markers kept their positions and the counter stayed the same.'
                   : result.kind === 'mode_changed' ? 'A different arrangement of markers appeared. The counter stayed at the same value.'
                     : result.kind === 'tested' ? 'The press left the counter unchanged and showed no new preparation.'
@@ -298,7 +341,8 @@ export function createSicVerifyMarkedLattice(family = verifyMarkedLatticeId): Na
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length,
         reason: matched ? 'marked_lattice_return_observed' : 'marked_lattice_return_contradicted',
         observed: landing ? matched ? `The cursor moved to ${site(landing)}.` : 'The predicted cursor movement was not confirmed.'
-          : matched ? 'The appearance of the marked cell changed while the cursor stayed on it.' : 'The return did not confirm a change at the marked cell.' };
+          : matched ? describeFixedMarkerPress(proposal.local.markers[proposal.target]!, proposal.local.at,
+            first, second, after.palette ?? before.palette ?? []) : 'The return did not confirm a change at the marked cell.' };
     },
     record(before, after, command, first, second, proposal, index, frames) {
       if (after.levels_completed > before.levels_completed) {
@@ -323,7 +367,7 @@ export function createSicVerifyMarkedLattice(family = verifyMarkedLatticeId): Na
         const step = leg ? { ...proposal.step, command: leg.command, landing: leg.landing } : proposal.step;
         const result = assessMarkerStep(field, step, first, second);
         measured = retainMarkerStep(field, step, result, after.observation_ref, second);
-        return { events: [] };
+        return { events: [], ...reviewMobileField(field, measured, step, result, second, frames ?? []) };
       }
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local;
       const { target } = proposal, landing = proposal.walk?.[index]?.landing ?? proposal.landing;
@@ -331,7 +375,10 @@ export function createSicVerifyMarkedLattice(family = verifyMarkedLatticeId): Na
       state = { ...local, at: landing ?? local.at, visited: matched && !landing ? [...local.visited, target] : local.visited,
         stopped: !matched, count: local.count + 1, evidence: [...local.evidence.slice(-4), after.observation_ref],
         ...(matched && landing ? { movements: [...new Set([...(local.movements ?? []), command.action_ref])] } : {}) };
-      return { events: [] };
+      if (!matched || landing) return { events: [] };
+      const box = local.markers[target]!;
+      const resolutionAnimation = observedTrackedRegions(frames ?? [], second, [{ label: 'Marker before and after the press', box }]);
+      return { events: [], ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
     state: () => ({ state, measured, transfer, ...(patrol ? { patrol } : {}) }),
     restore(value: NativeRecord) {
@@ -341,6 +388,25 @@ export function createSicVerifyMarkedLattice(family = verifyMarkedLatticeId): Na
       transfer = structuredClone((value.transfer as Transfer | undefined) ?? null);
     },
   };
+}
+
+function describeFixedMarkerPress([left, top, right, bottom]: NativeBox, position: NativePoint,
+  before: NativeRows, after: NativeRows, palette: readonly string[]) {
+  const changes = new Map<string, { from: number; to: number; count: number }>();
+  let pixels = 0;
+  for (let row = top; row <= bottom; row++) for (let col = left; col <= right; col++) {
+    const from = before[row]?.[col], to = after[row]?.[col];
+    if (from === undefined || to === undefined || from === to) continue;
+    const key = `${from},${to}`;
+    const change = changes.get(key) ?? { from, to, count: 0 };
+    change.count++;
+    changes.set(key, change);
+    pixels++;
+  }
+  const main = [...changes.values()].sort((a, b) => b.count - a.count)[0];
+  const color = (ink: number) => colorName(ink, palette);
+  const detail = main ? ` ${main.count} ${main.count === 1 ? 'pixel turned' : 'pixels turned'} from ${color(main.from)} to ${color(main.to)}.` : '';
+  return `The cursor stayed at ${site(position)} and the press changed ${pixels} ${pixels === 1 ? 'pixel' : 'pixels'} of the marker.${detail} The game stayed on the same level.`;
 }
 
 function observed({ local, landing, target }: Pick<LegacyProposal, 'local' | 'landing' | 'target'>, first: NativeRows, second: NativeRows): boolean {
@@ -368,7 +434,8 @@ async function fieldProposal(observation: Parameters<NativeFamily['propose']>[0]
   const strategy = routeSupported ? 'P07' : 'P05';
   if (decision?.result !== strategy) return null;
   const label = field.prepared ? 'Keep the cursor on the prepared marker and test the next activation'
-    : step.followsMobile ? 'Observe the moving marker and approach its next verified pause'
+    : step.mobileSample ? 'Observe the moving marker to test for a repeating track'
+      : step.followsMobile ? 'Approach the next observed pause of the moving marker'
       : target.kind === 'calibration' ? 'Test the distinct control while the counter is still empty'
     : target.kind === 'mode' ? 'Check whether the remaining acquisitions require a different visible group'
       : 'Approach the visible candidate and verify whether it fills the counter';

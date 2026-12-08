@@ -9,7 +9,8 @@ import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.t
 import type { CompiledModule } from '../logos-engine/ir.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { RecoveryPack } from './active-recovery.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
 import { situationChoiceWorkflow } from './situation-choice-workflow.ts';
 import { measureFixedGuides, planOrderedLattice } from './contact-lattice.ts';
@@ -169,33 +170,108 @@ function rootedReason(phase: ContactPhase, step: Plan, previous: Projection, uni
   };
 }
 
-function crossedMovement(layout: CrossedPiercingLayout, previous: CrossedPose, step: CrossedPiercingStep) {
-  const { active, pose } = step, from = previous.heads[active]!, to = pose.heads[active]!;
-  const support = layout.shafts[active]!.axis === 0 ? 'horizontal support' : 'vertical support';
-  const change = step.select ? `select the ${support}` : from.line !== to.line ? `shift the ${support} to the next guide position`
-    : to.reach > from.reach ? `extend the ${support}` : `withdraw the ${support}`;
-  const prior = new Set(previous.cubes.map(({ at, type }) => `${at}:${type}`));
-  const moved = pose.cubes.filter(({ at, type }) => !prior.has(`${at}:${type}`)).length;
-  return { support, change, moved };
+function crossedSupportName(layout: CrossedPiercingLayout, active: number) {
+  return layout.shafts[active]!.axis === 0 ? 'horizontal support' : 'vertical support';
 }
 
-function crossedReason(scene: CrossedScene, step: CrossedPiercingStep | undefined, prior: CrossedPose, remaining: number,
+function crossedCell(layout: CrossedPiercingLayout, column: number, row: number): NativeBox {
+  const { origin: [left, top], stride } = layout, x = left + column * stride, y = top + row * stride;
+  return [x, y, x + stride - 1, y + stride - 1];
+}
+
+function crossedSupportCell(layout: CrossedPiercingLayout, pose: CrossedPose, index: number, tip = false) {
+  const { line, reach } = pose.heads[index]!, length = tip ? reach : 0;
+  return layout.shafts[index]!.axis === 0 ? crossedCell(layout, length, line) : crossedCell(layout, line, length);
+}
+
+const crossedLocation = ([l, t, r, b]: NativeBox) => boardPixelLocation(Math.floor((l + r) / 2), Math.floor((t + b) / 2));
+
+function crossedPieceSites(layout: CrossedPiercingLayout, previous: CrossedPose, next: CrossedPose) {
+  const prior = new Set(previous.cubes.map(({ at, type }) => `${at}:${type}`));
+  return next.cubes.filter(({ at, type }) => !prior.has(`${at}:${type}`))
+    .map(({ at }) => crossedCell(layout, at % layout.width, Math.floor(at / layout.width)));
+}
+
+function crossedMovement(layout: CrossedPiercingLayout, previous: CrossedPose, step: CrossedPiercingStep) {
+  const { active, pose } = step, from = previous.heads[active]!, to = pose.heads[active]!;
+  const support = crossedSupportName(layout, active), guide = crossedLocation(crossedSupportCell(layout, pose, active));
+  const tip = crossedLocation(crossedSupportCell(layout, pose, active, true));
+  const change = from.line !== to.line ? `shift the ${support} along its guide to ${guide}`
+    : to.reach > from.reach ? `extend the ${support} to ${tip}` : `withdraw the ${support} to ${tip}`;
+  const moved = crossedPieceSites(layout, previous, pose).map(crossedLocation);
+  return { support, change, guide, tip, moved };
+}
+
+function describeCrossedPieces(moved: readonly string[]) {
+  return moved.length === 0 ? 'The pieces kept their positions.'
+    : moved.length === 1 ? `A piece occupies a new position at ${moved[0]}.`
+      : `${moved.length} piece positions changed, including ${moved[0]} and ${moved[1]}.`;
+}
+
+function nextCrossedContact(layout: CrossedPiercingLayout, path: readonly CrossedPiercingStep[], index: number) {
+  for (let next = index + 1; next < path.length; next++) {
+    const step = path[next]!;
+    if (step.select) continue;
+    const movement = crossedMovement(layout, path[next - 1]!.pose, step);
+    if (movement.moved.length) {
+      const commands = next - index;
+      return `After this step, the next projected piece movement takes ${commands} more ${commands === 1 ? 'command' : 'commands'}. The route will ${movement.change} and expects a piece at ${movement.moved[0]}.`;
+    }
+  }
+  return 'This step positions the support for the remaining reference-order route.';
+}
+
+function crossedReason(scene: CrossedScene, path: readonly CrossedPiercingStep[], index: number,
   evidence: string[], retainedSelection: boolean) {
+  const step = path[index], prior = path[index - 1]?.pose ?? scene.pose, remaining = path.length - index;
   if (!step) return { why: 'Either support could respond to the direction. This command has a feasible landing for at least one support, so a visible movement can identify which one is active.',
     expected: 'Check which of the two supports changes position or reach.', evidence };
-  const { support, change, moved } = crossedMovement(scene.layout, prior, step);
+  const { support, change, tip, moved } = crossedMovement(scene.layout, prior, step);
   const finish = `This is part of a route with ${remaining} ${remaining === 1 ? 'command' : 'commands'} remaining, including this one.`;
   if (step.select) return { why: `The next part of the route needs the ${support}. ${retainedSelection
     ? 'The same selection and highlighting change were measured earlier.' : 'The matching selector marks it as the next control to test.'}`,
     expected: 'Check that both support marks change while the supports and pieces stay in place.', evidence };
   const before = crossedReferenceProgress(scene.layout, prior), after = crossedReferenceProgress(scene.layout, step.pose);
-  const gain = after.some(({ matched }, index) => matched > before[index]!.matched);
+  const gain = after.findIndex(({ matched }, index) => matched > before[index]!.matched);
   const clears = after.some(({ matched }, index) => matched < before[index]!.matched);
-  return { why: `The route uses this command to ${change}. ${gain
-    ? 'It adds a matching piece at the start of one reference order.'
+  const placements = moved.length ? ` The route expects ${moved.length === 1 ? 'a piece' : 'pieces'} at ${moved.slice(0, 2).join(' and ')}.` : '';
+  return { why: `The route uses this command to ${change}.${placements} ${gain >= 0
+    ? `The ${crossedSupportName(scene.layout, gain)} now projects ${after[gain]!.matched} of its ${after[gain]!.total} reference pieces in order from its base.`
     : clears ? 'It temporarily moves a piece out of an already matched position so the later steps can build both orders.'
-      : moved ? 'It moves pieces into positions the later steps can use.' : 'It prepares the support for later contact.'} ${finish}`,
-    expected: `Check the projected support position and reach. ${moved ? `The model expects ${pieceChange(moved)}.` : 'The pieces should stay in place.'}`, evidence };
+      : nextCrossedContact(scene.layout, path, index)} ${finish}`,
+    expected: `Check that the tip reaches ${tip}. ${moved.length ? `Look for a piece at ${moved[0]}.` : 'The pieces should stay in place.'}`, evidence };
+}
+
+function crossedMovementEvidence(layout: CrossedPiercingLayout, previous: CrossedPose, after: CrossedPose,
+  active: number, rows: NativeRows, frames: readonly NativeRows[]) {
+  const support = crossedSupportName(layout, active);
+  const focus = [
+    { label: `Earlier ${support} tip`, box: crossedSupportCell(layout, previous, active, true) },
+    { label: `Returned ${support} tip`, box: crossedSupportCell(layout, after, active, true) },
+    ...crossedPieceSites(layout, previous, after).map(box => ({ label: 'Observed piece position', box })),
+    ...crossedPieceSites(layout, after, previous).map(box => ({ label: 'Earlier piece position', box })),
+  ];
+  const proof = observedTrackedRegions(frames, rows, focus);
+  return proof ? { resolutionAnimation: proof } : {};
+}
+
+function crossedIdentification(scene: CrossedScene, previous: CrossedPose, next: CrossedPose, active: number,
+  rows: NativeRows, frames: readonly NativeRows[]) {
+  const { layout } = scene;
+  const focus = layout.shafts.flatMap((_, index) => {
+    const name = crossedSupportName(layout, index), from = crossedSupportCell(layout, previous, index, true);
+    const to = crossedSupportCell(layout, next, index, true);
+    return index === active ? [{ label: `Earlier ${name} tip`, box: from }, { label: `Returned ${name} tip`, box: to }]
+      : [{ label: `Stationary ${name} tip`, box: to }];
+  });
+  const from = crossedLocation(crossedSupportCell(layout, previous, active, true));
+  const to = crossedLocation(crossedSupportCell(layout, next, active, true));
+  const stationary = layout.shafts.findIndex((_, index) => index !== active);
+  const still = crossedLocation(crossedSupportCell(layout, next, stationary, true));
+  const observed = `The ${crossedSupportName(layout, active)} tip moved from ${from} to ${to}. The ${crossedSupportName(layout, stationary)} tip stayed at ${still}. SIC can now use the ${crossedSupportName(layout, active)} as the active one.`;
+  const proof = observedTrackedRegions(frames, rows, focus);
+  return { reviewEvidence: observed, resolutionFinding: { verdict: 'supported' as const, observed },
+    ...(proof ? { resolutionAnimation: proof } : {}) };
 }
 
 function crossedCompletion(scene: CrossedScene, frames: readonly NativeRows[]) {
@@ -302,7 +378,7 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
     return { status: 'proposed', kind: family, strategy: phase, layout: null, needId: need.id, actions,
       route: actions.map(command => ({ command, prediction: null, configuration: null, distance: path.length || null })),
       crossed: { scene, active, path, markings }, steps: actions.map((action, i) => ({ action, expected_after: legs[i]?.pose ?? null,
-        resolutionExplanation: crossedReason(scene, legs[i], legs[i - 1]?.pose ?? scene.pose, path.length - i, proof, !!markings[i]),
+        resolutionExplanation: crossedReason(scene, path, i, proof, !!markings[i]),
         ...(loci[i] ? { point_binding: loci[i] } : {}) })),
       binding: { observation_ref: ref, level_epoch: observation.level_epoch },
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -507,8 +583,7 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
         const observed = boundary ? undefined
           : matched === false ? 'The visible supports, pieces or selection marks differ from the forecast. SIC stops this route to reassess.'
           : matched && movement && !outcome?.railsChanged && !step?.select
-            ? `The support reached its projected position and reach. ${movement.moved
-              ? `The measured return shows ${pieceChange(movement.moved)}.` : 'The pieces kept their positions.'}` : undefined;
+            ? `The ${movement.support} is on the guide at ${movement.guide} with its tip at ${movement.tip}. ${describeCrossedPieces(movement.moved)}` : undefined;
         return { matched, seal_prefix: boundary || matched !== true || !outcome?.nextLegSupported || index + 1 >= proposal.route.length,
           reason: boundary ? 'official_boundary' : matched === null ? 'support_control_awaits_measurement'
             : matched ? outcome?.railsChanged ? 'crossed_rail_connections_changed'
@@ -560,11 +635,11 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
             pose: crossedPiercingKey(next.pose),
             refusals: previousActive !== null && matched === false && !boundary ? [...refusals.slice(-23),
               { placement: crossedPiercingKey(previousPose), active: previousActive, action: command.action_ref }] : refusals } };
-        return { events: [], ...(active === null && chosen !== null ? {
-          reviewEvidence: `Only the ${scene.layout.shafts[chosen]!.axis === 0 ? 'horizontal' : 'vertical'} support responded to this direction. SIC identifies it as active.` }
+        return { events: [], ...(active === null && chosen !== null ? crossedIdentification(scene, previousPose, next.pose, chosen, newRows, frames)
           : boundary ? { reviewEvidence: 'The support withdrew but the cubes stayed inside the rails. The next plan respects that limit.' }
           : railsChanged ? { reviewEvidence: 'The visible rail connections changed. The next move is checked against the new connections.' }
-          : matched && leg?.select ? { reviewEvidence: 'Both support markings changed while the cubes stayed in place.' } : {}) };
+          : matched && leg?.select ? { reviewEvidence: 'Both support markings changed while the cubes stayed in place.' }
+          : matched && leg ? crossedMovementEvidence(scene.layout, previousPose, next.pose, leg.active, newRows, frames) : {}) };
       }
       memory = structuredClone(current(before.level_epoch));
       if (index === 0 && proposal.adoptedEffect) memory.effects[proposal.adoptedEffect.action_ref] = proposal.adoptedEffect;

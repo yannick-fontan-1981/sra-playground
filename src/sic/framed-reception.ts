@@ -3,10 +3,11 @@ import { candidates, extract, transition, type FramedOffer, type FramedRecord } 
 import { FramedPolicy } from '../logos-engine/v6-framed-transfer-policy.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 
 export const framedReceptionId = 'sic_framed_reception';
@@ -109,6 +110,33 @@ async function measureReturn(first: NativeRows, second: NativeRows, before: Nati
     if (result.status === 'derived' && !target.some(record => record.source_claim_ref === result.record.source_claim_ref)) target.push(result.record);
   }
   return { spans, receipts, learned: spans.length > local.spans.length || receipts.length > local.receipts.length };
+}
+
+function framedBounds(value: unknown): NativeBox | undefined {
+  if (!Array.isArray(value) || value.length !== 4 || !value.every(Number.isSafeInteger)) return undefined;
+  const [top, left, bottom, right] = value;
+  return [left, top, right, bottom];
+}
+
+function frameReturnEvidence(receipt: FramedRecord | undefined, span: FramedRecord | undefined) {
+  if (receipt) {
+    const source = framedBounds(receipt.source_frame_bbox), marker = framedBounds(receipt.marker_frame_bbox);
+    if (!source || !marker) return undefined;
+    return { observed: `The measured frame pattern from ${boardPixelLocation(source[0], source[1])} appears inside the frame at ${boardPixelLocation(marker[0], marker[1])}.`,
+      focus: [{ label: 'Earlier frame', box: source }, { label: 'Frame showing the returned pattern', box: marker }] };
+  }
+  if (!span) return;
+  const { before_interval: first, after_interval: next, orthogonal_interval: across, delta, axis } = span;
+  if (![first, next, across, delta].every(pair => Array.isArray(pair) && pair.length === 2 && pair.every(Number.isSafeInteger))
+    || (axis !== 'column' && axis !== 'row')) return;
+  const horizontal = axis === 'column';
+  const bounds = ([low, high]: number[]): NativeBox => horizontal
+    ? [low!, across[0], high!, across[1]] : [across[0], low!, across[1], high!];
+  const source = bounds(first), destination = bounds(next);
+  const distance = delta[horizontal ? 1 : 0], amount = Math.abs(distance);
+  const direction = horizontal ? distance > 0 ? 'right' : 'left' : distance > 0 ? 'down' : 'up';
+  return { observed: `The support marked by the bands moved ${amount} ${amount === 1 ? 'pixel' : 'pixels'} ${direction}. Its upper-left corner moved from ${boardPixelLocation(source[0], source[1])} to ${boardPixelLocation(destination[0], destination[1])}. SIC kept the click’s position relative to the support for another test.`,
+    focus: [{ label: 'Support before the click', box: source }, { label: 'Observed position of the moving support', box: destination }] };
 }
 
 export function createSicFramedReception(family = framedReceptionId): NativeFamily<Proposal> {
@@ -228,6 +256,12 @@ export function createSicFramedReception(family = framedReceptionId): NativeFami
       const { spans, receipts, learned } = await measureReturn(first, second, before, after, command, measurement, local);
       state = { ...local, spans, receipts, attempts: [...local.attempts, proposal.offer.candidate_ref],
         evidence: [...local.evidence.slice(-5), after.observation_ref], emptyReturns: learned ? 0 : local.emptyReturns + 1 };
+      const receipt = receipts[local.receipts.length], span = spans[local.spans.length];
+      const effect = frameReturnEvidence(receipt, span);
+      if (effect) {
+        const proof = observedTrackedRegions(animation ?? [], second, effect.focus);
+        return { events: [], reviewEvidence: effect.observed, ...(proof ? { resolutionAnimation: proof } : {}) };
+      }
       return { events: [], reviewEvidence: receipts.length > local.receipts.length
         ? 'SIC recorded a frame replacement after comparing the position and shape before and after the click.'
         : spans.length > local.spans.length ? 'SIC measured a displacement and retained the click position relative to the moving support.'

@@ -511,7 +511,19 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
     return source && source.revision > 1 && source.revision <= currentRevision ? source : undefined;
   };
   const observations = new Map<string, NonNullable<ReturnType<typeof earlier>>>();
-  const primary = earlier(explanation?.primaryEvidence);
+  const primaryRefs = explanation?.primaryEvidence;
+  const primary = new Map<string, NonNullable<ReturnType<typeof earlier>>>();
+  if (explanation?.citeDecisionBoard === true) {
+    const binding = observation(record(proposal.binding)?.observation_ref);
+    const before = index === 0 ? earlier(binding?.observationRef) : earlier(observedRef);
+    if (before && before.level === binding?.level && before.revision === currentRevision) {
+      primary.set(before.observationRef, before);
+    }
+  }
+  for (const ref of Array.isArray(primaryRefs) ? primaryRefs.slice(0, 8) : [primaryRefs]) {
+    const source = earlier(ref);
+    if (source) primary.set(source.observationRef, source);
+  }
   for (const refs of [explanation?.evidence, selected?.evidence, card?.evidence, question?.hypothesis_refs, proposal.route_refs]) {
     if (!Array.isArray(refs)) continue;
     for (const ref of refs.slice(0, 16)) {
@@ -573,12 +585,12 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
     ...(explanation?.mode === 'measurement' ? { mode: 'measurement' as const } : {}),
     ...(revision ? { revision } : {}),
     observations: [
-      ...(primary ? [primary] : []),
-      ...[...observations.values()].filter(source => source.observationRef !== primary?.observationRef)
+      ...primary.values(),
+      ...[...observations.values()].filter(source => !primary.has(source.observationRef))
         .sort((first, second) => second.revision - first.revision),
     ].slice(0, 8)
       .map(({ level, observationRef }) => ({ level, action: null, observationRef,
-        ...(observationRef === primary?.observationRef ? { primary: true as const } : {}) })),
+        ...(primary.has(observationRef) ? { primary: true as const } : {}) })),
     alternatives: [...comparedInputs, ...agenda].filter(item => item.result !== 'selected').map(item => ({
       name: navigationPrimitives[item.id as keyof typeof navigationPrimitives]
         ?? situationStrategies[item.id as keyof typeof situationStrategies] ?? item.id,
@@ -605,7 +617,7 @@ export function readNativeResolution(agent: {
       : event.action === agent.sequence && event.observation_ref.startsWith(currentLevelRef)));
   const finding = result && reverse.find(event => event?.kind === 'sic_resolution_finding'
     && event.observation_ref === result.observation_ref && event.family === result.family && event.index === result.index);
-  const verdict = finding?.verdict;
+  const verdict = finding?.verdict ?? result?.experimentVerdict;
   const experimentVerdict = verdict === 'supported' || verdict === 'refuted' || verdict === 'undecided' ? verdict : undefined;
   const observed = explanationText(finding?.observed) ?? explanationText(result?.observed);
   const boardFingerprint = typeof result?.observation_ref === 'string'

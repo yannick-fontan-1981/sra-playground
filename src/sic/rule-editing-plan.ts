@@ -10,7 +10,8 @@ export type RuleEditor = {
 type Graph = Map<string, Map<string, string>>;
 type RuleRouteCost = { first: string; count: number };
 export type RuleEditChoice = { actions: string[]; goal: string[]; exploration: boolean; dictionaries?: number;
-  survey?: readonly string[]; comparedRoutes?: readonly RuleRouteCost[] };
+  survey?: readonly string[]; comparedRoutes?: readonly RuleRouteCost[];
+  probe?: { scope: 'control' } | { scope: 'rule_side'; side: number; command: string; shortestTest?: true } };
 
 function withComparedRoutes(choice: RuleEditChoice, costs: readonly RuleRouteCost[]): RuleEditChoice {
   const selected = choice.actions[0];
@@ -89,11 +90,11 @@ export function chooseRuleEdits(local: RuleEditor, current: WordState, keys: rea
   }
   const unmeasured = keys.filter(action => !directions.has(action) && !mutations.includes(action) && !local.attempted.includes(action));
   const survey = unmeasured[0];
-  if (survey) return { actions: [survey], goal: local.goals[0]!, exploration: true,
+  if (survey) return { actions: [survey], goal: local.goals[0]!, exploration: true, probe: { scope: 'control' },
     ...(unmeasured.length > 1 ? { survey: unmeasured } : {}) };
   const candidates = local.goals.flatMap(goal => {
     let estimate = 0;
-    const needed: { actions: string[]; cost: number; exploration: boolean }[] = [];
+    const needed: { actions: string[]; cost: number; exploration: boolean; probe?: RuleEditChoice['probe'] }[] = [];
     for (let i = 0; i < goal.length; i++) {
       if (goal[i] === word[i]) continue;
       const { type, arity } = sides[i]!, graph = known(local, type, mutations);
@@ -102,7 +103,8 @@ export function chooseRuleEdits(local: RuleEditor, current: WordState, keys: rea
       const travel = wordCursorPath(directions, at, i, word.length);
       if (!travel || (!edit && !experiment)) return [];
       estimate += edit?.length ?? 3 + experiment!.length;
-      needed.push({ actions: [...travel, ...(edit ?? experiment!)], cost: travel.length * 2 + (edit ? 0 : 1), exploration: !edit && !travel.length });
+      needed.push({ actions: [...travel, ...(edit ?? experiment!)], cost: travel.length * 2 + (edit ? 0 : 1), exploration: !edit && !travel.length,
+        ...(experiment ? { probe: { scope: 'rule_side', side: i, command: experiment.at(-1)! } } : {}) });
     }
     const task = needed.sort((a, b) => a.cost - b.cost)[0];
     return task ? [{ ...task, goal, estimate }] : [];
@@ -114,7 +116,7 @@ function chooseComposedEdits(local: RuleEditor, current: WordState, keys: readon
   const [word, focused] = current, { sides } = local.layout;
   const directions = new Map(Object.entries(local.directions).filter(([key]) => keys.includes(key)));
   const mutations = local.mutations.filter(action => keys.includes(action));
-  const probes: string[][] = [];
+  const probes: { actions: string[]; side: number; command: string }[] = [];
   const domains = word.map((value, i) => {
     const { type, arity } = sides[i]!, paths = new Map<string, string[]>([[value, []]]);
     const queue = [value], travel = wordCursorPath(directions, focused, i, word.length);
@@ -122,7 +124,8 @@ function chooseComposedEdits(local: RuleEditor, current: WordState, keys: readon
       const next = applyEdit(local, type, arity, token, action), path = [...paths.get(token)!, action];
       if (next !== null) {
         if (!paths.has(next)) { paths.set(next, path); queue.push(next); }
-      } else if (travel && !local.attempted.includes(context(type, arity, token, action))) probes.push([...travel, ...path]);
+      } else if (travel && !local.attempted.includes(context(type, arity, token, action)))
+        probes.push({ actions: [...travel, ...path], side: i, command: action });
     }
     return paths;
   });
@@ -154,8 +157,11 @@ function chooseComposedEdits(local: RuleEditor, current: WordState, keys: readon
   if (best) return withComparedRoutes(best, costs);
   const unmeasured = keys.filter(action => !directions.has(action) && !mutations.includes(action) && !local.attempted.includes(action));
   const survey = unmeasured[0];
-  const actions = survey ? [survey] : probes.sort((a, b) => a.length - b.length)[0];
+  const shortest = survey ? undefined : probes.sort((a, b) => a.actions.length - b.actions.length)[0];
+  const actions = survey ? [survey] : shortest?.actions;
   return actions ? { actions, goal: [...word], exploration: actions.length === 1, dictionaries: goals.length,
+    ...(survey ? { probe: { scope: 'control' } } : shortest
+      ? { probe: { scope: 'rule_side', side: shortest.side, command: shortest.command, shortestTest: true } } : {}),
     ...(survey && unmeasured.length > 1 ? { survey: unmeasured } : {}) } : null;
 }
 

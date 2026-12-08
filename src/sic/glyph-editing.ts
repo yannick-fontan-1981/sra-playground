@@ -7,7 +7,7 @@ import { sicNeedId } from './need-identity.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { measureRuleSynthesis, readRuleSymbols, readRuleSynthesis, synthesizeRuleAssignments } from './rule-synthesis.ts';
-import { acquireRuleEdit, chooseRuleEdits, projectRuleEdit, type RuleEditor } from './rule-editing-plan.ts';
+import { acquireRuleEdit, chooseRuleEdits, projectRuleEdit, type RuleEditChoice, type RuleEditor } from './rule-editing-plan.ts';
 
 export const glyphEditingId = 'sic_glyph_editing';
 export const verifySequenceEditsId = 'sic_verify_sequence_edits';
@@ -38,7 +38,8 @@ const ruleSide = (index: number) => `rule ${Math.floor(index / 2) + 1}’s ${ind
 type GlyphEntry = { label: (index: number) => string; singular: string; plural: string; content: string };
 const wordEntry: GlyphEntry = { label: symbolSlot, singular: 'slot', plural: 'slots', content: 'symbol' };
 const ruleEntry: GlyphEntry = { label: ruleSide, singular: 'rule side', plural: 'rule sides', content: 'symbol pattern' };
-const nextEdit = (route: readonly WordLeg[], from: number) => route.slice(from).find(leg => leg.before[1] === leg.after[1]);
+const nextEdit = (route: readonly WordLeg[], from: number) => route.slice(from)
+  .find(leg => leg.before[1] === leg.after[1] && !equal(leg.before[0], leg.after[0]));
 const changedSlots = (before: readonly string[], after: readonly string[]) =>
   before.flatMap((value, index) => value !== after[index] ? [index] : []);
 const range = (start: number, end: number) => end === start + 1 ? symbolSlot(start) : `slots ${start + 1}–${end}`;
@@ -52,6 +53,44 @@ function explainWordTarget(scene: Scene, index: number) {
   if (scene.derivation?.length !== 2) return result;
   const sources = scene.derivation[0]!.filter(use => use.outputStart < accepted.inputEnd && use.outputEnd > accepted.inputStart);
   return sources.length ? result + ` That part of the intermediate sequence comes from ${range(sources[0]!.inputStart, sources.at(-1)!.inputEnd)} of the fixed source.` : result;
+}
+
+function explainRuleProbe(choice: RuleEditChoice, focus: number, action: string) {
+  const probe = choice.probe;
+  if (!probe) return null;
+  if (probe.scope === 'control')
+    return `SIC is still learning the controls needed to build a table that turns the fixed source into the target. ${inputName(action)} is the first unmeasured command in its command order. Test it at ${ruleSide(focus)}.`;
+  const tested = ruleSide(probe.side), control = inputName(probe.command);
+  const purpose = probe.shortestTest
+    ? `As SIC looks for a table that turns the fixed source into the target, this is the shortest route it found to an unmeasured edit. It will test ${control} at ${tested}.`
+    : `To reach a table that matches the fixed example, SIC needs a change at ${tested} that it has yet to measure. It will test ${control} there.`;
+  return focus === probe.side && action === probe.command ? purpose
+    : `This command prepares the test at ${tested}. ${purpose}`;
+}
+
+function explainRulePattern(layout: RuleEditor['layout'], planned: readonly string[], current: readonly string[], index: number) {
+  const { sides, examples, words, middleType } = layout;
+  const symbols = (value: string, side: number): string[] => middleType === undefined
+    ? Array<string>(sides[side]!.arity).fill(value)
+    : JSON.parse(value) as string[];
+  const desired = symbols(planned[index]!, index);
+  const visible = symbols(current[index]!, index);
+  const first = desired.findIndex((glyph, i) => glyph !== visible[i]);
+  const input = index % 2 === 0;
+  const glyph = first >= 0 ? desired[first]! : desired[0]!;
+  const side = ruleSide(index);
+  const describes = first >= 0
+    ? ` Symbol ${first + 1} on ${side} still differs from the selected table.`
+    : ` The pattern on ${side} already matches the selected table.`;
+  const example = examples.findIndex(value => value.type === sides[index]!.type);
+  const position = words[example]?.indexOf(glyph) ?? -1;
+  if (position >= 0) return describes + ` The planned symbol matches ${symbolSlot(position)} of the fixed ${example === 0 ? 'source' : 'target'}.`;
+  const linked = sides.findIndex((other, i) => other.type === middleType && i % 2 !== index % 2
+    && symbols(planned[i]!, i).includes(glyph));
+  if (linked < 0) return describes;
+  const peer = ruleSide(linked);
+  return describes + (input ? ` The model supplies this intermediate symbol from ${peer}.`
+    : ` The model passes this intermediate symbol to ${peer}.`);
 }
 
 function explainGlyphStep(before: WordState, expected: WordState | null, goal: readonly string[] | undefined,
@@ -76,7 +115,7 @@ function explainGlyphStep(before: WordState, expected: WordState | null, goal: r
     const next = destination ?? expected[1];
     return { why: destination !== undefined
       ? `Move the cursor toward ${label(destination)} for the next edit.` + targetReason(destination)
-      : `Move the cursor to ${label(next)} to continue checking the editable sequence.` + remaining,
+      : `Move the cursor to ${label(next)} to continue checking the editable sequence.` + targetReason(next) + remaining,
       expected: `The cursor should land on ${label(expected[1])}. The symbols should stay in place.` };
   }
   const matches = goal && expected[0][focus] === goal[focus] && word[focus] !== goal[focus];
@@ -255,9 +294,6 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
     const id = 'rule-editing:' + need.id;
     const actions = ruleLegs.length ? ruleLegs.map(leg => leg.action) : [{ action_ref: action, data: {} }];
     const goalSequence = probing || !differences ? undefined : choice.goal;
-    const targetReason = () => goalSequence ? (local.layout.middleType === undefined
-      ? ' This rule table must turn the fixed source into the fixed target.'
-      : ' The first table translates the source into intermediate symbols. The second table turns those into the fixed target.') : '';
     const otherSurveys = choice.survey?.filter(candidate => candidate !== action) ?? [];
     const ruleChoiceExplanation = otherSurveys.length ? {
       why: 'SIC uses command order to choose among the unmeasured controls for this rule table.',
@@ -274,11 +310,23 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
       ...(goalSequence ? { goal: goalSequence } : {}),
       steps: actions.map((item, i) => {
         const leg = ruleLegs[i], projected = leg?.after ?? expected;
-        const explanation = explainGlyphStep(leg?.before ?? current, projected, goalSequence, ruleSide, nextEdit(ruleLegs, i + 1), targetReason);
+        const prior = leg?.before ?? current;
+        const explanation = explainGlyphStep(prior, projected, goalSequence, ruleSide, nextEdit(ruleLegs, i + 1),
+          index => goalSequence ? explainRulePattern(local.layout, goalSequence, prior[0], index) : '');
+        const focus = ruleSide(prior[1]);
+        const verification = !projected && differences && !choice.exploration
+          ? `The selected table that matches the fixed example still needs changes${prior[0][prior[1]] !== choice.goal[prior[1]]
+            ? ` at ${focus}` : ''}. The proposed route starts with ${inputName(item.action_ref)}. SIC tests its effect at ${focus} before relying on it.`
+          : null;
+        const probe = explainRuleProbe(choice, prior[1], item.action_ref);
+        const testedSide = choice.probe?.scope === 'rule_side' && !choice.probe.shortestTest ? choice.probe.side : undefined;
+        const testedPattern = testedSide !== undefined && choice.goal[testedSide] !== prior[0][testedSide]
+          ? explainRulePattern(local.layout, choice.goal, prior[0], testedSide) : '';
+        const probeWhy = probe ? probe + testedPattern : verification;
         return { action: item, expected_after: projected,
           resolutionExplanation: i === 0 && ruleChoiceExplanation ? { ...explanation,
-            why: `${explanation.why} ${ruleChoiceExplanation.why}`, alternatives: ruleChoiceExplanation.alternatives,
-          } : explanation };
+            why: probeWhy ?? `${explanation.why} ${ruleChoiceExplanation.why}`, alternatives: ruleChoiceExplanation.alternatives,
+          } : probeWhy ? { ...explanation, why: probeWhy } : explanation };
       }),
       binding: { observation_ref: ref, level_epoch: epoch },
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,

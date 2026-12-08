@@ -4,6 +4,8 @@ import { visualLayout } from './witnessed-preview-transfer.ts';
 import { motorsFor, type ZoneRepeat } from './local-progress.ts';
 import type { Memory, Experiment } from './preparation-experiments.ts';
 import { observedTrackedRegions } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
+import { poseRole } from './occupancy-programs.ts';
 
 type Site = { role: string; at: XY; peers: XY[]; priorMove: number | null; contact: boolean };
 export type MobilityProbe = {
@@ -13,6 +15,7 @@ export type MobilityProbe = {
   from: XY;
   before: string;
   sites: Site[];
+  selection?: { repeatedInput: boolean; withoutMeasuredDirection: boolean; tied: number };
 };
 export function proposeMobilityTest(
   m: Memory,
@@ -71,6 +74,7 @@ export function proposeMobilityTest(
   }
   if (!sites.length) return null;
   let winner: { op: string; sites: Site[]; score: number } | null = null;
+  const scores: number[] = [];
   for (const op of controls) {
     const rank = (site: Site) =>
       8 * Number(changes.get(site.role)?.has(op)) +
@@ -78,6 +82,7 @@ export function proposeMobilityTest(
       2 * Number(site.contact);
     const sorted = sites.slice().sort((a, b) => rank(b) - rank(a));
     const score = rank(sorted[0]!) + Number(!motors.some((m) => m.op === op));
+    scores.push(score);
     if (!winner || score > winner.score) winner = { op, sites: sorted.slice(0, 6), score };
   }
   const probe: MobilityProbe = {
@@ -87,6 +92,11 @@ export function proposeMobilityTest(
     from: u,
     before: o.observation_ref,
     sites: winner!.sites,
+    selection: {
+      repeatedInput: changes.get(winner!.sites[0]!.role)?.has(winner!.op) ?? false,
+      withoutMeasuredDirection: !motors.some(motor => motor.op === winner!.op),
+      tied: scores.filter(score => score === winner!.score).length,
+    },
   };
   return {
     phase: 'testMechanismMobility',
@@ -142,18 +152,30 @@ export function measureMobility(
   };
 }
 
+export function mobilityPartColor(part: Pick<Site, 'role' | 'at'>, observation: NativeObservation) {
+  const shape = observation.entities.find(entity => poseRole(entity) === part.role
+    && same([entity.bbox[0] + entity.bbox[2], entity.bbox[1] + entity.bbox[3]], part.at));
+  return shape ? colorName(shape.palette_value, observation.palette ?? []) : undefined;
+}
+
 export function showMobilityReturn(
   detail: ReturnType<typeof measureMobility>,
   before: NativeObservation,
+  after: NativeObservation,
   first: NativeRows,
   settled: NativeRows,
   frames: readonly NativeRows[] | undefined,
 ) {
   if (!frames?.length || detail.won) return undefined;
   const layout = visualLayout(before, first);
+  const returned = visualLayout(after, settled);
   const focus = detail.outcomes.filter(part => part.status !== 'inapplicable').slice(0, 4).flatMap(part => {
     const body = layout[part.role]?.find(candidate => same(candidate.at, part.at));
-    return body ? [{ label: 'Tracked part before the command', box: body.box as NativeBox }] : [];
+    const actual = part.actual && returned[part.role]?.find(candidate => same(candidate.at, part.actual!));
+    const color = mobilityPartColor(part, before);
+    const label = color ? `Tracked ${color} part` : 'Tracked part';
+    return [...(body ? [{ label: `${label} before the command`, box: body.box as NativeBox }] : []),
+      ...(actual && part.status === 'moved' ? [{ label: `${label} after the command`, box: actual.box as NativeBox }] : [])];
   });
   return observedTrackedRegions(frames, settled, focus);
 }

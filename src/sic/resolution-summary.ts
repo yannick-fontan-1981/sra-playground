@@ -606,7 +606,7 @@ export class ResolutionHistory {
         if (step.completed) texts.push('The game recorded another completed level.');
         return { priority: Math.max(priority, effect.proof ? 101 : 82), step: { ...step,
           ...(recovery ? { recovery } : {}),
-          ...(effect.proof ? { proof: effect.proof, decisionBoard: undefined } : {}),
+          ...(effect.proof ? { proof: effect.proof, ...(step.completed ? { decisionBoard: undefined } : {}) } : {}),
           recordedEffect: true as const,
           result: mergeReturnSentences(texts),
         } };

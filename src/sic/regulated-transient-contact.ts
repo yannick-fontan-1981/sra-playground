@@ -9,7 +9,7 @@ type Model = NonNullable<ReturnType<typeof acquireTransientCurve>>;
 type Adjustment = { delta: number; evidence: string };
 type Impact = { point: NativePoint; count: number; obstacle: NativeBox; evidence: string; displayOverlay?: string };
 export type CurveWitness = { model: Model; epoch: number | null; controls: Record<string, Adjustment>; attempted: string[];
-  animatedTrial?: { epoch: number; ref: string };
+  animatedTrial?: { epoch: number; ref: string; aim?: { count: number; point: NativePoint } };
   boundary?: string; impact?: Impact; revalidated?: true; unconfirmedAim?: { count: number; point: NativePoint } };
 export const regulatedContactStrategies = {
   measure_trajectory_adjustment: 'Test how an available command changes the visible magnitude',
@@ -231,7 +231,11 @@ export function retainRegulatedReturn(witness: CurveWitness, choice: RegulatedCh
       return frames.some(frame => !settled.has(symbolicDigest(frame)));
     })();
     return { ...retained, ...(measurement ? { model: measurement.model } : {}), ...(measurement?.impact ? { impact: measurement.impact } : {}),
-      ...(animatedTrial ? { animatedTrial: { epoch: after.level_epoch, ref: after.observation_ref } } : {}),
+      ...(animatedTrial ? { animatedTrial: {
+        epoch: after.level_epoch,
+        ref: after.observation_ref,
+        ...(choice.projected ? { aim: { count: choice.count, point: choice.projected } } : {}),
+      } } : {}),
       attempted: [...witness.attempted, choice.shot],
       ...(recalibrateObservedTrajectory && choice.strategy === 'test_regulated_contact' && choice.projected && witness.unconfirmedAim?.count !== choice.count
         ? { unconfirmedAim: { count: choice.count, point: choice.projected } } : {}) };

@@ -14,7 +14,8 @@ type Direction = readonly [string, NativePoint];
 export type JointSlide = { epoch: number; board: Board; world: World; rules: Rule[]; refs: string[]; inputs?: readonly Direction[] };
 type SlideProjection = { next: World; crossedSeam: boolean; reachedSlot: boolean };
 export type JointSlideStep = SlideProjection & { input: string; direction: NativePoint; rule: Rule; distance: number;
-  goal: 'contact' | 'settle'; temporarilyVacatesSeat: boolean };
+  goal: 'contact' | 'settle'; temporarilyVacatesSeat: boolean;
+  nextPlacement?: { openings: NativePoint[]; moves: number } };
 type Part = ReturnType<typeof supportParts>[number];
 type Bounds = Part['bbox'];
 
@@ -174,9 +175,21 @@ export function readSingleSlide(rows: NativeRows, observation: NativeObservation
   return candidates.length === 1 ? candidates[0]! : null;
 }
 
+function atColoredOpening(piece: Piece, board: Board) {
+  return equal(piece.at, board.colored.at) && piece.ink === board.colored.ink;
+}
+
+export function occupiedSlideOpenings(world: World, board: Board): NativePoint[] {
+  const { open, colored } = board;
+  return [
+    ...(world.pieces.some(piece => atColoredOpening(piece, board)) ? [colored.at] : []),
+    ...(open && world.pieces.some(piece => equal(piece.at, open)) ? [open] : []),
+  ];
+}
+
 export function chooseJointSlide(local: JointSlide, remaining: number, preferContact = true): JointSlideStep | null {
   const { board, world, rules } = local, floor = new Set(board.floor);
-  const seated = (p: Piece) => equal(p.at, board.colored.at) && p.ink === board.colored.ink;
+  const seated = (piece: Piece) => atColoredOpening(piece, board);
   const atGoal = (w: World) => w.pieces.some(seated) && (!board.open || w.pieces.some(p => equal(p.at, board.open!)));
 
   const advance = (world: World, delta: NativePoint, rule: Rule): SlideProjection | null => {
@@ -216,14 +229,28 @@ export function chooseJointSlide(local: JointSlide, remaining: number, preferCon
     return { next: { pieces, patrols }, crossedSeam, reachedSlot };
   };
 
+  type SearchNode = { world: World; first: (SlideProjection & { input: string; direction: NativePoint }) | null;
+    distance: number; previous?: SearchNode };
+  const nextPlacement = (goal: SearchNode): JointSlideStep['nextPlacement'] => {
+    let placement: JointSlideStep['nextPlacement'];
+    for (let node = goal; node.previous; node = node.previous) {
+      const occupiedBefore = occupiedSlideOpenings(node.previous.world, board);
+      const openings = occupiedSlideOpenings(node.world, board).filter(at => !occupiedBefore.some(prior => equal(prior, at)));
+      if (openings.length) placement = { openings, moves: node.distance };
+    }
+    return placement;
+  };
   for (const rule of rules) {
-    const queue: { world: World; first: (SlideProjection & { input: string; direction: NativePoint }) | null; distance: number }[] =
-      [{ world, first: null, distance: 0 }];
+    const queue: SearchNode[] = [{ world, first: null, distance: 0 }];
     const visited = new Set([JSON.stringify(world)]);
     for (let i = 0; i < queue.length && i < (board.open ? 14_000 : 2_000); i++) {
       const node = queue[i]!;
-      if (node.first && atGoal(node.world)) return { ...node.first, rule, distance: node.distance, goal: 'settle',
-        temporarilyVacatesSeat: world.pieces.some(seated) && !node.first.next.pieces.some(seated) };
+      if (node.first && atGoal(node.world)) {
+        const placement = board.open && nextPlacement(node);
+        return { ...node.first, rule, distance: node.distance, goal: 'settle',
+          temporarilyVacatesSeat: world.pieces.some(seated) && !node.first.next.pieces.some(seated),
+          ...(placement ? { nextPlacement: placement } : {}) };
+      }
       if (node.distance >= Math.min(remaining, 64)) continue;
       for (const [input, delta] of local.inputs ?? moves) {
         const prediction = advance(node.world, delta, rule);
@@ -234,7 +261,7 @@ export function chooseJointSlide(local: JointSlide, remaining: number, preferCon
         const stamp = JSON.stringify(next);
         if (visited.has(stamp)) continue;
         visited.add(stamp);
-        queue.push({ world: next, first, distance: node.distance + 1 });
+        queue.push({ world: next, first, distance: node.distance + 1, ...(board.open ? { previous: node } : {}) });
       }
     }
   }

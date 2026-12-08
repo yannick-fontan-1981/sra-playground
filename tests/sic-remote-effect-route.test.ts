@@ -24,7 +24,10 @@ test('a resource contact and an opened exit are separate goals for the smaller f
   const actor: AimPose = { box: [0, 0, 1, 1], heading: 'ACTION4' };
   assert.equal(aimRoute(rows, route, actor, ['ACTION4'], 'supply', 10)?.distance, 3);
   assert.equal(aimRoute(rows, route, actor, ['ACTION4'], 'exit', 10), null);
-  assert.equal(aimRoute(rows, route, actor, ['ACTION4'], 'exit', 10, true)?.distance, 5);
+  const projected = aimRoute(rows, route, actor, ['ACTION4'], 'exit', 10, true, true);
+  assert.equal(projected?.distance, 5);
+  assert.equal(projected?.pose.box[0], 2);
+  assert.deepEqual(projected?.path?.map(({ box }) => box[0]), [0, 2, 4, 6, 8, 10]);
   assert.equal(readGauge([[0, 0], [5, 0], [5, 5], [5, 5]], [0, 0, 1, 3], 5), 2);
 });
 

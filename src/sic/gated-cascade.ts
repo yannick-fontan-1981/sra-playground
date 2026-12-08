@@ -39,6 +39,50 @@ const isJunction = (c: number[]) => [1, 3, 5, 7].every(i => c[i] === c[4])
   && c[0] !== c[4] && [2, 6, 8].every(i => c[i] === c[0]);
 const tilePosition = ([x, y]: NativePoint) => `column ${x + 1}, row ${y + 1}`;
 
+function cascadeApproachContext(layout: Layout, milestone: CascadeMilestone) {
+  const setup = layout.setup?.preparation.setup, tiles = layout.setup?.tiles;
+  if (!setup || !tiles || (milestone.kind !== 'relay' && milestone.kind !== 'guard')) return undefined;
+  const { at } = milestone, { pitch } = layout;
+  const follow = (tile: CascadeTile): NativePoint | undefined => tile.direction
+    ? [tile.at[0] + tile.direction[0] * pitch, tile.at[1] + tile.direction[1] * pitch] : undefined;
+  const entries = tiles.filter(tile => {
+    const next = follow(tile);
+    return next && same(next, at);
+  });
+  if (milestone.kind === 'relay') {
+    const connections = entries.flatMap(({ at: incoming, direction }) => {
+      if (!setup.route.some(cell => same(cell, incoming))) return [];
+      const beyond: NativePoint = [at[0] + direction![0] * pitch, at[1] + direction![1] * pitch];
+      return setup.route.some(cell => same(cell, beyond)) ? [{ incoming, beyond }] : [];
+    });
+    if (connections.length !== 1 || setup.forceJunction) return undefined;
+    const { incoming, beyond } = connections[0]!;
+    return { why: `The relay would carry the arrival from ${tilePosition(incoming)} across the gap at ${tilePosition(at)} to ${tilePosition(beyond)}.`,
+      focus: [{ label: 'Incoming link', box: square(incoming) }, { label: 'Link beyond the proposed relay', box: square(beyond) }] };
+  }
+  const guard = tiles.find(tile => same(tile.at, at));
+  const outgoing = guard && follow(guard);
+  const inputs = entries.slice(0, 2).map(tile => tile.at);
+  if (!inputs.length && !outgoing) return undefined;
+  let downstream = guard, junction: NativePoint | undefined;
+  const seen = new Set<string>();
+  while (downstream && !seen.has(key(downstream.at))) {
+    seen.add(key(downstream.at));
+    if (downstream.junction) { junction = downstream.at; break; }
+    const next = follow(downstream);
+    downstream = next && tiles.find(tile => same(tile.at, next));
+  }
+  const guardRole = guard?.color === layout.roles?.source ? 'visible source' : 'directed link';
+  const connection = inputs.length
+    ? `The ${inputs.length === 1 ? 'link' : 'links'} at ${inputs.map(tilePosition).join(' and ')} ${inputs.length === 1 ? 'points' : 'point'} into the guard site at ${tilePosition(at)}.`
+    : `The ${guardRole} at ${tilePosition(at)} points toward ${tilePosition(outgoing!)}.`;
+  return { why: `${connection} Occupying the guard site is expected to hold back the competing arrival${junction ? ` at the junction at ${tilePosition(junction)}` : ''}.`,
+    focus: [{ label: 'Planned guard site', box: square(at) },
+      ...inputs.map(incoming => ({ label: 'Competing incoming link', box: square(incoming) })),
+      ...(outgoing && !inputs.length ? [{ label: 'Cell reached by the competing link', box: square(outgoing) }] : []),
+      ...(junction ? [{ label: 'Junction fed by that link', box: square(junction) }] : [])] };
+}
+
 function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, selectFocus: boolean, start: NativePoint,
   milestone?: CascadeMilestone, path?: CursorStep[] | null, targetFocus?: NativePoint, revealed?: Memory['revealedLink']) {
   if (selectFocus) return {
@@ -81,6 +125,7 @@ function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, se
   const covered = preparation?.reveal ?? layout.channel?.covered;
   if (!launch && milestone && milestone.kind !== 'focus') {
     const destination = tilePosition(milestone.at);
+    const context = cascadeApproachContext(layout, milestone);
     const transfersFocus = milestone.kind === 'contact' && milestone.moves === 1;
     const purpose = {
       relay: preparation?.setup?.forceJunction ? 'Place the relay at the shared junction' : 'Place the relay in the gap',
@@ -89,13 +134,14 @@ function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, se
       expose_link: 'Move the piece to expose the link beneath it',
       contact: transfersFocus ? 'Contact the outlined piece to take control' : 'Approach the outlined piece needed for the next placement',
     }[milestone.kind];
-    const why = {
+    const why = context?.why ?? {
       relay: layout.setup?.preparation.setup?.forceJunction
         ? `Place the relay on the shared junction at ${destination} so the reaction can reach both branches.`
         : `Place the relay at ${destination} to carry the reaction across the gap.`,
       guard: `Place the selected piece at ${destination} to hold back a competing arrival at the junction.`,
       clear_route: `Move the selected piece to ${destination} so it leaves the projected route clear.`,
-      expose_link: `Move the selected piece to ${destination} to expose the link under it.`,
+      expose_link: covered ? `Move the selected piece to ${destination} to test for a link under its earlier square at ${tilePosition(covered)}.`
+        : `Move the selected piece to ${destination} to test for a link under it.`,
       contact: preparation?.reveal
         ? `Approach the outlined piece at ${destination} to take control during the setup for uncovering the link at ${tilePosition(preparation.reveal)}.`
         : `Approach the outlined piece at ${destination}. Taking control of it is the next step of the preparation.`,
@@ -107,7 +153,7 @@ function explainCascadeStep(layout: Layout, at: NativePoint, launch: boolean, se
       ...(milestone.path ? { projectedPaths: { destination,
         paths: [milestone.path.map(([x, y]): NativePoint => [x + 1, y + 1])] } } : {}),
       boardFocus: [{ label: 'Selected piece before this move', box: square(start) },
-        { label: 'Next destination in the preparation', box: square(milestone.at) }] };
+        { label: 'Next destination in the preparation', box: square(milestone.at) }, ...(context?.focus ?? [])] };
   }
   if (covered) {
     const link = tilePosition(covered);
@@ -563,14 +609,17 @@ export function createSicGatedCascade(family = gatedCascadeId): NativeFamily<Pro
       state = { ...local, failed: !matched, routeRef: matched && !launch ? after.observation_ref : local.routeRef,
         burstRef: matched && launch ? after.observation_ref : local.burstRef,
         ...(launch && local.layout.targets ? { burstStates: [...(local.burstStates ?? []).slice(-15), cascadePhase(first, local.layout)] } : {}) };
-      const covered = local.layout.channel?.covered, rolesAtLink = local.layout.roles;
-      if (!launch && matched && covered && rolesAtLink && same(covered, proposal.scene.cursor)) {
-        const { pitch, branch } = local.layout;
+      const preparation = local.layout.setup?.preparation;
+      const covered = local.layout.channel?.covered ?? preparation?.reveal, rolesAtLink = local.layout.roles;
+      const previousCursor = covered && (index === 0 ? proposal.scene.cursor : retained(first, local.layout)?.cursor);
+      if (!launch && matched && covered && rolesAtLink && previousCursor && same(covered, previousCursor)) {
+        const { pitch } = local.layout;
+        const branch = preparation?.reveal ? preparation.route : local.layout.branch;
         const revealed = domino(covered, patch(second, covered), rolesAtLink.tip);
         const nextLink = revealed && [covered[0] + revealed.dx * pitch, covered[1] + revealed.dy * pitch] as NativePoint;
         const predicted = branch[branch.findIndex(at => same(at, covered)) + 1];
         const follows = !!nextLink && !!predicted && same(nextLink, predicted);
-        if (follows) state.revealedLink = { at: covered, next: nextLink, evidence: after.observation_ref };
+        if (follows && local.layout.channel) state.revealedLink = { at: covered, next: nextLink, evidence: after.observation_ref };
         const observed = nextLink ? `Moving the cursor aside exposed a link at ${tilePosition(covered)} pointing toward ${tilePosition(nextLink)}.${follows
           ? ' Its direction supports the proposed chain.' : ' Its direction differs from the proposed chain.'}`
           : `The cursor left ${tilePosition(covered)}. The returned square provides no visible direction for the proposed link.`;

@@ -104,6 +104,6 @@ export function findBridgeRoute(chart: BridgeChart, moves: readonly { action: Na
     const key = 'test_bridge_control:' + group.join(';');
     if (tested.includes(key)) continue;
     const trial = route(pose => group.every(cell => occupied(cell, pose)), 36_000, false);
-    if (trial) return { steps: trial, key, probe: true };
+    if (trial) return { steps: trial, key, probe: true, controls: group };
   }
 }

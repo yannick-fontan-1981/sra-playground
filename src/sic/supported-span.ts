@@ -130,10 +130,10 @@ function loadClearance(stack: readonly Beam[], fixed: Rect): number {
 }
 
 type Force = { x: number; amount: number };
-type SpanLoad = { x: number; onFixture: boolean };
+type SpanLoad = { x: number; onFixture: boolean; bearings?: readonly (readonly [number, number])[] };
 type StructureLoad = { pressure: number; beams: SpanLoad[] };
 
-export function distributedSpanLoad(layout: SpanLayout, placed: readonly Beam[]): StructureLoad | null {
+export function distributedSpanLoad(layout: SpanLayout, placed: readonly Beam[], trackBeam?: number): StructureLoad | null {
   const supports = [...placed, ...layout.bases, layout.fixture];
   const fixture = supports.length - 1;
   const incoming = placed.map(() => [] as Force[]);
@@ -157,18 +157,21 @@ export function distributedSpanLoad(layout: SpanLayout, placed: readonly Beam[])
     const ordered = engaged.sort((a, b) => a.center - b.center);
     const first = ordered[0]!, last = ordered.at(-1)!;
     const covering = ordered.find(covers);
-    const transmit = (j: number, x: number, amount: number) => {
-      if (j < placed.length && amount > 0) incoming[j]!.push({ x, amount });
+    const bearings: (readonly [number, number])[] | undefined = i === trackBeam ? [] : undefined;
+    const transmit = ({ j, l, r }: (typeof contacts)[number], x: number, amount: number) => {
+      if (!(amount > 0)) return;
+      if (j < placed.length) incoming[j]!.push({ x, amount });
+      bearings?.push([l, r]);
     };
     if (first.center < last.center && x >= first.center && x <= last.center) {
       const share = amount * (last.center - x) / (last.center - first.center);
-      transmit(first.j, first.center, share);
-      transmit(last.j, last.center, amount - share);
+      transmit(first, first.center, share);
+      transmit(last, last.center, amount - share);
     } else if (covering) {
-      transmit(covering.j, x, amount);
+      transmit(covering, x, amount);
     } else return null;
     pressure = Math.max(pressure, amount / ordered.reduce((sum, item) => sum + item.r - item.l, 0));
-    loads[i] = { x, onFixture: !!covering && covering.j === fixture && fixed.length > 0 };
+    loads[i] = { x, onFixture: !!covering && covering.j === fixture && fixed.length > 0, ...(bearings ? { bearings } : {}) };
   }
   return { pressure, beams: loads };
 }

@@ -8,7 +8,9 @@ test('a placement reports the first move and the destination it prepares', () =>
   const result = placeCascadePeers([{ at: [0, 0], mark: 2 }], 0, 1,
     { reveal: null, setup: { gap: [12, 0], guards: [], route: [[12, 0]] } }, 4, tiles, () => false);
   assert.deepEqual(result?.step?.at, [4, 0]);
-  assert.deepEqual(result?.milestone, { at: [12, 0], kind: 'relay', moves: 3 });
+  assert.deepEqual(result?.milestone, {
+    at: [12, 0], kind: 'relay', moves: 3, path: [[0, 0], [4, 0], [8, 0], [12, 0]],
+  });
 });
 
 test('a bridge serves both targets only when two arrivals open their shared junction', () => {

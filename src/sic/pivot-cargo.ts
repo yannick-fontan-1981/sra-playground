@@ -38,6 +38,7 @@ const width = ([l, , r]: NativeBox) => r - l + 1;
 const height = ([, t, , b]: NativeBox) => b - t + 1;
 const cellPosition = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 const cellList = new Intl.ListFormat('en', { type: 'conjunction' });
+const directionList = new Intl.ListFormat('en', { type: 'disjunction' });
 
 function cargoFootprint(points: readonly NativePoint[]) {
   const left = Math.min(...points.map(([x]) => x)), top = Math.min(...points.map(([, y]) => y));
@@ -61,12 +62,26 @@ function describeCargoReturn(at: Position, move: Move) {
   switch (move.intent) {
     case 'move': {
       const piece = `The controlled piece reached ${cellPosition(move.next.actor)}.`;
-      return at.held < 0 ? `${piece} The other tiles stayed where they were.`
-        : `${piece} The attached tiles reached ${cargoCells(move.next.cargo[at.held]!)} with the same orientation.`;
+      if (at.held < 0) return `${piece} The other tiles stayed where they were.`;
+      const carried = move.next.cargo[at.held]!;
+      return carried.length === 1
+        ? `${piece} The attached tile reached ${cargoCells(carried)} at the same offset.`
+        : `${piece} The attached tiles reached ${cargoCells(carried)} with the same orientation.`;
     }
-    case 'attach': return `The tiles at ${cargoCells(move.next.cargo[move.subject]!)} changed color and stayed in place.`;
-    case 'turn': return `The attached tiles turned clockwise to ${cargoCells(move.next.cargo[move.subject]!)}. The controlled piece stayed in place.`;
-    case 'drop': return `The tiles stayed at ${cargoCells(move.next.cargo[move.subject]!)} on the receiving cells, and their attachment color cleared.`;
+    case 'attach': {
+      const attached = move.next.cargo[move.subject]!;
+      return `The ${attached.length === 1 ? 'tile' : 'tiles'} at ${cargoCells(attached)} changed color and stayed in place.`;
+    }
+    case 'turn': {
+      const turned = move.next.cargo[move.subject]!;
+      return `The attached ${turned.length === 1 ? 'tile' : 'tiles'} turned clockwise to ${cargoCells(turned)}. The controlled piece stayed in place.`;
+    }
+    case 'drop': {
+      const delivered = move.next.cargo[move.subject]!;
+      return delivered.length === 1
+        ? `The tile stayed on its receiving cell at ${cargoCells(delivered)} and its attachment color cleared.`
+        : `The tiles stayed at ${cargoCells(delivered)} on the receiving cells, and their attachment color cleared.`;
+    }
   }
 }
 
@@ -118,7 +133,7 @@ function compareCargoApproaches(layout: Layout, at: Position, selected: string, 
       ? `This route reaches the same position in ${moveCount(count)} and leaves the same arrangement for the next action.`
       : `This route reaches the same place for the next action in ${moveCount(count)}. The current plan reaches it in ${moveCount(plannedMoves)}.` };
   });
-  const start = otherStarts.join(' or ');
+  const start = directionList.format(otherStarts);
   const comparison = shortestAlternative === Infinity
     ? 'Only this direction leads to that position with the current arrangement.'
     : shortestAlternative === plannedMoves
@@ -188,13 +203,14 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
       return { purpose: 'Turn the attached group around the marked cell',
         why: `The controlled piece is on a marked turning cell at ${cellPosition(at.actor)}. A turn here puts the held tiles into free cells at ${cargoCells(rotated)}.${fits
         ? ' This orientation fits the receiving cells later in the plan.' : ''}${deliveredAt}${deliveryOrder}`,
-        expected: `The controlled piece should stay at ${cellPosition(at.actor)} while ${tiles} turn clockwise around it.`, ...rotationFocus };
+        expected: `The controlled piece should stay at ${cellPosition(at.actor)} while ${tiles} ${tileCount === 1 ? 'turns' : 'turn'} clockwise around it.`, ...rotationFocus };
     }
     case 'drop': return { purpose: 'Release the group over its receiving cells',
       why: `Every held tile is already over a compatible receiving cell at ${cargoCells(move.next.cargo[move.subject]!)}. Releasing places the group while it is aligned.${deliveryOrder}`,
-      expected: 'Look for the attachment color to clear while the tiles stay on the receiving cells.' };
+      expected: tileCount === 1 ? 'Look for the attachment color to clear while the tile stays on its receiving cell.'
+        : 'Look for the attachment color to clear while the tiles stay on the receiving cells.' };
     case 'move': return { purpose: nextGoal, why: (nextInteraction?.intent === 'attach'
-      ? `Reach ${destination} so the group at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)} is within reach for attachment.`
+      ? `Reach ${destination} so the ${nextInteraction.next.cargo[nextInteraction.subject]!.length === 1 ? 'tile' : 'group'} at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)} is within reach for attachment.`
       : nextInteraction?.intent === 'turn'
         ? `Carry the attached tiles to ${destination}. Turning there puts them into free cells at ${cargoCells(nextInteraction.next.cargo[nextInteraction.subject]!)}.${deliveredAt}`
         : nextInteraction?.intent === 'drop'
@@ -202,7 +218,9 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
           : 'The route gives the controlled piece and any attached tiles enough space for the next move.')
       + walk + (comparison ? ` ${comparison.comparison}` : '') + deliveryOrder,
     expected: `The controlled piece should reach ${cellPosition(move.next.actor)}.`
-      + (at.held < 0 ? ' The other tiles should stay where they are.' : ` The attached group should move with it, keeping all ${tileCount} ${tileCount === 1 ? 'tile' : 'tiles'} in the same orientation.`),
+      + (at.held < 0 ? ' The other tiles should stay where they are.' : at.cargo[at.held]!.length === 1
+        ? ' The attached tile should move with it, keeping the same offset.'
+        : ` The attached group should move with it, keeping all ${at.cargo[at.held]!.length} tiles in the same orientation.`),
     ...rotationFocus, ...(projectedPaths ? { projectedPaths } : {}),
     ...(comparison ? { alternatives: comparison.alternatives } : {}) };
   }

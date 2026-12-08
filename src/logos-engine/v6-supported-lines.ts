@@ -8,6 +8,7 @@ export interface NativeLineSearchOptions {
   maxNodes?: number;
   deadlineMs?: number | null;
   now?: () => number;
+  includeReplyWitness?: boolean;
 }
 /** Only production callers that provide an explicit work/deadline budget use
  * this interruption. No partial ranking is a complete minimax conclusion. */
@@ -83,7 +84,8 @@ export function searchLines(board: Board, own: unknown, other: unknown, empty: u
     }
     return value;
   };
-  const solve = (current: Board, left: number, player: unknown, startAlpha: number, startBeta: number): number => {
+  const solve = (current: Board, left: number, player: unknown, startAlpha: number, startBeta: number,
+    reply?: { point?: Point }): number => {
     checkDeadline();
     if (nodes >= maxNodes) throw new NativeLineSearchWorkBoundError('nodes', nodes);
     nodes++;
@@ -99,6 +101,7 @@ export function searchLines(board: Board, own: unknown, other: unknown, empty: u
       (maximizing ? -1 : 1) * (a.value - b.value || pointOrder(a.point, b.point)));
     for (const { point } of ordered) {
       const value = solve(linePlace(current, point, player), left - 1, maximizing ? other : own, alpha, beta);
+      if (reply && !maximizing && value < best) reply.point = point;
       best = maximizing ? Math.max(best, value) : Math.min(best, value);
       if (maximizing) alpha = Math.max(alpha, best); else beta = Math.min(beta, best);
       if (beta <= alpha) { complete = false; break; }
@@ -108,9 +111,13 @@ export function searchLines(board: Board, own: unknown, other: unknown, empty: u
   };
   const ranked = lineInsertions(board, empty, axis, sign).map(point => {
     checkDeadline();
-    const child = linePlace(board, point, own), value = solve(child, depth - 1, other, -terminal * 2, terminal * 2);
+    const child = linePlace(board, point, own);
+    const reply: { point?: Point } | undefined = options.includeReplyWitness ? {} : undefined;
+    const value = solve(child, depth - 1, other, -terminal * 2, terminal * 2, reply);
     const useful = windows.reduce((count, window) => count + Number(window.some(candidate => pointOrder(candidate, point) === 0)), 0);
-    return { point: [...point], value, immediate_goal: won(child, own), geometric_windows: useful };
+    return { point: [...point], value, immediate_goal: won(child, own), geometric_windows: useful,
+      ...(reply?.point ? { strongest_reply: [...reply.point], reply_forecast: value >= terminal ? 'own_line'
+        : value <= -terminal ? 'other_line' : 'open' } : {}) };
   }).sort((a, b) => b.value - a.value || b.geometric_windows - a.geometric_windows || pointOrder(a.point, b.point));
   checkDeadline();
   return [ranked, { nodes, reply_plies: depth, windows: windows.length,

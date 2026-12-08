@@ -8,7 +8,7 @@ import { auxiliarySubjects, describeVerifiedAuxiliaryStep, explainAuxiliaryStep,
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { maximumCommittedActions } from './plan-step.ts';
-import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
+import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
@@ -373,12 +373,19 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
         .filter(opening => opening !== step)
         .map(opening => lowerPriority(`Start with ${observedCommandLabel(opening.command)}`,
           `This start puts the pieces at ${cell(opening.positions[0])} and ${cell(opening.positions[1])} in the model. The search first found a meeting with the selected route, in ${path.length} commands.`)) : [];
+      const final = path.at(-1)?.positions;
+      const meeting = final && final[0] === final[1] ? final[0] : undefined;
+      const remaining = path.length - index;
+      const routeGoal = meeting === undefined ? '' : ` The model projects a meeting at ${cell(meeting)} in ${remaining} ${remaining === 1 ? 'command' : 'commands'}, including this one.`;
+      const motive = crossingCell !== undefined ? `One piece can use the predicted opening at ${cell(crossingCell)} on the route toward the other.`
+        : plate !== undefined ? `This move ${intendedOpen ? 'places a piece on' : 'takes a piece off'} the mark at ${cell(plate)}. The matching passage is predicted to ${intendedOpen ? 'open' : 'close'}.`
+          : holder !== undefined ? `Keeping a piece on the mark at ${cell(holder)} holds the passage open while the other advances.`
+            : 'The measured response advances the plan to bring the pieces together.';
       return {
-        why: crossingCell !== undefined ? `One piece can use the predicted opening at ${cell(crossingCell)} on the route toward the other.`
-          : plate !== undefined ? `This move ${intendedOpen ? 'places a piece on' : 'takes a piece off'} the mark at ${cell(plate)}. The matching passage is predicted to ${intendedOpen ? 'open' : 'close'}.`
-            : holder !== undefined ? `Keeping a piece on the mark at ${cell(holder)} holds the passage open while the other advances.`
-              : `The measured response moves the pair through these cells on the route to meet. The plan still has ${steps.length - index} scheduled ${steps.length - index === 1 ? 'move' : 'moves'}.`,
-        expected: `${positionsAfter}${rule ? ` Check whether the passage at ${cell(rule.gates[0]!)} ${intendedOpen ? 'opens' : 'closes'}.` : ''}`,
+        why: motive + routeGoal,
+        expected: (meeting !== undefined && remaining === 1 ? `Check whether the two pieces form one visible shape at ${cell(meeting)}.` : positionsAfter)
+          + (rule ? ` Check whether the passage at ${cell(rule.gates[0]!)} ${intendedOpen ? 'opens' : 'closes'}.` : ''),
+        ...(meeting === undefined ? {} : { boardFocus: [{ label: 'Projected meeting square', box: pressureCellBox(field, meeting) }] }),
         ...(alternatives.length ? { alternatives } : {}),
       };
     };
@@ -687,8 +694,13 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
         if (expected || seen) {
           const moved = positions.flatMap((cell, member) => cell === local.positions[member] ? []
             : [`A piece moved from ${pressurePosition(local.field.width, local.positions[member]!)} to ${pressurePosition(local.field.width, cell)}.`]);
+          const resolutionAnimation = moved.length ? observedTrackedRegions(frames ?? [], second, [
+            ...local.positions.map(cell => ({ label: 'Earlier piece position', box: pressureCellBox(local.field, cell) })),
+            ...positions.map(cell => ({ label: 'Observed piece position', box: pressureCellBox(local.field, cell) })),
+          ]) : undefined;
           return { events: [], reviewEvidence: moved.length ? `${moved.join(' ')} The passages stayed as they were.`
-            : 'Both pieces stayed in place and the passages stayed as they were.' };
+            : 'Both pieces stayed in place and the passages stayed as they were.',
+            ...(resolutionAnimation ? { resolutionAnimation } : {}) };
         }
         return { events: [] };
       }

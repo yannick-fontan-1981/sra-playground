@@ -543,8 +543,12 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
     const reopensTarget = layout.coupledTargets && target && start && same(start, target.at);
     const restoresTarget = layout.coupledTargets && target && landing && same(landing, target.at)
       && same(layout.bodies[target.body]!.marker!, target.at);
+    const [widthBefore, heightBefore] = barDimensions(geometry.boxes[move.body]!);
+    const [widthAfter, heightAfter] = barDimensions(expected.boxes[move.body]!);
+    const changesAxis = (widthBefore - heightBefore) * (widthAfter - heightAfter) < 0;
     const situation = reopensTarget ? 'Move the aligned marker temporarily to give the other assembly room'
       : restoresTarget ? 'Restore the earlier alignment now that the other path is clear'
+      : changesAxis ? 'Change the bar’s orientation to continue toward alignment'
       : layout.coupledTargets && target ? 'Move the marked assembly along one axis while accounting for every linked bar'
       : move.receivers ? 'Extend all bars on the shared control after clearing their paths'
       : target ? 'Extend the marked bar along the cleared corridor toward its target'
@@ -557,9 +561,10 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       const [left, top] = geometry.boxes[index]!;
       return position([left, top]);
     };
-    const alternatives = clearancePressAlternatives(layout, current.lengths, current.blocked, move).map(other => {
+    const otherPresses = clearancePressAlternatives(layout, current.lengths, current.blocked, move);
+    const alternatives = otherPresses.map(other => {
       const reason = other.kind === 'fits' ? `${describeBarChanges(geometry.boxes, other.projected.boxes,
-        markerChanges(clearanceMarkers(layout, geometry), clearanceMarkers(layout, other.projected), layout.targets.map(({ at }) => at)))} The prepared route starts with the selected control.`
+        markerChanges(clearanceMarkers(layout, geometry), clearanceMarkers(layout, other.projected), layout.targets.map(({ at }) => at)))} This comparison checks the immediate press. SIC starts with the control on the complete route it found.`
         : other.kind === 'overlap' ? `The model predicts an overlap between the bars currently starting at ${barPosition(other.bars[0])} and ${barPosition(other.bars[1])}.`
           : other.kind === 'contradicted' ? 'The earlier return from this arrangement contradicted the predicted movement.'
             : 'The projected extension would exceed the mapped field or leave a bar with no length.';
@@ -571,6 +576,16 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       : move.receivers ? `This control changes ${barText(move.receivers.length)} together. The projected motion keeps their paths clear.`
         : target ? `This press is on a collision-free route to the target at ${position(target.at)}.`
           : `The marked bars need a clear path. This press first changes the bar starting at ${barPosition(move.body)} to make room along the route.`;
+    const clearPresses = otherPresses.filter(other => other.kind === 'fits').length;
+    const conflicts = otherPresses.filter(other => other.kind === 'overlap').length;
+    const limits = otherPresses.filter(other => other.kind === 'outside_model').length;
+    const comparison = [
+      clearPresses ? `${clearPresses} of the ${otherPresses.length} other buttons ${clearPresses === 1 ? 'gives' : 'give'} a clear immediate move.` : '',
+      conflicts ? `${conflicts} ${conflicts === 1 ? 'would cause an overlap' : 'would cause overlaps'}.` : '',
+      limits ? `${limits} would take a bar outside its measured limits.` : '',
+    ].filter(Boolean).join(' ');
+    const routeReason = current.route.length ? 'This is the next press of the complete route SIC found earlier.'
+      : 'SIC searches by number of presses and starts with the first complete route it finds.';
     const parent = 'G_official_completion';
     const objective = { kind: 'clear_corridors_for_marked_extensions', scope: ref.split(':revision:', 1)[0]!,
       subjects: layout.targets.map(goal => goal.at.join(',')), parentObjective: parent, satisfactionContract: 'official_progress_after_all_markers_align' };
@@ -579,7 +594,7 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
     return { status: 'proposed', kind: coupledGaugeRouteId, clearance: { ...current, route }, expected, move, needId: need.id, actions: [action],
       binding: { observation_ref: ref, level_epoch: epoch },
       steps: [{ action, point_binding: witness, expected_after: expected, resolutionExplanation: {
-        why: `${why} ${routeLength(route.length)}`,
+        why: [why, routeReason, routeLength(route.length), comparison].filter(Boolean).join(' '),
         expected: describeBarChanges(geometry.boxes, expected.boxes, markers),
         ...(alternatives.length ? { alternatives } : {}),
       } }],
@@ -637,7 +652,7 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       const evidence: [string, ...string[]] = [ref, ...new Set([memory.lastRef, ...memory.measured.flatMap(effect => effect.evidence),
         ...(memory.pending?.evidence ?? [])].filter(value => value !== ref))];
       const button = scene.controls[step.index]!.buttons[step.button];
-      const situation = step.kind === 'measure' ? 'Check which pieces move when the button is pressed'
+      const situation = step.kind === 'measure' ? 'Test which pieces respond to the color-matched control'
         : step.kind === 'reverse' ? 'Test whether the other button reverses the measured movement'
           : 'Use the measured movement to bring the marker around the obstacle';
       const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, button.point, { reason: situation, evidence });
@@ -655,18 +670,18 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       const [barLeft, barTop] = layout.bodies[step.index]!;
       const why = step.kind === 'measure'
         ? memory.ineffective === null
-          ? `Both buttons share their color with the bar starting at ${position([barLeft, barTop])}. Their effects are still open. SIC begins with the first button it detected and watches which pieces respond.`
-          : 'The first button left the bars and marker in place. The other button shares the color of the same bar. Testing it from this arrangement can show whether the two controls have different effects.'
+          ? `Two controls match the color of the bar at ${position([barLeft, barTop])}. SIC tries the first detected, at ${position(button.point)}, to see which pieces respond.`
+          : `The first control left the bars and marker in place. Test the other matching control at ${position(button.point)} to see whether its effect differs.`
         : step.kind === 'reverse'
           ? 'The previous press extended the bar and moved the marker. Test its companion button before planning to use that motion in reverse.'
           : `A shortest route to the target at ${position(scene.target)} starts by ${step.move?.delta === 1 ? 'extending' : 'shortening'} the bar at ${position([barLeft, barTop])}. The projected movement keeps the bars clear of the divider. ${routeLength(memory.route.length)}`;
       const change = step.expected && describeBarChanges(layout.bodies, step.expected.bodies,
         markerChanges([layout.marker], [step.expected.marker], [scene.target]));
       const companion = scene.controls[step.index]!.buttons[otherButton(step.button)];
-      const alternatives = step.kind === 'measure' ? [{ id: `Press the other button at ${position(companion.point)}`,
+      const alternatives = step.kind === 'measure' ? [{ id: `Press the other control at ${position(companion.point)}`,
         applicability: 'applicable', result: 'lower_priority', reason: memory.ineffective === null
-          ? 'The color links both buttons to the same bar. Their effects are unmeasured here. The order in which SIC detected them breaks the tie.'
-          : 'Its recorded press left the bars and marker in place. The other button still has a response to measure.' }]
+          ? 'Both controls match the color of the same bar. Their effects are still open. The order in which SIC detected them breaks the tie.'
+          : 'Its recorded press left the bars and marker in place. The other control still has a response to measure.' }]
         : step.move ? routeAlternatives(memory, step.move) : [];
       return {
         status: 'proposed', kind: coupledGaugeRouteId, memory, step, needId: need.id, actions: [action],
@@ -675,6 +690,12 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
           why, expected: change ?? 'Check whether a bar extends and whether the marker or other bars move with it.',
           ...(alternatives.length ? { alternatives } : {}),
           ...(step.kind === 'measure' && memory.ineffective !== null ? { primaryEvidence: memory.lastRef } : {}),
+          ...(step.kind === 'measure' ? {
+            boardFocus: [{ label: 'Control selected for this test', box: button.box },
+              { label: 'Other control of the same color', box: companion.box },
+              { label: 'Bar with the same color', box: layout.bodies[step.index]! }],
+            retainDecisionBoard: true,
+          } : {}),
         } }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },

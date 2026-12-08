@@ -8,7 +8,7 @@ export type AimPose = { box: NativeBox; heading: AimCommand };
 export type RemoteRoute = { target: NativeBox; core: NativeBox; barrier: NativeBox; exit: NativeBox; field: NativeBox;
   floor: number; witness: AimWitness; supply?: NativeBox; offsetAim?: boolean };
 export type ResizeWitness = { from: number; side: number; unit: number; offsets: NativePoint; cells: number[]; refs: string[] };
-type Navigation = { pose: AimPose; action: AimCommand; distance: number };
+type Navigation = { pose: AimPose; action: AimCommand; distance: number; path?: readonly AimPose[] };
 
 const width = ([l, , r]: NativeBox) => r - l + 1;
 const height = ([, t, , b]: NativeBox) => b - t + 1;
@@ -68,22 +68,26 @@ function aimRay(pose: AimPose, target: NativeBox, offsetAim = false): Ray | null
   return { axis, sign, first, last, box: axis === 0 ? [low, lineStart, high, lineEnd] : [lineStart, low, lineEnd, high] };
 }
 
-export function hasAimedRay(rows: NativeRows, layout: RemoteRoute, pose: AimPose): boolean {
+export function observedAimLane(rows: NativeRows, layout: RemoteRoute, pose: AimPose): NativeBox | undefined {
   const ray = aimRay(pose, layout.target, layout.offsetAim);
-  if (!ray) return false;
+  if (!ray) return undefined;
   const open = (x: number, y: number) => rows[y]?.[x] === layout.floor || contains(pose.box, x, y);
-  if (!layout.offsetAim) return everyPixel(ray.box, open);
+  if (!layout.offsetAim) return everyPixel(ray.box, open) ? ray.box : undefined;
   const [l, t, r, b] = ray.box, start = ray.axis === 0 ? t : l, end = ray.axis === 0 ? b : r;
   for (let line = start; line <= end; line++) {
     const lane: NativeBox = ray.axis === 0 ? [l, line, r, line] : [line, t, line, b];
-    if (everyPixel(lane, open)) return true;
+    if (everyPixel(lane, open)) return lane;
   }
-  return false;
+  return undefined;
+}
+
+export function hasAimedRay(rows: NativeRows, layout: RemoteRoute, pose: AimPose): boolean {
+  return observedAimLane(rows, layout, pose) !== undefined;
 }
 
 export function aimRoute(rows: NativeRows, layout: RemoteRoute, actor: AimPose, available: readonly string[],
-  goal: 'aim' | 'exit' | 'supply', remaining: number, projectedOpening = false): Navigation | null {
-  type Node = { pose: AimPose; distance: number; first?: Omit<Navigation, 'distance'> };
+  goal: 'aim' | 'exit' | 'supply', remaining: number, projectedOpening = false, includePath = false): Navigation | null {
+  type Node = { pose: AimPose; distance: number; first?: Omit<Navigation, 'distance' | 'path'>; previous?: Node };
   const queue: Node[] = [{ pose: actor, distance: 0 }], visited = new Set<string>();
   for (const current of queue) {
     if (current.distance >= remaining) break;
@@ -96,11 +100,18 @@ export function aimRoute(rows: NativeRows, layout: RemoteRoute, actor: AimPose, 
       const first = current.first ?? { pose, action };
       const reached = goal === 'aim' ? hasAimedRay(rows, layout, pose) : goal === 'supply'
         ? layout.supply && overlaps(pose.box, layout.supply) : covers(layout.exit, pose.box);
-      if (reached) return { ...first, distance };
+      if (reached) {
+        if (!includePath) return { ...first, distance };
+        const path = [pose];
+        for (let node: Node | undefined = current; node; node = node.previous) path.push(node.pose);
+        return { ...first, distance, path: path.reverse() };
+      }
       const signature = [box[0], box[1], goal === 'aim' ? action : ''].join(',');
       if (visited.has(signature)) continue;
       visited.add(signature);
-      queue.push({ pose, distance, first });
+      const next: Node = { pose, distance, first };
+      if (includePath) next.previous = current;
+      queue.push(next);
     }
   }
   return null;

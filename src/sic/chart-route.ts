@@ -112,16 +112,21 @@ function chartTransition(before: NativeObservation, after: NativeObservation, fi
   return { beforeFrameIndex: 0, frameIndex: 1, bounds, comparison: 'level_transition' };
 }
 
-function alignFragment(local: Local, next: MeasuredChart, positions: ChartPoint[]): Local | null {
+type ChartRegistration = { local: Local; previousPosition: ChartPoint; shared: { from: ChartPoint; to: ChartPoint }[] };
+
+function alignFragment(local: Local, next: MeasuredChart, positions: ChartPoint[]): ChartRegistration | null {
   const { chart } = local;
   const transform = ([x, y]: ChartPoint): ChartPoint => [
     next.origin[0] + (x - chart.origin[0]) / chart.pitch * next.pitch,
     next.origin[1] + (y - chart.origin[1]) / chart.pitch * next.pitch,
   ];
-  if (!positions.some(point => same(transform(point), next.current))) return null;
+  const previousPosition = positions.find(point => same(transform(point), next.current));
+  if (!previousPosition) return null;
   const linkKeys = new Set(next.links.map(chartEdgeKey)), nodeKeys = new Set(next.nodes.map(node => chartPointKey(node.center)));
-  const shared = chart.links.map(link => ({ previous: chartEdgeKey(link),
-    current: chartEdgeKey({ from: transform(link.from), to: transform(link.to) }) })).filter(link => linkKeys.has(link.current));
+  const shared = chart.links.map(link => {
+    const from = transform(link.from), to = transform(link.to);
+    return { previous: chartEdgeKey(link), current: chartEdgeKey({ from, to }), from, to };
+  }).filter(link => linkKeys.has(link.current));
   if (!shared.length) return null;
   const open = shared.filter(link => local.open.includes(link.previous)).map(link => link.current);
   const visited = chart.nodes.filter(node => local.visited.includes(chartPointKey(node.center)))
@@ -134,7 +139,28 @@ function alignFragment(local: Local, next: MeasuredChart, positions: ChartPoint[
   const sameInventory = next.slot_background === chart.slot_background
     && next.slots.every(slot => chart.slots.some(previous => sameSlot(previous, slot)));
   const slots = sameInventory ? chart.slots : next.slots;
-  return { ...local, chart: { ...next, slots, evidence: chart.evidence }, positions: [next.current], open, visited, chartRooms };
+  return { local: { ...local, chart: { ...next, slots, evidence: chart.evidence }, positions: [next.current], open, visited, chartRooms },
+    previousPosition, shared };
+}
+
+function describeChartRegistration(fragment: ChartRegistration, rows: NativeRows, frames: readonly NativeRows[]) {
+  const { chart } = fragment.local;
+  const shared = new Set(fragment.shared.map(({ from, to }) => [chartPointKey(from), chartPointKey(to)].sort().join('|')));
+  const current = chartLocation(chart.current);
+  const previous = same(chart.current, fragment.previousPosition) ? ''
+    : ` This is the room previously projected at ${chartLocation(fragment.previousPosition)} on the earlier chart.`;
+  const observed = `Aligning the charts on the starting mark at ${chartLocation(chart.origin)} matches ${shared.size} visible ${shared.size === 1 ? 'connection' : 'connections'}. The position mark confirms the room at ${current} on the returned chart.${previous}`;
+  const marks: { label: string; point: ChartPoint }[] = [{ label: 'Starting mark used to align the charts', point: chart.origin },
+    { label: 'Current room mark', point: chart.current }];
+  const connection = fragment.shared[0]!;
+  for (const point of [connection.from, connection.to]) {
+    if (!marks.some(mark => same(mark.point, point))) marks.push({ label: 'End of a shared chart connection', point });
+  }
+  const focus = marks.flatMap(({ label, point }) => {
+    const node = chart.nodes.find(candidate => same(candidate.center, point));
+    return node ? [{ label, box: node.bbox }] : [];
+  });
+  return { observed, animation: observedTrackedRegions(frames, rows, focus) };
 }
 
 export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposal> {
@@ -228,7 +254,10 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
       const locationsAtGoal = `${landingOptions} of the ${offer.edges.length} possible locations`;
       const uncertainReturn = positions.length > 1 || local.unlocatedView ? local.evidence.at(-1) : undefined;
       const primaryEvidence = uncertainReturn ?? local.chartBoardRef;
-      const room = fresh ? 'the starting room' : 'the inferred room';
+      const knownPosition = positions.length === 1 ? chartLocation(positions[0]!) : null;
+      const room = fresh ? 'the starting room' : knownPosition && local.chartFrame === observation.frame_hash
+        ? `the room marked at ${knownPosition} on the returned chart`
+        : knownPosition ? `the room inferred at ${knownPosition} on the chart` : 'the inferred room';
       const why = isPrerequisite
         ? `Visit the ${ink} marker before the destination. Its color matches a link and is absent from the visible slots. ${direction} starts the ${offer.distance === 1 ? 'one-move' : `${offer.distance}-move`} route to the marker.`
         : isFinalLink ? `${direction} leads to ${goalMarker} on the chart from ${positions.length === 1 ? room : 'every possible room'}.`
@@ -333,11 +362,11 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         .map(point => [chartPointKey(point), point])).values()];
       const anchor = measureChart(second, after, local.chart) ?? measureCompactChart(second, after, local.chart, plausible);
       const fragment = anchor && !same(anchor.current, anchor.origin) ? alignFragment(local, anchor, plausible) : null;
-      const basis = fragment ?? local, { chart } = basis;
+      const basis = fragment?.local ?? local, { chart } = basis;
       const to = chartInventory(second, chart);
       const atStart = !!anchor && same(anchor.current, anchor.origin);
       const reset = atStart && !same(local.chart.current, local.chart.origin) && local.startFrame === after.frame_hash;
-      let positions: ChartPoint[] = fragment ? fragment.positions : atStart ? [chart.origin] : plausible;
+      let positions: ChartPoint[] = fragment ? fragment.local.positions : atStart ? [chart.origin] : plausible;
       const lost = reset ? [] : from.filter(value => !to.includes(value));
       if (positions.length > 1 && lost.length) {
         // Two rooms can render the same scene. A disappearing inventory color
@@ -401,8 +430,8 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
             ...(animation ? { resolutionAnimation: animation } : {}) };
         }
       }
-      const reviewEvidence = openEvidence || (fragment ? compact ? 'The start and position marks register the touching nodes with the previous chart.'
-        : 'The visible position and the shared starting mark register this chart fragment with the previous map.'
+      const registration = fragment && !openEvidence ? describeChartRegistration(fragment, second, frames) : undefined;
+      const reviewEvidence = openEvidence || (registration ? registration.observed
         : located?.inside != null && gained.includes(located.inside)
           ? `A visible slot gained ${colorName(located.inside, before.palette ?? [])}, matching the marker at the inferred map position.`
           : reset ? 'The starting chart returned. SIC resumed from its starting marker.' : '');
@@ -420,9 +449,9 @@ export function createSicChartRoute(family = chartRouteId): NativeFamily<Proposa
         ? observedTrackedRegions(frames, second, [{ label: 'Unchanged room view', box: [0, 0, width - 1, chart.field_bottom - 1] }]) : undefined;
       const resolutionAnimation = opening?.animation
         ? { ...opening.animation, ...(acquiredMark ? { supportingObservationRef: acquiredMark } : {}) }
-        : comparedRoom;
+        : registration?.animation ?? comparedRoom;
       return { events: [], reviewEvidence: observed,
-        ...(opening ? { resolutionFinding: { verdict: 'supported', observed } as const }
+        ...(opening || registration ? { resolutionFinding: { verdict: 'supported', observed } as const }
           : !reviewEvidence ? { resolutionFinding: { verdict: 'undecided', observed } as const } : {}),
         ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },

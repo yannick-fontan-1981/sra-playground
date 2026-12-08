@@ -2,13 +2,14 @@ import { isJsonObject } from '../logos-engine/canonical.ts';
 import { framedRows } from '../logos-engine/v6-coupled-displays.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { contrastCheck, contrastControlOperations, contrastControlsModule, contrastControlsWorkflow,
   contrastNeed, contrastPrimitive, contrastReturnWorkflow } from './contrast-controls-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { contrastLineCompletion } from './observed-line-placement.ts';
 import { regionChanged, solidRegionValue, type ClickRegionChanges } from './observed-click-regions.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 
 export const contrastControlsId = 'sic_contrast_controls';
 export const contrastProbeId = 'sic_probe_control_grid';
@@ -18,6 +19,8 @@ const label = contrastControlsStrategies[strategy];
 const parent = 'G_official_completion';
 const inside = ([l, t, r, b]: NativeBox, [x, y]: NativePoint) => l - 1 <= x && x <= r + 1 && t - 1 <= y && y <= b + 1;
 const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
+const locations = new Intl.ListFormat('en', { type: 'conjunction' });
+const site = (box: NativeBox) => boardPixelLocation(...center(box));
 type State = { epoch: number; controls: NativeBox[]; receivers: NativeBox[]; tried: number[] };
 type Proposal = NativeProposal & State & { check: typeof contrastCheck; minimumChanges: number; needId: string; target: NativeBox };
 type Candidate = Omit<State, 'epoch'> & {
@@ -28,6 +31,20 @@ type Candidate = Omit<State, 'epoch'> & {
   previousControlsUniform: boolean;
   options: { index: number; separation: number }[];
 };
+
+function remoteResponse(changed: readonly NativeBox[]) {
+  if (!changed.length) return 'None of the watched squares away from the click changed.';
+  if (changed.length === 1) return `The watched square centered at ${site(changed[0]!)} changed away from the click.`;
+  if (changed.length <= 4) return `The watched squares centered at ${locations.format(changed.map(site))} changed away from the click.`;
+  return `${changed.length} watched squares away from the click changed across the aligned rows.`;
+}
+
+function observeClick(first: NativeRows, second: NativeRows, target: NativeBox, receivers: readonly NativeBox[]) {
+  const clicked = regionChanged(first, second, target);
+  const changed = receivers.filter(box => regionChanged(first, second, box));
+  const result = clicked ? 'The clicked square changed.' : 'The clicked square kept its appearance.';
+  return { clicked, changed, observed: `${result} ${remoteResponse(changed)}` };
+}
 
 export function createSicContrastControls(id = contrastControlsId): NativeFamily<Proposal> {
   const initialProbe = id === contrastProbeId;
@@ -104,9 +121,11 @@ export function createSicContrastControls(id = contrastControlsId): NativeFamily
         : nearest !== farthest && chosen.separation === farthest ? 'This untried square is farthest across the row from the last click.'
         : nearest !== farthest && chosen.separation === nearest ? 'This untried square is closest across the row to the last click.'
         : 'This square gives a different location for the comparison.';
+      const previous = receipt ? receivers.filter((_, index) => receipt.changed[controls.length + index]) : [];
+      const firstSquare = target === 0 ? 'the leftmost square' : `square ${target + 1} from the left`;
       const why = initialProbe
-        ? `The framed squares look identical and line up with two or more neighbouring rows. SIC samples square ${target + 1} in the top row to see whether clicking changes any other square.`
-        : `The previous click changed its square and ${changedIndicators} elsewhere. ${contrast}`;
+        ? `The framed squares look identical and align across several rows. SIC starts at ${firstSquare} of the topmost matching row to test whether a click also affects a square elsewhere.`
+        : `The previous click changed its square. ${remoteResponse(previous)} ${contrast}`;
       const goal = { kind: result.need, scope: ref.split(':revision:', 1)[0]!,
         subjects: ['control_row', 'indicator_row'], parentObjective: parent, satisfactionContract: result.check };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
@@ -115,7 +134,8 @@ export function createSicContrastControls(id = contrastControlsId): NativeFamily
         status: 'proposed', kind: id, actions: [command], controls, receivers, tried: [...tried, target],
         epoch: observation.level_epoch, check: result.check, minimumChanges: result.minimumChanges, needId: need.id, target: box,
         steps: [{ action: command, expected_after: null, point_binding: binding, resolutionExplanation: { why, evidence,
-          expected: `Look for a visible change in at least ${result.minimumChanges} of the squares away from the click.` } }],
+          expected: result.minimumChanges === 1 ? 'Look for a visible change in at least one square away from the click.'
+            : `Look for a visible change in at least ${result.minimumChanges} squares away from the click.` } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Compare how two controls affect the same indicators', situation: purpose, evidence, mode,
           agenda: [], control: box, source: receipt ? controls[source] : null, receivers },
@@ -136,13 +156,13 @@ export function createSicContrastControls(id = contrastControlsId): NativeFamily
       const scored = after.levels_completed > before.levels_completed;
       if (scored) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' as const } };
-      const changes = proposal.receivers.filter(box => regionChanged(first, second, box)).length;
+      const response = observeClick(first, second, proposal.target, proposal.receivers);
+      const changes = response.changed.length;
       const check = await verify?.run({ outcome: { check: proposal.check, minimumChanges: proposal.minimumChanges, changes } });
       const matched = typeof check?.result === 'boolean' ? check.result : null;
       return { matched, seal_prefix: true,
         reason: matched === true ? 'comparison_changed_indicators' : matched === false ? 'comparison_did_not_confirm_remote_effect' : 'indicator_measurement_unavailable',
-        observed: `${regionChanged(first, second, proposal.target) ? 'The clicked square changed.' : 'The clicked square kept its appearance.'} ${changes === 1
-          ? 'One other square changed.' : `${changes} other squares changed.`}`,
+        observed: response.observed,
         ...(check ? { src_check: { workflow: check.receipt.workflow, hash: check.receipt.src_hash, changes } } : {}),
         ...(matched ? { sic_need: { id: proposal.needId, status: 'satisfied' as const } } : {}) };
     },
@@ -151,12 +171,13 @@ export function createSicContrastControls(id = contrastControlsId): NativeFamily
       if (after.levels_completed > before.levels_completed) {
         return { events: [], ...contrastLineCompletion(first, center(target), frames) };
       }
-      const changed = receivers.filter(box => regionChanged(first, second, box));
-      if (!initialProbe || changed.length !== 1 || !regionChanged(first, second, target)) return { events: [] };
+      if (after.level_epoch !== before.level_epoch || after.state !== before.state) return { events: [] };
+      const { clicked, changed, observed } = observeClick(first, second, target, receivers);
       const bounds = encloseReturnRegions(target, changed);
-      const proof = observedCompletionFrame(frames, bounds, frame => regionChanged(first, frame, target)
+      const proof = observedCompletionFrame(frames, bounds, frame => regionChanged(first, frame, target) === clicked
         && receivers.every(box => regionChanged(first, frame, box) === changed.includes(box)));
-      return { events: [], ...(proof?.frameIndex != null ? { resolutionAnimation: { frameIndex: proof.frameIndex, bounds } } : {}) };
+      const focus = [{ label: 'Clicked square', box: target }, ...changed.map(box => ({ label: `Changed square at ${site(box)}`, box }))];
+      return { events: [], reviewEvidence: observed, ...(proof ? { resolutionAnimation: { ...proof, focus, comparison: 'tracked_sites' as const } } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },

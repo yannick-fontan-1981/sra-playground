@@ -23,7 +23,7 @@ type Witness = { epoch: number; mark: number; normal: number; background: number
   outlet: NativeBox; refs: [string, string]; concurrentDelivery?: true; control?: OutletControl };
 type Flow = { sources: NativeBox[]; used: number[]; pending?: { chamber: Chamber; waits: number } };
 type CompartmentReview = Pick<Witness, 'mark' | 'normal' | 'background' | 'chambers'> & {
-  box: NativeBox; filled: number; contents?: Chamber['contents']; outlet?: OutletRelease;
+  box: NativeBox; filled: number; contents?: Chamber['contents']; wasMarked?: boolean; outlet?: OutletRelease;
   concurrent?: Pick<Chamber, 'filled' | 'contents'>;
   outletToCompare?: Pick<Chamber, 'box' | 'filled' | 'contents'>;
 };
@@ -422,6 +422,7 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
           : outletToCompare ? `Compare the contents of ${chamberAt(choice)} and ${outletAt} before the click and in the settled image.`
             : `Compare the material and marking of ${chamberAt(choice)} before and after this command, and look for a response in the neighboring chambers.`;
       const review = { box: choice.box, filled: choice.filled, contents: choice.contents, mark: scene.mark, normal: scene.normal, background: scene.background,
+        wasMarked: scene.marked.some(item => boxKey(item.box) === boxKey(choice.box)),
         chambers: memory.chambers, ...(concurrent ? { concurrent } : {}), ...(outletToCompare ? { outletToCompare } : {}),
         ...(outlet ? { outlet: selected.release ?? { box: choice.box,
           pigments: choice.contents.map(([pigment]) => pigment), empty: [scene.background, scene.normal, scene.mark] } } : {}) };
@@ -513,8 +514,19 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
           };
           const palette = before.palette ?? [];
           const progress = after.levels_completed === before.levels_completed ? ' The level counter stayed at its previous value.' : '';
+          const chamber = chamberAt(review.box);
           const observation = proposal.release ? 'The measured outlet released its visible contents.' + progress
-            : describeCompartmentContents(review, chamberAt(review.box), palette);
+            : describeCompartmentContents(review, chamber, palette);
+          const processingProbe = proposal.sicSituationCard.strategy === 'advance_marked_process';
+          const isMarked = chamber && returned?.marked.some(item => boxKey(item.box) === boxKey(chamber.box));
+          const markChange = processingProbe && review.wasMarked !== undefined && isMarked !== undefined && review.wasMarked !== isMarked
+            ? isMarked ? 'The visible mark appeared on the compartment.' : 'The visible mark disappeared from the compartment.'
+            : '';
+          const unresolvedFlow = processingProbe && chamber && !downstream && !review.outletToCompare
+            ? 'Transfer to another compartment remains unverified in this return.' : '';
+          const unresolvedBatch = !chamber && (proposal.startProcess || proposal.startBatch)
+            ? 'The effect of this batch on the contents and the outlet remains open. A return that identifies the chamber again can test whether the batch moved material.'
+            : '';
           const downstreamLabel = downstream && `The downstream compartment at row ${downstream[1] + 1}, column ${downstream[0] + 1}`;
           const downstreamObservation = downstream && downstreamLabel
             ? review.concurrent ? describeCompartmentContents(review.concurrent, chamberAt(downstream), palette, downstreamLabel)
@@ -534,8 +546,10 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
             ...(downstream ? [{ label: 'Downstream compartment that also changed', box: downstream }] : []),
             ...(outletBox && returnedOutlet ? [{ label: 'Outlet compared after the same command', box: outletBox }] : []),
           ]);
-          return { events: [], reviewEvidence: [observation, downstreamObservation, outletObservation].filter(Boolean).join(' '),
-          ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+          const observed = [observation, markChange, unresolvedBatch, downstreamObservation, outletObservation, unresolvedFlow].filter(Boolean).join(' ');
+          return { events: [], reviewEvidence: observed,
+            ...(unresolvedBatch ? { resolutionFinding: { verdict: 'undecided' as const, observed } } : {}),
+            ...(resolutionAnimation ? { resolutionAnimation } : {}) };
         }
       }
       return { events: [] };

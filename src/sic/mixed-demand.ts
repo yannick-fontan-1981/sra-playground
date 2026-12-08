@@ -304,5 +304,9 @@ export function observeMixedDemand(local: MixedDemand, choice: MixedChoice, obse
   const reason = !matched ? 'mixed_demand_projection_not_confirmed' : choice.intent === 'produce_glyph'
     ? choice.output && choice.output.ink !== local.layout.request.ink ? 'intermediate_glyph_observed' : 'selected_pair_became_requested_glyph'
     : transformed ? 'additional_requested_square_observed' : 'observed_piece_approached_its_target';
-  return { matched, reason, local: next };
+  const returned = candidates.length === 1 ? candidates[0] : undefined;
+  const approachObservation = reason === 'observed_piece_approached_its_target' && returned
+    ? { start: before.box, returned: returned.box, beforeGap: distance(anchor, target), afterGap: distance(center(returned.box), target) }
+    : undefined;
+  return { matched, reason, local: next, approachObservation };
 }

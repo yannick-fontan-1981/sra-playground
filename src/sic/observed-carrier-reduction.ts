@@ -12,12 +12,13 @@ import { boardPixelLocation } from './public-command-label.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
 import { observeFinalReduction } from './reduction-completion.ts';
 import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
+import { observedTrackedRegions } from './completion-evidence.ts';
 
 export const observedCarrierReductionId = 'sic_transport_and_reduce_visible_population';
 export const observedCarrierStrategies = {
   identify_carrier_motion: 'Test how the outlined piece moves along the visible rail',
-  move_carrier_into_range: 'Move the carrier toward the planned landing or transfer',
-  position_carried_intermediate: 'Move the carrier and verify the intermediate it carries',
+  move_carrier_into_range: 'Move along the rail toward the planned landing or transfer',
+  position_carried_intermediate: 'Move along the rail and verify the intermediate piece',
   select_piece_for_reduction: 'Select the piece that can jump over its neighbor',
   verify_reduction_landing: 'Jump to the measured landing and verify that one piece is removed',
   verify_preserved_intermediate: 'Use the intermediate for access and verify that it stays in place',
@@ -61,7 +62,7 @@ function nextSupportedJump(scene: ReductionScene, segment: Segment, stage: Choic
 
 function visibleBoardPosition({ model, view }: Pick<State, 'model' | 'view'>, point: ReductionPoint) {
   const [l, t, r, b] = boxFor(model, point, view?.offset);
-  return l >= 0 && t >= 0 && r < model.width && b < model.height
+  return l >= 0 && t >= 1 && r < model.width && b < model.height
     ? boardPixelLocation(Math.floor((l + r + 1) / 2), Math.floor((t + b + 1) / 2)) : null;
 }
 
@@ -159,7 +160,7 @@ function describeCarrierChoice(choice: Choice, local: State, before: Packed, seg
   if (choice.stage === 'move') {
     const preparation = jump ? describeJumpPreparation(local, before, jump, index) : undefined;
     const motion = local.controls[choice.command.action_ref];
-    const knownMovement = motion && `An earlier test showed that this command moves the outlined platform ${directionName(motion.vector)} along the rail.`;
+    const knownMovement = motion && `An earlier return confirmed that this command moves the outline ${directionName(motion.vector)} along the rail.`;
     const goal = segment.purpose === 'survey_ingress' ? 'The rail continues beyond the visible board. SIC follows the loaded platform to see what arrives along it.'
       : [preparation, revealGoal].filter(Boolean).join(' ') || 'SIC follows a route built from measured rail moves and jump landings.';
     return {
@@ -211,10 +212,49 @@ function observedRailLoads(before: Packed, after: Packed, moves: readonly { from
   });
   if (followed.length === 1) {
     const { start, end } = followed[0]!;
-    return priorView !== local ? `A piece or support moved with a platform. It appears at ${start} before the view shifts and at ${end} afterward.`
-      : `A piece or support moved with a platform from ${start} to ${end}.`;
+    return priorView !== local ? `A piece or support moved with a rail outline. It appears at ${start} before the view shifts and at ${end} afterward.`
+      : `A piece or support moved with a rail outline from ${start} to ${end}.`;
   }
-  return followed.length > 1 ? `${followed.length} platforms moved together with a tracked piece or support on each.` : '';
+  return followed.length > 1 ? `${followed.length} rail outlines moved together with a tracked piece or support on each.` : '';
+}
+
+function observedRailComparison(before: Packed, after: Packed, prior: State, returned: State, rows: NativeRows,
+  frames: readonly NativeRows[]) {
+  const arrivals = after[1].filter(point => visibleBoardPosition(returned, point));
+  if (!arrivals.length) return undefined;
+  const focus = arrivals.map(point => ({
+    label: [0, 2, 3].some(slot => hasPosition(after[slot], point)) ? 'Rail outline and its occupant at return' : 'Rail outline at return',
+    box: boxFor(returned.model, point, returned.view?.offset),
+  }));
+  for (const point of before[1]) {
+    const from = boxFor(prior.model, point, prior.view?.offset);
+    if (visibleBoardPosition(prior, point) && !focus.some(({ box }) => same(from, box))) {
+      focus.push({ label: 'Rail outline before the command', box: from });
+    }
+  }
+  return observedTrackedRegions(frames, rows, focus);
+}
+
+function projectedOffscreenRailChanges(before: Packed, choice: Choice, local: State) {
+  return (choice.effect?.[1] ?? []).filter(point => !hasPosition(before[1], point) && !visibleBoardPosition(local, point)).length;
+}
+
+function describeRailPositionChanges(before: Packed, after: Packed, local: State, prior: State, choice: Choice) {
+  const arrivals = after[1].filter(point => !hasPosition(before[1], point));
+  const departures = before[1].filter(point => !hasPosition(after[1], point));
+  const visibleArrivals = arrivals.flatMap(point => {
+    const location = visibleBoardPosition(local, point);
+    return location ? [location] : [];
+  });
+  const visibleDepartures = departures.filter(point => visibleBoardPosition(prior, point) && visibleBoardPosition(local, point));
+  const hidden = projectedOffscreenRailChanges(before, choice, local);
+  const entered = visibleArrivals.length === 1 ? `A rail outline is visible at ${visibleArrivals[0]} in the return.`
+    : visibleArrivals.length > 1 ? `${visibleArrivals.length} new visible positions show rail outlines, including ${visibleArrivals[0]}.` : '';
+  const left = visibleDepartures.length === 1 ? 'One previously occupied rail position is visibly empty.'
+    : visibleDepartures.length > 1 ? `${visibleDepartures.length} previously occupied rail positions are visibly empty.` : '';
+  const projected = hidden === 1 ? 'The model projects one additional position change beyond the current view.'
+    : hidden > 1 ? `The model projects ${hidden} additional position changes beyond the current view.` : '';
+  return [left, entered, projected].filter(Boolean).join(' ') || undefined;
 }
 
 function describeCarrierReturn(before: Packed, after: Packed, choice: Choice, local: State, matched: boolean | null,
@@ -222,27 +262,29 @@ function describeCarrierReturn(before: Packed, after: Packed, choice: Choice, lo
   if (choice.stage === 'select') return matched ? `The selection appeared at ${boardPlace(local, choice.source!)}. The piece is ready for the planned jump.`
     : 'The click did not show the selection needed for the jump.';
   if (choice.stage === 'move' || choice.stage === 'probe') {
-    const name = choice.stage === 'probe' ? 'outlined piece' : 'rail platform';
+    const name = 'rail outline';
+    const prior = priorView ?? local;
     if (before[1].length !== 1 || after[1].length !== 1) {
-      if (before[1].length === 0 || after[1].length === 0) return undefined;
-      if (same(before[1], after[1])) return 'The visible rail outlines stayed in the same positions.';
+      if (!before[1].length || !after[1].length) return describeRailPositionChanges(before, after, local, prior, choice);
+      if (same(before[1], after[1])) return before[1].some(point => visibleBoardPosition(prior, point) && visibleBoardPosition(local, point))
+        ? 'The rail outlines visible in both views stayed in the same positions on the map.' : undefined;
       const [x, y] = before[1][0]!, [u, v] = after[1][0]!, offset: ReductionPoint = [u - x, v - y];
       const squares = Math.abs(offset[0]) + Math.abs(offset[1]);
       if (squares > 0 && (offset[0] === 0 || offset[1] === 0) && before[1].length === after[1].length
         && before[1].every(([a, b]) => hasPosition(after[1], [a + offset[0], b + offset[1]]))) {
         const moves = before[1].map(from => ({ from, to: [from[0] + offset[0], from[1] + offset[1]] as ReductionPoint }));
-        const moved = `The ${before[1].length} tracked rail outlines shifted ${squares} ${squares === 1 ? 'square' : 'squares'} ${directionName(offset)} together${priorView ? ' on the mapped rails' : ''}.`;
-        return [moved, observedRailLoads(before, after, moves, local, priorView)].filter(Boolean).join(' ');
+        const visible = moves.filter(({ from, to }) => visibleBoardPosition(prior, from) && visibleBoardPosition(local, to));
+        if (visible.length === moves.length) {
+          const moved = `The ${moves.length} tracked rail outlines shifted ${squares} ${squares === 1 ? 'square' : 'squares'} ${directionName(offset)} together${priorView ? ' on the mapped rails' : ''}.`;
+          return [moved, observedRailLoads(before, after, visible, local, priorView)].filter(Boolean).join(' ');
+        }
       }
-      const arrivals = after[1].filter(point => !hasPosition(before[1], point));
-      const departures = before[1].filter(point => !hasPosition(after[1], point));
-      if (!arrivals.length) return `The tracked rail outlines went from ${before[1].length} positions to ${after[1].length}.`;
-      const count = (n: number, singular: string, plural: string) => `${n} ${n === 1 ? singular : plural}`;
-      const emptied = departures.length ? `${count(departures.length, 'previous rail position is', 'previous rail positions are')} now empty.`
-        : 'The earlier rail positions are still occupied.';
-      return `${emptied} ${count(arrivals.length, 'new position shows', 'new positions show')} a rail outline, including ${boardPlace(local, arrivals[0]!)}.`;
+      return describeRailPositionChanges(before, after, local, prior, choice);
     }
     const from = before[1][0]!, to = after[1][0]!, [x, y] = from, [u, v] = to;
+    if (!visibleBoardPosition(prior, from) || !visibleBoardPosition(local, to)) {
+      return describeRailPositionChanges(before, after, local, prior, choice);
+    }
     if (x === u && y === v) return `The ${name} stayed on the same square.`;
     const steps = Math.abs(u - x) + Math.abs(v - y);
     const moved = x === u || y === v ? `${steps} ${steps === 1 ? 'square' : 'squares'} ${directionName([u - x, v - y])}`
@@ -721,9 +763,11 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
         const next = reconcileCarrierTraffic(second, after, model, view, choice.effect, vector, local.traffic, local.followVacated);
         const selected = choice.stage !== 'select' || visibleSelection(model, choice.addressed!, first, second, view.offset);
         const matched = !next || !selected ? false : next.matches;
-        const observation = !next ? 'The return could not be aligned with the mapped rails. The next move needs a fresh check.'
+        const returnedView = next && { ...local, model: next.nextModel, view: next.view };
+        const partial = matched === true && returnedView && choice.stage === 'move' && projectedOffscreenRailChanges(start, choice, returnedView) > 0;
+        const observation = !next || !returnedView ? 'The return could not be aligned with the mapped rails. The next move needs a fresh check.'
           : !selected ? 'The click did not show the selection needed for the jump.'
-          : describeCarrierReturn(start, packed(unpackCarrierView(next.view)), choice, { ...local, model: next.nextModel, view: next.view }, matched,
+          : describeCarrierReturn(start, packed(unpackCarrierView(next.view)), choice, returnedView, matched,
             next.cameraChanged ? local : undefined);
         const arrivals = next?.loadedArrivals.length ? `${next.loadedArrivals.length === 1 ? 'One platform arrived' : `${next.loadedArrivals.length} platforms arrived`} carrying a piece.`
           : next?.enteringCarriers ? `${next.enteringCarriers} ${next.enteringCarriers === 1 ? 'rail outline entered' : 'rail outlines entered'} the visible area.` : undefined;
@@ -731,6 +775,7 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
         const observed = [observation, next?.cameraChanged ? 'The view shifted along the rails.' : undefined, arrivals, discoveries].filter(Boolean).join(' ');
         return { matched, seal_prefix: !proposal.directionalSeries || matched !== true || !!next?.cameraChanged || !!next?.newPegs || !!next?.enteringCarriers || !!next?.leavingCarriers,
           ...(observed ? { observed } : {}),
+          ...(partial ? { experimentVerdict: 'undecided' as const } : {}),
           reason: !next ? 'camera_registration_ambiguous' : !selected || matched === false
           ? 'tracked_population_or_carrier_motion_refuted' : next.enteringCarriers ? 'carrier_arrived_from_outside_the_observed_rails'
             : next.leavingCarriers ? 'carrier_left_toward_unobserved_rails' : next.newPegs ? 'camera_registered_and_new_pieces_observed'
@@ -822,8 +867,11 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
           refs: [...local.refs.slice(-6), after.observation_ref],
           tested: choice.stage === 'probe' ? [...local.tested, scopeAttempt(action.action_ref, current)] : local.tested,
           controls: direction ? { ...local.controls, [action.action_ref]: { vector: direction, ref: after.observation_ref } } : local.controls };
+        const animation = !scored && next && (choice.stage === 'move' || choice.stage === 'probe')
+          ? observedRailComparison(packed(scene), packed(unpackCarrierView(next.view)), local, state, second, frames ?? []) : undefined;
         return { events: [], ...(learnedVacancy ? { reviewEvidence: 'The following carrier moved into the position vacated by the leading carrier in the same command.' }
-          : peerTest && next?.matches === true ? { reviewEvidence: 'The jumping auxiliary changed position and the auxiliary it crossed stayed in place.' } : {}), ...completion };
+          : peerTest && next?.matches === true ? { reviewEvidence: 'The jumping auxiliary changed position and the auxiliary it crossed stayed in place.' } : {}),
+          ...(animation ? { resolutionAnimation: animation } : {}), ...completion };
       }
       const result = await this.after(proposal, 0, before, after, first, second);
       const selected = choice.stage === 'select' && result.matched ? choice.addressed : null;
@@ -835,7 +883,10 @@ export function createSicObservedCarrierReduction(): NativeFamily<Proposal> {
         state.tested = [...local.tested, scopeAttempt(action.action_ref, current)];
         if (direction) state.controls = { ...local.controls, [action.action_ref]: { vector: direction, ref: after.observation_ref } };
       }
-      return { events: [], ...completion };
+      const animation = !scored && (choice.stage === 'move' || choice.stage === 'probe')
+        ? observedRailComparison(packed(reductionScan(first, local.model)), packed(reductionScan(second, local.model)),
+          local, local, second, frames ?? []) : undefined;
+      return { events: [], ...(animation ? { resolutionAnimation: animation } : {}), ...completion };
     },
     state: () => ({ calibration, witness, state, recalled }),
     restore(value: NativeRecord) {

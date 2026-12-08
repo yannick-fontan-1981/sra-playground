@@ -4,13 +4,14 @@ import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativePro
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
 import { completionAnimationOnOldBoard, observeAnchoredWinningReaction, observeScopedWinningReaction } from './observed-role-completion.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
 import { measureInsetContact } from './inset-contact.ts';
 import { measureDirectionalMotion, type DirectionalMotion } from './observed-translation.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
-import { chooseManagedFramedPlan, chooseManagedTransitPlan, framedResidual, measureManagedRefill, observedFramedRotation, observeFramedReserve,
+import { chooseManagedFramedPlan, chooseManagedTransitPlan, framedResidual, measureManagedRefill, measureManagedReserve, observedFramedRotation, observeFramedReserve,
   pixelsAt, pointKey, reserveSteps, stripUnits, type FramedReserve, type FramedRotation, type FramedTransport, type ManagedFramedPlan,
   type ManagedRouteBudget } from './managed-framed-access.ts';
 import { chooseCycleStep, cycleSubject, learnCycleGauge, observeCycleStep, readCycleLayout, readCycleReserve, readCycleSymbol,
@@ -23,7 +24,7 @@ import { carriedBandInks, chooseGlyphRoute, observeGlyphRoute, readGlyph, readGl
   type Glyph, type GlyphRouteMemory, type GlyphRouteState, type GlyphRouteStep } from './managed-glyph-access.ts';
 import { chooseGlyphWorkshopStep, observeGlyphWorkshop, readGlyphWorkshop,
   type GlyphWorkshopState, type GlyphWorkshopStep } from './managed-glyph-workshop.ts';
-import { carryOrientedFogGlyph, chooseFogGlyphStep, fogGlyphAlignmentContacts, fogGlyphPrediction, observeFogGlyphStep, readFogDisplay, readFogGlyphRoute,
+import { carryOrientedFogGlyph, chooseFogGlyphStep, fogGlyphAlignmentContacts, fogGlyphOutlineMatches, fogGlyphPrediction, observeFogGlyphStep, readFogDisplay, readFogGlyphRoute,
   type FogGlyphCarry, type FogGlyphRoute, type FogGlyphStep } from './fog-glyph-route.ts';
 import type { ReasoningMode } from './reasoning-mode.ts';
 
@@ -51,7 +52,8 @@ type Inset = NonNullable<ReturnType<typeof measureInsetContact>>;
 type State = { epoch: number; body: Body | null; target: NativeBox | null; surface: NativeBox | null; inset: Inset | null; beneath: number[] | null;
   trials: Direction[]; blocked: string[]; tested: string[]; crossed: string[]; count: number;
   score?: number; rotation?: FramedRotation; confirmedMoves?: Direction[]; lastPair?: MorphologyPair; reserveContradicted?: boolean;
-  transports?: FramedTransport[]; reserveBand?: FramedReserve };
+  transports?: FramedTransport[]; reserveBand?: FramedReserve; reserveCue?: ReserveCue };
+type ReserveCue = { band: FramedReserve; moves: number; pixelsLeft: number; firstRef: string };
 type Transfer = { epoch: number; rotation: FramedRotation; confirmedMoves: Direction[]; victory: string };
 type WalkStep = { command: Direction; from: NativePoint; landing: NativePoint; beneath: number[];
   remainingReserve?: number; terminalContact?: true };
@@ -93,21 +95,38 @@ function describeRouteBudget(budget: ManagedRouteBudget, target: NativePoint, di
   return [first, reachableRefill ? '' : gauge, full, ...refills].filter(Boolean).join(' ');
 }
 
-function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, effectKnown: boolean) {
+function fogOutlineSize(mask: string, oriented: boolean): number {
+  return oriented ? [...mask].filter(value => value === '1').length : mask.split(';').length;
+}
+
+function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, palette: readonly string[], effectKnown: boolean, effectEvidence?: string) {
   const contacts = step.need === 'rotation' ? fogGlyphAlignmentContacts(local) : undefined;
+  const prospect = step.revealEstimate ? ` From that position, the model expects ${step.revealEstimate} previously unmapped ${step.revealEstimate === 1 ? 'tile' : 'tiles'} within view.` : '';
+  const hereSize = fogOutlineSize(local.glyph.mask, !!local.carry.oriented);
+  const exitSize = local.target && fogOutlineSize(local.target.glyph.mask, !!local.carry.oriented);
+  const outline = hereSize === exitSize ? `The display and the exit have different arrangements of ${hereSize} filled squares.`
+    : exitSize ? `The display has ${hereSize} filled squares and the exit motif has ${exitSize}.` : 'The outlined pattern needs to change to fit the exit.';
   const objective = {
-    discover_exit: 'The exit is outside the revealed map. This approach can expose a new area while keeping moves in reserve.',
-    discover_station: 'The displayed motif still needs a change. The partial map gives a route to a place that may reveal the missing station.',
-    shape: 'The outline on the display differs from the exit motif. The route leads to a station that can test or change the outline.',
-    color: 'The display color differs from the exit motif. The route aims for a contact that can change the color.',
+    discover_exit: `The exit is outside the revealed map. This route can expose more of the board while keeping moves in reserve.${prospect}`,
+    discover_station: `The display still needs a change. This route can reveal a way to the missing station.${prospect}`,
+    shape: `${outline} The route leads to the station at ${position(step.target)} to change the displayed outline and check the fit again.`,
+    color: local.target
+      ? `The display is ${colorName(local.glyph.ink, palette)} and the exit needs ${colorName(local.target.glyph.ink, palette)}. The route heads to the color station to change the display.`
+      : 'The route heads to the color station to test a change on the display.',
     rotation: contacts ? `The exit needs a different orientation. If the station repeats the observed turn, ${contacts === 1
       ? 'one contact would align the motif' : `${contacts} contacts would align the motif`}.`
       : 'The display has a different orientation from the exit motif. The turn station gives the planned way to align it.',
     recharge: 'Reaching the recorded refill keeps enough moves for later contacts and travel.',
     exit: 'The displayed motif matches the remembered exit. The route uses the cells learned earlier to return to it.',
   }[step.need];
-  if (step.band) return { why: 'The edge of a transfer strip is visible, but its far end lies outside the revealed map. Enter it to locate the landing.',
-    expected: 'Compare the first position on the far side and update the route on the map.' };
+  const { pitch } = local.carry.memory;
+  if (step.band) {
+    const lookFor = step.need === 'discover_exit' ? 'the matching exit' : 'the next station';
+    return { why: `The landing beyond the strip at ${position(step.entry)} is still unmapped. Enter the strip to find it and continue looking for ${lookFor}. The gauge shows ${moves(local.units)} available.`,
+      expected: 'Check where the piece reappears, which tiles become visible and whether the display changes.',
+      boardFocus: [{ label: 'Current piece position', box: footprint(local.at, pitch) },
+        { label: 'Transfer entry to test', box: footprint(step.entry, pitch) }], retainDecisionBoard: true };
+  }
   const effect = step.effect && ({
     shape: 'Compare the displayed outline before and after contact.', color: 'Compare the displayed color and outline after contact.',
     rotation: 'Check how the displayed motif turns and whether its color and shape stay the same.',
@@ -116,40 +135,107 @@ function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, effectKnown: b
   }[step.effect]);
   const refill = step.refills?.length === 1 ? ` The route includes the refill at ${position(step.refills[0]!)}.`
     : step.refills?.length ? ` The route includes ${step.refills.length} refills.` : '';
-  const route = `The route to ${position(step.target)} takes ${moves(step.distance)}. The gauge shows ${moves(local.units)} available.${refill} The plan projects ${moves(step.units)} left on arrival.`;
+  const destination = step.need === 'shape' ? 'The approach' : `The route to ${position(step.target)}`;
+  const route = `${destination} takes ${moves(step.distance)}. The gauge shows ${moves(local.units)} available.${refill} The plan projects ${moves(step.units)} left on arrival.`;
   const turnEvidence = contacts
     ? local.carry.rotationWitness ?? (local.carry.oriented ? undefined : local.carry.rotation.evidence) : undefined;
-  const evidence = [local.target?.evidence, turnEvidence].filter((ref): ref is string => !!ref);
-  return { why: `${objective} ${route}`,
-    ...(evidence.length ? { evidence, primaryEvidence: turnEvidence ?? evidence[0] } : {}),
+  const stationEvidence = (step.effect === 'shape' || step.effect === 'color') && effectKnown ? effectEvidence : undefined;
+  const evidence = [local.target?.evidence, turnEvidence, stationEvidence, step.transferEvidence].filter((ref): ref is string => !!ref);
+  const transfer = step.transferEvidence
+    ? ` The earlier transfer from ${position(step.entry)} landed at ${position(step.to)}, so the route uses that connection again.` : '';
+  return { why: `${objective} ${route}${transfer}`,
+    ...(evidence.length ? { evidence, primaryEvidence: step.transferEvidence ?? turnEvidence ?? stationEvidence ?? evidence[0] } : {}),
+    ...(step.need === 'color' ? { boardFocus: [
+      { label: 'Current display color', box: local.carry.display.box },
+      { label: 'Color station', box: footprint(step.target, pitch) },
+    ], retainDecisionBoard: true } : {}),
     expected: step.wait ? 'Check which options become available while the piece waits in place.'
       : `Check the piece at ${position(step.to)}. ${effect ?? (effectKnown
         ? 'Check the forecast motif on the display.' : 'Check the map and the movement reserve after the step.')}` };
 }
 
-function reviewFogStep(local: FogGlyphRoute, observed: NonNullable<ReturnType<typeof observeFogGlyphStep>>,
-  returned: NativeRows, frames: readonly NativeRows[] = []) {
+function reviewFogStep(local: FogGlyphRoute, step: FogGlyphStep, observed: NonNullable<ReturnType<typeof observeFogGlyphStep>>,
+  returned: NativeRows, frames: readonly NativeRows[], palette: readonly string[]) {
   const { state, evidence } = observed;
-  if (evidence === 'fog_reserve_restored') {
-    const { row, left, right } = local.carry.memory.reserve;
-    const dots = local.carry.oriented?.dots;
-    const gauge: NativeBox = dots?.length ? [Math.min(...dots), row, Math.max(...dots), row] : [left, row, right - 1, row];
-    const reserve = state.units > local.units ? `The gauge rose from ${moves(local.units)} to ${moves(state.units)}.`
-      : `The gauge showed ${moves(state.units)} after contact.`;
-    return {
-      reviewEvidence: `The piece reached the refill at ${position(state.at)}. ${reserve}`,
-      resolutionAnimation: observedTrackedRegions(frames, returned, [{ label: 'Movement gauge', box: gauge }]),
-    };
+  const { pitch, reserve: { row, left, right } } = local.carry.memory;
+  const dots = local.carry.oriented?.dots;
+  const gauge: NativeBox = dots?.length ? [Math.min(...dots), row, Math.max(...dots), row] : [left, row, right - 1, row];
+  const focus = [{ label: 'Piece after the command', box: footprint(state.at, pitch) },
+    { label: 'Displayed motif', box: local.carry.display.box }];
+  const stayed = pointKey(local.at) === pointKey(state.at);
+  const positionResult = stayed ? `The piece stayed at ${position(state.at)}.`
+    : `The piece reached ${position(state.at)}.`;
+  const reserve = `The gauge showed ${moves(state.units)} available after the command.`;
+  const fromSize = fogOutlineSize(local.glyph.mask, !!local.carry.oriented);
+  const toSize = fogOutlineSize(state.glyph.mask, !!local.carry.oriented);
+  const shapeMatched = fogGlyphOutlineMatches(state);
+  const shapeChange = fromSize === toSize ? `The displayed outline rearranged its ${toSize} filled squares.`
+    : `The displayed outline changed from ${fromSize} to ${toSize} filled squares.`;
+  const targetColor = state.target?.glyph.ink;
+  const colorMatch = targetColor === undefined ? '' : state.glyph.ink === targetColor ? ' The color now matches the remembered exit.'
+    : ` The exit still needs ${colorName(targetColor, palette)}.`;
+  const changes = [
+    state.glyph.mask !== local.glyph.mask ? `${shapeChange}${shapeMatched === undefined ? '' : shapeMatched
+      ? ' The outline now matches the remembered exit.' : ' The exit still needs a different outline.'}` : null,
+    state.glyph.ink !== local.glyph.ink
+      ? `The display color changed from ${colorName(local.glyph.ink, palette)} to ${colorName(state.glyph.ink, palette)}.${colorMatch}` : null,
+    state.glyph.turn !== local.glyph.turn && state.glyph.mask === local.glyph.mask ? 'The displayed motif turned.' : null,
+  ].filter(Boolean).join(' ');
+  let effect: string;
+  switch (evidence) {
+    case 'fog_reserve_restored':
+      effect = state.units > local.units ? `The gauge rose from ${moves(local.units)} to ${moves(state.units)} at the refill.` : 'The piece reached the refill.';
+      break;
+    case 'fog_rotation_contact_measured': {
+      const target = state.target?.glyph;
+      const aligned = target && state.glyph.mask === target.mask && state.glyph.ink === target.ink && state.glyph.turn === target.turn;
+      effect = `The display made the same turn measured earlier.${aligned ? ' The resulting motif matches the remembered exit.' : ''}`;
+      break;
+    }
+    case 'fog_station_effect_measured':
+      effect = changes;
+      break;
+    case 'retained_glyph_effect_contradicted':
+      effect = `${changes || 'The displayed motif stayed the same.'} The display differs from the result predicted using the earlier contact.`;
+      break;
+    case 'fog_transport_landing_measured':
+      effect = `Entering at ${position(step.entry)} established a transfer to ${position(state.at)}. SIC can use the connection on later routes. ${changes || 'The displayed motif stayed the same.'}`;
+      focus.push({ label: 'Transfer entry', box: footprint(step.entry, pitch) });
+      break;
+    case 'fog_matching_exit_revealed':
+      effect = state.target ? `The revealed area shows a framed exit candidate at ${position(state.target.at)}.` : '';
+      if (state.target) focus.push({ label: 'Revealed exit motif', box: state.target.box });
+      break;
+    case 'fog_route_edge_contradicted':
+      effect = `The piece did not reach the predicted landing at ${position(step.to)}. The displayed motif stayed the same.`;
+      focus.push({ label: 'Predicted landing', box: footprint(step.to, pitch) });
+      break;
+    default:
+      effect = 'The displayed motif stayed the same.';
   }
-  if (evidence === 'fog_rotation_contact_measured') {
-    const target = state.target?.glyph;
-    const aligned = target && state.glyph.mask === target.mask && state.glyph.ink === target.ink && state.glyph.turn === target.turn;
-    return {
-      reviewEvidence: `The display made the same turn measured earlier.${aligned ? ' The resulting motif matches the remembered exit.' : ''}`,
-      resolutionAnimation: observedTrackedRegions(frames, returned, [{ label: 'Displayed motif', box: local.carry.display.box }]),
-    };
+  if (stayed && !step.wait && pointKey(step.to) !== pointKey(state.at) && evidence !== 'fog_route_edge_contradicted') {
+    effect = `The piece did not reach the predicted landing at ${position(step.to)}. ${effect}`;
+    if (focus.length < 3) focus.push({ label: 'Predicted landing', box: footprint(step.to, pitch) });
   }
-  return { reviewEvidence: evidence };
+  if (step.transferEvidence && pointKey(step.to) === pointKey(state.at)) {
+    effect = `The recorded transfer from ${position(step.entry)} led to the expected landing. ${effect}`;
+    focus.push({ label: 'Recorded transfer entry', box: footprint(step.entry, pitch) });
+  }
+  let coverage = '';
+  if (step.need === 'discover_exit' || step.need === 'discover_station') {
+    const newlySeen = state.positions.filter(at => {
+      const key = pointKey(at);
+      return key !== pointKey(state.at) && !local.atlas[key] && state.atlas[key] && !pixelsAt(returned, at, pitch).includes(local.hiddenInk);
+    });
+    const open = newlySeen.find(at => state.atlas[pointKey(at)] === 'floor');
+    const example = open ?? newlySeen[0];
+    coverage = newlySeen.length ? `This return added ${newlySeen.length} ${newlySeen.length === 1 ? 'tile' : 'tiles'} to the map.${open
+      ? ` One is open floor at ${position(open)}.` : ''}` : 'This return added no fully revealed tile to the map.';
+    if (example) focus.push({ label: 'Newly mapped tile', box: footprint(example, pitch) });
+  }
+  focus.push({ label: 'Movement gauge', box: gauge });
+  return { reviewEvidence: [positionResult, effect, coverage, reserve].filter(Boolean).join(' '),
+    resolutionAnimation: observedTrackedRegions(frames, returned, focus) };
 }
 
 function explainFramedWalk(plan: Plan | null, managed: ManagedFramedPlan | null, step: WalkStep | undefined, index: number, inset: boolean) {
@@ -353,6 +439,49 @@ function sameLanding(first: NativeRows, second: NativeRows, { at, pitch, floor, 
   if (endpoint.length !== prior.length) return false;
   if (endpoint.every((pixel, index) => pixel === prior[index]) && vacancy.some((pixel, index) => pixel !== prior[index])) return true;
   return vacancy.every((pixel, index) => pixel === (beneath?.[index] ?? floor)) && endpoint.some(pixel => colors.includes(pixel));
+}
+
+function trackReserveCue(first: NativeRows, returned: NativeRows, surface: NativeBox, ref: string, prior?: ReserveCue): ReserveCue | undefined {
+  const band = observeFramedReserve(first, returned, surface);
+  if (!band) return undefined;
+  const { row, left, right, active, depleted, cost } = band;
+  const activePixels = (rows: NativeRows) => rows[row]!.slice(left, right).filter(pixel => pixel === active).length;
+  const from = activePixels(first), pixelsLeft = activePixels(returned);
+  if (from - pixelsLeft !== cost) return undefined;
+  const sameStrip = prior && prior.pixelsLeft === from && prior.band.row === row && prior.band.left === left
+    && prior.band.right === right && prior.band.active === active && prior.band.depleted === depleted && prior.band.cost === cost;
+  return { band, pixelsLeft, moves: sameStrip ? prior.moves + 1 : 1, firstRef: sameStrip ? prior.firstRef : ref };
+}
+function reviewFramedArrival(first: NativeRows, returned: NativeRows, frames: readonly NativeRows[], body: Body,
+  landing: NativePoint, plan: Plan, managed: ManagedFramedPlan | undefined, reserveBand?: FramedReserve, effect?: string,
+  cue?: ReserveCue) {
+  const { at, pitch } = body;
+  const prior = pixelsAt(first, at, pitch), endpoint = pixelsAt(returned, landing, pitch);
+  const sameMotif = prior.length === endpoint.length && endpoint.every((ink, index) => ink === prior[index]);
+  const arrival = `The tracked piece reached ${position(landing)}.${sameMotif ? ' Its visible motif stayed the same.' : ''}`;
+  const testedExit = plan.contact && pointKey(landing) === pointKey(plan.target) && (!managed || managed.obligation === 'exit');
+  const gauge = managed ? measureManagedReserve(first, returned, managed) : reserveBand && {
+    from: reserveSteps(first, reserveBand), to: reserveSteps(returned, reserveBand),
+    gauge: [reserveBand.left, reserveBand.row, reserveBand.right - 1, reserveBand.row] satisfies NativeBox,
+  };
+  const candidate = gauge ? undefined : cue;
+  const strip = candidate?.band;
+  const reserve = gauge ? (gauge.from === gauge.to ? `The gauge still covers ${moves(gauge.to)}.`
+    : `The gauge changed from ${moves(gauge.from)} to ${moves(gauge.to)}.`)
+    : candidate && strip ? candidate.moves > 1
+      ? `The strip has lost ${strip.cost} active ${strip.cost === 1 ? 'pixel' : 'pixels'} per measured move across ${candidate.moves} moves. This supports a movement-reserve hypothesis. It has ${candidate.pixelsLeft} active pixels left.`
+      : `A color strip below the board lost ${strip.cost} active ${strip.cost === 1 ? 'pixel' : 'pixels'}. Its link to the movement reserve remains open.`
+      : undefined;
+  const focus = [{ label: 'Tracked piece before the command', box: footprint(at, pitch) },
+    { label: 'Observed position of the tracked piece', box: footprint(landing, pitch) }];
+  if (gauge) focus.push({ label: 'Movement gauge', box: gauge.gauge });
+  else if (strip) focus.push({ label: 'Color strip that changed',
+    box: [strip.left, strip.row, strip.right - 1, strip.row] });
+  const animation = observedTrackedRegions(frames, returned, focus);
+  return { events: [], reviewEvidence: [arrival, effect, testedExit && 'After the contact, the game stayed on this level.', reserve]
+    .filter(Boolean).join(' '),
+    resolutionAnimation: animation && candidate && candidate.moves > 1
+      ? { ...animation, supportingObservationRef: candidate.firstRef } : animation };
 }
 
 function observedTransport(first: NativeRows, second: NativeRows, { at, pitch }: Body, ordinary: NativePoint): NativePoint | null {
@@ -589,7 +718,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
     return { status: 'proposed', kind: family, action: step.action, plan: null, target, surface: null, inset: null, pair: null,
       fogGlyph: { local, step }, needId: need.id, binding: { observation_ref: ref, level_epoch: local.epoch }, actions: [action],
       steps: [{ action, expected_after: { landing: step.band ? null : step.to, glyph: effectKnown ? projection.glyph : null },
-        resolutionExplanation: explainFogStep(local, step, !!effectKnown) }],
+        resolutionExplanation: explainFogStep(local, step, observation.palette ?? [], !!effectKnown, projection?.refs[0]) }],
       sicSituationCard: { strategy: selected.id, need: needs[step.need], situation: reason, mode, evidence, agenda: entries,
         triggerCard: card, focus: footprint(local.at, pitch), landing: footprint(step.to, pitch), target,
         addressedRegion: footprint(step.target, pitch), reserve: local.units, steps: step.distance,
@@ -1002,7 +1131,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         const { local, step } = proposal.fogGlyph;
         const observed = observeFogGlyphStep(second, local, step, after.observation_ref);
         fogGlyph = observed?.state ?? { ...local, stopped: true };
-        return { events: [], ...(observed ? reviewFogStep(local, observed, second, frames) : {}) };
+        return { events: [], ...(observed ? reviewFogStep(local, step, observed, second, frames, before.palette ?? []) : {}) };
       }
       if (proposal.glyphWorkshop) {
         const { local, step } = proposal.glyphWorkshop;
@@ -1059,6 +1188,18 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
               { label: 'Displayed motif', box: [x, y, x + size - 1, y + size - 1] },
             ]);
             return { events: [], reviewEvidence: observed.evidence, resolutionAnimation: animation };
+          }
+          if (observed?.reason === 'step_preserved_all_glyph_properties' || observed?.reason === 'matched_exit_removed') {
+            const { pitch, gauge, display } = local.layout;
+            const at = observed.state.at;
+            const from = readCycleReserve(first, gauge), to = readCycleReserve(second, gauge);
+            const request = observed.state.pendingExit ? ' The piece is now at a request matching the displayed motif.' : '';
+            const reviewEvidence = `The piece reached ${position(at)} with its displayed shape, color and orientation preserved. The gauge changed from ${moves(from)} to ${moves(to)}.${request}${observed.evidence ? ' ' + observed.evidence : ''}`;
+            const focus = [{ label: 'Piece before the command', box: footprint(local.at, pitch) },
+              { label: 'Observed position of the piece', box: footprint(at, pitch) },
+              { label: 'Displayed motif', box: footprint(display.point, display.side * display.scale) },
+              { label: 'Movement gauge', box: [Math.min(...gauge.dots), gauge.line, Math.max(...gauge.dots), gauge.line] as NativeBox }];
+            return { events: [], reviewEvidence, resolutionAnimation: observedTrackedRegions(frames ?? [], second, focus) };
           }
           return { events: [], ...(observed?.evidence ? { reviewEvidence: observed.evidence } : {}) };
         }
@@ -1120,11 +1261,15 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         if (state.body && proposal.inset && state.body.pitch !== proposal.inset.body[2] - proposal.inset.body[0] + 1) state.body = null;
         if (state.body) state.confirmedMoves = [...new Set([...(state.confirmedMoves ?? []), proposal.action])];
       } else if (proposal.plan) {
-        const { plan } = proposal, { at, pitch } = state.body;
+        const { plan } = proposal, body = state.body, { at, pitch } = body;
         const key = pointKey(plan.landing);
         if (key === pointKey(plan.target)) state.tested.push(`${plan.contact}:${key}`);
         const prior = pixelsAt(first, at, pitch), vacancy = pixelsAt(second, at, pitch);
         if (sameLanding(first, second, state.body, plan.landing, state.beneath)) {
+          const cue = !state.reserveBand && proposal.surface && key !== pointKey(at)
+            ? trackReserveCue(first, second, proposal.surface, after.observation_ref, state.reserveCue) : undefined;
+          if (cue) state.reserveCue = cue;
+          else delete state.reserveCue;
           if (proposal.inset && !plan.contact && key === pointKey(plan.target)) state.crossed.push(key);
           state.body = { ...state.body, at: plan.landing, evidence: after.observation_ref };
           state.beneath = proposal.beneath ?? null;
@@ -1150,7 +1295,8 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
                 transport: 'The animated response reached the projected landing.',
                 exit: 'Contact advanced the level.',
               };
-              return { events: [], reviewEvidence: evidence[proposal.managed.effect] };
+              return reviewFramedArrival(first, second, frames, body, plan.landing, plan, proposal.managed, state.reserveBand,
+                evidence[proposal.managed.effect], cue);
             }
           } else if (!state.rotation && proposal.pair && !plan.contact && key === pointKey(plan.target)) {
             const [next] = await morphologyPairs(second, 'eligible_components');
@@ -1158,6 +1304,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
               pixelsAt(first, plan.landing, pitch), after.observation_ref);
             if (rotation) state.rotation = rotation;
           }
+          return reviewFramedArrival(first, second, frames, body, plan.landing, plan, proposal.managed, state.reserveBand, undefined, cue);
         } else {
           const displaced = frames.length > 1 ? observedTransport(first, second, state.body, plan.landing) : null;
           if (displaced) {
@@ -1166,7 +1313,8 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
             state.transports = [...previous, edge];
             state.body = { ...state.body, at: displaced, evidence: edge.evidence };
             state.beneath = pixelsAt(first, displaced, pitch);
-            return { events: [], reviewEvidence: 'The animated response transported the same piece to a different verified landing.' };
+            return reviewFramedArrival(first, second, frames, body, displaced, plan, proposal.managed, state.reserveBand,
+              'The animated response transported the same piece to a different landing from the one projected.');
           }
           state.blocked.push(key);
           if (vacancy.some((pixel, index) => pixel !== prior[index])) state.body = null;
