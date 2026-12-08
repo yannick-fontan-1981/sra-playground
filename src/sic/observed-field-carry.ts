@@ -42,7 +42,7 @@ export type FieldCarryPlan = {
   reflectionTrial?: true;
   routeGates?: Gate[];
   gateProbe?: true;
-  bridge?: { key: string; probeAt?: number; linked?: true; canSpend?: boolean };
+  bridge?: { key: string; probeAt?: number; linked?: true; canSpend?: boolean; controls?: readonly Cell[]; commands: number };
 };
 
 const pitch = 3;
@@ -724,7 +724,8 @@ function planLinkedField(scene: Scene, rows: NativeRows, memory: FieldCarryMemor
   return { memory, steps, start: chart.pose, target: route.target, marks: scene.marks, evidence, observe: false,
     label: route.placement ? 'Keep a movable object on the required access control'
       : 'Use the verified reflection and crossing to reach the next area',
-    bridge: { key, linked: true, canSpend: route.canSpend,
+    bridge: { key, linked: true, canSpend: route.canSpend, commands: route.path.length,
+      ...(route.placement ? { controls: route.placement } : {}),
       ...(route.placement && steps.length === route.path.length ? { probeAt: steps.length - 1 } : {}) } };
 }
 
@@ -739,7 +740,8 @@ function planBridge(scene: Scene, rows: NativeRows, memory: FieldCarryMemory, mo
   return { memory, steps, start: chart.pose, target: route.steps.at(-1)!.after.actor,
     label: route.probe ? 'Test the reachable controls for a new crossing'
       : 'Move the floating support into place and cross on it',
-    marks: scene.marks, evidence, observe: false, bridge: { key: route.key,
+    marks: scene.marks, evidence, observe: false, bridge: { key: route.key, commands: route.steps.length,
+      ...(route.controls ? { controls: route.controls } : {}),
       ...(route.probe && steps.length === route.steps.length ? { probeAt: steps.length - 1 } : {}) } };
 }
 
@@ -921,6 +923,11 @@ function squareName(cell: Cell, profile: Profile) {
   return `row ${(y - profile.phase[1]) / pitch + 1}, column ${(x - profile.phase[0]) / pitch + 1}`;
 }
 
+function fieldControlName(cells: readonly Cell[], profile: Profile) {
+  const sites = cells.map(cell => squareName(cell, profile)).join(' and ');
+  return `${cells.length === 1 ? 'the control' : 'the linked controls'} at ${sites}`;
+}
+
 function fieldStep(plan: FieldCarryPlan, index: number) {
   const before: Pose | BridgePose = plan.steps[index - 1]?.after ?? plan.start;
   const step = plan.steps[index]!, after = step.after;
@@ -961,11 +968,13 @@ function explainFieldCarryStep(plan: FieldCarryPlan, index: number, exit: Cell |
   let check = placed.length ? `Check the new positions of the movable pieces and the outlined piece at ${where}.`
     : `Check that the outlined piece reaches ${where} and the movable pieces keep their positions.`;
   const pairedLanding = plan.reflectionTrial || step.action.action_ref === plan.memory.mirror?.action;
+  const control = plan.bridge?.controls?.length ? fieldControlName(plan.bridge.controls, plan.memory.profile) : undefined;
   if (plan.gateProbe) {
     why = 'The previous holder of the control is no longer available. This route tests whether the controlled piece can hold the control itself.';
     check = 'Check the controlled piece’s position and whether the passage responds to the occupied mark.';
   } else if (plan.bridge?.probeAt === index || plan.testControl && index === plan.steps.length - 1) {
-    why = 'The control is reachable, and its visible return can establish whether it provides a new crossing or changes access.';
+    why = control ? `The projected occupation of ${control} lets SIC test whether it creates a crossing support or changes a barrier.`
+      : 'The control is reachable, and its visible return can establish whether it provides a new crossing or changes access.';
     check = 'Compare the crossing supports and the barrier state after activating the control.';
   } else if (pairedLanding && before.actor !== after.actor) {
     purpose = 'Use the observed paired landing';
@@ -1002,11 +1011,15 @@ function explainFieldCarryStep(plan: FieldCarryPlan, index: number, exit: Cell |
     }
   } else if (placed.some(cell => plan.marks[cell])) {
     purpose = 'Place a movable piece on the marked control';
-    why = 'This movement carries a piece within the moving outline onto the control so it can continue holding that mark.';
-  } else if (plan.bridge?.linked && plan.bridge.key.startsWith('hold_access:')) {
-    why = 'The crossing depends on an occupied access control. These moves put a piece in position to hold that control.';
+    why = `The outline is projected to carry a piece onto ${fieldControlName(placed.filter(cell => plan.marks[cell]), plan.memory.profile)} so it keeps the mark occupied.`;
+  } else if (plan.bridge && control) {
+    const remaining = plan.bridge.commands - index;
+    const duration = `${remaining} ${remaining === 1 ? 'command' : 'commands'} including this one`;
+    why = plan.bridge.linked ? `The route goes through ${where} to place a piece on ${control}. The projected placement takes ${duration}.`
+      : `The route goes through ${where} to occupy ${control} and test whether a crossing appears. The projected approach takes ${duration}.`;
   } else if (plan.bridge) {
-    why = 'A continuous route depends on reaching the side where the next measured movement can position or use the crossing support.';
+    const remaining = plan.bridge.commands - index, destination = squareName(plan.target, plan.memory.profile);
+    why = `The crossing route goes through ${where} toward ${destination}. The projected route has ${remaining} ${remaining === 1 ? 'command' : 'commands'} left including this one.`;
   } else if (placed.length) {
     why += ' A piece within the outline moves with the controlled piece in this step.';
   }
@@ -1035,7 +1048,13 @@ export function describeFieldCarryReturn(plan: FieldCarryPlan, index: number, fi
   if (!matched) return 'The visible piece positions or access conditions differ from the projection. SIC stops this route to compare the returned board.';
   if (plan.bridge?.probeAt === index || plan.testControl && index === plan.steps.length - 1) {
     const prior = picture(first, plan.memory, plan.marks), next = picture(second, plan.memory, plan.marks);
-    if (prior && next && newSupport(prior, next, plan.memory)) return 'The tested control revealed a support that can be used to cross.';
+    if (prior && next) {
+      const support = newSupport(prior, next, plan.memory);
+      if (support) return `The tested control revealed a crossing support at ${squareName(support.supportAt, profile)}.`;
+      const oldGates = new Map(prior.gates.map(gate => [gate.at, gate.closed]));
+      const reactions = next.gates.filter(gate => oldGates.has(gate.at) && oldGates.get(gate.at) !== gate.closed);
+      if (reactions.length) return reactions.map(gate => `The barrier at ${squareName(gate.at, profile)} ${gate.closed ? 'closed' : 'opened'}.`).join(' ');
+    }
     return 'The tested control changed the visible access condition of a barrier.';
   }
   if (plan.composition?.at === index) {
