@@ -1,5 +1,5 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
-import type { NativeBox, NativeEntity, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal,
+import type { NativeBoardFocus, NativeBox, NativeEntity, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal,
   NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
@@ -40,6 +40,7 @@ type Proposal = NativeProposal & { readonly memory: Memory; readonly stock: read
   readonly attempt: string; readonly needId: string };
 type ContactProposal = NativeProposal & { readonly contact: ContactDemand; readonly contactChoice: ContactChoice; readonly needId: string };
 type MixedProposal = NativeProposal & { readonly mixed: MixedDemand; readonly mixedChoice: MixedChoice; readonly needId: string };
+type ObservedMaterial = { readonly observed: string; readonly focus: readonly NativeBoardFocus[] };
 const isMixedProposal = (proposal: Proposal | ContactProposal | MixedProposal): proposal is MixedProposal => !!proposal.mixed;
 const isContactProposal = (proposal: Proposal | ContactProposal): proposal is ContactProposal => !!proposal.contact;
 
@@ -275,6 +276,26 @@ function pressureReturn(proposal: Proposal, after: NativeObservation) {
     attempts: isolated ? [...prior.attempts, diversionKey(prior.body, choice.point)] : prior.attempts,
     refs: shift ? [...new Set([...prior.refs.slice(-3), after.observation_ref])] : prior.refs };
   return { pressure, widened };
+}
+
+function describeDiversion(proposal: Proposal, result: ReturnType<typeof pressureReturn>): ObservedMaterial | undefined {
+  const prior = proposal.memory.pressure?.body;
+  if (!result?.widened || !prior || !proposal.stock.length) return undefined;
+  const { body } = result.pressure;
+  const nearest = (position: NativePoint) => proposal.stock.reduce((best, item) =>
+    boxDistance(position, item.box) < boxDistance(position, best.box) ? item : best);
+  const start = center(prior.box), end = center(body.box);
+  const firstSquare = nearest(start), lastSquare = nearest(end);
+  const before = boxDistance(start, firstSquare.box), after = boxDistance(end, lastSquare.box);
+  return {
+    observed: `The squares stayed in place. From the moving piece’s center to the nearest square’s edge, the gap grew from ${pixelGap(before)} to ${pixelGap(after)}.`,
+    focus: [
+      { label: 'Moving piece before the click', box: prior.box },
+      { label: 'Moving piece after the click', box: body.box },
+      { label: firstSquare === lastSquare ? 'Nearest square' : 'Nearest square before the click', box: firstSquare.box },
+      ...(firstSquare === lastSquare ? [] : [{ label: 'Nearest square after the click', box: lastSquare.box }]),
+    ],
+  };
 }
 
 function updateRadius(previous: Radius | undefined, stock: readonly Piece[], actual: readonly Piece[], point: NativePoint, ref: string): Radius | undefined {
@@ -614,7 +635,8 @@ function measureReturn(proposal: Proposal, after: NativeObservation) {
         || remainingMerges(actual, memory.scene.requirements, memory) > remainingMerges(projected, memory.scene.requirements, memory)) return null;
     }
     return { recipe: choice.intent === 'merge' ? expected : null,
-      range: choice.intent === 'merge' ? null : distance(member.point, choice.point), parallelChange: !agrees };
+      range: choice.intent === 'merge' ? null : distance(member.point, choice.point), parallelChange: !agrees,
+      approach: measureDelivery(proposal, actual) };
   }
   const gone = stock.filter(old => !actual.some(now => samePiece(old, now)));
   const added = actual.filter(now => !stock.some(old => samePiece(old, now)));
@@ -639,7 +661,30 @@ function measureReturn(proposal: Proposal, after: NativeObservation) {
   const newGap = partner && gone.some(item => samePiece(item, partner)) && added.length === 2
     ? distance(added[0]!.point, added[1]!.point) : distance(shifted.point, target);
   if (newGap >= oldGap) return null;
-  return { recipe: null, range: distance(member.point, choice.point) };
+  return { recipe: null, range: distance(member.point, choice.point), approach: measureDelivery(proposal, actual) };
+}
+
+function measureDelivery(proposal: Proposal, actual: readonly Piece[]): ObservedMaterial | undefined {
+  const { choice, memory, stock } = proposal;
+  if (choice.intent !== 'deliver') return undefined;
+  const { member } = choice;
+  const missing = stock.filter(item => matches(item, member) && !actual.some(now => samePiece(item, now)));
+  const arrived = actual.filter(item => matches(item, member) && !stock.some(old => samePiece(item, old)));
+  if (missing.length !== 1 || missing[0] !== member || arrived.length !== 1) return undefined;
+  const receptor = choice.delivery?.receptor ?? memory.scene.receptor;
+  const target = center(receptor), returned = arrived[0]!;
+  const start = choice.projected ? anchor(member) : member.point;
+  const end = choice.projected ? anchor(returned) : returned.point;
+  const before = distance(start, target), after = distance(end, target);
+  const origin = choice.projected ? 'the square’s rounded center' : 'the square’s center';
+  return {
+    observed: `The distance from ${origin} to the receiver’s center ${after < before ? 'fell' : 'changed'} from ${pixelGap(before)} to ${pixelGap(after)}.`,
+    focus: [
+      { label: 'Requested square before the click', box: member.box },
+      { label: 'Requested square after the click', box: returned.box },
+      { label: 'Receiver', box: receptor },
+    ],
+  };
 }
 
 function witnessedMaterialMerge(proposal: Proposal, after: NativeObservation, frames: readonly NativeRows[], recipe: Recipe) {
@@ -702,6 +747,22 @@ function describeContactReturn(local: ContactDemand, choice: ContactChoice, worl
 }
 
 type JointProducts = NonNullable<MixedChoice['joint']>['pieces'];
+function describeMixedApproach(choice: MixedChoice, result: ReturnType<typeof observeMixedDemand>): ObservedMaterial | undefined {
+  const detail = result.approachObservation;
+  if (!detail) return undefined;
+  const [x, y] = choice.target;
+  const target = choice.receiver ? 'the receiver’s center' : 'the point the click was aimed toward';
+  return {
+    observed: `The matching piece’s center is now ${pixelGap(detail.afterGap)} from ${target}. The selected starting position was ${pixelGap(detail.beforeGap)} away.`,
+    focus: [
+      { label: 'Selected starting position', box: detail.start },
+      { label: 'Matching piece after the click', box: detail.returned },
+      { label: choice.receiver ? 'Receiver' : 'Intended point',
+        box: choice.receiver ?? [Math.floor(x), Math.floor(y), Math.ceil(x), Math.ceil(y)] },
+    ],
+  };
+}
+
 function jointProductName(piece: JointProducts[number], palette: readonly string[]) {
   return piece.stamp ? 'patterned piece' : describeSquare(piece.ink, width(piece.box), palette);
 }
@@ -946,11 +1007,13 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
         sic_need: { id: proposal.needId, status: 'satisfied' } };
       if (isMixedProposal(proposal)) {
         const result = transfer && observeMixedDemand(proposal.mixed, proposal.mixedChoice, after, second, transfer);
-        const observed = result?.jointObservation ? describeJointReturn(proposal, result.jointObservation, before.palette ?? []) : result?.matched ? {
+        const approach = result && describeMixedApproach(proposal.mixedChoice, result);
+        const observed = result?.jointObservation ? describeJointReturn(proposal, result.jointObservation, before.palette ?? [])
+          : approach ? approach.observed : result?.matched ? {
           intermediate_glyph_observed: 'The two inputs gave way to the intermediate shape.',
           selected_pair_became_requested_glyph: 'The two inputs gave way to the requested shape.',
           additional_requested_square_observed: 'There is one more square of the requested color and size.',
-          observed_piece_approached_its_target: 'The chosen piece moved closer to the position it was aimed at.',
+          observed_piece_approached_its_target: 'A matching piece is closer to the intended position than the selected starting position.',
         }[result.reason] : undefined;
         return { matched: result?.matched ?? false, seal_prefix: true, ...(observed ? { observed } : {}), reason: result?.reason ?? 'mixed_demand_calibration_missing' };
       }
@@ -962,8 +1025,11 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
           : returned?.confirmed ? 'both_bodies_remeasured_after_click' : 'contact_or_transport_not_confirmed' };
       }
       if (proposal.choice.intent === 'divert') {
-        const result = multiplePressureReturn(proposal, after) ?? pressureReturn(proposal, after);
-        return { matched: result?.widened ?? false, seal_prefix: true, reason: result?.widened
+        const crowd = multiplePressureReturn(proposal, after);
+        const mobile = crowd ? null : pressureReturn(proposal, after);
+        const widened = crowd?.widened ?? mobile?.widened ?? false;
+        const detail = describeDiversion(proposal, mobile);
+        return { matched: widened, seal_prefix: true, ...(detail ? { observed: detail.observed } : {}), reason: widened
           ? 'mobile_redirected_material_preserved' : 'protective_click_not_confirmed' };
       }
       const effect = measureReturn(proposal, after);
@@ -974,8 +1040,8 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
         : effect && 'parallelChange' in effect && effect.parallelChange ? 'material_approached_despite_surplus_change'
           : effect ? 'material_approached_destination' : 'expected_material_effect_not_observed';
       const observed = effect?.recipe ? `The two inputs gave way to one ${describeSquare(effect.recipe.output, effect.recipe.outputSide, before.palette ?? [])}.`
-        : effect ? proposal.choice.intent === 'deliver' ? 'The requested square moved toward its receiver.'
-          : 'The matching squares came closer together.' : undefined;
+        : effect?.approach?.observed ?? (effect ? proposal.choice.intent === 'deliver' ? 'The requested square moved toward its receiver.'
+          : 'The matching squares came closer together.' : undefined);
       return { matched: !!effect, seal_prefix: true, ...(observed ? { observed } : {}), reason };
     },
     record(before, after, _command, _first, _second, proposal, _index, frames = []) {
@@ -985,10 +1051,11 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
         const result = observeMixedDemand(proposal.mixed, proposal.mixedChoice, after, _second, transfer);
         const motion = calibrateMixedMotion(result.local, proposal.mixedChoice, _first, frames, transfer, after);
         mixed = motion ? { ...result.local, motion } : result.local;
+        const approach = describeMixedApproach(proposal.mixedChoice, result);
         const proof = result.jointObservation ? observedTrackedRegions(frames, _second, [
           ...result.jointObservation.pieces.map(piece => ({ label: `Returned ${jointProductName(piece, before.palette ?? [])}`, box: piece.box })),
           ...proposal.mixed.layout.receivers.map((box, i) => ({ label: `Receiving area ${i + 1}`, box })),
-        ]) : undefined;
+        ]) : approach && observedTrackedRegions(frames, _second, approach.focus);
         return { events: [], ...(result.matched && result.reason === 'selected_pair_became_requested_glyph'
           ? { reviewEvidence: 'The selected pair produced the requested glyph and the unselected mobile remained in play.' } : {}),
           ...(proof ? { resolutionAnimation: proof } : {}), ...completion };
@@ -1024,7 +1091,11 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
       const pressure: Pressure | undefined = mobile?.pressure ?? (memory.pressure ? { ...memory.pressure, lost: true } : undefined);
       if (proposal.choice.intent === 'divert') {
         state = { ...memory, count: memory.count + 1, ...(pressure ? { pressure } : {}), ...(crowd ? { mobiles: crowd.mobiles } : {}) };
-        return { events: [], ...(mobile?.widened || crowd?.widened ? { reviewEvidence: 'The mobile moved away and the material stayed in place.' } : {}), ...completion };
+        const detail = crowd ? undefined : describeDiversion(proposal, mobile);
+        const proof = detail && observedTrackedRegions(frames, _second, detail.focus);
+        return { events: [], ...(mobile?.widened || crowd?.widened
+          ? { reviewEvidence: detail?.observed ?? 'The mobile moved away and the material stayed in place.' } : {}),
+          ...(proof ? { resolutionAnimation: proof } : {}), ...completion };
       }
       const effect = measureReturn(proposal, after), recipe = effect?.recipe;
       const previous = memory.motion.find(item => matches(item, member));
@@ -1037,7 +1108,8 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
         : memory.radius;
       state = { ...memory, motion, recipes, count: memory.count + 1, tried: [...memory.tried, proposal.attempt], ...(radius ? { radius } : {}),
         ...(pressure ? { pressure } : {}), ...(crowd ? { mobiles: crowd.mobiles } : {}) };
-      const animation = recipe && proposal.choice.intent === 'merge' ? witnessedMaterialMerge(proposal, after, frames ?? [], recipe) : undefined;
+      const animation = recipe && proposal.choice.intent === 'merge' ? witnessedMaterialMerge(proposal, after, frames, recipe)
+        : effect?.approach && observedTrackedRegions(frames, _second, effect.approach.focus);
       const comparison = animation ? { resolutionAnimation: animation } : {};
       if (effect && 'parallelChange' in effect && effect.parallelChange && memory.parallelContact) {
         return { events: [], reviewEvidence: 'The planned material changed as expected, and another piece changed during the same click.', ...comparison, ...completion };
