@@ -68,17 +68,21 @@ function aimRay(pose: AimPose, target: NativeBox, offsetAim = false): Ray | null
   return { axis, sign, first, last, box: axis === 0 ? [low, lineStart, high, lineEnd] : [lineStart, low, lineEnd, high] };
 }
 
-export function hasAimedRay(rows: NativeRows, layout: RemoteRoute, pose: AimPose): boolean {
+export function observedAimLane(rows: NativeRows, layout: RemoteRoute, pose: AimPose): NativeBox | undefined {
   const ray = aimRay(pose, layout.target, layout.offsetAim);
-  if (!ray) return false;
+  if (!ray) return undefined;
   const open = (x: number, y: number) => rows[y]?.[x] === layout.floor || contains(pose.box, x, y);
-  if (!layout.offsetAim) return everyPixel(ray.box, open);
+  if (!layout.offsetAim) return everyPixel(ray.box, open) ? ray.box : undefined;
   const [l, t, r, b] = ray.box, start = ray.axis === 0 ? t : l, end = ray.axis === 0 ? b : r;
   for (let line = start; line <= end; line++) {
     const lane: NativeBox = ray.axis === 0 ? [l, line, r, line] : [line, t, line, b];
-    if (everyPixel(lane, open)) return true;
+    if (everyPixel(lane, open)) return lane;
   }
-  return false;
+  return undefined;
+}
+
+export function hasAimedRay(rows: NativeRows, layout: RemoteRoute, pose: AimPose): boolean {
+  return observedAimLane(rows, layout, pose) !== undefined;
 }
 
 export function aimRoute(rows: NativeRows, layout: RemoteRoute, actor: AimPose, available: readonly string[],
