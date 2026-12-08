@@ -513,6 +513,13 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
   const observations = new Map<string, NonNullable<ReturnType<typeof earlier>>>();
   const primaryRefs = explanation?.primaryEvidence;
   const primary = new Map<string, NonNullable<ReturnType<typeof earlier>>>();
+  if (explanation?.citeDecisionBoard === true) {
+    const binding = observation(record(proposal.binding)?.observation_ref);
+    const before = index === 0 ? earlier(binding?.observationRef) : earlier(observedRef);
+    if (before && before.level === binding?.level && before.revision === currentRevision) {
+      primary.set(before.observationRef, before);
+    }
+  }
   for (const ref of Array.isArray(primaryRefs) ? primaryRefs.slice(0, 8) : [primaryRefs]) {
     const source = earlier(ref);
     if (source) primary.set(source.observationRef, source);

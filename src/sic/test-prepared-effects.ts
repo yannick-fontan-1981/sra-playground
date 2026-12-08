@@ -184,10 +184,22 @@ function passagePreparation(trial: NonNullable<Experiment['contactProject']>, in
     why: `Contact from ${position(step.from)} tests whether the part at ${arrival} can move to ${position(step.placed)}.`,
     expected: `Check for the part at ${position(step.placed)} and the controlled piece at the part’s former position at ${arrival}.`,
   };
-  if (step.op === trial.transform) return {
-    why: `The plan uses the prepared arrangement at ${position(step.from)} to test a transfer to ${arrival}.`,
-    expected: `Check whether the controlled piece reaches ${arrival} when the transfer is triggered.`,
-  };
+  if (step.op === trial.transform) {
+    const landing = trial.project.landing;
+    const setup = landing?.launch === step.from && landing.arrival === step.to ? landing : undefined;
+    const origin = position(step.from);
+    return {
+      why: setup ? `The part at ${position(setup.pivot)} and the controlled piece at ${origin} line up for the projected transfer to ${arrival}.`
+        : `The current arrangement gives a projected transfer from ${origin} to ${arrival}. Test that landing before continuing the route.`,
+      expected: `Check whether the controlled piece reaches ${arrival} when the transfer is triggered.`,
+      citeDecisionBoard: true,
+      ...(setup ? { evidence: [setup.witness] } : {}),
+      boardFocus: [{ label: 'Starting square for the transfer', box: contactCellBox(trial, step.from) },
+        ...(setup ? [{ label: 'Part used for the alignment', box: contactCellBox(trial, setup.pivot) }] : []),
+        { label: 'Projected landing', box: contactCellBox(trial, step.to) }],
+      retainDecisionBoard: true,
+    };
+  }
   const contact = trial.project.steps.slice(index + 1).find(next => next.role || next.op === trial.transform);
   const destination = position(trial.project.site);
   const follow = contact?.role ? `test contact with the part at ${position(contact.to)}`

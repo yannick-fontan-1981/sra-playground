@@ -62,7 +62,9 @@ test('native explanation separates the pending step, its guard, and the latest o
   const info = readNativeResolution({
     sessionId: 's', sequence: 2, level: 1, lastDecision: 'morphology', phase: 'authorised_not_executed',
     proposal: { kind: 'morphology_probe', actions: [command, command],
-      steps: [{ expected_after: { position: [10, 15] } }, { expected_after: null }] },
+      binding: { observation_ref: 's:epoch:1:revision:2:frame:before-preparation' },
+      steps: [{ expected_after: { position: [10, 15] } },
+        { expected_after: null, resolutionExplanation: { citeDecisionBoard: true } }] },
     trace: [
       { kind: 'proposal', family: 'morphology' },
       { kind: 'actual_outcome', family: 'other', matched: false, observation_ref: 'old:epoch:1:revision:3:frame:1' },
@@ -75,6 +77,9 @@ test('native explanation separates the pending step, its guard, and the latest o
   assert.deepEqual(info?.steps, [{ action: 'Up', expected: 'Position (10, 15)' }, { action: 'Up', expected: null }]);
   assert.equal(info?.outcome?.matched, true);
   assert.equal(info?.outcome?.observed, observed);
+  assert.deepEqual(info?.resolutionEvidence?.observations, [{
+    level: 1, action: null, observationRef: 's:epoch:1:revision:3:frame:2', primary: true,
+  }]);
 });
 
 test('a decisive earlier return stays visible among more recent observations', () => {
