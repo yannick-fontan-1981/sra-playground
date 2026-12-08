@@ -168,8 +168,9 @@ for (const varied of [false, true]) test('native panel interaction reuses foreig
     assert.equal(run.calls.at(-1)?.group, continueObservedPanelGroup);
     assert.ok(run.result.snapshot.proposal?.panelApproach);
     const explanation = run.result.snapshot.proposal?.steps?.[0]?.resolutionExplanation as { why?: string; expected?: string } | undefined;
-    assert.match(explanation?.why ?? '', /marker at board position/);
-    assert.match(explanation?.expected ?? '', /Check the piece at board position/);
+    const markerPosition = varied ? 'row 14, column 44' : 'row 16, column 20';
+    assert.ok(explanation?.why?.includes(`The marker at ${markerPosition}`));
+    assert.match(explanation?.expected ?? '', /Check the piece at row \d+, column \d+/);
     const proof = structuredClone(run.family.state());
     const controls = proof.panelWalker as { controls: Record<string, { evidence: string }> };
     assert.equal(Object.keys(controls.controls).length, 2);
@@ -182,7 +183,7 @@ for (const varied of [false, true]) test('native panel interaction reuses foreig
     while (run.result.ticket?.decisionRevision === revision) await run.advance();
     assert.deepEqual(run.issued.slice(3).map(ticket => ticket.actionIndex), Array.from({ length: planned }, (_, i) => i));
     assert.ok(run.outcomes.slice(3).every(event => event.matched === true));
-    assert.ok(run.outcomes.slice(3).every(event => String(event.observed).includes('The piece reached board position')));
+    assert.ok(run.outcomes.slice(3).every(event => /The piece reached row \d+, column \d+/.test(String(event.observed))));
     assert.equal(run.seals.filter(seal => seal.family === run.family.id).length, 1);
     assert.equal(run.seals.at(-1)?.acquired_actions, planned);
     assert.equal(run.result.snapshot.proposal?.kind, run.family.id);

@@ -8,7 +8,7 @@ import { sicNeedId } from './need-identity.ts';
 import { acquireTemporalOpening, intersectsBox, movingOpeningMask, planTemporalCavity } from './temporal-cavity.ts';
 import { explainInputChoice, observeInputMovement } from './observed-command-explanation.ts';
 import { observedCommandFrontier, rememberCommandReturn, type ObservedCommandChoice, type ObservedCommandGraph } from './observed-command-frontier.ts';
-import { addressedCommandLabel } from './public-command-label.ts';
+import { addressedCommandLabel, boardPixelLocation } from './public-command-label.ts';
 import { pairedOpenings } from './paired-opening.ts';
 import { visibleCommandPanel } from './visible-command-panel.ts';
 import { chooseJointSlide, observeJointSlide, readJointSlide, readSingleSlide, slideBox, type JointSlide, type JointSlideStep } from './joint-slide.ts';
@@ -144,7 +144,7 @@ function projectedSlideChange(local: JointSlide, step: JointSlideStep) {
 }
 
 function slideLocation([column, row]: NativePoint): string {
-  return `row ${row + 1}, column ${column + 1}`;
+  return boardPixelLocation(column, row);
 }
 
 function slideReturnPositions(local: JointSlide, step: JointSlideStep): string {
@@ -502,9 +502,9 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
         reviewOpenings = [[left, top, right, bottom]];
       }
       const positions = slots.slice(0, 3).map(([left, top, right, bottom]) =>
-        `(${Math.floor((left + right) / 2)}, ${Math.floor((top + bottom) / 2)})`);
-      const opening = slots.length === 1 ? `Two matching edges mark a possible opening near board position ${positions[0]}.`
-        : `Matching edges mark ${slots.length} possible openings near board positions ${positions.join(', ')}${slots.length > positions.length ? ', and elsewhere' : ''}.`;
+        boardPixelLocation(Math.floor((left + right) / 2), Math.floor((top + bottom) / 2)));
+      const opening = slots.length === 1 ? `Two matching edges mark a possible opening near ${positions[0]}.`
+        : `Matching edges mark ${slots.length} possible openings near ${positions.map(position => `(${position})`).join(', ')}${slots.length > positions.length ? ', and elsewhere' : ''}.`;
       const testedDirection = contrastChoice && addressedCommandLabel(contrastChoice.probe);
       const ranked = contrastChoice && frontier ? explainInputChoice(contrastChoice, frontier.depth, null, undefined, []) : undefined;
       const revisited = strategy === 'compare_access_to_slot' && local.lastRepeatedSlotReturn === ref;

@@ -38,14 +38,19 @@ const site = ([x, y]: NativePoint) => `board position (${x}, ${y})`;
 const pointBox = ([x, y]: NativePoint): NativeBox => [x, y, x, y];
 const filled = (initial: readonly string[], current: readonly string[]) => initial.filter((block, i) => current[i] !== block).length;
 
-function fieldExplanation(field: MarkerField, step: MarkerStep, landing: NativePoint | null) {
-  const { target } = step;
+function fieldExplanation(field: MarkerField, step: MarkerStep, landing: NativePoint | null, completedMoves = 0) {
+  const { target, markerChoice } = step;
+  const moves = (markerChoice?.moves ?? 0) - completedMoves;
+  const remaining = moves > 0 ? ` The route to it takes ${moves} more ${moves === 1 ? 'move' : 'moves'}.` : '';
   const why = field.prepared ? 'The previous activation changed the preparation indicator. Stay on this marker to see whether a second press fills a slot.'
     : step.followsMobile ? `The moving marker is the remaining candidate. ${field.mobile?.cycle
       ? 'The repeated positions give a place and time to try contact.' : 'Check another position to learn its route.'}`
       : target.kind === 'calibration' ? 'The separate control is reachable while the counter is empty. Its return can reveal a change to the controls.'
         : target.kind === 'mode' ? 'The current group has no untested reachable markers and the counter still has empty slots. Try the separate control for another group.'
-          : `The marker at ${site(target.point)} ${field.target ? 'is the candidate already being approached' : 'has the shortest measured route among untested reachable markers'}. Contact can check whether it fills a slot.`;
+          : markerChoice?.retained
+            ? `SIC keeps the marker at ${site(target.point)} because it is still reachable and its effect on the counter is open.${remaining} Pressing on it can show whether a slot fills.`
+            : `The marker at ${site(target.point)} has the shortest route among reachable marker tests.${remaining}${markerChoice?.tie
+              ? ' Equally short routes are ordered by row and then column of the marker.' : ''} Pressing on it can show whether a slot fills.`;
   const expected = landing ? `Check that the cursor reaches ${site(landing)} and the counter keeps its current value.`
     : target.kind === 'calibration' ? 'Check for a change below the field while the markers and the counter stay as they are.'
       : target.kind === 'mode' ? 'Compare which markers are visible before and after pressing the control.'
@@ -372,8 +377,8 @@ async function fieldProposal(observation: Parameters<NativeFamily['propose']>[0]
   const walk = step.walk?.legs;
   const id = `marked-lattice:${need.id}`, actions = walk ? walk.map(leg => leg.command) : [command];
   return { status: 'proposed', kind: verifyMarkedLatticeId, actions, field, step, needId: need.id,
-    steps: walk ? walk.map(leg => ({ action: leg.command, expected_after: leg.landing,
-      resolutionExplanation: fieldExplanation(field, step, leg.landing) }))
+    steps: walk ? walk.map((leg, index) => ({ action: leg.command, expected_after: leg.landing,
+      resolutionExplanation: fieldExplanation(field, step, leg.landing, index) }))
       : [{ action: command, expected_after: landing, resolutionExplanation: fieldExplanation(field, step, landing) }],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
     sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
