@@ -5755,8 +5755,9 @@ function describeCompositionReturn(observation: NativeObservation, step: Step, o
       focus.push(actorCellFocus(shape, expected, `Predicted position of the ${name(piece.ink)}`));
     }
   }
-  for (const result of [describeContactObject(step, offer, index, before, after, shape), observedControlChange(step, offer, before, after, h),
-    observedHeldPassage(observation, step, offer, after, h)]) {
+  const heldPassage = observedHeldPassage(observation, step, offer, after, h);
+  const object = step.loadHeldTrial && heldPassage ? undefined : describeContactObject(step, offer, index, before, after, shape);
+  for (const result of [object, observedControlChange(step, offer, before, after, h), heldPassage]) {
     if (!result) continue;
     findings.push(result.observed);
     focus.push(...result.focus);
