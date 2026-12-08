@@ -359,8 +359,15 @@ async function run(code, games) {
         if (pressure) dispatchedPressure = { kind: pressure.kind, role: pressure.role, roleRefs: pressure.roleRefs, plates: pressure.plates.length };
       }
       if (executedTickets && plan?.family==='sic_observed_actor_composition') {
-        const access = agent.snapshot.proposal?.offer?.access;
+        const proposal = agent.snapshot.proposal;
+        const access = proposal?.offer?.access, experiment = proposal?.offer?.experiment;
+        const transition = proposal?.steps?.[pendingTicket?.actionIndex]?.experimentStep;
         dispatchedActorPlan={strategy:plan.strategy,subjects:plan.need?.subjects??[],evidence:plan.need?.evidence??[],
+          ...(experiment ? { experiment: { id: experiment.id, goal: experiment.goal.kind,
+            projected: transition?.projected?.length ?? 0,
+            subjectsBefore: transition?.before.subjects?.length, subjectsAfter: transition?.after.subjects?.length,
+            controlHeld: experiment.goal.kind === 'gain_access' && transition?.after.loads.includes(experiment.goal.expected),
+          } } : {}),
           ...(access ? { access: { region: access.region, evidence: access.evidence, footing: access.footing, landing: access.landing } } : {})};
       }
       const frameSeal=plan?.frameForecast?hash(plan.frameForecast):null;

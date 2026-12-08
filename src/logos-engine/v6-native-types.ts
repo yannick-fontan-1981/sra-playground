@@ -101,7 +101,7 @@ export interface NativeAfterResult {
   /** A bounded description of an actual public measurement, when the checker can report one. */
   readonly observed?: string;
   /** Public verdict when the checked evidence establishes less than the whole projected effect. */
-  readonly experimentVerdict?: 'undecided';
+  readonly experimentVerdict?: 'supported' | 'refuted' | 'undecided';
 }
 
 export interface NativeBoardFocus {
@@ -184,6 +184,7 @@ export interface NativeGroundedInquiryWitness {
 
 /** Cooperative scheduling does not authorize extra actions or clear memory. */
 export interface NativeExecution {
+  readonly knownFatalCommand?: (command: NativeCommand) => number | undefined;
   readonly signal?: AbortSignal;
   readonly yieldControl: () => Promise<void>;
   /** Same active-level budget as the runtime, expressed on the supplied clock. */

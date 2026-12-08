@@ -824,6 +824,8 @@ export class NativeV6Runtime implements NativeV6Backend {
     const callerRemainingMs = execution.deadlineMs === undefined ? Infinity
       : Math.max(0, execution.deadlineMs - (execution.now ?? (() => performance.now()))());
     return { ...execution, now: this.now,
+      knownFatalCommand: command => this.observation
+        ? this.fatalCommands.get(this.fatalCommandKey(this.observation, command)) : undefined,
       deadlineMs: currentNow + Math.min(this.remainingActiveMs(this.current.level, currentNow), callerRemainingMs),
       remainingLevelActions: this.remainingLevelActions() };
   }

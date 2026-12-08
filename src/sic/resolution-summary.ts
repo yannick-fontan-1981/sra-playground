@@ -10,6 +10,7 @@ import type { NativeResolution, RecordedResolutionReturn, ResolutionEvidence, Re
 import { isLevelCompletion } from './recovery.ts';
 
 export interface ResolutionStep {
+  readonly experiment?: ResolutionEvidence['experiment'];
   readonly action: number;
   readonly latest: number;
   readonly count: number;
@@ -60,6 +61,21 @@ export interface ResolutionLevel {
     readonly setupInputs?: readonly number[] };
   readonly recentObjectives?: { readonly commands: number; readonly repeated: readonly { readonly title: string; readonly count: number }[] };
   readonly omitted: number;
+}
+
+export function resolutionExperiments(timeline: readonly ResolutionStep[]) {
+  const trials = new Map<string, ResolutionStep[]>();
+  for (const step of timeline) {
+    if (!step.experiment) continue;
+    const { id } = step.experiment;
+    if (!trials.has(id)) trials.set(id, []);
+    trials.get(id)!.push(step);
+  }
+  return [...trials.values()].map(steps => {
+    const first = steps[0]!, last = steps.at(-1)!;
+    const prepared = steps.filter(step => step.experiment?.phase === 'preparation' && step.check?.matched === true).length;
+    return { first, last, prepared, verdict: last.check?.experimentVerdict };
+  });
 }
 
 export function isCompletionProof(label: string | undefined): boolean {
@@ -355,6 +371,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
       title: explanationText(title), ...(why ? { rationale: explanationText(why) } : {}),
       expected: evidence?.expected ?? (plan?.frameContact ? 'Check whether the actor overlaps the mark, moves it, stays outside it or triggers another visible effect.' : undefined),
       ...(evidence?.plannedTest ? { plannedTest: evidence.plannedTest } : {}),
+      ...(evidence?.experiment ? { experiment: evidence.experiment } : {}),
       ...(evidence?.projectedPaths ? { projectedPaths: evidence.projectedPaths } : {}),
       ...(evidence?.mode === 'measurement' ? { measurement: true } : {}),
       evidence: evidence?.observations, revision: evidence?.revision, alternatives: evidence?.alternatives, execution: evidence?.execution,
