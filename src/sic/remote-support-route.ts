@@ -51,7 +51,9 @@ type Proposal = NativeProposal & { strategy: Strategy; local: State; move: Move;
 type PhaseMemory = { epoch: number; scene: PhasedSupport; refs: string[]; lastRef: string; stopped: boolean };
 type PhaseProposal = NativeProposal & { phased: PhaseMemory; step: PhaseStep; needId: string };
 type RefusedWalk = { from: NativePoint; landing: NativePoint; observationRef: string };
-type CarryMemory = { epoch: number; model: CarriedSupport; refs: string[]; lastRef: string; stopped: boolean; refusedWalk?: RefusedWalk };
+type CarriedControlClue = { appearedAt?: string; terrain?: { ref: string; cells: number } };
+type CarryMemory = { epoch: number; model: CarriedSupport; refs: string[]; lastRef: string; stopped: boolean;
+  refusedWalk?: RefusedWalk; controlClues?: Record<number, CarriedControlClue> };
 type CarryProposal = NativeProposal & { carried: CarryMemory; carryStep: CarriedStep; needId: string };
 type RemoteProposal = Proposal | PhaseProposal | CarryProposal;
 const isPhased = (proposal: RemoteProposal): proposal is PhaseProposal => 'phased' in proposal;
@@ -197,7 +199,7 @@ function terrainChangeDetails(changes: readonly { at: NativePoint; wasSupported:
   return details || (changes.length ? `The terrain changes at ${position(changes[0]!.at)}${changes.length > 1 ? ` and ${changes.length - 1} other ${changes.length === 2 ? 'cell' : 'cells'}` : ''}.` : '');
 }
 
-function explainCarriedStep(model: CarriedSupport, step: CarriedStep) {
+function explainCarriedStep(model: CarriedSupport, step: CarriedStep, clue?: CarriedControlClue) {
   const route = step.route;
   const destinationLabel = route && { destination: 'marked destination', control_mark: 'mark that may reveal a control', transfer_pad: 'transfer pad' }[route.purpose];
   const onward = route ? ` The projected route reaches the ${destinationLabel} at ${position(route.destination)} in ${route.commands} ${route.commands === 1 ? 'command' : 'commands'} from here.` : '';
@@ -238,16 +240,32 @@ function explainCarriedStep(model: CarriedSupport, step: CarriedStep) {
       const sampled = model.switchCycles?.find(cycle => cycle.index === step.index)?.phases.length ?? 0;
       const phase = step.expectedPhase;
       const changes = phase === undefined ? '' : terrainChangeDetails(carriedTerrainChanges(model, step.index, phase));
+      const control = model.layout.switches[step.index];
+      const evidence = clue?.terrain?.ref ?? clue?.appearedAt;
+      const intro = clue?.terrain ? `An earlier click here changed ${clue.terrain.cells} passage ${clue.terrain.cells === 1 ? 'cell' : 'cells'} while the cursor stayed in place.`
+        : clue?.appearedAt ? 'The control appeared on the panel after the cursor reached a matching mark.'
+          : 'This square is a separate control on the panel.';
       return {
         why: step.measureCycle ? `The cursor has stable footing for testing the switch at ${position(step.point)}. SIC has logged ${sampled} ${sampled === 1 ? 'layout' : 'layouts'} so far and needs to see which layout follows before relying on a cycle.`
-          : step.probe ? `The switch at ${position(step.point)} is still untested from this position with the current passage layout. The cursor has stable support for the test.`
-            : `The current footing stays available while the switch at ${position(step.point)} changes the passage to a layout used by the plan.${onward}`,
+          : step.probe ? `${intro} The stable footing lets SIC test what clicking at ${position(step.point)} changes in the passage from here.`
+            : `${intro} The cursor can keep its footing while the control at ${position(step.point)} prepares a layout used by the plan.${onward}`,
         expected: phase !== undefined ? `Check for measured layout ${phase + 1} while the cursor stays on its current cell.${changes ? ` ${changes}` : ''}`
           : step.edits?.length ? `Check the ${step.edits.length} passage ${step.edits.length === 1 ? 'cell' : 'cells'} expected to change while the cursor keeps its footing.`
             : 'Check what changes in the passage and whether the cursor keeps its footing throughout the return.',
+        ...(evidence ? { primaryEvidence: evidence } : {}),
+        ...(control ? { boardFocus: [{ label: 'Passage control under test', box: control.box }], retainDecisionBoard: true } : {}),
       };
     }
   }
+}
+
+function recordCarriedControl(carried: CarryMemory, update: CarriedSupport, step: CarriedStep,
+  measured: CarriedMeasurement, ref: string) {
+  const existing = carried.controlClues;
+  const discovered = carried.model.layout.switches.length;
+  if (update.layout.switches.length > discovered) return { ...existing, [discovered]: { appearedAt: ref } };
+  if (step.kind !== 'switch' || !measured.changedCells || measured.from.some((coordinate, i) => coordinate !== measured.to[i])) return existing;
+  return { ...existing, [step.index]: { ...existing?.[step.index], terrain: { ref, cells: measured.changedCells } } };
 }
 
 function carriedReturn(model: CarriedSupport, update: CarriedSupport, step: CarriedStep, measured: CarriedMeasurement,
@@ -772,6 +790,7 @@ export function createSicRemoteSupportRoute(family = remoteSupportRouteId): Nati
       subjects: ['panel_controls', 'attached_support'], parentObjective: parent, satisfactionContract: 'observe_access_after_repositioning_support' };
     const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = family + ':' + need.id, actions = [action];
     const refused = prior?.refusedWalk;
+    const controlClue = carryStep.kind === 'switch' ? prior?.controlClues?.[carryStep.index] : undefined;
     const revision = refused?.observationRef === ref && carryStep.kind === 'walk' && carryStep.route
       ? { observationRef: refused.observationRef,
         explanation: `The cursor stayed at ${position(refused.from)} when SIC tried to reach ${position(refused.landing)}. `
@@ -780,7 +799,7 @@ export function createSicRemoteSupportRoute(family = remoteSupportRouteId): Nati
     return { status: 'proposed', kind: family, carried: prior ?? { epoch, model, refs: [], lastRef: ref, stopped: false }, carryStep, needId: need.id,
       actions, binding: { observation_ref: ref, level_epoch: epoch },
       steps: [{ action, expected_after: carryStep.expectedActor ?? carryStep.expectedTool ?? null, ...(binding ? { point_binding: binding } : {}),
-        resolutionExplanation: { ...explainCarriedStep(model, carryStep), evidence, ...(revision ? { revision } : {}) } }],
+        resolutionExplanation: { ...explainCarriedStep(model, carryStep, controlClue), evidence, ...(revision ? { revision } : {}) } }],
       sicSituationCard: { strategy: navigation.selected.id, need: 'Open access by placing the carried support', mode, situation: reason,
         agenda: navigation.entries, triggerCard: navigation.card, evidence },
       question: { reason, hypothesis_refs: evidence }, route_refs: evidence,
@@ -1024,6 +1043,10 @@ export function createSicRemoteSupportRoute(family = remoteSupportRouteId): Nati
           ? { from: measured.from, landing: carryStep.expectedActor, observationRef: after.observation_ref } : undefined;
         carryMemory = { ...carried, model: update ?? carried.model, stopped: !update,
           lastRef: after.observation_ref, refs: [...carried.refs.slice(-7), after.observation_ref] };
+        if (update && measured) {
+          const controlClues = recordCarriedControl(carried, update, carryStep, measured, after.observation_ref);
+          if (controlClues) carryMemory.controlClues = controlClues;
+        }
         if (refusedWalk) carryMemory.refusedWalk = refusedWalk;
         else delete carryMemory.refusedWalk;
         return completion ?? (update && measured ? carriedReturn(carried.model, update, carryStep, measured, refusedWalk, second, frames) : { events: [] });

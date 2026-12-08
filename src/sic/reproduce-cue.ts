@@ -108,11 +108,20 @@ function explainCueStep(local: State, step: Step, rows: NativeRows) {
       ...(demonstrationRef ? { primaryEvidence: demonstrationRef } : {}),
     };
   }
+  if (step.predicted) {
+    const landing = boardLocation(center(step.predicted));
+    if (overlaps(step.predicted, step.target)) return {
+      why: 'The measured movement projects the prepared piece onto the matching region. This command tests what contact does.',
+      expected: `Check the prepared piece at ${landing} and whether contact grants access.`,
+    };
+    return {
+      why: 'The piece is prepared. The measured movement gives the next step toward the matching region.',
+      expected: `Check the prepared piece at ${landing}. The route still has to reach the matching region.`,
+    };
+  }
   return {
-    why: step.predicted ? 'The piece is prepared. Its measured translation gives the next landing toward the matching region.'
-      : 'The piece is prepared, and access depends on which direction it moves after this command.',
-    expected: step.predicted ? `Check the prepared piece at ${boardLocation(center(step.predicted))} and whether contact grants access.`
-      : 'Compare its new position with the matching region and record the displacement.',
+    why: 'The piece is prepared, and access depends on which direction it moves after this command.',
+    expected: 'Compare its new position with the matching region and record the displacement.',
   };
 }
 

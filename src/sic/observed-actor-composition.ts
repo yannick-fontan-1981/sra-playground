@@ -4193,7 +4193,7 @@ function describeCalibrationReturn(observation: NativeObservation, before: Actor
   if (after.cell !== before.cell) return `The ${piece} moved from ${boardSquare(before.cell)} to ${boardSquare(after.cell)}.`;
   const position = `The ${piece} stayed at ${boardSquare(after.cell)}.`;
   if (before.marker !== after.marker) return `${position} Its selection mark changed.`;
-  return `${position} This trial leaves its movement direction open.`;
+  return `${position} Its selection mark also stayed the same. The trial gives SIC no movement direction for this command.`;
 }
 
 type AccessPlan = { readonly source: NativeBox; readonly footing: NativeBox; readonly landing: NativeBox; readonly evidence: string;
@@ -4624,7 +4624,8 @@ function describeActorStep(o: NativeObservation, offer: Offer, step: Step, index
       : `SIC tries ${input} to measure how this piece responds from its current square.`;
     return { mode: 'measurement',
       why: `${cue} ${choice}`,
-      expected: `Watch where the ${actor} goes, or whether its selection mark changes while it stays put.`,
+      expected: `Compare the ${actor} and its selection mark. The command could move the piece, change the mark or leave both as they are.`,
+      ...(h.shape ? { boardFocus: [actorCellFocus(h.shape, step.from, 'Piece and selection mark under test')], retainDecisionBoard: true } : {}),
       ...(verifyMovement ? { evidence: [selection] } : {}),
     };
   }
@@ -4834,7 +4835,8 @@ function actorSelectionReason(offer: Offer, index: number, actor: string, h: His
   if (offer.target && offer.kind === 'test_displacement_on_withdrawal') {
     return `Select the ${actor} to test whether the object at ${boardSquare(offer.target)} follows when this piece steps away.`;
   }
-  if (offer.target && offer.kind === 'test_observed_object_interaction') {
+  if (offer.target && (offer.kind === 'test_observed_object_interaction' || offer.kind === 'test_reachable_object_contact'
+    || offer.kind === 'test_reachable_object_composition')) {
     return `The ${actor} can approach the object at ${boardSquare(offer.target)} using the measured controls. Select this piece to test whether contact allows entry or moves the object.`;
   }
   const movement = follow.find(step => step.loads?.from.length && step.loads.to.length);
@@ -5843,6 +5845,13 @@ function describeCompositionReturn(observation: NativeObservation, step: Step, o
   const name = (ink: number) => `${colorName(ink, observation.palette ?? [])} piece`;
   const focus: NativeBoardFocus[] = [];
   const findings: string[] = [];
+  if (offer.kind === 'calibrate_actor_action' && step.select === undefined && before.active.ink === step.actor) {
+    focus.push(actorCellFocus(shape, before.active.cell, 'Selected piece before this command'));
+    if (after.active.cell !== before.active.cell || after.active.ink !== before.active.ink) {
+      focus.push(actorCellFocus(shape, after.active.cell, 'Selected piece in the return'));
+    }
+    return { observed: describeCalibrationReturn(observation, before.active, after.active), focus };
+  }
   if (step.select !== undefined) {
     const { active } = after;
     if (active.marker === null) return undefined;
