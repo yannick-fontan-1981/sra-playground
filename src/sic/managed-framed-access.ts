@@ -13,7 +13,7 @@ export type BodyOnSurface = { at: NativePoint; pitch: number; floor: number };
 export type ManagedRouteLeg = { command: string; from: NativePoint; to: NativePoint; remaining_after: number };
 export type ManagedRefill = { at: NativePoint; steps: number; before: number; after: number };
 export type ManagedRouteBudget = {
-  nextSteps: number; end: 'exit' | 'refill_after_color' | 'station_test';
+  nextSteps: number; end: 'exit' | 'refill_after_color' | 'station_test' | 'station_contact';
   refills: readonly ManagedRefill[];
 };
 type ManagedBudgetSource = {

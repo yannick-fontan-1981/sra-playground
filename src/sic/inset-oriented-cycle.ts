@@ -2,7 +2,7 @@ import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts
 import { cycleMoves, readCycleReserve, type CycleRouteLeg } from './inset-cycle-route.ts';
 import { sameCyclePixels as same, sampleCycleGlyph, type CompositeCycleEvidence, type CompositeCycleState, type CompositeCycleStep,
   type CycleGlyph, type GlyphTransitions } from './inset-composite-route.ts';
-import { pixelsAt, pointKey } from './managed-framed-access.ts';
+import { pixelsAt, pointKey, type ManagedRefill } from './managed-framed-access.ts';
 
 export type OrientedGlyph = CycleGlyph & { turn: number };
 type Request = { at: NativePoint; wanted: OrientedGlyph };
@@ -13,7 +13,8 @@ export type OrientedCycleState = CompositeCycleState & { layout: Layout; transit
 type Input = typeof cycleMoves[number][0];
 type Site = { point: NativePoint; purpose: CompositeCycleStep['purpose']; charge: number; wanted?: OrientedGlyph };
 type Segment = { site: number; length: number; action: Input; step: NativePoint; legs: CycleRouteLeg[] };
-type Flight = { site: number; units: number; spent: number; glyph: OrientedGlyph; first?: CompositeCycleStep };
+type Flight = { site: number; units: number; spent: number; glyph: OrientedGlyph; first?: CompositeCycleStep;
+  refills?: readonly ManagedRefill[] };
 
 export function hasOrientation(state: CompositeCycleState): state is OrientedCycleState {
   return 'orientation' in state.layout;
@@ -168,18 +169,20 @@ export function chooseOrientedCycleStep(rows: NativeRows, state: OrientedCycleSt
           return charge >= 0 && !(flight.spent & (1 << charge)) && next.length < reserve;
         });
         if (site.wanted && agrees(flight.glyph, site.wanted) && canRecharge) {
-          finishing = { ...first, distance };
+          finishing = { ...first, distance, budget: { nextSteps: first.distance, end: 'exit', refills: flight.refills ?? [] } };
           finishCost = distance;
         }
         continue;
       }
       const after = applyStation(flight.glyph, state, site), energy = collecting ? layout.fullReserve : flight.units - leg.length;
+      const refills = collecting ? [...(flight.refills ?? []), { at: site.point, steps: distance,
+        before: flight.units - leg.length + 1, after: energy }] : flight.refills;
       if (after && energy > 0) queue[distance]!.push({ site: leg.site, units: energy, glyph: after,
-        spent: collecting ? flight.spent | (1 << site.charge) : flight.spent, first });
+        spent: collecting ? flight.spent | (1 << site.charge) : flight.spent, first, refills });
       const unresolved = requests.some(({ wanted }) => site.purpose === 'test_color' && flight.glyph.ink !== wanted.ink
         || site.purpose === 'test_shape' && flight.glyph.mask !== wanted.mask);
       if (!after && unresolved && distance < probeCost && 2 * leg.length < flight.units) {
-        probe = { ...first, distance };
+        probe = { ...first, distance, budget: { nextSteps: first.distance, end: 'station_test', refills: refills ?? [] } };
         probeCost = distance;
       }
     }
