@@ -4,6 +4,7 @@ import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativePro
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
 import { completionAnimationOnOldBoard, observeAnchoredWinningReaction, observeScopedWinningReaction } from './observed-role-completion.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
@@ -127,29 +128,63 @@ function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, effectKnown: b
         ? 'Check the forecast motif on the display.' : 'Check the map and the movement reserve after the step.')}` };
 }
 
-function reviewFogStep(local: FogGlyphRoute, observed: NonNullable<ReturnType<typeof observeFogGlyphStep>>,
-  returned: NativeRows, frames: readonly NativeRows[] = []) {
+function reviewFogStep(local: FogGlyphRoute, step: FogGlyphStep, observed: NonNullable<ReturnType<typeof observeFogGlyphStep>>,
+  returned: NativeRows, frames: readonly NativeRows[], palette: readonly string[]) {
   const { state, evidence } = observed;
-  if (evidence === 'fog_reserve_restored') {
-    const { row, left, right } = local.carry.memory.reserve;
-    const dots = local.carry.oriented?.dots;
-    const gauge: NativeBox = dots?.length ? [Math.min(...dots), row, Math.max(...dots), row] : [left, row, right - 1, row];
-    const reserve = state.units > local.units ? `The gauge rose from ${moves(local.units)} to ${moves(state.units)}.`
-      : `The gauge showed ${moves(state.units)} after contact.`;
-    return {
-      reviewEvidence: `The piece reached the refill at ${position(state.at)}. ${reserve}`,
-      resolutionAnimation: observedTrackedRegions(frames, returned, [{ label: 'Movement gauge', box: gauge }]),
-    };
+  const { pitch, reserve: { row, left, right } } = local.carry.memory;
+  const dots = local.carry.oriented?.dots;
+  const gauge: NativeBox = dots?.length ? [Math.min(...dots), row, Math.max(...dots), row] : [left, row, right - 1, row];
+  const focus = [{ label: 'Piece after the command', box: footprint(state.at, pitch) },
+    { label: 'Displayed motif', box: local.carry.display.box }];
+  const stayed = pointKey(local.at) === pointKey(state.at);
+  const positionResult = stayed ? `The piece stayed at ${position(state.at)}.`
+    : `The piece reached ${position(state.at)}.`;
+  const reserve = `The gauge showed ${moves(state.units)} available after the command.`;
+  const changes = [
+    state.glyph.mask !== local.glyph.mask ? 'The displayed outline changed.' : null,
+    state.glyph.ink !== local.glyph.ink
+      ? `The display color changed from ${colorName(local.glyph.ink, palette)} to ${colorName(state.glyph.ink, palette)}.` : null,
+    state.glyph.turn !== local.glyph.turn && state.glyph.mask === local.glyph.mask ? 'The displayed motif turned.' : null,
+  ].filter(Boolean).join(' ');
+  let effect: string;
+  switch (evidence) {
+    case 'fog_reserve_restored':
+      effect = state.units > local.units ? `The gauge rose from ${moves(local.units)} to ${moves(state.units)} at the refill.` : 'The piece reached the refill.';
+      break;
+    case 'fog_rotation_contact_measured': {
+      const target = state.target?.glyph;
+      const aligned = target && state.glyph.mask === target.mask && state.glyph.ink === target.ink && state.glyph.turn === target.turn;
+      effect = `The display made the same turn measured earlier.${aligned ? ' The resulting motif matches the remembered exit.' : ''}`;
+      break;
+    }
+    case 'fog_station_effect_measured':
+      effect = changes;
+      break;
+    case 'retained_glyph_effect_contradicted':
+      effect = `${changes || 'The displayed motif stayed the same.'} The display differs from the result predicted using the earlier contact.`;
+      break;
+    case 'fog_transport_landing_measured':
+      effect = `Entering the transfer at ${position(step.entry)} led to this landing. ${changes || 'The displayed motif stayed the same.'}`;
+      focus.push({ label: 'Transfer entry', box: footprint(step.entry, pitch) });
+      break;
+    case 'fog_matching_exit_revealed':
+      effect = state.target ? `The revealed area shows a framed exit candidate at ${position(state.target.at)}.` : '';
+      if (state.target) focus.push({ label: 'Revealed exit motif', box: state.target.box });
+      break;
+    case 'fog_route_edge_contradicted':
+      effect = `The piece did not reach the predicted landing at ${position(step.to)}. The displayed motif stayed the same.`;
+      focus.push({ label: 'Predicted landing', box: footprint(step.to, pitch) });
+      break;
+    default:
+      effect = 'The displayed motif stayed the same.';
   }
-  if (evidence === 'fog_rotation_contact_measured') {
-    const target = state.target?.glyph;
-    const aligned = target && state.glyph.mask === target.mask && state.glyph.ink === target.ink && state.glyph.turn === target.turn;
-    return {
-      reviewEvidence: `The display made the same turn measured earlier.${aligned ? ' The resulting motif matches the remembered exit.' : ''}`,
-      resolutionAnimation: observedTrackedRegions(frames, returned, [{ label: 'Displayed motif', box: local.carry.display.box }]),
-    };
+  if (stayed && !step.wait && pointKey(step.to) !== pointKey(state.at) && evidence !== 'fog_route_edge_contradicted') {
+    effect = `The piece did not reach the predicted landing at ${position(step.to)}. ${effect}`;
+    if (focus.length < 3) focus.push({ label: 'Predicted landing', box: footprint(step.to, pitch) });
   }
-  return { reviewEvidence: evidence };
+  focus.push({ label: 'Movement gauge', box: gauge });
+  return { reviewEvidence: [positionResult, effect, reserve].filter(Boolean).join(' '),
+    resolutionAnimation: observedTrackedRegions(frames, returned, focus) };
 }
 
 function explainFramedWalk(plan: Plan | null, managed: ManagedFramedPlan | null, step: WalkStep | undefined, index: number, inset: boolean) {
@@ -1002,7 +1037,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         const { local, step } = proposal.fogGlyph;
         const observed = observeFogGlyphStep(second, local, step, after.observation_ref);
         fogGlyph = observed?.state ?? { ...local, stopped: true };
-        return { events: [], ...(observed ? reviewFogStep(local, observed, second, frames) : {}) };
+        return { events: [], ...(observed ? reviewFogStep(local, step, observed, second, frames, before.palette ?? []) : {}) };
       }
       if (proposal.glyphWorkshop) {
         const { local, step } = proposal.glyphWorkshop;
