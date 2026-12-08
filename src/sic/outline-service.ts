@@ -2,7 +2,7 @@ import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { outlineBoxes, outlineSameBox, type OutlineBox } from '../logos-engine/v6-outline-geometry.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
-import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
+import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
@@ -55,15 +55,19 @@ const outlinePosition = ([l, t, r, b]: NativeBox) => `board position (${(l + r) 
 function explainOutlineStep(strategy: Strategy, local: State, origin: NativeBox, move: Move, turnMarker: NativeBox | null, evidence: string[]) {
   const purpose = outlineServiceStrategies[strategy];
   if (move.landing) {
+    const aligned = strategy === 'accompany_marked_body' && same(origin, local.target.box);
     const why = strategy === 'test_outline_motion'
       ? `The nearby outline fits the frame’s opening at ${outlinePosition(local.locus)}. Test whether this direction controls that outline.`
       : strategy === 'approach_framed_locus'
         ? `The measured direction brings the outline closer to the frame’s matching opening at ${outlinePosition(local.locus)}.`
-        : same(origin, local.target.box)
-          ? 'The controlled outline has reached the matching outline. Repeat the measured direction to test what changes from this alignment.'
+        : aligned
+          ? `Both outlines are at ${outlinePosition(origin)}. Reuse the measured direction to move the controlled outline past that point and test whether the marked piece joins its matching outline.`
           : `The measured direction brings the controlled outline closer to the receiving outline at ${outlinePosition(local.target.box)}, the destination being tested with the marked body.`;
-    return { purpose, why,
-      expected: `Check whether the controlled outline leaves ${outlinePosition(origin)} and appears at ${outlinePosition(move.landing)}.`, evidence };
+    const translation = `Check whether the controlled outline leaves ${outlinePosition(origin)} and appears at ${outlinePosition(move.landing)}.`;
+    return { purpose, why, expected: aligned ? `${translation} Look for contact between the marked piece and its matching outline.` : translation,
+      evidence, ...(aligned ? { retainDecisionBoard: true,
+        boardFocus: [{ label: 'Position shared by the two outlines', box: origin },
+          { label: 'Projected next position of the controlled outline', box: move.landing }] } : {}) };
   }
   if (strategy === 'test_framed_operator') return { purpose,
     why: `The controlled outline now fits inside the frame at ${outlinePosition(local.locus)}. This alignment gives SIC a place to test the command.`,
@@ -335,6 +339,16 @@ export function createSicOutlineService(family = outlineServiceId,
         turned, ...(wall === undefined ? {} : { wall }),
         lastDirection: moved ? command.action_ref : local.lastDirection,
         evidence: [...local.evidence.slice(-4), after.observation_ref] };
+      if (strategy === 'accompany_marked_body' && moved && same(local.actor.box, local.target.box)
+        && !inspectCompanion(first, local).merged && inspectCompanion(second, local).merged) {
+        const resolutionAnimation = observedTrackedRegions(frames, second, [
+          { label: 'Matching outline joined by the marked piece', box: local.target.box },
+          { label: 'Returned position of the controlled outline', box: landing! },
+        ]);
+        return { ...receipt,
+          reviewEvidence: 'The marked piece and its matching outline now appear as a single connected shape.',
+          ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+      }
       return receipt;
     },
     state: () => ({ state }),

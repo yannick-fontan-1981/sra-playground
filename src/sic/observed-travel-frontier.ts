@@ -495,16 +495,19 @@ export function chooseTravelTrial(state: ObservedTravel | undefined, rows: Nativ
     const runner = active.runner;
     const comparison = runner ? ` The total is ${active.score}, compared with ${runner.score} at ${position(point(runner.cell))}, the next-ranked candidate.${runner.score === active.score
       ? ' SIC keeps the first candidate found when scores tie.' : ''}` : '';
+    const reuse = active.first === switchCommand ? switches[actor] : undefined;
     const why = active.first === switchCommand
-      ? `The measured effect of this control offers a route toward ${destination}. The return can show a changed passage or a new position for the controlled piece.`
+      ? reuse ? `An earlier use of this control moved the piece from ${position(start)} to ${position(point(reuse))}. Reusing that landing starts the projected route toward ${destination}.`
+        : `This control can test a different way to reach ${destination}. SIC will compare the controlled piece and the passage after the command.`
       : active.goal
         ? `The measured directions give a route to the visible mark at ${destination}. A reachable mark takes priority over testing an unconfirmed landing.`
         : `SIC chooses ${destination} as the next place to test. ${score}${comparison}`;
     return { approach, command: active.first, target,
       ...(rankedContact ? { rankedContact: true as const } : {}),
       purpose: active.first === switchCommand ? 'switch' : active.goal ? 'approach' : 'contact', evidence,
-      explanation: { why, expected: active.goal
-        ? 'Check the controlled piece’s next position and whether reaching the mark changes access.'
+      explanation: { why, expected: reuse
+        ? `Check whether the controlled piece again lands at ${position(point(reuse))}. The destination at ${destination} remains a later test.`
+        : active.goal ? 'Check the controlled piece’s next position and whether reaching the mark changes access.'
         : 'Check where the controlled piece lands and what changes on the board.' } };
   }
 }

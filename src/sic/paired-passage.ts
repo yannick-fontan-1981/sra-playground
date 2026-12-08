@@ -66,12 +66,20 @@ function explainPairedStep(scene: Scene, memory: Memory, route: Route, index: nu
   const upcoming = nextPlanMilestone(route.steps, index, item => !!item.crossing || !!switching && same(item.point, switching));
   const crossing = upcoming?.step.crossing;
   const via = crossing ? ` via the opening at ${where(crossing.from.point)}` : '';
+  const shared = scene.neutral ? 'The openings share an interior pattern found on the indicators.'
+    : 'The openings share a border color, border size, and an inner mark the same color as the moving piece.';
+  const partner = crossing ? ` ${shared} That suggests a link with ${where(crossing.to.point)}.` : '';
   const why = switching ? `The nearest untested candidate is ${candidate}. It is ${count(route.steps.length - index)} away${via}. Contact may change which passages connect.`
-    : upcoming && crossing ? `The visible floor gives a route to the opening at ${where(crossing.from.point)}, with the crossing in ${count(upcoming.moves)}.`
+    : upcoming && crossing ? `The visible floor gives a route to the opening at ${where(crossing.from.point)}, with the crossing in ${count(upcoming.moves)}.${partner}`
       : same(step.point, scene.goal.point) ? 'The confirmed visits allow a final move into the marked exit.'
         : `The confirmed visits leave a route of ${count(route.steps.length - index)} to the exit while keeping the current connections.`;
   return { why, expected: same(step.point, scene.goal.point) ? 'Check whether the square occupies the exit and the game advances.'
-    : `The moving square should advance one cell to ${where(step.point)}.` };
+    : `The moving square should advance one cell to ${where(step.point)}.`,
+    ...(!switching && crossing && (index === 0 || route.steps[index - 1]?.crossing) ? {
+      retainDecisionBoard: true,
+      boardFocus: [{ label: 'Opening on the projected route', box: crossing.from.box },
+        { label: 'Candidate partner opening', box: crossing.to.box }],
+    } : {}) };
 }
 
 function readOutlet(rows: NativeRows, frame: Frame) {

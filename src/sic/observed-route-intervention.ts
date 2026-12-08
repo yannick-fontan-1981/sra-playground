@@ -483,9 +483,14 @@ function routeMotive(scene: Scene, memory: Memory, choice: Choice) {
   switch (choice.kind) {
     case 'contain': {
       if (choice.toggle) return 'The cursor now shares a square with the interfering piece. Closing this square tests whether that piece can be held out of the route.';
-      const competing = choice.rival?.id === memory.intercept
-        ? 'SIC continues the interception of the same rival.'
-        : 'This rival or its next-position mark is the first conflict on the near part of the route toward the outline.';
+      const rival = choice.rival, continuing = rival?.id === memory.intercept;
+      const conflict = rival && !continuing ? shortCorridor(grid, scene, memory.visited)
+        .find((site, index) => index > 0 && (site === rival.cell || site === rival.cue)) : undefined;
+      const cue = scene.cue !== null
+        ? `The mark at ${fieldLocation(grid, scene.cue)} indicates the next position of the piece headed for the outline. ` : '';
+      const competing = continuing ? 'SIC continues the interception of the same rival.'
+        : conflict !== undefined && rival ? `${cue}The rival’s ${conflict === rival.cell ? 'current square' : 'next-position mark'} at ${fieldLocation(grid, conflict)} is the first conflict on the near part of that route.`
+        : 'The projected route puts a rival close enough to intercept.';
       const point = choice.rival?.cue === choice.target
         ? `Its announced square at ${fieldLocation(grid, choice.target)} is as close to the cursor as the rival or closer.`
         : choice.rival?.cue != null ? `Its current square at ${fieldLocation(grid, choice.target)} is the closer interception point.`
@@ -550,7 +555,13 @@ function explainRouteStep(observation: NativeObservation, scene: Scene, memory: 
     ? { observationRef: observation.observation_ref, explanation: choice.kind === 'release'
       ? 'The latest marker points through the new opening.' : 'The latest board places the cursor on the contained rival’s square.' }
     : undefined;
-  return { why, expected, ...(reasonChanged ? { revision: reasonChanged } : {}) };
+  const collision = !choice.toggle && choice.kind === 'contain' && choice.rival ? choice.rival : undefined;
+  return { why, expected, ...(reasonChanged ? { revision: reasonChanged } : {}),
+    ...(collision ? { retainDecisionBoard: true, boardFocus: [
+      ...(scene.cue === null ? [] : [{ label: 'Next-position mark for the piece headed to the outline', box: cellBox(grid, scene.cue) }]),
+      { label: 'Rival considered for interception', box: cellBox(grid, collision.cell) },
+      ...(collision.cue === null ? [] : [{ label: 'Next-position mark for the rival', box: cellBox(grid, collision.cue) }]),
+    ] } : {}) };
 }
 
 function observedRouteReturn(scene: Scene, next: Scene, choice: Choice, grid: Grid, matched: boolean | null) {
