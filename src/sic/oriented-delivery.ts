@@ -172,10 +172,17 @@ function explainDeliveryChoice(local: State, scene: Scene, step: Step, index: nu
   }
   if (step.waitForTransport) {
     const moving = step.prediction && !same(step.prediction.pose, scene.pose);
-    if (moving) return 'The controlled carrier can move to a free square while the next delivery depends on another carrier. This turn tests whether that delivery advances.';
+    const pending = geometry.targets.filter(cell => scene.boxes[key(cell)] !== geometry.rest_shell);
+    const check = pending.length === 1 ? `Check for a resting part at ${deliveryPosition(pending[0]!)}.`
+      : pending.length ? `Check which of the ${pending.length} remaining receiving cells acquire a resting part.`
+        : 'Check whether the visible deliveries advance the level.';
+    if (moving && step.prediction) return `Move to the free square at ${deliveryPosition(step.prediction.pose)} to give the other piece room for its delivery. ${check}`;
     const knownPart = reservedTransports(local).find(transport => same(transport.box, step.target) && Object.hasOwn(scene.boxes, key(transport.box)));
-    return knownPart ? `An earlier turn showed another carrier moving the part now at ${deliveryPosition(knownPart.box)}. Give it a turn and check whether that part advances.`
-      : 'Waiting holds the carrier’s position and gives the other carriers a turn. This tests whether a delivery advances from the current arrangement.';
+    const wait = step.input !== 'ACTION5' && step.prediction
+      ? `This direction is projected to keep the piece at ${deliveryPosition(scene.pose)} facing ${deliveryFacing(step.prediction.face)}.`
+      : `Wait at ${deliveryPosition(scene.pose)}.`;
+    return knownPart ? `An earlier turn showed the other piece move the part now at ${deliveryPosition(knownPart.box)}. Wait to see whether it moves this part farther. ${check}`
+      : `${wait} See whether the other moving pieces advance a delivery. ${check}`;
   }
   if (step.intercept && step.target) return `The other moving piece is directly in front at ${deliveryPosition(step.target)}. Contact tests whether it can be removed from the delivery route.`;
   if (step.transfer) {
@@ -1540,24 +1547,24 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
       const sectorSituation = localTargets?.length
         ? timedInterception?.step === step ? step.intercept ? 'Intercept the carrier and leave its part in place'
           : 'Move into position for the carrier’s next approach'
-        : step.waitForTransport ? 'Keep the route clear while the cooperating carrier finishes its delivery'
+        : step.waitForTransport ? 'Keep the route clear and check whether the other moving piece finishes its delivery'
         : sectorStep ? step.intent === 'release' ? 'Set down the part on the shared strip'
-          : 'Prepare the part for the carrier on the other side of the strip'
+          : 'Prepare the part for pickup from the other side of the strip'
         : step.intent === 'release' ? 'Release the part in the local receiver' : 'Bring the part to a local receiver'
         : null;
       const situation = sectorSituation ?? (parallel && step.intercept ? 'Compare contact with the carrier in front while other parts keep moving'
         : step.interceptApproach ? 'Get in position to test contact with the other moving piece'
         : parallel && step.waitForTransport ? 'Leave the approach free while the other carrier completes its movement'
         : parallel && !local.held && local.parallel?.approach.length ? 'Keep the observed approach open for the last part'
-        : step.intercept ? geometry.transferPads ? 'Test contact with the carrier at the observed frontal position'
-        : 'Test contact with the carrier that removed a part from the receiver'
-        : carrier && step.waitForTransport ? 'Keep the approach clear and check whether the carrier moves in front'
+        : step.intercept ? geometry.transferPads ? 'Test contact with the other moving piece in front'
+        : 'Test contact with the moving piece that displaced a part from its receiver'
+        : carrier && step.waitForTransport ? 'Keep the approach clear and check whether the other piece moves in front'
         : carrier && !local.held ? geometry.transferPads ? 'Approach the carrier while keeping its route open'
           : 'Approach the carrier that moved a part out of the receiver'
-        : sectorNetwork && step.waitForTransport ? 'Give the carriers time to finish deliveries in their sectors'
+        : sectorNetwork && step.waitForTransport ? 'Wait for the other moving pieces to advance their deliveries'
         : sectorNetwork && step.intent === 'release' ? 'Leave the part for a carrier in a sector that still has an open target'
         : sectorNetwork && local.held ? 'Take the part to a relay port serving a sector that needs a delivery'
-        : step.waitForTransport ? 'Keep the receiving area free while the other carrier completes the observed delivery'
+        : step.waitForTransport ? 'Keep the receiving area free and check whether the other moving piece completes the delivery'
         : passage && step.intent === 'release' && step.target && passage.staging.includes(key(step.target)) ? 'Stage the part at the passage for the other carrier'
         : passage && step.intent === 'release' && step.target && !geometry.targets.some(target => same(target, step.target))
           ? 'Set down the part to change the direction of the final approach'
@@ -1816,14 +1823,15 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
       if (scene) {
         const [dx, dy] = sub(scene.pose, previous.pose);
         const facing = same(scene.face, previous.face) ? 'kept its facing' : 'changed its facing';
-        const carrier = dx || dy ? `The carrier moved (Δx ${dx}, Δy ${dy} cells) and ${facing}.` : `The carrier stayed in place and ${facing}.`;
+        const carrier = dx || dy ? `The controlled piece moved from ${deliveryPosition(previous.pose)} to ${deliveryPosition(scene.pose)} and ${facing}.`
+          : `The controlled piece stayed at ${deliveryPosition(scene.pose)} and ${facing}.`;
         const contact = key(add(scene.pose, scene.face));
         const held = proposal.local.held;
         const shiftedPart = held && carriedPartShift(previous, scene, held, [dx, dy], publicShifts, !!proposal.local.sharedEvidence);
-        const part = shiftedPart ? 'The part moved by the same offset as the carrier.'
+        const part = shiftedPart ? `The attached part moved with it to ${deliveryPosition(shiftedPart)}.`
           : Object.hasOwn(previous.boxes, contact) && Object.hasOwn(scene.boxes, contact) && previous.boxes[contact] !== scene.boxes[contact]
             ? 'The part at the point of contact changed appearance.'
-            : held ? 'This return did not establish that the part followed the carrier.' : '';
+            : held ? 'The part’s movement remains unresolved.' : '';
         observed = [carrier, part].filter(Boolean).join(' ');
       }
       return { matched, seal_prefix: true, reason: 'compare_carrier_orientation_and_part_positions', observed };
@@ -1855,7 +1863,22 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
       const divergence = rejectedWalk ? describeWalkDivergence(local, rejectedWalk, scene, proposal.peerGuard, rejected?.peerDifference) : undefined;
       if (divergence) next.routeRevision = { observationRef: after.observation_ref, explanation: divergence.explanation };
       const returnWithDivergence = (result: ReturnType<typeof reportContactForecast>) => {
-        if (!divergence) return result;
+        if (!divergence) {
+          if ('resolutionAnimation' in result && result.resolutionAnimation) return result;
+          const { geometry } = local;
+          const settled = step.waitForTransport ? geometry.targets.filter(target =>
+            old.boxes[key(target)] !== geometry.rest_shell && scene.boxes[key(target)] === geometry.rest_shell) : [];
+          const contact = step.intent !== 'motion' && 'resolutionFinding' in result && result.resolutionFinding?.verdict === 'supported'
+            ? step.target ?? add(old.pose, old.face) : null;
+          if (!settled.length && !contact) return result;
+          const focus: NativeBoardFocus[] = [
+            { label: 'Controlled piece at return', box: tileBox(geometry, scene.pose) },
+            ...settled.map(target => ({ label: 'Receiving cell with a newly settled part', box: tileBox(geometry, target) })),
+            ...(contact ? [{ label: 'Part at the tested contact', box: tileBox(geometry, contact) }] : []),
+          ];
+          const resolutionAnimation = observedTrackedRegions(frames ?? [], second, focus);
+          return resolutionAnimation ? { ...result, resolutionAnimation } : result;
+        }
         const resolutionAnimation = observedTrackedRegions(frames, second, divergence.focus);
         return { ...result, reviewEvidence: divergence.explanation + receiverChange(local.geometry, old, scene),
           ...(resolutionAnimation ? { resolutionAnimation } : {}) };
@@ -1906,7 +1929,13 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           delete next.transferEvidence;
           delete next.rendezvousWaits;
           state = next;
-          return { events: [], reviewEvidence: 'The tested contact removed the carrier that displaced a delivered part.' };
+          const contact = step.target!;
+          const resolutionAnimation = observedTrackedRegions(frames ?? [], second, [
+            { label: 'Controlled piece at return', box: tileBox(local.geometry, scene.pose) },
+            { label: 'Tested contact square', box: tileBox(local.geometry, contact) },
+          ]);
+          return { events: [], reviewEvidence: `The other moving piece disappeared after contact at ${deliveryPosition(contact)}. Earlier, SIC saw it move a part out of a receiving cell.`,
+            ...(resolutionAnimation ? { resolutionAnimation } : {}) };
         }
         next.stopped = true;
         state = next;
