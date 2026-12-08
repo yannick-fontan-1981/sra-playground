@@ -21,7 +21,8 @@ export type RoomRoute = {
   tried: NativePoint[]; capacity: Capacity | null; passage: NativePoint | null; stopped: boolean;
   resources?: RoomResources; startedUnmapped?: true; dark?: DarkTransit;
 };
-export type RoomStep = ContactStep & { target: NativePoint; contact: boolean; intent?: RoomIntent; probe?: boolean };
+export type RoomStep = ContactStep & { target: NativePoint; contact: boolean; intent?: RoomIntent; probe?: boolean;
+  path?: readonly NativePoint[]; commands?: number; reason?: string };
 
 export const tileBox = ([x, y]: NativePoint, side: number): NativeBox => [x, y, x + side - 1, y + side - 1];
 export const shiftTile = ([x, y]: NativePoint, [, dx, dy]: ContactDirection, side: number): NativePoint => [x + dx * side, y + dy * side];
@@ -192,27 +193,35 @@ export function nextRoomStep(route: RoomRoute, from: NativePoint): RoomStep | nu
     ? home.controls.filter(control => !tried.some(point => same(point, control))) : [route.control];
   const floor = new Set(rooms.flatMap(room => room.floor).map(key));
   if (traversing && passage) floor.add(key(passage));
-  const queue: { at: NativePoint; first: ContactStep | null }[] = [{ at: from, first: null }];
+  const queue: ResourcePath[] = [{ at: from, first: null, distance: 0 }];
   const seen = new Set([key(from)]);
   for (const item of queue) {
-    if (traversing && item.first && same(item.at, grid.goal)) return { ...item.first, target: grid.goal, contact: same(item.first.at, grid.goal) };
+    if (traversing && item.first && same(item.at, grid.goal)) {
+      return { ...item.first, target: grid.goal, contact: same(item.first.at, grid.goal), ...roomPathTrace(item) };
+    }
     const steps = contactDirections.map(direction => ({ direction, at: shiftTile(item.at, direction, grid.side) }));
     for (const step of steps) {
       if (!traversing && targets.some(target => same(target, step.at))) {
-        return { ...(item.first ?? step), target: step.at, contact: !item.first };
+        return { ...(item.first ?? step), target: step.at, contact: !item.first, ...roomPathTrace(item, 1) };
       }
     }
     for (const step of steps) {
       const next = key(step.at);
       if (!floor.has(next) || seen.has(next)) continue;
       seen.add(next);
-      queue.push({ at: step.at, first: item.first ?? step });
+      queue.push({ at: step.at, first: item.first ?? step, distance: item.distance + 1, previous: item });
     }
   }
   return null;
 }
 
-type ResourcePath = { at: NativePoint; first: ContactStep | null; distance: number };
+type ResourcePath = { at: NativePoint; first: ContactStep | null; distance: number; previous?: ResourcePath };
+
+function roomPathTrace(landing: ResourcePath, contactCost = 0) {
+  const path: NativePoint[] = [];
+  for (let step: ResourcePath | undefined = landing; step; step = step.previous) path.push(step.at);
+  return { path: path.reverse(), commands: landing.distance + contactCost };
+}
 const edge = (a: NativePoint, b: NativePoint) => key(a) + '>' + key(b);
 function roomWalkDomain(route: RoomRoute, resources: RoomResources, considerDark: boolean) {
   const { rooms, dark } = route, { opened, refills } = resources;
@@ -238,7 +247,7 @@ function walkablePaths(start: NativePoint, route: RoomRoute, resources: RoomReso
       const site = key(step.at), confirmed = floor.has(site);
       if (seen.has(site) || refused.has(edge(path.at, step.at)) || (!confirmed && (!hidden.has(site) || questioned.has(site)))) continue;
       seen.add(site);
-      paths.push({ at: step.at, first: path.first ?? step, distance: path.distance + 1 });
+      paths.push({ at: step.at, first: path.first ?? step, distance: path.distance + 1, previous: path });
     }
   }
   return paths;
@@ -283,45 +292,53 @@ function darkResourceStep(route: RoomRoute, from: NativePoint, resources: RoomRe
   const { side, goal } = route.grid, { controls, free, refills, opened, reserve } = resources;
   const rooms = route.rooms, mapped = new Set(rooms.map(room => room.ink));
   const known = new Set([...rooms.flatMap(room => room.floor), ...opened, ...dark.reached, ...refills].map(key));
-  const move = (first: ContactStep, target: NativePoint, intent: RoomIntent, contact = false): RoomStep =>
-    ({ ...first, target, intent, contact, ...(!contact && !known.has(key(first.at)) ? { probe: true } : {}) });
+  const move = (first: ContactStep, path: ResourcePath, target: NativePoint, intent: RoomIntent, reason: string, control = false): RoomStep => {
+    const contact = control && path.first === null;
+    return { ...first, target, intent, reason, contact, ...roomPathTrace(path, Number(control)),
+      ...(!contact && !known.has(key(first.at)) ? { probe: true } : {}) };
+  };
   const goalMapped = rooms.some(room => inBox(goal, room.box));
   if (goalMapped) {
     const exit = walkablePaths(from, route, resources).find(path => same(path.at, goal) && path.distance <= reserve);
-    if (exit?.first) return move(exit.first, goal, 'exit');
+    if (exit?.first) return move(exit.first, exit, goal, 'exit', 'The recorded floor gives the exit an approach within the remaining reserve.');
   }
   const paths = walkablePaths(from, route, resources, true);
-  const go = (targets: readonly NativePoint[], intent: RoomIntent) => {
+  const go = (targets: readonly NativePoint[], intent: RoomIntent, reason: string) => {
     const path = paths.find(path => path.first && targets.some(target => same(target, path.at)));
-    return path?.first ? move(path.first, path.at, intent) : null;
+    return path?.first ? move(path.first, path, path.at, intent, reason) : null;
   };
-  const approach = (targets: readonly Control[], intent: RoomIntent) => {
+  const approach = (targets: readonly Control[], intent: RoomIntent, reason: string) => {
     for (const path of paths) for (const direction of contactDirections) {
       const at = shiftTile(path.at, direction, side);
       if (path.distance + 1 < reserve && targets.some(control => same(control.point, at))) {
-        return move(path.first ?? { direction, at }, at, intent, path.first === null);
+        return move(path.first ?? { direction, at }, path, at, intent, reason, true);
       }
     }
     return null;
   };
   const lights = controls.filter(isLight), gates = controls.filter(control => !isLight(control) && !control.active);
   if (goalMapped && gates.length === 0) {
-    const exit = go([goal], 'exit');
+    const exit = go([goal], 'exit', 'The exit is mapped and the surveyed gate controls are active. SIC projects the remaining approach through tiles that are still dark.');
     if (exit) return exit;
   }
-  if (!free) return approach(lights.filter(light => light.active && mapped.has(light.identity[0])), 'release') ?? go(refills, 'refill');
+  if (!free) return approach(lights.filter(light => light.active && mapped.has(light.identity[0])), 'release',
+    'All lighting slots are occupied. The route reaches the light of a room whose floor is already recorded.')
+    ?? go(refills, 'refill', 'The lighting slots are occupied. The search found a refill that can extend the route.');
   if (!opened.length && rooms.length) {
-    const refill = go(refills, 'refill');
+    const refill = go(refills, 'refill', 'A first room is mapped. SIC uses the nearest reachable refill to build up the reserve before opening a passage.');
     if (refill) return refill;
   }
   const nearbyRefill = paths.find(path => path.first && path.distance <= 3 && refills.some(point => same(point, path.at)));
   const full = resources.meter.bar[2] - resources.meter.bar[0] + 1;
   if (nearbyRefill?.first && reserve + 2 * nearbyRefill.distance + 4 <= full) {
-    return move(nearbyRefill.first, nearbyRefill.at, 'refill');
+    return move(nearbyRefill.first, nearbyRefill, nearbyRefill.at, 'refill',
+      `The refill is ${nearbyRefill.distance} ${nearbyRefill.distance === 1 ? 'move' : 'moves'} away. The reserve is ${full - reserve} below full, enough to justify two legs of that length and four more moves.`);
   }
-  const survey = approach(lights.filter(light => !light.active && !mapped.has(light.identity[0])), 'survey');
-  const gate = approach(gates.filter(({ identity: [first, , last] }) => mapped.has(first) || mapped.has(last)), 'open');
-  return survey ?? gate ?? go(refills, 'refill');
+  const survey = approach(lights.filter(light => !light.active && !mapped.has(light.identity[0])), 'survey',
+    'The search found an approach to a light for an unmapped room. Revealing it can extend the floor map.');
+  const gate = approach(gates.filter(({ identity: [first, , last] }) => mapped.has(first) || mapped.has(last)), 'open',
+    'The search found an approach to a gate linked to a mapped room. Opening it can extend the route.');
+  return survey ?? gate ?? go(refills, 'refill', 'The search found a reachable refill to extend the reserve.');
 }
 
 function resourceStep(route: RoomRoute, from: NativePoint, resources: RoomResources): RoomStep | null {
@@ -329,14 +346,14 @@ function resourceStep(route: RoomRoute, from: NativePoint, resources: RoomResour
   const paths = walkablePaths(from, route, resources);
   const goalPath = paths.find(p => same(p.at, goal));
   if (goalPath?.first && goalPath.distance <= reserve) {
-    return { ...goalPath.first, target: goal, contact: false, intent: 'exit' };
+    return { ...goalPath.first, target: goal, contact: false, intent: 'exit', ...roomPathTrace(goalPath) };
   }
   const mapped = new Set(route.rooms.map(room => room.ink));
   const nearest = (targets: readonly Control[], intent: RoomIntent): ResourceOffer | null => {
     for (const path of paths) for (const direction of contactDirections) {
       const point = shiftTile(path.at, direction, side);
       if (!targets.some(target => same(target.point, point))) continue;
-      return { path, step: { ...(path.first ?? { direction, at: point }), target: point, contact: path.first === null, intent },
+      return { path, step: { ...(path.first ?? { direction, at: point }), target: point, contact: path.first === null, intent, ...roomPathTrace(path, 1) },
         cost: path.distance + 1 };
     }
     return null;
@@ -354,7 +371,7 @@ function resourceStep(route: RoomRoute, from: NativePoint, resources: RoomResour
   if (route.startedUnmapped) {
     // Use the first surveyed room to build a reserve before taking the next survey detour.
     if (mapped.size && !resources.opened.length && pickup?.first && pickup.distance <= reserve) {
-      return { ...pickup.first, target: pickup.at, contact: false, intent: 'refill' };
+      return { ...pickup.first, target: pickup.at, contact: false, intent: 'refill', ...roomPathTrace(pickup) };
     }
     // Opening a control from a known side is useful even while the room beyond is still dark.
     if (resources.opened.length && free > 0) {
@@ -366,7 +383,7 @@ function resourceStep(route: RoomRoute, from: NativePoint, resources: RoomResour
   if (free > 0 && canAfford(survey) && (!pickup || survey.cost < pickup.distance)) {
     return survey.step;
   }
-  if (pickup?.first && pickup.distance <= reserve) return { ...pickup.first, target: pickup.at, contact: false, intent: 'refill' };
+  if (pickup?.first && pickup.distance <= reserve) return { ...pickup.first, target: pickup.at, contact: false, intent: 'refill', ...roomPathTrace(pickup) };
   if (free <= 0) return null;
   const gateway = nearest(controls.filter(control => !isLight(control) && !control.active
     && mapped.has(control.identity[0]) && mapped.has(control.identity[2])), 'open');
