@@ -331,13 +331,16 @@ async function proposeContactRoute(id: string, observation: NativeObservation, r
   const milestone = !click && move.contact === null
     ? nextPlanMilestone(route.path, 1, step => step.input === 'ACTION6' || step.contact !== null) : null;
   const approachMoves = milestone?.moves ?? 0;
-  const legLength = `${approachMoves} ${approachMoves === 1 ? 'move' : 'moves'}`;
+  const legTiming = approachMoves === 1 ? 'With this move' : `After ${approachMoves} moves, including this one`;
+  const finalLeg = !click && move.contact === null && !milestone
+    && scene.pieces.every((piece, i) => i === chosen || (piece.goalOptions ?? [piece.goal]).includes(position.pieces[i]!));
   const legEnd = milestone && milestone.step.input === 'ACTION6'
-    ? ` This leg takes ${legLength}, including this move, and leaves this piece at ${boardPosition(contactBox(scene,
+    ? ` ${legTiming}, this piece will wait at ${boardPosition(contactBox(scene,
       milestone.step.position.pieces[chosen]!, chosen))}. SIC then selects the piece at ${boardPosition(contactBox(scene,
       milestone.step.position.pieces[milestone.step.position.selected]!, milestone.step.position.selected))} for the next leg.`
-    : milestone?.step.contact != null ? ` After ${legLength}, including this move, the selected piece is in position to contact the piece at ${boardPosition(contactBox(scene,
-      route.path[approachMoves - 1]!.position.pieces[milestone.step.contact]!, milestone.step.contact))}.` : '';
+    : milestone?.step.contact != null ? ` ${legTiming}, the selected piece is in position to contact the piece at ${boardPosition(contactBox(scene,
+      route.path[approachMoves - 1]!.position.pieces[milestone.step.contact]!, milestone.step.contact))}.`
+      : finalLeg ? ' This leg completes the final placement while the other pieces stay in their openings.' : '';
   const approach = transfer?.contact != null && transferIndex > 0 && transfer.position.selected === chosen
     ? `The next contact uses it to move the piece at ${boardPosition(contactBox(scene,
       route.path[transferIndex - 1]!.position.pieces[transfer.contact]!, transfer.contact))} toward its opening at ${exactGoal(transfer.contact)}.`
