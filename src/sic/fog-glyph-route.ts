@@ -14,7 +14,7 @@ type Tile = 'wall' | 'floor' | 'charge' | Role | 'exit';
 type Glyph = ShapeGlyph & { turn?: number };
 type Band = ReturnType<typeof bands>[number];
 type Effect = { from: Glyph; to: Glyph; evidence: string };
-type Target = { at: NativePoint; box: NativeBox; glyph: Glyph; rim: number };
+type Target = { at: NativePoint; box: NativeBox; glyph: Glyph; rim: number; evidence?: string };
 type RotationSample = { at: NativePoint; tick: number };
 type RotationModel = { axis: 0 | 1; cross: number; start: number; pitch: number; span: number; phase: number };
 
@@ -23,6 +23,7 @@ export type FogGlyphCarry = {
   display: { box: NativeBox; scale: number };
   stations: { role: Role; image: string }[];
   rotation: FramedRotation;
+  rotationWitness?: string;
   shapes: Effect[];
   colors: Effect[];
   oriented?: { anchor: number; side: number; rim: number; dots: number[];
@@ -61,6 +62,7 @@ export type FogGlyphStep = Edge & {
   target: NativePoint;
   effect: Role | 'charge' | 'transport' | null;
   rotationConfidence?: number;
+  refills?: readonly NativePoint[];
   units: number;
   distance: number;
 };
@@ -101,6 +103,7 @@ export function carryOrientedFogGlyph(state: OrientedCycleState, rows: NativeRow
       reserve: { row: line, left: dots[0]!, right: dots.at(-1)! + 1, active, depleted, cost: perMove, samples: observations } },
     display: { box: [x, y, x + size - 1, y + size - 1], scale: display.scale },
     stations, rotation: { shape: layout.wanted.mask, peerScale: 1, delta: rotation, station: layout.orientationStamp, evidence },
+    ...(state.rotationEvidence ? { rotationWitness: state.rotationEvidence } : {}),
     shapes: [], colors: [], oriented: { anchor: anchorInk, side: display.side, rim: exitRim, dots, shapes: transitions.shape, colors },
   };
 }
@@ -110,6 +113,13 @@ export function readFogDisplay(rows: NativeRows, { display, oriented }: FogGlyph
   const [x, y] = display.box, ground = rows[y]?.[x - 1];
   return ground === undefined ? null : orientedGlyph(sampleCycleGlyph(rows, [x, y], oriented.side, display.scale),
     oriented.side, oriented.anchor, ground);
+}
+
+export function fogGlyphAlignmentContacts(local: FogGlyphRoute): number | undefined {
+  const target = local.target?.glyph;
+  if (!target || match(local.glyph, target)) return undefined;
+  const { delta } = local.carry.rotation;
+  return [1, 2, 3].find(contacts => match(turned(local.glyph, delta * contacts), target));
 }
 
 export function fogGlyphPrediction(local: FogGlyphRoute, step: FogGlyphStep): { glyph: Glyph; refs: string[] } | null {
@@ -167,7 +177,9 @@ function visibleTarget(rows: NativeRows, local: FogGlyphRoute): Target | null {
 
 function scanFog(rows: NativeRows, local: FogGlyphRoute, ref: string, rotationContact = false): FogGlyphRoute {
   const { carry: { memory: { pitch, floor, reserve, bandInks }, stations }, at, hiddenInk } = local;
-  const target = visibleTarget(rows, local) ?? local.target;
+  const seen = visibleTarget(rows, local), previous = local.target;
+  const sameTarget = seen && previous && same(seen.at, previous.at) && match(seen.glyph, previous.glyph);
+  const target = seen ? { ...seen, evidence: (sameTarget ? previous.evidence : undefined) ?? ref } : previous;
   const atlas = { ...local.atlas }, strips = { ...local.bands };
   const roles = new Map(stations.map(station => [station.image, station.role]));
   const visibleBands = bands(rows, pitch, at).filter(band => bandInks.includes(band.ink));
@@ -299,6 +311,7 @@ export function chooseFogGlyphStep(state: FogGlyphRoute, available: readonly str
   const keep = new Map<string, number>();
   const propose = (node: Route, intent: FogGlyphStep['need'], focus: NativePoint, effect: FogGlyphStep['effect']): FogGlyphStep => ({
     ...node.first!, target: focus, need: intent, effect, units: node.units, distance: node.depth,
+    ...(node.consumed ? { refills: chargeSites.filter((_, index) => (node.consumed & (1n << BigInt(index))) !== 0n) } : {}),
   });
   for (let cursor = 0; cursor < queue.length && cursor < 15_000; cursor++) {
     const node = queue[cursor]!;
@@ -375,7 +388,8 @@ export function observeFogGlyphStep(rows: NativeRows, local: FogGlyphRoute, step
   const forecast = fogGlyphPrediction(local, step);
   const glyphContradicted = !!forecast && (step.effect !== 'rotation' || step.rotationConfidence === 1) && !match(forecast.glyph, next);
   const position = pointKey(at);
-  const state = scanFog(rows, { ...local, carry, at, glyph: next, units: Math.floor(pixels / cost), reservePixels: pixels,
+  const state = scanFog(rows, { ...local, carry: rotationContact ? { ...carry, rotationWitness: ref } : carry,
+    at, glyph: next, units: Math.floor(pixels / cost), reservePixels: pixels,
     shapes, colors, tick: local.tick + 1,
     visited: local.visited.includes(position) ? local.visited : [...local.visited, position],
     spent: charged ? [...local.spent, position] : local.spent,

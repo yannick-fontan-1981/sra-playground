@@ -3,7 +3,7 @@ import { ObservedMeter } from '../logos-engine/v6-inventory-caller-context.ts';
 import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { sicNeedId } from './need-identity.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { completionAnimationOnOldBoard, observeAnchoredWinningReaction, observeScopedWinningReaction } from './observed-role-completion.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
@@ -22,7 +22,7 @@ import { carriedBandInks, chooseGlyphRoute, observeGlyphRoute, readGlyph, readGl
   type Glyph, type GlyphRouteMemory, type GlyphRouteState, type GlyphRouteStep } from './managed-glyph-access.ts';
 import { chooseGlyphWorkshopStep, observeGlyphWorkshop, readGlyphWorkshop,
   type GlyphWorkshopState, type GlyphWorkshopStep } from './managed-glyph-workshop.ts';
-import { carryOrientedFogGlyph, chooseFogGlyphStep, fogGlyphPrediction, observeFogGlyphStep, readFogDisplay, readFogGlyphRoute,
+import { carryOrientedFogGlyph, chooseFogGlyphStep, fogGlyphAlignmentContacts, fogGlyphPrediction, observeFogGlyphStep, readFogDisplay, readFogGlyphRoute,
   type FogGlyphCarry, type FogGlyphRoute, type FogGlyphStep } from './fog-glyph-route.ts';
 import type { ReasoningMode } from './reasoning-mode.ts';
 
@@ -68,12 +68,15 @@ const position = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 const moves = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
 
 function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, effectKnown: boolean) {
+  const contacts = step.need === 'rotation' ? fogGlyphAlignmentContacts(local) : undefined;
   const objective = {
     discover_exit: 'The exit is outside the revealed map. This approach can expose a new area while keeping moves in reserve.',
     discover_station: 'The displayed motif still needs a change. The partial map gives a route to a place that may reveal the missing station.',
     shape: 'The outline on the display differs from the exit motif. The route leads to a station that can test or change the outline.',
     color: 'The display color differs from the exit motif. The route aims for a contact that can change the color.',
-    rotation: 'The display has a different orientation from the exit motif. The turn station gives the planned way to align it.',
+    rotation: contacts ? `The exit needs a different orientation. If the station repeats the observed turn, ${contacts === 1
+      ? 'one contact would align the motif' : `${contacts} contacts would align the motif`}.`
+      : 'The display has a different orientation from the exit motif. The turn station gives the planned way to align it.',
     recharge: 'Reaching the recorded refill keeps enough moves for later contacts and travel.',
     exit: 'The displayed motif matches the remembered exit. The route uses the cells learned earlier to return to it.',
   }[step.need];
@@ -85,10 +88,42 @@ function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, effectKnown: b
     charge: 'Look for the reserve to increase and the refill to disappear.',
     transport: 'Check where the piece ends up after the transfer.',
   }[step.effect]);
-  return { why: `${objective} The route takes ${moves(step.distance)}. The gauge shows ${moves(local.units)} available.`,
+  const refill = step.refills?.length === 1 ? ` The route includes the refill at ${position(step.refills[0]!)}.`
+    : step.refills?.length ? ` The route includes ${step.refills.length} refills.` : '';
+  const route = `The route to ${position(step.target)} takes ${moves(step.distance)}. The gauge shows ${moves(local.units)} available.${refill} The plan projects ${moves(step.units)} left on arrival.`;
+  const turnEvidence = contacts
+    ? local.carry.rotationWitness ?? (local.carry.oriented ? undefined : local.carry.rotation.evidence) : undefined;
+  const evidence = [local.target?.evidence, turnEvidence].filter((ref): ref is string => !!ref);
+  return { why: `${objective} ${route}`,
+    ...(evidence.length ? { evidence, primaryEvidence: turnEvidence ?? evidence[0] } : {}),
     expected: step.wait ? 'Check which options become available while the piece waits in place.'
       : `Check the piece at ${position(step.to)}. ${effect ?? (effectKnown
         ? 'Check the forecast motif on the display.' : 'Check the map and the movement reserve after the step.')}` };
+}
+
+function reviewFogStep(local: FogGlyphRoute, observed: NonNullable<ReturnType<typeof observeFogGlyphStep>>,
+  returned: NativeRows, frames: readonly NativeRows[] = []) {
+  const { state, evidence } = observed;
+  if (evidence === 'fog_reserve_restored') {
+    const { row, left, right } = local.carry.memory.reserve;
+    const dots = local.carry.oriented?.dots;
+    const gauge: NativeBox = dots?.length ? [Math.min(...dots), row, Math.max(...dots), row] : [left, row, right - 1, row];
+    const reserve = state.units > local.units ? `The gauge rose from ${moves(local.units)} to ${moves(state.units)}.`
+      : `The gauge showed ${moves(state.units)} after contact.`;
+    return {
+      reviewEvidence: `The piece reached the refill at ${position(state.at)}. ${reserve}`,
+      resolutionAnimation: observedTrackedRegions(frames, returned, [{ label: 'Movement gauge', box: gauge }]),
+    };
+  }
+  if (evidence === 'fog_rotation_contact_measured') {
+    const target = state.target?.glyph;
+    const aligned = target && state.glyph.mask === target.mask && state.glyph.ink === target.ink && state.glyph.turn === target.turn;
+    return {
+      reviewEvidence: `The display made the same turn measured earlier.${aligned ? ' The resulting motif matches the remembered exit.' : ''}`,
+      resolutionAnimation: observedTrackedRegions(frames, returned, [{ label: 'Displayed motif', box: local.carry.display.box }]),
+    };
+  }
+  return { reviewEvidence: evidence };
 }
 
 function explainFramedWalk(plan: Plan | null, managed: ManagedFramedPlan | null, step: WalkStep | undefined, index: number, inset: boolean) {
@@ -823,7 +858,8 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         if (proposal.composite && transitions) {
           const { local } = proposal.composite;
           const { pitch, body, floor, gauge, fullReserve, exitRim, display, anchorInk, shape } = local.layout;
-          const rotation = hasOrientation(local) && local.rotation ? { advance: local.rotation, stamp: local.layout.orientationStamp } : undefined;
+          const rotation = hasOrientation(local) && local.rotation
+            ? { advance: local.rotation, stamp: local.layout.orientationStamp, evidence: local.rotationEvidence } : undefined;
           compositeModel = { epoch: before.level_epoch, ref: after.observation_ref, pitch, body, floor, gauge, fullReserve, exitRim, display,
             patternStation: pixelsAt(first, shape, pitch), observed: { anchorInk, transitions, ...(rotation ? { rotation } : {}) } };
           if (hasOrientation(local)) {
@@ -913,7 +949,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         const { local, step } = proposal.fogGlyph;
         const observed = observeFogGlyphStep(second, local, step, after.observation_ref);
         fogGlyph = observed?.state ?? { ...local, stopped: true };
-        return { events: [], ...(observed ? { reviewEvidence: observed.evidence } : {}) };
+        return { events: [], ...(observed ? reviewFogStep(local, observed, second, frames) : {}) };
       }
       if (proposal.glyphWorkshop) {
         const { local, step } = proposal.glyphWorkshop;
@@ -933,8 +969,15 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
       if (proposal.composite) {
         const { local, step } = proposal.composite;
         if (hasOrientation(local)) {
-          const observed = observeOrientedCycleStep(first, second, local, step);
+          const observed = observeOrientedCycleStep(first, second, local, step, after.observation_ref);
           composite = { ...(observed?.state ?? local), stopped: !observed, refs: [...local.refs.slice(-5), after.observation_ref] };
+          if (observed?.reason === 'rotation_preserved_shape_and_color') {
+            const { point: [x, y], side, scale } = local.layout.display, size = side * scale;
+            const animation = observedTrackedRegions(frames ?? [], second, [
+              { label: 'Displayed motif', box: [x, y, x + size - 1, y + size - 1] },
+            ]);
+            return { events: [], reviewEvidence: observed.evidence, resolutionAnimation: animation };
+          }
           return { events: [], ...(observed?.evidence ? { reviewEvidence: observed.evidence } : {}) };
         }
         const observed = observeCompositeCycleStep(first, second, local, step);
