@@ -9,7 +9,7 @@ import { aimCommands, aimPoseMatches, aimRoute, hasAimedRay, overlaps, readAdapt
   readRemoteRoute, remoteFlightObserved, remoteOpeningObserved,
   type AimCommand, type AimPose, type AimWitness, type RemoteRoute, type ResizeWitness } from './remote-effect-route.ts';
 import { chooseLinkedCue, measureLinkedCue, observeLinkedCue, type LinkedCue, type LinkedCueStep } from './linked-cue-route.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { observeScopedWinningReaction, publicCompletionFrames } from './observed-role-completion.ts';
 import { colorName } from './contact-discoveries.ts';
 import { measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -464,8 +464,9 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
     const step = chooseLinkedCue(route, rows, available, remaining);
     if (!step) return null;
     const { action, click, expected, work } = step, { scene, pose } = route, target = scene.routes[step.target]!;
-    const recipe = step.kind === 'copy' && work && click ? scene.recipes[work] : undefined;
-    const panelIndex = recipe && click ? scene.cells.findIndex(cell => cell.box.every((value, index) => value === click[index])) : -1;
+    const recipe = work ? scene.recipes[work] : undefined;
+    const panelIndex = step.kind === 'copy' && recipe && click
+      ? scene.cells.findIndex(cell => cell.box.every((value, index) => value === click[index])) : -1;
     const sample = recipe && panelIndex >= 0 ? recipe.examples.find(box => recipeCellIndex(positionInRecipe(box, recipe.box)) === panelIndex) : undefined;
     const evidence: [string, ...string[]] = [ref, ...route.refs.filter(value => value !== ref)];
     const mode = execution?.reasoningMode ?? 'assimilation';
@@ -488,6 +489,11 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
       subjects: [...scene.routes.map(item => center(item.barrier).join(',')), center(scene.exit).join(',')],
       parentObjective: parent, satisfactionContract: 'official_progress_after_verified_platform_transfers' };
     const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence }, id = family + ':' + need.id;
+    const selectedEffect = work && {
+      resize: `The route needs a ${route.size === 'large' ? 'smaller' : 'larger'} outline. This pattern was measured changing the piece’s size.`,
+      launch: `The piece faces the inset at ${boardLocation(center(target.target))}, linked to the barrier at ${boardLocation(center(target.barrier))}. This pattern prepares that aimed effect.`,
+      transfer: 'The route continues in another area. This pattern was measured moving the piece between areas.',
+    }[work];
     const resolutionExplanation = step.kind === 'apply' ? {
       why: work === 'resize' ? 'The marked cells for the size change are set. A smaller footprint can fit the next alignment.'
         : work === 'launch' ? 'The marked cells are set and the moving piece is aimed at the inset linked to the barrier.'
@@ -505,8 +511,15 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
       copy: { why: click && sample ? `The small pattern has a mark at ${boardLocation(center(sample))}. The same position in the larger panel is at ${boardLocation(center(click))}. SIC presses the first remaining marked square to copy the pattern.`
         : 'SIC presses the first remaining marked square on the panel to copy the visible pattern.',
         expected: 'Check that this input changes and retains the earlier selections.' },
-      select: { why: 'The next route step requires the effect associated with this measured pattern.',
-        expected: 'Check that the corresponding panel inputs are available for copying.' },
+      select: { why: recipe && selectedEffect
+        ? `${selectedEffect} Selecting the example at ${boardLocation(center(recipe.box))} should show which panel cells to copy.`
+        : 'Select the example for the next effect so its marked cells can be copied.',
+        expected: recipe ? `Check for ${recipe.cells.length} matching marks on the panel while the piece stays in place.`
+          : 'Check that the matching panel cells are marked for copying.',
+        ...(recipe ? {
+          boardFocus: [{ label: 'Example to select', box: recipe.box }, { label: 'Panel for copying', box: scene.panel }],
+          retainDecisionBoard: true,
+        } : {}) },
     }[step.kind];
     return { status: 'proposed', kind: family, linked: route, linkedStep: step, needId: need.id, actions: [action],
       binding: { observation_ref: ref, level_epoch: epoch },
@@ -728,6 +741,14 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
         linked = { ...(outcome?.run ?? proposal.linked), stopped: !outcome, lastRef: after.observation_ref,
           refs: outcome ? [...proposal.linked.refs.slice(-12), after.observation_ref] : proposal.linked.refs };
         const reviewEvidence = outcome && describeLinkedReturn(outcome, step, second, after.palette);
+        if (outcome?.reason === 'visible_recipe_selected' && step.work && reviewEvidence) {
+          const animation = observedTrackedRegions(frames ?? [], second, [
+            { label: 'Selected example', box: route.scene.recipes[step.work].box },
+            { label: 'Marked panel', box: route.scene.panel },
+          ]);
+          return { events: [], reviewEvidence, resolutionFinding: { verdict: 'supported', observed: reviewEvidence },
+            ...(animation ? { resolutionAnimation: animation } : {}) };
+        }
         return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}), ...completion };
       }
       if (isRemote(proposal)) {

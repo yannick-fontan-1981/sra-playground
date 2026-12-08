@@ -11,7 +11,8 @@ import { measureInsetContact } from './inset-contact.ts';
 import { measureDirectionalMotion, type DirectionalMotion } from './observed-translation.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { chooseManagedFramedPlan, chooseManagedTransitPlan, framedResidual, observedFramedRotation, observeFramedReserve,
-  pixelsAt, pointKey, reserveSteps, stripUnits, type FramedReserve, type FramedRotation, type FramedTransport, type ManagedFramedPlan } from './managed-framed-access.ts';
+  pixelsAt, pointKey, reserveSteps, stripUnits, type FramedReserve, type FramedRotation, type FramedTransport, type ManagedFramedPlan,
+  type ManagedRouteBudget } from './managed-framed-access.ts';
 import { chooseCycleStep, cycleSubject, learnCycleGauge, observeCycleStep, readCycleLayout, readCycleReserve, readCycleSymbol,
   type CycleGauge, type CycleKnowledge, type CycleState, type CycleStep } from './inset-cycle-route.ts';
 import { chooseCompositeCycleStep, observeCompositeCycleStep, readCompositeCycle, readCompositeCycleDisplay, sampleCycleGlyph,
@@ -66,6 +67,27 @@ const footprint = ([x, y]: NativePoint, pitch: number): NativeBox => [x, y, x + 
 const overlaps = (a: NativeBox, b: readonly number[]) => a[0] <= b[2]! && a[2] >= b[0]! && a[1] <= b[3]! && a[3] >= b[1]!;
 const position = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 const moves = (count: number) => `${count} ${count === 1 ? 'move' : 'moves'}`;
+
+function describeRouteBudget(budget: ManagedRouteBudget, target: NativePoint, distance: number, units: number, index: number) {
+  const next = Math.max(1, budget.nextSteps - index), total = Math.max(1, distance - index);
+  const end = {
+    exit: 'to the exit',
+    refill_after_color: 'through the color change to a refill',
+    station_test: 'to the next unverified station contact',
+  }[budget.end];
+  const gauge = `The reserve covers ${moves(Math.max(0, units - index))}.`;
+  const stops = budget.refills.filter(refill => refill.steps > index);
+  const reachesRefillNext = stops.some(refill => refill.steps === budget.nextSteps && pointKey(refill.at) === pointKey(target));
+  const first = next === total ? `The projected route ${end} at ${position(target)} takes ${moves(total)}.`
+    : `The ${reachesRefillNext ? 'refill' : 'next planned stop'} at ${position(target)} is ${moves(next)} away.`;
+  const full = next === total ? '' : `The full projected route ${end} takes ${moves(total)}.`;
+  const refills = stops.map(refill => {
+    const rise = `the reserve is projected to rise from ${moves(refill.before)} to ${moves(refill.after)}`;
+    return reachesRefillNext && refill.steps === budget.nextSteps ? `On contact, ${rise}.`
+      : `At the refill at ${position(refill.at)}, ${moves(refill.steps - index)} from here, ${rise} on contact.`;
+  });
+  return [first, gauge, full, ...refills].filter(Boolean).join(' ');
+}
 
 function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, effectKnown: boolean) {
   const contacts = step.need === 'rotation' ? fogGlyphAlignmentContacts(local) : undefined;
@@ -152,19 +174,42 @@ function explainFramedWalk(plan: Plan | null, managed: ManagedFramedPlan | null,
     transport: 'Check the actual landing after the transfer.',
   }[managed.obligation]);
   const budget = step?.remainingReserve;
-  return { why: `${objective} The route to ${destination} takes ${moves(Math.max(1, managed.steps - index))} from here via ${position(landing)}.`,
+  const route = managed.budget ? describeRouteBudget(managed.budget, plan.target, managed.steps, managed.reserve, index)
+    : `The route to ${destination} takes ${moves(Math.max(1, managed.steps - index))} from here via ${position(landing)}.`;
+  return { why: `${objective} ${route}`,
     expected: `Check the piece at ${position(landing)}. ${change || (budget === undefined ? 'Compare the movement reserve after the step.' : `The projected reserve after this step covers ${moves(budget)}.`)}` };
 }
 
 function explainCycleChoice(step: CycleStep | CompositeCycleStep | GlyphRouteStep | GlyphWorkshopStep,
   landing: NativePoint, index: number, known: { rotation: boolean; shape: boolean; color: boolean }) {
   const target = position(step.target);
-  const route = index ? `The planned route has ${moves(Math.max(1, step.distance - index))} left from here. The starting reserve covered ${moves(step.units)}.`
+  if ('tracking' in step && step.tracking) {
+    const { role, visits, candidates, lastSeen } = step.tracking;
+    const need = {
+      shape: 'The displayed outline needs to change to match a remaining target.',
+      color: 'The displayed outline matches a remaining target, so SIC looks for the color station.',
+      rotation: 'A rotation could align the displayed outline with a remaining target.',
+    }[role];
+    const options = candidates === 1 ? 'This is the only candidate landing for the next sample.'
+      : `SIC ranks ${candidates} candidate landings by prior visits${lastSeen ? ` and proximity to the station last seen at ${position(lastSeen)}` : ''}, with penalties for using a refill early or crossing the known shape station when preserving its outline.`;
+    const history = visits ? `It has been visited ${visits} ${visits === 1 ? 'time' : 'times'} in this session.`
+      : 'It is unvisited in this session.';
+    return {
+      why: `${need} ${options} SIC samples ${target} next. ${history}`,
+      expected: `Check the piece at ${position(landing)} and record the stations’ next positions.`,
+    };
+  }
+  const budget = 'budget' in step ? step.budget : undefined;
+  const distance = Math.max(1, step.distance - index);
+  const route = budget
+    ? describeRouteBudget(budget, step.target, step.distance, step.units, index)
+    : index ? `The planned route has ${moves(distance)} left from here. The starting reserve covered ${moves(step.units)}.`
     : `The route takes ${moves(step.distance)} from here. The reserve currently covers ${moves(step.units)}.`;
   const goal = {
     track_stations: 'The positions of the moving stations are needed to plan a timed contact.',
     transport: 'A forced movement can connect this region to a different landing. Measuring that landing can extend the route.',
-    recharge: `The recharge at ${target} is reachable within the current reserve and can fund the remaining route.`,
+    recharge: budget ? 'Reach the marked refill to restore the reserve for the rest of the route.'
+      : `The recharge at ${target} is reachable within the current reserve and can fund the remaining route.`,
     test_rotation: known.rotation ? 'A measured rotation can bring the glyph into the exit’s orientation while preserving its color.'
       : 'The glyph’s orientation needs to match the exit. This contact tests how the glyph turns and which properties it preserves.',
     test_color: known.color ? 'The shown color differs from the exit’s. An earlier contact changed color while preserving shape.'
@@ -958,12 +1003,29 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         const result = returned?.beforeRef === before.observation_ref && returned.afterRef === after.observation_ref
           ? returned.result : observeGlyphWorkshop(first, second, current, workshopLeg(step, index), after.observation_ref);
         glyphWorkshop = result?.state ?? { ...current, stopped: true };
-        return { events: [], ...(result?.evidence ? { reviewEvidence: result.evidence } : {}) };
+        if (!result?.evidence) return { events: [] };
+        const { reserve } = current.layout;
+        const animation = result.state.layout.reserve.cost !== reserve.cost ? observedTrackedRegions(frames ?? [], second, [
+          { label: 'Movement gauge', box: [reserve.left, reserve.row, reserve.right - 1, reserve.row] },
+        ]) : undefined;
+        return { events: [], reviewEvidence: result.evidence, ...(animation ? { resolutionAnimation: animation } : {}) };
       }
       if (proposal.glyphRoute) {
         const { local, step } = proposal.glyphRoute;
         const result = observeGlyphRoute(first, second, local, step, after.observation_ref);
         if (result) glyphRoute = result.state;
+        if (result?.matched && result.reason === 'recharge_observed') {
+          const { reserve } = local.layout;
+          const beforeUnits = reserveSteps(first, reserve), afterUnits = reserveSteps(second, reserve);
+          if (afterUnits > beforeUnits) {
+            const observed = `Contact at ${position(result.state.at)} raised the measured reserve from ${moves(beforeUnits)} to ${moves(afterUnits)}.`;
+            const animation = observedTrackedRegions(frames ?? [], second, [
+              { label: 'Movement gauge', box: [reserve.left, reserve.row, reserve.right - 1, reserve.row] },
+            ]);
+            return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed },
+              ...(animation ? { resolutionAnimation: animation } : {}) };
+          }
+        }
         return { events: [], reviewEvidence: result?.evidence };
       }
       if (proposal.composite) {

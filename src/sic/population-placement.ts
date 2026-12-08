@@ -7,7 +7,7 @@ import { measureReferencePopulation, referencePopulationCellKey, referencePopula
   referencePopulationPaths, referencePopulationPoint,
   type ReferencePopulationCell } from '../logos-engine/v6-reference-population-observation.ts';
 import { sicNeedId } from './need-identity.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
@@ -38,6 +38,7 @@ type State = { epoch: number; scene: Scene; selection: Cell | null; active: bool
 type PlacementWitness = { epoch: number; score: number; pitch: number; controls: Controls; evidence: string[];
   neighborhood?: Neighborhood; neighborEffectRef?: string };
 type Choice = { command: NativeCommand; cell: Cell; expected: Cell | null; slot: Cell | null; retainsSlot?: boolean; ordered?: boolean;
+  placementOrder?: 'keep_access' | 'move_vacancy';
   inquiry?: { stationary: Cell; mask: number } };
 type Proposal = NativeProposal & { local: State; choice: Choice; route?: Choice[]; strategy: keyof typeof populationPlacementStrategies; needId: string };
 const key = referencePopulationCellKey;
@@ -69,11 +70,21 @@ function explainReferenceStep(scene: Scene, choice: Choice, support: Support | n
     .findIndex(step => step.expected && key(step.expected) === key(slot)) : -1;
   const distance = nextArrival >= 0 ? ` The route has ${nextArrival + 1} ${nextArrival === 0 ? 'move' : 'moves'} left to that position.` : '';
   const access = constrained ? ' Every entrance to that square goes through another reference position, so the plan uses the open route first.' : '';
+  const orderReason = choice.placementOrder === 'move_vacancy'
+    ? ' This leg uses empty cells to make room for the next placements.'
+    : choice.placementOrder === 'keep_access'
+      ? access || ' The route to this position leaves the remaining pieces a way to reach their destinations.'
+      : access;
   if (choice.command.action_ref === 'ACTION6') return {
     why: choice.inquiry ? 'Select the piece that must move to test a new arrangement around its stationary neighbor.'
-      : choice.ordered && slotName ? `The placement order assigns this piece to ${slotName} next.${access}${distance}`
+      : choice.ordered && slot && slotName ? `The piece at ${referenceSquare(choice.cell)} is next to move to ${slotName}.${orderReason}${distance}`
         : 'This piece is outside the required positions and is closest to one of the empty destinations.',
-    expected: 'Look for a selection mark on this piece while the pieces stay in their current cells.',
+    expected: `Look for a selection mark on the piece at ${referenceSquare(choice.cell)} while the pieces stay in their current cells.`,
+    ...(choice.ordered && slot && !choice.inquiry ? {
+      boardFocus: [{ label: 'Piece to select', box: cellBox(scene, choice.cell) },
+        { label: 'Next placement', box: cellBox(scene, slot) }],
+      retainDecisionBoard: true,
+    } : {}),
   };
   if (!choice.expected) return {
     why: 'SIC needs to confirm which piece responds to this direction under the current selection.',
@@ -210,7 +221,8 @@ function orderReferencePlacements(scene: Scene, controls: Controls, deadline: nu
         const start=i++;
         while(i<composed.length && !composed[i]!.select)i++;
         const from=composed[start]!.from,slot=composed[i-1]!.to;
-        plan.push({cell:from,slot,expected:null,ordered:true,command:{action_ref:'ACTION6',data:referencePopulationPoint(scene,from)}});
+        plan.push({cell:from,slot,expected:null,ordered:true,placementOrder:'move_vacancy',
+          command:{action_ref:'ACTION6',data:referencePopulationPoint(scene,from)}});
         for(const {input,from,to} of composed.slice(start,i))
           plan.push({cell:from,slot,expected:to,ordered:true,command:{action_ref:input,data:{}}});
       }
@@ -248,7 +260,7 @@ function orderReferencePlacements(scene: Scene, controls: Controls, deadline: nu
       const remainder = search(bodies.map(cell => key(cell) === key(from) ? slot : cell));
       if (!remainder) continue;
       const select: Choice = { command: { action_ref: 'ACTION6', data: referencePopulationPoint(scene, from) },
-        cell: from, slot, expected: null, ordered: true };
+        cell: from, slot, expected: null, ordered: true, placementOrder: 'keep_access' };
       return [select, ...commands.map((command, index): Choice => ({
         command: { action_ref: command.action_ref, data: {} }, cell: path[index]!, expected: path[index + 1]!, slot, ordered: true,
       })), ...remainder];
@@ -674,6 +686,14 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
           ...(measured ? { neighborhood: rememberNeighborhood(measured, local.neighborhood, after.observation_ref) } : {}),
           ...(choice.ordered && measured ? { ordered: local.ordered!.slice(1) } : {}),
           ...(local.assignment ? { assignment: null } : {}) };
+        if (confirmed) {
+          const observed = selected && key(selected) === key(choice.cell)
+            ? `A selection mark appeared on the piece at ${referenceSquare(choice.cell)}. The pieces stayed in the same cells.`
+            : `A mark appeared on the clicked piece at ${referenceSquare(choice.cell)} while the pieces stayed in the same cells. SIC uses that mark as a selection cue.`;
+          const visual = observedTrackedRegions(animation ?? [], second, [{ label: 'Selected piece', box: cellBox(local.scene, choice.cell) }]);
+          return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed },
+            ...(visual ? { resolutionAnimation: visual } : {}) };
+        }
         return { events: [] };
       }
       const measured = compareMovement(local.scene, choice.cell, second), destination = measured?.destination;

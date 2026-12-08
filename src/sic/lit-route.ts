@@ -16,7 +16,7 @@ type Scene = { actor: NativePoint; goal: NativePoint; stripe: [number, number]; 
   litBox: NativeBox | null; guards?: { ink: number; boxes: NativeBox[] } };
 type Tile = { point: NativePoint; lit: number };
 type Recovery = { failedSites: NativePoint[]; exposedSites: string[]; seeking: boolean };
-type Memory = { epoch: number; refs: string[]; rejected: string[]; steps: number; recovery?: Recovery };
+type Memory = { epoch: number; refs: string[]; rejected: string[]; steps: number; recovery?: Recovery; cycleEvidence?: string | null };
 type Plan = { target: NativePoint; route: NativePoint[]; lit: number; toward: number; wait?: true; timed?: true; refuge?: true };
 type Proposal = NativeProposal & { scene: Scene; plan: Plan; finish?: NativePoint[]; local: Memory; attempt: string; needId: string };
 const pitch = 4;
@@ -24,7 +24,7 @@ const offsets = [[1, 0], [0, 1], [-1, 0], [0, -1]] as const;
 const key = (p: NativePoint) => p.join(',');
 const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
 const box = ([x, y]: NativePoint): NativeBox => [x, y, x + pitch - 1, y + pitch - 1];
-const place = ([x, y]: NativePoint) => `column ${x + 1}, row ${y + 1}`;
+const place = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 
 function tilePixels(rows: NativeRows, [x, y]: NativePoint) {
   return rows.slice(y, y + pitch).flatMap(row => row.slice(x, x + pitch));
@@ -184,12 +184,17 @@ function checkedPhase(clock: LightTiming, { scene, plan }: Proposal, rows: Nativ
     ? { ...clock, elapsed } : null;
 }
 
-function explainLightRoute(plan: Plan, scene: Scene) {
-  if (plan.wait) return plan.timed
-    ? 'The current tile stays clear until the next crossing window in the measured patrol cycle.'
-    : 'Keeping the piece in place gives SIC another view of the patrol positions to test for a repeating pattern.';
+function explainLightRoute(plan: Plan, scene: Scene, timing: LightTiming | null, local: Memory) {
+  if (plan.wait) {
+    const point = place(scene.actor);
+    if (plan.timed) return `The measured ${timing!.period}-frame pattern predicts that the tile at ${point} stays clear while SIC waits for a crossing window.`;
+    if (timing) return `SIC has ${timing.samples.length} consecutive observations of the light and patrol positions with no confirmed repeat yet. It waits on the same tile at ${point} to extend that sequence.`;
+    return local.recovery
+      ? `The piece has reached an unlit stopping tile at ${point}. SIC waits there to start a fresh sequence of patrol observations after the interruption.`
+      : `The tile at ${point} is away from the visible light and patrols. SIC starts measuring how they move while the piece stays there, so it can look for a window to cross.`;
+  }
   if (plan.refuge) return 'The route to this tile is unlit in the current view and the tile has not been exposed during the earlier observations.';
-  if (plan.timed) return 'The measured patrol cycle predicts that each tile on this route will be clear when the piece reaches it.';
+  if (plan.timed) return `The measured ${timing!.period}-frame pattern predicts that each tile on this route to ${place(plan.target)} will be clear when the piece reaches it.`;
   if (same(plan.target, scene.goal)) {
     const length = plan.route.length;
     if (length === 0) return 'SIC tests the exit at the position where it already sees the piece.';
@@ -197,6 +202,21 @@ function explainLightRoute(plan: Plan, scene: Scene) {
     return `SIC can try to reach the exit directly because ${route} in the current view.`;
   }
   return `The route to this stopping tile has the least visible exposure among the routes found that get closer to the exit. ${plan.toward} ${plan.toward === 1 ? 'tile remains' : 'tiles remain'} from there.`;
+}
+
+function observedStationaryLight(scene: Scene, first: NativeRows, frames: readonly NativeRows[]) {
+  if (!scene.litBox) return;
+  const [left, top, right, bottom] = scene.litBox;
+  const focus = [{ label: 'Striped piece stays here', box: box(scene.actor) },
+    { label: 'Area where the light changes', box: scene.litBox }];
+  const bounds = encloseReturnRegions(focus[0]!.box, [scene.litBox]);
+  const witness = observedCompletionFrame(frames, bounds, frame =>
+    matchesStripe(frame, scene.actor, scene.stripe, 0) &&
+    first.slice(top, bottom + 1).some((row, y) => row.slice(left, right + 1).some((ink, x) => {
+      const current = frame[top + y]?.[left + x];
+      return current !== ink && (current === scene.light || ink === scene.light);
+    })));
+  return witness && { ...witness, comparison: 'tracked_sites' as const, focus };
 }
 
 export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
@@ -218,7 +238,8 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
       const scene = measure(rows, prior ? observation : null, !!(prior?.recovery && timing?.period));
       if (!scene) return null;
       const local = prior ?? { epoch: before.level_epoch, refs: [], rejected: [], steps: 0 };
-      const plan = timingPlan(scene, local, prior ? timing : null, rows, remaining) ?? choose(scene, local.rejected);
+      const clock = prior ? timing : null;
+      const plan = timingPlan(scene, local, clock, rows, remaining) ?? choose(scene, local.rejected);
       if (!plan) return null;
       const ref = before.observation_ref;
       const evidence: [string, ...string[]] = [ref, ...local.refs.filter(v => v !== ref)];
@@ -264,6 +285,8 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
         : plan.timed ? `Cross during a safe window in the observed ${timing!.period}-frame patrol cycle`
         : same(plan.target, scene.goal) ? 'Take the route to the exit with the current corridor unlit'
         : 'Move to a stopping point with lower visible exposure and assess the new lighting';
+      const timingEvidence = plan.timed ? local.cycleEvidence ?? local.refs.at(-1)
+        : plan.wait && clock ? local.refs.at(-1) : undefined;
       return {
         status: 'proposed', kind: family, local, scene, plan, attempt: key(scene.actor) + '/' + key(plan.target), needId: need.id,
         ...(finish?.length ? { finish } : {}),
@@ -272,9 +295,10 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
           why: 'Use the rest of the route once the new view confirms that each tile on the corridor is unlit.',
           expected: 'Check whether the controlled piece reaches the striped exit and the game advances.',
         } : {
-          why: explainLightRoute(plan, scene),
+          why: explainLightRoute(plan, scene, clock, local),
           expected: plan.wait ? 'Watch how the light and patrols move while the controlled piece stays on its tile.'
             : `Check whether the controlled piece reaches ${same(plan.target, scene.goal) ? 'the striped exit' : 'the stopping tile'} at ${place(plan.target)} as the lighting changes.`,
+          ...(timingEvidence ? { primaryEvidence: timingEvidence } : {}),
         } })),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
@@ -345,7 +369,8 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
         recovery = { ...recovery, seeking: !reached, failedSites: reached ? recovery.failedSites : [...recovery.failedSites, plan.target] };
       }
       observation = scene;
-      memory = { ...local, ...(recovery ? { recovery } : {}), steps: local.steps + 1,
+      const cycleEvidence = timing?.period ? local.cycleEvidence ?? after.observation_ref : null;
+      memory = { ...local, ...(recovery ? { recovery } : {}), cycleEvidence, steps: local.steps + 1,
         refs: movedThroughAnimation || timingObserved || recovery !== local.recovery ? [...local.refs.slice(-4), after.observation_ref] : local.refs,
         rejected: reached ? local.rejected : [...local.rejected, index === 0 ? proposal.attempt : key(scene.actor) + '/' + key(plan.target)] };
       if (plan.wait && !plan.timed && recovery?.seeking && recovery !== local.recovery) {
@@ -360,8 +385,13 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
       const cycle = plan.timed && reached && clock ? timingObserved
         ? ' The light matched the next state predicted by the measured cycle.' : ' The predicted state of the light was unconfirmed.'
         : plan.wait && timingObserved ? timing?.period
-          ? ` The observations support a repeating light pattern after ${timing.period} sampled frames.`
-          : ' SIC recorded more lighting changes to check for a repeating pattern.' : '';
+          ? ` The sequence now supports a light and patrol pattern that repeats every ${timing.period} sampled frames. SIC can use it to predict when a path stays clear.`
+          : ` SIC now has ${timing!.samples.length} consecutive observations of the light and patrol positions. A repeat is still unconfirmed.` : '';
+      if (plan.wait && timingObserved && !plan.timed) {
+        const animation = observedStationaryLight(scene, first, frames);
+        return { events: [], resolutionFinding: { verdict: timing?.period ? 'supported' : 'undecided', observed: position + cycle },
+          ...(animation ? { resolutionAnimation: animation } : {}) };
+      }
       return { events: [], reviewEvidence: `${position}${missed}${cycle}` };
     },
     state: () => ({ memory, observation, timing }),
