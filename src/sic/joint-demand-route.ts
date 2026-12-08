@@ -1,7 +1,7 @@
 import type { NativeBox, NativePoint } from '../logos-engine/v6-native-types.ts';
 
 export type JointMotion = { radius: number; stride: number; ticks: number; pursuit: number };
-export type JointStep = { point: NativePoint; anchors: number[]; affected: boolean[] };
+export type JointStep = { point: NativePoint; anchors: number[]; affected: boolean[]; receiverTurns?: number };
 
 const clamp = (value: number, lower: number, upper: number) => Math.max(lower, Math.min(upper, value));
 const gapSquared = (x: number, y: number, [l, t, r, b]: NativeBox) =>
@@ -84,7 +84,7 @@ export function planJointDelivery(boxes: readonly NativeBox[], arena: NativeBox,
         const projected = forecast(node.pose, point);
         if (!projected) continue;
         const first = node.first ?? { point, anchors: projected.pose, affected: projected.affected };
-        if (projected.won) return first;
+        if (projected.won) return { ...first, receiverTurns: depth + 1 };
         const key = projected.pose.join(',');
         if (seen.has(key)) continue;
         seen.add(key);

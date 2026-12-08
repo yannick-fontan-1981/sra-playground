@@ -303,7 +303,7 @@ export function observeGlyphRoute(first: NativeRows, second: NativeRows, local: 
   if (possibilities.length !== 1 || !before || !after) return null;
   const landed = possibilities[0]!, changedMask = before.mask !== after.mask, changedInk = before.ink !== after.ink;
   const activePixels = (rows: NativeRows) => rows[reserve.row]!.slice(reserve.left, reserve.right).filter(ink => ink === reserve.active).length;
-  const remainingPixels = activePixels(second), spentPixels = activePixels(first) - remainingPixels;
+  const startingPixels = activePixels(first), remainingPixels = activePixels(second), spentPixels = startingPixels - remainingPixels;
   const change = { from: before, to: after, evidence: ref };
   const vacancy = same(landed, at), transported = !vacancy && !same(landed, step.entry);
   const width = reserve.right - reserve.left, collected = step.effect === 'charge' && remainingPixels === width;
@@ -330,6 +330,8 @@ export function observeGlyphRoute(first: NativeRows, second: NativeRows, local: 
   const spot = `row ${landed[1] + 1}, column ${landed[0] + 1}`;
   const units = Math.floor(remainingPixels / updatedLayout.reserve.cost);
   const measuredReserve = `The reserve now covers ${units} ${units === 1 ? 'move' : 'moves'}.`;
+  const estimated = Math.floor(startingPixels / reserve.cost);
+  const pixels = (count: number) => `${count} ${count === 1 ? 'pixel' : 'pixels'}`;
   const evidence = rotatedOnContact ? 'Contact with the moving station rotated the glyph while preserving its color.'
     : reason === 'shape_change_observed' && !changedInk
     ? (after.mask === layout.wanted.mask ? 'The new shape matches the exit and the color stayed the same.' : 'The shape changed and the color stayed the same.')
@@ -337,7 +339,7 @@ export function observeGlyphRoute(first: NativeRows, second: NativeRows, local: 
       ? (after.ink === layout.wanted.ink ? 'The new color matches the exit and the shape stayed the same.' : 'The color advanced to another value and the shape stayed the same.')
       : collected ? `The reserve returned to full after contact. ${measuredReserve}`
         : transported ? `The piece landed at ${spot}, beyond the cell it entered. ${measuredReserve}`
-          : debitChanged ? `This move consumed ${spentPixels} pixels of the reserve indicator. ${measuredReserve}`
+          : debitChanged ? `SIC estimated ${estimated} ${estimated === 1 ? 'move' : 'moves'} based on ${pixels(reserve.cost)} per move. This move used ${pixels(spentPixels)}. Using that measured cost, the remaining ${pixels(remainingPixels)} cover ${units} ${units === 1 ? 'move' : 'moves'}.`
             : vacancy ? `The piece stayed at ${spot}.`
               : !changedMask && !changedInk ? `The piece reached ${spot} with the same displayed motif. ${measuredReserve}` : undefined;
   return { matched: phaseMatches && outcome && same(landed, step.step), reason, evidence,
