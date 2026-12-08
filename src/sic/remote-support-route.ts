@@ -347,14 +347,32 @@ function explainPhasedStep(scene: PhasedSupport, step: PhaseStep, route: readonl
     expected: `The cursor should land on the matching pad at ${landing} with the terrain in the same layout.`,
   };
   const nextInteraction = route.findIndex(candidate => !('direction' in candidate));
-  const interaction = route[nextInteraction];
-  const beforeInteraction = route[nextInteraction - 1];
-  const approach = interaction && beforeInteraction && !('direction' in interaction)
-    ? ` This leg leads to ${at(beforeInteraction.next.cell)}, where SIC can ${'portal' in interaction ? 'transfer from the patterned pad' : `use the control at ${position(center(scene.controls[interaction.control]!))}`}.`
-    : '';
+  const walking = nextInteraction < 0 ? route : route.slice(0, nextInteraction);
+  const interaction = route[nextInteraction], waypoint = walking.at(-1)?.next ?? step.next;
+  const stop = at(waypoint.cell);
+  let purpose = 'Reach the marked target across the supported terrain';
+  let destination = `Marked target at ${target}`;
+  let approach = `This leg continues to the marked target at ${target}.`;
+  if (interaction && 'control' in interaction) {
+    const control = position(center(scene.controls[interaction.control]!));
+    const losesSupport = phaseTerrainChanges(scene, waypoint, interaction.next)
+      .some(change => change.cell === scene.position.cell && change.wasSupported && !change.isSupported);
+    purpose = 'Reach a foothold before switching the terrain';
+    destination = `Foothold at ${stop}`;
+    approach = `The cursor can stay supported at ${stop} while the remote control at ${control} changes the terrain.`
+      + (losesSupport ? ' That change would remove support from the cursor’s current position.' : '');
+  } else if (interaction && 'portal' in interaction) {
+    purpose = 'Reach the patterned pad for the measured transfer';
+    destination = `Patterned pad at ${stop}`;
+    approach = `The pad at ${stop} gives access to the verified transfer to ${at(interaction.next.cell)}.`;
+  }
+  const points = [scene.position, ...walking.map(leg => leg.next)]
+    .map(({ cell }) => center(phaseFootprint(scene.terrain, cell)));
   return {
-    why: `The current layout supports the whole cursor at ${landing}. The shortest supported route SIC found to ${target} has ${route.length} ${route.length === 1 ? 'action left' : 'actions left'} including this one.${approach}`,
+    purpose,
+    why: `${approach} The current layout supports the whole cursor at ${landing}. The shortest route SIC found to the target takes ${route.length} more ${route.length === 1 ? 'command' : 'commands'}.`,
     expected: `The cursor should land at ${landing} with the terrain in the same layout.`,
+    ...(points.length > 1 && points.length <= 256 ? { projectedPaths: { destination, paths: [points] } } : {}),
   };
 }
 

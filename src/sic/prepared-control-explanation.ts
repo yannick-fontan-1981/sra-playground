@@ -1,6 +1,8 @@
 import type { NativeBoardFocus, NativeObservation, NativeRecordResult, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { describeMeasuredPatch, measureChangedRegions, previewChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { groupsOf, resolveRole } from './exchange-roles.ts';
+import { cellMatches } from './calibrate-spatial-controls.ts';
+import { poseRole } from './occupancy-programs.ts';
 import { observedTrackedRegions } from './completion-evidence.ts';
 import type { Experiment, Outcome } from './preparation-experiments.ts';
 import { addressedCommandLabel } from './public-command-label.ts';
@@ -145,6 +147,35 @@ export function showPreparedControlReturn(transport: Outcome['transport'], obser
     if (matched === false && (x !== u || y !== v)) {
       focus.push({ label: `${label}’s expected center`, box: [Math.floor(u / 2), Math.floor(v / 2),
         Math.ceil(u / 2), Math.ceil(v / 2)] });
+    }
+  }
+  return observedTrackedRegions(frames, settled, focus);
+}
+
+export function showMechanismComparison(mechanism: Outcome['mechanism'], observation: NativeObservation,
+  settled: NativeRows, frames: readonly NativeRows[] | undefined): NativeRecordResult['resolutionAnimation'] {
+  if (!mechanism?.premise || mechanism.won || mechanism.matched || !frames?.length) return undefined;
+  const { actual, stage, trial: { plan, index } } = mechanism;
+  const step = plan.steps[index]!;
+  const checks = [
+    { name: 'Controlled piece', role: plan.p, actual: actual.actor, expected: step.to },
+    ...((stage === 'write' || stage === 'move')
+      ? [{ name: 'Mechanism part', role: plan.c, actual: actual.site, expected: step.placed }] : []),
+  ];
+  const focus: NativeBoardFocus[] = [];
+  for (const check of checks) {
+    if (!check.actual) return undefined;
+    const [x, y] = check.actual;
+    const pieces = observation.entities.filter(entity => {
+      const [left, top, right, bottom] = entity.bbox;
+      return left + right === x && top + bottom === y && poseRole(entity) === check.role;
+    });
+    if (pieces.length !== 1) return undefined;
+    focus.push({ label: `${check.name} in the return`, box: pieces[0]!.bbox });
+    if (!cellMatches(check.actual, check.expected, plan.pitch)) {
+      const [u, v] = check.expected;
+      focus.push({ label: `Projected position of the ${check.name.toLowerCase()}`,
+        box: [Math.floor(u / 2), Math.floor(v / 2), Math.ceil(u / 2), Math.ceil(v / 2)] });
     }
   }
   return observedTrackedRegions(frames, settled, focus);

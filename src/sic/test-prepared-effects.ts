@@ -27,7 +27,7 @@ import {observeRelativeMotion} from './relative-motion-learning.ts';
 import {chooseRelativePlan,relativeReceipt} from './relative-motion-plan.ts';
 import type { ConfigurationMemory } from './configuration-trials.ts';
 import { explainConfigurationTrial, reviewConfigurationTrial } from './configuration-trial-explanation.ts';
-import { explainPreparedControl, reviewPreparedControl, showPreparedControlReturn } from './prepared-control-explanation.ts';
+import { explainPreparedControl, reviewPreparedControl, showMechanismComparison, showPreparedControlReturn } from './prepared-control-explanation.ts';
 import { showMobilityReturn } from './test-mechanism-mobility.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type {
@@ -1112,7 +1112,11 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
         ? compareUnobservedPreview(outcome.witnessedPreview.forecast, b, n, frames) : undefined;
       const measuredFinding = returnFinding && unresolvedPreview
         ? { ...returnFinding, observed: `${unresolvedPreview.observed} ${returnFinding.observed}` } : returnFinding;
-      const finding = localFinding ?? measuredFinding ?? configurationReview?.resolutionFinding
+      const unchangedBaseline = outcome?.result === 'control_replicated' && trial.expected === 'still' && b.frame_hash === a.frame_hash;
+      const baselineFinding = unchangedBaseline ? { verdict: 'supported' as const,
+        observed: 'The command left the settled board unchanged, matching the earlier test from the starting arrangement.' } : undefined;
+      const selectionFinding = outcome?.cursorFocus ? cursorFindings[outcome.result] : undefined;
+      const finding = localFinding ?? measuredFinding ?? configurationReview?.resolutionFinding ?? baselineFinding ?? selectionFinding
         ?? (outcome ? (trial.cursorTrial ? cursorFindings : comparisonFindings)[outcome.result] : undefined);
       const route = trial.contactProject?.project;
       const reached = route?.purpose === 'reach_goal' ? reviewRouteCompletion?.(b, a, r, frames) : undefined;
@@ -1127,7 +1131,8 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
         : undefined);
       const relationReturn = !completion && trial.localCapacity ? observeSharedTrialReturn(b, a, c, r, n) : undefined;
       const frontierReturn = b.state === a.state && b.level_epoch === a.level_epoch ? contactReturn(trial.contactProject, outcome?.result) : undefined;
-      const fallbackReturn = relationReturn ?? localFinding?.observed ?? measuredFinding?.observed ?? frontierReturn;
+      const fallbackReturn = relationReturn ?? localFinding?.observed ?? measuredFinding?.observed
+        ?? baselineFinding?.observed ?? selectionFinding?.observed ?? frontierReturn;
       const previewReaction = !completion && !configurationReview && !fallbackReturn && preview && observeWinningPreviewReaction(preview, b, a, r, n, frames);
       const previewChange = previewReaction && [
         `${previewReaction.pixels} ${previewReaction.pixels === 1 ? 'pixel' : 'pixels'} of the piece’s starting silhouette changed in the animation.`,
@@ -1140,11 +1145,16 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const walkChange = interrupted?.ref === a.observation_ref ? interrupted : undefined;
       if (walkChange) m.lastWalkInterruption = walkChange.ref;
       const walkingImage = walkChange && observedTrackedRegions(frames, n, walkChange.focus);
+      const selectionImage = selectionFinding && outcome?.cursorFocus && observedTrackedRegions(frames ?? [], n, outcome.cursorFocus);
+      const baselineImage = unchangedBaseline && n[0]?.length
+        ? observedTrackedRegions(frames ?? [], n, [{ label: 'Settled board', box: [0, 0, n[0].length - 1, n.length - 1] }])
+        : undefined;
       const returnImage = unresolvedPreview?.resolutionAnimation ?? (!completion && !configurationReview && measuredFinding
         ? showPreparedControlReturn(outcome?.transport, a, n, frames)
+          ?? showMechanismComparison(outcome?.mechanism, a, n, frames)
           ?? (outcome?.mobilityProbe && showMobilityReturn(outcome.mobilityProbe, b, r, n, frames))
           ?? (outcome?.witnessedPreview && showRefutedPreview(outcome.witnessedPreview, b, a, n, frames)) : undefined)
-        ?? walkingImage;
+        ?? selectionImage ?? baselineImage ?? walkingImage;
       return {
         ...(completion ? { ...completion, reviewEvidence: completion.reviewEvidence
           + (reached && route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') }
