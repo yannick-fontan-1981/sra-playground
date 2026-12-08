@@ -60,6 +60,8 @@ jobs:
           date -u +%s > "audit/$AUDIT_LOT.end"
           git rev-parse HEAD > "audit/$AUDIT_LOT.sha"
           sha256sum "audit/$AUDIT_LOT.jsonl" > "audit/$AUDIT_LOT.digest"
+      - name: Compare the qualified reference fingerprints
+        run: node scripts/sic-resolution-replay-fingerprint.mjs check "$AUDIT_GAMES" "audit/$AUDIT_LOT.jsonl"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
