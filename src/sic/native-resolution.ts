@@ -178,7 +178,8 @@ export interface ResolutionEvidenceSource {
 }
 
 export interface ResolutionEvidence {
-  readonly experiment?: { readonly id: string; readonly phase: 'preparation' | 'test' };
+  readonly experiment?: { readonly id: string; readonly phase: 'preparation' | 'test';
+    readonly transferred?: readonly import('./experiment-grammar.ts').ExperimentFact[]; readonly retest?: string };
   readonly purpose?: string;
   readonly mode?: 'measurement';
   readonly why?: string;
@@ -504,6 +505,13 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
   const setupCommands = natural(test?.setupCommands);
   const experiment = record(explanation?.experiment);
   const experimentId = label(experiment?.id), phase = experiment?.phase;
+  const retest = explanationText(experiment?.retest);
+  const transferClaims = Array.isArray(experiment?.transferred)
+    ? experiment.transferred.slice(0, 4).flatMap<import('./experiment-grammar.ts').ExperimentFact>(value => {
+    const fact = record(value), kind = fact?.kind, evidence = label(fact?.evidence);
+    return evidence && (kind === 'push' || kind === 'pull' || kind === 'transfer' || kind === 'weighted_access')
+      ? [{ kind, evidence }] : [];
+  }) : [];
   const observation = (value: unknown) => {
     const observationRef = label(value);
     const match = observationRef?.startsWith(scope) ? /^(\d+):revision:(\d+):frame:/.exec(observationRef.slice(scope.length)) : null;
@@ -516,6 +524,7 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
     const source = observation(value);
     return source && source.revision > 1 && source.revision <= currentRevision ? source : undefined;
   };
+  const transferred = transferClaims.filter(fact => earlier(fact.evidence));
   const observations = new Map<string, NonNullable<ReturnType<typeof earlier>>>();
   const primaryRefs = explanation?.primaryEvidence;
   const primary = new Map<string, NonNullable<ReturnType<typeof earlier>>>();
@@ -581,7 +590,9 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
   const comparedInputs = readAgenda(explanation?.alternatives, (name): name is string => typeof name === 'string' && name.length > 0);
   return {
     ...(purpose ? { purpose } : {}), ...(why ? { why } : {}), ...(expected ? { expected } : {}),
-    ...(experimentId && (phase === 'preparation' || phase === 'test') ? { experiment: { id: experimentId, phase } } : {}),
+    ...(experimentId && (phase === 'preparation' || phase === 'test') ? { experiment: { id: experimentId, phase,
+      ...(retest ? { retest } : {}), ...(transferred.length ? { transferred } : {}),
+    } } : {}),
     ...(testQuestion && setupCommands !== null ? { plannedTest: { question: testQuestion, setupCommands,
       ...(test?.testPending === true ? { testPending: true as const } : {}),
     } } : {}),

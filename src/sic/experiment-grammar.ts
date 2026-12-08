@@ -2,7 +2,7 @@ import { findRelayPlan, relayTransitionKey, type RelayModel, type RelayState, ty
 
 export type ExperimentGoal =
   | { kind: 'separate_from_loss_risk'; before: number; expected: number }
-  | { kind: 'gain_access'; expected: number; passage?: number }
+  | { kind: 'gain_access'; expected: number; passage?: number; holder?: 'reflector' | 'load' }
   | { kind: 'occupy_destinations'; destinations: readonly number[] };
 
 export type ExperimentClause =
@@ -14,14 +14,21 @@ export interface SpatialExperiment {
   readonly goal: ExperimentGoal;
   readonly basis: readonly string[];
   readonly clause: ExperimentClause;
+  readonly transferred?: readonly ExperimentFact[];
 }
+
+export type ExperimentFact = {
+  readonly kind: 'push' | 'pull' | 'transfer' | 'weighted_access';
+  readonly evidence: string;
+};
 
 export function experimentTransitions(clause: ExperimentClause): RelayStep[] {
   return clause.kind === 'sequence' ? clause.children.flatMap(experimentTransitions) : [clause.transition];
 }
 
-export function prepareExperiment(id: string, goal: ExperimentGoal, basis: readonly string[], transitions: readonly RelayStep[]): SpatialExperiment {
-  return { id, goal, basis, clause: { kind: 'sequence', children: transitions.map((transition, index) => ({
+export function prepareExperiment(id: string, goal: ExperimentGoal, basis: readonly string[], transitions: readonly RelayStep[],
+  transferred?: readonly ExperimentFact[]): SpatialExperiment {
+  return { id, goal, basis, ...(transferred?.length ? { transferred } : {}), clause: { kind: 'sequence', children: transitions.map((transition, index) => ({
     kind: index + 1 === transitions.length ? 'test' : 'prepare', transition,
   })) } };
 }
@@ -44,6 +51,19 @@ export async function planExperiment(goal: ExperimentGoal, model: RelayModel, po
   const contract = goal.kind === 'gain_access' ? { trialControl: goal.expected, trialWeightOnly: true }
     : { goals: [...goal.destinations] };
   return await findRelayPlan({ ...model, ...contract }, pose, search) ?? [];
+}
+
+/** A recovery requires a counterfactual that is available from the observed entry,
+ * plus negative reachability evidence under the current model. Hitting the search
+ * limit is an undecided result and cannot authorize a restart. */
+export async function recoverExperimentRoute(model: RelayModel, current: RelayState, entry: RelayState,
+  entryActive: number, search: Parameters<typeof findRelayPlan>[2]): Promise<RelayStep[] | undefined> {
+  let impossible = false;
+  const exists = await findRelayPlan(model, current, { ...search, onExhausted: () => { impossible = true; },
+    onUnreachableDestinations: () => { impossible = true; } });
+  if (exists || !impossible || search.signal?.aborted) return;
+  const route = await findRelayPlan({ ...model, activeActor: entryActive }, entry, search);
+  return route?.length ? route : undefined;
 }
 
 export function resolveExperiment({ official, failed, measured, matches, test, premiseChanged }: {

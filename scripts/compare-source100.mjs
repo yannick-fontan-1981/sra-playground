@@ -363,10 +363,16 @@ async function run(code, games) {
         const access = proposal?.offer?.access, experiment = proposal?.offer?.experiment;
         const transition = proposal?.steps?.[pendingTicket?.actionIndex]?.experimentStep;
         dispatchedActorPlan={strategy:plan.strategy,subjects:plan.need?.subjects??[],evidence:plan.need?.evidence??[],
-          ...(experiment ? { experiment: { id: experiment.id, goal: experiment.goal.kind,
+          ...(experiment ? { experiment: { id: experiment.id, goal: experiment.goal.kind, holder: experiment.goal.holder,
             projected: transition?.projected?.length ?? 0,
             subjectsBefore: transition?.before.subjects?.length, subjectsAfter: transition?.after.subjects?.length,
-            controlHeld: experiment.goal.kind === 'gain_access' && transition?.after.loads.includes(experiment.goal.expected),
+            controlHeld: experiment.goal.kind === 'gain_access' && !!transition
+              && (transition.after.loads.includes(experiment.goal.expected) || transition.after.reflectors.includes(experiment.goal.expected)),
+            ...(experiment.goal.kind === 'gain_access' && transition ? {
+              reflectorHoldsAlone: transition.after.reflectors.includes(experiment.goal.expected)
+                && !transition.after.actors.includes(experiment.goal.expected),
+            } : {}),
+            transferred: experiment.transferred,
           } } : {}),
           ...(access ? { access: { region: access.region, evidence: access.evidence, footing: access.footing, landing: access.landing } } : {})};
       }

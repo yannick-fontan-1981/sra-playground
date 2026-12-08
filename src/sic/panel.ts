@@ -2709,6 +2709,30 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         const trial = document.createElement('li'), name = document.createElement('strong');
         name.textContent = first.title;
         trial.append(name);
+        const reuseLabels = { push: 'Pushing capability', pull: 'Pulling capability', transfer: 'Transfer command',
+          weighted_access: 'Opening a passage by holding a mark' };
+        const reused = first.experiment?.transferred ?? [];
+        if (reused.length) {
+          const previous = document.createElement('ul');
+          for (const fact of reused) {
+            const item = document.createElement('li');
+            item.append(reuseLabels[fact.kind]);
+            const source = fact.source;
+            if (source) {
+              const action = source.action;
+              const link = document.createElement('button');
+              link.type = 'button';
+              link.className = 'sic-resolution-evidence-link';
+              link.textContent = `Level ${source.level}, action ${action}`;
+              link.addEventListener('click', () => openAction(action, source.level));
+              item.append(' · ', link);
+            }
+            previous.append(item);
+          }
+          showField(trial, 'From earlier levels', '');
+          trial.append(previous);
+        }
+        if (first.experiment?.retest) showField(trial, 'Check in this level', first.experiment.retest);
         if (first.rationale) showField(trial, 'Why it started', first.rationale);
         if (prepared) showField(trial, 'Why it continued', `${prepared} preparation ${prepared === 1 ? 'command matched' : 'commands matched'} the expected arrangement.`);
         showField(trial, verdict ? 'Why it ended' : 'Latest return', last.result);

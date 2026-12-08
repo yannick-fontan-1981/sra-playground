@@ -1068,7 +1068,7 @@ export function checkRun(run) {
   assert.equal(tickets.length, run.sic);
   assert.equal(tickets.length, run.issued);
   const campaignLengths = { SNAR: gridContinuity.length, ETAG: surfaceContinuity.length, SK48: supportSelectionContinuity.length, LF52: carrierPreparationContinuity.length, CGWL: passengerContinuity.length, WEAV: crossingContinuity.length, GRAV: matchingEdgeContinuity.length, DC22: publicPanelContinuity.length, SIGN: 6, GABA: cargoContinuity.length, LKEY: profileContinuity.length, COLM: queueContinuity.length, ESCT: openingContinuity.length, VOIS: populationContinuity.length, PORT: passageContinuity.length, LS20: workshopPhaseContinuity.length, WA30: orientedDeliveryCeilings.length, SS02: 8, SS03: 8, SS04: 8, SS05: 8, SS06: 8, SS07: 8 };
-  assert.equal(levels.length, code === 'SS10' ? 4 : reference?.length ?? campaignLengths[code] ?? 1, code + ' incomplete campaign');
+  assert.equal(levels.length, code === 'SS10' ? 5 : reference?.length ?? campaignLengths[code] ?? 1, code + ' incomplete campaign');
   if (code === 'WA30') {
     assert.equal(run.start, 1, 'WA30 must start at level one');
     assert.equal(run.initialCompleted, 0, 'WA30 must preserve one chronological session');
@@ -1288,7 +1288,7 @@ export function checkRun(run) {
     }
     if (code === 'SS10') {
       if (row.level < 4) assert.ok(issued.every(ticket => ticket.resets === 0));
-      assert.ok(continued >= [30, 50, 28, 18][row.level - 1], 'SS10 lost its guarded preparation routes');
+      assert.ok(continued >= [30, 50, 28, 18, 5][row.level - 1], 'SS10 lost its guarded preparation routes');
       if (row.level === 2) {
         assert.equal(issued[0]?.pressure?.kind, 'select');
         assert.equal(issued[0]?.pressure?.role, 'pull');
@@ -1320,6 +1320,20 @@ export function checkRun(run) {
         assert.ok(ends[0].actorPlan.experiment.projected > 0 && ends[0].actorPlan.experiment.subjectsBefore === 2
           && ends[0].actorPlan.experiment.subjectsAfter === 0, 'SS10 L4 lost the measured transfer of a repeated pattern');
         assert.ok(ends[1].actorPlan.experiment.controlHeld, 'SS10 L4 must observe the passage with its control held');
+      }
+      if (row.level === 5) {
+        const trials = issued.filter(ticket => ticket.actorPlan?.experiment);
+        const pressure = trials.find(ticket => ticket.outcome?.reason === 'measured_target_effect');
+        assert.ok(issued.length <= 24 && issued.every(ticket => ticket.resets === issued[0]?.resets),
+          'SS10 L5 lost the prepared route that preserves the reflectors');
+        assert.equal(pressure?.actorPlan.experiment.holder, 'reflector');
+        assert.ok(pressure?.actorPlan.experiment.reflectorHoldsAlone && pressure.outcome.matched && pressure.sealed);
+        assert.ok(pressure.actorPlan.experiment.transferred.some(fact => fact.kind === 'pull' && fact.evidence.includes(':epoch:1:')));
+        assert.ok(trials[0]?.actorPlan.experiment.transferred.some(fact => fact.kind === 'weighted_access' && fact.evidence.includes(':epoch:4:')));
+        const transfers = trials.filter(ticket => ticket.actorPlan.experiment.projected > 0);
+        assert.equal(transfers.length, 2);
+        assert.ok(transfers.every(ticket => ticket.outcome?.matched && ticket.sealed));
+        assert.equal(transfers.at(-1).outcome.reason, 'official_progress');
       }
     }
     const physical = reference ? measureManipulation(row.level, issued)
@@ -1440,7 +1454,7 @@ function main() {
       ['local-carry', 'SS05', '8', '155'],
       ['actor-composition', 'SS06', '8', '125'],
       ['destination-set', 'SS07', '8', '180'],
-      ['pressure-transfer', 'SS10', '4', '150'],
+      ['pressure-transfer', 'SS10', '5', '150'],
       ['marked-field', 'source:SIGN', '6', '98'],
       ['cargo-transport', 'source:GABA', String(cargoContinuity.length), '128'],
       ['profile-preparation', 'source:LKEY', String(profileContinuity.length), String(Math.max(...profileCeilings))],

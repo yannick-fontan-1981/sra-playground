@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { experimentTransitionId, experimentTransitions, isExperimentTest, planExperiment, prepareExperiment, resolveExperiment } from '../src/sic/experiment-grammar.ts';
+import { experimentTransitionId, experimentTransitions, isExperimentTest, planExperiment, prepareExperiment, recoverExperimentRoute, resolveExperiment } from '../src/sic/experiment-grammar.ts';
+import { explainClaims } from '../src/sic/experiment-justification.ts';
 import type { RelayModel, RelayState } from '../src/sic/observed-relay-plan.ts';
 import { resolutionExperiments, type ResolutionStep } from '../src/sic/resolution-summary.ts';
 
@@ -60,4 +61,33 @@ test('the summary keeps the proposed test and its measured closure together acro
   assert.equal(trial?.first.action, 1);
   assert.equal(trial?.last.action, 3);
   assert.equal(trial?.verdict, 'supported');
+});
+
+test('an exhausted reflector layout allows a restart only with a route from the observed entrance', async () => {
+  const pivot = square(8, 8), resting = pivot + 64, goal = pivot + 1, trapped = goal + 1;
+  const model: RelayModel = { floor: new Set([pivot, resting, goal, trapped]), water: new Set(), gates: [],
+    plate: null, goals: [goal], arms: [[64, 1]], controls: [[]], capacity: [0], trigger: 'ACTION7', nearestReflection: true };
+  const entry: RelayState = { actors: [resting], reflectors: [pivot], loads: [], supports: [] };
+  const current = { ...entry, reflectors: [trapped] };
+  assert.equal(await recoverExperimentRoute(model, current, entry, 0, { ...search, maxNodes: 0 }), undefined);
+  assert.equal(await recoverExperimentRoute(model, entry, current, 0, search), undefined);
+  const recovery = await recoverExperimentRoute(model, current, entry, 0, search);
+  assert.equal(recovery?.length, 1);
+  assert.equal(recovery[0]?.action, 'ACTION7');
+  assert.deepEqual(recovery[0]?.after.actors, [goal]);
+  assert.equal(await recoverExperimentRoute(model, current, current, 0, search), undefined);
+});
+
+test('a conditional, a causal link, and a conjunction compose from separately named relations', () => {
+  assert.equal(explainClaims({
+    kind: 'if',
+    premise: { kind: 'and', clauses: [
+      { kind: 'relation', subject: 'the object', verb: 'holds', complement: 'the mark' },
+      { kind: 'relation', subject: 'the passage', verb: 'stays', complement: 'open' },
+    ] },
+    conclusion: { kind: 'because',
+      conclusion: { kind: 'relation', subject: 'SIC', verb: 'can test', complement: 'the crossing' },
+      premise: { kind: 'relation', subject: 'both pieces', verb: 'are', complement: 'free to move' },
+    },
+  }), 'If the object holds the mark and the passage stays open, SIC can test the crossing because both pieces are free to move.');
 });

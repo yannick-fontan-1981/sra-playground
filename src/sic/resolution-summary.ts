@@ -1,6 +1,6 @@
 import type { NativeBox, NativeProjectedMove, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn, describeMeasuredPatch, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedRecoverableSupportRoute, sicObservedTransportDeadlock,
+import { sicObservedControlRecovery, sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedRecoverableSupportRoute, sicObservedTransportDeadlock,
   sicObservedUnplannedMaterialLoss, sicObservedWeightShortage } from '../logos-engine/v6-native-types.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
 import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
@@ -10,7 +10,11 @@ import type { NativeResolution, RecordedResolutionReturn, ResolutionEvidence, Re
 import { isLevelCompletion } from './recovery.ts';
 
 export interface ResolutionStep {
-  readonly experiment?: ResolutionEvidence['experiment'];
+  readonly experiment?: Omit<NonNullable<ResolutionEvidence['experiment']>, 'transferred'> & {
+    readonly transferred?: readonly (import('./experiment-grammar.ts').ExperimentFact & {
+      readonly source?: { readonly level: number; readonly action: number };
+    })[];
+  };
   readonly action: number;
   readonly latest: number;
   readonly count: number;
@@ -191,6 +195,7 @@ const checkDescriptions: Readonly<Record<string, string>> = {
   verify_joint_positions_and_held_passages: 'Both piece positions and the held passages matched the forecast.',
 };
 const milestonePriorities: Readonly<Record<string, number>> = {
+  verified_transfer_preparation: 100,
   linked_passage_changed_under_complete_coverage: 104,
   passage_opened: 102,
   passage_closed: 102,
@@ -395,6 +400,7 @@ const recoveryCause: Readonly<Record<string, string>> = {
   [sicObservedCoverageDeadlock]: 'recover pieces that could no longer reach the marked positions',
   [sicObservedTransportDeadlock]: 'recover a movable piece that could no longer reach its destination',
   [sicObservedRecoverableSupportRoute]: 'try the route from the level entrance based on the observed foothold effect',
+  [sicObservedControlRecovery]: 'recover the transfer layout. The current model has no route with the moved reflector and predicts one from the level entrance',
 };
 
 const stopCause: Readonly<Record<string, string>> = {
@@ -611,8 +617,13 @@ export class ResolutionHistory {
           evidence.set(key, { ...support, supportsReturn: true, ...(primary ? { primary: true as const } : {}) });
         }
         const revision = captured.revision;
-        const step = evidence.size || revision ? { ...captured,
+        const transferred = captured.experiment?.transferred?.map(fact => {
+          const known = this.returnedObservations.get(fact.evidence);
+          return known && known.action < captured.action && known.level < level ? { ...fact, source: known } : fact;
+        });
+        const step = evidence.size || revision || transferred ? { ...captured,
           ...(evidence.size ? { evidence: [...evidence.values()] } : {}),
+          ...(transferred ? { experiment: { ...captured.experiment!, transferred } } : {}),
           ...(revision ? { revision: { explanation: revision.explanation + repeatedGroupClicks(history, index, revision),
             ...(revision.openQuestion ? { openQuestion: revision.openQuestion } : {}),
             ...resolveSource(revision, captured.action) } } : {}),
