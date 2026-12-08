@@ -230,13 +230,21 @@ function explainRoomApproach(local: State, step: RoomStep, intent: RoomIntent) {
     : '';
   const entry = step.probe ? passages.find(point => same(point, local.at)) ?? passages[0] : undefined;
   const entryProof = entry && evidence.find(item => item.openings.includes(key(entry)));
-  const primaryEvidence = [...new Set([...openings.flatMap(item => item.proof ? [item.proof.ref] : []),
-    ...(entryProof ? [entryProof.ref] : []), ...(floor && floorOrigin ? [floor.ref] : [])])];
-  const uncertainty = step.probe ? [`The tile at ${tilePosition(step.at)} is still dark. This move tests whether it is passable.`,
-    'Among equally short approaches, the search favors steps farther from the level’s starting position.'] : [];
-  const entryReason = entry && !openings.some(opening => same(entry, opening.point))
-    ? `The opening at ${tilePosition(entry)} enabled the search through dark tiles.` : '';
-  const why = [step.reason ?? purpose.why, move, cost, reserve, ...access, floorOrigin, entryReason, ...uncertainty].filter(Boolean).join(' ');
+  const primaryEvidence = [...new Set([...(entryProof ? [entryProof.ref] : []),
+    ...openings.flatMap(item => item.proof ? [item.proof.ref] : []), ...(floor && floorOrigin ? [floor.ref] : [])])];
+  const entryReason = entry ? `The opening at ${tilePosition(entry)} enabled this search.` : '';
+  const probeGoal = {
+    survey: `the light at ${position} to reveal another room`,
+    release: `the light at ${position} to free a lighting slot`,
+    open: `the gate control at ${position}`,
+    refill: `the refill at ${position} to extend the reserve`,
+    exit: target,
+  }[intent];
+  const projectedCost = step.commands === undefined ? 'projected' : `${step.commands}-command`;
+  const probeReason = `Test the dark tile at ${tilePosition(step.at)} on the ${projectedCost} approach to ${probeGoal}.`;
+  const why = (step.probe
+    ? [probeReason, 'When routes tie, SIC tries steps farther from the level start first.', entryReason, reserve]
+    : [step.reason ?? purpose.why, move, cost, reserve, ...access, floorOrigin]).filter(Boolean).join(' ');
   const boardFocus = [{ label: intent === 'exit' ? 'Exit' : intent === 'refill' ? 'Refill' : 'Control to reach', box: footprint(step.target, side) },
     ...(step.probe ? [{ label: 'Dark tile under test', box: footprint(step.at, side) }] : []),
     ...(entryReason && entry ? [{ label: 'Earlier opening enabling the search', box: footprint(entry, side) }] : []),
