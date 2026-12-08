@@ -1,4 +1,5 @@
 import { boardPixelLocation, publicActionLabels as actions } from './public-command-label.ts';
+import { readControlHoldingClaim, type ControlHoldingClaim } from '../logos-engine/v6-control-language.ts';
 import { maximumResolutionExplanationLength } from './plan-step.ts';
 import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
 import type { StrategyObjective } from './native-plan-receipt.ts';
@@ -256,6 +257,7 @@ export interface NativeResolution {
     readonly observationRef?: string;
     readonly boardFingerprint?: string;
     readonly experimentVerdict?: 'supported' | 'refuted' | 'undecided';
+    readonly controlHoldingClaim?: ControlHoldingClaim;
     readonly frontierOutcome?: { readonly objective: string; readonly status: 'observed' | 'access_interrupted' };
     readonly viewOutcome?: { readonly objective: string; readonly status: 'expanded' | 'no_new_area' | 'unregistered'; readonly newPixels: number | null };
     readonly informationOutcome?: { readonly objective: string; readonly matched: number; readonly contradicted: number; readonly unknown: number };
@@ -638,6 +640,8 @@ export function readNativeResolution(agent: {
   const verdict = finding?.verdict ?? result?.experimentVerdict;
   const experimentVerdict = verdict === 'supported' || verdict === 'refuted' || verdict === 'undecided' ? verdict : undefined;
   const observed = explanationText(finding?.observed) ?? explanationText(result?.observed);
+  const controlHoldingClaim = result?.matched === true && experimentVerdict === 'supported'
+    ? readControlHoldingClaim(result.controlHoldingClaim, result.observation_ref) : undefined;
   const boardFingerprint = typeof result?.observation_ref === 'string'
     ? /:frame:([a-f0-9]{16})$/.exec(result.observation_ref)?.[1] : undefined;
   const scope = `${agent.sessionId}:epoch:`;
@@ -2125,6 +2129,7 @@ export function readNativeResolution(agent: {
       ? { family: outcomeFamily, matched: result.matched, reason: label(result.reason),
         ...(typeof result.observation_ref === 'string' ? { observationRef: result.observation_ref } : {}),
         ...(observed ? { observed } : {}), ...(experimentVerdict ? { experimentVerdict } : {}),
+        ...(controlHoldingClaim ? { controlHoldingClaim } : {}),
         ...(boardFingerprint ? { boardFingerprint } : {}),
         ...(recoveryNeed ? { recoveryNeed } : {}), ...(frontierOutcome ? { frontierOutcome } : {}), ...(viewOutcome ? { viewOutcome } : {}),
         ...(informationOutcome ? { informationOutcome } : {}) } : null };

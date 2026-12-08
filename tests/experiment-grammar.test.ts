@@ -4,9 +4,34 @@ import { experimentTransitionId, experimentTransitions, isExperimentTest, planEx
 import { explainClaims } from '../src/sic/experiment-justification.ts';
 import type { RelayModel, RelayState } from '../src/sic/observed-relay-plan.ts';
 import { resolutionExperiments, type ResolutionStep } from '../src/sic/resolution-summary.ts';
+import { loadControlHoldingPolicy, readControlHoldingClaim } from '../src/logos-engine/v6-control-language.ts';
+import { controlHoldingSentence } from '../src/sic/control-language-en.ts';
 
 const search = { maxNodes: 80, singleStep: true, yieldControl: async () => {} };
 const square = (x: number, y: number) => y * 64 + x;
+
+test('an observed handoff licenses a composed sentence with an exact evidence reference', async () => {
+  const project = await loadControlHoldingPolicy();
+  const mark = square(5, 4), passage = square(9, 8);
+  const witness = { sameLevel: true, matched: true, reflectorHoldsControl: true,
+    controlledPiecesOffControl: true, passageOpenBefore: true, passageOpenAfter: true,
+    holderCell: mark, controlCell: mark, passageCell: passage, departingInk: 1, returnRef: 'observed-handoff' };
+  const claim = project(witness);
+  assert.ok(claim);
+  assert.equal(claim.predicate, 'sic.control.maintains_activation');
+  assert.equal(claim.evidenceRef, witness.returnRef);
+  assert.deepEqual(controlHoldingSentence(claim, ['#000000', '#00c000']), {
+    sentence: 'The reflector kept the passage open while the green piece left the marked square.',
+    subject: 'the reflector', verb: 'kept', object: 'the passage', result: 'open',
+    circumstance: 'while the green piece left the marked square',
+  });
+  for (const missing of ['sameLevel', 'matched', 'reflectorHoldsControl', 'controlledPiecesOffControl',
+    'passageOpenBefore', 'passageOpenAfter'] as const) {
+    assert.equal(project({ ...witness, [missing]: false }), undefined, missing);
+  }
+  assert.equal(project({ ...witness, holderCell: passage }), undefined);
+  assert.equal(readControlHoldingClaim(claim, 'other-return'), undefined);
+});
 
 test('the same experiment selects transfers in different orientations and excludes an exact refuted forecast', async () => {
   for (const [pivot, from, to, trigger] of [

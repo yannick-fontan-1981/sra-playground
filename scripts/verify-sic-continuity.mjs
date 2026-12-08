@@ -1328,6 +1328,13 @@ export function checkRun(run) {
           'SS10 L5 lost the prepared route that preserves the reflectors');
         assert.equal(pressure?.actorPlan.experiment.holder, 'reflector');
         assert.ok(pressure?.actorPlan.experiment.reflectorHoldsAlone && pressure.outcome.matched && pressure.sealed);
+        const claim = pressure.outcome.controlHoldingClaim;
+        assert.equal(claim?.predicate, 'sic.control.maintains_activation');
+        assert.equal(claim.rule, 'sic.control.maintains_activation.observed_handoff');
+        assert.equal(claim.evidenceRef, pressure.outcome.observation_ref);
+        assert.equal(claim.holder.cell, claim.control);
+        assert.notEqual(claim.control, claim.passage);
+        assert.equal(issued.filter(ticket => ticket.outcome?.controlHoldingClaim).length, 1);
         assert.ok(pressure.actorPlan.experiment.transferred.some(fact => fact.kind === 'pull' && fact.evidence.includes(':epoch:1:')));
         assert.ok(trials[0]?.actorPlan.experiment.transferred.some(fact => fact.kind === 'weighted_access' && fact.evidence.includes(':epoch:4:')));
         const transfers = trials.filter(ticket => ticket.actorPlan.experiment.projected > 0);
