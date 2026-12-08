@@ -45,15 +45,17 @@ function fieldExplanation(field: MarkerField, step: MarkerStep, landing: NativeP
   const moves = (markerChoice?.moves ?? 0) - completedMoves;
   const remaining = moves > 0 ? ` The route to it takes ${moves} more ${moves === 1 ? 'move' : 'moves'}.` : '';
   const cycle = mobile?.cycle;
-  const timing = step.mobileContact;
+  const { mobileContact: timing, mobileSample: sample } = step;
   const contact = boardPixelLocation(...target.point);
   const firstMarker = cycle?.positions[cycle.phase] ?? mobile?.history.at(-1);
   const mobileWhy = cycle && timing
     ? `No untested fixed marker is reachable, and the counter has an empty slot. The marker repeats a ${cycle.positions.length}-turn track. SIC can ${timing.turns
       ? `reach its first available pause at ${contact} in ${timing.turns} ${timing.turns === 1 ? 'move' : 'moves'}`
       : `try contact now at ${contact}`}. The track puts the marker there before and after the press.`
-    : 'No untested fixed marker is reachable. SIC takes another step to measure the route of the moving marker.';
-  const expectedMarker = timing ? ` The track puts the marker at ${boardPixelLocation(...timing.next)} on the next turn.` : '';
+    : sample ? `The counter still has an empty slot and the moving marker is the remaining candidate. SIC heads to ${boardPixelLocation(...sample.point)}, the nearest reachable position outside the recorded marker positions, in ${sample.moves} ${sample.moves === 1 ? 'move' : 'moves'}. Each step gives another observation to check for a repeating track.`
+      : 'No untested fixed marker is reachable. SIC takes another step to measure the route of the moving marker.';
+  const expectedMarker = timing ? ` The track puts the marker at ${boardPixelLocation(...timing.next)} on the next turn.`
+    : sample && firstMarker ? ` Record the marker’s next position and compare it with its last recorded position at ${boardPixelLocation(...firstMarker)}.` : '';
   const why = field.prepared ? 'The previous activation changed the preparation indicator. Stay on this marker to see whether a second press fills a slot.'
     : step.followsMobile ? mobileWhy
       : target.kind === 'calibration' ? 'The separate control is reachable while the counter is empty. Its return can reveal a change to the controls.'
@@ -71,6 +73,7 @@ function fieldExplanation(field: MarkerField, step: MarkerStep, landing: NativeP
   const focus = step.followsMobile ? [
     ...(firstMarker ? [{ label: 'Last recorded marker position', box: box(firstMarker) }] : []),
     ...(timing ? [{ label: 'Projected pause for contact', box: box(target.point) }] : []),
+    ...(sample ? [{ label: 'Selected position for sampling the track', box: box(sample.point) }] : []),
   ] : [];
   return { why, expected, ...(reference ? { evidence: [...new Set([...field.evidence, reference])], primaryEvidence: reference } : {}),
     ...(focus.length ? { boardFocus: focus, retainDecisionBoard: true } : {}) };

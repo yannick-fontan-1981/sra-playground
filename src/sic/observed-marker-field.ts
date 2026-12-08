@@ -23,6 +23,7 @@ export type MarkerLeg = { command: NativeCommand; from: NativePoint; landing: Na
 type MarkerWalk = { legs: MarkerLeg[]; anchor: NativeBox; pixels: string };
 export type MarkerStep = { target: Target; landing: NativePoint | null; command: NativeCommand; followsMobile?: true; walk?: MarkerWalk;
   mobileContact?: { turns: number; next: NativePoint };
+  mobileSample?: { point: NativePoint; moves: number };
   markerChoice?: { moves: number; retained: boolean; tie: boolean } };
 type Result = { kind: 'moved' | 'blocked' | 'calibrated' | 'acquired' | 'tested' | 'mode_changed' | 'contradicted'; counter: string[] }
   | { kind: 'prepared'; counter: string[]; preparation: string[] };
@@ -262,7 +263,8 @@ export function nextMarkerStep(state: MarkerField, rows: NativeRows, inputs: rea
         if (!state.mobile.cycle && state.mobile.history.length < 24) {
           const sample = queue.find(node => node.first && !state.mobile!.history.some(at => same(at, node.point)));
           if (sample?.first) return { command: sample.first.command, landing: sample.first.landing,
-            target: { point: state.mobile.history.at(-1)!, kind: 'marker' }, followsMobile: true };
+            target: { point: state.mobile.history.at(-1)!, kind: 'marker' }, followsMobile: true,
+            mobileSample: { point: sample.point, moves: sample.distance } };
         }
       }
       if (state.modeChanges < 3) target = { kind: 'mode', point: [scene.control[0], scene.control[1]] };

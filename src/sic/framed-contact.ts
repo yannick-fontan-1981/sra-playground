@@ -24,7 +24,7 @@ import { carriedBandInks, chooseGlyphRoute, observeGlyphRoute, readGlyph, readGl
   type Glyph, type GlyphRouteMemory, type GlyphRouteState, type GlyphRouteStep } from './managed-glyph-access.ts';
 import { chooseGlyphWorkshopStep, observeGlyphWorkshop, readGlyphWorkshop,
   type GlyphWorkshopState, type GlyphWorkshopStep } from './managed-glyph-workshop.ts';
-import { carryOrientedFogGlyph, chooseFogGlyphStep, fogGlyphAlignmentContacts, fogGlyphPrediction, observeFogGlyphStep, readFogDisplay, readFogGlyphRoute,
+import { carryOrientedFogGlyph, chooseFogGlyphStep, fogGlyphAlignmentContacts, fogGlyphOutlineMatches, fogGlyphPrediction, observeFogGlyphStep, readFogDisplay, readFogGlyphRoute,
   type FogGlyphCarry, type FogGlyphRoute, type FogGlyphStep } from './fog-glyph-route.ts';
 import type { ReasoningMode } from './reasoning-mode.ts';
 
@@ -94,12 +94,21 @@ function describeRouteBudget(budget: ManagedRouteBudget, target: NativePoint, di
   return [first, reachableRefill ? '' : gauge, full, ...refills].filter(Boolean).join(' ');
 }
 
-function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, effectKnown: boolean) {
+function fogOutlineSize(mask: string, oriented: boolean): number {
+  return oriented ? [...mask].filter(value => value === '1').length : mask.split(';').length;
+}
+
+function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, effectKnown: boolean, effectEvidence?: string) {
   const contacts = step.need === 'rotation' ? fogGlyphAlignmentContacts(local) : undefined;
+  const prospect = step.revealEstimate ? ` From that position, the model expects ${step.revealEstimate} previously unmapped ${step.revealEstimate === 1 ? 'tile' : 'tiles'} within view.` : '';
+  const hereSize = fogOutlineSize(local.glyph.mask, !!local.carry.oriented);
+  const exitSize = local.target && fogOutlineSize(local.target.glyph.mask, !!local.carry.oriented);
+  const outline = hereSize === exitSize ? `The display and the exit have different arrangements of ${hereSize} filled squares.`
+    : exitSize ? `The display has ${hereSize} filled squares and the exit motif has ${exitSize}.` : 'The outlined pattern needs to change to fit the exit.';
   const objective = {
-    discover_exit: 'The exit is outside the revealed map. This approach can expose a new area while keeping moves in reserve.',
-    discover_station: 'The displayed motif still needs a change. The partial map gives a route to a place that may reveal the missing station.',
-    shape: 'The outline on the display differs from the exit motif. The route leads to a station that can test or change the outline.',
+    discover_exit: `The exit is outside the revealed map. This route can expose more of the board while keeping moves in reserve.${prospect}`,
+    discover_station: `The display still needs a change. This route can reveal a way to the missing station.${prospect}`,
+    shape: `${outline} The route leads to the station at ${position(step.target)} to change the displayed outline and check the fit again.`,
     color: 'The display color differs from the exit motif. The route aims for a contact that can change the color.',
     rotation: contacts ? `The exit needs a different orientation. If the station repeats the observed turn, ${contacts === 1
       ? 'one contact would align the motif' : `${contacts} contacts would align the motif`}.`
@@ -117,12 +126,14 @@ function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, effectKnown: b
   }[step.effect]);
   const refill = step.refills?.length === 1 ? ` The route includes the refill at ${position(step.refills[0]!)}.`
     : step.refills?.length ? ` The route includes ${step.refills.length} refills.` : '';
-  const route = `The route to ${position(step.target)} takes ${moves(step.distance)}. The gauge shows ${moves(local.units)} available.${refill} The plan projects ${moves(step.units)} left on arrival.`;
+  const destination = step.need === 'shape' ? 'The approach' : `The route to ${position(step.target)}`;
+  const route = `${destination} takes ${moves(step.distance)}. The gauge shows ${moves(local.units)} available.${refill} The plan projects ${moves(step.units)} left on arrival.`;
   const turnEvidence = contacts
     ? local.carry.rotationWitness ?? (local.carry.oriented ? undefined : local.carry.rotation.evidence) : undefined;
-  const evidence = [local.target?.evidence, turnEvidence].filter((ref): ref is string => !!ref);
+  const shapeEvidence = step.effect === 'shape' && effectKnown ? effectEvidence : undefined;
+  const evidence = [local.target?.evidence, turnEvidence, shapeEvidence].filter((ref): ref is string => !!ref);
   return { why: `${objective} ${route}`,
-    ...(evidence.length ? { evidence, primaryEvidence: turnEvidence ?? evidence[0] } : {}),
+    ...(evidence.length ? { evidence, primaryEvidence: turnEvidence ?? shapeEvidence ?? evidence[0] } : {}),
     expected: step.wait ? 'Check which options become available while the piece waits in place.'
       : `Check the piece at ${position(step.to)}. ${effect ?? (effectKnown
         ? 'Check the forecast motif on the display.' : 'Check the map and the movement reserve after the step.')}` };
@@ -140,8 +151,14 @@ function reviewFogStep(local: FogGlyphRoute, step: FogGlyphStep, observed: NonNu
   const positionResult = stayed ? `The piece stayed at ${position(state.at)}.`
     : `The piece reached ${position(state.at)}.`;
   const reserve = `The gauge showed ${moves(state.units)} available after the command.`;
+  const fromSize = fogOutlineSize(local.glyph.mask, !!local.carry.oriented);
+  const toSize = fogOutlineSize(state.glyph.mask, !!local.carry.oriented);
+  const shapeMatched = fogGlyphOutlineMatches(state);
+  const shapeChange = fromSize === toSize ? `The displayed outline rearranged its ${toSize} filled squares.`
+    : `The displayed outline changed from ${fromSize} to ${toSize} filled squares.`;
   const changes = [
-    state.glyph.mask !== local.glyph.mask ? 'The displayed outline changed.' : null,
+    state.glyph.mask !== local.glyph.mask ? `${shapeChange}${shapeMatched === undefined ? '' : shapeMatched
+      ? ' The outline now matches the remembered exit.' : ' The exit still needs a different outline.'}` : null,
     state.glyph.ink !== local.glyph.ink
       ? `The display color changed from ${colorName(local.glyph.ink, palette)} to ${colorName(state.glyph.ink, palette)}.` : null,
     state.glyph.turn !== local.glyph.turn && state.glyph.mask === local.glyph.mask ? 'The displayed motif turned.' : null,
@@ -182,8 +199,20 @@ function reviewFogStep(local: FogGlyphRoute, step: FogGlyphStep, observed: NonNu
     effect = `The piece did not reach the predicted landing at ${position(step.to)}. ${effect}`;
     if (focus.length < 3) focus.push({ label: 'Predicted landing', box: footprint(step.to, pitch) });
   }
+  let coverage = '';
+  if (step.need === 'discover_exit' || step.need === 'discover_station') {
+    const newlySeen = state.positions.filter(at => {
+      const key = pointKey(at);
+      return key !== pointKey(state.at) && !local.atlas[key] && state.atlas[key] && !pixelsAt(returned, at, pitch).includes(local.hiddenInk);
+    });
+    const open = newlySeen.find(at => state.atlas[pointKey(at)] === 'floor');
+    const example = open ?? newlySeen[0];
+    coverage = newlySeen.length ? `This return added ${newlySeen.length} ${newlySeen.length === 1 ? 'tile' : 'tiles'} to the map.${open
+      ? ` One is open floor at ${position(open)}.` : ''}` : 'This return added no fully revealed tile to the map.';
+    if (example) focus.push({ label: 'Newly mapped tile', box: footprint(example, pitch) });
+  }
   focus.push({ label: 'Movement gauge', box: gauge });
-  return { reviewEvidence: [positionResult, effect, reserve].filter(Boolean).join(' '),
+  return { reviewEvidence: [positionResult, effect, coverage, reserve].filter(Boolean).join(' '),
     resolutionAnimation: observedTrackedRegions(frames, returned, focus) };
 }
 
@@ -624,7 +653,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
     return { status: 'proposed', kind: family, action: step.action, plan: null, target, surface: null, inset: null, pair: null,
       fogGlyph: { local, step }, needId: need.id, binding: { observation_ref: ref, level_epoch: local.epoch }, actions: [action],
       steps: [{ action, expected_after: { landing: step.band ? null : step.to, glyph: effectKnown ? projection.glyph : null },
-        resolutionExplanation: explainFogStep(local, step, !!effectKnown) }],
+        resolutionExplanation: explainFogStep(local, step, !!effectKnown, projection?.refs[0]) }],
       sicSituationCard: { strategy: selected.id, need: needs[step.need], situation: reason, mode, evidence, agenda: entries,
         triggerCard: card, focus: footprint(local.at, pitch), landing: footprint(step.to, pitch), target,
         addressedRegion: footprint(step.target, pitch), reserve: local.units, steps: step.distance,
