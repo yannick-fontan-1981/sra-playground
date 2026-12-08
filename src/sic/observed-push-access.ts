@@ -4,7 +4,7 @@ import { firstSceneChange, observedCompletionFrame } from './completion-evidence
 import { observedPushBody, observedPushGate, type CoverageLearning, type CoverageTransfer } from './observed-coverage.ts';
 import { readTravelCell, readTravelGrid, rebindTravelControls, type ObservedTravel } from './observed-travel-frontier.ts';
 import { maximumCommittedActions } from './plan-step.ts';
-import { observedCommandLabel } from './public-command-label.ts';
+import { boardPixelLocation, observedCommandLabel } from './public-command-label.ts';
 
 type Cell = string;
 type Move = { command: NativeCommand; delta: NativePoint };
@@ -492,6 +492,7 @@ export function explainPushAccessStep(plan: PushAccessPlan, index: number) {
   const nextPush = pushCommand ? observedCommandLabel(pushCommand) : undefined;
   const movesToPush = firstPush - index;
   const reachesGoal = step.after.actor === plan.goal;
+  const landing = boardPixelLocation(...point(step.after.actor)), destination = boardPixelLocation(...point(plan.goal));
   const purpose = reachesGoal ? 'Reach the previously witnessed destination'
     : newSupport ? 'Create a foothold on the planned route'
     : newMark ? 'Leave a movable piece on a pressure mark'
@@ -503,7 +504,8 @@ export function explainPushAccessStep(plan: PushAccessPlan, index: number) {
     : newMark ? 'The route needs the barrier to stay open while the controlled piece moves away. A movable piece can keep this pressure mark occupied.'
     : step.pushed ? `SIC uses the displacement measured from this side to reposition the movable piece. The route has ${plan.steps.length - index - 1} projected moves after this push.`
     : pushAhead ? `The planned push uses ${nextPush ?? 'the measured direction'}. The controlled piece needs ${movesToPush} more ${movesToPush === 1 ? 'move' : 'moves'} to reach the side opposite the displacement.`
-    : 'The model has a clear walking route from this position to the matching destination. This step advances without moving any other piece.';
+    : reachesGoal ? `Walk onto the matching destination at ${destination}. No other piece needs to move.`
+      : `The next clear square is at ${landing}, on the walking route to the matching destination at ${destination}. This step leaves the movable pieces in place.`;
   const rejected = plan.blocked && observedCommandLabel(plan.blocked.blockedBy.action_ref);
   const routeBasis = rejected ? `${rejected} from another stance would leave a piece in a narrow passage. The model finds no route from that arrangement.`
     : basis === 'retained' ? 'The preceding return matched, so SIC can continue the projected route.'
@@ -514,7 +516,7 @@ export function explainPushAccessStep(plan: PushAccessPlan, index: number) {
     expected: newSupport ? 'Check that the contacted piece creates the predicted foothold and the controlled piece advances.'
       : newMark ? 'Check that the piece remains on the pressure mark and look for the barrier’s response.'
       : step.pushed ? 'Check both the controlled piece’s advance and the displacement of the contacted piece or group.'
-      : 'Check the next position of the controlled piece and verify that the movable pieces stay put.',
+      : `Check that the controlled piece reaches ${landing} and the movable pieces stay put.`,
   };
 }
 
@@ -527,7 +529,7 @@ export function observedPushAccessStep(plan: PushAccessPlan, index: number, role
   const effect = newSupport ? 'The contacted piece created a foothold where the route predicted it.'
     : newMark ? 'The movable piece came to rest on the pressure mark.'
     : step.pushed ? 'The movable pieces shifted to the predicted arrangement.'
-    : 'The controlled piece reached the predicted square and the movable pieces stayed put.';
+    : `The controlled piece reached ${boardPixelLocation(...point(step.after.actor))} and the movable pieces stayed put.`;
   const arrival = !step.pushed && step.after.actor === plan.goal ? ' The square matches the destination learned on a previous level.' : '';
   const affected = newSupport ?? newMark ?? (opened.length ? newBody : undefined);
   const alternativePassage = index === 0 ? plan.blocked?.passage : undefined;

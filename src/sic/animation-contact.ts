@@ -78,9 +78,12 @@ function regulatedExplanation(choice: RegulatedChoice, witness: CurveWitness, ob
   const { strategy, count, projected } = choice;
   const target = position(center(choice.peer));
   const aim = projected ? position(projected) : 'this aim';
+  const lastAim = witness.unconfirmedAim;
+  const earlierImage = lastAim?.count === count && witness.animatedTrial?.epoch === observation.level_epoch
+    ? `The animation from the aim at ${position(lastAim.point)} showed motion and left contact with the target unverified.` : '';
   const descriptions: Record<RegulatedChoice['strategy'], string> = {
     measure_trajectory_adjustment: `The gauge is filled to ${count} pixels. Test an available input to see whether it changes this setting independently of the pieces.`,
-    raise_trajectory_clearance: `The current ${count}-pixel setting has yet to yield a verified route to the target. This input raised the gauge before, so it can test a higher setting.`,
+    raise_trajectory_clearance: `${earlierImage || `The current ${count}-pixel setting has yet to yield a verified route to the target.`} This input raised the gauge before, so it can test a higher setting.`,
     test_regulated_contact: `At the current ${count}-pixel setting, the measured path projects a contact with the target at ${target} when aimed at ${aim}.`
       + (choice.avoidedPortals?.length ? ' The projected path stays clear of the visible portals.' : ''),
     verify_relocated_source: `The layout admits more than one candidate source. This aim tests the projection from the piece at ${position(center(choice.source))} toward ${target}.`,

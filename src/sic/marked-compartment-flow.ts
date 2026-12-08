@@ -513,8 +513,12 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
           };
           const palette = before.palette ?? [];
           const progress = after.levels_completed === before.levels_completed ? ' The level counter stayed at its previous value.' : '';
+          const chamber = chamberAt(review.box);
           const observation = proposal.release ? 'The measured outlet released its visible contents.' + progress
-            : describeCompartmentContents(review, chamberAt(review.box), palette);
+            : describeCompartmentContents(review, chamber, palette);
+          const unresolvedBatch = !chamber && (proposal.startProcess || proposal.startBatch)
+            ? 'The effect of this batch on the contents and the outlet remains open. A return that identifies the chamber again can test whether the batch moved material.'
+            : '';
           const downstreamLabel = downstream && `The downstream compartment at row ${downstream[1] + 1}, column ${downstream[0] + 1}`;
           const downstreamObservation = downstream && downstreamLabel
             ? review.concurrent ? describeCompartmentContents(review.concurrent, chamberAt(downstream), palette, downstreamLabel)
@@ -534,7 +538,7 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
             ...(downstream ? [{ label: 'Downstream compartment that also changed', box: downstream }] : []),
             ...(outletBox && returnedOutlet ? [{ label: 'Outlet compared after the same command', box: outletBox }] : []),
           ]);
-          return { events: [], reviewEvidence: [observation, downstreamObservation, outletObservation].filter(Boolean).join(' '),
+          return { events: [], reviewEvidence: [observation, unresolvedBatch, downstreamObservation, outletObservation].filter(Boolean).join(' '),
           ...(resolutionAnimation ? { resolutionAnimation } : {}) };
         }
       }

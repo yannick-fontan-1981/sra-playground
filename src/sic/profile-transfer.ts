@@ -114,7 +114,8 @@ function compareProfileInputs(scene: Scene, chosen: NativeCommand, inputs: reado
   });
 }
 
-function explainProfileStep(scene: Scene, phase: Strategy, target: number, preparation?: Preparation | null, label?: string) {
+function explainProfileStep(scene: Scene, phase: Strategy, target: number, command: NativeCommand,
+  preparation?: Preparation | null, label?: string) {
   const { bands, focus } = scene;
   const destination = preparation?.nextReceiver ?? target;
   const pattern = bands[focus]!.profile.values;
@@ -126,9 +127,16 @@ function explainProfileStep(scene: Scene, phase: Strategy, target: number, prepa
     case 'locate_compatible_profile': {
       const row = preparation ? inRow : bands.findIndex(band => equal(band.profile.values, bands[target]!.receiver.values));
       const matched = row >= 0 && equal(bands[row]!.profile.values, receiver);
+      const next = preparation?.projected.focus ?? focus + (command.action_ref === 'ACTION1' ? -1 : 1);
+      const candidate = bands[next]?.profile.values;
+      const difference = candidate?.findIndex((height, index) => height !== receiver[index]) ?? -1;
+      const link = difference >= 0 && candidate?.length === receiver.length
+        ? ` Tooth ${difference + 1} has height ${candidate[difference]}. The receiver needs ${receiver[difference]} there.` : '';
+      const selection = candidate ? `The selection moves toward the profile in ${station(next)}, with heights ${heights(candidate)}. The open receiver in ${station(destination)} needs heights ${heights(receiver)}.${link}`
+        : `Move the selection to find the profile for the receiver in ${station(destination)}, which needs heights ${heights(receiver)}.`;
       return { why: matched ? `The profile in ${station(row)} has the same tooth heights as the open receiver, ${heights(receiver)}.`
-        : 'Move the selection toward a profile that can be prepared for the next receiver.' + context,
-      expected: row >= 0 ? `The selection should move to ${station(row)} while the profiles stay in place.`
+        : selection,
+      expected: candidate ? `The selection should move to ${station(next)} while the profiles stay in place.`
         : 'Check whether the selection moves while the profiles stay in place.' };
     }
     case 'test_profile_carry': return {
@@ -164,9 +172,14 @@ function describeProfileReturn(scene: Scene, next: Scene, confirmed: boolean) {
   if (next.bands.length !== scene.bands.length) return 'The number of visible profiles or receivers changed. SIC must measure the rows again.';
   const arrivals = next.bands.flatMap(({ receiver }, index) => receiverFilled(receiver) && !receiverFilled(scene.bands[index]!.receiver) ? [index] : []);
   if (arrivals.length) return `The cuts disappeared from the ${arrivals.map(station).join(' and ')} receiver.`;
-  if (next.focus !== scene.focus) return scene.held && next.held
-    ? `The grip and profile reached ${station(next.focus)}. The carried tooth heights are ${heights(next.bands[next.focus]!.profile.values)}.`
-    : `The selection moved to ${station(next.focus)}.`;
+  if (next.focus !== scene.focus) {
+    const selected = next.bands[next.focus]!.profile;
+    const unchanged = next.bands.every(({ profile }, index) => equal(profile.box, scene.bands[index]!.profile.box)
+      && equal(profile.values, scene.bands[index]!.profile.values));
+    return scene.held && next.held
+      ? `The grip and profile reached ${station(next.focus)}. The carried tooth heights are ${heights(selected.values)}.`
+      : `The selection moved to ${station(next.focus)}, whose profile has heights ${heights(selected.values)}.${unchanged ? ' All profiles kept their positions and heights.' : ''}`;
+  }
   if (next.held !== scene.held) return next.held ? 'The grip mark appeared on the selected profile.' : 'The grip mark cleared.';
   const from = scene.bands[scene.focus]!.profile.values, to = next.bands[next.focus]!.profile.values;
   if (!equal(from, to)) return `The held profile changed from ${heights(from)} to ${heights(to)}.`;
@@ -556,7 +569,7 @@ export function createSicVerifyProfileTransfer(): NativeFamily<Proposal> {
         const step = continuation.length > 1 ? continuation[index] : undefined;
         const context = step?.scene ?? scene, prepared = step?.preparation ?? preparation;
         const destination = prepared?.nextReceiver ?? step?.preparation.target ?? target;
-        return { ...explainProfileStep(context, step?.preparation.phase ?? phase, step?.preparation.target ?? target, prepared,
+        return { ...explainProfileStep(context, step?.preparation.phase ?? phase, step?.preparation.target ?? target, actions[index]!, prepared,
           index === 0 ? label : undefined),
         alternatives: compareProfileInputs(context, actions[index]!, inputs, destination, acquired?.toolControl) };
       });
