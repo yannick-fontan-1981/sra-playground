@@ -60,9 +60,11 @@ function cascadeApproachContext(layout: Layout, milestone: CascadeMilestone) {
     return { why: `The relay would carry the arrival from ${tilePosition(incoming)} across the gap at ${tilePosition(at)} to ${tilePosition(beyond)}.`,
       focus: [{ label: 'Incoming link', box: square(incoming) }, { label: 'Link beyond the proposed relay', box: square(beyond) }] };
   }
-  if (entries.length !== 1) return undefined;
-  const incoming = entries[0]!.at;
-  let downstream = tiles.find(tile => same(tile.at, at)), junction: NativePoint | undefined;
+  const guard = tiles.find(tile => same(tile.at, at));
+  const outgoing = guard && follow(guard);
+  const inputs = entries.slice(0, 2).map(tile => tile.at);
+  if (!inputs.length && !outgoing) return undefined;
+  let downstream = guard, junction: NativePoint | undefined;
   const seen = new Set<string>();
   while (downstream && !seen.has(key(downstream.at))) {
     seen.add(key(downstream.at));
@@ -70,8 +72,14 @@ function cascadeApproachContext(layout: Layout, milestone: CascadeMilestone) {
     const next = follow(downstream);
     downstream = next && tiles.find(tile => same(tile.at, next));
   }
-  return { why: `The link at ${tilePosition(incoming)} points into the guard site at ${tilePosition(at)}. Occupying it is expected to hold back that arrival${junction ? ` before the junction at ${tilePosition(junction)}` : ''}.`,
-    focus: [{ label: 'Competing incoming link', box: square(incoming) },
+  const guardRole = guard?.color === layout.roles?.source ? 'visible source' : 'directed link';
+  const connection = inputs.length
+    ? `The ${inputs.length === 1 ? 'link' : 'links'} at ${inputs.map(tilePosition).join(' and ')} ${inputs.length === 1 ? 'points' : 'point'} into the guard site at ${tilePosition(at)}.`
+    : `The ${guardRole} at ${tilePosition(at)} points toward ${tilePosition(outgoing!)}.`;
+  return { why: `${connection} Occupying the guard site is expected to hold back the competing arrival${junction ? ` at the junction at ${tilePosition(junction)}` : ''}.`,
+    focus: [{ label: 'Planned guard site', box: square(at) },
+      ...inputs.map(incoming => ({ label: 'Competing incoming link', box: square(incoming) })),
+      ...(outgoing && !inputs.length ? [{ label: 'Cell reached by the competing link', box: square(outgoing) }] : []),
       ...(junction ? [{ label: 'Junction fed by that link', box: square(junction) }] : [])] };
 }
 
