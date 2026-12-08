@@ -1,5 +1,5 @@
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
-import { measuredMetricScene } from '../logos-engine/v6-metric-composition.ts';
+import { measuredMetricScene, measuredMetricTransfer } from '../logos-engine/v6-metric-composition.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeEntity, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -314,16 +314,9 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
       return;
     }
     if (before.level_epoch !== after.level_epoch) return;
-    const next = measuredMetricScene(second);
-    if (!next || next.selected === null || next.grid_ref !== measured.grid_ref
-      || [...next.background].sort().join(',') !== floor) return;
-    const from: number = measured.selected, to: number = next.selected;
-    const ink: string = measured.fills[from];
-    if (next.fills[to] !== ink || next.fills[from] === ink
-      || !measured.fills.every((fill: string, index: number) => index === from || index === to || next.fills[index] === fill)) return;
-    const width: number = measured.xs.length - 1;
-    const delta: NativePoint = [to % width - from % width, Math.floor(to / width) - Math.floor(from / width)];
-    if (Math.abs(delta[0]) + Math.abs(delta[1]) !== 1) return;
+    const transfer = measuredMetricTransfer(measured, measuredMetricScene(second));
+    if (!transfer) return;
+    const { delta } = transfer;
     const old = prior?.moves[action.action_ref];
     const moves = old && !same(old.delta, delta) ? {} : prior?.moves ?? {};
     metricControls = { floor, score: before.levels_completed, moves: { ...moves,

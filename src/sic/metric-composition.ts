@@ -1,4 +1,4 @@
-import { measuredMetricScene, METRIC_EMPTY, MetricComposition, metricVisible } from '../logos-engine/v6-metric-composition.ts';
+import { measuredMetricScene, measuredMetricTransfer, METRIC_EMPTY, MetricComposition, metricVisible } from '../logos-engine/v6-metric-composition.ts';
 import type { NativeCommand, NativeFamily, NativeObservation, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { colorName } from './contact-discoveries.ts';
@@ -55,6 +55,31 @@ function describeMetricStep(plan: MetricPlan, index: number, measured: boolean) 
     expected: `The piece should appear at ${end}. Check ${start} to see ${afterColors[origin] === METRIC_EMPTY ? 'whether it is now empty' : 'the piece predicted underneath'}.` };
 }
 
+function explainRejectedMetricStep(plan: MetricPlan, step: MetricTransition, before: NativeRows, after: NativeRows,
+  palette: readonly string[]) {
+  const fallback = 'The selection or visible pieces differed from the forecast. SIC stops this sequence to remeasure the arrangement.';
+  if (step.primitive.kind !== 'TRANSFER') return fallback;
+  const first = measuredMetricScene(before);
+  if (!first || first.grid_ref !== plan.grid_ref) return fallback;
+  const last = measuredMetricScene(after), move = measuredMetricTransfer(first, last);
+  if (!move || !last) return fallback;
+  const { origin, destination, revealed } = move;
+  const actual = `The selected piece moved from ${readableCell(step.before, origin)} to ${readableCell(step.before, destination)}.`;
+  const expected = Number(step.primitive.destination_ref);
+  const originCell = readableCell(step.before, origin);
+  const forecast = metricVisible(step.after);
+  const anticipated = forecast[origin];
+  const other = forecast.findIndex((fill, index) => index !== origin && index !== destination && last.fills[index] !== fill);
+  const contents = (value: string) => value === METRIC_EMPTY ? 'was empty' : `showed a ${colorName(Number(value), palette)} piece`;
+  const difference = destination !== expected ? `The planned destination was ${readableCell(step.before, expected)}.`
+    : revealed !== anticipated && anticipated !== undefined
+      ? `The former cell at ${originCell} ${contents(revealed)}. The forecast said it ${contents(anticipated)}.`
+      : last.target_ref !== plan.target_ref ? 'The reference pattern also differed from the forecast.'
+        : other >= 0 ? `The visible piece at ${readableCell(step.after, other)} differed from the forecast.`
+          : 'The selection border differed from the forecast.';
+  return `${actual} ${difference} SIC stops this sequence to remeasure the arrangement.`;
+}
+
 export function createSicMetricComposition(family = metricCompositionId): NativeFamily {
   const solver = new MetricComposition();
   const learns = family === learnMetricCompositionId;
@@ -103,8 +128,9 @@ export function createSicMetricComposition(family = metricCompositionId): Native
     after(proposal, index, before, after, oldRows, rows) {
       const result = solver.after(proposal, index, before, after, oldRows, rows);
       if (after.levels_completed > before.levels_completed) return result;
-      if (!result.matched) return { ...result, observed: 'The selection or visible pieces differed from the forecast. SIC stops this sequence to remeasure the arrangement.' };
       const plan = proposal.support_plan as MetricPlan, step = plan.transitions[index]!;
+      if (!result.matched) return { ...result, observed: before.level_epoch === after.level_epoch
+        ? explainRejectedMetricStep(plan, step, oldRows, rows, before.palette ?? []) : 'The board changed. SIC stops this sequence to remeasure the arrangement.' };
       if (step.primitive.kind === 'SELECT') return { ...result, observed: 'The border confirmed the selection and the pieces stayed in place.' };
       const visible = metricVisible(step.after);
       const matches = plan.target.requirements.filter(([id, color]) => visible[Number(id)] === color).length;

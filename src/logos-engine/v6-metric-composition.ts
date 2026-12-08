@@ -66,6 +66,17 @@ export function measuredMetricScene(rows:NativeRows):R|null{
   const target=Array.from({length:b-t},(_,y)=>Array.from({length:r-l},(_,x)=>colors.has(String(rows[t+y]![l+x]))?String(rows[t+y]![l+x]):METRIC_EMPTY)),legend=outside.map(c=>[c.value,c.bbox.width,c.bbox.height]);
   return{cells,xs,ys,fills,selected:selected[0]??null,background,target,legend,grid_ref:symbolicDigest([xs,ys]),target_ref:symbolicDigest(target)};
 }
+export function measuredMetricTransfer(before: R, after: R | null) {
+  if (!after || before.selected === null || after.selected === null || after.grid_ref !== before.grid_ref
+    || [...after.background].sort().join(',') !== [...before.background].sort().join(',')) return null;
+  const origin: number = before.selected, destination: number = after.selected;
+  const ink: string = before.fills[origin];
+  if (after.fills[destination] !== ink || after.fills[origin] === ink
+    || !before.fills.every((fill: string, index: number) => index === origin || index === destination || after.fills[index] === fill)) return null;
+  const width: number = before.xs.length - 1;
+  const delta = [destination % width - origin % width, Math.floor(destination / width) - Math.floor(origin / width)] as const;
+  return Math.abs(delta[0]) + Math.abs(delta[1]) === 1 ? { origin, destination, delta, revealed: after.fills[origin] as string } : null;
+}
 export function measuredMetricState(scene:R,obs:R,suppliedStacks:readonly R[][]|null=null):R{
   const cells=scene.cells.map((b:number[],i:number)=>({cell_ref:String(i),left:b[0],top:b[1],right:b[2],bottom:b[3]})),stacks=suppliedStacks??scene.fills.map((c:string,i:number)=>c===METRIC_EMPTY?[]:[{occurrence_ref:'visible:'+i,color_ref:c}]);
   const selected=scene.selected!==null&&stacks[scene.selected]?.length?stacks[scene.selected].at(-1).occurrence_ref:null;
