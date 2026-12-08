@@ -1,28 +1,17 @@
 import type { ControlHoldingClaim } from '../logos-engine/v6-control-language.ts';
-import { colorName } from './contact-discoveries.ts';
-
-type ControlNoun = 'reflector' | 'marked square' | 'passage' | 'actor';
-type ControlVerb = 'keep' | 'leave' | 'pull';
-const pastTense: Readonly<Record<ControlVerb, string>> = { keep: 'kept', leave: 'left', pull: 'pulled' };
-const nounPhrase = (noun: ControlNoun, adjective?: string) => ['the', adjective, noun].filter(Boolean).join(' ');
-const materialHolding = {
-  subject: 'holder', verb: 'keep', object: 'passage', result: 'open',
-  circumstance: { connector: 'while', subject: 'departing', verb: 'leave', object: 'control' },
-} as const;
+import { action, noun, relate, renderClause, renderSentence, renderTerm, such } from './reasoning-english.ts';
 
 export function controlHoldingSentence(claim: ControlHoldingClaim, palette: readonly string[] = []) {
-  const frame = materialHolding;
-  const nouns = { holder: claim.holder.kind, passage: 'passage', departing: 'actor', control: 'marked square' } as const;
-  const accent = palette[claim.accentInk] ? colorName(claim.accentInk, palette) : undefined;
-  const subject = nounPhrase(nouns[frame.subject]);
-  const verb = pastTense[frame.verb];
-  const object = nounPhrase(nouns[frame.object], accent);
-  const result = frame.result;
-  const { connector, subject: actor, verb: motion, object: mark } = frame.circumstance;
-  const label = palette.length > claim.departingInk ? colorName(claim.departingInk, palette) : 'controlled';
-  const actorPhrase = nounPhrase(nouns[actor], label), markPhrase = nounPhrase(nouns[mark], accent);
-  const circumstance = (claim.pull ? ['when', actorPhrase, pastTense.pull, 'it', 'onto', markPhrase]
-    : [connector, actorPhrase, pastTense[motion], markPhrase]).join(' ');
-  const body = [subject, verb, object, result, circumstance].join(' ');
-  return { sentence: body.charAt(0).toUpperCase() + body.slice(1) + '.', subject, verb, object, result, circumstance };
+  const reflector = noun(claim.holder.kind);
+  const passage = noun('passage', { ink: claim.accentInk });
+  const mark = noun('square', { modifier: 'marked', ink: claim.accentInk });
+  const actor = noun('actor', { ink: claim.departingInk });
+  const statement = action('keep', { subject: reflector, object: passage, state: 'open', tense: 'past' });
+  const motion = claim.pull ? action('pull', { subject: actor, object: such('it'), destination: { preposition: 'onto', term: mark }, tense: 'past' })
+    : action('leave', { subject: actor, object: mark, tense: 'past' });
+  const connector = claim.pull ? 'when' : 'while';
+  const composed = relate(connector, statement, motion);
+  return { sentence: renderSentence(composed, palette), subject: renderTerm(reflector, palette),
+    verb: renderClause(action('keep', { tense: 'past' })), object: renderTerm(passage, palette), result: statement.state!,
+    circumstance: `${connector} ${renderClause(motion, palette)}` };
 }

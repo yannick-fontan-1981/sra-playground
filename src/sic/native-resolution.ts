@@ -181,7 +181,8 @@ export interface ResolutionEvidenceSource {
 
 export interface ResolutionEvidence {
   readonly experiment?: { readonly id: string; readonly phase: 'preparation' | 'test';
-    readonly effect?: ExperimentEffect; readonly transferred?: readonly import('./experiment-grammar.ts').ExperimentFact[]; readonly retest?: string };
+    readonly effect?: ExperimentEffect; readonly verifiedAccess?: true;
+    readonly transferred?: readonly import('./experiment-grammar.ts').ExperimentFact[]; readonly retest?: string };
   readonly purpose?: string;
   readonly mode?: 'measurement';
   readonly why?: string;
@@ -204,9 +205,11 @@ export interface NativeResolution {
   readonly resourceAccess?: { readonly source: NativeBox; readonly footing: NativeBox; readonly landing: NativeBox;
     readonly region: string; readonly evidence: string; readonly remaining: number; readonly phase: 'reserve' | 'commit' | 'cross' };
   readonly explorationTrial?: { readonly id: string; readonly label: string; readonly start: NativeBox; readonly target: NativeBox; readonly objectDestination?: NativeBox;
+    readonly kind?: string; readonly basis?: 'recorded_change' | 'similar_sprite' | 'visible_surface';
     readonly object?: NativeBox; readonly highlight?: number;
     readonly question?: string; readonly alignment?: { readonly phase: string; readonly side: string; readonly preview?: NativeBox };
-    readonly pressure?: { readonly gate: NativeBox; readonly plates: number; readonly roleRefs: readonly string[]; readonly kind: string };
+    readonly pressure?: { readonly gate: NativeBox; readonly plates: number; readonly roleRefs: readonly string[]; readonly kind: string;
+      readonly role?: 'push' | 'pull'; readonly ink?: number };
     readonly steps: readonly { action: string; position: NativeBox }[] };
   readonly question: string | null;
   readonly frameContact?: { readonly actor: NativeBox; readonly target: NativeBox; readonly highlight: number;
@@ -253,6 +256,9 @@ export interface NativeResolution {
   readonly pending: boolean;
   readonly steps: readonly NativeStep[];
   readonly nextIndex: number | null;
+  readonly reasoningContext?: { readonly strategy?: string; readonly goal?: string; readonly holder?: 'reflector' | 'load';
+    readonly actorInk?: number; readonly destination?: NativePoint; readonly crossing?: true; readonly transfer?: true;
+    readonly subjectCount?: number };
   readonly outcome: { readonly family: string; readonly matched: boolean | null; readonly reason: string | null;
     readonly observed?: string;
     readonly observationRef?: string;
@@ -260,6 +266,7 @@ export interface NativeResolution {
     readonly experimentVerdict?: 'supported' | 'refuted' | 'undecided';
     readonly controlHoldingClaim?: ControlHoldingClaim;
     readonly experimentReturn?: ExperimentReturn;
+    readonly actorMotion?: { readonly ink: number; readonly from: NativePoint; readonly to: NativePoint };
     readonly frontierOutcome?: { readonly objective: string; readonly status: 'observed' | 'access_interrupted' };
     readonly viewOutcome?: { readonly objective: string; readonly status: 'expanded' | 'no_new_area' | 'unregistered'; readonly newPixels: number | null };
     readonly informationOutcome?: { readonly objective: string; readonly matched: number; readonly contradicted: number; readonly unknown: number };
@@ -279,6 +286,8 @@ const record = (value: unknown): Record<string, unknown> | null =>
 const label = (value: unknown) => typeof value === 'string' && value.length <= 320 ? value : null;
 const explanationText = (value: unknown) => typeof value === 'string' && value.length <= maximumResolutionExplanationLength ? value : null;
 const natural = (value: unknown) => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : null;
+const observationPoint = (value: unknown): NativePoint | undefined => Array.isArray(value) && value.length === 2
+  && value.every(part => Number.isSafeInteger(part)) ? [value[0], value[1]] : undefined;
 
 function readAgenda<Id extends string>(value: unknown, accepts: (id: unknown) => id is Id): AgendaEntry<Id>[] {
   return Array.isArray(value) ? value.slice(0, 16).flatMap(item => {
@@ -596,6 +605,7 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
     ...(purpose ? { purpose } : {}), ...(why ? { why } : {}), ...(expected ? { expected } : {}),
     ...(experimentId && (phase === 'preparation' || phase === 'test') ? { experiment: { id: experimentId, phase,
       effect: experimentEffects.find(effect => effect === experiment?.effect),
+      ...(experiment?.verifiedAccess === true ? { verifiedAccess: true as const } : {}),
       ...(retest ? { retest } : {}), ...(transferred.length ? { transferred } : {}),
     } } : {}),
     ...(testQuestion && setupCommands !== null ? { plannedTest: { question: testQuestion, setupCommands,
@@ -646,6 +656,9 @@ export function readNativeResolution(agent: {
   const controlHoldingClaim = result?.matched === true && experimentVerdict === 'supported'
     ? readControlHoldingClaim(result.controlHoldingClaim, result.observation_ref) : undefined;
   const experimentReturn = readExperimentReturn(result?.experimentReturn, result?.observation_ref);
+  const rawMotion = record(result?.actorMotion), motionInk = natural(rawMotion?.ink);
+  const motionFrom = observationPoint(rawMotion?.from), motionTo = observationPoint(rawMotion?.to);
+  const actorMotion = motionInk !== null && motionFrom && motionTo ? { ink: motionInk, from: motionFrom, to: motionTo } : undefined;
   const boardFingerprint = typeof result?.observation_ref === 'string'
     ? /:frame:([a-f0-9]{16})$/.exec(result.observation_ref)?.[1] : undefined;
   const scope = `${agent.sessionId}:epoch:`;
@@ -837,16 +850,23 @@ export function readNativeResolution(agent: {
   const alignment = record(choice?.alignment), alignmentPhase = label(alignment?.phase), alignmentSide = label(alignment?.side);
   const alignmentPreview = bounds(alignment?.preview);
   const pressure = record(choice?.pressure), pressureGate = bounds(pressure?.gate), pressureKind = label(pressure?.kind);
-  const pressureProof = pressureGate && pressureKind && Array.isArray(pressure?.plates) && Array.isArray(pressure.roleRefs)
+  const pressureProof: NonNullable<NativeResolution['explorationTrial']>['pressure'] = pressureGate && pressureKind
+    && Array.isArray(pressure?.plates) && Array.isArray(pressure.roleRefs)
     && pressure.roleRefs.every(ref => typeof ref === 'string')
-    ? { gate: pressureGate, plates: pressure.plates.length, roleRefs: pressure.roleRefs as string[], kind: pressureKind } : undefined;
+    ? { gate: pressureGate, plates: pressure.plates.length, roleRefs: pressure.roleRefs as string[], kind: pressureKind,
+      ...(pressure.role === 'push' || pressure.role === 'pull' ? { role: pressure.role } : {}),
+      ink: natural(pressure.actorColor) ?? undefined } : undefined;
   const followStart = bounds(follow?.currentActor), followTarget = bounds(choice?.target);
   const followSteps = Array.isArray(choice?.steps) ? choice.steps.flatMap(step => {
     const value = record(step), action = label(value?.action), position = bounds(value?.position);
     return action && position ? [{ action, position }] : [];
   }) : [];
-  const explorationTrial = followId && followLabel && followStart && followTarget && Array.isArray(choice?.steps) && followSteps.length === choice.steps.length
+  const explorationTrial: NativeResolution['explorationTrial'] = followId && followLabel && followStart && followTarget
+    && Array.isArray(choice?.steps) && followSteps.length === choice.steps.length
     ? { id: followId, label: followLabel, start: followStart, target: followTarget, steps: followSteps,
+      kind: label(choice?.kind) ?? undefined,
+      ...(choice?.evidence === 'recorded_change' || choice?.evidence === 'similar_sprite' || choice?.evidence === 'visible_surface'
+        ? { basis: choice.evidence } : {}),
       object: bounds(choice.object) ?? undefined, objectDestination: bounds(choice.objectDestination) ?? undefined,
       highlight: natural(follow?.highlight) ?? undefined, question: explanationText(choice.question) ?? undefined, pressure: pressureProof,
       alignment: alignmentPhase && alignmentSide ? { phase: alignmentPhase, side: alignmentSide,
@@ -856,6 +876,23 @@ export function readNativeResolution(agent: {
     if (box) subjects.push({ label: `Pattern compared by the engine ${index + 1}`, box });
   }
   const routeIndex = guard && Number.isSafeInteger(guard.index) ? Number(guard.index) : 0;
+  const reasoningStep = record(stepList[routeIndex]);
+  const actorOffer = record(proposal?.offer), spatialExperiment = record(actorOffer?.experiment);
+  const spatialGoal = record(spatialExperiment?.goal), relayStep = record(reasoningStep?.experimentStep ?? reasoningStep?.relay);
+  const passageRoute = record(proposal?.route);
+  const passageStep = Array.isArray(passageRoute?.steps) ? record(passageRoute.steps[routeIndex]) : null;
+  const rawDestination = reasoningStep?.expected_after;
+  const destination = observationPoint(rawDestination);
+  const reasoningContext: NativeResolution['reasoningContext'] = proposal ? {
+    strategy: label(actorOffer?.kind) ?? label(choice?.kind) ?? undefined,
+    goal: label(spatialGoal?.kind) ?? undefined,
+    holder: spatialGoal?.holder === 'reflector' || spatialGoal?.holder === 'load' ? spatialGoal.holder : undefined,
+    actorInk: natural(reasoningStep?.select ?? reasoningStep?.actor) ?? undefined, destination,
+    ...(passageStep?.crossing ? { crossing: true } : {}),
+    ...(Array.isArray(relayStep?.projected) && relayStep.projected.length ? { transfer: true }
+      : actorOffer?.kind === 'verify_visible_transport_destination' && destination ? { transfer: true } : {}),
+    subjectCount: spatialGoal?.kind === 'separate_from_loss_risk' ? natural(spatialGoal.expected) ?? undefined : undefined,
+  } : undefined;
   const support = record(proposal?.support_plan);
   const transfer = family === 'sic_ordered_support_transfer' ? record(proposal?.transfer) : null;
   const transferFrom = natural(transfer?.source), transferTo = natural(transfer?.destination);
@@ -2128,13 +2165,14 @@ export function readNativeResolution(agent: {
     informationStrategy,
     remainingSteps: Math.max(0, plan.length - routeIndex), footprint, context,
     guard: label(guard?.reason),
-    nextIndex: pending && guard && Number.isSafeInteger(guard.index) ? Number(guard.index) : null, steps,
+    nextIndex: pending && guard && Number.isSafeInteger(guard.index) ? Number(guard.index) : null, steps, reasoningContext,
     history, outcome: outcomeFamily && (result?.matched === null || typeof result?.matched === 'boolean')
       ? { family: outcomeFamily, matched: result.matched, reason: label(result.reason),
         ...(typeof result.observation_ref === 'string' ? { observationRef: result.observation_ref } : {}),
         ...(observed ? { observed } : {}), ...(experimentVerdict ? { experimentVerdict } : {}),
         ...(controlHoldingClaim ? { controlHoldingClaim } : {}),
         ...(experimentReturn ? { experimentReturn } : {}),
+        ...(actorMotion ? { actorMotion } : {}),
         ...(boardFingerprint ? { boardFingerprint } : {}),
         ...(recoveryNeed ? { recoveryNeed } : {}), ...(frontierOutcome ? { frontierOutcome } : {}), ...(viewOutcome ? { viewOutcome } : {}),
         ...(informationOutcome ? { informationOutcome } : {}) } : null };

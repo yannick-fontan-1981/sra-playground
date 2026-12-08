@@ -16,6 +16,11 @@ export interface ContactFinding {
   readonly observation: string;
   readonly hypothesis: string;
   readonly evidence: readonly { label: string; pixels: NativeRows }[];
+  readonly meaning?: { kind: 'occupation'; actorInk?: number; markInk?: number }
+    | { kind: 'displacement'; objectInk?: number }
+    | { kind: 'appearance' }
+    | { kind: 'border'; count: number }
+    | { kind: 'destinations' };
 }
 
 export interface ContactMechanism {
@@ -167,12 +172,14 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
   const position = ([l, t]: NativeBox): NativePoint => [(l - x) / w, (t - y) / h];
   const source = position(contact.actor), actor = position(contact.target);
   const named = (color: number | undefined, noun: string) => color === undefined ? noun : `${colorName(color, palette)} ${noun}`;
-  const actorName = named(dominantColor(pixels(before, contact.actor), [floor, contact.highlight]), 'actor');
+  const actorInk = dominantColor(pixels(before, contact.actor), [floor, contact.highlight]);
+  const actorName = named(actorInk, 'actor');
   const switchColor = dominantColor(pixels(before, contact.target), [floor]);
   const occupiedMark = named(switchColor, 'mark');
   const switchName = named(switchColor, 'pressure-switch candidate');
   const actorSprite = cropReturn(before, contact.actor, 1), switchSprite = cropReturn(before, contact.target, 1);
-  const findings: ContactFinding[] = [{ observation: `The ${actorName} responded to the direction and occupied the ${occupiedMark}.`,
+  const findings: ContactFinding[] = [{ meaning: { kind: 'occupation', actorInk, markInk: switchColor },
+    observation: `The ${actorName} responded to the direction and occupied the ${occupiedMark}.`,
     hypothesis: 'The bright highlight may indicate control. Occupying the mark may activate a linked effect.',
     evidence: [{ label: 'Actor before', pixels: cropReturn(before, contact.actor, 1) },
       { label: 'Target before', pixels: cropReturn(before, contact.target, 1) }, { label: 'Target after', pixels: cropReturn(after, contact.target, 1) }] }];
@@ -210,7 +217,8 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
     const pusherSprite = cropReturn(after, origin.box, 1), pieceSprite = cropReturn(before, origin.box, 1);
     const surfaceSprite = cropReturn(before, destination.box, 1);
     const transferProof = findings.length;
-    findings.push({ observation: `Away from the actor, the ${piece} moves into a neighboring cell. A pattern appears behind it.`,
+    findings.push({ meaning: { kind: 'displacement', objectInk: dominantColor(origin.previous, [floor]) },
+      observation: `Away from the actor, the ${piece} moves into a neighboring cell. A pattern appears behind it.`,
       hypothesis: 'The occupied mark may activate the distant pattern, which may act as a pusher.', evidence });
     mechanisms.push({ from: switchName, to: pusher, relation: 'Occupying the switch candidate may activate the distant pusher.', status: 'Hypothesis', proof: transferProof,
       sprites: [switchSprite, pusherSprite] },
@@ -223,7 +231,7 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
       crossings.push({ surface: destination.previous[0]!, foothold: destination.box, loosePiece: origin.previous, transformed: destination.current });
       const transformedSprite = cropReturn(after, destination.box, 1);
       const proof = findings.length;
-      findings.push({ observation: 'The moved piece changes appearance on the destination surface.',
+      findings.push({ meaning: { kind: 'appearance' }, observation: 'The moved piece changes appearance on the destination surface.',
         hypothesis: 'The transformed piece may serve a new function, such as providing a foothold.', evidence: evidence.slice(-2) });
       mechanisms.push({ from: surface, to: 'transformed piece', relation: 'The appearance changes on arrival. The surface may cause the transformation.', status: 'Hypothesis', proof,
         sprites: [surfaceSprite, transformedSprite] },
@@ -325,7 +333,8 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
     objective('test_push', 'Test whether the crates can be pushed', 'Approach a matching piece with room on its far side and check whether it moves.', constrained[0]!);
     objective('test_pull', 'Test whether an actor can pull a crate', 'Step away from an adjacent crate into free floor and check whether the crate follows.', constrained[0]!);
     const proof = findings.length;
-    findings.push({ observation: `${constrained.length} pieces of the same shape border the suspected obstacle.`,
+    findings.push({ meaning: { kind: 'border', count: constrained.length },
+      observation: `${constrained.length} pieces of the same shape border the suspected obstacle.`,
       hypothesis: 'If the surface is a wall, pushing alone may leave the pieces stuck. Pulling and remote activation are candidates to test.',
       evidence: constrained.map(tile => ({ label: `Piece near border (${tile.point.join(', ')})`, pixels: cropReturn(after, tile.box, 1) })) });
     mechanisms.push({ from: named(wall, 'suspected wall'), to: 'pieces near the border',
@@ -336,7 +345,7 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
   for (const destination of outlinedDestinations(tiles.values(), floor, actor, palette)) {
     const { label, distances, boxes } = destination;
     destinations.push({ ...destination, proof: findings.length });
-    findings.push({ observation: `Two matching ${label} are ${distances.join(' and ')} cells away by grid distance.`,
+    findings.push({ meaning: { kind: 'destinations' }, observation: `Two matching ${label} are ${distances.join(' and ')} cells away by grid distance.`,
       hypothesis: 'Possible level destinations. Verify access and whether occupation advances the game.',
       evidence: boxes.map(box => ({ label: `Outline (${position(box).join(', ')})`, pixels: cropReturn(after, box, 1) })) });
   }
