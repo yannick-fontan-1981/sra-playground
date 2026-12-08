@@ -13,6 +13,8 @@ import { findVisibleDestinations, openContactName, openContactProfile, type Disc
 import { evaluateCrossingHypothesis } from './crossing-hypothesis.ts';
 import { isCompletionProof, recordedExplorationOutcome, resolutionExperiments, type ResolutionLevel, type ResolutionStep } from './resolution-summary.ts';
 import { experimentReturnSentence } from './experiment-language-en.ts';
+import { renderSentence } from './reasoning-english.ts';
+import { contactFindingClauses } from './resolution-reasoning.ts';
 import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
 import { readSpriteRoles, rememberBoardSprites } from './sprite-role-ledger.ts';
 import ls20Directions from './ls20-direction-review.json';
@@ -2687,12 +2689,10 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
   const showControlClaim = (row: HTMLElement, step: ResolutionStep) => {
     const claim = step.controlHoldingClaim!;
     const detail = document.createElement('details'), label = document.createElement('summary');
-    detail.open = true;
-    label.textContent = 'From DRM predicate to sentence';
+    label.textContent = 'Sprites and sentence structure';
     detail.append(label);
     showField(detail, 'DRM predicate', claim.predicate);
     const phrase = controlHoldingSentence(claim, palette);
-    showField(detail, 'Sentence', phrase.sentence);
     showField(detail, 'Subject', phrase.subject);
     showField(detail, 'Verb', phrase.verb);
     showField(detail, 'Direct object', phrase.object);
@@ -2719,7 +2719,11 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     const title = document.createElement('h4'), list = document.createElement('ol');
     title.textContent = `Level ${level.level} · ${level.completedAt ? 'Completed' : level.stop ? 'Stopped' : 'In progress'} · ${level.actions} action${level.actions === 1 ? '' : 's'}`;
     list.className = 'sic-discovery-list sic-resolution-actions';
-    content.replaceChildren(title, paragraph(`Recorded plan ${level.decisions}/${level.actions} · Explained choice ${level.reasons}/${level.actions} · Checked return ${level.checks}/${level.actions}`));
+    const composed = level.timeline.filter(step => step.reasoning).length;
+    host.dataset.composedActions = String(composed);
+    host.dataset.totalActions = String(level.actions);
+    content.replaceChildren(title);
+    if (composed !== level.actions) content.append(paragraph(`Recorded plan ${level.decisions}/${level.actions} · Explained choice ${level.reasons}/${level.actions} · Checked return ${level.checks}/${level.actions}`));
     const experiments = view.value === 'key' ? resolutionExperiments(level.timeline) : [];
     if (experiments.length) {
       const heading = document.createElement('h4'), trials = document.createElement('ol');
@@ -2727,7 +2731,8 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       trials.className = 'sic-discovery-list';
       for (const { first, last, steps, prepared, verdict } of experiments) {
         const trial = document.createElement('li'), name = document.createElement('strong');
-        name.textContent = first.title;
+        const intent = first.reasoning;
+        name.textContent = intent ? renderSentence(intent.goal, palette).slice(0, -1) : first.title;
         trial.append(name);
         const reuseLabels = { push: 'Pushing capability', pull: 'Pulling capability', transfer: 'Transfer command',
           weighted_access: 'Opening a passage by holding a mark' };
@@ -2749,31 +2754,36 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
             }
             previous.append(item);
           }
-          showField(trial, 'From earlier levels', '');
-          trial.append(previous);
+          const detail = document.createElement('details'), summary = document.createElement('summary');
+          summary.textContent = 'Earlier evidence';
+          detail.append(summary, previous);
+          trial.append(detail);
         }
-        if (first.experiment?.retest) showField(trial, 'Check in this level', first.experiment.retest);
-        if (first.rationale) showField(trial, 'Why it started', first.rationale);
+        if (intent?.why) trial.append(paragraph(renderSentence(intent.why, palette)));
+        if (!intent && first.experiment?.retest) showField(trial, 'Check in this level', first.experiment.retest);
+        if (!intent && first.rationale) showField(trial, 'Why it started', first.rationale);
         const start = first.evidence?.find(item => item.primary && item.level === level.level && item.action !== null);
         if (start?.action != null) {
           const action = start.action, link = document.createElement('button');
           link.type = 'button';
           link.className = 'sic-resolution-evidence-link';
-          link.textContent = `Starting evidence · action ${action}`;
+          link.textContent = `Starting evidence · ${action}`;
           link.addEventListener('click', () => openAction(action, level.level));
           trial.append(link);
         }
-        if (prepared) showField(trial, 'Why it continued', `${prepared} preparation ${prepared === 1 ? 'command matched' : 'commands matched'} the expected arrangement.`);
+        if (!intent && prepared) showField(trial, 'Why it continued', `${prepared} preparation ${prepared === 1 ? 'command matched' : 'commands matched'} the expected arrangement.`);
         const checked = steps.filter(step => step.experimentReturn);
-        showField(trial, verdict ? 'Why it ended' : 'Latest return',
+        if (last.controlHoldingClaim) trial.append(paragraph(controlHoldingSentence(last.controlHoldingClaim, palette).sentence));
+        else if (last.reasoning) trial.append(paragraph(renderSentence(last.reasoning.finding, palette)));
+        else showField(trial, verdict ? 'Why it ended' : 'Latest return',
           last.experimentReturn ? experimentReturnSentence(last.experimentReturn) : last.result);
-        const target = last.controlHoldingClaim ? showControlClaim(trial, last) : trial;
         const evidence = document.createElement('button');
         evidence.type = 'button';
         evidence.className = 'sic-resolution-evidence-link';
         evidence.textContent = last.experimentReturn || last.controlHoldingClaim ? `View proof · action ${last.action}` : `Review action ${last.action}`;
         evidence.addEventListener('click', () => openAction(last.action, level.level));
-        target.append(evidence);
+        trial.append(evidence);
+        if (last.controlHoldingClaim) showControlClaim(trial, last);
         if (checked.length > 1) {
           const detail = document.createElement('details'), label = document.createElement('summary'), list = document.createElement('ol');
           label.textContent = `Decisions and evidence · ${checked.length} actions`;
@@ -2783,7 +2793,9 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
             link.className = 'sic-resolution-evidence-link';
             link.textContent = `Action ${step.action} · ${publicActionLabels[`ACTION${step.command}`] ?? 'Command'}`;
             link.addEventListener('click', () => openAction(step.action, level.level));
-            item.append(link, paragraph(experimentReturnSentence(step.experimentReturn!)));
+            const finding = step.controlHoldingClaim ? controlHoldingSentence(step.controlHoldingClaim, palette).sentence
+              : step.reasoning ? renderSentence(step.reasoning.finding, palette) : experimentReturnSentence(step.experimentReturn!);
+            item.append(link, paragraph(finding));
             list.append(item);
           }
           detail.append(label, list);
@@ -2793,7 +2805,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       }
       content.append(heading, trials);
     }
-    if (review?.hypothesis) showField(content, 'Goal supported by the return', nativeLabel(review.hypothesis.label));
+    if (review?.hypothesis && composed !== level.actions) showField(content, 'Goal supported by the return', nativeLabel(review.hypothesis.label));
     if (level.stop) showField(content, 'Why the run stopped', level.stop);
     const stopEvidenceAction = level.stopEvidenceAction;
     if (stopEvidenceAction !== undefined) {
@@ -2842,9 +2854,10 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     }
     if (level.contradictions) content.append(paragraph(`${level.contradictions} prediction${level.contradictions === 1 ? ' was' : 's were'} contradicted. Each is shown below at the point it happened.`));
     const full = view.value === 'full';
-    const steps = full ? level.timeline : level.phases;
+    const groupedExperiments = new Set(experiments.filter(({ first }) => first.reasoning).map(({ first }) => first.experiment?.id));
+    const steps = full ? level.timeline : level.phases.filter(phase => !phase.experiment || !groupedExperiments.has(phase.experiment.id));
     const actionsByNumber = new Map(level.timeline.map(action => [action.action, action]));
-    if (!full && steps.length < level.timeline.length) {
+    if (!full && composed !== level.actions && steps.length < level.timeline.length) {
       const shown = steps.reduce((sum, phase) => sum + phase.count, 0);
       content.append(paragraph(`${shown} of ${level.actions} commands shown. The full timeline includes each command.`));
     }
@@ -2878,8 +2891,10 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       const row = document.createElement('li'), heading = document.createElement('strong');
       row.dataset.sicResolutionAction = String(phase.action);
       const command = commands[phase.command] ?? `Action ${phase.command}`;
-      const action = phase.count === 1 ? `Action ${phase.action} · ${command}` : `Actions ${phase.action}–${phase.latest} · Continue the same plan`;
-      heading.textContent = `${action} · ${nativeLabel(phase.title)}`;
+      const reasoning = phase.reasoning;
+      const action = phase.count === 1 ? `Action ${phase.action} · ${command}` : `Actions ${phase.action}–${phase.latest}`;
+      if (reasoning) row.dataset.sicStructuredReasoning = 'true';
+      heading.textContent = reasoning ? action : `${action} · ${nativeLabel(phase.title)}`;
       row.append(heading);
       const execution = phase.execution;
       const startAction = execution && execution.index > 0 ? phase.action - execution.index : undefined;
@@ -2894,14 +2909,24 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         line.append(start);
         row.append(line);
       }
-      showField(row, 'Why', phase.rationale ?? 'SIC published no reason for choosing this step.');
-      if (phase.expected && phase.count === 1) showField(row, 'Expected', phase.expected);
-      showField(row, phase.completed ? 'Outcome' : 'Observed', phase.result);
-      if (phase.experimentReturn && view.value === 'full') {
-        showField(row, 'Experiment decision', experimentReturnSentence(phase.experimentReturn));
+      if (reasoning) {
+        const plan = renderSentence(reasoning.goal, palette);
+        const expected = reasoning.expected && renderSentence(reasoning.expected, palette);
+        const finding = phase.controlHoldingClaim ? controlHoldingSentence(phase.controlHoldingClaim, palette).sentence
+          : renderSentence(reasoning.finding, palette);
+        showField(row, 'Plan', plan);
+        if (reasoning.why) showField(row, 'Why', renderSentence(reasoning.why, palette));
+        if (full && expected && expected !== plan && expected !== finding) showField(row, 'Check', expected);
+        showField(row, reasoning.decision === 'continue' ? 'Continue' : reasoning.decision === 'revise' ? 'Revise'
+          : reasoning.decision === 'end' || phase.completed ? 'Outcome' : 'Observed', finding);
+        if (phase.controlHoldingClaim) showControlClaim(row, phase);
+      } else {
+        showField(row, 'Why', phase.rationale ?? 'SIC published no reason for choosing this step.');
+        if (phase.expected && phase.count === 1) showField(row, 'Expected', phase.expected);
+        showField(row, phase.completed ? 'Outcome' : 'Observed', phase.result);
+        if (phase.experimentReturn && full) showField(row, 'Experiment decision', experimentReturnSentence(phase.experimentReturn));
+        if (phase.possibleWinningCondition) showField(row, 'Possible winning condition', phase.possibleWinningCondition);
       }
-      if (phase.controlHoldingClaim && view.value === 'full') showControlClaim(row, phase);
-      if (phase.possibleWinningCondition) showField(row, 'Possible winning condition', phase.possibleWinningCondition);
       if (phase.completed) row.dataset.sicResolutionStatus = 'completed';
       else if (phase.check?.experimentVerdict === 'refuted' || phase.check?.matched === false && phase.check.experimentVerdict !== 'undecided') {
         row.dataset.sicResolutionStatus = 'contradicted';
@@ -2916,8 +2941,17 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
 
         : phase.check?.matched === false ? 'The prediction was contradicted.'
         : phase.check ? 'The check left an open question.' : null;
-      if (verdict && phase.count === 1) showField(row, 'Verdict', verdict);
-      if (phase.recovery) showField(row, 'Recovery', phase.recovery);
+      if (!reasoning && verdict && phase.count === 1) showField(row, 'Verdict', verdict);
+      if (phase.recovery) showField(row, 'Recovery', reasoning && phase.recoveryClause ? renderSentence(phase.recoveryClause, palette) : phase.recovery);
+      if (reasoning && !full) {
+        const evidenceAction = phase.proof?.action ?? phase.latest;
+        const link = document.createElement('button');
+        link.type = 'button';
+        link.className = 'sic-resolution-evidence-link';
+        link.textContent = `View proof · action ${evidenceAction}`;
+        link.addEventListener('click', () => openAction(evidenceAction, level.level));
+        row.append(link);
+      }
       if (phase.projectedPaths) {
         const detail = document.createElement('details'), caption = document.createElement('summary');
         detail.dataset.sicPhase = `${level.level}:${phase.action}:projection`;
@@ -3010,8 +3044,14 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         contact.open = expanded.get(contact.dataset.sicPhase) ?? false;
         contact.append(caption);
         for (const finding of phase.contactFindings) {
-          showField(contact, 'Observed', finding.observation);
-          showField(contact, 'Hypothesis', finding.hypothesis);
+          const clauses = reasoning && finding.meaning && contactFindingClauses(finding.meaning);
+          if (clauses) {
+            showField(contact, 'Observed', renderSentence(clauses.observed, palette));
+            if (clauses.hypothesis) showField(contact, 'Hypothesis', renderSentence(clauses.hypothesis, palette));
+          } else {
+            showField(contact, 'Observed', finding.observation);
+            showField(contact, 'Hypothesis', finding.hypothesis);
+          }
           contact.append(renderFrames(finding.evidence.map(frame => [frame.label, frame.pixels]), palette));
         }
         row.append(contact);
@@ -3053,7 +3093,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         detail.append(summary);
         for (const option of phase.alternatives ?? []) {
           const status = { lower_priority: 'Lower priority', no_plan: 'No usable plan', skipped: 'Skipped', shadow: 'Compared in shadow mode', selected: 'Selected' }[option.status];
-          showField(detail, nativeLabel(option.name), `${status}. ${option.reason}`);
+          showField(detail, nativeLabel(option.name), reasoning ? status : `${status}. ${option.reason}`);
         }
         if (otherProof && figures) detail.append(figures);
         if (phase.check?.reason && phase.count === 1) showField(detail, 'Engine check', nativeLabel(phase.check.reason));

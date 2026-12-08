@@ -2602,7 +2602,7 @@ function describeRiskExperiment(offer: Offer, step: Step, h: History) {
         ...(displaced !== undefined ? [actorCellFocus(h.shape, decodeCell(displaced), 'Reflector before the move')] : [])],
       retainDecisionBoard: true,
     } : {}),
-    experiment: { id: experiment.id, phase: terminal ? 'test' : 'preparation', effect,
+    experiment: { id: experiment.id, phase: terminal ? 'test' : 'preparation', effect, ...(accessVerified ? { verifiedAccess: true } : {}),
       ...(experiment.transferred ? { transferred: experiment.transferred } : {}),
       ...(newControl ? { retest: reflectorTest
         ? 'Does the reflector keep this passage open after the controlled piece leaves the mark?'
@@ -6788,9 +6788,13 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const sealed=!!interruption||boundary||!matched||!!step.pressureTrial||step.circuitTrial!==undefined||step.select!==undefined||step.to===undefined||index===p.steps.length-1;
       const selection = !boundary && step.select !== undefined && prior && h.shape
         ? describeSelectionCheck(a, prior, scene, step.select, second, h.shape) : undefined;
+      const actorMotion = p.offer.kind === 'calibrate_actor_action' && prior && scene
+        && prior.active.ink === step.actor && scene.active.ink === step.actor && prior.active.cell !== scene.active.cell
+        ? { ink: step.actor, from: point(prior.active.cell), to: point(scene.active.cell) } : undefined;
       const observed = interruption ? changedApproachResult : selection ?? (p.offer.kind === 'calibrate_actor_action'
         && prior && scene && prior.active.ink === step.actor ? describeCalibrationReturn(a, prior.active, scene.active) : undefined);
-      return {matched,seal_prefix:sealed,...(observed?{observed}:{}),reason:boundary?'official_boundary':matched && step.supportAccess && p.offer.access
+      return {matched,seal_prefix:sealed,...(observed?{observed}:{}), ...(actorMotion ? { actorMotion } : {}),
+        reason:boundary?'official_boundary':matched && step.supportAccess && p.offer.access
         ? 'reserved_support_formed' : matched && p.offer.access?.crossing && step.to === p.offer.target
           ? 'reserved_access_reached' : matched?'actor_outcome_observed':'actor_outcome_contradicted'};
     },

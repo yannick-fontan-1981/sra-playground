@@ -8,8 +8,11 @@ import { cropCompletionWitness, cropObservedAnimation } from './completion-evide
 import type { DirectionalReturn } from './directional-return.ts';
 import type { NativeResolution, RecordedResolutionReturn, ResolutionEvidence, ResolutionEvidenceSource, ResolutionStopEvidence } from './native-resolution.ts';
 import { isLevelCompletion } from './recovery.ts';
+import { projectResolutionReasoning, type ResolutionReasoning } from './resolution-reasoning.ts';
+import { action, count, noun, relate, such, type Clause } from './reasoning-english.ts';
 
 export interface ResolutionStep {
+  readonly reasoning?: ResolutionReasoning;
   readonly controlHoldingClaim?: NonNullable<NativeResolution['outcome']>['controlHoldingClaim'];
   readonly controlSprites?: readonly (readonly [string, NativeRows])[];
   readonly experimentReturn?: NonNullable<NativeResolution['outcome']>['experimentReturn'];
@@ -42,6 +45,7 @@ export interface ResolutionStep {
   readonly possibleWinningCondition?: string;
   readonly returnedToStart?: true;
   readonly recovery?: string;
+  readonly recoveryClause?: Clause;
   readonly contactFindings?: readonly ContactFinding[];
   readonly recordedEffect?: true;
   readonly publicResponse?: true;
@@ -95,9 +99,10 @@ type UnchangedClick = { readonly family: string; readonly fingerprint: string; r
 type Landmark = { readonly priority: number; readonly step: ResolutionStep; readonly captured?: true;
   readonly measured?: readonly string[]; readonly decided?: boolean; readonly returnIdentity?: string;
   readonly unchangedClick?: UnchangedClick };
+type Recovery = { readonly text: string; readonly clause: Clause };
 type MutableLevel = { actions: number; decisions: number; reasons: number; checks: number; contradictions: number; completedAt?: number; stop?: string;
   stopEvidenceAction?: number;
-  readonly actionsByNumber: Map<number, Landmark>; readonly recoveries: Map<number, string>;
+  readonly actionsByNumber: Map<number, Landmark>; readonly recoveries: Map<number, Recovery>;
   readonly recordedEffects: Map<number, { text: string; proof?: ResolutionStep['proof']; supportingObservationRef?: string }>; };
 
 function repeatedGroupClicks(history: readonly Landmark[], index: number, revision: NonNullable<ResolutionEvidence['revision']>) {
@@ -327,6 +332,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const checkResult = recordedExplorationOutcome(result);
   const contradicted = check?.experimentVerdict === 'refuted' || check?.matched === false && check.experimentVerdict !== 'undecided';
   const evidence = plan?.resolutionEvidence;
+  const reasoning = projectResolutionReasoning(receipt, plan, won);
   const title = transfer ? `Transfer the exposed member from support ${transfer.from} to support ${transfer.to}`
     : won && trial?.pressure?.kind === 'exit' ? 'Reach the destinations through the open door'
     : pressure?.title ?? (
@@ -344,7 +350,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
     receipt.gameOver || result === 'reserved_support_formed' || result === 'reserved_access_reached' || result === sicObservedUnplannedMaterialLoss ? 106 : 0,
     access?.phase === 'reserve' ? 100 : 0,
     evidence?.revision ? 100 : 0, response ? 94 : 0,
-    milestonePriorities[result ?? ''] ?? 0,
+    milestonePriorities[result ?? ''] ?? 0, reasoning && (plan?.reasoningContext?.transfer || plan?.reasoningContext?.crossing) ? 107 : 0,
     check?.experimentVerdict === 'supported' ? 99 : 0,
     trial?.alignment?.phase === 'position' && lastStep ? 96 : 0,
     beginsAlignment ? 93 : 0, result === 'crate_followed_retreating_actor' && !trial?.alignment ? 90 : 0,
@@ -380,6 +386,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
       expected: evidence?.expected ?? (plan?.frameContact ? 'Check whether the actor overlaps the mark, moves it, stays outside it or triggers another visible effect.' : undefined),
       ...(evidence?.plannedTest ? { plannedTest: evidence.plannedTest } : {}),
       ...(evidence?.experiment ? { experiment: evidence.experiment } : {}),
+      ...(reasoning ? { reasoning } : {}),
       ...(evidence?.experiment && check?.experimentReturn && check.experimentReturn.experimentId === evidence.experiment.id
         && check.experimentReturn.effect === evidence.experiment.effect ? { experimentReturn: check.experimentReturn } : {}),
       ...(check?.controlHoldingClaim ? { controlHoldingClaim: check.controlHoldingClaim } : {}),
@@ -453,8 +460,11 @@ function selectPhases(actions: readonly Landmark[]): readonly ResolutionStep[] {
     const last = grouped.at(-1);
     if (last && sameExecution(last.step, item.step)) {
       const { step } = item;
+      const reasoning = last.step.reasoning && step.reasoning ? { ...last.step.reasoning, evidenceRef: step.reasoning.evidenceRef,
+        finding: action('match', { subject: count('return', last.step.count + 1), object: noun('position', { modifier: 'expected', plural: true }), tense: 'past' }) } : undefined;
       grouped[grouped.length - 1] = { priority: Math.max(last.priority, item.priority), step: {
         ...last.step, latest: step.action, count: last.step.count + 1, proof: step.proof ?? last.step.proof,
+        reasoning,
         result: step.recordedEffect ? step.result : 'Each command matched its expected return. Open the full timeline for the individual checks.',
       } };
     } else grouped.push(item);
@@ -480,7 +490,7 @@ function countRecentObjectives(actions: readonly Landmark[]) {
   return repeated.length ? { commands: recent.length, repeated } : undefined;
 }
 
-function findRepeatedReturns(actions: readonly Landmark[], recoveries: ReadonlyMap<number, string>): ResolutionLevel['repeatedReturns'] {
+function findRepeatedReturns(actions: readonly Landmark[], recoveries: ReadonlyMap<number, Recovery>): ResolutionLevel['repeatedReturns'] {
   const recent = actions.slice(-96);
   const identities = recent.map(({ step, returnIdentity }) => recoveries.has(step.action) ? undefined : returnIdentity);
   let repeated: ResolutionLevel['repeatedReturns'];
@@ -540,7 +550,10 @@ export class ResolutionHistory {
     if (sessionId !== this.session || !cause) return;
     const outcome = `SIC ${method === 'undo' ? 'undid the command' : 'reset the level'} to ${cause}.`;
     const searchLimit = reason === sicObservedRecoverableSupportRoute ? ' The search from the current arrangement had reached its limit.' : '';
-    this.levels.get(level)?.recoveries.set(sequence, outcome + searchLimit);
+    const restart = action(method, { subject: such('SIC'), object: noun(method === 'undo' ? 'command' : 'level'), tense: 'past' });
+    const clause = reason === sicObservedGameOver ? relate('because', restart,
+      action('end', { subject: noun('game'), object: noun('trial'), tense: 'past' })) : restart;
+    this.levels.get(level)?.recoveries.set(sequence, { text: outcome + searchLimit, clause });
   }
 
   recordStop(sessionId: string, level: number, reason: string, evidence?: ResolutionStopEvidence): void {
@@ -645,12 +658,13 @@ export class ResolutionHistory {
             ...(revision.openQuestion ? { openQuestion: revision.openQuestion } : {}),
             ...resolveSource(revision, captured.action) } } : {}),
         } : captured;
-        const recovery = record.recoveries.get(step.action);
-        if (!effect) return { priority, step: recovery ? { ...step, recovery } : step };
+        const recovered = record.recoveries.get(step.action);
+        const recovery = recovered && { recovery: recovered.text, recoveryClause: recovered.clause };
+        if (!effect) return { priority, step: recovery ? { ...step, ...recovery } : step };
         const texts = [...(measured ?? []), effect.text];
         if (step.completed) texts.push('The game recorded another completed level.');
         return { priority: Math.max(priority, effect.proof ? 101 : 82), step: { ...step,
-          ...(recovery ? { recovery } : {}),
+          ...recovery,
           ...(effect.proof ? { proof: effect.proof, ...(step.completed ? { decisionBoard: undefined } : {}) } : {}),
           recordedEffect: true as const,
           result: mergeReturnSentences(texts),

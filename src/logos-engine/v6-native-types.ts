@@ -104,6 +104,7 @@ export interface NativeAfterResult {
   readonly experimentVerdict?: 'supported' | 'refuted' | 'undecided';
   readonly controlHoldingClaim?: import('./v6-control-language.ts').ControlHoldingClaim;
   readonly experimentReturn?: import('../sic/experiment-grammar.ts').ExperimentReturn;
+  readonly actorMotion?: { readonly ink: number; readonly from: NativePoint; readonly to: NativePoint };
 }
 
 export interface NativeBoardFocus {

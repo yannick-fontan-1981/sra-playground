@@ -9,7 +9,33 @@ import { isCompletionProof, ResolutionHistory } from '../src/sic/resolution-summ
 import { observeScopedWinningReaction } from '../src/sic/observed-role-completion.ts';
 import { chooseSwitchingJump, type JumpTile, type SwitchingScene } from '../src/sic/switching-jump-route.ts';
 import { chooseStagedMarkStep } from '../src/sic/staged-marks.ts';
+import { action, check, noun, relate, renderSentence, site } from '../src/sic/reasoning-english.ts';
+import { projectResolutionReasoning } from '../src/sic/resolution-reasoning.ts';
 import { sicObservedRecoverableSupportRoute, sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
+
+test('the same clause realizes a plan, a measured result, and a causal link', () => {
+  const actor = noun('actor', { ink: 1 }), landing = site(8, 3);
+  const reached = action('reach', { subject: actor, object: landing, tense: 'past' });
+  const matched = action('match', { subject: noun('landing'), object: noun('preview', { modifier: 'visible' }), tense: 'past' });
+  assert.equal(renderSentence(check(action('reach', { subject: actor, object: landing, tense: 'can' })), ['#000000', '#50b848']),
+    'Check whether the green actor can reach row 3, column 8.');
+  assert.equal(renderSentence(relate('and', reached, matched), ['#000000', '#50b848']),
+    'The green actor reached row 3, column 8 and the landing matched the visible preview.');
+});
+
+test('a paired landing keeps exact return evidence, including an unconfirmed recheck', () => {
+  const reference = 'demo:epoch:1:revision:7:frame:0123456789abcdef';
+  const receipt: DirectionalReturn = { sessionId: 'demo', sequence: 5, command: 4, fromLevel: 1, toLevel: 1,
+    translation: null, changes: null, stationary: null, nativeCheck: { family: 'sic_paired_passage',
+      matched: true, reason: 'paired_landing_and_remote_markers_observed', observationRef: reference } };
+  const reason = projectResolutionReasoning(receipt, null, false);
+  assert.equal(reason?.evidenceRef, reference);
+  assert.equal(reason && renderSentence(reason.finding), 'The sprite reached the expected position and the indicators changed.');
+  const unconfirmed = projectResolutionReasoning({ ...receipt, nativeCheck: { ...receipt.nativeCheck!, matched: false,
+    reason: 'expected_transfer_or_indicators_unconfirmed' } }, null, false);
+  assert.match(unconfirmed && renderSentence(unconfirmed.finding) || '', /did not confirm the paired transfer/);
+  assert.equal(projectResolutionReasoning({ ...receipt, sessionId: 'other-session' }, null, false), undefined);
+});
 
 test('a deposit explanation uses the same coverage and source order as the command', () => {
   const model = {
