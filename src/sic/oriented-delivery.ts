@@ -225,6 +225,19 @@ function deliveryReturn(local: State, step: Step, before: Scene, after: Scene, h
   return { events: [], reviewEvidence: `${actor}${kept ? ' The attached part kept the same offset.' : ''}${receiver}` };
 }
 
+function measuredOwnTransport(geometry: Geometry, before: Scene, after: Scene, partBefore: NativePoint,
+  partAfter: NativePoint, frames: readonly NativeRows[], settled: NativeRows) {
+  const observed = `The controlled piece moved from ${deliveryPosition(before.pose)} to ${deliveryPosition(after.pose)}. The part moved from ${deliveryPosition(partBefore)} to ${deliveryPosition(partAfter)} with it, keeping the same relative position.`;
+  const animation = observedTrackedRegions(frames, settled, [
+    { label: 'Controlled piece before the move', box: tileBox(geometry, before.pose) },
+    { label: 'Controlled piece after the move', box: tileBox(geometry, after.pose) },
+    { label: 'Part before the move', box: tileBox(geometry, partBefore) },
+    { label: 'Part after the move', box: tileBox(geometry, partAfter) },
+  ]);
+  return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'supported' as const, observed },
+    ...(animation ? { resolutionAnimation: animation } : {}) };
+}
+
 function describeWalkDivergence(local: State, walk: WalkStep, scene: Scene, peerGuard?: PeerGuard, peerDifference?: PeerPartDifference) {
   const expected = walk.after, position = deliveryPosition(scene.pose);
   const focus: NativeBoardFocus[] = [{ label: 'Controlled piece on return', box: tileBox(local.geometry, scene.pose) }];
@@ -1572,7 +1585,8 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
               : 'Watch whether an undelivered part moves.'}`
             : step.intent === 'attach' ? 'The part in front should change at the contact while the controlled piece stays in place.'
             : step.intent === 'release' ? `The part should remain${step.target ? ` at ${deliveryPosition(step.target)}` : ' in place'} after detaching.`
-            : deliveryMovement(origin, motion) + partsForecast;
+            : !motion && local.held ? 'Check whether the part follows the controlled piece and keeps the same relative position when it moves.'
+              : deliveryMovement(origin, motion) + partsForecast;
           const transportRef = index === 0 ? deliveryMotionRef : undefined;
           const explanation = explainDeliveryChoice(local, origin, step, index, !!known, observation.palette ?? []);
           const why = transportRef ? `An earlier move showed an attached part following the controlled piece. ${explanation}` : explanation;
@@ -1865,6 +1879,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           local, step, index, scene, first, second, { next, ref: after.observation_ref, frames }));
       }
       const contactChanged = changed.includes(key(ahead));
+      let transportMeasurement: ReturnType<typeof measuredOwnTransport> | undefined;
       if (step.intent !== 'motion' && !moved && contactChanged && (next.sharedEvidence || changed.length === 1)) {
         next.held = next.sharedEvidence ? (scene.boxes[key(ahead)] === scene.face_value ? ahead : null)
           : step.intent === 'attach' ? ahead : null;
@@ -1874,12 +1889,16 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           next.held = cargo;
           next.loaded = { ...local.loaded, [action.action_ref]: delta };
           next.ownTransportRef ??= after.observation_ref;
+          if (!proposal.steps?.[index]?.expected_after) {
+            transportMeasurement = measuredOwnTransport(local.geometry, old, scene, local.held, cargo, frames, second);
+          }
         } else next.held = null;
       } else if (moved) next.free = { ...local.free, [action.action_ref]: delta };
       if (!next.held && changed.length === 1 && changed[0] === key(ahead)) next.invitation = ahead;
       state = next;
       const motionAlreadyReported = !walk && !(local.sharedEvidence && step.intent !== 'motion');
-      return completion ?? returnWithDivergence(deliveryReturn(local, step, old, scene, next.held, external.shifts.length, motionAlreadyReported));
+      return completion ?? returnWithDivergence(transportMeasurement
+        ?? deliveryReturn(local, step, old, scene, next.held, external.shifts.length, motionAlreadyReported));
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },
