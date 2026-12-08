@@ -42,6 +42,7 @@ export type CarriedStep = { label: string; expectedActor?: NativePoint; expected
   | { kind: 'portal'; point: NativePoint; expectedActor: NativePoint }
 );
 export type CarriedMeasurement = { from: NativePoint; to: NativePoint; toolFrom: NativePoint; toolTo: NativePoint;
+  buttonSites?: { tool: readonly [NativeBox, NativeBox]; support: readonly [NativeBox, NativeBox] };
   changedCells?: number; cursorFlashFrame?: number };
 
 const dirs = [['ACTION1', 0, -1], ['ACTION2', 0, 1], ['ACTION3', -1, 0], ['ACTION4', 1, 0]] as const;
@@ -523,7 +524,8 @@ export function observeCarriedStep(state: CarriedSupport, step: CarriedStep, fir
   if (!before || !after) return null;
   const start = origin(before.tool.bbox), finish = origin(after.tool.bbox);
   if (state.relativeSupport && !same(state.relativeSupport, delta(finish, origin(after.support.bbox)))) return null;
-  if (measure && step.kind !== 'switch') measure({ from: before.actor, to: after.actor, toolFrom: start, toolTo: finish });
+  if (measure && step.kind !== 'switch') measure({ from: before.actor, to: after.actor, toolFrom: start, toolTo: finish,
+    ...(step.kind === 'button' ? { buttonSites: { tool: [before.tool.bbox, after.tool.bbox], support: [before.support.bbox, after.support.bbox] } } : {}) });
   const portals = [...new Map([...state.portals, ...readTerrain(state.layout, first, before.actor).portals].map(p => [p.index, p])).values()];
   if (step.kind === 'walk') {
     if (!same(start, finish) || !same(after.actor, before.actor) && !same(after.actor, step.expectedActor)) return null;

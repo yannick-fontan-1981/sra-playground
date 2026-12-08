@@ -29,6 +29,24 @@ function fixture(): CarriedSupport {
   };
 }
 
+test('a button return records the measured tool and support sites separately', () => {
+  const before = scene(1);
+  const after = before.map(row => row.map(ink => ink === 5 || ink === 7 ? 0 : ink));
+  for (const [y, row] of before.entries()) for (const [x, ink] of row.entries()) {
+    if (ink === 5 || ink === 7) after[y]![x - 2] = ink;
+  }
+  let measured: CarriedMeasurement | undefined;
+  const update = observeCarriedStep(fixture(), { kind: 'button', index: 0, probe: true, point: [14, 0], label: 'Test motion' },
+    before, after, 'observed-move', [after], result => { measured = result; });
+  assert.ok(update);
+  assert.deepEqual(measured?.from, [1, 1]);
+  assert.deepEqual(measured?.to, [1, 1]);
+  assert.deepEqual(measured?.buttonSites, {
+    tool: [[5, 1, 8, 4], [3, 1, 6, 4]],
+    support: [[10, 2, 11, 3], [8, 2, 9, 3]],
+  });
+});
+
 test('an animated loss and return blocks a switch only from the affected footing', () => {
   const state = fixture();
   const before = scene(1);
