@@ -236,7 +236,7 @@ function explainRoomApproach(local: State, step: RoomStep, intent: RoomIntent) {
   const probeGoal = {
     survey: `the light at ${position} to reveal another room`,
     release: `the light at ${position} to free a lighting slot`,
-    open: `the gate control at ${position}`,
+    open: `the marked control at ${position}`,
     refill: `the refill at ${position} to extend the reserve`,
     exit: target,
   }[intent];

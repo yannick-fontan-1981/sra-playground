@@ -337,7 +337,7 @@ function darkResourceStep(route: RoomRoute, from: NativePoint, resources: RoomRe
   const survey = approach(lights.filter(light => !light.active && !mapped.has(light.identity[0])), 'survey',
     'The search found an approach to a light for an unmapped room. Revealing it can extend the floor map.');
   const gate = approach(gates.filter(({ identity: [first, , last] }) => mapped.has(first) || mapped.has(last)), 'open',
-    'The search found an approach to a gate linked to a mapped room. Opening it can extend the route.');
+    'One end of this control matches the color of a mapped room. Activating it could open a passage.');
   return survey ?? gate ?? go(refills, 'refill', 'The search found a reachable refill to extend the reserve.');
 }
 
