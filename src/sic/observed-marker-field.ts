@@ -5,7 +5,7 @@ import { maximumCommittedActions } from './plan-step.ts';
 type Part = ReturnType<typeof geometricComponents>[number];
 type Target = { point: NativePoint; kind: 'calibration' | 'marker' | 'mode' };
 type MarkerCycle = { positions: NativePoint[]; phase: number };
-type MobileMarker = { tag: string; history: NativePoint[]; cycle: MarkerCycle | null };
+type MobileMarker = { tag: string; history: NativePoint[]; cycle: MarkerCycle | null; cycleRef?: string };
 type Scene = {
   ground: NativeBox; pitch: number; sites: string[]; extent: number; actorColor: number;
   markerColor: number; calibrator: NativeBox | null; control: NativeBox; counter: NativeBox[]; preparation?: NativeBox[];
@@ -22,6 +22,7 @@ export type MarkerField = {
 export type MarkerLeg = { command: NativeCommand; from: NativePoint; landing: NativePoint };
 type MarkerWalk = { legs: MarkerLeg[]; anchor: NativeBox; pixels: string };
 export type MarkerStep = { target: Target; landing: NativePoint | null; command: NativeCommand; followsMobile?: true; walk?: MarkerWalk;
+  mobileContact?: { turns: number; next: NativePoint };
   markerChoice?: { moves: number; retained: boolean; tie: boolean } };
 type Result = { kind: 'moved' | 'blocked' | 'calibrated' | 'acquired' | 'tested' | 'mode_changed' | 'contradicted'; counter: string[] }
   | { kind: 'prepared'; counter: string[]; preparation: string[] };
@@ -53,7 +54,7 @@ export function findMarkerCycle(history: NativePoint[]): MarkerCycle | null {
   return null;
 }
 
-function readMobileMarker(scene: Scene, rows: NativeRows) {
+export function readMobileMarker(scene: Scene, rows: NativeRows) {
   const candidates = scene.sites.flatMap(site => {
     const at = site.split(',').map(Number) as [number, number];
     const pixels = rect(rows, boxAt(at, scene.extent)).flat();
@@ -63,7 +64,7 @@ function readMobileMarker(scene: Scene, rows: NativeRows) {
   return candidates.length === 1 ? candidates[0]! : null;
 }
 
-function retainMobileMarker(state: MarkerField, rows: NativeRows, actor: NativePoint): MobileMarker | null {
+function retainMobileMarker(state: MarkerField, rows: NativeRows, actor: NativePoint, ref: string): MobileMarker | null {
   const observed = readMobileMarker(state.scene, rows);
   const previous = state.mobile, cycle = previous?.cycle;
   const nextPhase = cycle ? (cycle.phase + 1) % cycle.positions.length : 0;
@@ -75,7 +76,8 @@ function retainMobileMarker(state: MarkerField, rows: NativeRows, actor: NativeP
     return { ...previous, cycle: { ...cycle, phase: nextPhase } };
   }
   const history = [...(sameTag && !cycle ? previous!.history.slice(-23) : []), observed.at];
-  return { tag: observed.tag, history, cycle: findMarkerCycle(history) };
+  const measured = findMarkerCycle(history);
+  return { tag: observed.tag, history, cycle: measured, ...(measured ? { cycleRef: ref } : {}) };
 }
 const square = (part: Part) => part.rectangular && width(part.bbox) === height(part.bbox);
 const gcd = (a: number, b: number): number => b ? gcd(b, a % b) : Math.abs(a);
@@ -202,20 +204,21 @@ type MarkerMove = { command: NativeCommand; x: number; y: number };
 function approachMobileMarker(state: MarkerField, moves: MarkerMove[], sites: Set<string>, press: NativeCommand): MarkerStep | null {
   const cycle = state.mobile?.cycle;
   if (!cycle) return null;
-  type Node = { at: NativePoint; phase: number; first: MarkerTravel | null };
-  const queue: Node[] = [{ at: state.at, phase: cycle.phase, first: null }];
+  type Node = { at: NativePoint; phase: number; first: MarkerTravel | null; turns: number };
+  const next = cycle.positions[(cycle.phase + 1) % cycle.positions.length]!;
+  const queue: Node[] = [{ at: state.at, phase: cycle.phase, first: null, turns: 0 }];
   const seen = new Set([key(state.at) + '/' + cycle.phase]);
   for (const node of queue) {
     const phase = (node.phase + 1) % cycle.positions.length;
     if (same(node.at, cycle.positions[node.phase]!) && same(node.at, cycle.positions[phase]!)) {
-      return { target: { point: node.at, kind: 'marker' }, followsMobile: true,
+      return { target: { point: node.at, kind: 'marker' }, followsMobile: true, mobileContact: { turns: node.turns, next },
         ...(node.first ?? { command: press, landing: null }) };
     }
     for (const move of moves) {
       const landing: NativePoint = [node.at[0] + move.x, node.at[1] + move.y], id = key(landing) + '/' + phase;
       if (!sites.has(key(landing)) || seen.has(id) || state.blocked.includes(edge(node.at, move.command.action_ref))) continue;
       seen.add(id);
-      queue.push({ at: landing, phase, first: node.first ?? { command: move.command, landing } });
+      queue.push({ at: landing, phase, turns: node.turns + 1, first: node.first ?? { command: move.command, landing } });
     }
   }
   return null;
@@ -344,6 +347,6 @@ export function retainMarkerStep(state: MarkerField, step: MarkerStep, result: R
     ...(state.scene.preparation ? { prepared: kind === 'prepared'
       ? { point: step.target.point, values: result.preparation, evidence: ref } : null } : {}),
     ...(state.scene.preparation && (modeChanges > 0 || state.tracksInitialPatrol)
-      ? { mobile: retainMobileMarker(kind === 'mode_changed' && state.tracksInitialPatrol ? { ...state, mobile: null } : state, rows, at) } : {}),
+      ? { mobile: retainMobileMarker(kind === 'mode_changed' && state.tracksInitialPatrol ? { ...state, mobile: null } : state, rows, at, ref) } : {}),
   };
 }

@@ -7,7 +7,7 @@ import { sicNeedId } from './need-identity.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { measureRuleSynthesis, readRuleSymbols, readRuleSynthesis, synthesizeRuleAssignments } from './rule-synthesis.ts';
-import { acquireRuleEdit, chooseRuleEdits, projectRuleEdit, type RuleEditor } from './rule-editing-plan.ts';
+import { acquireRuleEdit, chooseRuleEdits, projectRuleEdit, type RuleEditChoice, type RuleEditor } from './rule-editing-plan.ts';
 
 export const glyphEditingId = 'sic_glyph_editing';
 export const verifySequenceEditsId = 'sic_verify_sequence_edits';
@@ -52,6 +52,19 @@ function explainWordTarget(scene: Scene, index: number) {
   if (scene.derivation?.length !== 2) return result;
   const sources = scene.derivation[0]!.filter(use => use.outputStart < accepted.inputEnd && use.outputEnd > accepted.inputStart);
   return sources.length ? result + ` That part of the intermediate sequence comes from ${range(sources[0]!.inputStart, sources.at(-1)!.inputEnd)} of the fixed source.` : result;
+}
+
+function explainRuleProbe(choice: RuleEditChoice, focus: number, action: string) {
+  const probe = choice.probe;
+  if (!probe) return null;
+  if (probe.scope === 'control')
+    return `SIC is still learning the controls needed to build a table that turns the fixed source into the target. ${inputName(action)} is the first unmeasured command in its command order. Test it at ${ruleSide(focus)}.`;
+  const tested = ruleSide(probe.side), control = inputName(probe.command);
+  const purpose = probe.shortestTest
+    ? `As SIC looks for a table that turns the fixed source into the target, this is the shortest route it found to an unmeasured edit. It will test ${control} at ${tested}.`
+    : `To reach a table that matches the fixed example, SIC needs a change at ${tested} that it has yet to measure. It will test ${control} there.`;
+  return focus === probe.side && action === probe.command ? purpose
+    : `This command prepares the test at ${tested}. ${purpose}`;
 }
 
 function explainGlyphStep(before: WordState, expected: WordState | null, goal: readonly string[] | undefined,
@@ -274,11 +287,13 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
       ...(goalSequence ? { goal: goalSequence } : {}),
       steps: actions.map((item, i) => {
         const leg = ruleLegs[i], projected = leg?.after ?? expected;
-        const explanation = explainGlyphStep(leg?.before ?? current, projected, goalSequence, ruleSide, nextEdit(ruleLegs, i + 1), targetReason);
+        const prior = leg?.before ?? current;
+        const explanation = explainGlyphStep(prior, projected, goalSequence, ruleSide, nextEdit(ruleLegs, i + 1), targetReason);
+        const probeWhy = explainRuleProbe(choice, prior[1], item.action_ref);
         return { action: item, expected_after: projected,
           resolutionExplanation: i === 0 && ruleChoiceExplanation ? { ...explanation,
-            why: `${explanation.why} ${ruleChoiceExplanation.why}`, alternatives: ruleChoiceExplanation.alternatives,
-          } : explanation };
+            why: probeWhy ?? `${explanation.why} ${ruleChoiceExplanation.why}`, alternatives: ruleChoiceExplanation.alternatives,
+          } : probeWhy ? { ...explanation, why: probeWhy } : explanation };
       }),
       binding: { observation_ref: ref, level_epoch: epoch },
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
