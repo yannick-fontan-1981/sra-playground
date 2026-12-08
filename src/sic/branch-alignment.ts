@@ -161,6 +161,7 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
         : 'Select the next contributor in the projected layout';
     const evidence: [string, ...string[]] = [ref, ...new Set(local.evidence.filter(value => value !== ref))];
     let pointBinding = null;
+    let movesToPlacement = 0;
     if (launching) {
       const input = keys.find(key => !Object.hasOwn(controls, key));
       if (!input) return null;
@@ -174,6 +175,7 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
       moves.push({ positions, focused: current });
     } else {
       const walk = directedBranchWalk(layout, positions, current, placements[current]!);
+      movesToPlacement = walk?.length ?? 0;
       let at = positions[current]!;
       for (const step of walk?.slice(0, Math.min(remaining, maximumCommittedActions)) ?? []) {
         const key = keys.find(key => equal(controls[key], step));
@@ -194,21 +196,25 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
     const finalFlow = witness ? projectDirectedBranches(layout, placements, witness) : undefined;
     const deflection = witness?.deflection;
     const emission = witness?.emission;
-    const outletLocations = finalFlow ? [...finalFlow.served].map(i => location(layout.targets[i]!.opening)) : [];
     const flowReason = [
       ...(emission === undefined ? [] : [`After launch, the model starts a second flow at ${location(emission)}.`]),
-      ...(deflection ? [`The model sends flow from ${location(deflection.approach)} against the piece at ${location(deflection.obstacle)}, then toward ${deflection.exits.map(location).join(' and ')}.`] : []),
-      ...(outletLocations.length ? [`The completed arrangement projects arrivals at ${outletLocations.join(' and ')}.`] : []),
+      ...(deflection ? [`Flow is projected to meet this piece at ${location(deflection.obstacle)} and divert toward ${deflection.exits.map(location).join(' and ')}.`] : []),
+      ...(finalFlow?.served.size === layout.targets.length ? [`The completed arrangement is projected to reach all ${layout.targets.length} openings.`] : []),
     ].join(' ');
     const steps = actions.map((action, i) => {
       const projection = moving ? projectDirectedBranches(layout, moves[i]!.positions) : undefined;
       const landing = current === undefined ? undefined : moves[i]!.positions[current];
+      const toGo = movesToPlacement - i;
+      const following = order.length - 1;
+      const sequence = following > 0
+        ? `This placement leaves a route for the ${following} remaining ${following === 1 ? 'piece' : 'pieces'}.`
+        : 'This is the last placement before testing the flow.';
       const description = launching ? launchExplanation(layout.targets.length) : moving ? {
-        why: `Move the ${subject?.emitter ? 'marked bar' : subject?.turn ? 'corner' : 'straight bar'} toward its planned position at ${planned}. ${flowReason}`.trim(),
+        why: `The selected ${subject?.emitter ? 'marked bar' : subject?.turn ? 'corner' : 'straight bar'} can reach ${planned} in ${toGo} ${toGo === 1 ? 'move' : 'moves'}, including this one. ${sequence} ${flowReason}`.trim(),
         expected: projection && landing !== undefined
           ? `Check the moving piece at ${location(landing)}. If released from this arrangement, the modeled flow reaches ${projection.served.size} of ${layout.targets.length} openings. SIC continues preparing the layout before launch.`
           : 'Check the bar’s new position before projecting where the flow can go.',
-      } : { why: `Select the piece planned for ${planned}. ${flowReason}`.trim(),
+      } : { why: `Select the piece planned for ${planned}. ${sequence} ${flowReason}`.trim(),
         expected: 'Confirm that the selection moves to that piece while the arrangement stays fixed.' };
       return { action, expected_after: launching ? null : moves[i],
         resolutionExplanation: { ...description, evidence }, ...(pointBinding ? { point_binding: pointBinding } : {}) };

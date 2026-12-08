@@ -18,7 +18,7 @@ type Projection = { served: Set<number>; escaped: number; trace: number[] };
 export type DirectedBranchWitness = {
   piece: number;
   emission?: number;
-  deflection?: { approach: number; obstacle: number; exits: number[] };
+  deflection?: { obstacle: number; exits: number[] };
 };
 const key = (point: NativePoint) => point.join(',');
 
@@ -211,7 +211,7 @@ export function projectDirectedBranches(layout: Layout, positions: readonly numb
         advance(exit, turn ? sides[i]! : direction);
       }
       if (inspect && pending.length > earlierFronts) witness.deflection = {
-        approach: at, obstacle: next, exits: pending.slice(earlierFronts).map(front => front.at),
+        obstacle: next, exits: pending.slice(earlierFronts).map(front => front.at),
       };
     }
     fronts = pending;

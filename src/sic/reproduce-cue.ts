@@ -691,6 +691,9 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
     const lane = alignment && observedAimLane(rows, route, alignment.pose);
     const sample = cell && remoteCueSample(remote, cell);
     const preparingSize = remote.adaptation && !remote.adaptation.resized;
+    const launchRecipe = remote.adaptation?.shotRecipe ?? remote.example;
+    const requiredMarks = launchRecipe?.cells.length ?? remote.recipe.length;
+    const pattern = `The input pattern copies ${requiredMarks} marked ${requiredMarks === 1 ? 'square' : 'squares'} from the example.`;
     const resolutionExplanation = {
       aim: { why: alignment
         ? `The route needs a clear line to the inset at ${inset} before SIC can test the distant barrier at ${barrier}. In ${alignment.moves} ${alignment.moves === 1 ? 'move' : 'moves'}, the route reaches ${boardLocation(center(alignment.pose.box))} facing ${observedCommandLabel(alignment.pose.heading)?.toLowerCase()}.`
@@ -707,8 +710,12 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
         expected: 'Check that the selected cell changes and earlier selections stay in place.',
         ...(sample && cell ? { boardFocus: [{ label: 'Mark on the small example', box: sample }, { label: 'Matching input square', box: cell.box }],
           retainDecisionBoard: true } : {}) },
-      launch: { why: `The piece faces the inset at ${inset} and the copied pattern is ready for its last input. SIC tests whether the aimed effect clears the barrier at ${barrier}.`,
-        expected: 'Watch the effect travel to the inset and check whether the remote barrier disappears.' },
+      launch: { why: `The piece faces the inset at ${inset}. ${pattern} Send the effect and check whether it clears the barrier at ${barrier}.`,
+        expected: 'Watch the effect travel to the inset and check whether the remote barrier disappears.',
+        boardFocus: [{ label: 'Input panel holding the copied pattern', box: remote.panel },
+          ...(launchRecipe ? [{ label: 'Example pattern', box: launchRecipe.box }] : []),
+          { label: 'Inset to aim at', box: route.target }, { label: 'Distant barrier', box: route.barrier }],
+        retainDecisionBoard: true },
       exit: { why: 'The return already showed that the barrier cleared. This step advances through that opening toward the exit.',
         expected: 'Check the landing and whether the game advances at the framed exit.' },
       select: { why: remote.adaptation?.resized ? 'The narrower piece is ready. It now needs the input pattern that produces the aimed effect.'

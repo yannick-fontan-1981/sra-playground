@@ -21,8 +21,9 @@ type Move = { position: Position; input: string; click?: NativePoint };
 type RoomRoute = { position: Position; moves: Move[] };
 type OpeningPlan = { first: Move; end: Position; commands: number };
 type RoomCrossing = { before: NativePoint; after: NativePoint; projected: NativePoint };
+type RoomClearance = { room: number; footprint: NativeBox; conflict: NativeBox };
 type Proposal = NativeProposal & { local: State; move: Move; needId: string; attempt: string;
-  crossing?: RoomCrossing; clearedRouteCell?: NativePoint; movedRouteWall?: { before: NativePoint; after: NativePoint } };
+  crossing?: RoomCrossing; clearedRouteCell?: NativePoint; movedRouteWall?: { before: NativePoint; after: NativePoint }; clearance?: RoomClearance };
 
 const key = (p: NativePoint) => p.join(',');
 const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
@@ -406,8 +407,25 @@ function wallRemovedFromRoute(layout: Layout, before: Position, move: Move, path
   return wall && centerOfCell(layout, wall);
 }
 
+function clearanceForLaterRoom(layout: Layout, position: Position, route: readonly Move[]) {
+  const current = route[0];
+  if (!current || !roomMovement(position, current)) return undefined;
+  const selected = current.position.selected, room = layout.rooms[selected]!;
+  const before = boxFor(layout, position, selected), after = boxFor(layout, current.position, selected);
+  for (const candidate of route.slice(1)) {
+    if (!same(candidate.position.rooms[selected]!, current.position.rooms[selected]!)) return undefined;
+    const other = candidate.position.selected;
+    if (other === selected || layout.rooms[other]!.parent !== room.parent || candidate.click) continue;
+    const footprint = boxFor(layout, candidate.position, other);
+    if (!intersects(before, footprint) || intersects(after, footprint)) continue;
+    const conflict: NativeBox = [Math.max(before[0], footprint[0]), Math.max(before[1], footprint[1]),
+      Math.min(before[2], footprint[2]), Math.min(before[3], footprint[3])];
+    return { room: other, footprint, conflict };
+  }
+}
+
 function describeRoomReturn(proposal: Proposal, first: NativeRows, second: NativeRows) {
-  const { local: { layout, position }, move, crossing, clearedRouteCell, movedRouteWall } = proposal;
+  const { local: { layout, position }, move, crossing, clearedRouteCell, movedRouteWall, clearance } = proposal;
   const { pitch } = layout, selected = move.position.selected, room = layout.rooms[selected]!;
   const focus: NativeBoardFocus[] = [];
   const pixel = (rows: NativeRows, [x, y]: NativePoint) => rows[y]?.[x];
@@ -446,6 +464,10 @@ function describeRoomReturn(proposal: Proposal, first: NativeRows, second: Nativ
     statements.push(`The wall section moved from ${boardPixelLocation(...movedRouteWall.before)} to ${boardPixelLocation(...movedRouteWall.after)}. The planned route still needs additional room moves.`);
     focus.push({ label: 'Wall section before the move', box: cellAtSite(movedRouteWall.before, pitch) },
       { label: 'Same wall section after the move', box: cellAtSite(movedRouteWall.after, pitch) });
+  } else if (clearance) {
+    const other = layout.rooms[clearance.room]!;
+    statements.push(`The moved room cleared the overlap at ${boardPixelLocation(clearance.conflict[0], clearance.conflict[1])} with the planned footprint of the ${other.width} × ${other.height} room.`);
+    focus.push({ label: 'Area cleared for the later room', box: clearance.conflict });
   }
   const sourceBefore = sourceSite(layout, position), sourceAfter = sourceSite(layout, move.position);
   if (!same(sourceBefore, sourceAfter) && crossAt(first, sourceBefore) && crossAt(second, sourceAfter)
@@ -530,6 +552,10 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
       const shift = sub(move.position.rooms[selected]!, position.rooms[selected]!);
       const movedRouteWall = blockedRouteCell ? { before: blockedRouteCell,
         after: add(blockedRouteCell, [shift[0] * p, shift[1] * p]) } : undefined;
+      const clearance = !crossing && !clearedRouteCell && !movedRouteWall && route
+        ? clearanceForLaterRoom(layout, position, route) : undefined;
+      const laterRoom = clearance ? layout.rooms[clearance.room] : undefined;
+      const laterOpening = end && clearance && projectedConnection(layout, end, [clearance.room])?.passage?.opening;
       const placement = `${immediate ? 'The shortest modeled route uses' : 'The retained route has'} ${commands} ${commands === 1 ? 'command' : 'commands'} to align the openings.`;
       const reachesOpening = nextOpening && projectedOpening && same(nextOpening, projectedOpening);
       const openingName = openingRoom === selected ? 'the room’s opening' : 'an opening in a room it carries';
@@ -538,7 +564,9 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
         : ` This moves ${openingName} to ${boardPixelLocation(...nextOpening)}. The projected passage uses it at ${boardPixelLocation(...projectedOpening)} after the remaining moves.`);
       const routeEffect = openingMove || (clearedRouteCell
         ? ` This moves a wall away from ${boardPixelLocation(...clearedRouteCell)}, a cell on the projected passage.`
-        : movedRouteWall ? ` The projected passage needs the wall at ${boardPixelLocation(...movedRouteWall.before)} out of the way. This step shifts that wall section to ${boardPixelLocation(...movedRouteWall.after)}.` : '');
+        : movedRouteWall ? ` The projected passage needs the wall at ${boardPixelLocation(...movedRouteWall.before)} out of the way. This step shifts that wall section to ${boardPixelLocation(...movedRouteWall.after)}.`
+          : clearance && laterRoom ? ` This clears the space at ${boardPixelLocation(clearance.conflict[0], clearance.conflict[1])} needed by the ${laterRoom.width} × ${laterRoom.height} room later in the route.${laterOpening
+            ? ` The passage uses that room’s opening at ${boardPixelLocation(...laterOpening)}.` : ''}` : '');
       const selectionGoal = projectedOpening
         ? ` The projected passage uses its opening at ${boardPixelLocation(...projectedOpening)}.` : '';
       const why = move.click ? `The route needs to move the ${room.width} × ${room.height} room separately from its enclosing room. Select it before moving its walls.${selectionGoal} ${placement}`
@@ -558,16 +586,20 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
                 : 'This placement fits the enclosing room. SIC found a shortest connection starting with the chosen command.' };
       }) : undefined;
       const focus = currentOpening ? { label: 'Opening used by the projected passage, at its current position', box: cellAtSite(currentOpening, p) }
-        : clearedRouteCell || movedRouteWall ? { label: 'Wall currently on the projected passage', box: cellAtSite(clearedRouteCell || movedRouteWall!.before, p) } : undefined;
+        : clearedRouteCell || movedRouteWall ? { label: 'Wall currently on the projected passage', box: cellAtSite(clearedRouteCell || movedRouteWall!.before, p) }
+          : clearance ? { label: 'Overlap with the later room’s footprint', box: clearance.conflict } : undefined;
       const expectedSite = nextOpening ? ` Check whether the opening reaches ${boardPixelLocation(...nextOpening)}.`
         : clearedRouteCell ? ` Check whether the wall clears ${boardPixelLocation(...clearedRouteCell)}.`
-          : movedRouteWall ? ` Check for the moved wall section at ${boardPixelLocation(...movedRouteWall.after)}.` : ' Check the new alignment of its openings.';
+          : movedRouteWall ? ` Check for the moved wall section at ${boardPixelLocation(...movedRouteWall.after)}.`
+            : clearance ? ` Check the room clears the overlap at ${boardPixelLocation(clearance.conflict[0], clearance.conflict[1])}.`
+              : ' Check the new alignment of its openings.';
       const choice = direction && alternatives?.every(item => item.applicability === 'inapplicable')
         ? ` ${publicActionLabels[move.input]} is the only usable shift of this room from its current position.` : '';
       return {
         status: 'proposed', kind: family, local, move, needId: need.id, attempt: positionKey(position) + '/' + positionKey(move.position),
         ...(crossing ? { crossing } : {}), ...(clearedRouteCell ? { clearedRouteCell } : {}),
         ...(movedRouteWall ? { movedRouteWall } : {}),
+        ...(clearance ? { clearance } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, expected_after: move.position.rooms, resolutionExplanation: { why: why + choice,
           ...(projection ? { projectedPaths: projection.projectedPaths } : {}),
