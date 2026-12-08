@@ -183,6 +183,18 @@ test('line search preserves completed exact results with one request-wide node a
   assert.deepEqual(board, before);
 });
 
+test('line search can expose the strongest reply without changing scores or the work allowance', () => {
+  const board = [['.', 'x', '.'], ['o', 'o', '.'], ['.', 'x', '.']];
+  const [ordinary, summary] = searchLines(board, 'x', 'o', '.', 3, null, 0, 4);
+  const [explained, explainedSummary] = searchLines(board, 'x', 'o', '.', 3, null, 0, 4,
+    { maxNodes: summary.nodes, includeReplyWitness: true });
+  const corner = explained.find(({ point }) => point[0] === 0 && point[1] === 0);
+  assert.deepEqual(corner?.strongest_reply, [2, 1]);
+  assert.equal(corner?.reply_forecast, 'other_line');
+  assert.deepEqual(explained.map(({ strongest_reply, reply_forecast, ...placement }) => placement), ordinary);
+  assert.deepEqual(explainedSummary, summary);
+});
+
 test('line search deadline interruption never returns a partial ranking and malformed budgets fail explicitly', () => {
   const board = [[0, 0, 0], [0, 6, 0], [7, 0, 0]];
   assert.throws(() => searchLines(board, 6, 7, 0, 3, 1, 1, 4, { deadlineMs: 0, now: () => 0 }), (error: unknown) => {
