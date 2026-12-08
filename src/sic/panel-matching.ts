@@ -80,10 +80,12 @@ function describePanelOutputReturn(outputs: readonly PanelOutput[], before: Scen
     const actual = colorName(returned.material, palette);
     const prior = panel.material === null ? '' : ` after showing ${colorName(panel.material, palette)}`;
     const text = `${label} shows ${actual} material${prior}${returned.material === output.value ? ', as expected' : ` (expected ${expected})`}.`;
-    const focus = [panel, returned].flatMap((panelState, stage) => {
+    const sites = [panel, returned].flatMap(panelState => {
       const material = panelState.cells.find(cell => cell.col === 0 && cell.solid && cell.outline !== null);
-      return material ? [{ label: `${label} material ${stage === 0 ? 'before' : 'after'} the turn`, box: material.bbox }] : [];
+      return material ? [material.bbox] : [];
     });
+    const focus = sites.length ? [{ label: `${label} selected material before and after the turn`,
+      box: encloseReturnRegions(sites[0]!, sites.slice(1)) }] : [];
     return [{ text, focus }];
   });
   return { text: details.map(item => item.text).join(' '), focus: details.flatMap(item => item.focus) };
