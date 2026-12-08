@@ -43,6 +43,7 @@ const directions = [['ACTION1', 0, -1], ['ACTION2', 0, 1], ['ACTION3', -1, 0], [
 const localCommand = 'ACTION5';
 const column = (grid: Grid, cell: number) => cell % grid.width;
 const row = (grid: Grid, cell: number) => Math.floor(cell / grid.width);
+const fieldLocation = (grid: Grid, cell: number) => `row ${row(grid, cell) + 1}, column ${column(grid, cell) + 1}`;
 const distance = (grid: Grid, a: number, b: number) => Math.abs(column(grid, a) - column(grid, b)) + Math.abs(row(grid, a) - row(grid, b));
 const inside = (grid: Grid, at: number) => column(grid, at) > 0 && column(grid, at) < grid.width - 1
   && row(grid, at) > 0 && row(grid, at) < grid.height - 1;
@@ -483,17 +484,18 @@ function routeMotive(scene: Scene, memory: Memory, choice: Choice) {
     case 'contain': {
       if (choice.toggle) return 'The cursor now shares a square with the interfering piece. Closing this square tests whether that piece can be held out of the route.';
       const competing = choice.rival?.id === memory.intercept
-        ? 'The piece selected for interception is still moving.'
-        : 'This piece, or its next-position mark, is the first conflict on the near part of the route toward the outline.';
+        ? 'SIC continues the interception of the same rival.'
+        : 'This rival or its next-position mark is the first conflict on the near part of the route toward the outline.';
       const point = choice.rival?.cue === choice.target
-        ? 'The announced square is as close to the cursor as the piece itself or closer.'
-        : 'The cursor approaches the piece where it is visible now.';
+        ? `Its announced square at ${fieldLocation(grid, choice.target)} is as close to the cursor as the rival or closer.`
+        : choice.rival?.cue != null ? `Its current square at ${fieldLocation(grid, choice.target)} is the closer interception point.`
+          : `SIC approaches its visible square at ${fieldLocation(grid, choice.target)} and checks again for a change of position.`;
       return `${competing} ${point}`;
     }
     case 'divert': return 'A side branch appears before the blocked square on the selected route. The cursor can reach it at least as quickly as the wall. Closing the branch first tests whether the marked piece will continue toward the outline.';
     case 'open': return choice.basis?.kind === 'heading'
-      ? 'A wall blocks the continuation of the marked piece’s observed heading. The current rival markers leave the nearby route clear, so SIC attempts to open the way.'
-      : 'SIC compares corridors to the outline, favoring the visible rail and routes with fewer walls. This is the first wall along the selected corridor.';
+      ? `The wall at ${fieldLocation(grid, choice.target)} blocks the marked piece’s observed heading. The rival markers leave the nearby route clear, so SIC attempts to open the way.`
+      : `SIC compares corridors to the outline, favoring the visible rail and routes with fewer walls. The first wall on the selected corridor is at ${fieldLocation(grid, choice.target)}.`;
     case 'accompany': {
       const distanceToExit = distance(grid, choice.actor, scene.exit);
       const tied = neighbors(grid, scene.actor).filter(({ cell }) => cell !== scene.cue && cell !== scene.carrier
@@ -554,7 +556,18 @@ function observedRouteReturn(scene: Scene, next: Scene, choice: Choice, grid: Gr
   const motion = next.carrier === scene.carrier ? 'The marked piece stayed in place.'
     : next.carrier === scene.cue ? 'The marked piece moved to its announced square.'
       : `The marked piece moved to row ${row(grid, next.carrier) + 1}, column ${column(grid, next.carrier) + 1}.`;
-  if (!choice.toggle) return `${next.actor === choice.actor ? 'The cursor reached its next planned square.' : 'The cursor ended away from the proposed square.'} ${motion}`;
+  if (!choice.toggle) {
+    const landing = `The cursor reached ${fieldLocation(grid, next.actor)}.`;
+    const rival = choice.rival && next.rivals.find(piece => piece.id === choice.rival!.id);
+    if (choice.kind === 'contain' && rival) {
+      const position = fieldLocation(grid, rival.cell);
+      const response = rival.cell === choice.rival!.cell ? `The rival stayed at ${position}.` : `The rival moved to ${position}.`;
+      const cue = rival.cue === null ? '' : ` Its marker now points to ${fieldLocation(grid, rival.cue)}.`;
+      return `${landing} ${response}${cue} SIC checks its position again before trying containment.`;
+    }
+    if (choice.kind === 'open') return `${landing} The wall at ${fieldLocation(grid, choice.target)} ${next.walls.includes(choice.target) ? 'is still in place; opening it is the next test' : 'is now open'}.`;
+    return `${landing} ${motion}`;
+  }
   if (choice.kind === 'contain' || choice.kind === 'cage_interceptor') {
     const rival = next.rivals.find(piece => piece.id === choice.rival?.id && piece.cell === choice.target);
     if (rival) return `${rival.cue === null ? 'The rival stayed in the target square and no next-position mark was visible.'
@@ -758,6 +771,16 @@ export function createSicObservedRouteIntervention(): NativeFamily<Proposal> & {
           { label: 'Cursor after the move', box: cellBox(grid, next.actor) }];
         if (next.carrier !== scene.cue && next.carrier !== scene.carrier)
           focus.push({ label: 'Marked piece’s observed arrival', box: cellBox(grid, next.carrier) });
+        const witness = observedTrackedRegions(frames, second, focus);
+        return { events: [], reviewEvidence: observedRouteReturn(scene, next, choice, grid, verified),
+          ...(witness ? { resolutionAnimation: witness } : {}) };
+      }
+      if (!choice.toggle && (choice.kind === 'contain' || choice.kind === 'open')) {
+        const { grid } = memory;
+        const rival = choice.rival && next.rivals.find(piece => piece.id === choice.rival!.id);
+        const focus = [{ label: 'Cursor at return', box: cellBox(grid, next.actor) },
+          { label: choice.kind === 'open' ? 'Wall targeted by the approach' : 'Proposed interception square', box: cellBox(grid, choice.target) },
+          ...(rival && rival.cell !== choice.target ? [{ label: 'Observed rival position', box: cellBox(grid, rival.cell) }] : [])];
         const witness = observedTrackedRegions(frames, second, focus);
         return { events: [], reviewEvidence: observedRouteReturn(scene, next, choice, grid, verified),
           ...(witness ? { resolutionAnimation: witness } : {}) };
