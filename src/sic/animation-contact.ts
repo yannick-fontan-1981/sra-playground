@@ -78,8 +78,9 @@ function regulatedExplanation(choice: RegulatedChoice, witness: CurveWitness, ob
   const { strategy, count, projected } = choice;
   const target = position(center(choice.peer));
   const aim = projected ? position(projected) : 'this aim';
-  const lastAim = witness.unconfirmedAim;
-  const earlierImage = lastAim?.count === count && witness.animatedTrial?.epoch === observation.level_epoch
+  const trial = witness.animatedTrial;
+  const lastAim = trial?.aim;
+  const earlierImage = lastAim?.count === count && trial?.epoch === observation.level_epoch
     ? `The animation from the aim at ${position(lastAim.point)} showed motion and left contact with the target unverified.` : '';
   const descriptions: Record<RegulatedChoice['strategy'], string> = {
     measure_trajectory_adjustment: `The gauge is filled to ${count} pixels. Test an available input to see whether it changes this setting independently of the pieces.`,

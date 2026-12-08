@@ -61,7 +61,8 @@ function reviewHeldReception(local: ReceptionActivation, step: ReceptionActivati
   const measured = request ? measureReceptionService(rows) as Scene | null : null;
   const counterparts = measured?.counterparts.filter(body => body.request_bbox.every((value, i) => value === request![i])) ?? [];
   const peer = counterparts.length === 1 ? counterparts[0]!.body_bbox : undefined;
-  const reviewEvidence = peer ? inside(support, peer)
+  const presentAtSupport = peer && inside(support, peer);
+  const reviewEvidence = peer ? presentAtSupport
     ? `The shape matching the request is visible on the landing site at ${boardPixelLocation(...step.target)}.`
     : `The shape matching the request is visible at ${boardPixelLocation(peer[0], peer[1])}, away from the landing site.`
     : 'The arrival of the piece shown in the request remains unverified in this return.';
@@ -69,7 +70,10 @@ function reviewHeldReception(local: ReceptionActivation, step: ReceptionActivati
     ...(request ? [{ label: 'Visible request', box: request }] : []),
     ...(peer ? [{ label: 'Shape matching the request', box: peer }] : [])];
   const resolutionAnimation = observedTrackedRegions(frames, rows, focus);
-  return { reviewEvidence, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+  return { reviewEvidence, ...(presentAtSupport ? {} : {
+    resolutionFinding: { verdict: 'undecided' as const,
+      observed: `The controlled piece stayed at ${boardPixelLocation(...step.target)}. ${reviewEvidence}` },
+  }), ...(resolutionAnimation ? { resolutionAnimation } : {}) };
 }
 
 function receptionArrival(first: NativeRows, frames: readonly NativeRows[], layout: { pitch: number; cells: NativePoint[]; background: number },

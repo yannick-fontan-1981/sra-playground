@@ -538,8 +538,10 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
             ...(downstream ? [{ label: 'Downstream compartment that also changed', box: downstream }] : []),
             ...(outletBox && returnedOutlet ? [{ label: 'Outlet compared after the same command', box: outletBox }] : []),
           ]);
-          return { events: [], reviewEvidence: [observation, unresolvedBatch, downstreamObservation, outletObservation].filter(Boolean).join(' '),
-          ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+          const observed = [observation, unresolvedBatch, downstreamObservation, outletObservation].filter(Boolean).join(' ');
+          return { events: [], reviewEvidence: observed,
+            ...(unresolvedBatch ? { resolutionFinding: { verdict: 'undecided' as const, observed } } : {}),
+            ...(resolutionAnimation ? { resolutionAnimation } : {}) };
         }
       }
       return { events: [] };

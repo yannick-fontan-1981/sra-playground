@@ -217,6 +217,7 @@ function contactReturn(trial: Experiment['contactProject'], result?: string) {
   const { step } = trial;
   const position = (cell: number) => `row ${Math.floor(cell / trial.width) + 1}, column ${cell % trial.width + 1}`;
   const landing = position(step.to);
+  if (result === 'unresolved_subject' && step.passenger && step.placed !== undefined) return `The position of the controlled piece and the projected arrival of the other piece at ${position(step.placed)} remain unverified in this return.`;
   if (result === 'movement_refuted') return `The return leaves the planned arrival of the controlled piece at ${landing} unconfirmed.`;
   if (result === 'new_support_entered') return `The controlled piece reached the prepared tile at ${landing} after the earlier displacement.`;
   if (result === 'approach_verified' || result === 'arrived_to_investigate') return `The controlled piece reached the predicted position at ${landing}.`;
@@ -227,6 +228,7 @@ function contactReturn(trial: Experiment['contactProject'], result?: string) {
     return `The controlled piece reached ${landing} and one fewer part was matched after contact at the boundary. The plan still calls for testing support at ${target}.`;
   }
   if (result === 'contact_effect_refuted') return `The controlled piece reached ${landing}. The predicted change to the part at ${target} remains unconfirmed.`;
+  if (result === 'passenger_transfer_refuted' && step.passenger) return `The controlled piece ${step.from === step.to ? 'stayed' : 'was observed'} at ${landing}. The return leaves the other piece’s transfer from ${position(step.passenger.source)} to ${target} unverified.`;
   if (result === 'passenger_transfer_observed' && step.passenger) return `The tracked part left ${position(step.passenger.source)} and reached ${target} while the controlled piece stayed at ${landing}.`;
   return undefined;
 }
@@ -685,7 +687,8 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
     cmd: NativeCommand,
     rows: NativeRows,
     next: NativeRows,
-    x?: Experiment
+    x?: Experiment,
+    observeContactReturn?: (result: string) => void,
   ) {
     workingMemory();
     enter(b);
@@ -770,6 +773,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       if(followMarkedPose)cursor.followMarkedPose=true;
     }
     const frontierResult=x?.contactProject ? recordFrontierContact(m.contactFrontier??=newContactMemory(),learning,b,a,rows,next,x.contactProject) : undefined;
+    if (frontierResult) observeContactReturn?.(frontierResult);
     if(limits && m.contactFrontier?.inheritedSupports?.length) {
       const trial=x?.contactProject;
       if(!trial || frontierResult==='movement_refuted' || frontierResult==='contact_effect_refuted')
@@ -1116,15 +1120,19 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
         const boundary = b.level_epoch !== a.level_epoch || a.levels_completed > b.levels_completed;
         const arrived = preparedStance(p.experiment, i, a, next, true);
         const matched = walkingReturn(step, first, next, arrived);
+        const contact = p.experiment.contactProject;
+        const target = contact && !contact.acquired ? contact.project.steps[i]?.to : undefined;
+        const square = contact && target !== undefined
+          ? `row ${Math.floor(target / contact.width) + 1}, column ${target % contact.width + 1}` : undefined;
         let observed: string | undefined;
         if (!boundary && !matched) {
-          const contact = p.experiment.contactProject;
-          const target = contact && !contact.acquired ? contact.project.steps[i]?.to : undefined;
-          const square = contact && target !== undefined
-            ? `row ${Math.floor(target / contact.width) + 1}, column ${target % contact.width + 1}` : undefined;
           const review = b.state === a.state ? reviewInterruptedWalk(step, first, next, arrived, square) : undefined;
           observed = review?.observed ?? describeInterruptedWalk(arrived, square);
           if (review?.focus) interruptedWalks.set(p, { ref: a.observation_ref, focus: review.focus });
+        } else if (!boundary && square && contact?.project.purpose === 'reach_goal') {
+          const { site } = contact.project;
+          const destination = `row ${Math.floor(site / contact.width) + 1}, column ${site % contact.width + 1}`;
+          observed = `The controlled piece reached ${square}.${target !== site ? ` The mark at ${destination} remains ahead.` : ''}`;
         }
         return { matched: boundary || matched, seal_prefix: boundary || !matched,
           reason: boundary ? 'official_boundary' : matched ? 'walk_confirmed' : 'walk_observation_changed',
@@ -1143,7 +1151,8 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
     record(b, a, c, r, n, p, index, frames) {
       const trial=p.walkingSeries||p.spatialSeries?preparedExperimentAt(p.experiment,index,b):p.experiment;
       const configurationReview = reviewConfigurationTrial(trial.configurationTrial, m.configurations, b, a, r, n, frames);
-      const outcome = acquire(b, a, c, r, n, trial);
+      let contactOutcome: string | undefined;
+      const outcome = acquire(b, a, c, r, n, trial, result => { contactOutcome = result; });
       const proof = m.contactFrontier?.deadlock;
       const localFinding = outcome && trial.localCapacity && a.level_epoch === b.level_epoch
         && a.state === b.state && a.levels_completed === b.levels_completed ? localComparisonFindings[outcome.result] : undefined;
@@ -1171,7 +1180,16 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
             reviewEvidence: `The animation shows the tracked piece move onto the indicated position at ${previewPosition(preview.indicated)}.` } : undefined)
         : undefined);
       const relationReturn = !completion && trial.localCapacity ? observeSharedTrialReturn(b, a, c, r, n) : undefined;
-      const frontierReturn = b.state === a.state && b.level_epoch === a.level_epoch ? contactReturn(trial.contactProject, outcome?.result) : undefined;
+      const frontierReturn = b.state === a.state && b.level_epoch === a.level_epoch
+        ? contactReturn(trial.contactProject, contactOutcome ?? outcome?.result) : undefined;
+      const transfer = frontierReturn ? trial.contactProject : undefined;
+      const { passenger, placed, to } = transfer?.step ?? {};
+      const contactImage = transfer && passenger && placed !== undefined && to !== undefined
+        ? observedTrackedRegions(frames ?? [], n, [
+          { label: 'Expected position of the controlled piece', box: contactCellBox(transfer, to) },
+          { label: 'Starting position of the other piece', box: contactCellBox(transfer, passenger.source) },
+          { label: 'Projected position of the other piece', box: contactCellBox(transfer, placed) },
+        ]) : undefined;
       const fallbackReturn = relationReturn ?? localFinding?.observed ?? measuredFinding?.observed
         ?? baselineFinding?.observed ?? selectionFinding?.observed ?? frontierReturn;
       const previewReaction = !completion && !configurationReview && !fallbackReturn && preview && observeWinningPreviewReaction(preview, b, a, r, n, frames);
@@ -1205,7 +1223,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
           ?? showMechanismComparison(outcome?.mechanism, a, n, frames)
           ?? (outcome?.mobilityProbe && showMobilityReturn(outcome.mobilityProbe, b, a, r, n, frames))
           ?? (outcome?.witnessedPreview && showRefutedPreview(outcome.witnessedPreview, b, a, n, frames)) : undefined)
-        ?? selectionImage ?? baselineImage ?? walkingImage ?? frontierImage;
+        ?? selectionImage ?? baselineImage ?? walkingImage ?? contactImage ?? frontierImage;
       return {
         ...(completion ? { ...completion, reviewEvidence: completion.reviewEvidence
           + (reached && route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') }

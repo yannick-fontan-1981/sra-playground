@@ -238,7 +238,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   recheck: { until: number; evidence: readonly string[] } | null };
 type Proposal = NativeProposal & { walkingSeries?:BoundWalkingStep[]; walkingMark?: NativePoint; source: string; candidates: string[]; expected?: string; selectedBox?: NativeBox;
   replayedInput?: { test: string; setupCommands: number };
-  rankedTravel?: { grid: ObservedTravel['grid']; actor: string; target: NativePoint };
+  rankedTravel?: { grid: ObservedTravel['grid']; actor: string; target: NativePoint; test?: 'control' | 'direction' };
   repeatedProbe?: { target: NativeBox; kind: 'marker' | 'rectangle'; comparison?: NativeBox };
   contextProbe?: { terrain?: NativeBox; actor?: NativeBox };
   landingOutline?: LandingOutline;
@@ -1762,8 +1762,12 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(transport?.bridge ? { bridgeTarget: { tool: transport.motion.tool, target: transport.bridge.target } } : {}),
         ...(opening ? { accessGoal: opening.goal } : {}),
         ...(frontier.first?.destination ? { expected: frontier.first.destination } : {}),
-        ...(frontier === travelFrontier && travel && 'rankedContact' in travel && travel.rankedContact && local.travel?.actor
-          ? { rankedTravel: { grid: local.travel.grid, actor: local.travel.actor, target: travel.target } } : {}),
+        ...(frontier === travelFrontier && travel && local.travel?.actor && (
+          'rankedContact' in travel && travel.rankedContact || travel.purpose === 'switch'
+          || travel.purpose === 'contact' && /^ACTION[1-4]$/.test(command.action_ref) && !local.travel.moves[command.action_ref])
+          ? { rankedTravel: { grid: local.travel.grid, actor: local.travel.actor, target: travel.target,
+            ...(travel.purpose === 'switch' ? { test: 'control' as const }
+              : !local.travel.moves[command.action_ref] ? { test: 'direction' as const } : {}) } } : {}),
         ...(frontierTest && comparisonExplanation && resolutionExplanation === comparisonExplanation
           ? { replayedInput: { test: frontierTest, setupCommands: frontier.depth - 1 } } : {}),
         steps: (coverageExplanation && steps ? steps.map(step => ({ ...step, resolutionExplanation: coverageExplanation })) : steps)
@@ -2556,7 +2560,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ? `The solid piece left ${panelPosition(reflected.source)} and a patterned foothold appeared at ${panelPosition(reflected.landing)}. Both positions lie ${reflected.distance} ${reflected.distance === 1 ? 'cell' : 'cells'} from the same diagonal piece on perpendicular lines.`
         : fallbackObservation ?? (!proposal.coveragePullSeries ? coverageReturn?.observed : undefined);
       const rankedTravel = !reviewEvidence && !scored && before.level_epoch === after.level_epoch && before.state === after.state && proposal.rankedTravel
-        ? reviewRankedTravel(proposal.rankedTravel.grid, proposal.rankedTravel.actor, proposal.rankedTravel.target, rows, afterRows, frames ?? [])
+        ? reviewRankedTravel(proposal.rankedTravel.grid, proposal.rankedTravel.actor, proposal.rankedTravel.target, rows, afterRows, frames ?? [], proposal.rankedTravel.test)
         : undefined;
       if (rankedTravel) reviewEvidence = rankedTravel.reviewEvidence;
       if (proposal.panel && action.startsWith('ACTION6:')) {

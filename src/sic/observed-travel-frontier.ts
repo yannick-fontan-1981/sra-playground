@@ -286,20 +286,35 @@ export function observedTravelActor(travel: ObservedTravel | undefined, rows: Na
 }
 
 export function reviewRankedTravel(grid: Grid, actor: string, target: NativePoint, before: NativeRows, after: NativeRows,
-  frames: readonly NativeRows[]) {
-  const starts = read(before, grid).pieces, arrivals = read(after, grid).pieces;
-  if (starts.length !== 1 || starts[0] !== actor || arrivals.length !== 1) return;
-  const arrival = arrivals[0]!, tested = key(target);
-  const movement = actor === arrival ? `The controlled piece stayed at ${travelSquare(grid, point(actor))}.`
-    : `The controlled piece moved from ${travelSquare(grid, point(actor))} to ${travelSquare(grid, point(arrival))}.`;
-  const contact = arrival === tested ? ' It reached the planned test square.'
-    : ` The planned test square at ${travelSquare(grid, target)} is still ahead.`;
+  frames: readonly NativeRows[], test?: 'control' | 'direction') {
+  const initial = read(before, grid), returned = read(after, grid);
+  const { pieces: starts } = initial, { pieces: arrivals } = returned;
+  const left = starts.filter(piece => !arrivals.includes(piece));
+  const entered = arrivals.filter(piece => !starts.includes(piece));
+  const single = starts.length === 1 && starts[0] === actor && arrivals.length === 1;
+  const arrival = single ? arrivals[0] : test && left.length === 1 && left[0] === actor && entered.length === 1 ? entered[0] : undefined;
+  if (!arrival && !test) return;
+  const tested = key(target);
+  const movement = arrival === actor ? `The controlled piece stayed at ${travelSquare(grid, point(actor))}.`
+    : arrival ? `The controlled piece moved from ${travelSquare(grid, point(actor))} to ${travelSquare(grid, point(arrival))}.`
+      : 'The controlled piece’s returned position remains unverified.';
+  const contact = test === 'direction' ? '' : arrival === tested ? ' It reached the planned test square.'
+    : ` The planned destination is at ${travelSquare(grid, target)}.`;
+  const open = test === 'control' ? [...initial.cells].flatMap(([position, pixels]) => {
+    const now = returned.cells.get(position);
+    return now && !starts.includes(position) && !arrivals.includes(position)
+      && dominant(pixels, grid.ink) !== grid.floor && dominant(now, grid.ink) === grid.floor ? [point(position)] : [];
+  }).sort((a, b) => distance(a, target) - distance(b, target)) : [];
+  const floor = open[0];
+  const access = floor ? ` The square at ${travelSquare(grid, floor)} took on the mapped floor color. Entry remains a separate test.`
+    : test === 'control' && arrival !== tested ? ' A newly open square on the route remains unverified.' : '';
   const box = ([x, y]: NativePoint): NativeBox => [x, y, x + grid.pitch - 1, y + grid.pitch - 1];
   const focus = [{ label: 'Starting position', box: box(point(actor)) },
-    ...(actor !== arrival ? [{ label: 'Observed arrival', box: box(point(arrival)) }] : []),
-    ...(arrival !== tested ? [{ label: 'Planned test square', box: box(target) }] : [])];
+    ...(arrival && actor !== arrival ? [{ label: 'Observed arrival', box: box(point(arrival)) }] : []),
+    ...(test !== 'direction' && arrival !== tested ? [{ label: 'Planned test square', box: box(target) }] : []),
+    ...(floor ? [{ label: 'Square with newly visible floor color', box: box(floor) }] : [])];
   const animation = observedTrackedRegions(frames, after, focus);
-  return { reviewEvidence: movement + contact, animation };
+  return { reviewEvidence: movement + contact + access, animation };
 }
 
 export function observeTravel(previous: ObservedTravel | undefined, before: NativeRows, after: NativeRows,
@@ -481,7 +496,7 @@ export function chooseTravelTrial(state: ObservedTravel | undefined, rows: Nativ
     const comparison = runner ? ` The total is ${active.score}, compared with ${runner.score} at ${position(point(runner.cell))}, the next-ranked candidate.${runner.score === active.score
       ? ' SIC keeps the first candidate found when scores tie.' : ''}` : '';
     const why = active.first === switchCommand
-      ? `The measured effect of this control offers a route toward ${destination}.`
+      ? `The measured effect of this control offers a route toward ${destination}. The return can show a changed passage or a new position for the controlled piece.`
       : active.goal
         ? `The measured directions give a route to the visible mark at ${destination}. A reachable mark takes priority over testing an unconfirmed landing.`
         : `SIC chooses ${destination} as the next place to test. ${score}${comparison}`;
