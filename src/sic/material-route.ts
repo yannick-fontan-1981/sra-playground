@@ -571,11 +571,21 @@ export function createSicVerifyConnectedRoute(family = verifyConnectedRouteId): 
         ...(guard || local.pendingContact ? { pendingContact } : {}),
         ...(revealed ? { removals: [...(local.removals ?? []).slice(-7), revealed] } : {}),
         stopped: !next || (delta.some(Boolean) && !moved) || !matched };
-      if (revealed) return { events: [], reviewEvidence: 'The covered tile became visible when the controlled piece left. It shows the same open surface as the surrounding route.' };
+      if (revealed && next && local.pendingContact) {
+        const exposed = local.pendingContact.guard.bbox;
+        const resolutionAnimation = observedTrackedRegions(frames ?? [], second, [
+          { label: 'Observed landing of the controlled piece', box: displayBox(next.bbox) },
+          { label: 'Open floor exposed after departure', box: displayBox(exposed) },
+        ]);
+        return { events: [],
+          reviewEvidence: `The controlled piece reached ${tilePosition(next.bbox)}. The tile at ${tilePosition(exposed)} became visible and showed the same open floor as the route.`,
+          ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+      }
       if (next && moved && !choice.contact && matched) {
         const [top, left] = actor.bbox, [nextTop, nextLeft] = next.bbox;
         const displacement = describeAxisTranslation([left, top], [nextLeft, nextTop]);
-        return { events: [], reviewEvidence: `The controlled piece moved ${displacement ?? `to ${tilePosition(next.bbox)}`}.${choice.ordinary ? ' The surrounding tiles kept their layout.' : ''}` };
+        const arrival = displacement ? `moved ${displacement} to` : 'reached';
+        return { events: [], reviewEvidence: `The controlled piece ${arrival} ${tilePosition(next.bbox)}.${choice.ordinary ? ' The surrounding tiles kept their layout.' : ''}` };
       }
       return { events: [] };
     },
