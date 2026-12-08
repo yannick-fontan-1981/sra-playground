@@ -64,6 +64,15 @@ const positionLabel = ([, x, y]: PortPose) => gridCellLabel([x, y]);
 const rotationNames: Readonly<Record<number, string>> = {
   1: 'a quarter turn clockwise', 2: 'a half turn', 3: 'a quarter turn counterclockwise',
 };
+const directionNames: Readonly<Record<string, string>> = {
+  ACTION1: 'up', ACTION2: 'down', ACTION3: 'left', ACTION4: 'right',
+};
+
+function describeGridDisplacement([dx, dy]: Point) {
+  const distance = (count: number, negative: string, positive: string) =>
+    `${Math.abs(count)} ${Math.abs(count) === 1 ? 'cell' : 'cells'} ${count < 0 ? negative : positive}`;
+  return [dx && distance(dx, 'left', 'right'), dy && distance(dy, 'up', 'down')].filter(Boolean).join(' and ');
+}
 
 function completesPortPairing(model: PortModel, poses: readonly PortPose[]) {
   if (model.bodies.some(body => !body.known)) return 0;
@@ -82,12 +91,27 @@ function completesPortPairing(model: PortModel, poses: readonly PortPose[]) {
 
 function describePortStep(strategy: Strategy, step: Choice, prior: readonly PortPose[], plan: {
   pairing?: string; target?: PortPose; movesLeft: number; allowsOverlap: boolean;
-  unseenCommands: string[]; measuredTurn?: number;
+  unseenCommands: string[]; measuredTurn?: number; lastMotion?: [string, Point];
 }) {
-  if (strategy === 'learn_piece_motion') return {
-    why: `This is ${plan.unseenCommands.length > 1 ? 'the first command in the remaining test order (' + plan.unseenCommands.join(', ') + ')' : 'the remaining unmeasured command'} for this arrangement. SIC can track the visible shapes to learn which piece responds.`,
-    expected: 'Compare each piece’s position and orientation to learn which piece the command controls.',
-  };
+  if (strategy === 'learn_piece_motion') {
+    const input = step.command.action_ref, name = publicActionLabels[input] ?? input, direction = directionNames[input];
+    const choice = plan.unseenCommands.length > 1
+      ? `${name} is next in the test order (${plan.unseenCommands.join(', ')}).` : `${name} is the remaining unmeasured command.`;
+    if (step.part === null) return {
+      why: `${choice} To plan a fit between the connectors, SIC first needs to see which piece responds.`,
+      expected: 'Compare each piece’s position and orientation after the command.',
+    };
+    const previous = plan.lastMotion
+      ? `The measured response to ${publicActionLabels[plan.lastMotion[0]] ?? plan.lastMotion[0]} is a move of ${describeGridDisplacement(plan.lastMotion[1])}. `
+      : '';
+    const piece = `the piece with its top-left corner at ${positionLabel(prior[step.part]!)}`;
+    const test = direction ? `Check whether ${piece} moves ${direction} and measure how far.`
+      : `Check whether ${piece} moves or turns when this command is used.`;
+    return {
+      why: `${previous}${choice} SIC needs to measure its effect before using it to line up the connectors.`,
+      expected: `${test} Compare the other pieces for any change.`,
+    };
+  }
   if (strategy === 'test_piece_geometry') return {
     why: 'The separate cell attached to the selected piece is the available local control to test. A shape change could give the piece a different set of connection points to pair.',
     expected: 'Compare the selected piece and its connection points while the other pieces keep their positions.',
@@ -277,13 +301,14 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
       const pairing = goal && choice.part !== null ? describePairingTarget(local, goal, choice.part) : undefined;
       const target = goal && choice.part !== null ? goal[choice.part] : undefined;
       const unseenCommands = unknown.map(action => publicActionLabels[action] ?? action);
+      const lastMotion = strategy === 'learn_piece_motion' ? Object.entries(local.motion).at(-1) : undefined;
       const binding = choice === selection || choice === reshaping
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, [choice.command.data.x!, choice.command.data.y!], { reason: label, evidence }) : undefined;
       if ((learns && strategy === 'reveal_piece_connectors' || strategy === 'test_piece_geometry') && !binding) return null;
       return { status: 'proposed', kind: family, actions, local: { ...local, model: packModel(model) }, choices, strategy, needId: need.id,
         steps: choices.map((step, index) => {
           const explanation = describePortStep(strategy, step, choices[index - 1]?.expected ?? poses, {
-            pairing, target, unseenCommands, allowsOverlap, movesLeft: pathLength - index,
+            pairing, target, unseenCommands, lastMotion, allowsOverlap, movesLeft: pathLength - index,
             measuredTurn: local.rotate?.action === choice.command.action_ref ? local.rotate.turn : undefined,
           });
           return { action: step.command, expected_after: null, ...(binding ? { point_binding: binding } : {}),
@@ -326,13 +351,18 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
       let observed: string | undefined;
       if (strategy === 'learn_piece_motion') {
         const poses = inferPortPoses(second, measured.model, local.poses);
-        const moved = poses?.flatMap(([rotation, x, y], i) => {
+        const moved = (poses ?? []).flatMap(([rotation, x, y], i) => {
           const [previous, px, py] = local.poses[i]!;
           if (rotation === previous && x === px && y === py) return [];
-          return [`Piece ${i + 1}: Δx ${x - px}, Δy ${y - py} cells${rotation !== previous ? ', with a change in orientation' : ''}.`];
+          const shift = describeGridDisplacement([x - px, y - py]);
+          const turn = rotationNames[(rotation - previous + 4) % 4];
+          const effects = [shift && `moved ${shift}`, turn && `made ${turn}`].filter(Boolean).join(' and ');
+          return [`The piece with its top-left corner at ${gridCellLabel([px, py])} ${effects}.`];
         });
-        observed = moved ? moved.join(' ') || 'The tracked pieces stayed in the same positions and orientations.'
-          : 'The return did not establish a unique match for the visible piece positions.';
+        observed = !poses ? 'The return did not establish a unique match for the visible piece positions.'
+          : !moved.length ? 'The tracked pieces stayed in the same positions and orientations.'
+          : [moved.join(' '), moved.length < poses.length ? 'The other tracked pieces kept their positions and orientations.' : '']
+            .filter(Boolean).join(' ');
       } else if (strategy === 'translate_piece_for_matching' && choice.part !== null && choice.expected) {
         const landing = positionLabel(choice.expected[choice.part]!);
         observed = !matched ? 'The visible arrangement differs from the projected move. SIC ends this route and checks the new arrangement.'
