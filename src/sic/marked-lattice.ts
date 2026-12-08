@@ -83,22 +83,18 @@ function reviewMobileField(before: MarkerField, after: MarkerField, step: Marker
   if (result.kind !== 'moved' && result.kind !== 'prepared' && result.kind !== 'tested') return {};
   const visible = readMobileMarker(after.scene, rows);
   const actual = visible && visible.tag === before.mobile?.tag ? visible.at : null;
-  const moved = result.kind === 'moved' ? `The cursor reached ${boardPixelLocation(...after.at)} and the counter stayed the same.`
-    : result.kind === 'prepared' ? 'The preparation indicator changed while the counter stayed the same.'
-    : result.kind === 'tested' ? 'The counter stayed the same and no preparation appeared.' : '';
   const marker = actual ? `The moving marker was visible at ${boardPixelLocation(...actual)}.`
     : step.mobileContact && step.mobileContact.next.every((value, i) => value === after.at[i])
       ? 'The cursor covers the predicted marker square. The marker itself could not be measured separately.' : '';
   const track = learnedCycle ? `The recorded track repeated after ${learnedCycle.positions.length} turns.` : '';
-  const reviewEvidence = [moved, marker, track].filter(Boolean).join(' ');
-  if (!reviewEvidence) return {};
+  const reviewEvidence = [marker, track].filter(Boolean).join(' ');
   const box = ([x, y]: NativePoint): NativeBox => [x, y, x + after.scene.extent - 1, y + after.scene.extent - 1];
   const focus = [{ label: 'Cursor after the test', box: box(after.at) },
     ...(actual ? [{ label: 'Moving marker after the test', box: box(actual) }] : []),
     ...(result.kind === 'prepared' && after.scene.preparation?.length ? [{ label: 'Preparation indicator',
       box: encloseReturnRegions(after.scene.preparation[0]!, after.scene.preparation.slice(1)) }] : [])];
   const proof = observedTrackedRegions(frames, rows, focus);
-  return { reviewEvidence, ...(proof ? { resolutionAnimation: proof } : {}) };
+  return { ...(reviewEvidence ? { reviewEvidence } : {}), ...(proof ? { resolutionAnimation: proof } : {}) };
 }
 
 function assessContactCompletion(proposal: Proposal, first: NativeRows, frames: readonly NativeRows[]) {
@@ -324,10 +320,10 @@ export function createSicVerifyMarkedLattice(family = verifyMarkedLatticeId): Na
         const field = leg ? { ...proposal.field, at: leg.from } : proposal.field;
         const step = leg ? { ...proposal.step, command: leg.command, landing: leg.landing } : proposal.step;
         const result = assessMarkerStep(field, step, first, second);
-        const observed = result.kind === 'moved' ? `The cursor reached ${site(step.landing!)} and the counter stayed the same.`
-          : result.kind === 'blocked' ? `The cursor stayed at ${site(field.at)}. This direction is blocked from the current cell.`
+        const observed = result.kind === 'moved' ? `The cursor reached ${boardPixelLocation(...step.landing!)} and the counter stayed the same.`
+          : result.kind === 'blocked' ? `The cursor stayed at ${boardPixelLocation(...field.at)}. This direction is blocked from the current cell.`
             : result.kind === 'acquired' ? `A counter slot filled. The counter now shows ${filled(field.initialCounter, result.counter)} of ${field.scene.counter.length}.`
-              : result.kind === 'prepared' ? 'A preparation indicator changed while the counter stayed the same. The cursor can stay on the marker for another press.'
+              : result.kind === 'prepared' ? 'A preparation indicator changed while the counter stayed the same. The cursor can stay here for another press.'
                 : result.kind === 'calibrated' ? 'The panel below the field changed. The markers kept their positions and the counter stayed the same.'
                   : result.kind === 'mode_changed' ? 'A different arrangement of markers appeared. The counter stayed at the same value.'
                     : result.kind === 'tested' ? 'The press left the counter unchanged and showed no new preparation.'
