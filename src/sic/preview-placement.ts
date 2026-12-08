@@ -63,7 +63,7 @@ function describePreviewChange(scene: Scene, current: Pose, observed: Pose) {
   const [top, left] = scene.offset;
   const detail = newlyCovered ? ` It now covers the cell at column ${left + newlyCovered[1] * scene.q + 1}, row ${top + newlyCovered[0] * scene.q + 1}.` : '';
   const candidates = transforms.filter(transform => same(previewPackingTransform(current.mask, transform), observed.mask));
-  const change = same(from, to) ? `The outline changed within the same ${size(to)} area at ${location(to)}.`
+  const change = same(from, to) ? `The outline changed within the same area of ${size(to)} at ${location(to)}.`
     : `The outline changed from ${size(from)} at ${location(from)} to ${size(to)} at ${location(to)}.`;
   return `${change}${detail} ${candidates.length === 1
     ? `The returned shape matches a piece that ${transformLabels[candidates[0]!]}. The input’s full effect is still unverified.`

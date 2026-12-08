@@ -77,9 +77,9 @@ function explainStopStep(prior: StopScene, step: StopStep, route: readonly StopS
   };
   if (step.effect) return {
     why: final.markers.length && coversStopMarkers(final)
-      ? `Contact tests a change of outline on the route to the ${glyph(final.shape)} that covers ${markers} at ${location(stopShapeBox(final.shape))}.`
+      ? `This contact tests the shape change needed for the planned ${glyph(final.shape)} at ${location(stopShapeBox(final.shape))}. That placement is projected to cover ${markers}.`
       : `The obstacle offers a contact that could change the shape for the later placement over ${markers}.`,
-    expected: `Look for a ${dimensions(stopShapeBox(next.shape))} ${glyph(next.shape)} at ${landing} with the other pieces in place.`, evidence,
+    expected: `Look for the ${glyph(next.shape)} at ${landing}, measuring ${dimensions(stopShapeBox(next.shape))}. The other pieces should stay in place.`, evidence,
   };
   const contact = nextPlanMilestone(route, index + 1, future => future.effect !== null);
   const movement = shiftDescription(stopShapeBox(before.shape), stopShapeBox(next.shape));
