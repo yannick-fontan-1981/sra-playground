@@ -45,6 +45,7 @@ import {
   selectExperiment,
   recordExperiment,
   type Experiment,
+  type Memory,
   type Outcome,
 } from './preparation-experiments.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -119,8 +120,9 @@ function mechanismExplanation(trial: NonNullable<Experiment['mechanism']>, offse
     const later = plan.steps.slice(index).find(next => next.stage !== 'move');
     if (!later) return undefined;
     const destination = previewPosition(later.p);
+    const access = plan.arrival ? ` The planned placement prepares an access test at ${previewPosition(plan.arrival)}.` : '';
     return {
-      why: later.stage === 'write' ? `Approach ${destination} to act on the part at ${previewPosition(later.c)} from the planned side.`
+      why: later.stage === 'write' ? `Approach ${destination} to test moving the part at ${previewPosition(later.c)} to ${previewPosition(later.placed)}.${access}`
         : `Reach ${destination} to test the next command in this prepared arrangement.`,
       expected: `Check whether the controlled piece reaches ${actor} and the part stays at ${previewPosition(step.c)}.`,
     };
@@ -137,6 +139,12 @@ function mechanismExplanation(trial: NonNullable<Experiment['mechanism']>, offse
   return { why: step.stage === 'read' ? `The part is placed at ${previewPosition(step.c)}. This command tests whether that arrangement lets the controlled piece reach ${actor}.`
     : `From ${previewPosition(step.p)}, this command tests whether the reached position can be used to get to ${actor}.`,
     expected: `Check the controlled piece at ${actor}.` };
+}
+
+function mechanismRevision(last: Memory['lastMechanismRefutation'], trial: Experiment['mechanism'], currentRef: string) {
+  if (!last || last.observationRef !== currentRef || !trial || trial.plan.p !== last.actor || trial.plan.c !== last.part) return undefined;
+  return { observationRef: last.observationRef,
+    explanation: `${last.observed} SIC plans a new approach from this returned arrangement to test whether repositioning the part opens access.` };
 }
 
 function passagePreparation(trial: NonNullable<Experiment['contactProject']>, index = 0) {
@@ -944,7 +952,8 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const walking=spatial?undefined:preparedWalk(experiment,o,rows,remaining);
       const series=spatial??walking;
       const actions=series?.map(step=>step.command)??[command];
-      const revision = experiment.contactProject || experiment.mechanism ? walkingRevision(m.lastWalkInterruption, ref) : undefined;
+      const revision = mechanismRevision(m.lastMechanismRefutation, experiment.mechanism, ref)
+        ?? (experiment.contactProject || experiment.mechanism ? walkingRevision(m.lastWalkInterruption, ref) : undefined);
       const explainStep = (index: number, explanation: Record<string, unknown> | null) =>
         explanation && index === 0 && revision && !explanation.revision ? { ...explanation, revision } : explanation;
       return {
@@ -1144,6 +1153,13 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const interrupted = interruptedWalks.get(p);
       const walkChange = interrupted?.ref === a.observation_ref ? interrupted : undefined;
       if (walkChange) m.lastWalkInterruption = walkChange.ref;
+      const mechanism = outcome?.mechanism;
+      if (measuredFinding?.verdict === 'refuted' && mechanism?.premise
+        && (mechanism.stage === 'move' || mechanism.stage === 'write') && mechanism.actual.actor && mechanism.actual.site) {
+        const { p: actor, c: part } = mechanism.trial.plan;
+        const observed = `The previous return put the controlled piece at ${previewPosition(mechanism.actual.actor)} and the part at ${previewPosition(mechanism.actual.site)}.`;
+        m.lastMechanismRefutation = { observationRef: a.observation_ref, actor, part, observed };
+      }
       const walkingImage = walkChange && observedTrackedRegions(frames, n, walkChange.focus);
       const selectionImage = selectionFinding && outcome?.cursorFocus && observedTrackedRegions(frames ?? [], n, outcome.cursorFocus);
       const baselineImage = unchangedBaseline && n[0]?.length
