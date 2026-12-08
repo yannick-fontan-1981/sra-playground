@@ -18,7 +18,7 @@ import { observeRecalledCapture, projectRecalledCapture, type CaptureRecollectio
 import { observeRecalledSwitch, projectRecalledSwitch, type DisplayAcquisition } from './display-coupling.ts';
 import { observeMarkerStep, projectMarkerStep } from './marker-coverage.ts';
 import { chooseVisibleOccurrence, observeVisibleOccurrence, retainOccurrenceChoice, type OccurrenceTransfer } from './occurrence-recall.ts';
-import { explainChannelOpening, matchesChannelOpening, nextChannelTile, observeChannelCompletion, observeChannelOpening, planDistinctChannels, selectSeparatedLayout } from './paired-channels.ts';
+import { explainChannelOpening, matchesChannelOpening, nextChannelTile, observeChannelCompletion, observeChannelMixtureProof, observeChannelOpening, planDistinctChannels, selectSeparatedLayout } from './paired-channels.ts';
 import { measurePointReach, pointReachActor, pointReachReserve, pointReachStep } from './point-reach.ts';
 import { directProfileStep, matchesDirectProfileStep, measureProfileTransfer, prepareProfile, profileTransferStrategies, receiverFilled, workshopState, type ProfileTransferEvidence } from './profile-transfer.ts';
 import { rememberRouteRefusal, type RouteRefusals } from './route-refusals.ts';
@@ -121,6 +121,11 @@ export function observeFallbackCompletion({ check }: FallbackProjection, before:
     const proof = sharedRelationCompletion(check.projection, frames);
     if (proof) return { events: [], ...proof };
   }
+  return undefined;
+}
+
+export function observeFallbackAnimation({ check }: FallbackProjection, settled: NativeRows, frames: readonly NativeRows[]) {
+  if (check.kind === 'channel') return observeChannelMixtureProof(check.memory.plan.layout, check.tile, settled, frames);
   return undefined;
 }
 

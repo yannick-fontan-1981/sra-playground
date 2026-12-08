@@ -529,6 +529,17 @@ export function observeChannelCompletion(before: NativeRows, frames: readonly Na
     reviewEvidence: `The winning animation shows all ${total} marked outlets filled with their planned colors after this cell opened.` };
 }
 
+export function observeChannelMixtureProof(layout: Layout, step: ChannelOpening, settled: NativeRows, frames: readonly NativeRows[]) {
+  const { pair, tile } = step;
+  if (!step.merging || !pair.other) return undefined;
+  return observedTrackedRegions(frames, settled, [
+    { label: 'Selected cell where the source paths meet', box: tile.box },
+    { label: 'First source', box: pair.from.box },
+    { label: 'Second source', box: pair.other.box },
+    ...otherOutlets(layout, pair).map(outlet => ({ label: 'Outlet of a neighboring connection', box: outlet.box })),
+  ]);
+}
+
 export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
   let memory: State | null = null;
   let recipes: Recipe[] = [];
@@ -673,13 +684,7 @@ export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
         && endpointReached(second, proposal.pair, state.layout.pitch) && !endpointReached(first, proposal.pair, state.layout.pitch);
       const reviewEvidence = observedBranch ? 'The same circuit filled all its outlets and preserved the neighboring circuits.'
         : separated && opened ? observeChannelOpening(first, second, state.layout, proposal, state.threads, after.palette) : undefined;
-      const { pair } = proposal;
-      const mixProof = reviewEvidence && proposal.merging && pair.other && observedTrackedRegions(frames, second, [
-        { label: 'Selected cell where the source paths meet', box: tile.box },
-        { label: 'First source', box: pair.from.box },
-        { label: 'Second source', box: pair.other.box },
-        ...otherOutlets(state.layout, pair).map(outlet => ({ label: 'Outlet of a neighboring connection', box: outlet.box })),
-      ]);
+      const mixProof = reviewEvidence && observeChannelMixtureProof(state.layout, proposal, second, frames);
       return completion ?? { events: [], ...(reviewEvidence ? { reviewEvidence } : {}),
         ...(mixProof ? { resolutionAnimation: mixProof } : {}) };
     },

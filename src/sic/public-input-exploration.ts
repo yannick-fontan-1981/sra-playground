@@ -18,7 +18,7 @@ import { observeSurvivalTrialCompletion } from './observed-survival.ts';
 import { acquireDisplayReturn, type DisplayAcquisition } from './display-coupling.ts';
 import { acquireCompartmentReturn, type CompartmentAcquisition } from './compartment-growth.ts';
 import { acquireCaptureReturn, type CaptureRecollection } from './observed-capture-transfer.ts';
-import { assessFallbackProjection, chooseFallbackProjection, observeFallbackCompletion, retainFallbackLevelKnowledge, type FallbackLevelTransfer, type FallbackProjection, type FallbackProjectionMemory } from './fallback-projections.ts';
+import { assessFallbackProjection, chooseFallbackProjection, observeFallbackAnimation, observeFallbackCompletion, retainFallbackLevelKnowledge, type FallbackLevelTransfer, type FallbackProjection, type FallbackProjectionMemory } from './fallback-projections.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { configuredScene } from '../logos-engine/v6-configured-arrivals.ts';
 import { observeReceiverApproach } from './shared-receiver-evidence.ts';
@@ -2675,7 +2675,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         { label: 'Piece whose selection was tested', box: peer.candidate },
       ] : [];
       const crossingAnimation = crossingSites.length ? observedTrackedRegions(frames ?? [], afterRows, crossingSites) : undefined;
-      const checkedAnimation = crossingAnimation ?? repeatedAnimation ?? markerAnimation ?? retestAnimation;
+      const checkedAnimation = crossingAnimation ?? repeatedAnimation ?? markerAnimation ?? retestAnimation
+        ?? (fallbackObservation && proposal.fallbackProjection ? observeFallbackAnimation(proposal.fallbackProjection, afterRows, frames ?? []) : undefined);
       const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation && !crossingAnimation
           && before.level_epoch === after.level_epoch && before.state === after.state && before.frame_hash !== after.frame_hash
           && /^ACTION[1-4]$/.test(command.action_ref)
