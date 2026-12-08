@@ -27,7 +27,7 @@ export function observedCompletionFrame(frames: readonly NativeRows[], bounds: N
 
 /** Locate the actual animation frame that shows the measured settled regions. */
 export function observedTrackedRegions(frames: readonly NativeRows[], settled: NativeRows,
-  focus: readonly NativeBoardFocus[]): NativeReturnAnimation | undefined {
+  focus: readonly NativeBoardFocus[]): (NativeReturnAnimation & NativeAnimationWitness) | undefined {
   const regions = focus.map(({ box }) => box);
   if (!regions.length || regions.some(box => !coversRegion(settled, box))) return undefined;
   const bounds = encloseReturnRegions(regions[0]!, regions.slice(1));
@@ -35,6 +35,15 @@ export function observedTrackedRegions(frames: readonly NativeRows[], settled: N
     settled.slice(top, bottom + 1).every((row, y) => row.slice(left, right + 1)
       .every((value, x) => frame[top + y]?.[left + x] === value))));
   return witness && { ...witness, comparison: 'tracked_sites', focus };
+}
+
+export function observedSettledRegions(before: NativeRows, settled: NativeRows,
+  focus: readonly NativeBoardFocus[]): NativeReturnAnimation | undefined {
+  const [first, ...rest] = focus.map(({ box }) => box);
+  if (!first) return undefined;
+  const bounds = encloseReturnRegions(first, rest);
+  if (!coversRegion(before, bounds) || !coversRegion(settled, bounds)) return undefined;
+  return { frameIndex: null, bounds, comparison: 'settled_board', focus };
 }
 
 export function observedPatternArrival(before: NativeRows, frames: readonly NativeRows[],
@@ -92,21 +101,24 @@ export function cropCompletionWitness(witness: NativeCompletionWitness,
   };
 }
 
-export function cropObservedAnimation(witness: NativeReturnAnimation, before: NativeRows, frames: readonly NativeRows[]) {
-  const after = frames[witness.frameIndex];
+export function cropObservedAnimation(witness: NativeReturnAnimation, before: NativeRows, frames: readonly NativeRows[], settled?: NativeRows) {
+  const after = witness.frameIndex === null ? settled : frames[witness.frameIndex];
   const baseline = witness.beforeFrameIndex === undefined ? before : frames[witness.beforeFrameIndex];
   if (!after || !baseline || (witness.beforeFrameIndex !== undefined && witness.beforeFrameIndex >= witness.frameIndex)
       || !coversRegion(baseline, witness.bounds) || !coversRegion(after, witness.bounds)) return undefined;
   const focus = cropFocus(witness.bounds, witness.focus);
   const caption = witness.comparison === 'tracked_sites' ? 'Compare the tracked sites'
-    : witness.comparison === 'level_transition' ? 'Two frames from the level transition. The landing position remains unverified.' : undefined;
+    : witness.comparison === 'level_transition' ? 'Two frames from the level transition. The landing position remains unverified.'
+      : witness.comparison === 'settled_board' ? 'Compare the boards before and after the tested action' : undefined;
   return {
     label: witness.comparison === 'tracked_sites' ? 'Observed comparison'
-      : witness.comparison === 'level_transition' ? 'Level transition' : 'Observed animation',
+      : witness.comparison === 'level_transition' ? 'Level transition'
+        : witness.comparison === 'settled_board' ? 'Settled comparison' : 'Observed animation',
     ...(caption ? { caption } : {}),
     beforeLabel: witness.beforeFrameIndex === undefined ? 'Before the tested action'
       : 'Animation frame ' + (witness.beforeFrameIndex + 1) + ' from the tested action',
-    afterLabel: 'Animation frame ' + (witness.frameIndex + 1) + ' from the tested action',
+    afterLabel: witness.frameIndex === null ? 'Settled board after the tested action'
+      : 'Animation frame ' + (witness.frameIndex + 1) + ' from the tested action',
     before: cropReturn(baseline, witness.bounds, 1),
     after: cropReturn(after, witness.bounds, 1),
     ...(focus.length ? { focus } : {}),

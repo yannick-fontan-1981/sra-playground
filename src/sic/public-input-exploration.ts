@@ -77,7 +77,7 @@ import { canReachPanelMarker, confirmsPanelTranslation, containsBox, learnPanelD
   type PanelTerrain, type PanelTerrainStep, type PanelWalker, type TerrainProjection } from './panel-context-probe.ts';
 import { sameLandingPixels } from './plan-step.ts';
 import { measureReturningAnimation } from './observed-animation.ts';
-import { observeFinalInputReaction, observedCompletionFrame, observedTrackedRegions, projectedMoveBetween } from './completion-evidence.ts';
+import { observeFinalInputReaction, observedCompletionFrame, observedSettledRegions, observedTrackedRegions, projectedMoveBetween } from './completion-evidence.ts';
 import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
 import { encloseReturnRegions, measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { centeredToolRegion, dockingDistance, findPanelDock, measureAlignedTool, measurePanelTransport, panelToolTranslation,
@@ -2741,12 +2741,18 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         { label: 'Piece whose selection was tested', box: peer.candidate },
       ] : [];
       const crossingAnimation = crossingSites.length ? observedTrackedRegions(frames ?? [], afterRows, crossingSites) : undefined;
-      const unchangedPanel = !completion && proposal.panelTest && proposal.panel && before.level_epoch === after.level_epoch
-        && before.state === after.state && !changedWithin(rows, afterRows, proposal.panel.area)
-        ? observedTrackedRegions(frames ?? [], afterRows, [{ label: 'Settled playing surface', box: proposal.panel.area },
-          { label: 'Visible controls after the command', box: proposal.panel.panel }]) : undefined;
+      let unchangedSurface: NativeRecordResult['resolutionAnimation'];
+      if (!completion && proposal.panelTest && proposal.panel && before.level_epoch === after.level_epoch
+        && before.state === after.state && !changedWithin(rows, afterRows, proposal.panel.area)) {
+        const { area, panel } = proposal.panel;
+        unchangedSurface = observedSettledRegions(rows, afterRows, [{ label: 'Settled playing surface', box: area },
+          { label: 'Visible controls after the command', box: panel }]);
+        const controlsChanged = changedWithin(rows, afterRows, panel);
+        reviewEvidence ??= controlsChanged ? 'The visible controls changed while the settled playing surface stayed the same.'
+          : 'The settled playing surface and the visible controls stayed the same.';
+      }
       const checkedAnimation = carryAnimation ?? exchangeAnimation ?? coverageReturn?.animation ?? crossingAnimation ?? repeatedAnimation ?? markerAnimation ?? retestAnimation ?? rankedTravel?.animation
-        ?? (fallbackObservation && proposal.fallbackProjection ? observeFallbackAnimation(proposal.fallbackProjection, afterRows, frames ?? []) : undefined) ?? unchangedPanel;
+        ?? (fallbackObservation && proposal.fallbackProjection ? observeFallbackAnimation(proposal.fallbackProjection, afterRows, frames ?? []) : undefined) ?? unchangedSurface;
       const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation && !crossingAnimation && !coverageReturn?.animation && !exchangeAnimation && !carryAnimation
           && before.level_epoch === after.level_epoch && before.state === after.state && before.frame_hash !== after.frame_hash
           && /^ACTION[1-4]$/.test(command.action_ref)
