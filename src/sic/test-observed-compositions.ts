@@ -1,5 +1,8 @@
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { symbolicDigest } from '../logos-engine/v6-hash.ts';
+import { measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { observedTrackedRegions } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
 import type {
   NativeBox,
   NativeCommand,
@@ -12,7 +15,7 @@ import type {
 } from '../logos-engine/v6-native-types.ts';
 import { composeRewrites, effectSite, learnRewrites, observedRewrite, recordCompositionCoverage, type CompositionCoverage, type Rewrite } from './rewrite-composition.ts';
 import { observedCommandKey } from './observed-command-frontier.ts';
-import { addressedCommandLabel } from './public-command-label.ts';
+import { addressedCommandLabel, boardPixelLocation } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
 import { actionRelation, type Step } from './composition-context.ts';
 import {learnOperands,newOperandMemory,operandMatches,operandPlan,type OperandMemory,type OperandPlan} from './operand-composition.ts';
@@ -146,6 +149,41 @@ function explainSequence(chosen: RankedInput, alternative: RankedInput | undefin
       : `${command} and ${other} are tied on the tested criteria. SIC uses the first available choice in its order.`;
   return { purpose: `Test the next effect of ${command}`, why,
     expected: 'Compare the visible pieces and controls with their state after the preceding command.', mode: 'measurement' };
+}
+function reviewSequenceClick(before: NativeObservation, first: NativeRows, second: NativeRows, command: NativeCommand,
+  frames: readonly NativeRows[]) {
+  const { x, y } = command.data;
+  if (command.action_ref !== 'ACTION6' || x === undefined || y === undefined || first[y]?.[x] === undefined
+    || first.length !== second.length || first.some((row, index) => row.length !== second[index]?.length)) return undefined;
+  const { regions } = measureChangedRegions(first, second);
+  const location = boardPixelLocation(x, y);
+  if (!regions.length) {
+    return { reviewEvidence: `The settled image at the click position (${location}) and the rest of the board stayed the same. The comparison found no visible board effect to reuse.` };
+  }
+  const changedAtClick = first[y]![x] !== second[y]![x];
+  const addressed = changedAtClick ? regions.find(({ box: [l, t, r, b] }) => x >= l && x <= r && y >= t && y <= b) : undefined;
+  const region = addressed ?? regions[0]!;
+  const [left, top, right, bottom] = region.box;
+  const oldColors = new Set<number>(), newColors = new Set<number>();
+  for (let row = top; row <= bottom; row++) for (let column = left; column <= right; column++) {
+    const previous = first[row]![column]!, current = second[row]![column]!;
+    if (previous === current) continue;
+    oldColors.add(previous); newColors.add(current);
+  }
+  const label = addressed ? `The area at the click (${location})` : `The area at ${boardPixelLocation(left, top)}`;
+  const palette = before.palette ?? [];
+  const from = [...oldColors][0]!, to = [...newColors][0]!;
+  const observed = oldColors.size === 1 && newColors.size === 1
+    ? `${label} changed from ${colorName(from, palette)} to ${colorName(to, palette)}.`
+    : `${label} changed its visible pattern.`;
+  const focus = [{ label: addressed ? 'Area that changed at the click' : 'Largest changed area', box: region.box },
+    ...(!addressed ? [{ label: 'Click position for comparison', box: [x, y, x, y] as const }] : [])];
+  return {
+    reviewEvidence: [observed, !addressed ? `The point clicked at ${location} kept its color.` : '',
+      regions.length > 1 ? 'Other areas changed on the same return.' : '',
+      'SIC can compare another return from this arrangement to test whether the effect repeats.'].filter(Boolean).join(' '),
+    resolutionAnimation: observedTrackedRegions(frames, second, focus),
+  };
 }
 function relationTrial(state: State, observation: NativeObservation, inputs: readonly NativeCommand[]) {
   const ops = new Map(inputs.map((command) => [command.action_ref, command]));
@@ -401,7 +439,7 @@ export function createCompositionTrials(): NativeFamily<Offer> {
               : 'sequence_return_observed',
       };
     },
-    record(b, a, command, first, second, p) {
+    record(b, a, command, first, second, p, _index, frames = []) {
       learn(b, a, command,first,second);
       let outcome:string|undefined;
       if (p.fieldForecast) {
@@ -441,7 +479,11 @@ export function createCompositionTrials(): NativeFamily<Offer> {
       state.trials++;
       if (p.goal) state.tests[p.goal.pair] = (state.tests[p.goal.pair] ?? 0) + 1;
       state.active = p.goal;
+      const comparison = !p.goal && !p.fieldForecast && !p.operand && !p.program && b.level_epoch === a.level_epoch
+        && b.levels_completed === a.levels_completed && b.state === a.state
+        ? reviewSequenceClick(b, first, second, command, frames) : undefined;
       return {
+        ...comparison,
         events: [{ kind: 'sic_composition_trial', context: p.context, trigger: p.trigger, relation: !!p.goal,
           ...(outcome?{result:outcome}: {}) }],
       };

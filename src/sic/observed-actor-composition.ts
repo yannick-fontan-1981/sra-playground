@@ -5721,6 +5721,26 @@ function observedHeldPassage(observation: NativeObservation, step: Step, offer: 
       actorCellFocus(shape, held.site, 'Passage after the command')] };
 }
 
+function observedPassagesAfterLoadShift(step: Step, before: Scene, after: Scene, h: History): CompositionReturn | undefined {
+  const load = projectedLoadChange(step);
+  if (!load || !h.shape || !step.loads) return undefined;
+  const beforeLoads = loadCells(before), afterLoads = loadCells(after);
+  if (!load.from.some(cell => beforeLoads.includes(cell) && !afterLoads.includes(cell)) && !step.loads.support) return undefined;
+  const sites = [...new Set([
+    ...(h.relayField?.gates.map(gate => decodeCell(gate.cell)) ?? []),
+    ...Object.keys(h.gates) as Cell[],
+  ])];
+  const passages = sites.flatMap(cell => {
+    const previous = before.tiles.get(cell)?.gate, current = after.tiles.get(cell)?.gate;
+    return previous && current ? [{ cell, open: current.open, changed: previous.open !== current.open }] : [];
+  });
+  if (!passages.length) return undefined;
+  const changes = passages.filter(site => site.changed);
+  const shown = changes.length ? changes : passages;
+  const observed = shown.slice(0, 3).map(({ cell, open, changed }) =>
+    `The passage at ${boardSquare(cell)} ${changed ? open ? 'opened' : 'closed' : open ? 'stayed open' : 'stayed closed'}.`).join(' ');
+  return { observed, focus: shown.slice(0, 3).map(({ cell }) => actorCellFocus(h.shape!, cell, 'Passage compared after moving the weight')) };
+}
 function describeCompositionReturn(observation: NativeObservation, step: Step, offer: Offer, index: number, before: Scene, after: Scene,
   shape: Shape, h: History): CompositionReturn | undefined {
   if (offer.battery || step.transport || step.supportTrial || step.subjectTrial) return undefined;
@@ -5757,7 +5777,9 @@ function describeCompositionReturn(observation: NativeObservation, step: Step, o
   }
   const heldPassage = observedHeldPassage(observation, step, offer, after, h);
   const object = step.loadHeldTrial && heldPassage ? undefined : describeContactObject(step, offer, index, before, after, shape);
-  for (const result of [object, observedControlChange(step, offer, before, after, h), heldPassage]) {
+  const observedControl = observedControlChange(step, offer, before, after, h) ?? (!heldPassage
+    ? observedPassagesAfterLoadShift(step, before, after, h) : undefined);
+  for (const result of [object, observedControl, heldPassage]) {
     if (!result) continue;
     findings.push(result.observed);
     focus.push(...result.focus);

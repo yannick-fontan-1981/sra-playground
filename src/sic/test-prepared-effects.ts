@@ -213,10 +213,24 @@ function passagePreparation(trial: NonNullable<Experiment['contactProject']>, in
 }
 
 function contactReturn(trial: Experiment['contactProject'], result?: string) {
-  if (!trial || trial.relay) return undefined;
+  if (!trial) return undefined;
   const { step } = trial;
   const position = (cell: number) => `row ${Math.floor(cell / trial.width) + 1}, column ${cell % trial.width + 1}`;
   const landing = position(step.to);
+  if (trial.relay) {
+    const relay = trial.relay.plan.steps[0]!;
+    const actor = `The controlled piece ${step.from === step.to ? 'stayed' : 'was observed'} at ${landing}.`;
+    if (result === 'relay_deposit_observed' && step.placed !== undefined && step.passenger) {
+      return `${actor} The tracked piece disappeared from ${position(step.passenger.source)} and the site at ${position(step.placed)} changed. The same shape could not be matched at that site.`;
+    }
+    if (result === 'relay_control_exchanged') return `The new controlled piece was identified at ${landing}, with the other piece at ${position(relay.peerTo)}.`;
+    if (result === 'parked_subject_transferred') return `${actor} The other piece was matched at ${position(relay.peerTo)} after being at ${position(relay.peerFrom)}.`;
+    if (result === 'relay_placement_observed') return step.placed !== undefined
+      ? `${actor} The projected part was matched at ${position(step.placed)}.` : actor;
+    if (result === 'relay_prediction_refuted') return `The combined placement check failed. The projected position of the controlled piece was ${landing}.${step.placed !== undefined
+      ? ` The projected arrival of the part at ${position(step.placed)} remains unverified.` : ''}`;
+    return undefined;
+  }
   if (result === 'unresolved_subject' && step.passenger && step.placed !== undefined) return `The position of the controlled piece and the projected arrival of the other piece at ${position(step.placed)} remain unverified in this return.`;
   if (result === 'movement_refuted') return `The return leaves the planned arrival of the controlled piece at ${landing} unconfirmed.`;
   if (result === 'new_support_entered') return `The controlled piece reached the prepared tile at ${landing} after the earlier displacement.`;

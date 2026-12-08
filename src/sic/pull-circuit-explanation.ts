@@ -140,10 +140,19 @@ export function explainPullCircuitStep(plan: PullCircuitPlan, index: number, evi
         ? `${upcoming.pressed.includes(control) ? 'press' : 'release'} the control at ${square(control, grid)}`
         : 'test the projected barrier change'}.`;
     const nextGate = gateEffects(upcoming, grid, false);
-    const later = !nextGate && plan.steps.slice(approach + 1).find(step => step.after.closed.some((closed, gate) => closed !== next.closed[gate]));
-    const laterGate = later && gateEffects(changes(field, next, later.after), grid, false);
-    why = [interaction, placements.length ? 'A movable piece can keep its control held after the controlled piece walks away.' : '',
-      nextGate, laterGate ? `Later in this route, ${laterGate[0]!.toLowerCase() + laterGate.slice(1)}` : '']
+    const later = nextGate ? -1 : plan.steps.findIndex(({ after }, at) => at > approach
+      && after.closed.some((closed, gate) => closed !== plan.steps[at - 1]!.after.closed[gate]));
+    const laterEffect = later < 0 ? undefined : changes(field, plan.steps[later - 1]!.after, plan.steps[later]!.after);
+    const laterGate = laterEffect && gateEffects(laterEffect, grid, false);
+    const linkedGate = laterEffect && [...laterEffect.opened, ...laterEffect.closed];
+    const linkedPlacement = linkedGate?.length === 1 && laterEffect?.pressed.find(mark =>
+      linkedGate[0]!.marks.includes(mark) && plan.steps[later]!.after.bodies.includes(mark));
+    const consequence = linkedPlacement && laterGate
+      ? `Later, the model projects that placing a piece on the control at ${square(linkedPlacement, grid)} changes its barrier. ${laterGate}`
+      : laterGate ? `The route later changes another control arrangement. ${laterGate}` : '';
+    why = [`This move takes the controlled piece to ${square(after.actor, grid)} on the approach.`,
+      interaction, placements.length ? 'A movable piece can keep its control held after the controlled piece walks away.' : '',
+      nextGate, consequence]
       .filter(Boolean).join(' ');
   }
   if (after.actor === field.goal) {
