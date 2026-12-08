@@ -361,7 +361,7 @@ function describePreparedCue(scene: Scene, cell: Cell | undefined, received: Nat
   const endpoint = boardLocation(center(received));
   const shape = resized ? `The piece’s footprint changed from ${dimensions(previous)} to ${dimensions(received)}.`
     : startingPoint && startingPoint !== endpoint
-      ? `The piece moved from ${startingPoint} to ${endpoint} and kept its ${dimensions(received)} footprint.`
+      ? `The piece moved from ${startingPoint} to ${endpoint} and its footprint remained ${dimensions(received)}.`
       : `The prepared piece measures ${dimensions(received)} and is centered at ${endpoint}.`;
   const previousColor = cell ? colorAt(first, cell.point) : undefined;
   const selected = cell && previousColor !== undefined && previousColor !== colorAt(second, cell.point)

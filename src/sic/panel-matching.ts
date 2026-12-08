@@ -30,8 +30,9 @@ type LearnedSymbols = { completed: number; symbols: Pattern[]; proof: string; tr
 type ChainEditReturn = { panelId: string; row: number; col?: number; previous: NativeRecord[] };
 type WorkshopAction = { expected: WorkshopState; edit?: { panel: number; row: number; col: number; pause: boolean } };
 type Destination = { panel: number; material: number; room: number; receiver: NativePoint };
+type PanelOutput = { panelId: string; value: number };
 type Proposal = NativeProposal & { local: State; symbols: Pattern[]; expected: NativeRecord[] | null; attempt: string; needId: string;
-  outputs?: { panelId: string; value: number }[]; deliveries?: Delivery[]; destinationEdit?: boolean; destination?: Destination;
+  outputs?: PanelOutput[]; deliveries?: Delivery[]; destinationEdit?: boolean; destination?: Destination;
   chainEdit?: ChainEditReturn; chainReturn?: ChainReturn; transport?: Pattern; workshopAction?: WorkshopAction };
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -57,6 +58,35 @@ function describeChainState(chain: ChainReturn, palette: readonly string[], proj
 
 function describeDeliveredMaterials(deliveries: readonly Delivery[], palette: readonly string[]) {
   return deliveries.map(({ material, roomMarker }, i) => `Panel ${i + 1} shows ${colorName(material, palette)} material in the ${colorName(roomMarker, palette)} room.`).join(' ');
+}
+
+function describePanelOutputForecast(outputs: readonly PanelOutput[], scene: Scene, palette: readonly string[]) {
+  return scene.panels.flatMap((panel, index) => {
+    const output = outputs.find(item => item.panelId === panel.id);
+    if (!output || panel.material === null) return [];
+    return [`Panel ${index + 1} shows a selected transformation from ${colorName(panel.material, palette)} to ${colorName(output.value, palette)}.`];
+  }).join(' ');
+}
+
+function describePanelOutputReturn(outputs: readonly PanelOutput[], before: Scene, after: Scene | null, palette: readonly string[]) {
+  const details = before.panels.flatMap((panel, index) => {
+    const output = outputs.find(item => item.panelId === panel.id);
+    if (!output) return [];
+    const label = `Panel ${index + 1}`;
+    const expected = colorName(output.value, palette);
+    const returned = after?.panels.find(item => item.id === panel.id);
+    if (!returned || returned.material === null)
+      return [{ text: `${label} was expected to show ${expected} material. The returned panel does not establish its selected material.`, focus: [] }];
+    const actual = colorName(returned.material, palette);
+    const prior = panel.material === null ? '' : ` after showing ${colorName(panel.material, palette)}`;
+    const text = `${label} shows ${actual} material${prior}${returned.material === output.value ? ', as expected' : ` (expected ${expected})`}.`;
+    const focus = [panel, returned].flatMap((panelState, stage) => {
+      const material = panelState.cells.find(cell => cell.col === 0 && cell.solid && cell.outline !== null);
+      return material ? [{ label: `${label} material ${stage === 0 ? 'before' : 'after'} the turn`, box: material.bbox }] : [];
+    });
+    return [{ text, focus }];
+  });
+  return { text: details.map(item => item.text).join(' '), focus: details.flatMap(item => item.focus) };
 }
 
 const listMaterials = new Intl.ListFormat('en');
@@ -225,13 +255,17 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
         const palette = observation.palette ?? [];
         const reservation = edit && job ? workshopReservation(layout, stock, edit.panel, job, palette) : null;
         const jobs = turn.jobs.flatMap((selected, i) => selected ? [workshopJob(layout, stock, i, selected, palette)] : []);
+        const selectedJob = edit && job ? workshopJob(layout, stock, edit.panel, job, palette) : null;
+        const receiverSite = edit && job?.kind === 'burn' ? layout.rooms[stock.workers[edit.panel]!]!.furnace : null;
         const explanation = !edit ? {
           why: activeJobs ? `${jobs.join(' ')} Run the ${activeJobs} prepared ${activeJobs === 1 ? 'job' : 'jobs'} and compare the stock afterward.`
             : 'Run a turn with the panels paused and check when the receivers are ready again.',
           expected: describeWorkshopStock(layout, turn.expected, palette, true),
         } : {
           why: edit.pause ? 'The plan reserved jobs for the other workers. Pausing this worker keeps it from using stock outside the plan.'
-            : edit.cell.col === 0 && reservation && job ? `Reserve one ${reservation.material} piece for panel ${edit.panel + 1}. SIC counted ${reservation.count} in ${reservation.room}. ${workshopJob(layout, stock, edit.panel, job, palette)}`
+            : edit.cell.col === 0 && reservation && selectedJob ? `Reserve one ${reservation.material} piece for panel ${edit.panel + 1}. SIC counted ${reservation.count} in ${reservation.room}. ${selectedJob}`
+            : selectedJob && receiverSite ? `${selectedJob} The receiver at ${boardPixelLocation(...receiverSite)} has its ready appearance.`
+            : job?.kind === 'rewrite' && selectedJob ? selectedJob
             : job?.kind === 'move' ? 'The receiving room has a free slot for this material, and the transfer keeps the next job possible.'
             : job?.kind === 'rewrite' ? 'This room displays a transformation for the reserved material.'
             : 'This room displays a receiver for the reserved material, and the measured state says it is ready.',
@@ -340,9 +374,10 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
       } : {
         why: chainTurn ? `${chainTurn} Run the prepared activities together.`
           : transfers ? 'The materials have matching receivers in different rooms. One turn can check whether each delivery reaches its own receiver.'
-          : outputs.length ? 'The selected transformations display the outputs needed by the next operation.'
+          : outputs.length ? `${describePanelOutputForecast(outputs, scene, palette)} One shared turn tests all selected transformations.`
           : 'Each current selection matches a displayed material requirement. SIC can now test their joint effect.',
         expected: chain ? describeChainState(chain.predicted, palette, true)
+          : outputs.length ? 'Compare the selected material in each returned panel with the output its setting displays.'
           : 'Check the returned material and room marker in each panel against the prepared settings.',
       };
       const parent = 'G_official_completion';
@@ -416,11 +451,18 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
               : chainReturn ? (rows: NativeRows) => !!observedChain(proposal, rows)
                 : deliveries?.length || outputs?.length ? (rows: NativeRows) => observedApplication(proposal, rows) : null;
             const witness = matches && !matches(first) && observedCompletionFrame(frames ?? [], bounds, matches);
-            if (witness) return { events: [], resolutionCompletion: witness, reviewEvidence: workshopAction
-              ? 'The winning animation shows the predicted material counts, worker positions and ready stations.'
-              : chainReturn ? describeChainState(chainReturn, before.palette ?? [], false)
-              : deliveries ? describeDeliveredMaterials(deliveries, before.palette ?? [])
-                  : 'The winning animation shows each panel with its predicted material after the joint action.' };
+            if (witness) {
+              const palette = before.palette ?? [];
+              const returnedFrame = witness.frameIndex === null ? undefined : frames?.[witness.frameIndex];
+              const outputReturn = outputs && returnedFrame && describePanelOutputReturn(outputs, scene,
+                measurePanelService(returnedFrame, symbols) as Scene | null, palette).text;
+              const reviewEvidence = workshopAction
+                ? 'The winning animation shows the predicted material counts, worker positions and ready stations.'
+                : chainReturn ? describeChainState(chainReturn, palette, false)
+                : deliveries ? describeDeliveredMaterials(deliveries, palette)
+                : outputReturn || 'The winning animation shows each panel with its predicted material after the joint action.';
+              return { events: [], resolutionCompletion: witness, reviewEvidence };
+            }
             const selected = scene.panels.every(panel => bestLocalActivity(panel)?.control?.outline === panel.selection_color);
             if (workshopAction || chainReturn || deliveries?.length || selected) {
               const reviewEvidence = workshopAction
@@ -457,6 +499,21 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
           const { count, material, room } = workshopReservation(workshop, proposal.workshopAction.expected, edit.panel, job, palette);
           return { events: [], reviewEvidence: `Panel ${edit.panel + 1} selects ${material} material${position}. ${count} ${material} ${count === 1 ? 'piece remains' : 'pieces remain'} in ${room} before the turn runs.` };
         }
+        if (workshop && job && !edit.pause && x !== undefined && y !== undefined) {
+          const stock = proposal.workshopAction.expected;
+          const room = workshop.rooms[stock.workers[edit.panel]!]!;
+          const panel = measurePanelService(second, symbols, local.lattices, true)?.panels[edit.panel] as Panel | undefined;
+          const control = panel?.cells.find(cell => cell.row === edit.row && cell.col === edit.col);
+          const focus = control ? [{ label: `Panel ${edit.panel + 1} selected setting`, box: control.bbox }] : [];
+          if (job.kind === 'burn') {
+            const [left, top] = room.furnace;
+            const side = workshop.unit;
+            focus.push({ label: 'Receiver still ready for the prepared turn', box: [left, top, left + side - 1, top + side - 1] });
+          }
+          const proof = observedTrackedRegions(frames ?? [], second, focus);
+          return { events: [], reviewEvidence: `Panel ${edit.panel + 1} selects the planned setting${position}. ${workshopJob(workshop, stock, edit.panel, job, palette)} Stock stays in place until the turn runs.`,
+            ...(proof ? { resolutionAnimation: proof } : {}) };
+        }
         return { events: [], reviewEvidence: `${selected}. The stock, worker locations and station readiness stayed the same.` };
       }
       const chainRequested = !!(proposal.chainEdit || proposal.chainReturn);
@@ -491,8 +548,15 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
       }
       if (application && proposal.deliveries)
         return { events: [], reviewEvidence: describeDeliveredMaterials(proposal.deliveries, before.palette ?? []) };
-      if (application && proposal.outputs)
-        return { events: [], reviewEvidence: `The expected material appeared in each of the ${proposal.outputs.length} panels due to produce a result.` };
+      if (proposal.outputs) {
+        const prepared = measurePanelService(first, symbols) as Scene | null;
+        if (prepared) {
+          const returned = measurePanelService(second, symbols) as Scene | null;
+          const measured = describePanelOutputReturn(proposal.outputs, prepared, returned, before.palette ?? []);
+          const proof = observedTrackedRegions(frames ?? [], second, measured.focus);
+          return { events: [], reviewEvidence: measured.text, ...(proof ? { resolutionAnimation: proof } : {}) };
+        }
+      }
       return { events: [] };
     },
     state: () => ({ state, retained }),
