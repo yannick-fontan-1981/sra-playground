@@ -148,7 +148,7 @@ function describeCarrierChoice(choice: Choice, local: State, before: Packed, seg
   jump: PlannedJump | undefined, index: number, vector: ReductionPoint | undefined, revealGoal: string | undefined) {
   if (choice.stage === 'probe') return {
     mode: 'measurement',
-    why: vector ? `The proposed route first needs a move to the ${directionName(vector)}. This input is untested and SIC still needs to match a command to that direction.`
+    why: vector ? `The proposed route first needs a move ${directionName(vector)}. This input is untested and SIC still needs to match a command to that direction.`
       : 'The outline sits on the visible rail. Test this input to check whether that outline moves.',
     expected: 'Compare the outline’s position with the rail and check whether any other piece moves with it.',
   };
@@ -159,7 +159,7 @@ function describeCarrierChoice(choice: Choice, local: State, before: Packed, seg
   if (choice.stage === 'move') {
     const preparation = jump ? describeJumpPreparation(local, before, jump, index) : undefined;
     const motion = local.controls[choice.command.action_ref];
-    const knownMovement = motion && `An earlier test showed that this command moves the outlined platform along the rail to the ${directionName(motion.vector)}.`;
+    const knownMovement = motion && `An earlier test showed that this command moves the outlined platform ${directionName(motion.vector)} along the rail.`;
     const goal = segment.purpose === 'survey_ingress' ? 'The rail continues beyond the visible board. SIC follows the loaded platform to see what arrives along it.'
       : [preparation, revealGoal].filter(Boolean).join(' ') || 'SIC follows a route built from measured rail moves and jump landings.';
     return {
@@ -200,6 +200,23 @@ function describePlatformMotion(before: Packed, after: Packed | null, local: Sta
   return motion + (follows ? ` Compare the ${follows === 1 ? 'piece or support' : 'pieces or supports'} expected to move with them.` : '');
 }
 
+function observedRailLoads(before: Packed, after: Packed, moves: readonly { from: ReductionPoint; to: ReductionPoint }[],
+  local: State, priorView: State = local) {
+  const followed = moves.flatMap(({ from, to }) => {
+    const start = visibleBoardPosition(priorView, from), end = visibleBoardPosition(local, to);
+    if (!start || !end || !visibleBoardPosition(local, from) || !visibleBoardPosition(priorView, to)) return [];
+    const moved = [0, 2, 3].some(slot => hasPosition(before[slot], from) && !hasPosition(before[slot], to)
+      && hasPosition(after[slot], to) && !hasPosition(after[slot], from));
+    return moved ? [{ start, end }] : [];
+  });
+  if (followed.length === 1) {
+    const { start, end } = followed[0]!;
+    return priorView !== local ? `A piece or support moved with a platform. It appears at ${start} before the view shifts and at ${end} afterward.`
+      : `A piece or support moved with a platform from ${start} to ${end}.`;
+  }
+  return followed.length > 1 ? `${followed.length} platforms moved together with a tracked piece or support on each.` : '';
+}
+
 function describeCarrierReturn(before: Packed, after: Packed, choice: Choice, local: State, matched: boolean | null,
   priorView?: State): string | undefined {
   if (choice.stage === 'select') return matched ? `The selection appeared at ${boardPlace(local, choice.source!)}. The piece is ready for the planned jump.`
@@ -213,7 +230,9 @@ function describeCarrierReturn(before: Packed, after: Packed, choice: Choice, lo
       const squares = Math.abs(offset[0]) + Math.abs(offset[1]);
       if (squares > 0 && (offset[0] === 0 || offset[1] === 0) && before[1].length === after[1].length
         && before[1].every(([a, b]) => hasPosition(after[1], [a + offset[0], b + offset[1]]))) {
-        return `The ${before[1].length} tracked rail outlines shifted ${squares} ${squares === 1 ? 'square' : 'squares'} ${directionName(offset)} together.`;
+        const moves = before[1].map(from => ({ from, to: [from[0] + offset[0], from[1] + offset[1]] as ReductionPoint }));
+        const moved = `The ${before[1].length} tracked rail outlines shifted ${squares} ${squares === 1 ? 'square' : 'squares'} ${directionName(offset)} together${priorView ? ' on the mapped rails' : ''}.`;
+        return [moved, observedRailLoads(before, after, moves, local, priorView)].filter(Boolean).join(' ');
       }
       const arrivals = after[1].filter(point => !hasPosition(before[1], point));
       const departures = before[1].filter(point => !hasPosition(after[1], point));
@@ -228,9 +247,7 @@ function describeCarrierReturn(before: Packed, after: Packed, choice: Choice, lo
     const steps = Math.abs(u - x) + Math.abs(v - y);
     const moved = x === u || y === v ? `${steps} ${steps === 1 ? 'square' : 'squares'} ${directionName([u - x, v - y])}`
       : `to ${boardPlace(local, to)}`;
-    const followed = [0, 2, 3].some(slot => hasPosition(before[slot], from) && hasPosition(after[slot], to)
-      && !hasPosition(after[slot], from));
-    return `The ${name} moved ${moved}.` + (followed ? ' A piece or support moved with it.' : '');
+    return [`The ${name} moved ${moved}.`, observedRailLoads(before, after, [{ from, to }], local, priorView)].filter(Boolean).join(' ');
   }
   const reduced = before[0].length - after[0].length;
   const landing = choice.landing && visibleBoardPosition(local, choice.landing);
@@ -377,9 +394,9 @@ function describeRevealGoal(local: State, scene: ReductionScene, segment: Segmen
         && REDUCTION_VECTORS.some(([dx, dy]) => !known.has([x + 2 * dx, y + 2 * dy].join(',')));
     });
     if (loadedAtEdge.length === 1) {
-      return `This rail route carries the piece to ${boardPlace(local, loadedAtEdge[0]!)} because it is beside squares SIC has yet to see. The piece can stay aboard while SIC checks what comes into view and looks for a landing it can use.`;
+      return `The route is projected to bring the platform and piece to ${boardPlace(local, loadedAtEdge[0]!)} beside squares SIC has yet to see. Check whether the piece stays on the platform and what comes into view.`;
     }
-    if (loadedAtEdge.length > 1) return `This rail route keeps the pieces aboard ${loadedAtEdge.length} platforms and brings them beside gaps in the map. SIC can check which squares come into view and whether they offer a place to land.`;
+    if (loadedAtEdge.length > 1) return `The model projects ${loadedAtEdge.length} platforms with pieces aboard beside gaps in the map. Check which pieces move with the platforms and which landings come into view.`;
   }
   return `The last rail move goes ${directionName(last[1])}. SIC will check what comes into view after it.`;
 }
