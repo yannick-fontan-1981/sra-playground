@@ -359,9 +359,6 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
         };
         const focus: NativeBoardFocus[] = [{ label: 'Placed span', box: location },
           ...(stock ? [{ label: `Stock for width ${step.beam.w}`, box: stock.box }] : [])];
-        const observed = step.kind === 'place' ? placement(second)
-          : step.kind === 'resize' ? 'The preview width moved closer to the planned value and stock stayed unchanged.'
-            : 'The preview moved toward the planned contact with the same width and the same stock.';
         if (before.level_epoch === after.level_epoch) {
           const confirmed = assessSpanStep(span.layout, step, pose, first, second);
           const nextPose = confirmed && step.kind !== 'place'
@@ -372,8 +369,19 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
             refused: !!step.point && !confirmed, stopped: !confirmed && !step.point,
             refs: [...span.refs.slice(-5), after.observation_ref], alignedAt };
           if (confirmed && after.levels_completed === before.levels_completed) {
-            const animation = step.kind === 'place' ? observedTrackedRegions(frames ?? [], second, focus) : undefined;
-            return { events: [], reviewEvidence: observed, ...(animation ? { resolutionAnimation: animation } : {}) };
+            if (step.kind === 'place') {
+              const animation = observedTrackedRegions(frames ?? [], second, focus);
+              return { events: [], reviewEvidence: placement(second), ...(animation ? { resolutionAnimation: animation } : {}) };
+            }
+            if (nextPose) {
+              const effect = step.kind === 'resize'
+                ? `The outline width changed from ${pose.w} to ${nextPose.w} grid units.`
+                : `The ${pose.w}-unit outline moved from ${markPosition(pose.box)} to ${markPosition(nextPose.box)}.`;
+              const animation = observedTrackedRegions(frames ?? [], second, [
+                { label: 'Outline before the edit', box: pose.box }, { label: 'Outline after the edit', box: nextPose.box },
+              ]);
+              return { events: [], reviewEvidence: `${effect} Stock stayed the same.`, ...(animation ? { resolutionAnimation: animation } : {}) };
+            }
           }
         }
         if (after.levels_completed > before.levels_completed && step.kind === 'place') {
