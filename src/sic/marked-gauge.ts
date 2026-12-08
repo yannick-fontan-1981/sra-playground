@@ -5,7 +5,9 @@ import { navigationPrimitives } from './navigation-primitives.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 
 export const markedGaugeId = 'sic_marked_gauge';
 export const verifyGaugeEffectId = 'sic_verify_gauge_effect';
@@ -69,6 +71,11 @@ function lengthOf(rows: NativeRows, gauge: Gauge) {
 }
 
 function cap(gauge: Gauge) { return gauge.goal[gauge.axis] - gauge.origin[gauge.axis]; }
+
+function gaugeReturn(beforeLength: number, afterLength: number, isolated: boolean) {
+  return `The matching gauge went from ${beforeLength} to ${afterLength} pixels. ${isolated
+    ? 'The other gauges kept their lengths.' : 'A different gauge also changed length.'}`;
+}
 
 function observeGaugeCompletion(proposal: Proposal, first: NativeRows, frames: readonly NativeRows[]) {
   const { memory, gauge, button } = proposal;
@@ -156,10 +163,15 @@ export function createSicVerifyGaugeEffect(family = verifyGaugeEffectId): Native
         }
       }
       const actions = route.map(() => action);
-      const situation = old ? 'Repeat the measured increase up to the target tick' : 'Compare the gauge length before and after pressing the matching button';
+      const situation = old ? 'Repeat the measured increase up to the target tick' : 'Test which gauge the matching mark controls';
       const [left, top, right, bottom] = gauge.origin;
       const measured: NativeBox = gauge.axis === 0 ? [left, top, left + beforeLength - 1, bottom]
         : [left, top, right, top + beforeLength - 1];
+      const color = colorName(gauge.color, observation.palette ?? []);
+      const untested = gauge.buttons.filter(candidate => !previous(candidate)).length;
+      const order = untested === 2
+        ? `Both are untested, so SIC starts with the ${gauge.axis === 0 ? 'rightmost' : 'lowest'} mark.`
+        : 'SIC tries the remaining untested mark.';
       return {
         status: 'proposed', kind: family, memory, gauge, index, button, beforeLength, expected, needId: need.id,
         ...(route.length > 1 ? { route } : {}),
@@ -170,8 +182,12 @@ export function createSicVerifyGaugeEffect(family = verifyGaugeEffectId): Native
             : `The gauge should grow from ${step.beforeLength} to ${step.expected} pixels. The other gauges should stay fixed.`;
           const why = old
             ? `A previous press increased this gauge by ${old.delta} ${old.delta === 1 ? 'pixel' : 'pixels'}. It still needs ${gap} ${gap === 1 ? 'pixel' : 'pixels'} to reach the visible mark.`
-            : 'This button has the same color as the unfinished gauge. Test the connection before repeating the press.';
-          return { action, point_binding: witness, expected_after: step.expected, resolutionExplanation: { why, expected } };
+            : `Two ${color} marks share the color of the unfinished gauge. ${order} The selected mark is at ${boardPixelLocation(...button.point)}.`;
+          return { action, point_binding: witness, expected_after: step.expected, resolutionExplanation: { why, expected,
+            ...(old ? { primaryEvidence: old.evidence } : {
+              boardFocus: [{ label: 'Mark being tested', box: button.box }, { label: 'Gauge of the same color', box: measured }],
+              retainDecisionBoard: true,
+            }) } };
         }),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -201,19 +217,29 @@ export function createSicVerifyGaugeEffect(family = verifyGaugeEffectId): Native
       const matched = alone && (expected === null ? value > beforeLength : value === expected);
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length,
         reason: matched ? 'gauge_increase_confirmed' : 'predicted_gauge_increase_not_observed',
-        observed: `The measured gauge length went from ${beforeLength} to ${value} pixels. ${alone
-          ? 'The other gauges kept their lengths.' : 'A different gauge also changed length.'}`,
+        observed: gaugeReturn(beforeLength, value, alone),
         ...(matched && value === cap(gauge) ? { sic_need: { id: needId, status: 'satisfied' as const } } : {}) };
     },
     record(before, after, _action, first, second, proposal, step, frames) {
       const completion = after.levels_completed > before.levels_completed ? observeGaugeCompletion(proposal, first, frames) : undefined;
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
       const memory = (step > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.memory;
-      const { gauge, index } = proposal, { beforeLength } = proposal.route?.[step] ?? proposal;
+      const { gauge, index } = proposal, { beforeLength, expected } = proposal.route?.[step] ?? proposal;
       const alone = memory.gauges.every(other => other.color === gauge.color || lengthOf(second, other) === lengthOf(first, other));
-      const delta = alone ? lengthOf(second, gauge) - beforeLength : 0;
+      const afterLength = lengthOf(second, gauge);
+      const delta = alone ? afterLength - beforeLength : 0;
       state = { ...memory, count: memory.count + 1,
         trials: [...memory.trials.filter(t => t.index !== index), { index, delta, evidence: after.observation_ref }] };
+      if (expected === null && delta > 0) {
+        const [x, y] = gauge.goal;
+        const observed = gaugeReturn(beforeLength, afterLength, true);
+        const animation = observedTrackedRegions(frames, second, [
+          { label: 'Mark tested', box: proposal.button.box },
+          { label: 'Gauge that grew', box: encloseReturnRegions(gauge.origin, [[x, y, x, y]]) },
+        ]);
+        return { events: [], ...completion, resolutionFinding: { verdict: 'supported', observed },
+          ...(animation ? { resolutionAnimation: animation } : {}) };
+      }
       return { events: [], ...completion };
     },
     state: () => ({ state }),

@@ -68,6 +68,7 @@ for (const varied of [false, true]) test('native passenger transport retains kno
       assert.ok(explanation?.why && explanation.expected, 'The issued ferry step has a reason and an observable prediction');
       if (explanation.why.includes('Crossing alone would leave')) {
         assert.ok(proposal.guarded.hazardRefs.some((ref: string) => explanation.evidence.includes(ref)), 'The return cites the observation that established the unsafe pair');
+        assert.ok(proposal.guarded.hazardRefs.includes(explanation.primaryEvidence ?? ''), 'The pairing constraint opens its particular reset observation');
         explainedReturn = true;
       }
       if (proposal?.guarded?.at.held !== null && proposal?.actions.length > 1) carriedContinuation = true;
