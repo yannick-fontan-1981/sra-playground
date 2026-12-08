@@ -2,11 +2,12 @@ import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { outlineSameBox } from '../logos-engine/v6-outline-geometry.ts';
 import type { NativeBox, NativeCommand, NativeCompletionWitness, NativeFamily, NativeObservation, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 
 export const observedRouteInterventionId = 'sic_intervene_on_observed_route';
 
@@ -516,9 +517,12 @@ function routeMotive(scene: Scene, memory: Memory, choice: Choice) {
     case 'seal': return scene.carrier === choice.target
       ? 'The marked piece is still at this square. SIC moves the cursor in preparation and leaves the passage open until the piece moves through.'
       : 'The marked piece has left this square. The cursor can close the passage behind it to reduce the chance of a rival following.';
-    case 'escort': return scene.cue === null
-      ? 'The cursor follows the route toward the matching outline. The next return can show where the marked piece intends to move.'
-      : 'The marked piece has announced its next square. The cursor follows toward the matching outline and checks that announced move.';
+    case 'escort': {
+      if (scene.cue === null)
+        return 'The cursor follows the route toward the matching outline. The next return can show where the marked piece intends to move.';
+      const [left, top] = cellBox(grid, scene.cue);
+      return `A small mark at ${boardPixelLocation(left + 1, top + 1)} signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.`;
+    }
     case 'reach_interceptor': return 'A visible rival is on the open rail to the outline or has announced a square on it. SIC gives priority to the threat closest to the outline, then to the one the cursor can reach sooner.';
     case 'cage_interceptor': return 'The cursor shares a square with the rival on the route to the outline. The marked piece and its next-position mark are clear of that square, so SIC can test containing the rival here.';
     case 'clear_interceptor': return 'The cursor is at the square where the rival was contained. Reopening it now tests whether the rail can be restored with the rival gone.';
@@ -746,6 +750,17 @@ export function createSicObservedRouteIntervention(): NativeFamily<Proposal> & {
         const witness = interventionWitness(scene, next, choice, memory.grid, second, frames);
         return { events: [], reviewEvidence: observed, ...(witness ? { resolutionAnimation: witness } : {}),
           ...(verified === null ? { resolutionFinding: { verdict: 'undecided' as const, observed } } : {}) };
+      }
+      if (choice.kind === 'escort' && !choice.toggle && scene.cue !== null) {
+        const { grid } = memory;
+        const focus = [{ label: 'Next-position mark before the move', box: cellBox(grid, scene.cue) },
+          { label: 'Marked piece before the move', box: cellBox(grid, scene.carrier) },
+          { label: 'Cursor after the move', box: cellBox(grid, next.actor) }];
+        if (next.carrier !== scene.cue && next.carrier !== scene.carrier)
+          focus.push({ label: 'Marked piece’s observed arrival', box: cellBox(grid, next.carrier) });
+        const witness = observedTrackedRegions(frames, second, focus);
+        return { events: [], reviewEvidence: observedRouteReturn(scene, next, choice, grid, verified),
+          ...(witness ? { resolutionAnimation: witness } : {}) };
       }
       return { events: [] };
     },

@@ -7,6 +7,7 @@ import { observedCompletionFrame, observedTrackedRegions } from './completion-ev
 import { colorName } from './contact-discoveries.ts';
 import { choosePreparedConfiguration, preparedConfigurationFacts, preparedConfigurationModule } from './prepared-configuration-card.ts';
 import { sicNeedId } from './need-identity.ts';
+import { maximumResolutionExplanationLength } from './plan-step.ts';
 import { boardPixelLocation } from './public-command-label.ts';
 import { matchesServiceChain, measuredServiceChain, prepareServiceChain, type ChainReturn, type Panel, type Pattern, type Scene } from './panel-service-chain.ts';
 import { matchesWorkshopState, measureWorkshopLayout, measureWorkshopState, nextWorkshopEdit, planWorkshopTurn,
@@ -121,6 +122,25 @@ function workshopReservation(layout: WorkshopLayout, stock: WorkshopState, panel
   job: NonNullable<WorkshopTurn['jobs'][number]>, palette: readonly string[]) {
   const room = stock.workers[panel]!, count = stock.stock[room]![job.input]!, material = colorName(layout.materials[job.input]!, palette);
   return { count, material, room: `the ${workshopRoom(layout, room, palette)}` };
+}
+
+function explainWorkshopTurn(layout: WorkshopLayout, turn: WorkshopTurn, jobs: readonly string[], palette: readonly string[]) {
+  const assignment = jobs.length ? [...jobs, 'Run these jobs together and compare the stock afterward.'].join(' ')
+    : 'Run a turn with the panels paused and check when the receivers are ready again.';
+  const search = turn.search;
+  if (!search) return assignment;
+  const path = `SIC found a schedule that uses all the remaining material in ${search.turns} ${search.turns === 1 ? 'turn' : 'turns'}, starting with this assignment.`;
+  const ranking = search.favoredRemainingWork ? 'The search gave extra weight to reducing the work that would remain.'
+    : 'The search examined schedules with the lowest estimated total number of turns first.';
+  const destinations = new Set(turn.jobs.flatMap(job => job?.kind === 'move' ? [job.target] : []));
+  const capacity = [...destinations].map(room => {
+    const count = turn.expected.stock[room]!.reduce((sum, pieces) => sum + pieces, 0);
+    return `The ${workshopRoom(layout, room, palette)} would use ${count} of its ${layout.rooms[room]!.places.length} slots after the turn.`;
+  });
+  const detailed = [path, ranking, assignment, ...capacity].join(' ');
+  if (detailed.length <= maximumResolutionExplanationLength) return detailed;
+  const main = [path, assignment].join(' ');
+  return main.length <= maximumResolutionExplanationLength ? main : [path, ranking].join(' ');
 }
 
 function panelServiceReason(service: NonNullable<ReturnType<typeof bestLocalActivity>>): string {
@@ -253,15 +273,13 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
             : edit.cell.col === 0 ? 'Select the material reserved for this worker'
               : job?.kind === 'move' ? 'Prepare the transfer to a room with a free slot'
                 : job?.kind === 'rewrite' ? 'Prepare the local transformation' : 'Select the station that can accept the reserved material';
-        const activeJobs = turn.jobs.filter(Boolean).length;
         const palette = observation.palette ?? [];
         const reservation = edit && job ? workshopReservation(layout, stock, edit.panel, job, palette) : null;
         const jobs = turn.jobs.flatMap((selected, i) => selected ? [workshopJob(layout, stock, i, selected, palette)] : []);
         const selectedJob = edit && job ? workshopJob(layout, stock, edit.panel, job, palette) : null;
         const receiverSite = edit && job?.kind === 'burn' ? layout.rooms[stock.workers[edit.panel]!]!.furnace : null;
         const explanation = !edit ? {
-          why: activeJobs ? `${jobs.join(' ')} Run the ${activeJobs} prepared ${activeJobs === 1 ? 'job' : 'jobs'} and compare the stock afterward.`
-            : 'Run a turn with the panels paused and check when the receivers are ready again.',
+          why: explainWorkshopTurn(layout, turn, jobs, palette),
           expected: describeWorkshopStock(layout, turn.expected, palette, true),
         } : {
           why: edit.pause ? 'The plan reserved jobs for the other workers. Pausing this worker keeps it from using stock outside the plan.'
