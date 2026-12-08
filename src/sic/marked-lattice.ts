@@ -410,7 +410,8 @@ async function fieldProposal(observation: Parameters<NativeFamily['propose']>[0]
   const strategy = routeSupported ? 'P07' : 'P05';
   if (decision?.result !== strategy) return null;
   const label = field.prepared ? 'Keep the cursor on the prepared marker and test the next activation'
-    : step.followsMobile ? 'Observe the moving marker and approach its next verified pause'
+    : step.mobileSample ? 'Observe the moving marker to test for a repeating track'
+      : step.followsMobile ? 'Approach the next observed pause of the moving marker'
       : target.kind === 'calibration' ? 'Test the distinct control while the counter is still empty'
     : target.kind === 'mode' ? 'Check whether the remaining acquisitions require a different visible group'
       : 'Approach the visible candidate and verify whether it fills the counter';
