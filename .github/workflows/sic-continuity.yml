@@ -75,7 +75,7 @@ jobs:
           - { name: local-carry, cohort: SS05, end: 8, cap: 155 }
           - { name: actor-composition, cohort: SS06, end: 8, cap: 125 }
           - { name: destination-set, cohort: SS07, end: 8, cap: 180 }
-          - { name: pressure-transfer, cohort: SS10, end: 4, cap: 150 }
+          - { name: pressure-transfer, cohort: SS10, end: 5, cap: 150 }
           - { name: marked-field, cohort: 'source:SIGN', end: 6, cap: 98 }
           - { name: cargo-transport, cohort: 'source:GABA', end: 6, cap: 128 }
           - { name: profile-preparation, cohort: 'source:LKEY', end: 6, cap: 36 }
@@ -238,7 +238,7 @@ jobs:
             ['la-force-rouge', 'SS02', 8, 160], ['la-ruse-verte', 'SS03', 8, 240],
             ['l-axe-violet', 'SS04', 8, 150], ['local-carry', 'SS05', 8, 155],
             ['actor-composition', 'SS06', 8, 125], ['destination-set', 'SS07', 8, 180],
-            ['pressure-transfer', 'SS10', 4, 150],
+            ['pressure-transfer', 'SS10', 5, 150],
             ['marked-field', 'source:SIGN', 6, 98], ['cargo-transport', 'source:GABA', 6, 128],
             ['profile-preparation', 'source:LKEY', 6, 36],
             ['queue-receipts', 'source:COLM', 6, 69],

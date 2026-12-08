@@ -255,11 +255,13 @@ export const sicObservedWeightShortage = 'sic_observed_weight_shortage';
 export const sicObservedTransportDeadlock = 'sic_observed_transport_deadlock';
 export const sicObservedGameOver = 'sic_observed_game_over';
 export const sicObservedRecoverableSupportRoute = 'sic_observed_recoverable_support_route';
+export const sicObservedControlRecovery = 'sic_observed_control_recovery';
 export const sicObservedMotionCycle = 'sic_observed_motion_cycle';
 export const sicObservedUnplannedMaterialLoss = 'sic_observed_unplanned_material_loss';
 export const isSicLevelRecovery = (reason: string | null) =>
   reason === sicObservedCoverageDeadlock || reason === sicObservedWeightShortage || reason === sicObservedTransportDeadlock
-  || reason === sicObservedGameOver || reason === sicObservedMotionCycle || reason === sicObservedUnplannedMaterialLoss || reason === sicObservedRecoverableSupportRoute;
+  || reason === sicObservedGameOver || reason === sicObservedMotionCycle || reason === sicObservedUnplannedMaterialLoss
+  || reason === sicObservedRecoverableSupportRoute || reason === sicObservedControlRecovery;
 
 export interface NativeFamily<P extends NativeProposal = NativeProposal> {
   readonly id: string;

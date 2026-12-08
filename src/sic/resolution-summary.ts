@@ -1,6 +1,6 @@
 import type { NativeBox, NativeProjectedMove, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn, describeMeasuredPatch, encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedRecoverableSupportRoute, sicObservedTransportDeadlock,
+import { sicObservedControlRecovery, sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedRecoverableSupportRoute, sicObservedTransportDeadlock,
   sicObservedUnplannedMaterialLoss, sicObservedWeightShortage } from '../logos-engine/v6-native-types.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
 import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
@@ -191,6 +191,7 @@ const checkDescriptions: Readonly<Record<string, string>> = {
   verify_joint_positions_and_held_passages: 'Both piece positions and the held passages matched the forecast.',
 };
 const milestonePriorities: Readonly<Record<string, number>> = {
+  verified_transfer_preparation: 100,
   linked_passage_changed_under_complete_coverage: 104,
   passage_opened: 102,
   passage_closed: 102,
@@ -395,6 +396,7 @@ const recoveryCause: Readonly<Record<string, string>> = {
   [sicObservedCoverageDeadlock]: 'recover pieces that could no longer reach the marked positions',
   [sicObservedTransportDeadlock]: 'recover a movable piece that could no longer reach its destination',
   [sicObservedRecoverableSupportRoute]: 'try the route from the level entrance based on the observed foothold effect',
+  [sicObservedControlRecovery]: 'recover the transfer layout. The current model has no route with the moved reflector and predicts one from the level entrance',
 };
 
 const stopCause: Readonly<Record<string, string>> = {
