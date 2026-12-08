@@ -1,7 +1,7 @@
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
-import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBoardFocus, NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -32,10 +32,10 @@ type Proposal = NativeProposal & { local: State; choice: Choice; actor: NativeBo
 const openingExpectations: Record<Choice['kind'], string> = {
   select: 'The chosen control should become active.',
   place: 'The selected symbol should appear on the targeted opening.',
-  walk: 'The moving piece should advance toward the highlighted target.',
+  walk: 'Compare where the moving piece starts and ends to see how this input changes its approach.',
   settle: 'Check where the moving piece appears or lands when the current motion continues.',
   take: 'The load should leave its current position and become attached to the moving piece.',
-  drop: 'The load should stay where it is released. Check whether the passage stays open.',
+  drop: 'The load should stay where it is released. Check whether the passage is open after the deposit.',
 };
 const openingReturns: Record<string, string> = {
   control_selection_observed: 'Only the chosen control shows the selection mark after the input.',
@@ -52,26 +52,59 @@ const openingReturns: Record<string, string> = {
   load_holds_required_support: 'The deposited load remains on the plate as the sprite leaves to retrieve the next load.',
 };
 
-function openingReason(local: State, choice: Choice, exitStep: boolean) {
+function openingReason(local: State, choice: Choice, exitStep: boolean, carried: boolean) {
+  const { scene } = local;
+  const site = openingSite(choice.target);
+  const firingPlate = scene.plateLink && sameBounds(choice.target, scene.plateLink.firingPlate);
+  const exitPlate = scene.plateLink && sameBounds(choice.target, scene.plateLink.exitPlate);
+  const support = scene.supports?.plates.some(plate => sameBounds(plate, choice.target));
+  const opening = (scene.supports?.panels ?? scene.relay?.flatMap(leg => leg.pair) ?? scene.endpoints)
+    .some(endpoint => sameBounds(endpoint.box, choice.target));
+  const side = choice.input === 'ACTION3' ? 'left' : 'right';
   switch (choice.kind) {
-    case 'select': return 'The next placement needs one of the two symbols. This control selects which symbol the placement can test.';
-    case 'place': return 'A transfer needs the planned entrance and its partner. This click tests whether the selected symbol appears on the required surface.';
-    case 'take': return 'The load is within reach and the route needs it to occupy a support after the moving piece leaves.';
-    case 'drop': return 'The moving piece needs to leave the support. Putting the load here tests whether it can hold the passage open in its place.';
-    case 'settle': return 'The next move depends on where the piece lands. Let the current motion finish before choosing a new approach.';
+    case 'select': return `Select the control at ${site} so the next click can place its symbol on the planned opening.`;
+    case 'place': return `Test whether the selected symbol appears on the marked surface at ${site}. The planned transfer needs both openings.`;
+    case 'take': return `Pick up the load at ${site} while it is within reach. SIC needs it to keep a support occupied after the moving piece leaves.`;
+    case 'drop': return `Leave the load at ${site} to keep this support occupied while the moving piece continues. Check which supports and passage remain available.`;
+    case 'settle':
+      if (opening) return `Let the piece fall toward the opening at ${site} and check where it emerges.`;
+      if (support || exitPlate) return `Let the piece descend toward the support at ${site} before checking whether the load can be placed there.`;
+      if ((scene.flight && local.crossed) || scene.relay) return `Let the piece settle toward the landing at ${site}. Check whether it ends at the height of the observed support before choosing the next move.`;
+      return `Continue the fall before choosing the next approach. The current target is near ${site}.`;
     case 'walk':
-      if (exitStep && local.stationed) return 'An earlier return showed the load holding the passage open. Leave it in place so the moving piece can test the route to the exit.';
-      if (exitStep && (local.crossed || (local.leg ?? 0) > 0)) return 'The observed crossing put the piece on this side of the layout. The outlined exit is the next target from here.';
-      if (exitStep) return 'The outlined exit is ahead on the part of the route now available. This move tests the next step toward it.';
-      if (local.held) return 'Move with the load attached so it remains available for the next support in the plan.';
-      return choice.direction ? `The highlighted target lies ${choice.direction < 0 ? 'to the left' : 'to the right'}. Moving toward it puts the next contact or landing within reach.`
-        : 'The next contact depends on where the moving piece can stand. This move tests the approach toward the highlighted target.';
+      if (exitStep && (local.stationed || scene.supports)) return `Move ${side} toward the outlined exit at ${site}. Leave the loads on their supports to preserve the observed opening.`;
+      if (exitStep && (local.crossed || (local.leg ?? 0) > 0)) return `The observed crossing put the piece on this side of the layout. Move ${side} toward the outlined exit at ${site}.`;
+      if (exitStep) return `Move ${side} toward the outlined exit at ${site} along the part of the route now available.`;
+      if (firingPlate) return `Carry the load ${side} toward the plate at ${site}. Standing on that plate can expose the surface needed for the next placement.`;
+      if (exitPlate || support) return `Carry the load ${side} toward the ${support ? 'nearest uncovered plate' : 'exit plate'} at ${site}. The piece needs to line up with it before leaving the load there.`;
+      if (opening && scene.flight && local.settleRef === undefined) return `Move ${side} toward the opening at ${site} to line up the fall. Check how the position changes before the transfer.`;
+      if (opening) return `Move ${side} toward the marked opening at ${site}${carried ? ' while keeping the load attached' : ''}. Check whether this step approaches the entrance or transfers the piece through the link.`;
+      return `Move ${side} toward the free load at ${site} to bring it within reach.`;
   }
+}
+
+function openingExpectation(scene: Scene, choice: Choice, exitStep: boolean, occupied?: readonly boolean[]) {
+  if (exitStep) return 'Watch for progress toward the outlined exit and check whether the level advances on contact.';
+  if (choice.kind === 'drop' && occupied) {
+    const count = occupied.filter(Boolean).length + 1;
+    return count === occupied.length
+      ? `If the load stays on the plate, all ${count} plates should be occupied. Check whether that opens the exit passage.`
+      : `If the load stays on the plate, ${count} of ${occupied.length} plates should be occupied. Check the state of the exit passage.`;
+  }
+  if (choice.kind === 'walk' && (scene.supports?.plates.some(plate => sameBounds(plate, choice.target))
+    || (scene.plateLink && [scene.plateLink.firingPlate, scene.plateLink.exitPlate].some(plate => sameBounds(plate, choice.target))))) {
+    return 'Check whether the moving piece gets closer to the plate and whether the passage changes.';
+  }
+  return openingExpectations[choice.kind];
 }
 
 const width = ([l, , r]: NativeBox) => r - l + 1;
 const height = ([, t, , b]: NativeBox) => b - t + 1;
 const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
+const openingSite = (box: NativeBox) => {
+  const [x, y] = center(box);
+  return `row ${y + 1}, column ${x + 1}`;
+};
 const silhouette = (p: Part) => JSON.stringify(p.mask);
 const sameBounds = (a: NativeBox, b: NativeBox) => a.every((value, i) => value === b[i]);
 const contains = ([l, t, r, b]: NativeBox, [x, y]: NativePoint) => l <= x && t <= y && r >= x && b >= y;
@@ -774,6 +807,127 @@ function checked({ local, choice, actor: first }: Proposal, before: NativeRows, 
   return Math.sign(dx) === choice.direction ? 'approach_displacement_observed' : null;
 }
 
+function openingReport(proposal: Proposal, first: NativeRows, second: NativeRows, frames: readonly NativeRows[],
+  reason: string, support: ReturnType<typeof checkLinkedSupport>, redirection: State['redirection'] | null,
+  stationed?: NativeBox) {
+  const { local, choice, actor: start } = proposal;
+  const { scene } = local;
+  const { plateLink: link, load, supports } = scene;
+  const parts = supports ? null : geometricComponents(second);
+  const docked = stationed ?? local.stationed;
+  const useCarryShape = link && (choice.kind === 'take' || (local.held && choice.kind !== 'drop'));
+  const end = support?.after.actor ?? (parts && (useCarryShape ? loadedActor(parts, second, scene) : actor(parts, scene)));
+  const moved = end && !sameBounds(start, end);
+  const place = openingSite(choice.target);
+  const travel = end ? `The moving piece went from ${openingSite(start)} to ${openingSite(end)}.` : '';
+  const held = support ? support.before.carried && support.after.carried
+    : link && local.held && choice.kind !== 'drop';
+  const carry = held ? ' The load still appears attached to the moving piece.' : '';
+  const focus: NativeBoardFocus[] = [];
+  const track = (label: string, box: NativeBox | null | undefined) => {
+    if (box && !focus.some(site => sameBounds(site.box, box))) focus.push({ label, box });
+  };
+  let reviewEvidence = openingReturns[reason];
+  switch (reason) {
+    case 'control_selection_observed':
+    case 'opening_control_selected': {
+      const [left, top, right, bottom] = choice.target;
+      track('Selected control and its mark', [left, top - 1, right, bottom]);
+      reviewEvidence = `The selection mark appeared above the control at ${place}.`;
+      break;
+    }
+    case 'opening_symbol_observed':
+    case 'required_opening_present':
+      track('Marked surface', choice.target);
+      if (end && !moved) track('Moving piece stays here', end);
+      reviewEvidence = `The selected symbol is visible on the marked surface at ${place}.${end && !moved ? ` The moving piece stayed at ${openingSite(end)}.` : ''}`;
+      break;
+    case 'linked_crossing_observed': {
+      const pair = scene.relay?.[local.leg ?? 0]?.pair ?? scene.endpoints;
+      const panels = support?.after.links.map(index => supports?.panels[index]?.box);
+      for (const box of panels ?? pair.map(item => item.box)) track('Active opening', box);
+      reviewEvidence = redirection && end
+        ? `The intermediate frames show vertical descent into the opening at ${openingSite(pair[0]!.box)} and horizontal movement away from its partner. The piece ends at ${openingSite(end)}.`
+        : end ? `${travel} It reached the other side of the linked openings.${carry}` : reviewEvidence;
+      break;
+    }
+    case 'landing_support_observed':
+      track('Measured landing surface', choice.target);
+      if (end) reviewEvidence = `The moving piece settled at ${openingSite(end)} at the measured height of the landing surface near ${place}.`;
+      break;
+    case 'approach_displacement_observed':
+    case 'support_route_progress_observed':
+    case 'fall_toward_supported_pose_observed':
+    case 'fall_toward_link_observed':
+    case 'fall_progress_observed':
+    case 'flight_toward_support_observed':
+    case 'carried_cube_landing_observed':
+      if (end) {
+        const coverChanged = link && shutterChanged(second, link) && !shutterChanged(first, link);
+        const opened = link && gateClear(second, link.exitGate, link.passage) && !gateClear(first, link.exitGate, link.passage);
+        if (coverChanged) track('Cover changes near the next opening', link.shutter);
+        if (opened) track('Exit passage opens', link.exitGate);
+        const preserved = support && support.before.open && support.after.open && support.after.occupied.every(Boolean);
+        if (supports && preserved) {
+          for (const plate of supports.plates) track('Plate remains occupied', plate);
+          track('Exit passage stays open', supports.gate);
+        }
+        reviewEvidence = `${travel}${carry}${coverChanged ? ' The cover near the next opening changed.' : ''}${opened ? ' The exit passage opened.' : ''}${preserved ? ' All required plates stayed occupied and the exit passage stayed open.' : ''}`;
+      }
+      break;
+    case 'linked_opening_moved_load_without_moving_sprite': {
+      const movedLoad = load && parts && loadAt(parts, second, load)[0];
+      if (load && movedLoad) {
+        track('Load before the link', load.source);
+        track('Load after the link', movedLoad);
+        track('Moving piece stays here', end);
+        reviewEvidence = `The load moved from ${openingSite(load.source)} to ${openingSite(movedLoad)}. The moving piece stayed at ${openingSite(start)}.`;
+      }
+      break;
+    }
+    case 'free_load_retrieved':
+    case 'cube_pickup_observed':
+    case 'load_acquired_at_current_support':
+      track('Load before pickup', choice.target);
+      track('Interaction control', supports?.use ?? link?.button ?? load?.button);
+      track('Moving piece', end ?? start);
+      reviewEvidence = `The free load at ${place} disappeared from that spot and the interaction control changed to its carrying appearance.`;
+      break;
+    case 'load_holds_required_support':
+    case 'loads_hold_exit_passage_open':
+    case 'cube_holds_exit_plate':
+    case 'load_replaced_sprite_on_support':
+      track('Support receiving the load', choice.target);
+      track('Placed load', docked ?? support?.after.cubes.find(box => contains(choice.target, [center(box)[0], box[3]])));
+      if (support) {
+        const count = support.after.occupied.filter(Boolean).length;
+        track(support.after.open ? 'Open exit passage' : 'Closed exit passage', supports?.gate);
+        reviewEvidence = `The load now rests on the plate at ${place}. ${count} of ${support.after.occupied.length} required plates are occupied. The exit passage is ${support.after.open ? 'open' : 'still closed'}.`;
+      } else {
+        track('Open exit passage', link?.exitGate ?? load?.gate);
+        reviewEvidence = `The load replaced the moving piece on the support at ${place}. The exit passage stayed open.`;
+      }
+      break;
+    case 'cube_stays_on_exit_plate':
+    case 'load_holds_passage_open_as_sprite_leaves':
+      track('Load remains on its support', docked);
+      track('Open passage', link?.exitGate ?? load?.gate);
+      if (docked) reviewEvidence = `The load stayed at ${openingSite(docked)} and the passage remained open as the moving piece continued. ${travel}`.trim();
+      break;
+    case 'portal_pair_survives_shutter_closure':
+      track('Closed cover', link?.shutter);
+      for (const endpoint of scene.endpoints) track('Opening stays visible', endpoint.box);
+      reviewEvidence = `${travel}${carry} ${openingReturns[reason]}`.trim();
+      break;
+  }
+  if (moved) {
+    track('Moving piece before the input', start);
+    track('Moving piece after the input', end);
+  }
+  const resolutionAnimation = observedTrackedRegions(frames, second, focus);
+  return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}), ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+}
+
 export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Proposal> {
   const learns = family === learnLinkOpeningsId;
   let state: State | null = null;
@@ -837,8 +991,8 @@ export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Pro
       return {
         status: 'proposed', kind: family, local, choice, actor: controlled, needId: need.id, attempt,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, expected_after: choice.target, resolutionExplanation: { why: openingReason(local, choice, exitStep),
-          expected: exitStep ? 'The moving piece should reach the outlined exit. Watch whether the level advances.' : openingExpectations[choice.kind] },
+        steps: [{ action, expected_after: choice.target, resolutionExplanation: { why: openingReason(local, choice, exitStep, support?.carried ?? !!local.held),
+          expected: openingExpectation(scene, choice, exitStep, support?.occupied) },
           ...(witness ? { point_binding: witness } : {}) }],
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
@@ -874,7 +1028,7 @@ export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Pro
     after(proposal, _index, before, after, first, second) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
-      const reason = proposal.local.scene.supports ? checkLinkedSupport(proposal.local.scene.supports, proposal.choice, first, second)
+      const reason = proposal.local.scene.supports ? checkLinkedSupport(proposal.local.scene.supports, proposal.choice, first, second)?.reason
         : proposal.local.scene.plateLink ? plateLinkReturn(proposal, first, second)?.reason
         : proposal.local.scene.load ? loadReturn(proposal, first, second)?.reason
         : proposal.local.scene.relay ? relayReturn(proposal, first, second)
@@ -896,7 +1050,8 @@ export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Pro
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const loadEffect = local.scene.plateLink ? plateLinkReturn(proposal, first, second)
         : local.scene.load ? loadReturn(proposal, first, second) : null;
-      const reason = local.scene.supports ? checkLinkedSupport(local.scene.supports, choice, first, second)
+      const support = local.scene.supports ? checkLinkedSupport(local.scene.supports, choice, first, second) : null;
+      const reason = local.scene.supports ? support?.reason
         : local.scene.load || local.scene.plateLink ? loadEffect?.reason
         : local.scene.relay ? relayReturn(proposal, first, second)
         : local.scene.flight ? fallReturn(proposal, first, second) : checked(proposal, first, second);
@@ -913,10 +1068,7 @@ export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Pro
         ...(loadEffect?.stationed ? { held: false, stationed: loadEffect.stationed } : {}),
         refs: reason ? [...local.refs.slice(-4), after.observation_ref] : local.refs,
         rejected: reason ? local.rejected : [...local.rejected, proposal.attempt] };
-      const reviewEvidence = redirection
-        ? 'The intermediate frames show vertical descent into one opening and horizontal movement away from the other.'
-        : reason ? openingReturns[reason] : undefined;
-      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
+      return reason ? openingReport(proposal, first, second, frames, reason, support, redirection, loadEffect?.stationed) : { events: [] };
     },
     state: () => ({ state, retained }),
     restore(value: NativeRecord) {
