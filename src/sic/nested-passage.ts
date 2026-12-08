@@ -22,7 +22,7 @@ type RoomRoute = { position: Position; moves: Move[] };
 type OpeningPlan = { first: Move; end: Position; commands: number };
 type RoomCrossing = { before: NativePoint; after: NativePoint; projected: NativePoint };
 type Proposal = NativeProposal & { local: State; move: Move; needId: string; attempt: string;
-  crossing?: RoomCrossing; clearedRouteCell?: NativePoint };
+  crossing?: RoomCrossing; clearedRouteCell?: NativePoint; movedRouteWall?: { before: NativePoint; after: NativePoint } };
 
 const key = (p: NativePoint) => p.join(',');
 const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
@@ -370,20 +370,26 @@ function roomMovement(before: Position, move: Move) {
   return null;
 }
 
-function projectedConnection(layout: Layout, end: Position, selected: number) {
+function projectedConnection(layout: Layout, end: Position, moving: readonly number[]) {
   const cells: NativePoint[] = [];
   if (!connected(layout, end, cells) || cells.length < 2) return undefined;
-  const room = layout.rooms[selected]!, [left, top] = end.rooms[selected]!;
-  const right = left + room.width - 1, bottom = top + room.height - 1;
-  const inside = ([x, y]: NativePoint) => x > left && x < right && y > top && y < bottom;
-  const outside = (cell: NativePoint) => !within([left, top, right, bottom], cell);
-  const opening = cells.find((_, index) => {
-    const prior = cells[index - 1], next = cells[index + 1];
-    return prior && next && (inside(prior) && outside(next) || outside(prior) && inside(next));
-  });
+  let passage: { room: number; opening: NativePoint } | undefined;
+  for (const index of moving) {
+    const room = layout.rooms[index]!, [left, top] = end.rooms[index]!;
+    const right = left + room.width - 1, bottom = top + room.height - 1;
+    const inside = ([x, y]: NativePoint) => x > left && x < right && y > top && y < bottom;
+    const boundary = ([x, y]: NativePoint) => within([left, top, right, bottom], [x, y])
+      && (x === left || x === right || y === top || y === bottom);
+    const opening = cells.find((cell, i) => boundary(cell)
+      && [cells[i - 1], cells[i + 1]].some(neighbor => neighbor && inside(neighbor)));
+    if (opening) {
+      passage = { room: index, opening: centerOfCell(layout, opening) };
+      break;
+    }
+  }
   const points = cells.filter((at, index) => !index || index === cells.length - 1
     || !same(sub(at, cells[index - 1]!), sub(cells[index + 1]!, at))).map(cell => centerOfCell(layout, cell));
-  return { opening: opening && centerOfCell(layout, opening), cells,
+  return { passage, cells,
     projectedPaths: { destination: 'the exit after the room moves', paths: [points], connection: true as const } };
 }
 
@@ -401,7 +407,7 @@ function wallRemovedFromRoute(layout: Layout, before: Position, move: Move, path
 }
 
 function describeRoomReturn(proposal: Proposal, first: NativeRows, second: NativeRows) {
-  const { local: { layout, position }, move, crossing, clearedRouteCell } = proposal;
+  const { local: { layout, position }, move, crossing, clearedRouteCell, movedRouteWall } = proposal;
   const { pitch } = layout, selected = move.position.selected, room = layout.rooms[selected]!;
   const focus: NativeBoardFocus[] = [];
   const pixel = (rows: NativeRows, [x, y]: NativePoint) => rows[y]?.[x];
@@ -435,6 +441,11 @@ function describeRoomReturn(proposal: Proposal, first: NativeRows, second: Nativ
   } else if (clearedRouteCell && pixel(first, clearedRouteCell) === layout.highlight && open(second, clearedRouteCell)) {
     statements.push(`The wall cleared ${boardPixelLocation(...clearedRouteCell)}, a cell on the projected route.`);
     focus.push({ label: 'Cell cleared for the projected route', box: cellAtSite(clearedRouteCell, pitch) });
+  } else if (movedRouteWall && pixel(first, movedRouteWall.before) === layout.highlight
+    && pixel(second, movedRouteWall.after) === layout.highlight) {
+    statements.push(`The wall section moved from ${boardPixelLocation(...movedRouteWall.before)} to ${boardPixelLocation(...movedRouteWall.after)}. The planned route still needs additional room moves.`);
+    focus.push({ label: 'Wall section before the move', box: cellAtSite(movedRouteWall.before, pitch) },
+      { label: 'Same wall section after the move', box: cellAtSite(movedRouteWall.after, pitch) });
   }
   const sourceBefore = sourceSite(layout, position), sourceAfter = sourceSite(layout, move.position);
   if (!same(sourceBefore, sourceAfter) && crossAt(first, sourceBefore) && crossAt(second, sourceAfter)
@@ -503,22 +514,31 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
       const room = layout.rooms[move.position.selected]!;
       const direction = roomMovement(position, move);
       const end = immediate?.end ?? route?.at(-1)?.position;
-      const projection = end && projectedConnection(layout, end, move.position.selected);
-      const commands = immediate?.commands ?? route?.length ?? 0;
-      const projectedOpening = projection?.opening;
       const selected = move.position.selected;
-      const nextOpening = end && projectedOpening && openingAt(projectedOpening, layout, end, move.position, selected);
-      const currentOpening = end && projectedOpening && openingAt(projectedOpening, layout, end, position, selected);
+      const carried = move.position.rooms.flatMap((at, i) => i !== selected && !same(position.rooms[i]!, at) ? [i] : []);
+      const projection = end && projectedConnection(layout, end, [selected, ...carried]);
+      const commands = immediate?.commands ?? route?.length ?? 0;
+      const projectedOpening = projection?.passage?.opening;
+      const openingRoom = projection?.passage?.room ?? selected;
+      const nextOpening = end && projectedOpening && openingAt(projectedOpening, layout, end, move.position, openingRoom);
+      const currentOpening = end && projectedOpening && openingAt(projectedOpening, layout, end, position, openingRoom);
       const crossing = currentOpening && nextOpening && projectedOpening
         ? { before: currentOpening, after: nextOpening, projected: projectedOpening } : undefined;
       const clearedRouteCell = !crossing && direction && projection && wallRemovedFromRoute(layout, position, move, projection.cells);
+      const blockedRouteCell = !crossing && !clearedRouteCell && direction && projection && end
+        && wallRemovedFromRoute(layout, position, { ...move, position: { ...end, selected } }, projection.cells);
+      const shift = sub(move.position.rooms[selected]!, position.rooms[selected]!);
+      const movedRouteWall = blockedRouteCell ? { before: blockedRouteCell,
+        after: add(blockedRouteCell, [shift[0] * p, shift[1] * p]) } : undefined;
       const placement = `${immediate ? 'The shortest modeled route uses' : 'The retained route has'} ${commands} ${commands === 1 ? 'command' : 'commands'} to align the openings.`;
       const reachesOpening = nextOpening && projectedOpening && same(nextOpening, projectedOpening);
+      const openingName = openingRoom === selected ? 'the room’s opening' : 'an opening in a room it carries';
       const openingMove = nextOpening && projectedOpening && (reachesOpening
-        ? ` This puts the room’s opening at ${boardPixelLocation(...nextOpening)}, where the projected passage crosses its wall.`
-        : ` This moves its opening to ${boardPixelLocation(...nextOpening)}. The projected passage uses it at ${boardPixelLocation(...projectedOpening)} after the remaining moves.`);
+        ? ` This puts ${openingName} at ${boardPixelLocation(...nextOpening)}, where the projected passage crosses its wall.`
+        : ` This moves ${openingName} to ${boardPixelLocation(...nextOpening)}. The projected passage uses it at ${boardPixelLocation(...projectedOpening)} after the remaining moves.`);
       const routeEffect = openingMove || (clearedRouteCell
-        ? ` This moves a wall away from ${boardPixelLocation(...clearedRouteCell)}, a cell on the projected passage.` : '');
+        ? ` This moves a wall away from ${boardPixelLocation(...clearedRouteCell)}, a cell on the projected passage.`
+        : movedRouteWall ? ` The projected passage needs the wall at ${boardPixelLocation(...movedRouteWall.before)} out of the way. This step shifts that wall section to ${boardPixelLocation(...movedRouteWall.after)}.` : '');
       const selectionGoal = projectedOpening
         ? ` The projected passage uses its opening at ${boardPixelLocation(...projectedOpening)}.` : '';
       const why = move.click ? `The route needs to move the ${room.width} × ${room.height} room separately from its enclosing room. Select it before moving its walls.${selectionGoal} ${placement}`
@@ -529,7 +549,7 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
         const rejected = other && local.rejected.includes(positionKey(position) + '/' + positionKey(other));
         const suitable = other && !rejected;
         const alternativeOpening = suitable && end && projectedOpening && position.selected === selected
-          ? openingAt(projectedOpening, layout, end, other, selected) : undefined;
+          ? openingAt(projectedOpening, layout, end, other, openingRoom) : undefined;
         return { id: `Move ${publicActionLabels[input]}`, applicability: suitable ? 'applicable' : 'inapplicable',
           result: suitable ? 'lower_priority' : 'skipped',
           reason: rejected ? 'An earlier return contradicted this room placement from the same arrangement.'
@@ -538,14 +558,16 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
                 : 'This placement fits the enclosing room. SIC found a shortest connection starting with the chosen command.' };
       }) : undefined;
       const focus = currentOpening ? { label: 'Opening used by the projected passage, at its current position', box: cellAtSite(currentOpening, p) }
-        : clearedRouteCell ? { label: 'Wall currently on the projected passage', box: cellAtSite(clearedRouteCell, p) } : undefined;
+        : clearedRouteCell || movedRouteWall ? { label: 'Wall currently on the projected passage', box: cellAtSite(clearedRouteCell || movedRouteWall!.before, p) } : undefined;
       const expectedSite = nextOpening ? ` Check whether the opening reaches ${boardPixelLocation(...nextOpening)}.`
-        : clearedRouteCell ? ` Check whether the wall clears ${boardPixelLocation(...clearedRouteCell)}.` : ' Check the new alignment of its openings.';
+        : clearedRouteCell ? ` Check whether the wall clears ${boardPixelLocation(...clearedRouteCell)}.`
+          : movedRouteWall ? ` Check for the moved wall section at ${boardPixelLocation(...movedRouteWall.after)}.` : ' Check the new alignment of its openings.';
       const choice = direction && alternatives?.every(item => item.applicability === 'inapplicable')
         ? ` ${publicActionLabels[move.input]} is the only usable shift of this room from its current position.` : '';
       return {
         status: 'proposed', kind: family, local, move, needId: need.id, attempt: positionKey(position) + '/' + positionKey(move.position),
         ...(crossing ? { crossing } : {}), ...(clearedRouteCell ? { clearedRouteCell } : {}),
+        ...(movedRouteWall ? { movedRouteWall } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, expected_after: move.position.rooms, resolutionExplanation: { why: why + choice,
           ...(projection ? { projectedPaths: projection.projectedPaths } : {}),

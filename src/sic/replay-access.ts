@@ -554,7 +554,7 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
           reason: `Its effect is still open here. SIC tests ${inputLabel} first in the order of unmeasured controls.`,
         })),
       } : local.replay ? {
-        why: completed ? 'The recording is due to have reached its contact. The visible footholds support a route toward the receiver.'
+        why: completed && local.samples.at(-1) ? `The recorded piece should now hold the contact at ${location(local.samples.at(-1)!)}. The visible footholds support the route toward the receiver at ${location(scene.goal)}.`
           : 'This move uses a tile already measured open and tests where the other piece is on its recorded route.',
         expected: 'Compare both returned positions with the forecast for this step.',
       } : !local.entered.length ? {
@@ -592,11 +592,16 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
           const tick = local.ticks + index + 1;
           const peer = local.replay && landing ? local.samples[Math.min(tick, local.samples.length - 1)] : undefined;
           const opening = local.replay && landing ? openAtLanding(local, rows, landing) : undefined;
+          const foothold = completed && landing
+            ? opening ? ` This step uses the floor opened on contact near ${location(opening.pixel)}.`
+              : ` This step takes the controlled piece to the foothold at ${location(landing)}.`
+            : '';
           const expectedReturn = peer
             ? `The controlled piece should reach ${location(landing!)}. Check for the other piece at ${location(peer)}, its recorded position for step ${tick}.`
             : landing ? `The controlled piece should reach ${location(landing)}. ${explanation.expected}` : explanation.expected;
           return { action, expected_after: landing, resolutionExplanation: { ...explanation,
-            ...(opening ? { why: `The landing uses the part of the obstruction that opened on contact, including ${location(opening.pixel)}. The visible floor supports continuing toward the receiver.` } : {}),
+            ...(foothold ? { why: explanation.why + foothold }
+              : opening ? { why: `The landing uses the part of the obstruction that opened on contact, including ${location(opening.pixel)}. The visible floor supports continuing toward the receiver.` } : {}),
             expected: expectedReturn, evidence } };
         }),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,

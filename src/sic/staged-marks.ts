@@ -97,12 +97,12 @@ function reviewStagedMarkReturn({ choice, scene }: MarksProposal, confirmed: str
     const layer = newMarkedLayer(scene, after);
     if (!layer) return {};
     const marks = layer.marks.map(mark => ({ box: mark.box, color: colorName(mark.color, palette) }));
+    const beneath = source && coversX(layer.box, source) && layer.box[1] > source[3];
     const corresponding = source && marks.find(mark => coversX(mark.box, source) || coversX(source, mark.box));
-    reviewEvidence = corresponding
-      ? `The new layer carries a ${corresponding.color} mark at ${markPosition(corresponding.box)}, aligned with the source mark at ${markPosition(source!)}.`
-      : `The new layer carries ${marks.map(mark => `a ${mark.color} mark at ${markPosition(mark.box)}`).join(' and ')}.`;
+    const markedLayer = beneath ? `The new layer below the source mark at ${markPosition(source!)}` : 'The new layer';
+    reviewEvidence = `${markedLayer} carries ${marks.map(mark => `a ${mark.color} mark at ${markPosition(mark.box)}`).join(' and ')}.`;
     focus.push({ label: 'New marked layer', box: layer.box },
-      ...(corresponding ? [{ label: 'Mark visible in the new layer', box: corresponding.box }] : []));
+      ...((corresponding ?? marks[0]) ? [{ label: 'Mark visible in the new layer', box: (corresponding ?? marks[0])!.box }] : []));
   } else if (confirmed === 'preview_alignment_observed') {
     reviewEvidence = 'The outline moved to cover the selected mark horizontally.';
     for (const box of choice.otherMarks ?? []) focus.push({ label: 'Other missing source mark', box });

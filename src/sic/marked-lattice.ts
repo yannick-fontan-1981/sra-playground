@@ -341,7 +341,8 @@ export function createSicVerifyMarkedLattice(family = verifyMarkedLatticeId): Na
       return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length,
         reason: matched ? 'marked_lattice_return_observed' : 'marked_lattice_return_contradicted',
         observed: landing ? matched ? `The cursor moved to ${site(landing)}.` : 'The predicted cursor movement was not confirmed.'
-          : matched ? 'The appearance of the marked cell changed while the cursor stayed on it.' : 'The return did not confirm a change at the marked cell.' };
+          : matched ? describeFixedMarkerPress(proposal.local.markers[proposal.target]!, proposal.local.at,
+            first, second, after.palette ?? before.palette ?? []) : 'The return did not confirm a change at the marked cell.' };
     },
     record(before, after, command, first, second, proposal, index, frames) {
       if (after.levels_completed > before.levels_completed) {
@@ -376,9 +377,8 @@ export function createSicVerifyMarkedLattice(family = verifyMarkedLatticeId): Na
         ...(matched && landing ? { movements: [...new Set([...(local.movements ?? []), command.action_ref])] } : {}) };
       if (!matched || landing) return { events: [] };
       const box = local.markers[target]!;
-      const reviewEvidence = describeFixedMarkerPress(box, local.at, first, second, after.palette ?? before.palette ?? []);
       const resolutionAnimation = observedTrackedRegions(frames ?? [], second, [{ label: 'Marker before and after the press', box }]);
-      return { events: [], reviewEvidence, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+      return { events: [], ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
     state: () => ({ state, measured, transfer, ...(patrol ? { patrol } : {}) }),
     restore(value: NativeRecord) {
