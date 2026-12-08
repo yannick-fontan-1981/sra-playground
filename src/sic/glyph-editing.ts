@@ -318,7 +318,11 @@ export function createSicVerifySequenceEdits(): NativeFamily<Proposal> {
           ? `The selected table that matches the fixed example still needs changes${prior[0][prior[1]] !== choice.goal[prior[1]]
             ? ` at ${focus}` : ''}. The proposed route starts with ${inputName(item.action_ref)}. SIC tests its effect at ${focus} before relying on it.`
           : null;
-        const probeWhy = explainRuleProbe(choice, prior[1], item.action_ref) ?? verification;
+        const probe = explainRuleProbe(choice, prior[1], item.action_ref);
+        const testedSide = choice.probe?.scope === 'rule_side' && !choice.probe.shortestTest ? choice.probe.side : undefined;
+        const testedPattern = testedSide !== undefined && choice.goal[testedSide] !== prior[0][testedSide]
+          ? explainRulePattern(local.layout, choice.goal, prior[0], testedSide) : '';
+        const probeWhy = probe ? probe + testedPattern : verification;
         return { action: item, expected_after: projected,
           resolutionExplanation: i === 0 && ruleChoiceExplanation ? { ...explanation,
             why: probeWhy ?? `${explanation.why} ${ruleChoiceExplanation.why}`, alternatives: ruleChoiceExplanation.alternatives,

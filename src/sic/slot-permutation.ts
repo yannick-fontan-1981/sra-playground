@@ -48,6 +48,18 @@ export function nextSlotMatch(values: readonly number[], targets: ReadonlyMap<nu
   }
 }
 
+function slotShiftNeeded(values: readonly number[], prediction: readonly number[], targets: ReadonlyMap<number, number>,
+  route: readonly (readonly number[])[]) {
+  const later = route.slice(1);
+  const without = later.reduce<readonly number[]>((word, move) => predict(move, word), values);
+  const withClick = later.reduce<readonly number[]>((word, move) => predict(move, word), prediction);
+  const affected = [...targets].find(([target, ink]) => withClick[target] === ink && without[target] !== ink);
+  if (!affected) return undefined;
+  const [target, ink] = affected;
+  const slot = later.reduceRight((index, move) => move[index]!, target);
+  return { slot, target, ink, without: without[target]! };
+}
+
 function slotLocation(positions: readonly NativePoint[], slot: number): string {
   const [column, row] = positions[slot]!;
   return `row ${row}, column ${column}`;
@@ -107,8 +119,9 @@ function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, pos
   const previously = [...targets].filter(([slot, ink]) => values[slot] === ink).length;
   const match = nextSlotMatch(values, targets, route);
   const movement = match && match.from !== match.to && values[match.to] !== match.ink ? match : null;
+  const needed = !movement ? slotShiftNeeded(values, prediction, targets, route) : undefined;
   const changed = prediction.findIndex((ink, slot) => values[slot] !== ink);
-  const comparisonSlot = movement?.to ?? (changed >= 0 ? changed : undefined);
+  const comparisonSlot = movement?.to ?? needed?.slot ?? (changed >= 0 ? changed : undefined);
   if (comparisonSlot !== undefined) leg.reviewSlot = comparisonSlot;
   const intermediate = comparisonSlot === undefined ? ''
     : movement ? ` This click brings ${color(movement.ink)} from ${at(movement.from)} to ${at(movement.to)}.`
@@ -118,10 +131,12 @@ function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, pos
     : 'This click is part of the shortest measured route to the marked colors.';
   const finish = choices.length && match && match.clicks < route.length
     ? ` The complete route matches all ${targets.size} marked slots in ${route.length} clicks.` : '';
+  const consequence = needed
+    ? ` With only the later clicks, the model would leave ${color(needed.without)} at ${at(needed.target)}, which needs ${color(needed.ink)}.` : '';
   return {
     ...evidence,
     ...comparison,
-    why: `${progress}${finish}${intermediate}${matched < previously
+    why: `${progress}${finish}${intermediate}${consequence}${matched < previously
       ? ` The route temporarily reduces the number of matches from ${previously} to ${matched}.` : ''}`,
     expected: `${comparisonSlot === undefined ? '' : `Check for ${color(prediction[comparisonSlot]!)} at ${at(comparisonSlot)}. `}SIC expects ${matched} of ${targets.size} target colors in place after this click.`,
     ...(match ? { boardFocus: [
