@@ -98,7 +98,7 @@ function fogOutlineSize(mask: string, oriented: boolean): number {
   return oriented ? [...mask].filter(value => value === '1').length : mask.split(';').length;
 }
 
-function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, effectKnown: boolean, effectEvidence?: string) {
+function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, palette: readonly string[], effectKnown: boolean, effectEvidence?: string) {
   const contacts = step.need === 'rotation' ? fogGlyphAlignmentContacts(local) : undefined;
   const prospect = step.revealEstimate ? ` From that position, the model expects ${step.revealEstimate} previously unmapped ${step.revealEstimate === 1 ? 'tile' : 'tiles'} within view.` : '';
   const hereSize = fogOutlineSize(local.glyph.mask, !!local.carry.oriented);
@@ -109,15 +109,23 @@ function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, effectKnown: b
     discover_exit: `The exit is outside the revealed map. This route can expose more of the board while keeping moves in reserve.${prospect}`,
     discover_station: `The display still needs a change. This route can reveal a way to the missing station.${prospect}`,
     shape: `${outline} The route leads to the station at ${position(step.target)} to change the displayed outline and check the fit again.`,
-    color: 'The display color differs from the exit motif. The route aims for a contact that can change the color.',
+    color: local.target
+      ? `The display is ${colorName(local.glyph.ink, palette)} and the exit needs ${colorName(local.target.glyph.ink, palette)}. The route heads to the color station to change the display.`
+      : 'The route heads to the color station to test a change on the display.',
     rotation: contacts ? `The exit needs a different orientation. If the station repeats the observed turn, ${contacts === 1
       ? 'one contact would align the motif' : `${contacts} contacts would align the motif`}.`
       : 'The display has a different orientation from the exit motif. The turn station gives the planned way to align it.',
     recharge: 'Reaching the recorded refill keeps enough moves for later contacts and travel.',
     exit: 'The displayed motif matches the remembered exit. The route uses the cells learned earlier to return to it.',
   }[step.need];
-  if (step.band) return { why: 'The edge of a transfer strip is visible, but its far end lies outside the revealed map. Enter it to locate the landing.',
-    expected: 'Compare the first position on the far side and update the route on the map.' };
+  const { pitch } = local.carry.memory;
+  if (step.band) {
+    const lookFor = step.need === 'discover_exit' ? 'the matching exit' : 'the next station';
+    return { why: `The landing beyond the strip at ${position(step.entry)} is still unmapped. Enter the strip to find it and continue looking for ${lookFor}. The gauge shows ${moves(local.units)} available.`,
+      expected: 'Check where the piece reappears, which tiles become visible and whether the display changes.',
+      boardFocus: [{ label: 'Current piece position', box: footprint(local.at, pitch) },
+        { label: 'Transfer entry to test', box: footprint(step.entry, pitch) }], retainDecisionBoard: true };
+  }
   const effect = step.effect && ({
     shape: 'Compare the displayed outline before and after contact.', color: 'Compare the displayed color and outline after contact.',
     rotation: 'Check how the displayed motif turns and whether its color and shape stay the same.',
@@ -130,10 +138,16 @@ function explainFogStep(local: FogGlyphRoute, step: FogGlyphStep, effectKnown: b
   const route = `${destination} takes ${moves(step.distance)}. The gauge shows ${moves(local.units)} available.${refill} The plan projects ${moves(step.units)} left on arrival.`;
   const turnEvidence = contacts
     ? local.carry.rotationWitness ?? (local.carry.oriented ? undefined : local.carry.rotation.evidence) : undefined;
-  const shapeEvidence = step.effect === 'shape' && effectKnown ? effectEvidence : undefined;
-  const evidence = [local.target?.evidence, turnEvidence, shapeEvidence].filter((ref): ref is string => !!ref);
-  return { why: `${objective} ${route}`,
-    ...(evidence.length ? { evidence, primaryEvidence: turnEvidence ?? shapeEvidence ?? evidence[0] } : {}),
+  const stationEvidence = (step.effect === 'shape' || step.effect === 'color') && effectKnown ? effectEvidence : undefined;
+  const evidence = [local.target?.evidence, turnEvidence, stationEvidence, step.transferEvidence].filter((ref): ref is string => !!ref);
+  const transfer = step.transferEvidence
+    ? ` The earlier transfer from ${position(step.entry)} landed at ${position(step.to)}, so the route uses that connection again.` : '';
+  return { why: `${objective} ${route}${transfer}`,
+    ...(evidence.length ? { evidence, primaryEvidence: step.transferEvidence ?? turnEvidence ?? stationEvidence ?? evidence[0] } : {}),
+    ...(step.need === 'color' ? { boardFocus: [
+      { label: 'Current display color', box: local.carry.display.box },
+      { label: 'Color station', box: footprint(step.target, pitch) },
+    ], retainDecisionBoard: true } : {}),
     expected: step.wait ? 'Check which options become available while the piece waits in place.'
       : `Check the piece at ${position(step.to)}. ${effect ?? (effectKnown
         ? 'Check the forecast motif on the display.' : 'Check the map and the movement reserve after the step.')}` };
@@ -156,11 +170,14 @@ function reviewFogStep(local: FogGlyphRoute, step: FogGlyphStep, observed: NonNu
   const shapeMatched = fogGlyphOutlineMatches(state);
   const shapeChange = fromSize === toSize ? `The displayed outline rearranged its ${toSize} filled squares.`
     : `The displayed outline changed from ${fromSize} to ${toSize} filled squares.`;
+  const targetColor = state.target?.glyph.ink;
+  const colorMatch = targetColor === undefined ? '' : state.glyph.ink === targetColor ? ' The color now matches the remembered exit.'
+    : ` The exit still needs ${colorName(targetColor, palette)}.`;
   const changes = [
     state.glyph.mask !== local.glyph.mask ? `${shapeChange}${shapeMatched === undefined ? '' : shapeMatched
       ? ' The outline now matches the remembered exit.' : ' The exit still needs a different outline.'}` : null,
     state.glyph.ink !== local.glyph.ink
-      ? `The display color changed from ${colorName(local.glyph.ink, palette)} to ${colorName(state.glyph.ink, palette)}.` : null,
+      ? `The display color changed from ${colorName(local.glyph.ink, palette)} to ${colorName(state.glyph.ink, palette)}.${colorMatch}` : null,
     state.glyph.turn !== local.glyph.turn && state.glyph.mask === local.glyph.mask ? 'The displayed motif turned.' : null,
   ].filter(Boolean).join(' ');
   let effect: string;
@@ -181,7 +198,7 @@ function reviewFogStep(local: FogGlyphRoute, step: FogGlyphStep, observed: NonNu
       effect = `${changes || 'The displayed motif stayed the same.'} The display differs from the result predicted using the earlier contact.`;
       break;
     case 'fog_transport_landing_measured':
-      effect = `Entering the transfer at ${position(step.entry)} led to this landing. ${changes || 'The displayed motif stayed the same.'}`;
+      effect = `Entering at ${position(step.entry)} established a transfer to ${position(state.at)}. SIC can use the connection on later routes. ${changes || 'The displayed motif stayed the same.'}`;
       focus.push({ label: 'Transfer entry', box: footprint(step.entry, pitch) });
       break;
     case 'fog_matching_exit_revealed':
@@ -198,6 +215,10 @@ function reviewFogStep(local: FogGlyphRoute, step: FogGlyphStep, observed: NonNu
   if (stayed && !step.wait && pointKey(step.to) !== pointKey(state.at) && evidence !== 'fog_route_edge_contradicted') {
     effect = `The piece did not reach the predicted landing at ${position(step.to)}. ${effect}`;
     if (focus.length < 3) focus.push({ label: 'Predicted landing', box: footprint(step.to, pitch) });
+  }
+  if (step.transferEvidence && pointKey(step.to) === pointKey(state.at)) {
+    effect = `The recorded transfer from ${position(step.entry)} led to the expected landing. ${effect}`;
+    focus.push({ label: 'Recorded transfer entry', box: footprint(step.entry, pitch) });
   }
   let coverage = '';
   if (step.need === 'discover_exit' || step.need === 'discover_station') {
@@ -653,7 +674,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
     return { status: 'proposed', kind: family, action: step.action, plan: null, target, surface: null, inset: null, pair: null,
       fogGlyph: { local, step }, needId: need.id, binding: { observation_ref: ref, level_epoch: local.epoch }, actions: [action],
       steps: [{ action, expected_after: { landing: step.band ? null : step.to, glyph: effectKnown ? projection.glyph : null },
-        resolutionExplanation: explainFogStep(local, step, !!effectKnown, projection?.refs[0]) }],
+        resolutionExplanation: explainFogStep(local, step, observation.palette ?? [], !!effectKnown, projection?.refs[0]) }],
       sicSituationCard: { strategy: selected.id, need: needs[step.need], situation: reason, mode, evidence, agenda: entries,
         triggerCard: card, focus: footprint(local.at, pitch), landing: footprint(step.to, pitch), target,
         addressedRegion: footprint(step.target, pitch), reserve: local.units, steps: step.distance,

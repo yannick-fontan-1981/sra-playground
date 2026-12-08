@@ -2832,7 +2832,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       if (phase.decisionBoard) {
         const detail = document.createElement('details'), caption = document.createElement('summary');
         detail.dataset.sicPhase = `${level.level}:${phase.action}:decision-board`;
-        detail.open = expanded.get(detail.dataset.sicPhase) ?? true;
+        detail.open = expanded.get(detail.dataset.sicPhase) ?? !phase.proof;
         caption.textContent = 'Board used to choose this move';
         detail.append(caption, renderFocusedFrames([['Board before the command', phase.decisionBoard.rows]], phase.decisionBoard.focus, palette));
         row.append(detail);

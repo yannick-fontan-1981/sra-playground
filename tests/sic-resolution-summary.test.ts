@@ -362,9 +362,16 @@ test('a recorded reference board is still available when reviewing an earlier co
         } }] } });
     const history = new ResolutionHistory();
     history.observe({ sessionId, level: 1, sequence: 3, command: 4, completed: false });
-    history.capture(receipt(3, 1, 'compared_chart_return'), plan, [[2, 1, 7, 0]]);
+    const before = [[2, 1, 7, 0]];
+    history.capture(receipt(3, 1, 'compared_chart_return'), plan, before);
+    history.recordEffects(sessionId, [{ level: 1, action: 3, effect: 'The piece reached the next tile.',
+      animation: { frameIndex: 0, bounds: [1, 0, 3, 0], comparison: 'tracked_sites' } }], {
+      action: 3, before, frames: [[[2, 1, 0, 7]]],
+    });
     history.observe({ sessionId, level: 2, sequence: 5, command: 4, completed: false });
-    return history.within(sessionId)[0]?.timeline[0]?.decisionBoard;
+    const review = history.within(sessionId)[0]?.timeline[0];
+    assert.equal(review?.proof?.label, 'Observed comparison');
+    return review?.decisionBoard;
   };
   assert.deepEqual(captureReference(true), {
     rows: [[2, 1, 7, 0]], focus: [{ label: 'Matching marker on the chart', box: [2, 0, 2, 0] }],

@@ -44,6 +44,7 @@ export type FogGlyphRoute = {
   target: Target | null;
   bands: Record<string, Band>;
   landings: Record<string, NativePoint>;
+  landingEvidence?: Record<string, string>;
   spent: string[];
   visited: string[];
   tried: string[];
@@ -56,7 +57,7 @@ export type FogGlyphRoute = {
   stopped?: true;
 };
 
-type Edge = { action: Direction; entry: NativePoint; to: NativePoint; band?: Band; wait?: true };
+type Edge = { action: Direction; entry: NativePoint; to: NativePoint; band?: Band; wait?: true; transferEvidence?: string };
 export type FogGlyphStep = Edge & {
   need: 'discover_exit' | 'recharge' | 'shape' | 'color' | 'rotation' | 'exit' | 'discover_station';
   target: NativePoint;
@@ -308,7 +309,8 @@ export function chooseFogGlyphStep(state: FogGlyphRoute, available: readonly str
     const band = strips[key], landing = landings[key];
     if (band && !landing) return [{ action, entry, to: entry, band }];
     if (atlas[key] === 'wall' || !atlas[key]) return atlas[key] === 'wall' && models.length ? [{ action, entry, to: from, wait: true }] : [];
-    return [{ action, entry, to: landing ?? entry }];
+    const transferEvidence = landing && state.landingEvidence?.[key];
+    return [{ action, entry, to: landing ?? entry, ...(transferEvidence ? { transferEvidence } : {}) }];
   });
 
   let exact: { rank: number; step: FogGlyphStep } | null = null;
@@ -401,6 +403,7 @@ export function observeFogGlyphStep(rows: NativeRows, local: FogGlyphRoute, step
     visited: local.visited.includes(position) ? local.visited : [...local.visited, position],
     spent: charged ? [...local.spent, position] : local.spent,
     landings: transport ? { ...local.landings, [pointKey(step.entry)]: at } : local.landings,
+    ...(transport ? { landingEvidence: { ...local.landingEvidence, [pointKey(step.entry)]: ref } } : {}),
     tried: !match(next, glyph) || role !== 'shape' && role !== 'color' && role !== 'rotation' ? local.tried
       : [...local.tried, position + '/' + glyphKey(glyph)],
     blocked: blockedMove ? [...local.blocked, edgeKey(local.at, step.action)] : local.blocked,
