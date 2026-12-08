@@ -37,7 +37,7 @@ type Plan = { input: Input; target: Pair; condition: 'contact' | 'route' | 'prob
 type Leg = { from: Pair; plan: Plan; previous: Leg | null };
 type Calibration = { epoch: number; roles: PursuitRoles; orders: Direction[][]; pushRef: string | null };
 type PursuitWitness = { epoch: number; score: number; roles: PursuitRoles; order: Direction[]; refs: string[] };
-type TargetMotion = { from: NativePoint; to: NativePoint; ref: string };
+type TargetMotion = { from: NativePoint; to: NativePoint; ref: string; followedContact?: true };
 type PursuitMemory = { epoch: number; layout: Layout; rejected: string[]; refs: string[]; verified: boolean; blocked: boolean;
   targetMotion?: TargetMotion };
 type CrowdPlan = { local: PursuitMemory; current: PursuitState; move: PursuitMove; obstacle: number };
@@ -77,7 +77,7 @@ function explainChase(current: PursuitState, move: PursuitMove, memory: PursuitM
   }));
   const route = `${publicActionLabels[move.input]} starts the shortest route found under the ${memory.verified ? 'measured retreat pattern' : 'current retreat hypothesis'}. It reaches a projected contact at ${location(contactAt)} in ${timing}.`;
   const measured = memory.verified ? memory.targetMotion : undefined;
-  const evidence = measured ? ` An earlier return showed a target move from ${location(measured.from)} to ${location(measured.to)}.` : '';
+  const evidence = measured ? ` An earlier return showed ${measured.followedContact ? 'the surviving target' : 'a target'} move from ${location(measured.from)} to ${location(measured.to)}.` : '';
   const why = reduced ? `The controlled piece can reach a tracked target’s tile at ${location(projected.actor)} on this move. This tests the effect of contact.`
     : movedObstacle && obstacleLanding ? `The model shifts the obstacle out of ${location(movedObstacle)}, leaving room for the controlled piece. ${route}`
       : route;
@@ -89,10 +89,15 @@ function explainChase(current: PursuitState, move: PursuitMove, memory: PursuitM
 }
 
 function observedTargetMotion(before: PursuitState, after: PursuitState, ref: string): TargetMotion | undefined {
-  if (before.peers.length !== after.peers.length) return undefined;
-  const from = before.peers.filter(point => !after.peers.some(site => same(site, point)));
-  const to = after.peers.filter(point => !before.peers.some(site => same(site, point)));
-  return from.length === 1 && to.length === 1 ? { from: from[0]!, to: to[0]!, ref } : undefined;
+  const followedContact = before.peers.length === 2 && after.peers.length === 1
+    && before.peers.some(site => same(site, after.actor)) && !same(after.peers[0]!, after.actor);
+  if (!followedContact && before.peers.length !== after.peers.length) return undefined;
+  const prior = followedContact ? before.peers.filter(site => !same(site, after.actor)) : before.peers;
+  const from = prior.filter(point => !after.peers.some(site => same(site, point)));
+  const to = after.peers.filter(point => !prior.some(site => same(site, point)));
+  return from.length === 1 && to.length === 1
+    ? { from: from[0]!, to: to[0]!, ref, ...(followedContact ? { followedContact: true } : {}) }
+    : undefined;
 }
 
 function countVisibleTargets(points: readonly NativePoint[]) {
