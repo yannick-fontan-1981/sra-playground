@@ -39,7 +39,7 @@ import { annotateTravelMarks, chooseAnnotatedMarkContact, chooseSeparationTrial,
   readTravelGrid, type MarkContact, type ObservedTravel } from './observed-travel-frontier.ts';
 import { chooseCoverage, coveragePullPremise, coveragePullReturn, coveragePushPremise, coveragePushReturn,
   describeCoveragePullRefutation, hasObservedCoverage,
-  observeCoverage, observeCoverageCompletion, observedCoverageDeadlock, rememberCoverageWin, retainCoverageAfterReset,
+  observeCoverage, observeCoverageCompletion, observedCoverageDeadlock, rememberCoverageWin, retainCoverageAfterReset, reviewCoverageMovement,
   type CoverageLearning, type CoverageMovementStep, type CoveragePullSeries, type CoverageTransfer, type PullStep } from './observed-coverage.ts';
 import { choosePushAccess, explainPushAccessStep, matchesPushAccess, observePushAccess, observedPushAccessStep, observePushAccessAnimation,
   observePushAccessCompletion, pushAccessBindingAfter, pushAccessBox, rebindPushAccess, rememberPushAccess,
@@ -1627,8 +1627,10 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         why: `This visible panel control has no measured effect in the current state. ${namedProbe} tests that control before assuming a function for it.`,
         expected: 'Check what changes around this control and elsewhere on the board.',
       } : undefined);
+      const exit = selectedCoverage?.exit.split(',');
+      const exitSquare = exit && local.travel ? travelSquare(local.travel.grid, [Number(exit[0]), Number(exit[1])]) : undefined;
       const coverageExplanation = selectedCoverage?.covered && !selectedCoverage.verifyBarrier ? {
-        why: 'Each of the ' + selectedCoverage.marks.length + ' pressure marks is occupied by a movable piece. SIC can follow the route toward the visible exit and check whether that arrangement is sufficient.',
+        why: `All ${selectedCoverage.marks.length} marked squares hold movable pieces. Follow the route toward the visible exit${exitSquare ? ` at ${exitSquare}` : ''} to test whether this arrangement is sufficient.`,
         expected: 'Check the next position of the controlled piece and whether the pressure marks remain occupied.',
       } : undefined;
       const placementExplanation = selectedCoverage && !selectedCoverage.covered && !selectedCoverage.verifyBarrier ? {
@@ -2249,6 +2251,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       }
       const scored = after.levels_completed > before.levels_completed;
       const accessCompletion = access && scored ? observePushAccessCompletion(access, index, access.roles, access.travel, rows, frames ?? []) : undefined;
+      const coverageReturn = !scored && before.level_epoch === after.level_epoch && before.state === after.state
+        && (proposal.coveragePlacement || proposal.checkCoverageExit || proposal.coveragePushSeries || proposal.coveragePullSeries)
+        ? reviewCoverageMovement(state.coverage, state.travel, rows, afterRows, frames ?? []) : undefined;
       const coverageCompletion = proposal.checkCoverageExit && scored
         ? observeCoverageCompletion(state.coverage, state.travel, command, rows, frames ?? []) : undefined;
       const carryCompletion = carry && scored ? observeFieldCarryCompletion(carry, index, rows, frames ?? []) : undefined;
@@ -2503,7 +2508,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       }
       let reviewEvidence: string | undefined = reflected
         ? `The solid piece left ${panelPosition(reflected.source)} and a patterned foothold appeared at ${panelPosition(reflected.landing)}. Both positions lie ${reflected.distance} ${reflected.distance === 1 ? 'cell' : 'cells'} from the same diagonal piece on perpendicular lines.`
-        : fallbackObservation;
+        : fallbackObservation ?? (!proposal.coveragePullSeries ? coverageReturn?.observed : undefined);
       const rankedTravel = !reviewEvidence && !scored && before.level_epoch === after.level_epoch && before.state === after.state && proposal.rankedTravel
         ? reviewRankedTravel(proposal.rankedTravel.grid, proposal.rankedTravel.actor, proposal.rankedTravel.target, rows, afterRows, frames ?? [])
         : undefined;
@@ -2682,9 +2687,9 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         { label: 'Piece whose selection was tested', box: peer.candidate },
       ] : [];
       const crossingAnimation = crossingSites.length ? observedTrackedRegions(frames ?? [], afterRows, crossingSites) : undefined;
-      const checkedAnimation = crossingAnimation ?? repeatedAnimation ?? markerAnimation ?? retestAnimation ?? rankedTravel?.animation
+      const checkedAnimation = coverageReturn?.animation ?? crossingAnimation ?? repeatedAnimation ?? markerAnimation ?? retestAnimation ?? rankedTravel?.animation
         ?? (fallbackObservation && proposal.fallbackProjection ? observeFallbackAnimation(proposal.fallbackProjection, afterRows, frames ?? []) : undefined);
-      const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation && !crossingAnimation
+      const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation && !crossingAnimation && !coverageReturn?.animation
           && before.level_epoch === after.level_epoch && before.state === after.state && before.frame_hash !== after.frame_hash
           && /^ACTION[1-4]$/.test(command.action_ref)
         ? observeMeasuredProfileDirection(before, command, rows, afterRows, frames ?? [])

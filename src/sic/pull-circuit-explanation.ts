@@ -1,4 +1,4 @@
-import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
 import type { CoverageMovementStep, CoveragePullSeries } from './observed-coverage.ts';
@@ -54,15 +54,24 @@ export function explainCoverageMovementStep(steps: readonly CoverageMovementStep
     why = `The measured ${motion} repositions the piece from ${square(origin, grid)} to ${square(moved, grid)} for a later placement on the marks.`;
   }
   const current = marks.filter(mark => returned.includes(mark)).length;
+  const approach = future && step.before.arrangement === step.after.arrangement ? steps.slice(index, steps.indexOf(future)) : undefined;
+  const path = approach?.length ? [step.before.actor, ...approach.map(move => move.after.actor)].map((cell): NativePoint => {
+    const half = Math.floor(grid.pitch / 2);
+    const [x, y] = cell.split(',').map(Number);
+    return [x! + half, y! + half];
+  }) : undefined;
   return { purpose, why, expected: `The controlled piece should reach ${square(step.after.actor, grid)}. ${current} of the ${marks.length} marked controls should hold a movable piece.`,
-    evidence };
+    evidence, ...(path && future ? { projectedPaths: { destination: `the next ${motion} position at ${square(future.before.actor, grid)}`,
+      paths: [path] } } : {}) };
 }
 
 export function describeCoveragePullReturn(step: CoverageMovementStep, marks: string[],
   grid: PullCircuitPlan['roles']['grid']) {
-  const current = step.after.arrangement.split(';'), heldMarks = marks.filter(mark => current.includes(mark)).length;
-  const movement = step.before.arrangement === step.after.arrangement ? 'The movable pieces kept their positions.'
-    : 'A movable piece followed into the square the controlled piece left.';
+  const previous = step.before.arrangement.split(';'), current = step.after.arrangement.split(';');
+  const from = previous.find(cell => !current.includes(cell)), to = current.find(cell => !previous.includes(cell));
+  const heldMarks = marks.filter(mark => current.includes(mark)).length;
+  const movement = from && to ? `A movable piece followed from ${square(from, grid)} to ${square(to, grid)}.`
+    : 'The movable pieces kept their positions.';
   const placement = marks.length ? ` ${heldMarks} of the ${marks.length} marked controls hold a movable piece.` : '';
   return `The controlled piece reached ${square(step.after.actor, grid)}. ${movement}${placement}`;
 }
