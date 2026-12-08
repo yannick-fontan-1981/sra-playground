@@ -18,6 +18,7 @@ import {
   type RelayPlatform,
 } from './observed-relay-plan.ts';
 import {
+  type NativeBoardFocus,
   type NativeBox,
   type NativeReturnAnimation,
   type NativeCommand,
@@ -81,7 +82,7 @@ import { isolatesControlChange } from './control-contrast.ts';
 import { orderEffectOffers, recordEffectUsefulness, revisitedEffect, type EffectUsefulnessMemory } from './effect-usefulness.ts';
 import { minimumAssignment } from './minimum-assignment.ts';
 import { planConditionalAccess } from './access-policy.ts';
-import { measuredJointMotion, observeCoverage, readCoverage, registerCoverage, type Coverage } from './controlled-coverage.ts';
+import { coverageGateChanged, measuredJointMotion, observeCoverage, readCoverage, registerCoverage, type Coverage } from './controlled-coverage.ts';
 import { proposeCoverage } from './plan-controlled-coverage.ts';
 import { recordTransition, repeatedReturns, reviseSubgoal, type TransitionMemory } from './subgoal-revision.ts';
 import {
@@ -4642,6 +4643,9 @@ function actorSelectionReason(offer: Offer, index: number, actor: string, h: His
   if (offer.target !== undefined && (offer.kind === 'place_weight_for_shared_gate' || offer.kind === 'hold_relay_gate_with_observed_load')) {
     return `The route uses the ${actor} to place a movable object on the control at ${boardSquare(offer.target)}. Holding it with an object can leave the passage available while the pieces move elsewhere.`;
   }
+  if (offer.target && offer.kind === 'test_displacement_on_withdrawal') {
+    return `Select the ${actor} to test whether the object at ${boardSquare(offer.target)} follows when this piece steps away.`;
+  }
   const movement = follow.find(step => step.loads?.from.length && step.loads.to.length);
   if (movement?.loads) {
     const source = movement.loads.from.find(cell => !movement.loads!.to.includes(cell));
@@ -5485,6 +5489,114 @@ function describeActorReturn(o: NativeObservation, step: Step, prior: Scene, cur
   return movement;
 }
 
+type CompositionReturn = { observed: string; focus: NativeBoardFocus[] };
+
+function compositionPositions(step: Step, shape: Shape) {
+  const positions = new Map<number, Cell>();
+  if (step.to) positions.set(step.actor, step.to);
+  for (const piece of step.roster ?? []) if (piece.ink !== step.actor) positions.set(piece.ink, piece.cell);
+  step.relay?.after.actors.forEach((cell, index) => {
+    const ink = shape.inks[index];
+    if (ink !== undefined) positions.set(ink, decodeCell(cell));
+  });
+  for (const piece of step.expectedActors ?? []) positions.set(piece.ink, piece.to);
+  return positions;
+}
+
+function describeContactObject(step: Step, offer: Offer, before: Scene, after: Scene, shape: Shape): CompositionReturn | undefined {
+  const priorLoads = step.relay?.before.loads ?? step.platform?.before.loads;
+  const nextLoads = step.relay?.after.loads ?? step.platform?.after.loads;
+  const sources = step.loads ? step.loads.from.filter(cell => !step.loads!.to.includes(cell))
+    : priorLoads?.filter(cell => !nextLoads?.includes(cell)).map(decodeCell);
+  const destinations = step.loads ? step.loads.to.filter(cell => !step.loads!.from.includes(cell))
+    : nextLoads?.filter(cell => !priorLoads?.includes(cell)).map(decodeCell);
+  const approach = step.to && (offer.kind === 'test_displacement_on_withdrawal' || offer.kind === 'test_reachable_object_contact'
+    || offer.kind === 'test_unmeasured_command_near_object') ? offer.target : undefined;
+  const contact = step.reflectorMove?.from ?? step.cargoReceipt?.from ?? step.contact
+    ?? (sources?.length === 1 ? sources[0] : undefined) ?? approach;
+  const tile = contact ? before.tiles.get(contact) : undefined;
+  if (!contact || !portable(tile)) return undefined;
+  const pattern = tileKey(tile);
+  const current = after.tiles.get(contact);
+  const name = tile?.mirror ? 'diagonal piece' : 'patterned object';
+  if (tileKey(current) === pattern && !after.actors.some(piece => piece.cell === contact)) {
+    return { observed: `The ${name} stayed at ${boardSquare(contact)}.`,
+      focus: [actorCellFocus(shape, contact, `Unmoved ${name}`)] };
+  }
+  const target = step.reflectorMove?.to ?? step.cargoReceipt?.to ?? step.probeLanding?.cell
+    ?? (destinations?.length === 1 ? destinations[0] : undefined);
+  const candidates = target ? [target] : step.contact ? [...after.tiles.keys()] : [];
+  const found = candidates.filter(cell => tileKey(after.tiles.get(cell)) === pattern
+    && tileKey(before.tiles.get(cell)) !== pattern && !after.actors.some(piece => piece.cell === cell));
+  const landing = found.length === 1 ? found[0] : undefined;
+  const focus = [actorCellFocus(shape, contact, `${name} before the command`)];
+  if (landing) {
+    focus.push(actorCellFocus(shape, landing, `${name} after the command`));
+    return { observed: `The pattern from ${boardSquare(contact)} appeared at ${boardSquare(landing)}.`, focus };
+  }
+  if (target) focus.push(actorCellFocus(shape, target, `Predicted position of the ${name}`));
+  return { observed: `The pattern at ${boardSquare(contact)} changed. The ${name}’s new position remains unverified.`, focus };
+}
+
+function describeCompositionReturn(observation: NativeObservation, step: Step, offer: Offer, before: Scene, after: Scene,
+  shape: Shape): CompositionReturn | undefined {
+  if (offer.battery || step.transport || step.supportTrial || step.subjectTrial) return undefined;
+  const name = (ink: number) => `${colorName(ink, observation.palette ?? [])} piece`;
+  const focus: NativeBoardFocus[] = [];
+  const findings: string[] = [];
+  if (step.select !== undefined) {
+    const { active } = after;
+    if (active.marker === null) return undefined;
+    findings.push(`The selection mark is on the ${name(active.ink)} at ${boardSquare(active.cell)}.`);
+    if (before.active.ink !== active.ink) findings.push(`It left the ${name(before.active.ink)}.`);
+    if (active.ink !== step.select) findings.push(`The click was aimed at the ${name(step.select)}.`);
+    if (before.actors.every(piece => after.actors.some(other => other.ink === piece.ink && other.cell === piece.cell)))
+      findings.push('The pieces stayed on their squares.');
+    focus.push(actorCellFocus(shape, before.active.cell, 'Selection before the click'),
+      actorCellFocus(shape, active.cell, 'Selection after the click'));
+    return { observed: findings.join(' '), focus };
+  }
+  const predicted = compositionPositions(step, shape);
+  if (!predicted.size && !step.contact && !step.cargoReceipt && !step.reflectorMove && !step.loads) return undefined;
+  for (const piece of before.actors) {
+    const actual = after.actors.find(other => other.ink === piece.ink);
+    const expected = predicted.get(piece.ink);
+    if (!actual || piece.ink !== step.actor && !expected && piece.cell === actual.cell) continue;
+    const outcome = piece.cell === actual.cell ? `stayed at ${boardSquare(actual.cell)}`
+      : `moved from ${boardSquare(piece.cell)} to ${boardSquare(actual.cell)}`;
+    findings.push(`The ${name(piece.ink)} ${outcome}.`);
+    focus.push(actorCellFocus(shape, piece.cell, piece.cell === actual.cell ? name(piece.ink) : `${name(piece.ink)} before the command`));
+    if (piece.cell !== actual.cell) focus.push(actorCellFocus(shape, actual.cell, `${name(piece.ink)} after the command`));
+    if (expected && actual.cell !== expected) {
+      findings.push(`Its predicted position was ${boardSquare(expected)}.`);
+      focus.push(actorCellFocus(shape, expected, `Predicted position of the ${name(piece.ink)}`));
+    }
+  }
+  const object = describeContactObject(step, offer, before, after, shape);
+  if (object) {
+    findings.push(object.observed);
+    focus.push(...object.focus);
+  }
+  return findings.length ? { observed: findings.join(' '), focus } : undefined;
+}
+
+function describeCoverageReturn(field: Coverage, shape: Shape, first: NativeRows, second: NativeRows): CompositionReturn | undefined {
+  const before = readCoverage(field, first), after = readCoverage(field, second);
+  if (!before || !after) return undefined;
+  const square = (site: number) => boardSquare(coverageSite(site, field, shape));
+  const focus = field.controls.map(control => actorCellFocus(shape, coverageSite(control, field, shape), 'Linked control'));
+  const findings = field.controls.map(control =>
+    `The control at ${square(control)} ${after.pieces.includes(control) ? 'holds a movable piece' : 'is clear of movable pieces'}.`);
+  const gate = coverageGateChanged(field, second, after);
+  const prior = coverageGateChanged(field, first, before);
+  const appearance = gate === undefined ? 'is covered in the return, so its appearance remains unverified'
+    : gate ? prior === false ? 'changed from its closed appearance' : 'shows a different pattern from its closed appearance'
+      : prior ? 'returned to its closed appearance' : 'shows its closed appearance';
+  findings.push(`The passage at ${square(field.gate)} ${appearance}.`);
+  focus.push(actorCellFocus(shape, coverageSite(field.gate, field, shape), 'Linked passage'));
+  return { observed: findings.join(' '), focus };
+}
+
 function showObservedCells(shape: Shape, scene: Scene, cells: readonly Cell[], frames: readonly NativeRows[]) {
   if (cells.some(cell => !scene.tiles.has(cell))) return;
   const visible = cells.map(cell => {
@@ -5893,6 +6005,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
 
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;
       if(!before) return {events:[],...proof};
+      const sameBoard = b.levels_completed === a.levels_completed && b.state === a.state;
       let changedTestSites: readonly Cell[] | undefined;
       if (p.offer.battery && (a.state==='GAME_OVER' || !after && a.state==='NOT_FINISHED' && b.levels_completed===a.levels_completed))
         recordInterruptedTest(h.battery??=observedBattery(h),p.offer.battery,a.observation_ref,
@@ -5910,7 +6023,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           resolutionFinding:{verdict:'refuted',observed:'The game reported game over after this action.'} };
 
       }
-      if(!after) return {events:[],...proof};
+      if(!after) return {events:[],...proof, ...(sameBoard && (step.select !== undefined || step.expectedActors?.length)
+        ? { reviewEvidence: 'SIC could not identify the tracked pieces in the final image. Their projected positions remain unverified.' } : {})};
       learnLoadHeldGate(h,step,before,after,b,a,frames);
       const weight=h.loadHeldGate;
       if(weight&&!weight.retained&&weight.evidence.at(-1)!==a.observation_ref&&tileKey(after.tiles.get(weight.control))===weight.weight
@@ -6388,6 +6502,16 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           focus: [{ label: 'Piece before this command', box: actorCellBounds(h.shape, step.from) },
             ...(after.active.cell === step.from ? [] : [{ label: 'Controlled piece in the return', box: actorCellBounds(h.shape, after.active.cell) }]),
             { label: 'Changed site in the return', box: actorCellBounds(h.shape, firstSite) }] } } : {}), ...proof };
+      }
+      if (sameBoard) {
+        const actor = describeCompositionReturn(a, step, p.offer, before, after, h.shape);
+        const coverage = step.coverage && h.cooperativeCoverage
+          ? describeCoverageReturn(h.cooperativeCoverage, h.shape, first, second) : undefined;
+        if (actor || coverage) {
+          const reviewEvidence = [actor?.observed, coverage?.observed].filter(Boolean).join(' ');
+          const comparison = observedTrackedRegions(frames, second, [...(actor?.focus ?? []), ...(coverage?.focus ?? [])]);
+          return { events: [], reviewEvidence, ...(comparison ? { resolutionAnimation: comparison } : {}) };
+        }
       }
       return {events:[],...proof};
     },
