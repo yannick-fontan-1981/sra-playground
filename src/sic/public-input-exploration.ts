@@ -1670,6 +1670,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         why: composed ? `This panel control has a measured effect on the ground leading to the marker at ${panelPosition(composed.target.marker)}. Reuse that change from the current position.`
           : `This panel control previously changed the ground near ${panelPosition(terrainStep.region)}. Check that return before advancing the route.`,
         expected: `Compare the predicted ground change near ${panelPosition(terrainStep.region)} and verify the piece stays at ${panelPosition(terrainStep.actor)}.`,
+        primaryEvidence: terrainStep.evidence,
       } : transportMove && transport?.mechanism.held ? {
         why: transport.bridge ? 'The attached support is positioned for another step toward the crossing. The tool and support previously moved together under this control.'
           : 'The visible control can act on the tool from this footing. Test whether the tool still carries its attached support from the current position.',
