@@ -11,7 +11,7 @@ import { chooseInteraction, interactionModule } from './observed-interaction-car
 import { motionIntoFootprint } from './observed-translation.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { measureGeometryControl, measureSelectedGeometryControl, observeGeometryControl, type GeometryControl } from './port-geometry-control.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { publicActionLabels } from './public-command-label.ts';
 
 export const portPairingId = 'sic_port_pairing';
@@ -74,6 +74,29 @@ function describeGridDisplacement([dx, dy]: Point) {
   return [dx && distance(dx, 'left', 'right'), dy && distance(dy, 'up', 'down')].filter(Boolean).join(' and ');
 }
 
+function describeConnectorSelection(model: PortModel, poses: readonly PortPose[], part: number, wasKnown: boolean,
+  moved: boolean, returned: NativeRows, frames: readonly NativeRows[]) {
+  const pose = poses[part]!;
+  const raw = portCells(returned, model), [material] = placedPorts(model, part, pose);
+  const visible = material.sorted().filter(point => raw.get(pointKey(point))?.value === model.marker);
+  const selection = `The piece at ${positionLabel(pose)} changed appearance.${moved ? ' The pieces also moved or turned during the click.' : ' All pieces kept their positions.'}`;
+  const markers = visible.length
+    ? `${wasKnown ? 'The selected piece shows' : 'SIC measured'} ${visible.length} ${visible.length === 1 ? 'connector marker' : 'connector markers'} at ${visible.map(gridCellLabel).join(' and ')}.`
+    : 'The marker check for this piece remains open after the click.';
+  const missing = model.bodies.flatMap((body, index) => body.known ? [] : [positionLabel(poses[index]!)]);
+  const pending = missing.length === 1 ? `The piece at ${missing[0]} still needs its connector positions measured.`
+    : missing.length ? `Connector positions still need measuring on the pieces at ${missing.join(' and ')}.`
+      : 'SIC now has measured connectors for every piece and can compare possible pairings.';
+  const observed = [selection, markers, pending].join(' ');
+  const verdict = moved ? 'refuted' : visible.length ? 'supported' : 'undecided';
+  const resolutionAnimation = observedTrackedRegions(frames, returned, [
+    { label: 'Selected piece', box: tileBounds(model, material) },
+    ...visible.slice(0, 3).map(point => ({ label: `Connector at ${gridCellLabel(point)}`, box: tileBounds(model, new PointSet([point])) })),
+  ]);
+  return { events: [], reviewEvidence: observed, resolutionFinding: { verdict, observed } as const,
+    ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+}
+
 function completesPortPairing(model: PortModel, poses: readonly PortPose[]) {
   if (model.bodies.some(body => !body.known)) return 0;
   const placements = new Map<number, PortPose>();
@@ -116,11 +139,16 @@ function describePortStep(strategy: Strategy, step: Choice, prior: readonly Port
     why: 'The separate cell attached to the selected piece is the available local control to test. A shape change could give the piece a different set of connection points to pair.',
     expected: 'Compare the selected piece and its connection points while the other pieces keep their positions.',
   };
-  if (strategy === 'reveal_piece_connectors') return {
-    why: plan.pairing ? `Select the next piece that needs to move. ${plan.pairing}`
-      : 'The connection points on this piece have yet to be measured. Selecting the piece can reveal where they sit so SIC can work out a pairing.',
-    expected: 'Check that the selected piece changes appearance while the pieces stay in place.',
-  };
+  if (strategy === 'reveal_piece_connectors') {
+    const selected = step.part === null ? undefined : prior[step.part];
+    const piece = selected ? `the piece at ${positionLabel(selected)}` : 'the piece';
+    return {
+      why: plan.pairing ? `Select ${piece} so it can move next. ${plan.pairing}`
+        : `SIC selects ${piece}, the first piece whose connector positions are still unmeasured. Visible markers will let SIC check how it pairs with other pieces.`,
+      expected: plan.pairing ? 'Check that the selection changes and the pieces keep their positions.'
+        : 'Look for connector markers on the selected piece while the pieces keep their positions.',
+    };
+  }
   const part = step.part;
   const target = plan.target;
   if (strategy === 'orient_piece_for_matching' && target) {
@@ -408,8 +436,10 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
       let active = local.active, rotate = local.rotate;
       const motion = { ...local.motion };
       let control = local.control;
+      let selectionObserved = false;
       if (next && strategy === 'reveal_piece_connectors') {
-        active = selectionChanged(local, choice.part!, first, second) ? choice.part : null;
+        selectionObserved = selectionChanged(local, choice.part!, first, second);
+        active = selectionObserved ? choice.part : null;
         if (active !== null) control = measureSelectedGeometryControl(first, second, model, next, active);
       }
       const moved = next?.flatMap((pose, index) => same(pose, local.poses[index]) ? [] : [index]);
@@ -419,11 +449,19 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
         if (oldTurn !== turn) rotate = { action: issued.action_ref, turn: (turn - oldTurn + 4) % 4 };
         else if ((nx === x) !== (ny === y)) motion[issued.action_ref] = [nx - x, ny - y];
       }
+      const selectedKnown = choice.part !== null && model.bodies[choice.part]!.known;
       if (next && active !== null) updatePorts(second, model, next, active);
       state = { ...local, model, active, motion, rotate, poses: next ?? local.poses, ...(control ? { control } : {}),
         blockedOverlap: local.blockedOverlap || !!choice.overlapping && same(next, local.poses), stopped: !next,
         frame: after.frame_hash, attempts: [...local.attempts, contextKey(before.frame_hash, choice.command.action_ref, choice.part)],
         evidence: [...local.evidence.slice(-3), after.observation_ref] };
+      if (strategy === 'reveal_piece_connectors' && choice.part !== null) {
+        if (next && selectionObserved && active === choice.part) {
+          return describeConnectorSelection(model, next, active, selectedKnown, !!moved?.length, second, frames ?? []);
+        }
+        const observed = 'The return leaves the selected piece unresolved. SIC will remeasure the arrangement before pairing the connectors.';
+        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'undecided', observed } };
+      }
       if (strategy === 'orient_piece_for_matching' && choice.part !== null) {
         const posed = next?.[choice.part];
         if (!posed) {
