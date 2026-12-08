@@ -388,7 +388,7 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
             && !!singleChange(pieces, current, selected) && goalSatisfied(scene, current);
         })) {
           witness = { epoch: after.level_epoch, score: after.levels_completed, controls: prior.controls,
-            refs: [...prior.refs, after.observation_ref], controlEvidence: prior.controlEvidence };
+            refs: [...prior.refs, after.observation_ref], controlEvidence: prior.controlEvidence ?? {} };
         }
         return;
       }
@@ -417,7 +417,10 @@ export function createSicObservedPatternLayout(): NativeFamily<Proposal> {
         const retained = { epoch: observation.level_epoch, score: observation.levels_completed,
           controls: Object.fromEntries(moves.map(([input, move]) => [input, move.delta])),
           refs: [...new Set(moves.flatMap(([, move]) => move.refs))],
-          controlEvidence: Object.fromEntries(moves.map(([input, move]) => [input, move.refs.at(-1)!])) };
+          controlEvidence: Object.fromEntries(moves.flatMap(([input, move]) => {
+            const observed = move.refs.at(-1);
+            return observed ? [[input, observed]] : [];
+          })) };
         const proposal = await offerStack(observation, rows, retained, metricControls.floor);
         if (proposal) witness = retained;
         return proposal;

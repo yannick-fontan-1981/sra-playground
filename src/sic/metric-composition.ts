@@ -74,7 +74,7 @@ function explainRejectedMetricStep(plan: MetricPlan, step: MetricTransition, bef
   const difference = destination !== expected ? `The planned destination was ${readableCell(step.before, expected)}.`
     : revealed !== anticipated && anticipated !== undefined
       ? `The former cell at ${originCell} ${contents(revealed)}. The forecast said it ${contents(anticipated)}.`
-      : last.target_ref !== plan.target_ref ? 'The reference pattern also differed from the forecast.'
+      : last.target_ref !== plan.target_ref ? 'SIC read a different pattern in the reference after this move.'
         : other >= 0 ? `The visible piece at ${readableCell(step.after, other)} differed from the forecast.`
           : 'The selection border differed from the forecast.';
   return `${actual} ${difference} SIC stops this sequence to remeasure the arrangement.`;

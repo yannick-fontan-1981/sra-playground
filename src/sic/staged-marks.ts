@@ -6,7 +6,7 @@ import { sicNeedId } from './need-identity.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { choosePreparedConfiguration, preparedConfigurationFacts, preparedConfigurationModule } from './prepared-configuration-card.ts';
 import type { AgendaEntry } from './strategy-agenda.ts';
-import { assessSpanStep, beamBox, distributedSpanLoad, measureSpan, nextSpanStep, observedSpanPlacement, planSpan, readSpanPose,
+import { assessSpanStep, beamBox, distributedSpanLoad, measureSpan, nextSpanStep, observedSpanPlacement, planSpan, readSpanPose, spanStock,
   type SpanLayout, type SpanMemory, type SpanPose, type SpanStep } from './supported-span.ts';
 
 export const stagedMarksId = 'sic_staged_marks';
@@ -23,7 +23,7 @@ type Choice = { input: string; reason: string; target: NativeBox; click?: Native
   selectedMark?: NativeBox; otherMarks?: readonly NativeBox[]; alternatives?: readonly AgendaEntry[] };
 type MarksProposal = NativeProposal & { local: State; scene: Scene; choice: Choice; needId: string };
 type SpanState = { epoch: number; layout: SpanLayout; plan: NonNullable<ReturnType<typeof planSpan>>; placed: number;
-  refs: string[]; refused: boolean; stopped: boolean; distributed?: true };
+  refs: string[]; refused: boolean; stopped: boolean; distributed?: true; alignedAt?: { box: NativeBox; ref: string } | null };
 type SpanProposal = NativeProposal & { span: SpanState; pose: SpanPose; step: SpanStep; needId: string };
 type Proposal = MarksProposal | SpanProposal;
 const isSpan = (proposal: Proposal): proposal is SpanProposal => 'span' in proposal;
@@ -194,8 +194,9 @@ async function spanProposal(
   const strategy = placed || knownEdit ? 'P02' : 'P05';
   if (decision?.result !== strategy) return null;
   const bridge = span.distributed ? span.plan.findIndex(item => item.y + layout.h === layout.fixture.y) : -1;
-  const sharesLoad = placed && bridge >= 0 && bridge <= span.placed
-    && distributedSpanLoad(layout, span.plan.slice(0, span.placed + 1))?.beams[bridge]?.onFixture === false;
+  const bridgeBeam = bridge >= 0 && bridge <= span.placed ? span.plan[bridge] : undefined;
+  const load = placed && bridgeBeam ? distributedSpanLoad(layout, span.plan.slice(0, span.placed + 1), bridge)?.beams[bridge] : undefined;
+  const sharesLoad = load?.onFixture === false && load.bearings?.length === 2;
   const reason = step.kind === 'resize' ? 'Select the width planned for the next support or corridor'
     : step.kind === 'align' ? 'Align the preview with the measured contact interval'
       : sharesLoad ? 'Place the span with the bridge load shared across the side branches'
@@ -209,14 +210,24 @@ async function spanProposal(
   const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = verifyCombinedMarksId + ':' + need.id;
   const action: NativeCommand = { action_ref: step.action, data: step.point ? { x: step.point[0], y: step.point[1] } : {} };
   const shift = Math.abs(pose.x - step.beam.x);
-  const failedAlignment = step.kind === 'align' && span.refused ? span.refs.at(-1) : undefined;
+  const alignment = placed && span.alignedAt && same(pose.box, span.alignedAt.box) ? span.alignedAt.ref : undefined;
+  const contacts: NativeBoardFocus[] = sharesLoad && bridgeBeam ? load.bearings!.map(([left, right], index) => {
+    const row = (bridgeBeam.y + bridgeBeam.h) * layout.pitch;
+    return { label: index === 0 ? 'Left contact in the load model' : 'Right contact in the load model',
+      box: [left * layout.pitch, row, right * layout.pitch - 1, row] };
+  }) : [];
+  const focus: NativeBoardFocus[] = placed ? [{ label: 'Outline at the planned position', box: pose.box },
+    ...(contacts.length && bridgeBeam ? [{ label: 'Bridge', box: beamBox(bridgeBeam, layout.pitch) }] : []), ...contacts] : [];
+  const primaryEvidence = step.kind === 'align' && span.refused ? span.refs.at(-1) : alignment;
+  const ready = `The ${step.beam.w}-unit outline lines up with the planned placement at ${markPosition(target)}.`;
+  const loadReason = sharesLoad
+    ? ` After this placement, the model puts the bridge load on the contacts at ${contacts.map(({ box }) => markPosition(box)).join(' and ')}.` : '';
   const why = step.kind === 'resize' ? `The outline is ${pose.w} grid units wide, and the planned support needs ${step.beam.w}. SIC sets the width before aligning or placing the span.`
     : step.kind === 'align' ? `The width already matches. The outline needs to move ${shift} grid ${shift === 1 ? 'unit' : 'units'} horizontally toward the planned contact.${span.refused ? ' The previous click failed to confirm the expected alignment, so SIC tries a direction command.' : ''}`
-      : sharesLoad ? 'The measured layout lets this span carry part of the bridge load through the two side branches.'
-        : `The ${step.beam.w}-unit outline is already aligned with the next planned support position.`;
+      : ready + loadReason;
   const expected = step.kind === 'resize' ? 'The width moves closer to the planned value while stock stays unchanged.'
     : step.kind === 'align' ? 'The preview moves closer to the planned position without changing width or using stock.'
-      : 'A span appears at the planned height and one piece of that width leaves stock.';
+      : `Check for the new span at ${markPosition(target)} and one fewer piece in the stock for width ${step.beam.w}.`;
   const alternatives: AgendaEntry[] = step.kind === 'place' || !observation.available_action_refs.includes('ACTION5') ? [] : [{ id: 'Place the span now', applicability: 'inapplicable', result: 'skipped',
     reason: step.kind === 'resize' ? 'The outline has the wrong width for the planned support.'
       : 'The outline is still to one side of the planned placement.' }];
@@ -233,7 +244,7 @@ async function spanProposal(
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
     steps: [{ action, expected_after: target, ...(witness ? { point_binding: witness } : {}), resolutionExplanation: { why, expected, evidence,
       ...(alternatives.length ? { alternatives } : {}),
-      ...(failedAlignment ? { primaryEvidence: failedAlignment } : {}),
+      ...(primaryEvidence ? { primaryEvidence } : {}), ...(focus.length ? { boardFocus: focus } : {}),
     } }],
     sicSituationCard: { strategy, need: 'Connect both foundations while supporting the span', situation: reason, evidence, agenda: [], mode,
       triggerCard: choosePreparedConfiguration, focus: pose.box, target, fixture: beamBox(layout.fixture, layout.pitch),
@@ -340,24 +351,39 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
             refs: [...proposal.span.refs.slice(-5), after.observation_ref] };
         }
         const { span, step, pose } = proposal;
-        const observed = step.kind === 'place' ? 'The new span appeared at the planned height and one piece of that width left stock.'
+        const { layout } = span;
+        const location = beamBox(step.beam, layout.pitch), stock = layout.slots.find(slot => slot.width === step.beam.w);
+        const placement = (returned: NativeRows) => {
+          const stockChange = stock ? ` Stock for width ${step.beam.w} went from ${spanStock(first, stock)} to ${spanStock(returned, stock)}.` : '';
+          return `The span appeared at ${markPosition(location)}.${stockChange}`;
+        };
+        const focus: NativeBoardFocus[] = [{ label: 'Placed span', box: location },
+          ...(stock ? [{ label: `Stock for width ${step.beam.w}`, box: stock.box }] : [])];
+        const observed = step.kind === 'place' ? placement(second)
           : step.kind === 'resize' ? 'The preview width moved closer to the planned value and stock stayed unchanged.'
             : 'The preview moved toward the planned contact with the same width and the same stock.';
         if (before.level_epoch === after.level_epoch) {
           const confirmed = assessSpanStep(span.layout, step, pose, first, second);
+          const nextPose = confirmed && step.kind !== 'place'
+            ? readSpanPose(geometricComponents(second), layout.pitch, layout.h * layout.pitch, layout.validPaint,
+              { rows: second, slots: layout.slots }) : null;
+          const alignedAt = nextPose && same(nextPose.box, location) ? { box: nextPose.box, ref: after.observation_ref } : null;
           planning = { ...span, placed: span.placed + Number(step.kind === 'place' && !!confirmed),
             refused: !!step.point && !confirmed, stopped: !confirmed && !step.point,
-            refs: [...span.refs.slice(-5), after.observation_ref] };
-          if (confirmed && after.levels_completed === before.levels_completed) return { events: [], reviewEvidence: observed };
+            refs: [...span.refs.slice(-5), after.observation_ref], alignedAt };
+          if (confirmed && after.levels_completed === before.levels_completed) {
+            const animation = step.kind === 'place' ? observedTrackedRegions(frames ?? [], second, focus) : undefined;
+            return { events: [], reviewEvidence: observed, ...(animation ? { resolutionAnimation: animation } : {}) };
+          }
         }
         if (after.levels_completed > before.levels_completed && step.kind === 'place') {
-          const { layout } = span;
           const bases = layout.bases.map(base => beamBox(base, layout.pitch));
           const bounds = encloseReturnRegions(beamBox(step.beam, layout.pitch), [...bases, ...layout.slots.map(slot => slot.box)]);
           const witness = observedCompletionFrame(frames, bounds, frame =>
             bases.every(([l, t, r]) => first[t]!.slice(l, r + 1).every((ink, index) => frame[t]?.[l + index] === ink))
             && observedSpanPlacement(layout, step.beam, first, frame));
-          if (witness) return { events: [], reviewEvidence: observed, resolutionCompletion: witness };
+          if (witness?.frameIndex != null) return { events: [], reviewEvidence: placement(frames[witness.frameIndex]!),
+            resolutionCompletion: { ...witness, focus } };
         }
         return { events: [] };
       }
