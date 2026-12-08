@@ -12,6 +12,7 @@ import { chooseLinkedCue, measureLinkedCue, observeLinkedCue, type LinkedCue, ty
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { observeScopedWinningReaction, publicCompletionFrames } from './observed-role-completion.ts';
 import { colorName } from './contact-discoveries.ts';
+import { observedCommandLabel } from './public-command-label.ts';
 import { measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 
 export const reproduceCueId = 'sic_reproduce_cue';
@@ -375,13 +376,66 @@ function describePreparedCue(scene: Scene, cell: Cell | undefined, received: Nat
     ...(resolutionAnimation ? { resolutionAnimation } : {}) };
 }
 
+function explainLinkedApproach(route: LinkedCue, step: LinkedCueStep) {
+  const { scene } = route;
+  const position = (box: NativeBox) => boardLocation(center(box));
+  const path = step.path ?? [];
+  const moves = (n: number) => `${n} ${n === 1 ? 'move' : 'moves'}`;
+  const remaining = Math.max(0, path.length - 1);
+  const expected = step.expected
+    ? `Check that the piece reaches ${position(step.expected.box)} facing ${observedCommandLabel(step.expected.heading)?.toLowerCase()}.`
+    : 'Compare the returned position and heading to the planned move.';
+  const projectedPaths = (destination: string) => path.length > 1
+    ? { projectedPaths: { destination, paths: [path.map(({ box }) => center(box))] } } : {};
+  if (step.kind === 'aim') {
+    const site = scene.routes[step.target]!, arrival = path.at(-1);
+    const other = step.alternative;
+    const alternative = other ? `The route to the inset at ${position(scene.routes[other.target]!.target)} takes ${moves(other.distance)}.` : '';
+    const comparison = other && other.distance === remaining
+      ? `${alternative} Both approaches take the same number of moves, so SIC keeps the first inset it considered.`
+      : other ? `${alternative} SIC chooses the shorter approach.`
+        : path.length > 1 ? 'This is the only pending inset with a reachable aiming position within the available moves.' : '';
+    const aim = arrival
+      ? `The approach takes ${moves(remaining)}. From ${position(arrival.box)}, facing ${observedCommandLabel(arrival.heading)?.toLowerCase()}, the piece will have a clear line to the inset.`
+      : 'This move prepares a clear line to the inset.';
+    return {
+      why: [`The inset at ${position(site.target)} is linked to the barrier at ${position(site.barrier)}.`, aim, comparison].filter(Boolean).join(' '),
+      expected,
+      boardFocus: [{ label: 'Inset to aim at', box: site.target }, { label: 'Linked barrier', box: site.barrier },
+        ...(arrival ? [{ label: 'Position for aiming', box: arrival.box }] : [])],
+      ...projectedPaths(`Position for aiming at the inset at ${position(site.target)}`),
+    };
+  }
+  const openings = route.cleared.map(index => ({ box: scene.routes[index]!.barrier, ref: route.openingRefs?.[index] }));
+  const through = openings.map(opening => ({ ...opening, step: path.slice(1).findIndex(pose => overlaps(pose.box, opening.box)) + 1 }))
+    .filter(opening => opening.step > 0).sort((a, b) => a.step - b.step)[0];
+  const verified = openings.length ? `SIC verified ${openings.length === 1 ? 'an opening' : 'openings'} at ${openings.map(opening => position(opening.box)).join(' and ')}.` : '';
+  const approaches = remaining ? `The route to the exit at ${position(scene.exit)} has ${moves(remaining)} left.`
+    : `Continue toward the exit at ${position(scene.exit)}.`;
+  const crossing = through ? through.step === 1 ? `This move reaches the opening at ${position(through.box)}.`
+    : `This route reaches the opening at ${position(through.box)} in ${moves(through.step)}.` : '';
+  const evidence = openings.flatMap(opening => opening.ref ? [opening.ref] : []);
+  const primaryEvidence = through?.ref ? [through.ref, ...evidence.filter(ref => ref !== through.ref)] : evidence;
+  return {
+    why: [verified, approaches, crossing].filter(Boolean).join(' '),
+    expected,
+    boardFocus: [{ label: 'Exit', box: scene.exit },
+      ...openings.map(opening => ({ label: 'Verified opening', box: opening.box }))],
+    evidence,
+    ...(primaryEvidence.length ? { primaryEvidence } : {}),
+    ...projectedPaths(`Exit at ${position(scene.exit)}`),
+  };
+}
+
 function describeLinkedReturn(outcome: NonNullable<ReturnType<typeof observeLinkedCue>>, step: LinkedCueStep,
   rows: NativeRows, palette: readonly string[] = []) {
   const { run, reason } = outcome;
   const where = boardLocation(center(run.pose.box));
   switch (reason) {
-    case 'visible_effect_reached_inset_and_removed_its_barrier':
-      return 'The projectile reached the inset and removed the matching barrier on the receiving platform.';
+    case 'visible_effect_reached_inset_and_removed_its_barrier': {
+      const site = run.scene.routes[step.target]!;
+      return `The launch reached the inset at ${boardLocation(center(site.target))}. The linked barrier cleared at ${boardLocation(center(site.barrier))}.`;
+    }
     case 'visible_recipe_selected': {
       const cells = run.activation?.pending.length;
       return cells ? `The selected example shows ${cells} ${cells === 1 ? 'cell' : 'cells'} to reproduce. The piece stayed in position.` : undefined;
@@ -517,7 +571,8 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
       launch: `The piece faces the inset at ${boardLocation(center(target.target))}, linked to the barrier at ${boardLocation(center(target.barrier))}. This pattern prepares that aimed effect.`,
       transfer: 'The route continues in another area. This pattern was measured moving the piece between areas.',
     }[work];
-    const resolutionExplanation = step.kind === 'apply' ? {
+    const resolutionExplanation = step.kind === 'aim' || step.kind === 'exit' ? explainLinkedApproach(route, step)
+      : step.kind === 'apply' ? {
       why: work === 'resize' ? 'The marked cells for the size change are set. A smaller footprint can fit the next alignment.'
         : work === 'launch' ? 'The marked cells are set and the moving piece is aimed at the inset linked to the barrier.'
           : 'The transfer pattern is set. The next route depends on which platform receives the piece.',
@@ -525,12 +580,8 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
         : work === 'launch' ? 'Follow the effect in the return and check whether the barrier clears.'
           : 'Locate the piece after the transfer and check whether it reached the intended platform.',
     } : {
-      aim: { why: 'The barrier is still visible. This move prepares a clear line to the inset that can affect it.',
-        expected: 'Compare the returned position and heading to the planned line.' },
       recover: { why: 'The remaining route needs more reserve. The observed refill is on the receiving platform.',
         expected: 'Check the landing and whether the reserve increases after contact.' },
-      exit: { why: `The route can use ${route.cleared.length} verified ${route.cleared.length === 1 ? 'opening' : 'openings'} to approach the exit.`,
-        expected: 'Check the next position of the piece and any progress at the exit.' },
       copy: { why: click && sample ? `The small pattern has a mark at ${boardLocation(center(sample))}. The same position in the larger panel is at ${boardLocation(center(click))}. SIC presses the first remaining marked square to copy the pattern.`
         : 'SIC presses the first remaining marked square on the panel to copy the visible pattern.',
         expected: 'Check that this input changes and retains the earlier selections.' },
@@ -761,9 +812,19 @@ export function createSicReproduceCue(family = reproduceCueId, transferObservedC
               && !aimPoseMatches(frame, route.scene[route.size], route.pose)) : undefined;
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
         const outcome = observeLinkedCue(proposal.linked, proposal.linkedStep, first, second, frames);
-        linked = { ...(outcome?.run ?? proposal.linked), stopped: !outcome, lastRef: after.observation_ref,
-          refs: outcome ? [...proposal.linked.refs.slice(-12), after.observation_ref] : proposal.linked.refs };
+        const opened = outcome?.reason === 'visible_effect_reached_inset_and_removed_its_barrier';
+        linked = { ...(outcome?.run ?? route), stopped: !outcome, lastRef: after.observation_ref,
+          refs: outcome ? [...route.refs.slice(-12), after.observation_ref] : route.refs,
+          ...(opened ? { openingRefs: { ...route.openingRefs, [step.target]: after.observation_ref } } : {}) };
         const reviewEvidence = outcome && describeLinkedReturn(outcome, step, second, after.palette);
+        if (opened && reviewEvidence) {
+          const site = route.scene.routes[step.target]!;
+          const animation = observedTrackedRegions(frames ?? [], second, [
+            { label: 'Inset reached by the launch', box: site.target }, { label: 'Opening after the barrier cleared', box: site.barrier },
+          ]);
+          return { events: [], reviewEvidence, resolutionFinding: { verdict: 'supported', observed: reviewEvidence },
+            ...(animation ? { resolutionAnimation: animation } : {}) };
+        }
         if (outcome?.reason === 'visible_recipe_selected' && step.work && reviewEvidence) {
           const animation = observedTrackedRegions(frames ?? [], second, [
             { label: 'Selected example', box: route.scene.recipes[step.work].box },

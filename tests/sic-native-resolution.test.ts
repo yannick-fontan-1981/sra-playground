@@ -83,7 +83,7 @@ test('a decisive earlier return stays visible among more recent observations', (
   const decisive = reference(2);
   const recent = Array.from({ length: 10 }, (_, index) => reference(index + 3));
   const command = { action_ref: 'ACTION1' };
-  const cited = (primaryEvidence: string) => readNativeResolution({
+  const cited = (primaryEvidence: string | string[]) => readNativeResolution({
     sessionId: 's', sequence: 12, level: 1, lastDecision: family, phase: 'authorised_not_executed',
     trace: [{ kind: 'proposal', family }, { kind: 'before_guard', family, index: 0, admitted: true }],
     proposal: { actions: [command],
@@ -91,6 +91,7 @@ test('a decisive earlier return stays visible among more recent observations', (
   })?.resolutionEvidence?.observations.map(source => source.observationRef);
 
   assert.deepEqual(cited(decisive), [decisive, ...recent.slice(-7).reverse()]);
+  assert.deepEqual(cited([recent[0]!, decisive]), [recent[0], decisive, ...recent.slice(-6).reverse()]);
   assert.deepEqual(cited(reference(14)), recent.slice(-8).reverse());
   assert.deepEqual(cited(decisive.replace('s:', 'other:')), recent.slice(-8).reverse());
 });

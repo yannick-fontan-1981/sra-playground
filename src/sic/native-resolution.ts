@@ -511,7 +511,12 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
     return source && source.revision > 1 && source.revision <= currentRevision ? source : undefined;
   };
   const observations = new Map<string, NonNullable<ReturnType<typeof earlier>>>();
-  const primary = earlier(explanation?.primaryEvidence);
+  const primaryRefs = explanation?.primaryEvidence;
+  const primary = new Map<string, NonNullable<ReturnType<typeof earlier>>>();
+  for (const ref of Array.isArray(primaryRefs) ? primaryRefs.slice(0, 8) : [primaryRefs]) {
+    const source = earlier(ref);
+    if (source) primary.set(source.observationRef, source);
+  }
   for (const refs of [explanation?.evidence, selected?.evidence, card?.evidence, question?.hypothesis_refs, proposal.route_refs]) {
     if (!Array.isArray(refs)) continue;
     for (const ref of refs.slice(0, 16)) {
@@ -573,12 +578,12 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
     ...(explanation?.mode === 'measurement' ? { mode: 'measurement' as const } : {}),
     ...(revision ? { revision } : {}),
     observations: [
-      ...(primary ? [primary] : []),
-      ...[...observations.values()].filter(source => source.observationRef !== primary?.observationRef)
+      ...primary.values(),
+      ...[...observations.values()].filter(source => !primary.has(source.observationRef))
         .sort((first, second) => second.revision - first.revision),
     ].slice(0, 8)
       .map(({ level, observationRef }) => ({ level, action: null, observationRef,
-        ...(observationRef === primary?.observationRef ? { primary: true as const } : {}) })),
+        ...(primary.has(observationRef) ? { primary: true as const } : {}) })),
     alternatives: [...comparedInputs, ...agenda].filter(item => item.result !== 'selected').map(item => ({
       name: navigationPrimitives[item.id as keyof typeof navigationPrimitives]
         ?? situationStrategies[item.id as keyof typeof situationStrategies] ?? item.id,

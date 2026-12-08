@@ -8,7 +8,7 @@ export type AimPose = { box: NativeBox; heading: AimCommand };
 export type RemoteRoute = { target: NativeBox; core: NativeBox; barrier: NativeBox; exit: NativeBox; field: NativeBox;
   floor: number; witness: AimWitness; supply?: NativeBox; offsetAim?: boolean };
 export type ResizeWitness = { from: number; side: number; unit: number; offsets: NativePoint; cells: number[]; refs: string[] };
-type Navigation = { pose: AimPose; action: AimCommand; distance: number };
+type Navigation = { pose: AimPose; action: AimCommand; distance: number; path?: readonly AimPose[] };
 
 const width = ([l, , r]: NativeBox) => r - l + 1;
 const height = ([, t, , b]: NativeBox) => b - t + 1;
@@ -82,8 +82,8 @@ export function hasAimedRay(rows: NativeRows, layout: RemoteRoute, pose: AimPose
 }
 
 export function aimRoute(rows: NativeRows, layout: RemoteRoute, actor: AimPose, available: readonly string[],
-  goal: 'aim' | 'exit' | 'supply', remaining: number, projectedOpening = false): Navigation | null {
-  type Node = { pose: AimPose; distance: number; first?: Omit<Navigation, 'distance'> };
+  goal: 'aim' | 'exit' | 'supply', remaining: number, projectedOpening = false, includePath = false): Navigation | null {
+  type Node = { pose: AimPose; distance: number; first?: Omit<Navigation, 'distance' | 'path'>; previous?: Node };
   const queue: Node[] = [{ pose: actor, distance: 0 }], visited = new Set<string>();
   for (const current of queue) {
     if (current.distance >= remaining) break;
@@ -96,11 +96,18 @@ export function aimRoute(rows: NativeRows, layout: RemoteRoute, actor: AimPose, 
       const first = current.first ?? { pose, action };
       const reached = goal === 'aim' ? hasAimedRay(rows, layout, pose) : goal === 'supply'
         ? layout.supply && overlaps(pose.box, layout.supply) : covers(layout.exit, pose.box);
-      if (reached) return { ...first, distance };
+      if (reached) {
+        if (!includePath) return { ...first, distance };
+        const path = [pose];
+        for (let node: Node | undefined = current; node; node = node.previous) path.push(node.pose);
+        return { ...first, distance, path: path.reverse() };
+      }
       const signature = [box[0], box[1], goal === 'aim' ? action : ''].join(',');
       if (visited.has(signature)) continue;
       visited.add(signature);
-      queue.push({ pose, distance, first });
+      const next: Node = { pose, distance, first };
+      if (includePath) next.previous = current;
+      queue.push(next);
     }
   }
   return null;
