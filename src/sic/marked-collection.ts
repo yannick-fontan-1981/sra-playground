@@ -125,7 +125,7 @@ function roundPurpose(choice: ProgramChoice) {
   const { initialLayers, minimumReduction, editCount } = choice.closedRound;
   const endingLayers = initialLayers - minimumReduction;
   const site = stackSite(choice.roundBase);
-  if (!choice.region) return `Run the prepared sequence. Its forecast started with ${layerCount(initialLayers)} across the other stacks and leaves at most ${endingLayers} after returning to ${site}.`;
+  if (!choice.region) return `Run the prepared sequence. The forecast uses ${layerCount(initialLayers)} before editing. It predicts at most ${endingLayers} remaining as the controlled stack returns to ${site}.`;
   const edit = editCount - (choice.scheduled?.filter(step => step.kind !== 'execute').length ?? 0);
   return `Edit ${edit} of ${editCount}. Of the sequences checked, this left the fewest layers in its least favorable forecast (${endingLayers} of ${initialLayers}) and returned to ${site} for more edits.`;
 }
@@ -197,15 +197,21 @@ function programEffect(choice: ProgramChoice, observation: boolean, board?: Nati
       const initial = before && witness ? otherStacksAtStart(choice, witness, before) : undefined;
       const beforeLayers = initial && totalLayers(initial);
       const afterLayers = totalLayers(targets);
+      const changed = initial?.filter(stack => layersAtSite(targets, stack.base) !== stack.word.length);
       const round = choice.closedRound;
       if (round && beforeLayers !== undefined && beforeLayers !== round.initialLayers) {
-        return `${controlled} SIC measured ${layerCount(beforeLayers)} just before the run and ${afterLayers} at the return. The forecast used the ${round.initialLayers} layers counted before editing. The ending arrangement matched a forecast.`;
+        const difference = changed?.find(stack => {
+          const remaining = layersAtSite(targets, stack.base);
+          return remaining > 0 && remaining < stack.word.length;
+        });
+        const measured = `The forecast used ${layerCount(round.initialLayers)} before editing. SIC counted ${beforeLayers} just before the run and ${afterLayers} at the return.`;
+        const site = difference ? ` At ${stackSite(difference.base)}, ${difference.word.length} layers became ${layersAtSite(targets, difference.base)}.` : '';
+        return `${controlled} ${measured}${site}`;
       }
       const totals = beforeLayers !== undefined && beforeLayers !== afterLayers
         ? ` The other stacks went from ${layerCount(beforeLayers)} to ${layerCount(afterLayers)} in total.` : '';
       const result = controlled + totals;
       if (targets.length === 0) return `${result} No other stack was visible in the measured field.`;
-      const changed = initial?.filter(stack => layersAtSite(targets, stack.base) !== stack.word.length);
       if (changed?.length === 1) {
         const source = changed[0]!;
         const remaining = layersAtSite(targets, source.base);
