@@ -506,7 +506,7 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
   const experiment = record(explanation?.experiment);
   const experimentId = label(experiment?.id), phase = experiment?.phase;
   const retest = explanationText(experiment?.retest);
-  const transferred = Array.isArray(experiment?.transferred)
+  const transferClaims = Array.isArray(experiment?.transferred)
     ? experiment.transferred.slice(0, 4).flatMap<import('./experiment-grammar.ts').ExperimentFact>(value => {
     const fact = record(value), kind = fact?.kind, evidence = label(fact?.evidence);
     return evidence && (kind === 'push' || kind === 'pull' || kind === 'transfer' || kind === 'weighted_access')
@@ -524,6 +524,7 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
     const source = observation(value);
     return source && source.revision > 1 && source.revision <= currentRevision ? source : undefined;
   };
+  const transferred = transferClaims.filter(fact => earlier(fact.evidence));
   const observations = new Map<string, NonNullable<ReturnType<typeof earlier>>>();
   const primaryRefs = explanation?.primaryEvidence;
   const primary = new Map<string, NonNullable<ReturnType<typeof earlier>>>();

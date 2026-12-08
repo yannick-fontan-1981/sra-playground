@@ -2717,8 +2717,8 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
           for (const fact of reused) {
             const item = document.createElement('li');
             item.append(reuseLabels[fact.kind]);
-            const source = first.evidence?.find(entry => entry.observationRef === fact.evidence);
-            if (source?.action != null) {
+            const source = fact.source;
+            if (source) {
               const action = source.action;
               const link = document.createElement('button');
               link.type = 'button';

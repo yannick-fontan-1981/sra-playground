@@ -10,7 +10,11 @@ import type { NativeResolution, RecordedResolutionReturn, ResolutionEvidence, Re
 import { isLevelCompletion } from './recovery.ts';
 
 export interface ResolutionStep {
-  readonly experiment?: ResolutionEvidence['experiment'];
+  readonly experiment?: Omit<NonNullable<ResolutionEvidence['experiment']>, 'transferred'> & {
+    readonly transferred?: readonly (import('./experiment-grammar.ts').ExperimentFact & {
+      readonly source?: { readonly level: number; readonly action: number };
+    })[];
+  };
   readonly action: number;
   readonly latest: number;
   readonly count: number;
@@ -613,8 +617,13 @@ export class ResolutionHistory {
           evidence.set(key, { ...support, supportsReturn: true, ...(primary ? { primary: true as const } : {}) });
         }
         const revision = captured.revision;
-        const step = evidence.size || revision ? { ...captured,
+        const transferred = captured.experiment?.transferred?.map(fact => {
+          const known = this.returnedObservations.get(fact.evidence);
+          return known && known.action < captured.action && known.level < level ? { ...fact, source: known } : fact;
+        });
+        const step = evidence.size || revision || transferred ? { ...captured,
           ...(evidence.size ? { evidence: [...evidence.values()] } : {}),
+          ...(transferred ? { experiment: { ...captured.experiment!, transferred } } : {}),
           ...(revision ? { revision: { explanation: revision.explanation + repeatedGroupClicks(history, index, revision),
             ...(revision.openQuestion ? { openQuestion: revision.openQuestion } : {}),
             ...resolveSource(revision, captured.action) } } : {}),

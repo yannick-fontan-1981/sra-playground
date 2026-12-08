@@ -1111,6 +1111,8 @@ test('evidence links use the executed level and action after a transition and a 
       why: 'The earlier test opened access.',
       evidence: [resumed, reset, won, 'trial:epoch:2:revision:5:frame:future', 'another:epoch:2:revision:2:frame:unrelated'],
       primaryEvidence: won,
+      experiment: { id: 'reuse-placement', phase: 'preparation',
+        transferred: [{ kind: 'weighted_access', evidence: won }] },
       revision: { observationRef: resumed, explanation: 'The restored route reached the marker.' },
     } }] },
   });
@@ -1119,4 +1121,5 @@ test('evidence links use the executed level and action after a transition and a 
   const next = history.within(sessionId)[1]?.timeline[1];
   assert.deepEqual(next?.evidence, [{ level: 1, action: 1, primary: true }, { level: 2, action: 2 }, { level: 2, action: null }]);
   assert.deepEqual(next?.revision, { level: 2, action: 2, explanation: 'The restored route reached the marker.' });
+  assert.deepEqual(next?.experiment?.transferred, [{ kind: 'weighted_access', evidence: won, source: { level: 1, action: 1 } }]);
 });
