@@ -33,10 +33,11 @@ const phaseLabels = {
   move: markerCoverageStrategies.cover_compatible_markers,
 };
 
+type MarkerAssignment = { ink: number; sites: readonly Point[] };
 type Step = { action: NativeCommand; cursor: Point; mode: 'acquire' | 'calibrate' | 'cycle' | 'move';
   poses?: readonly Point[]; expected_after: readonly Point[] | null; acquisition_focus_projection?: Point; unobserved_support_pixels?: number;
-  materialContact?: MaterialContact; oppositeUnmeasured?: true };
-type PlacementExplanation = { pose: Point; markers: number; color: string };
+  materialContact?: MaterialContact; oppositeUnmeasured?: true; markerAssignment?: MarkerAssignment };
+type PlacementExplanation = { pose: Point; markers: number; color: string; assignment: MarkerAssignment };
 type RigidProposal = NativeProposal & { steps: readonly Step[]; measured: NativeRecord; count: number; needId: string; dismissedContacts?: readonly string[] };
 type Proposal = RigidProposal | StopProposal;
 
@@ -115,13 +116,15 @@ function explainMarkerStep(step: Step, active: number | null, placement: Placeme
 function advancedMarkerFit(measured: ConstellationEvidence, step: Step) {
   const { active, bodies, model } = measured;
   if (active === null || !step.expected_after || step.materialContact) return;
-  const piece = bodies[active]!, target = model?.targets.get(piece.color);
-  if (!target?.size) return;
+  const piece = bodies[active]!;
+  const assigned = step.markerAssignment?.ink === piece.color ? step.markerAssignment.sites : undefined;
+  const target = assigned ?? [...(model?.targets.get(piece.color) ?? [])];
+  if (!target.length) return;
   const from = constellationBodyPixels(piece, step.poses?.[active] ?? step.cursor);
   const to = constellationBodyPixels(piece, step.expected_after[active]!);
-  const covered = [...target].filter(point => to.has(point));
+  const covered = target.filter(point => to.has(point));
   if (!covered.some(point => !from.has(point))) return;
-  return { from, to, covered, total: target.size, color: piece.color };
+  return { from, to, covered, total: target.length, color: piece.color, assigned: !!assigned };
 }
 
 function describeMarkerReturn(measured: ConstellationEvidence, step: Step, rows: NativeRows, matched: boolean | null,
@@ -130,8 +133,8 @@ function describeMarkerReturn(measured: ConstellationEvidence, step: Step, rows:
     const next = step.expected_after[measured.active]!, from = step.poses?.[measured.active] ?? step.cursor;
     const shift = describeAxisTranslation(from, next);
     const fit = advancedMarkerFit(measured, step);
-    const count = fit && (fit.total === 1 ? 'the' : fit.covered.length === fit.total ? `all ${fit.total}` : `${fit.covered.length} of ${fit.total}`);
-    const coverage = fit ? ` Its returned outline matches a placement covering ${count} known ${colorName(fit.color, palette)} ${fit.total === 1 ? 'marker' : 'markers'}.` : '';
+    const count = fit && (fit.total === 1 ? 'the' : fit.covered.length === fit.total ? `${fit.total}` : `${fit.covered.length} of ${fit.total}`);
+    const coverage = fit ? ` Its returned outline matches a placement covering ${count} ${fit.assigned ? 'assigned' : 'known'} ${colorName(fit.color, palette)} ${fit.total === 1 ? 'marker' : 'markers'}.` : '';
     return `The selected piece ${shift ? `moved ${shift}` : `reached ${position(next)}`} and the other tracked pieces fit their previous positions.${coverage}`;
   }
   if (matched === false) return 'The visible shapes or selection differ from the projected arrangement. SIC stops this route.';
@@ -339,8 +342,8 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
         const targets = model.targets.get(color);
         if (!targets) return;
         const body = measured.bodies[owner]!;
-        const markers = [...targets].filter(point => body.mask.has(constellationMinus(point, pose))).length;
-        return markers ? { pose, markers, color: colorName(color, palette) } : undefined;
+        const sites = [...targets].filter(point => body.mask.has(constellationMinus(point, pose)));
+        return sites.length ? { pose, markers: sites.length, color: colorName(color, palette), assignment: { ink: color, sites } } : undefined;
       };
       if (!measured.complete) step = nextMarkerProbe(measured, rows, cursor, keys);
       else if (active !== null && constellationAgreement(rows, model, measured.bodies, measured.poses, cursor, active)) {
@@ -425,7 +428,7 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
         steps: steps.map((leg, index) => {
           const explanation = explainMarkerStep(leg, active, placement, colorSource, measured.selector === leg.action.action_ref, focusColor, evidence);
           const compared = comparisons[index];
-          return { ...leg, resolutionExplanation: compared ? { ...explanation, why: `${explanation.why} ${compared.why}`,
+          return { ...leg, ...(placement ? { markerAssignment: placement.assignment } : {}), resolutionExplanation: compared ? { ...explanation, why: `${explanation.why} ${compared.why}`,
             ...(compared.alternatives.length ? { alternatives: compared.alternatives } : {}) } : explanation };
         }),
         measured: measured.state(), count: issued, needId: need.id,

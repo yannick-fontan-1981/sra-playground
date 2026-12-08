@@ -79,7 +79,7 @@ import { sameLandingPixels } from './plan-step.ts';
 import { measureReturningAnimation } from './observed-animation.ts';
 import { observeFinalInputReaction, observedCompletionFrame, observedTrackedRegions, projectedMoveBetween } from './completion-evidence.ts';
 import { completionAnimationOnOldBoard } from './observed-role-completion.ts';
-import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
+import { encloseReturnRegions, measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { centeredToolRegion, dockingDistance, findPanelDock, measureAlignedTool, measurePanelTransport, panelToolTranslation,
   panelTransportPose, unchangedPanelTransport } from './panel-mechanism-probe.ts';
 import { comparePanelSupportAccess } from './panel-access-comparison.ts';
@@ -163,7 +163,7 @@ type State = { epoch: number; experiments: number; transitions: ObservedCommandG
   fieldLoss?: FieldResourceLoss & { ref: string };
   fieldRecovered?: string[];
   fieldRefutedLoss?: { source: string; action: string };
-  lastChange: { destination: string; action: string; evidence: string } | null;
+  lastChange: { destination: string; action: string; evidence: string; clickEffect?: string } | null;
   clickedControl?: ClickedControl;
   controlledPiece?: ControlledMotion;
   directionHadLocalEffect?: true;
@@ -369,6 +369,20 @@ function panelChangeBounds(before: NativeRows, after: NativeRows, [l, t, r, b]: 
     left = Math.min(left, x); top = Math.min(top, y); right = Math.max(right, x); bottom = Math.max(bottom, y);
   }
   return right >= left ? [left, top, right, bottom] : undefined;
+}
+
+function describeContextClick(before: NativeRows, after: NativeRows, panel: VisibleCommandPanel | null, walker?: PanelWalker) {
+  if (panel && walker) {
+    const from = panelActor(walker, before, panel.area), to = panelActor(walker, after, panel.area);
+    if (from && to && !sameBox(from, to)) return `moved the tracked piece from ${panelPosition(from)} to ${panelPosition(to)}`;
+  }
+  if (before.length !== after.length || before.some((row, y) => row.length !== after[y]?.length)) return;
+  const region = measureChangedRegions(before, after, [], panel?.area).regions[0];
+  if (region) {
+    const [left, top] = region.box;
+    return `changed the ${panel ? 'playing surface' : 'board'}, with the largest changed region beginning at ${boardPixelLocation(left, top)}`;
+  }
+  if (panel && changedWithin(before, after, panel.panel)) return 'changed the visible controls while the playing surface stayed the same';
 }
 
 function terrainTestKey(rows: NativeRows, effect: PanelEffect) {
@@ -1366,9 +1380,12 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const travelTarget: NativeBox | undefined = travel && local.travel && travelEvidence.length
         ? [travel.target[0], travel.target[1], travel.target[0] + local.travel.grid.pitch - 1,
           travel.target[1] + local.travel.grid.pitch - 1] : undefined;
+      const changedByClick = lastChange?.action.startsWith('ACTION6:') ? lastChange : null;
+      const priorDirectionEvidence = recalledDirection?.refs[recalledDirection.inputs.indexOf(frontier.action)];
       const proof: [string, ...string[]] = [ref, ...(selectedOutline ? [selectedOutline.evidence] : []), ...(frontier.first ? [frontier.first.evidence] : []),
         ...(support ? [support.mechanism.evidence] : []),
         ...(selectedPeer ? [selectedPeer.evidence] : []),
+        ...(recalledDirection && changedByClick ? [changedByClick.evidence] : []),
         ...(recalledDirection?.refs ?? []).filter(item => item !== ref),
         ...(selectedJoint?.evidence ?? []).filter(item => item !== ref),
         ...(selectedProjection?.evidence ?? []).filter(item => item !== ref),
@@ -1440,7 +1457,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       }[selectedPressure.goal];
       const markLabel = selectedMark ? 'Reach an untested marked cell and observe what changes on contact' : undefined;
       const label = selectedOutline ? 'Test the newly visible landing outline' : selectedPeer ? 'Test whether another piece can prepare a longer transfer'
-        : recalledDirection ? 'Recheck a previously effective direction after stationary click returns' : selectedFocus ? 'Test the single outlined control and see where the emphasis moves'
+        : recalledDirection ? changedByClick ? 'Retest a measured direction on the changed board' : 'Retest a measured direction after clicks leave the board unchanged'
+          : selectedFocus ? 'Test the single outlined control and see where the emphasis moves'
         : selectedJoint ? 'Bring the pieces together using their measured joint movements'
           : selectedProjection ? 'label' in selectedProjection ? selectedProjection.label : 'intent' in selectedProjection
             ? selectedProjection.intent === 'place' ? 'Place the active piece using the measured midpoint'
@@ -1613,14 +1631,18 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         }] : [])],
         evidence: [...proof, ...(repeatedChoice?.evidence ?? [])] };
       const namedProbe = addressedCommandLabel(frontier.action);
+      const clickLabel = changedByClick && addressedCommandLabel(changedByClick.action);
+      const clickReason = changedByClick && clickLabel && `${clickLabel.replace(/^Click /, 'The click ')} ${changedByClick.clickEffect ?? 'changed the visible arrangement'}.`;
       const probeExplanation = namedProbe && selected.id === 'compare_public_input' && (recalledDirection ? {
-        why: `${namedProbe} changed the board at the preceding level. ${lastChange?.action.startsWith('ACTION6:')
-          ? 'A recent click changed the arrangement, so SIC rechecks that direction here.'
+        why: `An earlier test at the preceding level showed that ${namedProbe} changed the board. ${clickReason
+          ? `${clickReason} SIC checks whether ${namedProbe} still has an effect in this arrangement.`
           : 'Several clicks left this board unchanged, so SIC rechecks a direction that previously had an effect.'}`,
         expected: 'Check whether a piece moves, a control changes, or the current arrangement stays in place.',
+        ...(priorDirectionEvidence ? { primaryEvidence: priorDirectionEvidence } : {}),
       } : frontier === directionalProbe ? {
-        why: `The previous panel click changed the board. Check ${namedProbe} in this changed arrangement before trying more panel controls.`,
+        why: `${clickReason || 'The previous panel click changed the board.'} Check ${namedProbe} in the changed arrangement before trying more panel controls.`,
         expected: 'Watch which piece responds and whether the move changes the visible panel controls.',
+        ...(changedByClick ? { primaryEvidence: changedByClick.evidence } : {}),
       } : frontier === panelProbe ? pendingNonPoint ? {
         why: `A click was the last panel input. Try ${namedProbe} to see how the current board responds to a different kind of input.`,
         expected: 'Check whether this input moves a piece, changes a control, or leaves the board in place.',
@@ -2468,7 +2490,11 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         };
       }
       rememberCommandReturn(state.transitions, source, destination, action, after.observation_ref, proposal.panel ? null : undefined);
-      state.lastChange = destination === source ? null : { destination, action, evidence: after.observation_ref };
+      const clickEffect = destination !== source && command.action_ref === 'ACTION6'
+        && (panel || state.directionTransfer?.epoch === before.level_epoch - 1)
+        ? describeContextClick(rows, afterRows, panel, state.panelWalker) : undefined;
+      state.lastChange = destination === source ? null : { destination, action, evidence: after.observation_ref,
+        ...(clickEffect ? { clickEffect } : {}) };
       const events: NativeRecord[] = motionReceipt ? [{ kind: 'sic_selected_piece_motion', ...motionReceipt }] : [];
       const reflected = command.action_ref === 'ACTION5' && before.frame_hash !== after.frame_hash && !proposal.landingOutline
         ? measureReflectedSupport(rows, afterRows, before.palette ?? []) : undefined;
