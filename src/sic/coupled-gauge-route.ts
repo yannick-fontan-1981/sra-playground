@@ -543,8 +543,12 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
     const reopensTarget = layout.coupledTargets && target && start && same(start, target.at);
     const restoresTarget = layout.coupledTargets && target && landing && same(landing, target.at)
       && same(layout.bodies[target.body]!.marker!, target.at);
+    const [widthBefore, heightBefore] = barDimensions(geometry.boxes[move.body]!);
+    const [widthAfter, heightAfter] = barDimensions(expected.boxes[move.body]!);
+    const changesAxis = (widthBefore - heightBefore) * (widthAfter - heightAfter) < 0;
     const situation = reopensTarget ? 'Move the aligned marker temporarily to give the other assembly room'
       : restoresTarget ? 'Restore the earlier alignment now that the other path is clear'
+      : changesAxis ? 'Change the bar’s orientation to continue toward alignment'
       : layout.coupledTargets && target ? 'Move the marked assembly along one axis while accounting for every linked bar'
       : move.receivers ? 'Extend all bars on the shared control after clearing their paths'
       : target ? 'Extend the marked bar along the cleared corridor toward its target'
@@ -574,9 +578,11 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
           : `The marked bars need a clear path. This press first changes the bar starting at ${barPosition(move.body)} to make room along the route.`;
     const clearPresses = otherPresses.filter(other => other.kind === 'fits').length;
     const conflicts = otherPresses.filter(other => other.kind === 'overlap').length;
+    const limits = otherPresses.filter(other => other.kind === 'outside_model').length;
     const comparison = [
-      clearPresses ? `${clearPresses} other ${clearPresses === 1 ? 'button gives' : 'buttons give'} a clear immediate move.` : '',
-      conflicts ? `${conflicts} ${conflicts === 1 ? 'other button would cause' : 'other buttons would cause'} bars to overlap.` : '',
+      clearPresses ? `${clearPresses} of the ${otherPresses.length} other buttons ${clearPresses === 1 ? 'gives' : 'give'} a clear immediate move.` : '',
+      conflicts ? `${conflicts} ${conflicts === 1 ? 'would cause an overlap' : 'would cause overlaps'}.` : '',
+      limits ? `${limits} would take a bar outside its measured limits.` : '',
     ].filter(Boolean).join(' ');
     const routeReason = current.route.length ? 'This is the next press of the complete route SIC found earlier.'
       : 'SIC searches by number of presses and starts with the first complete route it finds.';
