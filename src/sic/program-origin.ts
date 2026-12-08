@@ -3,7 +3,8 @@ import { fitFixedPortRules, fixedActive, fixedBands, fixedConnectedPorts, fixedF
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
@@ -55,6 +56,7 @@ const empty = (epoch: number, layoutKey: string): State =>
 const key = (value: unknown) => JSON.stringify(value);
 const box = ([l, t, r, b]: number[]): NativeBox => [l!, t!, r!, b!];
 const center = ([l, t, r, b]: number[]): NativePoint => [Math.floor((l! + r!) / 2), Math.floor((t! + b!) / 2)];
+const nodePosition = (layout: Layout, node: number) => boardPixelLocation(...center(layout.nodes[node]!));
 const portHypotheses: Rule[] = [
   ['cyclic_order', -1, 1], ['cyclic_order', 1, 1],
   ['neighboring_band', -1, -1], ['neighboring_band', -1, 1], ['neighboring_band', 1, -1], ['neighboring_band', 1, 1],
@@ -199,6 +201,46 @@ function learnPorts(proposal: Proposal, first: NativeRows, trace: ReturnType<typ
   return rules;
 }
 
+function observedProgramMovement(proposal: Proposal, trace: ReturnType<typeof programTrace>, settled: NativeRows,
+  frames: readonly NativeRows[]) {
+  const { layout, local } = proposal;
+  const samples = fixedProgramSamples({ layout, trace }) as Record<string, [number, number][]>;
+  const measured = Object.values(samples).reduce((count, group) => count + group.length, 0);
+  const [first] = samples[layout.word[0]!] ?? [];
+  if (!first) return { reviewEvidence: 'The return did not identify a position for the piece while the first instruction was highlighted.' };
+  const [from, to] = first;
+  const frameIndex = trace.slice(1).findIndex(({ active, node }) => active === 0 && node === to);
+  const focus = [
+    { label: 'First instruction', box: box(layout.boxes[0]!) },
+    { label: 'Starting node', box: box(layout.nodes[from]!) },
+    ...(from === to ? [] : [{ label: 'Node reached during the first instruction', box: box(layout.nodes[to]!) }]),
+  ];
+  const comparison = frameIndex >= 0 && frames[frameIndex] ? { frameIndex, focus,
+    bounds: encloseReturnRegions(focus[0]!.box, focus.slice(1).map(item => item.box)), comparison: 'tracked_sites' as const } : undefined;
+  const firstVisit = from === to ? `Instruction 1 was highlighted with the piece at its starting node at ${nodePosition(layout, from)}.`
+    : `While instruction 1 was highlighted, the piece went from ${nodePosition(layout, from)} to ${nodePosition(layout, to)}.`;
+  const count = `The animation gave matching highlights and positions for ${measured} of ${layout.word.length} instructions.`;
+  const finalNodes = layout.nodes.flatMap((node, i) => fixedFill(settled, node) === local.pending!.color ? [i] : []);
+  const end = finalNodes.length === 1 ? `The settled board shows the piece at ${nodePosition(layout, finalNodes[0]!)}.`
+    : 'The piece has no uniquely identifiable node on the settled board.';
+  return { reviewEvidence: `${firstVisit} ${count} ${end}`, ...(comparison ? { resolutionAnimation: comparison } : {}) };
+}
+
+function explainProgramOrigin(strategy: Strategy, layout: Layout, start: string, finish: string, instruction: number) {
+  switch (strategy) {
+    case 'place_at_compatible_origin':
+      return `Place the piece at ${start}. The measured effects of the ${layout.word.length} instructions project a route from there to the marked destination at ${finish}.`;
+    case 'place_for_neighbor_effect_trial': return `Place the piece at ${start} to test the redirections that could lead to the target at ${finish}.`;
+    case 'place_for_node_effect_trial': return `Place the piece at ${start} so the run can test whether a marked node repeats the move that reached it.`;
+    case 'test_origin_for_new_instruction': return `Place the piece at ${start} to give the untested instruction ${instruction + 1} a visible move to test.`;
+    case 'test_central_program_node': return `Place the piece at ${start}, near the middle of the widest intermediate band of nodes. This gives SIC a starting point for measuring the displayed instructions.`;
+    case 'run_from_compatible_origin': return `Run the ${layout.word.length} measured instructions from the confirmed start at ${start} to test arrival at ${finish}.`;
+    case 'run_neighbor_effect_trial': return `Run from ${start} to see where the neighbouring marks redirect the piece during the instructions.`;
+    case 'run_node_effect_trial': return `Run from ${start} to check whether reaching a marked node repeats the incoming move.`;
+    case 'measure_fixed_program_trace': return `Run the displayed program from the confirmed start at ${start}. Match each highlighted instruction to the position the piece reaches.`;
+  }
+}
+
 export function createSicProgramOrigin(family = programOriginId): NativeFamily<Proposal> {
   const learns = family === learnProgramOriginId;
   let state: State | null = null;
@@ -285,13 +327,9 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
       const id = `program-origin:${need.id}`, actions = [command], solving = origin !== null || local.pending?.solving === true;
       const instruction = local.transferredTarget !== undefined && !solving ? layout.word.findIndex(symbol => !local.rules[symbol]?.length) : -1;
       const binding = command === click ? await ObservedInputDomain.makeLocusWitness(observation, rows, [x, y], { reason: label, evidence }) : null;
-      const why = solving
-        ? `The measured effects of the ${layout.word.length} instructions predict a route from this node to the marked destination.`
-        : neighbor ? 'The neighboring marks can redirect the piece. This starting node gives the model a way to test those redirections.'
-          : effect ? 'This starting node lets SIC test whether a marked node repeats the move that reached it.'
-            : instruction >= 0 ? `The effect of instruction ${instruction + 1} remains unknown here. This starting node gives it a visible move to test.`
-              : 'Starting on this node makes several outgoing connections available for observing which move each instruction produces.';
-      const expected = command === click ? 'Check that the piece appears at the chosen starting node while the instructions stay the same.'
+      const start = nodePosition(layout, node), finish = nodePosition(layout, target);
+      const why = explainProgramOrigin(strategy, layout, start, finish, instruction);
+      const expected = command === click ? `Check that the piece appears at ${start} while the displayed instructions stay the same.`
         : solving ? 'Follow the piece as the instructions light up and look for it at the marked destination.'
           : 'Compare the instruction that lights up with the node the piece reaches at that step.';
       return { status: 'proposed', kind: family, actions, strategy, layout, local, node, target, solving, fills, needId: need.id,
@@ -321,7 +359,8 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
         reason: 'official_boundary', sic_need: { id: proposal.needId, status: 'satisfied' } };
       const matched = proposal.local.pending ? null : placed(proposal, second) !== null;
       return { matched, seal_prefix: true, reason: matched === null ? 'observe_fixed_program_trace'
-        : matched ? 'fixed_program_placement_confirmed' : 'fixed_program_placement_contradicted' };
+        : matched ? 'fixed_program_placement_confirmed' : 'fixed_program_placement_contradicted',
+        ...(matched ? { observed: `The piece appeared at ${nodePosition(proposal.layout, proposal.node)}. The displayed instructions and the other nodes kept their previous state.` } : {}) };
     },
     record(before, after, _command, first, second, proposal, _index, frames) {
       const { local, node, solving, layout, target, fills, effect, neighbor } = proposal;
@@ -358,6 +397,11 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
         const color = placed(proposal, second);
         state = { ...local, evidence, pending: color === null ? null : { node, color, solving,
           ...(effect ? { effect } : {}), ...(neighbor ? { neighbor } : {}) }, stopped: color === null };
+        if (color !== null) {
+          const proof = observedTrackedRegions(frames, second, [{ label: 'Selected starting node', box: box(layout.nodes[node]!) },
+            { label: 'First displayed instruction', box: box(layout.boxes[0]!) }]);
+          if (proof) return { events: [], resolutionAnimation: proof };
+        }
       } else {
         const trace = programTrace(proposal, first, frames);
         state = { ...local, evidence, pending: null, attempted: [...local.attempted, node],
@@ -375,6 +419,7 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
             state.measuredPorts[symbol] = [...new Map(combined.map(sample => [key(sample), sample])).values()];
           }
         }
+        return { events: [], ...observedProgramMovement(proposal, trace, second, frames) };
       }
       return { events: [] };
     },
