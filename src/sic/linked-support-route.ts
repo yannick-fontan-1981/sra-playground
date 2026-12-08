@@ -13,7 +13,7 @@ export type LinkedSupports = Transfer & {
 };
 export type SupportChoice = {
   kind: 'select' | 'place' | 'walk' | 'settle' | 'take' | 'drop'; input: string;
-  target: NativeBox; index: number; reason: string; point?: NativePoint; destination?: number;
+  target: NativeBox; index: number; reason: string; point?: NativePoint; destination?: number; selectionSurface?: NativeBox;
 };
 type Return = { actor: NativeBox; room: number; selected: number; carried: boolean; cubes: NativeBox[];
   occupied: boolean[]; links: number[]; open: boolean };
@@ -186,9 +186,9 @@ export function chooseLinkedSupport(rows: NativeRows, scene: LinkedSupports) {
   const pending = route.changes[0];
   if (pending) {
     const { key, part, index } = pending, button = scene.buttons[key]!.button;
-    return key === selected
-      ? choiceAt('place', 'ACTION6', part.box, 'Place one end of the link to the compartment needed for the next support', part.point, index)
-      : choiceAt('select', 'ACTION6', button, 'Select the portal slot that can change without moving the other end', click(button), key);
+    if (key === selected) return choiceAt('place', 'ACTION6', part.box, 'Place one end of the link to the compartment needed for the next support', part.point, index);
+    const selection = choiceAt('select', 'ACTION6', button, 'Select the portal slot that can change without moving the other end', click(button), key);
+    return { ...selection, choice: { ...selection.choice, selectionSurface: part.box } };
   }
   const { entry } = route;
   if (!entry.normal[0] && x > entry.box[0] + 1 && x < entry.box[2] - 1) return settle(entry.box, destination);

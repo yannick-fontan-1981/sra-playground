@@ -26,7 +26,7 @@ type State = { epoch: number; scene: Scene; refs: string[]; selected: number | n
   leg?: number; settleRef?: string; held?: boolean; stationed?: NativeBox; redirection?: { entry: NativeBox; release: NativeBox } };
 type PriorLink = { completed: number; scene: Scene; proof: string };
 type Choice = { kind: 'select' | 'place' | 'walk' | 'settle' | 'take' | 'drop'; input: string; target: NativeBox; index: number; reason: string;
-  point?: NativePoint; direction?: number; destination?: number };
+  point?: NativePoint; direction?: number; destination?: number; selectionSurface?: NativeBox };
 type Proposal = NativeProposal & { local: State; choice: Choice; actor: NativeBox; needId: string; attempt: string };
 
 const openingExpectations: Record<Choice['kind'], string> = {
@@ -52,6 +52,12 @@ const openingReturns: Record<string, string> = {
   load_holds_required_support: 'The deposited load remains on the plate as the sprite leaves to retrieve the next load.',
 };
 
+function selectedOpening(local: State, choice: Choice) {
+  if (local.scene.supports) return choice.selectionSurface;
+  const pair = local.scene.relay?.[local.leg ?? 0]?.pair ?? local.scene.endpoints;
+  return pair[choice.index]?.box;
+}
+
 function openingReason(local: State, choice: Choice, exitStep: boolean, carried: boolean) {
   const { scene } = local;
   const site = openingSite(choice.target);
@@ -62,12 +68,17 @@ function openingReason(local: State, choice: Choice, exitStep: boolean, carried:
     .some(endpoint => sameBounds(endpoint.box, choice.target));
   const side = choice.input === 'ACTION3' ? 'left' : 'right';
   switch (choice.kind) {
-    case 'select': return `Select the control at ${site} so the next click can place its symbol on the planned opening.`;
+    case 'select': {
+      const surface = selectedOpening(local, choice);
+      return surface
+        ? `The marked surface at ${openingSite(surface)} needs its link symbol. Select the control at ${site} to make that symbol available for placement.`
+        : `Select the control at ${site} so the next click can place its symbol on the planned opening.`;
+    }
     case 'place': return `Test whether the selected symbol appears on the marked surface at ${site}. The planned transfer needs both openings.`;
     case 'take': return `Pick up the load at ${site} while it is within reach. SIC needs it to keep a support occupied after the moving piece leaves.`;
     case 'drop': return `Leave the load at ${site} to keep this support occupied while the moving piece continues. Check which supports and passage remain available.`;
     case 'settle':
-      if (opening) return `Let the piece fall toward the opening at ${site} and check where it emerges.`;
+      if (opening) return `The piece needs to fall into the opening at ${site} before SIC can check where it emerges from the link.`;
       if (support || exitPlate) return `Let the piece descend toward the support at ${site} before checking whether the load can be placed there.`;
       if ((scene.flight && local.crossed) || scene.relay) return `Let the piece settle toward the landing at ${site}. Check whether it ends at the height of the observed support before choosing the next move.`;
       return `Continue the fall before choosing the next approach. The current target is near ${site}.`;
@@ -833,6 +844,7 @@ function openingReport(proposal: Proposal, first: NativeRows, second: NativeRows
     case 'opening_control_selected': {
       const [left, top, right, bottom] = choice.target;
       track('Selected control and its mark', [left, top - 1, right, bottom]);
+      track('Surface for the next placement', selectedOpening(local, choice));
       reviewEvidence = `The selection mark appeared above the control at ${place}.`;
       break;
     }
