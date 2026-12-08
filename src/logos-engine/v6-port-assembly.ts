@@ -83,9 +83,10 @@ export function observedPortAgreement(raw: ReturnType<typeof portCells>, model: 
   return new PointSet([...raw.values()].map(row => row.point)).equals(material) && markers.isSubset(permitted);
 }
 export function portAgreement(rows: NativeRows, model: PortModel, poses: readonly PortPose[]): boolean { return observedPortAgreement(portCells(rows, model), model, poses); }
-export function inferPortPoses(rows: NativeRows, model: PortModel, previous: readonly PortPose[], active: number | null = null): readonly PortPose[] | null {
+export function closestPortPoseMatches(rows: NativeRows, model: PortModel, previous: readonly PortPose[],
+  active: number | null = null): readonly (readonly PortPose[])[] {
   const raw = portCells(rows, model), occupied = new PointSet([...raw.values()].map(row => row.point)), known: PortPose[][] = [];
-  if (observedPortAgreement(raw, model, previous)) return previous;
+  if (observedPortAgreement(raw, model, previous)) return [previous];
   const indexes = active === null ? previous.map((_, i) => i) : [active];
   for (const i of indexes) {
     const others = new PointSet(); previous.forEach((pose, j) => { if (j !== i) others.update(placedPorts(model, j, pose)[0]); });
@@ -99,9 +100,14 @@ export function inferPortPoses(rows: NativeRows, model: PortModel, previous: rea
       }
     }
   }
-  if (!known.length) return null;
+  if (!known.length) return [];
   const cost = (poses: readonly PortPose[]) => poses.reduce((sum, a, i) => { const b = previous[i]!; return sum + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) + Number(a[0] !== b[0]); }, 0);
-  const best = Math.min(...known.map(cost)), unique = new Map(known.filter(p => cost(p) === best).map(p => [keyOf(p), p])); return unique.size === 1 ? [...unique.values()][0]! : null;
+  const best = Math.min(...known.map(cost)), unique = new Map(known.filter(p => cost(p) === best).map(p => [keyOf(p), p]));
+  return [...unique.values()];
+}
+export function inferPortPoses(rows: NativeRows, model: PortModel, previous: readonly PortPose[], active: number | null = null): readonly PortPose[] | null {
+  const matches = closestPortPoseMatches(rows, model, previous, active);
+  return matches.length === 1 ? matches[0]! : null;
 }
 export function updatePorts(rows: NativeRows, model: PortModel, poses: readonly PortPose[], index: number): number {
   const raw = portCells(rows, model), body = model.bodies[index]!, [rotation, x, y] = poses[index]!;

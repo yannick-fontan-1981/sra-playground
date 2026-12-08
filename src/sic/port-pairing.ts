@@ -2,7 +2,7 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeCompletionWitness, NativeExecution, NativeFamily, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { assemblePorts, compatiblePorts, inferPortPoses, measurePortLayout, placedPorts, portAccessPath, portAgreement, portCells,
+import { assemblePorts, closestPortPoseMatches, compatiblePorts, inferPortPoses, measurePortLayout, placedPorts, portAccessPath, portAgreement, portCells,
   updatePorts, type PortModel, type PortPose } from '../logos-engine/v6-port-assembly.ts';
 import { PointSet, pointKey, type Point, type PointSetState } from '../logos-engine/v6-point-set.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
@@ -378,7 +378,8 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
         (strategy !== 'reveal_piece_connectors' || selectionChanged(measured, choice.part!, first, second)) : null;
       let observed: string | undefined;
       if (strategy === 'learn_piece_motion') {
-        const poses = inferPortPoses(second, measured.model, local.poses);
+        const matches = closestPortPoseMatches(second, measured.model, local.poses);
+        const poses = matches.length === 1 ? matches[0] : undefined;
         const moved = (poses ?? []).flatMap(([rotation, x, y], i) => {
           const [previous, px, py] = local.poses[i]!;
           if (rotation === previous && x === px && y === py) return [];
@@ -387,7 +388,9 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
           const effects = [shift && `moved ${shift}`, turn && `made ${turn}`].filter(Boolean).join(' and ');
           return [`The piece with its top-left corner at ${gridCellLabel([px, py])} ${effects}.`];
         });
-        observed = !poses ? 'The return did not establish a unique match for the visible piece positions.'
+        observed = !poses ? matches.length
+          ? `The returned board fits ${matches.length} arrangements tied for the smallest change from the earlier positions. The command's exact movement remains open.`
+          : 'The returned board falls outside the arrangements predicted by moving or turning one tracked piece. The command’s effect remains open.'
           : !moved.length ? 'The tracked pieces stayed in the same positions and orientations.'
           : [moved.join(' '), moved.length < poses.length ? 'The other tracked pieces kept their positions and orientations.' : '']
             .filter(Boolean).join(' ');
