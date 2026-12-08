@@ -1197,12 +1197,15 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const baselineImage = unchangedBaseline && n[0]?.length
         ? observedTrackedRegions(frames ?? [], n, [{ label: 'Settled board', box: [0, 0, n[0].length - 1, n.length - 1] }])
         : undefined;
+      const frontierImage = trial.frontier && a.level_epoch === b.level_epoch && a.state === b.state && n[0]?.length
+        ? observedTrackedRegions(frames ?? [], n, [{ label: 'Board used to compare the tested control', box: [0, 0, n[0].length - 1, n.length - 1] }])
+        : undefined;
       const returnImage = unresolvedPreview?.resolutionAnimation ?? (!completion && !configurationReview && measuredFinding
         ? showPreparedControlReturn(outcome?.transport, a, n, frames)
           ?? showMechanismComparison(outcome?.mechanism, a, n, frames)
           ?? (outcome?.mobilityProbe && showMobilityReturn(outcome.mobilityProbe, b, a, r, n, frames))
           ?? (outcome?.witnessedPreview && showRefutedPreview(outcome.witnessedPreview, b, a, n, frames)) : undefined)
-        ?? selectionImage ?? baselineImage ?? walkingImage;
+        ?? selectionImage ?? baselineImage ?? walkingImage ?? frontierImage;
       return {
         ...(completion ? { ...completion, reviewEvidence: completion.reviewEvidence
           + (reached && route && route.steps.length > 1 ? ' The remaining projected steps were still pending.' : '') }

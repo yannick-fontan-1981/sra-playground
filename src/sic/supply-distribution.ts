@@ -345,7 +345,7 @@ export function chooseSupplyCommand(rows: NativeRows, layout: SupplyLayout): Exp
     if (enabled === null || peers.some(peer => open(rows, peer, layout) !== false)) return null;
     if (!enabled) return { kind: 'open_relay', target: gate, explanation: {
       why: `Open the inlet at ${position(gate.point)} to prepare a transfer into storage at ${boxPosition(layout.relay.box)}.${peers.length
-        ? ` The other ${quantity(peers.length, 'inlet branch')} ${peers.length === 1 ? 'is' : 'are'} already isolated.` : ''}`,
+        ? peers.length === 1 ? ' The other inlet branch is already isolated.' : ` The other ${quantity(peers.length, 'inlet branch')} are already isolated.` : ''}`,
       expected: 'Check that this inlet opens, its peer branches stay closed and the source and storage retain their current contents.',
     } };
   }

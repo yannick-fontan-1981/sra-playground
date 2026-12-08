@@ -53,6 +53,25 @@ function oldReceptionFrames(before: NativeObservation, after: NativeObservation,
     .every(([x, y]) => frame[y]?.[x] !== undefined && frame[y]![x] === first[y]?.[x]) ? frame : []);
 }
 
+function reviewHeldReception(local: ReceptionActivation, step: ReceptionActivationStep, rows: NativeRows, frames: readonly NativeRows[]) {
+  if (step.stage !== 'hold' || !onSupport(rows, local.layout, step.target)) return undefined;
+  const { requests, pitch } = local.layout;
+  const request = requests.length === 1 ? requests[0] : undefined;
+  const support = box(step.target, pitch);
+  const measured = request ? measureReceptionService(rows) as Scene | null : null;
+  const counterparts = measured?.counterparts.filter(body => body.request_bbox.every((value, i) => value === request![i])) ?? [];
+  const peer = counterparts.length === 1 ? counterparts[0]!.body_bbox : undefined;
+  const reviewEvidence = peer ? inside(support, peer)
+    ? `The shape matching the request is visible on the landing site at ${boardPixelLocation(...step.target)}.`
+    : `The shape matching the request is visible at ${boardPixelLocation(peer[0], peer[1])}, away from the landing site.`
+    : 'The arrival of the piece shown in the request remains unverified in this return.';
+  const focus = [{ label: 'Landing site with the controlled piece', box: support },
+    ...(request ? [{ label: 'Visible request', box: request }] : []),
+    ...(peer ? [{ label: 'Shape matching the request', box: peer }] : [])];
+  const resolutionAnimation = observedTrackedRegions(frames, rows, focus);
+  return { reviewEvidence, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+}
+
 function receptionArrival(first: NativeRows, frames: readonly NativeRows[], layout: { pitch: number; cells: NativePoint[]; background: number },
   support: NativePoint, requestBox: NativeBox, requestShape?: string) {
   const targetBox = box(support, layout.pitch), bounds = encloseReturnRegions(targetBox, [requestBox]);
@@ -483,6 +502,8 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
             ...(comparison ? { resolutionAnimation: comparison } : {}),
           };
         }
+        const hold = reviewHeldReception(proposal.activation, proposal.step, second, frames);
+        if (hold) return { events: [], ...hold };
         return { events: [], ...(result.evidence ? { reviewEvidence: result.evidence } : {}) };
       }
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local;

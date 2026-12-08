@@ -692,7 +692,10 @@ export function createSicTranslateCoupledPieces(id = translateCoupledPiecesId): 
         .map(([x, y]): NativeBox => [x, y, x + side - 1, y + side - 1]) : [];
       const stable = boxes.length > 0 && unchangedOutside(first, second, boxes);
       const moved = result && result.pieces.flatMap((part, i) => eq(part, step.local.position.pieces[i]!) ? [] : [part]);
-      const observed = moved ? moved.length ? `The ${moved.length === 1 ? 'piece reached' : 'pieces reached'} ${moved.map(boardPosition).join(' and ')}.`
+      const peer = 1 - selected;
+      const stationary = result && moved?.length === 1 && eq(result.pieces[peer]!, step.local.position.pieces[peer]!)
+        ? ` The other piece stayed at ${boardPosition(result.pieces[peer]!)}.` : '';
+      const observed = moved ? moved.length ? `The ${moved.length === 1 ? 'piece reached' : 'pieces reached'} ${moved.map(boardPosition).join(' and ')}.${stationary}`
         : matched && step.move.click ? 'The selection mark changed while both pieces stayed in place.' : 'Both pieces stayed in place.' : undefined;
       return { matched, ...(observed ? { observed } : {}), seal_prefix: !matched || !stable,
         reason: matched ? 'piece_positions_observed' : 'piece_projection_unconfirmed' };
@@ -803,6 +806,17 @@ export function createSicTranslateCoupledPieces(id = translateCoupledPiecesId): 
         const contacts = local.contacts?.filter(effect => effect.input !== move.input) ?? [];
         state.contacts = crossed && from[1] === to[1] ? [...contacts,
           { input: move.input, offset: [to[0] - from[0], to[1] - from[1]], evidence: after.observation_ref, from, to }] : contacts;
+      }
+      if (move.contact === undefined && eq(result.pieces[peer]!, local.position.pieces[peer]!)
+        && !eq(result.pieces[selected]!, local.position.pieces[selected]!)) {
+        const size = local.model.pitch;
+        const area = ([x, y]: NativePoint): NativeBox => [x, y, x + size - 1, y + size - 1];
+        const resolutionAnimation = observedTrackedRegions(frames, second, [
+          { label: 'Moving piece before the action', box: area(local.position.pieces[selected]!) },
+          { label: 'Moving piece after the action', box: area(result.pieces[selected]!) },
+          { label: 'Other piece that stayed in place', box: area(result.pieces[peer]!) },
+        ]);
+        if (resolutionAnimation) return { events: [], resolutionAnimation };
       }
       return { events: [] };
     },
