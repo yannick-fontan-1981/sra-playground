@@ -26,6 +26,12 @@ function supplies(scene: Scene): Map<number, Set<number>> | null {
   return result;
 }
 
+export function measuredServiceChain(scene: Scene): ChainReturn | null {
+  const stock = supplies(scene);
+  return stock && { stocks: [...stock].map(([room, materials]) => ({ room, materials: [...materials] })),
+    workers: scene.panels.map(panel => ({ id: panel.id, room: panel.room_marker })) };
+}
+
 function remainingWork(rooms: Map<number, Service[]>, start: Location): number {
   const queue = [{ ...start, depth: 1 }], seen = new Set([distanceKey(start)]);
   for (const { room, material, depth } of queue) {

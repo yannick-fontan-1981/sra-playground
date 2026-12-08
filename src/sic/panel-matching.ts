@@ -3,11 +3,12 @@ import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { bestLocalActivity } from './observed-panel-services.ts';
 import type { NativeCommand, NativeFamily, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { colorName } from './contact-discoveries.ts';
 import { choosePreparedConfiguration, preparedConfigurationFacts, preparedConfigurationModule } from './prepared-configuration-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { boardPixelLocation } from './public-command-label.ts';
-import { matchesServiceChain, prepareServiceChain, type ChainReturn, type Panel, type Pattern, type Scene } from './panel-service-chain.ts';
+import { matchesServiceChain, measuredServiceChain, prepareServiceChain, type ChainReturn, type Panel, type Pattern, type Scene } from './panel-service-chain.ts';
 import { matchesWorkshopState, measureWorkshopLayout, measureWorkshopState, nextWorkshopEdit, planWorkshopTurn,
   type WorkshopLayout, type WorkshopState, type WorkshopTurn } from './stocked-service-turn.ts';
 
@@ -32,6 +33,26 @@ type Proposal = NativeProposal & { local: State; symbols: Pattern[]; expected: N
   outputs?: { panelId: string; value: number }[]; deliveries?: Delivery[]; destinationEdit?: boolean;
   chainEdit?: ChainEditReturn; chainReturn?: ChainReturn; transport?: Pattern; workshopAction?: WorkshopAction };
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+type ChainTask = NonNullable<ReturnType<typeof prepareServiceChain>>['tasks'][number];
+
+function explainChainTask(task: ChainTask, panel: number, palette: readonly string[]) {
+  const material = task.panel.material === null ? 'the selected material' : `the ${colorName(task.panel.material, palette)} material`;
+  const room = colorName(task.panel.room_marker, palette);
+  if (task.parameter && task.next) return `Panel ${panel} can transfer ${material} from the ${room} room to the ${colorName(task.next.room, palette)} room.`;
+  if (task.next) return `Panel ${panel} can turn ${material} into ${colorName(task.next.material, palette)} material in the ${room} room.`;
+  return `Panel ${panel} has a receiver for ${material} in the ${room} room.`;
+}
+
+function describeChainState(chain: ChainReturn, palette: readonly string[], projected: boolean) {
+  const worker = chain.workers.map(({ room }, i) => `Panel ${i + 1} ${projected ? 'should show' : 'shows'} the ${colorName(room, palette)} room.`);
+  const stock = chain.stocks.map(({ room, materials }) => {
+    const colors = materials.map(ink => colorName(ink, palette));
+    const available = colors.length ? `material in ${new Intl.ListFormat('en').format(colors)}` : 'no available material';
+    return `The ${colorName(room, palette)} room ${projected ? 'should list' : 'lists'} ${available}.`;
+  });
+  return [...worker, ...stock].join(' ');
+}
 
 function panelServiceReason(service: NonNullable<ReturnType<typeof bestLocalActivity>>): string {
   const site = boardPixelLocation(...service.observed_site);
@@ -66,12 +87,12 @@ function observedApplication(proposal: Proposal, rows: NativeRows): boolean {
   return !!proposal.outputs?.every(({ panelId, value }) => scene.panels.some(panel => panel.id === panelId && panel.material === value));
 }
 
-function observedChain(proposal: Proposal, rows: NativeRows): boolean {
+function observedChain(proposal: Proposal, rows: NativeRows): Scene | null {
   const scene = measurePanelService(rows, proposal.symbols, proposal.local.lattices) as Scene | null;
-  if (!scene) return false;
-  if (proposal.chainReturn) return matchesServiceChain(scene, proposal.chainReturn);
+  if (!scene) return null;
+  if (proposal.chainReturn) return matchesServiceChain(scene, proposal.chainReturn) ? scene : null;
   const edit = proposal.chainEdit;
-  if (!edit) return false;
+  if (!edit) return null;
   const current = panelServiceProjection(scene);
   if (current.length !== edit.previous.length || current.some((item, index) => {
     const previous = edit.previous[index]!;
@@ -79,10 +100,10 @@ function observedChain(proposal: Proposal, rows: NativeRows): boolean {
       ? item.id !== previous.id || item.material !== previous.material || item.room_marker !== previous.room_marker
         || !equal(item.activity, [edit.row])
       : !equal(item, previous);
-  })) return false;
-  if (edit.col === undefined) return true;
+  })) return null;
+  if (edit.col === undefined) return scene;
   const panel = scene.panels.find(item => item.id === edit.panelId);
-  return !!panel?.cells.some(cell => cell.row === edit.row && cell.col === edit.col && cell.outline === panel.selection_color);
+  return panel?.cells.some(cell => cell.row === edit.row && cell.col === edit.col && cell.outline === panel.selection_color) ? scene : null;
 }
 
 function observedWorkshop(proposal: Proposal, rows: NativeRows): boolean {
@@ -263,18 +284,20 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
         : outputs.length ? 'Run the selected transformations and compare each material return' : panelMatchingStrategies[phase];
       const localService = proposed?.service;
       const serviceReason = localService && panelServiceReason(localService);
+      const palette = observation.palette ?? [];
+      const chainSetting = editedTask && explainChainTask(editedTask, scene.panels.indexOf(editedTask.panel) + 1, palette);
+      const chainTurn = chain && chain.tasks.map(task => explainChainTask(task, scene.panels.indexOf(task.panel) + 1, palette)).join(' ');
       const explanation = point ? {
-        why: destinationEdit || chain?.edit?.parameter ? 'The destination displays a receiver for this material. Selecting it prepares the next delivery.'
-          : editedTask?.parameter ? 'The next activity is in another room. The current activity can transfer the material there.'
-          : editedTask?.next ? 'The displayed local transformation produces the material needed by the next activity.'
-          : serviceReason ?? 'The displayed activity accepts the currently selected material.',
+        why: chainSetting ?? (destinationEdit ? 'The destination displays a receiver for this material. Selecting it prepares the next delivery.'
+          : serviceReason ?? 'The displayed activity accepts the currently selected material.'),
         expected: 'Check that the intended setting changes and that the other panels keep their selections.',
       } : {
-        why: chain ? 'The selections are in place for the planned chain. A joint return can show whether the materials reach the next stage.'
+        why: chainTurn ? `${chainTurn} Run the prepared activities together.`
           : transfers ? 'The materials have matching receivers in different rooms. One turn can check whether each delivery reaches its own receiver.'
           : outputs.length ? 'The selected transformations display the outputs needed by the next operation.'
           : 'Each current selection matches a displayed material requirement. SIC can now test their joint effect.',
-        expected: 'Check the returned material and room marker in each panel against the prepared settings.',
+        expected: chain ? describeChainState(chain.predicted, palette, true)
+          : 'Check the returned material and room marker in each panel against the prepared settings.',
       };
       const parent = 'G_official_completion';
       const objective = { kind: 'apply_matching_material_activities', scope: ref.split(':revision:', 1)[0]!,
@@ -320,7 +343,7 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
         return { matched, seal_prefix: true, reason: matched ? 'workshop_reservation_observed' : 'workshop_reservation_contradicted' };
       }
       if (proposal.chainEdit || proposal.chainReturn) {
-        const matched = observedChain(proposal, second);
+        const matched = !!observedChain(proposal, second);
         return { matched, seal_prefix: true, reason: matched
           ? proposal.chainReturn ? 'panel_chain_turn_observed' : 'panel_chain_selection_observed' : 'panel_chain_prediction_contradicted' };
       }
@@ -343,12 +366,12 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
           if (scene?.panels.length) {
             const bounds = encloseReturnRegions(scene.panels[0]!.bbox, scene.panels.flatMap(panel => [panel.bbox, panel.room]));
             const matches = workshopAction ? (rows: NativeRows) => observedWorkshop(proposal, rows)
-              : chainReturn ? (rows: NativeRows) => observedChain(proposal, rows)
+              : chainReturn ? (rows: NativeRows) => !!observedChain(proposal, rows)
                 : deliveries?.length || outputs?.length ? (rows: NativeRows) => observedApplication(proposal, rows) : null;
             const witness = matches && !matches(first) && observedCompletionFrame(frames ?? [], bounds, matches);
             if (witness) return { events: [], resolutionCompletion: witness, reviewEvidence: workshopAction
               ? 'The winning animation shows the predicted material counts, worker positions and ready stations.'
-              : chainReturn ? 'The winning animation shows the predicted room stock and worker positions.'
+              : chainReturn ? describeChainState(chainReturn, before.palette ?? [], false)
                 : deliveries ? 'The winning animation shows the planned materials reaching their matching rooms.'
                   : 'The winning animation shows each panel with its predicted material after the joint action.' };
             const selected = scene.panels.every(panel => bestLocalActivity(panel)?.control?.outline === panel.selection_color);
@@ -382,7 +405,9 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
           : `The ${edit.col === 0 ? 'reserved material' : 'planned activity setting'} is selected${position}`;
         return { events: [], reviewEvidence: `${selected}. The stock, worker locations and station readiness stayed the same.` };
       }
-      const chainVerified = proposal.chainEdit || proposal.chainReturn ? observedChain(proposal, second) : null;
+      const chainRequested = !!(proposal.chainEdit || proposal.chainReturn);
+      const chainScene = chainRequested ? observedChain(proposal, second) : null;
+      const chainVerified = chainRequested ? chainScene !== null : null;
       const verifiedEdit = proposal.chainEdit ? !!chainVerified : !!proposal.expected && measuredMatch(proposal, second);
       const application = proposal.deliveries || proposal.outputs ? observedApplication(proposal, second) : null;
       state = { ...local, symbols, attempts: [...local.attempts, proposal.attempt],
@@ -392,8 +417,12 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
         stopped: chainVerified !== null ? !chainVerified : proposal.expected ? !verifiedEdit
           : application !== null ? !application : before.frame_hash === after.frame_hash,
         evidence: [...local.evidence.slice(-4), after.observation_ref] };
-      if (chainVerified && proposal.chainReturn)
-        return { events: [], reviewEvidence: 'The returned material types and worker locations match the work prepared for this turn.' };
+      if (chainScene && proposal.chainReturn) {
+        const measured = measuredServiceChain(chainScene);
+        const proof = observedTrackedRegions(frames ?? [], second, chainScene.panels.map((panel, i) => ({ label: `Panel ${i + 1}`, box: panel.bbox })));
+        return { events: [], reviewEvidence: describeChainState(measured ?? proposal.chainReturn, before.palette ?? [], false),
+          ...(proof ? { resolutionAnimation: proof } : {}) };
+      }
       const { x, y } = command.data;
       if ((proposal.expected || proposal.chainEdit) && x !== undefined && y !== undefined) {
         const setting = proposal.destinationEdit ? 'the receiving room' : 'the activity';
