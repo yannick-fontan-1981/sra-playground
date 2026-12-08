@@ -12,6 +12,7 @@ import { proposeFrameRoles } from './frame-role-hypotheses.ts';
 import { findVisibleDestinations, openContactName, openContactProfile, type DiscoveryTrial } from './contact-discoveries.ts';
 import { evaluateCrossingHypothesis } from './crossing-hypothesis.ts';
 import { isCompletionProof, recordedExplorationOutcome, resolutionExperiments, type ResolutionLevel, type ResolutionStep } from './resolution-summary.ts';
+import { experimentReturnSentence } from './experiment-language-en.ts';
 import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
 import { readSpriteRoles, rememberBoardSprites } from './sprite-role-ledger.ts';
 import ls20Directions from './ls20-direction-review.json';
@@ -2683,7 +2684,8 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     line.append(name, ` ${value}`);
     row.append(line);
   };
-  const showControlClaim = (row: HTMLElement, claim: NonNullable<ResolutionStep['controlHoldingClaim']>) => {
+  const showControlClaim = (row: HTMLElement, step: ResolutionStep) => {
+    const claim = step.controlHoldingClaim!;
     const detail = document.createElement('details'), label = document.createElement('summary');
     detail.open = true;
     label.textContent = 'From DRM predicate to sentence';
@@ -2696,6 +2698,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     showField(detail, 'Direct object', phrase.object);
     showField(detail, 'State of the object', phrase.result);
     showField(detail, 'Time clause', phrase.circumstance);
+    if (step.controlSprites?.length) detail.append(renderFrames(step.controlSprites, palette));
     row.append(detail);
     return detail;
   };
@@ -2722,7 +2725,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       const heading = document.createElement('h4'), trials = document.createElement('ol');
       heading.textContent = 'Experiments';
       trials.className = 'sic-discovery-list';
-      for (const { first, last, prepared, verdict } of experiments) {
+      for (const { first, last, steps, prepared, verdict } of experiments) {
         const trial = document.createElement('li'), name = document.createElement('strong');
         name.textContent = first.title;
         trial.append(name);
@@ -2751,16 +2754,41 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         }
         if (first.experiment?.retest) showField(trial, 'Check in this level', first.experiment.retest);
         if (first.rationale) showField(trial, 'Why it started', first.rationale);
+        const start = first.evidence?.find(item => item.primary && item.level === level.level && item.action !== null);
+        if (start?.action != null) {
+          const action = start.action, link = document.createElement('button');
+          link.type = 'button';
+          link.className = 'sic-resolution-evidence-link';
+          link.textContent = `Starting evidence · action ${action}`;
+          link.addEventListener('click', () => openAction(action, level.level));
+          trial.append(link);
+        }
         if (prepared) showField(trial, 'Why it continued', `${prepared} preparation ${prepared === 1 ? 'command matched' : 'commands matched'} the expected arrangement.`);
-        showField(trial, verdict ? 'Why it ended' : 'Latest return', last.result);
-        const claim = last.controlHoldingClaim;
-        const target = claim ? showControlClaim(trial, claim) : trial;
+        const checked = steps.filter(step => step.experimentReturn);
+        showField(trial, verdict ? 'Why it ended' : 'Latest return',
+          last.experimentReturn ? experimentReturnSentence(last.experimentReturn) : last.result);
+        const target = last.controlHoldingClaim ? showControlClaim(trial, last) : trial;
         const evidence = document.createElement('button');
         evidence.type = 'button';
         evidence.className = 'sic-resolution-evidence-link';
-        evidence.textContent = claim ? `View proof · action ${last.action}` : `Review action ${last.action}`;
+        evidence.textContent = last.experimentReturn || last.controlHoldingClaim ? `View proof · action ${last.action}` : `Review action ${last.action}`;
         evidence.addEventListener('click', () => openAction(last.action, level.level));
         target.append(evidence);
+        if (checked.length > 1) {
+          const detail = document.createElement('details'), label = document.createElement('summary'), list = document.createElement('ol');
+          label.textContent = `Decisions and evidence · ${checked.length} actions`;
+          for (const step of checked) {
+            const item = document.createElement('li'), link = document.createElement('button');
+            link.type = 'button';
+            link.className = 'sic-resolution-evidence-link';
+            link.textContent = `Action ${step.action} · ${publicActionLabels[`ACTION${step.command}`] ?? 'Command'}`;
+            link.addEventListener('click', () => openAction(step.action, level.level));
+            item.append(link, paragraph(experimentReturnSentence(step.experimentReturn!)));
+            list.append(item);
+          }
+          detail.append(label, list);
+          trial.append(detail);
+        }
         trials.append(trial);
       }
       content.append(heading, trials);
@@ -2869,7 +2897,10 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       showField(row, 'Why', phase.rationale ?? 'SIC published no reason for choosing this step.');
       if (phase.expected && phase.count === 1) showField(row, 'Expected', phase.expected);
       showField(row, phase.completed ? 'Outcome' : 'Observed', phase.result);
-      if (phase.controlHoldingClaim && view.value === 'full') showControlClaim(row, phase.controlHoldingClaim);
+      if (phase.experimentReturn && view.value === 'full') {
+        showField(row, 'Experiment decision', experimentReturnSentence(phase.experimentReturn));
+      }
+      if (phase.controlHoldingClaim && view.value === 'full') showControlClaim(row, phase);
       if (phase.possibleWinningCondition) showField(row, 'Possible winning condition', phase.possibleWinningCondition);
       if (phase.completed) row.dataset.sicResolutionStatus = 'completed';
       else if (phase.check?.experimentVerdict === 'refuted' || phase.check?.matched === false && phase.check.experimentVerdict !== 'undecided') {

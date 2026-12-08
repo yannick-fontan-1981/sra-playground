@@ -3,8 +3,8 @@ import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { loadControlHoldingPolicy } from '../logos-engine/v6-control-language.ts';
 import {
-  experimentTransitionId, experimentTransitions, isExperimentTest, planExperiment, prepareExperiment,
-  recoverExperimentRoute, resolveExperiment, type ExperimentFact, type ExperimentGoal, type SpatialExperiment,
+  checkExperimentReturn, experimentInstruction, experimentTransitionId, experimentTransitions, planExperiment, prepareExperiment,
+  recoverExperimentRoute, type ExperimentFact, type ExperimentGoal, type SpatialExperiment,
 } from './experiment-grammar.ts';
 import { explainClaims } from './experiment-justification.ts';
 import { colorName } from './contact-discoveries.ts';
@@ -2394,6 +2394,44 @@ function newlyWeighted(step: RelayStep, control: number) {
   return relayControlWeighted(step.after, control) && !relayControlWeighted(step.before, control);
 }
 
+function measureRiskExperiment(experiment: SpatialExperiment, step: Step, h: History, scene: Scene | null | undefined,
+  before: NativeObservation, after: NativeObservation) {
+  const risk = h.riskExperiment!;
+  const transition = step.experimentStep;
+  const instruction = experimentInstruction(experiment, transition);
+  const actual = scene ? riskPose(scene, h, risk) : undefined;
+  const link = risk.link;
+  const checksPassage = !!(link && transition && newlyWeighted(transition, link.control));
+  const open = !!(link && checksPassage && scene && riskPassageOpened(scene, h, link));
+  const matches = transition ? sameRelayPose(actual, transition.after) && (!checksPassage || open)
+    : scene?.active.ink === step.select;
+  const following = transition && instruction.next;
+  const premiseChanged = !!(scene && following?.projected.length && !matchesRiskProjection(scene, h, following));
+  const decision = checkExperimentReturn(experiment, instruction, after.observation_ref, {
+    official: after.levels_completed > before.levels_completed, failed: after.state === 'GAME_OVER',
+    measured: !!scene, matches, premiseChanged,
+  });
+  return { actual, checksPassage, open, matches, following, premiseChanged, decision };
+}
+
+function observeReflectorPull(prior: Scene, after: RelayState, control: number, h: History) {
+  const risk = h.riskExperiment!;
+  const actor = prior.active, actorIndex = h.shape!.inks.indexOf(actor.ink);
+  const capabilityRef = h.roles[actor.ink]?.pull;
+  const actorDestination = after.actors[actorIndex];
+  if (!capabilityRef || encode(actor.cell) !== control || actorDestination === undefined) return;
+  const [x, y] = point(actor.cell), [tx, ty] = point(decodeCell(actorDestination));
+  const dx = tx - x, dy = ty - y;
+  if (Math.abs(dx) + Math.abs(dy) !== 1) return;
+  const source = encode(key([x - dx, y - dy]));
+  const priorReflectors = experimentReflectors(prior, h, risk).map(reflector => reflector.cell);
+  const removed = priorReflectors.filter(site => !after.reflectors.includes(site));
+  const added = after.reflectors.filter(site => !priorReflectors.includes(site));
+  if (removed.length === 1 && removed[0] === source && added.length === 1 && added[0] === control) {
+    return { source, actorDestination, capabilityRef };
+  }
+}
+
 function bindTransferableControlExperiment(scene: Scene, h: History, o: NativeObservation) {
   if (h.riskExperiment || !h.transfer?.triggerEvidence || !h.trigger || !h.transfer.support
     || relayReflectors(scene).length < 2 || scene.goals.length !== scene.actors.length
@@ -2486,10 +2524,11 @@ async function riskExperimentOffer(scene: Scene, h: History, o: NativeObservatio
     const actionSteps: Step[] = actor.ink !== scene.active.ink ? [actorSwitch(scene, h, actor)] : [];
     if (!actionSteps.length) for (const transition of experimentTransitions(experiment.clause).slice(0, Math.min(16, remaining))) {
       if (transition.actor !== first.actor) break;
-      if (transition.projected.length && actionSteps.length) break;
+      const instruction = experimentInstruction(experiment, transition);
+      if (instruction.projected && actionSteps.length) break;
       actionSteps.push({ actor: actor.ink, action: command(transition.action), from: decodeCell(transition.before.actors[transition.actor]!),
         to: decodeCell(transition.after.actors[transition.actor]!), experimentStep: transition });
-      if (transition.projected.length) break;
+      if (instruction.projected || instruction.terminal) break;
     }
     return { ink: actor.ink, kind: 'test_bound_spatial_experiment', steps: actionSteps, score: 900,
       evidence: [...experiment.basis], experiment };
@@ -2509,19 +2548,19 @@ async function riskExperimentOffer(scene: Scene, h: History, o: NativeObservatio
 
 function describeRiskExperiment(offer: Offer, step: Step, h: History) {
   const experiment = offer.experiment!;
-  const route = experimentTransitions(experiment.clause);
   const goal = experiment.goal;
   const purpose = goal.kind === 'separate_from_loss_risk' ? 'Test a safer route away from the repeated pattern'
     : goal.kind === 'gain_access' ? goal.holder === 'reflector' ? 'Test whether the reflector can keep the passage open'
       : 'Test whether holding the marked square opens the passage'
     : 'Bring both pieces to the marked destinations';
   const test = step.experimentStep;
-  const remaining = test ? route.length - route.findIndex(part => experimentTransitionId(part) === experimentTransitionId(test)) - 1 : route.length;
+  const instruction = experimentInstruction(experiment, test);
+  const { effect, projected, remaining, terminal } = instruction;
   const from = test && decodeCell(test.before.actors[test.actor]!);
   const to = test && decodeCell(test.after.actors[test.actor]!);
-  const moved = test && test.before.reflectors.find((cell, i) => cell !== test.after.reflectors[i]);
   const pressure = test && goal.kind === 'gain_access' && newlyWeighted(test, goal.expected);
   const reflectorTest = goal.kind === 'gain_access' && goal.holder === 'reflector';
+  const displaced = test?.before.reflectors.find(site => !test.after.reflectors.includes(site));
   const newControl = h.riskExperiment?.transferableControl;
   const contrast = reflectorTest ? explainClaims({
     kind: 'because', conclusion: { kind: 'relation', subject: 'SIC', verb: 'tests the link here' },
@@ -2530,35 +2569,40 @@ function describeRiskExperiment(offer: Offer, step: Step, h: History) {
     kind: 'if', premise: { kind: 'relation', subject: 'the reflector', verb: 'can hold', complement: 'the mark' },
     conclusion: { kind: 'relation', subject: 'both controlled pieces', verb: 'are free to reach', complement: 'the destinations' },
   }) : undefined;
-  const why = step.select !== undefined && goal.kind === 'separate_from_loss_risk'
+  const accessVerified = goal.kind === 'occupy_destinations' && h.riskExperiment?.link?.evidence;
+  const why = effect === 'select_actor' && goal.kind === 'separate_from_loss_risk'
     ? 'An approach to the repeated pattern ended the attempt. Select the piece that can move the angled object and test an effect from a distance.'
-    : step.select !== undefined ? contrast ?? 'Select the piece whose measured movement can prepare the next part of the test.'
-    : test?.projected.length ? h.trigger
+    : effect === 'select_actor' ? contrast ?? (accessVerified
+      ? 'The reflector held the passage open in the previous test. Select the actor needed for the next part of the route to the destinations.'
+      : 'Select the actor whose measured movement can prepare the next part of the test.')
+    : projected ? h.trigger
       ? 'The measured transfer command has a visible landing outline in this arrangement. Check that the transfer still works here.'
       : 'A visible outline agrees with the predicted landing. Try the command whose effect is still unexplained.'
     : reflectorTest ? pressure ? 'Leave the reflector holding the mark so both pieces can use the passage if it stays open.'
       : contrast
-    : moved !== undefined ? 'Move the angled piece to prepare a transfer across the gap.'
+    : effect === 'move_reflector' ? 'Move the reflector so a later transfer can reach a marked destination.'
     : goal.kind === 'separate_from_loss_risk' ? 'An earlier approach ended the attempt. This route keeps the pieces clear of the same pattern.'
     : goal.kind === 'gain_access' ? 'The mark and closure share a color. Move a piece that can hold the mark while the passage is used.'
     : h.riskExperiment?.link?.evidence
       ? 'The opening was verified with the marked square held. Use the measured route through it to reach the destinations.'
       : 'Follow the measured route toward the remaining marked destination.';
-  const expected = test?.projected.length ? newControl
+  const expected = projected ? newControl
     ? 'Compare each projected landing with the returned positions and check that the reflector remains on the mark.'
     : 'Compare the tracked pieces and repeated patterns before and after the transfer.'
     : pressure ? reflectorTest ? 'Check the passage before and after the piece leaves the mark, and see whether the reflector still holds it.'
       : 'Check whether the object stays on the mark and the passage changes to an open appearance.'
-    : step.select !== undefined ? 'Check which piece has the selection mark.'
+    : effect === 'select_actor' ? 'Check which actor has the selection mark.'
     : test && from !== to ? `Check the move to ${boardSquare(to!)} and compare the positions of the tracked pieces.`
     : 'Compare the positions of the tracked pieces.';
   return { purpose, why, expected, primaryEvidence: goal.kind === 'occupy_destinations'
     ? h.riskExperiment?.link?.evidence ?? experiment.basis[0] : experiment.basis[0],
-    ...(pressure && reflectorTest && h.shape && goal.passage !== undefined ? {
+    ...(reflectorTest && (pressure || effect === 'select_actor') && h.shape && goal.passage !== undefined ? {
       boardFocus: [actorCellFocus(h.shape, decodeCell(goal.expected), 'Marked square'),
-        actorCellFocus(h.shape, decodeCell(goal.passage), 'Passage')], retainDecisionBoard: true,
+        actorCellFocus(h.shape, decodeCell(goal.passage), 'Passage'),
+        ...(displaced !== undefined ? [actorCellFocus(h.shape, decodeCell(displaced), 'Reflector before the move')] : [])],
+      retainDecisionBoard: true,
     } : {}),
-    experiment: { id: experiment.id, phase: test && isExperimentTest(experiment, test) ? 'test' : 'preparation',
+    experiment: { id: experiment.id, phase: terminal ? 'test' : 'preparation', effect,
       ...(experiment.transferred ? { transferred: experiment.transferred } : {}),
       ...(newControl ? { retest: reflectorTest
         ? 'Does the reflector keep this passage open after the controlled piece leaves the mark?'
@@ -6568,13 +6612,14 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       }
 
       const step=p.steps[index]!, scene=h.shape&&decode(packet.frame_rows,h.shape,h);
-      if (step.experimentStep && h.riskExperiment) {
+      if (p.offer.experiment && step.experimentStep && h.riskExperiment) {
         const transition = step.experimentStep;
+        const instruction = experimentInstruction(p.offer.experiment, transition);
         const link = h.riskExperiment.transferableControl && h.riskExperiment.link;
         const bound = !!scene && scene.active.ink === step.actor && sameRelayPose(riskPose(scene, h, h.riskExperiment), transition.before)
           && (!link || !link.evidence || !relayControlOccupied(transition.before, link.control)
             || tileKey(scene.tiles.get(decodeCell(link.passage))) !== link.closed)
-          && (!transition.projected.length || matchesRiskProjection(scene, h, transition));
+          && (!instruction.projected || matchesRiskProjection(scene, h, transition));
         return { admitted: bound, reason: bound ? 'experiment_premises_measured' : 'experiment_premises_changed' };
       }
       const destination=step.contact??step.to??(step.tile&&observedDirections(h,step.actor).find(d=>d.action===step.action.action_ref)
@@ -6637,27 +6682,20 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const prior=!boundary&&scene&&h.shape&&decode(first,h.shape,h);
       if (p.offer.experiment && h.riskExperiment) {
         const projected = step.experimentStep;
-        const actual = scene && riskPose(scene, h, h.riskExperiment);
         const link = h.riskExperiment.link;
         const experiment = p.offer.experiment;
-        const test = !!projected && isExperimentTest(experiment, projected);
-        const passage = link && scene && projected && newlyWeighted(projected, link.control);
-        const observedGate = passage && riskPassageOpened(scene, h, link!);
-        const matches = projected ? sameRelayPose(actual || undefined, projected.after) && (!passage || !!observedGate)
-          : scene?.active.ink === step.select;
-        const following = projected && experimentTransitions(experiment.clause).find((_, i, route) =>
-          i > 0 && experimentTransitionId(route[i - 1]!) === experimentTransitionId(projected));
-        const premiseChanged = !!scene && !!following && following.projected.length > 0 && !matchesRiskProjection(scene, h, following);
-        const verdict = resolveExperiment({ official: a.levels_completed > b.levels_completed, failed: a.state === 'GAME_OVER', measured: !!scene, matches, test, premiseChanged });
+        const { actual, open: observedGate, decision: verdict } = measureRiskExperiment(experiment, step, h, scene, b, a);
+        const test = verdict.reason === 'measured_target_effect';
         const departing = link && prior && prior.actors.find(actor => encode(actor.cell) === link.control);
         const holder = link && actual ? actual.reflectors.find(site => site === link.control) : undefined;
-        const controlHoldingClaim = controlHolding && link && departing && holder !== undefined && actual
+        const controlHoldingClaim = controlHolding && link && prior && departing && holder !== undefined && actual
           && experiment.goal.kind === 'gain_access' && experiment.goal.holder === 'reflector'
           ? controlHolding({
             sameLevel: !boundary, matched: verdict.reason === 'measured_target_effect',
             reflectorHoldsControl: true, controlledPiecesOffControl: !actual.actors.includes(link.control),
-            passageOpenBefore: !!prior && riskPassageOpened(prior, h, link), passageOpenAfter: !!observedGate,
-            holderCell: holder, controlCell: link.control, passageCell: link.passage, departingInk: departing.ink,
+            passageOpenBefore: riskPassageOpened(prior, h, link), passageOpenAfter: observedGate,
+            holderCell: holder, controlCell: link.control, passageCell: link.passage, departingInk: departing.ink, accentInk: link.pigment,
+            pull: observeReflectorPull(prior, actual, link.control, h),
             returnRef: a.observation_ref,
           }) : undefined;
         const observed = verdict.reason === 'official_progress' ? 'The game recorded the level as complete. Stop testing this arrangement.'
@@ -6677,7 +6715,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           seal_prefix: verdict.stop || step.select !== undefined || index === p.steps.length - 1,
           reason: h.riskExperiment.transferableControl && projected?.projected.length && verdict.reason === 'verified_preparation'
             ? 'verified_transfer_preparation' : verdict.reason,
-          observed, ...(verdict.stop ? { experimentVerdict: verdict.verdict } : {}),
+          observed, experimentReturn: verdict, ...(verdict.stop ? { experimentVerdict: verdict.verdict } : {}),
           ...(controlHoldingClaim ? { controlHoldingClaim } : {}) };
       }
       if(step.transport){
@@ -6773,27 +6811,29 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const before=decode(first,h.shape,h), after=decode(second,h.shape,h), step=p.steps[index]!;
       if(!before) return {events:[],...proof};
       const risk = h.riskExperiment;
+      if (p.offer.experiment && risk && !step.experimentStep) {
+        const checked = measureRiskExperiment(p.offer.experiment, step, h, after, b, a);
+        if (checked.decision.stop) {
+          delete risk.plan;
+          if (after && checked.actual) risk.exhausted = relayPoseKey(checked.actual) + ':' + after.active.ink;
+        }
+      }
       if (p.offer.experiment && risk && step.experimentStep) {
         const forecast = step.experimentStep, route = experimentTransitions(p.offer.experiment.clause);
         const key = experimentTransitionId(forecast), index = route.findIndex(part => experimentTransitionId(part) === key);
-        const actual = after && riskPose(after, h, risk);
-        const matched = a.state !== 'GAME_OVER' && sameRelayPose(actual || undefined, forecast.after);
         const rest = route.slice(index + 1);
         const link = risk.link;
-        const pressed = link && newlyWeighted(forecast, link.control);
-        const opened = pressed && after && riskPassageOpened(after, h, link);
-        if (matched && opened) {
+        const checked = measureRiskExperiment(p.offer.experiment, step, h, after, b, a);
+        if (checked.matches && link && checked.open && a.state !== 'GAME_OVER') {
           link.evidence = a.observation_ref;
           if (h.transfer) h.transfer.weightedAccess = a.observation_ref;
         }
-        const next = rest[0];
-        const changed = !!(after && next?.projected.length && !matchesRiskProjection(after, h, next));
-        if (matched && (!pressed || opened) && rest.length && !changed) {
+        if (!checked.decision.stop && rest.length) {
           risk.plan = prepareExperiment(p.offer.experiment.id, p.offer.experiment.goal, p.offer.experiment.basis, rest, p.offer.experiment.transferred);
         } else delete risk.plan;
-        if (!matched || pressed && !opened) risk.rejected[key] = a.observation_ref;
-        if (matched && changed && next) risk.rejected[experimentTransitionId(next)] = a.observation_ref;
-        if (matched && forecast.projected.length) {
+        if (!checked.matches || checked.decision.verdict === 'refuted') risk.rejected[key] = a.observation_ref;
+        if (checked.matches && checked.premiseChanged && checked.following) risk.rejected[experimentTransitionId(checked.following)] = a.observation_ref;
+        if (checked.matches && checked.decision.verdict !== 'refuted' && forecast.projected.length) {
           h.trigger = action.action_ref;
           if (h.transfer) { h.transfer.trigger = h.trigger; h.transfer.triggerEvidence = a.observation_ref; }
         }

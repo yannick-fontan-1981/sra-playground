@@ -11,6 +11,8 @@ import { isLevelCompletion } from './recovery.ts';
 
 export interface ResolutionStep {
   readonly controlHoldingClaim?: NonNullable<NativeResolution['outcome']>['controlHoldingClaim'];
+  readonly controlSprites?: readonly (readonly [string, NativeRows])[];
+  readonly experimentReturn?: NonNullable<NativeResolution['outcome']>['experimentReturn'];
   readonly experiment?: Omit<NonNullable<ResolutionEvidence['experiment']>, 'transferred'> & {
     readonly transferred?: readonly (import('./experiment-grammar.ts').ExperimentFact & {
       readonly source?: { readonly level: number; readonly action: number };
@@ -79,7 +81,7 @@ export function resolutionExperiments(timeline: readonly ResolutionStep[]) {
   return [...trials.values()].map(steps => {
     const first = steps[0]!, last = steps.at(-1)!;
     const prepared = steps.filter(step => step.experiment?.phase === 'preparation' && step.check?.matched === true).length;
-    return { first, last, prepared, verdict: last.check?.experimentVerdict };
+    return { first, last, steps, prepared, verdict: last.check?.experimentVerdict };
   });
 }
 
@@ -378,6 +380,8 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
       expected: evidence?.expected ?? (plan?.frameContact ? 'Check whether the actor overlaps the mark, moves it, stays outside it or triggers another visible effect.' : undefined),
       ...(evidence?.plannedTest ? { plannedTest: evidence.plannedTest } : {}),
       ...(evidence?.experiment ? { experiment: evidence.experiment } : {}),
+      ...(evidence?.experiment && check?.experimentReturn && check.experimentReturn.experimentId === evidence.experiment.id
+        && check.experimentReturn.effect === evidence.experiment.effect ? { experimentReturn: check.experimentReturn } : {}),
       ...(check?.controlHoldingClaim ? { controlHoldingClaim: check.controlHoldingClaim } : {}),
       ...(evidence?.projectedPaths ? { projectedPaths: evidence.projectedPaths } : {}),
       ...(evidence?.mode === 'measurement' ? { measurement: true } : {}),
@@ -547,7 +551,7 @@ export class ResolutionHistory {
     current.stopEvidenceAction = lossAction !== undefined && current.actionsByNumber.has(lossAction) ? lossAction : undefined;
   }
 
-  capture(receipt: DirectionalReturn, plan: NativeResolution | null, before?: NativeRows): void {
+  capture(receipt: DirectionalReturn, plan: NativeResolution | null, before?: NativeRows, after?: NativeRows): void {
     const level = this.levels.get(receipt.fromLevel);
     const entry = level?.actionsByNumber.get(receipt.sequence);
     if (!level || receipt.sessionId !== this.session || !entry || entry.captured) return;
@@ -560,6 +564,16 @@ export class ResolutionHistory {
     const focus = evidence?.boardFocus;
     const decisionBoard = (step.completed || evidence?.retainDecisionBoard) && before && focus && !isCompletionProof(step.proof?.label)
       ? captureDecisionBoard(before, focus) : undefined;
+    const focusByName = (name: string) => focus?.find(region => region.label === name)?.box;
+    const square = step.controlHoldingClaim && focusByName('Marked square');
+    const passage = step.controlHoldingClaim && focusByName('Passage');
+    const reflector = step.controlHoldingClaim?.pull && focusByName('Reflector before the move');
+    const controlSprites: ResolutionStep['controlSprites'] = before && after && square && passage ? [
+      ['Actor before the move', cropReturn(before, square, 1)],
+      ...(reflector ? [['Reflector before the move', cropReturn(before, reflector, 1)] as const] : []),
+      ['Reflector on the marked square', cropReturn(after, square, 1)],
+      ['Passage after the move', cropReturn(after, passage, 1)],
+    ] : undefined;
     const decided = !!(receipt.decision || plan);
     if (decided) level.decisions++;
     if (why) level.reasons++;
@@ -572,7 +586,8 @@ export class ResolutionHistory {
     const unchangedClick = fingerprint && family && receipt.command === 6 && receipt.clickPosition
         && receipt.publicResponse?.commandsUnchanged && !step.returnedToStart && !step.completed
       ? { family, fingerprint, position: receipt.clickPosition.join(',') } : undefined;
-    level.actionsByNumber.set(receipt.sequence, { priority, step: decisionBoard ? { ...step, decisionBoard } : step,
+    level.actionsByNumber.set(receipt.sequence, { priority, step: { ...step, ...(decisionBoard ? { decisionBoard } : {}),
+      ...(controlSprites ? { controlSprites } : {}) },
       captured: true, measured, decided, returnIdentity, unchangedClick });
   }
 

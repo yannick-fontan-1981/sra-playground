@@ -22,7 +22,8 @@ export function collectContinuityReturn(ticket, plan, trace) {
       matched: typeof actual.matched === 'boolean' ? actual.matched : null,
       seal_prefix: typeof actual.seal_prefix === 'boolean' ? actual.seal_prefix : null,
       observation_ref: actual.observation_ref ?? null, reason: actual.reason ?? null,
-      ...(actual.controlHoldingClaim ? { controlHoldingClaim: actual.controlHoldingClaim } : {}) } : null,
+      ...(actual.controlHoldingClaim ? { controlHoldingClaim: actual.controlHoldingClaim } : {}),
+      ...(actual.experimentReturn ? { experimentReturn: actual.experimentReturn } : {}) } : null,
     sealCount: seals.length, sealed: seals.at(-1)?.acquired_actions ?? null };
 }
 

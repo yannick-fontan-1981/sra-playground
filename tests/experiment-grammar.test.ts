@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { experimentTransitionId, experimentTransitions, isExperimentTest, planExperiment, prepareExperiment, recoverExperimentRoute, resolveExperiment } from '../src/sic/experiment-grammar.ts';
+import { checkExperimentReturn, experimentInstruction, experimentTransitionId, experimentTransitions, isExperimentTest,
+  planExperiment, prepareExperiment, readExperimentReturn, recoverExperimentRoute, resolveExperiment } from '../src/sic/experiment-grammar.ts';
+import { experimentReturnSentence } from '../src/sic/experiment-language-en.ts';
 import { explainClaims } from '../src/sic/experiment-justification.ts';
 import type { RelayModel, RelayState } from '../src/sic/observed-relay-plan.ts';
 import { resolutionExperiments, type ResolutionStep } from '../src/sic/resolution-summary.ts';
@@ -15,22 +17,52 @@ test('an observed handoff licenses a composed sentence with an exact evidence re
   const mark = square(5, 4), passage = square(9, 8);
   const witness = { sameLevel: true, matched: true, reflectorHoldsControl: true,
     controlledPiecesOffControl: true, passageOpenBefore: true, passageOpenAfter: true,
-    holderCell: mark, controlCell: mark, passageCell: passage, departingInk: 1, returnRef: 'observed-handoff' };
+    holderCell: mark, controlCell: mark, passageCell: passage, departingInk: 1, accentInk: 2, returnRef: 'observed-handoff' };
   const claim = project(witness);
   assert.ok(claim);
   assert.equal(claim.predicate, 'sic.control.maintains_activation');
   assert.equal(claim.evidenceRef, witness.returnRef);
   assert.deepEqual(controlHoldingSentence(claim, ['#000000', '#00c000']), {
-    sentence: 'The reflector kept the passage open while the green piece left the marked square.',
+    sentence: 'The reflector kept the passage open while the green actor left the marked square.',
     subject: 'the reflector', verb: 'kept', object: 'the passage', result: 'open',
-    circumstance: 'while the green piece left the marked square',
+    circumstance: 'while the green actor left the marked square',
   });
+  const pull = { source: square(6, 4), actorDestination: square(4, 4), capabilityRef: 'observed-pull' };
+  const coupled = project({ ...witness, pull });
+  assert.ok(coupled);
+  assert.equal(controlHoldingSentence(coupled, ['#000000', '#00c000', '#f5a9c8']).sentence,
+    'The reflector kept the pink passage open when the green actor pulled it onto the pink marked square.');
+  assert.equal(project({ ...witness, pull: { ...pull, actorDestination: square(4, 3) } }), undefined);
   for (const missing of ['sameLevel', 'matched', 'reflectorHoldsControl', 'controlledPiecesOffControl',
     'passageOpenBefore', 'passageOpenAfter'] as const) {
     assert.equal(project({ ...witness, [missing]: false }), undefined, missing);
   }
   assert.equal(project({ ...witness, holderCell: passage }), undefined);
   assert.equal(readControlHoldingClaim(claim, 'other-return'), undefined);
+});
+
+test('the planned instruction controls both progression and the explanation of the checked return', () => {
+  const before: RelayState = { actors: [square(5, 4)], reflectors: [square(6, 4)], loads: [], supports: [] };
+  const prepared = { ...before, actors: [square(4, 4)], reflectors: [square(5, 4)] };
+  const after = { ...prepared, actors: [square(5, 6)] };
+  const setup = { actor: 0, action: 'ACTION3', before, after: prepared, projected: [] };
+  const transfer = { actor: 0, action: 'ACTION5', before: prepared, after, projected: [after.actors[0]!] };
+  const trial = prepareExperiment('trial', { kind: 'occupy_destinations', destinations: after.actors }, [], [setup, transfer]);
+  const observation = { official: false, failed: false, measured: true, matches: true };
+  const instruction = experimentInstruction(trial, setup);
+  assert.equal(instruction.next, transfer);
+  const continued = checkExperimentReturn(trial, instruction, 'returned-preparation', observation);
+  assert.equal(continued.stop, false);
+  assert.equal(experimentReturnSentence(continued), 'SIC continued the trial because the reflector moved to the planned square.');
+  const revised = checkExperimentReturn(trial, instruction, 'without-preview', { ...observation, premiseChanged: true });
+  assert.equal(revised.stop, true);
+  assert.equal(revised.verdict, 'undecided');
+  assert.match(experimentReturnSentence(revised), /lost its matching landing preview/);
+  assert.equal(readExperimentReturn(revised, 'returned-preparation'), undefined);
+  assert.deepEqual(readExperimentReturn(revised, 'without-preview'), revised);
+  const finished = checkExperimentReturn(trial, experimentInstruction(trial, transfer), 'finished', { ...observation, official: true });
+  assert.equal(finished.stop, true);
+  assert.match(experimentReturnSentence(finished), /game recorded level completion/);
 });
 
 test('the same experiment selects transfers in different orientations and excludes an exact refuted forecast', async () => {
