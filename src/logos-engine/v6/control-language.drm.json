@@ -1,0 +1,32 @@
+{
+  "module_id": "sic.control_language",
+  "declarations": [
+    {
+      "id": "sic.control.maintains_activation",
+      "kind": "observed_semantic_predicate",
+      "declared_alternative_refs": ["control_return"],
+      "selection_required_fact_fields": ["predicate_ref", "holder_cell", "control_cell", "passage_cell", "departing_ink", "evidence_ref"],
+      "fact_projections": [
+        {
+          "id": "sic.control.maintains_activation.observed_handoff",
+          "all_conditions": [
+            { "field": "same_level", "operator": "equals", "expected": true },
+            { "field": "matched_return", "operator": "equals", "expected": true },
+            { "field": "reflector_holds_control", "operator": "equals", "expected": true },
+            { "field": "controlled_pieces_off_control", "operator": "equals", "expected": true },
+            { "field": "passage_open_before", "operator": "equals", "expected": true },
+            { "field": "passage_open_after", "operator": "equals", "expected": true }
+          ],
+          "static_facts": { "predicate_ref": "sic.control.maintains_activation", "holder_kind": "reflector" },
+          "bound_facts": {
+            "holder_cell": "observed_holder_cell",
+            "control_cell": "observed_control_cell",
+            "passage_cell": "observed_passage_cell",
+            "departing_ink": "observed_departing_ink",
+            "evidence_ref": "observed_return_ref"
+          }
+        }
+      ]
+    }
+  ]
+}

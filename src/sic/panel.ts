@@ -7,6 +7,7 @@ import type { StckRankTrial } from './stck-stack.ts';
 import stckCardComparisons from './stck-card-comparison.json';
 import stckTowerEffects from './stck-tower-effects.json';
 import { compareDirectionTargets, summarizeDirections, type DirectionalReturn } from './directional-return.ts';
+import { controlHoldingSentence } from './control-language-en.ts';
 import { proposeFrameRoles } from './frame-role-hypotheses.ts';
 import { findVisibleDestinations, openContactName, openContactProfile, type DiscoveryTrial } from './contact-discoveries.ts';
 import { evaluateCrossingHypothesis } from './crossing-hypothesis.ts';
@@ -2682,6 +2683,22 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     line.append(name, ` ${value}`);
     row.append(line);
   };
+  const showControlClaim = (row: HTMLElement, claim: NonNullable<ResolutionStep['controlHoldingClaim']>) => {
+    const detail = document.createElement('details'), label = document.createElement('summary');
+    detail.open = true;
+    label.textContent = 'From DRM predicate to sentence';
+    detail.append(label);
+    showField(detail, 'DRM predicate', claim.predicate);
+    const phrase = controlHoldingSentence(claim, palette);
+    showField(detail, 'Sentence', phrase.sentence);
+    showField(detail, 'Subject', phrase.subject);
+    showField(detail, 'Verb', phrase.verb);
+    showField(detail, 'Direct object', phrase.object);
+    showField(detail, 'State of the object', phrase.result);
+    showField(detail, 'Time clause', phrase.circumstance);
+    row.append(detail);
+    return detail;
+  };
   const render = () => {
     content.querySelectorAll<HTMLDetailsElement>('details[data-sic-phase]').forEach(detail => {
       expanded.set(detail.dataset.sicPhase, detail.open);
@@ -2736,12 +2753,14 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         if (first.rationale) showField(trial, 'Why it started', first.rationale);
         if (prepared) showField(trial, 'Why it continued', `${prepared} preparation ${prepared === 1 ? 'command matched' : 'commands matched'} the expected arrangement.`);
         showField(trial, verdict ? 'Why it ended' : 'Latest return', last.result);
+        const claim = last.controlHoldingClaim;
+        const target = claim ? showControlClaim(trial, claim) : trial;
         const evidence = document.createElement('button');
         evidence.type = 'button';
         evidence.className = 'sic-resolution-evidence-link';
-        evidence.textContent = `Review action ${last.action}`;
+        evidence.textContent = claim ? `View proof · action ${last.action}` : `Review action ${last.action}`;
         evidence.addEventListener('click', () => openAction(last.action, level.level));
-        trial.append(evidence);
+        target.append(evidence);
         trials.append(trial);
       }
       content.append(heading, trials);
@@ -2850,6 +2869,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       showField(row, 'Why', phase.rationale ?? 'SIC published no reason for choosing this step.');
       if (phase.expected && phase.count === 1) showField(row, 'Expected', phase.expected);
       showField(row, phase.completed ? 'Outcome' : 'Observed', phase.result);
+      if (phase.controlHoldingClaim && view.value === 'full') showControlClaim(row, phase.controlHoldingClaim);
       if (phase.possibleWinningCondition) showField(row, 'Possible winning condition', phase.possibleWinningCondition);
       if (phase.completed) row.dataset.sicResolutionStatus = 'completed';
       else if (phase.check?.experimentVerdict === 'refuted' || phase.check?.matched === false && phase.check.experimentVerdict !== 'undecided') {

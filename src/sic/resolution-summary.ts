@@ -10,6 +10,7 @@ import type { NativeResolution, RecordedResolutionReturn, ResolutionEvidence, Re
 import { isLevelCompletion } from './recovery.ts';
 
 export interface ResolutionStep {
+  readonly controlHoldingClaim?: NonNullable<NativeResolution['outcome']>['controlHoldingClaim'];
   readonly experiment?: Omit<NonNullable<ResolutionEvidence['experiment']>, 'transferred'> & {
     readonly transferred?: readonly (import('./experiment-grammar.ts').ExperimentFact & {
       readonly source?: { readonly level: number; readonly action: number };
@@ -377,6 +378,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
       expected: evidence?.expected ?? (plan?.frameContact ? 'Check whether the actor overlaps the mark, moves it, stays outside it or triggers another visible effect.' : undefined),
       ...(evidence?.plannedTest ? { plannedTest: evidence.plannedTest } : {}),
       ...(evidence?.experiment ? { experiment: evidence.experiment } : {}),
+      ...(check?.controlHoldingClaim ? { controlHoldingClaim: check.controlHoldingClaim } : {}),
       ...(evidence?.projectedPaths ? { projectedPaths: evidence.projectedPaths } : {}),
       ...(evidence?.mode === 'measurement' ? { measurement: true } : {}),
       evidence: evidence?.observations, revision: evidence?.revision, alternatives: evidence?.alternatives, execution: evidence?.execution,

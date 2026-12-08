@@ -1,6 +1,7 @@
 import { findFrameContactTrial } from './frame-contact-trial.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
+import { loadControlHoldingPolicy } from '../logos-engine/v6-control-language.ts';
 import {
   experimentTransitionId, experimentTransitions, isExperimentTest, planExperiment, prepareExperiment,
   recoverExperimentRoute, resolveExperiment, type ExperimentFact, type ExperimentGoal, type SpatialExperiment,
@@ -2535,7 +2536,7 @@ function describeRiskExperiment(offer: Offer, step: Step, h: History) {
     : test?.projected.length ? h.trigger
       ? 'The measured transfer command has a visible landing outline in this arrangement. Check that the transfer still works here.'
       : 'A visible outline agrees with the predicted landing. Try the command whose effect is still unexplained.'
-    : reflectorTest ? pressure ? 'Put the reflector on the mark. Check whether it opens the passage while both pieces remain free to move.'
+    : reflectorTest ? pressure ? 'Leave the reflector holding the mark so both pieces can use the passage if it stays open.'
       : contrast
     : moved !== undefined ? 'Move the angled piece to prepare a transfer across the gap.'
     : goal.kind === 'separate_from_loss_risk' ? 'An earlier approach ended the attempt. This route keeps the pieces clear of the same pattern.'
@@ -2546,12 +2547,17 @@ function describeRiskExperiment(offer: Offer, step: Step, h: History) {
   const expected = test?.projected.length ? newControl
     ? 'Compare each projected landing with the returned positions and check that the reflector remains on the mark.'
     : 'Compare the tracked pieces and repeated patterns before and after the transfer.'
-    : pressure ? 'Check whether the object stays on the mark and the passage changes to an open appearance.'
+    : pressure ? reflectorTest ? 'Check the passage before and after the piece leaves the mark, and see whether the reflector still holds it.'
+      : 'Check whether the object stays on the mark and the passage changes to an open appearance.'
     : step.select !== undefined ? 'Check which piece has the selection mark.'
     : test && from !== to ? `Check the move to ${boardSquare(to!)} and compare the positions of the tracked pieces.`
     : 'Compare the positions of the tracked pieces.';
   return { purpose, why, expected, primaryEvidence: goal.kind === 'occupy_destinations'
     ? h.riskExperiment?.link?.evidence ?? experiment.basis[0] : experiment.basis[0],
+    ...(pressure && reflectorTest && h.shape && goal.passage !== undefined ? {
+      boardFocus: [actorCellFocus(h.shape, decodeCell(goal.expected), 'Marked square'),
+        actorCellFocus(h.shape, decodeCell(goal.passage), 'Passage')], retainDecisionBoard: true,
+    } : {}),
     experiment: { id: experiment.id, phase: test && isExperimentTest(experiment, test) ? 'test' : 'preparation',
       ...(experiment.transferred ? { transferred: experiment.transferred } : {}),
       ...(newControl ? { retest: reflectorTest
@@ -6292,6 +6298,7 @@ function showObservedCells(shape: Shape, scene: Scene, cells: readonly Cell[], f
 
 export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy>=measuredPhasePolicy,handoff=true): NativeFamily<Proposal> {
   let h=fresh(-1);
+  let controlHolding: Awaited<ReturnType<typeof loadControlHoldingPolicy>> | undefined;
   const family: NativeFamily<Proposal> = {
     id:observedActorCompositionId,
     proposeInGroup(group, o, rows, inputs, remaining, execution) {
@@ -6368,6 +6375,9 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       bindTransferableControlExperiment(scene, h, o);
       const risk = await riskExperimentOffer(scene, h, o, remaining, execution);
       if (risk) {
+        if (risk.experiment?.goal.kind === 'gain_access' && risk.experiment.goal.holder === 'reflector') {
+          controlHolding ??= await loadControlHoldingPolicy();
+        }
         const first = risk.steps[0]!, evidence = [...new Set([o.observation_ref, ...risk.experiment!.basis])];
         if (first.select === undefined) return proposed(o, risk, risk.steps, evidence, h);
         const locus: Point = [first.action.data.x!, first.action.data.y!];
@@ -6639,10 +6649,22 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           i > 0 && experimentTransitionId(route[i - 1]!) === experimentTransitionId(projected));
         const premiseChanged = !!scene && !!following && following.projected.length > 0 && !matchesRiskProjection(scene, h, following);
         const verdict = resolveExperiment({ official: a.levels_completed > b.levels_completed, failed: a.state === 'GAME_OVER', measured: !!scene, matches, test, premiseChanged });
+        const departing = link && prior && prior.actors.find(actor => encode(actor.cell) === link.control);
+        const holder = link && actual ? actual.reflectors.find(site => site === link.control) : undefined;
+        const controlHoldingClaim = controlHolding && link && departing && holder !== undefined && actual
+          && experiment.goal.kind === 'gain_access' && experiment.goal.holder === 'reflector'
+          ? controlHolding({
+            sameLevel: !boundary, matched: verdict.reason === 'measured_target_effect',
+            reflectorHoldsControl: true, controlledPiecesOffControl: !actual.actors.includes(link.control),
+            passageOpenBefore: !!prior && riskPassageOpened(prior, h, link), passageOpenAfter: !!observedGate,
+            holderCell: holder, controlCell: link.control, passageCell: link.passage, departingInk: departing.ink,
+            returnRef: a.observation_ref,
+          }) : undefined;
         const observed = verdict.reason === 'official_progress' ? 'The game recorded the level as complete. Stop testing this arrangement.'
           : verdict.reason === 'contradicted_prediction' ? 'The return contradicts the forecast. End this trial and look for another route.'
           : verdict.reason === 'incomplete_observation' ? 'The tracked pieces could not all be identified. Stop this trial and read the board again.'
           : verdict.reason === 'changed_premise' ? 'The preparation moved as expected. The next transfer has no matching landing outline, so stop this trial and look for another route.'
+          : controlHoldingClaim ? 'End the holding test and prepare the transfers.'
           : observedGate ? experiment.goal.kind === 'gain_access' && experiment.goal.holder === 'reflector'
             ? `The reflector held the mark with both controlled pieces off it. The passage ${prior && riskPassageOpened(prior, h, link!) ? 'stayed open' : 'opened'}. End this test and prepare the transfers.`
             : 'The movable object stayed on the mark and the passage changed to its open appearance. End this test and plan through the opening.'
@@ -6655,7 +6677,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           seal_prefix: verdict.stop || step.select !== undefined || index === p.steps.length - 1,
           reason: h.riskExperiment.transferableControl && projected?.projected.length && verdict.reason === 'verified_preparation'
             ? 'verified_transfer_preparation' : verdict.reason,
-          observed, ...(verdict.stop ? { experimentVerdict: verdict.verdict } : {}) };
+          observed, ...(verdict.stop ? { experimentVerdict: verdict.verdict } : {}),
+          ...(controlHoldingClaim ? { controlHoldingClaim } : {}) };
       }
       if(step.transport){
         const transport = h.transport, before = step.transport.state;
