@@ -5,7 +5,7 @@
       "id": "sic.control.maintains_activation",
       "kind": "observed_semantic_predicate",
       "declared_alternative_refs": ["control_return"],
-      "selection_required_fact_fields": ["predicate_ref", "holder_cell", "control_cell", "passage_cell", "departing_ink", "evidence_ref"],
+      "selection_required_fact_fields": ["predicate_ref", "holder_cell", "control_cell", "passage_cell", "departing_ink", "accent_ink", "evidence_ref"],
       "fact_projections": [
         {
           "id": "sic.control.maintains_activation.observed_handoff",
@@ -23,6 +23,10 @@
             "control_cell": "observed_control_cell",
             "passage_cell": "observed_passage_cell",
             "departing_ink": "observed_departing_ink",
+            "accent_ink": "observed_accent_ink",
+            "pull_source": "observed_pull_source",
+            "pull_actor_destination": "observed_pull_actor_destination",
+            "pull_capability_ref": "observed_pull_capability_ref",
             "evidence_ref": "observed_return_ref"
           }
         }

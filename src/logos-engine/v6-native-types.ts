@@ -103,6 +103,7 @@ export interface NativeAfterResult {
   /** Public verdict when the checked evidence establishes less than the whole projected effect. */
   readonly experimentVerdict?: 'supported' | 'refuted' | 'undecided';
   readonly controlHoldingClaim?: import('./v6-control-language.ts').ControlHoldingClaim;
+  readonly experimentReturn?: import('../sic/experiment-grammar.ts').ExperimentReturn;
 }
 
 export interface NativeBoardFocus {

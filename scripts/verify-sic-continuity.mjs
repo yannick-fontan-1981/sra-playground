@@ -1334,7 +1334,19 @@ export function checkRun(run) {
         assert.equal(claim.evidenceRef, pressure.outcome.observation_ref);
         assert.equal(claim.holder.cell, claim.control);
         assert.notEqual(claim.control, claim.passage);
+        assert.ok(claim.pull?.capabilityRef.includes(':epoch:1:'), 'SS10 L5 should verify the pull onto the control');
         assert.equal(issued.filter(ticket => ticket.outcome?.controlHoldingClaim).length, 1);
+        assert.equal(issued.length, trials.length, 'SS10 L5 has commands outside its two measured experiments');
+        const returns = trials.map(ticket => {
+          const received = ticket.outcome?.experimentReturn;
+          assert.ok(received, 'An experiment command must retain its decision and evidence');
+          assert.equal(received.evidenceRef, ticket.outcome.observation_ref);
+          return received;
+        });
+        assert.equal(new Set(returns.map(received => received.experimentId)).size, 2);
+        assert.deepEqual(returns.filter(received => received.stop).map(received => [received.effect, received.reason]),
+          [['check_holding', 'measured_target_effect'], ['check_destinations', 'official_progress']]);
+        assert.ok(returns.some(received => received.effect === 'check_transfer' && !received.stop));
         assert.ok(pressure.actorPlan.experiment.transferred.some(fact => fact.kind === 'pull' && fact.evidence.includes(':epoch:1:')));
         assert.ok(trials[0]?.actorPlan.experiment.transferred.some(fact => fact.kind === 'weighted_access' && fact.evidence.includes(':epoch:4:')));
         const transfers = trials.filter(ticket => ticket.actorPlan.experiment.projected > 0);

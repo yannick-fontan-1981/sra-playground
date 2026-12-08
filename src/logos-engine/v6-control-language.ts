@@ -5,7 +5,7 @@ import { NativeDrmRegistry, projectDeclaredAlternatives } from './v6-drm-project
 const predicate = 'sic.control.maintains_activation';
 const rule = 'sic.control.maintains_activation.observed_handoff';
 const sourceUnit = `drm.${document.module_id}`;
-const sourceHash = 'b4c783d897f884b326786cce9b4573b1f6abe3561e4dc6b8df12eec954f7245a';
+const sourceHash = '80c1bc0712c851d85197c9f799fbff054793f9a1d4bdfdc71596c779d90aac2c';
 const alternative = 'control_return';
 
 export interface ControlHoldingClaim {
@@ -16,6 +16,8 @@ export interface ControlHoldingClaim {
   readonly control: number;
   readonly passage: number;
   readonly departingInk: number;
+  readonly accentInk: number;
+  readonly pull?: { readonly source: number; readonly actorDestination: number; readonly capabilityRef: string };
   readonly evidenceRef: string;
 }
 
@@ -30,6 +32,8 @@ interface ControlReturn {
   controlCell: number;
   passageCell: number;
   departingInk: number;
+  accentInk: number;
+  pull?: ControlHoldingClaim['pull'];
   returnRef: string;
 }
 
@@ -41,11 +45,21 @@ const ink = (value: unknown): value is number => typeof value === 'number'
 export function readControlHoldingClaim(value: unknown, returnRef: unknown): ControlHoldingClaim | undefined {
   if (!isJsonObject(value) || value.predicate !== predicate || value.rule !== rule || value.source !== sourceUnit
     || typeof returnRef !== 'string' || !returnRef.length || value.evidenceRef !== returnRef) return;
-  const { holder, control, passage, departingInk } = value;
+  const { holder, control, passage, departingInk, accentInk } = value;
   if (!isJsonObject(holder) || holder.kind !== 'reflector' || !cell(control) || holder.cell !== control
-    || !cell(passage) || passage === control || !ink(departingInk)) return;
+    || !cell(passage) || passage === control || !ink(departingInk) || !ink(accentInk)) return;
+  const motion = value.pull;
+  let pull: ControlHoldingClaim['pull'];
+  if (motion !== undefined) {
+    if (!isJsonObject(motion) || !cell(motion.source) || !cell(motion.actorDestination)
+      || typeof motion.capabilityRef !== 'string' || !motion.capabilityRef.length) return;
+    const dx = control % 64 - motion.source % 64, dy = Math.floor(control / 64) - Math.floor(motion.source / 64);
+    if (Math.abs(dx) + Math.abs(dy) !== 1 || motion.actorDestination % 64 !== control % 64 + dx
+      || Math.floor(motion.actorDestination / 64) !== Math.floor(control / 64) + dy) return;
+    pull = { source: motion.source, actorDestination: motion.actorDestination, capabilityRef: motion.capabilityRef };
+  }
   return { predicate, rule, source: sourceUnit, holder: { kind: 'reflector', cell: control },
-    control, passage, departingInk, evidenceRef: returnRef };
+    control, passage, departingInk, accentInk, ...(pull ? { pull } : {}), evidenceRef: returnRef };
 }
 
 let loadedPolicy: Promise<(witness: ControlReturn) => ControlHoldingClaim | undefined> | undefined;
@@ -69,6 +83,10 @@ export function loadControlHoldingPolicy() {
           observed_control_cell: witness.controlCell,
           observed_passage_cell: witness.passageCell,
           observed_departing_ink: witness.departingInk,
+          observed_accent_ink: witness.accentInk,
+          ...(witness.pull ? { observed_pull_source: witness.pull.source,
+            observed_pull_actor_destination: witness.pull.actorDestination,
+            observed_pull_capability_ref: witness.pull.capabilityRef } : {}),
           observed_return_ref: witness.returnRef,
         },
       });
@@ -78,7 +96,9 @@ export function loadControlHoldingPolicy() {
         predicate: facts.predicate_ref, rule, source: source.source_unit,
         holder: { kind: facts.holder_kind, cell: facts.holder_cell },
         control: facts.control_cell, passage: facts.passage_cell,
-        departingInk: facts.departing_ink, evidenceRef: facts.evidence_ref,
+        departingInk: facts.departing_ink, accentInk: facts.accent_ink, evidenceRef: facts.evidence_ref,
+        ...(facts.pull_source !== undefined ? { pull: { source: facts.pull_source,
+          actorDestination: facts.pull_actor_destination, capabilityRef: facts.pull_capability_ref } } : {}),
       }, witness.returnRef);
     };
   })();
