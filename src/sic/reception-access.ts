@@ -64,7 +64,7 @@ function receptionArrival(first: NativeRows, frames: readonly NativeRows[], layo
       && body.request_bbox.every((value, i) => value === requestBox[i]) && inside(targetBox, body.body_bbox));
   });
   if (resolutionCompletion) return { resolutionCompletion,
-    reviewEvidence: 'The winning animation shows the carrier and the shape matching the request together at the marked support.' };
+    reviewEvidence: 'The winning animation shows the controlled piece and the shape matching the request together at the marked support.' };
   const original = geometricComponents(first).find(part => part.bbox.every((coordinate, i) => coordinate === requestBox[i]));
   if (original) {
     const showsRequestAtSupport = (rows: NativeRows) => geometricComponents(rows).some(part => inside(targetBox, part.bbox)
@@ -85,7 +85,7 @@ function receptionArrival(first: NativeRows, frames: readonly NativeRows[], layo
   }
   const arrival = observedCompletionFrame(frames, bounds, occupies);
   return arrival?.frameIndex != null ? { resolutionAnimation: { frameIndex: arrival.frameIndex, bounds },
-    reviewEvidence: 'The carrier is visible on the marked support during the winning animation. The exact reception condition remains open.' } : undefined;
+    reviewEvidence: 'The controlled piece is visible on the marked support during the winning animation. The exact reception condition remains open.' } : undefined;
 }
 
 function carrier(rows: NativeRows, scene: Scene): NativePoint | null {
@@ -118,7 +118,7 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
     const { selected, entries, card } = resolveNavigationPrimitives({ mode, evidence, probe: null,
       interaction: step.hold ? input : null, access: step.hold ? null : input });
     if (!selected) return null;
-    const situation = step.hold ? 'Hold the carrier at the support until a request badge changes'
+    const situation = step.hold ? 'Hold the controlled piece at the support until a request badge changes'
       : local.receipts.length ? 'Keep the observed receipt and travel to another support'
         : 'Approach an active support for one of the outstanding requests';
     const goal = { kind: 'serve_separate_reception_requests', scope: ref.split(':revision:', 1)[0]!,
@@ -129,19 +129,23 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
     const action = { action_ref: step.input, data: {} }, actions = [action];
     const remainingRequests = local.badges.length - local.receipts.length;
     const requests = `${remainingRequests} ${remainingRequests === 1 ? 'request still lacks' : 'requests still lack'} a recorded badge change.`;
-    const activeSupport = `the active support at ${where(step.support)}`;
+    const activeSupport = `the active support at ${boardPixelLocation(...step.support)}`;
     const waitingOnRoute = equal(local.at, step.to);
     const retainedReturn = local.receipts.length ? ' The earlier badge changes should stay visible.' : '';
     const explanation = step.hold ? {
       why: `${requests} The controlled piece is already on ${activeSupport}. This input should keep it there so SIC can check for a badge change.`,
-      expected: `The piece should stay at ${where(step.to)}. Look for a badge to change while it occupies the support.${retainedReturn}`,
+      expected: `The piece should stay at ${boardPixelLocation(...step.to)}. Look for a badge to change while it occupies the support.${retainedReturn}`,
     } : {
       why: `${requests} The shortest route SIC found to ${activeSupport}, which has no recorded receipt, takes ${step.distance === 1 ? 'one command' : `${step.distance} commands`}. ${waitingOnRoute
         ? 'Its first command keeps the piece in place for this turn.' : 'Reaching that support lets SIC test which badge changes there.'}`,
-      expected: `The controlled piece should ${waitingOnRoute ? 'stay at' : 'reach'} ${where(step.to)}.${retainedReturn}`,
+      expected: `The controlled piece should ${waitingOnRoute ? 'stay at' : 'reach'} ${boardPixelLocation(...step.to)}.${retainedReturn}`,
     };
+    const reset = local.lastReset?.ref === ref ? local.lastReset : undefined;
+    const revision = reset ? { observationRef: reset.ref,
+      explanation: `The previous crossing returned to the starting scene. The new route excludes the projected square at ${boardPixelLocation(...reset.excluded)} on turn ${reset.turn}.` } : undefined;
     return { status: 'proposed', kind: family, sequence: local, step, needId: need.id, actions,
-      binding: { observation_ref: ref, level_epoch: local.epoch }, steps: [{ action, expected_after: step.to, resolutionExplanation: explanation }],
+      binding: { observation_ref: ref, level_epoch: local.epoch }, steps: [{ action, expected_after: step.to,
+        resolutionExplanation: { ...explanation, ...(revision ? { revision } : {}) } }],
       sicSituationCard: { strategy: selected.id, need: 'Serve the remaining reception requests', mode, triggerCard: card,
         situation, agenda: entries, evidence, actor: local.visible ? box(local.at, pitch) : null,
         target: box(step.support, pitch), next: box(step.to, pitch),
@@ -382,7 +386,8 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
         const { reset, position } = receptionSequenceReturn(proposal.sequence, proposal.step, second, after.frame_hash);
         const matched = reset ? false : position ? equal(position, proposal.step.to) : null;
         const observed = !reset && position ? proposal.step.hold && matched
-          ? `The carrier stayed on the support at ${where(position)} for another turn.` : `The carrier reached ${where(position)}.` : undefined;
+          ? `The controlled piece stayed on the support at ${boardPixelLocation(...position)} for another turn.`
+          : `The controlled piece is at ${boardPixelLocation(...position)}.` : undefined;
         return { matched, seal_prefix: true, reason: reset ? 'crossing_restored_start'
           : matched ? 'carrier_projection_observed' : 'carrier_position_unconfirmed', ...(observed ? { observed } : {}) };
       }
@@ -428,10 +433,10 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
           if (resolutionCompletion) return { events: [], resolutionCompletion,
             reviewEvidence: heldBefore
               ? 'The controlled piece is on the active support before the last command. The final request badge changes in the animation and the earlier badges keep their confirmed appearance.'
-              : 'The final request badge changed while the carrier occupied the support. The earlier badge changes remained visible.' };
+              : 'The final request badge changed while the controlled piece occupied the support. The earlier badge changes remained visible.' };
           const arrival = observedCompletionFrame(samples, bounds, frame => onSupport(frame, local.layout, step.support));
           if (arrival?.frameIndex != null) return { events: [], resolutionAnimation: { frameIndex: arrival.frameIndex, bounds },
-            reviewEvidence: `The carrier is visible at the active support at ${where(step.support)}. The final badge change remains unverified.` };
+            reviewEvidence: `The controlled piece is visible at the active support at ${boardPixelLocation(...step.support)}. The final badge change remains unverified.` };
           return { events: [] };
         }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
