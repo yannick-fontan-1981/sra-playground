@@ -12,7 +12,7 @@ export type ContactCalibration = { palette: readonly number[]; radius: Scene['ra
   mobileEffect?: { travel: number; diversion: number; refs: readonly string[] } };
 export type ContactDemand = { epoch: number; scene: Scene; world: World; attempted: string[]; refs: string[]; contacts: number; stopped?: true };
 export type ContactChoice = { point: NativePoint; expected: World; intent: 'approach' | 'advance' | 'deliver';
-  receivers?: readonly [Receiver, Receiver] };
+  receivers?: readonly [Receiver, Receiver]; clicksToBothReceivers?: number };
 
 const width = ([l, , r]: NativeBox) => r - l + 1;
 const height = ([, t, , b]: NativeBox) => b - t + 1;
@@ -190,7 +190,7 @@ function deliver(scene: Scene, world: World, attempted: ReadonlySet<string>, sho
       const projected = forecast(scene, node.world, point, goals);
       if (!projected) continue;
       const first: ContactChoice = node.first ?? { point, expected: projected.world, intent: 'deliver', receivers: goals };
-      if (projected.complete) return first;
+      if (projected.complete) return { ...first, clicksToBothReceivers: depth + 1 };
       const id = worldKey(projected.world);
       if (seen.has(id)) continue;
       seen.add(id);

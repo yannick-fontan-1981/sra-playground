@@ -3,7 +3,7 @@ import type { NativeBox, NativeEntity, NativeExecution, NativeFamily, NativeObse
   NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { colorName } from './contact-discoveries.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -11,6 +11,7 @@ import { chooseContactDemand, contactMobileBox, measureContactDemand, observeCon
   type ContactDemand } from './contact-demand.ts';
 import { calibrateMixedMotion, chooseMixedDemand, measureMixedDemand, observeMixedDemand, observedRequestedGlyphs,
   type MixedChoice, type MixedDemand } from './mixed-demand.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 
 export const mergeForDemandId = 'sic_merge_to_meet_visible_demand';
 
@@ -659,6 +660,46 @@ function witnessedMaterialMerge(proposal: Proposal, after: NativeObservation, fr
   return proof ? { ...proof, comparison: 'tracked_sites' as const, focus } : undefined;
 }
 
+function locateContactPiece(point: NativePoint) {
+  return boardPixelLocation(...point);
+}
+
+function describeContactDelivery(local: ContactDemand, choice: ContactChoice) {
+  if (!choice.receivers) return undefined;
+  const [square, mobile] = choice.receivers;
+  const site = (zone: NativeBox) => locateContactPiece([zone[0], zone[1]]);
+  const steps = choice.clicksToBothReceivers;
+  const purpose = steps
+    ? `The modeled route places both pieces inside their receivers together in ${steps} ${steps === 1 ? 'click' : 'clicks'}.`
+    : 'SIC starts the best approach it found based on the distance to the receivers and the route length.';
+  return {
+    why: `Both pieces match the requests. The square is assigned to the receiver beginning at ${site(square.box)}, and the patterned piece to the receiver beginning at ${site(mobile.box)}. ${purpose}`,
+    expected: `Check the square’s center at ${locateContactPiece(choice.expected.square.at)} and the patterned piece’s center at ${locateContactPiece(choice.expected.mobile.at)}. Check how many pieces are fully inside their assigned receivers.`,
+    boardFocus: [
+      { label: 'Square receiver', box: square.box },
+      { label: 'Patterned piece receiver', box: mobile.box },
+      { label: 'Square before the click', box: local.world.square.box },
+      { label: 'Patterned piece before the click', box: contactMobileBox(local.scene, local.world.mobile.at) },
+    ],
+    retainDecisionBoard: true,
+  };
+}
+
+function describeContactReturn(local: ContactDemand, choice: ContactChoice, world: ContactChoice['expected']) {
+  const clearMobile = world.mobile.visible === local.scene.stencil.pixels.length;
+  const square = `The square’s center is at ${locateContactPiece(world.square.at)}.`;
+  const mobile = clearMobile ? `The patterned piece’s center is at ${locateContactPiece(world.mobile.at)}.`
+    : 'The return reveals only part of the tracked pattern, so its exact position remains open.';
+  if (!choice.receivers) return { observed: `${square} ${mobile}` };
+  const squareInside = enclosed(choice.receivers[0].box, world.square.box);
+  const mobileInside = enclosed(choice.receivers[1].box, contactMobileBox(local.scene, world.mobile.at));
+  const arrival = clearMobile ? `${Number(squareInside) + Number(mobileInside)} of 2 pieces are fully inside their assigned receivers.`
+    : squareInside ? 'The square is fully inside its receiver.' : 'The square still has to enter its receiver.';
+  const conforms = same(world.square.at, choice.expected.square.at) && same(world.mobile.at, choice.expected.mobile.at);
+  return { observed: `${square} ${mobile} ${arrival}`,
+    verdict: !clearMobile ? 'undecided' as const : conforms ? 'supported' as const : 'refuted' as const };
+}
+
 export function createSicMergeForDemand(): NativeFamily<Proposal | ContactProposal | MixedProposal> {
   let state: Memory | null = null, transfer: Transfer | null = null;
   let contact: ContactDemand | null = null;
@@ -679,8 +720,8 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
     const situation = delivering ? 'Bring both requested pieces into their receivers during the same return'
       : picked.intent === 'advance' ? 'Let the nearby mobile advance while leaving both bodies outside the click field'
         : 'Bring the square and mobile close enough to test a type change';
-    const why = delivering ? 'Both pieces match their requests. This click uses their projected motion to meet the two receiver conditions together.'
-      : picked.intent === 'advance' ? 'The moving shape can close the gap on its own. The selected point is outside the range that would pull either piece away.'
+    const delivery = describeContactDelivery(local, picked);
+    const why = picked.intent === 'advance' ? 'The moving shape can close the gap on its own. The selected point is outside the range that would pull either piece away.'
         : 'The square still needs to match the request. Bringing the shapes together tests whether contact supplies the missing change.';
     const pointBinding = await ObservedInputDomain.makeLocusWitness(observation, rows, picked.point, { reason: situation, evidence });
     if (!pointBinding) return null;
@@ -693,10 +734,9 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
     return { status: 'proposed', kind: mergeForDemandId, contact: local, contactChoice: picked, needId: need.id,
       binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
       steps: [{ action, point_binding: pointBinding, expected_after: null,
-        resolutionExplanation: { why, expected: delivering
-          ? 'Compare the square and the mobile with their projected positions. Look for both receivers occupied at the same time.'
-          : picked.intent === 'advance' ? 'Look for the mobile to advance while the square stays in place.'
-            : 'Check whether the square and the mobile get close enough for the square to change color or size.' } }],
+        resolutionExplanation: { evidence, ...(delivery ?? { why, expected: picked.intent === 'advance'
+          ? 'Look for the mobile to advance while the square stays in place.'
+          : 'Check whether the square and the mobile get close enough for the square to change color or size.' }) } }],
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
         instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
       sicSituationCard: { strategy, need: 'Prepare the requested square and deliver both pieces together', situation, evidence, mode,
@@ -879,7 +919,7 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
       if (isContactProposal(proposal)) {
         const returned = observeContactDemand(proposal.contact, proposal.contactChoice, after, second);
         const observed = returned?.converted ? 'After the two pieces met, the square changed to a lower rank and the mobile remained visible.'
-          : returned?.confirmed ? 'Both pieces reached the positions predicted for this click.' : undefined;
+          : returned ? describeContactReturn(proposal.contact, proposal.contactChoice, returned.next.world).observed : undefined;
         return { matched: returned?.confirmed ?? false, seal_prefix: true, ...(observed ? { observed } : {}), reason: returned?.converted ? 'contact_lowered_square_rank'
           : returned?.confirmed ? 'both_bodies_remeasured_after_click' : 'contact_or_transport_not_confirmed' };
       }
@@ -914,6 +954,18 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...completion };
         const returned = observeContactDemand(proposal.contact, proposal.contactChoice, after, _second);
         contact = returned?.next ?? { ...proposal.contact, stopped: true };
+        if (returned && !returned.converted && proposal.contactChoice.receivers && !completion) {
+          const world = returned.next.world;
+          const finding = describeContactReturn(proposal.contact, proposal.contactChoice, world);
+          const proof = observedTrackedRegions(frames, _second, [
+            { label: 'Square receiver', box: proposal.contactChoice.receivers[0].box },
+            { label: 'Patterned piece receiver', box: proposal.contactChoice.receivers[1].box },
+            { label: 'Returned square', box: world.square.box },
+            { label: 'Returned patterned piece', box: contactMobileBox(contact.scene, world.mobile.at) },
+          ]);
+          return { events: [], ...(finding.verdict ? { resolutionFinding: { verdict: finding.verdict, observed: finding.observed } } : {}),
+            ...(proof ? { resolutionAnimation: proof } : {}) };
+        }
         return { events: [], ...(returned?.converted
           ? { reviewEvidence: 'The square changed to a lower rank after the encounter and the requested mobile remained visible.' } : {}), ...completion };
       }
