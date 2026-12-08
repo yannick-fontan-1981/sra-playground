@@ -209,13 +209,18 @@ export function visiblePatrols(rows: NativeRows, actor: AlternatingActor, histog
     ? [[candidate.bbox[0], candidate.bbox[1]] as Point] : []);
 }
 
+export function patrolPositionBeforeAdvance(step: PatrolGroupStep, actor: AlternatingActor, frames: readonly NativeRows[]) {
+  const earlier = occupancy(step.positions), destination = box(step.to, actor.size);
+  return frames.findIndex(frame => histogramMatches(alternatingHistogram(frame, destination), actor.histogram)
+    && occupancy(visiblePatrols(frame, actor, step.current.histogram)) === earlier);
+}
+
 export function observePatrolGroup(step: PatrolGroupStep, actor: AlternatingActor, rows: NativeRows,
   frames: readonly NativeRows[], ref: string): PatrolGroupMemory | null {
   const landed = (frame: NativeRows) => histogramMatches(alternatingHistogram(frame, box(step.to, actor.size)), actor.histogram);
   if (!landed(rows)) return null;
   const { current } = step;
-  if (!current.evidence.length && !frames.some(frame => landed(frame)
-    && occupancy(visiblePatrols(frame, actor, current.histogram)) === occupancy(step.positions))) return null;
+  if (!current.evidence.length && patrolPositionBeforeAdvance(step, actor, frames) < 0) return null;
   const observed = occupancy(visiblePatrols(rows, actor, current.histogram));
   const guarded = current.guardedRoute;
   const occluded = new Set(guarded?.guards.filter(guard =>

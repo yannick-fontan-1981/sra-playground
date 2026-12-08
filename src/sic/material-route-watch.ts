@@ -96,5 +96,5 @@ export function observeGuardWatch(step: GuardWatchStep, actor: AlternatingActor,
   }
   return { watch: { body: step.body, target: step.target, evidence: [...step.evidence.slice(-4), ref],
     ...(following ? { following } : {}) },
-    reason: moved ? 'guard_movement_observed' : changedMark ? 'guard_marker_changed_in_place' : 'guard_remained_in_place' };
+    position, reason: moved ? 'guard_movement_observed' : changedMark ? 'guard_marker_changed_in_place' : 'guard_remained_in_place' };
 }
