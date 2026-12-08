@@ -264,6 +264,9 @@ export function createSicVerifyMarkedLattice(family = verifyMarkedLatticeId): Na
         const { patrol, rendezvous } = proposal;
         const result = assessRendezvous(patrol, rendezvous, second);
         const where = result.observed?.moving ? ` The moving marker is now at ${site(result.observed.moving)}.` : '';
+        const predicted = rendezvous.timing?.markerNext, nextMarker = result.observed?.moving;
+        const timing = predicted && nextMarker && (predicted[0] !== nextMarker[0] || predicted[1] !== nextMarker[1])
+          ? `${result.kind === 'contradicted' ? where : ''} The cycle forecast ${site(predicted)} for this turn. SIC checks the timing again from the return.` : '';
         const observed = result.kind === 'moved' ? `The cursor reached ${site(rendezvous.landing!)} and the counter stayed the same.` + where
           : result.kind === 'acquired' ? `A counter slot filled at contact. The counter now shows ${filled(patrol.initialCounter, result.observed!.counter)} of ${patrol.scene.counter.length}.`
             : result.kind === 'prepared' ? 'One preparation indicator is active and the counter stayed the same. The next press can test whether continued contact fills a slot.'
@@ -271,7 +274,7 @@ export function createSicVerifyMarkedLattice(family = verifyMarkedLatticeId): Na
                 : result.kind === 'tested' ? 'Contact left the counter unchanged and no preparation was observed.' + where
                   : 'The return did not preserve the predicted cursor and counter state. The timing needs a new check.';
         return { matched: result.kind === 'tested' ? null : result.kind !== 'contradicted', seal_prefix: true,
-          reason: `marker_rendezvous_${result.kind}`, observed };
+          reason: `marker_rendezvous_${result.kind}`, observed: observed + timing };
       }
       if (isFieldProposal(proposal)) {
         const leg = proposal.step.walk?.legs[index];
@@ -420,16 +423,31 @@ async function rendezvousProposal(observation: Parameters<NativeFamily['propose'
   const id = `marked-lattice:${need.id}`, actions = [step.command];
   const box = ([x, y]: NativePoint, radius: number): NativeBox => [x - radius, y - radius, x + radius, y + radius];
   const tail = patrol.history.at(-1);
+  const turns = (count: number) => `${count} ${count === 1 ? 'turn' : 'turns'}`;
+  const timing = step.timing;
+  const contactWindow = timing && (timing.turns === 0
+    ? `The cursor and marker are at ${site(step.target)}. The recorded cycle predicts the marker will stay there through the next turn.`
+    : `The recorded cycle predicts the marker will be at ${site(step.target)} in ${turns(timing.turns)} and stay there on the following turn. The selected route reaches it in time.`);
+  const comparison = timing?.fixedTurns === undefined ? ''
+    : ` The nearest untested fixed marker takes ${turns(timing.fixedTurns)} to reach.`;
+  const primaryEvidence = timing ? patrol.evidence.at(-1) : undefined;
+  const radius = (patrol.scene.size - 1) / 2;
+  const focus = [{ label: 'Projected contact square', box: box(step.target, radius) }];
+  if (tail && site(tail) !== site(step.target)) focus.push({ label: 'Moving marker before the turn', box: box(tail, radius) });
   const why = step.finish ? 'The preparation indicator is still active and the cursor is in contact. Repeat the press before the contact ends.'
     : step.kind === 'observe' ? 'The recorded positions have yet to establish a cycle. Keep the cursor still for one more observation.'
-      : step.kind === 'mobile' ? `The recorded cycle predicts a pause at ${site(step.target)} that gives time for contact.`
+      : step.kind === 'mobile' ? (contactWindow ?? `The recorded cycle predicts a pause at ${site(step.target)} that gives time for contact.`) + comparison
         : `The fixed marker at ${site(step.target)} is an available test. Check what contact does before looking for another marker.`;
-  const expected = step.landing ? `Check the cursor at ${site(step.landing)} and track the next position of the moving marker.`
+  const markerForecast = timing ? `The next marker position should be ${site(timing.markerNext)}.` : 'Track the next position of the moving marker.';
+  const expected = step.landing ? `Check the cursor at ${site(step.landing)}. ${markerForecast}`
     : step.finish ? 'Check whether a counter slot fills while the two pieces remain in contact.'
       : step.kind === 'observe' ? 'Record where the moving marker appears on the next turn.'
-        : 'Compare the preparation indicator and counter while the cursor stays over the contact site.';
+        : timing && timing.turns > 0 ? `Check that the cursor stays at ${site(step.at)}. ${markerForecast}`
+          : 'Compare the preparation indicator and counter while the cursor stays over the contact site.';
   return { status: 'proposed', kind: verifyMarkedLatticeId, actions, patrol, rendezvous: step, needId: need.id,
-    steps: [{ action: step.command, expected_after: step.landing, resolutionExplanation: { why, expected } }],
+    steps: [{ action: step.command, expected_after: step.landing, resolutionExplanation: { why, expected,
+      ...(timing ? { evidence, boardFocus: focus, retainDecisionBoard: true } : {}),
+      ...(primaryEvidence ? { primaryEvidence } : {}) } }],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
     sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
       instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },

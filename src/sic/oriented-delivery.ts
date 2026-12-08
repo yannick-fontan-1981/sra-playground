@@ -44,6 +44,7 @@ type TransferRoute = { part: NativePoint; contact: NativePoint; landing: NativeP
 type ComparedRoutes<Route> = Route & { count: number; alternatives: readonly Route[] };
 type Step = { input: string; intent: Intent; prediction: Move | null; target: NativePoint | null; waitForTransport?: true;
   intercept?: true;
+  rendezvous?: { carrier: NativePoint; contact: NativePoint; part: NativePoint; turn: number };
   interceptApproach?: { stance: NativePoint; forecastTurns?: number };
   route?: Motion[]; delivery?: ComparedRoutes<DeliveryRoute>;
   transfer?: ComparedRoutes<TransferRoute & { moves: number }> };
@@ -58,6 +59,7 @@ type Proposal = NativeProposal & { local: State; scene: Scene; step: Step; needI
 
 const labels = { ACTION1: [0, -1], ACTION2: [0, 1], ACTION3: [-1, 0], ACTION4: [1, 0] } as const;
 const sectorInterceptionRange = 8;
+const rendezvousWaitLimit = 2;
 const add = ([x, y]: NativePoint, [u, v]: NativePoint): NativePoint => [x + u, y + v];
 const sub = ([x, y]: NativePoint, [u, v]: NativePoint): NativePoint => [x - u, y - v];
 const key = (p: NativePoint) => p.join(',');
@@ -91,6 +93,14 @@ function deliveryMovement(scene: Scene, motion: Move | null) {
   const position = same(scene.pose, motion.pose) ? 'stay at' : 'reach';
   const pose = `The controlled piece should ${position} ${landing}${Math.abs(x) + Math.abs(y) === 1 ? ` facing ${facing}` : ''}.`;
   return motion.cargo ? `${pose} The attached part should follow to ${deliveryPosition(motion.cargo)}.` : pose;
+}
+
+function rendezvousFocus(geometry: Geometry, peer: NonNullable<Step['rendezvous']>): NativeBoardFocus[] {
+  return [
+    { label: 'Other moving piece before waiting', box: tileBox(geometry, peer.carrier) },
+    { label: 'Open contact square', box: tileBox(geometry, peer.contact) },
+    { label: 'Part left on the handoff tile', box: tileBox(geometry, peer.part) },
+  ];
 }
 
 function contactForecastDue(step: Step, index: number): NativePoint | null {
@@ -152,6 +162,14 @@ function explainDeliveryChoice(local: State, scene: Scene, step: Step, index: nu
     }
     return `The route ends at ${stance}, facing the other moving piece at ${target}. From there SIC can test contact and see whether it clears the delivery route.`;
   }
+  if (step.rendezvous) {
+    const { carrier, contact, part, turn } = step.rendezvous;
+    const departure = turn === 1
+      ? `The part at ${deliveryPosition(part)} is still on the handoff tile.`
+      : 'SIC can wait once more from the same position.';
+    return `${departure} The other moving piece is one square from the open contact at ${deliveryPosition(contact)}. `
+      + `Wait to see whether it moves there from ${deliveryPosition(carrier)}. SIC allows up to ${rendezvousWaitLimit} waits here. This is wait ${turn}.`;
+  }
   if (step.waitForTransport) {
     const moving = step.prediction && !same(step.prediction.pose, scene.pose);
     if (moving) return 'The controlled carrier can move to a free square while the next delivery depends on another carrier. This turn tests whether that delivery advances.';
@@ -159,7 +177,7 @@ function explainDeliveryChoice(local: State, scene: Scene, step: Step, index: nu
     return knownPart ? `An earlier turn showed another carrier moving the part now at ${deliveryPosition(knownPart.box)}. Give it a turn and check whether that part advances.`
       : 'Waiting holds the carrier’s position and gives the other carriers a turn. This tests whether a delivery advances from the current arrangement.';
   }
-  if (step.intercept) return 'The other carrier is directly in front. A contact here tests whether it can be removed from the delivery route.';
+  if (step.intercept && step.target) return `The other moving piece is directly in front at ${deliveryPosition(step.target)}. Contact tests whether it can be removed from the delivery route.`;
   if (step.transfer) {
     const { part, contact, landing, handoff, count, moves } = step.transfer;
     const destination = handoff ? `the handoff tile at ${deliveryPosition(landing)}` : `the receiving cell at ${deliveryPosition(landing)}`;
@@ -412,6 +430,26 @@ function carrierForms(rows: NativeRows, geometry: Geometry, ink: number) {
       value === (inset && (y === 0 || x === 0 || y === pitch - 1 || x === pitch - 1) ? rim : ink)));
     return matches ? [{ point, inset }] : [];
   });
+}
+
+function rendezvousReturn(local: State, peer: NonNullable<Step['rendezvous']>, rows: NativeRows, frames: readonly NativeRows[]) {
+  const { geometry, interference } = local;
+  if (!interference) return undefined;
+  const forms = carrierForms(rows, geometry, interference.ink);
+  const actual = forms.length === 1 ? forms[0] : undefined;
+  const contact = deliveryPosition(peer.contact);
+  const observed = !actual ? `The return did not give a unique position for the other moving piece. Contact at ${contact} remains unverified.`
+    : same(actual.point, peer.contact)
+      ? `The other moving piece reached ${contact}. ${actual.inset
+        ? 'Its visible outline now supports a contact test.' : 'SIC can check which input reaches it here.'}`
+      : same(actual.point, peer.carrier) ? `The other moving piece stayed at ${deliveryPosition(peer.carrier)}.`
+        : `The other moving piece moved to ${deliveryPosition(actual.point)}. SIC was watching ${contact}.`;
+  const focus = rendezvousFocus(geometry, peer);
+  if (actual && !same(actual.point, peer.carrier) && !same(actual.point, peer.contact)) {
+    focus.push({ label: 'Other moving piece after waiting', box: tileBox(geometry, actual.point) });
+  }
+  const resolutionAnimation = observedTrackedRegions(frames, rows, focus);
+  return { observed, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
 }
 
 function contactForecastReturn(geometry: Geometry, ink: number, target: NativePoint, before: NativeRows, after: NativeRows) {
@@ -743,13 +781,15 @@ function planInterception(local: State, scene: Scene, rows: NativeRows, commands
     return input ? { input, intent: 'motion', prediction: { pose: scene.pose, face: scene.face, cargo: null }, target } : null;
   }
   const floor = deliveryFloor(local.geometry, scene, rows);
-  const deposited = local.transferEvidence && Object.hasOwn(scene.boxes, key(local.transferEvidence.part));
+  const deposited = local.transferEvidence;
   const difference = sub(ahead, target);
-  if (deposited && !carrier.inset && Math.abs(difference[0]) + Math.abs(difference[1]) === 1
-    && floor.has(key(ahead)) && !Object.hasOwn(scene.boxes, key(ahead)) && (local.rendezvousWaits ?? 0) < 2) {
+  const waits = local.rendezvousWaits ?? 0;
+  if (deposited && Object.hasOwn(scene.boxes, key(deposited.part))
+    && !carrier.inset && Math.abs(difference[0]) + Math.abs(difference[1]) === 1
+    && floor.has(key(ahead)) && !Object.hasOwn(scene.boxes, key(ahead)) && waits < rendezvousWaitLimit) {
     // Observe a settling turn and a possible approach before choosing a different position.
     return { input: 'ACTION5', intent: 'motion', prediction: { pose: scene.pose, face: scene.face, cargo: null }, target: ahead,
-      waitForTransport: true };
+      waitForTransport: true, rendezvous: { carrier: target, contact: ahead, part: deposited.part, turn: waits + 1 } };
   }
   const fixed = new Set([...positions(scene), target].map(key));
   const route = shortest({ pose: scene.pose, face: scene.face, cargo: null }, fixed, floor,
@@ -1481,6 +1521,9 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
         && (!same(step.target, priorContact.expected) || (step.interceptApproach?.forecastTurns ?? 0) > 1);
       const revision = (priorContact ? revisedContact : step.delivery || step.transfer || step.route?.length) ? priorRevision : undefined;
       const deliveryMotionRef = step.intent === 'motion' && step.delivery ? local.ownTransportRef : undefined;
+      const rendezvousRef = step.rendezvous
+        ? (step.rendezvous.turn > 1 ? local.refs.at(-1) : local.transferEvidence?.ref)
+        : step.intercept ? local.interference?.ref : undefined;
       const evidence: [string, ...string[]] = [ref, ...new Set([...local.refs, local.sharedEvidence, local.interference?.ref, local.interceptionRef, parallel?.ref,
         local.transferEvidence?.ref, deliveryMotionRef,
         ...(relay?.evidence ?? []), ...reserved.flatMap(item => item.sources), ...(local.transportCouplings ?? []).flatMap(role => role.sources),
@@ -1577,7 +1620,9 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
           } else if (walkStep && !peerGuard && Object.keys(walkStep.after.boxes).length > Number(!!walkStep.cargoAfter)) {
             partsForecast = ' Parts outside the move should keep their positions and borders.';
           }
-          const expected = step.intercept
+          const expected = step.rendezvous
+            ? `${deliveryMovement(origin, motion)} Check whether the other moving piece reaches the open square at ${deliveryPosition(step.rendezvous.contact)}.`
+            : step.intercept
             ? 'Check whether the other moving piece leaves the contact square while the controlled piece keeps its position and facing.'
             : due ? `${deliveryMovement(origin, motion)} Check whether the other moving piece is visible at the contact square at ${deliveryPosition(due)} this turn.`
             : step.waitForTransport ? `${deliveryMovement(origin, motion)} ${step.interceptApproach && step.target
@@ -1602,8 +1647,9 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
               ? [{ label: 'Proposed receiving cell', box: tileBox(geometry, delivery.receiver) }] : []),
           ] : [];
           return { action, expected_after, resolutionExplanation: { why, expected, evidence,
-            ...(transportRef ? { primaryEvidence: transportRef } : {}),
+            ...(transportRef || rendezvousRef ? { primaryEvidence: transportRef ?? rendezvousRef } : {}),
             ...(deliveryFocus.length ? { boardFocus: deliveryFocus, retainDecisionBoard: true } : {}),
+            ...(step.rendezvous ? { boardFocus: rendezvousFocus(geometry, step.rendezvous), retainDecisionBoard: true } : {}),
             ...(index === 0 && revision ? { revision: { ...revision,
               explanation: `${revision.explanation} SIC recalculated the route from the returned board.` } } : {}),
             ...(alternatives.length ? { alternatives } : {}) } };
@@ -1897,8 +1943,14 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
       if (!next.held && changed.length === 1 && changed[0] === key(ahead)) next.invitation = ahead;
       state = next;
       const motionAlreadyReported = !walk && !(local.sharedEvidence && step.intent !== 'motion');
-      return completion ?? returnWithDivergence(transportMeasurement
-        ?? deliveryReturn(local, step, old, scene, next.held, external.shifts.length, motionAlreadyReported));
+      const returned = transportMeasurement ?? deliveryReturn(local, step, old, scene, next.held, external.shifts.length, motionAlreadyReported);
+      if (step.rendezvous && !completion) {
+        const review = rendezvousReturn(local, step.rendezvous, second, frames);
+        if (review) return returnWithDivergence({ ...returned,
+          reviewEvidence: [returned.reviewEvidence, review.observed].filter(Boolean).join(' '),
+          ...(review.resolutionAnimation ? { resolutionAnimation: review.resolutionAnimation } : {}) });
+      }
+      return completion ?? returnWithDivergence(returned);
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },

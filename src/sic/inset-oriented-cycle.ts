@@ -169,7 +169,7 @@ export function chooseOrientedCycleStep(rows: NativeRows, state: OrientedCycleSt
           return charge >= 0 && !(flight.spent & (1 << charge)) && next.length < reserve;
         });
         if (site.wanted && agrees(flight.glyph, site.wanted) && canRecharge) {
-          finishing = { ...first, distance, budget: { nextSteps: first.distance, end: 'exit', refills: flight.refills ?? [] } };
+          finishing = { ...first, distance, budget: { nextSteps: first.distance, end: 'exit', endAt: site.point, refills: flight.refills ?? [] } };
           finishCost = distance;
         }
         continue;
@@ -182,7 +182,7 @@ export function chooseOrientedCycleStep(rows: NativeRows, state: OrientedCycleSt
       const unresolved = requests.some(({ wanted }) => site.purpose === 'test_color' && flight.glyph.ink !== wanted.ink
         || site.purpose === 'test_shape' && flight.glyph.mask !== wanted.mask);
       if (!after && unresolved && distance < probeCost && 2 * leg.length < flight.units) {
-        probe = { ...first, distance, budget: { nextSteps: first.distance, end: 'station_test', refills: refills ?? [] } };
+        probe = { ...first, distance, budget: { nextSteps: first.distance, end: 'station_test', endAt: site.point, refills: refills ?? [] } };
         probeCost = distance;
       }
     }

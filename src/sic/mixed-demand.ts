@@ -14,7 +14,9 @@ export type MixedDemand = { epoch: number; layout: Layout; glyphWasCentered?: tr
 type Intent = 'produce_square' | 'produce_glyph' | 'gather_pair' | 'redirect_contact' | 'deliver_square' | 'deliver_glyph';
 export type MixedChoice = { point: NativePoint; intent: Intent; focus: Item[]; receiver?: NativeBox; attempt: string;
   squares: number; glyphs: number; inputs: number; target: NativePoint;
-  output?: { ink: number; count: number }; joint?: { anchors: number[]; mobileAffected: boolean } };
+  output?: { ink: number; count: number }; joint?: {
+    anchors: number[]; affected: boolean[]; pieces: Item[]; mobileAffected: boolean; receiverTurns?: number;
+  } };
 
 const width = ([l, , r]: NativeBox) => r - l + 1;
 const height = ([, t, , b]: NativeBox) => b - t + 1;
@@ -202,7 +204,8 @@ export function chooseMixedDemand(observation: NativeObservation, rows: NativeRo
       const choice: MixedChoice = { point: plan.point, intent: focus.stamp ? 'deliver_glyph' : 'deliver_square', focus: [focus],
         target: [plan.anchors[2 * focusIndex]!, plan.anchors[2 * focusIndex + 1]!],
         attempt: key + '>' + plan.point.join(','), squares: squares.length, glyphs: requested.length, inputs: 0,
-        joint: { anchors: plan.anchors, mobileAffected: plan.affected.at(-1) ?? false } };
+        joint: { anchors: plan.anchors, affected: plan.affected, pieces, mobileAffected: plan.affected.at(-1) ?? false,
+          ...(plan.receiverTurns === undefined ? {} : { receiverTurns: plan.receiverTurns }) } };
       return { local, choice };
     }
   }
@@ -283,9 +286,11 @@ export function observeMixedDemand(local: MixedDemand, choice: MixedChoice, obse
   const next: MixedDemand = { ...local, refs: [...local.refs.slice(-6), observation.observation_ref],
     attempts: [...local.attempts.slice(-63), choice.attempt] };
   if (choice.joint && local.layout.requirements) {
-    const anchors = [...requestedStock(stock, local.layout.requirements), ...requested].flatMap(piece => motionAnchor(piece.box));
+    const pieces = [...requestedStock(stock, local.layout.requirements), ...requested];
+    const anchors = pieces.flatMap(piece => motionAnchor(piece.box));
     const matched = anchors.length === choice.joint.anchors.length && anchors.every((axis, i) => axis === choice.joint!.anchors[i]);
-    return { matched, reason: matched ? 'joint_delivery_projection_confirmed' : 'joint_delivery_projection_refuted', local: next };
+    return { matched, reason: matched ? 'joint_delivery_projection_confirmed' : 'joint_delivery_projection_refuted', local: next,
+      jointObservation: { pieces, anchors } };
   }
   const before = choice.focus[0]!, anchor = center(before.box), { target } = choice;
   const candidates = (before.stamp ? mobs : stock).filter(p => p.ink === before.ink && width(p.box) === width(before.box)

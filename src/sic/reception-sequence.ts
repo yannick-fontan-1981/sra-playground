@@ -1,6 +1,7 @@
 import { measureReceptionLayout, receptionServiceCarriers } from '../logos-engine/v6-reception-service-observation.ts';
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { receptionRequestTiles, type ReceptionMemory } from './reception-activation.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 
 type Support = { anchor: NativePoint; color: number };
 type Layout = { box: NativeBox; pitch: number; cells: NativePoint[]; background: number; support_candidates: Support[]; requests: NativeBox[] };
@@ -11,6 +12,7 @@ export type ReceptionSequence = {
   inactiveEntry?: { hash: string; at: NativePoint };
   badges: Badge[]; supports: NativePoint[]; walls: string[]; blocked: string[]; failures: string[]; exhausted: string[];
   receipts: Receipt[]; tick: number; waits: number; target: NativePoint | null; evidence: string[];
+  lastReset?: { ref: string; excluded: NativePoint; turn: number };
 };
 export type ReceptionSequenceStep = { input: string; to: NativePoint; support: NativePoint }
   & ({ hold: true; distance?: never } | { hold: false; distance: number });
@@ -110,8 +112,9 @@ export function recordReceptionSequence(state: ReceptionSequence, step: Receptio
   const tick = state.tick + 1, evidence = [...state.evidence.slice(-5), ref];
   const restart = state.inactiveEntry?.hash === frameHash ? state.inactiveEntry.at : state.start;
   if (reset) return { next: { ...state, tick: 0, at: restart, visible: true, receipts: [], exhausted: [], waits: 0, target: null,
-    failures: [...state.failures, `${tick}/${key(step.to)}`], evidence },
-    evidence: 'The crossing returned the carrier to the starting scene. Try a different position at that time.' };
+    failures: [...state.failures, `${tick}/${key(step.to)}`], evidence,
+    lastReset: { ref, excluded: step.to, turn: tick } },
+    evidence: `The board returned to the starting scene. On turn ${tick}, SIC had projected a landing at ${boardPixelLocation(...step.to)}. The route search will exclude that position at that turn.` };
 
   const { readings, receipts: retained, changed: newBadges } = receptionBadgesAtReturn(state, rows);
   const receipts = retained.map(receipt => receipt.confirmed ? receipt : { ...receipt, confirmed: true });
@@ -127,6 +130,6 @@ export function recordReceptionSequence(state: ReceptionSequence, step: Receptio
   const exhausted = waits >= 32 && !acquired ? [...state.exhausted, key(step.support)] : state.exhausted;
   const confirmed = receipts.some(receipt => receipt.confirmed && state.receipts.some(old => old.badge === receipt.badge && !old.confirmed));
   return { next: { ...state, tick, at: position ?? step.to, visible: !!position, target: step.support, waits, receipts, blocked, exhausted, evidence },
-    ...(acquired ? { evidence: 'One request badge changed while the carrier occupied the support.' }
+    ...(acquired ? { evidence: 'One request badge changed while the controlled piece occupied the support.' }
       : confirmed ? { evidence: 'The changed request badge persisted after the next command.' } : {}) };
 }

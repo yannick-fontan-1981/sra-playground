@@ -23,12 +23,17 @@ test('the same contact site permits preparation and completion at different phas
   const open = nextRendezvousStep(field, rows, inputs, 10);
   assert.equal(open?.command.action_ref, 'ACTION5');
   assert.equal(open?.window, true);
+  assert.equal(open?.timing?.turns, 0);
+  assert.deepEqual(open?.timing?.markerNext, at);
+  assert.equal(Object.hasOwn(open?.timing ?? {}, 'fixedTurns'), false);
 
   const closing = { ...field, cycle: { ...field.cycle!, phase: 2 } };
   const later = nextRendezvousStep(closing, rows, inputs, 10);
   assert.ok(later);
   assert.deepEqual(later.target, at);
   assert.equal(later.window, undefined);
+  assert.equal(later.timing?.turns, 4);
+  assert.deepEqual(later.timing?.markerNext, [14, 4]);
 
   rows[15]![2] = 0;
   const finish = nextRendezvousStep({ ...closing, prepared: { at, kind: 'mobile' } }, rows, inputs, 10);

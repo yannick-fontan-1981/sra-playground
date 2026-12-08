@@ -10,7 +10,8 @@ export type RendezvousField = { epoch: number; scene: Scene; at: NativePoint; hi
   initialCounter: string[]; counter: string[]; initialPreparation: string[];
   prepared: { at: NativePoint; kind: 'fixed' | 'mobile' } | null; mobileAcquired?: true };
 export type RendezvousStep = { command: NativeCommand; landing: NativePoint | null; at: NativePoint;
-  target: NativePoint; kind: 'fixed' | 'mobile' | 'observe'; finish?: true; window?: true };
+  target: NativePoint; kind: 'fixed' | 'mobile' | 'observe'; finish?: true; window?: true;
+  timing?: { turns: number; markerNext: NativePoint; fixedTurns?: number } };
 type Readout = { at: NativePoint; moving: NativePoint | null; counter: string[]; prepared: number };
 type Return = { kind: 'moved' | 'waited' | 'tested' | 'prepared' | 'acquired' | 'contradicted'; observed: Readout | null };
 const key = (point: NativePoint) => point.join(',');
@@ -142,7 +143,10 @@ export function nextRendezvousStep(field: RendezvousField, rows: NativeRows, inp
   const mobile = mobileRoute && (!staticRoute || mobileRoute.depth < staticRoute.depth);
   const selected = mobile ? mobileRoute : staticRoute;
   if (selected && selected.depth + 2 <= remaining) return { ...(selected.first ?? { command: press, landing: null }),
-    at: field.at, target: selected.at, kind: mobile ? 'mobile' : 'fixed', ...(mobile && selected.depth === 0 ? { window: true } : {}) };
+    at: field.at, target: selected.at, kind: mobile ? 'mobile' : 'fixed',
+    ...(mobile && selected.depth === 0 ? { window: true } : {}),
+    ...(mobile && cycle ? { timing: { turns: selected.depth, markerNext: cycle.positions[(cycle.phase + 1) % cycle.positions.length]!,
+      ...(staticRoute ? { fixedTurns: staticRoute.depth } : {}) } } : {}) };
   return !cycle && current.moving && remaining > 1 ? { command: press, landing: null, at: field.at, target: current.moving, kind: 'observe' } : null;
 }
 

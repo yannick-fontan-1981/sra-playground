@@ -145,7 +145,7 @@ export function chooseCompositeCycleStep(rows: NativeRows, state: CompositeCycle
       if (purpose === 'exit' || (purpose && reserve > 0 && canLeave(step, reserve, nextSpent))) {
         const charging = first.charge >= 0;
         return { ...first, purpose: charging ? 'recharge' : purpose, target: charging ? first.step : step, units, distance,
-          budget: { nextSteps: charging ? 1 : distance, end: purpose === 'exit' ? 'exit' : 'station_contact', refills: refills ?? [] },
+          budget: { nextSteps: charging ? 1 : distance, end: purpose === 'exit' ? 'exit' : 'station_contact', endAt: step, refills: refills ?? [] },
           walk: item.walk };
       }
       if (stops.has(signature) || reserve <= 0) continue;
