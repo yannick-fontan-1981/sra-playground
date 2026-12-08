@@ -28,7 +28,7 @@ import {chooseRelativePlan,relativeReceipt} from './relative-motion-plan.ts';
 import type { ConfigurationMemory } from './configuration-trials.ts';
 import { explainConfigurationTrial, reviewConfigurationTrial } from './configuration-trial-explanation.ts';
 import { explainPreparedControl, reviewPreparedControl, showMechanismComparison, showPreparedControlReturn } from './prepared-control-explanation.ts';
-import { showMobilityReturn } from './test-mechanism-mobility.ts';
+import { mobilityPartColor, showMobilityReturn } from './test-mechanism-mobility.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type {
   NativeFamily,
@@ -335,15 +335,23 @@ function preparedExplanation(experiment: Experiment, configurations: Configurati
     const best = mobility.sites[0];
     const location = best && previewPosition(best.at);
     const peers = mobility.sites.length - 1;
-    const reason = best && best.priorMove !== null
-      ? `The part at ${location} has moved before, so SIC tests an unused control from this arrangement.`
-      : best?.contact
-        ? `The part at ${location} is within one measured move, so SIC tests an unused control from here.`
-        : 'Nearby parts have stayed in place so far. SIC tests an unused control to see whether any can be moved.';
+    const input = observedCommandLabel(mobility.op) ?? 'This control';
+    const color = best && mobilityPartColor(best, o);
+    const part = color ? `the ${color} part` : 'the part';
+    const tie = (mobility.selection?.tied ?? 0) > 1 ? ' It is first in the input order among the equally ranked options.' : '';
+    const reason = mobility.selection?.repeatedInput
+      ? `${input} moved a matching part before. Try it from this arrangement to see whether it moves ${part} at ${location}.`
+      : best && best.priorMove !== null
+        ? `A part with the same visible shape moved before. Test whether ${input} moves ${part} at ${location} from this arrangement.`
+        : best?.contact
+          ? `The part at ${location} is one measured step away. Test ${input} from here to see whether it affects ${part}.`
+          : `${input} remains untested from this arrangement.${mobility.selection?.withoutMeasuredDirection
+            ? ' It has no measured walking direction, so SIC checks whether it affects the nearby parts.'
+            : ' SIC checks whether it changes the positions of the nearby parts.'}`;
     const expected = !location ? 'Compare the tracked parts with their starting positions.'
       : !peers ? `Check whether the part at ${location} remains there after the command.`
         : `Compare the part at ${location} and ${peers} other tracked ${peers === 1 ? 'part' : 'parts'} with their starting positions.`;
-    return { why: `${previous} ${reason}`, expected, mode: 'measurement' };
+    return { why: `${previous} ${reason}${tie}`, expected, mode: 'measurement' };
   }
   const unread = experiment.unreadIndicator;
   if (unread) {
@@ -437,7 +445,7 @@ function preparedExplanation(experiment: Experiment, configurations: Configurati
   return undefined;
 }
 
-function measuredPreparationFinding(outcome: Outcome): import('../logos-engine/v6-native-types.ts').NativeRecordResult['resolutionFinding'] {
+function measuredPreparationFinding(outcome: Outcome, before: NativeObservation): import('../logos-engine/v6-native-types.ts').NativeRecordResult['resolutionFinding'] {
   const mechanism = outcome.mechanism;
   if (mechanism && !mechanism.won) {
     const { before, actual, premise, matched, stage, trial } = mechanism;
@@ -472,10 +480,12 @@ function measuredPreparationFinding(outcome: Outcome): import('../logos-engine/v
       const stationary = mobility.outcomes.filter(part => part.status === 'still').length;
       const known = stationary === 1 ? 'One tracked part stayed in place. '
         : stationary > 1 ? `${stationary} tracked parts stayed in place. ` : '';
+      const color = mobilityPartColor(observed, before);
+      const part = color ? `the ${color} part` : 'the part';
       const reason = observed.matchingCount !== observed.previousCount
-        ? `The number of matching shapes changed from ${observed.previousCount} to ${observed.matchingCount}.`
-        : 'The other matching shapes could not be located in their earlier positions.';
-      return { verdict: 'undecided', observed: `${known}SIC could not follow the part that started at ${previewPosition(observed.at)}. ${reason}` };
+        ? `Across the tracked board, the count of parts with its color and outline changed from ${observed.previousCount} to ${observed.matchingCount}. The comparison accepts rotated or reflected copies.`
+        : 'The same number of parts with its color and outline are visible, but the return leaves their individual positions uncertain.';
+      return { verdict: 'undecided', observed: `${known}SIC could not follow ${part} from ${previewPosition(observed.at)}. ${reason}` };
     }
     return { verdict: 'undecided', observed: 'The return did not identify a moved part among the candidates.' };
   }
@@ -1138,7 +1148,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const localFinding = outcome && trial.localCapacity && a.level_epoch === b.level_epoch
         && a.state === b.state && a.levels_completed === b.levels_completed ? localComparisonFindings[outcome.result] : undefined;
       const returnFinding = outcome && a.level_epoch === b.level_epoch && a.state === b.state && a.levels_completed === b.levels_completed
-        ? reviewPreparedControl(outcome, { before: r, after: n }) ?? measuredPreparationFinding(outcome) : undefined;
+        ? reviewPreparedControl(outcome, { before: r, after: n }) ?? measuredPreparationFinding(outcome, b) : undefined;
       const unresolvedPreview = returnFinding?.verdict === 'undecided' && outcome?.witnessedPreview?.status === 'unobserved'
         ? compareUnobservedPreview(outcome.witnessedPreview.forecast, b, n, frames) : undefined;
       const measuredFinding = returnFinding && unresolvedPreview
@@ -1190,7 +1200,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const returnImage = unresolvedPreview?.resolutionAnimation ?? (!completion && !configurationReview && measuredFinding
         ? showPreparedControlReturn(outcome?.transport, a, n, frames)
           ?? showMechanismComparison(outcome?.mechanism, a, n, frames)
-          ?? (outcome?.mobilityProbe && showMobilityReturn(outcome.mobilityProbe, b, r, n, frames))
+          ?? (outcome?.mobilityProbe && showMobilityReturn(outcome.mobilityProbe, b, a, r, n, frames))
           ?? (outcome?.witnessedPreview && showRefutedPreview(outcome.witnessedPreview, b, a, n, frames)) : undefined)
         ?? selectionImage ?? baselineImage ?? walkingImage;
       return {
