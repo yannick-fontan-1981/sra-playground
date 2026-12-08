@@ -29,7 +29,8 @@ type Timing = { start: number; patrols: number[][]; walls: number[][]; scannedPa
 type StationaryControl = { input: string; at: number; wall: number; before: string; after: string };
 type GuardedHold = { role: StationaryControl; rail: string; period: number; count: number; target: number };
 type CompletedNavigation = { epoch: number; score: number; before: string; after: string; actor: number; tint: number; inputs: string[] };
-type State = { epoch: number; score?: number; grid: Grid; last: Reading; previousObstacle: number | null; motions?: Motion[]; refs: string[]; consecutiveWaits: number; timing?: Timing; completed?: CompletedNavigation; stationary?: StationaryControl };
+type State = { epoch: number; score?: number; grid: Grid; last: Reading; previousObstacle: number | null; motions?: Motion[]; refs: string[]; consecutiveWaits: number; timing?: Timing; completed?: CompletedNavigation; stationary?: StationaryControl;
+  openingSources?: Partial<Record<number, string>> };
 type Choice = { action: NativeCommand; kind: 'pulse' | 'wait' | 'move'; target: number; uncertain: boolean; entry?: number };
 type Walk = { action: string; target: number; entry?: number };
 type Proposal = NativeProposal & { local: State; choice: Choice; walk?: Walk[]; hold?: GuardedHold; exitAfterProbe?: number[]; needId: string };
@@ -523,6 +524,15 @@ export function observeRecalledNavigation({ local, choice }: NonNullable<ReturnT
     refs: [...local.refs.slice(-4), ref], consecutiveWaits: choice.kind === 'wait' ? local.consecutiveWaits + 1 : 0 } };
 }
 
+function noteMeasuredOpenings(local: State, next: Reading, ref: string) {
+  const sources = Object.entries(next.memory).flatMap(([cell, value]) => {
+    const at = Number(cell);
+    return value === 'free' && local.last.memory[at] !== 'free' ? [[at, ref] as const] : [];
+  });
+  if (next.position !== local.last.position && !local.openingSources?.[next.position]) sources.push([next.position, ref]);
+  return sources.length ? { openingSources: { ...local.openingSources, ...Object.fromEntries(sources) } } : {};
+}
+
 function acquireNavigationStep(local: State, choice: Choice, after: NativeObservation,
   second: NativeRows, frames: readonly NativeRows[], beforeRef: string) {
   const next = read(second, local.grid, local.last);
@@ -560,7 +570,7 @@ function acquireNavigationStep(local: State, choice: Choice, after: NativeObserv
     && local.last.memory[heldWall] === 'wall' && visibleStaticWall(second, local.grid, heldWall)
     ? { input: choice.action.action_ref, at: next.position, wall: heldWall,
       before: beforeRef, after: after.observation_ref } : local.stationary;
-  const state: State = { ...local, ...(stationary ? { stationary } : {}), score: after.levels_completed, last: next, previousObstacle: next.obstacle !== local.last.obstacle ? local.last.obstacle : local.previousObstacle,
+  const state: State = { ...local, ...noteMeasuredOpenings(local, next, after.observation_ref), ...(stationary ? { stationary } : {}), score: after.levels_completed, last: next, previousObstacle: next.obstacle !== local.last.obstacle ? local.last.obstacle : local.previousObstacle,
     ...(local.grid.actorPixels ? { motions: track(local.last, next, local.grid, local.motions) } : {}),
     ...(timing ? { timing: { start: timing.start, patrols: updateTracks(reset ? [] : timing.patrols, next.sentries ?? [], local.grid),
       walls: updateTracks(reset ? [] : timing.walls, next.obstacles, local.grid),
@@ -673,7 +683,7 @@ function navigationChoice(proposal: Proposal, index: number): Choice {
     ...(leg.entry === undefined ? {} : { entry: leg.entry }) } : { ...proposal.choice, action: proposal.actions[index]! };
 }
 
-function explainNavigationStep({ grid, last }: State, choice: Choice, destination: number, from: number,
+function explainNavigationStep({ grid, last, openingSources }: State, choice: Choice, destination: number, from: number,
   leg?: Walk, candidateRoute?: readonly Walk[] | null) {
   const next = leg?.target ?? choice.target, entrance = leg?.entry ?? choice.entry ?? next;
   const goal = destination === grid.goal ? 'the exit' : 'the next marked passage';
@@ -723,6 +733,7 @@ function explainNavigationStep({ grid, last }: State, choice: Choice, destinatio
     why: next === grid.goal ? 'The exit is the next tile on the measured route.' : reason,
     expected: next === grid.goal ? 'Check the piece at the marked exit and whether the game advances.'
       : `Check that the piece reaches ${location(next)} and the next part of the route stays open.`,
+    ...(openingSources?.[next] ? { primaryEvidence: openingSources[next] } : {}),
   };
 }
 

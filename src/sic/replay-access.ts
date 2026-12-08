@@ -62,8 +62,7 @@ function openAtLanding(local: State, rows: NativeRows, landing: NativePoint) {
     && change.after === local.scene.body.floor && valueAt(rows, change.pixel) === change.after);
 }
 
-function replayCheck(recording: Recording, landing: NativePoint) {
-  const projection = projectRecordedEffects(recording, landing);
+function replayCheck(recording: Recording, landing: NativePoint, projection = projectRecordedEffects(recording, landing)) {
   const peers = projection.peers.filter(peer => !equal(peer.at, landing)).map(peer => peer.holding
     ? `a piece holding the contact at ${location(peer.at)}` : `a replayed piece at ${location(peer.at)}`);
   const shared = projection.peers.filter(peer => equal(peer.at, landing)).length;
@@ -75,7 +74,7 @@ function replayCheck(recording: Recording, landing: NativePoint) {
 }
 
 function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | undefined, pulseProbe: boolean,
-  transfer?: RecordingScene['transfer']) {
+  transfer?: RecordingScene['transfer'], projection?: ReturnType<typeof projectRecordedEffects>) {
   const { recording, destination, expected } = choice, tick = recording.path.length;
   const contact = location(destination);
   const frames = transfer && transfer.frames.map(location).join(' and ');
@@ -122,7 +121,7 @@ function explainRecording(choice: RecordingChoice, shiftBlock: NativePoint | und
   };
   const goal = recording.node ? `the contact at ${location(destination)}` : `the marked destination at ${location(destination)}`;
   const remaining = countLabel(recording.route.length, 'move');
-  const replay = replayCheck(recording, expected);
+  const replay = replayCheck(recording, expected, projection);
   const recentCrossing = recording.lastTransfer;
   const choiceBasis = recording.node ? recording.contactChoice : undefined;
   let reason = `The route to ${goal} has ${remaining} left.`;
@@ -345,7 +344,16 @@ async function proposeRecording(observation: NativeObservation, rows: NativeRows
   const beforeFirstCommit = !!preparation && recording.paths.length === 0;
   const auxiliary = recording.lane?.points[recording.lane.index];
   const transfer = transferForChoice(choice) ?? scene.transfer;
-  const explanation = explainRecording(choice, measuringShift?.block, pulseProbe, transfer);
+  const projection = choice.intent === 'move' && recording.node && recording.paths.length && !equal(choice.expected, destination)
+    ? projectRecordedEffects(recording, choice.expected) : undefined;
+  const explanation = explainRecording(choice, measuringShift?.block, pulseProbe, transfer, projection);
+  const heldContacts = projection?.peers.filter(peer => peer.holding && !equal(peer.at, choice.expected)
+    && !equal(peer.at, destination)).slice(0, 2) ?? [];
+  const focus = heldContacts.length ? [
+    { label: 'Next square for the controlled piece', box: box(choice.expected, scene.body.size) },
+    { label: 'Contact the controlled piece is approaching', box: box(destination, scene.body.size) },
+    ...heldContacts.map(peer => ({ label: 'Contact a recorded piece is expected to hold', box: box(peer.at, scene.body.size) })),
+  ] : [];
   const situation = choice.entry && transfer && recording.transferPlan && equal(transfer.contact, recording.transferPlan.auxiliary.contact)
     ? 'Enter the linked frame while the other piece is expected to activate it'
     : choice.entry ? 'Step into the linked frame on the tick of the recorded activation'
@@ -373,7 +381,8 @@ async function proposeRecording(observation: NativeObservation, rows: NativeRows
     status: 'proposed', kind: family, actions, needId: need.id, recordingChoice: choice,
     binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action: choice.command, expected_after: choice.expected,
       resolutionExplanation: { ...explanation,
-        ...routeExplanation, why: [explanation.why, firstMoveReason].filter(Boolean).join(' '), evidence } }],
+        ...routeExplanation, why: [explanation.why, firstMoveReason].filter(Boolean).join(' '), evidence,
+        ...(focus.length ? { boardFocus: focus, retainDecisionBoard: true } : {}) } }],
     sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
       edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
     sicSituationCard: { strategy, need: 'Keep the recorded contacts active while reaching the receiver', situation, evidence, agenda: [],
