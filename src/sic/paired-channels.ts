@@ -660,7 +660,7 @@ export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
         ? 'tile_opened_and_remote_tiles_changed' : matched ? 'tile_opened' : 'tile_did_not_open',
         ...(reached ? { sic_need: { id: proposal.needId, status: 'satisfied' as const } } : {}) };
     },
-    record(before, after, action, first, second, proposal, _index, frames) {
+    record(before, after, action, first, second, proposal, _index, frames = []) {
       const completion = after.levels_completed > before.levels_completed
         ? observeChannelCompletion(first, frames, proposal.state.layout, proposal) : undefined;
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
