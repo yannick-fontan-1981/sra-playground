@@ -19,7 +19,7 @@ export const remoteSupportRouteStrategies = {
   test_supported_translation: 'Identify which piece moves across the visible support',
   test_remote_support_control: 'Test whether the control changes a distant passage',
   follow_supported_route: 'Move along a passage on the current layout',
-  change_support_to_continue: 'Switch the passage layout to continue toward the target',
+  change_support_to_continue: 'Use the measured control to prepare the next landing',
 } as const;
 const graph = compileStrategyGraph({ id: 'reach_target_across_switchable_supports', version: 1, order: 'FALLBACK',
   priorities: ['change_support_to_continue', 'follow_supported_route', 'test_remote_support_control', 'test_supported_translation'],

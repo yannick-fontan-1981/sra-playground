@@ -976,7 +976,12 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
         const entryFrame = frames.findIndex(frame => showsActor(frame, grid, entry));
         const resolutionAnimation = comparison && entryFrame >= 0 && entryFrame < comparison.frameIndex
           ? { ...comparison, beforeFrameIndex: entryFrame } : comparison;
-        return { events: [], reviewEvidence: `The animation shows the piece enter the marker at ${gridLocation(entry, grid)} and slide to ${gridLocation(landing, grid)}.${continuation}`,
+        const earlierLanding = local.last.landings?.[entry];
+        const changedLanding = earlierLanding !== undefined && earlierLanding !== landing;
+        const contrast = changedLanding ? ` The previously observed landing was at ${gridLocation(earlierLanding, grid)}.` : '';
+        const observed = `The animation shows the piece enter the marker at ${gridLocation(entry, grid)} and slide to ${gridLocation(landing, grid)}.${contrast}${continuation}`;
+        return { events: [], reviewEvidence: observed,
+          resolutionFinding: { verdict: changedLanding ? 'refuted' : 'supported', observed },
           ...(resolutionAnimation ? { resolutionAnimation } : {}) };
       }
       const revealed = choice.kind === 'pulse' ? Object.keys(returned.memory).filter(key => local.last.memory[Number(key)] === undefined).length : 0;

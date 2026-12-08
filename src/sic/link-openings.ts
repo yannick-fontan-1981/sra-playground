@@ -88,7 +88,7 @@ function openingExpectation(scene: Scene, choice: Choice, exitStep: boolean, occ
   if (choice.kind === 'drop' && occupied) {
     const count = occupied.filter(Boolean).length + 1;
     return count === occupied.length
-      ? `If the load stays on the plate, all ${count} plates should be occupied. Check whether that opens the exit passage.`
+      ? `If the load stays on the plate, ${count === 2 ? 'both plates' : 'all required plates'} should be occupied. Check whether that opens the exit passage.`
       : `If the load stays on the plate, ${count} of ${occupied.length} plates should be occupied. Check the state of the exit passage.`;
   }
   if (choice.kind === 'walk' && (scene.supports?.plates.some(plate => sameBounds(plate, choice.target))
