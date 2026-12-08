@@ -10,7 +10,7 @@ import { compareDirectionTargets, summarizeDirections, type DirectionalReturn } 
 import { proposeFrameRoles } from './frame-role-hypotheses.ts';
 import { findVisibleDestinations, openContactName, openContactProfile, type DiscoveryTrial } from './contact-discoveries.ts';
 import { evaluateCrossingHypothesis } from './crossing-hypothesis.ts';
-import { isCompletionProof, recordedExplorationOutcome, type ResolutionLevel, type ResolutionStep } from './resolution-summary.ts';
+import { isCompletionProof, recordedExplorationOutcome, resolutionExperiments, type ResolutionLevel, type ResolutionStep } from './resolution-summary.ts';
 import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
 import { readSpriteRoles, rememberBoardSprites } from './sprite-role-ledger.ts';
 import ls20Directions from './ls20-direction-review.json';
@@ -2700,6 +2700,28 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     title.textContent = `Level ${level.level} · ${level.completedAt ? 'Completed' : level.stop ? 'Stopped' : 'In progress'} · ${level.actions} action${level.actions === 1 ? '' : 's'}`;
     list.className = 'sic-discovery-list sic-resolution-actions';
     content.replaceChildren(title, paragraph(`Recorded plan ${level.decisions}/${level.actions} · Explained choice ${level.reasons}/${level.actions} · Checked return ${level.checks}/${level.actions}`));
+    const experiments = view.value === 'key' ? resolutionExperiments(level.timeline) : [];
+    if (experiments.length) {
+      const heading = document.createElement('h4'), trials = document.createElement('ol');
+      heading.textContent = 'Experiments';
+      trials.className = 'sic-discovery-list';
+      for (const { first, last, prepared, verdict } of experiments) {
+        const trial = document.createElement('li'), name = document.createElement('strong');
+        name.textContent = first.title;
+        trial.append(name);
+        if (first.rationale) showField(trial, 'Why it started', first.rationale);
+        if (prepared) showField(trial, 'Why it continued', `${prepared} preparation ${prepared === 1 ? 'command matched' : 'commands matched'} the expected arrangement.`);
+        showField(trial, verdict ? 'Why it ended' : 'Latest return', last.result);
+        const evidence = document.createElement('button');
+        evidence.type = 'button';
+        evidence.className = 'sic-resolution-evidence-link';
+        evidence.textContent = `Review action ${last.action}`;
+        evidence.addEventListener('click', () => openAction(last.action, level.level));
+        trial.append(evidence);
+        trials.append(trial);
+      }
+      content.append(heading, trials);
+    }
     if (review?.hypothesis) showField(content, 'Goal supported by the return', nativeLabel(review.hypothesis.label));
     if (level.stop) showField(content, 'Why the run stopped', level.stop);
     const stopEvidenceAction = level.stopEvidenceAction;

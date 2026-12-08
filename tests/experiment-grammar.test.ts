@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { experimentTransitionId, experimentTransitions, isExperimentTest, planExperiment, prepareExperiment, resolveExperiment } from '../src/sic/experiment-grammar.ts';
+import type { RelayModel, RelayState } from '../src/sic/observed-relay-plan.ts';
+import { resolutionExperiments, type ResolutionStep } from '../src/sic/resolution-summary.ts';
+
+const search = { maxNodes: 80, singleStep: true, yieldControl: async () => {} };
+const square = (x: number, y: number) => y * 64 + x;
+
+test('the same experiment selects transfers in different orientations and excludes an exact refuted forecast', async () => {
+  for (const [pivot, from, to, trigger] of [
+    [square(8, 8), 64, 1, 'ACTION5'],
+    [square(17, 13), -1, -64, 'ACTION7'],
+  ] as const) {
+    const pose: RelayState = { actors: [pivot - from - to], reflectors: [pivot], loads: [], supports: [],
+      subjects: [pivot + 3 * from, pivot + 4 * to] };
+    const floor = new Set([pivot, ...pose.actors, ...pose.subjects!,
+      ...[1, 2, 3, 4].flatMap(i => [pivot + i * from, pivot + i * to])]);
+    const model: RelayModel = { floor, water: new Set(), gates: [], plate: null, goals: [],
+      arms: [[from, to]], controls: [[]], capacity: [0], trigger, nearestReflection: true, cancelAdjacentSubjects: true };
+    const goal = { kind: 'separate_from_loss_risk', before: 2, expected: 0 } as const;
+    const [transfer] = await planExperiment(goal, model, pose, search);
+    assert.equal(transfer?.action, trigger);
+    assert.deepEqual(transfer.after.subjects, []);
+    assert.deepEqual(transfer.projected, [pivot + 3 * to]);
+    const experiment = prepareExperiment('trial', goal, ['earlier-return'], [transfer]);
+    assert.ok(isExperimentTest(experiment, structuredClone(transfer)));
+    const refuted = new Set([experimentTransitionId(transfer)]);
+    assert.deepEqual(await planExperiment(goal, { ...model, refutedTransitions: refuted }, pose, search), []);
+  }
+});
+
+test('preparation continues after a witnessed move and ends when the holding condition is checked', async () => {
+  const row = square(6, 19), control = row + 4;
+  const model: RelayModel = { floor: new Set([row, row + 1, row + 2, row + 3, control]), water: new Set(),
+    gates: [], plate: control, goals: [], arms: [], controls: [[{ action: 'ACTION2', axis: 1 }]], capacity: [1], trigger: '' };
+  const pose: RelayState = { actors: [row], loads: [row + 3], reflectors: [], supports: [] };
+  const goal = { kind: 'gain_access', expected: control } as const;
+  const route = await planExperiment(goal, model, pose, search);
+  assert.equal(route.length, 3);
+  const experiment = prepareExperiment('hold', goal, ['movement-return'], route);
+  assert.deepEqual(experimentTransitions(experiment.clause), route);
+  assert.equal(route.at(-1)?.after.loads[0], control);
+  assert.deepEqual(route.map(step => isExperimentTest(experiment, step)), [false, false, true]);
+  const checked = { official: false, failed: false, measured: true, matches: true, test: false };
+  assert.equal(resolveExperiment(checked).stop, false);
+  assert.deepEqual(resolveExperiment({ ...checked, test: true }), { verdict: 'supported', stop: true, reason: 'measured_target_effect' });
+  assert.equal(resolveExperiment({ ...checked, measured: false }).verdict, 'undecided');
+  assert.equal(resolveExperiment({ ...checked, matches: false }).verdict, 'refuted');
+  assert.equal(resolveExperiment({ ...checked, premiseChanged: true }).reason, 'changed_premise');
+});
+
+test('the summary keeps the proposed test and its measured closure together across prefixes', () => {
+  const step = (action: number, phase: 'preparation' | 'test', verdict?: 'supported'): ResolutionStep => ({
+    action, latest: action, count: 1, command: 1, title: 'Observe the passage', result: 'Measured return',
+    experiment: { id: 'hold', phase }, check: { reason: null, matched: true, experimentVerdict: verdict },
+  });
+  const [trial] = resolutionExperiments([step(1, 'preparation'), step(2, 'preparation'), step(3, 'test', 'supported')]);
+  assert.equal(trial?.prepared, 2);
+  assert.equal(trial?.first.action, 1);
+  assert.equal(trial?.last.action, 3);
+  assert.equal(trial?.verdict, 'supported');
+});

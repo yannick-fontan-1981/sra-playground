@@ -178,6 +178,7 @@ export interface ResolutionEvidenceSource {
 }
 
 export interface ResolutionEvidence {
+  readonly experiment?: { readonly id: string; readonly phase: 'preparation' | 'test' };
   readonly purpose?: string;
   readonly mode?: 'measurement';
   readonly why?: string;
@@ -501,6 +502,8 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
   const test = record(explanation?.plannedTest);
   const testQuestion = label(test?.question);
   const setupCommands = natural(test?.setupCommands);
+  const experiment = record(explanation?.experiment);
+  const experimentId = label(experiment?.id), phase = experiment?.phase;
   const observation = (value: unknown) => {
     const observationRef = label(value);
     const match = observationRef?.startsWith(scope) ? /^(\d+):revision:(\d+):frame:/.exec(observationRef.slice(scope.length)) : null;
@@ -578,6 +581,7 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
   const comparedInputs = readAgenda(explanation?.alternatives, (name): name is string => typeof name === 'string' && name.length > 0);
   return {
     ...(purpose ? { purpose } : {}), ...(why ? { why } : {}), ...(expected ? { expected } : {}),
+    ...(experimentId && (phase === 'preparation' || phase === 'test') ? { experiment: { id: experimentId, phase } } : {}),
     ...(testQuestion && setupCommands !== null ? { plannedTest: { question: testQuestion, setupCommands,
       ...(test?.testPending === true ? { testPending: true as const } : {}),
     } } : {}),
