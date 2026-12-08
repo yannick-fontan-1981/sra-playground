@@ -14,7 +14,7 @@ import { sicNeedId } from './need-identity.ts';
 import { describeAxisTranslation } from './plan-step.ts';
 import { addressedCommandLabel, boardPixelLocation } from './public-command-label.ts';
 import { measureUnassignedMaterial, rememberExposedMarkers } from './marker-layers.ts';
-import { describeMarkerRouteStarts, describeStopReturn, isStopProposal, observeStopCompletion, observeStopPlacement, observeStopSelection, proposeStopPlacement, stopProjectionMatches,
+import { describeMarkerRouteStarts, describeStopReturn, isStopProposal, observeStopCompletion, observeStopPlacement, observeStopSelection, observeStopShapeContact, proposeStopPlacement, stopProjectionMatches,
   type StopControls, type StopMemory, type StopProposal } from './marker-stop-planning.ts';
 
 export const markerCoverageId = 'sic_marker_coverage';
@@ -489,10 +489,12 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
         const local = index > 0 && stopMemory?.epoch === before.level_epoch ? stopMemory : proposal.stopMemory;
         const step = proposal.stopSteps[index]!;
         stopMemory = observeStopPlacement(local, step, second, after.observation_ref);
-        const selection = stopMemory.scene === step.expected ? observeStopSelection(local.scene, step.expected, second, frames) : undefined;
+        const comparison = stopMemory.scene === step.expected
+          ? observeStopSelection(local.scene, step.expected, second, frames) ?? observeStopShapeContact(local.scene, step, second, frames)
+          : undefined;
         return { events: [], ...(stopMemory.layout.contactReturns !== local.layout.contactReturns
           ? { reviewEvidence: 'The return identifies which source supplied the color, while the contour matches the projection.' } : {}),
-          ...(selection ? { resolutionAnimation: selection } : {}), ...proof };
+          ...(comparison ? { resolutionAnimation: comparison } : {}), ...proof };
       }
       const retained = index > 0 && count === proposal.count + index && snapshot?.epoch === before.level_epoch;
       const measured = measurements(retained ? snapshot : proposal.measured);

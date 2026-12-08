@@ -1,5 +1,5 @@
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { PreviewPackingIncomplete, previewPackingAssignments, previewPackingTransform } from '../logos-engine/v6-preview-packing-calculus.ts';
 import { previewPackingMeasureScene, previewPackingPointFor, previewPackingPose, previewPackingSample } from '../logos-engine/v6-preview-packing-geometry.ts';
 import type { PreviewPackingCell as Cell, PreviewPackingControl as Control, PreviewPackingPiece as Piece,
@@ -48,6 +48,28 @@ function bounds(scene: Scene, pose: Pose): NativeBox {
     left + (Math.max(...cols) + 1) * q - 1, top + (Math.max(...rows) + 1) * q - 1];
 }
 
+const previewCells = ({ mask, anchor }: Pose): Cell[] => mask.map(([row, col]) => [anchor[0] + row, anchor[1] + col]);
+
+function describePreviewChange(scene: Scene, current: Pose, observed: Pose) {
+  const from = bounds(scene, current), to = bounds(scene, observed);
+  const location = ([left, top]: NativeBox) => `column ${left + 1}, row ${top + 1}`;
+  const size = ([left, top, right, bottom]: NativeBox) => `${(right - left + 1) / scene.q} × ${(bottom - top + 1) / scene.q} cells`;
+  if (same(current.mask, observed.mask)) {
+    return `The outline kept its shape and moved from ${location(from)} to ${location(to)}.`;
+  }
+  const before = new Set(previewCells(current).map(key));
+  const after = previewCells(observed);
+  const newlyCovered = after.find(cell => !before.has(key(cell)));
+  const [top, left] = scene.offset;
+  const detail = newlyCovered ? ` It now covers the cell at column ${left + newlyCovered[1] * scene.q + 1}, row ${top + newlyCovered[0] * scene.q + 1}.` : '';
+  const candidates = transforms.filter(transform => same(previewPackingTransform(current.mask, transform), observed.mask));
+  const change = same(from, to) ? `The outline changed within the same ${size(to)} area at ${location(to)}.`
+    : `The outline changed from ${size(from)} at ${location(from)} to ${size(to)} at ${location(to)}.`;
+  return `${change}${detail} ${candidates.length === 1
+    ? `The returned shape matches a piece that ${transformLabels[candidates[0]!]}. The input’s full effect is still unverified.`
+    : 'The exact change of shape remains unresolved.'}`;
+}
+
 function explainPreviewStep(phase: Strategy, local: State, predicted: Pose | null, stepsLeft: number,
   probe: ReturnType<typeof explainOrderedControlProbe> | null) {
   if (phase === 'switch_to_complementary_piece') return {
@@ -77,20 +99,19 @@ function explainPreviewStep(phase: Strategy, local: State, predicted: Pose | nul
 function observeFittedPartition(local: State, first: NativeRows, frames: readonly NativeRows[]) {
   const { scene, piece, goal } = local;
   const placed = scene.pieces.filter(other => other.id !== piece.id);
-  const cells = ({ mask, anchor }: Pose): Cell[] => mask.map(([row, col]) => [anchor[0] + row, anchor[1] + col]);
-  const occupied = [...cells(goal), ...placed.flatMap(cells)];
+  const occupied = [...previewCells(goal), ...placed.flatMap(previewCells)];
   if (occupied.length !== scene.board.length) return;
   const board = new Set(occupied.map(key));
   if (!scene.board.every(cell => board.has(key(cell)))) return;
   const beforeOutline = previewPackingPose(first, scene);
   if (beforeOutline && poseKey(beforeOutline) === poseKey(goal)) return;
-  const coveredByPreview = new Set(beforeOutline ? cells(beforeOutline).map(key) : []);
+  const coveredByPreview = new Set(beforeOutline ? previewCells(beforeOutline).map(key) : []);
   // The selected preview can cover other pieces until it moves into the open space.
-  if (!placed.every(other => cells(other).every(cell => coveredByPreview.has(key(cell))
+  if (!placed.every(other => previewCells(other).every(cell => coveredByPreview.has(key(cell))
     || previewPackingSample(first, scene, cell)[0] === other.color))) return;
   return observedCompletionFrame(frames, scene.frame, rows => {
     const outline = previewPackingPose(rows, scene);
-    return !!outline && poseKey(outline) === poseKey(goal) && placed.every(other => cells(other).every(cell =>
+    return !!outline && poseKey(outline) === poseKey(goal) && placed.every(other => previewCells(other).every(cell =>
       previewPackingSample(rows, scene, cell)[0] === other.color));
   });
 }
@@ -337,12 +358,20 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
       const effect = measureEffect(current, observed, [before.observation_ref, after.observation_ref]);
       state = { ...next, tried: [...local.tried, attempt],
         controls: effect ? { ...local.controls, [command.action_ref]: effect } : local.controls };
-      const reviewEvidence = effect?.kind === 'translation'
+      const changed = poseKey(current) !== poseKey(observed);
+      const description = effect?.kind === 'translation'
         ? `The outline moved one cell ${effect.delta[0] ? effect.delta[0] < 0 ? 'up' : 'down' : effect.delta[1] < 0 ? 'left' : 'right'}. Its shape stayed the same.`
         : effect?.kind === 'transform' ? `The outline ${transformLabels[effect.transform]} while its anchor stayed in place.`
-          : poseKey(current) === poseKey(observed) ? 'The selected outline kept its shape and position. This input still has no measured movement or turn here.'
-            : 'The selected outline changed. A single movement or turn that accounts for the return remains unresolved.';
+          : changed ? describePreviewChange(local.scene, current, observed)
+            : 'The selected outline kept its shape and position. This input still has no measured movement or turn here.';
+      const reached = changed && poseKey(observed) === poseKey(local.goal);
+      const reviewEvidence = reached ? `${description} The outline now fills its assigned space.` : description;
+      const resolutionAnimation = changed ? observedTrackedRegions(animation ?? [], second, [
+        { label: 'Outline before the input', box: bounds(local.scene, current) },
+        { label: 'Outline returned by the game', box: bounds(local.scene, observed) },
+      ]) : undefined;
       return { events: [], reviewEvidence,
+        ...(resolutionAnimation ? { resolutionAnimation } : {}),
         ...(strategy === 'test_preview_control' && effect ? { resolutionFinding: { verdict: 'supported', observed: reviewEvidence } } : {}),
       };
     },
