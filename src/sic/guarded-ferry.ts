@@ -204,10 +204,10 @@ export function explainGuardedFerryLeg(run: GuardedFerry, plan: readonly FerryLe
       const ref = pair && run.hazardRefs?.[run.hazards.indexOf(pair)];
       return {
         purpose: at.bank === 1 ? `Take the ${passenger} back from the receiving side` : `Pick up the ${passenger}`,
-        why: pair ? `Crossing alone would leave the ${name(pair[0])} and the ${name(pair[1])} together without the carrier. SIC linked that arrangement to an earlier reset. Taking the ${passenger} on the return trip keeps them apart.`
+        why: pair ? `Crossing alone would leave the ${name(pair[0])} and the ${name(pair[1])} together without the carrier. That arrangement was predicted before an earlier reset. Taking the ${passenger} on this crossing keeps the pair from being left together.`
           : `The ${passenger} is the nearest passenger within reach. The plan picks it up here so it can be moved${next?.role === 'cross' ? ` to the ${crossingSide(next.expect.bank)}` : ''}.`,
         expected: `Check that the ${passenger} leaves its waiting position and appears next to the carrier.`,
-        ...(ref ? { evidence: [ref], revision: { observationRef: ref,
+        ...(ref ? { evidence: [ref], primaryEvidence: ref, revision: { observationRef: ref,
           explanation: 'The plan changes the order of the deliveries to avoid repeating the pairing that led to the reset.' } } : {}),
       };
     }
@@ -223,11 +223,13 @@ export function explainGuardedFerryLeg(run: GuardedFerry, plan: readonly FerryLe
     }
     case 'release': {
       const passenger = name(at.held!);
-      const pickup = next?.role === 'take' && next.expect.held !== null ? name(next.expect.held) : null;
+      const pickupStep = plan.find((step, i) => i > index && step.role === 'take');
+      const pickup = pickupStep?.expect.held != null ? name(pickupStep.expect.held) : null;
       return {
         purpose: `Set down the ${passenger} on the ${crossingSide(at.bank)}`,
         why: wins(leg.expect) ? 'The plan predicts that this release leaves all passengers on the receiving side.'
-          : pickup ? `Setting down the ${passenger} frees the carrier to pick up the ${pickup} next.`
+          : pickup ? `Setting down the ${passenger} frees the carrier to ${next?.role === 'cross'
+            ? `cross to the ${crossingSide(next.expect.bank)} for` : 'pick up'} the ${pickup} next.`
             : `The plan leaves the ${passenger} on this side and continues with the carrier empty.`,
         expected: wins(leg.expect) ? `Check whether the ${passenger} reaches its place and the game credits the completed level.`
           : `Check that the ${passenger} appears in its matching position on this side and the carrier is free.`,

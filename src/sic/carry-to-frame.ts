@@ -2,7 +2,7 @@ import { center, correspondence, find_body, intersects, moved_core, near } from 
 import { distance, shift } from '../logos-engine/v6-object-binding-planning.ts';
 import type { NativeBox, NativeCommand, NativeEntity, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
+import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { colorName } from './contact-discoveries.ts';
 import { sicNeedId } from './need-identity.ts';
 import { bindTranslationLanding, maximumCommittedActions, sameLandingPixels, type MeasuredLanding } from './plan-step.ts';
@@ -256,8 +256,14 @@ function guardedProposal(family: string, observation: NativeObservation, run: Gu
         ? { observationRef: ref, explanation: 'The prior arrangement triggered a reset. The new plan takes that pairing into account.' } : undefined;
       const why = newPlan ? `${explanation.why} The shortest route found in the model uses ${plan.length} ${plan.length === 1 ? 'command' : 'commands'} to complete the deliveries.`
         : explanation.why;
+      const contactFocus = index === 0 && cargo && (step.role === 'take' || step.role === 'release')
+        ? [{ label: 'Controlled piece before the contact', box: actor.bbox },
+          { label: step.role === 'take' ? 'Object awaiting pickup' : 'Planned drop position', box: cargo.berths[run.at.bank] },
+          ...(step.role === 'release' && run.heldBox ? [{ label: 'Held object before release', box: run.heldBox }] : [])]
+        : [];
       return { action: actions[index]!, expected_after: step.expect,
         resolutionExplanation: { ...explanation, why, evidence: [...new Set([...(explanation.evidence ?? []), ...evidence])],
+          ...(contactFocus.length ? { boardFocus: contactFocus, retainDecisionBoard: true } : {}),
           ...(revision ? { revision } : {}) } };
     }),
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -513,8 +519,17 @@ export function createSicCarryToFrame(family = carryToFrameId): NativeFamily<Pro
         if (proof?.resetPair) {
           const inks = run.ferry.cargo.map(passenger => passenger.ink);
           const [one, other] = proof.resetPair.map(index => objectName(after, inks, index, 'passenger'));
-          const observed = `The animation restored the starting board. The planned arrangement put the ${one} and the ${other} together on one side. SIC uses the reset as evidence that this pair needs to stay separated or close to the carrier.`;
-          return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'refuted', observed } };
+          const observed = `The animation restored the starting board. The planned arrangement would have left the ${one} and the ${other} together on one side. SIC treats that pairing as a possible cause of the reset and plans to separate them or keep the controlled piece closer.`;
+          const planned = run.plan[0]!.expect;
+          const focus = proof.resetPair.map(index => {
+            const cargo = run.ferry.cargo[index]!;
+            const box = cargo.berths[planned.banks[index]!]!;
+            const name = objectName(after, inks, index, 'object');
+            return { label: run.at.held === index ? `Planned drop position for the ${name}` : `Planned position of the ${name}`, box };
+          });
+          const animation = observedTrackedRegions(frames, second, focus);
+          return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'refuted', observed },
+            ...(animation ? { resolutionAnimation: animation } : {}) };
         }
         if (proof?.reason === 'animated_reset_rejected_transition') {
           const observed = 'The animation returned the board to its starting layout. The planned arrangement did not hold, and the cause is still open.';
