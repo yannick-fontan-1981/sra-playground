@@ -652,7 +652,7 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       const evidence: [string, ...string[]] = [ref, ...new Set([memory.lastRef, ...memory.measured.flatMap(effect => effect.evidence),
         ...(memory.pending?.evidence ?? [])].filter(value => value !== ref))];
       const button = scene.controls[step.index]!.buttons[step.button];
-      const situation = step.kind === 'measure' ? 'Check which pieces move when the button is pressed'
+      const situation = step.kind === 'measure' ? 'Test which pieces respond to the color-matched control'
         : step.kind === 'reverse' ? 'Test whether the other button reverses the measured movement'
           : 'Use the measured movement to bring the marker around the obstacle';
       const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, button.point, { reason: situation, evidence });
@@ -670,18 +670,18 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       const [barLeft, barTop] = layout.bodies[step.index]!;
       const why = step.kind === 'measure'
         ? memory.ineffective === null
-          ? `Both buttons share their color with the bar starting at ${position([barLeft, barTop])}. Their effects are still open. SIC begins with the first button it detected and watches which pieces respond.`
-          : 'The first button left the bars and marker in place. The other button shares the color of the same bar. Testing it from this arrangement can show whether the two controls have different effects.'
+          ? `Two controls match the color of the bar at ${position([barLeft, barTop])}. SIC tries the first detected, at ${position(button.point)}, to see which pieces respond.`
+          : `The first control left the bars and marker in place. Test the other matching control at ${position(button.point)} to see whether its effect differs.`
         : step.kind === 'reverse'
           ? 'The previous press extended the bar and moved the marker. Test its companion button before planning to use that motion in reverse.'
           : `A shortest route to the target at ${position(scene.target)} starts by ${step.move?.delta === 1 ? 'extending' : 'shortening'} the bar at ${position([barLeft, barTop])}. The projected movement keeps the bars clear of the divider. ${routeLength(memory.route.length)}`;
       const change = step.expected && describeBarChanges(layout.bodies, step.expected.bodies,
         markerChanges([layout.marker], [step.expected.marker], [scene.target]));
       const companion = scene.controls[step.index]!.buttons[otherButton(step.button)];
-      const alternatives = step.kind === 'measure' ? [{ id: `Press the other button at ${position(companion.point)}`,
+      const alternatives = step.kind === 'measure' ? [{ id: `Press the other control at ${position(companion.point)}`,
         applicability: 'applicable', result: 'lower_priority', reason: memory.ineffective === null
-          ? 'The color links both buttons to the same bar. Their effects are unmeasured here. The order in which SIC detected them breaks the tie.'
-          : 'Its recorded press left the bars and marker in place. The other button still has a response to measure.' }]
+          ? 'Both controls match the color of the same bar. Their effects are still open. The order in which SIC detected them breaks the tie.'
+          : 'Its recorded press left the bars and marker in place. The other control still has a response to measure.' }]
         : step.move ? routeAlternatives(memory, step.move) : [];
       return {
         status: 'proposed', kind: coupledGaugeRouteId, memory, step, needId: need.id, actions: [action],
@@ -690,6 +690,12 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
           why, expected: change ?? 'Check whether a bar extends and whether the marker or other bars move with it.',
           ...(alternatives.length ? { alternatives } : {}),
           ...(step.kind === 'measure' && memory.ineffective !== null ? { primaryEvidence: memory.lastRef } : {}),
+          ...(step.kind === 'measure' ? {
+            boardFocus: [{ label: 'Control selected for this test', box: button.box },
+              { label: 'Other control of the same color', box: companion.box },
+              { label: 'Bar with the same color', box: layout.bodies[step.index]! }],
+            retainDecisionBoard: true,
+          } : {}),
         } }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },

@@ -1,7 +1,7 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeExecution, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
-import { observedCompletionFrame } from './completion-evidence.ts';
+import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -58,7 +58,7 @@ function explainPairedStep(scene: Scene, memory: Memory, route: Route, index: nu
     const visited = memory.rewrite ? pair.frames.every(frame => memory.rewrite!.visited.includes(key(frame.point)))
       : memory.traversed.includes(pair.key);
     return {
-      why: visited ? `An earlier crossing verified this pair. Reusing it gives access to ${switching ? 'the switch chosen for the next test' : 'the remaining route'}.`
+      why: visited ? `An earlier crossing verified this pair. Reusing it gives access to ${switching ? 'the marked tile chosen for the next test' : 'the remaining route'}.`
         : `The opening at ${where(from.point)} and its candidate partner at ${where(to.point)} share the same mark. This crossing tests that transfer.`,
       expected: `Look for the moving square at the planned landing ${where(step.point)} and check whether the passage indicators change.`,
     };
@@ -421,7 +421,7 @@ function explainPairedReturn(step: Step, start: NativePoint, observed: ReturnTyp
   if (!observed.landed) return `No square matching the moving piece appeared at the expected position ${destination}.`;
   if (observed.rewired && observed.moved) {
     const matchedOpenings = observed.newPair?.split('/').map(point => `(${point.replace(',', ', ')})`).join(' and ');
-    return `The square reached the switch at ${destination}. ${matchedOpenings
+    return `The square reached the marked tile at ${destination}. ${matchedOpenings
       ? `The openings at ${matchedOpenings} now share the same mark.` : 'The marks now give a different pairing of openings.'}`;
   }
   if (!step.crossing) return `The moving square reached ${destination} from ${where(start)} along the visible floor.`;
@@ -510,7 +510,7 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = pairedPassageId + ':' + need.id;
       const revisiting = crossing && scene.neutral && memory.traversed.includes(crossing.pair.key);
-      const situation = route.switchTest ? 'Test the marked switch and compare the passage connections and visits'
+      const situation = route.switchTest ? 'Test contact with the marked tile and compare the passage connections'
         : rewrite ? crossing ? 'Follow the visible pairing and verify the endpoint indicators'
           : route.crossing ? 'Approach an endpoint whose visit is still unverified' : 'Reach the exit while preserving the current connections and confirmed visits'
         : revisiting ? 'Return through the verified opening to reach the remaining pair'
@@ -616,7 +616,24 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
         ...(outlets.length ? { outlets } : {}),
         ...(updated ? { rewrite: updated } : {}) };
       const start = route.steps[index - 1]?.point ?? origin(scene.actor.bbox);
-      return completion ?? { events: [], reviewEvidence: explainPairedReturn(step, start, observed) };
+      let animation: ReturnType<typeof observedTrackedRegions>;
+      if (observed.rewired && moved && scene.switches && !completion) {
+        const [x, y] = step.point, [badgeX, badgeY] = scene.switches.badge;
+        const side = width(scene.actor.bbox) - 1;
+        const focus = [
+          { label: 'Moving square on the tested tile', box: [x, y, x + side, y + side] as NativeBox },
+          { label: 'Status mark that changed', box: [badgeX, badgeY, badgeX, badgeY] as NativeBox },
+        ];
+        const nextPair = observed.newPair?.split('/');
+        for (const frame of [...scene.pairs.flatMap(pair => pair.frames), ...scene.unpaired ?? []]) {
+          if (nextPair ? nextPair.includes(key(frame.point)) : framePattern(first, frame.box) !== framePattern(second, frame.box)) {
+            focus.push({ label: nextPair ? 'Newly paired opening' : 'Opening whose mark changed', box: frame.box });
+          }
+        }
+        animation = observedTrackedRegions(frames ?? [], second, focus);
+      }
+      return completion ?? { events: [], reviewEvidence: explainPairedReturn(step, start, observed),
+        ...(animation ? { resolutionAnimation: animation } : {}) };
     },
     state: () => ({ local, previous }),
     restore(value: NativeRecord) {
