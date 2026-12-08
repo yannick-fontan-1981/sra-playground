@@ -121,11 +121,16 @@ test('distinguishes a transported turn from turning in place during a control ex
     assert.equal(mem.motions.some(m=>m.box[0]===5),false);
     const t=offerCursorTrial(mem,b!,walk,false,true,preference)!;
     assert.deepEqual(t.target.box,[17,6,19,8]);
-    assert.equal(recordCursorTrial(mem,b!,b!,walk,walk,t.command,t),'cursor_click_visually_unchanged');
+    let clickBoxes: readonly (readonly number[])[] = [];
+    const click = recordCursorTrial(mem,b!,b!,walk,walk,t.command,t, focus => { clickBoxes = focus.map(site => site.box); });
+    assert.equal(click,'cursor_click_visually_unchanged');
+    assert.deepEqual(clickBoxes, [[5,6,7,8],[17,6,19,8]]);
     const verify=offerCursorTrial(mem,b!,walk)!;
-    const receipt=recordCursorTrial(mem,b!,result,walk,visible,verify.command,verify);
+    let moveBoxes: readonly (readonly number[])[] = [];
+    const receipt=recordCursorTrial(mem,b!,result,walk,visible,verify.command,verify, focus => { moveBoxes = focus.map(site => site.box); });
     assert.equal(receipt==='new_cursor_moved_while_previous_cursor_stayed',expected);
     assert.equal(!!mem.verified,expected);
+    assert.deepEqual(moveBoxes, expected ? [[5,6,7,8],[17,6,19,8],[20,6,22,8]] : []);
   }
 });
 

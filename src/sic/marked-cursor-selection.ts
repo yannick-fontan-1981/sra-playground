@@ -2,7 +2,7 @@ import { markedPoseMotion } from './marked-pose-motion.ts';
 import { fallbackPalette } from '../runtime/display-palette.ts';
 import { visualLayout } from './witnessed-preview-transfer.ts';
 import { informationPriority, type InformationPreference } from './information-preference.ts';
-import type {NativeBox,NativeEntity,NativeObservation,NativePoint,NativeRows} from '../logos-engine/v6-native-types.ts';
+import type {NativeBoardFocus,NativeBox,NativeEntity,NativeObservation,NativePoint,NativeRows} from '../logos-engine/v6-native-types.ts';
 
 type Part = {box:NativeBox; ink:number};
 type Motion = {box:NativeBox; form:string; command:string; ref:string; dx:number; dy:number; entry?:string};
@@ -320,7 +320,7 @@ function repairBlockedStep(m:CursorMemory,t:CursorTrial,o:NativeObservation,rows
   delete m.pending.projectedMove;
 }
 export function recordCursorTrial(m:CursorMemory,b:NativeObservation,a:NativeObservation,rows:NativeRows,next:NativeRows,
-  input:string,trial?:CursorTrial) {
+  input:string,trial?:CursorTrial, review?: (focus: readonly NativeBoardFocus[]) => void) {
   if(b.level_epoch!==a.level_epoch || b.state!==a.state || b.levels_completed!==a.levels_completed){delete m.pending;return;}
   if(!trial && m.pending && (m.pending.command===input || m.pending.passive && /^ACTION[1-4]$/.test(input)))
     trial={...m.pending,command:input};
@@ -368,7 +368,10 @@ export function recordCursorTrial(m:CursorMemory,b:NativeObservation,a:NativeObs
     }
     if(!transfer&&!m.pending)refute(m,trial);
     m.motions=[];delete m.oriented;m.blocked=[];m.returns=0;
-    if(b.frame_hash===a.frame_hash)return 'cursor_click_visually_unchanged';
+    if (b.frame_hash === a.frame_hash) {
+      review?.([{ label: 'Previously marked piece', box: source.box }, { label: 'Clicked piece', box: target.box }]);
+      return 'cursor_click_visually_unchanged';
+    }
     if(trial.basis)return m.pending?'selection_changed_pending_motor':'selection_bodies_unresolved';
     return transfer?'cursor_mark_transferred':'cursor_mark_prediction_refuted';
   }
@@ -425,6 +428,11 @@ export function recordCursorTrial(m:CursorMemory,b:NativeObservation,a:NativeObs
     const verifiedMotion=(oldStill && moved) || (m.followMarkedPose && trial.feedback && !trial.contrast
       ? markedPoseMotion(rows,next,trial.source,target,trial.ink) : undefined);
     if(verifiedMotion){
+      review?.([
+        { label: 'Previously selected piece still in place', box: trial.source.box },
+        { label: 'Clicked piece before the move', box: target.box },
+        { label: 'Clicked piece after the move', box: verifiedMotion.box },
+      ]);
       m.verified={shape:trial.shape,...(trial.feedback?{mark:trial.ink}:{}),refs:[...trial.evidence,a.observation_ref]};
       const established=m.established??=[],binding=trial.binding??hypothesis(trial);
       if(!established.includes(binding))established.push(binding);
