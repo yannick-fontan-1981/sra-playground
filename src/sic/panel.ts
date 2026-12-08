@@ -2636,7 +2636,29 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
   viewLabel.append(view);
   const controls = document.createElement('div');
   controls.className = 'sic-resolution-controls';
-  controls.append(label, viewLabel);
+  const jump = document.createElement('form'), jumpLabel = document.createElement('label');
+  const actionNumber = document.createElement('input'), jumpButton = document.createElement('button');
+  jump.className = 'sic-resolution-jump';
+  jumpLabel.textContent = 'Action number ';
+  actionNumber.type = 'number';
+  actionNumber.step = '1';
+  actionNumber.required = true;
+  actionNumber.addEventListener('input', () => actionNumber.setCustomValidity(''));
+  jumpLabel.append(actionNumber);
+  jumpButton.type = 'submit';
+  jumpButton.textContent = 'Go to action';
+  jump.append(jumpLabel, jumpButton);
+  jump.addEventListener('submit', event => {
+    event.preventDefault();
+    const level = levels.find(item => String(item.level) === select.value);
+    const action = actionNumber.valueAsNumber;
+    if (level?.timeline.some(step => step.action === action)) openAction(action, level.level);
+    else {
+      actionNumber.setCustomValidity('Choose an action that belongs to this level.');
+      actionNumber.reportValidity();
+    }
+  });
+  controls.append(label, viewLabel, jump);
   summary.append(controls, content);
   const pageSize = 40;
   const openAction = (number: number, levelNumber: number) => {
@@ -2665,6 +2687,14 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       expanded.set(detail.dataset.sicPhase, detail.open);
     });
     const level = levels.find(item => String(item.level) === select.value)!;
+    jump.hidden = !level.timeline.length;
+    if (level.timeline.length) {
+      const min = level.timeline[0]!.action, max = level.timeline.at(-1)!.action;
+      actionNumber.min = String(min);
+      actionNumber.max = String(max);
+      if (actionNumber.valueAsNumber < min || actionNumber.valueAsNumber > max) actionNumber.value = '';
+      actionNumber.setCustomValidity('');
+    }
     const review = reviews.find(item => item.level === level.level && item.winningAction === level.completedAt);
     const title = document.createElement('h4'), list = document.createElement('ol');
     title.textContent = `Level ${level.level} · ${level.completedAt ? 'Completed' : level.stop ? 'Stopped' : 'In progress'} · ${level.actions} action${level.actions === 1 ? '' : 's'}`;
@@ -2729,8 +2759,10 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     const page = Math.max(0, Math.min(pages - 1, Number(host.dataset.summaryPage) || 0));
     const displayed = full ? steps.slice(page * pageSize, (page + 1) * pageSize) : steps;
     if (pages > 1) {
+      const navigation = document.createElement('div');
+      navigation.className = 'sic-resolution-controls';
       const range = document.createElement('select'), rangeLabel = document.createElement('label');
-      rangeLabel.textContent = 'Actions ';
+      rangeLabel.textContent = 'Action range ';
       for (let i = 0; i < pages; i++) {
         const first = steps[i * pageSize]!, last = steps[Math.min(steps.length - 1, (i + 1) * pageSize - 1)]!;
         range.add(new Option(`${first.action}–${last.action}`, String(i)));
@@ -2738,7 +2770,16 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       range.value = String(page);
       range.addEventListener('change', () => { host.dataset.summaryPage = range.value; render(); });
       rangeLabel.append(range);
-      content.append(rangeLabel);
+      const pageButton = (text: string, offset: number) => {
+        const button = document.createElement('button'), target = steps[(page + offset) * pageSize];
+        button.type = 'button';
+        button.textContent = text;
+        button.disabled = !target;
+        if (target) button.addEventListener('click', () => openAction(target.action, level.level));
+        return button;
+      };
+      navigation.append(pageButton('Previous actions', -1), rangeLabel, pageButton('Next actions', 1));
+      content.append(navigation);
     }
     for (const phase of displayed) {
       const row = document.createElement('li'), heading = document.createElement('strong');

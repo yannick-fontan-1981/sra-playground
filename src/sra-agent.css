@@ -130,6 +130,9 @@
 .sic-discovery-list>li{padding:8px 10px;border:1px solid var(--control-border)}
 .sic-discovery-list>li p{margin:0 0 5px}
 .sic-resolution-controls{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.sic-resolution-jump{display:inline-flex;gap:8px;align-items:center}
+.sic-resolution-jump[hidden]{display:none}
+.sic-resolution-jump input{width:6ch}
 .sic-resolution-actions>li>strong{display:block;margin-bottom:6px}
 .sic-resolution-actions>li[data-sic-resolution-status="contradicted"]{border-inline-start:3px solid #e9ac72}
 .sic-resolution-actions>li[data-sic-resolution-status="completed"]{border-inline-start:3px solid #78c6a3}

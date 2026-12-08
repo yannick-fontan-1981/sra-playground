@@ -9,6 +9,7 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { choosePreparedConfiguration, preparedConfigurationFacts, preparedConfigurationModule } from './prepared-configuration-card.ts';
 import { bindExamples, codeInstructionEffect, readDemonstration, type CodeExample } from './code-demonstration.ts';
 import { observeProgramHazard, type ProgramHazard } from './program-timing.ts';
+import { boardPixelLocation } from './public-command-label.ts';
 
 export const codeRouteId = 'sic_code_route';
 export const verifyProgramConfigurationId = 'sic_verify_program_configuration';
@@ -134,11 +135,16 @@ function programMeasurement(local: State, program: CodeWord[], evidence: string[
   const unknown = unknownEffects(local, distinctInstructions(program));
   const identifies = unknown.length === 1
     ? `The effect of the instruction with ${switchPattern(unknown[0]!, local.scene.columns[0]!.length)} is still open.`
-    : unknown.length > 1 ? `The effects of ${unknown.length} switch patterns are still open.` : '';
+    : unknown.length > 1 ? `The effects of ${unknown.length} setting patterns are still open.` : '';
+  const { columns, button_box: runControl } = local.scene;
+  const firstColumn = columns[0]!;
   return {
-    why: `SIC needs a measured sequence that reaches the target. Running the current program can reveal its effects without changing the switches. ${identifies}`.trim(),
-    expected: 'Track the piece while each instruction is highlighted. A stage can move it, change its shape or keep it in place.',
+    why: `The marks are grouped into ${columns.length} columns. SIC presses the larger control below them at ${boardPixelLocation(...center(runControl))} to measure what the current sequence does before editing it. ${identifies}`.trim(),
+    expected: 'Watch the piece as each column is highlighted. A stage can move it, change its shape or keep it in place.',
     evidence,
+    boardFocus: [{ label: 'First column of settings', box: encloseReturnRegions(firstColumn[0]!, firstColumn.slice(1)) },
+      { label: 'Larger control below the columns', box: runControl }],
+    retainDecisionBoard: true,
   };
 }
 
@@ -165,10 +171,13 @@ function programExplanation(local: State, wanted: CodeWord[] | null, restart: Na
     const count = otherEdits.length + 1;
     const targetPattern = switchPattern(word, width);
     const next = (BigInt(word) & (1n << BigInt(width - bit - 1))) !== 0n ? 'on' : 'off';
+    const selected = local.scene.columns[column]![bit]!;
     return { why: `Instruction ${column + 1} needs ${targetPattern} to ${operation} on the route to ${destination}. `
-        + `Switch ${bit + 1} is the first difference in that instruction.${timing}`,
+        + `The first setting that differs is switch ${bit + 1} in that column, at ${boardPixelLocation(...center(selected))}.${timing}`,
       expected: `Switch ${bit + 1} from the top turns ${next} in instruction ${column + 1}. The other switches and the piece stay in place.`,
       evidence, ...(effect?.ref || local.wait?.word === word ? { primaryEvidence: effect?.ref ?? local.wait?.ref } : {}),
+      boardFocus: [{ label: 'Setting to change', box: selected }],
+      retainDecisionBoard: true,
       alternatives: [...otherEdits.slice(0, 3), { id: 'Run the current main program', applicability: 'inapplicable', result: 'skipped',
         reason: `The current program still differs from the measured route by ${count} ${count === 1 ? 'switch' : 'switches'}. SIC edits those settings before testing the route.` }],
     };
