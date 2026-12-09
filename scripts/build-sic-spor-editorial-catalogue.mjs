@@ -1,6 +1,6 @@
 /** Compile explicit SPOR field judgments against a clean native source proof.
  * No AST, test result or successful replay can supply an editorial judgment.
- * node scripts/build-sic-spor-editorial-catalogue.mjs FROZEN_ROOT PROOF NOTES OUT_ROOT
+ * node scripts/build-sic-spor-editorial-catalogue.mjs FROZEN_ROOT PROOF NOTES OUT_ROOT [--candidate g]
  * Writes a separate candidate catalogue; activation remains a distinct edit.
  */
 import assert from 'node:assert/strict';
@@ -16,6 +16,7 @@ const directory = 'docs/diagnostics/sic-choice-rationale-109';
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const json = value => JSON.stringify(value, null, 2) + '\n';
 const channels = ['reason', 'expectation', 'result'];
+const historicalF = '4f9d2632957dfafcb9752a870435ca91d6ac4bc4';
 
 /** Restrict logical branches, retained support and measured quantities. Absolute
  * positions, colors, session references and operation numbers are bound values;
@@ -48,6 +49,18 @@ export function sporEditorialGuard(criterion, facts) {
     if (facts.batch) { count('batch.sources', facts.batch.sources); count('batch.used', facts.batch.used); }
     exists('batchOrigin', facts.batchOrigin);
     if (facts.batchOrigin) { count('batchOrigin.contents', facts.batchOrigin.contents); count('batchOrigin.refs', facts.batchOrigin.refs); }
+    // The continuation has a different explanatory role from a first outlet
+    // explanation. An approved short continuation must not qualify a first use.
+    exists('outletContext', facts.outletContext);
+    if (facts.outletContext) {
+      exists('outletContext.observation', facts.outletContext.observation);
+      exists('outletContext.outletEvidence', facts.outletContext.outletEvidence);
+    }
+    count('localNeighbors', facts.localNeighbors);
+    facts.localNeighbors?.forEach((item, index) => {
+      eq(`localNeighbors.${index}.filled`, item.filled);
+      count(`localNeighbors.${index}.contents`, item.contents);
+    });
   } else if (criterion.startsWith('input.')) {
     eq('depth', facts.depth);
     for (const name of ['criterion', 'witnessedReturns', 'alternativeReturns', 'otherInputs']) eq('comparison.' + name, facts.comparison[name]);
@@ -84,18 +97,25 @@ export function sporEditorialGuard(criterion, facts) {
   return match;
 }
 
-export async function compileSporEditorialCatalogue(proofBytes, packet, sourceRoot) {
+export async function compileSporEditorialCatalogue(proofBytes, packet, sourceRoot, options = {}) {
+  const candidate = options.candidate ?? 'f';
+  assert.match(candidate, /^[a-z][a-z0-9-]*$/, 'A candidate name identifies separate review documents');
+  const candidateLabel = candidate.toUpperCase();
   const proof = JSON.parse(proofBytes);
+  assert.match(proof.sourceSha, /^[0-9a-f]{40}$/, 'A native review requires its own frozen source SHA');
+  if (candidate === 'f') assert.equal(proof.sourceSha, historicalF, 'The F review belongs to its immutable source');
+  else assert.notEqual(proof.sourceSha, historicalF, 'A later candidate cannot relabel the frozen F proof');
   assert.equal(proof.sourceDirty, false); assert.equal(packet.sourceSha, proof.sourceSha);
   assert.equal(packet.sourceProofSha256, digest(proofBytes));
-  assert.equal(packet.candidate, 'F'); assert.equal(proof.examples.length, 121);
+  assert.equal(packet.candidate, candidateLabel, 'A later candidate requires separate explicit native review notes');
+  assert.equal(proof.examples.length, 121);
   assert.equal(packet.entries.length, 363);
   const notes = new Map(packet.entries.map(note => [note.id, note]));
   assert.equal(notes.size, 363, 'Every native field has one independent explicit judgment');
   const { resolutionSentence } = await import(pathToFileURL(join(sourceRoot, 'src/sic/resolution-language-en.ts')));
   const { choiceReasonClause } = await import(pathToFileURL(join(sourceRoot, 'src/sic/choice-rationale.ts')));
-  const proofDocument = `${directory}/spor-f-editorial-source-proof.json.gz`,
-    comparisonDocument = `${directory}/spor-f-editorial-comparisons.json`;
+  const proofDocument = `${directory}/spor-${candidate}-editorial-source-proof.json.gz`,
+    comparisonDocument = `${directory}/spor-${candidate}-editorial-comparisons.json`;
   const producers = proof.sourceFingerprints.filter(source => source.path !== 'scripts/sic-choice-rationale-review.mjs');
   for (const source of producers) assert.equal(digest(readFileSync(join(sourceRoot, source.path))), source.sha256, 'Changed producer: ' + source.path);
   const examples = [], entries = new Map();
@@ -127,8 +147,8 @@ export async function compileSporEditorialCatalogue(proofBytes, packet, sourceRo
     const criterion = action.choice.criterion;
     if (!entries.has(criterion)) entries.set(criterion, { criterion, source: producers.map(source => source.path),
       decisivePremise: 'Actual pre-command input comparison, acquired compartment role, readiness, batch support or prepared hypothesis; physical returns are reviewed separately.',
-      reviewDocument: `${directory}/spor-f-editorial-review.md`, variants: [] });
-    entries.get(criterion).variants.push({ id: `spor-f-action-${action.sequence}`, ...reviews.reason,
+      reviewDocument: `${directory}/spor-${candidate}-editorial-review.md`, variants: [] });
+    entries.get(criterion).variants.push({ id: `spor-${candidate}-action-${action.sequence}`, ...reviews.reason,
       match: sporEditorialGuard(criterion, action.choice.facts),
       when: 'Only the retained factual branch and independently approved clause shape. No game identifier, absolute coordinate or action number is a matching predicate.',
       expectedReview: reviews.expectation, resultReview: reviews.result });
@@ -138,23 +158,29 @@ export async function compileSporEditorialCatalogue(proofBytes, packet, sourceRo
     proofDocument, policy: 'Explicit 363-field reading. Refused fields retain legacy orange text; approved wording still requires independent semantic admission gates.', examples };
   const comparisonSha = digest(json(comparisons));
   for (const entry of restricted.entries) for (const variant of entry.variants) for (const review of [variant, variant.expectedReview, variant.resultReview]) review.editorialReview.sha256 = comparisonSha;
-  return { comparisons, catalogue: { schema: 'sic.choice-criteria-review.v1', owner: 'separate-native-editorial-review', candidate: 'F',
-    sourceSha: proof.sourceSha, status: 'Clean local native SPOR F only. No campaign result or prior score was relabelled. Field admission is independent.',
+  return { comparisons, catalogue: { schema: 'sic.choice-criteria-review.v1', owner: 'separate-native-editorial-review', candidate: candidateLabel,
+    sourceSha: proof.sourceSha, status: `Clean local native SPOR ${candidateLabel} only. No campaign result or prior score was relabelled. Field admission is independent.`,
     sourceFingerprints: producers, admissionObstructions: restricted.conflicts, entries: restricted.entries } };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [rootArg, proofPath, notesPath, outputArg] = process.argv.slice(2);
+  const [rootArg, proofPath, notesPath, outputArg, ...arguments_] = process.argv.slice(2);
   assert.ok(rootArg && proofPath && notesPath && outputArg, 'Expected FROZEN_ROOT PROOF NOTES OUT_ROOT');
+  let candidate = 'f';
+  for (let index = 0; index < arguments_.length; index += 2) {
+    assert.equal(arguments_[index], '--candidate', 'Unknown option');
+    assert.ok(arguments_[index + 1], 'Missing candidate');
+    candidate = arguments_[index + 1];
+  }
   const sourceRoot = resolve(rootArg), output = join(resolve(outputArg), directory);
   assert.notEqual(resolve(outputArg), sourceRoot, 'The frozen native source must stay immutable');
   const encoded = readFileSync(proofPath), proofBytes = proofPath.endsWith('.gz') ? gunzipSync(encoded) : encoded;
-  const { comparisons, catalogue } = await compileSporEditorialCatalogue(proofBytes, JSON.parse(readFileSync(notesPath)), sourceRoot);
+  const { comparisons, catalogue } = await compileSporEditorialCatalogue(proofBytes, JSON.parse(readFileSync(notesPath)), sourceRoot, { candidate });
   mkdirSync(output, { recursive: true });
-  writeFileSync(join(output, 'spor-f-editorial-source-proof.json.gz'), gzipSync(proofBytes, { level: 9 }));
-  writeFileSync(join(output, 'spor-f-editorial-comparisons.json'), json(comparisons));
-  writeFileSync(join(output, 'review-spor-candidate-f.json'), json(catalogue));
-  console.log(json({ sourceSha: catalogue.sourceSha, fieldsRead: comparisons.examples.length, activated: false,
+  writeFileSync(join(output, `spor-${candidate}-editorial-source-proof.json.gz`), gzipSync(proofBytes, { level: 9 }));
+  writeFileSync(join(output, `spor-${candidate}-editorial-comparisons.json`), json(comparisons));
+  writeFileSync(join(output, `review-spor-candidate-${candidate}.json`), json(catalogue));
+  console.log(json({ sourceSha: catalogue.sourceSha, candidate, fieldsRead: comparisons.examples.length, activated: false,
     editorial: Object.fromEntries(channels.map(channel => [channel, comparisons.examples.filter(e => e.channel === channel && e.verdict === 'approved').length])),
     admissionObstructions: catalogue.admissionObstructions }));
 }

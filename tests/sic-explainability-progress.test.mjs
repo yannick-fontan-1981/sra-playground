@@ -49,6 +49,21 @@ test('a partial E rollout does not rebrand untouched games or compare unequal co
   assert.match(progressMarkdown(progress), /1 jeux relus seulement/);
 });
 
+test('sampled channel counts use the read sample denominator and retain unresolved questions', () => {
+  const update = reviewed(), row = update.ratings.perGame.ALPHA;
+  row.reviewExtent = 'sampled';
+  row.channelReview = Object.fromEntries(['reason', 'expectation', 'result'].map(channel => [channel, {
+    reviewed: 1, composedInReviewedSamples: channel === 'expectation' ? 0 : 1,
+    finding: 'This judgment covers only the named operation.',
+  }]));
+  row.questionsRemaining = ['Which observed change permits the next step?'];
+  const progress = buildQualityProgress(historical(), update), report = progressMarkdown(progress);
+  assert.match(report, /0\/1 champs composés parmi les opérations relues/);
+  assert.doesNotMatch(report, /undefined\/12|0\/12 champs composés/);
+  assert.match(report, /Which observed change permits the next step\?/);
+  assert.deepEqual(progress.current.reviewScope, { completeGames: 0, sampledGames: 1, reviewedOperations: 1 });
+});
+
 test('source substitution, dirty replays and invented game coverage are refused', () => {
   let update = reviewed(); update.ratings.sourceSha = historical().sourceSha;
   assert.throws(() => buildQualityProgress(historical(), update), /cannot be relabelled/);

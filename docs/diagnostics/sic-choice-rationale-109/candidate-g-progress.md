@@ -1,0 +1,45 @@
+# Après F — source G et qualification humaine
+
+## Point de reprise du 9 décembre 2026, 19 h 19 à Recife
+
+Branche de livraison : `codex/sic-choice-rationale-109`. La source G est figée et publiée sur **`81e97572a31cb2b1592d21ab0f71e86de0d32066`**. Les producteurs restent identiques pendant la revue. Les documents, catalogues et aides visuelles qui suivent ce gel n'acquièrent pas rétroactivement ses résultats.
+
+## Acquis F repris et vérifiés
+
+F appartient à `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, run `48395000648`. Les rapports finaux conservés attestent 109 jeux, 708 niveaux, 19 768 actions et cinq récupérations. Les commandes, retours publics et événements sont identiques à E. KA59 termine ses sept niveaux en 311 actions ; ESCT ses six niveaux en 118 actions. La continuité F réussit, y compris le témoin SS10 L1–L5. Le workflow global reste en échec pour les portes éditoriales ouvertes, pas pour une victoire manquante. Voir `candidate-f-campaign-audit.md` et son rapport source compressé.
+
+Les 109 jeux ont désormais une note F et les cinq composantes du barème. La moyenne provisoire est 2,0/5. La lecture couvre exactement **634 opérations** : trois lectures intégrales locales, 314 actions ; 106 lectures par échantillons distants, 320 opérations dont cinq récupérations. Les trois notes intégrales sont conservées : FT09 4,4 ; SPOR 3,8 ; ESCT 3,3. Les rapports ne présentent pas les 106 échantillons comme des parcours intégralement relus. Voir `candidate-f-explainability.md` et `candidate-f-sampled-review-checkpoint.md`.
+
+La projection de toutes les traces F a d'abord trouvé 661 champs blancs, 58 658 orange, zéro absent. Quatre champs CATR/CONN passaient une garde de famille alors que leur texte exact n'avait pas été relu. La garde exige maintenant le texte exact du champ examiné. La projection corrigée est **657 blancs, 58 662 orange, zéro absent**, sur 59 319 champs. Les 942 champs des trois rejeux locaux correspondent à leurs homologues distants. Les refus explicites ne sont pas effacés par un champ voisin admis. Voir `candidate-f-admission-projection.md`.
+
+Le viewer local a été parcouru depuis FT09 L1 jusqu'à L6 : 75 actions, 218 champs blancs et sept Why orange sur F. Les actions 63, 64 et 75, leurs correspondances et leurs liens de preuve ont été ouverts. Cette observation concerne F avant les nouveaux producteurs G.
+
+## Corrections G et nouvelle preuve native
+
+| Famille | Correction réellement intégrée | Limite de qualification |
+| --- | --- | --- |
+| Champs et motifs | Le premier essai annonce son but ; les contraintes de couleur de chaque cellule affectée sont explicites ; les emplacements marqués sont distingués entre cellule, motif, vide et hors du champ. | Les 225 champs FT09 sont relus sur le reçu G. Aucun texte modifié n'hérite du blanc de F. |
+| Compartiments | Les continuations renvoient au premier geste réellement exécuté ; le retour conserve les changements dans la fenêtre observée ; couleurs et quantités différentes empêchent de conclure à un transfert. | Les 363 champs SPOR sont relus chronologiquement sur G. |
+| Parcours temporisés | Une avance de cinq tours est distinguée d'une durée ; l'ouverture est distinguée du maintien ouvert ; un appui masqué reste incertain. | Les 354 champs ESCT sont relus sur G. Les 17 attentes absentes restent des lacunes. |
+| Admission | Chaque Why, Check et Observed doit correspondre à son propre texte relu. | Aucun élargissement de famille n'est déduit d'une victoire ou d'un AST identique. |
+| Preuves visuelles | La première phrase d'un Why admis est mise en évidence. Les positions de récupération déjà capturées peuvent être pointées sur l'image avant reset, avec leurs références acquises. | Cette aide visuelle ne valide aucun Why de récupération insuffisant et ne devine pas l'identité d'une pièce. |
+
+Les trois nouveaux rejeux ont utilisé un checkout propre de G, un worker, un départ L1 et la référence additionnelle explicite du manifeste F. Chaque limite d'actions, limite de temps et provenance de budget a été comparée au manifeste. Les 18 préfixes et les trois traces publiques correspondent aux reçus locaux F.
+
+| Jeu | Niveaux | Actions | Dernier niveau : temps actif / limite |
+| --- | ---: | ---: | ---: |
+| FT09 | 6/6 | 75 | 2 261 / 9 000 ms |
+| SPOR | 6/6 | 121 | 17 437 / 29 000 ms |
+| ESCT | 6/6 | 118 | 15 986 / 18 000 ms |
+
+Ces durées sont les observations de ces rejeux locaux, sans conclusion de performance comparative. `candidate-g-local-native-checkpoint.json` conserve les reçus, empreintes, budgets et archives intégrales des journaux. Deux erreurs de préparation FT09, antérieures à toute action native et dues à l'absence des fichiers Python du nouveau checkout, sont archivées séparément ; elles n'entrent dans aucun verdict de parcours.
+
+## Qualification et livraison à terminer
+
+1. Terminer les jugements indépendants sur les 942 champs G, puis compiler et projeter leurs catalogues séparés. Publier les notes G et les refus, avec les anciens textes de la même action.
+2. Conserver le tableau des 109 notes F comme historique explicite ; les trois nouvelles notes G ne mettent pas à jour les 106 autres jeux par supposition.
+3. Terminer la continuité locale déjà lancée et garder son périmètre distinct des trois reçus G figés. Aucun rejeu global des 109 jeux sur G n'a été lancé.
+4. Vérifier les couleurs et les preuves dans le viewer, particulièrement FT09 L6 actions 63, 64, 75 ; SPOR 23, 31, 48 ; ESCT 40, 81–84, 115.
+5. Sauvegarder les revues sur la branche, intégrer sur `main`, publier le site existant en conservant ses accès et vérifier la version livrée.
+
+Le prochain chantier de fond concerne les attentes composées absentes, les retours réduits au nombre de pixels ou au verdict final, et les raisons de récupération auxquelles manque un fait causal. La note d'un jeu, sa couverture native et ses champs blancs/orange/absents restent trois mesures distinctes.

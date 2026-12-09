@@ -27,6 +27,8 @@ export function buildNativeQualityUpdate(corpus, review, { candidate, previous, 
   assert.ok(Array.isArray(corpus.nativeProofs) && corpus.nativeProofs.length > 0, 'Native source proofs are required');
   for (const [code, row] of Object.entries(ratings.perGame)) {
     row.channelReview = structuredClone(review.games[code].channelReview);
+    row.reviewExtent = review.games[code].reviewExtent;
+    row.questionsRemaining = structuredClone(review.games[code].questionsRemaining ?? review.games[code].unansweredQuestions ?? []);
     assert.ok(row.channelReview && ['reason', 'expectation', 'result'].every(name => row.channelReview[name]?.finding),
       `${code}: three separately written channel findings are required`);
     const proof = corpus.nativeProofs.find(proof => proof.game === code);
@@ -52,6 +54,8 @@ export function buildNativeQualityUpdate(corpus, review, { candidate, previous, 
         && typeof proof.receiptMember === 'string' && proof.receiptMember.length > 0,
       `${code}: verified remote archive and receipt member are required`);
     }
+    row.nativeOrigin = { kind, runId: kind === 'github_actions_native_replay' ? proof.runId : null,
+      receiptPath: document.path, receiptSha256: sha256 };
     nativeReceipts.push({ path: document.path, sha256, sourceSha: corpus.sourceSha, sourceDirty: false,
       games: [code], kind, ...(kind === 'github_actions_native_replay'
         ? { runId: proof.runId, artifact: structuredClone(proof.artifact), receiptMember: proof.receiptMember } : {}) });

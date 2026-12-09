@@ -51,6 +51,9 @@ test('mixed native origins remain explicit and a remote receipt requires its mat
   assert.equal(update.nativeReceipts[0].runId, 42);
   assert.equal(update.nativeReceipts[1].kind, 'clean_local_native_replay');
   assert.equal(update.nativeReceipts[1].runId, undefined);
+  const progress = buildQualityProgress(historical, update, previous);
+  assert.equal(progress.perGame.FT09.candidateE.runId, 42, 'remote origin belongs to this game');
+  assert.equal(progress.perGame.SPOR.candidateE.runId, null, 'the associated campaign must not relabel a local replay');
   mixed.nativeProofs[0].runId = 43;
   assert.throws(() => buildNativeQualityUpdate(mixed, review, { candidate: 'E', previous, receiptDocuments: receipts() }), /run must match/);
   mixed.nativeProofs[0].runId = 42; delete mixed.nativeProofs[0].artifact.sha256;

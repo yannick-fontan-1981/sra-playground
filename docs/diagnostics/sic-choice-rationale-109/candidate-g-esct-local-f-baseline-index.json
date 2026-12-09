@@ -1,0 +1,232 @@
+{
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "sourceScope": "Clean local native F receipt; not a remote campaign",
+  "receipt": {
+    "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-esct-native-quality-receipt.json",
+    "sha256": "6a2ccfd9177a7e0cc860eab12446fab3fc7c04ebde640903efa25b0427074257"
+  },
+  "games": [
+    {
+      "code": "ESCT",
+      "levelStats": [
+        {
+          "level": 1,
+          "won": true,
+          "activeMs": 4851,
+          "budget": {
+            "actions": 21,
+            "activeTimeMs": 14000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=1; won=true",
+            "timeBasis": "measured"
+          },
+          "actions": 16,
+          "ms": 5290,
+          "gameMs": 174,
+          "costs": {
+            "init": {
+              "ms": 651,
+              "count": 1
+            },
+            "advance": {
+              "ms": 2817,
+              "count": 16
+            },
+            "resume": {
+              "ms": 1324,
+              "count": 14
+            }
+          },
+          "graph": "4f28da000fca58297f1186536eefa8c3222d47f3d1e51b0b9f027fe6a9214c42",
+          "deltas": 3799,
+          "acquiredRecords": 16,
+          "nodes": 610,
+          "traceEvents": 92,
+          "prefixHash": "9861fc98ec4274351a8b2e035076a5356bd18a012440ce37a5933a6800e8357e",
+          "scoredMs": 5069,
+          "settlementMs": 220
+        },
+        {
+          "level": 2,
+          "won": true,
+          "activeMs": 5478,
+          "budget": {
+            "actions": 22,
+            "activeTimeMs": 12000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=2; won=true",
+            "timeBasis": "measured"
+          },
+          "actions": 17,
+          "ms": 6085,
+          "gameMs": 181,
+          "costs": {
+            "init": {
+              "ms": 0,
+              "count": 0
+            },
+            "advance": {
+              "ms": 4106,
+              "count": 17
+            },
+            "resume": {
+              "ms": 1310,
+              "count": 17
+            }
+          },
+          "graph": "b447b0f7091341326db4c4be77e4ee1332a0a7a2392921267e45ab569d13ed13",
+          "deltas": 7697,
+          "acquiredRecords": 33,
+          "nodes": 888,
+          "traceEvents": 128,
+          "prefixHash": "aa17dde1be31cda1c70095f977a29e0816ac7101981a9b72f17249bda1edebd8",
+          "scoredMs": 5863,
+          "settlementMs": 221
+        },
+        {
+          "level": 3,
+          "won": true,
+          "activeMs": 8844,
+          "budget": {
+            "actions": 26,
+            "activeTimeMs": 15000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=3; won=true",
+            "timeBasis": "measured"
+          },
+          "actions": 21,
+          "ms": 9608,
+          "gameMs": 199,
+          "costs": {
+            "init": {
+              "ms": 0,
+              "count": 0
+            },
+            "advance": {
+              "ms": 6227,
+              "count": 21
+            },
+            "resume": {
+              "ms": 2556,
+              "count": 18
+            }
+          },
+          "graph": "f3a55092b99f27c84d83f7b1ddb421989bc91adcc77d048c6f3483eefad405d1",
+          "deltas": 11915,
+          "acquiredRecords": 54,
+          "nodes": 1273,
+          "traceEvents": 128,
+          "prefixHash": "96583f36a5010d8e7a1ac71aa8625b263d15bd950f113c8ccaa75e1ef1c17a1b",
+          "scoredMs": 9248,
+          "settlementMs": 360
+        },
+        {
+          "level": 4,
+          "won": true,
+          "activeMs": 11845,
+          "budget": {
+            "actions": 27,
+            "activeTimeMs": 16000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=4; won=true",
+            "timeBasis": "measured"
+          },
+          "actions": 22,
+          "ms": 12703,
+          "gameMs": 211,
+          "costs": {
+            "init": {
+              "ms": 0,
+              "count": 0
+            },
+            "advance": {
+              "ms": 8920,
+              "count": 22
+            },
+            "resume": {
+              "ms": 2887,
+              "count": 22
+            }
+          },
+          "graph": "844454562d6eb238ff938e129ccb5a7fd3d36f392b16ed24f6e8fdcec935d903",
+          "deltas": 17162,
+          "acquiredRecords": 76,
+          "nodes": 1835,
+          "traceEvents": 128,
+          "prefixHash": "56225454e20ebe7ba19d59de8ef77bfbe66d6039b170cec77908573a6e04681d",
+          "scoredMs": 12187,
+          "settlementMs": 516
+        },
+        {
+          "level": 5,
+          "won": true,
+          "activeMs": 9307,
+          "budget": {
+            "actions": 22,
+            "activeTimeMs": 14000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=5; won=true",
+            "timeBasis": "measured"
+          },
+          "actions": 17,
+          "ms": 9958,
+          "gameMs": 166,
+          "costs": {
+            "init": {
+              "ms": 0,
+              "count": 0
+            },
+            "advance": {
+              "ms": 7104,
+              "count": 17
+            },
+            "resume": {
+              "ms": 2161,
+              "count": 17
+            }
+          },
+          "graph": "edb234086bc9f27709d71cc6755eadec8d3a4a601b850dbdd5a756e496e6191b",
+          "deltas": 21187,
+          "acquiredRecords": 93,
+          "nodes": 2240,
+          "traceEvents": 128,
+          "prefixHash": "dbbc34afa6e7e28d81068cb69b5ddd15ca9b2441223b92d576ccf0edfc4cfaa2",
+          "scoredMs": 9453,
+          "settlementMs": 505
+        },
+        {
+          "level": 6,
+          "won": true,
+          "activeMs": 15096,
+          "budget": {
+            "actions": 30,
+            "activeTimeMs": 18000,
+            "source": "docs/architecture/sic-v8-validation.md :: ESCT niveau 6, lib\u00e9rer le rail occup\u00e9 avant l'interception",
+            "timeBasis": "measured"
+          },
+          "actions": 25,
+          "ms": 16154,
+          "gameMs": 278,
+          "costs": {
+            "init": {
+              "ms": 0,
+              "count": 0
+            },
+            "advance": {
+              "ms": 11116,
+              "count": 25
+            },
+            "resume": {
+              "ms": 3889,
+              "count": 20
+            }
+          },
+          "graph": "bbf39f6643631516b1cb391fecbd49244b8041e1adef296acea815224c9c38c3",
+          "deltas": 26066,
+          "acquiredRecords": 118,
+          "nodes": 2861,
+          "traceEvents": 128,
+          "prefixHash": "59f699cae3803de03a511ccd66d05bc71ae5df61e2dcdcfb7e869ab0b8f06ef8",
+          "scoredMs": 15508,
+          "settlementMs": 646
+        }
+      ],
+      "fullTraceSha256": "59f699cae3803de03a511ccd66d05bc71ae5df61e2dcdcfb7e869ab0b8f06ef8"
+    }
+  ]
+}

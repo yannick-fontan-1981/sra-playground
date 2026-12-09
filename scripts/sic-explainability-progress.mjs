@@ -105,6 +105,11 @@ export function buildQualityProgress(historical, update, previous = null) {
       meanScoreScope: `Only games with an explicit native ${candidate} wording review. Not comparable to the historical ${historical.gameCount}-game mean while coverage differs.`,
       corpusSha256: ratings?.corpusSha256 ?? null, reviewSha256: ratings?.reviewSha256 ?? null,
       nativeReceipts: structuredClone(receipts), nativeProofs: structuredClone(update.nativeProofs ?? []),
+      reviewScope: ratings ? {
+        completeGames: Object.values(ratings.perGame).filter(row => row.reviewExtent === 'complete').length,
+        sampledGames: Object.values(ratings.perGame).filter(row => row.reviewExtent !== 'complete').length,
+        reviewedOperations: Object.values(ratings.perGame).reduce((sum, row) => sum + row.reviewCoverage.reviewedSamples, 0),
+      } : null,
       reportUrl, reviewDate: ratings?.reviewDate ?? null, sourceScope: ratings?.noteQualityScope ?? null },
     calculation: historical.calculation,
     clarityPriority: 'Clarity is the primary editorial question: can a nontechnical reader follow why, how, where and when? A numerical mean does not override a material clarity limitation or admit a phrase.',
@@ -118,10 +123,13 @@ export function buildQualityProgress(historical, update, previous = null) {
         historicalC: { ...structuredClone(old), sourceSha: historical.sourceSha, runId: historical.runId },
         [key]: current ? {
           status: 'reviewed_native_wording', score: current.score, maxScore: 5, provisional: current.provisional,
-          sourceSha: ratings.sourceSha, runId: ratings.runId ?? null,
+          sourceSha: ratings.sourceSha, runId: current.nativeOrigin ? current.nativeOrigin.runId : ratings.runId ?? null,
           dimensions: structuredClone(current.dimensions), calculation: current.calculation,
           reviewCoverage: structuredClone(current.reviewCoverage), limitations: current.limitations,
           channelReview: structuredClone(current.channelReview ?? null), sampleSha256: current.sampleSha256,
+          ...(current.nativeOrigin ? { nativeOrigin: structuredClone(current.nativeOrigin) } : {}),
+          ...(current.reviewExtent ? { reviewExtent: current.reviewExtent } : {}),
+          questionsRemaining: structuredClone(current.questionsRemaining ?? []),
           reviewedSamples: structuredClone(current.reviewedSamples), evidenceDocuments: structuredClone(current.additionalReviewEvidence ?? []),
           detailUrl: `${reportUrl}#${code.toLowerCase()}`,
         } : { status: 'awaiting_native_review', score: null, maxScore: 5, provisional: true,
@@ -147,7 +155,10 @@ export function progressMarkdown(progress) {
   for (const [code, row] of Object.entries(progress.perGame)) {
     const latest = selectExplanationQuality(progress, code), rating = latest.rating, d = rating.dimensions;
     const own = row['candidate' + candidate];
-    const scope = latest.kind === 'current_native' ? 'native actuelle' : latest.kind === 'earlier_native' ? 'native historique' : 'historique';
+    const scope = latest.kind === 'current_native'
+      ? (rating.nativeOrigin?.kind === 'clean_local_native_replay' ? 'locale' : rating.nativeOrigin?.kind === 'github_actions_native_replay' ? 'Actions' : 'native actuelle')
+        + (rating.reviewExtent === 'complete' ? ' · intégrale' : rating.reviewExtent ? ' · échantillons' : '')
+      : latest.kind === 'earlier_native' ? 'native historique' : 'historique';
     lines.push(`| ${code} | ${latest.candidate} · ${scope} | \`${rating.sourceSha.slice(0, 8)}\` | ${rating.score.toFixed(1)}${rating.provisional ? ' P' : ''} | ${d.clarity.score} | ${d.fidelity.score} | ${d.continuity.score} | ${d.evidence.score} | ${d.decisiveCoverage.score} | ${rating.reviewCoverage.reviewedSamples}/${rating.reviewCoverage.totalOperations} | ${own.score === null ? '—' : own.score.toFixed(1) + (own.provisional ? ' P' : '')} |`);
   }
   lines.push('', `P = provisoire. — = aucune note sur le reçu natif ${candidate} courant.`, '',
@@ -160,16 +171,22 @@ export function progressMarkdown(progress) {
       const rating = row['candidate' + candidate];
       lines.push(`### ${code}`, '', `**${rating.score.toFixed(1)}/5${rating.provisional ? ', provisoire' : ''}.** Calcul : ${rating.calculation}.`, '',
         `Source native : \`${rating.sourceSha}\`. Revue : ${rating.reviewCoverage.reviewedSamples}/${rating.reviewCoverage.totalOperations} opérations ; ${rating.reviewCoverage.sampledVariants}/${rating.reviewCoverage.observedVariants} variantes.`, '');
+      if (rating.nativeOrigin) lines.push(`Origine : ${rating.nativeOrigin.kind === 'clean_local_native_replay' ? 'rejeu local propre' : `GitHub Actions, run ${rating.nativeOrigin.runId}`}. Périmètre éditorial : ${rating.reviewExtent === 'complete' ? 'trajectoire locale intégrale' : 'échantillons explicitement listés, sans revue intégrale des niveaux'}.`, '');
+      lines.push(`Empreinte des échantillons : \`${rating.sampleSha256}\`.`, '');
+      if (rating.reviewExtent !== 'complete') lines.push(`Actions relues : ${rating.reviewedSamples.map(id => '\x60' + id + '\x60').join(', ')}.`, '');
       for (const axis of qualityAxes) lines.push(`- **${axis} — ${rating.dimensions[axis].score}/5** : ${rating.dimensions[axis].reason}`);
       lines.push('', `Limites : ${rating.limitations}`, '');
       if (rating.channelReview) {
         lines.push('**Lecture séparée des trois canaux**', '');
         for (const channel of ['reason', 'expectation', 'result']) {
           const review = rating.channelReview[channel];
-          lines.push(`- **${channel}** : ${review.composed}/${rating.reviewCoverage.totalOperations} textes composés présents. ${review.finding}`);
+          const composed = review.composedInReviewedSamples ?? review.composed;
+          const reviewed = review.reviewed ?? rating.reviewCoverage.reviewedSamples;
+          lines.push(`- **${channel}** : ${composed === undefined ? '' : `${composed}/${reviewed} champs composés parmi les opérations relues. `}${review.finding}`);
         }
         lines.push('');
       }
+      if (rating.questionsRemaining?.length) lines.push('**Questions encore ouvertes**', '', ...rating.questionsRemaining.map(question => '- ' + question), '');
       if (rating.evidenceDocuments?.length) lines.push('Reçus et preuve native : ' + rating.evidenceDocuments
         .map(path => `[${path.split('/').at(-1)}](../../../${path})`).join(', ') + '.', '');
     }

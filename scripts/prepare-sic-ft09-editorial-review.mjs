@@ -98,7 +98,7 @@ function rawSelectingFacts(choice, sessionId) {
   const facts = structuredClone(choice.facts);
   if (facts.alignment) delete facts.alignment.proof;
   delete facts.explanationContext;
-  if (facts.binary) delete facts.binary.tradeoffs;
+  if (facts.binary) { delete facts.binary.tradeoffs; delete facts.binary.neighbors; }
   // Independent native runs create a fresh session ID. Preserve the actual
   // epoch, revision and frame hash; only normalize that verified session name.
   const normalize = value => typeof value === 'string' && value.startsWith(sessionId + ':epoch:')

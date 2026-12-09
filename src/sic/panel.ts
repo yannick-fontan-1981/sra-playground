@@ -19,6 +19,7 @@ import { preparationClause, repeatedReturnsClause, resolutionSentence, resultCla
 import { contactFindingClauses } from './resolution-reasoning.ts';
 import { explanationPresentation, reviewedExplanationChoice, type ExplanationField } from './resolution-explanation-migration.ts';
 import { selectExplanationQuality } from './explanation-quality.ts';
+import { recoveryBoardFocus } from './recovery-board-focus.ts';
 import explainabilityProgress from '../../public/sic-explainability-progress.json';
 import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
 import { readSpriteRoles, rememberBoardSprites } from './sprite-role-ledger.ts';
@@ -3084,6 +3085,14 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
           showExplanation(row, 'Recovery check', 'expectation', event.choice?.expected, undefined, event.choice);
           showExplanation(row, 'Recovery observed', 'result', event.resultClause, undefined, event.choice);
           if (full && event.board) {
+            const focus = recoveryBoardFocus(event.choice, event.board, knownExplanationEvidence);
+            if (focus.length) {
+              const locations = document.createElement('details'), heading = document.createElement('summary');
+              locations.dataset.sicRecoveryLocations = String(phase.action);
+              heading.textContent = 'Locate the retained recovery evidence';
+              locations.append(heading, renderFocusedFrames([['Board before recovery', event.board]], focus, palette));
+              row.append(locations);
+            }
             const details = document.createElement('details'), caption = document.createElement('summary');
             caption.textContent = 'Compare the recovery with its expected arrangement';
             details.append(caption, renderFrames([
