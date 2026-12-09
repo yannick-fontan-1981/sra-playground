@@ -29,12 +29,38 @@ test('the new frozen producer admits the thirteen unchanged FT09 L6 actions thro
 });
 
 test('corrected ordinary-prefix facts do not inherit admission from the marked L6 repair', () => {
+  const l6Only = Object.fromEntries(Object.entries(criteria).map(([key, value]) => [key, {
+    variants: value.variants.filter(variant => variant.id.startsWith('ft09-l6-')) }]));
   for (const example of packet.examples.filter((row: any) => row.sequence >= 46 && row.sequence <= 61)) {
     assert.equal(example.choice.facts.binary.mismatchesBefore, 63 - example.sequence);
     assert.equal(example.choice.facts.binary.mismatchesAfter, 62 - example.sequence);
     const knownEvidence = new Set<string>([...example.choice.evidence,
       ...(example.choice.continuation ? [example.choice.continuation.observationRef] : [])]);
     assert.equal(explanationPresentation({ field: 'reason', clause: choiceReasonClause(example.choice), choice: example.choice,
-      knownEvidence, criteria, legacy: 'Retained legacy wording.' }).status, 'prewritten');
+      knownEvidence, criteria: l6Only, legacy: 'Retained legacy wording.' }).status, 'prewritten');
+  }
+});
+
+test('the isolated semantic proposal binds seventy-five source cases while new publication admission stays withheld', () => {
+  const proposal = JSON.parse(readFileSync(new URL('../docs/diagnostics/sic-choice-rationale-109/ft09-semantic-review-proposal.json', import.meta.url), 'utf8'));
+  assert.equal(proposal.publicationAdmission, 'withheld_pending_human_clarity_comparison');
+  const proposedCriteria = Object.fromEntries(proposal.entries.map((entry: any) => [entry.criterion, { variants: entry.variants.map((variant: any) => ({
+    id: variant.id, match: variant.match, clauseShapeSha256: variant.clauseShapeSha256, channels: {
+      expectation: { clauseShapeSha256: variant.expectedReview.clauseShapeSha256 },
+      result: { clauseShapeSha256: variant.resultReview.clauseShapeSha256 } } })) }]));
+  for (const example of packet.examples) {
+    const choice = example.choice, knownEvidence = new Set<string>([...choice.evidence,
+      ...(choice.continuation ? [choice.continuation.observationRef] : [])]);
+    for (const [field, clause] of [['reason', choiceReasonClause(choice)], ['expectation', example.expectedClause],
+      ['result', example.resultClause]] as const) {
+      assert.equal(explanationPresentation({ field, clause, choice, knownEvidence, criteria: proposedCriteria,
+        legacy: 'Retained legacy wording.' }).status, 'composed_qualified', `${example.sequence}: ${field}`);
+    }
+    const wrongRoles = structuredClone(choice); wrongRoles.facts.alignment.roles = { 0: false, 2: true };
+    assert.equal(explanationPresentation({ field: 'reason', clause: choiceReasonClause(wrongRoles), choice: wrongRoles,
+      knownEvidence, criteria: proposedCriteria, legacy: 'Retained legacy wording.' }).status, 'prewritten');
+    const missing = new Set(knownEvidence); missing.delete(choice.capturedAt.observationRef);
+    assert.equal(explanationPresentation({ field: 'reason', clause: choiceReasonClause(choice), choice,
+      knownEvidence: missing, criteria: proposedCriteria, legacy: 'Retained legacy wording.' }).status, 'prewritten');
   }
 });

@@ -17,6 +17,7 @@ import { createPreparedEffects } from '../src/sic/test-prepared-effects.ts';
 import { describeRecoveryReturn } from '../src/sic/recovery-return.ts';
 import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
 import { choiceClauseShapeSha256 } from './sic-choice-rationale-review.mjs';
+import { frozenSourceFingerprint, verifyMeasuredSource } from './sic-frozen-source-identity.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const same = (a, b, message) => assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)), message);
@@ -98,6 +99,7 @@ export function verifyRecoveryRecord(row, reference, entry) {
 
 export async function verifyFrozenRecoveries(archives, sourceSha, output) {
   assert.match(sourceSha, /^[0-9a-f]{40}$/);
+  const frozenIdentity = frozenSourceFingerprint(sourceSha, root);
   const reference = JSON.parse(gunzipSync(readFileSync(referencePath)));
   assert.equal(reference.schema, 'sic.recovery-public-reference.v1');
   const paths = [...new Set([...JSON.parse(readFileSync(join(root,
@@ -143,17 +145,19 @@ export async function verifyFrozenRecoveries(archives, sourceSha, output) {
     for await (const record of indexedArtifactLines(join(archive, results), receipt.sides.candidate.files[results])) {
       const row = record.row;
       if (!reference.examples.some(example => example.game === row.code)) continue;
-      assert.equal(row.sourceSha, sourceSha); assert.equal(row.sourceDirty, false);
+      const identity = verifyMeasuredSource(row, frozenIdentity);
       assert.equal(row.startLevel, 1); assert.equal(row.parallelWorkers, 1); assert.equal(row.mode, 'sic');
       assert.equal(row.reason, 'target_levels_completed');
       nativeResults.push({ code: row.code, actions: row.actions, levels: row.levels,
-        trace: row.trace, sourceTreeFingerprint: row.sourceTreeFingerprint, location: location(results, record) });
+        trace: row.trace, ...identity, location: location(results, record) });
     }
     receipts.push({ lot, archiveIntegrity, receiptSha256: hash(JSON.stringify(receipt)), games: receipt.games });
   }
   assert.deepEqual(examples.map(key).sort(), [...wanted.keys()].sort());
   assert.equal(nativeResults.length, new Set(reference.examples.map(row => row.game)).size);
-  const packet = { schema: 'sic.recovery-frozen-source-review.v1', sourceSha, sourceDirty: false,
+  const packet = { schema: 'sic.recovery-frozen-source-review.v1', sourceSha,
+    sourceDirty: nativeResults.some(row => row.checkoutDirty), frozenIdentity,
+    measuredSourceMatchesFrozenTree: true,
     historicalSourceSha: reference.sourceSha, historicalRunId: reference.runId,
     scope: 'Five native resets, four causal criteria. Source/counterexample review is separate from this factual verifier.',
     sourceFingerprints, receipts, nativeResults, examples };

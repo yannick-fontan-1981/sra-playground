@@ -55,15 +55,27 @@ La preuve détaillée étaye un texte déjà compréhensible ; elle ne remplace 
 
 La revue factuelle FT09 a couvert les75actions sur le rejeu propre. Elle a aussi révélé quatre formulations `and The` aux actions31–34 et des répétitions dans les raisons longues. La promotion des34variantes supplémentaires est donc retenue jusqu'à correction grammaticale et comparaison de clarté ; le lot suivant doit améliorer les textes à la source et être rejoué sur sa propre source figée. Les nouveaux compositeurs d'attentes acteurs et de choix de portée sont également relus selon cette priorité.
 
+## Dépouillement natif D — 9 décembre, 15 h UTC−3
+
+Les26archives de lots sont téléchargées et leur intégrité vérifiée. `candidate-d-native-results.json` relie les109résultats aux reçus et aux empreintes de préfixe : **108jeux terminés,707/708niveaux,19 767actions et cinq récupérations**. Les108parcours complets concordent avec C, sauf KA59 comparé directement à sa référence complète `0fd59fb4`. Tous les préfixes gagnés d'ESCT concordent aussi.
+
+**ESCT est le nouveau blocage** : cinq niveaux terminés, arrêt `level_wall_time_budget` pendantL6 après117actions, contre118dans la référence. Le diagnostic distingue coût du moteur, instrumentation et variabilité d'exécution ; le budget reste figé. Aucun succès global109/708 ne doit être annoncé sur D. La continuité est encore en cours à ce point.
+
+Le champ historique `sourceDirty:true` concerne l'ensemble du checkout ; le workflow écrit `qualification/manifest.json` avant le rejeu. Il reste conservé dans les preuves. L'empreinte mesurée des1722fichiers `src`, `scripts`, `package.json`, `package-lock.json`, recalculée depuis les blobs immuables de D, est exactement celle des109résultats : `f3b5e20e037158e295c9f1b448958584618c12f3b67b3429e45faad4b9c77016`. Le vérificateur rejette une différence de contenu ou un fichier source ajouté, même si la métadonnée globale est simplement attribuée aux sorties générées. Cela atteste les fichiers mesurés ; ce n'est pas une réécriture du drapeau historique.
+
+`candidate-d-recovery-facts.json` vérifie les cinq resets natifs des quatre jeux concernés : décision recomposée depuis les faits antérieurs, attente capturée avantReset, cible initiale retrouvée indépendamment et retour public immédiat identique à C. Les preuves d'opérations restent distinctes de la qualification éditoriale. Les cinq récupérations ne sont pas encore admises en blanc.
+
+La revue sémantique étendue de FT09 est conservée hors catalogue dans `ft09-semantic-review-proposal.json`. Le catalogue actif reste celui de D : neuf variantes et13actionsL6. Les75cas ne sont pas publiés comme qualifiés tant que leurs phrases ne satisfont pas l'amélioration de clarté demandée.
+
 ## Travaux en cours
 
-1. Reproduire KA59 depuis L1 ; comparer l'état avant154 à la référence `0fd59fb43e7c613a619e1eee74c2c8197c44210c`, localiser le champ optionnel fautif, corriger au producteur puis vérifier les sept niveaux et les critères de transfert applicables.
-2. Revoir les variantes FT09 contre les retours C réels, séparément pour raison, attente et résultat. Conserver les liens vers source, contre-épreuve et observations publiques.
-3. Durcir l'admission indépendante des canaux : `reviewed: false` ne doit jamais devenir une admission par héritage de Why.
-4. Garder les anciennes formulations disponibles en orange avec `Prewritten explanation` tant que le canal composé n'est pas qualifié. Compter les trois états exclusifs et les clauses en attente.
-5. Publier une note dynamique sur5 par jeu : clarté, fidélité, enchaînements, preuves, moments décisifs ; note provisoire si revue partielle, distincte de la migration.
-6. Figer D seulement après corrections ciblées ; lancer une campagne complète unique via Actions, avec continuité, catalogue/budgets inchangés et référence archivée réutilisée.
-7. Vérifier la livraison port4562 et le site existant, avec accès conservés.
+1. Corriger ou caractériser le dépassement ESCT sans modifier les budgets, puis vérifier le parcours complet depuisL1.
+2. Améliorer FT09 à la source : reçu réel d'induction transmis entre niveaux, phrases grammaticales et plus faciles à suivre, comparaison héritée/D/E. Rejouer les75actions sur une source propre figée.
+3. Intégrer les composeurs isolés d'attentes acteurs et de choix de portée, avec leurs contre-épreuves et comparaisons de clarté. Les nouvelles projections ne deviennent pas automatiquement blanches.
+4. Qualifier séparément raison, attente et résultat, y compris les cinq récupérations. Conserver les formulations orange disponibles et les comptes des trois états exclusifs.
+5. Conserver les109notes historiques C comme provisoires et séparées de la migration. Publier une nouvelle note seulement à partir de la revue des textes de la nouvelle source.
+6. Attendre le verdict de continuité et le rapport D ; réutiliser ses reçus pour cibler la suite. Ne pas relancer C.
+7. Vérifier la livraison et le site existant avec les mêmes accès. Le port4562 reste explicitement non validé ici.
 
 ## ETA révisé avant le gel D
 
