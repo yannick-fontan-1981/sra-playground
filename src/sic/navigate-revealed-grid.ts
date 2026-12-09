@@ -6,6 +6,7 @@ import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
+import { gridChoiceRationale } from './choice-navigation-rationales.ts';
 
 export const navigateRevealedGridId = 'sic_navigate_revealed_grid';
 
@@ -31,8 +32,8 @@ type GuardedHold = { role: StationaryControl; rail: string; period: number; coun
 type CompletedNavigation = { epoch: number; score: number; before: string; after: string; actor: number; tint: number; inputs: string[] };
 type State = { epoch: number; score?: number; grid: Grid; last: Reading; previousObstacle: number | null; motions?: Motion[]; refs: string[]; consecutiveWaits: number; timing?: Timing; completed?: CompletedNavigation; stationary?: StationaryControl;
   openingSources?: Partial<Record<number, string>> };
-type Choice = { action: NativeCommand; kind: 'pulse' | 'wait' | 'move'; target: number; uncertain: boolean; entry?: number };
-type Walk = { action: string; target: number; entry?: number };
+type Choice = { action: NativeCommand; kind: 'pulse' | 'wait' | 'move'; target: number; uncertain: boolean; entry?: number; selectedBy?: string };
+type Walk = { action: string; target: number; entry?: number; cost?:number };
 type Proposal = NativeProposal & { local: State; choice: Choice; walk?: Walk[]; hold?: GuardedHold; exitAfterProbe?: number[]; needId: string };
 
 const directions = [['ACTION1', 0, -1], ['ACTION2', 0, 1], ['ACTION4', 1, 0], ['ACTION3', -1, 0]] as const;
@@ -262,7 +263,7 @@ function route(reading: Reading, grid: Grid, protectInitialMove = false, destina
         + (movesAway ? 10 : 0) + (closed ? grid.sentryPatterns ? 4 : 16 : 0) + (reading.failedEntrances?.includes(entry) ? 25 : 0);
       if (nextCost >= (best.get(target) ?? Infinity)) continue;
       best.set(target, nextCost);
-      queue.push({ index: target, cost: nextCost, from: { parent: candidate, step: { action, target, ...(target === entry ? {} : { entry }) } } });
+      queue.push({ index: target, cost: nextCost, from: { parent: candidate, step: { action, target, cost:nextCost, ...(target === entry ? {} : { entry }) } } });
     }
   }
   return null;
@@ -371,26 +372,26 @@ function scheduledRailHazards(rows: NativeRows, grid: Grid, clock: NonNullable<T
 }
 
 function chooseTimed({ grid, last, timing, consecutiveWaits }: State, path: Walk[] | null): Choice | null {
-  const pulse = (target: number, kind: 'pulse' | 'wait'): Choice =>
-    ({ action: { action_ref: 'ACTION5', data: {} }, kind, target, uncertain: true });
+  const pulse = (target: number, kind: 'pulse' | 'wait', selectedBy:string): Choice =>
+    ({ action: { action_ref: 'ACTION5', data: {} }, kind, target, uncertain: true,selectedBy });
   const pending = timing?.pendingPad;
   if (pending !== undefined && axisDistance(last.position, pending, grid) === 1 && !hazardOnNextMove(last, pending)) {
     const move = directions.find(([, dx, dy]) => dx + dy * grid.columns === pending - last.position);
-    if (move) return { action: { action_ref: move[0], data: {} }, kind: 'move', target: pending, uncertain: true };
+    if (move) return { action: { action_ref: move[0], data: {} }, kind: 'move', target: pending, uncertain: true,selectedBy:'pending_scanned_pad' };
   }
   const first = path?.[0];
   if (first && (hazardOnNextMove(last, first.target) || first.entry !== undefined && hazardOnNextMove(last, first.entry))) {
-    if (!last.nextHazards?.includes(last.position) && consecutiveWaits < 4) return pulse(first.target, 'wait');
+    if (!last.nextHazards?.includes(last.position) && consecutiveWaits < 4) return pulse(first.target, 'wait','wait_predicted_hazard');
     path = route(last, grid, true);
   }
   const next = path?.[0];
   if (!next) return null;
   const { target, entry } = next, contact = entry ?? target;
-  if (last.closedDoors?.includes(contact) && last.charges) return pulse(contact, 'pulse');
+  if (last.closedDoors?.includes(contact) && last.charges) return pulse(contact, 'pulse','pulse_closed_passage');
   const pad = grid.mechanisms?.pads[contact];
   if (pad && last.landings?.[contact] === undefined && !last.closedDoors?.length && last.charges
-    && !timing?.scannedPads.includes(contact)) return pulse(contact, 'pulse');
-  return { action: { action_ref: next.action, data: {} }, kind: 'move', target,
+    && !timing?.scannedPads.includes(contact)) return pulse(contact, 'pulse','scan_unmeasured_marker');
+  return { action: { action_ref: next.action, data: {} }, kind: 'move', target,selectedBy:'timed_route',
     uncertain: !last.memory[target] || !!pad && last.landings?.[contact] === undefined,
     ...(entry === undefined ? {} : { entry }) };
 }
@@ -406,27 +407,27 @@ function chooseWithPulseReserve(local: State, path: Walk[] | null, destination: 
     && !clock.scans.some(cell => axisDistance(cell, last.position, grid) <= 2)
     && (!path || last.charges > 1 && path.slice(0, 5).filter(leg => !last.memory[leg.target]).length >= 2);
   if (canScan && (closed || reveal)) {
-    return { action: { action_ref: 'ACTION5', data: {} }, kind: 'pulse', target: closed ? contact : last.position, uncertain: true };
+    return { action: { action_ref: 'ACTION5', data: {} }, kind: 'pulse', target: closed ? contact : last.position, uncertain: true,selectedBy:closed?'pulse_closed_passage':'reveal_unmapped_route' };
   }
   if (!first) return null;
   const hazardous = closed || hazardOnNextMove(last, first.target) || hazardOnNextMove(last, contact);
-  const move = ({ action, target, entry }: Walk): Choice => ({
-    action: { action_ref: action, data: {} }, kind: 'move', target,
+  const move = ({ action, target, entry }: Walk,selectedBy:string): Choice => ({
+    action: { action_ref: action, data: {} }, kind: 'move', target,selectedBy,
     uncertain: !last.memory[target] || !!grid.mechanisms?.pads[entry ?? target] && last.landings?.[entry ?? target] === undefined,
     ...(entry === undefined ? {} : { entry }),
   });
-  if (!hazardous) return move(first);
+  if (!hazardous) return move(first,'weighted_safe_route');
   const [x, y] = coordinate(last.position, grid);
   if (!last.nextHazards?.includes(last.position) && consecutiveWaits < 12) {
-    if (!last.charges) return { action: { action_ref: 'ACTION5', data: {} }, kind: 'wait', target: contact, uncertain: true };
+    if (!last.charges) return { action: { action_ref: 'ACTION5', data: {} }, kind: 'wait', target: contact, uncertain: true,selectedBy:'wait_exhausted_reserve' };
     const hold = directions.find(([, dx, dy]) => {
       const next = (y + dy) * grid.columns + x + dx;
       return x + dx >= 0 && x + dx < grid.columns && y + dy >= 0 && next < grid.size && last.memory[next] === 'wall';
     });
-    if (hold) return { action: { action_ref: hold[0], data: {} }, kind: 'wait', target: contact, uncertain: true };
+    if (hold) return { action: { action_ref: hold[0], data: {} }, kind: 'wait', target: contact, uncertain: true,selectedBy:'preserve_pulse_reserve' };
   }
   const alternate = route(last, grid, true, destination, local.timing?.clock)?.[0];
-  if (alternate && !last.closedDoors?.includes(alternate.entry ?? alternate.target)) return move(alternate);
+  if (alternate && !last.closedDoors?.includes(alternate.entry ?? alternate.target)) return move(alternate,'protected_alternate');
   const refuge = directions.flatMap(([action, dx, dy]) => {
     const target = (y + dy) * grid.columns + x + dx;
     return x + dx >= 0 && x + dx < grid.columns && y + dy >= 0 && target < grid.size && last.memory[target] === 'free'
@@ -434,7 +435,7 @@ function chooseWithPulseReserve(local: State, path: Walk[] | null, destination: 
       ? [{ action, target }] : [];
   }).sort((a, b) => Number(last.risk.includes(a.target)) - Number(last.risk.includes(b.target))
     || axisDistance(a.target, contact, grid) - axisDistance(b.target, contact, grid))[0];
-  return refuge ? move(refuge) : null;
+  return refuge ? move(refuge,'safe_refuge') : null;
 }
 
 function showsActor(rows: NativeRows, grid: Grid, position: number): boolean {
@@ -465,13 +466,13 @@ function choose({ grid, last, previousObstacle, consecutiveWaits, motions }: Sta
     : obstacle !== null && previousObstacle !== null && target === 2 * obstacle - previousObstacle;
   const wait = last.obstacles.includes(target) || approaching;
   if (last.charges && (!Object.keys(last.memory).some(i => Number(i) !== grid.goal && Number(i) !== last.position) || uncertain)) {
-    return { action: { action_ref: 'ACTION5', data: {} }, kind: 'pulse', target, uncertain: true };
+    return { action: { action_ref: 'ACTION5', data: {} }, kind: 'pulse', target, uncertain: true,selectedBy:'scan_before_unknown_step' };
   }
   if (wait) {
     if (consecutiveWaits >= 2 * Math.max(1, last.risk.length)) return null;
-    return { action: { action_ref: 'ACTION5', data: {} }, kind: 'wait', target, uncertain: true };
+    return { action: { action_ref: 'ACTION5', data: {} }, kind: 'wait', target, uncertain: true,selectedBy:'wait_approaching_obstacle' };
   }
-  return { action: { action_ref: next.action, data: {} }, kind: 'move', target, uncertain };
+  return { action: { action_ref: next.action, data: {} }, kind: 'move', target, uncertain,selectedBy:'weighted_route' };
 }
 
 export type NavigationAcquisition = { epoch: number; grid: Grid | null; pulse?: string; movement?: string; won?: number };
@@ -832,8 +833,23 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
         ...(conditionalExit ? { exitAfterProbe: conditionalExit.surface } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         steps: actions.map((action, index) => ({ action, expected_after: choice.kind === 'move' ? tile(grid, walk[index]?.target ?? choice.target) : null,
-          resolutionExplanation: explainNavigationStep(local, choice, destination, walk[index - 1]?.target ?? last.position,
-            index === 0 && conditionalExit ? undefined : walk[index], path) })),
+          resolutionExplanation: { ...explainNavigationStep(local, choice, destination, walk[index - 1]?.target ?? last.position,
+            index === 0 && conditionalExit ? undefined : walk[index], path),
+            choice:(()=>{const leg=walk[index],target=leg?.target??choice.target,entry=leg?.entry??choice.entry??target;
+              const pathForChoice=selectedPath??(path?.[0]?.target===choice.target&&path[0].action===choice.action.action_ref?path:null);
+              return gridChoiceRationale({branch:hold?'hold_observed_period':index>0?'continue_guarded_route':choice.selectedBy??'selected_route',
+                command:action.action_ref,kind:leg?'move':choice.kind,from:coordinate(walk[index-1]?.target??last.position,grid),
+                target:coordinate(target,grid),destination:coordinate(destination,grid),uncertain:index===0&&choice.uncertain,
+                charges:last.charges,unknown:pathForChoice?.filter(item=>!last.memory[item.target]).length??Number(!last.memory[target]),
+                blocked:!!last.closedDoors?.includes(entry),predictedDanger:!!last.nextHazards?.includes(entry),
+                currentSafe:!last.nextHazards?.includes(last.position),waits:local.consecutiveWaits,
+                ...(pathForChoice?{path:pathForChoice.map(item=>({target:coordinate(item.target,grid),...(item.cost===undefined?{}:{cost:item.cost})}))}:{}),
+                ...(grid.mechanisms?.pads[entry]?{marker:coordinate(entry,grid)}:{}),
+                ...(last.landings?.[entry]===undefined?{}:{knownLanding:coordinate(last.landings[entry],grid)}),
+                ...(local.openingSources?.[target]?{openingEvidence:local.openingSources[target]}:{}),
+                ...(hold?{hold:{period:hold.period,count:hold.count,proof:hold.role.after}}:{}),
+                riskCells:last.risk.length,patrolCells:last.sentryRisk?.length??0,failedEntrances:last.failedEntrances?.length??0},
+                [...new Set([...evidence,...(local.openingSources?.[target]?[local.openingSources[target]!]:[])])]);})() } })),
         sicSituationCard: { strategy: selected.id, need: 'Find a passable route to the exit', situation, evidence, agenda: entries, mode,
           triggerCard: card, actor: tile(grid, last.position), target, exit: tile(grid, grid.goal),
           obstacle: last.obstacle === null ? null : tile(grid, last.obstacle),

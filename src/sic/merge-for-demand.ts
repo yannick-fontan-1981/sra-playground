@@ -1,3 +1,4 @@
+import { mergeDemandChoice } from './choice-motion-rationales.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBoardFocus, NativeBox, NativeEntity, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal,
   NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -32,7 +33,7 @@ type Memory = { readonly epoch: number; readonly scene: Scene; readonly recipes:
   readonly motion: readonly Motion[]; readonly tried: readonly string[]; readonly count: number; readonly radius?: Radius;
   readonly pressure?: Pressure; readonly mobiles?: readonly Pressure[]; readonly parallelContact?: readonly string[] };
 type MaterialAlternative = { readonly id: string; readonly applicability: 'applicable'; readonly result: 'no_plan' | 'lower_priority'; readonly reason: string };
-type MaterialSelection = { readonly reason: string; readonly alternatives?: readonly MaterialAlternative[] };
+type MaterialSelection = { readonly reason: string; readonly alternatives?: readonly MaterialAlternative[]; readonly facts?: Readonly<Record<string, unknown>> };
 type Choice = { readonly intent: 'merge' | 'approach' | 'deliver' | 'divert'; readonly member: Piece; readonly partner: Piece | null;
   readonly point: NativePoint; readonly expected: Recipe | null; readonly delivery?: { demand: Piece; receptor: NativeBox };
   readonly projected?: readonly Piece[]; readonly reserved?: readonly Piece[]; readonly selection?: MaterialSelection };
@@ -254,7 +255,7 @@ function protectChoice(stock: readonly Piece[], memory: Memory, planned: Choice 
     }
   }
   if (bestPoint) return { intent: 'divert', member: hazard, partner: null, point: bestPoint, expected: null, projected: stock,
-    selection: { reason: `The projected diversion raises the clearance around the material from ${pixelGap(current)} to ${pixelGap(bestClearance)}.`,
+    selection: { facts: { criterion: 'maximum_clearance', current, selected: bestClearance, planned: safe, margin: 2 * pressure.travel + margin }, reason: `The projected diversion raises the clearance around the material from ${pixelGap(current)} to ${pixelGap(bestClearance)}.`,
       alternatives: [compareMaterial(`Continue at ${materialLocation(planned.point)}`,
         `The closer of the current and planned material positions is ${pixelGap(Math.min(safe, current))} from the moving piece. Its modeled approach needs a margin of ${pixelGap(2 * pressure.travel + margin)}.`)] } };
   return safe > pressure.travel + margin ? planned : null;
@@ -414,7 +415,7 @@ function protectMultiple(stock: readonly Piece[], memory: Memory, planned: Choic
   }
   return bestPoint ? { intent: 'divert', member: required[0] ?? planned.member, partner: null, point: bestPoint,
     expected: null, projected: stock, reserved: required,
-    selection: { reason: Number.isFinite(bestGap)
+    selection: { facts: { criterion: 'maximum_clearance', current: Number.isFinite(plannedGap) ? plannedGap : null, selected: Number.isFinite(bestGap) ? bestGap : null }, reason: Number.isFinite(bestGap)
       ? `This click projects ${pixelGap(bestGap)} of clearance between the moving pieces and the material needed for the requests.`
       : 'The current stock has several ways to supply the requests. This diversion keeps that stock in place.',
       alternatives: [compareMaterial(`Continue at ${materialLocation(planned.point)}`, plannedGap < 0
@@ -495,14 +496,14 @@ function nextSplitChoice(stock: readonly Piece[], memory: Memory): Choice | null
     used.add(best.member);
     occupied.add(best.receptor);
     reserved.push(best.member);
-    return [{ ...best, alternatives: options.slice(1, 8) }];
+    return [{ ...best, alternatives: options.slice(1, 8), compared: options.map(option => ({ member: option.member.point, receptor: option.receptor, gap: option.gap })) }];
   });
-  for (const { member, demand, receptor, gap, alternatives } of placements) {
+  for (const { member, demand, receptor, gap, alternatives, compared } of placements) {
     if (gap <= 1) continue;
     const goal = center(receptor), point = clickToward(stock, memory, [member], goal, at => distance(at, goal) < gap);
     if (point) return { intent: 'deliver', member, partner: null, point, expected: null, delivery: { demand, receptor }, reserved,
       projected: [...stock.filter(item => item !== member), placedAt(member.color, member.side, point)],
-      selection: { reason: `This square and receiver are ${pixelGap(gap)} apart. The click gets closer while staying outside the estimated reach of the other squares.`,
+      selection: { facts: { criterion: 'nearest_assignment', gap, compared, protected: stock.length - 1, radius }, reason: `This square and receiver are ${pixelGap(gap)} apart. The click gets closer while staying outside the estimated reach of the other squares.`,
         alternatives: alternatives.map(other => compareMaterial(
           `Use the square at ${materialLocation(other.member.point)} and receiver at ${materialLocation(center(other.receptor))}`,
           other.gap === gap ? 'This pairing has the same distance. The chosen pairing came first in the search order.'
@@ -539,7 +540,9 @@ function nextSplitChoice(stock: readonly Piece[], memory: Memory): Choice | null
     const reason = immediate
       ? `At ${pixelGap(selected.gap)} apart, this is the first pair in distance order with a shared click. Its projected result still supplies the current requests.`
       : `The pair is ${pixelGap(selected.gap)} apart. No tested pair had a new shared click that leaves the other squares out of range.`;
-    return { reason: reason + matched, alternatives: [...alternatives, ...rejected].slice(0, 12) };
+    return { facts: { criterion: 'distance_order_preserve_supply', gap: selected.gap, immediate, supplyPreserved: true, reserved: reserved.length,
+      compared: pairs.map(pair => ({ gap: pair.gap, sharedClickUnavailable: withoutSharedClick.has(pair), input: pair.a, partner: pair.b, recipe: pair.recipe })),
+      radius }, reason: reason + matched, alternatives: [...alternatives, ...rejected].slice(0, 12) };
   };
   for (const pair of pairs) {
     const { a, b, recipe, rest, middle } = pair;
@@ -584,7 +587,8 @@ function nextChoice(stock: readonly Piece[], memory: Memory): Choice | null {
   if (product) {
     const goal = center(scene.receptor), point = approach(product, goal);
     return point ? { intent: 'deliver', member: product, partner: null, point, expected: null,
-      selection: { reason: `The receiver is ${pixelGap(distance(product.point, goal))} away. SIC picks the furthest unused click it finds along that line within its current movement estimate.`,
+      selection: { facts: { criterion: 'stock_order_farthest_click', gap: distance(product.point, goal), reach: limitFor(product),
+        compared: stock.filter(item => matches(item, scene.demand)).map(item => ({ at: item.point, gap: distance(item.point, goal) })) }, reason: `The receiver is ${pixelGap(distance(product.point, goal))} away. SIC picks the furthest unused click it finds along that line within its current movement estimate.`,
         alternatives: stock.filter(other => other !== product && matches(other, scene.demand)).slice(0, 8)
           .map(other => compareMaterial(`Use the square at ${materialLocation(other.point)}`,
             `This square also matches and is ${pixelGap(distance(other.point, goal))} from the receiving position. The chosen square comes first in the observed stock order.`)) } } : null;
@@ -606,7 +610,10 @@ function nextChoice(stock: readonly Piece[], memory: Memory): Choice | null {
         if (intent === 'approach') alternatives.unshift(compareMaterial(`Try the midpoint at ${materialLocation(mean)}`,
           separation > reach ? `The pair is ${pixelGap(separation)} apart. The current estimate admits a midpoint test at a separation of at most ${pixelGap(reach)}.`
             : 'This midpoint is outside the observed play area or has already been tested with the same arrangement.', false));
-        return { reason: intent === 'merge'
+        return { facts: { criterion: 'rank_then_gap', gap: separation, reach, selectedRank: rank, demandRank, selectedIndex: index,
+          midpointAvailable: available(mean), midpointTried: tried.has(attemptKey(stock, mean)),
+          midpointInBounds: mean[1] >= scene.field[0] && mean[1] <= scene.field[1], compared: pairs.map((pair, order) => ({ gap: pair.separation, earlierUnavailable: order < index })),
+          }, reason: intent === 'merge'
           ? `The centers are ${pixelGap(separation)} apart. That is within the current estimate of ${pixelGap(reach)} for trying a midpoint click.`
           : `The centers are ${pixelGap(separation)} apart. The selected click advances one square toward its partner before another merge test.`, alternatives };
       };
@@ -846,7 +853,19 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
       steps: [{ action, point_binding: pointBinding, expected_after: null,
         resolutionExplanation: { evidence, ...(delivery ?? { why, expected: picked.intent === 'advance'
           ? 'Look for the mobile to advance while the square stays in place.'
-          : 'Check whether the square and the mobile get close enough for the square to change color or size.' }) } }],
+          : 'Check whether the square and the mobile get close enough for the square to change color or size.' }),
+          choice: mergeDemandChoice({ variant: 'contact', intent: picked.intent, criterion: String(picked.choiceFacts?.criterion ?? ''),
+            recipeKnown: local.contacts > 0, recipeInduced: false, matchingDemand: delivering, compatibleInputs: false,
+            gap: distance(local.world.square.at, local.world.mobile.at), reach: local.scene.radius.lower,
+            beforeClearance: null, projectedClearance: null, reserved: 0, excluded: picked.intent === 'advance' ? 2 : 0,
+            requested: 2, available: Number(delivering) * 2, affected: picked.intent === 'advance' ? 0 :
+              Number(boxDistance(picked.point, local.world.square.box) <= local.scene.radius.lower)
+              + Number(boxDistance(picked.point, contactMobileBox(local.scene, local.world.mobile.at)) <= local.scene.radius.lower),
+            totalPieces: 2, completeIn: picked.clicksToBothReceivers ?? null,
+            selectedCost: typeof picked.choiceFacts?.score === 'number' ? picked.choiceFacts.score : null, alternateCost: null,
+            before: local.world, projected: picked.expected, selection: picked.choiceFacts ?? null,
+            recipe: { contacts: local.contacts, radius: local.scene.radius },
+            demand: { rank: local.scene.requestedRank, side: local.scene.requestedSide, receivers: picked.receivers ?? null } }, evidence) } }],
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
         instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
       sicSituationCard: { strategy, need: 'Prepare the requested square and deliver both pieces together', situation, evidence, mode,
@@ -908,7 +927,22 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
     return { status: 'proposed', kind: mergeForDemandId, mixed: plan.local, mixedChoice: choice, needId: need.id,
       binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
       steps: [{ action, point_binding: pointBinding, expected_after: null,
-        resolutionExplanation: jointExplanation ? { ...jointExplanation, evidence } : { why, expected } }],
+        resolutionExplanation: { ...(jointExplanation ? { ...jointExplanation, evidence } : { why, expected }),
+          choice: mergeDemandChoice({ variant: choice.joint ? 'joint' : 'mixed', intent: choice.intent,
+            criterion: String(choice.choiceFacts?.criterion ?? ''), recipeKnown: !!choice.choiceFacts?.recipe,
+            recipeInduced: choice.intent === 'produce_square' && !choice.choiceFacts?.recipe,
+            matchingDemand: delivering, compatibleInputs: choice.focus.length === 2,
+            gap: choice.focus.length === 2 ? distance(center(choice.focus[0]!.box), center(choice.focus[1]!.box)) : null,
+            reach: null, beforeClearance: null, projectedClearance: null, reserved: 0,
+            excluded: Array.isArray(choice.choiceFacts?.protected) ? choice.choiceFacts.protected.length : 0,
+            requested: plan.local.layout.requirements?.reduce((total, request) => total + request.count, 1) ?? plan.local.layout.square.count + 1,
+            available: choice.squares + choice.glyphs, affected: choice.joint?.affected.filter(Boolean).length ?? choice.focus.length,
+            totalPieces: choice.joint?.pieces.length ?? choice.focus.length, completeIn: choice.joint?.receiverTurns ?? null,
+            selectedCost: typeof choice.choiceFacts?.score === 'number' ? choice.choiceFacts.score
+              : typeof choice.choiceFacts?.distance === 'number' ? choice.choiceFacts.distance : null, alternateCost: null,
+            before: choice.joint?.pieces ?? choice.focus, projected: choice.joint?.anchors ?? null,
+            selection: choice.choiceFacts ?? null, recipe: choice.choiceFacts?.recipe ?? null,
+            demand: plan.local.layout }, evidence) } }],
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
         edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
       sicSituationCard: { strategy, need: 'Prepare and preserve the requested products together', situation, evidence, mode, agenda: [],
@@ -994,7 +1028,21 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
         status: 'proposed', kind: mergeForDemandId, memory, stock, choice, needId: need.id, attempt: attemptKey(stock, choice.point),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, point_binding: witness, expected_after: prediction,
-          resolutionExplanation: explainMaterialClick(choice, memory, observation.palette ?? []) }],
+          resolutionExplanation: { ...explainMaterialClick(choice, memory, observation.palette ?? []),
+            choice: mergeDemandChoice({ variant: choice.intent === 'divert' ? 'protect' : scene.requirements ? 'split' : 'single',
+              intent: choice.intent, criterion: String(choice.selection?.facts?.criterion ?? ''), recipeKnown: !!choice.expected,
+              recipeInduced: false, matchingDemand: matches(choice.member, demand),
+              compatibleInputs: !!choice.partner && matches(choice.member, choice.partner),
+              gap: typeof choice.selection?.facts?.gap === 'number' ? choice.selection.facts.gap
+                : choice.partner ? distance(choice.member.point, choice.partner.point) : choice.intent === 'deliver' ? distance(choice.member.point, center(receptor)) : null,
+              reach: typeof choice.selection?.facts?.reach === 'number' ? choice.selection.facts.reach : null,
+              beforeClearance: typeof choice.selection?.facts?.current === 'number' ? choice.selection.facts.current : null,
+              projectedClearance: typeof choice.selection?.facts?.selected === 'number' ? choice.selection.facts.selected : null,
+              reserved: choice.reserved?.length ?? 0, excluded: choice.intent === 'divert' ? stock.length : scene.requirements ? stock.length - (choice.partner ? 2 : 1) : 0,
+              requested: scene.requirements?.length ?? 1, available: stock.filter(item => matches(item, demand)).length,
+              affected: choice.partner ? 2 : 1, totalPieces: stock.length, completeIn: null, selectedCost: null, alternateCost: null,
+              before: stock, projected: choice.projected ?? prediction, selection: choice.selection?.facts ?? null,
+              recipe: choice.expected, demand }, evidence) } }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
           edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
         sicSituationCard: { strategy, need: 'Make the displayed product and bring it to the receiver', situation, evidence, agenda: [],

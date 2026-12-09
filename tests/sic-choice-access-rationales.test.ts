@@ -107,7 +107,7 @@ test('assembly: matching fringes and a replacement retaining their marks enable 
 test('transport: model-derived stance prepares a push; occupying and temporarily vacating a target are distinct', () => {
   const facts = { push: false, occupied: 0, projected: 0, targets: 2, nextPush: true, movesToPush: 3,
     shortest: 6, onlyStart: false, learned: true, vacates: false, stance: [2, 0], from: [2, 1], to: [2, 2], futureSite: [3, 2] };
-  assert.match(text(transportContactChoice(facts, refs)), /next push requires the controlled piece at the behind position/);
+  assert.match(text(transportContactChoice(facts, refs)), /next push requires the controlled piece behind the movable piece/);
   assert.match(text(transportContactChoice({ ...facts, push: true, projected: 1 }, refs)), /model predicts 1 of 2 occupied slots/);
   assert.match(text(transportContactChoice({ ...facts, push: true, occupied: 1, projected: 0, vacates: true }, refs)), /modeled route requires the free slot.*may leave the occupied slot/);
 });

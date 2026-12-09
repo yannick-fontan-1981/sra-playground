@@ -1,3 +1,4 @@
+import { branchAlignmentChoice } from './choice-motion-rationales.ts';
 import { branchBbox, branchLayout, branchPropagated, branchReadState, boundedBranchObservedStateCooperative,
   costBoundedBranchPlacementCooperative, BranchRoutingIncomplete, type BranchModel, type BranchPoint, type BranchState } from '../logos-engine/v6-branch-routing-geometry.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -217,7 +218,15 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
       } : { why: `Select the piece planned for ${planned}. ${sequence} ${flowReason}`.trim(),
         expected: 'Confirm that the selection moves to that piece while the arrangement stays fixed.' };
       return { action, expected_after: launching ? null : moves[i],
-        resolutionExplanation: { ...description, evidence }, ...(pointBinding ? { point_binding: pointBinding } : {}) };
+        resolutionExplanation: { ...description, evidence,
+          choice: branchAlignmentChoice({ variant: 'directed', phase: launching ? 'launch' : moving ? 'move' : 'select',
+            total: layout.targets.length, projected: projection?.served.size ?? null,
+            final: finalFlow?.served.size ?? (launching ? layout.targets.length : null), remainingPieces: following,
+            moves: moving ? toGo : null, emitting: emission !== undefined, deflecting: !!deflection,
+            measuredControls: Object.keys(controls).length, untestedControls: keys.filter(key => !controls[key]).length, carried: false,
+            model: layout, positions: i ? moves[i - 1]!.positions : positions, placements,
+            projection: { emission: emission ?? null, deflection: deflection ?? null,
+              served: projection ? [...projection.served] : null, trace: projection?.trace ?? null }, minimumCost: null }, evidence) }, ...(pointBinding ? { point_binding: pointBinding } : {}) };
     });
     return { status: 'proposed', kind: family, actions, moves, directedPlan: local, needId: need.id, launch: launching,
       steps,
@@ -291,7 +300,13 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
     };
     return { status: 'proposed', kind: verifyBranchAlignmentId, actions, needId: need.id,
       stackedPlan: { ...local, positions: next, focused: plannedFocus }, current: [positions, focused], launch: launching,
-      steps: [{ action, expected_after: null, resolutionExplanation: { ...description, evidence }, ...(binding ? { point_binding: binding } : {}) }],
+      steps: [{ action, expected_after: null, resolutionExplanation: { ...description, evidence,
+        choice: branchAlignmentChoice({ variant: 'stacked', phase: launching ? 'launch' : moving ? 'move' : 'select',
+          total: layout.targets.length, projected: null, final: layout.targets.length, remainingPieces: Math.max(0, notAligned.length - 1),
+          moves: moving ? Math.abs(position[0] - destination[0]) + Math.abs(position[1] - destination[1]) : null,
+          emitting: false, deflecting: false, measuredControls: Object.keys(controls).length,
+          untestedControls: keys.filter(key => !controls[key]).length, carried: plannedFocus === layout.carried,
+          model: layout, positions, placements, projection: next, minimumCost: null }, evidence) }, ...(binding ? { point_binding: binding } : {}) }],
       binding: { observation_ref: ref, level_epoch: epoch },
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
         instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
@@ -330,6 +345,7 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
       let local: State = prior ?? { epoch: observation.level_epoch, model, positions: model.bars.map(bar => bar.position),
         controls: recalled?.controls ?? {}, tried: [], evidence: [], stopped: false, recalledEvidence: recalled?.evidence ?? null };
       let current: BranchState | null, displacements: number[] | undefined;
+      let minimumCost: number | null = null;
       try {
         current = await boundedBranchObservedStateCooperative(observation, model, local.positions, bounds, execution);
         if (!current) return null;
@@ -353,7 +369,9 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
             controlEvidence: { [motion.command]: motion.afterRef }, evidence: [motion.beforeRef, motion.afterRef] };
         }
         if (new Set(Object.values(local.controls).map(vector => JSON.stringify(vector))).size === 4) {
-          displacements = (await costBoundedBranchPlacementCooperative(model, current[0], current[1], bounds, execution))?.displacement;
+          const placement = await costBoundedBranchPlacementCooperative(model, current[0], current[1], bounds, execution);
+          displacements = placement?.displacement;
+          minimumCost = placement?.cost ?? null;
           if (!displacements) return null;
         }
       } catch (error) {
@@ -436,7 +454,13 @@ export function createSicVerifyBranchAlignment(family = verifyBranchAlignmentId)
           expected: 'Check where the bar moves and whether the same piece stays highlighted.',
           alternatives: probeExplanation!.alternatives,
         };
-        return { action: input, expected_after: projected ?? null, resolutionExplanation: { ...description, evidence },
+        return { action: input, expected_after: projected ?? null, resolutionExplanation: { ...description, evidence,
+          choice: branchAlignmentChoice({ variant: 'linear', phase: launching ? 'launch' : selecting ? 'select' : projected ? 'move' : 'learn',
+            total: model.goals.length, projected: predicted ?? null, final: displacements ? model.goals.length : null,
+            remainingPieces: Math.max(0, (displaced?.length ?? 0) - 1), moves: magnitude ? Math.abs(magnitude) / model.unit - i : null,
+            emitting: false, deflecting: false, measuredControls: Object.keys(local.controls).length,
+            untestedControls: unused.length, carried: false, model, positions: i ? approach[i - 1]?.[0] ?? positions : positions,
+            placements: displacements ?? null, projection: projected ?? null, minimumCost: minimumCost === null ? null : minimumCost - i }, evidence) },
           ...(binding ? { point_binding: binding } : {}) };
       });
       return { status: 'proposed', kind: family, actions, local, current, expected, approach, attempt, launch: launching, needId: need.id,

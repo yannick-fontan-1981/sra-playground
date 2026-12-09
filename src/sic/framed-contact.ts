@@ -1,3 +1,4 @@
+import { framedChoiceRationale } from './choice-route-rationales.ts';
 import { morphologyPairs, type MorphologyPair } from '../logos-engine/v6-morphology-measurements.ts';
 import { ObservedMeter } from '../logos-engine/v6-inventory-caller-context.ts';
 import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -631,6 +632,10 @@ function cycleProposal(family: string, plan: { cycle: NonNullable<Proposal['cycl
       return { action: command, expected_after: landing,
         ...(actions.length > 1 ? { landingBefore: pixelsAt(rows, landing, local.layout.pitch) } : {}),
         resolutionExplanation: { ...explainCycleChoice(step, landing, index, known),
+          choice: framedChoiceRationale({ kind: 'cycle', purpose: step.purpose, input: command.action_ref, contact: inContact, known,
+            current: local.at, target: step.target, step, model: local, reserve: step.units, distance: step.distance,
+            budget: 'budget' in step ? step.budget : undefined, index, tracking: 'tracking' in step ? step.tracking : undefined },
+            [...new Set([...evidence, ...(rotationEvidence ? [rotationEvidence] : [])])]),
           evidence: rotationEvidence && !evidence.includes(rotationEvidence) ? [...evidence, rotationEvidence] : evidence,
           ...(rotationEvidence ? { primaryEvidence: rotationEvidence } : {}) } };
     }),
@@ -718,7 +723,12 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
     return { status: 'proposed', kind: family, action: step.action, plan: null, target, surface: null, inset: null, pair: null,
       fogGlyph: { local, step }, needId: need.id, binding: { observation_ref: ref, level_epoch: local.epoch }, actions: [action],
       steps: [{ action, expected_after: { landing: step.band ? null : step.to, glyph: effectKnown ? projection.glyph : null },
-        resolutionExplanation: explainFogStep(local, step, observation.palette ?? [], !!effectKnown, projection?.refs[0]) }],
+        resolutionExplanation: { ...explainFogStep(local, step, observation.palette ?? [], !!effectKnown, projection?.refs[0]),
+          choice: framedChoiceRationale({ kind: 'fog', purpose: step.need, input: step.action, contact: !!step.effect,
+            known: { shape: !!effectKnown && step.effect === 'shape', color: !!effectKnown && step.effect === 'color', rotation: !!effectKnown && step.effect === 'rotation' },
+            current: local.glyph, target: local.target, step, model: local, reserve: local.units, distance: step.distance, index: 0,
+            revealEstimate: step.revealEstimate, band: !!step.band, rotationContacts: step.need === 'rotation' ? fogGlyphAlignmentContacts(local) ?? undefined : undefined,
+            color: local.glyph.ink, targetColor: local.target?.glyph.ink }, evidence) } }],
       sicSituationCard: { strategy: selected.id, need: needs[step.need], situation: reason, mode, evidence, agenda: entries,
         triggerCard: card, focus: footprint(local.at, pitch), landing: footprint(step.to, pitch), target,
         addressedRegion: footprint(step.target, pitch), reserve: local.units, steps: step.distance,
@@ -884,7 +894,12 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         ...(body && plan && (inset || managed) ? { beneath: pixelsAt(rows, plan.landing, body.pitch) } : {}),
         steps: actions.map((action, index) => ({ action, expected_after: walk[index]?.landing ?? null,
           ...(walk[index] ? { landingBefore: walk[index]!.beneath } : {}),
-          resolutionExplanation: explainFramedWalk(plan, managed, walk[index], index, !!inset) })),
+          resolutionExplanation: { ...explainFramedWalk(plan, managed, walk[index], index, !!inset),
+            choice: framedChoiceRationale({ kind: managed ? 'managed' : 'initial', purpose: managed?.obligation ?? (plan ? 'contact' : 'control'),
+              input: action.action_ref, contact: !!plan?.contact, inset: !!inset, trials: local.trials,
+              known: { rotation: !!rotation, shape: false, color: false }, current: body, target, step: walk[index] ?? plan,
+              model: { pair, inset, surface, blocked: local.blocked, tested: local.tested }, route: managed ?? plan, reserve: managed?.reserve,
+              distance: managed?.steps, budget: managed?.budget, index }, evidence) } })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, mode: managed ? mode : plan?.contact ? 'solving' : 'exploration',
           need: managed ? transit ? 'Match the color and orientation and reach the exit within the reserve'

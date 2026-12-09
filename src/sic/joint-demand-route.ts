@@ -1,7 +1,7 @@
 import type { NativeBox, NativePoint } from '../logos-engine/v6-native-types.ts';
 
 export type JointMotion = { radius: number; stride: number; ticks: number; pursuit: number };
-export type JointStep = { point: NativePoint; anchors: number[]; affected: boolean[]; receiverTurns?: number };
+export type JointStep = { point: NativePoint; anchors: number[]; affected: boolean[]; receiverTurns?: number; choiceFacts?: Readonly<Record<string, unknown>> };
 
 const clamp = (value: number, lower: number, upper: number) => Math.max(lower, Math.min(upper, value));
 const gapSquared = (x: number, y: number, [l, t, r, b]: NativeBox) =>
@@ -84,12 +84,14 @@ export function planJointDelivery(boxes: readonly NativeBox[], arena: NativeBox,
         const projected = forecast(node.pose, point);
         if (!projected) continue;
         const first = node.first ?? { point, anchors: projected.pose, affected: projected.affected };
-        if (projected.won) return { ...first, receiverTurns: depth + 1 };
+        if (projected.won) return { ...first, receiverTurns: depth + 1, choiceFacts: { criterion: 'complete_joint_return',
+          depth: depth + 1, projected: projected.pose, visited: seen.size, beamWidth: 65 } };
         const key = projected.pose.join(',');
         if (seen.has(key)) continue;
         seen.add(key);
         const rank = penalty(projected.pose);
-        if (rank + 0.08 * depth < bestRank) { best = first; bestRank = rank + 0.08 * depth; }
+        if (rank + 0.08 * depth < bestRank) { best = { ...first, choiceFacts: { criterion: 'receiver_distance_and_depth', rank, depth,
+          score: rank + 0.08 * depth, depthWeight: 0.08, centerWeight: 0.035, projected: projected.pose, beamWidth: 65 } }; bestRank = rank + 0.08 * depth; }
         next.push({ pose: projected.pose, rank, first });
       }
     }

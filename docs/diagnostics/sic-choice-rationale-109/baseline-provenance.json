@@ -1,0 +1,1357 @@
+{
+  "schema": "sic.choice-rationale-baseline-provenance.v1",
+  "engineSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+  "campaignSha": "47ce366164c7403af5b11d258c1974cd810c4d8f",
+  "repairRunId": 48222169718,
+  "originalRunId": 48218391927,
+  "reportSha256": "810ba4ab481aa9fe6a725442a8328fc89a87bb6dd4be1f4eb8c1244f68bbd7a4",
+  "manifestSha256": "a59d41eba726802d75b3c197de60c42d5bf21725fa55cc57828eafa58d467873",
+  "selectedLotReceipts": [
+    {
+      "runId": "48218391927",
+      "lot": "01",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "07812dd414489fe84b375681f268f4f02f52a829e9fe2a6501b7c0b7c1b58bcb",
+      "artifact": "choice-rationale-lot-01-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:12:10.368Z",
+      "finishedAt": "2026-12-09T03:17:36.075Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "248972ea612aa0b47a8b6b435f104ceec26dfd5417dd63c317eb3153bbc43373",
+          "bytes": 96031
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "25a978ba6f50ad7e663c06e4a43c871010d26f5c6223b7c866a0ca00b69d2182",
+          "bytes": 4066
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "7df6eb380a92d2412d63088a23b991ede277dd1bc8f736ea28651d7d16b9934d",
+          "bytes": 150849762
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "603ccc923b258cde14825f88c739a04393448fd696783703ded5be910edc38d7",
+          "bytes": 317939893
+        },
+        "baseline.log": {
+          "sha256": "df46459654703667f8ad7fb9d746e6f75cf097a9d47b38bcf93ea0bbcef8e272",
+          "bytes": 1072
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "02",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "92bbb87e2d44b7f73f84f284bc88ab93f9409239511a944e6d9ce4b2e855b779",
+      "artifact": "choice-rationale-lot-02-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:11:09.980Z",
+      "finishedAt": "2026-12-09T03:14:56.496Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "23990c9e0f1a99fda6cdb4c1525ce5ca9aa80d6ea05e11278520aa8b2cf5f2a3",
+          "bytes": 88334
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "509be39002c1b112e80609af1a484f9a90a6fa049582b3c42a8b60c23ff30c8c",
+          "bytes": 5938
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "9321c47eda4d343b9f263d879ccefcb36e5831b378233bd3339a4b256e91e620",
+          "bytes": 160519858
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "0b0bf3817356611cc3139539e637a698224cd1f0fbe5ea374622ca423a3de5a8",
+          "bytes": 336642114
+        },
+        "baseline.log": {
+          "sha256": "72a5b167a32254984e754d2f83f432a147c2a39e04bd74c8198e8dd7afce1042",
+          "bytes": 1216
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "03",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "3c072e9f77ebf715edead909319245a726dd0d570b312644ccec53d56f139512",
+      "artifact": "choice-rationale-lot-03-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:10:56.361Z",
+      "finishedAt": "2026-12-09T03:14:56.565Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "606c055e91358fe92679fcf9e009edec69fb295b6c6fce5b20f972ff85a33a27",
+          "bytes": 86502
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "b1d0c1c2453a1231cda0be3cccb147dca1a0677cdb3b59ebf0184aa7bbd67da9",
+          "bytes": 13050
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "8c3c918fbb8c1ae5e87b84ceec8fbbd56ecc9f44ae0f0c70bd6545aa7337452f",
+          "bytes": 195207223
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "2b794e4ae134f6faacaaf446905fd0c9e15c24eae76158a795463ca024e3c777",
+          "bytes": 396517335
+        },
+        "baseline.log": {
+          "sha256": "ac897dc494d464e638d7ea40c494fbedbaadd21941e907ef1e03741b6d1196ce",
+          "bytes": 1840
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "04",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "f15018dcba2c3fd5af58bb84ee5bddb0e3517b50e78b868787f9ed55139d5293",
+      "artifact": "choice-rationale-lot-04-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": false,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:11:04.483Z",
+      "finishedAt": "2026-12-09T03:19:02.957Z",
+      "exitCode": 1,
+      "files": {
+        "baseline.jsonl.levels": {
+          "sha256": "616f81bc5a0492a4ef77e8109abd82214d58b12cf616ea9d164874009012b227",
+          "bytes": 6602
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "14938c7a72eb17120cb8b624b465e3470ce2c6303b5ad1cf65c3a7f536528ae7",
+          "bytes": 597883962
+        },
+        "baseline.log": {
+          "sha256": "56aecbbc29c0c73f695806170c55b25a2ea20fe5270a2c8b8fc79c4dc4de59a6",
+          "bytes": 1866
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "05",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "0fcc88246baaa5ca5ece1a922cb38705d2d93cd06b41b2948ac804fa8b2b03d3",
+      "artifact": "choice-rationale-lot-05-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:10:45.110Z",
+      "finishedAt": "2026-12-09T03:14:10.809Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "5f3e9469e50cd0958d80a2a52c5eb731afa2e0996cd4ee5122e716e184f5709f",
+          "bytes": 109090
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "d95c64b0688dbb3cb5f3fea387d368f74783e29814dbfc76439056f1c23933a3",
+          "bytes": 12003
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "5db6de6220c5e7cc58a083f13d3b0b64a21537bf88eee4a9dd529fe5c756fae1",
+          "bytes": 168633206
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "266a0fad19d453e48f95bdde5ba2512ac7639c37c73bcabfe9c9787471e427d7",
+          "bytes": 345399773
+        },
+        "baseline.log": {
+          "sha256": "247e30d62d0841c99851e236fdba8625498dae359cd7b7df8fab8bf0e50ece30",
+          "bytes": 1917
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "06",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "683ad33d2a901c0635a8f8d25636dbd2b586fbf06d5d14ccc0832f7f9aaaa2eb",
+      "artifact": "choice-rationale-lot-06-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": false,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:10:53.858Z",
+      "finishedAt": "2026-12-09T03:15:54.938Z",
+      "exitCode": 1,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "a698cf09cee68bda27e7fa0b143a8639369295849ff75ad117aa3b59f09fb11e",
+          "bytes": 134412
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "e519edd4440c242a174974687439bff60801fbc21df1590d56e0004ef739419e",
+          "bytes": 11889
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "a1eff463a2c4c3d4ae3ccfae15482ca8058eaaf576e9c5e5856d3344bca1bf76",
+          "bytes": 241832150
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "9cd38386f1699f3be875efd556c53a6e20b1e2fd619551071f3bd159d7022802",
+          "bytes": 541873217
+        },
+        "baseline.log": {
+          "sha256": "b945f078db1ef1908ae739fe01306da7c92ba94e32505df30962152048fae08a",
+          "bytes": 2700
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "07",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "06ea173ca3f91a175f72cee2482f810da0df9aca87cce7302f6cd80b24ca302f",
+      "artifact": "choice-rationale-lot-07-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:10:52.209Z",
+      "finishedAt": "2026-12-09T03:16:04.685Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "3890c27f24ffeaaf973158631e45592b968d2dec56032e82e20717352a389cfe",
+          "bytes": 112114
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "2bd72a0775e6e0cd1680289baeb4902ce4cbb2551a39e5930107e08f04819a43",
+          "bytes": 15933
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "ac57a9d0ca4004ae01643bb5f92af3f01a8776ff92ea1665751b226210215e1e",
+          "bytes": 216359005
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "a484cedbbc8227286036bdabb41fbc93427054612974d0b7c4c17df33ff3e57a",
+          "bytes": 436420436
+        },
+        "baseline.log": {
+          "sha256": "ff30986bdb4584dfd3285e4ed51baac26c1a9d684b27fe8f31e6c776b15f918b",
+          "bytes": 2256
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "08",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "e691c3f096d44cc4d64755e40aab0bec7e62136bb76800fe223693c1332b481d",
+      "artifact": "choice-rationale-lot-08-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:11:11.631Z",
+      "finishedAt": "2026-12-09T03:14:57.399Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "a7fbdf1052dc5cfc62f80568e3240f235dab083f5567c6eccbc9b3dbbd84db50",
+          "bytes": 135430
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "d2503bf484e982ee5b592dbabe1a0531cd6fa7da458d4388cb629e0576957a34",
+          "bytes": 17161
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "4d47b7186f29d7929b3df8c72e1d7644c5dc261723088592212130f9038b5ba1",
+          "bytes": 207996224
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "4aa6c8b7e738b96e97bacd221876bd22ca4d7ac34683879d2a4e8edde2405de4",
+          "bytes": 427541782
+        },
+        "baseline.log": {
+          "sha256": "2307f44ac99a07f269fb036db5dbd967921b84213179f527253d7ebdb3ebc1b9",
+          "bytes": 2446
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "09",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "d962ab82b4fc68db1da091685b77710ceca45bb76e8cf116de1d9de356e77ba1",
+      "artifact": "choice-rationale-lot-09-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:10:58.332Z",
+      "finishedAt": "2026-12-09T03:15:58.663Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "f80020693d28109e31dabe118e2819e5cdd274e6e330d5465f7afff7da4378b6",
+          "bytes": 141560
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "7272c82eb99916bf23a1fc98940ef9baf97d406dc009b7a177a70db52f6ee7ff",
+          "bytes": 17632
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "ff2e0f6818bcc9cba008f90e7db9a9f2ee989e37bc1d3e3997ced34e0290d89e",
+          "bytes": 206739082
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "edf78f615e30b63360db32de2bde2ca8309583c906a819708f4eac13ed26026b",
+          "bytes": 427074656
+        },
+        "baseline.log": {
+          "sha256": "74db7466c454390afa63b1cd3a561077646f379d93317bd0a210931dc305355e",
+          "bytes": 2775
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "10",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "8cfebc66eb30a6685ebe2b670a1f5ba8649e6947df0bbf9e38316c7cae0908aa",
+      "artifact": "choice-rationale-lot-10-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:10:50.775Z",
+      "finishedAt": "2026-12-09T03:14:26.114Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "1f41fbc5adf422e8f6dd80bd251f3da559748be937355567ffe5b146deeb0e0c",
+          "bytes": 149796
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "d739ad100fe161ab00635aa0ec97cbab307586a720983ab231960e8885d2d116",
+          "bytes": 16794
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "b91b12126e5c106b762e1314f4ef155ec46d3615370d7b798b6b4ebbdc573281",
+          "bytes": 178434664
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "f7d6c3c3469bfd75fb2fd64fb4055f14877376bc54c57fb9d7ea28f2aa4364e0",
+          "bytes": 364822783
+        },
+        "baseline.log": {
+          "sha256": "93eb8974eb9e40e4644dd298861d42d6a6411ba132784eb96a0d1ce65522713e",
+          "bytes": 2449
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "11",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "5dd8c7937965c9b9ddd3525cac41fe3bd0d56cd586d41cdc0b0ee0ad1ca0e0e3",
+      "artifact": "choice-rationale-lot-11-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:13:12.589Z",
+      "finishedAt": "2026-12-09T03:17:51.202Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "ccb053a415d98db3f056119259d9754b71c59b87ba3b7169fcdde3b6355fdf42",
+          "bytes": 106443
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "15b349e665f17a75bc4b11c7fd7ebe0eaae212108edb008754bb3fe83b47f1c9",
+          "bytes": 14367
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "c665c74388bc3902412a0511b0102e5201aad97d5153acc2bfcaddf81069c6cf",
+          "bytes": 176531187
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "42ccc3d60e3165e8b15e08676ea7362a3c204f54417c1b9cee9c12854873cf5d",
+          "bytes": 355551261
+        },
+        "baseline.log": {
+          "sha256": "795e21c36028a32b91a88976070dabb56811e03f901de3d18e2d6b69aa97dd2e",
+          "bytes": 2115
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "12",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "17a806474c3bf4e08e3f9bc88e3cc7b0b0811bc29db8c10461e48f425d5efed7",
+      "artifact": "choice-rationale-lot-12-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": false,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:10:48.441Z",
+      "finishedAt": "2026-12-09T03:14:19.277Z",
+      "exitCode": 1,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "c89a58977e802de42bdf25e9b7bd75d28ff02cd66b6a5840531e29aaf9f3bdb9",
+          "bytes": 127975
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "87daf530054b1edd064c4233ebbe853efdd7bae93d81f52da6ebb44b391f304b",
+          "bytes": 12803
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "77f7addd1e397dc5e5ef2e8c9f3a03ba10bb67cd9b4b6d8f2a2f0d10490f8f6e",
+          "bytes": 261632883
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "22f50b4ee4825b0a9000e034623d34634df5e0ba41ec544cee489184077baedd",
+          "bytes": 584107538
+        },
+        "baseline.log": {
+          "sha256": "b02639b678fa896248dff17e91107d95b0c64a5f4627938f65adf09721367808",
+          "bytes": 2563
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "13",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "8793b8a13fdd26e04871865d0b00858eebbde7f97bfc8e6dbfcdaf27bf62eae5",
+      "artifact": "choice-rationale-lot-13-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:11:04.656Z",
+      "finishedAt": "2026-12-09T03:16:43.752Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "414256eb193af77a50a6ce2e747057f6b08f7c0c5abced46ad951633aba42702",
+          "bytes": 146032
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "0321e56906959c94032d82f5c7cd7df5542e6942c278efe73668ec14b35d1f29",
+          "bytes": 20426
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "f920ace78c5bc435ae5a524b79145650ea80d6e4c3d3d6fa37bc207c8806e5dc",
+          "bytes": 251191398
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "141d8df73480e78a1c1371ca2e9ceaabec67584d4c4b2a1fae1d638939835dda",
+          "bytes": 508971205
+        },
+        "baseline.log": {
+          "sha256": "94717c787df4fd6f6f68a3101fb57d0f9448f90d2e04d236173a6dbe5f4023c2",
+          "bytes": 2920
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "14",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "aa83e352d10ff4455427ce47031da561de3243705bae32aafe359e167486e2af",
+      "artifact": "choice-rationale-lot-14-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:11:14.353Z",
+      "finishedAt": "2026-12-09T03:14:55.419Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "389f0c45f4dbf8ac0a804424d370b1540e79a721729a78e32f835a9752202fe4",
+          "bytes": 122779
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "66544cff6e39f83d0f364262abc62dfe4313f2cc7d376f66d2b3c158b7c2c94d",
+          "bytes": 19665
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "5d3f29ede6e72fb6a2227f8cdb53540e833f65c809010b3a7762b2e78ada4163",
+          "bytes": 151299759
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "990ad14317c736be676c210b73f43ae71acd662785107034833e8f773d068cd6",
+          "bytes": 304968752
+        },
+        "baseline.log": {
+          "sha256": "b8d0a3960e61edd51774e3d79cf78b182c06dc886ef85b229a968572b181a5ae",
+          "bytes": 2618
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "15",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "2633ab721274801bf664628542fced921b95e78e0331bf18580c49424e7d4871",
+      "artifact": "choice-rationale-lot-15-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:10:55.218Z",
+      "finishedAt": "2026-12-09T03:17:30.604Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "87ec6950e1410e2fea09f99f735759c15f07f701ba5eedecfd0a2cbf9f09242b",
+          "bytes": 159015
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "244b45cad345e306e6163056ed078619ed400d4275bed51d4bbcebc8a2c5414f",
+          "bytes": 21670
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "0f0a9f71c6a6d5730ac1214b2e64f3aaf45d1a6993b0f360e79f5e82f34380a1",
+          "bytes": 210369345
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "587a6d0c081509a2d6c88346627d851c18bbc718ee41ac1219584316c7fea7f6",
+          "bytes": 423897791
+        },
+        "baseline.log": {
+          "sha256": "93c1f23c5527c5e5218101c050fddf62838048526f964080aec7e01db9a09108",
+          "bytes": 3148
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "16",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "45a813a5f0a14a5da1a55e371df7c05fb3f4c500e842b2deda114f7b468aea3f",
+      "artifact": "choice-rationale-lot-16-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:11:00.885Z",
+      "finishedAt": "2026-12-09T03:16:00.906Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "b4717f55c05cb0afe368d7b0d17bbc36407853273ed3e81d265bc8ba9b854fcd",
+          "bytes": 184868
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "3c84853296ed0cbdaf043466a873e57aed5dc9d724d9a502eb2f35d01d733a86",
+          "bytes": 19088
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "fe32d5416d4d0146273fd0c24cf5419c35fc285ff2f7607500e7dfbbc5c15b45",
+          "bytes": 255287072
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "2f628fdde819816ed287352eeaaf0740eea99e6ca9404307dffad2d0eb5c47e3",
+          "bytes": 521100118
+        },
+        "baseline.log": {
+          "sha256": "4dee2791937f7582a8051b1350798bb4568ed809901980a1ab9ccfa5bd2ea70a",
+          "bytes": 3031
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "17",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "573528117b4dfc8a42fba6aa68a052e6e1b60c1dd4ea2b5cfeb00d5b751e119d",
+      "artifact": "choice-rationale-lot-17-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:11:21.364Z",
+      "finishedAt": "2026-12-09T03:16:11.886Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "c9ff2c51a43e2051c6f83167b7c2440e42e91f62f2a1e741506c81465ed61b41",
+          "bytes": 152862
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "90da4d8e147585302c7714e8b0fdae0ffcaf4214eda580b8b086f636ee3d45d1",
+          "bytes": 21683
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "33d73ccd28e45eec61498a9d58eb6cb46cc78c1416af80b6887d5f7d6fbf8c0c",
+          "bytes": 213333668
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "72c38ca29fea3b85ec76af8203c9ba82208cd3d2897b140489742f35b4365347",
+          "bytes": 432166571
+        },
+        "baseline.log": {
+          "sha256": "6748f7da48c14ff984d05e29578556376d583dfb43b689af277baccefadca183",
+          "bytes": 3036
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "18",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "e3bbcd4cd58562e85e24d6cbb14e4bb27da4e3c11c96c0e15851953356c79f2a",
+      "artifact": "choice-rationale-lot-18-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:11:24.821Z",
+      "finishedAt": "2026-12-09T03:16:32.765Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "3bccd4f5faaee035bdab3da2315b5f584277adb1b8e374aaaccd97ef323057ea",
+          "bytes": 102606
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "ddf9246b6d0e083461238e8ae84563fcc6e0b8be0fde212a78301b11c304526e",
+          "bytes": 18979
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "88388947cad9076952e5df889ea14a0447bda4f976ac36e786e37d8503259049",
+          "bytes": 146158080
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "69561f53154ab5791c19b627418564d159b2de7a16e7744bee64502a79dff3bc",
+          "bytes": 293947988
+        },
+        "baseline.log": {
+          "sha256": "487375e90463f693be50f0e6c26384c13e8b090afad40e448daa69d933d7e865",
+          "bytes": 2591
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "19",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "94880e524da6590df261b8af80d072736ee7893e91401a2d5f3f961168ecb3bf",
+      "artifact": "choice-rationale-lot-19-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:11:24.861Z",
+      "finishedAt": "2026-12-09T03:17:07.769Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "175563980428f003877a3a6c2ea75fac504684375ee2da6d615ea891cb80c4da",
+          "bytes": 156655
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "898ae2e70666d4988dd998aff27007c89cde9cf154ee4b6a4aa05590fcda42a3",
+          "bytes": 20027
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "97b1bb1aeeb20c653d9844bdc8459d4553b8921d7a70df8807ffd2221f174bff",
+          "bytes": 234935395
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "e73f0d3251ba53a51df81de022c0c5386d25c2c3d904d1217edc1326ef545eb7",
+          "bytes": 476938595
+        },
+        "baseline.log": {
+          "sha256": "87237862077297ead7983ff333b5659a344f682ae1fef1ed526140c55b58450a",
+          "bytes": 2921
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "20",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "e4ff80d23566eeac4885e90e6900449b01654c60fd7283458d037df4f16c9893",
+      "artifact": "choice-rationale-lot-20-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:11:17.107Z",
+      "finishedAt": "2026-12-09T03:15:44.646Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "10685708e31dcddad5e4788243a5067158d68e4868af17cc3988c855082b30ff",
+          "bytes": 145826
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "90320837cf3464c3eb0103c73d4992b4ae4ec546ae1f2aaddb89d6576273c379",
+          "bytes": 19955
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "f436779531fd904f44d35f9bc07ad70522ab34ed8d10dd9aef6992092ecb7d03",
+          "bytes": 250047766
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "81413c6bc06dc61e8a269274c3058cf0a6aa7c8d020417ddb1c7dfcbd820224a",
+          "bytes": 508945106
+        },
+        "baseline.log": {
+          "sha256": "2525ad0a24738dfd2081f98bbb41e4a0bfef72ce52674e1f991776b4713b3136",
+          "bytes": 2889
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "21",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "16be6ea9b190d4878475cdc8c5b05c4637409be47fd53b0a2af405ca4d190037",
+      "artifact": "choice-rationale-lot-21-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": false,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:16:11.171Z",
+      "finishedAt": "2026-12-09T03:19:02.845Z",
+      "exitCode": 1,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "fc8a9e2f0c906a1d7d06a261ac917a7cc7f1bb57a1b722702274134a9ddeed5e",
+          "bytes": 103794
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "2291c458d8a0ee768219eae99a711e8a54021ec0ed86631d568392c42346c59a",
+          "bytes": 14639
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "961eea28c83984e2cd4bb7e71de74f9f6015d84b7251df9ae10322bbfd61e8db",
+          "bytes": 159767269
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "81a21567fe6d67e9b0c48e7ad98f07d59553ffc0fb15e635738cbd15b7b087fa",
+          "bytes": 552857807
+        },
+        "baseline.log": {
+          "sha256": "de17652f38ba6bf6bf0627a3620ce3deed438d87b5b44c6b468bb730a2448d7f",
+          "bytes": 2873
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "22",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "e0ad01b1cbe708d51352f1207f033fbf6a4606430f48d2cc9bb9abb604fd660b",
+      "artifact": "choice-rationale-lot-22-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:16:29.197Z",
+      "finishedAt": "2026-12-09T03:21:48.740Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "711f461c55e2d01b75ac2b6e3ba6584d5b885597f1f56ff3a9f28098e0d57903",
+          "bytes": 158575
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "c1f01c536c1b2b1a8162898cd1f51e8ccf6540441502b86fa3691e35d7371fff",
+          "bytes": 22120
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "0a45a97b6d4a9dfd4bcc8a559058b63172b134f539149c890b71974ef95de4c1",
+          "bytes": 261668314
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "14e8d0ad6bd3319d098637ae57922386aed562ea93189c4bb8045f8b970daa8a",
+          "bytes": 527340325
+        },
+        "baseline.log": {
+          "sha256": "94e045b18eb5a20d5cdc802916cd4e5e42ad4504b7c08cbd6ab3e3257b2e27f7",
+          "bytes": 3122
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "23",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "309ff804818057464a8aabd0bf62327ff6ab2dbc2312dfc835252cf587fab390",
+      "artifact": "choice-rationale-lot-23-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:16:55.661Z",
+      "finishedAt": "2026-12-09T03:20:52.495Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "c81ebe9151a418faa33cb08884673e4f7f9900f778b0eefda6e98be6cf061022",
+          "bytes": 107970
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "57e0431c8770612ce971658765690ee77e081258f7aeed54aae130f727ada005",
+          "bytes": 18316
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "b4496fe5a8c239cf153fd09858f788563ccd3bf79ee4de04c77f35f3d30f1dbb",
+          "bytes": 145243721
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "070561235036db895cbb64cc0aa5c9ad3d2fd327babbcac8c9b1477708b944d4",
+          "bytes": 292561576
+        },
+        "baseline.log": {
+          "sha256": "a2afaf9fd8bcb5bad265bee2111af386e9797be82f4c06456a2fa85015ce35cb",
+          "bytes": 2591
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "24",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "30dc07293e800e35b1584f9f948c658ce59e06045b0354e564f1629a2bded6ff",
+      "artifact": "choice-rationale-lot-24-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:17:19.624Z",
+      "finishedAt": "2026-12-09T03:22:13.364Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "d9e44e19152c456f04e49fe6ed7d7f815a87d727c52697578103795e9ed1dde4",
+          "bytes": 117317
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "8dbe7a2de8b26c97a7e120a64d6a7f211c807866629d64844131fc6be011040d",
+          "bytes": 20230
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "05db61995a781dc896a2753d18da18c105c2ad50ea18f47a63c7c26bf4acc957",
+          "bytes": 192274128
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "9a996f610e332d55f8b6ae3d6a30c359cfd57fa6a782b2fe587f9a2f418b0c9f",
+          "bytes": 386800797
+        },
+        "baseline.log": {
+          "sha256": "961b638a35ae143fb8d6633b3d8e99f21ec2b8be1fabb5fb79542f28ea712201",
+          "bytes": 2765
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "25",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "38d5d5cb0308508ca178f9c1273d0290f6de659dd3431350e61b4758231b18d1",
+      "artifact": "choice-rationale-lot-25-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:16:57.746Z",
+      "finishedAt": "2026-12-09T03:20:49.145Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "6df1e3dc3add7ee3ad9f204ea5319d557a8051f191455e2ef9cd8e3521548f49",
+          "bytes": 122159
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "a6a7b4f08989ebaa8ea8719c859b6f39bbaad7f5cf224679ac4a799b4af42b01",
+          "bytes": 22400
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "5cf657b3bf8d71d49a4280ca5b397ebd694f3b768db4a971eef7f84c3a7bcc28",
+          "bytes": 166789732
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "83d2f5973a7ec69e07031a8a61659d0edd10e8a4f193b506aabb5d64c5b6f69e",
+          "bytes": 335697362
+        },
+        "baseline.log": {
+          "sha256": "fd940327bae7101fe0568e09f2e9a551a26ee58553ba3766b263c8fab56e2c29",
+          "bytes": 2871
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48218391927",
+      "lot": "26",
+      "instrumentationSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+      "receiptSha256": "7189f29e0e16a7aabafcddf837980ae8cb96d3a66fc061bcf32c5aaffd988b1d",
+      "artifact": "choice-rationale-lot-26-22bab7af50e113e74ad49e4402d999a7665ef226-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:16:55.924Z",
+      "finishedAt": "2026-12-09T03:22:42.239Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "6841e4898f95fa602ff2262d7465501e8900c8bf533b8900dc1d1eb38d1065dd",
+          "bytes": 135433
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "4562380ad226846c93630357b49ad0fd4c9f42abb4e8252a7e846698e2959321",
+          "bytes": 19182
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "b9e1c32077007d73941ceb6034394f266ac035d883fe4157961a909b0b7f34cd",
+          "bytes": 227625122
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "cb4041b44bbe924ddafa7cdd24844094dc630e9089e278e165006b459c05a129",
+          "bytes": 459675862
+        },
+        "baseline.log": {
+          "sha256": "789809cd6ae8dd283212eecf8025f04b7665a0d05bae66d6a076cdb2db7a1d35",
+          "bytes": 2759
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "b85d9215c5d13973b137c3033539300de0485e13fdb9e25354744dee9c8cdfda"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "8998f935a84e9a13b2b67d411dc88d47c3f345daaa7035d6dd70f31e1a62eaa5"
+        }
+      ]
+    },
+    {
+      "runId": "48222169718",
+      "lot": "04",
+      "instrumentationSha": "47ce366164c7403af5b11d258c1974cd810c4d8f",
+      "receiptSha256": "3ba580753e4de063028947bb8ef2ec1ec33a8b276893919a1db5a6d2525d1703",
+      "artifact": "choice-rationale-lot-04-47ce366164c7403af5b11d258c1974cd810c4d8f-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:40:04.321Z",
+      "finishedAt": "2026-12-09T03:49:24.982Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "6990f9da2260e68f6292b5fd5f67444d83b3ac1716970333c84f07ffaa1b1f43",
+          "bytes": 172165
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "fdd78a5a3235f25b6479e8e143ba4c8b8d976473feb2a23d39adc7e4432c5c3b",
+          "bytes": 12925
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "0744e7ff9aa23525584e41e851d14a2d95123436105491727d5171afb370f6c2",
+          "bytes": 332645999
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "e32c096e2bc3001dde1ed355200d27a18fa4cb788b20635bc0f76ea340d5e13e",
+          "bytes": 685965330
+        },
+        "baseline.log": {
+          "sha256": "afea51028a2fbee51cf58c56c535f8eb009a124b1d6b654f927cfe763e8c6d81",
+          "bytes": 2356
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "deddb1fb78325be2c59d081a5e5399bbc8927de0e79e1f056de6170eba75e182"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "28fc85762c2eb6627ec101a5152e97ac976487168842ee54b62636f82d94b1e2"
+        }
+      ]
+    },
+    {
+      "runId": "48222169718",
+      "lot": "06",
+      "instrumentationSha": "47ce366164c7403af5b11d258c1974cd810c4d8f",
+      "receiptSha256": "148c966f2ee304dd5a27a7f66293d5ea91a4a90ba113b2048db2015b25c11392",
+      "artifact": "choice-rationale-lot-06-47ce366164c7403af5b11d258c1974cd810c4d8f-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:40:27.288Z",
+      "finishedAt": "2026-12-09T03:46:03.366Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "3445630b1d372a9ad5e09b849fb543a4f40a41a099ff37ed991e577f7e89ebab",
+          "bytes": 148706
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "d54b4608393776e06fd85f3b0e7ae5426f1822a02d8632bfc67d8987403b5ebc",
+          "bytes": 11900
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "9628ff91e0592cb0b64ea2f8432dd9d1cd2567b10d5ca7720b6fcc4b26ce512f",
+          "bytes": 259844241
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "921fc6930b1eaa104788a04e388d904e7e8529117dbfdb00ad50cd2c185b9ce5",
+          "bytes": 541873217
+        },
+        "baseline.log": {
+          "sha256": "996558cc75b125eb51751ce731bb07031d0958cf655743ae3fbe5a2042673374",
+          "bytes": 2216
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "deddb1fb78325be2c59d081a5e5399bbc8927de0e79e1f056de6170eba75e182"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "28fc85762c2eb6627ec101a5152e97ac976487168842ee54b62636f82d94b1e2"
+        }
+      ]
+    },
+    {
+      "runId": "48222169718",
+      "lot": "12",
+      "instrumentationSha": "47ce366164c7403af5b11d258c1974cd810c4d8f",
+      "receiptSha256": "09e330c6692409df41f878e3d030287f37fd4a016e78180221c196cbf68b1bab",
+      "artifact": "choice-rationale-lot-12-47ce366164c7403af5b11d258c1974cd810c4d8f-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:40:18.718Z",
+      "finishedAt": "2026-12-09T03:44:45.935Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "e4ddb87c736ad5104db620a4282646e4f9cbbe98b19cc5dc7481269afcd495f2",
+          "bytes": 156724
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "3c5f6128f49c4733ec79f7521a1cbf20356f034b86db0c148058d7d84c140de3",
+          "bytes": 15962
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "733499d1c18200da9dfa4ce26e3263546edb9f99519773f189c6480fac8fc337",
+          "bytes": 292103821
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "038e842cfde21d831241a6764be19c462b077795ed6be1859c852c562f8c54bd",
+          "bytes": 596466448
+        },
+        "baseline.log": {
+          "sha256": "04d774dbddbff56b0b8846014141d0cd86fe44d866c0f73d921b3318232533d3",
+          "bytes": 2498
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "deddb1fb78325be2c59d081a5e5399bbc8927de0e79e1f056de6170eba75e182"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "28fc85762c2eb6627ec101a5152e97ac976487168842ee54b62636f82d94b1e2"
+        }
+      ]
+    },
+    {
+      "runId": "48222169718",
+      "lot": "21",
+      "instrumentationSha": "47ce366164c7403af5b11d258c1974cd810c4d8f",
+      "receiptSha256": "35a2142f0dde276a158bbeeb4f807929d9110b148c81cba7f3492800b2cc06f9",
+      "artifact": "choice-rationale-lot-21-47ce366164c7403af5b11d258c1974cd810c4d8f-attempt-1",
+      "selected": true,
+      "sourceSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+      "startedAt": "2026-12-09T03:40:09.295Z",
+      "finishedAt": "2026-12-09T03:44:08.641Z",
+      "exitCode": 0,
+      "files": {
+        "baseline.jsonl": {
+          "sha256": "6b6f60706b222250c5416e5067e4b38625cddb35fa185ccdc9013e12c29fb0b2",
+          "bytes": 215388
+        },
+        "baseline.jsonl.levels": {
+          "sha256": "bf83b877c2c959b130999dade6e22e6dbc24a7d4f0a2e13cea4fda6a381400b7",
+          "bytes": 22605
+        },
+        "baseline.jsonl.audit.jsonl": {
+          "sha256": "09c4cc228cde554c8a01f33800fa8474b302fae9293f2a395438a7ca5a172b7d",
+          "bytes": 325378923
+        },
+        "baseline.jsonl.audit-events.jsonl": {
+          "sha256": "37750e6c1e6fb5972c207d05a1452843dec8d5309b9a688808c653fc12c09946",
+          "bytes": 663360344
+        },
+        "baseline.log": {
+          "sha256": "a045af485d770cd953b1e926a9b73814973f346f58345b2c2e4af2eb753339e5",
+          "bytes": 3366
+        }
+      },
+      "instrumentation": [
+        {
+          "path": "scripts/check-sic-choice-rationale.mjs",
+          "sha256": "deddb1fb78325be2c59d081a5e5399bbc8927de0e79e1f056de6170eba75e182"
+        },
+        {
+          "path": "scripts/sic-choice-rationale-audit.mjs",
+          "sha256": "28fc85762c2eb6627ec101a5152e97ac976487168842ee54b62636f82d94b1e2"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "verifiedGames": 109,
+    "missingGames": 0,
+    "coverageComplete": true,
+    "observed": {
+      "actions": 19768,
+      "unavailable": 19509,
+      "missingWhy": 19509,
+      "restatedPlan": 0,
+      "missingChoice": 19768,
+      "invalidChoice": 0,
+      "untraceableEvidence": 0,
+      "futureEvidence": 0,
+      "foreignEvidence": 0,
+      "unreviewed": 19768,
+      "qualified": 0,
+      "gaps": 19768
+    },
+    "recoveryEvents": 5,
+    "recoveryGaps": 5,
+    "fullTimelineMissingGames": [],
+    "officialCompletedLevels": 708,
+    "reachedLevels": 708,
+    "unreachedLevels": 0
+  },
+  "timing": {
+    "originalRunCumulativeSecondsIncludingInterruptedLots": 7385.03,
+    "repairRunCumulativeSeconds": 1403.302,
+    "allExecutedLotsCumulativeSeconds": 8788.332,
+    "selectedSuccessfulLotsCumulativeSeconds": 7626.268,
+    "originalObservedPeakLots": 20,
+    "repairPeakLots": 4,
+    "repairManifestToFinalCheckSeconds": 880.429
+  }
+}

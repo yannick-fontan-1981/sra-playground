@@ -7,7 +7,8 @@ type Sample={actor:XY;peer:XY;next:XY};
 type Response={actor:string;peer:string;pitch:number;away:number;toward:number;responses:string[];sites:string[];refs:string[];samples:Sample[]};
 export type PursuitMemory={pairs:Record<string,Response>};
 export type PursuitChoice={actor:string;peer:string;from:XY;to:XY;target:XY;input:string;horizon:number;
-  peerOptions:XY[];refs:string[];basis:'all_measured_escape_directions'|'calibrated_response'|'one_possible_response'};
+  peerOptions:XY[];refs:string[];basis:'all_measured_escape_directions'|'calibrated_response'|'one_possible_response';
+  choiceFacts?:{score:number;attempts:number;basisPenalty:number;attemptPenalty:number;compared:readonly {input:string;target:XY;score:number;horizon:number;basis:string;attempts:number}[]}};
 const cardinals=(pitch:number):XY[]=>[[pitch,0],[-pitch,0],[0,pitch],[0,-pitch]];
 const distance=(a:XY,b:XY)=>size(diff(a,b));
 
@@ -137,7 +138,8 @@ export type PursuitTerrain={actor:string;peer:string;from:XY;targets:XY[];pitch:
   reachable:XY[];motors:{op:string;d:XY}[]};
 export function choosePursuit(memory:PursuitMemory,learn:PreviewLearning,view:VisualLayout,rows:NativeRows,available:Set<string>,
   attempts:Record<string,number>={},inspect?:(terrain:PursuitTerrain)=>void):PursuitChoice|null {
-  let best:{score:number;choice:PursuitChoice}|undefined;
+  let best:{score:number;choice:PursuitChoice;attempts:number;basisPenalty:number;attemptPenalty:number}|undefined;
+  const compared:NonNullable<PursuitChoice['choiceFacts']>['compared'][number][]=[];
   for(const r of Object.values(memory.pairs)){
     const subject=view[r.actor],targets=view[r.peer],motion=learn.partMotion?.[r.actor];
     if(!motion||subject?.length!==1||!targets?.length||r.away<3||r.away<4*r.toward||r.responses.length<2)continue;
@@ -182,10 +184,12 @@ export function choosePursuit(memory:PursuitMemory,learn:PreviewLearning,view:Vi
         }
         const count=attempts[[r.actor,r.peer,a,b,motor.op].join('/')]??0;
         const score=(basis==='one_possible_response'?70:basis==='calibrated_response'?2:0)+horizon+Math.min(8,count)*(basis==='one_possible_response'?6:0.1);
-        if(!best||score<best.score)best={score,choice:{actor:r.actor,peer:r.peer,from:a,to,target:b,input:motor.op,horizon,
+        compared.push({input:motor.op,target:b,score,horizon,basis,attempts:count});
+        if(!best||score<best.score)best={score,attempts:count,basisPenalty:basis==='one_possible_response'?70:basis==='calibrated_response'?2:0,
+          attemptPenalty:Math.min(8,count)*(basis==='one_possible_response'?6:0.1),choice:{actor:r.actor,peer:r.peer,from:a,to,target:b,input:motor.op,horizon,
           peerOptions:di===bi?[]:chosenReplies.map(q=>g.cells[q]!),refs:r.refs,basis}};
       }
     }
   }
-  return best?.choice??null;
+  return best?{...best.choice,choiceFacts:{score:best.score,attempts:best.attempts,basisPenalty:best.basisPenalty,attemptPenalty:best.attemptPenalty,compared}}:null;
 }

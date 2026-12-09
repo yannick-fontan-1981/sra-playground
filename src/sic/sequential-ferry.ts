@@ -5,7 +5,9 @@ export type Crossing = { from: number; to: number; forward: string; back: string
 export type DeliveryModel = { crossing: Crossing; actor: string; motion: Record<string, NativePoint>; interaction: string;
   evidence: string[]; completed: number };
 type Cargo = { object: { bbox: NativeBox; palette_value: number; area: number }; frame: { bbox: NativeBox; interior_bbox: NativeBox } };
-export type DeliveryState = { model: DeliveryModel; cargo: Cargo[]; delivered: number; held: NativeBox | null; refs: string[]; stopped: boolean };
+export type DeliveryState = { model: DeliveryModel; cargo: Cargo[]; delivered: number; held: NativeBox | null; refs: string[]; stopped: boolean;
+  pickupOrder?: { evidence: string; from: NativeBox; basis: 'center' | 'reachable_row';
+    options: { object: NativeBox; distance: number | null }[] } };
 export type DeliveryStep = { phase: 'approach' | 'take' | 'align' | 'cross' | 'release' | 'return'; target: NativeBox; command: string; expect: NativeBox };
 const boxEqual = (a: NativeBox, b: NativeBox) => a.every((value, axis) => b[axis] === value);
 const shiftBox = ([l, t, r, b]: NativeBox, [x, y]: NativePoint): NativeBox => [l + x, t + y, r + x, b + y];
@@ -54,7 +56,11 @@ export function startRecoveredDelivery(observation: NativeObservation, rows: Nat
     return target === null ? Infinity : Math.abs(target - row);
   };
   cargo.sort((a, b) => pickupDistance(a) - pickupDistance(b));
-  return { model, cargo, delivered: 0, held: null, refs: model.evidence, stopped: false };
+  return { model, cargo, delivered: 0, held: null, refs: model.evidence, stopped: false,
+    pickupOrder: { evidence: observation.observation_ref, from: actor.bbox,
+      basis: model.completed >= 2 && stride ? 'reachable_row' : 'center',
+      options: cargo.map(item => { const distance = pickupDistance(item);
+        return { object: item.object.bbox, distance: Number.isFinite(distance) ? distance : null }; }) } };
 }
 
 export function nextDeliveryStep(state: DeliveryState, actor: NativeBox): DeliveryStep | null {

@@ -1,3 +1,4 @@
+import { latticeChoiceRationale } from './choice-route-rationales.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -40,7 +41,7 @@ const site = ([x, y]: NativePoint) => `board position (${x}, ${y})`;
 const pointBox = ([x, y]: NativePoint): NativeBox => [x, y, x, y];
 const filled = (initial: readonly string[], current: readonly string[]) => initial.filter((block, i) => current[i] !== block).length;
 
-function fieldExplanation(field: MarkerField, step: MarkerStep, landing: NativePoint | null, completedMoves = 0) {
+function fieldExplanation(field: MarkerField, step: MarkerStep, landing: NativePoint | null, completedMoves = 0, evidence: readonly string[] = field.evidence) {
   const { target, markerChoice } = step;
   const { mobile } = field;
   const moves = (markerChoice?.moves ?? 0) - completedMoves;
@@ -76,7 +77,11 @@ function fieldExplanation(field: MarkerField, step: MarkerStep, landing: NativeP
     ...(timing ? [{ label: 'Projected pause for contact', box: box(target.point) }] : []),
     ...(sample ? [{ label: 'Selected position for sampling the track', box: box(sample.point) }] : []),
   ] : [];
-  return { why, expected, ...(reference ? { evidence: [...new Set([...field.evidence, reference])], primaryEvidence: reference } : {}),
+  return { why, expected, choice: latticeChoiceRationale({ phase: 'field', at: step.walk?.legs[completedMoves]?.from ?? field.at,
+    target: target.point, landing, targetKind: target.kind, prepared: !!field.prepared, markerChoice: step.markerChoice, movesCompleted: completedMoves,
+    followsMobile: !!step.followsMobile, sample: step.mobileSample, cycle: field.mobile?.cycle, timing: step.mobileContact,
+    history: field.mobile?.history, filled: filled(field.initialCounter, field.counter), slots: field.scene.counter.length, tried: field.tried },
+    [...new Set([...evidence, ...(reference ? [reference] : []), ...(field.prepared ? [field.prepared.evidence] : [])])]), ...(reference ? { evidence: [...new Set([...field.evidence, reference])], primaryEvidence: reference } : {}),
     ...(focus.length ? { boardFocus: focus, retainDecisionBoard: true } : {}) };
 }
 
@@ -265,6 +270,11 @@ export function createSicVerifyMarkedLattice(family = verifyMarkedLatticeId): Na
         steps: actions.map((action, index) => {
           const landing = walk[index]?.landing ?? move?.landing;
           return { action, expected_after: walk[index]?.landing ?? null, resolutionExplanation: {
+            choice: latticeChoiceRationale({ phase: 'legacy', at: walk[index]?.from ?? local.at, target: target.at, landing: onTarget ? null : landing ?? null, prepared: false,
+              candidates: ordered(local.markers, walk[index]?.from ?? local.at).filter(marker => !local.visited.includes(marker.i))
+                .map(marker => ({ point: marker.at, distance: distance(walk[index]?.from ?? local.at, marker.at) / pitch })),
+              distanceBefore: distance(walk[index]?.from ?? local.at, target.at) / pitch,
+              distanceAfter: landing ? distance(landing, target.at) / pitch : 0 }, evidence),
             why: onTarget ? `The cursor is on the untested marker at ${site(target.at)}. A press here can reveal its effect.`
               : `The marker at ${site(target.at)} is the closest one still awaiting a test. This move reduces the distance to it.`,
             expected: landing && !onTarget ? `Check that the cursor leaves its current cell and appears at ${site(landing)}.`
@@ -448,8 +458,8 @@ async function fieldProposal(observation: Parameters<NativeFamily['propose']>[0]
   const id = `marked-lattice:${need.id}`, actions = walk ? walk.map(leg => leg.command) : [command];
   return { status: 'proposed', kind: verifyMarkedLatticeId, actions, field, step, needId: need.id,
     steps: walk ? walk.map((leg, index) => ({ action: leg.command, expected_after: leg.landing,
-      resolutionExplanation: fieldExplanation(field, step, leg.landing, index) }))
-      : [{ action: command, expected_after: landing, resolutionExplanation: fieldExplanation(field, step, landing) }],
+      resolutionExplanation: fieldExplanation(field, step, leg.landing, index, evidence) }))
+      : [{ action: command, expected_after: landing, resolutionExplanation: fieldExplanation(field, step, landing, 0, evidence) }],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
     sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
       edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
@@ -513,6 +523,9 @@ async function rendezvousProposal(observation: Parameters<NativeFamily['propose'
           : 'Compare the preparation indicator and counter while the cursor stays over the contact site.';
   return { status: 'proposed', kind: verifyMarkedLatticeId, actions, patrol, rendezvous: step, needId: need.id,
     steps: [{ action: step.command, expected_after: step.landing, resolutionExplanation: { why, expected,
+      choice: latticeChoiceRationale({ phase: 'rendezvous', at: step.at, target: step.target, landing: step.landing, targetKind: step.kind,
+        prepared: !!step.finish, cycle: patrol.cycle, history: patrol.history, timing, window: !!step.window,
+        filled: filled(patrol.initialCounter, patrol.counter), slots: patrol.scene.counter.length, tried: patrol.fixedTested }, evidence),
       ...(timing ? { evidence, boardFocus: focus, retainDecisionBoard: true } : {}),
       ...(primaryEvidence ? { primaryEvidence } : {}) } }],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },

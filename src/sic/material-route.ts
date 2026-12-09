@@ -1,3 +1,4 @@
+import { connectedMaterialChoice } from './choice-motion-rationales.ts';
 import { alternatingDescription, alternatingHistogram, alternatingOverlays, measureAlternatingGraph,
   type AlternatingActor, type AlternatingBox, type AlternatingPosition } from '../logos-engine/v6-alternating-graph-observation.ts';
 import { alternatingTopology, instrumentalAlternatingContact, type AlternatingGuard } from '../logos-engine/v6-alternating-graph-questions.ts';
@@ -381,13 +382,25 @@ export function createSicVerifyConnectedRoute(family = verifyConnectedRouteId): 
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: actions.map((action, index) => ({ action, expected_after: walk?.[index]?.choice.to
           ?? (choice.ordinary || choice.guarded ? choice.to : null),
-          resolutionExplanation: explainConnectedStep(walk?.[index] ?? { actor, choice }, label, {
+          resolutionExplanation: { ...explainConnectedStep(walk?.[index] ?? { actor, choice }, label, {
             shortest: choice === planned && !choice.guarded && route?.length ? route.length - index : undefined,
             projected: projected?.slice(index),
             fromFrontier: choice === revisit,
             repeatsMotion: choice.input === local.repeat && local.evidence.length > 0,
             leavingContact: index === 0 && local.encounterContact?.ref === ref ? local.encounterContact.at : undefined,
-          }) })),
+          }), choice: connectedMaterialChoice({
+            mechanism: !choice.to ? choice === revisit ? 'frontier'
+              : choice.input === local.repeat && local.evidence.length > 0 ? 'repeat' : 'probe'
+              : encounter ? encounter.measuringPatrols ? 'encounter_measure' : encounter.learning ? 'encounter_contact' : 'encounter_route'
+              : choice.contact || watch?.capture || diversion?.capture || patrolGroup?.capture || patrol?.capture ? 'contact'
+              : watch ? 'watch' : diversion ? diversion.awakening ? 'diversion_awake' : diversion.trail.length ? 'diversion_follow' : 'diversion_prepare'
+              : patrolGroup || patrol ? learning ? 'patrol_measure' : 'patrol_route' : choice.guarded ? 'guarded' : 'route',
+            shortest: choice === planned && !choice.guarded && route?.length ? route.length - index : null,
+            alternatives: watch?.alternatives.length ?? patrol?.alternatives.length ?? patrolGroup?.next.length ?? 0,
+            obstacles: encounter?.current.patrols.length ?? patrolGroup?.positions.length ?? (patrol ? 1 : topology?.guards.length ?? 0),
+            clearLanding: !choice.contact, ordinary: choice.ordinary, guardState: encounter ?? watch ?? diversion ?? patrolGroup ?? patrol ?? conditional ?? null,
+            current: walk?.[index]?.actor ?? actor, projected: walk?.[index]?.choice.to ?? choice.to, controls,
+            measuredEdges: local.edges, removals: local.removals ?? [] }, evidence) } })),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },

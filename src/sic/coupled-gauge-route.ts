@@ -1,3 +1,4 @@
+import { gaugeChoiceRationale } from './choice-route-rationales.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBoardFocus, NativeBox, NativeCommand, NativeEntity, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -476,6 +477,11 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
       actions.push(action);
       steps.push({ action, point_binding: point, expected_after: probe ? null : projectTurningPose(layout, next),
         resolutionExplanation: {
+          choice: gaugeChoiceRationale({ kind: 'turning', before: projectTurningPose(layout, pose), expected: projectTurningPose(layout, next),
+            move, operation: move.operation, directionKnown: current.direction !== null, hypothesis,
+            opposite: probe ? projectTurningPose(layout, moveTurningPose(pose, move, hypothesis === 1 ? -1 : 1)) : undefined,
+            receivers: move.receivers, route, remaining: route.length - turns.length, retained: !!current.route.length, blocked: current.blocked,
+            target: layout.target, targets: layout.alignments }, evidence),
           ...predictTurning(layout, step, route.length - turns.length,
             probe ? moveTurningPose(pose, move, hypothesis === 1 ? -1 : 1) : undefined),
           ...(alternatives.length ? { alternatives } : {}),
@@ -594,6 +600,9 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
     return { status: 'proposed', kind: coupledGaugeRouteId, clearance: { ...current, route }, expected, move, needId: need.id, actions: [action],
       binding: { observation_ref: ref, level_epoch: epoch },
       steps: [{ action, point_binding: witness, expected_after: expected, resolutionExplanation: {
+        choice: gaugeChoiceRationale({ kind: 'clearance', before: geometry, expected, move, route, remaining: route.length,
+          retained: !!current.route.length, blocked: current.blocked, lengths: current.lengths, receivers: move.receivers,
+          reopensTarget: !!reopensTarget, restoresTarget: !!restoresTarget, target, targets: layout.targets, alternatives: otherPresses }, evidence),
         why: [why, routeReason, routeLength(route.length), comparison].filter(Boolean).join(' '),
         expected: describeBarChanges(geometry.boxes, expected.boxes, markers),
         ...(alternatives.length ? { alternatives } : {}),
@@ -687,6 +696,9 @@ export function createSicCoupledGaugeRoute(): NativeFamily<GaugeProposal> {
         status: 'proposed', kind: coupledGaugeRouteId, memory, step, needId: need.id, actions: [action],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, point_binding: witness, expected_after: step.expected, resolutionExplanation: {
+          choice: gaugeChoiceRationale({ kind: step.kind, ineffective: memory.ineffective, pending: memory.pending, before: layout,
+            expected: step.expected, measured: memory.measured, controls: scene.controls, lengths: memory.lengths, move: step.move,
+            route: memory.route, remaining: memory.route.length, blocked: memory.blocked, target: scene.target }, evidence),
           why, expected: change ?? 'Check whether a bar extends and whether the marker or other bars move with it.',
           ...(alternatives.length ? { alternatives } : {}),
           ...(step.kind === 'measure' && memory.ineffective !== null ? { primaryEvidence: memory.lastRef } : {}),

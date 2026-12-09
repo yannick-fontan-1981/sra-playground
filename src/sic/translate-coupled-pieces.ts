@@ -1,3 +1,4 @@
+import { contactChoiceRationale } from './choice-route-rationales.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
@@ -399,7 +400,10 @@ async function proposeContactRoute(id: string, observation: NativeObservation, r
   return {
     status: 'proposed', kind: id, contactRoute: route, contactMove: move, needId: need.id, actions,
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-    steps: [{ action, expected_after: points, resolutionExplanation: { why: `${reason} The plan uses ${route.path.length} remaining ${route.path.length === 1 ? 'command' : 'commands'} to fit the pieces into their openings.`, expected },
+    steps: [{ action, expected_after: points, resolutionExplanation: { choice: contactChoiceRationale({ kind: 'contact_route', selecting: !!click, contact: move.contact !== null,
+        known: true, milestone: milestone?.step.input === 'ACTION6' ? 'selection' : milestone?.step.contact != null ? 'contact' : 'goal',
+        movesToMilestone: approachMoves, before: position, expected: move.position, plan: route.path, controls: route, targets: scene.pieces.map(piece => piece.goalOptions ?? [piece.goal]),
+        remaining: route.path.length, model: scene }, evidence), why: `${reason} The plan uses ${route.path.length} remaining ${route.path.length === 1 ? 'command' : 'commands'} to fit the pieces into their openings.`, expected },
       ...(witness ? { point_binding: witness } : {}) }],
     sicSituationCard: { strategy: choice.selected.id, need: fixed ? 'Fit the controlled piece and pushed cargo into their openings'
       : 'Fill each opening while keeping the remaining launchers available',
@@ -469,7 +473,17 @@ async function proposePeriodicRoute(id: string, observation: NativeObservation, 
     periodicMoves: batch, needId: need.id, actions,
     binding: { observation_ref: ref, level_epoch: route.epoch },
     steps: actions.map((action, i) => ({ action, expected_after: timed ? batch[i]!.pose : null,
-      resolutionExplanation: explainTimedStep(route, batch[i]!, timed, path, i),
+      resolutionExplanation: { ...explainTimedStep(route, batch[i]!, timed, path, i), choice: (() => {
+        const move = batch[i]!, before = batch[i - 1]?.pose ?? route.pose, next = nextPlanMilestone(path, i, distinctPeriodicStep);
+        return contactChoiceRationale({ kind: 'periodic', selecting: move.direction[0] === 'ACTION6',
+          contact: move.contact !== null || move.payloadContact !== undefined || move.carrierContact !== undefined, known: timed,
+          automatic: move.automatic.length, payload: move.payloadContact !== undefined, carrier: move.carrierContact !== undefined, timed,
+          pendingRhythms: route.rhythms.filter(rhythm => !rhythm?.period || !rhythm.reach).length, stationary: before.actor === move.pose.actor,
+          milestone: next?.step.direction[0] === 'ACTION6' ? 'selection' : next?.step.automatic.length ? 'automatic' : next ? 'contact' : 'goal',
+          movesToMilestone: next?.moves, before, expected: move.pose, plan: path, controls: route.observedControls,
+          targets: [route.goal, ...(route.payloads?.map(payload => payload.goal) ?? []), ...(route.carriers?.map(carrier => carrier.goal) ?? [])],
+          remaining: path.length - i, model: { rhythms: route.rhythms, sources: route.sources, field: route.field, calibration: route.calibration } }, evidence);
+      })() },
       ...(witness ? { point_binding: witness } : {}) })),
     sicSituationCard: { strategy: choice.selected.id, need: 'Reach the matching opening through periodic contact', situation: reason,
       evidence, agenda: choice.entries, mode, triggerCard: choice.card,
@@ -581,7 +595,13 @@ export function createSicTranslateCoupledPieces(id = translateCoupledPiecesId): 
         ...(walk.length > 1 ? { walk, focusValues: visibleFocus } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         steps: actions.map((action, index) => ({ action, expected_after: (walk[index] ?? move).position.pieces,
-          resolutionExplanation: explainPairStep(local, path!, index, supportedContact === true),
+          resolutionExplanation: { ...explainPairStep(local, path!, index, supportedContact === true), choice: (() => {
+            const leg = path![index]!, next = path!.find((candidate, i) => i >= index && (!!candidate.click || candidate.contact !== undefined));
+            return contactChoiceRationale({ kind: 'pair', selecting: !!leg.click, contact: leg.contact !== undefined,
+              known: supportedContact === true, milestone: next?.click ? 'selection' : next?.contact !== undefined ? 'contact' : 'goal',
+              before: path![index - 1]?.position ?? local.position, expected: leg.position, plan: path, controls: local.controls,
+              targets: local.model.targets, remaining: path!.length - index, model: local.model }, evidence);
+          })() },
           ...(witness ? { point_binding: witness } : {}) })),
         sicSituationCard: { strategy: selected.id, need: 'Place the pieces in the matching openings', situation, evidence, agenda: entries, mode,
           triggerCard: card, focus: box(local.position.pieces[move.position.selected]!),

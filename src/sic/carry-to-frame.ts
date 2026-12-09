@@ -12,6 +12,7 @@ import { chooseTransport, transportModule } from './transport-motion-card.ts';
 import { assessDelivery, deliveryPigment, nextDeliveryStep, startRecoveredDelivery, type Crossing, type DeliveryModel,
   type DeliveryState, type DeliveryStep } from './sequential-ferry.ts';
 import { explainGuardedFerryLeg, measureGuardedFerry, observeGuardedFerry, planGuardedFerry, type GuardedFerry } from './guarded-ferry.ts';
+import { carryChoiceRationale } from './choice-navigation-rationales.ts';
 
 export const carryToFrameId = 'sic_carry_to_frame';
 export const learnCarryToFrameId = 'sic_learn_transport_from_motion';
@@ -212,6 +213,14 @@ function multipleProposal(family: string, observation: NativeObservation, delive
   const action = { action_ref: transfer.command, data: {} };
   return { status: 'proposed', kind: family, deliveries, actor, transfer, needId: need.id, actions: [action],
     steps: [{ action, expected_after: transfer.expect, resolutionExplanation: { ...explanation, evidence,
+      choice: carryChoiceRationale({ phase: transfer.phase, command: transfer.command, actor,
+        object: active.object.bbox, frame: active.frame.bbox, held: deliveries.held,
+        movedTogether: !!deliveries.held, interaction: deliveries.model.interaction,
+        delivered: deliveries.delivered, crossing: deliveries.model.crossing,
+        ...(nextPickup && next ? { nextPickup: next.object.bbox } : {}),
+        ...(deliveries.pickupOrder ? { pickupOrder: { ...deliveries.pickupOrder, selected: deliveries.delivered,
+          distance: deliveries.pickupOrder.options[deliveries.delivered]!.distance } } : {}) },
+      [...new Set([...evidence, ...(deliveries.pickupOrder ? [deliveries.pickupOrder.evidence] : [])])]),
       ...(deliveries.held && deliveries.refs.length ? { primaryEvidence: deliveries.refs.at(-1) } : {}) } }],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
     sicSituationCard: { strategy, need: 'Deliver each object while preserving completed deliveries', situation: reason, mode: 'solving',
@@ -266,8 +275,35 @@ function guardedProposal(family: string, observation: NativeObservation, run: Gu
           { label: step.role === 'take' ? 'Object awaiting pickup' : 'Planned drop position', box: cargo.berths[run.at.bank] },
           ...(step.role === 'release' && run.heldBox ? [{ label: 'Held object before release', box: run.heldBox }] : [])]
         : [];
+      const before = plan[index - 1]?.expect ?? run.at;
+      const nextIndex = plan.findIndex((candidate, i) => i > index && candidate.role !== 'move');
+      const next = plan[nextIndex];
+      const currentIndex = before.held ?? step.expect.held;
+      const currentCargo = currentIndex === null ? undefined : run.ferry.cargo[currentIndex];
+      const separatedPairs = run.hazards.filter(([a, b]) => step.expect.held === a || step.expect.held === b
+        || step.expect.banks[a] !== step.expect.banks[b]).length;
+      const protectedPairs = run.hazards.filter(([a, b]) => step.expect.held !== a && step.expect.held !== b
+        && step.expect.banks[a] === step.expect.banks[b] && step.expect.banks[a] === step.expect.bank
+        && [a, b].every(passenger => Math.max(...run.ferry.cargo[passenger]!.centers[step.expect.bank]
+          .map((coordinate, axis) => Math.abs(coordinate - step.expect.actor[axis]!))) <= run.radius)).length;
+      const pickupDistances = step.role === 'take' ? run.ferry.cargo.flatMap((passenger, i) => {
+        const point = passenger.centers[before.bank];
+        const distance = Math.hypot(point[0] - before.actor[0], point[1] - before.actor[1]);
+        return before.banks[i] === before.bank && distance <= run.ferry.pickup ? [distance] : [];
+      }).sort((a, b) => a - b) : undefined;
+      const choiceEvidence = [...new Set([...evidence, ...(explanation.evidence ?? []), ...(run.hazardRefs ?? [])])];
       return { action: actions[index]!, expected_after: step.expect,
         resolutionExplanation: { ...explanation, why, evidence: [...new Set([...(explanation.evidence ?? []), ...evidence])],
+          choice: carryChoiceRationale({ phase: step.role, command: step.input,
+            actor: index === 0 ? actor.bbox : null,
+            ...(currentCargo ? { object: currentCargo.berths[before.bank], frame: currentCargo.berths[1] } : {}),
+            held: run.heldBox ?? null, movedTogether: !!run.transportEvidence?.movement,
+            guarded: { bank: before.bank, afterBank: step.expect.bank, held: before.held, afterHeld: step.expect.held,
+              banks: before.banks, afterBanks: step.expect.banks, hazards: run.hazards, protectedPairs, separatedPairs,
+              radius: run.radius, remaining: plan.length - index, revised: !!revision, rejected: run.rejected.length,
+              ...(next ? { next: { role: next.role, after: nextIndex - index, at: plan[nextIndex - 1]!.expect.actor } } : {}),
+              ...(run.transportEvidence?.movement ? { transportEvidence: run.transportEvidence.movement } : {}),
+              ...(pickupDistances ? { pickupDistances } : {}) } }, choiceEvidence),
           ...(contactFocus.length ? { boardFocus: contactFocus, retainDecisionBoard: true } : {}),
           ...(revision ? { revision } : {}) } };
     }),
@@ -342,11 +378,13 @@ export function createSicCarryToFrame(family = carryToFrameId): NativeFamily<Pro
         !local.tried.includes(JSON.stringify([observation.frame_hash, action])));
       const moves = remainingActions.filter(action => unit[action]);
       const movesCloser = (point: NativePoint) => current && distance(center(shift(current, point)), center(target)) < distance(center(current), center(target));
-      const learned = moves.filter(action => local.controls[action] && movesCloser(local.controls[action]!))
+      const measuredMoves = moves.filter(action => local.controls[action] && movesCloser(local.controls[action]!))
         .sort((a, b) => distance(center(shift(current!, local.controls[a]!)), center(target)) -
-          distance(center(shift(current!, local.controls[b]!)), center(target)))[0];
-      const experiment = moves.filter(action => !local.controls[action]).sort((a, b) =>
-        Number(!!movesCloser(unit[b]!)) - Number(!!movesCloser(unit[a]!)))[0];
+          distance(center(shift(current!, local.controls[b]!)), center(target)));
+      const learned = measuredMoves[0];
+      const experiments = moves.filter(action => !local.controls[action]).sort((a, b) =>
+        Number(!!movesCloser(unit[b]!)) - Number(!!movesCloser(unit[a]!)));
+      const experiment = experiments[0];
       const pickup = !!actor && !local.held && near(actor, subject) && remainingActions.includes('ACTION5');
       const release = !!local.held && local.movedTogether && near(local.held, pair.frame.bbox) &&
         !!local.interaction && remainingActions.includes(local.interaction);
@@ -438,8 +476,20 @@ export function createSicCarryToFrame(family = carryToFrameId): NativeFamily<Pro
         attempt: JSON.stringify([observation.frame_hash, command.action_ref]),
         steps: actions.map((action, index) => {
           const explanation = explain(index);
+          const start = walk[index]?.from ?? current;
+          const end = walk[index]?.to ?? (start && delta ? shift(start, delta) : null);
           return { action, expected_after: walk[index]?.to ?? null,
-            ...(explanation ? { resolutionExplanation: { ...explanation, evidence } } : {}) };
+            resolutionExplanation: { ...explanation, evidence,
+              choice: carryChoiceRationale({ phase: strategy, command: action.action_ref,
+                actor: walk[index]?.from ?? actor, object: pair.object.bbox, frame: pair.frame.bbox,
+                held: local.held, movedTogether: local.movedTogether,
+                ...(local.interaction ? { interaction: local.interaction } : {}),
+                ...(start && end ? { beforeDistance: distance(center(start), center(target)),
+                  afterDistance: distance(center(end), center(target)) } : {}),
+                ...(strategy === 'measure_transport_control' ? { nominalCloser: !!movesCloser(unit[action.action_ref]!),
+                  alternatives: experiments.map(command => ({ command, closer: !!movesCloser(unit[command]!) })) }
+                  : { alternatives: measuredMoves.map(command => ({ command,
+                    distance: distance(center(shift(start!, local.controls[command]!)), center(target)) })) }) }, evidence) } };
         }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,

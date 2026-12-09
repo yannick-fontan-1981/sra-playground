@@ -11,6 +11,7 @@ import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-
 import { maximumCommittedActions } from './plan-step.ts';
 import { motionIntoFootprint } from './observed-translation.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
+import { supportChoiceRationale } from './choice-navigation-rationales.ts';
 import { chooseReceptionActivation, crossingRestoredStart, recordReceptionActivation, startReceptionActivation,
   type ReceptionActivation, type ReceptionActivationStep, type ReceptionMemory } from './reception-activation.ts';
 import { chooseReceptionSequence, receptionBadgesAtReturn, receptionSequenceReturn, recordReceptionSequence, startReceptionSequence,
@@ -168,7 +169,11 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
       explanation: `The previous crossing returned to the starting scene. The new route excludes the projected square at ${boardPixelLocation(...reset.excluded)} on turn ${reset.turn}.` } : undefined;
     return { status: 'proposed', kind: family, sequence: local, step, needId: need.id, actions,
       binding: { observation_ref: ref, level_epoch: local.epoch }, steps: [{ action, expected_after: step.to,
-        resolutionExplanation: { ...explanation, ...(revision ? { revision } : {}) } }],
+        resolutionExplanation: { ...explanation, ...(revision ? { revision } : {}),
+          choice: supportChoiceRationale({ kind: 'sequence', command: step.input, from: local.at, target: step.support,
+            to: step.to, stage: step.hold ? 'hold' : 'route', remainingRequests, receipts: local.receipts.length,
+            ...(!step.hold ? { distance: step.distance } : {}),
+            ...(reset ? { failure: { evidence: reset.ref, site: reset.excluded, turn: reset.turn } } : {}) }, evidence) } }],
       sicSituationCard: { strategy: selected.id, need: 'Serve the remaining reception requests', mode, triggerCard: card,
         situation, agenda: entries, evidence, actor: local.visible ? box(local.at, pitch) : null,
         target: box(step.support, pitch), next: box(step.to, pitch),
@@ -246,7 +251,13 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
       } } : {}),
     };
     return { status: 'proposed', kind: family, actions, activation: local, step, needId: need.id,
-      steps: [{ action: command, expected_after: step.to, resolutionExplanation: explanation }],
+      steps: [{ action: command, expected_after: step.to, resolutionExplanation: { ...explanation,
+        choice: supportChoiceRationale({ kind: 'activation', command: step.input, from: local.visible ? local.at : null,
+          target: step.target, to: step.to, stage: step.stage, controls: remembered.controls,
+          activeColor: remembered.supportInk, inactiveColor: local.inactiveInk,
+          ...(activationSource ? { activationEvidence: activationSource } : {}),
+          ...(failure?.observationRef && comingBack ? { failure: { evidence: failure.observationRef, site: failure.site, turn: failure.tick } } : {}) },
+        [...new Set([...evidence, ...(activationSource ? [activationSource] : []), ...(primaryEvidence ? [primaryEvidence] : [])])]) } }],
       binding: { observation_ref: ref, level_epoch: observation.level_epoch },
       sicSituationCard: { strategy: selected.id, need: local.requests ? 'Activate a support for each visible request'
         : 'Make a support available for the visible request', mode,
@@ -328,15 +339,15 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
       const outward = atTarget && local.waits < 8 ? Object.entries(local.controls).find(([action, delta]) =>
         keys.includes(action) && !scene.cells.some(([x, y]) => x === target[0] + delta[0] && y === target[1] + delta[1])) : null;
       const recover = !from && local.last ? opposite[local.last.action] : null;
-      const experiment = recover && keys.includes(recover) && !tested(recover) ? recover : keys
-        .filter(action => !tested(action) && !local.controls[action]).sort((a, b) => {
+      const experiments = keys.filter(action => !tested(action) && !local.controls[action]).sort((a, b) => {
           const toward = (action: string) => {
             if (!from) return 0;
             const [x, y] = hints[action]!;
             return distance([from[0] + x * scene.pitch, from[1] + y * scene.pitch], target);
           };
           return toward(a) - toward(b);
-        })[0];
+        });
+      const experiment = recover && keys.includes(recover) && !tested(recover) ? recover : experiments[0];
       const ref = observation.observation_ref, evidence: [string, ...string[]] = [ref, ...local.evidence.filter(value => value !== ref)];
       const probe = experiment && !atTarget && (!path?.length || local.controls[experiment]) ? { input: experiment, expected: null, evidence } : null;
       const access = path?.[0] ? { input: path[0].action_ref, expected: path[0].to, evidence } : null;
@@ -376,7 +387,15 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
               : `With the moves measured so far, ${where(routeEnd!)} is the closest reachable position to the support at ${where(target)}. Reach it to continue measuring access.`,
               expected: next ? `The controlled piece should reach ${where(next)}.` : 'Check the next visible position of the controlled piece.' }
               : { why: probeReason, expected: probeExpected };
-          return { action, expected_after: route[index]?.to ?? null, resolutionExplanation };
+          return { action, expected_after: route[index]?.to ?? null, resolutionExplanation: { ...resolutionExplanation,
+            choice: supportChoiceRationale({ kind: 'simple', command: action.action_ref, from: route[index]?.from ?? from,
+              target, to: next, stage: strategy === 'P02' ? 'hold' : strategy === 'P07' ? 'route'
+                : !from && recover === choice.action ? 'recover' : 'trial',
+              controls: local.controls, tried: local.trials, ...(local.last ? { previousCommand: local.last.action } : {}),
+              ...(outward ? { outward: outward[1] } : {}),
+              alternatives: experiments.map(command => ({ command, ...(from ? { distance: distance(
+                [from[0] + hints[command]![0] * scene.pitch, from[1] + hints[command]![1] * scene.pitch], target) } : {}) })),
+              ...(path ? { routeLength: path.length - index, routeEnd, knownTarget: equal(routeEnd ?? null, target) } : {}) }, evidence) } };
         }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Reach the candidate support and check for a request change', mode, triggerCard: card,

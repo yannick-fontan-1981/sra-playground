@@ -11,6 +11,7 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { measureSectorNetwork, type SectorNetwork } from './sector-delivery.ts';
 import { measureDeliveryPassage, type DeliveryPassage } from './delivery-passage.ts';
+import { deliveryChoiceRationale, type DeliveryChoiceFacts } from './choice-delivery-rationales.ts';
 
 export const orientedDeliveryId = 'sic_oriented_delivery';
 export const verifyOrientedDeliveryId = 'sic_verify_oriented_delivery';
@@ -20,7 +21,8 @@ type Geometry = { pitch: number; phase: NativePoint; core: number; background: n
   targets: NativePoint[]; initial_boxes: NativePoint[]; insetFill?: number; transferPads?: NativePoint[] };
 type Scene = { pose: NativePoint; face: NativePoint; face_value: number; boxes: Record<string, number> };
 type Relay = { axis: 0 | 1; line: number; direction: NativePoint; cells: NativePoint[]; carrier: string; evidence: string[] };
-type RouteRevision = { observationRef: string; explanation: string; contact?: { ink: number; expected: NativePoint } };
+type RouteRevision = { observationRef: string; explanation: string; contact?: { ink: number; expected: NativePoint };
+  cause?:string;expected?:unknown;actual?:unknown };
 type State = { epoch: number; geometry: Geometry; color: number; held: NativePoint | null; invitation: NativePoint | null;
   free: Record<string, NativePoint>; loaded: Record<string, NativePoint>; tried: string[]; refs: string[]; count: number;
   transports?: readonly Transport[]; sharedEvidence?: string; transportCarriers?: string[]; transportCouplings?: readonly TransportCoupling[];
@@ -43,6 +45,7 @@ type DeliveryRoute = { part: NativePoint; receiver: NativePoint; approach: Nativ
 type TransferRoute = { part: NativePoint; contact: NativePoint; landing: NativePoint; handoff: boolean };
 type ComparedRoutes<Route> = Route & { count: number; alternatives: readonly Route[] };
 type Step = { input: string; intent: Intent; prediction: Move | null; target: NativePoint | null; waitForTransport?: true;
+  choiceRoom?:NonNullable<DeliveryChoiceFacts['wait']>['room'];choiceSelection?:DeliveryChoiceFacts['selection'];choiceRoute?:DeliveryChoiceFacts['route'];
   intercept?: true;
   rendezvous?: { carrier: NativePoint; contact: NativePoint; part: NativePoint; turn: number };
   interceptApproach?: { stance: NativePoint; forecastTurns?: number };
@@ -268,14 +271,17 @@ function describeWalkDivergence(local: State, walk: WalkStep, scene: Scene, peer
   const focus: NativeBoardFocus[] = [{ label: 'Controlled piece on return', box: tileBox(local.geometry, scene.pose) }];
   if (!same(scene.pose, expected.pose)) {
     focus.push({ label: 'Expected landing', box: tileBox(local.geometry, expected.pose) });
-    return { explanation: `The controlled piece was at ${position}. The route expected it at ${deliveryPosition(expected.pose)}.`, focus };
+    return { explanation: `The controlled piece was at ${position}. The route expected it at ${deliveryPosition(expected.pose)}.`, focus,
+      cause:'position',expected:expected.pose,actual:scene.pose };
   }
   const arrival = `The controlled piece reached ${position} as predicted.`;
   if (!same(scene.face, expected.face)) {
-    return { explanation: `${arrival} It faced ${deliveryFacing(scene.face)}. The route expected it to face ${deliveryFacing(expected.face)}.`, focus };
+    return { explanation: `${arrival} It faced ${deliveryFacing(scene.face)}. The route expected it to face ${deliveryFacing(expected.face)}.`, focus,
+      cause:'facing',expected:expected.face,actual:scene.face };
   }
   if (scene.face_value !== expected.face_value) {
-    return { explanation: `${arrival} Its facing marker showed color ${scene.face_value}. The route expected color ${expected.face_value}.`, focus };
+    return { explanation: `${arrival} Its facing marker showed color ${scene.face_value}. The route expected color ${expected.face_value}.`, focus,
+      cause:'marker',expected:expected.face_value,actual:scene.face_value };
   }
   const cargo = sceneHeld(scene);
   if (peerGuard && !same(cargo, walk.cargoAfter)) {
@@ -283,7 +289,7 @@ function describeWalkDivergence(local: State, walk: WalkStep, scene: Scene, peer
     if (walk.cargoAfter) focus.push({ label: 'Expected attached part', box: tileBox(local.geometry, walk.cargoAfter) });
     const found = cargo ? `An attached part was detected at ${deliveryPosition(cargo)}.` : 'No attached part was detected.';
     const forecast = walk.cargoAfter ? `an attached part at ${deliveryPosition(walk.cargoAfter)}` : 'the controlled piece to be free';
-    return { explanation: `${arrival} ${found} The route expected ${forecast}.`, focus };
+    return { explanation: `${arrival} ${found} The route expected ${forecast}.`, focus,cause:'cargo',expected:walk.cargoAfter,actual:cargo };
   }
   if (peerDifference && peerDifference.kind !== 'unaccounted_parts') {
     const { from, to } = peerDifference;
@@ -291,7 +297,8 @@ function describeWalkDivergence(local: State, walk: WalkStep, scene: Scene, peer
       { label: 'New part site', box: tileBox(local.geometry, to) });
     const link = peerDifference.kind === 'unconfirmed_carrier' ? 'SIC has yet to confirm that carrier’s role in moving this part.'
       : 'The border on return differs from the appearance expected for that carrier’s transport.';
-    return { explanation: `${arrival} A part disappeared at ${deliveryPosition(from)} and one appeared at ${deliveryPosition(to)}. ${link}`, focus };
+    return { explanation: `${arrival} A part disappeared at ${deliveryPosition(from)} and one appeared at ${deliveryPosition(to)}. ${link}`, focus,
+      cause:'parts',expected:from,actual:to };
   }
   const expectedParts = peerDifference?.expected ?? expected.boxes;
   const sites = peerGuard && !peerDifference ? peerGuard.protectedCells
@@ -306,11 +313,13 @@ function describeWalkDivergence(local: State, walk: WalkStep, scene: Scene, peer
     return `The part at ${at} showed border color ${observed}. The route expected color ${forecast}.`;
   });
   if (changed.length > changes.length) changes.push(`${changed.length - changes.length} more tracked cells differed from the forecast.`);
-  if (changes.length) return { explanation: `${arrival} ${changes.join(' ')}`, focus };
+  if (changes.length) return { explanation: `${arrival} ${changes.join(' ')}`, focus,cause:'parts',
+    expected:changed.map(site=>[site,expectedParts[key(site)]??null]),actual:changed.map(site=>[site,scene.boxes[key(site)]??null]) };
   if (walk.withdrawnContact) {
     const at = deliveryPosition(walk.withdrawnContact);
     focus.push({ label: 'Part after leaving contact', box: tileBox(local.geometry, walk.withdrawnContact) });
-    return { explanation: `${arrival} The return did not verify the part at ${at} going back to its resting appearance after contact.`, focus };
+    return { explanation: `${arrival} The return did not verify the part at ${at} going back to its resting appearance after contact.`, focus,
+      cause:'parts',expected:local.geometry.rest_shell,actual:scene.boxes[key(walk.withdrawnContact)]??null };
   }
   return undefined;
 }
@@ -492,7 +501,8 @@ function reportContactForecast(result: ReturnType<typeof deliveryReturn>, local:
   const position = ownMatched ? '' : ' The controlled piece missed its predicted position or facing.';
   const observed = [result.reviewEvidence, peer.observed + position].filter(Boolean).join(' ');
   if (peer.verdict === 'refuted') {
-    next.routeRevision = { observationRef: ref, explanation: peer.observed, contact: { ink, expected: due } };
+    next.routeRevision = { observationRef: ref, explanation: peer.observed, contact: { ink, expected: due },
+      cause:'carrier_position',expected:due,actual:peer.actualSite };
     const resolutionAnimation = observedTrackedRegions(frames, second, [
       { label: 'Forecast contact square', box: tileBox(local.geometry, due) },
       { label: 'Other moving piece in the return', box: tileBox(local.geometry, peer.actualSite) },
@@ -896,15 +906,20 @@ function parallelInterception(local: State, scene: Scene, rows: NativeRows, form
   }
   predictions.sort((a, b) => a.time - b.time || a.length - b.length);
   const world = JSON.stringify([scene.pose, scene.face, scene.boxes, forms]), tried = parallel.probes[world] ?? [];
-  const candidate = [...forms.filter(form => same(form.point, ahead)).map(form => contact(form.point)),
-    ...predictions.map(item => item.step), ...options.map(item => item.step)].find(step => !tried.includes(step.input));
+  const contactOptions = forms.filter(form => same(form.point, ahead)).map(form => contact(form.point));
+  const orderedOptions = [...contactOptions, ...predictions.map(item => item.step), ...options.map(item => item.step)];
+  const candidate = orderedOptions.find(step => !tried.includes(step.input));
   const fallback = Object.entries(commands).find(([input, delta]) => {
     const next = key(add(scene.pose, delta));
     return !tried.includes(input) && floor.has(next) && !fixed.has(next);
   });
   const step = candidate ?? (fallback ? { input: fallback[0], intent: 'motion' as const,
     prediction: { pose: add(scene.pose, fallback[1]), face: fallback[1], cargo: null }, target: null } : null);
-  return step ? { step, parallel: { ...parallel, returns, ...(nearby ? { track: form.point } : {}),
+  const compared=orderedOptions.map(option=>{const projected=predictions.find(item=>item.step===option),approached=options.find(item=>item.step===option);
+    return {command:option.input,...(projected?{time:projected.time,length:projected.length}:approached?{length:approached.length}:{})};});
+  return step ? { step: {...step,choiceSelection:{kind:'interception',mode:!candidate?'free_space':contactOptions.includes(candidate)?'contact':
+      predictions.some(item=>item.step===candidate)?'timed':'approach',rank:candidate?orderedOptions.indexOf(candidate):-1,alternatives:compared,tried}},
+    parallel: { ...parallel, returns, ...(nearby ? { track: form.point } : {}),
     probes: { ...parallel.probes, [world]: [...tried, step.input] } } } : null;
 }
 
@@ -928,7 +943,7 @@ function planParallelDelivery(local: State, scene: Scene, rows: NativeRows, obse
       const raw = add(scene.pose, commands[upcoming.input]!), site = key(raw);
       const retained = floor.has(site) && !fixed.has(site) ? raw : scene.pose;
       if (same(retained, upcoming.prediction.pose)) {
-        step = { ...upcoming, intent: 'motion', target: null };
+        step = { ...upcoming, intent: 'motion', target: null,choiceRoute:{remaining:approach.length,end:approach.at(-1)!.prediction.pose,cargo:approach.at(-1)!.prediction.cargo} };
         approach = approach.slice(1);
       } else approach = [];
     }
@@ -968,7 +983,9 @@ function allowDelivery(local: State, scene: Scene, rows: NativeRows, commands: R
     return alreadyTried(step) ? [] : [step];
   });
   choices.sort((a, b) => roomDistance(b.prediction!.pose) - roomDistance(a.prediction!.pose));
-  return choices[0] ?? null;
+  const selected=choices[0];
+  return selected?{...selected,choiceRoom:{distance:roomDistance(selected.prediction!.pose),
+    alternatives:choices.slice(1).map(option=>({command:option.input,distance:roomDistance(option.prediction!.pose)}))}}:null;
 }
 
 function onSendingSide(relay: Relay, site: NativePoint): boolean {
@@ -1653,7 +1670,20 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
             ...(!same(delivery.part, delivery.receiver)
               ? [{ label: 'Proposed receiving cell', box: tileBox(geometry, delivery.receiver) }] : []),
           ] : [];
-          return { action, expected_after, resolutionExplanation: { why, expected, evidence,
+          const choice=deliveryChoiceRationale({command:action.action_ref,intent:step.intent,index,pose:origin.pose,face:origin.face,
+            held:walkStep?.cargoBefore??local.held,targets:geometry.targets,pending:geometry.targets.filter(cell=>origin.boxes[key(cell)]!==geometry.rest_shell),
+            ...(step.target?{goal:step.target}:{}),...(motion?{prediction:motion}:{}),measured:!!known,knownInteraction,invitation:invited,
+            ...(local.ownTransportRef?{ownTransport:local.ownTransportRef}:{}),...(step.delivery?{delivery:step.delivery}:{}),...(step.transfer?{transfer:step.transfer}:{}),
+            ...(step.rendezvous?{rendezvous:{...step.rendezvous,limit:rendezvousWaitLimit}}:{}),...(step.intercept?{intercept:true}:{}),
+            ...(step.interceptApproach?{interceptApproach:step.interceptApproach}:{}),...(step.choiceSelection?{selection:step.choiceSelection}:{}),
+            ...(step.waitForTransport?{wait:{moves:!!motion&&!same(motion.pose,origin.pose),reserved:reserved.map(item=>({box:item.box,sources:item.sources})),
+              source:parallel?'parallel':relay?'relay':sectorNetwork?'sector':passage?'passage':'reserved',
+              ...(step.choiceRoom?{room:step.choiceRoom}:{}),waits:local.waits??0,stalled:local.stalledWaits??0}}:{}),
+            ...(step.choiceRoute?{route:step.choiceRoute}:step.route?.length?{route:{remaining:step.route.length-index,
+              end:step.route.at(-1)!.prediction.pose,cargo:step.route.at(-1)!.prediction.cargo}}:{}),
+            ...(index===0&&revision?.cause?{revision:{observationRef:revision.observationRef,cause:revision.cause,expected:revision.expected,actual:revision.actual}}:{}),
+          },evidence);
+          return { action, expected_after, resolutionExplanation: { why, expected, evidence,choice,
             ...(transportRef || rendezvousRef ? { primaryEvidence: transportRef ?? rendezvousRef } : {}),
             ...(deliveryFocus.length ? { boardFocus: deliveryFocus, retainDecisionBoard: true } : {}),
             ...(step.rendezvous ? { boardFocus: rendezvousFocus(geometry, step.rendezvous), retainDecisionBoard: true } : {}),
@@ -1861,7 +1891,8 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
         tried: [...local.tried, index === 0 ? proposal.attempt : JSON.stringify([old.pose, old.face, old.boxes, local.held, action.action_ref])] };
       delete next.routeRevision;
       const divergence = rejectedWalk ? describeWalkDivergence(local, rejectedWalk, scene, proposal.peerGuard, rejected?.peerDifference) : undefined;
-      if (divergence) next.routeRevision = { observationRef: after.observation_ref, explanation: divergence.explanation };
+      if (divergence) next.routeRevision = { observationRef: after.observation_ref, explanation: divergence.explanation,
+        cause:divergence.cause,expected:divergence.expected,actual:divergence.actual };
       const returnWithDivergence = (result: ReturnType<typeof reportContactForecast>) => {
         if (!divergence) {
           if ('resolutionAnimation' in result && result.resolutionAnimation) return result;

@@ -1,3 +1,4 @@
+import { replayChoiceRationale } from './choice-route-rationales.ts';
 import { linkedNodes, linkedOpenEnclosures, linkedPhaseSlots } from '../logos-engine/v6-linked-temporal-contact.ts';
 import { temporalPatch } from '../logos-engine/v6-linked-temporal-common.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
@@ -381,6 +382,19 @@ async function proposeRecording(observation: NativeObservation, rows: NativeRows
     status: 'proposed', kind: family, actions, needId: need.id, recordingChoice: choice,
     binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action: choice.command, expected_after: choice.expected,
       resolutionExplanation: { ...explanation,
+        choice: (() => {
+          const crossingIndex = recording.route.findIndex(step => step.entry), crossing = recording.route[crossingIndex];
+          const link = crossing?.entry ? transferForChoice({ ...choice, entry: crossing.entry }) : null;
+          const crossingTick = recording.path.length + crossingIndex;
+          const pulse = link ? recording.paths.find(path => equal(path.contact, link.contact) && path.pulse?.tick === crossingTick)?.pulse : undefined;
+          const support = firstRecordedRouteSupport(recording);
+          return replayChoiceRationale({ kind: 'recorded', intention: choice.intent, input: choice.command.action_ref,
+            pendingPulse: recording.pendingPulse, changed: recording.pending.length, pulseProbe, shiftBlock: measuringShift?.block,
+            crossing, crossingTick, pulse, entering: !!choice.entry, support, contactChoice: recording.node ? recording.contactChoice : undefined,
+            remaining: recording.route.length, current: from, expected: choice.expected, destination, route: recording.route, history: recording,
+            projection, node: recording.node, controls: recording.vectors, retained: !!current.route.length },
+            [...new Set([...evidence, ...(pulse ? [pulse.ref] : []), ...(support?.ref ? [support.ref] : [])])]);
+        })(),
         ...routeExplanation, why: [explanation.why, firstMoveReason].filter(Boolean).join(' '), evidence,
         ...(focus.length ? { boardFocus: focus, retainDecisionBoard: true } : {}) } }],
     sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
@@ -585,11 +599,17 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
         steps: actions.map((action, index) => {
           const landing = walk[index]?.to ?? expected;
           const remaining = approach.slice(index);
+          const choice = replayChoiceRationale({ kind: 'legacy', intention, input: action.action_ref, changed: local.entered.length,
+            remaining: Math.max(path.length - index, 1), current: walk[index]?.from ?? from, expected: landing, destination,
+            route: path, history: { samples: local.samples, entered: local.entered, ticks: local.ticks, phaseEvidence: local.phaseEvidence },
+            restored: local.restored, reversible: local.reversible, replaying: !!local.replay, completed: !!completed, untested,
+            node, controls: local.controls, retained: !!local.node,
+            candidates: scene.nodes.map(node => ({ position: node.position, moves: paths.get(positionKey(node.position))?.length ?? null })) }, evidence);
           if (landing && remaining.length) {
             const origin = walk[index]?.from ?? from;
             const question = `Does standing on the contact at ${location(contact)} change the distant obstruction${linkedRegion ? ` near ${location(linkedRegion)}` : ''}?`;
             const setup = remaining.length - 1;
-            return { action, expected_after: landing, resolutionExplanation: {
+            return { action, expected_after: landing, resolutionExplanation: { choice,
               why: index === 0 ? explanation.why : `The route continues toward the contact at ${location(contact)}. The planned test is ${countLabel(remaining.length, 'move')} away, including this move.`,
               expected: setup > 0
                 ? `Expect the piece at ${location(landing)}. This is an approach move. The planned contact comes ${countLabel(setup, 'move')} later.`
@@ -608,7 +628,7 @@ export function createSicVerifyRemoteReplay(family = verifyRemoteReplayId): Nati
           const expectedReturn = peer
             ? `The controlled piece should reach ${location(landing!)}. Check for the other piece at ${location(peer)}, its recorded position for step ${tick}.`
             : landing ? `The controlled piece should reach ${location(landing)}. ${explanation.expected}` : explanation.expected;
-          return { action, expected_after: landing, resolutionExplanation: { ...explanation,
+          return { action, expected_after: landing, resolutionExplanation: { ...explanation, choice,
             ...(foothold ? { why: explanation.why + foothold }
               : opening ? { why: `The landing uses the part of the obstruction that opened on contact, including ${location(opening.pixel)}. The visible floor supports continuing toward the receiver.` } : {}),
             expected: expectedReturn, evidence } };

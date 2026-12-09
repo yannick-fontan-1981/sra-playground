@@ -1,3 +1,4 @@
+import { reflectionChoiceRationale } from './choice-route-rationales.ts';
 import { compareUnicode } from '../logos-engine/canonical.ts';
 import {
   decodeReflectedWorld, encodeReflectedWorld, initializeReflectedWorld, matchesReflectedWorld,
@@ -51,7 +52,7 @@ type Strategy = keyof typeof reflectedPlacementStrategies;
 type State = { epoch: number; world: NativeRecord; controls: Control[]; tested: string[]; evidence: string[]; stopped: boolean; recalled?: boolean };
 type Transfer = { epoch: number; direct: number; image: number; marker: number; pitch: number; controls: Control[]; evidence: string[] };
 type Plan = { action: NativeCommand; after: NativeRecord | null; attempt: string; selection?: Exclude<Owner, null>;
-  route?: readonly NativeRecord[] };
+  route?: readonly NativeRecord[]; choice?: { desired: number | 'axis'; axis: number; deltas: NativePoint[]; eligibleControls?: Control[] } };
 type SingleProposal = NativeProposal & { local: State; plan: Plan; needId: string };
 type OrthogonalState = {
   epoch: number; world: OrthogonalWorld; controls: Control[]; evidence: string[]; stopped: boolean;
@@ -211,10 +212,11 @@ function coveragePlan(world: World, scene: Scene, local: State, keys: readonly s
   const unfinished = deltas.flatMap((delta, i) => delta.some(Boolean) ? [i] : []);
   const desired = axis !== world.axis ? 'axis' : typeof world.focus === 'number' && unfinished.includes(world.focus) ? world.focus : unfinished[0];
   if (desired === undefined) return { move: null, select: null };
+  const choice: NonNullable<Plan['choice']> = { desired, axis, deltas };
   if (world.focus !== desired) {
     const pulse = JSON.stringify([world.focus, desired, 'ACTION5']);
     if (recalled && available.includes('ACTION5') && !tested.includes(pulse)) {
-      return { move: null, select: { action: plain('ACTION5'), after: null, attempt: pulse, selection: desired } };
+      return { move: null, select: { action: plain('ACTION5'), after: null, attempt: pulse, selection: desired, choice } };
     }
     const cells = desired === 'axis'
       ? new Set([...scene.cells].flatMap(([key, value]) => value === world.axis_color && supportPoint(key)[world.dim] === world.axis ? [key] : []))
@@ -222,14 +224,15 @@ function coveragePlan(world: World, scene: Scene, local: State, keys: readonly s
     const locus = sortedPoints(cells)[0];
     if (!available.includes('ACTION6') || !locus) return { move: null, select: null };
     const [x, y] = at(world, point(locus));
-    return { move: null, select: { action: { action_ref: 'ACTION6', data: { x, y } }, after: null, attempt: JSON.stringify([world.focus, x, y]) } };
+    return { move: null, select: { action: { action_ref: 'ACTION6', data: { x, y } }, after: null, attempt: JSON.stringify([world.focus, x, y]), choice } };
   }
   const delta = desired === 'axis' ? (world.dim === 0 ? [axis - world.axis, 0] : [0, axis - world.axis]) : deltas[desired]!;
   const dim = delta[0] ? 0 : 1, kind = role(desired), amount = delta[dim]!;
-  const control = controls.filter(c => keys.includes(c.action) && (c.role === kind || c.role === 'piece')
+  const eligibleControls = controls.filter(c => keys.includes(c.action) && (c.role === kind || c.role === 'piece')
     && (!recalled || !tested.includes(attempt(c.action)))
     && c.delta[1 - dim] === 0 && c.delta[dim]! * amount > 0 && Math.abs(c.delta[dim]!) <= Math.abs(amount))
-    .sort((a, b) => Number(a.role !== kind) - Number(b.role !== kind) || compareUnicode(a.action, b.action))[0];
+    .sort((a, b) => Number(a.role !== kind) - Number(b.role !== kind) || compareUnicode(a.action, b.action));
+  const control = eligibleControls[0];
   if (!control) return { select: null, move: null };
   const first = moveWorld(world, desired, control.delta);
   const route = [encodeReflectedWorld(first)];
@@ -245,7 +248,7 @@ function coveragePlan(world: World, scene: Scene, local: State, keys: readonly s
     }
   }
   return { select: null, move: { action: plain(control.action), after: route[0]!, ...(route.length > 1 ? { route } : {}),
-    attempt: recalled ? attempt(control.action) : JSON.stringify([world.focus, control.action]) } };
+    attempt: recalled ? attempt(control.action) : JSON.stringify([world.focus, control.action]), choice: { ...choice, eligibleControls } } };
 }
 
 function orthogonalReturn(proposal: OrthogonalProposal, index: number, rows: NativeRows) {
@@ -347,6 +350,10 @@ function orthogonalProposal(family: string, local: OrthogonalState, ref: string,
     const covered = prediction ? countProjectedOrthogonalCoverage(prediction) : null;
     return { action: item, expected_after: prediction ?? null,
       resolutionExplanation: {
+        choice: reflectionChoiceRationale({ strategy, input: command, orthogonal: true, focus: contributor, desired: desiredContributor,
+          before: predictions[i - 1] ?? world, expected: prediction, solution: layout, controls: local.controls,
+          coveredBefore: countProjectedOrthogonalCoverage(predictions[i - 1] ?? world), coveredAfter: covered, total: target, unknown: [],
+          confirmed: local.confirmed.includes(JSON.stringify([contributor, command])) }, evidence),
         why: `The arrangement that covers all ${target} marked cells needs SIC to ${desiredPosition}.`,
         expected: covered === null ? 'Check which piece or line receives the selection marker and whether the arrangement stays in place.'
           : `Compare the new positions of the reflected copies. The model projects coverage of ${covered} of ${target} marked cells at this step.`,
@@ -495,7 +502,13 @@ export function createSicReflectedPlacement(family = reflectedPlacementId): Nati
       const worlds = projected.map(value => value ? decodeReflectedWorld(value) as World : null);
       const steps = projected.map((expected_after, index) => ({
         action: plan.action, expected_after, ...(!plan.route && binding ? { point_binding: binding } : {}),
-        resolutionExplanation: explainSingleReflection(worlds[index - 1] ?? world, worlds[index] ?? null, strategy),
+        resolutionExplanation: { ...explainSingleReflection(worlds[index - 1] ?? world, worlds[index] ?? null, strategy),
+          choice: reflectionChoiceRationale({ strategy, input: plan.action.action_ref, orthogonal: false, focus: world.focus, desired: plan.choice?.desired,
+            before: index ? projected[index - 1] : local.world, expected: expected_after, solution: plan.choice, controls: local.controls,
+            eligibleControls: plan.choice?.eligibleControls, coveredBefore: countProjectedCoverage(worlds[index - 1] ?? world),
+            coveredAfter: worlds[index] ? countProjectedCoverage(worlds[index]!) : null, total: world.targets.size,
+            unknown: keys.filter(key => !local.tested.includes(attempt(key)) && !local.controls.some(control => control.role === role(world.focus) && control.action === key)),
+            confirmed: !!worlds[index] && local.controls.some(control => control.role === role(world.focus) && control.action === plan.action.action_ref) }, evidence) },
       }));
       return { status: 'proposed', kind: family, actions, local, plan, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },

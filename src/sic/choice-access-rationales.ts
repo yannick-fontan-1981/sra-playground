@@ -156,7 +156,7 @@ export function transportContactChoice(facts: {
 }, evidence: readonly string[]) {
   const cause = !facts.push ? facts.nextPush
     ? relate('because', action('approach', { subject: n('piece', 'controlled'), object: n('position', 'required'), tense: 'can' }),
-      action('require', { subject: n('push', 'next'), object: n('piece', 'controlled'), location: n('position', 'behind') }))
+      action('require', { subject: n('push', 'next'), object: n('piece', 'controlled'), destination: { preposition: 'behind', term: n('piece', 'movable') } }))
     : relate('so', action('preserve', { subject: n('movement', 'selected'), object: n('piece', 'other') }),
       check(action('move', { subject: n('piece', 'controlled') })))
     : facts.projected > facts.occupied ? action('predict', { subject: n('model'), object: count('slot', facts.projected, facts.targets, 'occupied'),

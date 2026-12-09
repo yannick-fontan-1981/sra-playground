@@ -1,3 +1,4 @@
+import { fieldCarryChoice } from './choice-transport-rationales.ts';
 import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
@@ -995,15 +996,16 @@ export function observeFieldCarryAnimation(plan: FieldCarryPlan, index: number, 
 }
 
 function explainFieldCarryStep(plan: FieldCarryPlan, index: number, exit: Cell | undefined) {
-  const { before, step, after, placed, movedSupport, addedSupport, onSupport } = fieldStep(plan, index);
+  const { before, step, after, placed, movedSupport, addedSupport, onSupport, supportAt } = fieldStep(plan, index);
+  const choice = fieldCarryChoice(plan, index, { placed, movedSupport: !!movedSupport, addedSupport: !!addedSupport, onSupport: !!onSupport, supportAt }, exit);
   const evidence = plan.evidence, where = squareName(after.actor, plan.memory.profile);
   if (plan.observe) return {
-    purpose: 'Measure the effect of an untested input',
+    choice, purpose: 'Measure the effect of an untested input',
     why: 'This input has no measured direction for the piece with the visible outline. The outline gives SIC a reference for tracking what the command moves.',
     expected: 'Compare the position of the outlined piece and the nearby movable pieces with the position before the command.', evidence,
   };
   if (before.actor !== exit && after.actor === exit) return {
-    purpose: 'Reach the identified exit',
+    choice, purpose: 'Reach the identified exit',
     why: plan.bridge
       ? 'The measured crossing makes the exit reachable from the outlined piece’s current position.'
       : 'The projected arrangement leaves the identified exit reachable by this measured movement.',
@@ -1087,7 +1089,7 @@ function explainFieldCarryStep(plan: FieldCarryPlan, index: number, exit: Cell |
     const commands = plan.localRoute.commands;
     why += ` SIC found ${commands} ${commands === 1 ? 'command' : 'commands'} to reach this objective.`;
   }
-  return { purpose, why, expected: check, evidence };
+  return { choice, purpose, why, expected: check, evidence };
 }
 
 export function explainFieldCarrySteps(plan: FieldCarryPlan, rows: NativeRows) {

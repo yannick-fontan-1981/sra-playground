@@ -11,6 +11,8 @@ import { continueCrossingRowsGroup, createSicVerifyCrossingRows } from '../src/s
 import { planningGroupsWithExperiments } from '../src/sic/experiment-selection-groups.ts';
 import { standalonePlanningGroups } from '../src/sic/standalone-families.ts';
 import { preparedEffectsId } from '../src/sic/test-prepared-effects.ts';
+import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
+import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
 
 type Change = 'ambiguous' | 'missing_command' | 'contradictory' | 'missing_reference';
 
@@ -112,7 +114,14 @@ async function start(varied = false, change?: Change, alternatives = false) {
   const calls: { entry: string | null; completed: number; proposed: boolean }[] = [];
   const offer = family.proposeInSubquestion!.bind(family);
   family.proposeInSubquestion = async (group, entry, observation, ...rest) => {
-    const proposal = await offer(group, entry, observation, ...rest); calls.push({ entry, completed: observation.levels_completed, proposed: proposal !== null }); return proposal;
+    const proposal = await offer(group, entry, observation, ...rest);
+    for(const [index,step] of (proposal?.steps??[]).entries()){
+      const choice=captureChoiceRationale(step.resolutionExplanation?.choice,{observationRef:observation.observation_ref,
+        sequence:observation.revision,level:observation.level_epoch,stepIndex:index});
+      assert.ok(choice,'Every crossing command retains a decision-time causal certificate');
+      assert.ok(resolutionSentence(choice.clause,[],choice));
+    }
+    calls.push({ entry, completed: observation.levels_completed, proposed: proposal !== null }); return proposal;
   };
   const fallback: NativeFamily = {
     id: preparedEffectsId,

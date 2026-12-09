@@ -1,3 +1,4 @@
+import { pushAccessChoice } from './choice-transport-rationales.ts';
 import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
@@ -35,7 +36,7 @@ export type PushAccessPlan = {
   template: string;
   field: Field;
   evidence: string[];
-  selection: { commands: number; firstPush: number; basis: 'regular' | 'support_guided' | 'retained' };
+  selection: { commands: number; firstPush: number; basis: 'regular' | 'support_guided' | 'retained'; initialWalkingAccess?: boolean };
   plannedSupport?: Cell;
   blocked?: GateProof;
   guidedRoute?: Step[];
@@ -341,6 +342,7 @@ function supportGuidance(model: Model, goal: Cell) {
 function search(model: Model, start: Pose, goal: Cell, limit: number, actionLimit: number, guidance?: (pose: Pose) => number) {
   const distance = distances(model.graph, goal);
   const pressure = model.marks.map(mark => ({ mark, distance: distances(model.graph, mark) }));
+  let initialWalkingAccess: boolean | undefined;
   type Candidate = { pose: Pose; route: Step[] };
   const queue = new Map<number, { candidates: (Candidate | null)[]; next: number }>();
   let queuedRank = Infinity;
@@ -375,24 +377,25 @@ function search(model: Model, start: Pose, goal: Cell, limit: number, actionLimi
     if (bucket.next === bucket.candidates.length) queue.delete(queuedRank);
     const local = occupancy(model, pose);
     const positions = reachable(model.graph, pose.actor, local.bodies, local.enter);
+    if (!route.length) initialWalkingAccess = positions.has(goal);
     let origin = pose.actor;
     if (actionLimit === Infinity || model.water.size) for (const cell of positions.keys()) {
       if (cell < origin) origin = cell;
     }
     const key = `${pose.bodies.join(';')}|${pose.supports.join(';')}|${origin}`;
     if ((best.get(key) ?? Infinity) <= route.length) continue;
-    if (best.size >= limit) return { exhausted: false };
+    if (best.size >= limit) return { exhausted: false, initialWalkingAccess };
     best.set(key, actionLimit === Infinity ? 0 : route.length);
     if (positions.has(goal)) {
       const complete = route.concat(approach(positions, pose, goal));
-      if (complete.length <= actionLimit) return { exhausted: false, route: complete };
+      if (complete.length <= actionLimit) return { exhausted: false, route: complete, initialWalkingAccess };
     }
     for (const { stance, step } of pushes(model, pose, positions, local)) {
       enqueue(step.after, route.length + positions.get(stance)!.depth + 1,
         () => route.concat(approach(positions, pose, stance), step));
     }
   }
-  return { exhausted: true };
+  return { exhausted: true, initialWalkingAccess };
 }
 
 export function choosePushAccess(knowledge: PushAccessKnowledge | undefined, transfer: CoverageTransfer | undefined,
@@ -449,7 +452,7 @@ export function choosePushAccess(knowledge: PushAccessKnowledge | undefined, tra
   const plannedSupport = route.find(step => step.after.supports.length > pose.supports.length)
     ?.after.supports.find(cell => !pose.supports.includes(cell));
   return { start: pose, steps, goal, template: transfer.exitPattern, field, ...(blocked ? { blocked } : {}),
-    selection: { commands: route.length, firstPush, basis: resumed ? 'retained' : standard?.route ? 'regular' : 'support_guided' },
+    selection: { commands: route.length, firstPush, basis: resumed ? 'retained' : standard?.route ? 'regular' : 'support_guided', ...(standard?.initialWalkingAccess !== undefined ? { initialWalkingAccess: standard.initialWalkingAccess } : {}) },
     ...(plannedSupport ? { plannedSupport } : {}),
     ...(guidedRoute ? { guidedRoute } : {}),
     evidence: [transfer.ref, knowledge.push.ref, knowledge.wall.ref, ...moves.map(move => travel.moves[move.command.action_ref]!.ref),
@@ -484,7 +487,7 @@ function pushStep(plan: PushAccessPlan, index: number) {
   };
 }
 
-export function explainPushAccessStep(plan: PushAccessPlan, index: number) {
+export function explainPushAccessStep(plan: PushAccessPlan, index: number, evidence: readonly string[] = plan.evidence) {
   const { step, newSupport, newMark } = pushStep(plan, index);
   const { firstPush, commands, basis } = plan.selection;
   const pushAhead = firstPush > index;
@@ -513,6 +516,7 @@ export function explainPushAccessStep(plan: PushAccessPlan, index: number) {
     : firstPush < 0 ? 'SIC can reach it in ' + commands + (commands === 1 ? ' measured move.' : ' measured moves.')
     : 'The planner found a feasible route of ' + commands + ' commands using the measured walks and pushes.';
   return { purpose, why: why + (index === 0 ? ' ' + routeBasis : ''),
+    choice: pushAccessChoice(plan, index, { newSupport, newMark }, evidence),
     expected: newSupport ? 'Check that the contacted piece creates the predicted foothold and the controlled piece advances.'
       : newMark ? 'Check that the piece remains on the pressure mark and look for the barrier’s response.'
       : step.pushed ? 'Check both the controlled piece’s advance and the displacement of the contacted piece or group.'

@@ -18,6 +18,7 @@ import { measureReceivingGuides, type ReceivingGuideLayout } from './receiving-g
 import { maximumCommittedActions } from './plan-step.ts';
 import { observeSupportSelection, supportSelectionAt, type ObservedSupportSelection } from './observed-support-selection.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
+import { contactChoiceRationale } from './choice-delivery-rationales.ts';
 import { measureStockedPiercing, planStockedPiercing, stockedPiercingGeometry, stockedPiercingMoves, stockedPlacementKey,
   type RefusedPiercingStep } from './stocked-piercing.ts';
 import { crossedPiercingKey, crossedRailStepSupported, crossedReferenceProgress, observeCrossedStockBoundary, planCrossedPiercing, predictCrossedPiercing,
@@ -378,7 +379,18 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
     return { status: 'proposed', kind: family, strategy: phase, layout: null, needId: need.id, actions,
       route: actions.map(command => ({ command, prediction: null, configuration: null, distance: path.length || null })),
       crossed: { scene, active, path, markings }, steps: actions.map((action, i) => ({ action, expected_after: legs[i]?.pose ?? null,
-        resolutionExplanation: crossedReason(scene, path, i, proof, !!markings[i]),
+        resolutionExplanation: { ...crossedReason(scene, path, i, proof, !!markings[i]),
+          choice: contactChoiceRationale({ phase, command: action.action_ref, index: i, remaining: path.length || null,
+            order: scene.layout.shafts.flatMap(shaft=>shaft.targets.map(String)), measured: effects.map(effect=>String(effect.action_ref)),
+            prefixBefore:0,prefixAfter:0,predicted:!!path[i],moved:0,rootBefore:[],reachBefore:0,guides:0,receivers:false,
+            counterexample:previous.counterexample,transferred:previous.transferableContact,probeOrder:directions.map(item=>item.action),rejectedPhases:[],
+            crossed: { axis: scene.layout.shafts[path[i]?.active ?? active ?? 0]!.axis, select:!!path[i]?.select,knownSelection:!!markings[i],active,
+              possible: probe ? scene.pose.heads.filter((_head,n)=>predictCrossedPiercing(scene.layout,scene.pose,n,probe.vector)).length:1,
+              progressBefore:crossedReferenceProgress(scene.layout,path[i-1]?.pose??scene.pose),
+              progressAfter:crossedReferenceProgress(scene.layout,path[i]?.pose??scene.pose),
+              ...(() => { const next=path.findIndex((leg,n)=>n>i&&!leg.select&&crossedPieceSites(scene.layout,path[n-1]!.pose,leg.pose).length>0);
+                return next<0?{}:{nextContact:{after:next-i,moved:crossedPieceSites(scene.layout,path[next-1]!.pose,path[next]!.pose).length,
+                  axis:scene.layout.shafts[path[next]!.active]!.axis}}; })() } },proof) },
         ...(loci[i] ? { point_binding: loci[i] } : {}) })),
       binding: { observation_ref: ref, level_epoch: observation.level_epoch },
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -508,6 +520,7 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
           })), plan.effects.length) : null;
         },
       };
+      const rejectedPhases: string[] = [];
       const selectPlan = async () => {
         while (!shouldStop()) {
           const decision = await decide?.run({ situation: facts }, { signal: execution?.signal });
@@ -515,6 +528,7 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
           if (!decision || !contactPhase(phase) || !facts[phase]) return null;
           const plan = planners[phase]();
           if (plan) return { phase, plan, decision };
+          rejectedPhases.push(phase);
           facts[phase] = false;
         }
         return null;
@@ -547,8 +561,19 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
         sicSituationCard: { strategy, need: goal.kind === 'measure_control_effect' ? 'Understand a command' : 'Reproduce the visible reference order',
           mode, situation, agenda: [], triggerCard: decision.receipt.workflow, evidence: proof, distance: plan.distance },
         steps: route.map((step, index) => ({ action: step.command, expected_after: step.prediction,
-          resolutionExplanation: rootedReason(phase, step, route[index - 1]?.prediction ?? initialProjection,
-            lineUnit(initialProjection), proof, counterexample, index, !!receivers, visibleOrder) })),
+          resolutionExplanation: { ...rootedReason(phase, step, route[index - 1]?.prediction ?? initialProjection,
+            lineUnit(initialProjection), proof, counterexample, index, !!receivers, visibleOrder),
+            choice: (() => { const before=route[index-1]?.prediction??initialProjection;
+              const next=route.findIndex((leg,n)=>n>index&&leg.prediction&&movedPieces(route[n-1]?.prediction??initialProjection,leg.prediction)>0);
+              return contactChoiceRationale({ phase,command:step.command.action_ref,index,remaining:step.distance,
+                order:visibleOrder,measured:Object.keys(currentEffects),prefixBefore:matchingRootedPrefix(before,visibleOrder),
+                prefixAfter:step.prediction?matchingRootedPrefix(step.prediction,visibleOrder):matchingRootedPrefix(before,visibleOrder),
+                predicted:!!step.prediction,moved:step.prediction?movedPieces(before,step.prediction):0,rootBefore:before.root,
+                ...(step.prediction?{rootAfter:step.prediction.root,reachAfter:step.prediction.tip}:{}),reachBefore:before.tip,
+                guides:guides.length,receivers:!!receivers,counterexample,transferred:transferableContact,
+                probeOrder:policy.probe_order as string[],rejectedPhases,
+                ...(next<0?{}:{nextContact:{after:next-index,moved:movedPieces(route[next-1]?.prediction??initialProjection,route[next]!.prediction!),
+                  root:route[next]!.prediction!.root,reach:route[next]!.prediction!.tip}}) },proof); })() } })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         compositions: [{ id, observed: false, open_question: label, relations: [`contributes_to:${objective}`] }],
         question: { reason: label, hypothesis_refs: proof }, route_refs: proof,

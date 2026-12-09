@@ -9,6 +9,7 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
 import { boardPixelLocation, observedCommandLabel } from './public-command-label.ts';
 import type { AgendaEntry } from './strategy-agenda.ts';
+import { crossingChoiceRationale } from './choice-delivery-rationales.ts';
 
 export const crossingRowsId = 'sic_crossing_rows';
 export const verifyCrossingRowsId = 'sic_verify_crossing_rows';
@@ -440,8 +441,25 @@ export function createSicVerifyCrossingRows(family = verifyCrossingRowsId, trans
         needId: need.id,
         steps: actions.map((action, index) => ({ action, expected_after: route ? route[index]!.cell : null,
           ...(binding ? { point_binding: binding } : {}),
-          resolutionExplanation: explainCrossingChoice(local, prefix[index]!, measured, crossingExperiment, evidence,
-            index === 0 ? otherInputs : [], index === 0 ? selectedPair : undefined) })),
+          resolutionExplanation: { ...explainCrossingChoice(local, prefix[index]!, measured, crossingExperiment, evidence,
+            index === 0 ? otherInputs : [], index === 0 ? selectedPair : undefined),
+            choice: (() => { const selected=prefix[index]!, interaction=selected.interaction;
+              const knownPair=interaction&&(local.pairs??[]).find(pair=>pair.commands[controller.axis]===selected.action.action_ref
+                &&pair.commands[interaction.peer.axis]===interaction.input
+                &&(pair.owner===controller.axis?controller.color:interaction.peer.color)===interaction.expected);
+              const swatch=pattern?.choices[controller.key],original=layout.controllers.find(item=>item.key===controller.key);
+              const supplied=pattern?Array.from({length:controller.length},(_,i)=>crossedPrefixCell(controller,i)).filter(([x,y])=>pattern.pairs[y]?.[x]?.owner===controller.axis):[];
+              return crossingChoiceRationale({command:selected.action.action_ref,axis:controller.axis,lane:controller.lane,
+                cell:selected.cell,color:controller.color,desired:layout.reference.values[selected.cell[1]]![selected.cell[0]]!,
+                selecting:selected.selecting,measured,progress:progress(controller)+index,length:controller.length,
+                ...(crossingExperiment?{experiment:{...crossingExperiment,peerColor:crossingExperiment.peer.color}}:{}),
+                ...(swatch&&original?{swatch:{supplied,original:original.color,selected:swatch.color,
+                  changes:layout.controllers.filter(item=>pattern!.choices[item.key]?.color!==item.color).length}}:{}),
+                ...(interaction?{interaction:{peerColor:interaction.peer.color,command:interaction.input,expected:interaction.expected,
+                  known:!!knownPair,...(knownPair?{owner:knownPair.owner}:{})}}:{}),
+                order:ordered,tried:candidates.filter(tested).map(item=>item.action_ref),preferred,contrary:[...contrary],
+                ...(knownPair??selectedPair?{pair:knownPair??selectedPair}:{}),
+              },evidence); })() } })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,

@@ -2,6 +2,7 @@ import { colorName } from './contact-discoveries.ts';
 import { publicActionLabels } from './public-command-label.ts';
 
 const nouns = {
+  footing: 'footing', pull: 'pull', confirmation: 'confirmation', interaction: 'interaction', animation: 'animation', following: 'following',
   actor: 'actor', sprite: 'sprite', object: 'object', reflector: 'reflector', mark: 'mark', square: 'square',
   passage: 'passage', foothold: 'foothold', region: 'region', destination: 'destination', preview: 'preview',
   landing: 'landing', board: 'board', game: 'game', trial: 'trial', level: 'level', position: 'position',
@@ -46,9 +47,29 @@ const nouns = {
   inventory: 'inventory', threshold: 'threshold', refill: 'refill', cycle: 'cycle', push: 'push',
   conservation: 'conservation', recovery: 'recovery', reset: 'reset',
   relation: 'relation', preparation: 'preparation', press: 'press', counter: 'counter', track: 'track',
+  slide: 'slide', patrol: 'patrol', guard: 'guard', retreat: 'retreat', escape: 'escape', clearance: 'clearance',
+  footprint: 'footprint', flow: 'flow', bar: 'bar', inset: 'inset', demonstration: 'demonstration', seam: 'seam',
+  margin: 'margin', rank: 'rank', radius: 'radius',
+  cover: 'cover', contributor: 'contributor', reflection: 'reflection', coverage: 'coverage', meeting: 'meeting',
+  repositioning: 'repositioning', beam: 'beam', cargo: 'cargo', attachment: 'attachment', detachment: 'detachment',
+  carrier: 'carrier', offset: 'offset', tie: 'tie', transport: 'transport', advance: 'advance',
+  hazard: 'hazard', fall: 'fall', ceiling: 'ceiling', inversion: 'inversion', terrain: 'terrain', heading: 'heading',
+  assembly: 'assembly', block: 'block', stop: 'stop', removal: 'removal', context: 'context',
+  supply: 'supply', merge: 'merge', combination: 'combination', front: 'front', reach: 'reach', leg: 'leg',
+  separator: 'separator', visit: 'visit', station: 'station', map: 'map', reserve: 'reserve', motif: 'motif',
+  translation: 'translation', dimension: 'dimension', dimensions: 'dimensions', recording: 'recording',
+  departure: 'departure', obstruction: 'obstruction', entry: 'entry', shift: 'shift', handle: 'handle', pad: 'pad', gap: 'gap',
+  outlet: 'outlet', channel: 'channel', separation: 'separation', receipt: 'receipt', field: 'field', identification: 'identification',
+  pairing: 'pairing', presence: 'presence', pickup: 'pickup', pulse: 'pulse',
+  mixture: 'mixture', reception: 'reception', wall: 'wall',
+  trace: 'trace', endpoint: 'endpoint', correspondence: 'correspondence', exposure: 'exposure', light: 'light',
+  room: 'room', relay: 'relay', junction: 'junction', period: 'period', blend: 'blend', transform: 'transform',
+  occlusion: 'occlusion', seal: 'seal', collection: 'collection',
 } as const;
 
 const verbs = {
+  include: ['include', 'includes', 'included'],
+  depend: ['depend on', 'depends on', 'depended on'], indicate: ['indicate', 'indicates', 'indicated'],
   appear: ['appear', 'appears', 'appeared'], approach: ['approach', 'approaches', 'approached'],
   carry: ['carry', 'carries', 'carried'], change: ['change', 'changes', 'changed'], close: ['close', 'closes', 'closed'],
   border: ['border', 'borders', 'bordered'], affect: ['affect', 'affects', 'affected'],
@@ -104,6 +125,13 @@ const verbs = {
   lack: ['lack', 'lacks', 'lacked'],
   advance: ['advance', 'advances', 'advanced'], free: ['free', 'frees', 'freed'], exclude: ['exclude', 'excludes', 'excluded'],
   establish: ['establish', 'establishes', 'established'], enable: ['enable', 'enables', 'enabled'],
+  slide: ['slide', 'slides', 'slid'], retreat: ['retreat', 'retreats', 'retreated'],
+  project: ['project', 'projects', 'projected'], attach: ['attach', 'attaches', 'attached'], detach: ['detach', 'detaches', 'detached'],
+  maximize: ['maximize', 'maximizes', 'maximized'], resolve: ['resolve', 'resolves', 'resolved'],
+  measure: ['measure', 'measures', 'measured'], block: ['block', 'blocks', 'blocked'], count: ['count', 'counts', 'counted'],
+  meet: ['meet', 'meets', 'met'], receive: ['receive', 'receives', 'received'], point: ['point', 'points', 'pointed'],
+  threaten: ['threaten', 'threatens', 'threatened'],
+  precede: ['precede', 'precedes', 'preceded'], protect: ['protect', 'protects', 'protected'],
 } as const;
 
 const nounPlurals: Partial<Record<keyof typeof nouns, string>> = {
@@ -132,7 +160,10 @@ type Modifier = 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'm
   | 'candidate' | 'following' | 'unfinished' | 'unverified' | 'temporary' | 'permanent' | 'simultaneous' | 'safe'
   | 'reversible' | 'return' | 'selection' | 'reachable' | 'similar' | 'forward'
   | 'remembered' | 'retained' | 'internal' | 'smaller' | 'behind' | 'occupied' | 'unplanned' | 'failed'
-  | 'equal' | 'unknown' | 'predicted';
+  | 'equal' | 'unknown' | 'predicted' | 'narrow' | 'wider' | 'facing' | 'autonomous'
+  | 'waiting' | 'allowed' | 'resting' | 'fixed' | 'feasible' | 'swatch' | 'solid' | 'clear' | 'mapped' | 'additional' | 'protected'
+  | 'tracked' | 'pending' | 'minimum' | 'unconfirmed' | 'vacated' | 'periodic' | 'directional' | 'direct' | 'unmapped' | 'recorded' | 'displayed' | 'moving' | 'last' | 'untried' | 'refused'
+  | 'unique' | 'nominal' | 'unserved' | 'unlit' | 'clipped' | 'unvisited' | 'enclosing' | 'independent';
 export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a'; modifier?: Modifier; plural?: true; ink?: number; of?: Term; location?: Term }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
   | { kind: 'reference'; unit: 'level' | 'frame' | 'action'; index: number }
@@ -144,14 +175,14 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a'; modifier?:
 type Action = {
   kind: 'action'; subject?: Term; verb: keyof typeof verbs; object?: Term;
   manner?: 'in place' | 'one cell' | 'elsewhere' | 'away';
-  state?: 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied';
+  state?: 'held' | 'together' | 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied';
   origin?: Term;
   instrument?: Term;
   location?: Term;
   extent?: Term;
   purpose?: Clause;
   destination?: { preposition: 'at' | 'onto' | 'to' | 'from' | 'through' | 'beyond' | 'on' | 'with' | 'after' | 'before' | 'among'
-    | 'by' | 'for' | 'without' | 'every' | 'within' | 'against' | 'under' | 'between' | 'around' | 'into' | 'toward' | 'in' | 'behind'; term: Term };
+    | 'by' | 'for' | 'without' | 'every' | 'within' | 'against' | 'under' | 'between' | 'around' | 'into' | 'toward' | 'in' | 'behind' | 'beside' | 'until' | 'during' | 'outside'; term: Term };
   tense?: 'past' | 'present' | 'can' | 'may'; negative?: true;
 };
 

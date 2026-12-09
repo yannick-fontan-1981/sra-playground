@@ -1,3 +1,4 @@
+import { cargoChoiceRationale } from './choice-route-rationales.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeExecution, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -224,6 +225,23 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
     ...rotationFocus, ...(projectedPaths ? { projectedPaths } : {}),
     ...(comparison ? { alternatives: comparison.alternatives } : {}) };
   }
+}
+
+function explainCargoChoice(local: Memory, move: Move, index: number, evidence: readonly string[]) {
+  const at = local.steps[index - 1]?.next ?? local.at;
+  const nextIndex = local.steps.findIndex((step, i) => i > index && step.intent !== 'move');
+  const next = local.steps[nextIndex];
+  const subject = move.subject >= 0 ? move.subject : next?.subject ?? -1;
+  const placement = subject >= 0 ? local.steps.find((step, i) => i >= index && step.intent === 'drop' && step.subject === subject)?.next.cargo[subject] : undefined;
+  const rotated = move.intent === 'turn' ? move.next.cargo[move.subject] : undefined;
+  return cargoChoiceRationale({ intent: move.intent, input: move.input, subject: move.subject,
+    known: move.intent === 'move' ? local.moves : local.interactions.includes(move.intent), at, next: move.next,
+    ...(next ? { nextInteraction: { intent: next.intent, subject: next.subject, actor: next.next.actor, cargo: next.next.cargo } } : {}),
+    approach: nextIndex > index ? nextIndex - index : null, placement,
+    fitsAfterTurn: !!(rotated && placement && cargoFootprint(placement) === cargoFootprint(rotated)
+      && cargoFootprint(placement) !== cargoFootprint(at.cargo[move.subject]!)),
+    turningCell: local.layout.pivot.includes(key(at.actor)), plan: local.plan, index, totalSteps: local.steps.length,
+    floor: local.layout.floor, destinations: local.layout.destinations, pivot: local.layout.pivot }, evidence);
 }
 
 function patch(rows: NativeRows, [x, y]: NativePoint, pitch: number) {
@@ -622,7 +640,7 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
         status: 'proposed', kind: family, local, move, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         steps: series.map((step, index) => ({ action: actions[index], expected_after: step.next.actor,
-          resolutionExplanation: explainCargoStep(local, step, index) })),
+          resolutionExplanation: { ...explainCargoStep(local, step, index), choice: explainCargoChoice(local, step, index, evidence) } })),
         ...(series.length > 1 ? { landings, floorSamples } : {}),
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts } } : {}),
