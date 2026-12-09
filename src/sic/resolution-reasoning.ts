@@ -248,10 +248,10 @@ function experimentContext(evidence: Evidence | undefined, plan: NativeResolutio
     : goal === 'separate_from_loss_risk' ? check(action('change', { subject: noun('pattern', { modifier: 'repeated', plural: true }), tense: 'can' }))
     : action('reach', { object: noun('destination', { modifier: 'marked', plural: true }) });
   const markSite = context?.experimentMark && cellSite(context.experimentMark), gateSite = context?.experimentPassage && cellSite(context.experimentPassage);
-  const matchControl = markSite && gateSite ? relate('and',
-    action('share', { subject: pair(mark, passage), object: such('the same color') }),
-    action('test', { subject: such('SIC'), object: noun('effect', { of: noun('holder') }), location: markSite,
-      destination: { preposition: 'on', term: noun('passage', { location: gateSite }) } })) : undefined;
+  const matchControl = markSite && gateSite ? action('share', {
+    subject: pair(noun('mark', { location: markSite }), noun('passage', { location: gateSite })),
+    object: such('the same color'),
+  }) : undefined;
   const risk = context?.priorSubjectCount === undefined ? undefined : count('pattern', context.priorSubjectCount, undefined, 'repeated');
   const why = goal === 'gain_access' ? matchControl
     : goal === 'separate_from_loss_risk' && risk ? relate('so',

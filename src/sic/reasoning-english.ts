@@ -10,7 +10,7 @@ const nouns = {
   spriteShape: 'shape', water: 'water', positionCue: 'position cue', floor: 'floor', border: 'border',
   pixel: 'pixel', prediction: 'prediction', step: 'step', budget: 'budget', sequence: 'sequence',
   observation: 'observation', arrangement: 'arrangement', access: 'access', plan: 'plan', test: 'test',
-  action: 'action', limit: 'limit', contact: 'contact', holder: 'holder', movement: 'movement', response: 'response',
+  action: 'action', limit: 'limit', contact: 'contact', response: 'response',
   appearance: 'appearance', obstacle: 'obstacle', cell: 'cell', connection: 'connection', exit: 'exit',
 } as const;
 
