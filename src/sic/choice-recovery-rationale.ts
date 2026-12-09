@@ -24,6 +24,8 @@ export function selectRecoveryRationale(source: ChoiceRationale | undefined, met
     action('have', { subject: noun('command', { modifier: 'earlier' }), object: noun('operation', { modifier: 'available' }),
       negative: facts.canUndo ? undefined : true, purpose: action('undo', { object: noun('change') }) }));
   const choice = choiceRationale('recovery.' + method + '.' + source.criterion.replace(/^recovery\.source_/, ''), why,
-    { cause: source.facts, method, ...facts }, source.evidence, { goal: restore });
+    { cause: source.facts, method, ...facts }, source.evidence, { goal: restore,
+      expected: action('match', { subject: noun('board', { modifier: 'expected' }),
+        object: noun('arrangement', { modifier: method === 'reset' ? 'initial' : 'earlier' }) }) });
   return captureChoiceRationale(choice, at);
 }

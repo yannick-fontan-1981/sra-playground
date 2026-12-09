@@ -217,11 +217,14 @@ export class ChoiceRationaleRecorder {
   }
   recovery(method, state, before, after) {
     const started = performance.now();
-    this.history.recordRecovery(state.sessionId, state.level, state.sequence, method, state.reason, state.recoveryChoice, before.frame);
+    const recoveryEvent = this.history.recordRecovery(state.sessionId, state.level, state.sequence, method, state.reason, state.recoveryChoice, before.frame, after);
     const value = { kind: 'recovery', operation: method, sessionId: state.sessionId, sequence: state.sequence,
       level: before.level, reason: state.reason, before, after, decision: clone(readNativeResolution(state)),
       availableDecision: clone({ proposal: state.proposal, trace: state.trace }),
       choice: clone(state.recoveryChoice),
+      knownEvidence: [...this.knownEvidence],
+      resultClause: clone(recoveryEvent?.resultClause), resultFacts: clone(recoveryEvent?.resultFacts),
+      targetBoard: clone(recoveryEvent?.targetBoard), targetAction: recoveryEvent?.targetAction,
       audit: auditChoice({ step: { reasoning: { goal: state.recoveryChoice?.goal, why: state.recoveryChoice?.clause } },
         decision: { choice: state.recoveryChoice }, decisionRef: state.recoveryChoice?.capturedAt.observationRef,
         knownEvidence: this.knownEvidence, palette: before.palette ?? [], allMissingMessage: true }) };

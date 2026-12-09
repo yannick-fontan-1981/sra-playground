@@ -10,6 +10,21 @@ import type { NativeResolution, RecordedResolutionReturn, ResolutionEvidence, Re
 import { isLevelCompletion } from './recovery.ts';
 import { completedLevel, observedBoardClause, projectResolutionReasoning, type ResolutionReasoning } from './resolution-reasoning.ts';
 import { action, count, noun, reference, relate, such, type Clause } from './reasoning-english.ts';
+import { describeRecoveryReturn, type RecoveryPublicReturn, type RecoveryReturnFacts } from './recovery-return.ts';
+
+export interface ResolutionRecoveryEvent {
+  readonly method: 'undo' | 'reset';
+  readonly reason: string;
+  readonly rationale?: string;
+  readonly choice?: ResolutionEvidence['choice'];
+  readonly evidence?: ResolutionEvidence['observations'];
+  readonly board?: NativeRows;
+  readonly resultClause?: Clause;
+  readonly resultFacts?: RecoveryReturnFacts;
+  readonly afterBoard?: NativeRows;
+  readonly targetBoard?: NativeRows;
+  readonly targetAction?: number;
+}
 
 export interface ResolutionStep {
   readonly choice?: ResolutionEvidence['choice'];
@@ -48,7 +63,7 @@ export interface ResolutionStep {
   readonly returnedToStart?: true;
   readonly recovery?: string;
   readonly recoveryClause?: Clause;
-  readonly recoveryEvents?: readonly { method: 'undo' | 'reset'; reason: string; rationale?: string; choice?: ResolutionEvidence['choice']; evidence?: ResolutionEvidence['observations']; board?: NativeRows }[];
+  readonly recoveryEvents?: readonly ResolutionRecoveryEvent[];
   readonly contactFindings?: readonly ContactFinding[];
   readonly recordedEffect?: true;
   readonly publicResponse?: true;
@@ -106,6 +121,7 @@ type Landmark = { readonly priority: number; readonly step: ResolutionStep; read
 type Recovery = { readonly text: string; readonly clause: Clause; readonly events: NonNullable<ResolutionStep['recoveryEvents']> };
 type MutableLevel = { actions: number; decisions: number; reasons: number; checks: number; contradictions: number; completedAt?: number; stop?: string;
   stopEvidenceAction?: number; stopCode?: string;
+  entryBoard?: NativeRows; entryAction?: number; lastDecisionBoard?: NativeRows; lastDecisionAction?: number;
   readonly actionsByNumber: Map<number, Landmark>; readonly recoveries: Map<number, Recovery>;
   readonly recordedEffects: Map<number, { text: string; proof?: ResolutionStep['proof']; supportingObservationRef?: string }>; };
 
@@ -556,7 +572,8 @@ export class ResolutionHistory {
     level.actionsByNumber.set(action.sequence, { priority: action.completed ? 110 : 0, step });
   }
 
-  recordRecovery(sessionId: string, level: number, sequence: number, method: 'undo' | 'reset', reason: string, choice?: ResolutionEvidence['choice'], before?: NativeRows): void {
+  recordRecovery(sessionId: string, level: number, sequence: number, method: 'undo' | 'reset', reason: string,
+    choice?: ResolutionEvidence['choice'], before?: NativeRows, after?: RecoveryPublicReturn): ResolutionRecoveryEvent | undefined {
     const cause = recoveryCause[reason];
     if (sessionId !== this.session || !cause) return;
     const outcome = `SIC ${method === 'undo' ? 'undid the command' : 'reset the level'} to ${cause}.`;
@@ -564,9 +581,17 @@ export class ResolutionHistory {
     const restart = action(method, { subject: such('SIC'), object: method === 'undo' ? noun('command') : reference('level', level), tense: 'past' });
     const clause = reason === sicObservedGameOver ? relate('because', restart,
       action('end', { subject: noun('game'), object: noun('trial'), tense: 'past' })) : restart;
-    const entries = this.levels.get(level)?.recoveries;
+    const record = this.levels.get(level), entries = record?.recoveries;
+    const target = method === 'reset' ? record?.entryBoard : record?.lastDecisionBoard;
+    const targetAction = method === 'reset' ? record?.entryAction : record?.lastDecisionAction;
+    const result = describeRecoveryReturn(method, level, before, after, target);
+    const event: ResolutionRecoveryEvent = { method, reason, rationale: outcome + searchLimit,
+      ...(choice ? { choice } : {}), ...(before ? { board: structuredClone(before) } : {}),
+      ...(result ? { resultClause: result.clause, resultFacts: result.facts, afterBoard: structuredClone(after!.frame),
+        ...(target ? { targetBoard: structuredClone(target), targetAction } : {}) } : {}) };
     entries?.set(sequence, { text: outcome + searchLimit, clause,
-      events: [...entries.get(sequence)?.events ?? [], { method, reason, rationale: outcome + searchLimit, ...(choice ? { choice } : {}), ...(before ? { board: before } : {}) }] });
+      events: [...entries.get(sequence)?.events ?? [], event] });
+    return entries ? event : undefined;
   }
 
   recordStop(sessionId: string, level: number, reason: string, evidence?: ResolutionStopEvidence): void {
@@ -582,6 +607,10 @@ export class ResolutionHistory {
     const level = this.levels.get(receipt.fromLevel);
     const entry = level?.actionsByNumber.get(receipt.sequence);
     if (!level || receipt.sessionId !== this.session || !entry || entry.captured) return;
+    if (before?.length) {
+      if (!level.entryBoard) { level.entryBoard = structuredClone(before); level.entryAction = receipt.sequence; }
+      level.lastDecisionBoard = structuredClone(before); level.lastDecisionAction = receipt.sequence;
+    }
     const observationRef = receipt.nativeCheck?.observationRef;
     if (observationRef?.startsWith(`${receipt.sessionId}:epoch:`)) {
       this.returnedObservations.set(observationRef, { level: receipt.fromLevel, action: receipt.sequence });
