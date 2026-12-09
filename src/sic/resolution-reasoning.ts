@@ -49,7 +49,7 @@ export function contactFindingClauses(meaning: NonNullable<ContactFinding['meani
       hypothesis: check(action('pull', { subject: actor, object: noun('object', { plural: true }), tense: 'can' })),
     };
     case 'destinations': return {
-      observed: action('show', { subject: board, object: count('mark', 2, undefined, 'matching') }),
+      observed: action('show', { subject: board, object: { ...count('mark', 2, undefined, 'matching'), literal: true } }),
       hypothesis: check(action('occupy', { subject: noun('actor', { modifier: 'both' }), object: noun('destination', { modifier: 'marked', plural: true }), tense: 'can' })),
     };
   }
