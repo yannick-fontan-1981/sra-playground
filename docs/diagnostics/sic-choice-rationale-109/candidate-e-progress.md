@@ -80,3 +80,13 @@ Le gel E contient 19 031 raisons composées et 737 absences de raison composée 
 Les corrections suivantes sont développées dans des checkouts isolés : raisons FT09 5/12/13/26/27/28/29 et retours physiques des six fins de niveau ; 18 attentes SPOR absentes et résultats matériels, notamment 23/84/96/98/106/111/119. Le chemin commun de fin de niveau doit conserver l'image gagnante au lieu de remplacer toute observation par le score. Les empreintes des producteurs changés devront recevoir une nouvelle revue sur source figée : aucune ancienne admission n'est transférée automatiquement.
 
 ETA de travail : première livraison FT09/SPOR vérifiée estimée à 1–2 heures à partir de cette reprise ; couverture éditoriale complète des 109 jeux toujours estimée à 12–24 heures effectives, à réévaluer sur le corpus E. La qualification reste l'objectif ; une réussite 708/708 ne ferme pas les lacunes d'explication.
+
+## Verdict final E vérifié — 9 décembre, 19:54 UTC
+
+Le run `48378843208` est terminé. Les **109 jeux / 708 niveaux**, leurs budgets et leurs 19 768 commandes sont confirmés par le rapport officiel ; aucun parcours changé ou incomparable, aucun défaut d'intégrité. Les 29 archives disponibles ont leurs tailles et SHA256 vérifiés. La continuité SIC est réussie (code 0, 54 min 02 s), sur le même SHA E. **SS10 L1–L5 termine en 307 actions : 73, 114, 62, 40 et 18.** KA59 et ESCT conservent respectivement 7/311 et 6/118 dans leurs reçus de campagne.
+
+La conclusion GitHub reste **failure** pour trois portes éditoriales encore ouvertes : `candidate_action_qualification`, `candidate_recovery_qualification` et `channel_qualification_not_verified`. Elle ne signale pas de perte de jeu. Le rapport officiel est conservé dans `candidate-e-final-report.md` et `.json.gz`, et l'audit final dans `candidate-e-campaign-audit.md` et `.json.gz`.
+
+Sur les 19 773 opérations E, les trois canaux ont zéro admission blanche au gel. Why conserve 19 773 textes hérités orange et zéro absence affichée ; Check et Observed conservent chacun 19 768 textes hérités et cinq absences pour les récupérations. La présence de 19 036 Why, 1 881 Check et 19 773 Observed composés en attente ne vaut pas qualification humaine. Les admissions FT09 et les deux notes natives E postérieures restent des résultats séparés.
+
+Le chantier suivant est consigné dans `candidate-f-progress.md`. Le point source intermédiaire `e698be9df329435eee00116017a0433f95f7694c` rassemble FT09, SPOR et les récupérations, sans les déclarer rejoués ou qualifiés en F. Les 117 tests ciblés d'intégration passent ; les tests de continuité et les parcours sur le futur gel F restent nécessaires.

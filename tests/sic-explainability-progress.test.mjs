@@ -73,3 +73,61 @@ test('migration cannot change the quality score, and incomplete reviews remain p
   update.ratings.perGame.ALPHA.provisional = false;
   assert.throws(() => buildQualityProgress(historical(), update), /partial review stays provisional/);
 });
+
+function laterReviewed(code = 'BETA', source = 'f'.repeat(40), candidate = 'F') {
+  const next = reviewed(); next.candidate = candidate; next.sourceSha = source;
+  next.ratings.sourceSha = source; next.nativeReceipts[0].sourceSha = source;
+  next.nativeReceipts[0].games = [code];
+  next.ratings.perGame = { [code]: next.ratings.perGame.ALPHA };
+  next.ratings.perGame[code].reviewedSamples = [`${code}:L1:action:1`];
+  return next;
+}
+
+test('F retains every E and C judgment, receipt and fingerprint while only its actual games receive F scores', () => {
+  const original = historical(), e = buildQualityProgress(original, reviewed()), before = structuredClone(e);
+  const f = buildQualityProgress(original, laterReviewed(), e);
+  assert.deepEqual(e, before, 'the prior report is not edited');
+  for (const code of Object.keys(original.perGame)) {
+    assert.deepEqual(f.perGame[code].historicalC, e.perGame[code].historicalC);
+    assert.deepEqual(f.perGame[code].candidateE, e.perGame[code].candidateE);
+  }
+  assert.equal(f.current.candidate, 'F'); assert.equal(f.current.sourceSha, 'f'.repeat(40));
+  assert.equal(f.current.reviewedGames, 1); assert.equal(f.perGame.ALPHA.candidateF.score, null);
+  assert.equal(f.perGame.BETA.candidateF.score, 4);
+  assert.deepEqual(f.reviewHistory[0].metadata.current, e.current);
+  assert.deepEqual(f.reviewHistory[0].perGame.ALPHA, e.perGame.ALPHA.candidateE);
+  assert.match(progressMarkdown(f), /ALPHA \| E · native historique/);
+  assert.match(progressMarkdown(f), /BETA \| F · native actuelle/);
+});
+
+test('a pending F preserves the latest E review and never assigns the E source to F', () => {
+  const e = buildQualityProgress(historical(), reviewed());
+  const f = buildQualityProgress(historical(), { ...pending(), candidate: 'F' }, e);
+  assert.equal(f.current.sourceSha, null); assert.equal(f.current.reviewedGames, 0);
+  assert.equal(f.perGame.ALPHA.candidateF.score, null);
+  assert.equal(f.perGame.ALPHA.candidateE.sourceSha, 'e'.repeat(40));
+  assert.match(progressMarkdown(f), /ALPHA \| E · native historique/);
+  assert.match(progressMarkdown(f), /BETA \| C · historique/);
+});
+
+test('an explicit prior report, unchanged C history and distinct candidate sources are required', () => {
+  const e = buildQualityProgress(historical(), reviewed());
+  assert.throws(() => buildQualityProgress(historical(), laterReviewed()), /explicit previous progress/);
+  assert.throws(() => buildQualityProgress(historical(), laterReviewed('BETA', 'e'.repeat(40)), e), /E cannot be relabelled as F/);
+  const changed = structuredClone(e); changed.perGame.ALPHA.historicalC.dimensions.clarity.score = 5;
+  assert.throws(() => buildQualityProgress(historical(), laterReviewed(), changed), /historical C judgment must remain exact/);
+  const f = buildQualityProgress(historical(), laterReviewed(), e);
+  f.reviewHistory[0].perGame.ALPHA.limitations = 'Changed old conclusion.';
+  assert.throws(() => buildQualityProgress(historical(), laterReviewed('ALPHA', '9'.repeat(40), 'G'), f), /archived quality report/);
+});
+
+test('a later source of the same candidate archives the earlier source instead of carrying its scores into the new column', () => {
+  const e = buildQualityProgress(historical(), reviewed());
+  const f = buildQualityProgress(historical(), laterReviewed(), e);
+  const next = buildQualityProgress(historical(), laterReviewed('ALPHA', '9'.repeat(40)), f);
+  assert.equal(next.current.sourceSha, '9'.repeat(40));
+  assert.equal(next.perGame.BETA.candidateF.score, null);
+  assert.equal(next.reviewHistory[1].perGame.BETA.sourceSha, 'f'.repeat(40));
+  assert.deepEqual(next.reviewHistory[0], f.reviewHistory[0]);
+  assert.match(progressMarkdown(next), /BETA \| F · native historique \| `ffffffff`/);
+});

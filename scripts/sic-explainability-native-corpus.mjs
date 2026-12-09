@@ -1,32 +1,51 @@
-/** Bind all wording of the two reviewed native E games to their source proofs.
- * node scripts/sic-explainability-native-corpus.mjs FROZEN_ROOT NATIVE_ROOT OUT_GZ
- * NATIVE_ROOT contains local-ft09/editorial and local-spor/editorial.
+/** Bind native wording to explicitly named source proofs and replay receipts.
+ * node scripts/sic-explainability-native-corpus.mjs FROZEN_ROOT NATIVE_MANIFEST_JSON OUT_GZ
+ * Manifest: { candidate, sourceScope, games: [{ code, proof, receipt }] }.
+ * Paths are relative to the manifest file; no game or previous run is inferred.
  */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { gzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
+import { execFileSync } from 'node:child_process';
 import { buildGameQualityCorpus } from './sic-explainability-rating.mjs';
 
-const [rootArg, nativeArg, outputArg] = process.argv.slice(2);
-if (!rootArg || !nativeArg || !outputArg) throw new Error('Expected FROZEN_ROOT NATIVE_ROOT OUT_GZ');
-const root = resolve(rootArg), native = resolve(nativeArg);
+const [rootArg, manifestArg, outputArg] = process.argv.slice(2);
+if (!rootArg || !manifestArg || !outputArg) throw new Error('Expected FROZEN_ROOT NATIVE_MANIFEST_JSON OUT_GZ');
+const root = resolve(rootArg), manifestPath = resolve(manifestArg), manifestBytes = readFileSync(manifestPath);
+const manifest = JSON.parse(manifestBytes), manifestRoot = dirname(manifestPath);
+assert.match(manifest.candidate, /^[A-Z][A-Z0-9-]*$/);
+assert.ok(Array.isArray(manifest.games) && manifest.games.length > 0);
+assert.equal(new Set(manifest.games.map(game => game.code)).size, manifest.games.length, 'One source proof per game');
 const { choiceClauseShapeSha256 } = await import(pathToFileURL(join(root, 'scripts/sic-choice-rationale-review.mjs')));
 const hash = value => createHash('sha256').update(Buffer.isBuffer(value) ? value : JSON.stringify(value)).digest('hex');
 const games = [], nativeProofs = [];
 let sourceSha;
-for (const code of ['FT09', 'SPOR']) {
-  const directory = join(native, 'local-' + code.toLowerCase());
-  const proofPath = join(directory, 'editorial/source-proof.json'), proofBytes = readFileSync(proofPath), proof = JSON.parse(proofBytes);
-  const receiptPath = join(directory, 'result.jsonl'), receiptBytes = readFileSync(receiptPath), receipt = JSON.parse(receiptBytes);
+for (const document of manifest.games) {
+  const code = document.code;
+  assert.match(code, /^[A-Z0-9]+$/);
+  const proofPath = resolve(manifestRoot, document.proof), encodedProof = readFileSync(proofPath);
+  const proofBytes = proofPath.endsWith('.gz') ? gunzipSync(encodedProof) : encodedProof, proof = JSON.parse(proofBytes);
+  const receiptPath = resolve(manifestRoot, document.receipt), receiptBytes = readFileSync(receiptPath), receipt = JSON.parse(receiptBytes);
+  const relativeReceipt = relative(root, receiptPath), receiptDocument = relativeReceipt.startsWith('..') ? receiptPath : relativeReceipt;
+  assert.equal(receipt.code, code);
+  assert.equal(receipt.mode, 'sic'); assert.equal(receipt.parallelWorkers, 1);
+  assert.equal(receipt.rationaleAudit.recoveryEvents ?? 0, 0, 'Recovery wording must be included explicitly before this action-only proof can form a complete corpus');
   assert.equal(proof.sourceDirty, false); assert.equal(receipt.sourceDirty, false);
   assert.equal(proof.sourceSha, receipt.sourceSha);
-  assert.equal(receipt.rationaleAudit.qualified, 0, 'This corpus records the frozen pre-admission E replay only');
+  assert.equal(receipt.rationaleAudit.qualified, 0, 'This corpus records frozen native wording before editorial admission; it does not infer displayed channel counts');
+  assert.match(proof.sourceSha, /^[0-9a-f]{40}$/);
+  assert.equal(proof.sourceTreeFingerprint, receipt.sourceTreeFingerprint);
+  assert.ok(proof.sourceFingerprints?.length);
+  for (const source of proof.sourceFingerprints) {
+    assert.equal(hash(execFileSync('git', ['show', `${proof.sourceSha}:${source.path}`], { cwd: root })), source.sha256, `${code}: frozen producer ${source.path}`);
+    assert.equal(hash(readFileSync(join(root, source.path))), source.sha256, `${code}: current interpreter must match its frozen producer`);
+  }
   sourceSha ??= proof.sourceSha; assert.equal(proof.sourceSha, sourceSha);
   assert.equal(proof.examples.length, receipt.actions);
-  nativeProofs.push({ game: code, sourceSha, proofSha256: hash(proofBytes), receiptSha256: hash(receiptBytes),
+  nativeProofs.push({ game: code, sourceSha, receiptPath: receiptDocument, proofPath, proofSha256: hash(proofBytes), receiptSha256: hash(receiptBytes),
     sourceTreeFingerprint: proof.sourceTreeFingerprint, sourceFingerprints: proof.sourceFingerprints,
     files: proof.files, baseline: proof.baseline, replay: proof.replay, ...(proof.induction ? { induction: proof.induction } : {}) });
   const rows = proof.examples.map(example => ({ game: code, sourceSha, level: example.level, sequence: example.sequence,
@@ -45,7 +64,7 @@ for (const code of ['FT09', 'SPOR']) {
     sourceMachineChecks: example.machineChecks,
   }));
   const indexed = { actions: receipt.actions, recoveries: 0, campaignQualifiedReasons: 0,
-    index: { path: `local-${code.toLowerCase()}/editorial/source-proof.json`, sha256: hash(proofBytes) },
+    index: { path: proofPath, sha256: hash(proofBytes) },
     fields: Object.fromEntries(['reason', 'expectation', 'result'].map(name => [name, {
       composed_qualified: 0, prewritten: rows.filter(row => row.fields[name].legacy).length,
       absent: rows.filter(row => !row.fields[name].legacy).length,
@@ -66,12 +85,13 @@ for (const code of ['FT09', 'SPOR']) {
   }));
   corpus.samples = samples; corpus.sampleCount = samples.length; corpus.sampledVariants = corpus.observedVariants;
   corpus.sampleSha256 = hash(samples);
-  corpus.historicalMigration.scope = 'Frozen clean local E replay before editorial admission; not the current UI registry and not the remote campaign aggregation.';
+  corpus.historicalMigration.scope = `Frozen clean local ${manifest.candidate} replay before editorial admission; not the current UI registry and not a remote campaign aggregation.`;
   games.push(corpus);
 }
-const corpus = { schema: 'sic.explainability-quality-corpus.v1', sourceSha, runId: null,
-  associatedCampaignRunId: 48378843208,
-  sourceScope: 'Two clean local native E replays. The remote campaign is separate evidence; no local receipt is relabelled as a campaign result.',
+const corpus = { schema: 'sic.explainability-quality-corpus.v1', candidate: manifest.candidate, sourceSha, runId: null,
+  associatedCampaignRunId: manifest.associatedCampaignRunId ?? null,
+  sourceScope: manifest.sourceScope ?? `${games.length} clean local native ${manifest.candidate} replays. Remote campaigns remain separate evidence.`,
+  nativeManifestSha256: hash(manifestBytes),
   rubric: 'docs/diagnostics/sic-choice-rationale-109/explainability-rubric.md', nativeProofs, games };
 writeFileSync(resolve(outputArg), gzipSync(JSON.stringify(corpus, null, 2) + '\n', { level: 9 }));
 console.log(JSON.stringify({ sourceSha, games: games.map(game => ({ code: game.code, operations: game.operations,

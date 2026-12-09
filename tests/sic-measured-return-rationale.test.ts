@@ -24,14 +24,14 @@ test('a configuration explains the expected color separately from a contradicted
     refs: [], rule: 'test_an_unseen_configuration_of_observed_controls', configurationTrial: trial }, 0, [ref(3)], memory)!;
   assert.ok(choice.expected);
   const expected = renderSentence(choice.expected);
-  assert.match(expected, /site at pixel \(1, 1\) becomes color 8 while the other sites keep the colors/);
+  assert.match(expected, /site at pixel \(1, 1\) becomes color 8 while the other sites keep their colors/);
   const before = observation(4), after = observation(5);
   const result = reviewConfigurationTrial(trial, memory, before, after, board(3, 6), board(3, 6), []);
   const facts = readPreparedReturn(result?.resolutionObservation, ref(4), ref(5));
   assert.ok(facts);
   const text = renderSentence(composePreparedReturn(facts));
   assert.match(text, /expected color 8.*targeted site.*stayed color 3/);
-  assert.match(text, /other sites kept the colors/);
+  assert.match(text, /other sites kept their colors/);
   assert.equal(renderSentence(choice.expected), expected, 'Later contrary evidence cannot rewrite the captured check');
   assert.equal(readPreparedReturn(result?.resolutionObservation, ref(3), ref(5)), undefined);
 });

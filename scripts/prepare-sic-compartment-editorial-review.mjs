@@ -41,7 +41,8 @@ const sourcePaths = ['src/sic/marked-compartment-flow.ts', 'src/sic/choice-marke
   'src/sic/resolution-language-en.ts', 'src/sic/native-resolution.ts', 'scripts/sic-choice-rationale-review.mjs',
   'src/sic/compartment-return.ts', 'src/sic/prepared-return.ts', 'src/sic/choice-input-rationale.ts',
   'src/sic/choice-prepared-rationale.ts', 'src/sic/configuration-trial-explanation.ts',
-  'src/sic/test-prepared-effects.ts', 'src/logos-engine/v6-native-runtime.ts'];
+  'src/sic/test-prepared-effects.ts', 'src/sic/public-input-exploration.ts', 'src/sic/input-return.ts',
+  'src/logos-engine/v6-native-runtime.ts'];
 const sourceFingerprints = sourcePaths.map(path => {
   const frozen = execFileSync('git', ['show', `${result.sourceSha}:${path}`], { cwd: root });
   const sha256 = hash(frozen);

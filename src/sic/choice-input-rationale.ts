@@ -1,5 +1,5 @@
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, compareTerms, count, input, noun, pair, relate, sentences, site, such, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, compareTerms, count, input, noun, pair, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
 import type { ObservedCommandChoice } from './observed-command-frontier.ts';
 
 type Target = { marker: boolean; repeated: boolean; markerDistanceToCenter?: number; shape?: { color: number; area: number }; box?: readonly [number, number, number, number] | null };
@@ -19,11 +19,12 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
   const target = depth === 0 ? candidates?.get(choice.probe) : undefined;
   const peer = depth === 0 && choice.alternative ? candidates?.get(choice.alternative) : undefined;
   const goal = action(depth ? 'prepare' : 'test', { object: noun('effect', { of: probe }) });
-  const unknown = action('test', { subject: such('SIC'), object: probe, negative: true, tense: 'past',
-    destination: { preposition: 'at', term: noun('arrangement', { modifier: 'current' }) } });
   const shape = (candidate: Target, command: Term, larger = false) => noun('shape', { ink: candidate.shape?.color,
     ...(larger ? { modifier: 'larger' as const } : {}),
     ...(command.kind === 'input' && command.point ? { location: site(command.point[0] + 1, command.point[1] + 1, 'pixel') } : {}) });
+  const unknown = action('be', { subject: noun('effect', { of: target?.shape && probe.kind === 'input' ? input(probe.command) : probe,
+      ...(target?.shape ? { location: shape(target, probe) } : {}) }), state: 'unknown',
+    destination: { preposition: 'in', term: noun('arrangement', { article: 'this' }) } });
   // Use the observation's arrangement only for a direct probe. A route is a
   // preparation for the nearest *known* arrangement with an untested input.
   const location = depth ? relate('so', action('have', { subject: noun('arrangement', { modifier: 'nearest' }),
@@ -55,10 +56,10 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
     const tiebreak: Clause = nearer
       ? action('minimize', { subject: probe, object: noun('distance', { of: noun('mark') }),
         destination: { preposition: 'to', term: noun('center', { of: noun('board') }) } })
-      : larger && alternate ? relate('because', action('rank', { subject: shape(target, probe, true), state: 'first',
+      : larger && alternate ? relate('because', action('rank', { subject: shape(target, probe, true),
           destination: { preposition: 'before', term: shape(peer!, alternate) } }),
         compareTerms(count('pixel', target.shape!.area), 'exceeds', count('pixel', peer!.shape!.area)))
-      : action('rank', { subject: probe, state: 'first', instrument: noun('order', { of: noun('inputValue') }) });
+      : action('rank', { subject: noun('testOrder'), object: probe, state: 'first' });
     criterion += nearer ? '.central_mark' : larger ? '.larger_shape' : '.input_order';
     rank = sentences(equal, tiebreak);
   }

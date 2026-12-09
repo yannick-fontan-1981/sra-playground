@@ -5,11 +5,13 @@ import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { NativeResolution } from './native-resolution.ts';
 import { action, check, count, input, noun, pair, reference, relate, sentences, site, such, type Clause, type Term } from './reasoning-english.ts';
 import { choiceCommandGoal, choiceReasonClause } from './choice-rationale.ts';
+import { readObservedRouteReturn, observedRouteReturnClause } from './choice-observed-route-rationale.ts';
 import { fieldChangeClause, fieldChangesClauses, type FieldChoiceFacts } from './choice-field-rationale.ts';
 import { followsBinaryEffect, type FieldChange } from './binary-field-effects.ts';
 import { composeCompartmentReturn, readCompartmentReturn } from './compartment-return.ts';
 import { composePreparedReturn, readPreparedReturn } from './prepared-return.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
+import { composeInputReturn, readInputReturn } from './input-return.ts';
 
 type Evidence = NonNullable<NativeResolution['resolutionEvidence']>;
 type NativeOutcome = NonNullable<NativeResolution['outcome']>;
@@ -335,13 +337,20 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
     choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
   const prepared = choice.criterion.startsWith('prepared.') && readPreparedReturn(receipt.nativeCheck?.observationFacts,
     choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
+  const routeReturn = choice.criterion.startsWith('route_intervention.') && readObservedRouteReturn(receipt.nativeCheck?.observationFacts,
+    choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef);
+  const routeFinding = routeReturn ? observedRouteReturnClause(routeReturn) : undefined;
+  const inputReturn = choice.criterion.startsWith('input.') && readInputReturn(receipt.nativeCheck?.observationFacts,
+    choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
+  const inputFinding = inputReturn ? composeInputReturn(inputReturn) : undefined;
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
-  const finding = compartment ? composeCompartmentReturn(compartment) : prepared ? composePreparedReturn(prepared) : fieldFinding ?? legacy?.finding ?? observedBoardClause(receipt, won);
+  const finding = compartment ? composeCompartmentReturn(compartment) : prepared ? composePreparedReturn(prepared)
+    : inputFinding ?? routeFinding ?? fieldFinding ?? legacy?.finding ?? observedBoardClause(receipt, won);
   return {
     goal: choice.goal ?? legacy?.goal ?? choiceCommandGoal(receipt.command, receipt.clickPosition),
     why: choiceReasonClause(choice), expected: choice.expected ?? legacy?.expected,
     finding, evidenceRef: receipt.nativeCheck?.observationRef ?? choice.capturedAt.observationRef,
-    ...(compartment || prepared || fieldFinding ? { findingCoversObservation: true as const } : {}),
+    ...(compartment || prepared || inputFinding || routeFinding || fieldFinding ? { findingCoversObservation: true as const } : {}),
     ...(legacy?.decision ? { decision: legacy.decision } : {}),
   };
 }

@@ -105,7 +105,7 @@ export function composeCompartmentReturn(f: CompartmentReturnFacts): Clause {
       action('identify', { subject: such('SIC'), object: noun('compartment', { article: 'this' }), tense: 'must',
         purpose: check(action('move', { subject: noun('batch', { article: 'this' }), object: noun('material'), tense: 'past' })) }));
     // Simultaneous changes alone do not establish where the material went.
-    clauses.push(action('confirm', { subject: noun('return', { article: 'this' }), object: noun('transfer', { article: 'a' }),
+    if (f.selected.role !== 'outlet' && !f.batchUnresolved) clauses.push(action('confirm', { subject: noun('return', { article: 'this' }), object: noun('transfer', { article: 'a' }),
       destination: { preposition: 'to', term: noun('compartment', { modifier: 'different', article: 'a' }) }, negative: true, tense: 'past' }));
     clauses.push(action('advance', { subject: noun('level'), negative: true, tense: 'past' }));
   }

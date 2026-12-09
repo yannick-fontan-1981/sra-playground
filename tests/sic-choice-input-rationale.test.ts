@@ -66,6 +66,6 @@ test('direct click expectations name the pre-command shape and keep distant effe
   const why = inputChoiceRationale(choice, 0, null, candidates, [ref(1)])!;
   const palette = ['#fff', '#000', '#ff0000', '#00ff00'];
   assert.match(resolutionSentence(why.expected, palette)!, /shape at pixel \(5, 5\).*or a different region changes/);
-  assert.match(resolutionSentence(why.clause, palette)!, /larger.*shape.*ranks first.*because 12 pixels exceed 5 pixels/);
+  assert.match(resolutionSentence(why.clause, palette)!, /larger.*shape.*ranks before.*because 12 pixels exceed 5 pixels/);
   assert.equal(inputChoiceRationale(choice, 1, null, candidates, [ref(1)])?.expected, undefined, 'A future probe does not assert a response to the current preparatory move');
 });

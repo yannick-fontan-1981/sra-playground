@@ -263,7 +263,7 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
     if (addressed.length !== 1 || !target.length || sites.some(part => part.from === undefined || part.expected === undefined || part.target === undefined)) return;
     const changed = addressed[0]!;
     const expected = check(relate('while', action('become', { subject: noun('site', { ink: changed.from, location: changed.site }), object: color(changed.expected) }),
-      action('keep', { subject: noun('site', { modifier: 'other', plural: true }), object: noun('color', { plural: true }) })));
+      action('keep', { subject: noun('site', { modifier: 'other', plural: true }), object: noun('color', { article: 'their', plural: true }) })));
     return emit('shortest_untried_configuration', sentences(
       action('change', { subject: noun('control', { plural: true, modifier: 'earlier' }), object: count('site', configurations.factors.length, undefined, 'separate'), tense: 'past' }),
       action('reach', { subject: noun('route', { modifier: 'shortest' }), object: noun('combination', { modifier: 'untried',

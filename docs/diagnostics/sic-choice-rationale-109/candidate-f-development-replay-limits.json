@@ -1,0 +1,38 @@
+{
+  "schema": "sic.development-replay-limits.v1",
+  "qualification": "not_official_campaign_evidence",
+  "attempts": [
+    {
+      "sourceSha": "d06b3fb3",
+      "status": "incomplete_io_failure",
+      "error": "ENOSPC while writing audit journal",
+      "completedGameReceipts": 0,
+      "note": "SS08 L1 output was seen, but no complete native receipt was produced. No recovery or full-game conclusion is drawn."
+    },
+    {
+      "sourceSha": "d06b3fb34ea858a10307d63e9093b2805e095479",
+      "qualification": "development_only_incomparable_limits",
+      "reason": "The additional frozen reference path was omitted. The launcher used no_level_reference for SS08/SS09. These runs do not validate the campaign budgets and are not evidence of a regression.",
+      "sourceDirty": false,
+      "results": [
+        {
+          "code": "SS08",
+          "actions": 298,
+          "levels": 4,
+          "reason": "level_action_budget",
+          "sourceDirty": false,
+          "trace": "fab06b416021c647f9b965c44eb36bf9bf5f20a2f0e6096b206c86df62d7534c"
+        },
+        {
+          "code": "SS09",
+          "actions": 80,
+          "levels": 0,
+          "reason": "level_action_budget",
+          "sourceDirty": false,
+          "trace": "a5df19e10dcf997e589fca2650619c782134c8825ec32fe1e8ce9479dae45f08"
+        }
+      ]
+    }
+  ],
+  "remedy": "All subsequent native F commands explicitly use SIC_REPLAY_REFERENCES=docs/architecture/sic-replay-reference-levels-20261126.json and compare resulting level budgets with the frozen campaign manifest. No budget source file or game limit was increased."
+}

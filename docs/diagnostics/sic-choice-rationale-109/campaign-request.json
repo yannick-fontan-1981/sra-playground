@@ -11,14 +11,13 @@
     "runId": 48218391927,
     "attempt": 1
   },
-  "purpose": "Candidate E: resume verified C run48314867800 and D run48361543632 (109 verified receipts, restored KA59, protected SIC continuity passed; ESCT ended one command early and its partial retry failed before replay because the inventory name used the new attempt). Keep original109games/708levels, SS10L1-L5 extra, original budgets, serial games and one worker. Combine source-produced FT09 induction evidence, spatially clear English and planned temporary repairs; scope and compartment choice reasons; actor and cargo native expectations with operation-specific measured provenance; immediate recovery expectations/results; exact source fingerprint schema v2. Require an independent bound human clarity comparison of each reason, expectation and result before white admission. Preserve orange legacy wording and absence counts; quality notes never imply migration. Replay all26lots and protected continuity once against the unchanged reconstructed0fd59fb4 baseline. All new language qualifications remain open pending frozen native evidence and editorial/source/counterexample review.",
-  "candidate": "E",
+  "purpose": "Candidate F after verified E d634ed05, run48378843208:109 games and708 levels complete, KA59 seven levels/311 actions, ESCT six levels/118 actions, protected SIC continuity passed and SS10 L1-L5 complete. E remains editorially open. Preserve the original109-game/708-level cohort,26 balanced lots, one worker, serial games and unchanged budget files. Improve FT09 priorities, constraints, acquired plan context and physically witnessed winning frames; SPOR input/preparation expectations, physical compartment and input returns; route intervention reasons and each acquired prefix return; measured recovery details with bounded-search uncertainty. Retain each Why, Check and Observed legacy field independently until its exact new wording and facts are reviewed. A source change invalidates old admissions; historical quality notes retain their own SHA and scope. Replay the entire frozen F source and protected continuity once against the same reconstructed0fd59fb4 baseline. This launch does not transfer E wording judgments or claim that source tests qualify any explanation.",
+  "candidate": "F",
   "previousCandidate": {
-    "sourceSha": "65c352d3896eb186731cb1045c5e005e05712480",
-    "runId": 48361543632,
+    "sourceSha": "d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+    "runId": 48378843208,
     "reportAttempts": [
-      1,
-      2
+      1
     ]
   }
 }

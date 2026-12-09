@@ -11,6 +11,8 @@ import { defaultRecoveryPack } from '../src/sic/active-recovery.ts';
 import { planningGroupsWithExperiments } from '../src/sic/experiment-selection-groups.ts';
 import { standalonePlanningGroups } from '../src/sic/standalone-families.ts';
 import { observedPressureRecoveryGroup } from '../src/sic/public-input-exploration.ts';
+import { readNativeResolution } from '../src/sic/native-resolution.ts';
+import { readObservedRouteReturn } from '../src/sic/choice-observed-route-rationale.ts';
 
 const fixture = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/sic-observed-route-opening-public.json.gz', import.meta.url))).toString());
 const { grid, roles } = fixture;
@@ -97,6 +99,14 @@ for (const varied of [false, true]) test('native acquired opening preparation ex
       assert.equal(outcome?.index, index);
       assert.equal(outcome?.matched, true);
       assert.equal(outcome?.seal_prefix, index + 1 === prefix.length);
+      const scope = outcome.observation_ref.split(':epoch:')[0];
+      const resolution = readNativeResolution({ sessionId: scope, sequence: reply.snapshot.actions, level: 3,
+        trace: reply.snapshot.trace, lastDecision: route.id, proposal: reply.snapshot.proposal, phase: null });
+      assert.ok(resolution?.outcome?.observationFacts, 'Each return is available while the prefix is still active');
+      const physical = readObservedRouteReturn(resolution.outcome.observationFacts,
+        outcome.resolutionObservation.beforeRef, outcome.observation_ref);
+      assert.ok(physical);
+      assert.equal(physical.next!.actor, proposal.route[index].actor);
       refs.push(outcome.observation_ref);
       if (index + 1 < prefix.length) {
         assert.ok(reply.ticket);

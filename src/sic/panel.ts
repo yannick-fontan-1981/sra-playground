@@ -18,6 +18,7 @@ import { action, count, noun, type Clause } from './reasoning-english.ts';
 import { preparationClause, repeatedReturnsClause, resolutionSentence, resultClauses, revisionClause, stoppedClause } from './resolution-language-en.ts';
 import { contactFindingClauses } from './resolution-reasoning.ts';
 import { explanationPresentation, reviewedExplanationChoice, type ExplanationField } from './resolution-explanation-migration.ts';
+import { selectExplanationQuality } from './explanation-quality.ts';
 import explainabilityProgress from '../../public/sic-explainability-progress.json';
 import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
 import { readSpriteRoles, rememberBoardSprites } from './sprite-role-ledger.ts';
@@ -2620,28 +2621,27 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
   const expanded = new Map([...host.querySelectorAll<HTMLDetailsElement>('details[data-sic-phase]')]
     .map(item => [item.dataset.sicPhase, item.open]));
   summary.replaceChildren();
-  const ratingHistory = gameCode ? explainabilityProgress.perGame[gameCode as keyof typeof explainabilityProgress.perGame] : undefined;
-  const candidateRating = ratingHistory?.candidateE;
-  const nativeRating = candidateRating && candidateRating.score !== null && candidateRating.sourceSha
-    && candidateRating.dimensions && candidateRating.reviewCoverage && candidateRating.detailUrl
-    && candidateRating.calculation && candidateRating.limitations ? {
-      score: candidateRating.score, sourceSha: candidateRating.sourceSha, dimensions: candidateRating.dimensions,
-      reviewCoverage: candidateRating.reviewCoverage, detailUrl: candidateRating.detailUrl,
-      calculation: candidateRating.calculation, limitations: candidateRating.limitations,
-    } : undefined;
-  const rating = nativeRating ?? ratingHistory?.historicalC;
-  if (rating) {
+  const quality = gameCode ? selectExplanationQuality(explainabilityProgress, gameCode) : undefined;
+  const rating = quality?.rating;
+  if (rating && quality) {
     const detail = document.createElement('details'), caption = document.createElement('summary');
     detail.dataset.sicExplanationRating = gameCode;
+    detail.dataset.sicQualityCandidate = quality.candidate;
+    detail.dataset.sicQualitySource = rating.sourceSha;
     detail.open = ratingOpen;
-    caption.textContent = `Dynamic explanation quality · ${rating.score.toFixed(1)}/5 · provisional · candidate ${nativeRating ? 'E' : 'C'}`;
-    detail.append(caption, paragraph(`${nativeRating ? 'Native' : 'Historical'} review of composed wording · ${rating.sourceSha.slice(0, 8)} · `
+    caption.textContent = `Dynamic explanation quality · ${rating.score.toFixed(1)}/5${rating.provisional ? ' · provisional' : ''} · candidate ${quality.candidate}`;
+    detail.append(caption, paragraph(`${quality.kind === 'historical' ? 'Historical' : quality.kind === 'earlier_native' ? 'Earlier native' : 'Native'} review of composed wording · ${rating.sourceSha.slice(0, 8)} · `
       + `${rating.reviewCoverage.reviewedSamples} of ${rating.reviewCoverage.totalOperations} operations read. `
       + 'Session migration is counted separately below.'));
-    if (nativeRating && ratingHistory) detail.append(paragraph(`Earlier candidate C review: ${ratingHistory.historicalC.score.toFixed(1)}/5 · `
-      + `${ratingHistory.historicalC.reviewCoverage.reviewedSamples} of ${ratingHistory.historicalC.reviewCoverage.totalOperations} operations read. `
-      + 'The two reviews may cover different samples.'));
-    else detail.append(paragraph('This game has no native candidate E quality review yet. The historical score is retained.'));
+    if (quality.kind !== 'current_native') detail.append(paragraph(`This game has no quality review on the current candidate ${quality.currentCandidate} source yet. `
+      + `The candidate ${quality.candidate} score remains attached to ${rating.sourceSha.slice(0, 8)} and its reviewed operations.`));
+    for (const earlier of quality.earlier) {
+      const line = document.createElement('p'), link = document.createElement('a');
+      link.href = earlier.rating.detailUrl; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      link.textContent = `Earlier candidate ${earlier.candidate} review: ${earlier.rating.score.toFixed(1)}/5 · ${earlier.rating.sourceSha.slice(0, 8)}`;
+      line.append(link, ` · ${earlier.rating.reviewCoverage.reviewedSamples} of ${earlier.rating.reviewCoverage.totalOperations} operations read. The samples may differ.`);
+      detail.append(line);
+    }
     const table = document.createElement('table'), head = document.createElement('thead'), header = document.createElement('tr');
     table.className = 'sic-correspondence-table';
     for (const title of ['Dimension', 'Score / 5', 'Review']) {

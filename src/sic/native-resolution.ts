@@ -669,7 +669,7 @@ export function readNativeResolution(agent: {
     && event.observation_ref === result.observation_ref && event.family === result.family && event.index === result.index);
   const measuredObservation = result && reverse.find(event => event?.kind === 'sic_resolution_observation'
     && event.observation_ref === result.observation_ref && event.family === result.family && event.index === result.index);
-  const observationFacts = record(measuredObservation?.facts);
+  const observationFacts = record(measuredObservation?.facts) ?? record(result?.resolutionObservation);
   const verdict = finding?.verdict ?? result?.experimentVerdict;
   const experimentVerdict = verdict === 'supported' || verdict === 'refuted' || verdict === 'undecided' ? verdict : undefined;
   const observed = explanationText(finding?.observed) ?? explanationText(result?.observed);

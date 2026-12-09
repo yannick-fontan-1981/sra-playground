@@ -42,7 +42,7 @@ The targeted tests cover the original 75 selected commands, changed anchor color
 After integration, commit the complete F producer tree before replaying. Run the native FT09 replay from level1, then prepare a new output directory:
 
 ```sh
-node scripts/check-sic-choice-rationale.mjs FT09 auto /absolute/path/ft09-f.jsonl 1 sic
+SIC_REPLAY_REFERENCES=docs/architecture/sic-replay-reference-levels-20261126.json node scripts/check-sic-choice-rationale.mjs FT09 auto /absolute/path/ft09-f.jsonl 1 sic
 node scripts/prepare-sic-ft09-editorial-review.mjs /absolute/path/ft09-f.jsonl /absolute/path/ft09-f-editorial
 ```
 

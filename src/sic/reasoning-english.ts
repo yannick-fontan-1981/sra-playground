@@ -2,6 +2,7 @@ import { colorName } from './contact-discoveries.ts';
 import { publicActionLabels } from './public-command-label.ts';
 
 const nouns = {
+  cursor: 'cursor', hold: 'hold', threat: 'threat', revision: 'revision', check: 'check',
   relationship: 'relationship', colorReference: 'color reference', rest: 'rest', type: 'type', reuse: 'reuse', batch: 'batch',
   answerCell: 'possible answer cell', groupTest: 'group test', testOrder: 'test order', pixelDensity: 'number of filled pixels per column',
   preference: 'preference', continuation: 'continuation', patch: 'patch', condition: 'condition', result: 'result', range: 'range', space: 'space', gauge: 'gauge', footing: 'footing', pull: 'pull', confirmation: 'confirmation', interaction: 'interaction', animation: 'animation', following: 'following',
@@ -193,8 +194,9 @@ type Modifier = 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'm
   | 'conditional' | 'opposing' | 'closest' | 'trapped' | 'composed' | 'material' | 'connected'
   | 'affected' | 'searched' | 'possible' | 'inferred' | 'receiving' | 'declared' | 'viable' | 'immediate' | 'higher' | 'scaled'
   | 'larger' | 'confirmed' | 'observation' | 'used' | 'official' | 'largest' | 'exact' | 'reverse' | 'refuted' | 'gated' | 'unheld'
-  | 'small' | 'large' | 'unused' | 'farther' | 'best' | 'fewest' | 'settled' | 'indicated' | 'targeted' | 'most' | 'tied';
-export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 'these' | 'each' | 'its' | 'no'; modifier?: Modifier; plural?: true; ink?: number; of?: Term; with?: Term; containing?: Term; location?: Term;
+  | 'small' | 'large' | 'unused' | 'farther' | 'best' | 'fewest' | 'settled' | 'indicated' | 'targeted' | 'most' | 'tied'
+  | 'earliest' | 'unmarked' | 'visited' | 'returned' | 'unexpected';
+export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 'these' | 'each' | 'its' | 'their' | 'no'; modifier?: Modifier; plural?: true; ink?: number; of?: Term; with?: Term; containing?: Term; location?: Term;
     relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' }; evidenceActionRef?: string }
   | { kind: 'color'; ink: number }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
@@ -267,7 +269,8 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
     case 'noun': {
       const ink = value.ink !== undefined && palette[value.ink] ? colorName(value.ink, palette) : undefined;
       const quantifier = value.modifier === 'both' || value.modifier === 'all';
-      const earlyModifier = quantifier || value.modifier === 'brightest' || value.modifier === 'selected';
+      const earlyModifier = quantifier || value.modifier === 'brightest' || value.modifier === 'selected'
+        || value.modifier === 'larger' || value.modifier === 'smaller' || value.modifier === 'largest' || value.modifier === 'smallest';
       const body = [earlyModifier ? value.modifier : undefined, ink, earlyModifier ? undefined : value.modifier,
         value.plural || quantifier ? pluralNoun(value.head) : nouns[value.head]].filter(Boolean).join(' ');
       const article = value.article === 'a' && /^[aeiou]/i.test(body) ? 'an' : value.article;
@@ -357,7 +360,7 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
     switch (t.kind) {
       case 'color': return finite(t.ink);
       case 'noun': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head)
-        && (t.article === undefined || ['the', 'a', 'this', 'these', 'each', 'its', 'no'].includes(String(t.article)))
+        && (t.article === undefined || ['the', 'a', 'this', 'these', 'each', 'its', 'their', 'no'].includes(String(t.article)))
         && (t.evidenceActionRef === undefined || typeof t.evidenceActionRef === 'string' && (!validActionEvidence || validActionEvidence(t.evidenceActionRef)))
         && (t.ink === undefined || finite(t.ink)) && (t.of === undefined || term(t.of, n + 1))
         && (t.with === undefined || term(t.with, n + 1)) && (t.containing === undefined || term(t.containing, n + 1)) && (t.location === undefined || term(t.location, n + 1))

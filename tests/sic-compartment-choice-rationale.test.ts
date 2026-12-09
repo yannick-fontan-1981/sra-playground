@@ -275,6 +275,11 @@ test('each chronological compartment return retains material, uncertainty and ol
     assert.doesNotMatch(texts.get(sequence)!, /selected compartment.*became empty/);
   }
   for (const sequence of [28, 45, 62, 91, 121]) assert.match(texts.get(sequence)!, /outlet.*became empty.*30 green pixels.*Frame 12.*completed level/);
+  for (const sequence of [32, 46, 49, 75, 95, 108]) {
+    assert.match(texts.get(sequence)!, /outlet.*became empty.*level did not advance/);
+    assert.doesNotMatch(texts.get(sequence)!, /different compartment/, 'An outlet trial tests emptying and progress, not delivery to a second compartment');
+  }
+  for (const sequence of [98, 106, 111, 119]) assert.doesNotMatch(texts.get(sequence)!, /different compartment/, 'The batch uncertainty is already stated with its missing comparison');
 });
 
 for (const variant of [false, true]) test('the measured emptying result follows recolored and repositioned outlet geometry ' + variant, async () => {

@@ -1,7 +1,8 @@
 import { panelChoice, type PanelChoiceFacts } from './choice-panel-rationales.ts';
-import { choiceRationale } from './choice-rationale.ts';
+import { choiceRationale, type ChoiceRationale } from './choice-rationale.ts';
 import { action as reasonAction, compareTerms, count as reasonCount, noun as reasonNoun, sentences as reasonSentences } from './reasoning-english.ts';
 import { inputChoiceRationale } from './choice-input-rationale.ts';
+import { measureInputReturn } from './input-return.ts';
 import {bindWalkingSeries,describeInterruptedWalk,reviewInterruptedWalk,walkingPremise,walkingReturn,walkingRevision,type BoundWalkingStep} from './verified-walking-series.ts';
 import { acquirePanelService, type PanelServiceAcquisition } from './observed-panel-services.ts';
 import { acquireMarkedOutlet } from './marked-compartment-flow.ts';
@@ -2804,7 +2805,18 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const walkChange = interrupted?.ref === after.observation_ref ? interrupted : undefined;
       if (walkChange) state.lastWalkInterruption = walkChange.ref;
       const walkingImage = walkChange && observedTrackedRegions(frames ?? [], afterRows, walkChange.focus);
+      const inputChoice = (proposal.steps?.[index]?.resolutionExplanation as { choice?: ChoiceRationale } | undefined)?.choice;
+      const inputObservation = !completion && !reviewEvidence && !resolutionFinding && !checkedAnimation
+        && !accessAnimation && !visibleMovement && !walkingImage && !proposal.repeatedProbe ? measureInputReturn(inputChoice,
+        before, after, command, rows, afterRows, frames ?? []) : undefined;
+      const inputImage = inputObservation ? observedTrackedRegions(frames ?? [], afterRows, [
+        { label: 'Board compared before and after the input', box: [0, 0, rows[0]!.length - 1, rows.length - 1] },
+        ...(inputObservation.target ? [{ label: 'Clicked shape', box: inputObservation.target.box }] : []),
+        ...(inputObservation.rectangle ? [{ label: 'Rectangle whose width changed', box: inputObservation.rectangle.before }] : []),
+      ]) : undefined;
       return completion ? { ...completion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}),
+        ...(inputObservation ? { resolutionObservation: inputObservation } : {}),
+        ...(inputImage ? { resolutionAnimation: inputImage } : {}),
         ...(resolutionFinding ? { resolutionFinding } : {}),
         ...(checkedAnimation ? { resolutionAnimation: checkedAnimation } : {}), ...accessAnimation, ...visibleMovement,
         ...(walkingImage ? { resolutionAnimation: walkingImage } : {}) };

@@ -100,6 +100,8 @@ export interface NativeAfterResult {
   readonly reason: string;
   /** A bounded description of an actual public measurement, when the checker can report one. */
   readonly observed?: string;
+  /** Immediate public return facts; available before a retained prefix is sealed. */
+  readonly resolutionObservation?: Readonly<Record<string, unknown>>;
   /** Public verdict when the checked evidence establishes less than the whole projected effect. */
   readonly experimentVerdict?: 'supported' | 'refuted' | 'undecided';
   readonly controlHoldingClaim?: import('./v6-control-language.ts').ControlHoldingClaim;

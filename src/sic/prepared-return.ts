@@ -86,7 +86,7 @@ export function composePreparedReturn(f: PreparedReturnFacts): Clause {
     ...(f.unchangedFrames ? { destination: { preposition: 'in' as const, term: count('frame', f.unchangedFrames, f.unchangedFrames, 'observed') } } : {}) }));
   const peers = f.sites.filter(part => part !== addressed);
   if (peers.every(part => part.actual === part.from)) clauses.push(action('keep', {
-    subject: noun('site', { modifier: 'other', plural: true }), object: noun('color', { plural: true }), tense: 'past' }));
+    subject: noun('site', { modifier: 'other', plural: true }), object: noun('color', { article: 'their', plural: true }), tense: 'past' }));
   else for (const part of peers.filter(part => part.actual !== null && part.actual !== part.from)) clauses.push(action('become', {
     subject: noun('site', { location: site(part.site[0] + 1, part.site[1] + 1, 'pixel') }), object: color(part.actual!), tense: 'past' }));
   if (f.completion) {

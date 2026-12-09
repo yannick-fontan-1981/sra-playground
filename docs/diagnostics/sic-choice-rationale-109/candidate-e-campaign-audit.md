@@ -2,21 +2,39 @@
 
 Source mesurée : `d634ed055be4d381f9fcf57d31f436cc0c84a3a8`. Référence : `0fd59fb43e7c613a619e1eee74c2c8197c44210c`.
 
-[Run GitHub 48378843208](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48378843208). Contrôle effectué le 9 décembre 2026. La continuité et le rapport final restent en cours à ce point.
+[Run GitHub 48378843208](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48378843208). Contrôle effectué le 9 décembre 2026. Run terminé à 19:54:09 UTC : **failure**, uniquement parce que la qualification des formulations reste ouverte. Les contrôles de parcours, d’intégrité et de continuité passent.
 
 ## Résultats acquis
 
-Les 26 lots ont terminé. **109 jeux / 708 niveaux terminés, 19 768 actions, cinq récupérations**. Les 27 archives (inventaire inclus) concordent avec les SHA256 et tailles donnés par GitHub ; les 130 membres des lots concordent avec leurs reçus. Toutes les sources mesurées sont propres au SHA E et tous les budgets sont ceux de l’inventaire figé.
+Les 26 lots ont terminé. **109 jeux / 708 niveaux terminés, 19 768 actions, cinq récupérations**. Les 29 archives (inventaire, continuité et rapport inclus) concordent avec les SHA256 et tailles donnés par GitHub ; les 130 membres des lots concordent avec leurs reçus. Toutes les sources mesurées sont propres au SHA E et tous les budgets sont ceux de l’inventaire figé.
 
 - **KA59 : 7/7 niveaux, 311 actions** ; par niveau : 15, 43, 37, 38, 20, 51, 107.
 - **ESCT : 6/6 niveaux, 118 actions** ; par niveau : 16, 17, 21, 22, 17, 25. Niveau 6 : **15 667 ms actifs**, plafond original de 18 000 ms.
-- **708/708 préfixes de niveau**, **109/109 traces intégrales de commandes et retours publics** et **109/109 traces d’événements** sont identiques à la référence `0fd59fb4` conservée par le rapport C vérifié. La comparaison reprend ses empreintes ; le rapport GitHub final vérifiera à nouveau les reçus bruts de référence.
+- **708/708 préfixes de niveau**, **109/109 traces intégrales de commandes et retours publics** et **109/109 traces d’événements** sont identiques à la référence `0fd59fb4` conservée par le rapport C vérifié. Le rapport GitHub final a aussi vérifié les reçus bruts de référence et confirme zéro parcours modifié ou incomparable.
 
 La réussite des parcours ne vaut pas admission des explications. Le gel E conserve **19 031 raisons composées**, **737 raisons composées absentes** et **zéro raison admise en blanc**. Les 737 absences concernent le contenu dynamique et ne disent pas que le texte hérité est absent. Les cinq récupérations sont conservées comme lacunes de qualification. Les admissions FT09 postérieures au gel restent séparées.
 
+## Continuité et verdict final
+
+Le job protégé `148572136077` termine avec le code 0 au même SHA E. L’archive `16329821251` est vérifiée par SHA256 et taille. **SS10 L1–L5 : cinq victoires, 307 actions**, soit 73, 114, 62, 40 et 18. Le témoin ESCT répète aussi les six victoires et 118 actions.
+
+Le rapport final `16329786065` (SHA256 `4fe374f365b445c83f49ee42e1ae503be7ff350e3dfc3fc07653c05fa572cda8`) confirme zéro problème d’intégrité, zéro jeu changé et zéro jeu incomparable. Les trois portes qui restent ouvertes sont `candidate_action_qualification`, `candidate_recovery_qualification` et `channel_qualification_not_verified`. Aucun échec de jeu n’explique la conclusion rouge du workflow.
+
+## Trois champs du gel E
+
+L’index complet a recompté les **19 773 opérations** (actions et récupérations). Ces chiffres décrivent le registre figé E, avant les admissions FT09 postérieures.
+
+| Champ | Blanc | Orange hérité | Absence affichée | Texte composé en attente |
+| --- | ---: | ---: | ---: | ---: |
+| Why | 0 | 19 773 | 0 | 19 036 |
+| Check | 0 | 19 768 | 5 | 1 881 |
+| Observed | 0 | 19 768 | 5 | 19 773 |
+
+Les cinq absences affichées dans Check/Observed sont celles des récupérations sans héritage disponible. La présence du composé ne vaut pas admission. Les observations génériques restent comptées comme textes candidats, sans crédit de clarté. Les index par jeu conservent les trois textes, les faits et les références exactes. Le lecteur utilise une adaptation d’entrée gzip pour les seuls caches de variantes ; leurs octets décompressés sont vérifiés contre les mêmes empreintes originales.
+
 ## Chronométrie
 
-Pic de **20 jobs de lots** et de **19 rejeux natifs simultanés**. Durée cumulée des rejeux E : **7 361,395 secondes** (2 h 02 min 41,395 s). Les temps muraux des jeux totalisent 6 664,430 secondes ; la différence inclut la préparation et la terminaison des processus de lot. Dernier job de lot terminé à 19:09:50 UTC. Le temps mural jusqu’au dernier contrôle attend encore la continuité et l’agrégation.
+Pic de **19 jobs de lots** et de **19 rejeux natifs simultanés**. Durée cumulée des rejeux E : **7 361,395 secondes** (2 h 02 min 41,395 s). Les temps muraux des jeux totalisent 6 664,430 secondes ; la différence inclut la préparation et la terminaison des processus de lot. Dernier job de lot terminé à 19:09:50 UTC. Le contrôle de continuité a duré **54 min 02 s**. L’intervalle entre inventaire et contrôle final est de **3 670,167 s** (61 min 10,167 s), selon le rapport officiel ; le workflow complet a duré **62 min 54 s**.
 
 ## Périmètre par jeu
 
@@ -134,8 +152,7 @@ Pic de **20 jobs de lots** et de **19 rejeux natifs simultanés**. Durée cumul�
 
 ## Contrôles encore ouverts
 
-- Continuité protégée sur E, dont le témoin supplémentaire SS10 L1–L5.
-- Rapport final GitHub avec réacquisition des reçus de référence.
-- Revue éditoriale des trois champs et leurs compteurs blanc/orange/absent. Les notes historiques et les deux notes natives E déjà publiées restent inchangées par cet audit.
+- Revue éditoriale des trois champs ; leurs compteurs historiques E sont acquis ci-dessus, sans transfert automatique vers la version livrée. Les notes historiques et les deux notes natives E déjà publiées restent inchangées par cet audit.
+- Qualification indépendante de chaque formulation et de sa preuve, y compris pour les cinq récupérations. Les portes rouges du rapport sont des lacunes éditoriales ; les reçus, les parcours, la continuité et le témoin SS10 sont contrôlés et terminés.
 
 Le JSON associé conserve les empreintes, budgets, temps, résultats par niveau, identifiants d’archive et limites de comparaison.
