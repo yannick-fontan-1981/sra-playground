@@ -342,7 +342,7 @@ function describePublicResponse(response: DirectionalReturn['publicResponse']) {
 }
 
 function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean,
-  before?: NativeRows, after?: NativeRows) {
+  before?: NativeRows, after?: NativeRows, frames?: readonly NativeRows[]) {
   const { nativeCheck: check, explorationTrial: trial, decision } = receipt;
   const transfer = plan?.orderedTransfer;
   const result = check?.reason, lastStep = trial && receipt.explorationStep === trial.steps.length - 1;
@@ -353,7 +353,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const checkResult = recordedExplorationOutcome(result);
   const contradicted = check?.experimentVerdict === 'refuted' || check?.matched === false && check.experimentVerdict !== 'undecided';
   const evidence = plan?.resolutionEvidence;
-  const reasoning = projectResolutionReasoning(receipt, plan, won, before && after ? { before, after } : undefined);
+  const reasoning = projectResolutionReasoning(receipt, plan, won, before && after ? { before, after, frames } : undefined);
   const boardFinding = observedBoardClause(receipt, won);
   const title = transfer ? `Transfer the exposed member from support ${transfer.from} to support ${transfer.to}`
     : won && trial?.pressure?.kind === 'exit' ? 'Reach the destinations through the open door'
@@ -603,7 +603,7 @@ export class ResolutionHistory {
     current.stopEvidenceAction = lossAction !== undefined && current.actionsByNumber.has(lossAction) ? lossAction : undefined;
   }
 
-  capture(receipt: DirectionalReturn, plan: NativeResolution | null, before?: NativeRows, after?: NativeRows): void {
+  capture(receipt: DirectionalReturn, plan: NativeResolution | null, before?: NativeRows, after?: NativeRows, frames?: readonly NativeRows[]): void {
     const level = this.levels.get(receipt.fromLevel);
     const entry = level?.actionsByNumber.get(receipt.sequence);
     if (!level || receipt.sessionId !== this.session || !entry || entry.captured) return;
@@ -615,7 +615,7 @@ export class ResolutionHistory {
     if (observationRef?.startsWith(`${receipt.sessionId}:epoch:`)) {
       this.returnedObservations.set(observationRef, { level: receipt.fromLevel, action: receipt.sequence });
     }
-    const { priority, step, why, checked, contradicted, measured } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence, before, after);
+    const { priority, step, why, checked, contradicted, measured } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence, before, after, frames);
     const evidence = plan?.resolutionEvidence;
     const choiceRef = evidence?.choice?.capturedAt.observationRef;
     if (choiceRef) this.decisionObservations.set(choiceRef, { level: receipt.fromLevel, beforeAction: receipt.sequence });

@@ -267,6 +267,7 @@ export interface NativeResolution {
     readonly subjectCount?: number; readonly priorSubjectCount?: number };
   readonly outcome: { readonly family: string; readonly matched: boolean | null; readonly reason: string | null;
     readonly observed?: string;
+    readonly observationFacts?: Readonly<Record<string, unknown>>;
     readonly observationRef?: string;
     readonly boardFingerprint?: string;
     readonly experimentVerdict?: 'supported' | 'refuted' | 'undecided';
@@ -666,6 +667,9 @@ export function readNativeResolution(agent: {
       : event.action === agent.sequence && event.observation_ref.startsWith(currentLevelRef)));
   const finding = result && reverse.find(event => event?.kind === 'sic_resolution_finding'
     && event.observation_ref === result.observation_ref && event.family === result.family && event.index === result.index);
+  const measuredObservation = result && reverse.find(event => event?.kind === 'sic_resolution_observation'
+    && event.observation_ref === result.observation_ref && event.family === result.family && event.index === result.index);
+  const observationFacts = record(measuredObservation?.facts);
   const verdict = finding?.verdict ?? result?.experimentVerdict;
   const experimentVerdict = verdict === 'supported' || verdict === 'refuted' || verdict === 'undecided' ? verdict : undefined;
   const observed = explanationText(finding?.observed) ?? explanationText(result?.observed);
@@ -2214,6 +2218,7 @@ export function readNativeResolution(agent: {
       ? { family: outcomeFamily, matched: result.matched, reason: label(result.reason),
         ...(typeof result.observation_ref === 'string' ? { observationRef: result.observation_ref } : {}),
         ...(observed ? { observed } : {}), ...(experimentVerdict ? { experimentVerdict } : {}),
+        ...(observationFacts ? { observationFacts } : {}),
         ...(controlHoldingClaim ? { controlHoldingClaim } : {}),
         ...(experimentReturn ? { experimentReturn } : {}),
         ...(actorMotion ? { actorMotion } : {}),

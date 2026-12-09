@@ -74,9 +74,9 @@ test('the real grouped probe retains the central anchors and both consumed corre
       actual: 11, reference: 14, satisfied: false },
   ]);
   const text = why(choice, probe, observation.observation_ref);
-  assert.match(text, /center of each small pattern as a color reference.*white square directly above its green center/);
+  assert.match(text, /center of each small pattern as a color reference.*white square directly above the green center/);
   assert.match(text, /gray square.*cell directly above the selected cell to differ from green/);
-  assert.match(text, /large cell directly above this pattern must match green.*pixel \(48, 42\) is yellow/);
+  assert.match(text, /yellow cell at pixel \(48, 42\) directly above this pattern to match green/);
   assert.match(text, /magenta mark points toward the cell directly above the selected cell/);
   assert.doesNotMatch(text, /(?:earlier test|Action 63).*confirmed the effect/);
   assert.doesNotThrow(() => splitNativeState(proposal, 'field-pattern-votes'));
@@ -94,7 +94,7 @@ test('changing the observed central reference changes the selected probe and the
   const text = why(choice, probe, changed.observation.observation_ref);
   assert.match(text, /yellow center/);
   assert.match(text, /white square.*cell directly above the selected cell to match yellow/);
-  assert.match(text, /large cell directly to the right of this pattern must differ from yellow/);
+  assert.match(text, /yellow cell at pixel \(56, 50\) directly to the right of this pattern to differ from yellow/);
   assert.notEqual(text, why(original.proposal.steps![0]!.resolutionExplanation!.choice!, probe));
 });
 

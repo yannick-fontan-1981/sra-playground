@@ -9,7 +9,8 @@ import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
 import { colorName } from './contact-discoveries.ts';
 import type { AgendaEntry } from './strategy-agenda.ts';
-import { fieldChoiceRationale, type FieldAlignmentProof, type FieldTemporaryTradeoff } from './choice-field-rationale.ts';
+import type { ChoiceRationale } from './choice-rationale.ts';
+import { fieldChoiceRationale, fieldExplanationContext, type FieldChoiceFacts, type FieldExplanationContext, type FieldAlignmentProof, type FieldTemporaryTradeoff } from './choice-field-rationale.ts';
 import { actionFootprint, binaryChanges, binaryEffectClass, followsBinaryEffect, readBinaryField, solveBinaryField,
   type BinaryField, type BinaryFieldComparison, type FieldChange } from './binary-field-effects.ts';
 
@@ -27,7 +28,7 @@ type GroupedEffects = { marked: boolean; ordinary: boolean; stopped: boolean; co
   confirmations?: Record<string, string> };
 type State = { epoch: number; rule: Rule; size: NativePoint; pitch: NativePoint; rejected: string[];
   effects: { address: string; from: number; to: number; ref?: string }[]; firstRef: string; evidence: string[]; count: number;
-  recalled?: boolean; grouped?: GroupedEffects; alignmentProof?: FieldAlignmentProof };
+  recalled?: boolean; grouped?: GroupedEffects; alignmentProof?: FieldAlignmentProof; explanationContext?: FieldExplanationContext };
 type Transfer = { epoch: number; rule: Rule; evidence: string[]; alignmentProof?: FieldAlignmentProof };
 type Cell = { box: NativeBox; address: string; actual: number; expected: number | null; intermediate: boolean; sourcePoints: NativePoint[];
   correspondences?: FieldCorrespondence[];
@@ -217,6 +218,22 @@ function groupedCells(field: BinaryField, effects: GroupedEffects): Cell[] {
   });
 }
 
+function acquiredExplanationContext(proposal: Proposal, index: number, beforeRef: string, afterRef: string,
+  local: State): FieldExplanationContext | undefined {
+  const explanation = proposal.steps?.[index]?.resolutionExplanation as { choice?: ChoiceRationale } | undefined;
+  const choice = explanation?.choice;
+  const facts = choice?.facts as unknown as FieldChoiceFacts | undefined;
+  if (!choice || !facts?.alignment || !facts.fieldBox) return;
+  const prior = local.explanationContext;
+  const reused = prior && fieldExplanationContext({ ...facts, explanationContext: prior,
+    evidence: [beforeRef, ...choice.evidence, prior.sourceRef, prior.returnRef] });
+  if (reused) return reused;
+  const { shape, anchor, orientation, roles, cellSize, pitch } = facts.alignment;
+  return { sourceRef: beforeRef, returnRef: afterRef, sourceClause: choice.clause, fieldBox: facts.fieldBox,
+    alignment: { shape, anchor, orientation, roles, cellSize, pitch },
+    ...(facts.binary ? { binary: { constraintCount: facts.binary.constraintCount, selectedControls: facts.binary.selectedControls } } : {}) };
+}
+
 export function createSicWindowRelation(family = windowRelationId): NativeFamily<Proposal> {
   const learns = family === learnWindowRelationId;
   let state: State | null = null;
@@ -329,7 +346,8 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
         const region = boardCell([left, top]);
         const palette = observation.palette ?? [];
         if (target.binary) {
-          const choiceEvidence = [...new Set([...evidence, ...(target.binary.effectEvidence ? [target.binary.effectEvidence] : [])])];
+          const choiceEvidence = [...new Set([...evidence, ...(target.binary.effectEvidence ? [target.binary.effectEvidence] : []),
+            ...(local.explanationContext ? [local.explanationContext.sourceRef, local.explanationContext.returnRef] : [])])];
           // A nondirectional repair may commit several independent ordinary
           // clicks. Their local deltas were measured against the same planning
           // board, but the later command follows the already committed prefix.
@@ -341,7 +359,7 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
           committedMismatchCount = mismatchesAfter;
           const binary = { ...target.binary, mismatchesBefore, mismatchesAfter };
           return { evidence: choiceEvidence, choice: fieldChoiceRationale({ ...target, binary, fieldBox, alignment, allowed: [], excludesActual: false,
-            samples: [], alternatives: [], evidence: choiceEvidence }), why: target.expected === null
+            samples: [], alternatives: [], evidence: choiceEvidence, ...(local.explanationContext ? { explanationContext: local.explanationContext } : {}) }), why: target.expected === null
             ? `The marking at ${region} suggests a control. SIC needs to verify which cells it changes to decide whether it can make the field match the examples.`
             : `The repair uses the measured effect of the control at ${region} to make the field match the examples.`,
           expected: `Check for predicted color changes at ${fieldChanges(target.binary.changes, palette)}. The rest of the field should stay as it was.` };
@@ -380,12 +398,13 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
           + (target.intermediate ? ' That gives an intermediate color on the way to a match.' : ' The examples allow that color here.');
         const pathSamples = local.effects.filter(effect => target.successorPath?.values.slice(0, -1).includes(effect.from));
         const choiceEvidence = [...new Set([...evidence, ...samples.flatMap(sample => sample.ref ? [sample.ref] : []),
-          ...pathSamples.flatMap(sample => sample.ref ? [sample.ref] : [])])];
+          ...pathSamples.flatMap(sample => sample.ref ? [sample.ref] : []),
+          ...(local.explanationContext ? [local.explanationContext.sourceRef, local.explanationContext.returnRef] : [])])];
         return { evidence: choiceEvidence,
           choice: fieldChoiceRationale({ ...target, fieldBox, alignment, allowed: allowed ?? [], excludesActual: constraint?.ne.has(target.actual) ?? false,
             samples, alternatives: remainingCells.filter(other => other !== target && !other.binary
               && (other.expected === null) === (target.expected === null)).map(other => ({ address: other.address, sources: other.sourcePoints.length })),
-            evidence: choiceEvidence }),
+            evidence: choiceEvidence, ...(local.explanationContext ? { explanationContext: local.explanationContext } : {}) }),
           ...(refOfLastSample ? { primaryEvidence: refOfLastSample } : {}),
           why: mismatch + difference + order + (target.expected === null ? pending : confirmed), alternatives,
           expected: target.expected === null ? 'Measure the new cell value and check whether the other cells stay in place.'
@@ -488,7 +507,10 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
           else grouped.confirmed = [...new Set([...(grouped.confirmed ?? []), effect])];
           grouped.confirmations = { ...grouped.confirmations, [effect]: after.observation_ref };
         }
-        state = { ...local, grouped, count: local.count + 1, evidence: [...local.evidence.slice(-4), after.observation_ref] };
+        const { explanationContext: previousContext, ...remainingLocal } = local;
+        const explanationContext = matched ? acquiredExplanationContext(proposal, index, before.observation_ref, after.observation_ref, local) : undefined;
+        state = { ...remainingLocal, grouped, count: local.count + 1,
+          ...(explanationContext ? { explanationContext } : {}), evidence: [...local.evidence.slice(-4), after.observation_ref] };
         const predicted = fieldChanges(cell.binary.changes, before.palette ?? []);
         return { events: [], reviewEvidence: matched ? `The predicted color changes appeared at ${predicted}. The rest of the field stayed the same.`
           : `The return differed from the predicted color changes at ${predicted} or changed another part of the field. SIC stopped this repair plan.` };
@@ -496,7 +518,10 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
       const value = uniformValue(second, cell.box);
       const outsideStayed = fieldUnchangedOutside(field, cell.box, first, second);
       const localRewrite = value !== null && value !== cell.actual && outsideStayed;
-      state = { ...local, count: local.count + 1, evidence: [...local.evidence.slice(-4), after.observation_ref],
+      const { explanationContext: previousContext, ...remainingLocal } = local;
+      const explanationContext = localRewrite ? acquiredExplanationContext(proposal, index, before.observation_ref, after.observation_ref, local) : undefined;
+      state = { ...remainingLocal, count: local.count + 1,
+        ...(explanationContext ? { explanationContext } : {}), evidence: [...local.evidence.slice(-4), after.observation_ref],
         rejected: localRewrite ? local.rejected : [...local.rejected, cell.address + ',' + cell.actual],
         effects: localRewrite ? [...local.effects, { address: cell.address, from: cell.actual, to: value, ref: after.observation_ref }] : local.effects };
       const palette = before.palette ?? [];

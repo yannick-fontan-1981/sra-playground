@@ -15,6 +15,9 @@ test('changing a measured input count changes the actual selected input and its 
   const firstWhy = inputChoiceRationale(first.choice, first.result.depth, null, undefined, [ref(3)])!;
   assert.equal(first.result.action, 'ACTION1');
   assert.equal(firstWhy.criterion, 'input.encounter_order.input_order');
+  assert.match(resolutionSentence(firstWhy.clause)!, /have no recorded test in this comparison/);
+  assert.doesNotMatch(resolutionSentence(firstWhy.clause)!, /0 tests equal 0 tests/);
+  assert.match(resolutionSentence(firstWhy.expected)!, /animation.*settled board.*available commands change/);
   const next = select({ other: [{ action: 'ACTION1', destination: 'elsewhere', evidence: ref(2) }] }, ['ACTION1', 'ACTION2']);
   const why = inputChoiceRationale(next.choice, next.result.depth, null, undefined, [ref(3)])!;
   assert.equal(next.result.action, 'ACTION2');
@@ -52,4 +55,17 @@ test('visible tie breakers retain the measured center distance and shape area', 
   const other = inputChoiceRationale(choice, 0, null, shapes, [ref(1)])!;
   assert.equal(other.criterion, 'input.encounter_order.larger_shape');
   assert.match(resolutionSentence(other.clause)!, /12 pixels exceed 5 pixels/);
+});
+
+
+test('direct click expectations name the pre-command shape and keep distant effects open', () => {
+  const choice: ObservedCommandChoice = { probe: 'ACTION6:4,4', alternative: 'ACTION6:0,0', criterion: 'encounter_order',
+    witnessedReturns: 0, alternativeReturns: 0, otherInputs: 1, nearestAlternatives: [] };
+  const candidates = new Map([['ACTION6:4,4', { marker: false, repeated: false, shape: { color: 2, area: 12 } }],
+    ['ACTION6:0,0', { marker: false, repeated: false, shape: { color: 3, area: 5 } }]]);
+  const why = inputChoiceRationale(choice, 0, null, candidates, [ref(1)])!;
+  const palette = ['#fff', '#000', '#ff0000', '#00ff00'];
+  assert.match(resolutionSentence(why.expected, palette)!, /shape at pixel \(5, 5\).*or a different region changes/);
+  assert.match(resolutionSentence(why.clause, palette)!, /larger.*shape.*ranks first.*because 12 pixels exceed 5 pixels/);
+  assert.equal(inputChoiceRationale(choice, 1, null, candidates, [ref(1)])?.expected, undefined, 'A future probe does not assert a response to the current preparatory move');
 });

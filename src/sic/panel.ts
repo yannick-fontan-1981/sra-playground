@@ -1,4 +1,5 @@
 import type { AgentAction } from '../runtime/contracts.ts';
+import { fieldExplanationContext, type FieldChoiceFacts } from './choice-field-rationale.ts';
 import type { FieldCorrespondence } from '../logos-engine/v6-field-constraints.ts';
 import type { NativeClickReturn } from '../logos-engine/v6-native-click-return.ts';
 import type { NativeBox, NativePoint, NativeProjectedMove, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -3044,6 +3045,21 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         row.append(line);
       }
       showField(row, 'Plan', reasoning?.goal, phase.choice);
+      const context = phase.choice && fieldExplanationContext({ ...phase.choice.facts,
+        evidence: phase.choice.evidence } as unknown as FieldChoiceFacts);
+      const origin = context && level.timeline.find(step => step.action < phase.action
+        && step.choice?.capturedAt.observationRef === context.sourceRef);
+      if (origin) {
+        const link = document.createElement('button');
+        link.type = 'button';
+        link.className = 'sic-resolution-evidence-link';
+        link.dataset.sicOriginalExplanation = String(origin.action);
+        link.textContent = `Read the original ${context?.binary ? 'repair plan' : 'alignment'} explanation · action ${origin.action}`;
+        link.addEventListener('click', () => openAction(origin.action, level.level));
+        const line = document.createElement('p');
+        line.append(link);
+        row.append(line);
+      }
       showExplanation(row, 'Why', 'reason', reasoning?.why, phase.rationale, phase.choice);
       if (full || phase.expected || reasoning?.expected) showExplanation(row, 'Check', 'expectation', reasoning?.expected, phase.expected, phase.choice);
       showFinding(row, reasoning?.decision === 'continue' ? 'Continue' : reasoning?.decision === 'revise' ? 'Revise'
@@ -3121,6 +3137,8 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
           proof?: { sourceRef: string; sourceLevel: number; windowCount: number; correct: number; checks: number;
             perfectPatterns: number; baselineCorrect: number; equivalentFits: number } } | undefined;
         if (alignment) {
+          const proofLinks = document.createElement('div');
+          proofLinks.className = 'sic-pattern-proof-links';
           detail.append(paragraph(alignment.recalled
             ? 'The earlier fitted alignment is reused here. The highlighted reference supplies the color that each symbol requires or excludes.'
             : 'The alignment is fitted from the observed patterns. The highlighted reference supplies the color that each symbol requires or excludes.'));
@@ -3137,7 +3155,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
             const link = document.createElement('a');
             link.href = 'https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/' + review.reviewDocument;
             link.textContent = 'Why this reference was selected · source and counterexample review';
-            link.target = '_blank'; link.rel = 'noopener noreferrer'; detail.append(link);
+            link.target = '_blank'; link.rel = 'noopener noreferrer'; proofLinks.append(link);
           }
           if (alignment.recalled) {
             const sameRule = (other: typeof alignment) => other && ['shape', 'anchor', 'orientation', 'roles'].every(key =>
@@ -3150,9 +3168,10 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
             if (earlier) {
               const link = document.createElement('button'); link.type = 'button'; link.className = 'sic-resolution-evidence-link';
               link.textContent = `Open the earlier fitted alignment · action ${earlier.step.action}`;
-              link.addEventListener('click', () => openAction(earlier.step.action, earlier.level)); detail.append(link);
+              link.addEventListener('click', () => openAction(earlier.step.action, earlier.level)); proofLinks.append(link);
             }
           }
+          if (proofLinks.childElementCount) detail.append(proofLinks);
         }
         const patterns = new Map<string, FieldCorrespondence>();
         const centre = (box: NativeBox) => `(${Math.floor((box[0] + box[2] + 1) / 2) + 1}, ${Math.floor((box[1] + box[3] + 1) / 2) + 1})`;

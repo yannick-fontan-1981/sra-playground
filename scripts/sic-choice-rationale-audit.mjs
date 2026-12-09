@@ -181,7 +181,7 @@ export class ChoiceRationaleRecorder {
         ...(!boundary && bounds ? { accessProof: { before: cropReturn(before.frame, bounds, 1), after: cropReturn(after.frame, bounds, 1) } } : {}),
       }, before.frame, after.frame, boundary, this.previousReceipt, { before, after });
       draft.receipt = receipt; this.previousReceipt = receipt;
-      this.history.capture(receipt, decision, before.frame, after.frame);
+      this.history.capture(receipt, decision, before.frame, after.frame, after.frames);
       if (outcome?.observationRef) this.knownEvidence.add(outcome.observationRef);
     } catch (error) { draft.projectionError ??= String(error); }
     this.write({ kind: 'acquired', sequence, level: draft.level, receipt: draft.receipt,

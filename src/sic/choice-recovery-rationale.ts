@@ -1,6 +1,7 @@
 import { captureChoiceRationale, choiceRationale, type CapturedChoiceRationale, type ChoiceRationale } from './choice-rationale.ts';
 import { action, check, count, noun, pair, reference, relate, sentences, such, type Clause } from './reasoning-english.ts';
 import { commandTerm } from './choice-input-rationale.ts';
+import { actorRevisionRecoveryCause } from './choice-actor-revision-recovery.ts';
 
 export function officialLossRationale(facts: { command: string; sequence: number; remaining: number; remainingMs: number;
   newFatalChoice: boolean; state: string }, evidence: readonly string[]) {
@@ -31,6 +32,8 @@ function recoveryCause(source: ChoiceRationale): Clause {
   }
   if (source.criterion === 'recovery.source_actor_revision_restart' && facts.reason === 'revision_restart'
     && Number.isSafeInteger(facts.checked) && Number.isSafeInteger(facts.laws)) {
+    const measured = actorRevisionRecoveryCause(facts);
+    if (measured) return measured;
     return sentences(action('move', { subject: noun('reflector', { plural: true }), tense: 'past' }),
       action('find', { subject: such('SIC'), object: noun('route', { article: 'a' }), negative: true, tense: 'past',
         destination: { preposition: 'among', term: count('arrangement', Number(facts.checked), undefined, 'tested') } }),

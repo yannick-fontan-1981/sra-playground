@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { gunzipSync } from 'node:zlib';
 import { action, color, hasBoundWording, isReasoningClause, noun, renderSentence, site, termList } from '../src/sic/reasoning-english.ts';
 import { captureChoiceRationale, choiceRationale, choiceReasonClause } from '../src/sic/choice-rationale.ts';
-import { fieldChoiceRationale } from '../src/sic/choice-field-rationale.ts';
+import { fieldChoiceRationale, fieldExplanationContext } from '../src/sic/choice-field-rationale.ts';
 import { projectResolutionReasoning } from '../src/sic/resolution-reasoning.ts';
 import { explanationClauseShapeSha256 } from '../src/sic/resolution-explanation-migration.ts';
 import { choiceClauseShapeSha256 } from '../scripts/sic-choice-rationale-review.mjs';
@@ -139,4 +139,58 @@ test('new grammar keeps historical clauses verbatim and closes its new structure
   assert.equal(isReasoningClause({ ...listed, object: { kind: 'color', ink: Infinity } }), false);
   assert.equal(isReasoningClause(action('be', { subject: { ...noun('cell'), relativeTo: { anchor: noun('pattern'), dx: NaN, dy: 1, unit: 'cell' } } as any })), false);
   assert.equal(isReasoningClause({ ...listed, content: 'unbound prose' }), false);
+});
+
+
+test('a continuing repair cites its acquired first explanation and retains the new target, color and protected neighbor', () => {
+  const first = bySequence.get(63), next = bySequence.get(64);
+  const facts = { ...next.choice.facts, evidence: next.choice.evidence };
+  const context = fieldExplanationContext(facts)!;
+  assert.ok(context);
+  assert.equal(context.sourceRef, first.choice.capturedAt.observationRef);
+  assert.equal(context.returnRef, publicRows.get(63).receipt.nativeCheck.observationRef);
+  assert.deepEqual(context.sourceClause, first.choice.clause);
+  assert.match(next.phrases.reason, /^SIC continues the repair plan from action 63\./);
+  assert.match(next.phrases.reason, /white square directly below the green center.*pixel \(24, 34\).*yellow cell at pixel \(24, 42\).*to match green/);
+  assert.match(next.phrases.reason, /neighbor directly above the selected cell is a pattern.*should stay unchanged/);
+  assert.match(next.phrases.reason, /Action 63 confirmed the effect.*reduce the mismatches from 12 cells to 11 cells/);
+  assert.doesNotMatch(next.phrases.reason, /center of each small pattern|earlier plan|plan with 13 clicks|satisfy 22 requirements/);
+  assert.ok(next.phrases.reason.split(/\s+/).length < first.phrases.reason.split(/\s+/).length);
+  assert.deepEqual(next.expectedClause, fieldChoiceRationale({ ...facts, explanationContext: undefined }).expected,
+    'narrative context cannot change the pre-command prediction');
+  for (const sequence of [1, 5, 12, 26, 42, 43, 63]) {
+    const row = bySequence.get(sequence);
+    assert.equal(fieldExplanationContext({ ...row.choice.facts, evidence: row.choice.evidence }), undefined,
+      `${sequence}: a new level or an unmeasured control type reintroduces the context`);
+    assert.match(row.phrases.reason, /center of each small pattern/);
+  }
+  for (const sequence of [42, 43]) assert.match(bySequence.get(sequence).phrases.reason, /fewest clicks among 2 compared combinations/,
+    'the first explanation retains the actual distinguishing plan criterion before later steps omit it');
+  assert.match(bySequence.get(2).phrases.reason, /^SIC uses the alignment from action 1\./,
+    'the second measurement can reuse the alignment while explicitly repeating the unknown effect test');
+  assert.match(bySequence.get(2).phrases.reason, /tests a second cell.*Reuse of this effect requires the same change at 2 distinct cells/);
+});
+
+test('missing earlier words, unavailable returns and changed field plans restore the full explanation', () => {
+  const row = bySequence.get(64), original = { ...structuredClone(row.choice.facts), evidence: [...row.choice.evidence] };
+  const alterations = [
+    (facts: any) => { delete facts.explanationContext; },
+    (facts: any) => { delete facts.explanationContext.sourceClause; },
+    (facts: any) => { facts.evidence = facts.evidence.filter((ref: string) => ref !== facts.explanationContext.sourceRef); },
+    (facts: any) => { facts.explanationContext.returnRef = facts.explanationContext.returnRef.replace(':revision:64:', ':revision:999:'); },
+    (facts: any) => { facts.explanationContext.sourceRef = facts.explanationContext.sourceRef.replace(':epoch:6:', ':epoch:5:'); },
+    (facts: any) => { facts.fieldBox[0] += 1; },
+    (facts: any) => { facts.alignment.orientation = (facts.alignment.orientation + 1) % 8; },
+    (facts: any) => { facts.binary.selectedControls.push('999,999'); },
+    (facts: any) => { facts.binary.constraintCount += 1; },
+  ];
+  for (const alter of alterations) {
+    const facts = structuredClone(original); alter(facts);
+    assert.equal(fieldExplanationContext(facts), undefined);
+    const choice = fieldChoiceRationale(facts), text = renderSentence(choice.clause, row.palette);
+    assert.match(text, /center of each small pattern/);
+    assert.match(text, /earlier repair plan/);
+    assert.doesNotMatch(text, /continues the repair plan from/);
+    assert.deepEqual(choice.expected, fieldChoiceRationale(original).expected);
+  }
 });

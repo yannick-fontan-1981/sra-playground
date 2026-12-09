@@ -86,6 +86,7 @@ import {
 import { sicNeedId } from './need-identity.ts';
 import { actorChoiceRationale, actorStopRationale, type ActorChoiceFacts, type ActorChoiceSelection, type ActorStopFacts } from './choice-actor-rationales.ts';
 import { withActorRouteExpectation, type ActorRouteForecast } from './choice-actor-expectation.ts';
+import { withActorRevisionRecoveryEvidence, type ActorRevisionRecoveryDetail, type RevisionReflectorObservation, type RevisionRouteSearch } from './actor-revision-recovery-evidence.ts';
 import { chooseTransport } from './compose-transport.ts';
 import { composePlan } from './effect-composer.ts';
 import { isolatesControlChange } from './control-contrast.ts';
@@ -283,10 +284,13 @@ type History = {
   phaseBaseline?: {anchor:string;after:string;command:string;reference:string};
   pendingPhaseStroke?: {control:Cell;gate:Cell;axis:number;closed:string;reference:string};
   revisionStartMirrors?: string;
+  revisionStartReflectors?: RevisionReflectorObservation;
   revisionRestarted?: boolean;
   revisionResetProof?: string[];
   revisionRestartAt?: string;
   revisionRestartChoice?: Extract<ActorStopFacts,{reason:'revision_restart'}>;
+  revisionRestartDetail?: ActorRevisionRecoveryDetail;
+  revisionSearches?: Record<string,RevisionRouteSearch>;
   barrierSamples?:Record<number,RemotePhaseSample>;
   barrierMarks?:Record<number,NonNullable<ReturnType<typeof confirmRemoteBarrier>>>;
   projectionInk?: number;
@@ -3997,6 +4001,11 @@ function revisionMirrorKey(scene:Scene){
   return JSON.stringify(relayReflectors(scene).map(mirror=>[mirror.cell,mirror.arms]));
 }
 
+function revisionReflectorObservation(scene:Scene, observation:string):RevisionReflectorObservation {
+  return { observation, reflectors: [...scene.tiles].flatMap(([cell,tile]) => tile.mirror
+    ? [{at:point(cell),arms:tile.mirror.map(axis=>[axis[0],axis[1]] as const)}] : []) };
+}
+
 function revisionRelayField(scene:Scene,h:History,o:NativeObservation):RelayField|undefined{
   if(!h.trigger||!h.transfer?.triggerEvidence||!h.transfer.support||scene.actors.length!==2||scene.goals.length!==2
     ||h.directions.length!==4)return;
@@ -4240,6 +4249,7 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
     if(h.relayChecked.includes(fingerprint)||(!field.independentControls&&h.relayChecked.length>=4))return;
     const search={yieldControl:execution?.yieldControl??(async()=>{}),signal:execution?.signal};
     let route:RelayStep[]|undefined;
+    const revisionAttempts:RevisionRouteSearch['attempts'][number][]=[];
     delete h.circuitTarget;
     delete h.relayPurpose;
     const phaseControls=field.phaseControls?.filter(control=>!relayControlOccupied(pose,control)&&!h.controlTrials?.[decodeCell(control)])??[];
@@ -4348,10 +4358,15 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
           return Math.min(distance(a!,x!)+distance(b!,y!),distance(a!,y!)+distance(b!,x!));
         };
         for(const cancelAdjacentSubjects of field.subjectPatterns?.length?[false,true]:[false]){
+          const searchLimit=cancelAdjacentSubjects||!field.subjectPatterns?.length?maxNodes:3500;
+          let exhausted=false;
           route=await findRelayPlan({...model,cancelAdjacentSubjects},pose,{...search,
-            maxNodes:cancelAdjacentSubjects||!field.subjectPatterns?.length?maxNodes:3500,
+            maxNodes:searchLimit,onExhausted:()=>{exhausted=true;},
             objective:{accept:state=>model.goals.every(goal=>state.actors.includes(goal)),
               rank:state=>7*distanceToGoals(state)+12*(state.subjects?.length??0)}});
+          revisionAttempts.push({maxNodes:searchLimit,cancelAdjacentSubjects,returnedMoves:route?.length??0,
+            result:execution?.signal?.aborted?'interrupted':route?.length?'route_found'
+              :route?'at_destinations':exhausted?'model_exhausted':'state_limit'});
           if(route?.length||execution?.signal?.aborted)break;
         }
       }else route=await findRelayPlan(field.experimentControls?{...model,guidingControls:field.experimentControls}:model,pose,
@@ -4400,6 +4415,10 @@ async function relayOffer(scene:Scene,h:History,o:NativeObservation,remaining:nu
       route=commuteHandoff(world,route,80).steps;
     }
     h.relayChecked.push(fingerprint);
+    if(field.revisionRelay)(h.revisionSearches??={})[fingerprint]={observation:o.observation_ref,
+      actors:pose.actors.map(cell=>point(decodeCell(cell))),reflectors:pose.reflectors.map(cell=>point(decodeCell(cell))),
+      goals:model.goals.map(cell=>point(decodeCell(cell))),returnedMoves:route?.length??0,
+      atDestinations:model.goals.every(goal=>pose.actors.includes(goal)),attempts:revisionAttempts};
     if(!route?.length)return;
     h.relay=route;
   }
@@ -6788,7 +6807,10 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
           masks.push({arms:tile.mirror,opaque:tile.pixels.map(ink=>ink===shape.floor?null:ink)});
         }
       }
-      h.revisionStartMirrors??=revisionMirrorKey(scene);
+      if(h.revisionStartMirrors==null){
+        h.revisionStartMirrors=revisionMirrorKey(scene);
+        h.revisionStartReflectors=revisionReflectorObservation(scene,o.observation_ref);
+      }
       const revision=h.revisionCause?.signature===o.frame_hash?h.revisionCause
         :h.revisionResetProof?{signature:o.frame_hash,evidence:h.revisionResetProof}:undefined;
       const usesMeasuredChain=h.relayField?.independentControls&&h.adjacentSubjectEffect&&h.transfer?.support;
@@ -7334,6 +7356,16 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         h.revisionRestartAt=a.observation_ref;
         h.revisionRestartChoice={reason:'revision_restart',checked:h.relayChecked.length,previousMirrors:h.revisionStartMirrors??'',
           currentMirrors:revisionMirrorKey(after),laws:Object.keys(h.revisionGateLaws).length};
+        if(h.revisionStartReflectors&&h.shape)h.revisionRestartDetail={schema:'sic.actor-revision-recovery.v1',
+          baseline:h.revisionStartReflectors,current:revisionReflectorObservation(after,a.observation_ref),
+          grid:{phase:h.shape.phase,pitch:h.shape.pitch},checkedArrangements:h.relayChecked.length,
+          goals:h.relayField.goals.map(cell=>point(decodeCell(cell))),
+          searches:h.relayChecked.flatMap(key=>h.revisionSearches?.[key]?[h.revisionSearches[key]!]:[]),
+          gateLaws:Object.entries(h.revisionGateLaws).map(([passage,law])=>{
+            const axis=law.axis===undefined?undefined:cardinal.find(candidate=>toAxis(candidate)===law.axis);
+            return {control:point(law.control),passage:point(passage),closedWhenOccupied:law.closedWhenPressed,
+              evidence:law.evidence,provisional:law.provisional===true,...(axis?{pistonAxis:axis}:{})};
+          })};
       }
       if(p.offer.kind==='test_gate_response_after_repeated_route'&&step.select===after.active.ink&&h.revisionCause)
         h.revisionCause={...h.revisionCause,signature:a.frame_hash};
@@ -7725,7 +7757,8 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       if(reason===sicObservedGameOver&&h.terminalMovement?.evidence===o.observation_ref)
         return actorStopRationale({reason:'terminal_movement',route:h.terminalMovement.route},evidence);
       if(reason===sicObservedMotionCycle&&h.revisionRestartAt===o.observation_ref&&h.revisionRestartChoice)
-        return actorStopRationale(h.revisionRestartChoice,[...evidence,...Object.values(h.revisionGateLaws??{}).flatMap(law=>law.evidence)]);
+        return withActorRevisionRecoveryEvidence(actorStopRationale(h.revisionRestartChoice,
+          [...evidence,...Object.values(h.revisionGateLaws??{}).flatMap(law=>law.evidence)]),h.revisionRestartDetail);
       if(reason===sicObservedMotionCycle&&h.motion?.last===o.observation_ref&&h.motion.cycle)
         return actorStopRationale({reason:'motion_cycle',cycle:h.motion.cycle,visits:h.motion.visits,repetitions:3,recovered:h.recoveredCycles?.length??0},evidence);
     },

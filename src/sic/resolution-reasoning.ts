@@ -7,6 +7,9 @@ import { action, check, count, input, noun, pair, reference, relate, sentences, 
 import { choiceCommandGoal, choiceReasonClause } from './choice-rationale.ts';
 import { fieldChangeClause, fieldChangesClauses, type FieldChoiceFacts } from './choice-field-rationale.ts';
 import { followsBinaryEffect, type FieldChange } from './binary-field-effects.ts';
+import { composeCompartmentReturn, readCompartmentReturn } from './compartment-return.ts';
+import { composePreparedReturn, readPreparedReturn } from './prepared-return.ts';
+import { observedCompletionFrame } from './completion-evidence.ts';
 
 type Evidence = NonNullable<NativeResolution['resolutionEvidence']>;
 type NativeOutcome = NonNullable<NativeResolution['outcome']>;
@@ -17,6 +20,8 @@ export interface ResolutionReasoning {
   readonly why?: Clause;
   readonly expected?: Clause;
   readonly finding?: Clause;
+  /** A complete measured account already includes the relevant physical and official return. */
+  readonly findingCoversObservation?: true;
   readonly decision?: 'continue' | 'end' | 'revise';
   readonly evidenceRef: string;
 }
@@ -281,13 +286,14 @@ function contextFinding(plan: NativeResolution | null, outcome: NativeOutcome) {
 }
 
 function observedFieldReturn(plan: NativeResolution | null, receipt: DirectionalReturn, won: boolean,
-  boards?: { readonly before: NativeRows; readonly after: NativeRows }): Clause | undefined {
+  boards?: { readonly before: NativeRows; readonly after: NativeRows; readonly frames?: readonly NativeRows[] }): Clause | undefined {
   const choice = plan?.resolutionEvidence?.choice;
-  if (won || !boards || !choice?.criterion.startsWith('field.')) return;
+  if (!boards || !choice?.criterion.startsWith('field.')) return;
   const facts = choice.facts as unknown as FieldChoiceFacts;
   const box = (value: unknown): value is readonly [number, number, number, number] => Array.isArray(value)
     && value.length === 4 && value.every(Number.isSafeInteger);
   if (!box(facts.fieldBox) || !box(facts.box)) return;
+  const fieldBox = facts.fieldBox;
   const changes: FieldChange[] = [];
   if (facts.binary) {
     for (const change of facts.binary.changes) {
@@ -295,30 +301,47 @@ function observedFieldReturn(plan: NativeResolution | null, receipt: Directional
       changes.push({ box: [...change.box], from: change.from, to: change.to });
     }
   } else {
-    const [l, t, r, b] = facts.box, to = boards.after[t]?.[l];
-    if (to === undefined || !boards.after.slice(t, b + 1).every(row => row.slice(l, r + 1).every(value => value === to))) return;
+    const [l, t, r, b] = facts.box, to = won ? facts.expected : boards.after[t]?.[l];
+    if (to === undefined || to === null || !Number.isSafeInteger(to)
+      || !won && !boards.after.slice(t, b + 1).every(row => row.slice(l, r + 1).every(value => value === to))) return;
     changes.push({ box: [...facts.box], from: facts.actual, to });
   }
   if (!changes.length) return;
   const carriersExist = changes.every(({ box: [l, t, r, b], from }) =>
     boards.before.slice(t, b + 1).some(row => row.slice(l, r + 1).includes(from)));
-  const matched = carriersExist && followsBinaryEffect(facts.fieldBox, changes, boards.before, boards.after);
+  // Official completion does not prove a physical prediction. Only the actual
+  // returned animation may supply that comparison; the next level's board may
+  // not be substituted for the winning frame.
+  const completion = won && carriersExist && changes.every(change => change.from !== change.to)
+    ? observedCompletionFrame(boards.frames ?? [], fieldBox, frame =>
+      followsBinaryEffect(fieldBox, changes, boards.before, frame)) : undefined;
+  if (won && !completion) return;
+  const matched = carriersExist && (completion || followsBinaryEffect(facts.fieldBox, changes, boards.before, boards.after));
   if (!matched) return action('match', { subject: noun('return', { of: input(receipt.command, receipt.clickPosition) }),
     object: noun('footprint', { modifier: 'predicted' }), negative: true, tense: 'past' });
-  return sentences(...(facts.binary ? fieldChangesClauses(facts, changes, 'past') : changes.map(change => fieldChangeClause(change, 'past'))),
-    action('stay', { subject: noun('rest', { of: noun('field') }), state: 'unchanged', tense: 'past' }));
+  const physical = facts.binary ? fieldChangesClauses(facts, changes, 'past') : changes.map(change => fieldChangeClause(change, 'past'));
+  if (completion) physical[0] = action('show', { subject: reference('frame', completion.frameIndex + 1), content: physical[0] });
+  return sentences(...physical,
+    action('stay', { subject: noun('rest', { of: noun('field') }), state: 'unchanged', tense: 'past' }),
+    ...(completion ? [completedLevel(receipt.fromLevel)] : []));
 }
 
 export function projectResolutionReasoning(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean,
-  boards?: { readonly before: NativeRows; readonly after: NativeRows }): ResolutionReasoning | undefined {
+  boards?: { readonly before: NativeRows; readonly after: NativeRows; readonly frames?: readonly NativeRows[] }): ResolutionReasoning | undefined {
   const legacy = projectLegacyResolutionReasoning(receipt, plan, won, boards);
   const choice = plan?.resolutionEvidence?.choice;
   if (!choice) return legacy;
-  const finding = observedFieldReturn(plan, receipt, won, boards) ?? legacy?.finding ?? observedBoardClause(receipt, won);
+  const compartment = choice.criterion.startsWith('compartment.') && readCompartmentReturn(receipt.nativeCheck?.observationFacts,
+    choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
+  const prepared = choice.criterion.startsWith('prepared.') && readPreparedReturn(receipt.nativeCheck?.observationFacts,
+    choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
+  const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
+  const finding = compartment ? composeCompartmentReturn(compartment) : prepared ? composePreparedReturn(prepared) : fieldFinding ?? legacy?.finding ?? observedBoardClause(receipt, won);
   return {
     goal: choice.goal ?? legacy?.goal ?? choiceCommandGoal(receipt.command, receipt.clickPosition),
     why: choiceReasonClause(choice), expected: choice.expected ?? legacy?.expected,
     finding, evidenceRef: receipt.nativeCheck?.observationRef ?? choice.capturedAt.observationRef,
+    ...(compartment || prepared || fieldFinding ? { findingCoversObservation: true as const } : {}),
     ...(legacy?.decision ? { decision: legacy.decision } : {}),
   };
 }

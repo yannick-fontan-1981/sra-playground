@@ -9,6 +9,7 @@ import { observedTrackedRegions } from './completion-evidence.ts';
 import { colorName } from './contact-discoveries.ts';
 import { outletRecallRationale } from './choice-recalled-rationales.ts';
 import { markedCompartmentChoiceRationale, type MarkedCompartmentChoiceFacts, type MarkedCompartmentOptionFacts } from './choice-marked-compartment-rationale.ts';
+import type { CompartmentComparison, CompartmentReturnFacts } from './compartment-return.ts';
 
 export const markedCompartmentFlowId = 'sic_follow_observed_compartment_readiness';
 export const markedCompartmentStrategies = {
@@ -530,7 +531,16 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
             if (!returned || !continuationOf(returned, review)) continue;
             const released = returned.frames.filter(chamber => sameChamberSite(chamber.box, review.box));
             if (released.length !== 1 || released[0]!.filled !== 0) continue;
+            const resolutionObservation = {
+              schema: 'sic.compartment-return.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+              mark: review.mark, selected: { role: 'outlet',
+                before: { box: review.box, filled: review.filled, contents: review.contents ?? [] },
+                after: { box: released[0]!.box, filled: released[0]!.filled, contents: released[0]!.contents } },
+              compared: [], localChanged: true, batchUnresolved: false,
+              completion: { level: before.levels_completed + 1, animationFrame: frameIndex + 1 },
+            } satisfies CompartmentReturnFacts;
             return { events: [], reviewEvidence: 'The winning animation shows the outlet emptying while the earlier compartments remain visible.',
+              resolutionObservation,
               resolutionCompletion: { frameIndex, bounds: encloseReturnRegions(review.box, [proposal.sicSituationCard.chamber]) } };
           }
         }
@@ -553,7 +563,7 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
           flow = { sources: proposal.flow.sources, used, ...(pending ? { pending } : {}) };
           flowEvidence = [...new Set([...flowEvidence, before.observation_ref, after.observation_ref])];
         }
-        if (review && (confirmed || review.outletToCompare) && before.level_epoch === after.level_epoch) {
+        if (review && before.level_epoch === after.level_epoch) {
           const downstream = proposal.concurrentRegion && changed(first, second, proposal.concurrentRegion) ? proposal.concurrentRegion : null;
           const returned = await measureContextualCompartments(second, review.mark) as Scene | null;
           const tracked = returned && continuationOf(returned, review) ? returned.frames : [];
@@ -596,7 +606,24 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
             ...(outletBox && returnedOutlet ? [{ label: 'Outlet compared after the same command', box: outletBox }] : []),
           ]);
           const observed = [observation, markChange, unresolvedBatch, downstreamObservation, outletObservation, unresolvedFlow].filter(Boolean).join(' ');
+          const comparison = (role: CompartmentComparison['role'], previous: { box: NativeBox; filled: number; contents?: Chamber['contents'] },
+            current: Chamber | undefined): CompartmentComparison => ({ role,
+              before: { box: previous.box, filled: previous.filled, contents: previous.contents ?? [] },
+              after: current ? { box: current.box, filled: current.filled, contents: current.contents } : null });
+          const resolutionObservation = {
+            schema: 'sic.compartment-return.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+            mark: review.mark,
+            selected: { ...comparison(proposal.delivery || proposal.release ? 'outlet' : 'selected', review, chamber),
+              ...(review.wasMarked !== undefined ? { wasMarked: review.wasMarked } : {}),
+              ...(isMarked !== undefined ? { isMarked } : {}) },
+            compared: [
+              ...(review.concurrent && proposal.concurrentRegion ? [comparison('other', { ...review.concurrent, box: proposal.concurrentRegion }, chamberAt(proposal.concurrentRegion))] : []),
+              ...(review.outletToCompare ? [comparison('outlet', review.outletToCompare, returnedOutlet)] : []),
+            ],
+            localChanged: changed(first, second, proposal.changedRegion), batchUnresolved: !!unresolvedBatch,
+          } satisfies CompartmentReturnFacts;
           return { events: [], reviewEvidence: observed,
+            resolutionObservation,
             ...(unresolvedBatch ? { resolutionFinding: { verdict: 'undecided' as const, observed } } : {}),
             ...(resolutionAnimation ? { resolutionAnimation } : {}) };
         }

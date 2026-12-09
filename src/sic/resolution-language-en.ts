@@ -17,6 +17,7 @@ export function resolutionSentence(clause: Clause | undefined, palette: readonly
 }
 
 export function resultClauses(step: ResolutionStep): readonly (Clause | undefined)[] {
+  if (step.reasoning?.findingCoversObservation && step.reasoning.finding) return [step.reasoning.finding];
   const returns = step.check?.experimentVerdict;
   const check = returns === 'undecided' ? undefined : returns === 'supported' || returns === 'refuted'
     ? returns === 'supported' : step.check?.matched;

@@ -71,7 +71,7 @@ const nouns = {
   arrow: 'arrow', portal: 'portal', recoloring: 'recoloring', victim: 'victim', queue: 'queue', reinforcement: 'reinforcement',
   encounter: 'encounter', legend: 'legend', quota: 'quota', rival: 'rival', round: 'round', scale: 'scale', ratio: 'ratio',
   anchor: 'anchor', allowance: 'allowance', descent: 'descent', corridor: 'corridor', resource: 'resource', compartment: 'compartment',
-  application: 'application', requirement: 'requirement', progress: 'progress', process: 'process', product: 'product', value: 'value', supplier: 'supplier',
+  application: 'application', requirement: 'requirement', patternRequirement: 'pattern requirement', explanation: 'explanation', progress: 'progress', process: 'process', product: 'product', value: 'value', supplier: 'supplier',
   growth: 'growth', top: 'top', sample: 'sample', view: 'view', sum: 'sum', residual: 'residual',
   edge: 'edge', switch: 'switch', button: 'button', detour: 'detour', axis: 'axis', target: 'target', gravity: 'gravity', transition: 'transition', ray: 'ray',
 } as const;
@@ -82,6 +82,7 @@ const verbs = {
   process: ['process', 'processes', 'processed'],
   mean: ['mean', 'means', 'meant'], serve: ['serve as', 'serves as', 'served as'],
   explain: ['explain', 'explains', 'explained'],
+  expect: ['expect', 'expects', 'expected'],
   respond: ['respond', 'responds', 'responded'],
   anchor: ['anchor', 'anchors', 'anchored'],
   increase: ['increase', 'increases', 'increased'], tie: ['tie', 'ties', 'tied'],
@@ -159,7 +160,7 @@ const verbs = {
 
 const nounPlurals: Partial<Record<keyof typeof nouns, string>> = {
   batch: 'batches',
-  reply: 'replies', match: 'matches', hypothesis: 'hypotheses', access: 'accesses',
+  reply: 'replies', match: 'matches', hypothesis: 'hypotheses', access: 'accesses', search: 'searches',
   capacity: 'capacities', activity: 'activities', delivery: 'deliveries', swatch: 'swatches',
   mismatch: 'mismatches', launch: 'launches', prefix: 'prefixes', suffix: 'suffixes', branch: 'branches', approach: 'approaches', axis: 'axes', press: 'presses', push: 'pushes',
 };
@@ -192,14 +193,14 @@ type Modifier = 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'm
   | 'conditional' | 'opposing' | 'closest' | 'trapped' | 'composed' | 'material' | 'connected'
   | 'affected' | 'searched' | 'possible' | 'inferred' | 'receiving' | 'declared' | 'viable' | 'immediate' | 'higher' | 'scaled'
   | 'larger' | 'confirmed' | 'observation' | 'used' | 'official' | 'largest' | 'exact' | 'reverse' | 'refuted' | 'gated' | 'unheld'
-  | 'small' | 'large' | 'unused' | 'farther' | 'best' | 'fewest';
+  | 'small' | 'large' | 'unused' | 'farther' | 'best' | 'fewest' | 'settled' | 'indicated' | 'targeted' | 'most' | 'tied';
 export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 'these' | 'each' | 'its' | 'no'; modifier?: Modifier; plural?: true; ink?: number; of?: Term; with?: Term; containing?: Term; location?: Term;
     relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' }; evidenceActionRef?: string }
   | { kind: 'color'; ink: number }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
   | { kind: 'reference'; unit: 'level' | 'frame' | 'action' | 'step'; index: number }
   | { kind: 'site'; column: number; row: number; unit: 'cell' | 'pixel' }
-  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' }
+  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; ink?: number; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' }
   | { kind: 'such'; value: 'SIC' | 'it' | 'them' | 'its place' | 'the same color' | 'level completion' }
   | { kind: 'list'; items: readonly Term[] }
   | { kind: 'pair'; left: Term; right: Term };
@@ -207,7 +208,7 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 
 type Action = {
   kind: 'action'; subject?: Term; verb: keyof typeof verbs; object?: Term;
   manner?: 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily';
-  state?: 'held' | 'together' | 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied' | 'unknown' | 'known' | 'unmatched' | 'farther';
+  state?: 'held' | 'together' | 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied' | 'unknown' | 'known' | 'unmatched' | 'farther' | 'unconfirmed';
   origin?: Term;
   instrument?: Term;
   location?: Term;
@@ -260,7 +261,8 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
     case 'count': {
       const quantity = value.count === value.total && value.count > 1 ? (value.count === 2 ? 'both' : `all ${value.count}`)
         : value.total === undefined ? String(value.count) : `${value.count} of ${value.total}`;
-      return [value.quantity === 'no' ? 'no' : [value.quantity, quantity].filter(Boolean).join(' '), value.modifier, value.total !== undefined || value.count !== 1 ? pluralNoun(value.head) : nouns[value.head], value.state].filter(Boolean).join(' ');
+      const ink = value.ink !== undefined && palette[value.ink] ? colorName(value.ink, palette) : undefined;
+      return [value.quantity === 'no' ? 'no' : [value.quantity, quantity].filter(Boolean).join(' '), ink, value.modifier, value.total !== undefined || value.count !== 1 ? pluralNoun(value.head) : nouns[value.head], value.state].filter(Boolean).join(' ');
     }
     case 'noun': {
       const ink = value.ink !== undefined && palette[value.ink] ? colorName(value.ink, palette) : undefined;
@@ -368,6 +370,7 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
       case 'reference': return ['level', 'frame', 'action', 'step'].includes(String(t.unit)) && finite(t.index);
       case 'site': return ['cell', 'pixel'].includes(String(t.unit)) && finite(t.column) && finite(t.row);
       case 'count': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head) && finite(t.count)
+        && (t.ink === undefined || finite(t.ink))
         && (t.total === undefined || finite(t.total))
         && (t.quantity === undefined || t.quantity === 'at most' || t.quantity === 'no' && t.count === 0);
       case 'such': return ['SIC', 'it', 'them', 'its place', 'the same color', 'level completion'].includes(String(t.value));

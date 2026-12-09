@@ -10,6 +10,7 @@ import { measureNativeObservation, publicFrameHash } from '../src/logos-engine/v
 import { createSicMarkedCompartmentFlow } from '../src/sic/marked-compartment-flow.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
+import { composeCompartmentReturn, readCompartmentReturn } from '../src/sic/compartment-return.ts';
 
 const [fixturePath, outputPath] = process.argv.slice(2);
 if (!fixturePath || !outputPath) throw new Error('Provide FIXTURE_GZ and OUTPUT_GZ');
@@ -45,14 +46,18 @@ for (const row of fixture.observations) {
     reason: renderSentence(choice.clause, row.before.palette), expected: renderSentence(choice.expected, row.before.palette),
     legacyReason: source.why, legacyExpected: source.expected, choice,
     sourceLocations: { detail: row.location, executed: row.executedLocation },
-    review: { reason: 'open', expectation: 'open', result: 'not_composed_by_this_lot' } };
+    review: { reason: 'open', expectation: 'open', result: 'open' } };
   records.push(record);
   criteria[choice.criterion] = (criteria[choice.criterion] ?? 0) + 1;
   const key = choice.criterion + ':' + choice.facts.tieBreak;
   combinations[key] = (combinations[key] ?? 0) + 1;
-  await family.record(before, after, command, row.before.frame, row.after.frame, proposal, 0, row.frames);
+  const returned = await family.record(before, after, command, row.before.frame, row.after.frame, proposal, 0, row.frames);
+  const measured = readCompartmentReturn(returned?.resolutionObservation, row.ref, row.afterRef);
+  record.resultFacts = returned?.resolutionObservation ?? null;
+  record.result = measured ? renderSentence(composeCompartmentReturn(measured), row.before.palette) : null;
+  record.legacyResult = returned?.reviewEvidence ?? null;
 }
-const sourcePaths = ['src/sic/marked-compartment-flow.ts', 'src/sic/choice-marked-compartment-rationale.ts', 'src/sic/reasoning-english.ts'];
+const sourcePaths = ['src/sic/marked-compartment-flow.ts', 'src/sic/choice-marked-compartment-rationale.ts', 'src/sic/reasoning-english.ts', 'src/sic/compartment-return.ts'];
 const result = { schema: 'sic.compartment-source-review.v1', frozenSourceSha: fixture.sourceSha, fixtureSha256: digest(fixtureBytes),
   sourceHashes: Object.fromEntries(sourcePaths.map(path => [path, digest(readFileSync(new URL('../' + path, import.meta.url)))])),
   publicActionsReconstructed: fixture.observations.length, sourceDecisionsReconstructed: records.length,
@@ -65,7 +70,7 @@ const result = { schema: 'sic.compartment-source-review.v1', frozenSourceSha: fi
     batchState: 'flowEvidence retains the observed command transitions from which batch sources, used flags and pending processing were acquired.',
     preferencePolicy: 'priorityRules retain the actual source weights. The producer source hash and ordered option facts show how the winning preference was computed.',
     temporalAvailability: 'Every cited reference was checked against the actual knownEvidence ledger from the frozen executed event, not merely against its revision number.',
-    resultBoundary: 'The current command return is used only after the reason has been captured. Its outcome remains outside this lot’s qualification.'
+    resultBoundary: 'The current command return is used only after the reason has been captured. Its measured contents and correspondence are retained independently, without semantic admission.'
   }, records };
 writeFileSync(outputPath, gzipSync(JSON.stringify(result) + '\n', { level: 9 }));
 console.log(JSON.stringify({ actions: result.publicActionsReconstructed, decisions: records.length, criteria, criterionAndTieCombinations: Object.keys(combinations).length, qualification: result.qualification, sourceHashes: result.sourceHashes }));

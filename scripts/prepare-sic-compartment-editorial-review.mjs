@@ -22,10 +22,11 @@ const retainedView = (view, reference) => Object.fromEntries(Object.keys(referen
 const load = path => import(pathToFileURL(join(root, path)));
 const [{ indexedArtifactLines }, { artifactDigest }, { choiceClauseShapeSha256 },
   { markedCompartmentChoiceRationale }, { captureChoiceRationale, choiceReasonClause },
-  { projectResolutionReasoning }, { resolutionSentence, resultClauses }] = await Promise.all([
+  { projectResolutionReasoning }, { resolutionSentence, resultClauses }, { inputChoiceRationale }, { preparedChoiceRationale }] = await Promise.all([
   load('scripts/sic-choice-rationale-campaign-extract.mjs'), load('scripts/sic-choice-rationale-artifact.mjs'),
   load('scripts/sic-choice-rationale-review.mjs'), load('src/sic/choice-marked-compartment-rationale.ts'),
   load('src/sic/choice-rationale.ts'), load('src/sic/resolution-reasoning.ts'), load('src/sic/resolution-language-en.ts'),
+  load('src/sic/choice-input-rationale.ts'), load('src/sic/choice-prepared-rationale.ts'),
 ]);
 const results = readFileSync(resultPath, 'utf8').trim().split('\n').map(JSON.parse);
 assert.equal(results.length, 1);
@@ -37,7 +38,10 @@ assert.equal(result.actions, 121); assert.equal(result.levels, 6); assert.equal(
 assert.deepEqual(result.levelStats.map(row => row.actions), [14, 14, 17, 17, 29, 30]);
 const sourcePaths = ['src/sic/marked-compartment-flow.ts', 'src/sic/choice-marked-compartment-rationale.ts',
   'src/sic/choice-rationale.ts', 'src/sic/reasoning-english.ts', 'src/sic/resolution-reasoning.ts',
-  'src/sic/resolution-language-en.ts', 'src/sic/native-resolution.ts', 'scripts/sic-choice-rationale-review.mjs'];
+  'src/sic/resolution-language-en.ts', 'src/sic/native-resolution.ts', 'scripts/sic-choice-rationale-review.mjs',
+  'src/sic/compartment-return.ts', 'src/sic/prepared-return.ts', 'src/sic/choice-input-rationale.ts',
+  'src/sic/choice-prepared-rationale.ts', 'src/sic/configuration-trial-explanation.ts',
+  'src/sic/test-prepared-effects.ts', 'src/logos-engine/v6-native-runtime.ts'];
 const sourceFingerprints = sourcePaths.map(path => {
   const frozen = execFileSync('git', ['show', `${result.sourceSha}:${path}`], { cwd: root });
   const sha256 = hash(frozen);
@@ -68,7 +72,7 @@ for await (const record of indexedArtifactLines(resultPath + '.audit-events.json
   }
 }
 const examples = [], detailMember = basename(resultPath) + '.audit.jsonl';
-let reconstructedCompartmentChoices = 0;
+let reconstructedCompartmentChoices = 0, reconstructedChoices = 0;
 for await (const record of indexedArtifactLines(resultPath + '.audit.jsonl', files[detailMember])) {
   const row = record.row;
   if (row.game !== 'SPOR' || row.kind !== 'action') continue;
@@ -87,14 +91,27 @@ for await (const record of indexedArtifactLines(resultPath + '.audit.jsonl', fil
   const cited = [...new Set([...choice.evidence, ...(choice.continuation ? [choice.continuation.observationRef] : [])])];
   assert.ok(cited.every(ref => event.knownEvidence.includes(ref)), `${row.sequence}: every support was already known`);
   const familyRebuilt = choice.criterion.startsWith('compartment.');
+  let sourceChoice;
   if (familyRebuilt) {
-    const rebuilt = captureChoiceRationale(markedCompartmentChoiceRationale(choice.facts, choice.evidence), choice.capturedAt, choice.continuation);
-    assert.ok(rebuilt); same(choice, rebuilt, `${row.sequence}: exact source facts reconstruct the captured choice`);
-    same(row.summary.reasoning?.expected, choice.expected, `${row.sequence}: expectation retained before command`);
+    sourceChoice = markedCompartmentChoiceRationale(choice.facts, choice.evidence);
     reconstructedCompartmentChoices++;
+  } else if (choice.criterion.startsWith('input.')) {
+    const f = choice.facts, targets = new Map();
+    if (f.target) targets.set(f.comparison.probe, f.target);
+    if (f.peer) targets.set(f.comparison.alternative, f.peer);
+    sourceChoice = inputChoiceRationale(f.comparison, f.depth, f.previousChange, targets, choice.evidence);
+  } else if (choice.criterion.startsWith('prepared.')) {
+    const f = choice.facts;
+    sourceChoice = preparedChoiceRationale({ ...f, origin: 0,
+      ...(f.preview ? { witnessedPreview: f.preview } : {}), ...(f.trial ? { configurationTrial: f.trial } : {}) },
+    f.offset, choice.evidence, f.factors ? { factors: f.factors, visited: [], failures: [] } : undefined);
   }
+  const rebuilt = captureChoiceRationale(sourceChoice, choice.capturedAt, choice.continuation);
+  assert.ok(rebuilt); same(choice, rebuilt, `${row.sequence}: exact source facts reconstruct the captured choice`);
+  same(row.summary.reasoning?.expected, choice.expected, `${row.sequence}: expectation retained before command`);
+  reconstructedChoices++;
   const won = row.publicAfter.levelsCompleted > row.publicBefore.levelsCompleted;
-  const reasoning = projectResolutionReasoning(row.receipt, row.decision, won, { before: row.publicBefore.frame, after: row.publicAfter.frame });
+  const reasoning = projectResolutionReasoning(row.receipt, row.decision, won, { before: row.publicBefore.frame, after: row.publicAfter.frame, frames: row.publicAfter.frames });
   same(row.summary.reasoning?.finding, reasoning?.finding, `${row.sequence}: actual return projection`);
   const reasonClause = choiceReasonClause(choice), expectedClause = row.summary.reasoning?.expected ?? null;
   const observedClauses = resultClauses(row.summary).filter(Boolean);
@@ -110,17 +127,17 @@ for await (const record of indexedArtifactLines(resultPath + '.audit.jsonl', fil
     publicBeforeSha256: event.beforeHash, publicAfterSha256: event.afterHash, officialCompletion: won,
     locations: { detail: locate(detailMember, record), ...event.locations },
     machineChecks: { commandAndReturnMatchBaseline: true, capturedBeforeCommand: true,
-      sourceFactsComposeText: familyRebuilt, evidenceAvailableBeforeCommand: true, observationProjectionMatchesReceipt: true,
-      warning: 'Projection identity does not establish that a generic pixel count faithfully explains the material or transfer outcome.' } });
+      sourceFactsComposeText: true, evidenceAvailableBeforeCommand: true, observationProjectionMatchesReceipt: true,
+      warning: 'Projection identity does not establish that a material or transfer description is clear, exhaustive or editorially approved.' } });
 }
-assert.equal(examples.length, 121); assert.equal(reconstructedCompartmentChoices, 103);
+assert.equal(examples.length, 121); assert.equal(reconstructedCompartmentChoices, 103); assert.equal(reconstructedChoices, 121);
 examples.sort((a, b) => a.sequence - b.sequence);
 const proof = { schema: 'sic.compartment-editorial-source-proof.v1', sourceSha: result.sourceSha, sourceDirty: false,
   sourceTreeFingerprint: result.sourceTreeFingerprint, sourceFingerprints, files,
   baseline: { sourceSha: fixture.sourceSha, fixture: 'tests/fixtures/sic-compartment-choice-public.json.gz', sha256: hash(readFileSync(fixturePath)) },
   replay: { startLevel: 1, workers: 1, mode: 'sic', actions: 121, levels: 6, trace: result.trace,
     counts: result.levelStats.map(({ level, actions, prefixHash }) => ({ level, actions, prefixHash })) },
-  reconstructedCompartmentChoices, qualification: 'open', examples };
+  reconstructedCompartmentChoices, reconstructedChoices, qualification: 'open', examples };
 const questions = channel => Object.fromEntries(['why', 'how', 'where', 'when'].map(name => [name, {
   applicable: null, answered: null, explanation: '',
   reviewTask: `Read ${name} in this exact ${channel} phrase. Name the exact companion example if it provides essential context.`,

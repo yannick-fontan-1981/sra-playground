@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { indexedArtifactLines } from './sic-choice-rationale-campaign-extract.mjs';
 import { artifactDigest } from './sic-choice-rationale-artifact.mjs';
 import { choiceClauseShapeSha256 } from './sic-choice-rationale-review.mjs';
-import { fieldChoiceRationale } from '../src/sic/choice-field-rationale.ts';
+import { fieldChoiceRationale, fieldExplanationContext } from '../src/sic/choice-field-rationale.ts';
 import { captureChoiceRationale, choiceReasonClause } from '../src/sic/choice-rationale.ts';
 import { projectResolutionReasoning } from '../src/sic/resolution-reasoning.ts';
 import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
@@ -27,7 +27,8 @@ const same = (left, right, message) => assert.deepEqual(plain(left), plain(right
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const sourcePaths = ['src/sic/window-relation.ts', 'src/sic/choice-field-rationale.ts', 'src/sic/binary-field-effects.ts',
   'src/sic/choice-rationale.ts', 'src/sic/reasoning-english.ts', 'src/sic/resolution-reasoning.ts',
-  'src/sic/resolution-language-en.ts', 'src/sic/native-resolution.ts', 'src/logos-engine/v6-field-constraints.ts',
+  'src/sic/resolution-language-en.ts', 'src/sic/resolution-summary.ts', 'src/sic/completion-evidence.ts',
+  'src/sic/native-resolution.ts', 'src/logos-engine/v6-native-runtime.ts', 'src/logos-engine/v6-field-constraints.ts',
   'src/sic/resolution-explanation-migration.ts', 'scripts/sic-choice-rationale-review.mjs'];
 const projectionTests = [
   { path: 'tests/sic-field-clarity-proof.test.ts', name: 'every temporary regression and its restoration are independently predicted from the pre-command public field',
@@ -44,11 +45,14 @@ const criterionReadings = {
   'field.group_repair': 'Read the earlier actual footprint confirmation, any protected pattern neighbor, immediate progress or necessary temporary loss, the restoring control and preserved correct cells, and the necessity of this click in the chosen combination.',
 };
 function requiredCounterexamples(criterion, channel) {
-  if (channel === 'result') return [projectionTests[1], {
+  if (channel === 'result') return [projectionTests[1],
+    { path: 'tests/sic-field-completion-clarity.test.ts',
+      name: 'official completion cannot turn a missing, damaged or unrelated animation into a verified color change',
+      change: 'Remove or contradict the final field frame; keep official completion but withdraw the physical color-change claim.' }, {
     path: 'tests/sic-ft09-complete-causality.test.ts',
     name: 'every FT09 observed clause is reconstructed from the acquired public return independently of Why and Check',
     change: 'Historical source witness: changing the public return or removing official completion changes Observed; Why and Check stay captured before the command.',
-    scope: 'historical-semantic-witness; current native replay independently reconstructs each E result',
+    scope: 'historical-semantic-witness; current native replay independently reconstructs each result',
   }];
   const tests = [{ path: 'tests/sic-field-correspondence-causality.test.ts',
     name: 'changing the observed central reference changes the selected probe and the color requirements',
@@ -66,6 +70,9 @@ function requiredCounterexamples(criterion, channel) {
   if (!criterion.startsWith('field.group_') && channel === 'reason') tests.push({ path: 'tests/sic-choice-field-rationale.test.ts',
     name: 'the actual selector ordering changes the reason when evidence counts cease to break the tie',
     change: 'Equalize the contributing-pattern counts; priority must switch to the actual spatial tie-break rather than retain a numerical advantage.' });
+  if (channel === 'reason') tests.push({ path: 'tests/sic-field-clarity-proof.test.ts',
+    name: 'missing earlier words, unavailable returns and changed field plans restore the full explanation',
+    change: 'Remove the retained first explanation or its acquired return, or change the field, rule or repair plan. Reintroduce the full explanation; do not retain a context-free short continuation.' });
   if (criterion === 'field.known_intermediate_rewrite') tests.push({ path: 'tests/sic-choice-field-rationale.test.ts',
     name: 'an intermediate successor distinguishes a fully measured route from an unknown next effect',
     change: 'Remove or supply the measured continuation; distinguish a next experiment from a demonstrated route to an allowed color.' });
@@ -80,7 +87,7 @@ function decisiveFacts(example, channel) {
   if (channel === 'expectation') return ['choice.facts.box', 'choice.facts.actual', 'choice.facts.expected', 'choice.facts.fieldBox',
     ...(facts.binary ? ['choice.facts.binary.changes', 'choice.facts.binary.effectEvidence'] : ['choice.facts.samples'])];
   return ['choice.facts.alignment.anchor', 'choice.facts.alignment.orientation', 'choice.facts.alignment.roles',
-    'choice.facts.alignment.proof', 'choice.facts.correspondences', 'choice.facts.actual', 'choice.facts.expected',
+    'choice.facts.alignment.proof', ...(facts.explanationContext ? ['choice.facts.explanationContext'] : []), 'choice.facts.correspondences', 'choice.facts.actual', 'choice.facts.expected',
     ...(facts.binary ? ['choice.facts.binary.effect', 'choice.facts.binary.effectEvidence', 'choice.facts.binary.changes',
       'choice.facts.binary.tradeoffs', 'choice.facts.binary.selectedControls', 'choice.facts.binary.omittedControlMismatches',
       'choice.facts.binary.mismatchesBefore', 'choice.facts.binary.mismatchesAfter']
@@ -90,6 +97,7 @@ function decisiveFacts(example, channel) {
 function rawSelectingFacts(choice, sessionId) {
   const facts = structuredClone(choice.facts);
   if (facts.alignment) delete facts.alignment.proof;
+  delete facts.explanationContext;
   if (facts.binary) delete facts.binary.tradeoffs;
   // Independent native runs create a fresh session ID. Preserve the actual
   // epoch, revision and frame hash; only normalize that verified session name.
@@ -121,6 +129,8 @@ export function draftEditorialComparisons(proof) {
         decisiveFacts: decisiveFacts(action, channel), evidence,
         questions: Object.fromEntries(['why', 'how', 'where', 'when'].map(name => [name,
           { applicable: null, answered: null, explanation: '', reviewTask: `Read ${name} in this exact ${channel} phrase. If another channel supplies context, name its exact example ID and words.` }])),
+        ...(action.contextOrigin ? { contextOrigin: action.contextOrigin,
+          contextReadingTask: 'Open the actual earlier Why and its acquired return. This shorter continuation must retain its new local requirement, effect, risk and decisive comparison. If the earlier text is absent, the producer must reintroduce the full context.' } : {}),
         grammaticalEnglish: null, understandableWithoutProofPanel: null, improvesExplanation: null, faithfulToDecision: null,
         verdict: 'pending', reviewNotes: '',
         companionExamples: ['reason', 'expectation', 'result'].filter(name => name !== channel).map(name => `FT09:${action.level}:${action.sequence}:${name}`),
@@ -188,7 +198,7 @@ export async function prepareFt09EditorialReview(resultPath, destination) {
       assert.equal(guard?.admitted, true, `${row.sequence}: current public observation passed its native before guard`);
       const captured = captureChoiceRationale(row.rawChoice, choice.capturedAt, choice.continuation);
       assert.ok(captured); same(captured, choice, `${row.sequence}: raw producer choice captured from the pre-command snapshot`);
-      raw.set(row.sequence, { choice, beforeHash: hash(row.before), afterHash: hash(row.after),
+      raw.set(row.sequence, { choice, rawChoice: row.rawChoice, level: row.level, beforeHash: hash(row.before), afterHash: hash(row.after),
         command: row.command, knownEvidence: row.knownEvidence ?? [],
         precommand: { sequence: available.sequence, phase: available.phase, level: available.level,
           stepIndex: choice.capturedAt.stepIndex, command: selected, guard, rawChoiceSha256: hash(row.rawChoice) },
@@ -224,8 +234,21 @@ export async function prepareFt09EditorialReview(resultPath, destination) {
     assert.ok(rebuilt); same(choice, rebuilt, `${row.sequence}: exact facts compose the captured reason and expectation`);
     for (const ref of [...choice.evidence, ...(choice.continuation ? [choice.continuation.observationRef] : [])])
       assert.ok(event.knownEvidence.includes(ref), `${row.sequence}: actual earlier evidence ${ref}`);
+    const context = fieldExplanationContext({ ...choice.facts, evidence: choice.evidence });
+    let contextOrigin;
+    if (context) {
+      const origin = [...raw].find(([sequence, candidate]) => sequence < row.sequence && candidate.level === row.level
+        && candidate.choice.capturedAt.observationRef === context.sourceRef);
+      assert.ok(origin, `${row.sequence}: earlier explanation must be present in this native level`);
+      const [sequence, previousContext] = origin;
+      same(context.sourceClause, previousContext.rawChoice.clause, `${row.sequence}: retained context is the exact earlier producer explanation`);
+      assert.equal(context.returnRef, previousContext.receipt.nativeCheck.observationRef, `${row.sequence}: context acquired after that exact command`);
+      contextOrigin = { sequence, level: previousContext.level,
+        reasonExampleId: `FT09:${previousContext.level}:${sequence}:reason`, resultExampleId: `FT09:${previousContext.level}:${sequence}:result`,
+        sourceRef: context.sourceRef, returnRef: context.returnRef, locations: previousContext.locations };
+    }
     const won = row.publicAfter.levelsCompleted > row.publicBefore.levelsCompleted;
-    const reasoning = projectResolutionReasoning(row.receipt, row.decision, won, { before: row.publicBefore.frame, after: row.publicAfter.frame });
+    const reasoning = projectResolutionReasoning(row.receipt, row.decision, won, { before: row.publicBefore.frame, after: row.publicAfter.frame, frames: row.publicAfter.frames });
     assert.ok(reasoning);
     same(row.summary.reasoning.expected, choice.expected, `${row.sequence}: pre-command expectation retained`);
     same(row.summary.reasoning.finding, reasoning.finding, `${row.sequence}: actual public return independently reconstructs Observed`);
@@ -240,9 +263,10 @@ export async function prepareFt09EditorialReview(resultPath, destination) {
     examples.push({ sequence: row.sequence, level: row.level, command: row.command, choice, expectedClause: choice.expected,
       resultClause: reasoning.finding, receipt: row.receipt, phrases, legacy, palette: row.publicBefore.palette,
       publicBeforeSha256: event.beforeHash, publicAfterSha256: event.afterHash, officialCompletion: won, precommand: event.precommand,
+      ...(contextOrigin ? { contextOrigin } : {}),
       locations: { detail: locate(detailMember, record), ...event.locations },
       machineChecks: { commandAndReturnMatchBaseline: true, capturedBeforeCommand: true, sourceFactsComposeText: true,
-        evidenceAvailableBeforeCommand: true, observationReconstructedFromReturn: true } });
+        evidenceAvailableBeforeCommand: true, observationReconstructedFromReturn: true, earlierExplanationRetainedWhenUsed: true } });
   }
   assert.equal(examples.length, 75); examples.sort((a, b) => a.sequence - b.sequence);
   assert.equal(new Set(examples.map(row => row.sequence)).size, 75);
@@ -283,6 +307,7 @@ export async function prepareFt09EditorialReview(resultPath, destination) {
     `The clean native replay completes 6 levels in 75 actions. This package contains ${draft.comparisons.examples.length} **pending** channel reviews and ${draft.index.tripleGroups.length} triple-shape groups. No entry is approved.`, '',
     'Read Why, Check and Observed separately. Verify the main text against the exact legacy text. The proof panel must support an already understandable explanation. A machine check, an AST shape, a victory or a review of another channel cannot supply editorial approval.', '',
     'Priorities: action 63 (reference, unknown effect, temporary loss, planned restoration); 64 (actual earlier action 63 and protected pattern); 66/71/72 (neutral immediate step); 42/44/45 (grouped tradeoffs and lists); 31–34 (known intermediate color and unknown next effect); 6/13/26–30 (which patterns constrain the selected cell versus the next candidate); 47–61 and 75 (complete earlier plan versus current progress); all six official completion returns.', '',
+    'For every shortened continuation, `contextOrigin` names the exact earlier Why and Observed examples and their journal locations. The raw earlier clause and acquired return are verified before this context can suppress repetition. Start again from the full explanation when the level, field, rule or repair plan changes; removing the retained earlier text must also restore the full explanation.', '',
     'The induction is in `source-proof.json.induction`; action 63 and 64 each retain `choice.facts.alignment.proof`, the corresponding source reference and their exact detail/executed/acquired journal offsets and line hashes. The temporary restoration is in `choice.facts.binary.tradeoffs`. No eventual action number is inferred for those planned controls.', '',
     '| Channel | Criterion | First action | Actions to inspect | Shape |', '|---|---|---:|---|---|',
     ...draft.index.groups.map(group => `| ${group.channel} | ${group.criterion} | ${group.sequences[0]} | ${group.sequences.join(', ')} | ${group.clauseShapeSha256.slice(0, 12)} |`), '',

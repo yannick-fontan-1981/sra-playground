@@ -2333,7 +2333,7 @@ function projectAgentReturn({ sessionId, sequence, action, before, next, decisio
     const manipulation = rememberRoleExperiment(before, next, sequence, action.id, decision, outcome ?? null);
     const detailed = outcome ? { ...receipt, nativeCheck: outcome, ...(manipulation ? { manipulation } : {}) } : receipt;
     if (outcome) agentReturns = [...agentReturns.slice(0, -1), detailed];
-    resolutionHistory.capture(detailed, decision, before.frame, next.frame);
+    resolutionHistory.capture(detailed, decision, before.frame, next.frame, next.frames);
     const entries = objectiveLedger?.sessionId === sessionId ? objectiveLedger.entries : [];
     objectiveLedger = { sessionId, entries: recordPursuedObjective(entries, receipt) };
   }
@@ -2367,7 +2367,7 @@ function retainResolutionReturn({ sessionId, sequence, action, before, next, dec
       ...(gate && before.level === next.level ? { pressureProof: { before: cropReturn(before.frame, gate, 1),
         after: cropReturn(next.frame, gate, 1) } } : {}) }, before.frame, next.frame,
     before.level !== next.level || before.state !== next.state, undefined, { before, after: next });
-    resolutionHistory.capture(receipt, plan, before.frame, next.frame);
+    resolutionHistory.capture(receipt, plan, before.frame, next.frame, next.frames);
   } catch { /* A display projection cannot interrupt the agent's run. */ }
 }
 

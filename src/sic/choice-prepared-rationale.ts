@@ -1,6 +1,6 @@
 import { choiceRationale } from './choice-rationale.ts';
 import { commandTerm } from './choice-input-rationale.ts';
-import { action, check, compareTerms, count, noun, pair, relate, sentences, site, such, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, color, compareTerms, count, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
 import type { Experiment } from './preparation-experiments.ts';
 import type { ConfigurationMemory } from './configuration-trials.ts';
 const point = (p: readonly number[]) => site(p[0]! / 2 + 1, p[1]! / 2 + 1, 'pixel');
@@ -15,19 +15,25 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
   const { phase, a, b } = experiment;
   const first = commandTerm(a), second = commandTerm(b);
   const base = { phase, a, b, rule: experiment.rule, refs: experiment.refs, offset };
-  const emit = (criterion: string, clause: Clause, facts: Record<string, unknown>, goal?: Clause, refs: readonly string[] = evidence) =>
-    choiceRationale('prepared.' + criterion, clause, { ...base, ...facts }, refs, goal ? { goal } : {});
+  const emit = (criterion: string, clause: Clause, facts: Record<string, unknown>, goal?: Clause, refs: readonly string[] = evidence, expected?: Clause) =>
+    choiceRationale('prepared.' + criterion, clause, { ...base, ...facts }, refs, { ...(goal ? { goal } : {}), ...(expected ? { expected } : {}) });
   const preview = experiment.witnessedPreview;
   if (preview) {
     const destination = point(preview.indicated), command = commandTerm(preview.command) ?? second;
     if (!command) return;
     return emit('recheck_witnessed_preview', sentences(
-      action('predict', { subject: noun('indicator', { modifier: 'matching' }), object: noun('arrival'), tense: 'past' }),
+      action('predict', { subject: noun('indicator', { modifier: 'matching' }), object: noun('arrival', { article: 'a' }), tense: 'past',
+        ...(preview.basis === 'observed_in_previous_level' ? { destination: { preposition: 'in' as const, term: noun('level', { article: 'a', modifier: 'earlier' }) } } : {}) }),
       action('mark', { subject: noun('indicator', { modifier: 'current' }), object: destination }),
       action('test', { subject: command, object: noun('rule', { modifier: 'observed' }),
         destination: { preposition: 'at', term: noun('arrangement', { modifier: 'current' }) }, tense: 'can' })),
-      { preview: { basis: preview.basis, from: preview.from, indicated: preview.indicated, command: preview.command, witness: preview.witness } },
-      check(action('reach', { subject: noun('actor'), object: destination })), [...evidence, preview.witness.before, preview.witness.after]);
+      { preview: { basis: preview.basis, from: preview.from, indicated: preview.indicated, command: preview.command, peers: preview.peers, witness: preview.witness } },
+      check(action('reach', { subject: noun('piece'), object: destination })), [...evidence, preview.witness.before, preview.witness.after],
+      check(preview.peers.length ? relate('while',
+        action('cover', { subject: noun('piece', { location: point(preview.from) }), object: destination }),
+        action('stay', { subject: count('piece', preview.peers.length, undefined, 'matching'), manner: 'in place' }))
+        : action('cover', { subject: noun('piece', { location: point(preview.from) }), object: destination })));
+
   }
   const contact = experiment.contactProject;
   if (contact) {
@@ -249,10 +255,21 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
       { terminal }, check(action('complete', { subject: noun('contact'), object: noun('level') })));
   }
   const config = experiment.configurationTrial;
-  if (config && configurations) return emit('shortest_untried_configuration', sentences(
-    action('change', { subject: noun('control', { plural: true, modifier: 'earlier' }), object: count('site', configurations.factors.length, undefined, 'separate'), tense: 'past' }),
-    action('reach', { subject: noun('route', { modifier: 'shortest' }), object: noun('arrangement', { modifier: 'untested' }), tense: 'can' })),
-    { trial: config, factors: configurations.factors }, action('test', { object: noun('arrangement', { modifier: 'new' }) }));
+  if (config && configurations) {
+    const sites = configurations.factors.map((factor, index) => ({ site: site(factor.site[0] + 1, factor.site[1] + 1, 'pixel'),
+      from: factor.values[Number(config.from[index]) as 0 | 1], expected: factor.values[Number(config.expected[index]) as 0 | 1],
+      target: factor.values[Number(config.target[index]) as 0 | 1] }));
+    const addressed = sites.filter(part => part.from !== part.expected), target = sites.filter(part => part.from !== part.target);
+    if (addressed.length !== 1 || !target.length || sites.some(part => part.from === undefined || part.expected === undefined || part.target === undefined)) return;
+    const changed = addressed[0]!;
+    const expected = check(relate('while', action('become', { subject: noun('site', { ink: changed.from, location: changed.site }), object: color(changed.expected) }),
+      action('keep', { subject: noun('site', { modifier: 'other', plural: true }), object: noun('color', { plural: true }) })));
+    return emit('shortest_untried_configuration', sentences(
+      action('change', { subject: noun('control', { plural: true, modifier: 'earlier' }), object: count('site', configurations.factors.length, undefined, 'separate'), tense: 'past' }),
+      action('reach', { subject: noun('route', { modifier: 'shortest' }), object: noun('combination', { modifier: 'untried',
+        with: termList(...target.map(part => noun('site', { ink: part.target, location: part.site, article: 'a' }))) }), tense: 'can' })),
+      { trial: config, factors: configurations.factors }, action('test', { object: noun('arrangement', { modifier: 'new' }) }), evidence, expected);
+  }
   const transfer = experiment.transfer;
   if (transfer) {
     const step = transfer.plan.steps[transfer.index + offset];

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { measureNativeObservation, publicFrameHash } from '../src/logos-engine/v6-native-observer.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
+import { composeCompartmentReturn, readCompartmentReturn } from '../src/sic/compartment-return.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
 import { createSicMarkedCompartmentFlow } from '../src/sic/marked-compartment-flow.ts';
 
@@ -31,8 +32,8 @@ async function replay() {
       const card = (proposal as any).sicSituationCard;
       native.card = Object.fromEntries(['strategy', 'chamber', 'outlet', 'concurrent'].filter(key => key in card).map(key => [key, card[key]]));
       assert.deepEqual(native, row.native, `Public source selection changed at ${row.sequence}`);
-      samples.push({ row, before, after, memory, proposal });
-      await family.record(before, after, command, row.before.frame, row.after.frame, proposal, 0, row.frames);
+      const returned = await family.record(before, after, command, row.before.frame, row.after.frame, proposal, 0, row.frames);
+      samples.push({ row, before, after, memory, proposal, returned });
     } else await family.observePublicOutcome!(before, after, command, row.before.frame, row.after.frame, row.frames);
   }
   return samples;
@@ -252,4 +253,45 @@ for (const variant of [false, true]) test('public outlet acquisition transfers t
     [t.frame({ drained: true, ambiguous: true }), next]);
   assert.equal(ambiguous.state!().witness, null);
   assert.equal(await ambiguous.propose(after, next, [], 1000), null, 'Ambiguous emptied compartments do not establish a unique outlet role');
+});
+
+
+test('each chronological compartment return retains material, uncertainty and old-board completion separately', async () => {
+  const samples = await reconstructed();
+  const texts = new Map<number, string>();
+  for (const { row, returned } of samples) {
+    const measured = readCompartmentReturn(returned?.resolutionObservation, row.ref, row.afterRef);
+    assert.ok(measured, 'Actual return facts are bound to before/after at ' + row.sequence);
+    const text = renderSentence(composeCompartmentReturn(measured), row.before.palette);
+    texts.set(row.sequence, text);
+    assert.doesNotMatch(text, /supported the prediction|contradicted the prediction|an other/);
+    assert.equal(readCompartmentReturn(returned.resolutionObservation, row.afterRef, row.ref), undefined, 'A stale pair cannot be reused');
+  }
+  assert.match(texts.get(23)!, /stayed empty.*white mark stayed visible.*nearby region changed/);
+  assert.match(texts.get(96)!, /kept 32 orange pixels.*white mark stayed visible/);
+  assert.match(texts.get(84)!, /kept 32 orange pixels.*outlet.*stayed empty/);
+  for (const sequence of [98, 106, 111, 119]) {
+    assert.match(texts.get(sequence)!, /did not identify.*batch.*unconfirmed.*must identify this compartment/);
+    assert.doesNotMatch(texts.get(sequence)!, /selected compartment.*became empty/);
+  }
+  for (const sequence of [28, 45, 62, 91, 121]) assert.match(texts.get(sequence)!, /outlet.*became empty.*30 green pixels.*Frame 12.*completed level/);
+});
+
+for (const variant of [false, true]) test('the measured emptying result follows recolored and repositioned outlet geometry ' + variant, async () => {
+  const t = transferredOutlet(variant), family = createSicMarkedCompartmentFlow(), first = t.frame(), next = t.frame({ shift: 1 });
+  const before = await t.observe(first, 1, 1), after = await t.observe(next, 2, 2);
+  await family.observePublicOutcome!(before, after, t.command(), first, next, [t.frame({ drained: true }), next]);
+  const proposal = await family.propose(after, next, [], 1000);
+  assert.ok(proposal);
+  const following = t.frame({ shift: 2 }), completed = await t.observe(following, 3, 3);
+  const returned = await family.record(after, completed, t.command(1), next, following, proposal, 0,
+    [t.frame({ shift: 1, drained: true }), following]);
+  const measured = readCompartmentReturn(returned?.resolutionObservation, after.observation_ref, completed.observation_ref);
+  assert.ok(measured);
+  assert.equal(measured.completion?.level, 2);
+  assert.equal(measured.selected.after?.filled, 0);
+  assert.deepEqual(measured.selected.before.box, [t.outlet[0]! + 1, t.outlet[1]!, t.outlet[2]! + 1, t.outlet[3]!]);
+  assert.equal(measured.selected.before.contents[0]?.[0], variant ? (14 * 5 + 3) % 16 : 14);
+  assert.equal(readCompartmentReturn({ ...measured, selected: { ...measured.selected, after: null } }, after.observation_ref, completed.observation_ref), undefined);
+  assert.equal(readCompartmentReturn({ ...measured, selected: { ...measured.selected, before: { ...measured.selected.before, filled: 999 } } }, after.observation_ref, completed.observation_ref), undefined);
 });

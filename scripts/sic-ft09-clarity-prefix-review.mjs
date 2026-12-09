@@ -46,15 +46,15 @@ while (sequence <= 75) {
     assert.equal(permission.admitted, true, `${current}: unchanged actual public precondition admits the command`);
     const outcome = family.after(proposal, index, pre, after, row.before.frame, row.after.frame);
     assert.notEqual(outcome.matched, false, `${current}: original public return still admits this native prefix`);
-    const recorded = family.record(pre, after, step.action, row.before.frame, row.after.frame, proposal, index, []);
+    const recorded = family.record(pre, after, step.action, row.before.frame, row.after.frame, proposal, index, row.after.frames);
     const choice = captureChoiceRationale(step.resolutionExplanation.choice, baseline.choice.capturedAt, baseline.choice.continuation);
     assert.ok(choice, `${current}: finite and temporally available explanation facts`);
-    const sourceFacts = structuredClone(choice.facts); delete sourceFacts.alignment.proof;
+    const sourceFacts = structuredClone(choice.facts); delete sourceFacts.alignment.proof; delete sourceFacts.explanationContext;
     if (sourceFacts.binary) delete sourceFacts.binary.tradeoffs;
     assert.deepEqual(sourceFacts, baseline.choice.facts, `${current}: only retained alignment provenance was added to decision facts`);
     const won = row.after.levelsCompleted > row.before.levelsCompleted;
     const reasoning = projectResolutionReasoning(row.receipt, { family: 'sic_reconcile_observed_fields',
-      resolutionEvidence: { choice, observations: [], alternatives: [] } }, won, { before: row.before.frame, after: row.after.frame });
+      resolutionEvidence: { choice, observations: [], alternatives: [] } }, won, { before: row.before.frame, after: row.after.frame, frames: row.after.frames });
     assert.ok(reasoning);
     examples.push({ sequence: current, level: baseline.level, command: step.action, criterion: choice.criterion,
       choice, expectedClause: reasoning.expected, resultClause: reasoning.finding, palette: row.before.palette,

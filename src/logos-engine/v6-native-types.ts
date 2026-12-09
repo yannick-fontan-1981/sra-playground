@@ -158,6 +158,8 @@ export type NativeReturnAnimation = (NativeAnimationWitness & {
 
 export interface NativeRecordResult extends NativeRecord {
   readonly events: readonly unknown[];
+  /** Measured return facts for explanation only. They never alter the native verdict. */
+  readonly resolutionObservation?: Readonly<Record<string, unknown>>;
   readonly resolutionCompletion?: NativeCompletionWitness;
   readonly resolutionAnimation?: NativeReturnAnimation;
   readonly resolutionFinding?: {

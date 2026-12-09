@@ -1,5 +1,5 @@
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, color, count, input, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, color, count, input, isReasoningClause, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
 import type { BinaryFieldComparison } from './binary-field-effects.ts';
 import type { FieldCorrespondence } from '../logos-engine/v6-field-constraints.ts';
 
@@ -21,6 +21,18 @@ export interface FieldTemporaryTradeoff {
   readonly restoration?: { readonly controlBox: readonly number[]; readonly from: number; readonly to: number;
     readonly affectsOnlyRestoredCell: boolean; readonly keepsNewMatches: number;
     readonly preserved: readonly { readonly box: readonly number[]; readonly to: number }[] };
+}
+
+/** A prior explanation retained only after its command was acquired. It is
+ * narrative context, never an input to field selection or effect learning. */
+export interface FieldExplanationContext {
+  readonly sourceRef: string;
+  readonly returnRef: string;
+  readonly sourceClause: Clause;
+  readonly fieldBox: readonly number[];
+  readonly alignment: { readonly shape: readonly number[]; readonly anchor: readonly number[]; readonly orientation: number;
+    readonly roles: Readonly<Record<string, boolean>>; readonly cellSize: readonly number[]; readonly pitch: readonly number[] };
+  readonly binary?: { readonly constraintCount: number; readonly selectedControls: readonly string[] };
 }
 
 export interface FieldChoiceFacts {
@@ -48,6 +60,28 @@ export interface FieldChoiceFacts {
     readonly comparison?: BinaryFieldComparison; readonly constraintCount: number; readonly mismatchesBefore: number;
     readonly mismatchesAfter: number; readonly selectedControls: readonly string[]; readonly omittedControlMismatches: number };
   readonly evidence: readonly string[];
+  readonly explanationContext?: FieldExplanationContext;
+}
+
+/** A new field, rule, unmeasured effect or changed repair plan needs a full
+ * explanation. Reuse also requires the actual earlier text and both public
+ * anchors; a bare source ID is not enough to suppress context. */
+export function fieldExplanationContext(facts: FieldChoiceFacts): FieldExplanationContext | undefined {
+  const context = facts.explanationContext, alignment = facts.alignment;
+  if (!context || !alignment || facts.expected === null && (facts.binary || facts.samples.length === 0)
+    || !isReasoningClause(context.sourceClause)
+    || !facts.evidence.includes(context.sourceRef) || !facts.evidence.includes(context.returnRef)) return;
+  const location = (ref: string) => /^(.*):epoch:(\d+):revision:(\d+):frame:[a-f0-9]+$/.exec(ref);
+  const current = location(facts.evidence[0] ?? ''), source = location(context.sourceRef), returned = location(context.returnRef);
+  if (!current || !source || !returned || source[1] !== current[1] || returned[1] !== current[1]
+    || source[2] !== current[2] || returned[2] !== current[2]
+    || Number(source[3]) >= Number(returned[3]) || Number(returned[3]) > Number(current[3])) return;
+  if (JSON.stringify(context.fieldBox) !== JSON.stringify(facts.fieldBox)
+    || !(['shape', 'anchor', 'orientation', 'roles', 'cellSize', 'pitch'] as const)
+      .every(key => JSON.stringify(context.alignment[key]) === JSON.stringify(alignment[key]))) return;
+  if (facts.binary ? !context.binary || facts.binary.constraintCount !== context.binary.constraintCount
+    || !facts.binary.selectedControls.every(control => context.binary!.selectedControls.includes(control)) : context.binary) return;
+  return context;
 }
 
 /** Expected and observed clauses share only grammar. The observation path must
@@ -83,10 +117,14 @@ function mappingClauses(facts: FieldChoiceFacts): Clause[] {
   const primary = votes.find(vote => sameBox(vote.targetBox, facts.box) && !vote.satisfied)
     ?? votes.find(vote => sameBox(vote.targetBox, facts.box)) ?? votes.find(vote => !vote.satisfied) ?? votes[0]!;
   const clauses: Clause[] = [];
-  const proof = alignment.proof;
+  const proof = alignment.proof, context = fieldExplanationContext(facts);
   const patternType = noun('pattern', { article: 'each', modifier: 'small' });
   const anchor = referenceSquare(facts, undefined, patternType);
-  if (proof) {
+  if (context) {
+    clauses.push(action(facts.binary ? 'continue' : 'use', { subject: such('SIC'),
+      object: noun(facts.binary ? 'repairPlan' : 'alignment'),
+      destination: { preposition: 'from', term: noun('explanation', { modifier: 'earlier', evidenceActionRef: context.returnRef }) } }));
+  } else if (proof) {
     clauses.push(relate('when', action('give', {
       subject: noun('comparison', { modifier: 'earlier', of: noun('pattern', { plural: true }), plural: true }),
       object: noun('fit', { modifier: 'best' }), tense: 'past' }),
@@ -95,21 +133,42 @@ function mappingClauses(facts: FieldChoiceFacts): Clause[] {
     clauses.push(action('use', { subject: noun('rule', { modifier: alignment.recalled ? 'transferred' : 'fitted' }),
       object: anchor, destination: { preposition: 'as', term: noun('colorReference', { article: 'a' }) } }));
   }
-  if (alignment.orientation >= 4) clauses.push(action('include', { subject: noun('map', { of: noun('pattern') }),
+  if (!context && alignment.orientation >= 4) clauses.push(action('include', { subject: noun('map', { of: noun('pattern') }),
     object: noun('reflection', { of: noun('axis', { modifier: 'vertical' }) }) }));
-  if (alignment.orientation % 4) clauses.push(action('include', { subject: noun('map', { of: noun('pattern') }),
+  if (!context && alignment.orientation % 4) clauses.push(action('include', { subject: noun('map', { of: noun('pattern') }),
     object: count('rotation', alignment.orientation % 4, undefined, 'quarter') }));
   const pattern = noun('pattern', { modifier: 'small', location: coordinate(primary.sourceBox) });
-  const square = noun('square', { article: 'a', ink: primary.symbolColor,
-    relativeTo: { anchor: referenceSquare(facts, primary.referenceColor, undefined, 'its'),
+  const square = noun('square', { ink: primary.symbolColor,
+    relativeTo: { anchor: referenceSquare(facts, primary.referenceColor, pattern),
       dx: primary.sampleCell[0] - primary.anchorCell[0], dy: primary.sampleCell[1] - primary.anchorCell[1], unit: 'square' } });
-  const target = noun('cell', { modifier: 'large', relativeTo: { anchor: noun('pattern', { article: 'this' }),
-    dx: primary.boardOffset[0], dy: primary.boardOffset[1], unit: 'cell' } });
-  clauses.push(relate('so', action('have', { subject: pattern, object: square }),
-    primary.sameAsReference ? action('match', { subject: target, object: color(primary.referenceColor), tense: 'must' })
-      : action('differ', { subject: target, destination: { preposition: 'from', term: color(primary.referenceColor) }, tense: 'must' }), 'comma'));
-  clauses.push(action('be', { subject: noun('cell', { location: coordinate(primary.targetBox) }), object: color(primary.actual) }));
-  if (votes.length === 2) {
+  const target = noun('cell', { ink: primary.actual, location: coordinate(primary.targetBox),
+    relativeTo: { anchor: noun('pattern', { article: 'this' }),
+      dx: primary.boardOffset[0], dy: primary.boardOffset[1], unit: 'cell' } });
+  clauses.push(action('require', { subject: square, object: target,
+    purpose: primary.sameAsReference ? action('match', { object: color(primary.referenceColor) })
+      : action('differ', { destination: { preposition: 'from', term: color(primary.referenceColor) } }) }));
+  if (votes.length > 2 && !facts.binary && votes.every(vote => sameBox(vote.targetBox, facts.box))) {
+    // Preserve the content of every distinct constraint on this cell. Repeated
+    // examples of the same relation need not repeat its whole sentence, but a
+    // required color or an already-satisfied exclusion must never disappear
+    // behind a bare count of "additional requirements".
+    const groups = new Map<string, FieldCorrespondence[]>();
+    for (const vote of votes) {
+      if (vote.sameAsReference === primary.sameAsReference && vote.referenceColor === primary.referenceColor) continue;
+      const key = JSON.stringify([vote.sameAsReference, vote.referenceColor, vote.symbolColor]);
+      groups.set(key, [...(groups.get(key) ?? []), vote]);
+    }
+    for (const group of groups.values()) {
+      const vote = group[0]!, multiple = group.length > 1;
+      const sources = foldTerms(group.map(item => coordinate(item.sourceBox)));
+      clauses.push(action('require', {
+        subject: noun('square', { ink: vote.symbolColor, ...(multiple ? { plural: true as const } : {}),
+          of: noun('pattern', { location: sources, ...(multiple ? { plural: true as const } : {}) }) }),
+        object: effectCell(facts, { box: vote.targetBox, from: vote.actual, to: vote.actual }),
+        purpose: vote.sameAsReference ? action('match', { object: color(vote.referenceColor) })
+          : action('differ', { destination: { preposition: 'from', term: color(vote.referenceColor) } }) }));
+    }
+  } else if (votes.length === 2) {
     const other = votes.find(vote => vote !== primary)!;
     clauses.push(action('require', {
       subject: noun('square', { ink: other.symbolColor, of: noun('pattern', { location: coordinate(other.sourceBox) }) }),
@@ -162,8 +221,13 @@ function selectionClause(facts: FieldChoiceFacts, selected: Term): Clause | unde
       object: noun('requirement', { article: undefined, plural: true }), destination: { preposition: 'for', term: noun('cell', { article: 'this' }) } }),
     action('give', { subject: count('pattern', otherCount), object: noun('requirement', { article: undefined, plural: true }),
       destination: { preposition: 'for', term: noun('candidate', { modifier: 'next' }) } }), 'comma'));
-  return sentences(action('select', { subject: such('SIC'), object: noun('cell', { modifier: 'leftmost' }), state: 'first',
-    destination: { preposition: 'among', term: count('cell', facts.alternatives.length + 1, undefined, 'eligible') } }),
+  const tied = 1 + facts.alternatives.filter(other => other.sources === facts.sourcePoints.length).length;
+  const mixedCounts = tied !== facts.alternatives.length + 1;
+  return sentences(...(mixedCounts ? [action('give', { subject: such('SIC'), object: noun('priority', { article: undefined }),
+    destination: { preposition: 'to', term: noun('cell', { article: undefined, plural: true, modifier: 'eligible',
+      with: noun('patternRequirement', { modifier: 'most', plural: true }) }) } })] : []),
+    action('select', { subject: such('SIC'), object: noun('cell', { modifier: 'leftmost' }), state: 'first',
+    destination: { preposition: 'among', term: count('cell', tied, undefined, mixedCounts ? 'tied' : 'eligible') } }),
     action('resolve', { subject: noun('row', { modifier: 'uppermost' }), object: noun('tie', { modifier: 'remaining', plural: true }) }));
 }
 
@@ -211,7 +275,7 @@ export function fieldChoiceRationale(facts: FieldChoiceFacts) {
     box[1] + Math.floor((box[3] - box[1] + 1) / 2) + 1, 'pixel') });
   const thisClick = noun('click', { article: 'this' });
   const goal = action(expected === null ? 'test' : 'use', { object: noun('effect', { of: click }) });
-  const correspondence = mappingClauses(facts);
+  const correspondence = mappingClauses(facts), context = fieldExplanationContext(facts);
   const preserved = action('stay', { subject: restOfField(), state: 'unchanged' });
   if (binary) {
     const clauses = [...correspondence];
@@ -253,16 +317,16 @@ export function fieldChoiceRationale(facts: FieldChoiceFacts) {
             : { origin: count('cell', binary.mismatchesBefore), destination: { preposition: 'to' as const, term: count('cell', binary.mismatchesAfter) } }) }));
       // selectedControls is the complete plan selected before this prefix. It
       // must not be presented as the number of commands still left to execute.
-      clauses.push(relate('and', action('belong', { subject: thisClick,
+      if (!context) clauses.push(relate('and', action('belong', { subject: thisClick,
         object: noun('repairPlan', { modifier: 'earlier', of: count('click', binary.selectedControls.length) }) }),
       action('satisfy', { subject: noun('plan', { article: 'this' }),
         object: count('requirement', binary.constraintCount, binary.constraintCount), tense: 'can' }), 'comma'));
       clauses.push(action('remain', { subject: count('cell', binary.omittedControlMismatches), state: 'unmatched',
         destination: { preposition: 'without', term: thisClick }, tense: 'would' }));
-      if (binary.comparison && binary.comparison.assignmentsCompared > 1) clauses.push(action('use', {
-        subject: noun('plan', { article: 'this' }), object: noun('click', { modifier: 'fewest', plural: true }),
-        destination: { preposition: 'among', term: count('combination', binary.comparison.assignmentsCompared, undefined, 'compared') } }));
     }
+    if (!context && binary.comparison && binary.comparison.assignmentsCompared > 1) clauses.push(action('use', {
+      subject: noun('plan', { article: 'this' }), object: noun('click', { modifier: 'fewest', plural: true }),
+      destination: { preposition: 'among', term: count('combination', binary.comparison.assignmentsCompared, undefined, 'compared') } }));
     const expectedClause = sentences(...fieldChangesClauses(facts, binary.changes).map(clause => check(clause, expected === null ? 'whether' : 'that')), check(preserved, 'that'));
     return choiceRationale(expected === null ? 'field.group_effect_probe' : 'field.group_repair', sentences(...clauses), argumentsUsed, evidence, { goal, expected: expectedClause });
   }
