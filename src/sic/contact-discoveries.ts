@@ -17,10 +17,10 @@ export interface ContactFinding {
   readonly hypothesis: string;
   readonly evidence: readonly { label: string; pixels: NativeRows }[];
   readonly meaning?: { kind: 'occupation'; actorInk?: number; markInk?: number }
-    | { kind: 'displacement'; objectInk?: number }
-    | { kind: 'appearance' }
+    | { kind: 'displacement'; objectInk?: number; from?: readonly [number, number]; to?: readonly [number, number] }
+    | { kind: 'appearance'; destination?: readonly [number, number] }
     | { kind: 'border'; count: number }
-    | { kind: 'destinations' };
+    | { kind: 'destinations'; ink?: number; sites?: readonly (readonly [number, number])[] };
 }
 
 export interface ContactMechanism {
@@ -217,7 +217,8 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
     const pusherSprite = cropReturn(after, origin.box, 1), pieceSprite = cropReturn(before, origin.box, 1);
     const surfaceSprite = cropReturn(before, destination.box, 1);
     const transferProof = findings.length;
-    findings.push({ meaning: { kind: 'displacement', objectInk: dominantColor(origin.previous, [floor]) },
+    findings.push({ meaning: { kind: 'displacement', objectInk: dominantColor(origin.previous, [floor]),
+      from: [origin.box[0], origin.box[1]], to: [destination.box[0], destination.box[1]] },
       observation: `Away from the actor, the ${piece} moves into a neighboring cell. A pattern appears behind it.`,
       hypothesis: 'The occupied mark may activate the distant pattern, which may act as a pusher.', evidence });
     mechanisms.push({ from: switchName, to: pusher, relation: 'Occupying the switch candidate may activate the distant pusher.', status: 'Hypothesis', proof: transferProof,
@@ -231,7 +232,7 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
       crossings.push({ surface: destination.previous[0]!, foothold: destination.box, loosePiece: origin.previous, transformed: destination.current });
       const transformedSprite = cropReturn(after, destination.box, 1);
       const proof = findings.length;
-      findings.push({ meaning: { kind: 'appearance' }, observation: 'The moved piece changes appearance on the destination surface.',
+      findings.push({ meaning: { kind: 'appearance', destination: [destination.box[0], destination.box[1]] }, observation: 'The moved piece changes appearance on the destination surface.',
         hypothesis: 'The transformed piece may serve a new function, such as providing a foothold.', evidence: evidence.slice(-2) });
       mechanisms.push({ from: surface, to: 'transformed piece', relation: 'The appearance changes on arrival. The surface may cause the transformation.', status: 'Hypothesis', proof,
         sprites: [surfaceSprite, transformedSprite] },
@@ -345,7 +346,7 @@ export function measureContactDiscoveries(before: NativeRows, after: NativeRows,
   for (const destination of outlinedDestinations(tiles.values(), floor, actor, palette)) {
     const { label, distances, boxes } = destination;
     destinations.push({ ...destination, proof: findings.length });
-    findings.push({ meaning: { kind: 'destinations' }, observation: `Two matching ${label} are ${distances.join(' and ')} cells away by grid distance.`,
+    findings.push({ meaning: { kind: 'destinations', sites: boxes.map(box => [box[0], box[1]]) }, observation: `Two matching ${label} are ${distances.join(' and ')} cells away by grid distance.`,
       hypothesis: 'Possible level destinations. Verify access and whether occupation advances the game.',
       evidence: boxes.map(box => ({ label: `Outline (${position(box).join(', ')})`, pixels: cropReturn(after, box, 1) })) });
   }

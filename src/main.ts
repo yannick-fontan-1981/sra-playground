@@ -2002,7 +2002,7 @@ app.innerHTML = `
               </div>
               <div id="sic-future-pane" role="tabpanel" aria-labelledby="sic-future-tab" tabindex="0"><div id="sic-future"></div></div>
               <div id="sic-summary-pane" role="tabpanel" aria-labelledby="sic-summary-tab" tabindex="0" hidden>
-                <p data-sic-summary-pending role="status" hidden>Adding the latest action returns to the summary.</p>
+                <p data-sic-summary-pending role="status" hidden>Resolution summary updates pending</p>
                 <div data-sic-summary-content></div>
               </div>
             </section>
