@@ -195,6 +195,12 @@ export interface CoupledChoiceFacts {
   select?: 'obstacle' | 'pair'; selectedObstacle?: boolean; knownSelection?: boolean; parking?: number; stoppedMember?: number;
   crossing?: number; changed?: number; intendedOpen?: boolean; holder?: number; knownGate?: boolean;
   field?: unknown; alternatives?: unknown;
+  passageDependency?: {
+    kind: 'crossing'; plate: NativePoint; gate: NativePoint; member: number; commands: number;
+  } | {
+    kind: 'release'; plate: NativePoint; member: number; meeting: NativePoint;
+    unusedUntil: 'reopening' | 'meeting'; commands: number;
+  };
 }
 export function coupledChoiceRationale(facts: CoupledChoiceFacts, evidence: readonly string[]) {
   let clause: Clause, criterion: string;
@@ -225,8 +231,21 @@ export function coupledChoiceRationale(facts: CoupledChoiceFacts, evidence: read
       action('supply', { subject: noun('passage'), object: noun('route', { modifier: 'available' }), purpose: action('reach', { object: noun('piece', { modifier: 'other' }) }) }));
   } else if (facts.changed !== undefined) {
     criterion = facts.intendedOpen ? 'coupled.open_required_passage' : 'coupled.release_plate_after_crossing';
-    clause = relate('so', action('require', { subject: noun('route', { modifier: 'modeled' }), object: noun('change', { of: noun('occupancy', { of: noun('plate') }) }) }),
-      action(facts.intendedOpen ? 'open' : 'close', { subject: noun('change', { of: noun('occupancy') }), object: noun('passage'), tense: facts.knownGate ? 'can' : 'may' }));
+    const dependency = facts.passageDependency;
+    if (!dependency || facts.intendedOpen !== (dependency.kind === 'crossing')) return undefined;
+    clause = dependency.kind === 'crossing' ? relate('so',
+      action('require', { subject: noun('crossing', { modifier: 'projected', of: noun('piece', { modifier: 'other' }) }),
+        object: noun('passage', { location: cell(dependency.gate) }), destination: { preposition: 'after', term: count('command', dependency.commands) } }),
+      action('open', { subject: noun('occupancy', { of: noun('plate', { location: cell(dependency.plate) }) }),
+        object: noun('passage', { location: cell(dependency.gate) }), tense: facts.knownGate ? 'can' : 'may' }))
+      : all([
+        action('require', { subject: noun('meeting', { modifier: 'projected', location: cell(dependency.meeting) }),
+          object: noun('departure', { of: noun('piece', { modifier: 'held' }), location: cell(dependency.plate) }) }),
+        action('use', { subject: noun('suffix', { modifier: 'retained' }), object: noun('passage'), negative: true,
+          destination: { preposition: 'before', term: noun(dependency.unusedUntil === 'meeting' ? 'meeting' : 'opening', { modifier: 'next' }) } }),
+        action('release', { subject: noun('piece', { modifier: 'held' }), object: noun('plate', { location: cell(dependency.plate) }), tense: 'may',
+          purpose: action('reach', { object: noun('meeting', { modifier: 'projected', location: cell(dependency.meeting) }) }) }),
+      ]);
   } else {
     criterion = facts.gapAfter === 0 ? 'coupled.reach_common_position' : facts.gapAfter !== undefined && facts.gapBefore !== undefined && facts.gapAfter < facts.gapBefore
       ? 'coupled.reduce_measured_spacing' : 'coupled.reposition_for_later_approach';
@@ -250,9 +269,16 @@ export interface GaugeChoiceFacts {
   move?: unknown; route: unknown; remaining: number; retained?: boolean; blocked: readonly string[];
   operation?: string; directionKnown?: boolean; hypothesis?: number; opposite?: unknown; receivers?: readonly number[];
   reopensTarget?: boolean; restoresTarget?: boolean; target?: unknown; targets?: unknown; alternatives?: unknown;
+  projectionModel?: unknown; projectionState?: unknown;
+  markerDependency?: {
+    before: NativePoint; after: NativePoint; target: NativePoint; without: NativePoint;
+    requiredShift: NativePoint; suppliedShift: NativePoint;
+    omission: 'misaligned' | 'divider' | 'field' | 'length' | 'overlap' | 'obstacle' | 'marker_support'; blockedAfter?: number;
+    conditional?: boolean; operation?: 'extend' | 'retract' | 'turn';
+  };
 }
 export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly string[]) {
-  let clause: Clause, criterion: string;
+  let clause: Clause | undefined, criterion: string;
   if (facts.kind === 'measure') {
     criterion = facts.ineffective === null ? 'gauges.first_color_matched_control' : 'gauges.other_control_after_no_effect';
     clause = facts.ineffective === null ? relate('so', action('match', { subject: count('control', 2), object: noun('color', { of: noun('bar') }) }),
@@ -277,9 +303,29 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
         action('restore', { subject: noun('move', { modifier: 'modeled' }), object: noun('alignment', { modifier: 'earlier' }) }))
         : facts.receivers?.length ? relate('and', action('affect', { subject: noun('control', { modifier: 'shared' }), object: count('bar', facts.receivers.length) }),
           action('preserve', { subject: noun('press', { modifier: 'modeled' }), object: noun('clearance', { of: noun('bar', { plural: true }) }) }))
-          : facts.target ? action('preserve', { subject: noun('route', { modifier: 'modeled' }), object: noun('clearance'), purpose: action('align', { object: noun('mark') }) })
+          : facts.target ? (() => {
+            const dependency = facts.markerDependency;
+            if (!dependency) return undefined;
+            const requirement = action('require', { subject: noun('alignment', { location: cell(dependency.target) }),
+              object: pair(count('pixel', dependency.requiredShift[0], undefined, 'horizontal'), count('pixel', dependency.requiredShift[1], undefined, 'vertical')) });
+            const contribution = action('supply', { subject: noun('effect', { modifier: dependency.conditional ? 'projected' : 'measured', of: noun('press') }),
+              object: pair(count('pixel', dependency.suppliedShift[0], undefined, 'horizontal'), count('pixel', dependency.suppliedShift[1], undefined, 'vertical')), tense: dependency.conditional ? 'may' : 'can' });
+            const consequence = dependency.omission === 'misaligned'
+              ? action('leave', { subject: noun('suffix', { modifier: 'retained' }), object: noun('mark'),
+                location: cell(dependency.without),
+                destination: { preposition: 'without', term: noun('press', { modifier: 'current' }) }, tense: 'may' })
+              : action('predict', { subject: noun('model'), object: noun('obstruction', { of: noun(dependency.omission === 'length' ? 'length' : dependency.omission === 'field' ? 'field'
+                : dependency.omission === 'overlap' ? 'overlap' : dependency.omission === 'obstacle' ? 'obstacle' : dependency.omission === 'marker_support' ? 'support' : 'separator') }),
+                extent: count('press', dependency.blockedAfter ?? 0),
+                destination: { preposition: 'without', term: noun('press', { modifier: 'current' }) } });
+            return all([requirement, ...(dependency.operation === 'turn' ? [
+              action('change', { subject: noun('rotation', { modifier: dependency.conditional ? 'projected' : 'measured' }),
+                object: noun('direction', { of: noun('extension', { modifier: 'later' }) }), tense: dependency.conditional ? 'may' : 'can' }),
+            ] : dependency.suppliedShift.some(Boolean) ? [contribution] : []), consequence]);
+          })()
             : relate('so', action('block', { subject: noun('bar', { modifier: 'selected' }), object: noun('route', { of: noun('bar', { modifier: 'marked' }) }) }),
               action('supply', { subject: noun('movement'), object: noun('clearance', { modifier: 'required' }) }));
+    if (!clause) return undefined;
     clause = relate('and', clause, action('require', { subject: noun('route', { modifier: facts.retained ? 'retained' : 'selected' }), object: count('press', facts.remaining, undefined, 'remaining') }));
   }
   return choiceRationale(criterion, clause, { ...facts }, evidence);
@@ -370,6 +416,20 @@ export interface ContactChoiceFacts {
   automatic?: number; payload?: boolean; carrier?: boolean; timed?: boolean; pendingRhythms?: number; stationary?: boolean;
   milestone?: 'selection' | 'contact' | 'automatic' | 'goal'; movesToMilestone?: number;
   before: unknown; expected: unknown; plan: unknown; controls: unknown; targets: unknown; remaining: number; model: unknown;
+  dependency?: {
+    kind: 'contact'; subject: number; stance: NativePoint; contributor: number; contactFrom: NativePoint;
+    landing: NativePoint; commands: number;
+  } | {
+    kind: 'clearance'; subject: number; stance: NativePoint; contributor: number;
+    vacated: NativePoint; needed: NativePoint; commands: number;
+  } | {
+    kind: 'fit'; subject: number; from: NativePoint; to: NativePoint; target: NativePoint;
+    distanceBefore: number; distanceAfter: number; fittedOthers: number;
+  };
+  extensionWindow?: {
+    source: number; at: NativePoint; period: number; phase: number; extensionAfter: number;
+    arrivalAfter: number; stance: NativePoint; landing: NativePoint; reach: number;
+  };
 }
 export function contactChoiceRationale(facts: ContactChoiceFacts, evidence: readonly string[]) {
   let clause: Clause, criterion: string;
@@ -397,13 +457,44 @@ export function contactChoiceRationale(facts: ContactChoiceFacts, evidence: read
   } else {
     criterion = facts.milestone === 'contact' ? 'contacts.prepare_reachable_transfer' : facts.milestone === 'selection' ? 'contacts.park_before_selection'
       : facts.milestone === 'automatic' ? 'contacts.approach_extension_window' : 'contacts.follow_complete_fitting_route';
-    clause = facts.milestone === 'contact' ? relate('so', action('block', { subject: noun('separator'), object: noun('route', { of: noun('piece', { modifier: 'other' }) }) }),
+    if (facts.milestone === 'automatic') {
+      const window = facts.extensionWindow;
+      if (!window) return undefined;
+      clause = all([
+        action('repeat', { subject: noun('extension', { of: noun('front', { location: pixel(window.at) }) }),
+          destination: { preposition: 'every', term: count('command', window.period) } }),
+        action('follow', { subject: noun('observation', { modifier: 'current' }), object: count('command', window.phase),
+          destination: { preposition: 'within', term: noun('cycle', { modifier: 'measured' }) } }),
+        action('predict', { subject: noun('cycle', { modifier: 'measured' }), object: noun('extension'),
+          destination: { preposition: 'after', term: count('command', window.extensionAfter) } }),
+        action('reach', { subject: noun('approach', { modifier: 'projected' }), object: noun('position', { location: pixel(window.stance) }),
+          destination: { preposition: 'after', term: count('command', window.arrivalAfter) }, tense: 'can' }),
+        action('carry', { subject: noun('extension', { of: count('cell', window.reach) }), object: noun('piece', { modifier: 'controlled' }),
+          destination: { preposition: 'to', term: pixel(window.landing) }, tense: 'may' }),
+      ]);
+    } else if (facts.milestone !== 'contact') {
+      const dependency = facts.dependency;
+      if (!dependency) return undefined;
+      clause = dependency.kind === 'contact' ? relate('so',
+        action('require', { subject: noun('contact', { modifier: 'projected', location: pixel(dependency.contactFrom) }),
+          object: noun('piece', { modifier: 'receiving', location: pixel(dependency.stance) }),
+          purpose: action('transfer', { object: noun('piece'), destination: { preposition: 'to', term: pixel(dependency.landing) }, tense: 'may' }) }),
+        action('prepare', { subject: noun('placement'), object: noun('recipient', { location: pixel(dependency.stance) }),
+          destination: { preposition: 'before', term: noun('selection', { modifier: 'next' }) }, tense: 'can' }))
+        : dependency.kind === 'clearance' ? relate('so', relate('and',
+          action('occupy', { subject: noun('piece', { modifier: 'selected' }), object: noun('cell', { location: pixel(dependency.vacated) }) }),
+          action('block', { subject: noun('footprint', { modifier: 'current' }), object: noun('placement', { modifier: 'required', of: noun('piece', { modifier: 'other' }), location: pixel(dependency.needed) }) })),
+          relate('and', action('clear', { subject: noun('placement', { location: pixel(dependency.stance) }), object: noun('passage'), tense: 'can' }),
+            action('move', { subject: noun('piece', { modifier: 'other' }), destination: { preposition: 'to', term: pixel(dependency.needed) }, tense: 'can' })))
+          : all([
+            action('lack', { subject: noun('opening', { modifier: 'matching', location: pixel(dependency.target) }), object: noun('piece', { modifier: 'selected' }) }),
+            action('reduce', { subject: noun('movement', { modifier: 'projected' }), object: noun('distance', { of: noun('alignment') }),
+              origin: count('pixel', dependency.distanceBefore), destination: { preposition: 'to', term: count('pixel', dependency.distanceAfter) }, tense: facts.known ? 'can' : 'may' }),
+            ...(dependency.fittedOthers > 0 ? [action('preserve', { subject: noun('movement', { modifier: 'projected' }), object: count('placement', dependency.fittedOthers, undefined, 'matching') })] : []),
+          ]);
+    } else clause = relate('so', action('block', { subject: noun('separator'), object: noun('route', { of: noun('piece', { modifier: 'other' }) }) }),
       action('supply', { subject: noun('approach'), object: noun('access', { of: noun('contact', { modifier: facts.known ? 'observed' : 'untested' }) }) }))
-      : facts.milestone === 'selection' ? action('preserve', { subject: noun('placement', { modifier: 'planned' }), object: noun('access', { of: noun('piece', { modifier: 'other' }) }),
-        destination: { preposition: 'before', term: noun('selection', { modifier: 'next' }) } })
-        : facts.milestone === 'automatic' ? action('synchronize', { subject: noun('approach'), object: noun('arrival'), destination: { preposition: 'with', term: noun('extension', { modifier: 'measured' }) } })
-          : relate('and', action('fit', { subject: noun('route', { modifier: 'modeled' }), object: noun('piece', { plural: true }), destination: { preposition: 'into', term: noun('opening', { modifier: 'matching', plural: true }) } }),
-            action('preserve', { subject: noun('step', { modifier: 'selected' }), object: noun('access', { modifier: 'remaining' }) }));
+      ;
   }
   return choiceRationale(criterion, clause, { ...facts }, evidence);
 }

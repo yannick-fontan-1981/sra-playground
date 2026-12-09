@@ -417,7 +417,7 @@ test('the board that motivated the winning command survives a direct level chang
   assert.match(step()?.result ?? '', /only returned image shows the next level/i);
   assert.equal(isCompletionProof(step()?.proof?.label), false);
   assert.deepEqual(step()?.decisionBoard, {
-    rows: [[0, 0, 0, 7, 5, 0, 0, 0]],
+    rows: [[0, 0, 0, 7, 5, 0, 0, 0]], origin: [3, 0],
     focus: [{ label: 'Piece', box: [3, 0, 3, 0] }, { label: 'Destination', box: [4, 0, 4, 0] }],
   });
   history.recordEffects(sessionId, [{ level: 1, action, effect: 'The piece reached the destination.',
@@ -452,7 +452,7 @@ test('a recorded reference board is still available when reviewing an earlier co
     return review?.decisionBoard;
   };
   assert.deepEqual(captureReference(true), {
-    rows: [[2, 1, 7, 0]], focus: [{ label: 'Matching marker on the chart', box: [2, 0, 2, 0] }],
+    rows: [[2, 1, 7, 0]], origin: [0, 0], focus: [{ label: 'Matching marker on the chart', box: [2, 0, 2, 0] }],
   });
   assert.equal(captureReference(false), undefined);
 });

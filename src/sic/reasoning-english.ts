@@ -75,6 +75,7 @@ const nouns = {
 } as const;
 
 const verbs = {
+  anchor: ['anchor', 'anchors', 'anchored'],
   increase: ['increase', 'increases', 'increased'], tie: ['tie', 'ties', 'tied'],
   limit: ['limit', 'limits', 'limited'],
   include: ['include', 'includes', 'included'],

@@ -3,8 +3,10 @@ import type { ContactFinding } from './contact-discoveries.ts';
 import { measureContactMotion, type ContactMotion } from './contact-motion.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { NativeResolution } from './native-resolution.ts';
-import { action, check, count, input, noun, pair, reference, relate, site, such, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, count, input, noun, pair, reference, relate, sentences, site, such, type Clause, type Term } from './reasoning-english.ts';
 import { choiceCommandGoal, choiceReasonClause } from './choice-rationale.ts';
+import { fieldChangeClause, type FieldChoiceFacts } from './choice-field-rationale.ts';
+import { followsBinaryEffect, type FieldChange } from './binary-field-effects.ts';
 
 type Evidence = NonNullable<NativeResolution['resolutionEvidence']>;
 type NativeOutcome = NonNullable<NativeResolution['outcome']>;
@@ -278,12 +280,41 @@ function contextFinding(plan: NativeResolution | null, outcome: NativeOutcome) {
     ? arrival(noun('actor', { ink: plan?.reasoningContext?.actorInk }), site(point[0] + 1, point[1] + 1)) : undefined;
 }
 
+function observedFieldReturn(plan: NativeResolution | null, receipt: DirectionalReturn, won: boolean,
+  boards?: { readonly before: NativeRows; readonly after: NativeRows }): Clause | undefined {
+  const choice = plan?.resolutionEvidence?.choice;
+  if (won || !boards || !choice?.criterion.startsWith('field.')) return;
+  const facts = choice.facts as unknown as FieldChoiceFacts;
+  const box = (value: unknown): value is readonly [number, number, number, number] => Array.isArray(value)
+    && value.length === 4 && value.every(Number.isSafeInteger);
+  if (!box(facts.fieldBox) || !box(facts.box)) return;
+  const changes: FieldChange[] = [];
+  if (facts.binary) {
+    for (const change of facts.binary.changes) {
+      if (!box(change.box) || !Number.isSafeInteger(change.from) || !Number.isSafeInteger(change.to)) return;
+      changes.push({ box: [...change.box], from: change.from, to: change.to });
+    }
+  } else {
+    const [l, t, r, b] = facts.box, to = boards.after[t]?.[l];
+    if (to === undefined || !boards.after.slice(t, b + 1).every(row => row.slice(l, r + 1).every(value => value === to))) return;
+    changes.push({ box: [...facts.box], from: facts.actual, to });
+  }
+  if (!changes.length) return;
+  const carriersExist = changes.every(({ box: [l, t, r, b], from }) =>
+    boards.before.slice(t, b + 1).some(row => row.slice(l, r + 1).includes(from)));
+  const matched = carriersExist && followsBinaryEffect(facts.fieldBox, changes, boards.before, boards.after);
+  if (!matched) return action('match', { subject: noun('return', { of: input(receipt.command, receipt.clickPosition) }),
+    object: noun('footprint', { modifier: 'predicted' }), negative: true, tense: 'past' });
+  return sentences(...changes.map(change => fieldChangeClause(change, 'past')),
+    action('stay', { subject: noun('field', { modifier: 'remaining' }), state: 'unchanged', tense: 'past' }));
+}
+
 export function projectResolutionReasoning(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean,
   boards?: { readonly before: NativeRows; readonly after: NativeRows }): ResolutionReasoning | undefined {
   const legacy = projectLegacyResolutionReasoning(receipt, plan, won, boards);
   const choice = plan?.resolutionEvidence?.choice;
   if (!choice) return legacy;
-  const finding = legacy?.finding ?? observedBoardClause(receipt, won);
+  const finding = observedFieldReturn(plan, receipt, won, boards) ?? legacy?.finding ?? observedBoardClause(receipt, won);
   return {
     goal: choice.goal ?? legacy?.goal ?? choiceCommandGoal(receipt.command, receipt.clickPosition),
     why: choiceReasonClause(choice), expected: choice.expected ?? legacy?.expected,

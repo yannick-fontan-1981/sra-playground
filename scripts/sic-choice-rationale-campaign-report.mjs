@@ -308,7 +308,7 @@ function markdown(report) {
       `- \`${gap.gate}\`${gap.games?.length ? `: ${gap.games.join(', ')}` : ''}`).join('\n') : 'All required qualification gates passed.', '',
     `Frozen-source SIC continuity: ${report.validation.continuity}.`, '',
     '## Timing', '',
-    `Peak overlapping replay lots: ${report.timing.peakLots}. Cumulative replay duration: ${report.timing.cumulativeReplaySeconds.toFixed(3)} seconds.`,
+    `Peak candidate replay lots: ${report.timing.peakLotsBySide.candidate}. Peak retained baseline replay lots: ${report.timing.peakLotsBySide.baseline}. Cumulative retained replay duration: ${report.timing.cumulativeReplaySeconds.toFixed(3)} seconds.`,
     `Retained baseline replay time: ${report.timing.replaySecondsBySide.baseline.toFixed(3)} seconds. Candidate replay time: ${report.timing.replaySecondsBySide.candidate.toFixed(3)} seconds. Historical baseline execution is not new candidate compute.`,
     `From manifest generation to this final aggregation check: ${report.timing.manifestToFinalCheckSeconds.toFixed(3)} seconds. GitHub checkout/setup before manifest generation is outside this interval.`, '',
     '## Examples', '',
@@ -412,6 +412,10 @@ export async function buildCampaignReport(input, output, attempt, expectedSource
     behavior: { changedGames: games.filter(game => game.comparison.comparable && !game.comparison.trajectoryUnchanged).map(game => game.code),
       incomparableGames: games.filter(game => !game.comparison.comparable).map(game => game.code) },
     timing: { peakLots: simultaneousLots(timing),
+      peakLotsBySide: Object.fromEntries(['baseline', 'candidate'].map(side => [side,
+        simultaneousLots(timing.flatMap(lot => lot.sides[side] ? [{
+          start: Date.parse(lot.sides[side].startedAt), end: Date.parse(lot.sides[side].finishedAt),
+        }] : []))])),
       replaySecondsBySide: Object.fromEntries(['baseline', 'candidate'].map(side => [side, timing.reduce((sum, lot) => {
         const receipt = lot.sides[side];
         return sum + (receipt ? Math.max(0, Date.parse(receipt.finishedAt) - Date.parse(receipt.startedAt)) : 0);

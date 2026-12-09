@@ -32,7 +32,7 @@ export interface ResolutionStep {
   readonly expected?: string;
   readonly plannedTest?: ResolutionEvidence['plannedTest'];
   readonly projectedPaths?: ResolutionEvidence['projectedPaths'];
-  readonly decisionBoard?: { readonly rows: NativeRows; readonly focus: NonNullable<ResolutionEvidence['boardFocus']> };
+  readonly decisionBoard?: { readonly rows: NativeRows; readonly origin?: readonly [number, number]; readonly focus: NonNullable<ResolutionEvidence['boardFocus']> };
   readonly measurement?: boolean;
   readonly evidence?: ResolutionEvidence['observations'];
   readonly revision?: ResolutionEvidence['revision'];
@@ -457,7 +457,7 @@ function captureDecisionBoard(rows: NativeRows, supplied: NonNullable<Resolution
   const window: NativeBox = [Math.max(l - 3, 0), Math.max(t - 3, 0), Math.min(r + 3, width - 1), Math.min(b + 3, rows.length - 1)];
   if (rows.slice(window[1], window[3] + 1).some(row => row.length <= window[2])) return;
   const [left, top] = window;
-  return { rows: cropReturn(rows, window, 1), focus: focus.map(({ label, box: [x, y, endX, endY] }) => ({
+  return { rows: cropReturn(rows, window, 1), origin: [left, top], focus: focus.map(({ label, box: [x, y, endX, endY] }) => ({
     label, box: [x - left, y - top, endX - left, endY - top],
   })) };
 }

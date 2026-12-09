@@ -2,7 +2,8 @@ import { acceptsConstraint, fieldConstraints, type ConstraintTable, type Measure
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 
 type Rule = Parameters<typeof fieldConstraints>[1];
-type Control = { address: string; point: NativePoint; box: NativeBox; value: number; marked: boolean; offsets?: NativePoint[] };
+type Control = { address: string; point: NativePoint; box: NativeBox; value: number; marked: boolean; offsets?: NativePoint[];
+  mark?: { ink: number; glyph: number[][] } };
 export type FieldChange = { box: NativeBox; from: number; to: number };
 export type BinaryField = { controls: Control[]; constraints: ConstraintTable; colors: [number, number]; pitch: NativePoint };
 export type BinaryFieldComparison = { freeDimensions: number; assignmentsCompared: number; selectedClicks: number;
@@ -17,7 +18,7 @@ function readMark(glyph: number[][] | undefined) {
   if (a !== value || c !== value || g !== value || i !== value) return undefined;
   const offsets = orthogonal.filter(([x, y]) => glyph[y + 1]![x + 1] !== value);
   const ink = new Set(offsets.map(([x, y]) => glyph[y + 1]![x + 1]));
-  return ink.size === 1 ? { value: value!, offsets } : undefined;
+  return ink.size === 1 ? { value: value!, offsets, ink: [...ink][0]! } : undefined;
 }
 
 export function binaryEffectClass(control: Control) {
@@ -52,7 +53,7 @@ export function readBinaryField(field: MeasuredField, rule: Rule): BinaryField |
     const [x, y] = address.split(',').map(Number) as [number, number];
     const [w, h] = field.size, marked = tile.value === undefined;
     controls.push({ address, point: [x, y], box: [x, y, x + w - 1, y + h - 1], value, marked,
-      ...(mark ? { offsets: mark.offsets } : {}) });
+      ...(mark ? { offsets: mark.offsets, mark: { ink: mark.ink, glyph: tile.glyph! } } : {}) });
     values.add(value);
     if (marked) decoded.set(address, { value });
   }

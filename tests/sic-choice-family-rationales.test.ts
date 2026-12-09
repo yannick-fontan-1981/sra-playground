@@ -5,14 +5,23 @@ import { columnChoiceRationale, controlComparisonRationale, feedbackChoiceRation
 import { chooseLineDrop } from '../src/sic/column-alignment-plan.ts';
 import { captureChoiceRationale, type ChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
+import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
 
 const earlier = 'choice-test:epoch:1:revision:2:frame:abcdef01';
 const current = 'choice-test:epoch:1:revision:4:frame:abcdef02';
 const evidence = [current, earlier];
 const palette = ['#000000', '#ff0000', '#00ff00', '#0000ff', '#ffff00'];
-const sentence = (choice: ChoiceRationale) => renderSentence(choice.clause, palette);
 const captured = (choice: ChoiceRationale) => captureChoiceRationale(choice,
   { observationRef: current, sequence: 3, level: 1, stepIndex: 0 });
+const sentence = (choice: ChoiceRationale | undefined) => {
+  assert.ok(choice);
+  const certificate = captured(choice);
+  assert.ok(certificate);
+  const actual = resolutionSentence(choice.clause, palette, certificate);
+  assert.equal(actual, renderSentence(choice.clause, palette), 'The final Resolution Summary admits the captured source clause.');
+  assert.ok(actual);
+  return actual;
+};
 
 test('a change in who occupies the same line changes completion into prevention', () => {
   const board = Array.from({ length: 6 }, () => Array(7).fill(0));

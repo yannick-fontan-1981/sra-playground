@@ -1,4 +1,5 @@
 import type { AgentAction } from '../runtime/contracts.ts';
+import type { FieldCorrespondence } from '../logos-engine/v6-field-constraints.ts';
 import type { NativeClickReturn } from '../logos-engine/v6-native-click-return.ts';
 import type { NativeBox, NativePoint, NativeProjectedMove, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
@@ -9,7 +10,7 @@ import stckTowerEffects from './stck-tower-effects.json';
 import { compareDirectionTargets, summarizeDirections, type DirectionalReturn } from './directional-return.ts';
 import { controlHoldingClause, controlHoldingSentence } from './control-language-en.ts';
 import { proposeFrameRoles } from './frame-role-hypotheses.ts';
-import { findVisibleDestinations, openContactName, openContactProfile, type DiscoveryTrial } from './contact-discoveries.ts';
+import { colorName, findVisibleDestinations, openContactName, openContactProfile, type DiscoveryTrial } from './contact-discoveries.ts';
 import { evaluateCrossingHypothesis } from './crossing-hypothesis.ts';
 import { isCompletionProof, recordedExplorationOutcome, resolutionExperiments, type ResolutionLevel, type ResolutionStep } from './resolution-summary.ts';
 import { action, count, noun, type Clause } from './reasoning-english.ts';
@@ -3021,6 +3022,50 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         detail.open = expanded.get(detail.dataset.sicPhase) ?? !phase.proof;
         caption.textContent = 'Board used to choose this move';
         detail.append(caption, renderFocusedFrames([['Board before the command', phase.decisionBoard.rows]], phase.decisionBoard.focus, palette));
+        row.append(detail);
+      }
+      const correspondences = phase.choice?.facts.correspondences;
+      if (Array.isArray(correspondences) && correspondences.length && phase.decisionBoard) {
+        const votes = correspondences as readonly FieldCorrespondence[];
+        const detail = document.createElement('details'), caption = document.createElement('summary');
+        detail.dataset.sicPhase = `${level.level}:${phase.action}:correspondences`;
+        detail.open = expanded.get(detail.dataset.sicPhase) ?? false;
+        caption.textContent = 'Pattern, anchor and correspondences';
+        detail.append(caption);
+        const patterns = new Map<string, FieldCorrespondence>();
+        for (const vote of votes) patterns.set(vote.sourceBox.join(','), vote);
+        for (const vote of patterns.values()) {
+          detail.append(renderFocusedFrames([[`Reference pattern at pixel (${vote.sourceBox[0] + 1}, ${vote.sourceBox[1] + 1})`, vote.glyph]],
+            [{ label: `Anchor · ${colorName(vote.referenceColor, palette)}`, box: [...vote.anchorCell, ...vote.anchorCell] }], palette));
+        }
+        const table = document.createElement('table'), header = document.createElement('tr');
+        table.className = 'sic-correspondence-table';
+        for (const title of ['Pattern', 'Symbol', 'Relation to anchor', 'Corresponding field cell', 'Before action']) {
+          const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = title; header.append(cell);
+        }
+        const head = document.createElement('thead'), body = document.createElement('tbody');
+        head.append(header); table.append(head, body);
+        for (const vote of votes) {
+          const row = document.createElement('tr');
+          const values = [`(${vote.sourceBox[0] + 1}, ${vote.sourceBox[1] + 1})`,
+            `${colorName(vote.symbolColor, palette)} · (${vote.sampleCell[0] + 1}, ${vote.sampleCell[1] + 1})`,
+            `${vote.sameAsReference ? 'Same as' : 'Different from'} ${colorName(vote.referenceColor, palette)}`,
+            `(${vote.targetBox[0] + 1}, ${vote.targetBox[1] + 1})`,
+            `${colorName(vote.actual, palette)} · ${vote.satisfied ? 'matched' : 'mismatched'}`];
+          for (const value of values) { const cell = document.createElement('td'); cell.textContent = value; row.append(cell); }
+          body.append(row);
+        }
+        detail.append(table);
+        const origin = phase.decisionBoard.origin;
+        if (origin) {
+          const translate = (box: NativeBox): NativeBox => [box[0] - origin[0], box[1] - origin[1], box[2] - origin[0], box[3] - origin[1]];
+          const focused = votes.flatMap((vote, index) => [
+            { label: `Anchor ${index + 1}`, box: translate(vote.anchorBox) },
+            { label: `Symbol ${index + 1}`, box: translate(vote.sampleBox) },
+            { label: `Field cell ${index + 1}`, box: translate(vote.targetBox) },
+          ]);
+          detail.append(renderFocusedFrames([['Correspondences before the command', phase.decisionBoard.rows]], focused, palette));
+        }
         row.append(detail);
       }
       const revision = phase.revision;

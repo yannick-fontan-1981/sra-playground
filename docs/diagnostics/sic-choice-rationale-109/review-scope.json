@@ -6969,7 +6969,7 @@
           "symbol": "decision-time choice producer"
         }
       ],
-      "decisivePremise": "Missing rhythm observations, predicted extension, selection needed by the next leg, separator obstruction and measured or untested contact transfer.",
+      "decisivePremise": "The measured cycle/phase predicts the retained extension command. The selected approach reaches the preceding stance at the recorded earlier command count. A mismatched phase removes the window certificate.",
       "epistemicStatus": "Observed prerequisites and earlier returns remain facts; projected paths/physical effects remain modeled or may/can hypotheses. Continuation requires a captured prior return.",
       "evidence": "Current observationRef plus the producer-retained prior effect/role/continuation references. The auditor independently rejects future, foreign or absent references.",
       "consumedFields": [
@@ -6983,7 +6983,8 @@
         "carrier",
         "payload",
         "known",
-        "milestone"
+        "milestone",
+        "extensionWindow"
       ],
       "sourceConditions": [
         [
@@ -6999,9 +7000,9 @@
       "tests": [
         {
           "path": "tests/sic-choice-route-rationales.test.ts",
-          "name": "contact routes distinguish unmeasured rhythms, required transfer and periodic carrying",
-          "causalFactChanged": "A front cycle changes from unmeasured to known, or an untested transfer gains an earlier confirming return.",
-          "expectedReasonChange": "Observation of the rhythm becomes timed carrying; transfer stays hypothetical until its prior effect is established."
+          "name": "a periodic approach binds the retained arrival to the measured phase and extension command",
+          "causalFactChanged": "Change or remove the concrete retained consumer, timing premise, compatible target or measured contribution.",
+          "expectedReasonChange": "The causal dependency changes in the captured Resolution Summary sentence, or no certificate is produced when the changed facts no longer establish it."
         }
       ],
       "familyCounterexamples": [
@@ -7014,7 +7015,7 @@
       ],
       "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/route-criteria-review.md",
       "semanticReviewDocument": "docs/diagnostics/sic-choice-rationale-109/scope-semantic-review.md",
-      "status": "pending_action_review",
+      "status": "pending_post_b_source_replay",
       "candidateAActionCountInReview": 3,
       "exactCriterionUnitCaseCount": 1,
       "variants": [
@@ -7105,7 +7106,7 @@
             ]
           },
           "remainingReview": [
-            "The sentence does not yet expose the retained arrival and extension times that justify synchronization."
+            "Historical candidate A/B wording cannot qualify this revised source. Read the new receipt and exact final sentence on a frozen subsequent replay; confirm its dependency and chronological evidence."
           ],
           "additionalActionReviews": [
             {
@@ -7198,10 +7199,38 @@
             }
           ],
           "remainingReview": [
-            "Read a retained action with these branch facts; verify that its selection premise and epistemic status agree with the source."
+            "Historical candidate A/B wording cannot qualify this revised source. Read the new receipt and exact final sentence on a frozen subsequent replay; confirm its dependency and chronological evidence."
+          ]
+        },
+        {
+          "id": "post-b-measured-window",
+          "when": "{\"path\":\"extensionWindow.period\",\"gt\":0}",
+          "match": {
+            "path": "extensionWindow.period",
+            "gt": 0
+          },
+          "reviewed": false,
+          "sourceAndCounterexampleReviewed": true,
+          "tests": [
+            {
+              "path": "tests/sic-choice-route-rationales.test.ts",
+              "name": "a periodic approach binds the retained arrival to the measured phase and extension command",
+              "causalFactChanged": "Change or remove the concrete retained consumer, timing premise, compatible target or measured contribution.",
+              "expectedReasonChange": "The causal dependency changes in the captured Resolution Summary sentence, or no certificate is produced when the changed facts no longer establish it."
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": [
+            "Source/counterexample checked locally only. A native replay from a frozen SHA containing this source change must supply the exact clause, fact variant, acquired references and outcome before admission."
           ]
         }
-      ]
+      ],
+      "sourceCorrection": {
+        "afterSourceSha": "97d663a4b4cf4d57d5f3b48d1db9785eeda5af57",
+        "afterRunId": 48309172103,
+        "replayRequired": true,
+        "nature": "decision-time provenance and rendering only; selected operations and search order unchanged"
+      }
     },
     {
       "criterion": "contacts.fit_shaped_payload",
@@ -7450,7 +7479,7 @@
           "symbol": "decision-time choice producer"
         }
       ],
-      "decisivePremise": "Missing rhythm observations, predicted extension, selection needed by the next leg, separator obstruction and measured or untested contact transfer.",
+      "decisivePremise": "A compatible opening lacks the moving piece, and the actual modeled step reduces its alignment distance while preserving the matching placements of the other pieces. A detour needs its own different obstruction/consumer proof and remains a gap here.",
       "epistemicStatus": "Observed prerequisites and earlier returns remain facts; projected paths/physical effects remain modeled or may/can hypotheses. Continuation requires a captured prior return.",
       "evidence": "Current observationRef plus the producer-retained prior effect/role/continuation references. The auditor independently rejects future, foreign or absent references.",
       "consumedFields": [
@@ -7464,7 +7493,8 @@
         "carrier",
         "payload",
         "known",
-        "milestone"
+        "milestone",
+        "dependency"
       ],
       "sourceConditions": [
         [
@@ -7480,9 +7510,9 @@
       "tests": [
         {
           "path": "tests/sic-choice-route-rationales.test.ts",
-          "name": "contact routes distinguish unmeasured rhythms, required transfer and periodic carrying",
-          "causalFactChanged": "A front cycle changes from unmeasured to known, or an untested transfer gains an earlier confirming return.",
-          "expectedReasonChange": "Observation of the rhythm becomes timed carrying; transfer stays hypothetical until its prior effect is established."
+          "name": "a final fitting move needs a missing compatible placement and a decreasing measured offset",
+          "causalFactChanged": "Change or remove the concrete retained consumer, timing premise, compatible target or measured contribution.",
+          "expectedReasonChange": "The causal dependency changes in the captured Resolution Summary sentence, or no certificate is produced when the changed facts no longer establish it."
         }
       ],
       "familyCounterexamples": [
@@ -7495,7 +7525,7 @@
       ],
       "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/route-criteria-review.md",
       "semanticReviewDocument": "docs/diagnostics/sic-choice-rationale-109/scope-semantic-review.md",
-      "status": "pending_action_review",
+      "status": "pending_post_b_source_replay",
       "candidateAActionCountInReview": 3,
       "exactCriterionUnitCaseCount": 1,
       "variants": [
@@ -7587,7 +7617,7 @@
             ]
           },
           "remainingReview": [
-            "The sentence needs the immediate fitting/clearance dependency, rather than only the complete route goal."
+            "Historical candidate A/B wording cannot qualify this revised source. Read the new receipt and exact final sentence on a frozen subsequent replay; confirm its dependency and chronological evidence."
           ],
           "additionalActionReviews": []
         },
@@ -7683,7 +7713,7 @@
             ]
           },
           "remainingReview": [
-            "The sentence needs the immediate fitting/clearance dependency, rather than only the complete route goal."
+            "Historical candidate A/B wording cannot qualify this revised source. Read the new receipt and exact final sentence on a frozen subsequent replay; confirm its dependency and chronological evidence."
           ],
           "additionalActionReviews": [
             {
@@ -7829,10 +7859,38 @@
             }
           ],
           "remainingReview": [
-            "Read a retained action with these branch facts; verify that its selection premise and epistemic status agree with the source."
+            "Historical candidate A/B wording cannot qualify this revised source. Read the new receipt and exact final sentence on a frozen subsequent replay; confirm its dependency and chronological evidence."
+          ]
+        },
+        {
+          "id": "post-b-decreasing-fit",
+          "when": "{\"path\":\"dependency.kind\",\"eq\":\"fit\"}",
+          "match": {
+            "path": "dependency.kind",
+            "eq": "fit"
+          },
+          "reviewed": false,
+          "sourceAndCounterexampleReviewed": true,
+          "tests": [
+            {
+              "path": "tests/sic-choice-route-rationales.test.ts",
+              "name": "a final fitting move needs a missing compatible placement and a decreasing measured offset",
+              "causalFactChanged": "Change or remove the concrete retained consumer, timing premise, compatible target or measured contribution.",
+              "expectedReasonChange": "The causal dependency changes in the captured Resolution Summary sentence, or no certificate is produced when the changed facts no longer establish it."
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": [
+            "Source/counterexample checked locally only. A native replay from a frozen SHA containing this source change must supply the exact clause, fact variant, acquired references and outcome before admission."
           ]
         }
-      ]
+      ],
+      "sourceCorrection": {
+        "afterSourceSha": "97d663a4b4cf4d57d5f3b48d1db9785eeda5af57",
+        "afterRunId": 48309172103,
+        "replayRequired": true,
+        "nature": "decision-time provenance and rendering only; selected operations and search order unchanged"
+      }
     },
     {
       "criterion": "contacts.observe_rhythm_without_motion",
@@ -8067,7 +8125,7 @@
           "symbol": "decision-time choice producer"
         }
       ],
-      "decisivePremise": "Missing rhythm observations, predicted extension, selection needed by the next leg, separator obstruction and measured or untested contact transfer.",
+      "decisivePremise": "Parking positions the recipient for the next retained contact, vacates a footprint consumed by another contributor, or supplies a still-missing compatible placement before changing selection. The concrete consumer is copied before execution.",
       "epistemicStatus": "Observed prerequisites and earlier returns remain facts; projected paths/physical effects remain modeled or may/can hypotheses. Continuation requires a captured prior return.",
       "evidence": "Current observationRef plus the producer-retained prior effect/role/continuation references. The auditor independently rejects future, foreign or absent references.",
       "consumedFields": [
@@ -8081,7 +8139,8 @@
         "carrier",
         "payload",
         "known",
-        "milestone"
+        "milestone",
+        "dependency"
       ],
       "sourceConditions": [
         [
@@ -8096,9 +8155,9 @@
       "tests": [
         {
           "path": "tests/sic-choice-route-rationales.test.ts",
-          "name": "contact routes distinguish unmeasured rhythms, required transfer and periodic carrying",
-          "causalFactChanged": "A front cycle changes from unmeasured to known, or an untested transfer gains an earlier confirming return.",
-          "expectedReasonChange": "Observation of the rhythm becomes timed carrying; transfer stays hypothetical until its prior effect is established."
+          "name": "parking is justified by the next contact or a footprint consumed by another contributor",
+          "causalFactChanged": "Change or remove the concrete retained consumer, timing premise, compatible target or measured contribution.",
+          "expectedReasonChange": "The causal dependency changes in the captured Resolution Summary sentence, or no certificate is produced when the changed facts no longer establish it."
         }
       ],
       "familyCounterexamples": [
@@ -8111,7 +8170,7 @@
       ],
       "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/route-criteria-review.md",
       "semanticReviewDocument": "docs/diagnostics/sic-choice-rationale-109/scope-semantic-review.md",
-      "status": "pending_action_review",
+      "status": "pending_post_b_source_replay",
       "candidateAActionCountInReview": 3,
       "exactCriterionUnitCaseCount": 1,
       "variants": [
@@ -8199,7 +8258,7 @@
             ]
           },
           "remainingReview": [
-            "The sentence names preserved access but not the particular next contact or contributor dependency."
+            "Historical candidate A/B wording cannot qualify this revised source. Read the new receipt and exact final sentence on a frozen subsequent replay; confirm its dependency and chronological evidence."
           ],
           "additionalActionReviews": [
             {
@@ -8296,10 +8355,82 @@
             }
           ],
           "remainingReview": [
-            "Read a retained action with these branch facts; verify that its selection premise and epistemic status agree with the source."
+            "Historical candidate A/B wording cannot qualify this revised source. Read the new receipt and exact final sentence on a frozen subsequent replay; confirm its dependency and chronological evidence."
+          ]
+        },
+        {
+          "id": "post-b-contact",
+          "when": "{\"path\":\"dependency.kind\",\"eq\":\"contact\"}",
+          "match": {
+            "path": "dependency.kind",
+            "eq": "contact"
+          },
+          "reviewed": false,
+          "sourceAndCounterexampleReviewed": true,
+          "tests": [
+            {
+              "path": "tests/sic-choice-route-rationales.test.ts",
+              "name": "parking is justified by the next contact or a footprint consumed by another contributor",
+              "causalFactChanged": "Change or remove the concrete retained consumer, timing premise, compatible target or measured contribution.",
+              "expectedReasonChange": "The causal dependency changes in the captured Resolution Summary sentence, or no certificate is produced when the changed facts no longer establish it."
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": [
+            "Source/counterexample checked locally only. A native replay from a frozen SHA containing this source change must supply the exact clause, fact variant, acquired references and outcome before admission."
+          ]
+        },
+        {
+          "id": "post-b-clearance",
+          "when": "{\"path\":\"dependency.kind\",\"eq\":\"clearance\"}",
+          "match": {
+            "path": "dependency.kind",
+            "eq": "clearance"
+          },
+          "reviewed": false,
+          "sourceAndCounterexampleReviewed": true,
+          "tests": [
+            {
+              "path": "tests/sic-choice-route-rationales.test.ts",
+              "name": "parking is justified by the next contact or a footprint consumed by another contributor",
+              "causalFactChanged": "Change or remove the concrete retained consumer, timing premise, compatible target or measured contribution.",
+              "expectedReasonChange": "The causal dependency changes in the captured Resolution Summary sentence, or no certificate is produced when the changed facts no longer establish it."
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": [
+            "Source/counterexample checked locally only. A native replay from a frozen SHA containing this source change must supply the exact clause, fact variant, acquired references and outcome before admission."
+          ]
+        },
+        {
+          "id": "post-b-fit",
+          "when": "{\"path\":\"dependency.kind\",\"eq\":\"fit\"}",
+          "match": {
+            "path": "dependency.kind",
+            "eq": "fit"
+          },
+          "reviewed": false,
+          "sourceAndCounterexampleReviewed": true,
+          "tests": [
+            {
+              "path": "tests/sic-choice-route-rationales.test.ts",
+              "name": "parking is justified by the next contact or a footprint consumed by another contributor",
+              "causalFactChanged": "Change or remove the concrete retained consumer, timing premise, compatible target or measured contribution.",
+              "expectedReasonChange": "The causal dependency changes in the captured Resolution Summary sentence, or no certificate is produced when the changed facts no longer establish it."
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": [
+            "Source/counterexample checked locally only. A native replay from a frozen SHA containing this source change must supply the exact clause, fact variant, acquired references and outcome before admission."
           ]
         }
-      ]
+      ],
+      "sourceCorrection": {
+        "afterSourceSha": "97d663a4b4cf4d57d5f3b48d1db9785eeda5af57",
+        "afterRunId": 48309172103,
+        "replayRequired": true,
+        "nature": "decision-time provenance and rendering only; selected operations and search order unchanged"
+      }
     },
     {
       "criterion": "contacts.prepare_reachable_transfer",
@@ -10990,7 +11121,7 @@
           "symbol": "decision-time choice producer"
         }
       ],
-      "decisivePremise": "Measured paired displacement, held member, auxiliary selection/clearance, pressure occupancy, future spacing reduction and the retained meeting route.",
+      "decisivePremise": "The changed occupancy opens the exact relation consumed by a later crossing in the retained path, before that relation closes again. No later crossing means no causal certificate.",
       "epistemicStatus": "Observed prerequisites and earlier returns remain facts; projected paths/physical effects remain modeled or may/can hypotheses. Continuation requires a captured prior return.",
       "evidence": "Current observationRef plus the producer-retained prior effect/role/continuation references. The auditor independently rejects future, foreign or absent references.",
       "consumedFields": [
@@ -11011,7 +11142,8 @@
         "gapBefore",
         "approachAfter",
         "retained",
-        "remaining"
+        "remaining",
+        "passageDependency"
       ],
       "sourceConditions": [
         [
@@ -11027,9 +11159,9 @@
       "tests": [
         {
           "path": "tests/sic-choice-route-rationales.test.ts",
-          "name": "joint movement distinguishes holding, spacing and preparation of a movable stop",
-          "causalFactChanged": "A step increases spacing but the route first reduces it after three versus five commands.",
-          "expectedReasonChange": "The first later improvement changes in the reason; a held member permits spacing change without falsely claiming an immediate approach."
+          "name": "pressure changes name the later gate consumer and the release obligation before meeting",
+          "causalFactChanged": "Change or remove the concrete retained consumer, timing premise, compatible target or measured contribution.",
+          "expectedReasonChange": "The causal dependency changes in the captured Resolution Summary sentence, or no certificate is produced when the changed facts no longer establish it."
         }
       ],
       "familyCounterexamples": [
@@ -11042,7 +11174,7 @@
       ],
       "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/route-criteria-review.md",
       "semanticReviewDocument": "docs/diagnostics/sic-choice-rationale-109/scope-semantic-review.md",
-      "status": "pending_action_review",
+      "status": "pending_post_b_source_replay",
       "candidateAActionCountInReview": 3,
       "exactCriterionUnitCaseCount": 1,
       "variants": [
@@ -11143,7 +11275,7 @@
             ]
           },
           "remainingReview": [
-            "Inspect which next passage crossing consumes the occupancy change; the source facts retain the route but the displayed clause does not name that dependency."
+            "Historical candidate A/B wording cannot qualify this revised source. Read the new receipt and exact final sentence on a frozen subsequent replay; confirm its dependency and chronological evidence."
           ],
           "additionalActionReviews": [
             {
@@ -11246,10 +11378,38 @@
             }
           ],
           "remainingReview": [
-            "Read a retained action with these branch facts; verify that its selection premise and epistemic status agree with the source."
+            "Historical candidate A/B wording cannot qualify this revised source. Read the new receipt and exact final sentence on a frozen subsequent replay; confirm its dependency and chronological evidence."
+          ]
+        },
+        {
+          "id": "post-b-crossing",
+          "when": "{\"path\":\"passageDependency.kind\",\"eq\":\"crossing\"}",
+          "match": {
+            "path": "passageDependency.kind",
+            "eq": "crossing"
+          },
+          "reviewed": false,
+          "sourceAndCounterexampleReviewed": true,
+          "tests": [
+            {
+              "path": "tests/sic-choice-route-rationales.test.ts",
+              "name": "pressure changes name the later gate consumer and the release obligation before meeting",
+              "causalFactChanged": "Change or remove the concrete retained consumer, timing premise, compatible target or measured contribution.",
+              "expectedReasonChange": "The causal dependency changes in the captured Resolution Summary sentence, or no certificate is produced when the changed facts no longer establish it."
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": [
+            "Source/counterexample checked locally only. A native replay from a frozen SHA containing this source change must supply the exact clause, fact variant, acquired references and outcome before admission."
           ]
         }
-      ]
+      ],
+      "sourceCorrection": {
+        "afterSourceSha": "97d663a4b4cf4d57d5f3b48d1db9785eeda5af57",
+        "afterRunId": 48309172103,
+        "replayRequired": true,
+        "nature": "decision-time provenance and rendering only; selected operations and search order unchanged"
+      }
     },
     {
       "criterion": "coupled.prepare_obstacle_position",
@@ -12199,7 +12359,7 @@
           "symbol": "decision-time choice producer"
         }
       ],
-      "decisivePremise": "Measured paired displacement, held member, auxiliary selection/clearance, pressure occupancy, future spacing reduction and the retained meeting route.",
+      "decisivePremise": "The holder must leave its current plate to reach the retained meeting away from the plate. The suffix uses no crossing of that passage before the next opening or the meeting. No observed earlier crossing is invented.",
       "epistemicStatus": "Observed prerequisites and earlier returns remain facts; projected paths/physical effects remain modeled or may/can hypotheses. Continuation requires a captured prior return.",
       "evidence": "Current observationRef plus the producer-retained prior effect/role/continuation references. The auditor independently rejects future, foreign or absent references.",
       "consumedFields": [
@@ -12220,7 +12380,8 @@
         "gapBefore",
         "approachAfter",
         "retained",
-        "remaining"
+        "remaining",
+        "passageDependency"
       ],
       "sourceConditions": [
         [
@@ -12236,9 +12397,9 @@
       "tests": [
         {
           "path": "tests/sic-choice-route-rationales.test.ts",
-          "name": "joint movement distinguishes holding, spacing and preparation of a movable stop",
-          "causalFactChanged": "A step increases spacing but the route first reduces it after three versus five commands.",
-          "expectedReasonChange": "The first later improvement changes in the reason; a held member permits spacing change without falsely claiming an immediate approach."
+          "name": "pressure changes name the later gate consumer and the release obligation before meeting",
+          "causalFactChanged": "Change or remove the concrete retained consumer, timing premise, compatible target or measured contribution.",
+          "expectedReasonChange": "The causal dependency changes in the captured Resolution Summary sentence, or no certificate is produced when the changed facts no longer establish it."
         }
       ],
       "familyCounterexamples": [
@@ -12251,7 +12412,7 @@
       ],
       "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/route-criteria-review.md",
       "semanticReviewDocument": "docs/diagnostics/sic-choice-rationale-109/scope-semantic-review.md",
-      "status": "pending_action_review",
+      "status": "pending_post_b_source_replay",
       "candidateAActionCountInReview": 3,
       "exactCriterionUnitCaseCount": 1,
       "variants": [
@@ -12354,7 +12515,7 @@
             ]
           },
           "remainingReview": [
-            "The occupancy change predicts closure, but the displayed clause does not yet name why departure is necessary after the previous crossing."
+            "Historical candidate A/B wording cannot qualify this revised source. Read the new receipt and exact final sentence on a frozen subsequent replay; confirm its dependency and chronological evidence."
           ],
           "additionalActionReviews": [
             {
@@ -12459,10 +12620,38 @@
             }
           ],
           "remainingReview": [
-            "Read a retained action with these branch facts; verify that its selection premise and epistemic status agree with the source."
+            "Historical candidate A/B wording cannot qualify this revised source. Read the new receipt and exact final sentence on a frozen subsequent replay; confirm its dependency and chronological evidence."
+          ]
+        },
+        {
+          "id": "post-b-release",
+          "when": "{\"path\":\"passageDependency.kind\",\"eq\":\"release\"}",
+          "match": {
+            "path": "passageDependency.kind",
+            "eq": "release"
+          },
+          "reviewed": false,
+          "sourceAndCounterexampleReviewed": true,
+          "tests": [
+            {
+              "path": "tests/sic-choice-route-rationales.test.ts",
+              "name": "pressure changes name the later gate consumer and the release obligation before meeting",
+              "causalFactChanged": "Change or remove the concrete retained consumer, timing premise, compatible target or measured contribution.",
+              "expectedReasonChange": "The causal dependency changes in the captured Resolution Summary sentence, or no certificate is produced when the changed facts no longer establish it."
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": [
+            "Source/counterexample checked locally only. A native replay from a frozen SHA containing this source change must supply the exact clause, fact variant, acquired references and outcome before admission."
           ]
         }
-      ]
+      ],
+      "sourceCorrection": {
+        "afterSourceSha": "97d663a4b4cf4d57d5f3b48d1db9785eeda5af57",
+        "afterRunId": 48309172103,
+        "replayRequired": true,
+        "nature": "decision-time provenance and rendering only; selected operations and search order unchanged"
+      }
     },
     {
       "criterion": "coupled.reposition_for_later_approach",
@@ -20386,9 +20575,17 @@
         {
           "path": "src/sic/coupled-gauge-route.ts",
           "symbol": "decision-time choice producer"
+        },
+        {
+          "path": "src/sic/extension-clearance.ts",
+          "symbol": "clearanceProjectionProblem"
+        },
+        {
+          "path": "src/sic/turning-extensions.ts",
+          "symbol": "turningProjectionProblem"
         }
       ],
-      "decisivePremise": "Color-matched control order, ineffective press, measured inverse, clearance of other bars and orientation ambiguity.",
+      "decisivePremise": "The native measured-extension, clearance or turning projector supplies the stated part of the unresolved marker displacement. Omitting that press while projecting the unchanged suffix through the same native geometry guard leaves a mismatch or obstruction. Unknown future turns remain conditional. An incomplete selected route, or an omission which still completes all alignments, proves nothing.",
       "epistemicStatus": "Observed prerequisites and earlier returns remain facts; projected paths/physical effects remain modeled or may/can hypotheses. Continuation requires a captured prior return.",
       "evidence": "Current observationRef plus the producer-retained prior effect/role/continuation references. The auditor independently rejects future, foreign or absent references.",
       "consumedFields": [
@@ -20401,7 +20598,10 @@
         "receivers",
         "target",
         "retained",
-        "remaining"
+        "remaining",
+        "markerDependency",
+        "projectionModel",
+        "projectionState"
       ],
       "sourceConditions": [
         [
@@ -20417,9 +20617,21 @@
       "tests": [
         {
           "path": "tests/sic-choice-route-rationales.test.ts",
-          "name": "gauge tests distinguish detection order, refusal and the measured inverse",
-          "causalFactChanged": "The first press has no effect, or a turn direction remains unknown.",
-          "expectedReasonChange": "The reason changes to the other control after the observed refusal, or a clockwise/counterclockwise experiment."
+          "name": "a marker press retains its alignment contribution and the obstruction without that contribution",
+          "causalFactChanged": "Change or remove the concrete retained consumer, timing premise, compatible target or measured contribution.",
+          "expectedReasonChange": "The causal dependency changes in the captured Resolution Summary sentence, or no certificate is produced when the changed facts no longer establish it."
+        },
+        {
+          "path": "tests/sic-choice-route-rationales.test.ts",
+          "name": "clearance alignment uses the native footprint guard and refuses an incomplete selected route",
+          "causalFactChanged": "Change the target or field so the same selected route is incomplete or obstructed.",
+          "expectedReasonChange": "No necessity certificate is emitted from an invalid selected route."
+        },
+        {
+          "path": "tests/sic-choice-route-rationales.test.ts",
+          "name": "turning dependencies preserve a future turn hypothesis and its native obstruction guard",
+          "causalFactChanged": "Change a future turn from unmeasured to measured, or block its native projected geometry.",
+          "expectedReasonChange": "The clause changes may/can with the measured direction, or the invalid route emits no dependency."
         }
       ],
       "familyCounterexamples": [
@@ -20432,7 +20644,7 @@
       ],
       "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/route-criteria-review.md",
       "semanticReviewDocument": "docs/diagnostics/sic-choice-rationale-109/scope-semantic-review.md",
-      "status": "pending_action_review",
+      "status": "pending_post_b_source_replay",
       "candidateAActionCountInReview": 3,
       "exactCriterionUnitCaseCount": 1,
       "variants": [
@@ -20513,7 +20725,7 @@
             ]
           },
           "remainingReview": [
-            "Inspect the actual next clearance/marker obligation rather than admit the generic preserved-route clause."
+            "Historical candidate A/B wording cannot qualify this revised source. Read the new receipt and exact final sentence on a frozen subsequent replay; confirm its dependency and chronological evidence."
           ],
           "additionalActionReviews": [
             {
@@ -20596,10 +20808,136 @@
             }
           ],
           "remainingReview": [
-            "Read a retained action with these branch facts; verify that its selection premise and epistemic status agree with the source."
+            "Historical candidate A/B wording cannot qualify this revised source. Read the new receipt and exact final sentence on a frozen subsequent replay; confirm its dependency and chronological evidence."
+          ]
+        },
+        {
+          "id": "post-b-misaligned",
+          "when": "{\"all\":[{\"path\":\"kind\",\"eq\":\"route\"},{\"path\":\"markerDependency.omission\",\"eq\":\"misaligned\"}]}",
+          "match": {
+            "all": [
+              {
+                "path": "kind",
+                "eq": "route"
+              },
+              {
+                "path": "markerDependency.omission",
+                "eq": "misaligned"
+              }
+            ]
+          },
+          "reviewed": false,
+          "sourceAndCounterexampleReviewed": true,
+          "tests": [
+            {
+              "path": "tests/sic-choice-route-rationales.test.ts",
+              "name": "a marker press retains its alignment contribution and the obstruction without that contribution",
+              "causalFactChanged": "Change or remove the concrete retained consumer, timing premise, compatible target or measured contribution.",
+              "expectedReasonChange": "The causal dependency changes in the captured Resolution Summary sentence, or no certificate is produced when the changed facts no longer establish it."
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": [
+            "Source/counterexample checked locally only. A native replay from a frozen SHA containing this source change must supply the exact clause, fact variant, acquired references and outcome before admission."
+          ]
+        },
+        {
+          "id": "post-b-divider",
+          "when": "{\"all\":[{\"path\":\"kind\",\"eq\":\"route\"},{\"path\":\"markerDependency.omission\",\"eq\":\"divider\"}]}",
+          "match": {
+            "all": [
+              {
+                "path": "kind",
+                "eq": "route"
+              },
+              {
+                "path": "markerDependency.omission",
+                "eq": "divider"
+              }
+            ]
+          },
+          "reviewed": false,
+          "sourceAndCounterexampleReviewed": true,
+          "tests": [
+            {
+              "path": "tests/sic-choice-route-rationales.test.ts",
+              "name": "a marker press retains its alignment contribution and the obstruction without that contribution",
+              "causalFactChanged": "Change or remove the concrete retained consumer, timing premise, compatible target or measured contribution.",
+              "expectedReasonChange": "The causal dependency changes in the captured Resolution Summary sentence, or no certificate is produced when the changed facts no longer establish it."
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": [
+            "Source/counterexample checked locally only. A native replay from a frozen SHA containing this source change must supply the exact clause, fact variant, acquired references and outcome before admission."
+          ]
+        },
+        {
+          "id": "post-b-clearance-native-projection",
+          "when": "{\"all\":[{\"path\":\"kind\",\"eq\":\"clearance\"},{\"path\":\"markerDependency\",\"exists\":true}]}",
+          "match": {
+            "all": [
+              {
+                "path": "kind",
+                "eq": "clearance"
+              },
+              {
+                "path": "markerDependency",
+                "exists": true
+              }
+            ]
+          },
+          "reviewed": false,
+          "sourceAndCounterexampleReviewed": true,
+          "tests": [
+            {
+              "path": "tests/sic-choice-route-rationales.test.ts",
+              "name": "clearance alignment uses the native footprint guard and refuses an incomplete selected route",
+              "causalFactChanged": "Change the target or field so the same selected route is incomplete or obstructed.",
+              "expectedReasonChange": "No necessity certificate is emitted from an invalid selected route."
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": [
+            "Only the source model and named counterexamples were checked. Narrow to each exact conditional/obstruction clause observed in a native post-B replay before qualification."
+          ]
+        },
+        {
+          "id": "post-b-turning-native-projection",
+          "when": "{\"all\":[{\"path\":\"kind\",\"eq\":\"turning\"},{\"path\":\"markerDependency\",\"exists\":true}]}",
+          "match": {
+            "all": [
+              {
+                "path": "kind",
+                "eq": "turning"
+              },
+              {
+                "path": "markerDependency",
+                "exists": true
+              }
+            ]
+          },
+          "reviewed": false,
+          "sourceAndCounterexampleReviewed": true,
+          "tests": [
+            {
+              "path": "tests/sic-choice-route-rationales.test.ts",
+              "name": "turning dependencies preserve a future turn hypothesis and its native obstruction guard",
+              "causalFactChanged": "Change a future turn from unmeasured to measured, or block its native projected geometry.",
+              "expectedReasonChange": "The clause changes may/can with the measured direction, or the invalid route emits no dependency."
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": [
+            "Only the source model and named counterexamples were checked. Narrow to each exact conditional/obstruction clause observed in a native post-B replay before qualification."
           ]
         }
-      ]
+      ],
+      "sourceCorrection": {
+        "afterSourceSha": "97d663a4b4cf4d57d5f3b48d1db9785eeda5af57",
+        "afterRunId": 48309172103,
+        "replayRequired": true,
+        "nature": "decision-time provenance and rendering only; selected operations and search order unchanged"
+      }
     },
     {
       "criterion": "gauges.clear_obstructing_bars",
@@ -56212,5 +56550,24 @@
       "path": "tests/sic-choice-structure-rationales.test.ts",
       "sha256": "dc7a35cb36b33586bf19976bd43cda8d9a3dedd46679873cc48670c056b2ca87"
     }
-  ]
+  ],
+  "postBSourceReview": {
+    "afterSourceSha": "97d663a4b4cf4d57d5f3b48d1db9785eeda5af57",
+    "criteria": [
+      "coupled.open_required_passage",
+      "coupled.release_plate_after_crossing",
+      "contacts.park_before_selection",
+      "contacts.approach_extension_window",
+      "contacts.follow_complete_fitting_route",
+      "gauges.advance_marker_on_clear_route"
+    ],
+    "qualifiedActions": 0,
+    "localChecks": {
+      "routeClauseTests": 19,
+      "relatedSourceAndModelTests": 21,
+      "total": 40,
+      "typecheck": "passed"
+    },
+    "nativeReplay": "required after the new source is committed"
+  }
 }

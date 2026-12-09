@@ -6,7 +6,7 @@ import { join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validReviewMatch, matchesReviewedFacts, choiceClauseShapeSha256 } from './sic-choice-rationale-review.mjs';
 
-const catalogueNames = ['review-root.json', 'review-architecture.json', 'review-audit.json', 'review-scope.json', 'review-prepared-audit.json', 'review-recovery.json', 'review-scope-b.json'];
+const catalogueNames = ['review-root.json', 'review-architecture.json', 'review-audit.json', 'review-scope.json', 'review-prepared-audit.json', 'review-recovery.json', 'review-scope-b.json', 'review-ft09.json', 'review-architecture-b.json'];
 const directory = 'docs/diagnostics/sic-choice-rationale-109';
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const field = (path, op, value) => ({ path, [op]: value });

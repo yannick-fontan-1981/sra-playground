@@ -1,4 +1,4 @@
-import { contactChoiceRationale } from './choice-route-rationales.ts';
+import { contactChoiceRationale, type ContactChoiceFacts } from './choice-route-rationales.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
@@ -47,6 +47,69 @@ const advance = ([x,y]: NativePoint, dx: number, dy: number): NativePoint => [x 
 const key = (p: Position) => p.selected + '/' + p.pieces.map(label).join(';');
 const size = ([l, t, r, b]: NativeBox) => [r - l + 1, b - t + 1] as const;
 const boardPosition = ([x, y]: readonly number[]) => `(${x}, ${y})`;
+
+type ContactDependencyPose = { pieces: readonly NativePoint[]; selected: number };
+type ContactDependencyStep = { position: ContactDependencyPose; input: string; contact?: number | null };
+
+/** A geometric consumer already present in the retained path, not a new plan.
+ * A parking move needs either a later contact, a vacated footprint consumed by
+ * another piece, or a missing matching placement. Missing consumers stay gaps. */
+export function contactChoiceDependency(initial: ContactDependencyPose, path: readonly ContactDependencyStep[], index: number,
+  targets: readonly (readonly NativePoint[])[], footprints: readonly (readonly NativePoint[])[]): ContactChoiceFacts['dependency'] {
+  const move = path[index], before = path[index - 1]?.position ?? initial;
+  if (!move || move.input === 'ACTION6' || move.contact != null) return;
+  const subject = move.position.selected, from = before.pieces[subject], to = move.position.pieces[subject];
+  if (!from || !to) return;
+  const cells = (member: number, at: NativePoint) => (footprints[member] ?? [[0, 0]]).map(([x, y]) => label(advance(at, x, y)));
+  const overlaps = (member: number, at: NativePoint, other: number, there: NativePoint) => {
+    const occupied = new Set(cells(member, at));
+    return cells(other, there).some(cell => occupied.has(cell));
+  };
+  const selection = path.findIndex((step, later) => later > index && step.position.selected !== subject);
+  if (selection >= 0) {
+    const stance = path[selection - 1]!.position.pieces[subject]!;
+    for (let later = selection + 1; later < path.length; later++) {
+      const consumer = path[later]!, prior = path[later - 1]!.position;
+      if (!eq(prior.pieces[subject]!, stance) || consumer.position.selected === subject) break;
+      const contributor = consumer.position.selected;
+      if (consumer.contact === subject) return { kind: 'contact', subject, stance, contributor,
+        contactFrom: prior.pieces[contributor]!, landing: consumer.position.pieces[subject]!, commands: later - index + 1 };
+      const needed = consumer.position.pieces[contributor]!;
+      if (consumer.input !== 'ACTION6' && consumer.contact == null && !eq(prior.pieces[contributor]!, needed)
+        && overlaps(subject, from, contributor, needed) && !overlaps(subject, stance, contributor, needed)) {
+        return { kind: 'clearance', subject, stance, contributor, vacated: from, needed, commands: later - index + 1 };
+      }
+    }
+  }
+  // A selection can interrupt a useful approach before its final placement.
+  // The retained complete path still supplies the matching target; require the
+  // present move to reduce that exact placement error, including such legs.
+  const endpoint = path.at(-1)?.position.pieces[subject];
+  const target = endpoint && targets[subject]?.find(goal => eq(goal, endpoint));
+  if (!target) return;
+  const distance = (at: NativePoint) => Math.abs(at[0] - target[0]) + Math.abs(at[1] - target[1]);
+  const distanceBefore = distance(from), distanceAfter = distance(to);
+  if (!distanceBefore || distanceAfter >= distanceBefore) return;
+  const fittedOthers = before.pieces.filter((at, member) => member !== subject && targets[member]?.some(goal => eq(goal, at))
+    && eq(at, move.position.pieces[member]!)).length;
+  return { kind: 'fit', subject, from, to, target, distanceBefore, distanceAfter, fittedOthers };
+}
+
+/** Retain the measured phase and the exact selected arrival/extension event. */
+export function periodicChoiceWindow(route: PeriodicContactRoute, path: readonly PeriodicContactMove[], index: number): ContactChoiceFacts['extensionWindow'] {
+  const before = path[index - 1]?.pose ?? route.pose;
+  const next = nextPlanMilestone(path, index, distinctPeriodicStep), source = next?.step.automatic[0];
+  if (!next || source === undefined) return;
+  const rhythm = route.rhythms[source], extensionAfter = next.moves;
+  if (!rhythm?.period || !rhythm.reach || (before.phases[source]! + extensionAfter) % rhythm.period !== 0) return;
+  const preceding = path[index + extensionAfter - 2]?.pose ?? before;
+  const at = (cell: number): NativePoint => {
+    const box = periodicContactBox(route, cell);
+    return [box[0], box[1]];
+  };
+  return { source, at: at(preceding.sources[source]!), period: rhythm.period, phase: before.phases[source]!,
+    extensionAfter, arrivalAfter: extensionAfter - 1, stance: at(preceding.actor), landing: at(next.step.pose.actor), reach: rhythm.reach };
+}
 
 function explainPairStep(local: State, path: readonly Move[], index: number, supported: boolean) {
   const move = path[index]!;
@@ -397,13 +460,20 @@ async function proposeContactRoute(id: string, observation: NativeObservation, r
   const expected = click ? `The piece at ${boardPosition(points[chosen]!)} should show the selection mark. The pieces should stay in place.`
     : move.contact !== null ? `The contacted piece should reach ${boardPosition(points[goalIndex]!)} while the controlled piece stays available.`
       : `The selected piece should reach ${boardPosition(points[chosen]!)} and the other pieces should stay in place.`;
+  const dependencyPose = (pose: ContactRoute['position']): ContactDependencyPose => ({ selected: pose.selected,
+    pieces: pose.pieces.map((at, piece) => { const box = contactBox(scene, at, piece); return [box[0], box[1]]; }) });
+  const dependency = contactChoiceDependency(dependencyPose(position), route.path.map(step => ({ ...step, position: dependencyPose(step.position) })), 0,
+    scene.pieces.map((piece, index) => (piece.goalOptions ?? [piece.goal]).map(at => {
+      const box = contactBox(scene, at, index); return [box[0], box[1]] as NativePoint;
+    })), scene.pieces.map(piece => (piece.mask ?? Array.from({ length: piece.width * piece.height }, (_, i) =>
+      [i % piece.width, Math.floor(i / piece.width)] as NativePoint)).map(([x, y]) => [x * scene.calibration.pitch, y * scene.calibration.pitch])));
   return {
     status: 'proposed', kind: id, contactRoute: route, contactMove: move, needId: need.id, actions,
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
     steps: [{ action, expected_after: points, resolutionExplanation: { choice: contactChoiceRationale({ kind: 'contact_route', selecting: !!click, contact: move.contact !== null,
         known: true, milestone: milestone?.step.input === 'ACTION6' ? 'selection' : milestone?.step.contact != null ? 'contact' : 'goal',
         movesToMilestone: approachMoves, before: position, expected: move.position, plan: route.path, controls: route, targets: scene.pieces.map(piece => piece.goalOptions ?? [piece.goal]),
-        remaining: route.path.length, model: scene }, evidence), why: `${reason} The plan uses ${route.path.length} remaining ${route.path.length === 1 ? 'command' : 'commands'} to fit the pieces into their openings.`, expected },
+        remaining: route.path.length, model: scene, dependency }, evidence), why: `${reason} The plan uses ${route.path.length} remaining ${route.path.length === 1 ? 'command' : 'commands'} to fit the pieces into their openings.`, expected },
       ...(witness ? { point_binding: witness } : {}) }],
     sicSituationCard: { strategy: choice.selected.id, need: fixed ? 'Fit the controlled piece and pushed cargo into their openings'
       : 'Fill each opening while keeping the remaining launchers available',
@@ -469,6 +539,16 @@ async function proposePeriodicRoute(id: string, observation: NativeObservation, 
   if (selecting && !witness) return null;
   const data: Record<string, number> = point ? { x: point[0], y: point[1] } : {};
   const actions = batch.map(move => ({ action_ref: move.direction[0], data: { ...data } }));
+  const dependencyPoint = (at: number): NativePoint => { const box = periodicContactBox(route, at); return [box[0], box[1]]; };
+  const dependencyPose = (pose: PeriodicPose): ContactDependencyPose => ({ selected: pose.selected ?? 0,
+    pieces: [...(pose.carriers ?? [pose.actor]), ...(pose.payloads ?? [])].map(dependencyPoint) });
+  const dependencyPath = path.map(step => ({ input: step.direction[0], position: dependencyPose(step.pose),
+    contact: step.carrierContact ?? (step.payloadContact === undefined ? undefined : (route.carriers?.length ?? 1) + step.payloadContact) }));
+  const dependencyTargets = [...(route.carriers?.map(carrier => carrier.goal) ?? [route.goal]), ...(route.payloads?.map(payload => payload.goal) ?? [])]
+    .map(goal => [dependencyPoint(goal)]);
+  const dependencyFootprints: NativePoint[][] = [...(route.carriers?.map(carrier => Array.from({ length: carrier.size[0] * carrier.size[1] }, (_, i) =>
+    [i % carrier.size[0], Math.floor(i / carrier.size[0])] as NativePoint)) ?? [[[0, 0] as NativePoint]]), ...(route.payloads?.map(payload => [...payload.mask]) ?? [])]
+    .map(mask => mask.map(([x, y]) => [x * route.step, y * route.step]));
   return { status: 'proposed', kind: id, periodicRoute: route.carriers && timed ? { ...route, planned: path } : route,
     periodicMoves: batch, needId: need.id, actions,
     binding: { observation_ref: ref, level_epoch: route.epoch },
@@ -482,7 +562,10 @@ async function proposePeriodicRoute(id: string, observation: NativeObservation, 
           milestone: next?.step.direction[0] === 'ACTION6' ? 'selection' : next?.step.automatic.length ? 'automatic' : next ? 'contact' : 'goal',
           movesToMilestone: next?.moves, before, expected: move.pose, plan: path, controls: route.observedControls,
           targets: [route.goal, ...(route.payloads?.map(payload => payload.goal) ?? []), ...(route.carriers?.map(carrier => carrier.goal) ?? [])],
-          remaining: path.length - i, model: { rhythms: route.rhythms, sources: route.sources, field: route.field, calibration: route.calibration } }, evidence);
+          remaining: path.length - i, model: { rhythms: route.rhythms, sources: route.sources, field: route.field, calibration: route.calibration,
+            origin: route.origin, size: route.size, step: route.step, goal: route.goal, carriers: route.carriers, payloads: route.payloads },
+          dependency: contactChoiceDependency(dependencyPose(route.pose), dependencyPath, i, dependencyTargets, dependencyFootprints),
+          extensionWindow: timed ? periodicChoiceWindow(route, path, i) : undefined }, evidence);
       })() },
       ...(witness ? { point_binding: witness } : {}) })),
     sicSituationCard: { strategy: choice.selected.id, need: 'Reach the matching opening through periodic contact', situation: reason,
@@ -600,7 +683,9 @@ export function createSicTranslateCoupledPieces(id = translateCoupledPiecesId): 
             return contactChoiceRationale({ kind: 'pair', selecting: !!leg.click, contact: leg.contact !== undefined,
               known: supportedContact === true, milestone: next?.click ? 'selection' : next?.contact !== undefined ? 'contact' : 'goal',
               before: path![index - 1]?.position ?? local.position, expected: leg.position, plan: path, controls: local.controls,
-              targets: local.model.targets, remaining: path!.length - index, model: local.model }, evidence);
+              targets: local.model.targets, remaining: path!.length - index, model: local.model,
+              dependency: contactChoiceDependency(local.position, path!, index, local.position.pieces.map(() => local.model.targets),
+                local.position.pieces.map(() => [[0, 0]])) }, evidence);
           })() },
           ...(witness ? { point_binding: witness } : {}) })),
         sicSituationCard: { strategy: selected.id, need: 'Place the pieces in the matching openings', situation, evidence, agenda: entries, mode,

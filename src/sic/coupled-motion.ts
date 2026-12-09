@@ -1,4 +1,4 @@
-import { coupledChoiceRationale } from './choice-route-rationales.ts';
+import { coupledChoiceRationale, type CoupledChoiceFacts } from './choice-route-rationales.ts';
 import { matchCoupledPair, measureCoupledPairs, type CoupledPair, type CoupledPairBox, type CoupledPairDelta } from '../logos-engine/v6-coupled-pair-observation.ts';
 import { jointCoupledPairRoute, type CoupledPairOpening, type CoupledPairRoute } from '../logos-engine/v6-coupled-pair-route.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -41,6 +41,40 @@ const keys = ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4'];
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const pairPosition = ([top, left]: CoupledPairBox) => `column ${left + 1}, row ${top + 1}`;
 const pressurePosition = (width: number, cell: number) => `column ${cell % width + 1}, row ${Math.floor(cell / width) + 1}`;
+
+/** Copy the actual later consumer of a plate change from the selected route.
+ * The route is neither searched again nor changed by this receipt. */
+export function pressureChoiceDependency(field: PressureState['field'], positions: PressureState['positions'],
+  path: readonly PressureStep[], index: number): CoupledChoiceFacts['passageDependency'] {
+  const step = path[index], changed = step?.changes[0];
+  const relation = changed === undefined ? undefined : field.relations[changed];
+  if (!step || !relation) return;
+  const before = path[index - 1]?.positions ?? positions;
+  const point = (cell: number) => [cell % field.width, Math.floor(cell / field.width)] as [number, number];
+  const opening = pressureOpen(field, step.positions)[changed!];
+  if (opening) {
+    const holder = step.positions.find(cell => relation.plates.includes(cell));
+    for (let later = index + 1; later < path.length; later++) {
+      const consumer = path[later]!;
+      if (!pressureOpen(field, consumer.positions)[changed!]) break;
+      if (!consumer.gateCrossings.includes(changed!)) continue;
+      const member = consumer.positions.findIndex(cell => relation.gates.includes(cell));
+      if (holder !== undefined && member >= 0) return { kind: 'crossing', plate: point(holder),
+        gate: point(consumer.positions[member]!), member, commands: later - index + 1 };
+    }
+    return;
+  }
+  const member = before.findIndex((cell, actor) => relation.plates.includes(cell) && !relation.plates.includes(step.positions[actor]!));
+  const end = path.at(-1)?.positions;
+  if (member < 0 || !end || end[0] !== end[1] || relation.plates.includes(end[member]!)) return;
+  let unusedUntil: 'reopening' | 'meeting' = 'meeting';
+  for (const later of path.slice(index + 1)) {
+    if (pressureOpen(field, later.positions)[changed!]) { unusedUntil = 'reopening'; break; }
+    if (later.gateCrossings.includes(changed!)) return;
+  }
+  return { kind: 'release', plate: point(before[member]!), member, meeting: point(end[member]!),
+    unusedUntil, commands: path.length - index };
+}
 
 function inBox([t, l, b, r]: CoupledPairBox, y: number, x: number): boolean {
   return t <= y && y <= b && l <= x && x <= r;
@@ -412,7 +446,9 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
             selectedObstacle: !!stopStep?.pose.selected && stopStep.command !== 'ACTION6', knownSelection: !!stop?.focus, held: stopStep?.heldMember,
             crossing: step?.gateCrossings[0], changed: step?.changes[0], holder,
             intendedOpen: step?.changes[0] === undefined ? undefined : pressureOpen(field, step.positions)[step.changes[0]],
-            knownGate: step?.changes[0] === undefined ? undefined : relationEffectsKnown(step.changes[0]), field, alternatives: stop ? stopOpenings : pressureOpenings }, evidence);
+            knownGate: step?.changes[0] === undefined ? undefined : relationEffectsKnown(step.changes[0]),
+            passageDependency: pressureChoiceDependency(field, positions, stop?.remaining ?? path, i),
+            field, alternatives: stop ? stopOpenings : pressureOpenings }, evidence);
         })() } })),
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
         instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },

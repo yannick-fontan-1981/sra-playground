@@ -70,6 +70,25 @@ test('changing the public gap changes the causal premise, not just the destinati
   assert.notEqual(a, b);
 });
 
+test('the executed physical push distinguishes a gap support from freeing an occupied landing', () => {
+  const gap = contact(supportBoard());
+  const floor = contact({ ...supportBoard(), goals: [], floor: new Set([7, 8, 9, 10, 11, 12]) }, new Set(['object']));
+  const gapIndex = gap.model.project.steps.findIndex(step => !!step.role);
+  const floorIndex = floor.model.project.steps.findIndex(step => !!step.role);
+  assert.ok(gapIndex >= 0 && floorIndex >= 0);
+  const support = explain(gap.experiment, observationRef, gapIndex);
+  const displacement = explain(floor.experiment, observationRef, floorIndex);
+  assert.equal(support.choice.criterion, 'prepared.prepare_boundary_support');
+  assert.equal(displacement.choice.criterion, 'prepared.prepare_object_displacement');
+  assert.match(support.why, /gap divides 2 regions.*placed object may form.*foothold/);
+  assert.match(displacement.why, /object occupies.*required landing.*whether.*displacement frees/);
+  assert.match(support.why, /free landing beyond.*current position/);
+  assert.match(displacement.why, /free landing beyond.*current position/);
+  assert.notEqual(support.why, displacement.why);
+  assert.equal((support.choice.facts.premise as any).connectsRegions, true);
+  assert.equal((displacement.choice.facts.premise as any).destinationOnFloor, true);
+});
+
 test('a contact choice is immutable when the later board or search receipt changes', () => {
   const { experiment, model } = contact(supportBoard());
   const before = explain(experiment);

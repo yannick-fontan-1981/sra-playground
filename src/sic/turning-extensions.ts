@@ -369,6 +369,12 @@ function turningObstruction(layout: TurningLayout, { parts, markers }: Projectio
   }
 }
 
+/** Reuse the native guards; explanatory counter-projections never select a route. */
+export function turningProjectionProblem(layout: TurningLayout, pose: TurningPose) {
+  if (layout.segments.some((segment, i) => segment.length + pose[i]!.added * layout.quantum < 1)) return 'length';
+  return turningObstruction(layout, projectTurningPose(layout, pose), alignmentsOf(layout), turningClearArea(layout));
+}
+
 function foldedIntoParent(layout: TurningLayout, pose: TurningPose, body: number, parent: number) {
   const [x, y] = layout.segments[parent]!.direction;
   return equal(quarterTurn(layout.segments[body]!.direction, pose[body]!.turns), [-x, -y]);
