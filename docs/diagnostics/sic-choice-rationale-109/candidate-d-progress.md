@@ -22,7 +22,7 @@ Le rapport final est postérieur à `candidate-c-progress.md`. Il remplace son �
 - KA59 : cinq niveaux terminés, 153 actions. Premier écart avant la commande 154, début du niveau 6. Journal : `Native state requires explicit JSON values`.
 - Temps C : 7 427,770 secondes cumulées de rejeux ; pic de 19 lots ; 2 967,381 secondes du manifeste au contrôle final. Le run complet a duré environ 69 minutes avec préparation.
 
-## Point vérifié avant le gel D — 9 décembre, 14 h 30 UTC−3
+## Point vérifié avant le gel D — 9 décembre 2026
 
 - **KA59 corrigé**, commit `086a51a80c6be971daae22907a41e1180c276cb3` : sept niveaux, 311 commandes et tous les retours publics identiques à la référence, budgets figés. L'erreur est un champ `choice: undefined` produit à l'action145 dans le préfixe142–153, puis rejeté par la sauvegarde après153. Ce n'est pas un refus de la commande154. La justification du détour est désormais calculée depuis la projection native retenue ; voir `ka59-first-divergence.md` et `ka59-local-acceptance.json`. Onze raisons de L7 restent à composer et ne sont pas déclarées qualifiées.
 - **FT09 rejoué sur source propre `c570fb3a5caaaf46a426182c676dadf97d4abff4`** : six niveaux, 75 commandes, tous les avant/après publics et préfixes identiques à C/référence. Les compteurs de progression sont recalculés dans le préfixe46–61 ; C conservait à tort17→16 aux actions47–61. Le paquet `ft09-next-source-acceptance.json` conserve les75 opérations. Neuf variantes L6, soit13actions, ont une revue séparée raison/attente/résultat. Les autres variantes restent à revoir.
@@ -32,6 +32,28 @@ Le rapport final est postérieur à `candidate-c-progress.md`. Il remplace son �
 - Les trois canaux gardent indépendamment leur ancienne formulation en orange, avec `Prewritten explanation`, tant que leur admission manque. L'interface affiche les comptes qualifié/orange/absent, les récupérations incluses.
 - La compilation standard conserve les catalogues réellement présents et signale les deux catalogues planifiés encore absents (`review-root.json`, `review-architecture-b.json`), comme le registre de C. Le contrôle facultatif `--require-all` échoue donc : aucune revue fictive n'a été créée pour le satisfaire. D reste explicitement une candidate à qualification ouverte ; ces absences font partie du travail restant.
 - Les runs distants ont été revérifiés avant le gel : C `48314867800` reste le dernier. Aucun second rejeu de C n'a été lancé. Les26archives C ont été téléchargées, vérifiées puis indexées ; elles couvrent109jeux et19 615opérations, récupérations incluses.
+
+## D figée, contrôle UI et priorité éditoriale
+
+D est figée sur **`65c352d3896eb186731cb1045c5e005e05712480`**, run [48361543632](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48361543632), lancé le9décembre à14h25 UTC−3. Les corrections suivantes sont isolées de ce SHA. Le contrôle Actions et la continuité restent en cours à ce point de reprise ; les reçus disponibles sont acquis une seule fois puis vérifiés.
+
+La prévisualisation gérée de D a reproduit FT09 depuisL1 : **VICTORY, six niveaux,75actions**, avec13raisons/13attentes/13résultats qualifiés et62formulations orange dans chaque canal. La preuve63, sa table de correspondances et le retour à l'action1 ont été ouverts. La couleur calculée du libellé et du texte hérité vaut `rgb(232,149,56)`. La note historique C3,2/5 et son calcul restent séparés du compteur de migration.
+
+Le service de prévisualisation est exposé sur `http://127.0.0.1:4173/`. La tentative sur4562 retourne `ERR_CONNECTION_REFUSED`, même si Vite configure4562. **Le port4562 n'est pas validé dans cet environnement** ; ce fait ne doit pas être remplacé par une affirmation de réussite. Le site existant n'est pas encore republié.
+
+### Instruction utilisateur précisée pendant la reprise
+
+La livraison recherchée est le remplacement effectif des phrases préécrites orange par des **phrases dynamiques blanches, composées en anglais grammatical et plus claires que les anciennes**. Le critère principal est qu'un humain suive le raisonnement sans effort et sans questions causales laissées ouvertes. Selon le cas, le texte principal doit expliquer :
+
+1. **Où et sur quoi** SIC agit : objet, zone et repère visuel utile.
+2. **Pourquoi** : constat, contrainte ou manque d'information, et raison du choix.
+3. **Comment** : mécanisme observé ou hypothèse testée, avec son statut explicite.
+4. **Quand** : préalable acquis, condition maintenue, moment de libération ou étape à préparer.
+5. **Ce que le retour change** : confirmation, contradiction, poursuite ou révision du plan.
+
+La preuve détaillée étaye un texte déjà compréhensible ; elle ne remplace pas les explications nécessaires à la lecture. Un texte causalement fidèle mais grammaticalement incorrect ou plus opaque que l'ancienne formulation ne constitue pas une livraison blanche satisfaisante. Les comparatifs de phrases utilisent les textes hérités pour juger la qualité, jamais comme preuve de ce que SIC a utilisé.
+
+La revue factuelle FT09 a couvert les75actions sur le rejeu propre. Elle a aussi révélé quatre formulations `and The` aux actions31–34 et des répétitions dans les raisons longues. La promotion des34variantes supplémentaires est donc retenue jusqu'à correction grammaticale et comparaison de clarté ; le lot suivant doit améliorer les textes à la source et être rejoué sur sa propre source figée. Les nouveaux compositeurs d'attentes acteurs et de choix de portée sont également relus selon cette priorité.
 
 ## Travaux en cours
 
