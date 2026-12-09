@@ -15,6 +15,8 @@ type Match = Readonly<Record<string, unknown>>;
 interface ReviewedVariant {
   readonly id: string;
   readonly match: Match;
+  /** Explicit in the current registry. Absent only in retained historical fixtures. */
+  readonly reasonReviewed?: boolean;
   readonly reviewDocument?: string;
   readonly clauseShapeSha256?: string;
   readonly channels?: Partial<Record<'expectation' | 'result', { readonly clauseShapeSha256: string }>>;
@@ -106,7 +108,7 @@ function reviewedExplanationChoices(choice: CapturedChoiceRationale | undefined,
 }
 export function reviewedExplanationChoice(choice: CapturedChoiceRationale | undefined,
   knownEvidence: ReadonlySet<string>, criteria: BrowserReviewCriteria = browserCriteria): ReviewedVariant | undefined {
-  return reviewedExplanationChoices(choice, knownEvidence, criteria)[0];
+  return reviewedExplanationChoices(choice, knownEvidence, criteria).find(variant => variant.reasonReviewed !== false);
 }
 
 /** Legacy prose remains visible until this exact source branch and field have an
@@ -121,8 +123,8 @@ export function explanationPresentation({ field, clause, legacy, choice, knownEv
   readonly palette?: readonly string[];
   readonly criteria?: BrowserReviewCriteria;
 }): ExplanationPresentation {
-  const variant = reviewedExplanationChoices(choice, knownEvidence, criteria).find(variant => field === 'reason'
-    || variant.channels?.[field]?.clauseShapeSha256 === explanationClauseShapeSha256(clause));
+  const variant = reviewedExplanationChoices(choice, knownEvidence, criteria).find(variant => field === 'reason' ? variant.reasonReviewed !== false
+    : variant.channels?.[field]?.clauseShapeSha256 === explanationClauseShapeSha256(clause));
   const restatement = field === 'reason' && choice?.goal && equal(explanationClauseShape(choice.clause), explanationClauseShape(choice.goal));
   const source = choice && (field === 'reason' ? choiceReasonClause(choice) : field === 'expectation' ? choice.expected : clause);
   const text = clause && resolutionSentence(clause, palette, choice);

@@ -119,6 +119,19 @@ test('independent channels stay pending until explicitly reviewed on a frozen ac
     assert.equal(compile().criteria.exact.variants[0].channels.result, undefined);
     delete variant.resultReview.actionReview.sourceDirty;
     assert.ok(compile().criteria.exact.variants[0].channels.result);
+    // A factually sound capture can retain an editorial defect in Why while its
+    // prediction and observed return have independent exact positive reviews.
+    variant.reviewed = false;
+    const channelOnly = compile();
+    assert.equal(channelOnly.counts.reviewedVariants, 0);
+    assert.equal(channelOnly.counts.channelOnlyVariants, 1);
+    compiled = channelOnly.criteria.exact.variants[0];
+    assert.equal(compiled.reviewed, false);
+    assert.equal(compiled.reasonReviewed, false);
+    assert.ok(compiled.channels.expectation);
+    assert.ok(compiled.channels.result);
+    assert.ok(channelOnly.pending.exact[0].reasons.includes('variant_not_reviewed'));
+    assert.equal(findReviewedChoice({ criterion: 'exact', facts: { known: true, route: [1] } }, channelOnly.criteria), null);
     variant.actionReview.sourceDirty = true;
     const dirty = compile();
     assert.equal(dirty.criteria.exact, undefined);

@@ -174,8 +174,25 @@ export async function prepareFt09EditorialReview(resultPath, destination) {
     assert.equal(row.sourceSha, result.sourceSha);
     if (row.kind === 'executed') {
       assert.equal(raw.has(row.sequence), false);
-      raw.set(row.sequence, { choice: row.decision?.resolutionEvidence?.choice, beforeHash: hash(row.before), afterHash: hash(row.after),
-        command: row.command, knownEvidence: row.knownEvidence ?? [], locations: { executed: locate(eventMember, record) } });
+      const choice = row.decision?.resolutionEvidence?.choice, available = row.availableDecision;
+      assert.ok(choice?.capturedAt && row.rawChoice);
+      assert.equal(available?.phase, 'authorised_not_executed', `${row.sequence}: retained pre-command phase`);
+      assert.equal(available.sequence, row.sequence - 1);
+      assert.equal(available.sequence, choice.capturedAt.sequence);
+      assert.equal(available.level, row.level);
+      const selected = available.proposal?.actions?.[choice.capturedAt.stepIndex];
+      same(selected, { action_ref: 'ACTION' + row.command.id, ...(row.command.data ? { data: row.command.data } : {}) },
+        `${row.sequence}: command present in the authorised prefix before execution`);
+      const guard = available.trace?.findLast(event => event.kind === 'before_guard'
+        && event.observation_ref === choice.capturedAt.observationRef && event.index === choice.capturedAt.stepIndex);
+      assert.equal(guard?.admitted, true, `${row.sequence}: current public observation passed its native before guard`);
+      const captured = captureChoiceRationale(row.rawChoice, choice.capturedAt, choice.continuation);
+      assert.ok(captured); same(captured, choice, `${row.sequence}: raw producer choice captured from the pre-command snapshot`);
+      raw.set(row.sequence, { choice, beforeHash: hash(row.before), afterHash: hash(row.after),
+        command: row.command, knownEvidence: row.knownEvidence ?? [],
+        precommand: { sequence: available.sequence, phase: available.phase, level: available.level,
+          stepIndex: choice.capturedAt.stepIndex, command: selected, guard, rawChoiceSha256: hash(row.rawChoice) },
+        locations: { executed: locate(eventMember, record) } });
     } else if (row.kind === 'acquired') {
       assert.ok(raw.has(row.sequence));
       assert.equal(raw.get(row.sequence).locations.acquired, undefined, 'Only one acquired result per action');
@@ -222,7 +239,7 @@ export async function prepareFt09EditorialReview(resultPath, destination) {
     if (row.sequence === 1) initialBoard = row.publicBefore;
     examples.push({ sequence: row.sequence, level: row.level, command: row.command, choice, expectedClause: choice.expected,
       resultClause: reasoning.finding, receipt: row.receipt, phrases, legacy, palette: row.publicBefore.palette,
-      publicBeforeSha256: event.beforeHash, publicAfterSha256: event.afterHash, officialCompletion: won,
+      publicBeforeSha256: event.beforeHash, publicAfterSha256: event.afterHash, officialCompletion: won, precommand: event.precommand,
       locations: { detail: locate(detailMember, record), ...event.locations },
       machineChecks: { commandAndReturnMatchBaseline: true, capturedBeforeCommand: true, sourceFactsComposeText: true,
         evidenceAvailableBeforeCommand: true, observationReconstructedFromReturn: true } });
@@ -247,6 +264,7 @@ export async function prepareFt09EditorialReview(resultPath, destination) {
     assert.ok(row.choice.evidence.includes(expectedProof.sourceRef));
   }
   const proof = { schema: 'sic.ft09-editorial-source-proof.v1', sourceSha: result.sourceSha, sourceDirty: false,
+    preparationTool: { path: 'scripts/prepare-sic-ft09-editorial-review.mjs', sha256: hash(readFileSync(fileURLToPath(import.meta.url))) },
     sourceTreeFingerprint: result.sourceTreeFingerprint, sourceFingerprints: fingerprints, files,
     baseline: { sourceSha: baseline.sourceSha, fixture: 'tests/fixtures/sic-ft09-public-returns.json.gz', sha256: hash(readFileSync(fixturePath)) },
     replay: { startLevel: 1, workers: 1, mode: 'sic', actions: 75, levels: 6, trace: result.trace, counts: baseline.replay.counts },

@@ -75,7 +75,6 @@ export function compileReviewRegistry(root, { requireAll = false, actionExamples
         const id = variant.id ?? `variant-${index + 1}`, key = `${entry.criterion}/${id}`;
         let match = variant.match;
         const reasons = [];
-        if (variant.reviewed !== true) reasons.push('variant_not_reviewed');
         if (variant.sourceAndCounterexampleReviewed === false) reasons.push('counterexample_not_reviewed');
         if (!variant.actionReview?.sourceSha || !variant.actionReview?.game || !Number.isSafeInteger(variant.actionReview?.sequence)) reasons.push('real_action_not_reviewed');
         if (variant.actionReview?.sourceDirty === true) reasons.push('reviewed_action_source_not_frozen');
@@ -92,9 +91,6 @@ export function compileReviewRegistry(root, { requireAll = false, actionExamples
         if (paths.some(source => existsSync(join(root, source)) && reviewedHashes.has(source)
           && digest(readFileSync(join(root, source))) !== reviewedHashes.get(source))) reasons.push('reviewed_source_changed');
         if (!entry.reviewDocument) reasons.push('review_document_missing');
-        const editorial = validateEditorialReview(root, variant.editorialReview, 'reason',
-          variant.actionReview, variant.clauseShapeSha256, editorialDocuments);
-        reasons.push(...editorial.reasons);
         if (actionExamples && variant.actionReview && !reasons.includes('real_action_not_reviewed')) {
           const action = actionExamples[entry.criterion]?.find(row => row.game === variant.actionReview.game
             && row.level === variant.actionReview.level && (row.action ?? row.sequence) === variant.actionReview.sequence);
@@ -105,11 +101,18 @@ export function compileReviewRegistry(root, { requireAll = false, actionExamples
           if (action?.sourceSha && action.sourceSha !== variant.actionReview.sourceSha)
             reasons.push('reviewed_action_source_does_not_match_retained_example');
         }
-        if (reasons.length) {
+        const editorial = validateEditorialReview(root, variant.editorialReview, 'reason',
+          variant.actionReview, variant.clauseShapeSha256, editorialDocuments);
+        const reasonProblems = [...reasons, ...(variant.reviewed === true ? [] : ['variant_not_reviewed']), ...editorial.reasons];
+        const reasonReviewed = reasonProblems.length === 0;
+        if (!reasonReviewed) {
           postpone(entry.criterion, { catalogue, id, when: variant.when, match: match ?? null,
-            reasons, remainingReview: variant.remainingReview ?? variant.pending ?? null });
-          continue;
+            reasons: reasonProblems, remainingReview: variant.remainingReview ?? variant.pending ?? null });
         }
+        // Source identity, actual capture and the exact factual branch remain common
+        // gates. A rejected Why sentence does not reject an independently read Check
+        // or Observed sentence, and those channels never approve Why in return.
+        if (reasons.length) continue;
         const channels = {};
         for (const [field, review] of Object.entries({ expectation: variant.expectedReview, result: variant.resultReview })) {
           if (!review) continue;
@@ -132,12 +135,13 @@ export function compileReviewRegistry(root, { requireAll = false, actionExamples
           channels[field] = { clauseShapeSha256: review.clauseShapeSha256, actionReview: review.actionReview,
             tests: fieldTests, editorialReview: fieldEditorial.attestation };
         }
-        const record = { id, catalogue, reviewed: true, match, tests, reviewDocument: entry.reviewDocument,
+        if (!reasonReviewed && !Object.keys(channels).length) continue;
+        const record = { id, catalogue, reviewed: reasonReviewed, reasonReviewed, match, tests, reviewDocument: entry.reviewDocument,
           ...(Object.keys(channels).length ? { channels } : {}),
           decisivePremise: entry.decisivePremise, epistemicStatus: variant.epistemicStatus ?? entry.epistemicStatus,
           sourceFingerprints: paths.map(source => ({ path: source, sha256: reviewedHashes.get(source) })),
           ...(variant.clauseShapeSha256 ? { clauseShapeSha256: variant.clauseShapeSha256 } : {}),
-          actionReview: variant.actionReview, editorialReview: editorial.attestation };
+          actionReview: variant.actionReview, ...(reasonReviewed ? { editorialReview: editorial.attestation } : {}) };
         (criteria[entry.criterion] ??= { variants: [] }).variants.push(record);
       }
     }
@@ -148,8 +152,11 @@ export function compileReviewRegistry(root, { requireAll = false, actionExamples
     if (sources.size > 1) diagnostics.push({ criterion, catalogues: [...sources], note: 'Independent exact variants retained; no union of their fact guards.' });
   }
   return { schema: 'sic.choice-reviewed-registry.v1', editorialStandard: 'human-causal-clarity-v1', catalogues, missingCatalogues, diagnostics,
-    counts: { reviewedCriteria: Object.keys(criteria).length,
-      reviewedVariants: Object.values(criteria).reduce((sum, entry) => sum + entry.variants.length, 0),
+    counts: { reviewedCriteria: Object.values(criteria).filter(entry => entry.variants.some(variant => variant.reasonReviewed)).length,
+      reviewedVariants: Object.values(criteria).reduce((sum, entry) => sum + entry.variants.filter(variant => variant.reasonReviewed).length, 0),
+      channelOnlyVariants: Object.values(criteria).reduce((sum, entry) => sum + entry.variants.filter(variant => !variant.reasonReviewed).length, 0),
+      independentlyReviewedChannels: Object.fromEntries(['expectation', 'result'].map(channel => [channel,
+        Object.values(criteria).reduce((sum, entry) => sum + entry.variants.filter(variant => variant.channels?.[channel]).length, 0)])),
       pendingCriteria: Object.keys(pending).length, pendingVariants: Object.values(pending).reduce((sum, variants) => sum + variants.length, 0) },
     criteria, pending };
 }
@@ -162,6 +169,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   // Built from current source hashes; stale source reviews never reach the UI.
   const browser = { schema: 'sic.choice-browser-review.v1', criteria: Object.fromEntries(Object.entries(registry.criteria)
     .map(([criterion, entry]) => [criterion, { variants: entry.variants.map(variant => ({ id: variant.id, match: variant.match,
+      reasonReviewed: variant.reasonReviewed,
       ...(variant.clauseShapeSha256 ? { clauseShapeSha256: variant.clauseShapeSha256 } : {}),
       ...(variant.channels ? { channels: variant.channels } : {}),
       actionReview: variant.actionReview, editorialReview: variant.editorialReview,

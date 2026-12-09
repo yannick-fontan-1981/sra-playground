@@ -89,7 +89,9 @@ export function buildQualityProgress(historical, update) {
           sourceSha: ratings.sourceSha, runId: ratings.runId ?? null,
           dimensions: current.dimensions, calculation: current.calculation,
           reviewCoverage: current.reviewCoverage, limitations: current.limitations,
+          channelReview: current.channelReview ?? null,
           sampleSha256: current.sampleSha256, reviewedSamples: current.reviewedSamples,
+          evidenceDocuments: current.additionalReviewEvidence ?? [],
           detailUrl: `${reportUrl}#${code.toLowerCase()}`,
         } : {
           status: 'awaiting_native_review', score: null, maxScore: 5, provisional: true,
@@ -127,11 +129,23 @@ export function progressMarkdown(progress) {
         `Source native : \`${e.sourceSha}\`. Revue : ${e.reviewCoverage.reviewedSamples}/${e.reviewCoverage.totalOperations} opérations ; ${e.reviewCoverage.sampledVariants}/${e.reviewCoverage.observedVariants} variantes.`, '');
       for (const axis of qualityAxes) lines.push(`- **${axis} — ${e.dimensions[axis].score}/5** : ${e.dimensions[axis].reason}`);
       lines.push('', `Limites : ${e.limitations}`, '');
+      if (e.channelReview) {
+        lines.push('**Lecture séparée des trois canaux**', '');
+        for (const channel of ['reason', 'expectation', 'result']) {
+          const review = e.channelReview[channel];
+          lines.push(`- **${channel}** : ${review.composed}/${e.reviewCoverage.totalOperations} textes composés présents. ${review.finding}`);
+        }
+        lines.push('');
+      }
+      if (e.evidenceDocuments?.length) lines.push('Reçus et preuve native : ' + e.evidenceDocuments
+        .map(path => `[${path.split('/').at(-1)}](../../../${path})`).join(', ') + '.', '');
     }
   }
   lines.push('## Reprise et garde de provenance', '',
     'Pour ajouter une note E : extraire les trois phrases du reçu natif figé, lier la revue aux empreintes du corpus et des textes, relire séparément les cinq axes, conserver les ancrages exacts et les limites, puis reconstruire ce tableau. Le compilateur refuse une source C renommée E, un reçu sale ou de source différente, un jeu sans reçu, une note calculée autrement que par la moyenne des cinq axes et une revue partielle déclarée définitive.', '',
     '```bash',
+    'node scripts/sic-explainability-native-corpus.mjs FROZEN_ROOT NATIVE_ROOT docs/diagnostics/sic-choice-rationale-109/candidate-e-explainability-corpus.json.gz',
+    'node scripts/sic-explainability-native-update.mjs docs/diagnostics/sic-choice-rationale-109/candidate-e-explainability-corpus.json.gz docs/diagnostics/sic-choice-rationale-109/candidate-e-explainability-review.json docs/diagnostics/sic-choice-rationale-109/candidate-e-explainability-update.json',
     'node scripts/sic-explainability-progress.mjs public/sic-explainability-ratings-summary.json docs/diagnostics/sic-choice-rationale-109/candidate-e-explainability-update.json public/sic-explainability-progress.json docs/diagnostics/sic-choice-rationale-109/candidate-e-explainability.md',
     'node --test tests/sic-explainability-progress.test.mjs',
     '```', '');

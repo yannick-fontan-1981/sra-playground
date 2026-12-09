@@ -62,6 +62,24 @@ test('browser and campaign admissions agree on fact guards and logical clause sh
   assert.notEqual(explanationClauseShapeSha256({ ...clause, relation: 'and' }), choiceClauseShapeSha256(clause));
 });
 
+test('a rejected reason stays orange while separately reviewed expectation and result can be white', () => {
+  const base = criteria['reviewed.cause']!.variants[0]!;
+  const independent: BrowserReviewCriteria = { 'reviewed.cause': { variants: [{ ...base,
+    reasonReviewed: false, channels: {
+      expectation: { clauseShapeSha256: explanationClauseShapeSha256(expected) },
+      result: { clauseShapeSha256: explanationClauseShapeSha256(expected) },
+    } }] } };
+  assert.equal(explanationPresentation({ ...input, criteria: independent }).status, 'prewritten');
+  for (const field of ['expectation', 'result'] as const) {
+    assert.equal(explanationPresentation({ ...input, field, clause: expected, criteria: independent }).status, 'composed_qualified');
+    assert.equal(explanationPresentation({ ...input, field, clause: expected, criteria: independent,
+      choice: { ...choice, facts: { blocked: false } } }).status, 'prewritten');
+    assert.equal(explanationPresentation({ ...input, field, clause: { ...expected, negative: true }, criteria: independent }).status, 'prewritten');
+    assert.equal(explanationPresentation({ ...input, field, clause: expected, criteria: independent,
+      knownEvidence: new Set() }).status, 'prewritten');
+  }
+});
+
 test('independent result reviews are searched without inheriting the first Why variant result', () => {
   const base = criteria['reviewed.cause']!.variants[0]!;
   const reviewed = { 'reviewed.cause': { variants: [

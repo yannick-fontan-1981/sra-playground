@@ -4,9 +4,9 @@
 
 Source C : `71ad8b32e1f0f18529e4221438ab02c45392f625`, [run 48314867800](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48314867800). Les 109 notes C sont provisoires ; leur moyenne historique est 2.0/5.
 
-Revue native E enregistrée : **0/109 jeux**. Aucun SHA E n’est attribué à une note pour le moment.
+Revue native E enregistrée : **2/109 jeux**. Source évaluée : `d634ed055be4d381f9fcf57d31f436cc0c84a3a8`.
 
-Les 109 notes C sont conservées sans changement. Le premier ajout prévu est FT09, après lecture des 75 opérations d’un reçu natif E figé. Les comparaisons de phrases E issues des lots source sont des propositions ; elles ne sont pas créditées à une nouvelle note avant ce rejeu. Les autres jeux seront ajoutés au fil des revues natives, avec la portée exacte de chaque revue.
+Deux notes E sont maintenant liées à leurs reçus natifs locaux propres : FT09 75/75 opérations, SPOR 121/121. Les 107 autres jeux restent sans note E et conservent leur note C explicitement historique. Les sept Why FT09 insuffisants (5/12/13/26/27/28/29), les six résultats FT09 de fin de niveau appauvris, les 18 attentes SPOR manquantes et ses résultats génériques restent des lacunes. Aucune moyenne ne permet leur admission. Ces reçus locaux ne sont pas rebaptisés résultats de la campagne distante E.
 
 Le [barème à cinq axes](explainability-rubric.md) reste pondéré à égalité : **(clarté + fidélité + enchaînement + preuves + couverture décisive) / 5**. La clarté est la question éditoriale principale : un lecteur non technique doit pouvoir poursuivre le raisonnement sans deviner le pourquoi, le comment, le lieu ni le moment. Une bonne moyenne ne neutralise pas une limite majeure de clarté.
 
@@ -41,7 +41,7 @@ La note évalue les phrases composées effectivement relues, y compris leurs lim
 | EVAS | 2.3 P | 3 | 3.5 | 2.5 | 2.5 | 0 | 3/86 | — | — |
 | FITE | 1.8 P | 2 | 3 | 2 | 2 | 0 | 3/64 | — | — |
 | FOGW | 2.3 P | 3 | 3.5 | 2.5 | 2.5 | 0 | 3/173 | — | — |
-| FT09 | 3.2 P | 2.5 | 2.5 | 3 | 3 | 5 | 9/75 | — | — |
+| FT09 | 3.2 P | 2.5 | 2.5 | 3 | 3 | 5 | 9/75 | 4.0 P | 75/75 |
 | FUIT | 2.2 P | 3 | 3 | 2.5 | 2.5 | 0 | 3/190 | — | — |
 | G50T | 2.1 P | 3 | 3 | 2 | 2.5 | 0 | 3/301 | — | — |
 | GABA | 2.3 P | 3 | 3.5 | 2.5 | 2.5 | 0 | 3/447 | — | — |
@@ -94,7 +94,7 @@ La note évalue les phrases composées effectivement relues, y compris leurs lim
 | SMLP | 2.2 P | 2.5 | 3.5 | 2.5 | 2.5 | 0 | 3/59 | — | — |
 | SNAR | 2.3 P | 3 | 3.5 | 2.5 | 2.5 | 0 | 3/163 | — | — |
 | SP80 | 2.3 P | 3 | 3.5 | 2.5 | 2.5 | 0 | 3/110 | — | — |
-| SPOR | 0.9 P | 1 | 1 | 1 | 1.5 | 0 | 3/121 | — | — |
+| SPOR | 0.9 P | 1 | 1 | 1 | 1.5 | 0 | 3/121 | 2.9 P | 121/121 |
 | SS01 | 1.8 P | 2 | 3 | 2 | 2 | 0 | 4/445 | — | — |
 | SS02 | 2.3 P | 3 | 3.5 | 2.5 | 2.5 | 0 | 3/546 | — | — |
 | SS03 | 2.2 P | 2.5 | 3.5 | 2.5 | 2.5 | 0 | 3/491 | — | — |
@@ -128,11 +128,61 @@ P = provisoire. — = aucune note E : la qualité n’a pas encore été évalu�
 
 Le calcul détaillé, les raisons par axe et les limites C sont conservés dans [le rapport historique](candidate-c-explainability.md) et [ses données](../../../public/sic-explainability-ratings.json). Les données de transition sont dans [sic-explainability-progress.json](../../../public/sic-explainability-progress.json). Aucun de ces tableaux ne transforme les phrases orange en phrases qualifiées.
 
+## Revues natives E
+
+Moyenne sur les **2 jeux relus seulement** : 3.5/5. Elle ne se compare pas directement à la moyenne C des 109 jeux tant que les périmètres diffèrent.
+
+### FT09
+
+**4.0/5, provisoire.** Calcul : (3.5 + 3.5 + 3.5 + 4.5 + 5) / 5 = 4.
+
+Source native : `d634ed055be4d381f9fcf57d31f436cc0c84a3a8`. Revue : 75/75 opérations ; 36/36 variantes.
+
+- **clarity — 3.5/5** : Les 75 raisons et leurs deux compagnons ont été relus. Les positions relatives, couleurs simples, essais inconnus et réparations temporaires rendent les actions 42/44/45/63/66/71/72 compréhensibles. Le départage spatial aux actions 5/12/27/28/29 porte toutefois sur une population trop large : il manque la priorité préalable au nombre de motifs. Les longs paragraphes et le préambule répété demandent encore un effort de lecture ; les exigences compactées de 12/13 ne disent pas explicitement pourquoi orange est la seule couleur admise, et 26 masque les exclusions orange déjà satisfaites.
+- **fidelity — 3.5/5** : Le générateur natif vérifie les 75 choix capturés, leurs faits, les attentes préalables et les résultats reconstruits séparément. Les compteurs de 47–61 suivent maintenant le progrès réel. Mais cinq raisons disent gauche/haut parmi tous les candidats alors que le moteur privilégie d’abord le nombre de motifs : 5/12/27/28/29 restent des défauts réels de fidélité. Une correspondance AST/source ne suffit donc pas à valider le sens anglais. Les Why 13 et 26 omettent aussi des contraintes déterminantes ; les sept Why 5/12/13/26/27/28/29 ne sont pas admis.
+- **continuity — 3.5/5** : Les 75 opérations ont les trois textes. 31–34 distinguent le changement déjà observé de l’effet suivant encore inconnu ; 63 annonce une dégradation temporaire, 69 la répare, et 64 cite le retour réel de 63. La formulation du plan antérieur ne présente plus ses 17 ou 12 clics comme un reste actuel. Les six résultats de fin de niveau 4/11/25/41/62/75 disent cependant seulement le progrès officiel : ils perdent la description utile de la dernière modification physique conservée par l’héritage. Cette perte reste une lacune éditoriale.
+- **evidence — 4.5/5** : Les 75 opérations ont leurs lignes exécutées et acquises, empreintes, faits et ancrages antérieurs. La preuve du repère est mesurée avant l’action 1 : quatre motifs, 28 relations expliquées sur 32 vérifications ; la référence constante en explique 20, sans dénominateur comparatif ajouté au reçu, trois motifs parfaitement expliqués, un ajustement retenu. Le reçu reste lié à 63/64 ; l’effet acquis de 63 justifie le type de contrôle à 64. Ces preuves permettent aussi de refuser les cinq départages trop larges. La note ne vaut pas vérification de tous les accès graphiques du site livré.
+- **decisiveCoverage — 5/5** : 39/39 moments repérés disposent des trois textes composés, des faits source et d’une preuve préalable. Valeur = 5 × 39/39, arrondie à 0,1. Ce calcul mesure le contenu candidat disponible et ne vaut pas admission sémantique.
+
+Limites : Revue des 75/75 opérations et 225 textes natifs sur d634ed05, avec 36 variantes de raison selon le regroupement du barème (38 formes de triplets dans le paquet éditorial). Le statut reste provisoire : sept Why restent insuffisants (5/12/13/26/27/28/29 : cinq départages trop larges et deux omissions de contraintes supplémentaires), six Observed de fin de niveau sont appauvris, et l’admission des canaux est indépendante. La couverture décisive 39/39 mesure la présence du contenu candidat, pas sa justesse. Les 109 notes C, dont FT09 3.2/5, ne sont pas modifiées. Une seule trajectoire publique est notée ; la note ne démontre pas à elle seule tous les transferts possibles.
+
+**Lecture séparée des trois canaux**
+
+- **reason** : 75/75 textes composés présents. Les cinq départages 5/12/27/28/29 doivent rester orange : il faut annoncer la priorité au nombre de motifs avant le tri spatial. Les cas 12/13 compactent également la contrainte blanche imposant orange, et 26 omet les exclusions orange : sept Why sont donc explicitement retenus en orange (5/12/13/26/27/28/29). La preuve 63/64 et les compromis temporaires sont lisibles ; ces gains ne blanchissent pas les autres variantes.
+- **expectation** : 75/75 textes composés présents. Les clauses distinguent effets encore inconnus («whether») et retours connus à contrôler, avec la cellule ou le groupe et les parties conservées. Aucune approbation automatique n’est donnée par cette note ; la revue d’admission rattache chaque phrase à sa source et à son compagnon exact.
+- **result** : 75/75 textes composés présents. Les 69 retours hors fin de niveau nomment les couleurs effectivement observées et les cellules préservées. Les six résultats 4/11/25/41/62/75 ne disent que «SIC completed level…» : vrais mais appauvris par rapport aux retours physiques hérités, donc à garder orange jusqu’à une composition meilleure.
+
+Reçus et preuve native : [candidate-e-ft09-native-quality-receipt.json](../../../docs/diagnostics/sic-choice-rationale-109/candidate-e-ft09-native-quality-receipt.json), [candidate-e-ft09-native-quality-proof.json.gz](../../../docs/diagnostics/sic-choice-rationale-109/candidate-e-ft09-native-quality-proof.json.gz), [ft09-e-qualification-review-notes.json](../../../docs/diagnostics/sic-choice-rationale-109/ft09-e-qualification-review-notes.json).
+
+### SPOR
+
+**2.9/5, provisoire.** Calcul : (2.5 + 3 + 2 + 3.5 + 3.7) / 5 = 2.9.
+
+Source native : `d634ed055be4d381f9fcf57d31f436cc0c84a3a8`. Revue : 121/121 opérations ; 25/25 variantes.
+
+- **clarity — 2.5/5** : Les 121 triplets disponibles ou absents ont été relus. Les 103 nouvelles raisons identifient le contrôle, le matériau, la sortie acquise et la vraie préférence ; le but du lot reste maintenant visible à 96/97/109/110 et les 13 régions distantes ont une relation spatiale explicite. Le début garde pourtant des phrases comme «0 tests equal 0 tests», les paragraphes de priorité sont denses, et les résultats génériques ne disent pas ce qui est arrivé au matériau.
+- **fidelity — 3/5** : Les 103 choix de compartiment, commandes, faits et références antérieures sont reconstruits exactement depuis le reçu natif ; les six préfixes égalent C. L’axe projeté est présenté comme un axe, pas comme la distance directe. Les 121 résultats restent souvent un compte de pixels suivi d’un label de contrôle natif : «prediction supported» ne permet pas de conclure que le matériau a été transféré. Aux actions 23 et 96 notamment, le contenu peut rester inchangé malgré ce label. La fidélité des raisons ne valide pas ces résultats.
+- **continuity — 2/5** : 18 attentes composées manquent, notamment pendant l’acquisition initiale de la sortie. Les 103 attentes de compartiment précisent ce qu’il faut observer, mais le résultat ne répond généralement ni au devenir du contenu ni au transfert encore incertain. 84 rapporte une contradiction sans l’expliquer matériellement ; 98/106/111/119 n’exposent plus le constat indécis. Les six progrès officiels ne remplacent pas les transitions physiques intermédiaires. Une composition du résultat reste nécessaire avant de comprendre la suite sans question pendante.
+- **evidence — 3.5/5** : Les 121 commandes, vues retenues et animations correspondent à C. Les journaux natifs gardent exécution, acquisition, faits et empreintes ; les 103 certificats sont recomposés et leurs références étaient connues avant commande. Le rôle de sortie vient des animations gagnantes ; le but du lot 96/97 vient du reçu 93, celui de 109/110 du reçu 106. Les preuves sont donc utiles, mais la phrase de résultat n’en extrait pas les observations qui permettraient au lecteur d’évaluer le transfert et ses limites.
+- **decisiveCoverage — 3.7/5** : 26/35 moments repérés disposent des trois textes composés, des faits source et d’une preuve préalable. Valeur = 5 × 26/35, arrondie à 0,1. Ce calcul mesure le contenu candidat disponible et ne vaut pas admission sémantique.
+
+Limites : Revue des 121/121 opérations, avec 25 variantes de raison selon le barème. Les 103 raisons du producteur de compartiments et leurs attentes sont présentes ; les 18 attentes des autres producteurs restent absentes. Les 121 résultats structurés ne sont pas tous explicatifs : les comptes de pixels et labels génériques doivent rester orange quand ils dégradent le constat. Le statut est provisoire et aucune admission n’est créée. La note C historique 0.9/5 portait sur 3/121 opérations ; la hausse E ne représente ni une migration achevée ni une comparaison à échantillon identique.
+
+**Lecture séparée des trois canaux**
+
+- **reason** : 121/121 textes composés présents. Les 103 raisons nouvelles couvrent six critères et 16 combinaisons de priorité/départage. Les 18 raisons des producteurs d’exploration/préparation restent plus abstraites. Les certificats sont tracés ; l’admission indépendante demeure ouverte.
+- **expectation** : 103/121 textes composés présents. 103 attentes composées identifient le contrôle et la région observée, avec une possibilité de changement au même tour. 18 attentes composées sont absentes (1–15,29,63,92) ; l’héritage disponible reste orange. La présence d’une attente ne prouve pas son interprétation correcte par le résultat.
+- **result** : 121/121 textes composés présents. Six phrases annoncent seulement le niveau terminé. Les autres sont surtout «pixels changed» et/ou «prediction supported/contradicted» ; elles n’expliquent pas l’état du matériau, le marquage, une région non identifiable ou un transfert non vérifié. Les cas 23/96 et 98/106 motivent le lot suivant. Aucun blanc n’est demandé.
+
+Reçus et preuve native : [candidate-e-spor-native-quality-receipt.json](../../../docs/diagnostics/sic-choice-rationale-109/candidate-e-spor-native-quality-receipt.json), [candidate-e-spor-native-quality-proof.json.gz](../../../docs/diagnostics/sic-choice-rationale-109/candidate-e-spor-native-quality-proof.json.gz).
+
 ## Reprise et garde de provenance
 
 Pour ajouter une note E : extraire les trois phrases du reçu natif figé, lier la revue aux empreintes du corpus et des textes, relire séparément les cinq axes, conserver les ancrages exacts et les limites, puis reconstruire ce tableau. Le compilateur refuse une source C renommée E, un reçu sale ou de source différente, un jeu sans reçu, une note calculée autrement que par la moyenne des cinq axes et une revue partielle déclarée définitive.
 
 ```bash
+node scripts/sic-explainability-native-corpus.mjs FROZEN_ROOT NATIVE_ROOT docs/diagnostics/sic-choice-rationale-109/candidate-e-explainability-corpus.json.gz
+node scripts/sic-explainability-native-update.mjs docs/diagnostics/sic-choice-rationale-109/candidate-e-explainability-corpus.json.gz docs/diagnostics/sic-choice-rationale-109/candidate-e-explainability-review.json docs/diagnostics/sic-choice-rationale-109/candidate-e-explainability-update.json
 node scripts/sic-explainability-progress.mjs public/sic-explainability-ratings-summary.json docs/diagnostics/sic-choice-rationale-109/candidate-e-explainability-update.json public/sic-explainability-progress.json docs/diagnostics/sic-choice-rationale-109/candidate-e-explainability.md
 node --test tests/sic-explainability-progress.test.mjs
 ```

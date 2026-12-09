@@ -34,3 +34,9 @@ Le champ `editorialReview` de la variante concerne la raison. Les champs `expect
 L'ajout du lien ne rend pas une variante admissible sans tous les contrôles sémantiques précédents. Une approbation de raison ne qualifie ni l'attente ni le retour. Une modification du document de comparaison invalide son lien jusqu'à nouvelle revue explicite.
 
 Les rapports C et D conservent leurs qualifications historiques. Ils ne sont pas réécrits pour leur attribuer cette nouvelle revue éditoriale. Une phrase en attente reste orange si son héritage est disponible, avec **Prewritten explanation** ; cette présence reste une lacune de migration.
+
+## Canaux indépendants, y compris lorsque Why est refusé
+
+Un même critère peut désormais porter `reasonReviewed: false` et un canal `expectation` ou `result` explicitement admis. Les gardes communs (source, capture native, fait déterminant, forme de la branche et contre-épreuve) restent vérifiés ; seule la décision éditoriale est séparée. Le Why demeure orange ou absent. Le compteur `reviewedVariants` compte toujours les raisons admises ; `channelOnlyVariants` et `independentlyReviewedChannels` rendent visibles les admissions distinctes. Une déclaration de source sale, une empreinte périmée ou une preuve non retenue interdit les trois canaux.
+
+L'ancienne source E reste identifiée par son SHA et ses onze empreintes dans le paquet de preuve. Une mise à jour du mécanisme d'affichage ne donne aucun droit de transférer une revue à un producteur de phrase modifié : les producteurs et le composeur restent liés à leurs empreintes, et les tests du mécanisme d'admission vérifient séparément ses nouveaux cas.

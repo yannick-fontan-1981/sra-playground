@@ -45,3 +45,21 @@ Le site existant n'est pas encore republié. D a été contrôlée dans la prév
 ## Gel et séparation des travaux suivants
 
 Le commit qui porte cette demande est le SHA E immuable ; le run et les résultats seront ajoutés au point de reprise après confirmation distante. Les comparaisons et notes ne prétendent pas encore qualifier cette source. `candidate-e-explainability.md` conserve les 109 notes C et une colonne E explicitement vide jusqu’aux premières lectures natives. Les futurs changements de producteurs (notamment les résultats de compartiments et les détails des récupérations) seront développés à part et ne modifieront pas ce gel.
+
+## Point de reprise après gel — 9 décembre 2026
+
+**E figée : `d634ed055be4d381f9fcf57d31f436cc0c84a3a8`.** Run [48378843208](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48378843208), démarré après vérification de la tête distante. L'inventaire valide 109 jeux / 708 niveaux, 26 lots et les budgets d'origine ; SS10 L1–L5 reste supplémentaire. La continuité et les lots sont encore en cours au présent point de reprise : aucun résultat final E n'est annoncé.
+
+Les contrôles locaux complémentaires sur cette source propre terminent **FT09 : six niveaux / 75 actions (4, 7, 14, 16, 21, 13)** et **SPOR : six niveaux / 121 actions (14, 14, 17, 17, 29, 30)**. Toutes les commandes, observations publiques et empreintes de niveau concordent avec les témoins historiques. Ils ne remplacent pas le rapport de la campagne distante.
+
+La lecture des 225 phrases FT09 propose **68 Why acceptables, 75 Check acceptables et 69 Observed acceptables**, avant compilation des gardes et vérification d'affichage. Sept Why restent orange : 5, 12, 13, 26, 27, 28, 29. Cinq omettent de limiter le départage spatial aux candidats ayant le plus de motifs ; trois masquent des contraintes utiles (12 relève des deux défauts). Les six Observed de fin de niveau (4, 11, 25, 41, 62, 75) sont trop brefs : ils conservent la victoire mais perdent la vérification des modifications et de la préservation annoncées. Voir les deux fichiers `ft09-e-qualification-review-notes` et `ft09-e-root-review-notes` (JSON et Markdown). Aucun compteur d'admission blanche ne découle automatiquement de ces recommandations.
+
+Le contrôle postérieur au gel confirme aussi les 75 captures avant commande : phase autorisée mais non exécutée, compteur égal à action−1, commande sélectionnée au bon index, garde valide et recapture exacte du certificat natif. Le lecteur conserve sa propre empreinte ; il ne modifie pas les reçus E.
+
+### Qualification indépendante des trois canaux
+
+Le compilateur et l'affichage ont été corrigés après le gel pour accepter un Check ou un Observed relu même si le Why associé reste orange. Les contrôles communs restent obligatoires : source, action native figée, preuve retenue, garde factuel et forme de clause. Chaque canal conserve sa propre comparaison éditoriale et sa propre empreinte. Un canal positif ne qualifie jamais son voisin. Treize tests ciblés passent, dont le cas Why refusé / Check et Observed admis, les preuves absentes, les faits contradictoires et les clauses modifiées. Ce changement d'admission ne modifie aucune phrase ni décision du gel E.
+
+Les corrections suivantes (F) sont isolées : départage et contraintes FT09 ; résultats physiques SPOR ; détails des récupérations. Pour SS08, le reçu permet déjà de nommer le déplacement du réflecteur et les deux lois de passages contraires. Pour SS09, le repère antérieur des réflecteurs a été acquis au cours du niveau, et ne sera pas présenté comme l'état initial. Ces travaux ne changent ni les compteurs ni la source E.
+
+ETA provisoire à ce point : campagne E 45–60 minutes après lancement ; KA59 corrigé et validé par D ; qualification complète toujours estimée à 12–24 heures effectives, à réévaluer à mesure des défauts de clarté constatés. Le site et le port 4562 attendent encore la livraison vérifiée.
