@@ -101,7 +101,8 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
     case 'noun': {
       const ink = value.ink !== undefined && palette[value.ink] ? colorName(value.ink, palette) : undefined;
       const quantifier = value.modifier === 'both' || value.modifier === 'all';
-      const body = [quantifier ? value.modifier : undefined, ink, quantifier ? undefined : value.modifier,
+      const earlyModifier = quantifier || value.modifier === 'brightest';
+      const body = [earlyModifier ? value.modifier : undefined, ink, earlyModifier ? undefined : value.modifier,
         nouns[value.head] + (value.plural || quantifier ? 's' : '')].filter(Boolean).join(' ');
       const article = value.article === 'a' && /^[aeiou]/i.test(body) ? 'an' : value.article;
       return [quantifier ? undefined : article, body, value.of && `of ${renderTerm(value.of, palette)}`].filter(Boolean).join(' ');
@@ -125,7 +126,7 @@ export function renderClause(clause: Clause, palette: readonly string[] = []): s
   return [subject && renderTerm(subject, palette), verb, object && renderTerm(object, palette), state, manner,
     origin && `from ${renderTerm(origin, palette)}`,
     destination && `${destination.preposition} ${renderTerm(destination.term, palette)}`,
-    extent && 'over ' + renderTerm(extent, palette), instrument && 'with ' + renderTerm(instrument, palette), location && 'at ' + renderTerm(location, palette)].filter(Boolean).join(' ');
+    extent && 'over ' + renderTerm(extent, palette), location && 'at ' + renderTerm(location, palette), instrument && 'with ' + renderTerm(instrument, palette)].filter(Boolean).join(' ');
 }
 
 export function renderSentence(clause: Clause, palette: readonly string[] = []): string {

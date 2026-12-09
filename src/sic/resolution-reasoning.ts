@@ -1,5 +1,7 @@
 import type { DirectionalReturn } from './directional-return.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
+import { measureContactMotion, type ContactMotion } from './contact-motion.ts';
+import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { NativeResolution } from './native-resolution.ts';
 import { action, check, count, input, noun, pair, reference, relate, site, such, type Clause, type Term } from './reasoning-english.ts';
 
@@ -59,12 +61,36 @@ export function observedBoardClause(receipt: DirectionalReturn, won: boolean): C
     : action('change', { subject: noun('board'), negative: true, tense: 'past', destination: { preposition: 'after', term: command } });
 }
 
-function contactOutcome(receipt: DirectionalReturn, reason: string, moved: Term, position: Term, target?: Term): Clause | undefined {
-  const motion = receipt.manipulation;
-  if (motion && ['target_pattern_displaced_one_cell', 'target_displaced_by_contact', 'crate_displaced_by_contact',
-    'crate_followed_retreating_actor'].includes(reason)) {
-    return action(motion.kind, { subject: noun('actor', { ink: motion.actor.color }), object, tense: 'past',
+function observedObjectMotion(receipt: DirectionalReturn, plan: NativeResolution | null, kind: ContactMotion['kind'],
+  board: { readonly before: NativeRows; readonly after: NativeRows } | undefined): ContactMotion | undefined {
+  if (receipt.manipulation?.kind === kind) return receipt.manipulation;
+  if (!board) return;
+  const trial = receipt.explorationTrial ?? plan?.explorationTrial;
+  const step = receipt.explorationStep ?? plan?.nextIndex;
+  if (trial && step != null) {
+    const previous = step === 0 ? trial.start : trial.steps[step - 1]?.position;
+    const next = trial.steps[step]?.position;
+    if (previous && next) return measureContactMotion(board.before, board.after, previous, next, kind,
+      trial.object, trial.objectDestination) ?? undefined;
+  }
+  const opening = plan?.frameContact;
+  if (opening && kind === 'push') {
+    return measureContactMotion(board.before, board.after, opening.actor, opening.target, kind) ?? undefined;
+  }
+}
+
+function contactOutcome(receipt: DirectionalReturn, plan: NativeResolution | null, reason: string, moved: Term, position: Term,
+  target?: Term, board?: { readonly before: NativeRows; readonly after: NativeRows }): Clause | undefined {
+  const kind = reason === 'crate_followed_retreating_actor' ? 'pull'
+    : ['target_pattern_displaced_one_cell', 'target_displaced_by_contact', 'crate_displaced_by_contact'].includes(reason) ? 'push' : undefined;
+  if (kind) {
+    const motion = observedObjectMotion(receipt, plan, kind, board);
+    if (motion) return action(kind, { subject: moved, object, tense: 'past',
       origin: pixelSite(motion.from), destination: { preposition: 'to', term: pixelSite(motion.to) } });
+    // The contact check verified the interaction. The planned object site locates its participant.
+    const trial = receipt.explorationTrial ?? plan?.explorationTrial;
+    const source = trial?.object ?? (trial?.kind === 'test_mark' ? trial.target : plan?.frameContact?.target);
+    if (source) return action(kind, { subject: moved, object, tense: 'past', origin: pixelSite(source) });
   }
   const finding = contactFinding(reason, moved, position);
   if (!finding || finding.kind !== 'action') return finding;
@@ -202,7 +228,8 @@ function contextFinding(plan: NativeResolution | null, outcome: NativeOutcome) {
     ? arrival(noun('actor', { ink: plan?.reasoningContext?.actorInk }), site(point[0] + 1, point[1] + 1)) : undefined;
 }
 
-export function projectResolutionReasoning(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean): ResolutionReasoning | undefined {
+export function projectResolutionReasoning(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean,
+  boards?: { readonly before: NativeRows; readonly after: NativeRows }): ResolutionReasoning | undefined {
   const observed = receipt.nativeCheck, scope = family(observed?.family ?? plan?.family);
   const evidenceRef = observed?.observationRef;
   if (!observed || !evidenceRef?.startsWith(`${receipt.sessionId}:epoch:`)) return;
@@ -265,8 +292,8 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
       : discovery?.basis === 'similar_sprite' ? action('share', { subject: noun('sprite', { plural: true }), object: noun('spriteShape', { modifier: 'matching' }) }) : undefined;
     const contact = reason === 'actor_pattern_at_target_cell' ? receipt.contactDiscoveries?.findings[0]?.meaning : undefined;
     const finding = won ? complete : contact?.kind === 'occupation' ? contactFindingClauses(contact).observed : pressureFinding(reason, discovery?.pressure?.plates ?? 0)
-      ?? contactOutcome(receipt, reason, movingActor, position, reason === 'crate_formed_crossing_foothold'
-        ? discovery?.objectDestination && pixelSite(discovery.objectDestination) : place);
+      ?? contactOutcome(receipt, plan, reason, movingActor, position, reason === 'crate_formed_crossing_foothold'
+        ? discovery?.objectDestination && pixelSite(discovery.objectDestination) : place, boards);
     if (finding) return { goal, why, finding, evidenceRef };
     return;
   }

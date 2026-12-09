@@ -323,7 +323,8 @@ function describePublicResponse(response: DirectionalReturn['publicResponse']) {
     transient && patch ? `The change in animation frame ${transient.frame} was temporary. ${patch}` : ''].filter(Boolean).join(' ');
 }
 
-function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean) {
+function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean,
+  before?: NativeRows, after?: NativeRows) {
   const { nativeCheck: check, explorationTrial: trial, decision } = receipt;
   const transfer = plan?.orderedTransfer;
   const result = check?.reason, lastStep = trial && receipt.explorationStep === trial.steps.length - 1;
@@ -334,7 +335,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const checkResult = recordedExplorationOutcome(result);
   const contradicted = check?.experimentVerdict === 'refuted' || check?.matched === false && check.experimentVerdict !== 'undecided';
   const evidence = plan?.resolutionEvidence;
-  const reasoning = projectResolutionReasoning(receipt, plan, won);
+  const reasoning = projectResolutionReasoning(receipt, plan, won, before && after ? { before, after } : undefined);
   const boardFinding = observedBoardClause(receipt, won);
   const title = transfer ? `Transfer the exposed member from support ${transfer.from} to support ${transfer.to}`
     : won && trial?.pressure?.kind === 'exit' ? 'Reach the destinations through the open door'
@@ -578,7 +579,7 @@ export class ResolutionHistory {
     if (observationRef?.startsWith(`${receipt.sessionId}:epoch:`)) {
       this.returnedObservations.set(observationRef, { level: receipt.fromLevel, action: receipt.sequence });
     }
-    const { priority, step, why, checked, contradicted, measured } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence);
+    const { priority, step, why, checked, contradicted, measured } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence, before, after);
     const evidence = plan?.resolutionEvidence;
     const focus = evidence?.boardFocus;
     const decisionBoard = (step.completed || evidence?.retainDecisionBoard) && before && focus && !isCompletionProof(step.proof?.label)
