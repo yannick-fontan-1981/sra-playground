@@ -476,6 +476,8 @@ type Offer = {
   coverageChoice?: ActorChoiceFacts['coverageCalibration'];
   coverageSelection?: ActorChoiceFacts['coverageSelection'];
   detachedChoice?: ActorChoiceFacts['detached'];
+  pressureChoice?: ActorChoiceFacts['pressure'];
+  hydraulicChoice?: ActorChoiceFacts['hydraulic'];
   choiceAlignment?: TransferAlignment;
   experiment?: SpatialExperiment;
   ink: number;
@@ -1792,7 +1794,14 @@ function linkedTransport(scene:Scene,h:History,o:NativeObservation):Offer|undefi
       const firstChange=route.findIndex(step=>waypoints.has(step.from)||waypoints.has(step.to!)
         ||step.loads?.to.some(cell=>waypoints.has(cell)&&!step.loads!.from.includes(cell)));
       const steps=firstChange<0?route:route.slice(0,firstChange+1);
-      offers.push(atOpportunity(scene,h,actor,steps,kind,score-route.length,JSON.stringify([kind,actor.ink,target]),target));
+      const offer=atOpportunity(scene,h,actor,steps,kind,score-route.length,JSON.stringify([kind,actor.ink,target]),target);
+      offer.pressureChoice={purpose:kind==='test_independent_pressure_before_transport'?'independent_test'
+        :kind==='prepare_actor_and_load_path_to_linked_control'?'transport_alignment'
+          :kind==='place_weight_for_shared_gate'?'persistent_weight':'auxiliary_release',control:point(target),outcome,
+        reserved:reserve.map(point),clear:clear.map(point),barriers:barriers.map(point),
+        alignment:(joint??[]).map(stage=>({stance:point(stage.stance),destination:point(stage.destination),ray:stage.ray.map(point)})),
+        routeCost:route.length,score:offer.score,alternatives:[],evidence:[h.transfer!.gateReaction!]};
+      offers.push(offer);
       return true;
     };
     const joint=pairs.flatMap(pair=>[pair,[...pair].reverse()]).sort((a,b)=>
@@ -1826,7 +1835,11 @@ function linkedTransport(scene:Scene,h:History,o:NativeObservation):Offer|undefi
       }
     }
     const offer=offers.sort((a,b)=>b.score-a.score)[0];
-    if(offer)return offer;
+    if(offer){
+      if(offer.pressureChoice)offer.pressureChoice.alternatives=offers.map(candidate=>({kind:candidate.kind,score:candidate.score,
+        control:point(candidate.target!),routeCost:candidate.pressureChoice!.routeCost}));
+      return offer;
+    }
   }
 }
 
@@ -2833,7 +2846,8 @@ function testPlatformPhase(scene:Scene,h:History,o:NativeObservation,remaining:n
   if(pending&&scene.active.cell===pending.control&&remaining>0){
     const leave=[...walks(scene,h,scene.active).values()].find(path=>path.route.length===1);
     if(leave)return {ink:scene.active.ink,steps:[{...leave.route[0]!,hydraulicTrial:pending.control,hydraulicRelease:true}],
-      kind:'test_observed_hydraulic_phase',score:300,evidence:[pending.evidence]};
+      kind:'test_observed_hydraulic_phase',score:300,evidence:[pending.evidence],
+      hydraulicChoice:{control:point(pending.control),release:true,surfaces:[point(pending.support)],responseEvidence:pending.evidence,cost:1,alternatives:[]}};
   }
   if(h.hydraulic||scene.actors.length!==2||!h.transfer?.support||!hasObservedTransportRoles(h))return;
   const hinted=observedPlatforms(scene,h,o);
@@ -2850,10 +2864,14 @@ function testPlatformPhase(scene:Scene,h:History,o:NativeObservation,remaining:n
       const steps=selected?[...route.slice(0,-1),{...last,pressureTrial:control,hydraulicTrial:control}]
         :[actorSwitch(scene,h,actor)];
       options.push({ink:actor.ink,steps,kind:'test_observed_hydraulic_phase',score:300-route.length-Number(!selected),
-        target:control,evidence:[h.transfer.support.evidence]});
+        target:control,evidence:[h.transfer.support.evidence],hydraulicChoice:{control:point(control),release:false,
+          surfaces:hinted.platforms.filter(platform=>platform.control===encode(control)).map(platform=>point(decodeCell(platform.cell))),
+          supportEvidence:h.transfer.support.evidence,cost:route.length+Number(!selected),alternatives:[]}});
     }
   }
-  return options.sort((a,b)=>b.score-a.score)[0];
+  const selected=options.sort((a,b)=>b.score-a.score)[0];
+  if(selected?.hydraulicChoice)selected.hydraulicChoice.alternatives=options.map(option=>({actor:option.ink,control:point(option.target!),cost:option.hydraulicChoice!.cost}));
+  return selected;
 }
 
 function measuredPistonLoad(scene:Scene,after:Scene,h:History,b:NativeObservation,a:NativeObservation,control:Cell) {
@@ -4550,6 +4568,7 @@ function actorChoiceFacts(o: NativeObservation, offer: Offer, step: Step, index:
     ...(offer.selectionTargets ? { selectionTargets: offer.selectionTargets.map(point) } : {}),
     ...(offer.battery ? { battery: offer.battery } : {}), ...(offer.coverageChoice ? { coverageCalibration: offer.coverageChoice } : {}),
     ...(offer.coverageSelection ? { coverageSelection: offer.coverageSelection } : {}),
+    ...(offer.pressureChoice ? { pressure: offer.pressureChoice } : {}), ...(offer.hydraulicChoice ? { hydraulic: offer.hydraulicChoice } : {}),
     ...(plannedNext ? { next: { from: point(plannedNext.from), ...(plannedNext.to ? { to: point(plannedNext.to) } : {}),
       ...('contact' in plannedNext && plannedNext.contact ? { contact: point(plannedNext.contact) } : {}),
       command: plannedNext.action.action_ref, actor: plannedNext.actor } } : {}),
@@ -4753,6 +4772,8 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
     const references = [...new Set([...evidence, ...(facts.control?.evidence ?? []), ...(facts.revision?.evidence ?? []),
       ...(facts.exchangeTrial ? [facts.exchangeTrial.evidence] : []), ...(facts.battery?.evidence ?? []),
       ...(facts.relay?.future?.evidence ? [facts.relay.future.evidence] : []),
+      ...(facts.pressure?.evidence ?? []), ...(facts.hydraulic?.supportEvidence ? [facts.hydraulic.supportEvidence] : []),
+      ...(facts.hydraulic?.responseEvidence ? [facts.hydraulic.responseEvidence] : []),
       ...(facts.reflection?.evidence ? [facts.reflection.evidence] : [])])];
     const choice = actorChoiceRationale(facts,references);
     return { ...step, expected_after: step.to ? point(step.to) : null,

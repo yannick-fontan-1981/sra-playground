@@ -5,6 +5,8 @@ type Rule = Parameters<typeof fieldConstraints>[1];
 type Control = { address: string; point: NativePoint; box: NativeBox; value: number; marked: boolean; offsets?: NativePoint[] };
 export type FieldChange = { box: NativeBox; from: number; to: number };
 export type BinaryField = { controls: Control[]; constraints: ConstraintTable; colors: [number, number]; pitch: NativePoint };
+export type BinaryFieldComparison = { freeDimensions: number; assignmentsCompared: number; selectedClicks: number;
+  comparedClickCounts: number[] };
 
 const orthogonal: NativePoint[] = [[0, -1], [-1, 0], [1, 0], [0, 1]];
 
@@ -90,7 +92,7 @@ export function followsBinaryEffect(bounds: NativeBox, changes: readonly FieldCh
   return true;
 }
 
-export function solveBinaryField(field: BinaryField): Control[] | null {
+export function solveBinaryField(field: BinaryField, retainComparison?: (value: BinaryFieldComparison) => void): Control[] | null {
   const controls = field.controls, footprints = controls.map(control => new Set(actionFootprint(field, control).map(item => item.address)));
   const variables = controls.map((_, i) => 1n << BigInt(i)), rhs = 1n << BigInt(controls.length);
   const rows = [...field.constraints].flatMap(([address, constraint]) => {
@@ -112,6 +114,7 @@ export function solveBinaryField(field: BinaryField): Control[] | null {
   const free = variables.filter((_, i) => !pivots.has(i));
   let best: Control[] | null = null;
   const completions = free.length <= 10 ? 2 ** free.length : 1;
+  const comparedClickCounts: number[] = [];
   for (let assignment = 0; assignment < completions; assignment++) {
     let result = free.reduce((mask, bit, i) => (assignment & (1 << i)) ? mask | bit : mask, 0n);
     for (const [i, row] of pivots) {
@@ -120,7 +123,10 @@ export function solveBinaryField(field: BinaryField): Control[] | null {
       if (parity) result |= variables[i]!;
     }
     const moves = controls.filter((_, i) => result & variables[i]!);
+    if (retainComparison) comparedClickCounts.push(moves.length);
     if (!best || moves.length < best.length) best = moves;
   }
+  if (best) retainComparison?.({ freeDimensions: free.length, assignmentsCompared: completions,
+    selectedClicks: best.length, comparedClickCounts });
   return best;
 }

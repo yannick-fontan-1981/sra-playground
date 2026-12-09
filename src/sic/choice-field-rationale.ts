@@ -1,5 +1,6 @@
 import { choiceRationale } from './choice-rationale.ts';
 import { action, compareTerms, count, input, noun, relate, sentences, site, type Clause } from './reasoning-english.ts';
+import type { BinaryFieldComparison } from './binary-field-effects.ts';
 
 export interface FieldChoiceFacts {
   readonly box: readonly [number, number, number, number];
@@ -11,7 +12,9 @@ export interface FieldChoiceFacts {
   readonly excludesActual: boolean;
   readonly samples: readonly { readonly address: string; readonly from: number; readonly to: number; readonly ref?: string }[];
   readonly alternatives: readonly { readonly address: string; readonly sources: number }[];
-  readonly binary?: { readonly marked: boolean; readonly effect?: string; readonly projected?: true; readonly changes: readonly unknown[] };
+  readonly binary?: { readonly marked: boolean; readonly effect?: string; readonly projected?: true; readonly changes: readonly unknown[];
+    readonly comparison?: BinaryFieldComparison; readonly constraintCount: number; readonly mismatchesBefore: number;
+    readonly mismatchesAfter: number; readonly selectedControls: readonly string[]; readonly omittedControlMismatches: number };
   readonly evidence: readonly string[];
 }
 
@@ -26,13 +29,25 @@ export function fieldChoiceRationale(facts: FieldChoiceFacts) {
   const goal = action(expected === null ? 'test' : 'use', { object: noun('effect', { of: click }) });
   if (binary) {
     const affected = count('cell', binary.changes.length);
+    const measured = noun('effect', { modifier: 'measured', of: click });
+    const mismatch = noun('mismatch', { plural: true });
     const clause = expected === null
-      ? relate('and', action('mark', { subject: noun('pattern', { modifier: 'visible' }), object: selected }),
+      ? relate('and', action('suggest', { subject: noun('pattern', { modifier: 'visible' }), object: noun('change', { of: affected }) }),
         action('require', { subject: noun('effect', { of: click }), object: noun('test'),
-          purpose: action('identify', { object: affected }) }))
-      : relate('and', action('change', { subject: noun('effect', { modifier: 'measured', of: click }), object: affected, tense: 'can' }),
-        action('require', { subject: noun('plan'), object: noun('effect', { of: click }),
-          purpose: action('match', { object: noun('example', { plural: true }) }) }));
+          purpose: action('identify', { object: noun('footprint') }) }))
+      : sentences(
+        action(binary.mismatchesAfter < binary.mismatchesBefore ? 'reduce' : binary.mismatchesAfter > binary.mismatchesBefore ? 'increase' : 'preserve',
+          { subject: measured, object: mismatch, tense: 'can',
+            ...(binary.mismatchesAfter === binary.mismatchesBefore ? { destination: { preposition: 'at' as const, term: count('cell', binary.mismatchesBefore) } }
+              : { origin: count('cell', binary.mismatchesBefore), destination: { preposition: 'to' as const, term: count('cell', binary.mismatchesAfter) } }) }),
+        relate('because', action('include', { subject: noun('combination', { modifier: 'selected' }), object: measured }),
+          action('predict', { subject: noun('combination', { of: noun('effect', { modifier: 'other', plural: true }) }),
+            object: count('cell', binary.omittedControlMismatches, undefined, 'unmatched') })),
+        action('satisfy', { subject: noun('combination', { modifier: 'modeled', of: count('click', binary.selectedControls.length) }),
+          object: count('requirement', binary.constraintCount), tense: 'can' }),
+        ...(binary.comparison && binary.comparison.assignmentsCompared > 1 ? [action('rank', {
+          subject: noun('combination', { modifier: 'selected' }), state: 'first', instrument: noun('count', { modifier: 'lowest', of: noun('click', { plural: true }) }),
+          destination: { preposition: 'among', term: count('combination', binary.comparison.assignmentsCompared, undefined, 'compared') } })] : []));
     return choiceRationale(expected === null ? 'field.group_effect_probe' : 'field.group_repair', clause,
       argumentsUsed, evidence, { goal });
   }

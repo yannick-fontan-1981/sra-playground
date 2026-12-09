@@ -193,9 +193,20 @@ const merge: Parameters<typeof mergeDemandChoice>[0] = { variant: 'single', inte
   affected: 2, totalPieces: 2, completeIn: null, selectedCost: null, alternateCost: null, before: [], projected: [], selection: {}, recipe: {}, demand: {} };
 
 test('material demand: a measured recipe, an unknown merge, and an out-of-range pair produce different explanations', () => {
-  assert.match(text(mergeDemandChoice(merge, refs)), /earlier effect produced.*required material.*measured recipe can supply/);
-  assert.match(text(mergeDemandChoice({ ...merge, recipeKnown: false }, refs)), /[Cc]heck whether.*matching pair produces.*required material/);
+  assert.match(text(mergeDemandChoice(merge, refs)), /earlier effect produced.*next material.*measured recipe can prepare/);
+  assert.match(text(mergeDemandChoice({ ...merge, recipeKnown: false }, refs)), /[Cc]heck whether.*matching pair produces.*next material/);
   assert.match(text(mergeDemandChoice({ ...merge, intent: 'approach', gap: 9 }, refs)), /9 pixels exceed 6 pixels/);
+});
+
+test('material demand: a witnessed intermediate recipe is not asserted to satisfy the final request', () => {
+  const facts = { ...merge, selection: { selectedRank: 0, demandRank: 3 },
+    recipe: { input: 10, inputSide: 1, output: 6, outputSide: 2 }, demand: { color: 11, side: 4 } };
+  const intermediate = text(mergeDemandChoice(facts, refs));
+  const final = text(mergeDemandChoice({ ...facts, demand: { color: 6, side: 2 } }, refs));
+  assert.match(intermediate, /earlier effect produced the next material.*measured recipe can prepare.*0 selected ranks are less than 3 required ranks/);
+  assert.doesNotMatch(intermediate, /produced the required material|recipe can supply/);
+  assert.match(final, /earlier effect produced the required material.*recipe can supply/);
+  assert.notEqual(intermediate, final);
 });
 
 test('material demand: retained distance order must not replace observed stock order or a protective diversion', () => {

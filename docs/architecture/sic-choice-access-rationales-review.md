@@ -18,3 +18,8 @@ The 12 new tests use `resolutionSentence(clause, palette, capturedChoice)` throu
 The targeted command passes 183 tests, including the new tests, band passage, inventory route observation/planning and original source parity, transport explanations and landing, and legend recoloring. Missing files in the partial checkout were restored byte-for-byte from Git HEAD; every restored inventory reference was checked against its fixture SHA-256. This also resolves the previously reported missing legend diagnostic fixture; its existing native tests now pass.
 
 No campaign is replayed or certified by these constructor tests. Command/result/prefix comparisons and actual rendered reasons remain the campaign gate. The common audit registry is deliberately unchanged.
+
+
+## Candidate A inventory distinction
+
+KEYD L1 actions 1–3 showed that the legacy producer combined a known walking direction with a known inventory transfer. It now records `interaction` and `knownDisplacement` separately, along with the current and expected locations. An approach explains the matching object and the contact needed for the transfer test; an unmeasured direction remains a movement test. Neither sentence claims that walking has already established pickup. A counterexample keeps the object and route fixed while changing direction knowledge, then changes the operation to an actual contact test. The access suite has 13 passing tests. Candidate A retains the earlier defect and needs a fresh replay.

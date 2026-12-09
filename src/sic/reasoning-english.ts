@@ -71,7 +71,7 @@ const nouns = {
   anchor: 'anchor', allowance: 'allowance', descent: 'descent', corridor: 'corridor', resource: 'resource', compartment: 'compartment',
   application: 'application', requirement: 'requirement', progress: 'progress', process: 'process', product: 'product', value: 'value', supplier: 'supplier',
   growth: 'growth', top: 'top', sample: 'sample', view: 'view', sum: 'sum', residual: 'residual',
-  edge: 'edge', switch: 'switch', button: 'button', detour: 'detour', axis: 'axis', target: 'target', gravity: 'gravity', transition: 'transition',
+  edge: 'edge', switch: 'switch', button: 'button', detour: 'detour', axis: 'axis', target: 'target', gravity: 'gravity', transition: 'transition', ray: 'ray',
 } as const;
 
 const verbs = {
@@ -151,7 +151,7 @@ const verbs = {
 const nounPlurals: Partial<Record<keyof typeof nouns, string>> = {
   reply: 'replies', match: 'matches', hypothesis: 'hypotheses', access: 'accesses',
   capacity: 'capacities', activity: 'activities', delivery: 'deliveries', swatch: 'swatches',
-  mismatch: 'mismatches', launch: 'launches', prefix: 'prefixes', suffix: 'suffixes', branch: 'branches',
+  mismatch: 'mismatches', launch: 'launches', prefix: 'prefixes', suffix: 'suffixes', branch: 'branches', approach: 'approaches', axis: 'axes',
 };
 const pluralNoun = (head: keyof typeof nouns) => nounPlurals[head] ?? nouns[head] + 's';
 
@@ -181,10 +181,10 @@ type Modifier = 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'm
   | 'corresponding' | 'local' | 'consecutive' | 'covered' | 'competing' | 'contradicted' | 'occluded' | 'patterned' | 'unavailable'
   | 'conditional' | 'opposing' | 'closest' | 'trapped' | 'composed' | 'material' | 'connected'
   | 'affected' | 'searched' | 'possible' | 'inferred' | 'receiving' | 'declared' | 'viable' | 'immediate' | 'higher' | 'scaled'
-  | 'larger' | 'confirmed' | 'observation' | 'used' | 'official' | 'largest' | 'exact' | 'reverse' | 'refuted';
+  | 'larger' | 'confirmed' | 'observation' | 'used' | 'official' | 'largest' | 'exact' | 'reverse' | 'refuted' | 'gated';
 export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a'; modifier?: Modifier; plural?: true; ink?: number; of?: Term; location?: Term }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
-  | { kind: 'reference'; unit: 'level' | 'frame' | 'action'; index: number }
+  | { kind: 'reference'; unit: 'level' | 'frame' | 'action' | 'step'; index: number }
   | { kind: 'site'; column: number; row: number; unit: 'cell' | 'pixel' }
   | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; state?: 'active'; literal?: true }
   | { kind: 'such'; value: 'SIC' | 'it' | 'its place' | 'the same color' | 'level completion' }
@@ -213,7 +213,7 @@ export type Clause = Action
 export const noun = (head: Noun, fields: Omit<Extract<Term, { kind: 'noun' }>, 'kind' | 'head'> = {}): Term =>
   ({ kind: 'noun', head, article: 'the', ...fields });
 export const input = (command: number, point?: readonly [number, number]): Term => ({ kind: 'input', command, point });
-export const reference = (unit: 'level' | 'frame' | 'action', index: number): Term => ({ kind: 'reference', unit, index });
+export const reference = (unit: 'level' | 'frame' | 'action' | 'step', index: number): Term => ({ kind: 'reference', unit, index });
 export const site = (column: number, row: number, unit: 'cell' | 'pixel' = 'cell'): Term => ({ kind: 'site', column, row, unit });
 export const count = (head: Noun, count: number, total?: number, modifier?: Modifier, state?: 'active'): Extract<Term, { kind: 'count' }> =>
   ({ kind: 'count', head, count, total, modifier, state });
@@ -321,7 +321,7 @@ export function isReasoningClause(value: unknown, depth = 0): value is Clause {
         && (t.ink === undefined || finite(t.ink)) && (t.of === undefined || term(t.of, n + 1))
         && (t.location === undefined || term(t.location, n + 1));
       case 'input': return finite(t.command) && (t.point === undefined || Array.isArray(t.point) && t.point.length === 2 && t.point.every(finite));
-      case 'reference': return ['level', 'frame', 'action'].includes(String(t.unit)) && finite(t.index);
+      case 'reference': return ['level', 'frame', 'action', 'step'].includes(String(t.unit)) && finite(t.index);
       case 'site': return ['cell', 'pixel'].includes(String(t.unit)) && finite(t.column) && finite(t.row);
       case 'count': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head) && finite(t.count)
         && (t.total === undefined || finite(t.total));

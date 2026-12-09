@@ -40,7 +40,10 @@ test('cargo rotation explains a changed fit and walking identifies the interacti
     floor: ['1,1', '1,2', '1,3'], destinations: [['4,2', '4,3']], pivot: ['1,1'] };
   contrasts(cargoChoiceRationale, facts, { ...facts, fitsAfterTurn: false }, /current orientation does not match.*projected orientation matches/, /rotation preserves.*route/);
   const walk = { ...facts, intent: 'move' as const, input: 'ACTION4', nextInteraction: { intent: 'turn' as const, subject: 0, actor: point(3, 1), cargo: facts.next.cargo } };
-  contrasts(cargoChoiceRationale, walk, { ...walk, nextInteraction: { ...walk.nextInteraction, intent: 'drop' } }, /marked cell.*change.*orientation/, /aligns.*receiver/);
+  contrasts(cargoChoiceRationale, walk, { ...walk, nextInteraction: { ...walk.nextInteraction, intent: 'drop' } }, /marked cell.*change.*orientation/, /can align.*receiver/);
+  const unmeasuredApproach = rendered(cargoChoiceRationale({ ...walk, known: false }, evidence));
+  assert.match(unmeasuredApproach, /actor may reach.*marked cell/);
+  assert.doesNotMatch(unmeasuredApproach, /actor reaches/);
   rendered(cargoChoiceRationale({ ...facts, intent: 'attach', at: { ...at, held: -1 }, known: false }, evidence));
   rendered(cargoChoiceRationale({ ...facts, intent: 'drop', plan: { length: 8, method: 'compare_placements' } }, evidence));
   const frozen = cargoChoiceRationale(facts, evidence);
@@ -75,6 +78,9 @@ test('reflection coverage can decrease before alignment and transferred motion s
     coveredBefore: 2, coveredAfter: 1, total: 4, unknown: [], confirmed: true };
   contrasts(reflectionChoiceRationale, facts, { ...facts, confirmed: false }, /measured displacement supports/, /whether.*transferred control may preserve/);
   contrasts(reflectionChoiceRationale, facts, { ...facts, coveredAfter: 3 }, /2 of 4 cells.*1 of 4 cells/, /2 of 4 cells.*3 of 4 cells/);
+  const unchanged = rendered(reflectionChoiceRationale({ ...facts, coveredBefore: 0, coveredAfter: 0 }, evidence));
+  assert.match(unchanged, /keeps the coverage unchanged/);
+  assert.doesNotMatch(unchanged, /changes the coverage/);
   rendered(reflectionChoiceRationale({ ...facts, strategy: 'select_reflected_contributor', coveredAfter: null }, evidence));
   rendered(reflectionChoiceRationale({ ...facts, coveredAfter: null, unknown: ['ACTION1', 'ACTION2'] }, evidence));
 });
@@ -108,6 +114,8 @@ test('gravity explanations preserve an inversion hypothesis and explain a protec
   contrasts(gravityChoiceRationale, { ...facts, edit: 'on', danger: 3 }, { ...facts, edit: 'remove' }, /solid ceiling may prevent.*hazard/, /tile blocks.*safe landing.*removal/);
   for (const variant of [{ edit: 'spread' }, { edit: undefined, frontier: true }, { edit: undefined, landing: 0 },
     { edit: undefined, landing: 2 }]) rendered(gravityChoiceRationale({ ...facts, ...variant }, evidence));
+  const noRowGain = rendered(gravityChoiceRationale({ ...facts, edit: undefined, landing: 0, routeBasis: { kind: 'exit', moves: 1, rows: 0 } }, evidence));
+  assert.doesNotMatch(noRowGain, /reduces.*0 rows/);
 });
 
 test('surface routes explain observed context, route cost and a still unknown crossing', () => {
@@ -154,6 +162,9 @@ test('recorded support reasons use the contact comparison, measured pulse and wi
     { crossing: { entry: [4, 2] }, crossingTick: 6 }, { pulseProbe: true }, { shiftBlock: point(3, 3) },
     { support: { index: 1, tick: 5, atStep: 4, timedShift: true } }, { contactChoice: undefined, completed: true },
     { contactChoice: undefined }]) rendered(replayChoiceRationale({ ...facts, ...variant }, evidence));
+  const timedSupport = rendered(replayChoiceRationale({ ...facts, support: { index: 1, tick: 11, atStep: 8, timedShift: true } }, evidence));
+  assert.match(timedSupport, /at step 8.*at step 11/);
+  assert.doesNotMatch(timedSupport, /on 8 steps|on 11 steps|action 11/);
 });
 
 test('remote support changes name safe support, measured phases and the refusal that changed the route', () => {
@@ -168,4 +179,8 @@ test('remote support changes name safe support, measured phases and the refusal 
     { operation: 'button' as const, approachesGrip: true }, { operation: 'button' as const },
     { kind: 'phased' as const, sampled: 2 }, { operation: 'walk' as const, acquisition: { at: [4, 3] } },
     { operation: 'walk' as const, laterLanding: [4, 3] }, { operation: 'walk' as const }]) rendered(remoteChoiceRationale({ ...facts, ...variant }, evidence));
+  const observedPad = rendered(remoteChoiceRationale({ ...facts, operation: 'portal', knownTransfer: true }, evidence));
+  assert.match(observedPad, /earlier return confirmed.*actor.*paired pads and the actor occupies/);
+  assert.doesNotMatch(observedPad, /so the earlier return confirmed/);
+  assert.doesNotMatch(rendered(remoteChoiceRationale({ ...facts, kind: 'phased', sampled: 1, changes: [] }, evidence)), /supplies 0 supported cells/);
 });

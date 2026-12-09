@@ -12,9 +12,12 @@ test('a grouped effect restores already-correct carriers and can change an uncon
     actual: 0, eq: new Set([control.marked || control === right ? 1 : 0]), ne: new Set(), sources: new Set(),
   }]));
   const field: BinaryField = { controls, constraints, pitch: [2, 2], colors: [0, 1] };
-  assert.deepEqual(solveBinaryField(field), [left, marked]);
+  let comparison;
+  assert.deepEqual(solveBinaryField(field, value => { comparison = value; }), [left, marked]);
+  assert.deepEqual(comparison, { freeDimensions: 0, assignmentsCompared: 1, selectedClicks: 2, comparedClickCounts: [2] });
   constraints.delete(left!.address);
-  assert.deepEqual(solveBinaryField(field), [marked]);
+  assert.deepEqual(solveBinaryField(field, value => { comparison = value; }), [marked]);
+  assert.deepEqual(comparison, { freeDimensions: 1, assignmentsCompared: 2, selectedClicks: 1, comparedClickCounts: [1, 2] });
 
   const changes = binaryChanges(field, marked!);
   assert.equal(followsBinaryEffect([0, 0, 4, 0], changes, [[0, 5, 0, 5, 0]], [[1, 5, 1, 5, 1]]), true);

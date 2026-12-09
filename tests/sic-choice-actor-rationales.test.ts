@@ -29,6 +29,47 @@ test('actor calibration distinguishes a visual recipient cue from a measured opp
   assert.deepEqual(reverse.choice.facts.calibration,(reverse.choice.facts.calibration));
 });
 
+test('hydraulic preparation names the untested surface effect and the real approach-cost comparison',()=>{
+  const hydraulic:NonNullable<ActorChoiceFacts['hydraulic']>={control:[6,4],release:false,surfaces:[[8,4],[8,5]],supportEvidence:prior,cost:2,
+    alternatives:[{actor:1,control:[6,4],cost:2},{actor:2,control:[6,4],cost:4}]};
+  const matching=render({...base,kind:'test_observed_hydraulic_phase',planned:2,hydraulic});
+  const unbound=render({...base,kind:'test_observed_hydraulic_phase',planned:2,hydraulic:{...hydraulic,surfaces:[],alternatives:[hydraulic.alternatives[0]!]}});
+  assert.match(matching.text,/marked control.*2 marked surfaces share.*check whether.*activates.*test requires.*minimizes/i);
+  assert.match(unbound.text,/marked control.*lacks the measured response/);
+  assert.doesNotMatch(unbound.text,/share|minimizes|0 marked surfaces/);
+  assert.equal((matching.choice.facts.hydraulic as any).alternatives[1].cost,4);
+});
+
+test('releasing an occupied hydraulic control checks persistence after an actual support response',()=>{
+  const releasing:NonNullable<ActorChoiceFacts['hydraulic']>={control:[6,4],release:true,surfaces:[[8,4]],responseEvidence:prior,cost:1,alternatives:[]};
+  const before=render({...base,hydraulic:{...releasing,release:false,responseEvidence:undefined}});
+  const after=render({...base,hydraulic:releasing});
+  assert.match(after.text,/occupies.*occupancy.*changed the support.*check whether the release preserves/i);
+  assert.doesNotMatch(before.text,/changed the support/);assert.notEqual(before.choice.criterion,after.choice.criterion);
+});
+
+test('linked transport preparation distinguishes a fresh control test from required reflection alignment',()=>{
+  const pressure:NonNullable<ActorChoiceFacts['pressure']>={purpose:'independent_test',control:[4,6],outcome:'either',reserved:[[8,6]],clear:[],
+    barriers:[[9,2],[9,7]],alignment:[{stance:[4,6],destination:[11,2],ray:[[6,4],[9,2]]},{stance:[4,8],destination:[11,7],ray:[[6,7],[9,7]]}],
+    routeCost:3,score:847,alternatives:[{kind:'test_independent_pressure_before_transport',score:847,control:[4,6],routeCost:3}],evidence:[prior]};
+  const trial=render({...base,kind:'test_independent_pressure_before_transport',pressure});
+  const alignment=render({...base,kind:'prepare_actor_and_load_path_to_linked_control',pressure:{...pressure,purpose:'transport_alignment',outcome:'actor',clear:[[2,5]]}});
+  assert.match(trial.text,/marked control.*lacks the recorded test.*check whether.*changes.*test requires the occupancy/i);
+  assert.match(alignment.text,/modeled rays cross 2 gated passages.*modeled transfer requires the alignment of 2 pieces.*reserved control.*release of 1 other control/i);
+  assert.doesNotMatch(alignment.text,/lacks the recorded test/);
+  assert.notEqual(trial.choice.criterion,alignment.choice.criterion);
+});
+
+test('a persistent weight and an auxiliary release make different parts of the same transfer possible',()=>{
+  const pressure:NonNullable<ActorChoiceFacts['pressure']>={purpose:'persistent_weight',control:[4,6],outcome:'load',reserved:[[8,6]],clear:[],barriers:[[9,2]],alignment:[],
+    routeCost:2,score:898,alternatives:[{kind:'place_weight_for_shared_gate',score:898,control:[4,6],routeCost:2},{kind:'other',score:795,control:[4,8],routeCost:5}],evidence:[prior]};
+  const weight=render({...base,pressure});
+  const release=render({...base,pressure:{...pressure,purpose:'auxiliary_release',outcome:'release',reserved:[]}});
+  assert.match(weight.text,/crossing requires.*check whether.*object holds.*free both pieces.*preserves/i);
+  assert.match(release.text,/closed passage blocks.*check whether.*release.*opens/i);
+  assert.doesNotMatch(release.text,/preserves the occupancy/);assert.notEqual(weight.choice.criterion,release.choice.criterion);
+});
+
 test('a contact above measured capacity stays a trial, and one-object contact is a different question',()=>{
   const contact={at:[3,3] as const,stance:[2,3] as const,rowLength:3,unknownCommand:false,observedCapacity:2,withdrawal:false};
   const larger=render({...base,kind:'test_extended_chain_capacity',contact});

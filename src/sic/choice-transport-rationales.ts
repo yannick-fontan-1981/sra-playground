@@ -116,7 +116,11 @@ export function boundExchangeChoice(plan:BoundExchangePlan,index:number,details:
   else if(details.leavesWeight){criterion='exchange_to_hold_control';why=relate('so',required(noun('passage'),noun('control',{modifier:'held',location:cell(before.actor)})),
     action('preserve',{subject:noun('transfer',{modifier:'measured'}),object:noun('placement'),tense:'can',destination:{preposition:'after',term:noun('movement',{of:noun('actor')})}}));}
   else if(plan.pressureTarget&&!before.pieces.includes(plan.pressureTarget)&&before.actor!==plan.pressureTarget){criterion=field.unresolvedControls?.includes(plan.pressureTarget)?'approach_unmeasured_control':'prepare_linked_pressure';why=criterion==='approach_unmeasured_control'
-    ?required(noun('effect',{of:noun('control',{location:cell(plan.pressureTarget)})}),noun('test',{article:'a'}))
+    ?sentences(action('identify',{subject:noun('observation',{modifier:'earlier',plural:true}),object:noun('passage'),negative:true,
+        destination:{preposition:'for',term:noun('control',{location:cell(plan.pressureTarget)})}}),
+      relate('so',action('hold',{subject:noun('arrangement',{modifier:'current'}),object:noun('control',{location:cell(plan.pressureTarget)}),negative:true}),
+        action('hold',{subject:noun('route',{modifier:'projected',...(plan.pressureProbe?{of:count('command',plan.pressureProbe.pathLength)}:{})}),
+          object:noun('control',{location:cell(plan.pressureTarget)}),tense:'can',purpose:action('test',{object:noun('effect',{of:noun('control')})})})))
     :placementNeed(cell(plan.pressureTarget));}
   else if(details.threatSwap){criterion='exchange_avoiding_threat';why=sentences(action('move',{subject:noun('transfer',{modifier:'measured'}),object:noun('obstacle'),destination:{preposition:'to',term:cell(before.actor)}}),
     action('have',{subject:noun('route',{modifier:'projected'}),object:noun('landing',{modifier:'free',plural:true}),destination:{preposition:'for',term:count('piece',2)}}));}
@@ -130,7 +134,7 @@ export function boundExchangeChoice(plan:BoundExchangePlan,index:number,details:
   else {criterion='use_unoccupied_route';why=sentences(action('occupy',{subject:noun('piece'),object:noun('landing',{modifier:'next',location:cell(step.after.actor)}),negative:true}),
     action('preserve',{subject:noun('movement',{modifier:'projected'}),object:noun('placement',{of:noun('piece',{plural:true})})}));}
   return choiceRationale('exchange.'+criterion,why,{index,before,step,...details,pressureTarget:plan.pressureTarget??null,bridgeTarget:plan.bridgeTarget??null,
-    unresolvedControls:field.unresolvedControls??[],doors:field.doors,exit:field.exit},evidence,{goal:action('reach',{object:noun('exit',{location:cell(field.exit)})})});
+    pressureProbe:plan.pressureProbe??null,unresolvedControls:field.unresolvedControls??[],doors:field.doors,exit:field.exit},evidence,{goal:action('reach',{object:noun('exit',{location:cell(field.exit)})})});
 }
 
 export function exchangeTrialChoice(plan:ExchangePlan, evidence:readonly string[], index=0,

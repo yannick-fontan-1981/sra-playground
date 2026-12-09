@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { captureChoiceRationale, choiceReasonClause, type ChoiceRationale } from '../src/sic/choice-rationale.ts';
-import { renderSentence } from '../src/sic/reasoning-english.ts';
+import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
 import { windowCoverageChoice, legendRecolorChoice, contrastControlsChoice, displayCouplingChoice, cascadeChoice,
   surfaceCopyChoice, sharedArrivalChoice, occurrenceRecallChoice, queuedPlacementChoice,
   populationPlacementChoice, previewPlacementChoice, profileTransferChoice, panelMatchingChoice } from '../src/sic/choice-visual-rationales.ts';
@@ -12,7 +12,13 @@ const future = 'visual-choice:epoch:1:revision:5:frame:abcdef03';
 const evidence = [current, prior];
 const at = { observationRef: current, sequence: 3, level: 1, stepIndex: 0 };
 const palette = ['#000000', '#ff0000', '#00ff00', '#0000ff'];
-const text = (choice: ChoiceRationale) => renderSentence(choice.clause, palette);
+const text = (choice: ChoiceRationale, instant = at) => {
+  const captured = captureChoiceRationale(choice, instant);
+  assert.ok(captured, 'The source certificate must be admissible before presentation');
+  const rendered = resolutionSentence(choiceReasonClause(captured), palette, captured);
+  assert.ok(rendered, 'The source certificate must survive the Resolution Summary renderer');
+  return rendered;
+};
 const assertSource = (choice: ChoiceRationale) => {
   const captured = captureChoiceRationale(choice, at);
   assert.ok(captured, text(choice));
@@ -128,6 +134,17 @@ test('arrival: equal route lengths remain a timing hypothesis until the launch r
   assertSource(edit); assertSource(ready);
 });
 
+test('arrival: missing animation times do not become an assertion about observed timing', () => {
+  const facts = { timed: false, edited: true, ready: false, lengths: [13, 17], eligibleEdits: 1, projectedLength: 17,
+    matchingOrders: null, orders: null, edits: 1, baselineMatching: null, launchTie: false, ticks: [], observed: [] };
+  const geometric = text(sharedArrivalChoice(facts, evidence));
+  const witnessed = text(sharedArrivalChoice({ ...facts, observed: [12, 16] }, evidence));
+  assert.doesNotMatch(geometric, /observed timing differs/);
+  assert.match(geometric, /length of both routes differs/);
+  assert.match(witnessed, /observed timing differs/);
+  assert.notEqual(geometric, witnessed);
+});
+
 test('occurrence: the previous chosen and unchosen figures are different evidence; a rotation remains a test until supported', () => {
   const facts = { mode: 'supported' as const, minimum: 2, relation: 'chosen' as const, withColor: true, candidates: 1,
     rules: 2, supports: 3, rotationVerified: false, scaleVerified: false, color: 2 };
@@ -200,6 +217,18 @@ test('profile: matching ordered heights allow a fit while a new tool remains an 
   assertSource(fit); assertSource(probe); assertSource(measured);
 });
 
+test('profile: a carry test is motivated by the matching heights or by a necessary profile preparation', () => {
+  const facts = { phase: 'test_profile_carry', held: false, focus: 1, target: 0, profile: [3, 1, 4], receiver: [3, 1, 4],
+    nextProfile: null, projectedProfile: null, receiverFilled: false, movesToFit: null, probe: false,
+    compareHeights: false, measured: false, preparation: false, compatibleProfiles: 1 };
+  const fitting = text(profileTransferChoice(facts, evidence));
+  const preparing = text(profileTransferChoice({ ...facts, profile: [1, 3, 4], preparation: true, compatibleProfiles: 0 }, evidence));
+  assert.match(fitting, /heights of the selected profile match.*modeled fit requires.*check whether/);
+  assert.match(preparing, /profile differs.*modeled preparation requires.*check whether/);
+  assert.doesNotMatch(fitting, /plan requires/);
+  assert.notEqual(fitting, preparing);
+});
+
 test('panel: a matching receiver, a necessary rewrite and a stock reservation explain different prerequisites', () => {
   const facts = { mode: 'local' as const, editing: true, pause: false, job: 'burn', material: 2, output: null,
     stock: null, capacity: null, uniqueReceiver: true, ready: false, jobs: 2, turns: null, favoredRemainingWork: false,
@@ -215,21 +244,33 @@ test('panel: a matching receiver, a necessary rewrite and a stock reservation ex
   for (const choice of [match, rewrite, reserved, transfer]) assertSource(choice);
 });
 
+test('panel: a fully prepared local configuration authorizes a joint application test', () => {
+  const facts = { mode: 'local' as const, editing: false, pause: false, job: 'burn', material: null, output: null,
+    stock: null, capacity: null, uniqueReceiver: false, ready: true, jobs: 3, turns: null,
+    favoredRemainingWork: false, search: null, requirements: [{ material: 13, input: 13, kind: 'displayed_receiver' }] };
+  const prepared = text(panelMatchingChoice(facts, evidence));
+  const pending = text(panelMatchingChoice({ ...facts, editing: true, ready: false, uniqueReceiver: true }, evidence));
+  assert.match(prepared, /3 selected activities match the displayed requirement of the material.*check whether the shared application/);
+  assert.match(pending, /material matches 1 receiver/);
+  assert.doesNotMatch(pending, /shared application/);
+  assert.notEqual(prepared, pending);
+});
+
 test('source snapshots and continuation evidence cannot be rewritten by the current action return', () => {
   const facts = { units: 3, captures: 3, paints: 0, cost: 1, eligibleCosts: [1], edit: null, linked: false };
   const choice = windowCoverageChoice(facts, evidence);
   const captured = assertSource(choice);
-  const original = renderSentence(choiceReasonClause(captured), palette);
+  const original = resolutionSentence(choiceReasonClause(captured), palette, captured);
   facts.captures = 999;
   facts.eligibleCosts.push(0);
-  assert.equal(renderSentence(choiceReasonClause(captured), palette), original);
+  assert.equal(resolutionSentence(choiceReasonClause(captured), palette, captured), original);
   assert.equal(captured.facts.captures, 3);
   assert.deepEqual(captured.facts.eligibleCosts, [1]);
   assert.equal(captureChoiceRationale({ ...choice, evidence: [future] }, at), undefined);
   const continued = captureChoiceRationale(choice, { ...at, stepIndex: 1 },
     { action: 3, observationRef: current, matched: true, reason: 'projected_state_observed', guard: 'next_state_confirmed' });
   assert.ok(continued);
-  assert.match(renderSentence(choiceReasonClause(continued), palette), /return of action 3 supported the prediction/i);
+  assert.match(resolutionSentence(choiceReasonClause(continued), palette, continued)!, /return of action 3 supported the prediction/i);
   assert.equal(continued.capturedAt.observationRef, current);
 });
 
@@ -266,7 +307,10 @@ test('native legend producer records the deciding selected pigment before either
     assert.ok(choice.evidence.every(ref => !ref.includes(':revision:2:')));
     reasons.push(choice);
   }
-  assert.notEqual(text(reasons[0]!), text(reasons[1]!));
-  assert.match(text(reasons[0]!), /pigment differs/);
-  assert.match(text(reasons[1]!), /pigment matches/);
+  const nativeText = (choice: ChoiceRationale) => text(choice, {
+    observationRef: choice.evidence[0]!, sequence: 0, level: 1, stepIndex: 0,
+  });
+  assert.notEqual(nativeText(reasons[0]!), nativeText(reasons[1]!));
+  assert.match(nativeText(reasons[0]!), /pigment differs/);
+  assert.match(nativeText(reasons[1]!), /pigment matches/);
 });

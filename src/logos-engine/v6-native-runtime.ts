@@ -716,6 +716,12 @@ export class NativeV6Runtime implements NativeV6Backend {
         if (proposal.release_authority === false && proposal.block_unrelated_probe === true && isRecoveryStop(proposal.reason)) {
           this.note({ kind: 'sic_recovery_refusal', observation_ref: this.observation.observation_ref, reason: proposal.reason,
             decision: proposal.sic_decision, evidence: proposal.recovery_evidence });
+          // Some recovery decisions arise during selection, after the preceding
+          // prefix has already been sealed. Retain that source cause here too;
+          // the normal post-acquisition stop path cannot see this later choice.
+          const choice = family.requestedStopRationale?.(this.observation, proposal.reason);
+          this.note({ kind: 'sic_recovery_choice', observation_ref: this.observation.observation_ref, reason: proposal.reason,
+            ...(choice ? { choice } : {}) });
           this.stop(proposal.reason);
           return;
         }

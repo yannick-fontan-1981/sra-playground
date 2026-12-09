@@ -6,6 +6,7 @@ import { publicCompletionFrames } from './observed-role-completion.ts';
 import { resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
+import { edgeChoiceRationale } from './choice-view-rationales.ts';
 
 export const settleMatchingEdgesId = 'sic_settle_pieces_at_matching_edges';
 const directions = [[0, -1], [0, 1], [-1, 0], [1, 0]] as const;
@@ -21,7 +22,7 @@ type SwitchWitness = { input: string; refs: readonly [string, string] };
 type Memory = { controls: Record<string, Witness>; wins: number; blockedEpoch: number | null; fit: string;
   switchRefs?: Partial<Record<'attach' | 'release', SwitchWitness>>;
   switchVerifiedAt?: number;
-  refuted?: { epoch: number; edges: string[] } };
+  refuted?: { epoch: number; edges: string[]; refs?: string[] } };
 type Proposal = NativeProposal & { grid: Grid; predicted: Piece[]; blockers: Blocker[]; needId: string;
   initialPieces?: Piece[]; slidePath?: readonly SwitchedStep[]; attachmentMarks?: AttachmentMarks };
 
@@ -382,7 +383,8 @@ export function createSicSettleMatchingEdges(): NativeFamily<Proposal> {
       const actions = slidePath?.map(({ input }) => ({ action_ref: input, data: {} })) ?? [action];
       const ref = observation.observation_ref, parent = 'G_official_completion';
       const evidence: [string, ...string[]] = [ref, ...new Set([...controls.flatMap(([, witness]) => witness.refs),
-        ...(switched ? Object.values(memory.switchRefs ?? {}).flatMap(witness => witness.refs) : [])])];
+        ...(switched ? Object.values(memory.switchRefs ?? {}).flatMap(witness => witness.refs) : []),
+        ...(memory.refuted?.epoch === observation.level_epoch ? memory.refuted.refs ?? [] : [])])];
       const moved = predicted.flatMap((piece, index) => {
         const from = board.pieces[index]!;
         return piece.x === from.x && piece.y === from.y ? [] : [{ from, piece }];
@@ -412,18 +414,42 @@ export function createSicSettleMatchingEdges(): NativeFamily<Proposal> {
         const beforeContacts = prior.filter(piece => matchingContact(piece, grid)).length;
         const afterContacts = planned.predicted.filter(piece => matchingContact(piece, grid)).length;
         const moves = (route?.length ?? ordinary!.moves) - index;
+        const completePath = route ?? ordinary!.path;
+        const priorStep = completePath[index - 1];
+        let without = prior, omissionMode: SlideMode = priorStep && 'expectedMode' in priorStep ? priorStep.expectedMode
+          : board.panel ?? { attached: true, direction: null };
+        // Explanatory model check only: retain what the same selected suffix
+        // would do if its preparatory command were omitted. It never ranks actions.
+        for (const following of completePath.slice(index + 1)) {
+          omissionMode = following.direction === null ? { ...omissionMode, attached: !omissionMode.attached }
+            : { attached: omissionMode.attached, direction: following.direction };
+          without = settle(grid, without, omissionMode.direction, blockerPositions(board), omissionMode.attached);
+        }
+        const nextContact = nextMatchingContact(grid, completePath, index, prior);
+        const choice = edgeChoiceRationale({ kind: planned.input === 'ACTION5' ? attaches ? 'attach' : 'release' : 'slide',
+          input: planned.input, direction: planned.direction, known: planned.input !== 'ACTION5'
+            || memory!.switchRefs?.[switchEffect(attaches)]?.input === planned.input,
+          attached: attaches, beforeContacts, afterContacts, total: prior.length, remaining: moves,
+          fixed: attaches ? prior.filter((piece, i) => matchingContact(piece, grid)
+            && piece.x === planned.predicted[i]!.x && piece.y === planned.predicted[i]!.y).length : 0,
+          moved: prior.filter((piece, i) => piece.x !== planned.predicted[i]!.x || piece.y !== planned.predicted[i]!.y).length,
+          refuted, before: prior, after: planned.predicted, blockers: board.blockers, edges: grid.edges,
+          omissionContacts: omissionMode.attached ? without.filter(piece => matchingContact(piece, grid)).length : 0,
+          finalContacts: completePath.at(-1)!.predicted.filter(piece => matchingContact(piece, grid)).length,
+          conditionalSwitch: unknownSwitch >= index,
+          ...(nextContact ? { nextContact: { ink: nextContact.piece.ink, side: nextContact.side, inMoves: nextContact.inMoves } } : {}) }, evidence);
         if (planned.input === 'ACTION5') return {
+          choice,
           why: attaches ? 'The planned positions put pieces next to edges of their own colors. Enabling attachment tests whether those pieces stay there.'
             : 'One or more pieces need to leave an edge to make room for the remaining slides.',
           expected: 'Compare the attachment indicator and the positions of the pieces after the control changes.',
         };
         const direction = planned.direction === null ? '' : ` toward the ${edgeNames[planned.direction]} edge`;
-        const nextContact = nextMatchingContact(grid, route ?? ordinary!.path, index, prior);
         const contact = nextContact && ` The plan projects the ${colorName(nextContact.piece.ink, observation.palette ?? [])} piece reaching the ${edgeNames[nextContact.side]} edge at ${pieceLocation(nextContact.piece)} ${nextContact.inMoves === 1 ? 'on this move' : `in ${nextContact.inMoves} moves`}.`;
         const why = attaches && afterContacts > beforeContacts
           ? `The slide${direction} is predicted to bring more pieces to edges of their own colors.`
           : `The slide${direction} sets up the next matching contact. The planned route has ${moves} ${moves === 1 ? 'move' : 'moves'} left.`;
-        return { why: why + (contact || ''), expected: attaches
+        return { choice, why: why + (contact || ''), expected: attaches
           ? `Check the returned positions and whether ${afterContacts} of ${planned.predicted.length} pieces touch a matching edge.`
           : 'Check the new positions while the attachment control remains released.',
           ...(nextContact ? { boardFocus: [{ label: 'Projected next contact', box: tileBox(grid, nextContact.piece) }] } : {}) };
@@ -471,7 +497,9 @@ export function createSicSettleMatchingEdges(): NativeFamily<Proposal> {
         learn(before, after, command, first, second, frames);
       } else if (memory && edge) {
         const edges = memory.refuted?.epoch === before.level_epoch ? memory.refuted.edges : [];
-        memory = { ...memory, refuted: { epoch: before.level_epoch, edges: [...edges, edge] } };
+        const refs = memory.refuted?.epoch === before.level_epoch ? memory.refuted.refs ?? [] : [];
+        memory = { ...memory, refuted: { epoch: before.level_epoch, edges: [...edges, edge],
+          refs: [...new Set([...refs, before.observation_ref, after.observation_ref])] } };
       } else if (memory) {
         memory = { ...memory, blockedEpoch: before.level_epoch };
       }

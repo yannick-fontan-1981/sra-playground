@@ -451,7 +451,7 @@ export function markerChoiceRationale(facts: MarkerChoiceFacts, evidence: readon
     clause = relate('so', facts.knownSelector
       ? action('confirm', { subject: noun('return', { modifier: 'earlier' }), object: noun('selection', { of: command(facts.command) }), tense: 'past' })
       : action('match', { subject: command(facts.command), object: noun('control', { modifier: 'measured', plural: true }), negative: true }),
-      action('reveal', { subject: command(facts.command), object: noun('piece', { modifier: 'next' }), tense: 'can' }));
+      action('reveal', { subject: command(facts.command), object: noun('piece', { modifier: 'next' }), tense: facts.knownSelector ? 'can' : 'may' }));
   } else if (facts.contact) {
     criterion = 'markers.test_color_contact';
     clause = relate('so', action('need', { subject: noun('mark', { modifier: 'assigned', plural: true }), object: noun('piece', { ink: facts.placement?.ink ?? facts.contact.color }) }),

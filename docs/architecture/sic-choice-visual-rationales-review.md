@@ -36,3 +36,10 @@ All test names below refer to `tests/sic-choice-visual-rationales.test.ts`. The 
 ## Source-only changes
 
 The command selection, sorting order, tests for eligibility and continuation guards are preserved. Additional variables retain already computed comparisons. Preview packing now records all feasible costs alongside the same best-cost selection; it does not change which candidate wins. This must still be confirmed by the campaign hashes: passing constructor tests alone does not establish an unchanged campaign.
+
+
+## Candidate A semantic review corrections
+
+Reading the rendered campaign at `f3442e3993889cb0327c83308f1fa7008748bc29` exposed three branches not established by the original unit cases. SMLP L1 action 2 had different arrival intervals in the selecting source but omitted them from `choice.facts`; the producer now retains `local.arrivals` when no timed-network record exists. The constructor does not assert observed timing when those measurements are absent. LKEY L1 action 2 now explains that the selected heights match the receiver and that a modeled fit needs a held profile, instead of citing a plan as its own premise. RSWP L1 action 3 explains that every selected local activity matches its displayed material requirement and that applying them tests their shared output.
+
+Three fact-changing tests exercise those distinctions. Every visual test now uses `resolutionSentence` with the validated captured certificate, including the native legend producer case. The visual suite has 20 passing tests. These are local corrections, not a new campaign verdict; the recorded Candidate A phrases remain defects in that version.

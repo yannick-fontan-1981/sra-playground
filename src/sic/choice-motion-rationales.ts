@@ -246,6 +246,10 @@ export function mergeDemandChoice(facts: {
   before: unknown; projected: unknown; selection: unknown; recipe: unknown; demand: unknown;
 }, evidence: readonly string[]) {
   const selection = facts.selection && typeof facts.selection === 'object' ? facts.selection as Readonly<Record<string, unknown>> : {};
+  const recipe = facts.recipe && typeof facts.recipe === 'object' ? facts.recipe as Readonly<Record<string, unknown>> : {};
+  const demand = facts.demand && typeof facts.demand === 'object' ? facts.demand as Readonly<Record<string, unknown>> : {};
+  const recipeMatchesDemand = typeof recipe.output === 'number' && typeof recipe.outputSide === 'number'
+    && recipe.output === demand.color && recipe.outputSide === demand.side;
   let cause: Clause;
   if (facts.variant === 'protect') cause = list(
     facts.reserved > 0 && action('require', { subject: n('request', 'remaining'), object: c('piece', facts.reserved, 'reserved') }),
@@ -271,9 +275,11 @@ export function mergeDemandChoice(facts: {
   else if (facts.intent === 'merge' || facts.intent === 'produce_square' || facts.intent === 'produce_glyph') cause = list(
     facts.intent === 'produce_glyph' ? action('lack', { subject: n('stock'), object: n('shape', 'required') })
       : facts.compatibleInputs && action('match', { subject: c('piece', 2), object: pair(n('color'), n('size')) }),
-    facts.recipeKnown ? relate('so', action('produce', { subject: n('effect', 'earlier'), object: n('material', 'required'), tense: 'past' }),
-      action('supply', { subject: n('recipe', 'measured'), object: n('request', 'remaining'), tense: 'can' }))
-      : check(action('produce', { subject: n('pair', 'matching'), object: n('material', 'required') })),
+    facts.recipeKnown ? relate('so', action('produce', { subject: n('effect', 'earlier'), object: n('material', recipeMatchesDemand ? 'required' : 'next'), tense: 'past' }),
+      action(recipeMatchesDemand ? 'supply' : 'prepare', { subject: n('recipe', 'measured'), object: n('request', 'remaining'), tense: 'can' }))
+      : check(action('produce', { subject: n('pair', 'matching'), object: n('material', 'next') })),
+    typeof selection.selectedRank === 'number' && typeof selection.demandRank === 'number'
+      && selection.selectedRank < selection.demandRank && compareTerms(c('rank', selection.selectedRank, 'selected'), 'is less than', c('rank', selection.demandRank, 'required')),
     facts.recipeInduced && action('repeat', { subject: n('recipe', 'measured'), object: pair(noun('change', { of: n('rank') }), noun('change', { of: n('size') })) }),
     facts.gap !== null && facts.reach !== null && compareTerms(c('pixel', facts.gap), 'is at most', c('pixel', facts.reach)));
   else if (facts.intent === 'approach' || facts.intent === 'gather_pair') cause = relate('because',

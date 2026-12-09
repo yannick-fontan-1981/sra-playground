@@ -40,7 +40,10 @@ test('an unmeasured pressure mark is not described as an established gate depend
   const row=structuredClone(fixtures.find((r:any)=>r.criterion==='exchange.prepare_linked_pressure'));
   const measured=explain(row);row.plan.field.unresolvedControls=[row.plan.pressureTarget];
   const unmeasured=explain(row);assert.equal(unmeasured.choice.criterion,'exchange.approach_unmeasured_control');
-  assert.notEqual(unmeasured.why,measured.why);assert.match(unmeasured.why,/requires a test/);
+  assert.notEqual(unmeasured.why,measured.why);assert.match(unmeasured.why,/did not identify|do not identify/);
+  assert.match(unmeasured.why,/does not hold.*so the projected route can hold.*to test/);
+  row.plan.pressureProbe={pathLength:7,initiallyHeld:false,terminal:row.plan.steps.at(-1).after,visitedPoses:41};
+  assert.match(explain(row).why,/projected route of 7 commands/);
 });
 test('the reason distinguishes a certain exchange from an uncertain route interaction',()=>{
   const row=structuredClone(fixtures.find((r:any)=>r.criterion==='exchange.test_uncertain_route_interaction'));

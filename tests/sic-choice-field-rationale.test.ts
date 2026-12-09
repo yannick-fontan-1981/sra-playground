@@ -50,14 +50,25 @@ test('a known intermediate color requires another rewrite instead of asserting a
 });
 
 test('group repair remains a probe until the measured effect is reusable', () => {
-  const binary = { marked: true, effect: 'marked', changes: [{ from: 1, to: 2 }, { from: 2, to: 1 }] };
+  const binary = { marked: true, effect: 'marked', changes: [{ from: 1, to: 2 }, { from: 2, to: 1 }],
+    constraintCount: 9, mismatchesBefore: 5, mismatchesAfter: 3, selectedControls: ['1,1', '2,2'], omittedControlMismatches: 2,
+    comparison: { freeDimensions: 1, assignmentsCompared: 2, selectedClicks: 2, comparedClickCounts: [2, 4] } };
   const unmeasured = fieldChoiceRationale({ ...facts, binary });
   const measured = fieldChoiceRationale({ ...facts, binary, expected: 2 });
   assert.equal(unmeasured.criterion, 'field.group_effect_probe');
   assert.equal(measured.criterion, 'field.group_repair');
   assert.match(renderSentence(unmeasured.clause, palette), /requires the test/);
-  assert.match(renderSentence(measured.clause, palette), /measured effect.*can change 2 cells/);
+  assert.match(renderSentence(unmeasured.clause, palette), /visible pattern suggests/);
+  assert.match(renderSentence(measured.clause, palette), /measured effect.*can reduce the mismatches from 5 cells to 3 cells/);
+  assert.match(renderSentence(measured.clause, palette), /other effects predicts 2 unmatched cells/);
+  assert.match(renderSentence(measured.clause, palette), /among 2 compared combinations with the lowest count of the clicks/);
   assert.notEqual(renderSentence(unmeasured.clause), renderSentence(measured.clause));
+  const preparatory = render({ ...facts, binary: { ...binary, mismatchesBefore: 3, mismatchesAfter: 5 }, expected: 2 });
+  assert.match(preparatory, /can increase the mismatches from 3 cells to 5 cells/);
+  assert.doesNotMatch(preparatory, /can reduce/);
+  const only = render({ ...facts, binary: { ...binary,
+    comparison: { ...binary.comparison, freeDimensions: 0, assignmentsCompared: 1, comparedClickCounts: [2] } }, expected: 2 });
+  assert.doesNotMatch(only, /ranks first/);
 });
 
 test('an emitted certificate is explicit JSON and rejects a non-finite measurement without breaking the native ledger', () => {

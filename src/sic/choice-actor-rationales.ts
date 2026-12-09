@@ -1,6 +1,6 @@
 import { choiceRationale } from './choice-rationale.ts';
 import type { BatteryDecision } from './element-test-battery.ts';
-import { action, check, count, input, noun, pair, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, compareTerms, count, input, noun, pair, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
 
 export type ActorCell = readonly [number, number];
 type ActorOfferSummary = { kind: string; score: number; commands: number; actor: number; target?: string };
@@ -44,6 +44,12 @@ export interface ActorChoiceFacts {
     at?: ActorCell; evidence: readonly string[]; remaining?: number };
   deficit?: { actors: number; goals: readonly ActorCell[] };
   unsupported?: { at: ActorCell; medium: number; command: string };
+  hydraulic?: { control:ActorCell;release:boolean;surfaces:readonly ActorCell[];supportEvidence?:string;responseEvidence?:string;
+    cost:number;alternatives:readonly {actor:number;control:ActorCell;cost:number}[] };
+  pressure?: { purpose:'independent_test'|'transport_alignment'|'persistent_weight'|'auxiliary_release';control:ActorCell;
+    outcome:'actor'|'load'|'either'|'release';reserved:readonly ActorCell[];clear:readonly ActorCell[];barriers:readonly ActorCell[];
+    alignment:readonly {stance:ActorCell;destination:ActorCell;ray:readonly ActorCell[]}[];routeCost:number;score:number;
+    alternatives:readonly {kind:string;score:number;control:ActorCell;routeCost:number}[];evidence:readonly string[] };
 }
 const at = (cell: ActorCell) => site(cell[0] + 1, cell[1] + 1);
 const piece = (facts: ActorChoiceFacts) => noun('piece', { ink: facts.select ?? facts.actor, modifier: 'selected' });
@@ -115,6 +121,48 @@ export function actorChoiceRationale(facts: ActorChoiceFacts, evidence: readonly
       else if (selection) clauses.push(action('rank', { subject: chosen, state: 'first', destination: { preposition: 'by', term: noun('risk', { modifier: selection.risk === 'selection' ? 'selection' : selection.risk === 'clear_step' ? 'measured' : 'unmeasured' }) } }));
       if (battery.recovery === 'witnessed_return_from_predicted_outcome') clauses.push(action('restore', { subject: noun('route', { modifier: 'observed' }), object: noun('arrangement', { modifier: 'reference' }), tense: 'can' }));
       else if (battery.inverse) clauses.push(check(action('reverse', { subject: command(battery.inverse.action_ref), object: noun('effect', { of: chosen }) })));
+    }
+  } else if (facts.hydraulic) {
+    const hydraulic=facts.hydraulic;
+    criterion=hydraulic.release?'actors.test_support_after_pressure_release':'actors.prepare_pressure_support_test';
+    if(hydraulic.release){
+      clauses.push(action('occupy',{subject:actor,object:control(hydraulic.control)}));
+      if(hydraulic.responseEvidence)clauses.push(action('change',{subject:noun('occupancy',{of:control(hydraulic.control)}),object:noun('support'),tense:'past'}));
+      clauses.push(check(action('preserve',{subject:noun('release'),object:noun('support',{modifier:'temporary',plural:true})})));
+    }else{
+      clauses.push(hydraulic.surfaces.length ? action('share',{subject:pair(control(hydraulic.control),count('surface',hydraulic.surfaces.length,undefined,'marked')),object:noun('color')})
+        : action('lack',{subject:control(hydraulic.control),object:noun('response',{modifier:'measured'})}));
+      clauses.push(check(action('activate',{subject:noun('occupancy',{of:control(hydraulic.control)}),object:noun('support',{modifier:'nearby',plural:true})})));
+      clauses.push(action('require',{subject:noun('test'),object:noun('access',{of:control(hydraulic.control)})}));
+      if(hydraulic.alternatives.length>1)clauses.push(action('minimize',{subject:noun('preparation',{modifier:'selected'}),object:noun('count',{of:noun('command',{plural:true})}),
+        destination:{preposition:'among',term:count('approach',hydraulic.alternatives.length,undefined,'compared')}}));
+    }
+  } else if (facts.pressure) {
+    const pressure=facts.pressure;
+    criterion='actors.pressure_'+pressure.purpose;
+    if(pressure.purpose==='independent_test'){
+      clauses.push(action('lack',{subject:control(pressure.control),object:noun('test',{modifier:'recorded'})}));
+      clauses.push(check(action('change',{subject:noun('occupancy',{of:control(pressure.control)}),object:noun('access',{of:noun('passage')})})));
+      clauses.push(action('require',{subject:noun('test'),object:noun('occupancy',{of:control(pressure.control)})}));
+    }else if(pressure.purpose==='transport_alignment'){
+      const crossed=pressure.barriers.filter(barrier=>pressure.alignment.some(stage=>stage.ray.some(cell=>cell[0]===barrier[0]&&cell[1]===barrier[1])));
+      clauses.push(action('cross',{subject:noun('ray',{modifier:'modeled',plural:true}),object:count('passage',crossed.length,undefined,'gated')}));
+      clauses.push(action('require',{subject:noun('transfer',{modifier:'modeled'}),object:noun('alignment',{of:count('piece',pressure.alignment.length),location:at(pressure.control)})}));
+    }else if(pressure.purpose==='persistent_weight'){
+      clauses.push(action('require',{subject:noun('crossing'),object:noun('occupancy',{of:control(pressure.control)})}));
+      clauses.push(check(action('hold',{subject:noun('object',{modifier:'movable'}),object:control(pressure.control),purpose:action('free',{object:noun('piece',{modifier:'both',plural:true})})})));
+    }else{
+      clauses.push(action('block',{subject:noun('passage',{modifier:'closed'}),object:noun('ray',{modifier:'modeled'})}));
+      clauses.push(check(action('open',{subject:noun('release',{of:control(pressure.control)}),object:noun('passage')})));
+    }
+    if(pressure.reserved.length)clauses.push(action('preserve',{subject:noun('route',{modifier:'modeled'}),object:noun('occupancy',{of:count('control',pressure.reserved.length,undefined,'reserved')})}));
+    if(pressure.clear.length)clauses.push(action('require',{subject:noun('transfer'),object:noun('release',{of:count('control',pressure.clear.length,undefined,'other')})}));
+    if(pressure.alternatives.length>1){
+      const runnerUp=pressure.alternatives[1]!;
+      clauses.push(action('rank',{subject:noun('approach',{of:count('command',pressure.routeCost)}),state:'first',
+        instrument:noun('score',{of:count('point',pressure.score)}),destination:{preposition:'among',term:count('approach',pressure.alternatives.length,undefined,'compared')}}));
+      clauses.push(pressure.score===runnerUp.score?action('resolve',{subject:noun('order',{of:noun('search')}),object:noun('tie')})
+        :compareTerms(count('point',pressure.score),'exceeds',count('point',runnerUp.score)));
     }
   } else if (facts.experiment) {
     const experiment = facts.experiment;

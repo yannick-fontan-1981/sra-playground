@@ -1,5 +1,5 @@
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, compareTerms, count, input, noun, pair, relate, site, type Clause } from './reasoning-english.ts';
+import { action, check, compareTerms, count, input, noun, pair, reference, relate, site, type Clause } from './reasoning-english.ts';
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 
 const all = (clauses: readonly Clause[]): Clause => clauses.slice(1).reduce((a, b) => relate('and', a, b), clauses[0]!);
@@ -35,11 +35,11 @@ export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly
   else {
     const next = facts.nextInteraction;
     clause = relate('so', action('preserve', { subject: noun('route', { modifier: 'modeled' }), object: noun('cell', { modifier: 'free', plural: true }) }),
-      next?.intent === 'attach' ? action('approach', { subject: noun('actor'), object: noun('group', { modifier: 'next' }),
+      next?.intent === 'attach' ? action('approach', { subject: noun('actor'), object: noun('group', { modifier: 'next' }), tense: facts.known ? 'can' : 'may',
         purpose: action('test', { object: noun('transfer', { of: noun('tile', { plural: true }) }) }) })
-        : next?.intent === 'turn' ? action('reach', { subject: noun('actor'), object: noun('cell', { modifier: 'marked' }),
+        : next?.intent === 'turn' ? action('reach', { subject: noun('actor'), object: noun('cell', { modifier: 'marked' }), tense: facts.known ? 'can' : 'may',
           purpose: action('change', { object: noun('orientation', { of: noun('tile', { plural: true }) }) }) })
-          : next?.intent === 'drop' ? action('align', { subject: noun('route', { modifier: 'modeled' }), object: noun('tile', { plural: true }),
+          : next?.intent === 'drop' ? action('align', { subject: noun('route', { modifier: 'modeled' }), object: noun('tile', { plural: true }), tense: 'can',
             destination: { preposition: 'with', term: noun('receiver', { plural: true }) } })
             : action('preserve', { subject: noun('move', { modifier: 'modeled' }), object: noun('arrangement', { modifier: 'compatible' }) }));
   }
@@ -177,8 +177,10 @@ export function reflectionChoiceRationale(facts: ReflectionChoiceFacts, evidence
     const effect = !facts.confirmed ? check(action('preserve', { subject: noun('control', { modifier: 'transferred' }), object: noun('displacement', { modifier: 'observed' }), tense: 'may' }))
       : action('support', { subject: noun('displacement', { modifier: 'measured' }), object: noun('alignment', { modifier: 'required' }) });
     clause = all([effect, action('require', { subject: noun('cover', { modifier: 'complete' }), object: noun('placement', { modifier: 'modeled' }) }),
-      action('change', { subject: noun('step', { modifier: 'modeled' }), object: noun('coverage'), origin: count('cell', facts.coveredBefore, facts.total),
-        destination: { preposition: 'to', term: count('cell', facts.coveredAfter, facts.total) } })]);
+      facts.coveredAfter === facts.coveredBefore
+        ? action('keep', { subject: noun('step', { modifier: 'modeled' }), object: noun('coverage'), state: 'unchanged' })
+        : action('change', { subject: noun('step', { modifier: 'modeled' }), object: noun('coverage'), origin: count('cell', facts.coveredBefore, facts.total),
+          destination: { preposition: 'to', term: count('cell', facts.coveredAfter, facts.total) } })]);
     if ((facts.eligibleControls?.length ?? 0) > 1) clause = relate('and', clause,
       action('rank', { subject: command(facts.input), state: 'first', destination: { preposition: 'among', term: count('control', facts.eligibleControls!.length, undefined, 'compatible') },
         instrument: facts.orthogonal ? noun('order', { modifier: 'observed' }) : noun('priority', { of: noun('role', { modifier: 'matching' }) }) }));
@@ -315,7 +317,7 @@ export function gravityChoiceRationale(facts: GravityChoiceFacts, evidence: read
   const basis = facts.routeBasis;
   if (basis?.moves !== undefined) clause = relate('and', clause,
     action('reach', { subject: noun('route', { modifier: 'modeled' }), object: noun(basis.kind === 'exit' ? 'exit' : basis.kind === 'frontier' ? 'border' : 'stop', { modifier: basis.kind === 'protected' ? 'safe' : 'next' }), extent: count('command', basis.moves) }));
-  if (basis?.rows !== undefined) clause = relate('and', clause, action('reduce', { subject: noun('route', { modifier: 'modeled' }), object: noun('distance', { of: noun('exit') }), extent: count('row', basis.rows) }));
+  if (basis?.rows !== undefined && basis.rows > 0) clause = relate('and', clause, action('reduce', { subject: noun('route', { modifier: 'modeled' }), object: noun('distance', { of: noun('exit') }), extent: count('row', basis.rows) }));
   return choiceRationale(criterion, clause, { ...facts }, evidence);
 }
 
@@ -481,7 +483,7 @@ export function replayChoiceRationale(facts: ReplayChoiceFacts, evidence: readon
   let clause: Clause, criterion: string;
   if (facts.intention === 'commit') {
     criterion = facts.pendingPulse ? 'replay.record_timed_signal' : 'replay.record_sustained_contact';
-    clause = relate('so', facts.pendingPulse ? action('produce', { subject: noun('contact'), object: noun('signal'), tense: 'past', destination: { preposition: 'on', term: count('step', facts.pendingPulse.tick) } })
+    clause = relate('so', facts.pendingPulse ? action('produce', { subject: noun('contact'), object: noun('signal'), tense: 'past', destination: { preposition: 'at', term: reference('step', facts.pendingPulse.tick) } })
       : action('change', { subject: noun('contact'), object: count('pixel', facts.changed, undefined, 'remote'), tense: 'past' }),
       action('preserve', { subject: noun('recording'), object: noun(facts.pendingPulse ? 'timing' : 'contact'), purpose: action('supply', { object: noun('access', { of: noun('piece', { modifier: 'next' }) }) }) }));
   } else if (facts.intention === 'replay') {
@@ -497,7 +499,7 @@ export function replayChoiceRationale(facts: ReplayChoiceFacts, evidence: readon
         purpose: action('measure', { object: noun('movement') }) }));
   } else if (facts.crossing && !facts.pulseProbe && !facts.shiftBlock) {
     criterion = facts.entering ? 'replay.enter_during_signal' : 'replay.prepare_timed_crossing';
-    clause = relate('so', action('predict', { subject: noun('route', { modifier: 'recorded' }), object: noun('signal'), destination: { preposition: 'on', term: count('step', facts.crossingTick ?? 0) } }),
+    clause = relate('so', action('predict', { subject: noun('route', { modifier: 'recorded' }), object: noun('signal'), destination: { preposition: 'at', term: reference('step', facts.crossingTick ?? 0) } }),
       action('synchronize', { subject: noun('approach'), object: noun('entry'), destination: { preposition: 'with', term: noun('signal') }, purpose: check(action('transfer', { subject: noun('frame'), object: noun('piece'), tense: 'may' })) }));
   } else if (facts.pulseProbe || facts.shiftBlock) {
     criterion = facts.pulseProbe ? 'replay.test_visible_signal_connection' : 'replay.test_linked_obstruction_shift';
@@ -506,8 +508,8 @@ export function replayChoiceRationale(facts: ReplayChoiceFacts, evidence: readon
   } else if (facts.support) {
     criterion = facts.support.timedShift ? 'replay.use_timed_prepared_floor' : 'replay.use_recorded_held_support';
     clause = relate('so', action('reveal', { subject: noun(facts.support.timedShift ? 'shift' : 'contact', { modifier: 'recorded' }), object: noun('floor'),
-      destination: { preposition: 'on', term: count('step', facts.support.atStep) }, tense: 'may' }),
-      action('require', { subject: noun('landing', { modifier: 'planned' }), object: noun('floor'), destination: { preposition: 'on', term: count('step', facts.support.tick) } }));
+      destination: { preposition: 'at', term: reference('step', facts.support.atStep) }, tense: 'may' }),
+      action('require', { subject: noun('landing', { modifier: 'planned' }), object: noun('floor'), destination: { preposition: 'at', term: reference('step', facts.support.tick) } }));
   } else if (facts.kind === 'legacy' && facts.changed && !facts.replaying) {
     criterion = facts.restored ? 'replay.retest_contact_after_restoration' : 'replay.leave_contact_to_test_persistence';
     clause = facts.restored ? relate('so', action('restore', { subject: noun('departure'), object: noun('obstruction'), tense: 'past' }),
@@ -560,9 +562,12 @@ export function remoteChoiceRationale(facts: RemoteChoiceFacts, evidence: readon
             check(action('move', { subject: noun('control', { modifier: 'unmeasured' }), object: noun('tool'), tense: 'may' })));
   } else if (facts.operation === 'portal') {
     criterion = facts.knownTransfer ? 'remote.reuse_verified_pad_transfer' : 'remote.test_matching_pad_control';
-    clause = relate('so', action('occupy', { subject: noun('actor'), object: noun('pad', { modifier: 'paired' }) }),
-      facts.knownTransfer ? action('confirm', { subject: noun('return', { modifier: 'earlier' }), object: noun('transfer', { of: noun('pad', { modifier: 'paired', plural: true }) }), tense: 'past' })
-        : check(action('transfer', { subject: noun('control', { modifier: 'matching' }), object: noun('actor'), tense: 'may' })));
+    clause = facts.knownTransfer
+      ? relate('and', action('confirm', { subject: noun('return', { modifier: 'earlier' }), object: noun('transfer', { of: noun('actor') }),
+        location: noun('pad', { modifier: 'paired', plural: true }), tense: 'past' }),
+        action('occupy', { subject: noun('actor'), object: noun('pad', { modifier: 'paired' }) }))
+      : relate('so', action('occupy', { subject: noun('actor'), object: noun('pad', { modifier: 'paired' }) }),
+        check(action('transfer', { subject: noun('control', { modifier: 'matching' }), object: noun('actor'), tense: 'may' })));
   } else if (facts.operation === 'control' || facts.operation === 'switch') {
     criterion = facts.probe ? facts.sampled !== undefined ? 'remote.measure_next_support_phase' : 'remote.test_first_unmeasured_support_control'
       : 'remote.prepare_measured_support';
@@ -574,7 +579,7 @@ export function remoteChoiceRationale(facts: RemoteChoiceFacts, evidence: readon
       : all([action('confirm', { subject: noun('return', { modifier: 'earlier' }), object: noun('change', { of: noun('terrain') }), tense: 'past' }),
         action('preserve', { subject: noun('change', { modifier: 'modeled' }), object: noun('support', { of: noun('actor') }) }),
         action('prepare', { subject: noun('change', { modifier: 'modeled' }), object: noun('support', { of: noun('landing', { modifier: 'later' }) }) })]);
-    if (facts.changes) clause = relate('and', clause, action('supply', { subject: noun('layout', { modifier: 'projected' }),
+    if (facts.changes && !facts.probe) clause = relate('and', clause, action('supply', { subject: noun('layout', { modifier: 'projected' }),
       object: count('cell', facts.changes.filter(change => !change.wasSupported && change.isSupported).length, undefined, 'supported') }));
   } else {
     criterion = facts.acquisition || facts.discovery !== undefined ? 'remote.reach_missing_control_marker'

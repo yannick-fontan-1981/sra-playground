@@ -11,7 +11,7 @@ import { colorName } from './contact-discoveries.ts';
 import type { AgendaEntry } from './strategy-agenda.ts';
 import { fieldChoiceRationale } from './choice-field-rationale.ts';
 import { actionFootprint, binaryChanges, binaryEffectClass, followsBinaryEffect, readBinaryField, solveBinaryField,
-  type BinaryField, type FieldChange } from './binary-field-effects.ts';
+  type BinaryField, type BinaryFieldComparison, type FieldChange } from './binary-field-effects.ts';
 
 export const windowRelationId = 'sic_reconcile_observed_fields';
 export const learnWindowRelationId = 'sic_learn_window_relation';
@@ -29,7 +29,9 @@ type State = { epoch: number; rule: Rule; size: NativePoint; pitch: NativePoint;
   recalled?: boolean; grouped?: GroupedEffects };
 type Transfer = { epoch: number; rule: Rule; evidence: string[] };
 type Cell = { box: NativeBox; address: string; actual: number; expected: number | null; intermediate: boolean; sourcePoints: NativePoint[];
-  binary?: { marked: boolean; effect?: string; projected?: true; changes: FieldChange[] } };
+  binary?: { marked: boolean; effect?: string; projected?: true; changes: FieldChange[];
+    comparison?: BinaryFieldComparison; constraintCount: number; mismatchesBefore: number; mismatchesAfter: number;
+    selectedControls: string[]; omittedControlMismatches: number } };
 type ReferenceCell = { box: NativeBox; rows: NativeRows };
 type Proposal = NativeProposal & { local: State; cell: Cell; field: NativeBox; route?: { cell: Cell; references: ReferenceCell[] }[]; needId: string };
 const point = (key: string): NativePoint => { const [x, y] = key.split(',').map(Number); return [x!, y!]; };
@@ -111,7 +113,8 @@ function nextObservedValue(constraint: Constraint, address: string, successors: 
 }
 
 function groupedCells(field: BinaryField, effects: GroupedEffects): Cell[] {
-  const solution = solveBinaryField(field);
+  let comparison: BinaryFieldComparison | undefined;
+  const solution = solveBinaryField(field, value => { comparison = value; });
   if (!solution?.length) return [];
   const planned = [...solution].sort((a, b) => Number(b.marked) - Number(a.marked));
   const confirmed = new Set([...(effects.confirmed ?? []), ...(effects.marked ? ['marked'] : []), ...(effects.ordinary ? ['ordinary'] : [])]);
@@ -127,13 +130,29 @@ function groupedCells(field: BinaryField, effects: GroupedEffects): Cell[] {
     && (!control.marked || actionFootprint(field, control).length > 1)) ?? field.controls.find(control => binaryEffectClass(control) === pending
     && (!control.marked || actionFootprint(field, control).length > 1))].filter(control => control !== undefined);
   const projected = direction && pending === null ? new Map<string, number>() : undefined;
+  const mismatchCount = (values?: ReadonlyMap<string, number>) => [...field.constraints].filter(([address, constraint]) =>
+    !acceptsConstraint(constraint, values?.get(address) ?? constraint.actual)).length;
+  // This is a projection of the already selected solution, not another search.
+  // It also records why each click is necessary in that combination: omitting
+  // it leaves constraints unsatisfied even when its immediate effect is neutral.
+  const solutionValues = new Map<string, number>();
+  for (const control of solution) for (const { box: [x, y], to } of binaryChanges(field, control, solutionValues)) {
+    solutionValues.set([x, y].join(','), to);
+  }
   return choices.map(control => {
     const actual = projected?.get(control.address) ?? control.value;
+    const mismatchesBefore = mismatchCount(projected);
     const changes = binaryChanges(field, control, projected);
+    const after = new Map(projected);
+    for (const { box: [left, top], to } of changes) after.set([left, top].join(','), to);
+    const omitted = new Map(solutionValues);
+    for (const { box: [x, y], to } of binaryChanges(field, control, solutionValues)) omitted.set([x, y].join(','), to);
     if (projected) for (const { box: [left, top], to } of changes) projected.set([left, top].join(','), to);
     return { box: control.box, address: control.address, actual,
       expected: pending === null ? field.colors.find(color => color !== actual)! : null,
       intermediate: false, binary: { marked: control.marked, effect: binaryEffectClass(control), changes,
+        comparison, constraintCount: field.constraints.size, mismatchesBefore, mismatchesAfter: mismatchCount(after),
+        selectedControls: solution.map(item => item.address), omittedControlMismatches: mismatchCount(omitted),
         ...(projected ? { projected: true as const } : {}) },
       sourcePoints: [...new Set(actionFootprint(field, control).flatMap(item => [...(field.constraints.get(item.address)?.sources ?? [])]))].map(point) };
   });

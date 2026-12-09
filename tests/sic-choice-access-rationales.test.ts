@@ -70,6 +70,20 @@ test('inventory: reusable-key retention remains a test until a prior return supp
   assert.match(text(inventoryAccessChoice({ ...facts, kind: 'charge', afterEnergy: 8 }, refs)), /remaining route needs the budget.*model predicts 8 commands after the refill/);
 });
 
+test('inventory: a measured approach does not establish a transfer that has not been tried', () => {
+  const facts = { kind: 'source', milestone: null, known: true, recalled: false, reusable: false, retentionProven: false,
+    beforeEnergy: 20, afterEnergy: null, remaining: 3, freeSlots: null, crossing: [1, 4], sourceState: { transfer: null },
+    interaction: false, knownDisplacement: true };
+  const approach = text(inventoryAccessChoice(facts, refs));
+  const unknownDirection = text(inventoryAccessChoice({ ...facts, known: false, knownDisplacement: false }, refs));
+  const contact = text(inventoryAccessChoice({ ...facts, interaction: true, known: false }, refs));
+  assert.match(approach, /test of the transfer needs the contact.*measured control can approach.*3 commands/);
+  assert.doesNotMatch(approach, /measured transfer|slot holds/);
+  assert.match(unknownDirection, /check whether the unmeasured control moves.*toward the selected object/);
+  assert.match(contact, /check whether the empty slot holds/);
+  assert.notEqual(approach, unknownDirection);
+});
+
 test('glyph editing: an open edit cycle takes priority over an entirely unmeasured control', () => {
   const facts = { mode: 'word' as const, before: ['a', 'b'], focus: 0, expected: null, nextFocus: null, goal: ['b', 'b'],
     nextEdit: null, routeLength: null, comparedRoutes: [], openCycle: true, observedEdit: true, unmeasured: 2,

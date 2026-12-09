@@ -46,3 +46,8 @@ The test suite calls `resolutionSentence(clause, palette, capturedChoice)`, the 
 * `npx tsc --noEmit --pretty false` passed before other parallel family additions; the subsequent check reported only files owned by the other active workstreams, with no errors in these sources.
 
 No complete replay or deployment was performed by this source-migration workstream. The parent workstream owns the clean-SHA campaign, semantic qualification registry and final before/after report.
+
+
+## Candidate A intermediate recipe correction
+
+SU15 L2 action 9 had a measured recipe from color 10 / size 1 to color 6 / size 2, while the request was color 11 / size 4. The previous clause overstated the result as the required material. Composition now compares the retained recipe output with the actual request. An intermediate recipe prepares the request; only a matching output can be said to supply it. If retained, the selected and demanded ranks explain the remaining production step. A counterexample changes the requested output while preserving the earlier recipe and checks that only the exact-match reason asserts supply. The motion suite has 28 passing tests. No command or selector comparison was changed.

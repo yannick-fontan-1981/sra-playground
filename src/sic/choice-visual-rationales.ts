@@ -159,7 +159,9 @@ export function sharedArrivalChoice(facts: {
     ...(facts.launchTie ? [action('avoid', { subject: field('launch'), object: field('change', 'preparatory'),
       purpose: action('preserve', { object: field('support', 'same') }) })] : []));
   else if (facts.edited) clause = and(
-    action('differ', { subject: field('timing', 'observed'), destination: { preposition: 'between', term: field('actor', 'both') } }),
+    facts.observed.length >= 2 && facts.observed.every(tick => tick !== null) && new Set(facts.observed).size > 1
+      ? action('differ', { subject: field('timing', 'observed'), destination: { preposition: 'between', term: field('actor', 'both') } })
+      : action('differ', { subject: noun('length', { of: field('route', 'both') }) }),
     action('produce', { subject: count('edit', 1, facts.eligibleEdits), object: noun('distance', { modifier: 'same', of: field('route', 'both') }), tense: 'may',
       extent: num('step', facts.projectedLength ?? 0) }));
   else if (facts.ready) clause = required(action('have', { subject: field('route', 'both'), object: num('step', facts.lengths[0] ?? 0) }),
@@ -305,9 +307,10 @@ export function profileTransferChoice(facts: {
     action('differ', { subject: field('profile', 'selected'), destination: { preposition: 'from', term: field('receiver', 'open') } }),
     facts.measured && !facts.probe ? action('prepare', { subject: field('tool', 'measured'), object: field('fit'), tense: 'can' })
       : action('distinguish', { subject: field('test'), object: pair(field(facts.compareHeights ? 'height' : 'order'), field('order', 'initial')), tense: 'can' }));
-  else if (facts.phase === 'test_profile_carry') clause = required(
-    action('require', { subject: field('plan'), object: field('profile', 'held') }),
-    check(action('hold', { subject: such('SIC'), object: field('profile', 'selected') })));
+  else if (facts.phase === 'test_profile_carry') clause = and(
+    matches ? fit : action('differ', { subject: field('profile', 'selected'), destination: { preposition: 'from', term: field('receiver', 'open') } }),
+    required(action('require', { subject: field(matches ? 'fit' : 'preparation', 'modeled'), object: field('profile', 'held') }),
+      check(action('hold', { subject: such('SIC'), object: field('profile', 'selected') }))));
   else if (matches) clause = required(fit,
     action('need', { subject: field('fit'), object: field('profile'), location: noun('row', { of: field('receiver', 'open') }) }));
   else if (facts.nextProfile?.length === facts.receiver.length && facts.nextProfile.every((n, i) => n === facts.receiver[i])) clause =
@@ -345,6 +348,9 @@ export function panelMatchingChoice(facts: {
   else if (facts.mode === 'transfer') clause = and(
     action('match', { subject: field('receiver', 'remote'), object: noun('material', { ...(facts.material === null ? {} : { ink: facts.material }) }) }),
     action('have', { subject: field('material', 'all'), object: field('destination', 'distinct') }));
+  else if (facts.ready && !facts.editing) clause = required(
+    action('match', { subject: num('activity', facts.jobs, 'selected'), object: noun('requirement', { modifier: 'displayed', of: field('material') }) }),
+    check(action('produce', { subject: field('application', 'shared'), object: field('return', 'projected') })));
   else if (facts.job === 'rewrite') clause = and(
     action('match', { subject: field('receiver', 'available'), object: noun('material', { ...(facts.material === null ? {} : { ink: facts.material }) }), negative: true }),
     action('produce', { subject: field('activity', 'selected'), object: noun('material', { ...(facts.output === null ? {} : { ink: facts.output }) }), tense: 'may',

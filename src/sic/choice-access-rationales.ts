@@ -58,9 +58,17 @@ export function inventoryAccessChoice(facts: {
   kind: string; milestone: string | null; known: boolean; recalled: boolean; reusable: boolean; retentionProven: boolean;
   beforeEnergy: number | null; afterEnergy: number | null; remaining: number | null; freeSlots: number | null;
   crossing: readonly number[] | null; sourceState: unknown;
+  interaction?: boolean; knownDisplacement?: boolean;
 }, evidence: readonly string[]) {
   let clause: Clause;
-  if (facts.kind === 'pick' || facts.kind === 'source') clause = and(
+  if (facts.kind === 'source' && facts.interaction === false) clause = and(
+    action('match', { subject: noun('shape', { of: n('object', 'selected') }), object: noun('mark', { of: n('passage', 'closed') }) }),
+    relate('so', action('need', { subject: noun('test', { of: n('transfer') }), object: n('contact') }),
+      facts.knownDisplacement
+        ? action('approach', { subject: n('control', 'measured'), object: n('object', 'selected'), tense: 'can',
+          ...(facts.remaining === null ? {} : { extent: c('command', facts.remaining) }) })
+        : check(action('move', { subject: n('control', 'unmeasured'), object: n('piece'), destination: { preposition: 'toward', term: n('object', 'selected') } }))));
+  else if (facts.kind === 'pick' || facts.kind === 'source') clause = and(
     facts.crossing ? action('match', { subject: noun('shape', { of: n('object', 'selected') }), object: noun('mark', { of: n('passage', 'closed') }) })
       : action('use', { subject: n('route', 'modeled'), object: n('object', 'selected') }),
     ...(facts.freeSlots === null ? [] : [action('have', { subject: n('inventory'), object: c('slot', facts.freeSlots, 'free') })]),

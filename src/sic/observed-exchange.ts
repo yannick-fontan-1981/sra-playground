@@ -43,7 +43,8 @@ type BoundField = { floor: string[]; marks: Record<string, string>; doors: Recor
 export type BoundExchange = { field: BoundField; pose: Pose };
 type ExchangeStep = { action: NativeCommand; after: Pose };
 export type BoundExchangePlan = BoundExchange & { roles: ExchangeTransfer; steps: ExchangeStep[];
-  pressureTarget?: string; bridgeTarget?: string; revealControl?: string };
+  pressureTarget?: string; bridgeTarget?: string; revealControl?: string;
+  pressureProbe?: { pathLength: number; terminal: Pose; initiallyHeld: boolean; visitedPoses: number } };
 
 const point = (cell: string) => cell.split(',').map(Number) as [number, number];
 const step = (cell: string, [dx, dy]: NativePoint) => {
@@ -734,6 +735,7 @@ export function planBoundExchange(roles: ExchangeTransfer, rows: NativeRows, inp
       for (let node: Node | undefined = state; node?.action; node = node.previous) path.push({ action: node.action, after: node.pose });
       path.reverse();
       if (reveal) return { ...scene, steps: path.slice(0, maximumCommittedActions), roles, pressureTarget: reveal,
+        pressureProbe: { pathLength: path.length, terminal: current, initiallyHeld: held(pose, reveal), visitedPoses: seen.size },
         ...(path.length <= maximumCommittedActions ? { revealControl: reveal } : {}) };
       const required = new Set(path.flatMap(({ after }) => field.doors[after.actor]?.controls ?? []));
       let pressureTarget: string | undefined, bridgeTarget: string | undefined;

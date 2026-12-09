@@ -6,6 +6,7 @@ import { observedTrackedRegions } from './completion-evidence.ts';
 import { publicActionLabels } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
+import { stableViewChoice } from './choice-view-rationales.ts';
 
 export const framedSearchId = 'sic_framed_search';
 export const stableReferenceId = 'sic_follow_stable_reference';
@@ -119,6 +120,8 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
       const command = viewInput, parent = 'G_official_completion';
       const label = unique ? framedSearchStrategies.point_to_unique_window : stableReferenceStrategies[strategy];
       const explanation = explainStableView(width, height, scene.examined_windows, command, window, repeat, supported, local);
+      const choice = stableViewChoice({ width, height, examined: scene.examined_windows, command: command.action_ref, window,
+        repeat, options: supported, reference, image, checked: checkedViews }, evidence);
       const objective = { kind: 'find_framed_reference', scope: ref.split(':revision:', 1)[0]!, subjects: ['framed_sample', 'search_view'],
         parentObjective: parent, satisfactionContract: 'official_progress_after_pointing_to_exact_reference_match' };
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
@@ -126,7 +129,7 @@ export function createSicFollowStableReference(): NativeFamily<Proposal> {
       const binding = window ? await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence }) : undefined;
       return { status: 'proposed', kind: stableReferenceId, actions, local, command, window, repeat,
         attempt: key(command.action_ref), needId: need.id,
-        steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}), resolutionExplanation: explanation }],
+        steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}), resolutionExplanation: { ...explanation, choice } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
