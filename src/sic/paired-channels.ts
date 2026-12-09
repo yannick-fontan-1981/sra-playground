@@ -427,17 +427,22 @@ function separatedReturn(proposal: Pick<Proposal, 'pair' | 'tile' | 'merging'> &
 
 export function planDistinctChannels(rows: NativeRows, remaining: number) {
   let selected: { layout: Layout; threads: Thread[] } | null = null;
+  const compared: { cost: number; support: number }[] = [];
   let budget = remaining;
   for (const layout of layoutFor(rows, [])) {
     if (layout.pairs.some(pair => pair.other || pair.branches?.length)) continue;
     const threads = plan(layout, []);
     if (!threads) continue;
     const size = threads.reduce((count, thread) => count + thread.clicks.length, 0);
+    if (size <= remaining) compared.push({ cost: size, support: 0 });
     if (size > budget) continue;
     selected = { layout, threads };
     budget = size - 1;
   }
-  return selected;
+  return selected ? { ...selected, choiceSelection: {
+    cost: selected.threads.reduce((count, thread) => count + thread.clicks.length, 0),
+    support: 0, compared, seedLimit: 0,
+  } } : null;
 }
 
 export function nextChannelTile(rows: NativeRows, { layout, threads }: NonNullable<ReturnType<typeof planDistinctChannels>>) {

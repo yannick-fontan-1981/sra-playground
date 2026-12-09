@@ -170,7 +170,13 @@ export function projectRecalledRelay(prior: Local | null, observation: NativeObs
     ...(memory.phaseDirections ? { phaseDirections: memory.phaseDirections } : {}) };
   const decision = chooseRelay(state, view, rows, memory);
   if (!decision || !observation.available_action_refs.includes(decision.command.action_ref)) return null;
-  return { state, decision, view, route };
+  return { state, decision, view, route,
+    rationale: relayChoiceRationale({ strategy: decision.strategy, command: decision.command.action_ref, slot: decision.slot,
+      linked: Boolean(decision.slot !== null && view.recoveredGoal && state.bindings[decision.slot]),
+      bound: decision.slot !== null && Boolean(state.bindings[decision.slot]), legs: route.legs.length, phase: decision.phase,
+      direction: decision.direction, targetDirection: decision.leg?.direction, chosenTurns: decision.turns?.chosen, otherTurns: decision.turns?.other,
+      bindings: state.bindings, directions: state.directions, route }, [observation.observation_ref, ...memory.evidence,
+        ...state.facts.slice(-5), ...Object.values(state.bindingRefs ?? {}), ...Object.values(state.directionRefs ?? {})]) };
 }
 
 export function observeRecalledRelay(proposal: Pick<Proposal, 'decision' | 'local'>, witness: RelayWitness,

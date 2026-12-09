@@ -3,6 +3,7 @@ import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeP
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
+import { catalogueRecallRationale } from './choice-recalled-rationales.ts';
 
 export const visibleConfigurationCoverageId = 'sic_cover_visible_configurations';
 export const visibleConfigurationStrategies = {
@@ -145,7 +146,7 @@ function confirmsClosingVisit(scene: Catalogue, choice: Choice, rows: NativeRows
   return scene.cards.every(card => hasBorder(rows, card.box, card === choice.target ? active.border : visitedBorder));
 }
 
-function explainCatalogueChoice(scene: Catalogue, choice: Choice, known: boolean) {
+function explainCatalogueChoice(scene: Catalogue, choice: Choice, known: boolean, evidence: readonly string[]) {
   const factor = scene.factors[choice.factor]!;
   const from = factor.values.indexOf(factor.active) + 1;
   const to = factor.values.indexOf(choice.expected[choice.factor]!) + 1;
@@ -154,6 +155,9 @@ function explainCatalogueChoice(scene: Catalogue, choice: Choice, known: boolean
   const distance = choice.nearestCards === 1 ? `The nearest unvisited card needs ${clicks}.`
     : `${choice.nearestCards} unvisited cards need ${clicks}. SIC tries the controls from left to right to choose among equally short routes.`;
   return {
+    choice: catalogueRecallRationale({ visited: scene.visited.length, total: scene.cards.length, distance: choice.distance,
+      ties: choice.nearestCards, factor: choice.factor, from: factor.active, to: choice.expected[choice.factor]!, cycle: factor.values,
+      known, current: scene.current, expected: choice.expected, target: choice.target.values }, evidence),
     why: `${scene.visited.length} of ${scene.cards.length} cards are marked as visited, leaving ${unseen}. ${distance}${known ? '' : ' This control’s cycle has yet to be verified here.'}`,
     expected: `Control ${choice.factor + 1} should change from swatch ${from} to ${to}, leaving the other controls at their current values. ${choice.distance === 1
       ? 'The new combination’s card should join the visited set.' : 'This step reuses a card already marked as visited.'}`,
@@ -225,7 +229,7 @@ export function projectRecalledCatalogue(transfer: CatalogueAcquisition, observa
   const proof = [...new Set([...witness.factors, ...transfer.learned?.factors ?? []].map(item => item.ref))];
   const novelty = ![...witness.factors, ...transfer.learned?.factors ?? []].some(known => key(known.values) === key(factor.values));
   return { scene, choice, border: witness.visitedBorder, box: factor.box, point: center(factor.box), evidence: [...proof, witness.boundary],
-    novelty, explanation: explainCatalogueChoice(scene, choice, !novelty) };
+    novelty, explanation: explainCatalogueChoice(scene, choice, !novelty, [observation.observation_ref, ...proof, witness.boundary]) };
 }
 
 export function checkRecalledCatalogue({ scene, choice, border }: NonNullable<ReturnType<typeof projectRecalledCatalogue>>,
@@ -278,7 +282,7 @@ export function createSicVisibleConfigurationCoverage(): NativeFamily<Proposal> 
       const id = `configuration-coverage:${need.id}`;
       return { status: 'proposed', kind: visibleConfigurationCoverageId, actions, choice, current, needId: need.id,
         steps: [{ action, point_binding: pointBinding, expected_after: choice.expected,
-          resolutionExplanation: { ...explainCatalogueChoice(current, choice, known), evidence } }],
+          resolutionExplanation: { ...explainCatalogueChoice(current, choice, known, evidence), evidence } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Visit the remaining configurations shown in the catalogue',
           situation: label, mode: known ? 'solving' : 'exploration', agenda: [], evidence, factor: factor.box,

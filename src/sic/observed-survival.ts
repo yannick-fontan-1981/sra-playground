@@ -3,6 +3,7 @@ import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.t
 import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { sicNeedId } from './need-identity.ts';
+import { survivalChoiceRationale } from './choice-progress-rationales.ts';
 
 export const observedSurvivalId = 'sic_preserve_room_to_survive';
 export const learnCorridorAdvanceId = 'sic_learn_corridor_advance';
@@ -293,6 +294,12 @@ export function createSicObservedSurvival(family = observedSurvivalId): NativeFa
           binding: { observation_ref: ref, level_epoch: observation.level_epoch },
           steps: steps.map((step, index) => ({ action, expected_after: { actor: step.to, rival: step.rivalNext },
             resolutionExplanation: {
+              choice: survivalChoiceRationale({ kind: 'corridor', input: action.action_ref, turns: steps.length, index,
+                actor: step.actor, rivals: [step.rival], open: [...scene.open], to: step.to, rivalNext: step.rivalNext,
+                prior: { actor: prior.actor, rivals: prior.rivals, open: [...prior.open] },
+                projectedGap: distance(step.to, step.rivalNext), ranked: [], horizon: steps.length,
+                discount: 0.45, deadEndCost: 20,
+              }, evidence),
               why: index === 0 ? `The last command moved both pieces one square toward each other. Both next landings are open, and repeating the command twice projects a separation of ${cellDistance(distance(steps[1]!.to, steps[1]!.rivalNext))} after the second move.`
                 : 'The first move confirmed both landings. The same direction is still open for both pieces and the projected positions remain separated.',
               expected: `Check that both pieces take their projected squares and finish ${cellDistance(distance(step.to, step.rivalNext))} apart.`, evidence,
@@ -308,7 +315,7 @@ export function createSicObservedSurvival(family = observedSurvivalId): NativeFa
       }
       const { arena, refs, horizon } = context, scene = readRoom(rows, arena), turns = roundsLeft(rows, horizon);
       if (!scene || turns === null || turns < 1) return null;
-      const [selected, alternative] = rankSurvivalMoves(scene, turns);
+      const ranked = rankSurvivalMoves(scene, turns), [selected, alternative] = ranked;
       const move = selected?.move, action = inputs.find(input => input.action_ref === move?.action);
       if (!selected || !move || !action) return null;
       const ref = observation.observation_ref, parent = 'G_official_completion';
@@ -322,6 +329,12 @@ export function createSicObservedSurvival(family = observedSurvivalId): NativeFa
       return { status: 'proposed', kind: observedSurvivalId, actions, move, turns, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, expected_after: { position: move.to, rounds_left: turns - 1 }, resolutionExplanation: {
+          choice: survivalChoiceRationale({ kind: 'exposure', input: action.action_ref, turns, index: 0,
+            actor: scene.actor, rivals: scene.rivals, open: [...scene.open], to: move.to,
+            ranked: ranked.map(candidate => ({ input: candidate.move.action, to: candidate.move.to,
+              immediate: candidate.immediate, cost: candidate.cost })),
+            horizon: Math.min(turns, 4), discount: 0.45, deadEndCost: 20,
+          }, evidence),
           why: survivalReason(scene, turns, selected, alternative), evidence,
           expected: turns === 1 ? 'Look for the controlled piece on the selected square and the last round marker completing.'
             : `Look for the controlled piece on the selected square and ${roundCount(turns - 1)} remaining on the counter.`,

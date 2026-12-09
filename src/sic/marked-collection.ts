@@ -8,11 +8,11 @@ import { observedCompletionFrame, observedTrackedRegions } from './completion-ev
 import { boardPixelLocation } from './public-command-label.ts';
 import { sicNeedId } from './need-identity.ts';
 import { programTrialDisplayMatches } from './program-contact-trial.ts';
-import { chooseObservedProgram, chooseRespondentProgram, learnObservedProgram, learnRespondentContext, observedRespondentTurn, verifyObservedProgram, wordBounds,
+import { chooseObservedProgram, chooseRespondentProgram, learnObservedProgram, learnRespondentContext, observedRespondentTurn, observedProgramChoiceRationale, verifyObservedProgram, wordBounds,
   type ProgramChoice, type ProgramEdit, type ProgramWitness, type RetainedProgram } from './observed-program-continuation.ts';
 import type { ProgramBody, RespondentContext, ScheduledProgramStep } from './respondent-program-planner.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
-import { collectionEditRationale, composedProgramRationale } from './choice-program-rationales.ts';
+import { collectionEditRationale } from './choice-program-rationales.ts';
 
 export const markedCollectionId = 'sic_marked_collection';
 export const markedCollectionStrategies = {
@@ -296,21 +296,7 @@ async function programProposal(observation: NativeObservation, rows: NativeRows,
   const point = choice.region && [Number(choice.action.data.x), Number(choice.action.data.y)] as NativePoint;
   const pointBinding = point && await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence });
   const alternatives = programAlternatives(choice, witness, observation.available_action_refs);
-  const selectedMove = witness.model.moves.find((entry: { label: number }) => entry.label === choice.word[0]);
-  const nextRun = choice.scheduled?.findIndex(step => step.kind === 'execute') ?? -1;
-  const choiceRationale = composedProgramRationale({ kind: choice.kind, edit: !!choice.region,
-    word: choice.word, layersBefore: choice.sceneMembers.length, affectedStacks: choice.affected.length,
-    measuredMove: selectedMove?.vectors.length === 1 ? selectedMove.vectors[0] : undefined,
-    interaction: choice.word[0] === witness.model.interaction.label,
-    prepareReturnProbe: choice.prepareReturnProbe, respondentProbe: !!choice.respondentProbe,
-    ...(choice.contactTrial?.destination ? { contact: { destination: [
-      Math.floor((choice.contactTrial.destination[0] + choice.contactTrial.destination[2]) / 2),
-      Math.floor((choice.contactTrial.destination[1] + choice.contactTrial.destination[3]) / 2)], pending: choice.contactTrial.pending } } : {}),
-    markedTerrain: choice.markedTerrain?.length,
-    ...(choice.roundBase && choice.closedRound ? { round: { base: choice.roundBase, ...choice.closedRound } } : {}),
-    respondentForecasts: choice.respondents?.length, ...(nextRun >= 0 ? { editsBeforeRun: nextRun + 1 } : {}),
-    remainingLayers: choice.forecast?.map(stack => stack.remaining), cost: choice.searchCost, alternatives: choice.searchAlternatives,
-  }, evidence);
+  const choiceRationale = observedProgramChoiceRationale(choice, witness, evidence);
   return { status: 'proposed', kind: markedCollectionId, actions, strategy: choice.kind, expected: null, needId: need.id, followUp: choice,
     steps: [{ action: choice.action, expected_after: choice.respondents ?? choice.respondentProbe?.origin ?? null,
       resolutionExplanation: { why: choice.region ? editReason(choice, witness) : executeReason(choice), expected: programEffect(choice, false), evidence,

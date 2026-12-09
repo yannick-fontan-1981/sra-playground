@@ -257,9 +257,24 @@ export async function projectMarkerStep(observation: NativeObservation, rows: Na
   const cursor = bindMarkerSelection(measured, model, rows);
   if (!cursor) return null;
   const current = bounds([cursor])!;
+  const rationale = (step: Step, target?: Point) => {
+    const active = measured.active, body = active === null ? undefined : measured.bodies[active];
+    const markers = body && target ? [...model.targets.get(body.color) ?? []].filter(point => body.mask.has(constellationMinus(point, target))) : undefined;
+    const delta = target ? constellationMinus(target, cursor) : undefined;
+    return markerChoiceRationale({ mode: step.mode, command: step.action.action_ref, active, cursor,
+      knownSelector: measured.selector === step.action.action_ref, complete: measured.complete,
+      acquisitionProjection: step.acquisition_focus_projection, acquisitionCandidates: step.acquisitionCandidates,
+      oppositeUnmeasured: !!step.oppositeUnmeasured, acquiredControls: [...measured.motion],
+      unmeasured: keys.filter(key => !measured.motion.has(key) && key !== measured.selector && !measured.tried.has(JSON.stringify([key, cursor]))),
+      ...(target && body && markers ? { placement: { pose: target, ink: body.color, markers: markers.length } } : {}),
+      from: cursor, next: active === null ? undefined : step.expected_after?.[active],
+      ...(delta ? { reducingCommands: [...measured.motion].filter(([key, vector]) => keys.includes(key)
+        && distance(constellationMinus(delta, vector)) < distance(delta)).map(([key]) => key) } : {}) },
+    [observation.observation_ref, ...measured.refs.values()]);
+  };
   if (!measured.complete) {
     const step = nextMarkerProbe(measured, rows, cursor, keys);
-    return step ? { step, measured: measured.state(), actor: current, goal: current } : null;
+    return step ? { step, measured: measured.state(), actor: current, goal: current, rationale: rationale(step) } : null;
   }
   const active = measured.active;
   if (active === null || !constellationAgreement(rows, model, measured.bodies, measured.poses, cursor, active)) return null;
@@ -275,7 +290,7 @@ export async function projectMarkerStep(observation: NativeObservation, rows: Na
     const selector = measured.selector;
     if (!selector || !keys.includes(selector)) return null;
     const step: Step = { action: command(selector), cursor, mode: 'cycle', poses: measured.poses, expected_after: null };
-    return { step, measured: measured.state(), actor, goal: targetBox };
+    return { step, measured: measured.state(), actor, goal: targetBox, rationale: rationale(step, target) };
   }
   const move = [...measured.motion].find(([key, vector]) => keys.includes(key)
     && distance(constellationMinus(delta, vector)) < distance(delta));
@@ -285,7 +300,7 @@ export async function projectMarkerStep(observation: NativeObservation, rows: Na
   const hidden = constellationOutside(constellationBodyPixels(measured.bodies[active]!, poses[active]!), model).size;
   const step: Step = { action: command(move[0]), cursor, mode: 'move', poses: measured.poses, expected_after: poses,
     unobserved_support_pixels: hidden };
-  return { step, measured: measured.state(), actor, goal: targetBox };
+  return { step, measured: measured.state(), actor, goal: targetBox, rationale: rationale(step, target) };
 }
 
 export async function observeMarkerStep(projection: NonNullable<Awaited<ReturnType<typeof projectMarkerStep>>>,

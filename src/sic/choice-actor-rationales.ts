@@ -31,7 +31,8 @@ export interface ActorChoiceFacts {
   battery?: BatteryDecision;
   relay?: { goals: readonly ActorCell[]; remaining: number; addedSupports: readonly ActorCell[]; movedLoads: readonly ActorCell[];
     swap?: 'actor' | 'object'; held?: { control: ActorCell; before: boolean; after: boolean }; passage?: ActorCell;
-    future?: { kind: 'transfer' | 'contact' | 'support' | 'control' | 'destination'; at: ActorCell; target?: ActorCell; remaining: number };
+    future?: { kind: 'transfer' | 'contact' | 'support' | 'control' | 'destination'; at: ActorCell; target?: ActorCell; remaining: number;
+      command?: string; evidence?: string; objectFrom?: readonly ActorCell[]; objectTo?: readonly ActorCell[] };
     finalActors: readonly ActorCell[]; supportKnown?: string; observedSupport?: boolean };
   detached?: { target: ActorCell; required: ActorCell; payload: boolean; finish: boolean; arrives: boolean; known: boolean };
   supportRoute?: { purpose: string; remaining: number; newSupport?: ActorCell; evidence: readonly string[] };
@@ -58,11 +59,29 @@ function goalReason(facts: ActorChoiceFacts): Clause[] {
     object: noun('occupancy', { modifier: goals.length > 1 ? 'simultaneous' : 'required', of: count('destination', goals.length, undefined, 'matching') }) }));
   const future = facts.relay?.future;
   if (future) {
-    const prerequisite = noun(future.kind === 'transfer' ? 'alignment' : future.kind === 'support' ? 'foothold'
-      : future.kind === 'control' ? 'occupancy' : future.kind === 'contact' ? 'contact' : 'arrival', { location: at(future.at) });
-    clauses.push(action('require', { subject: noun('route', { modifier: 'selected' }), object: prerequisite,
-      destination: { preposition: 'before', term: future.target ? noun('landing', { modifier: 'projected', location: at(future.target) }) : noun('completion') } }));
+    if(future.kind==='transfer') {
+      clauses.push(action('require',{subject:noun('transfer',{modifier:future.evidence?'measured':'projected'}),
+        object:noun('alignment',{of:piece(facts),location:at(future.at)})}));
+      if(future.command&&future.target)clauses.push(action('project',{subject:command(future.command),object:noun('landing',{location:at(future.target)}),
+        origin:at(future.at),tense:'can'}));
+    }else if(future.kind==='contact'&&future.objectFrom?.length){
+      clauses.push(action('require',{subject:noun('displacement',{of:count('object',future.objectFrom.length,undefined,'movable')}),
+        object:noun('contact',{of:piece(facts),location:at(future.at)})}));
+      if(future.objectTo?.length)clauses.push(action('prepare',{subject:noun('contact',{modifier:'projected'}),
+        object:noun('clearance',{of:noun('crossing')}),tense:'may'}));
+    }else if(future.kind==='support'){
+      clauses.push(action('lack',{subject:noun('crossing',{modifier:'required'}),object:noun('foothold',{location:at(future.at)})}));
+      clauses.push(action('supply',{subject:noun('placement',{of:noun('object',{modifier:'movable'})}),object:noun('foothold'),tense:facts.relay?.supportKnown?'can':'may'}));
+    }else if(future.kind==='control')clauses.push(action('require',{subject:noun('passage',{modifier:'open'}),object:noun('occupancy',{of:control(future.at)})}));
   } else if (facts.unoccupied.length) clauses.push(action('stay', { subject: count('destination', facts.unoccupied.length, undefined, 'matching'), state: 'empty' }));
+  if(facts.relay?.finalActors.length&&goals.length){
+    const covered=goals.filter(goal=>facts.relay!.finalActors.some(position=>position[0]===goal[0]&&position[1]===goal[1])).length;
+    if(covered){
+      if(facts.unoccupied.length)clauses.push(action('stay',{subject:count('destination',facts.unoccupied.length,undefined,'matching'),state:'empty'}));
+      clauses.push(action('predict',{subject:noun('model',{of:noun('movement',{modifier:'composed',plural:true})}),
+        object:noun('occupancy',{modifier:'simultaneous',of:count('destination',covered,goals.length,'matching')})}));
+    }
+  }
   if (facts.preserved) clauses.push(action('preserve', { subject: noun('route', { modifier: 'selected' }),
     object: noun('occupancy', { of: destination(facts.preserved) }) }));
   return clauses;

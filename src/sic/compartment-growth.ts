@@ -7,6 +7,7 @@ import { sicNeedId } from './need-identity.ts';
 import { selectTimedCompartment } from './timed-compartment-growth.ts';
 import type { TimedCompartmentChoice } from './timed-compartment-growth.ts';
 import { completionAnimationOnOldBoard, continueRoleAfterPublicCompletion, publicCompletionFrames } from './observed-role-completion.ts';
+import { compartmentRecallRationale } from './choice-recalled-rationales.ts';
 
 export const compartmentGrowthId = 'sic_verify_compartment_growth';
 
@@ -336,6 +337,11 @@ export function selectCompartmentInteraction(layout: CompartmentLayout, rows: Na
   return next && next.score > (choices[1]?.score ?? 0)
     ? { gate: next.gate, phase: 'feed', focus: [...next.pair.actors, ...next.pair.food], threshold,
       feeding: choices.map(({ gate, pair, score }) => ({ gate, participants: pair.actors.length, resources: pair.food.length, links: 1, score })) } : null;
+}
+
+export function recalledCompartmentChoiceRationale(choice: Choice, model: Pick<Reusable, 'food' | 'grower'>, evidence: readonly string[]) {
+  return compartmentRecallRationale({ phase: choice.phase, areas: choice.focus.map(piece => piece.area), reference: choice.threshold.area,
+    gate: choice.gate.point, rooms: choice.gate.rooms, feeding: choice.feeding ?? [], food: model.food, grower: model.grower }, evidence);
 }
 
 type CompartmentChoice = Choice | TimedCompartmentChoice;

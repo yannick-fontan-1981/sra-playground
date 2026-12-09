@@ -153,7 +153,10 @@ export function projectRecalledInstruction(memory: SymbolAcquisition, observatio
   if (!learned || memory.epoch !== observation.level_epoch - 1) return null;
   const grid = new FrameGrid(rows), transaction = prior ?? optionalDiagram(() => rebindSymbolWorkspace(grid, learned));
   const step = transaction && optionalDiagram(() => nextSymbolStep(grid, transaction));
-  return transaction && step ? { step, transaction, learned } : null;
+  return transaction && step ? { step, transaction, learned,
+    rationale: symbolChoiceRationale({ instruction: transferredInstructions[step.kind], transferred: true,
+      value: step.value, target: step.point, recipeInput: 'recipe' in step.job, intermediate: step.intermediate },
+    [observation.observation_ref, ...learned.proof]) } : null;
 }
 
 export function observeRecalledInstruction({ step, transaction, learned }: NonNullable<ReturnType<typeof projectRecalledInstruction>>,

@@ -7,6 +7,7 @@ import { publicCompletionFrames } from './observed-role-completion.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
 import { observedTrackedRegions } from './completion-evidence.ts';
 import { colorName } from './contact-discoveries.ts';
+import { outletRecallRationale } from './choice-recalled-rationales.ts';
 
 export const markedCompartmentFlowId = 'sic_follow_observed_compartment_readiness';
 export const markedCompartmentStrategies = {
@@ -282,12 +283,21 @@ export async function projectRecalledOutlet(witness: Witness, observation: Nativ
   const attemptFor = (chamber: Chamber) => scene.key + ':' + boxKey(chamber.box);
   const rank = (chamber: Chamber) => Number(chamber.filled > 0)
     + 4 * Number(chamber.filled > 0 && sameChamberSite(chamber.box, witness.outlet));
-  const choice = scene.marked.filter(chamber => !attempted.includes(attemptFor(chamber)))
-    .sort((a, b) => rank(b) - rank(a) || (order ? order(b) - order(a) : 0) || a.box[0] - b.box[0] || a.box[1] - b.box[1])
-    .find(chamber => outletControl(scene, witness, chamber, rows) !== null);
+  const candidates = scene.marked.filter(chamber => !attempted.includes(attemptFor(chamber)))
+    .sort((a, b) => rank(b) - rank(a) || (order ? order(b) - order(a) : 0) || a.box[0] - b.box[0] || a.box[1] - b.box[1]);
+  const examined: { box: NativeBox; admitted: boolean }[] = [];
+  const choice = candidates.find(chamber => {
+    const admitted = outletControl(scene, witness, chamber, rows) !== null;
+    examined.push({ box: chamber.box, admitted });
+    return admitted;
+  });
   const selected = choice && outletControl(scene, witness, choice, rows);
   return selected ? { ...selected, outlet: witness.outlet, evidence: witness.refs, region: localRegion(choice!.box, rows),
-    attempt: attemptFor(choice!), novelty: !attempted.length && scene.marked.length > 1 } : null;
+    attempt: attemptFor(choice!), novelty: !attempted.length && scene.marked.length > 1,
+    rationale: outletRecallRationale({ box: choice!.box, knownOutlet: witness.outlet, filled: choice!.filled,
+      outlet: sameChamberSite(choice!.box, witness.outlet), release: !!selected.release, directional: !!order, rank: rank(choice!), examined,
+      candidates: candidates.map(chamber => ({ box: chamber.box, filled: chamber.filled, outlet: sameChamberSite(chamber.box, witness.outlet),
+        rank: rank(chamber), ...(order ? { order: order(chamber) } : {}) })) }, [observation.observation_ref, ...witness.refs]) } : null;
 }
 
 export function checkRecalledOutlet({ region, release }: NonNullable<Awaited<ReturnType<typeof projectRecalledOutlet>>>, first: NativeRows, second: NativeRows) {

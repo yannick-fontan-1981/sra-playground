@@ -180,11 +180,12 @@ export function projectRecalledPrefixes(memory: SymbolPrefixAcquisition, observa
   const { command } = selection;
   const proof = layout.commands[command.action_ref]!, { next: projected, affected } = predictedRanks(view, proof.glyph);
   const local = previous ?? { epoch: observation.level_epoch, panels, refs: [], stopped: false };
-  return { command, layout, local, affected, projected, previous: view.map(({ rank }) => rank),
-    choiceFacts: { command: command.action_ref, glyph: proof.glyph, previous: view.map(({ rank }) => rank), projected,
+  const choiceFacts = { command: command.action_ref, glyph: proof.glyph, previous: view.map(({ rank }) => rank), projected,
       lengths: view.map(({ cells }) => cells.length), affected,
       resets: view.filter(({ rank }, i) => rank > 0 && projected[i] === 0).length,
-      routeLength: selection.routeLength, exploredStates: selection.exploredStates, available: inputs.map(input => input.action_ref) },
+      routeLength: selection.routeLength, exploredStates: selection.exploredStates, available: inputs.map(input => input.action_ref) };
+  return { command, layout, local, affected, projected, previous: view.map(({ rank }) => rank), choiceFacts,
+    rationale: parallelPrefixRationale(choiceFacts, [observation.observation_ref, proof.ref, layout.boundary, ...local.refs]),
     box: view[affected[0]!]!.cells[view[affected[0]!]!.rank]!.box, evidence: [proof.ref, layout.boundary, ...local.refs],
     novelty: !previous };
 }

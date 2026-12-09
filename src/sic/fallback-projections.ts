@@ -3,7 +3,7 @@ import { observeRevalidatedPair, projectRevalidatedPair } from './coupled-motion
 import { checkRecalledOutlet, projectRecalledOutlet, type acquireMarkedOutlet } from './marked-compartment-flow.ts';
 import { observeRecalledInstruction, projectRecalledInstruction, type SymbolAcquisition } from './symbol-contribution.ts';
 import { observeRecalledPrefixes, projectRecalledPrefixes, type SymbolPrefixAcquisition } from './parallel-symbol-prefixes.ts';
-import { chooseObservedProgram, verifyObservedProgram, type ProgramChoice, type ProgramWitness } from './observed-program-continuation.ts';
+import { chooseObservedProgram, observedProgramChoiceRationale, verifyObservedProgram, type ProgramChoice, type ProgramWitness } from './observed-program-continuation.ts';
 import { checkRecalledCatalogue, observeRecalledCatalogueCompletion, projectRecalledCatalogue, type CatalogueAcquisition } from './visible-configuration-coverage.ts';
 import { observeRecalledRelation, projectRecalledRelation, sharedRelationCompletion, type RelationsAcquisition } from './observed-shared-relations.ts';
 import { observeRecalledNavigation, projectRecalledNavigation, type NavigationAcquisition } from './navigate-revealed-grid.ts';
@@ -13,26 +13,33 @@ import { localTraceEffect } from '../logos-engine/v6-trace-field-access.ts';
 import { constructTraceField } from '../logos-engine/v6-trace-field-mechanics.ts';
 import { measureTraceField, traceFieldCenter } from '../logos-engine/v6-trace-field-observation.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeObservation, NativePoint, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { assessCompartmentInteraction, explainCompartmentExperiment, measureCompartments, observeResolvedCompartment, selectCompartmentInteraction, type CompartmentAcquisition } from './compartment-growth.ts';
+import { assessCompartmentInteraction, explainCompartmentExperiment, measureCompartments, observeResolvedCompartment, recalledCompartmentChoiceRationale, selectCompartmentInteraction, type CompartmentAcquisition } from './compartment-growth.ts';
 import { observeRecalledCapture, projectRecalledCapture, type CaptureRecollection } from './observed-capture-transfer.ts';
 import { observeRecalledSwitch, projectRecalledSwitch, type DisplayAcquisition } from './display-coupling.ts';
 import { observeMarkerStep, projectMarkerStep } from './marker-coverage.ts';
 import { chooseVisibleOccurrence, observeVisibleOccurrence, retainOccurrenceChoice, type OccurrenceTransfer } from './occurrence-recall.ts';
-import { explainChannelOpening, matchesChannelOpening, nextChannelTile, observeChannelCompletion, observeChannelMixtureProof, observeChannelOpening, planDistinctChannels, selectSeparatedLayout } from './paired-channels.ts';
+import { channelOpeningChoice, explainChannelOpening, matchesChannelOpening, nextChannelTile, observeChannelCompletion, observeChannelMixtureProof, observeChannelOpening, planDistinctChannels, selectSeparatedLayout } from './paired-channels.ts';
 import { measurePointReach, pointReachActor, pointReachReserve, pointReachStep } from './point-reach.ts';
 import { directProfileStep, matchesDirectProfileStep, measureProfileTransfer, prepareProfile, profileTransferStrategies, receiverFilled, workshopState, type ProfileTransferEvidence } from './profile-transfer.ts';
 import { rememberRouteRefusal, type RouteRefusals } from './route-refusals.ts';
 import { checkStagedMarkStep, chooseStagedMarkStep, measureMarkEffects, measureStagedMarks, readStagedMarks, retainSpanMeasurements } from './staged-marks.ts';
-import { assessSpanStep, beamBox, measureSpan, nextSpanStep, planSpan, readSpanPose, type SpanLayout, type SpanMemory } from './supported-span.ts';
+import { assessSpanStep, beamBox, distributedSpanLoad, measureSpan, nextSpanStep, planSpan, readSpanPose, type SpanLayout, type SpanMemory } from './supported-span.ts';
 import { fillsTarget, uniquePatternOption } from './visual-pattern.ts';
+import { patternChoiceRationale } from './choice-family-rationales.ts';
+import { profileTransferChoice } from './choice-visual-rationales.ts';
+import { stagedMarkRationale, spanChoiceRationale } from './choice-structure-rationales.ts';
+import { pointReachChoice } from './choice-small-rationales.ts';
+import { traceChoiceFromScene } from './trace-coverage.ts';
+import type { ChoiceRationale } from './choice-rationale.ts';
+import type { ChannelChoiceFacts } from './choice-navigation-rationales.ts';
 
 type TraceScene = NonNullable<ReturnType<typeof measureTraceField>>;
 type PointModel = NonNullable<ReturnType<typeof measurePointReach>>;
-type SpanPlanning = { layout: SpanLayout; plan: NonNullable<ReturnType<typeof planSpan>>; placed: number; refused: boolean };
+type SpanPlanning = { layout: SpanLayout; plan: NonNullable<ReturnType<typeof planSpan>>; placed: number; refused: boolean; distributed?: boolean };
 type ProfileOffer = NonNullable<ReturnType<typeof directProfileStep>> | NonNullable<ReturnType<typeof prepareProfile>>;
 type MarkEffects = ReturnType<typeof measureMarkEffects>;
 type MarksModel = NonNullable<ReturnType<typeof measureStagedMarks>>;
-type ChannelPlan = NonNullable<ReturnType<typeof planDistinctChannels>>;
+type ChannelPlan = NonNullable<ReturnType<typeof planDistinctChannels>> & { choiceSelection?: ChannelChoiceFacts['selection'] };
 type ProfileScene = NonNullable<ReturnType<typeof measureProfileTransfer>>;
 type OccurrenceChoice = NonNullable<ReturnType<typeof chooseVisibleOccurrence>>;
 type MarkerStep = NonNullable<Awaited<ReturnType<typeof projectMarkerStep>>>;
@@ -109,6 +116,7 @@ type Check =
 
 export type FallbackProjection = { command: NativeCommand; box: NativeBox; goal: NativeBox; label: string;
   objective: string; evidence: string[]; recurring?: string; novelty?: string; check: Check;
+  choice?: ChoiceRationale;
   explanation?: { why: string; expected: string } };
 type ProjectionReceipt = { matched: boolean | null; memory?: FallbackProjectionMemory; observed?: string };
 
@@ -177,7 +185,7 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
         objective: 'configure_observed_relay_path', evidence: [...new Set([...relay.witness.evidence, ...evidence])],
         recurring: 'Reuse verified relay direction changes and the launch effect',
         ...(!prior ? { novelty: 'Recompute the relay path from the current sender, relays and receiver' } : {}),
-        check: { kind: 'relay', projection, witness: relay.witness } };
+        choice: projection.rationale, check: { kind: 'relay', projection, witness: relay.witness } };
     }
   }
   if (program?.epoch === observation.level_epoch && pointer && (!prior || prior.kind === 'program')) {
@@ -190,7 +198,9 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
           : 'Add the next operator projected from the current arrangement';
       return { command: choice.action, box, goal: choice.display.member_box, label, objective: 'compose_supported_program_for_current_layout',
         evidence: [...new Set([...program.evidence, ...evidence])], recurring: 'Reuse the observed operator effects',
-        ...(!prior ? { novelty: 'Identify the operator bearer and the new arrangement of pieces' } : {}), check: { kind: 'program', program, choice } };
+        ...(!prior ? { novelty: 'Identify the operator bearer and the new arrangement of pieces' } : {}),
+        choice: observedProgramChoiceRationale(choice, program, [observation.observation_ref, ...program.evidence, ...evidence]),
+        check: { kind: 'program', program, choice } };
     }
   }
   if (pointer && outlet && (!prior || prior.kind === 'outlet')) {
@@ -200,7 +210,7 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
       objective: 'move_material_through_marked_compartments', evidence: [...new Set([...projection.evidence, ...evidence])],
       recurring: 'Reuse the previously scoring outlet after matching the current chambers',
       ...(projection.novelty ? { novelty: 'Several marked compartments are available in the new layout' } : {}),
-      check: { kind: 'outlet', projection, attempted } };
+      choice: projection.rationale, check: { kind: 'outlet', projection, attempted } };
   }
   if (pointer && instruction?.learned && (!prior || prior.kind === 'instruction')) {
     const projection = projectRecalledInstruction(instruction, observation, rows, prior?.transaction);
@@ -210,7 +220,7 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
       objective: 'supply_current_symbol_requests', evidence: [...new Set([...projection.learned.proof, ...evidence])],
       recurring: 'Reuse confirmed selection and operand effects',
       ...(projection.step.intermediate ? { novelty: 'The requested result needs an intermediate operand' } : {}),
-      check: { kind: 'instruction', projection } };
+      choice: projection.rationale, check: { kind: 'instruction', projection } };
   }
   if (pointer && catalogue?.witness && (!prior || prior.kind === 'catalogue')) {
     const projection = projectRecalledCatalogue(catalogue, observation, rows, remaining);
@@ -219,7 +229,7 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
         : 'Change one factor to reach an unvisited displayed configuration',
       evidence: projection.evidence, explanation: projection.explanation, recurring: 'Use the confirmed effect of cycling one factor',
       ...(projection.novelty ? { novelty: 'This factor has a new set of visible values' } : {}),
-      check: { kind: 'catalogue', projection } };
+      choice: projection.explanation.choice, check: { kind: 'catalogue', projection } };
   }
   if (pointer && relations?.witness && (!prior || prior.kind === 'relations')) {
     const projection = projectRecalledRelation(relations, prior?.local, observation, rows, remaining);
@@ -227,7 +237,7 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
       objective: 'settle_pieces_by_changing_shared_relations', label: 'Adjust the shared relation and check which pieces move',
       evidence: projection.evidence, explanation: projection.explanation, recurring: 'Reuse measured coupled motion between rooms',
       ...(projection.novelty ? { novelty: 'Recompute the shared relations for a different number of rooms' } : {}),
-      check: { kind: 'relations', projection } };
+      choice: projection.explanation.choice, check: { kind: 'relations', projection } };
   }
   const panelService = panelServiceTransfer?.recall;
   if (panelService?.epoch === observation.level_epoch - 1 && (!prior || prior.kind === 'panel_service')
@@ -239,7 +249,7 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
       evidence: [...new Set([...panelService.refs, ...evidence])],
       recurring: 'Reuse the confirmed link between selecting a compatible activity and applying it',
       ...(!prior ? { novelty: 'Compare each panel with its current material and receivers' } : {}),
-      check: { kind: 'panel_service', projection, count: prior?.count ?? 0 } };
+      choice: projection.rationale, check: { kind: 'panel_service', projection, count: prior?.count ?? 0 } };
   }
   if (panel) return;
   if (pair && (!prior || prior.kind === 'pair')) {
@@ -251,7 +261,7 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
       recurring: 'Locate the two previously measured coupled pieces',
       ...(projection.local.count === 0 && projection.local.pair.size !== pair.size
         ? { novelty: 'The pieces have changed size. Remeasure each displacement on the current grid.' } : {}),
-      check: { kind: 'pair', projection } };
+      choice: projection.rationale, check: { kind: 'pair', projection } };
   }
   if (symbols?.retained && (!prior || prior.kind === 'symbols')) {
     const projection = projectRecalledPrefixes(symbols, observation, rows, inputs, remaining, prior?.local);
@@ -260,7 +270,7 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
       objective: 'complete_current_parallel_symbol_prefixes', evidence: projection.evidence,
       recurring: 'Reuse the proved correspondence between a command and a symbol',
       ...(projection.novelty ? { novelty: 'The current symbol groups now advance in parallel' } : {}),
-      check: { kind: 'symbols', projection } };
+      choice: projection.rationale, check: { kind: 'symbols', projection } };
   }
   if (navigation && !pointer && (!prior || prior.kind === 'navigation')) {
     const projected = projectRecalledNavigation(navigation, prior?.local, observation, rows);
@@ -270,7 +280,7 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
       objective: 'reveal_routes_and_avoid_moving_obstacles', evidence: projected.local.refs,
       recurring: 'Use observed movement directions and the effect of the revealing pulse',
       ...(projected.novelty ? { novelty: 'The new board changes the lattice or obstacle configuration' } : {}),
-      check: { kind: 'navigation', projection: projected } };
+      choice: projected.rationale, check: { kind: 'navigation', projection: projected } };
   }
   if (pointer && (!prior || prior.kind === 'trace')) {
     const scene = measureTraceField(rows, prior?.geometry ?? null, traceOptions);
@@ -286,7 +296,11 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
           label: evidence.length ? 'Extend the verified trace toward complete coverage' : 'Test whether selecting the adjacent cell extends the trace',
           objective: 'cover_visible_cells_without_revisiting', evidence: recalled && !evidence.length ? recalled.refs : evidence,
           ...(recalled && !evidence.length ? { recurring: 'Extend a trace by selecting an adjacent cell' } : {}),
-          ...(novelty ? { novelty } : {}), check: { kind: 'trace', scene, to,
+          ...(novelty ? { novelty } : {}),
+          choice: traceChoiceFromScene(scene, route!.path as NativePoint[], scene.prefix.length, [],
+            [observation.observation_ref, ...(recalled && !evidence.length ? recalled.refs : evidence)],
+            { transferredEffect: !!recalled || prior?.kind === 'trace' && evidence.length > 0 }),
+          check: { kind: 'trace', scene, to,
             memory: { kind: 'trace', geometry: scene.geometry, geometryRef: scene.geometry_ref } } };
       }
     }
@@ -300,7 +314,7 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
           label: 'Check whether the previously successful switch spacing still aligns the indicators',
           evidence: [...new Set([...projection.evidence, ...evidence])], recurring: 'Recheck the observed coupling between controls and indicators',
           ...(projection.novelty ? { novelty: 'The current row has a different number of switches' } : {}),
-          check: { kind: 'display', projection } };
+          choice: projection.rationale, check: { kind: 'display', projection } };
       }
     }
     if ((!prior || prior.kind === 'compartment') && compartment?.model?.completed === observation.levels_completed) {
@@ -316,6 +330,7 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
         return { command: click(choice.gate.point), box: pointBox(choice.gate.point), goal: choice.threshold.box,
           objective: 'grow_before_connecting_to_larger_sprite', label, evidence: [...new Set([...model.evidence, ...evidence])],
           explanation: explainCompartmentExperiment(choice, purpose),
+          choice: recalledCompartmentChoiceRationale(choice, model, [observation.observation_ref, ...model.evidence, ...evidence]),
           recurring: 'Use the measured effects of feeding, growth and opening passages',
           ...(!prior && compartment.calibration?.layout.rooms.length !== layout.rooms.length
             ? { novelty: 'The current gate network has a different number of compartments' } : {}),
@@ -328,7 +343,7 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
       if (selected) return { command: click(selected.point), box: pointBox(selected.point), goal: pointBox(selected.target),
         objective: 'reduce_population_using_confirmed_capture', label: selected.selection ? 'Select a piece and verify its available landings'
           : 'Test the offered landing while preserving a route for the remaining captures',
-        recurring: 'Use a previously measured jump effect', evidence: selected.evidence,
+        recurring: 'Use a previously measured jump effect', evidence: selected.evidence, choice: selected.rationale,
         ...(selected.novelty ? { novelty: selected.novelty } : {}), check: { kind: 'capture', projection: selected } };
     }
     if (!prior || prior.kind === 'reach') {
@@ -339,7 +354,9 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
         const to = actor && reserve >= (memory.cost ?? 1) ? pointReachStep(actor, memory) : null;
         if (actor && to) return { command: click(to), box: pointBox(to), goal: layout.goal,
           label: memory.radius ? 'Approach the receptor within the measured range and remaining reserve' : 'Test a landing to measure range and reserve cost',
-          objective: 'reach_visible_receptor_within_reserve', evidence, check: { kind: 'reach', memory, actor, to, reserve } };
+          objective: 'reach_visible_receptor_within_reserve', evidence,
+          choice: pointReachChoice({ actor, to, reserve, radius: memory.radius, cost: memory.cost, blocked: memory.blocked, layout }, [observation.observation_ref, ...evidence]),
+          check: { kind: 'reach', memory, actor, to, reserve } };
       }
     }
     if (!prior || prior.kind === 'channel') {
@@ -351,6 +368,9 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
         if (tile) return { command: click(center(tile.tile.box)), box: tile.tile.box, goal: tile.pair.to.box,
           label: evidence.length ? 'Open the next cell on the route to the matching endpoint' : 'Test whether selecting a closed cell opens a channel',
           explanation: explainChannelOpening(plan.layout, plan.threads, tile, rows, (prior?.spent ?? 0) > 0, observation.palette),
+          choice: channelOpeningChoice(plan.layout, plan.threads, tile, rows, (prior?.spent ?? 0) > 0,
+            [observation.observation_ref, ...(recalled && !evidence.length ? recalled.refs : evidence)], [],
+            plan.choiceSelection),
           objective: 'connect_visible_endpoint_pairs', evidence: recalled && !evidence.length ? recalled.refs : evidence,
           ...(recalled && !evidence.length ? { recurring: 'Open a channel cell and verify its connection' } : {}),
           ...(recalled && plan.layout.pairs.some(pair => pair.other || pair.branches?.length)
@@ -364,7 +384,7 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
       if (choice) return { command: click(choice.chosen.point), box: choice.chosen.bbox, goal: choice.chosen.bbox,
         label: choice.transferredStart ? 'Recheck the single visible occurrence using the previous successful start'
           : choice.inferred ? 'Reuse a correspondence supported by earlier selections' : 'Test which indicator advances after selecting the marked occurrence',
-        objective: 'advance_visible_occurrence_sequence', evidence: [...new Set([...choice.evidence, ...evidence])],
+        objective: 'advance_visible_occurrence_sequence', evidence: [...new Set([...choice.evidence, ...evidence])], choice: choice.rationale,
         ...(choice.evidence.some(ref => /:epoch:\d+:revision:/.test(ref) && !ref.includes(':epoch:' + observation.level_epoch + ':'))
           ? { recurring: 'Match an occurrence using the proved sequence rules' } : {}), check: { kind: 'occurrence', choice } };
     }
@@ -376,6 +396,9 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
       const { width, height } = rasterSize(choice.raster);
       const recalled = transfer?.kind === 'pattern' && transfer.width === width && transfer.height === height ? transfer : null;
       return { command: click(center(choice.box)), box: choice.box, goal: target,
+        choice: patternChoiceRationale({ options: layout.options.length, missing: layout.active.missing,
+          laws: option.patternLaws, relation: option.relation?.kind, orbit: option.relation?.orbit },
+          [observation.observation_ref, ...evidence, ...(recalled?.refs ?? [])]),
         label: 'Test the only option compatible with the visible sequence', objective: 'fill_missing_pattern_card', evidence: recalled ? [...new Set([...recalled.refs, ...evidence])] : evidence,
         ...(recalled ? { recurring: 'Select a card after comparing independent visible pattern constraints' } : {}),
         check: { kind: 'pattern', expected: { target, preserve: layout.grid.flat().filter(box => box !== target), expected: choice.raster } } };
@@ -387,17 +410,24 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
     const pose = readSpanPose(parts, proof.pitch, proof.beamHeight, proof.validPaint,
       known ? { rows, slots: known.layout.slots } : undefined);
     const layout = pose && (known?.layout ?? measureSpan(rows, parts, proof, pose));
-    const plan = layout && pose && (known?.plan ?? planSpan(layout, pose) ?? (proof.confirmedSpan ? planSpan(layout, pose, true) : null));
+    const centered = layout && pose && (known?.plan ?? planSpan(layout, pose));
+    const plan = centered ?? (layout && pose && proof.confirmedSpan ? planSpan(layout, pose, true) : null);
     if (pose && layout && plan) {
-      const planning = known ?? { layout, plan, placed: 0, refused: false };
+      const planning = known ?? { layout, plan, placed: 0, refused: false, distributed: !centered };
       const target = plan[planning.placed];
       const step = target && nextSpanStep(layout, pose, target, planning.refused);
+      const bridge = planning.distributed ? plan.findIndex(item => item.y + layout.h === layout.fixture.y) : -1;
+      const load = step?.kind === 'place' && bridge >= 0 && bridge <= planning.placed
+        ? distributedSpanLoad(layout, plan.slice(0, planning.placed + 1), bridge)?.beams[bridge] : undefined;
       if (step && available.includes(step.action)) return {
         command: step.point ? click(step.point) : { action_ref: step.action, data: {} },
         box: beamBox(step.beam, layout.pitch), goal: beamBox(layout.goal, layout.pitch),
         label: step.kind === 'resize' ? 'Adjust the span width to its new support interval' : step.kind === 'align'
           ? 'Align the preview with the new support' : 'Place the measured span and verify the remaining stock',
         objective: 'connect_foundations_with_supported_spans', evidence: [...new Set([...proof.refs, ...evidence])],
+        choice: spanChoiceRationale({ kind: step.kind, width: pose.w, targetWidth: step.beam.w, x: pose.x, targetX: step.beam.x,
+          refused: planning.refused, click: !!step.point, sharesLoad: load?.onFixture === false && load.bearings?.length === 2,
+          bearings: load?.bearings, load, target: step.beam, plan }, [observation.observation_ref, ...proof.refs, ...evidence]),
         recurring: 'Reuse measured alignment, resize and placement effects',
         ...(planning.placed === 0 ? { novelty: 'The visible reference now needs a span supported by separate foundations' } : {}),
         check: { kind: 'span', planning, pose, step },
@@ -412,7 +442,8 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
       if (scene && choice && available.includes(choice.input)) return {
         command: choice.click ? click(choice.click) : { action_ref: choice.input, data: {} },
         box: choice.target, goal: model.reference.box, label: choice.reason, objective: 'compose_visible_reference_marks',
-        evidence, check: { kind: 'marks', memory, choice, scene },
+        evidence, ...(choice.choiceFacts ? { choice: stagedMarkRationale(choice.choiceFacts, [observation.observation_ref, ...evidence]) } : {}),
+        check: { kind: 'marks', memory, choice, scene },
       };
     }
   }
@@ -433,6 +464,14 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
         return { command: offer.command, box: prepared?.tool ?? scene.marker, goal: scene.bands[target]!.receiver.box,
           label: profileTransferStrategies[offer.phase], objective: 'place_measured_profile_in_compatible_receiver',
           evidence: reused ? [...new Set([...recalled!.evidence, ...evidence])] : evidence,
+          choice: profileTransferChoice({ phase: offer.phase, held: scene.held, focus: scene.focus, target: prepared?.nextReceiver ?? target,
+            profile: scene.bands[scene.focus]!.profile.values, receiver: scene.bands[prepared?.nextReceiver ?? target]!.receiver.values,
+            nextProfile: scene.bands[prepared?.projected.focus ?? scene.focus + (offer.command.action_ref === 'ACTION1' ? -1 : 1)]?.profile.values ?? null,
+            compatibleProfiles: scene.bands.filter(band => same(band.profile.values, scene.bands[prepared?.nextReceiver ?? target]!.receiver.values)).length,
+            projectedProfile: prepared?.projected.profiles[scene.focus] ?? null, receiverFilled: receiverFilled(scene.bands[scene.focus]!.receiver),
+            movesToFit: prepared?.movesToFit ?? null, probe: !!prepared?.ordering?.probe || !!prepared?.plannedProbe,
+            compareHeights: !!prepared?.ordering?.compareHeights || !!prepared?.plannedProbe?.compareHeights, measured: !!reused,
+            preparation: !!prepared }, [observation.observation_ref, ...evidence, ...(reused ? recalled!.evidence : [])]),
           ...(reused ? { recurring: 'Reuse a confirmed action for selecting, carrying or fitting a profile' } : {}),
           ...(prepared?.tool ? { novelty: 'A framed tool may change the profile that does not fit its receiver' } : {}),
           check: { kind: 'profile', memory, scene, offer, target } };
@@ -446,7 +485,7 @@ export async function chooseFallbackProjection(previous: FallbackProjectionMemor
       const label = step.step.mode === 'move' ? 'Move the selected shape toward the compatible marks'
         : step.step.mode === 'cycle' ? 'Test which shape the selector makes active' : 'Measure how the active shape moves';
       return { command: step.step.action, box: step.actor, goal: step.goal, label,
-        objective: 'place_selectable_shapes_on_visible_marks', evidence, check: { kind: 'marker', step } };
+        objective: 'place_selectable_shapes_on_visible_marks', evidence, choice: step.rationale, check: { kind: 'marker', step } };
     }
   }
 }

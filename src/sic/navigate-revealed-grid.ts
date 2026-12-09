@@ -508,6 +508,14 @@ export function projectRecalledNavigation(transfer: NavigationAcquisition, previ
   const path = route(last, grid), choice = choose(local, path);
   if (!choice) return null;
   return { local, choice, box: tile(grid, choice.target), goal: tile(grid, grid.goal),
+    rationale: gridChoiceRationale({ branch: choice.selectedBy ?? 'weighted_route', command: choice.action.action_ref,
+      kind: choice.kind, from: coordinate(last.position, grid), target: coordinate(choice.target, grid), destination: coordinate(grid.goal, grid),
+      uncertain: choice.uncertain, charges: last.charges, unknown: path?.filter(step => !last.memory[step.target]).length ?? Number(!last.memory[choice.target]),
+      blocked: false, predictedDanger: !!last.nextHazards?.includes(choice.target), currentSafe: !last.nextHazards?.includes(last.position),
+      waits: local.consecutiveWaits, ...(path ? { path: path.map(step => ({ target: coordinate(step.target, grid), cost: step.cost })) } : {}),
+      ...(local.openingSources?.[choice.target] ? { openingEvidence: local.openingSources[choice.target] } : {}),
+      riskCells: last.risk.length, patrolCells: last.sentryRisk?.length ?? 0, failedEntrances: last.failedEntrances?.length ?? 0 },
+      [observation.observation_ref, ...local.refs, ...(local.openingSources?.[choice.target] ? [local.openingSources[choice.target]!] : [])]),
     novelty: !previous && (!!grid.multipleSentries !== !!transfer.grid.multipleSentries || grid.size !== transfer.grid.size || grid.pitch !== transfer.grid.pitch) };
 }
 

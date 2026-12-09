@@ -8,6 +8,7 @@ import { publicCompletionFrames } from './observed-role-completion.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
+import { replenishmentChoiceRationale } from './choice-progress-rationales.ts';
 
 export const orderedReplenishmentId = 'sic_ordered_replenishment';
 export const learnOrderedReplenishmentId = 'sic_prepare_ordered_encounters';
@@ -183,11 +184,17 @@ export function createSicOrderedReplenishment(family = orderedReplenishmentId, t
           ? ` The next encounter should show ${orderedColors(forecast.enemy, colors.opposing)} opposite.` : ''}`,
         ...(local.evidence.length ? { primaryEvidence: local.evidence.at(-1) } : {}),
       };
+      const choice = replenishmentChoiceRationale({ engage, known: !!local.interactionRef, final: move.projected_context === null,
+        selectedInk: selectedColor ?? null, selectedType: move.type, quota: current.quota, own: current.queue, enemy: current.enemy,
+        forecast, cost: best.cost, survivors: best.survivors, offers: offers.length,
+        candidates: plans.map(plan => ({ cost: plan.cost, survivors: plan.survivors, type: plan.steps[0]!.type, kind: plan.steps[0]!.kind })),
+        buttons: buttons.length, trace: best.trace, followingTypes: followingRecruits, hypotheses, remaining: Math.min(remaining, 32 - local.count),
+      }, evidence);
       return { status: 'proposed', kind: family, actions, order: scene.order, prediction: move.projected_context, needId: need.id, local,
         ...(finalEncounter ? { finalEncounter } : {}),
         ...(decision ? { engage, sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation } } : {}),
-        steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}), resolutionExplanation }],
+        steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}), resolutionExplanation: { ...resolutionExplanation, choice } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Keep an ordered team able to pass the visible encounters', mode: local.count ? 'solving' : 'exploration',
           situation: label, agenda: resolved?.entries ?? [], evidence, encounter: scene.order[scene.current], nextEncounter: scene.order[scene.current + 1] ?? null,

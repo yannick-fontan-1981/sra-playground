@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
 import { createSicVisibleConfigurationCoverage } from '../src/sic/visible-configuration-coverage.ts';
+import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
+import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
 
 const values = [[2, 3], [11, 12]];
 const combinations = values[0]!.flatMap(first => values[1]!.map(second => [first, second]));
@@ -37,10 +39,10 @@ test('recalibrate the ordered values of a complete catalogue after its palette c
   const initial = [2, 11], first = board(initial, []);
   const before = await observe(first, 1);
   coverage.restore({
-    witness: { epoch: before.level_epoch, visitedBorder: 8, boundary: 'previous-victory',
+    witness: { epoch: before.level_epoch, visitedBorder: 8, boundary: before.observation_ref,
       factors: [
-        { values: [13, 14], input: 'ACTION6', ref: 'previous-left-control' },
-        { values: [0, 15], input: 'ACTION6', ref: 'previous-right-control' },
+        { values: [13, 14], input: 'ACTION6', ref: before.observation_ref },
+        { values: [0, 15], input: 'ACTION6', ref: before.observation_ref },
       ] },
   });
   const probe = await coverage.propose(before, first, [], 20);
@@ -49,6 +51,10 @@ test('recalibrate the ordered values of a complete catalogue after its palette c
   assert.deepEqual(probe.choice.expected, [3, 11]);
   assert.equal(probe.choice.nearestCards, 2);
   assert.match(probe.steps![0]!.resolutionExplanation!.why!, /2 unvisited cards need only one click/);
+  const reason = captureChoiceRationale(probe.steps![0]!.resolutionExplanation!.choice,
+    { observationRef: before.observation_ref, sequence: 1, level: 2, stepIndex: 0 });
+  assert.ok(reason);
+  assert.match(resolutionSentence(reason.clause, [], reason)!, /unvisited cards lack.*1 click.*minimizes.*check whether/i);
 
   const second = board(probe.choice.expected, [initial]);
   const after = await observe(second, 2);
@@ -58,4 +64,8 @@ test('recalibrate the ordered values of a complete catalogue after its palette c
   assert.ok(next);
   assert.deepEqual(next.choice.expected, [3, 12]);
   assert.equal(next.choice.nearestCards, 1);
+  const following = captureChoiceRationale(next.steps![0]!.resolutionExplanation!.choice,
+    { observationRef: after.observation_ref, sequence: 2, level: 2, stepIndex: 0 });
+  assert.ok(following);
+  assert.notEqual(resolutionSentence(reason.clause, [], reason), resolutionSentence(following.clause, [], following));
 });

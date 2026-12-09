@@ -6,6 +6,8 @@ import type { GameObservation } from '../src/runtime/browser-games.ts';
 import { toV6PublicObservation } from '../src/runtime/v6-agent-protocol.ts';
 import { acquireMarkedOutlet, checkRecalledOutlet, createSicMarkedCompartmentFlow, projectRecalledOutlet } from '../src/sic/marked-compartment-flow.ts';
 import { nativeAfterPublicBoundaries } from './helpers/sic-native-public-boundaries.ts';
+import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
+import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
 
 function outletFixture(variant = false) {
   const ink = (value: number) => variant ? (value * 5 + 3) % 16 : value;
@@ -30,7 +32,7 @@ function outletFixture(variant = false) {
     return rows;
   }
   const observe = (rows: number[][], revision: number, level: number) => measureNativeObservation({ frame_rows: rows,
-    frame_hash: `outlet-${variant}-${revision}`, level, levels_completed: level - 1,
+    frame_hash: (revision + Number(variant) * 100).toString(16).padStart(8, '0'), level, levels_completed: level - 1,
     available_action_refs: ['ACTION5', 'ACTION6'], state: 'NOT_FINISHED' }, revision, 'public-outlet');
   const packet = (rows: number[][], level: number, frames = [rows]): GameObservation => ({ gameCode: 'PUBLIC', frame: rows, frames,
     level, levelCount: 4, levelsCompleted: level - 1, availableActionIds: [5, 6], state: 'NOT_FINISHED',
@@ -51,6 +53,10 @@ for (const variant of [false, true]) test('native outlet transfer binds the obse
   assert.deepEqual(fallback, witness);
   const projection = await projectRecalledOutlet(witness, after, second, []);
   assert.ok(projection);
+  const reason = captureChoiceRationale(projection.rationale, { observationRef: after.observation_ref, sequence: 2, level: 2, stepIndex: 0 });
+  assert.ok(reason);
+  assert.match(resolutionSentence(reason.clause, [], reason)!, /material pixels occupy.*same outlet produced the official progress.*current control matches/);
+  assert.deepEqual(reason.evidence, [...new Set([after.observation_ref, ...witness.refs])]);
   assert.deepEqual(projection.controlBox, t.shifted(t.control, 1));
   assert.deepEqual(projection.choice.point, [t.command(1).data.x, t.command(1).data.y]);
   assert.equal(checkRecalledOutlet(projection, second, t.frame({ shift: 1, drained: true })), true);
@@ -129,6 +135,10 @@ for (const variant of [false, true]) test('an unmatched outlet actuator leaves a
   assert.ok(witness);
   const fallback = await projectRecalledOutlet(witness, after, next, []);
   assert.ok(fallback);
+  const reason = captureChoiceRationale(fallback.rationale, { observationRef: after.observation_ref, sequence: 2, level: 2, stepIndex: 0 });
+  assert.ok(reason);
+  assert.equal(reason.criterion, 'recall.outlet_advance_available_material');
+  assert.match(resolutionSentence(reason.clause, [], reason)!, /earlier candidate does not satisfy the requirement of the matching control/);
   assert.deepEqual(fallback.controlBox, t.shifted(t.input, 1));
   assert.equal(fallback.release, undefined, 'The unmatched remote control is still not authorized');
   const { service, reply, sequence, sessionId } = await nativeAfterPublicBoundaries(family, t.packet(next, 2), 'available-input-' + variant);

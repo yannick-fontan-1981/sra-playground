@@ -9,6 +9,7 @@ import type { OccurrenceRecord } from '../logos-engine/v6-occurrence-scene.ts';
 import { planClosedRespondentRound, planRespondentPrograms, type ProgramTurn, type RespondentContext, type ScheduledProgramStep } from './respondent-program-planner.ts';
 import { chooseProgramContactTrial, verifyProgramTrialEdit } from './program-contact-trial.ts';
 import { measureRespondentTerrain } from './program-terrain-context.ts';
+import { composedProgramRationale } from './choice-program-rationales.ts';
 
 export type ProgramEdit = { before: NativeRows; after: NativeRows; epoch: number; evidence: string[] };
 export type ProgramWitness = { model: OccurrenceRecord; epoch: number; evidence: string[]; continued?: boolean };
@@ -37,6 +38,24 @@ export type ProgramChoice = {
   searchAlternatives?: ProgramOption[];
   prepareReturnProbe?: true;
 };
+
+export function observedProgramChoiceRationale(choice: ProgramChoice, witness: ProgramWitness, evidence: readonly string[]) {
+  const selectedMove = witness.model.moves.find((entry: { label: number }) => entry.label === choice.word[0]);
+  const nextRun = choice.scheduled?.findIndex(step => step.kind === 'execute') ?? -1;
+  return composedProgramRationale({ kind: choice.kind, edit: !!choice.region,
+    word: choice.word, layersBefore: choice.sceneMembers.length, affectedStacks: choice.affected.length,
+    measuredMove: selectedMove?.vectors.length === 1 ? selectedMove.vectors[0] : undefined,
+    interaction: choice.word[0] === witness.model.interaction.label,
+    prepareReturnProbe: choice.prepareReturnProbe, respondentProbe: !!choice.respondentProbe,
+    ...(choice.contactTrial?.destination ? { contact: { destination: [
+      Math.floor((choice.contactTrial.destination[0] + choice.contactTrial.destination[2]) / 2),
+      Math.floor((choice.contactTrial.destination[1] + choice.contactTrial.destination[3]) / 2)], pending: choice.contactTrial.pending } } : {}),
+    markedTerrain: choice.markedTerrain?.length,
+    ...(choice.roundBase && choice.closedRound ? { round: { base: choice.roundBase, ...choice.closedRound } } : {}),
+    respondentForecasts: choice.respondents?.length, ...(nextRun >= 0 ? { editsBeforeRun: nextRun + 1 } : {}),
+    remainingLayers: choice.forecast?.map(stack => stack.remaining), cost: choice.searchCost, alternatives: choice.searchAlternatives,
+  }, evidence);
+}
 
 const same = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right);
 

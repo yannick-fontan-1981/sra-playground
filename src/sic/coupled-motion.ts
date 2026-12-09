@@ -215,7 +215,14 @@ export function projectRevalidatedPair(observation: NativeObservation, rows: Nat
     : !probe ? routeFromSamples(local, rows, available, remaining) : null;
   const input = route?.actions[0] ?? probe;
   if (!input) return null;
-  return { local, input, route, box: displayBox(pair.boxes[0]!), goal: displayBox(pair.boxes[1]!) };
+  const gap = (boxes: readonly CoupledPairBox[]) => Math.abs(boxes[0]![0] - boxes[1]![0]) + Math.abs(boxes[0]![1] - boxes[1]![1]);
+  const projected = route?.expected[0];
+  return { local, input, route, box: displayBox(pair.boxes[0]!), goal: displayBox(pair.boxes[1]!),
+    rationale: coupledChoiceRationale({ kind: route ? 'pair' : 'probe', input,
+      untested: available.filter(input => !local.samples.some(sample => sample.input === input)), samples: local.samples,
+      previous: pair.boxes, projected, route, remaining: route?.actions.length ?? 1, retained: route === local.remainingRoute,
+      gapBefore: gap(pair.boxes), gapAfter: projected ? gap(projected) : undefined,
+      held: projected?.findIndex((box, member) => same(box, pair.boxes[member])) }, [observation.observation_ref, ...local.evidence]) };
 }
 
 export function observeRevalidatedPair({ local, route, input }: NonNullable<ReturnType<typeof projectRevalidatedPair>>,

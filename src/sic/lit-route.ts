@@ -8,6 +8,7 @@ import { collectLightTiming, exposureMask, sampledExposureSites, searchLightTimi
 import type { LightTiming } from './lit-route-timing.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
+import { lightRouteChoice, type LightRouteFacts } from './choice-spatial-rationales.ts';
 
 export const litRouteId = 'sic_lit_route';
 export const learnLitRouteId = 'sic_learn_route_from_exposure';
@@ -16,8 +17,10 @@ type Scene = { actor: NativePoint; goal: NativePoint; stripe: [number, number]; 
   litBox: NativeBox | null; guards?: { ink: number; boxes: NativeBox[] } };
 type Tile = { point: NativePoint; lit: number };
 type Recovery = { failedSites: NativePoint[]; exposedSites: string[]; seeking: boolean };
-type Memory = { epoch: number; refs: string[]; rejected: string[]; steps: number; recovery?: Recovery; cycleEvidence?: string | null };
-type Plan = { target: NativePoint; route: NativePoint[]; lit: number; toward: number; wait?: true; timed?: true; refuge?: true };
+type Memory = { epoch: number; refs: string[]; rejected: string[]; steps: number; recovery?: Recovery; cycleEvidence?: string | null;
+  rejectionEvidence?: Record<string, string>; recoveryEvidence?: string[] };
+type Plan = { target: NativePoint; route: NativePoint[]; lit: number; toward: number; wait?: true; timed?: true; refuge?: true;
+  comparison?: LightRouteFacts['compared'] };
 type Proposal = NativeProposal & { scene: Scene; plan: Plan; finish?: NativePoint[]; local: Memory; attempt: string; needId: string };
 const pitch = 4;
 const offsets = [[1, 0], [0, 1], [-1, 0], [0, -1]] as const;
@@ -144,7 +147,7 @@ function choose(scene: Scene, rejected: readonly string[]): Plan | null {
     return [{ target: item.point, route: item.route, lit: item.lit, toward }];
   });
   viable.sort((a, b) => a.lit - b.lit || a.toward - b.toward || a.route.length - b.route.length);
-  return viable[0] ?? null;
+  return viable[0] ? { ...viable[0], comparison: viable.map(item => ({ lit: item.lit, toward: item.toward, length: item.route.length })) } : null;
 }
 
 function nextRefuge(scene: Scene, recovery: Recovery): Plan | null {
@@ -157,7 +160,9 @@ function nextRefuge(scene: Scene, recovery: Recovery): Plan | null {
   candidates.sort((a, b) => Number(recovery.failedSites.some(site => distance(a.point, site) <= pitch))
     - Number(recovery.failedSites.some(site => distance(b.point, site) <= pitch)) || a.route.length - b.route.length);
   const path = candidates[0];
-  return path ? { target: path.point, route: path.route, lit: path.lit, toward: 0, refuge: true } : null;
+  return path ? { target: path.point, route: path.route, lit: path.lit, toward: 0, refuge: true,
+    comparison: candidates.map(item => ({ lit: item.lit, toward: 0, length: item.route.length,
+      nearFailure: recovery.failedSites.some(site => distance(item.point, site) <= pitch) })) } : null;
 }
 
 function timingPlan(scene: Scene, local: Memory, timing: LightTiming | null, rows: NativeRows, remaining: number): Plan | null {
@@ -242,7 +247,8 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
       const plan = timingPlan(scene, local, clock, rows, remaining) ?? choose(scene, local.rejected);
       if (!plan) return null;
       const ref = before.observation_ref;
-      const evidence: [string, ...string[]] = [ref, ...local.refs.filter(v => v !== ref)];
+      const evidence: [string, ...string[]] = [ref, ...new Set([...local.refs, ...(local.recoveryEvidence ?? []),
+        ...local.rejected.flatMap(attempt => local.rejectionEvidence?.[attempt] ?? [])].filter(v => v !== ref))];
       const mode = execution?.reasoningMode ?? 'exploration';
       const input = plan.wait ? 'ACTION5' : 'ACTION6';
       const offer = { input, expected: plan.target, evidence };
@@ -287,14 +293,24 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
         : 'Move to a stopping point with lower visible exposure and assess the new lighting';
       const timingEvidence = plan.timed ? local.cycleEvidence ?? local.refs.at(-1)
         : plan.wait && clock ? local.refs.at(-1) : undefined;
+      const rationale = (index: number) => lightRouteChoice({
+        kind: index ? 'finish' : plan.timed ? plan.wait ? 'timed_wait' : 'timed_route' : plan.wait ? 'sample'
+          : plan.refuge ? 'refuge' : same(plan.target, scene.goal) ? 'direct' : 'ranked',
+        lit: index ? 0 : plan.lit, toward: plan.toward, routeLength: index ? finish!.length : plan.route.length,
+        samples: clock?.samples.length ?? 0, period: clock?.period || null, compared: plan.comparison ?? [],
+        failedSites: local.recovery?.failedSites ?? [], exposedSites: local.recovery?.exposedSites ?? [],
+        interrupted: !!local.recovery, scene, timing: clock, route: index ? finish! : plan.route,
+      }, [...new Set([...evidence, ...(timingEvidence ? [timingEvidence] : [])])]);
       return {
         status: 'proposed', kind: family, local, scene, plan, attempt: key(scene.actor) + '/' + key(plan.target), needId: need.id,
         ...(finish?.length ? { finish } : {}),
         binding: { observation_ref: ref, level_epoch: before.level_epoch }, actions,
         steps: steps.map((step, index) => ({ ...step, resolutionExplanation: index > 0 ? {
+          choice: rationale(index),
           why: 'Use the rest of the route once the new view confirms that each tile on the corridor is unlit.',
           expected: 'Check whether the controlled piece reaches the striped exit and the game advances.',
         } : {
+          choice: rationale(index),
           why: explainLightRoute(plan, scene, clock, local),
           expected: plan.wait ? 'Watch how the light and patrols move while the controlled piece stays on its tile.'
             : `Check whether the controlled piece reaches ${same(plan.target, scene.goal) ? 'the striped exit' : 'the stopping tile'} at ${place(plan.target)} as the lighting changes.`,
@@ -371,6 +387,9 @@ export function createSicLitRoute(family = litRouteId): NativeFamily<Proposal> {
       observation = scene;
       const cycleEvidence = timing?.period ? local.cycleEvidence ?? after.observation_ref : null;
       memory = { ...local, ...(recovery ? { recovery } : {}), cycleEvidence, steps: local.steps + 1,
+        ...(recovery !== local.recovery ? { recoveryEvidence: [...(local.recoveryEvidence ?? []), after.observation_ref] } : {}),
+        ...(!reached ? { rejectionEvidence: { ...local.rejectionEvidence,
+          [index === 0 ? proposal.attempt : key(scene.actor) + '/' + key(plan.target)]: after.observation_ref } } : {}),
         refs: movedThroughAnimation || timingObserved || recovery !== local.recovery ? [...local.refs.slice(-4), after.observation_ref] : local.refs,
         rejected: reached ? local.rejected : [...local.rejected, index === 0 ? proposal.attempt : key(scene.actor) + '/' + key(plan.target)] };
       if (plan.wait && !plan.timed && recovery?.seeking && recovery !== local.recovery) {

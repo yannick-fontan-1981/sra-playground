@@ -4628,7 +4628,10 @@ function actorChoiceFacts(o: NativeObservation, offer: Offer, step: Step, index:
       ...(passage ? { passage: point(decodeCell(passage.cell)) } : {}),
       ...(future ? { future: { kind: futureKind, at: point(decodeCell(futureKind === 'support'
         ? future.after.supports.find(cell => !future.before.supports.includes(cell))! : future.before.actors[future.actor]!)),
-        target: point(decodeCell(future.after.actors[future.actor]!)), remaining: relayLine.indexOf(future) } }
+        target: point(decodeCell(future.after.actors[future.actor]!)), remaining: relayLine.indexOf(future), command: future.action,
+        ...(futureKind==='transfer'&&h.transfer?.triggerEvidence?{evidence:h.transfer.triggerEvidence}:{}),
+        objectFrom: future.before.loads.filter(cell=>!future.after.loads.includes(cell)).map(cell=>point(decodeCell(cell))),
+        objectTo: future.after.loads.filter(cell=>!future.before.loads.includes(cell)).map(cell=>point(decodeCell(cell))) } }
         : goal === undefined ? {} : { future: { kind: 'destination', at: point(decodeCell(goal)), remaining: relayLine.length } }),
       ...(h.transfer?.support ? { supportKnown: h.transfer.support.evidence } : {}), ...(field?.observedLoadSupport ? { observedSupport: true } : {}),
       ...(linked.before.loads.includes(actorLanding) && linked.after.loads.includes(linked.before.actors[linked.actor]!) ? { swap: 'object' }
@@ -4645,7 +4648,10 @@ function actorChoiceFacts(o: NativeObservation, offer: Offer, step: Step, index:
       movedLoads: planned.after.loads.filter(value => !planned.before.loads.includes(value)).map(cell),
       finalActors: [cell(line.at(-1)?.after.actor ?? planned.after.actor)],
       ...(held ? { held: { control: cell(held.control), before: platformAvailable(held,planned.before), after: platformAvailable(held,planned.after) } } : {}),
-      future: future ? { kind: future.projected.length ? 'transfer' : 'contact', at: cell(future.before.actor), target: cell(future.after.actor), remaining: line.indexOf(future) }
+      future: future ? { kind: future.projected.length ? 'transfer' : 'contact', at: cell(future.before.actor), target: cell(future.after.actor), remaining: line.indexOf(future),
+        command: future.action, ...(future.projected.length&&h.transfer?.triggerEvidence?{evidence:h.transfer.triggerEvidence}:{}),
+        objectFrom: future.before.loads.filter(value=>!future.after.loads.includes(value)).map(cell),
+        objectTo: future.after.loads.filter(value=>!future.before.loads.includes(value)).map(cell) }
         : { kind: 'destination', at: cell(field.goal), remaining: line.length } };
   }
   if (!facts.relay && step.transport && h.transport) {
@@ -4661,7 +4667,9 @@ function actorChoiceFacts(o: NativeObservation, offer: Offer, step: Step, index:
       ...(memory.supportRef ? { supportKnown: memory.supportRef } : {}),
       ...(future ? { future: { kind: future.after.supports.some(value => !future.state.supports.includes(value)) ? 'support' : 'contact',
         at: cell(future.after.supports.find(value => !future.state.supports.includes(value)) ?? future.state.subjects[future.state.active]),
-        target: cell(future.after.subjects[future.after.active]), remaining: line.indexOf(future) } } : {}),
+        target: cell(future.after.subjects[future.after.active]), remaining: line.indexOf(future),
+        objectFrom: future.state.pieces.filter(value=>!future.after.pieces.includes(value)).map(cell),
+        objectTo: future.after.pieces.filter(value=>!future.state.pieces.includes(value)).map(cell) } } : {}),
     };
   }
   if (offer.supportRoute) {
@@ -4744,6 +4752,7 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
     const facts = actorChoiceFacts(o,offer,step,index,h,scene);
     const references = [...new Set([...evidence, ...(facts.control?.evidence ?? []), ...(facts.revision?.evidence ?? []),
       ...(facts.exchangeTrial ? [facts.exchangeTrial.evidence] : []), ...(facts.battery?.evidence ?? []),
+      ...(facts.relay?.future?.evidence ? [facts.relay.future.evidence] : []),
       ...(facts.reflection?.evidence ? [facts.reflection.evidence] : [])])];
     const choice = actorChoiceRationale(facts,references);
     return { ...step, expected_after: step.to ? point(step.to) : null,

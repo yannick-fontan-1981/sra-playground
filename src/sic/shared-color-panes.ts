@@ -5,6 +5,7 @@ type Action = { kind: 'select' | 'reveal' | 'place'; index: number; command: Nat
 export type SharedColorPanes = {
   layer: number; palette: number[]; wanted: NativePoint[]; canvas: NativeBox; area: NativeBox; frame: NativeBox; pitch: number;
   panes: Pane[]; active: number | null; marker: NativePoint | null; markerInk?: number; plan?: Action[];
+  fitBasis?: { cost: number; candidateMasks: number[]; targetPixels: number; first: number; plan: Action[]; evidence?: string[] };
 };
 
 const directions = [['ACTION1', 0, -1], ['ACTION2', 0, 1], ['ACTION3', -1, 0], ['ACTION4', 1, 0]] as const;
@@ -95,7 +96,7 @@ function expose(state: SharedColorPanes, index: number) {
   return null;
 }
 
-function fit(state: SharedColorPanes): Action[] | null {
+function fit(state: SharedColorPanes): { plan: Action[]; fitBasis: NonNullable<SharedColorPanes['fitBasis']> } | null {
   const target = new Map(state.wanted.map((p, i) => [key(p), 1n << BigInt(i)]));
   const all = (1n << BigInt(target.size)) - 1n;
   const options = state.panes.map(pane => {
@@ -130,16 +131,18 @@ function fit(state: SharedColorPanes): Action[] | null {
     best = commands.flatMap(([index, word]) => word.map(action_ref => ({ kind: 'place', index, command: { action_ref, data: {} } })));
     cost = length;
   }
-  return best;
+  return best ? { plan: best, fitBasis: { cost, candidateMasks: options.map(option => option.size),
+    targetPixels: target.size, first, plan: best } } : null;
 }
 
-export function chooseSharedColorMove(state: SharedColorPanes, rows: NativeRows): { state: SharedColorPanes; step: Action } | null {
+export function chooseSharedColorMove(state: SharedColorPanes, rows: NativeRows, evidence: readonly string[] = []): { state: SharedColorPanes; step: Action } | null {
   const index = state.panes.findIndex(pane => !pane.measured);
   const input = index >= 0 && index === state.active ? expose(state, index) : null;
-  const plan = index < 0 ? state.plan ?? fit(state) : null;
+  const selectedFit = index < 0 && !state.plan ? fit(state) : null;
+  const plan = index < 0 ? state.plan ?? selectedFit?.plan : null;
   const target = index >= 0 ? index : plan?.[0]?.index;
   if (target === undefined) return null;
-  const local = plan ? { ...state, plan } : state;
+  const local = plan ? { ...state, plan, ...(selectedFit ? { fitBasis: { ...selectedFit.fitBasis, evidence: [...evidence] } } : {}) } : state;
   if (target !== state.active) {
     const pane = state.panes[target]!, other = new Set(state.panes[1 - target]!.points.map(key));
     const point = pane.points.find(p => at(rows, p) === state.layer && !other.has(key(p)));

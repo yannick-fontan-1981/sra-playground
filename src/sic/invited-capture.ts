@@ -6,6 +6,7 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { observeFinalReduction } from './reduction-completion.ts';
+import { captureChoiceRationale } from './choice-progress-rationales.ts';
 
 export const invitedCaptureId = 'sic_invited_capture';
 export const verifyCaptureRouteId = 'sic_verify_capture_route';
@@ -416,8 +417,20 @@ export function createSicVerifyCaptureRoute(family = verifyCaptureRouteId): Nati
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = `invited-capture:${need.id}`;
       const actions = [command], binding = await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence });
       const path: Leg[] = [{ move, selection, before, attempt: attemptKey(move.target) }];
+      const rationale = (leg: Leg, index: number) => captureChoiceRationale({
+        selection: leg.selection, planned: strategy === 'P07', known: Object.keys(local.jumps).length > 0, index,
+        target: leg.move.target, focus: leg.move.focus, victim: leg.move.victim, ...(leg.move.arrival ? { arrival: leg.move.arrival } : {}),
+        population: leg.before.length, sourceInk: leg.before.find(([x, y]) => equal([x, y], leg.move.focus))?.[2] ?? null,
+        exposed, pending: cells(scene.bodies.keys()).sort((a, b) => a[1] - b[1] || a[0] - b[0])
+          .filter(target => !equal(target, local.focus) && !local.tried.includes(attemptKey(target))),
+        route, routeMethod: local.colorGoal || local.portals?.length ? 'command_count' : 'capture_depth', remaining,
+        jumps: local.jumps, ...(local.colorGoal ? { goal: { cell: local.colorGoal.cell, color: local.colorGoal.color,
+          confirmed: local.colorGoal.confirmed === true } } : {}),
+        goalMatch: !!local.colorGoal && captureHasGoalColor(leg.before, leg.move, local.colorGoal),
+        portalConfirmed: local.confirmedEntries?.includes(key(leg.move.target)) === true,
+      }, evidence);
       const steps = [{ action: command, expected_after: null, point_binding: binding,
-        resolutionExplanation: captureExplanation(scene, local, path[0]!, strategy === 'P07') }];
+        resolutionExplanation: { ...captureExplanation(scene, local, path[0]!, strategy === 'P07'), choice: rationale(path[0]!, 0) } }];
       const centerColors = new Set(exposed.map(cell => {
         const [x, y] = reductionPoint(scene, cell);
         return rows[y]![x]!;
@@ -440,7 +453,7 @@ export function createSicVerifyCaptureRoute(family = verifyCaptureRouteId): Nati
             path.push(leg);
             actions.push(action);
             steps.push({ action, expected_after: null, point_binding,
-              resolutionExplanation: captureExplanation(scene, local, leg, true) });
+              resolutionExplanation: { ...captureExplanation(scene, local, leg, true), choice: rationale(leg, index) } });
           }
           if (step.victim) {
             population.delete(key(step.focus));

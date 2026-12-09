@@ -115,12 +115,14 @@ test('support placement cites a witnessed material effect only when it is retain
 
 test('a later transfer or contact supplies a distinct prerequisite for intermediate route steps',()=>{
   const relay={goals:[[8,2] as const,[8,6] as const],remaining:5,addedSupports:[],movedLoads:[],finalActors:[[8,2] as const,[8,6] as const],
-    future:{kind:'transfer' as const,at:[3,4] as const,target:[6,4] as const,remaining:3}};
+    future:{kind:'transfer' as const,at:[3,4] as const,target:[6,4] as const,remaining:3,command:'ACTION5',evidence:prior}};
   const align=render({...base,kind:'compose_group_destination_after_access',relay});
-  const contact=render({...base,kind:'compose_group_destination_after_access',relay:{...relay,future:{...relay.future,kind:'contact'}}});
-  assert.match(align.text,/requires the alignment.*before the projected landing/);
-  assert.match(contact.text,/requires the contact.*before the projected landing/);
-  assert.doesNotMatch(contact.text,/before the marked destination at row 5, column 7/);
+  const contact=render({...base,kind:'compose_group_destination_after_access',relay:{...relay,future:{...relay.future,kind:'contact',
+    objectFrom:[[4,4]],objectTo:[[5,4]]}}});
+  assert.match(align.text,/measured transfer requires the alignment.*can project the landing/);
+  assert.match(contact.text,/displacement of 1 movable object requires the contact.*may prepare the clearance/);
+  assert.match(contact.text,/2 matching destinations stay empty.*model.*predicts the simultaneous occupancy/);
+  assert.doesNotMatch(contact.text,/route requires|route leads/);
 });
 
 test('battery restoration uses witnessed returns, while an unmeasured inverse stays a test',()=>{

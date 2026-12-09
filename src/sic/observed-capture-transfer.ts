@@ -2,6 +2,7 @@ import { measureReductionScene, reductionGeometry, reductionPacked, reductionPoi
   from '../logos-engine/v6-invited-reduction.ts';
 import type { NativeCommand, NativeObservation, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { captureCellInk, captureInvitations, deriveCaptureRoute, measureCaptureEffect, type CaptureJump } from './invited-capture.ts';
+import { captureChoiceRationale } from './choice-progress-rationales.ts';
 
 type Cell = [number, number];
 type Population = Parameters<typeof measureCaptureEffect>[0]['before'];
@@ -71,14 +72,21 @@ export async function projectRecalledCapture(recalled: CaptureMemory, prior: Cap
   const route = deriveCaptureRoute(scene, local, exposed, remaining);
   const available = (target: Cell) => !local.tried.includes(key([from, local.focus, target]));
   const found = route?.[0];
-  const pending = [...scene.bodies.keys()].map(cell=>JSON.parse(cell) as Cell)
-    .sort((a,b)=>a[1]-b[1]||a[0]-b[0]).find(point=>key(point)!==key(local.focus)&&available(point));
+  const pendingSources = [...scene.bodies.keys()].map(cell=>JSON.parse(cell) as Cell)
+    .sort((a,b)=>a[1]-b[1]||a[0]-b[0]).filter(point=>key(point)!==key(local.focus)&&available(point));
+  const pending = pendingSources[0];
   const test = local.focus && exposed.find(available);
   const move = found && available(found.target) ? found
     : test ? { target: test, focus: local.focus!, victim: null }
     : pending ? { target: pending, focus: pending, victim: null } : null;
   if (!move) return null;
-  return { local, move, evidence: local.evidence, before: from, selection: key(move.target) === key(move.focus),
+  const selection = key(move.target) === key(move.focus);
+  const rationale = captureChoiceRationale({ selection, planned: move === found, known: Object.keys(local.jumps).length > 0, index: 0,
+    target: move.target, focus: move.focus, victim: move.victim, population: scene.bodies.size,
+    sourceInk: from.find(([x, y]) => x === move.focus[0] && y === move.focus[1])?.[2] ?? null,
+    exposed, pending: pendingSources, route, routeMethod: 'capture_depth', remaining, jumps: local.jumps,
+    goalMatch: false, portalConfirmed: false }, [observation.observation_ref, ...local.evidence]);
+  return { local, move, evidence: local.evidence, before: from, selection, rationale,
     point: reductionPoint(scene, move.target), target: reductionPoint(scene, move.focus),
     ...(scene.bodies.size !== recalled.population && local.tried.length === 0
       ? { novelty: 'The new lattice has a different population to reduce' } : {}) };

@@ -1755,7 +1755,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           : probeExplanation ? { ...probeExplanation, evidence: proof }
             : travelExplanation ? { ...travelExplanation, evidence: proof, ...(revisedWalk ? { revision: revisedWalk } : {}) }
               : placementExplanation ?? comparisonExplanation ?? repeatedProbeExplanation ?? exchangeExplanation);
-      const nativeChoice = panelSourceChoice ?? selectedCoverage?.choice ?? travelExplanation?.choice ?? comparisonChoice;
+      const nativeChoice = panelSourceChoice ?? selectedCoverage?.choice ?? travelExplanation?.choice ?? selectedFallback?.choice ?? comparisonChoice;
       const explainedSteps = steps?.map(step => {
         const choice = step.resolutionExplanation && 'choice' in step.resolutionExplanation ? step.resolutionExplanation.choice ?? nativeChoice : nativeChoice;
         return { ...step, resolutionExplanation: { ...step.resolutionExplanation, ...(coverageExplanation ?? {}), ...(choice ? { choice } : {}) } };

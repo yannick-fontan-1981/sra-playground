@@ -1,3 +1,4 @@
+import { pairedOrientationChoice } from './choice-small-rationales.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { sicNeedId } from './need-identity.ts';
@@ -125,10 +126,11 @@ export function createSicPairedReorientation(family = pairedReorientationId): Na
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = family + ':' + need.id, actions = route.map(step => step.action);
       const steps = [];
-      for (const { action, expected } of route) {
+      for (const [stepIndex, { action, expected }] of route.entries()) {
         const witness = action.action_ref === 'ACTION6' ? await ObservedInputDomain.makeLocusWitness(observation, rows,
           [action.data.x!, action.data.y!], { reason: label, evidence }) : null;
         const resolutionExplanation = {
+          choice: pairedOrientationChoice({ learned: learns, step: stepIndex, command: action, expected, scene, measurement: measured }, evidence),
           why: witness ? 'Only one piece has its marked faces on the line through the target. Select the other piece so a quarter-turn can bring its marked faces onto that line.'
             : expected ? 'Use the quarter-turn measured from the earlier return. Check the orientation before releasing the next turn in the plan.'
               : learns ? 'The first turn matched the measured orientation. Repeat the measured command to test whether the final alignment reaches the marked cell.'

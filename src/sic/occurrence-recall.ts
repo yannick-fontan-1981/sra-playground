@@ -218,7 +218,17 @@ export function chooseVisibleOccurrence(previous: State | undefined, observation
   const chosen = marked.length === 1 ? marked[0] : inferred ?? start;
   const evidence = start ? [transfer!.start, transfer!.victory] : inferred
     ? [...new Set(supported.flatMap(({ key, scaledFrom }) => [...local.rules[key]!.supports, ...(scaledFrom ? local.rules[scaledFrom]?.supports ?? [] : [])]))] : [];
-  return chosen ? { local, scene, chosen, predictions, inferred: !!inferred, evidence, transferredStart: !!start } : null;
+  if (!chosen) return null;
+  const selectedPredictions = supported;
+  const prediction = explainingPrediction(selectedPredictions, chosen), fields = prediction?.key.split(':');
+  const relation = fields?.[1];
+  return { local, scene, chosen, predictions, inferred: !!inferred, evidence, transferredStart: !!start,
+    rationale: occurrenceRecallChoice({ mode: inferred ? 'supported' : start ? 'transferred_start' : 'framed',
+      minimum: prediction?.minimum ?? 1, relation: relation === 'chosen' || relation === 'unchosen' || relation === 'seen' ? relation : 'previous',
+      withColor: fields?.[2] === 'true', candidates: inferred ? prediction?.candidates.length ?? 1 : scene.occurrences.length,
+      rules: selectedPredictions.length, supports: evidence.length,
+      rotationVerified: supported.some(({ turned }) => turned?.includes(chosen.id)),
+      scaleVerified: supported.some(({ resized }) => resized?.includes(chosen.id)), color: chosen.color }, [observation.observation_ref, ...evidence]) };
 }
 
 export function observeVisibleOccurrence({ local, scene, chosen, predictions }: NonNullable<ReturnType<typeof chooseVisibleOccurrence>>,

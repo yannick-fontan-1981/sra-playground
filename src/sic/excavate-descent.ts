@@ -5,6 +5,7 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { observeExcavatedArrival } from './gravity-completion.ts';
+import { descentChoiceRationale, type DescentChoiceFacts } from './choice-progress-rationales.ts';
 
 export const excavateDescentId = 'sic_excavate_descent';
 export const verifyRemovableSupportId = 'sic_verify_removable_support';
@@ -15,7 +16,8 @@ type Layout = { pitch: number; phaseX: number; phaseY: number; actorColor: numbe
 type Tile = 'block' | 'wall' | 'air' | 'target' | 'unverified';
 type Scene = { actor: Part; at: NativePoint; goal: Part | null; tiles: Record<string, Tile> };
 type Step = { action: NativeCommand; at: NativePoint };
-type Plan = { score: number; steps: Step[]; drop: boolean };
+type Plan = { score: number; steps: Step[]; drop: boolean; basis: DescentChoiceFacts['scoreBasis'];
+  ranking?: DescentChoiceFacts['candidates'] };
 type State = { epoch: number; layout: Layout; rejected: string[]; refs: string[]; removalRef: string | null; movementRef?: string };
 type Proposal = NativeProposal & { local: State; scene: Scene; step: Step; drop: boolean; needId: string; burst?: Step[] };
 
@@ -101,6 +103,7 @@ function sceneFor(rows: NativeRows, parts: Part[], layout: Layout): Scene | null
 function route(scene: Scene, local: State): Plan | null {
   const { pitch } = local.layout, [start, y] = scene.at;
   const tile = (x: number, y: number) => scene.tiles[key([x, y])];
+  const scoreFacts = new Map<string, DescentChoiceFacts['scoreBasis']>();
   const dropScore = (x: number, first: number, base: number) => {
     let n = base, test = first;
     while (tile(x, test) === 'air') { n++; test -= pitch; }
@@ -121,6 +124,7 @@ function route(scene: Scene, local: State): Plan | null {
       }
     }
     if (tile(x, test) === 'unverified') return -1;
+    scoreFacts.set(JSON.stringify([x, first, base]), { kind: 'opening', depth: n, marker: tile(x, test) === 'target' });
     return n * 4 + (tile(x, test) === 'target' ? 120 : 0);
   };
   const click = (x: number, y: number): Step => ({ action: { action_ref: 'ACTION6', data: { x, y } }, at: [x, y] });
@@ -131,7 +135,7 @@ function route(scene: Scene, local: State): Plan | null {
     for (const d of [-pitch, pitch]) {
       const x = current.x + d, t = tile(x, y);
       if (t === 'block') {
-        options.push({ score: 1, steps: [...current.steps, click(x, y)], drop: false });
+        options.push({ score: 1, steps: [...current.steps, click(x, y)], drop: false, basis: { kind: 'block', depth: 0, marker: false } });
         continue;
       }
       if (seen.has(x) || (t !== 'air' && t !== 'target')) continue;
@@ -140,16 +144,20 @@ function route(scene: Scene, local: State): Plan | null {
       const steps = [...current.steps, move];
       const score = t === 'target' ? 240 : dropScore(x, y - pitch, 0);
       if (score < 0) continue;
-      if (score > 0) options.push({ score, steps, drop: steps.length === 1 && t !== 'target' });
+      if (score > 0) options.push({ score, steps, drop: steps.length === 1 && t !== 'target',
+        basis: t === 'target' ? { kind: 'marker', depth: 0, marker: true } : scoreFacts.get(JSON.stringify([x, y - pitch, 0]))! });
       else queue.push({ x, steps });
     }
     if (tile(current.x, y - pitch) === 'block') {
       const score = dropScore(current.x, y - 2 * pitch, 1);
-      if (score > 0) options.push({ score, steps: [...current.steps, click(current.x, y - pitch)], drop: current.steps.length === 0 });
+      if (score > 0) options.push({ score, steps: [...current.steps, click(current.x, y - pitch)], drop: current.steps.length === 0,
+        basis: scoreFacts.get(JSON.stringify([current.x, y - 2 * pitch, 1]))! });
     }
   }
   options.sort((a, b) => b.score - a.score || a.steps.length - b.steps.length);
-  return options.find(p => !local.rejected.includes(signature(p.steps[0]!))) ?? null;
+  const chosen = options.find(p => !local.rejected.includes(signature(p.steps[0]!)));
+  return chosen ? { ...chosen, ranking: options.map(option => ({ score: option.score, commands: option.steps.length,
+    rejected: local.rejected.includes(signature(option.steps[0]!)) })) } : null;
 }
 
 function resultOf(first: NativeRows, second: NativeRows, proposal: Pick<Proposal, 'local' | 'step' | 'scene' | 'drop'>) {
@@ -240,8 +248,15 @@ export function createSicVerifyRemovableSupport(family = verifyRemovableSupportI
         : scene.goal ? 'Move through the current corridor toward access to the visible marker'
           : 'Follow the measured lateral control toward a visible opening';
       const burst = [step], actions = [step.action];
+      const rationale = (selected: Step, index: number) => descentChoiceRationale({
+        input: selected.action.action_ref, origin: scene.at, target: selected.at, endpoint: plan.steps.at(-1)!.at,
+        endpointTile: scene.tiles[key(plan.steps.at(-1)!.at)]!, drop: plan.drop, removalKnown: !!local.removalRef,
+        movementKnown: !!local.movementRef, index, score: plan.score, commands: plan.steps.length,
+        scoreBasis: plan.basis, candidates: plan.ranking!, tiles: scene.tiles, rejected: local.rejected,
+        weights: { marker: 240, lowerMarker: 120, opening: 4, block: 1 },
+      }, evidence);
       const steps = [{ action: step.action, expected_after: step.at, ...(witness ? { point_binding: witness } : {}),
-        resolutionExplanation: explainDescent(scene, plan, step, evidence) }];
+        resolutionExplanation: { ...explainDescent(scene, plan, step, evidence), choice: rationale(step, 0) } }];
       if (routeSupported && !plan.drop) for (const next of plan.steps.slice(1, Math.min(remaining, maximumCommittedActions))) {
         const click = next.action.action_ref === 'ACTION6';
         if (click && !local.removalRef) break;
@@ -250,7 +265,7 @@ export function createSicVerifyRemovableSupport(family = verifyRemovableSupportI
         burst.push(next);
         actions.push(next.action);
         steps.push({ action: next.action, expected_after: next.at, ...(point ? { point_binding: point } : {}),
-          resolutionExplanation: explainDescent(scene, plan, next, evidence) });
+          resolutionExplanation: { ...explainDescent(scene, plan, next, evidence), choice: rationale(next, steps.length) } });
         if (click) break;
       }
       return {

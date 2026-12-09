@@ -2,7 +2,7 @@ import { colorName } from './contact-discoveries.ts';
 import { publicActionLabels } from './public-command-label.ts';
 
 const nouns = {
-  footing: 'footing', pull: 'pull', confirmation: 'confirmation', interaction: 'interaction', animation: 'animation', following: 'following',
+  preference: 'preference', continuation: 'continuation', patch: 'patch', condition: 'condition', result: 'result', range: 'range', space: 'space', gauge: 'gauge', footing: 'footing', pull: 'pull', confirmation: 'confirmation', interaction: 'interaction', animation: 'animation', following: 'following',
   actor: 'actor', sprite: 'sprite', object: 'object', reflector: 'reflector', mark: 'mark', square: 'square',
   passage: 'passage', foothold: 'foothold', region: 'region', destination: 'destination', preview: 'preview',
   landing: 'landing', board: 'board', game: 'game', trial: 'trial', level: 'level', position: 'position',
@@ -65,9 +65,18 @@ const nouns = {
   trace: 'trace', endpoint: 'endpoint', correspondence: 'correspondence', exposure: 'exposure', light: 'light',
   room: 'room', relay: 'relay', junction: 'junction', period: 'period', blend: 'blend', transform: 'transform',
   occlusion: 'occlusion', seal: 'seal', collection: 'collection',
+  repair: 'repair', window: 'window', canvas: 'canvas', activation: 'activation',
+  arrow: 'arrow', portal: 'portal', recoloring: 'recoloring', victim: 'victim', queue: 'queue', reinforcement: 'reinforcement',
+  encounter: 'encounter', legend: 'legend', quota: 'quota', rival: 'rival', round: 'round', scale: 'scale', ratio: 'ratio',
+  anchor: 'anchor', allowance: 'allowance', descent: 'descent', corridor: 'corridor', resource: 'resource', compartment: 'compartment',
+  application: 'application', requirement: 'requirement', progress: 'progress', process: 'process', product: 'product', value: 'value', supplier: 'supplier',
+  growth: 'growth', top: 'top', sample: 'sample', view: 'view', sum: 'sum', residual: 'residual',
+  edge: 'edge', switch: 'switch', button: 'button', detour: 'detour', axis: 'axis', target: 'target', gravity: 'gravity', transition: 'transition',
 } as const;
 
 const verbs = {
+  increase: ['increase', 'increases', 'increased'], tie: ['tie', 'ties', 'tied'],
+  limit: ['limit', 'limits', 'limited'],
   include: ['include', 'includes', 'included'],
   depend: ['depend on', 'depends on', 'depended on'], indicate: ['indicate', 'indicates', 'indicated'],
   appear: ['appear', 'appears', 'appeared'], approach: ['approach', 'approaches', 'approached'],
@@ -132,12 +141,17 @@ const verbs = {
   meet: ['meet', 'meets', 'met'], receive: ['receive', 'receives', 'received'], point: ['point', 'points', 'pointed'],
   threaten: ['threaten', 'threatens', 'threatened'],
   precede: ['precede', 'precedes', 'preceded'], protect: ['protect', 'protects', 'protected'],
+  conflict: ['conflict', 'conflicts', 'conflicted'], give: ['give', 'gives', 'gave'], propagate: ['propagate', 'propagates', 'propagated'],
+  recruit: ['recruit', 'recruits', 'recruited'], recolor: ['recolor', 'recolors', 'recolored'],
+  begin: ['begin', 'begins', 'began'], suggest: ['suggest', 'suggests', 'suggested'], permit: ['permit', 'permits', 'permitted'],
+  expose: ['expose', 'exposes', 'exposed'], reposition: ['reposition', 'repositions', 'repositioned'],
+  bring: ['bring', 'brings', 'brought'], shift: ['shift', 'shifts', 'shifted'], touch: ['touch', 'touches', 'touched'],
 } as const;
 
 const nounPlurals: Partial<Record<keyof typeof nouns, string>> = {
   reply: 'replies', match: 'matches', hypothesis: 'hypotheses', access: 'accesses',
   capacity: 'capacities', activity: 'activities', delivery: 'deliveries', swatch: 'swatches',
-  mismatch: 'mismatches', launch: 'launches', prefix: 'prefixes', suffix: 'suffixes',
+  mismatch: 'mismatches', launch: 'launches', prefix: 'prefixes', suffix: 'suffixes', branch: 'branches',
 };
 const pluralNoun = (head: keyof typeof nouns) => nounPlurals[head] ?? nouns[head] + 's';
 
@@ -162,8 +176,12 @@ type Modifier = 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'm
   | 'remembered' | 'retained' | 'internal' | 'smaller' | 'behind' | 'occupied' | 'unplanned' | 'failed'
   | 'equal' | 'unknown' | 'predicted' | 'narrow' | 'wider' | 'facing' | 'autonomous'
   | 'waiting' | 'allowed' | 'resting' | 'fixed' | 'feasible' | 'swatch' | 'solid' | 'clear' | 'mapped' | 'additional' | 'protected'
-  | 'tracked' | 'pending' | 'minimum' | 'unconfirmed' | 'vacated' | 'periodic' | 'directional' | 'direct' | 'unmapped' | 'recorded' | 'displayed' | 'moving' | 'last' | 'untried' | 'refused'
-  | 'unique' | 'nominal' | 'unserved' | 'unlit' | 'clipped' | 'unvisited' | 'enclosing' | 'independent';
+  | 'stored' | 'local' | 'relative' | 'unrefused' | 'rightmost' | 'lowest' | 'aligned' | 'tracked' | 'pending' | 'minimum' | 'unconfirmed' | 'vacated' | 'periodic' | 'directional' | 'direct' | 'unmapped' | 'recorded' | 'displayed' | 'moving' | 'last' | 'untried' | 'refused'
+  | 'unique' | 'nominal' | 'unserved' | 'unlit' | 'clipped' | 'unvisited' | 'enclosing' | 'independent'
+  | 'corresponding' | 'local' | 'consecutive' | 'covered' | 'competing' | 'contradicted' | 'occluded' | 'patterned' | 'unavailable'
+  | 'conditional' | 'opposing' | 'closest' | 'trapped' | 'composed' | 'material' | 'connected'
+  | 'affected' | 'searched' | 'possible' | 'inferred' | 'receiving' | 'declared' | 'viable' | 'immediate' | 'higher' | 'scaled'
+  | 'larger' | 'confirmed' | 'observation' | 'used' | 'official' | 'largest' | 'exact' | 'reverse' | 'refuted';
 export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a'; modifier?: Modifier; plural?: true; ink?: number; of?: Term; location?: Term }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
   | { kind: 'reference'; unit: 'level' | 'frame' | 'action'; index: number }

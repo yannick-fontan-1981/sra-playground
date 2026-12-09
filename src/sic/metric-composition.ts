@@ -3,6 +3,7 @@ import type { NativeCommand, NativeFamily, NativeObservation, NativeProposal, Na
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { colorName } from './contact-discoveries.ts';
 import { sicNeedId } from './need-identity.ts';
+import { metricChoiceRationale } from './choice-progress-rationales.ts';
 
 export const metricCompositionId = 'sic_compose_measured_supports';
 export const learnMetricCompositionId = 'sic_learn_metric_selection';
@@ -14,7 +15,10 @@ type MetricCell = { left: number; top: number; right: number; bottom: number };
 type MetricState = { cells: MetricCell[]; stacks: { occurrence_ref: string; color_ref: string }[][] };
 type MetricTransition = { primitive: { kind: string; occurrence_ref: string; destination_ref?: string }; before: MetricState; after: MetricState };
 type MetricPlan = { grid_ref: string; target_ref: string; complete_model_cost: number; transitions: MetricTransition[];
-  target: { scale: [number, number]; requirements: [string, string][] } };
+  target: { scale: [number, number]; requirements: [string, string][] };
+  visible_obligations: unknown; conditional_law: unknown; control_facts: unknown; unknown_underlay: string;
+  choice_basis: { method: string; candidates: { cost: number; anchor: unknown }[];
+    route: (MetricTransition & { action: NativeCommand })[]; search_bound: number; remaining: number; action_vectors: unknown } };
 
 function readableCell(state: MetricState, index: number) {
   const cell = state.cells[index]!;
@@ -115,7 +119,43 @@ export function createSicMetricComposition(family = metricCompositionId): Native
       const plan = planned.support_plan as MetricPlan;
       const steps = planned.steps.map((step, index) => {
         const action = actions[index]!, resolutionExplanation = describeMetricStep(plan, index, action.action_ref in solver.directions);
-        return { ...step, action, ...(resolutionExplanation ? { resolutionExplanation } : {}) };
+        const transition = plan.transitions[index]!, { primitive, before, after } = transition;
+        const origin = before.stacks.findIndex(stack => stack.at(-1)?.occurrence_ref === primitive.occurrence_ref);
+        const selectionStep = primitive.kind === 'SELECT', fullRoute = plan.choice_basis.route;
+        const next = fullRoute[index + 1], destinationRef = selectionStep ? next?.primitive.destination_ref : primitive.destination_ref;
+        const destination = destinationRef === undefined ? null : Number(destinationRef);
+        const beforeColors = metricVisible(before), afterColors = metricVisible(after);
+        const effect = selectionStep && next?.primitive.kind === 'TRANSFER' ? next : transition;
+        const effectBefore = metricVisible(effect.before), effectAfter = metricVisible(effect.after);
+        const requiredColor = destination === null ? undefined : plan.target.requirements.find(([id]) => Number(id) === destination)?.[1];
+        const requiredAtOrigin = plan.target.requirements.find(([id]) => Number(id) === origin)?.[1];
+        const future = fullRoute.slice(index + 1).find(candidate => candidate.primitive.kind === 'TRANSFER'
+          && candidate.primitive.occurrence_ref === primitive.occurrence_ref
+          && plan.target.requirements.some(([id, ink]) => id === candidate.primitive.destination_ref
+            && metricVisible(candidate.after)[Number(id)] === ink));
+        const futureDestination = future?.primitive.destination_ref === undefined ? null : Number(future.primitive.destination_ref);
+        const underneath = effect.after.stacks[origin]?.at(-1);
+        const uncovered = underneath?.occurrence_ref !== primitive.occurrence_ref ? fullRoute.slice(index + 1).find(candidate =>
+          candidate.primitive.kind === 'TRANSFER' && candidate.primitive.occurrence_ref === underneath?.occurrence_ref
+          && plan.target.requirements.some(([id, ink]) => id === candidate.primitive.destination_ref
+            && metricVisible(candidate.after)[Number(id)] === ink)) : undefined;
+        const choice = origin < 0 ? undefined : metricChoiceRationale({ selection: selectionStep,
+          known: action.action_ref in solver.directions, index, origin, destination, before: beforeColors, after: afterColors,
+          effectAfter, plannedTransfer: effect,
+          sourceColor: beforeColors[origin]!, requiredColor: requiredColor ?? null,
+          exposedRequired: requiredAtOrigin !== undefined && effectBefore[origin] !== requiredAtOrigin && effectAfter[origin] === requiredAtOrigin,
+          filledRequired: requiredColor !== undefined && destination !== null
+            && effectBefore[destination] !== requiredColor && effectAfter[destination] === requiredColor,
+          futureDestination, futureRequired: futureDestination === null ? null
+            : plan.target.requirements.find(([id]) => Number(id) === futureDestination)?.[1] ?? null,
+          uncoveredSupplier: uncovered && underneath ? { color: underneath.color_ref, destination: Number(uncovered.primitive.destination_ref) } : null,
+          scale: plan.target.scale, cost: plan.complete_model_cost, candidates: plan.choice_basis.candidates,
+          target: plan.target, transition, route: fullRoute, obligations: plan.visible_obligations,
+          nextPrimitive: next?.primitive ?? null, empty: METRIC_EMPTY, cells: before.cells,
+          model: { conditionalLaw: plan.conditional_law, controlFacts: plan.control_facts, unknownUnderlay: plan.unknown_underlay,
+            searchBound: plan.choice_basis.search_bound, remaining: plan.choice_basis.remaining, actionVectors: plan.choice_basis.action_vectors },
+        }, evidence);
+        return { ...step, action, ...(resolutionExplanation ? { resolutionExplanation: { ...resolutionExplanation, ...(choice ? { choice } : {}) } } : {}) };
       });
       return { ...planned, kind: family, route_refs: evidence, actions, steps,
         bundle_template: { ...planned.bundle_template, actions },
