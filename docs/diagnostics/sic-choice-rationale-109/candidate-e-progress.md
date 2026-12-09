@@ -63,3 +63,9 @@ Le compilateur et l'affichage ont été corrigés après le gel pour accepter un
 Les corrections suivantes (F) sont isolées : départage et contraintes FT09 ; résultats physiques SPOR ; détails des récupérations. Pour SS08, le reçu permet déjà de nommer le déplacement du réflecteur et les deux lois de passages contraires. Pour SS09, le repère antérieur des réflecteurs a été acquis au cours du niveau, et ne sera pas présenté comme l'état initial. Ces travaux ne changent ni les compteurs ni la source E.
 
 ETA provisoire à ce point : campagne E 45–60 minutes après lancement ; KA59 corrigé et validé par D ; qualification complète toujours estimée à 12–24 heures effectives, à réévaluer à mesure des défauts de clarté constatés. Le site et le port 4562 attendent encore la livraison vérifiée.
+
+## Admission FT09 postérieure au gel
+
+Les recommandations ont été compilées et vérifiées sur les 225 textes natifs : **68 raisons, 75 attentes et 69 résultats admis**, avec **7 raisons et 6 résultats hérités orange**, zéro absence d'affichage dans FT09. Les 75 gardes exacts ne contiennent pas de liste de coordonnées, de jeux ou de numéros de commande autorisés. Voir `ft09-e-editorial-review.md`, le catalogue `review-ft09.json`, les comparaisons `ft09-e-editorial-comparisons.json` et leur preuve native compressée. Les 225 rendus concordent exactement avec les jugements, et les variantes refusées ne récupèrent pas l'admission d'une variante voisine. Le registre D est archivé dans `review-ft09-candidate-d.json`.
+
+Le panneau de qualité présente la note native E lorsqu'elle existe (FT09 et SPOR), conserve la note C avec son périmètre antérieur, et précise l'absence de revue E pour les 107 autres jeux. Les compteurs du gel E restent historiques ; l'admission postérieure n'est pas réinjectée dans les reçus distants. La prochaine vérification de l'interface doit contrôler les trois couleurs par canal et la preuve FT09 à63/64.

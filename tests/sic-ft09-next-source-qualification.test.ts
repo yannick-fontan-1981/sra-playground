@@ -29,13 +29,13 @@ test('the historical D registry admitted thirteen FT09 L6 actions; this does not
   }
   assert.equal(registry.editorialStandard, 'human-causal-clarity-v1');
   for (const entry of Object.values(registry.criteria) as any[]) for (const variant of entry.variants) {
-    assert.ok(variant.editorialReview);
+    if (variant.reasonReviewed !== false) assert.ok(variant.editorialReview);
     for (const channel of Object.values(variant.channels ?? {}) as any[]) assert.ok(channel.editorialReview);
   }
 });
 
 test('corrected ordinary-prefix facts do not inherit admission from the marked L6 repair', () => {
-  const l6Only = Object.fromEntries(Object.entries(criteria).map(([key, value]) => [key, {
+  const l6Only = Object.fromEntries(Object.entries(historical.criteria as BrowserReviewCriteria).map(([key, value]) => [key, {
     variants: value.variants.filter(variant => variant.id.startsWith('ft09-l6-')) }]));
   for (const example of packet.examples.filter((row: any) => row.sequence >= 46 && row.sequence <= 61)) {
     assert.equal(example.choice.facts.binary.mismatchesBefore, 63 - example.sequence);
