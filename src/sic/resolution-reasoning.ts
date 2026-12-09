@@ -110,6 +110,12 @@ function routeReason(destination: Term, purpose: Clause, subject = noun('route',
   return action('lead', { subject, destination: { preposition: 'to', term: destination }, purpose });
 }
 
+function selectionReason(plan: NativeResolution | null, receipt: DirectionalReturn): Clause | undefined {
+  if (!receipt.clickPosition) return;
+  const selected = noun('actor', { ink: plan?.reasoningContext?.actorInk, location: pixelSite(receipt.clickPosition) });
+  return action('require', { subject: noun('route', { modifier: 'planned' }), object: selected });
+}
+
 function actorChoiceReason(plan: NativeResolution | null, receipt: DirectionalReturn): Clause | undefined {
   const context = plan?.reasoningContext;
   const command = input(receipt.command, receipt.clickPosition);
@@ -129,6 +135,7 @@ function actorChoiceReason(plan: NativeResolution | null, receipt: DirectionalRe
     return calibration?.mark === undefined ? test : relate('because', test,
       action('identify', { subject: noun('highlight', { ink: calibration.mark }), object: actor, tense: 'may' }));
   }
+  if (receipt.clickPosition) return selectionReason(plan, receipt);
   if (context?.target) return action('approach', { subject: actor, object: noun('object', { modifier: 'visible' }),
     location: cellSite(context.target), tense: 'can', purpose: action('test', { object: noun('contact') }) });
   if (context?.destination) {
@@ -245,8 +252,11 @@ function experimentContext(evidence: Evidence | undefined, plan: NativeResolutio
     action('share', { subject: pair(mark, passage), object: such('the same color') }),
     action('test', { subject: such('SIC'), object: noun('effect', { of: noun('holder') }), location: markSite,
       destination: { preposition: 'on', term: noun('passage', { location: gateSite }) } })) : undefined;
+  const risk = context?.priorSubjectCount === undefined ? undefined : count('pattern', context.priorSubjectCount, undefined, 'repeated');
   const why = goal === 'gain_access' ? matchControl
-    : goal === 'separate_from_loss_risk' ? action('end', { subject: noun('game'), object: noun('trial', { modifier: 'earlier' }), tense: 'past' })
+    : goal === 'separate_from_loss_risk' && risk ? relate('so',
+      action('end', { subject: noun('game'), object: noun('trial', { modifier: 'earlier' }), tense: 'past' }),
+      action('test', { subject: such('SIC'), object: noun('route'), purpose: action('avoid', { object: risk }) }))
     : goal === 'occupy_destinations' && context?.destination && evidence?.experiment?.verifiedAccess
       ? relate('because', routeReason(cellSite(context.destination), action('reach', { object: destination })), remained('open')) : undefined;
   const landing = context?.destination ? site(context.destination[0] + 1, context.destination[1] + 1) : expectedPosition;
@@ -312,7 +322,9 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
       : effect === 'move_load' ? action('move', { subject: object, tense: 'past', location: plan?.reasoningContext?.destination && landing })
       : effect === 'check_destinations' ? arrival(noun('actor', { modifier: 'both' }), noun('destination', { modifier: 'marked', plural: true }))
       : arrival(movingActor, landing);
-    const motivation = why ?? (plan?.reasoningContext?.destination && evidence?.experiment?.phase === 'preparation'
+    const selection = effect === 'select_actor' ? selectionReason(plan, receipt) : undefined;
+    const motivation = selection && why ? relate('and', why, selection) : why ?? selection
+      ?? (plan?.reasoningContext?.destination && evidence?.experiment?.phase === 'preparation'
       ? routeReason(cellSite(plan.reasoningContext.destination), action('prepare', { object: noun('test') })) : actorChoiceReason(plan, receipt));
     return { goal: plannedBy(goal, receipt), why: motivation, expected: plannedBy(planned, receipt), finding, decision: result.stop ? result.verdict === 'supported' ? 'end' : 'revise' : 'continue', evidenceRef };
   }
@@ -364,7 +376,8 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const actorStrategies = ['calibrate_actor_action', 'test_observed_object_interaction', 'test_complete_destination_arrangement',
     'reserve_a_resource_for_reachable_access', 'build_the_reserved_crossing', 'test_the_reserved_crossing'];
   if (!access && !context?.transfer && !actorStrategies.includes(context?.strategy ?? '')) return;
-  const goal = access?.phase === 'reserve' ? action('reserve', { object, location: pixelSite(access.source) })
+  const goal = receipt.clickPosition ? action('select', { object: movingActor })
+    : access?.phase === 'reserve' ? action('reserve', { object, location: pixelSite(access.source) })
     : access?.phase === 'commit' ? action('form', { object: noun('foothold', { article: 'a' }) })
     : access?.phase === 'cross' ? check(action('cross', { subject: movingActor, object: noun('crossing', { modifier: 'planned' }), tense: 'can' }))
     : context?.strategy === 'calibrate_actor_action' ? action('test', { object: noun('command') })

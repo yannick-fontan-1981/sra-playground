@@ -32,6 +32,7 @@ const verbs = {
   reset: ['reset', 'resets', 'reset'], undo: ['undo', 'undoes', 'undid'],
   select: ['select', 'selects', 'selected'], share: ['share', 'shares', 'shared'], stay: ['stay', 'stays', 'stayed'],
   test: ['test', 'tests', 'tested'], transfer: ['transfer', 'transfers', 'transferred'], use: ['use', 'uses', 'used'],
+  avoid: ['avoid', 'avoids', 'avoided'],
   rank: ['rank', 'ranks', 'ranked'], prepare: ['prepare', 'prepares', 'prepared'],
   identify: ['identify', 'identifies', 'identified'], need: ['need', 'needs', 'needed'], lead: ['lead', 'leads', 'led'],
   connect: ['connect', 'connects', 'connected'],

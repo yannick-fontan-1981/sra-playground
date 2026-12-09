@@ -261,7 +261,7 @@ export interface NativeResolution {
     readonly target?: NativePoint; readonly crossing?: true; readonly transfer?: true;
     readonly experimentMark?: NativePoint; readonly experimentPassage?: NativePoint;
     readonly calibration?: { readonly mark?: number; readonly firstEligible?: true; readonly reversalFrom?: NativePoint };
-    readonly subjectCount?: number };
+    readonly subjectCount?: number; readonly priorSubjectCount?: number };
   readonly outcome: { readonly family: string; readonly matched: boolean | null; readonly reason: string | null;
     readonly observed?: string;
     readonly observationRef?: string;
@@ -910,6 +910,7 @@ export function readNativeResolution(agent: {
     ...(Array.isArray(relayStep?.projected) && relayStep.projected.length ? { transfer: true }
       : actorOffer?.kind === 'verify_visible_transport_destination' && destination ? { transfer: true } : {}),
     subjectCount: spatialGoal?.kind === 'separate_from_loss_risk' ? natural(spatialGoal.expected) ?? undefined : undefined,
+    priorSubjectCount: spatialGoal?.kind === 'separate_from_loss_risk' ? natural(spatialGoal.before) ?? undefined : undefined,
   } : undefined;
   const support = record(proposal?.support_plan);
   const transfer = family === 'sic_ordered_support_transfer' ? record(proposal?.transfer) : null;
