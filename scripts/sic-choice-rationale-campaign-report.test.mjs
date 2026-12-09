@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addActionAudit, assessCampaignQualification, baselineLotSource, compareTrajectories, countKeys, selectReceiptDirectory, simultaneousLots } from './sic-choice-rationale-campaign-report.mjs';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { addActionAudit, assessCampaignQualification, baselineLotSource, compareTrajectories, countKeys, readExplanationChannelsReview, selectReceiptDirectory, simultaneousLots } from './sic-choice-rationale-campaign-report.mjs';
 
 test('a missing receipt cannot become a zero-gap result, and attempts are selected before reading their verdicts', () => {
   assert.throws(() => selectReceiptDirectory([], 'lot-', 1), /Missing receipt/);
@@ -113,7 +117,12 @@ function completeCampaign() {
   const total = { coverageComplete: true, verifiedGames: 109, missingGames: 0, officialCompletedLevels: 708,
     reachedLevels: 708, unreachedLevels: 0, fullTimelineMissingGames: [], projectionErrors: 0,
     observed, recoveryEvents: 5, recoveryGaps: 0, qualifiedRecoveries: 5 };
-  return { expectedGames: 109, expectedLevels: 708, games, integrity: [], validation: { continuity: 'success' },
+  const sourceSha = 'a'.repeat(40), proofIndexSha256 = 'b'.repeat(64), registrySha256 = 'c'.repeat(64);
+  return { sourceSha, expectedGames: 109, expectedLevels: 708, games, integrity: [],
+    validation: { continuity: 'success', explanationChannels: { verified: true, proofIndexSha256, registrySha256 } },
+    explanationChannels: { schema: 'sic.explanation-channels-review.v1', sourceSha, actions: 708, recoveries: 5, operations: 713,
+      proofIndexSha256, registrySha256, channels: Object.fromEntries(['reason', 'expectation', 'result'].map(channel =>
+        [channel, { composed_qualified: 713, prewritten: 0, absent: 0 }])) },
     totals: { baseline: { ...structuredClone(total), observed: { ...observed, qualified: 0, gaps: 708, unreviewed: 708 } },
       candidate: structuredClone(total) } };
 }
@@ -143,6 +152,15 @@ test('zero explanation gaps never waive incomplete levels, trajectory difference
     ['candidate_recovery_qualification', report => { report.totals.candidate.qualifiedRecoveries = 4; }],
     ['candidate_action_qualification', report => { report.totals.candidate.observed.unreviewed = 1; }],
     ['frozen_cohort_incomplete', report => { report.games[1].code = report.games[0].code; }],
+    ['channel_qualification_not_verified', report => { delete report.explanationChannels; }],
+    ['channel_qualification_not_verified', report => { report.validation.explanationChannels.verified = false; }],
+    ['channel_qualification_provenance', report => { report.explanationChannels.sourceSha = 'd'.repeat(40); }],
+    ['channel_qualification_provenance', report => { report.explanationChannels.registrySha256 = 'e'.repeat(64); }],
+    ['channel_qualification_coverage', report => { report.explanationChannels.recoveries = 0; }],
+    ['channel_expectation_coverage', report => { report.explanationChannels.channels.expectation.composed_qualified = 708; }],
+    ['channel_result_qualification', report => { report.explanationChannels.channels.result = { composed_qualified: 708, prewritten: 0, absent: 5 }; }],
+    ['channel_reason_qualification', report => { report.explanationChannels.channels.reason = { composed_qualified: 712, prewritten: 1, absent: 0 }; }],
+    ['channel_expectation_qualification', report => { report.explanationChannels.channels.expectation.structured_qualification_pending = 1; }],
   ];
   for (const [gate, change] of cases) {
     const report = completeCampaign(); change(report);
@@ -150,6 +168,35 @@ test('zero explanation gaps never waive incomplete levels, trajectory difference
     assert.equal(result.qualified, false, gate);
     assert.ok(result.gaps.some(gap => gap.gate === gate), gate);
   }
+});
+
+test('independent channel declarations cannot survive missing, changed or foreign proof and registry files', async () => {
+  const directory = mkdtempSync(join(tmpdir(), 'sic-channel-review-'));
+  try {
+    assert.equal((await readExplanationChannelsReview(directory)).validation.verified, false);
+    const sourceSha = 'a'.repeat(40), digest = text => createHash('sha256').update(text).digest('hex');
+    const channels = Object.fromEntries(['reason', 'expectation', 'result'].map(channel =>
+      [channel, { composed_qualified: 0, prewritten: 0, absent: 0 }]));
+    const proof = JSON.stringify({ sourceSha, counts: { actions: 0, recoveries: 0 }, channels });
+    const registry = JSON.stringify({ schema: 'sic.choice-reviewed-registry.v1', criteria: {} });
+    const review = { schema: 'sic.explanation-channels-review.v1', sourceSha, actions: 0, recoveries: 0, operations: 0, channels,
+      proofIndexSha256: digest(proof), registrySha256: digest(registry) };
+    writeFileSync(join(directory, 'explanation-channels-review.json'), JSON.stringify(review));
+    assert.equal((await readExplanationChannelsReview(directory)).validation.verified, false);
+    writeFileSync(join(directory, 'explanation-channels-proof-index.json'), proof);
+    writeFileSync(join(directory, 'explanation-channels-registry.json'), registry);
+    assert.equal((await readExplanationChannelsReview(directory)).validation.verified, true);
+    writeFileSync(join(directory, 'explanation-channels-review.json'), JSON.stringify({ ...review, actions: 1, operations: 1 }));
+    assert.equal((await readExplanationChannelsReview(directory)).validation.verified, false);
+    writeFileSync(join(directory, 'explanation-channels-review.json'), JSON.stringify(review));
+    writeFileSync(join(directory, 'explanation-channels-registry.json'), registry + '\n');
+    assert.equal((await readExplanationChannelsReview(directory)).validation.verified, false);
+    writeFileSync(join(directory, 'explanation-channels-registry.json'), registry);
+    const foreign = JSON.stringify({ sourceSha: 'f'.repeat(40), operations: [] });
+    writeFileSync(join(directory, 'explanation-channels-proof-index.json'), foreign);
+    writeFileSync(join(directory, 'explanation-channels-review.json'), JSON.stringify({ ...review, proofIndexSha256: digest(foreign) }));
+    assert.equal((await readExplanationChannelsReview(directory)).validation.verified, false);
+  } finally { rmSync(directory, { recursive: true, force: true }); }
 });
 
 test('peak concurrency counts overlap and treats touching boundaries as serial', () => {

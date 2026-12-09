@@ -2,7 +2,7 @@
 // node scripts/sic-choice-rationale-campaign-report.mjs PARTS OUT ATTEMPT SOURCE_SHA
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { artifactEntries, artifactJson as json, artifactLines as lines, artifactDigest as fileDigest } from './sic-choice-rationale-artifact.mjs';
@@ -12,6 +12,53 @@ export const countKeys = ['actions', 'unavailable', 'missingWhy', 'restatedPlan'
 const emptyCounts = () => Object.fromEntries(countKeys.map(key => [key, 0]));
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const explanationChannels = ['reason', 'expectation', 'result'];
+const explanationStatuses = ['composed_qualified', 'prewritten', 'absent'];
+/** The counters are a reviewed declaration, bound to a retained proof index and
+ * compiled registry. Neither the declaration nor a matching hash qualifies prose
+ * on its own. A missing independent channel review always leaves the gate open. */
+export async function readExplanationChannelsReview(directory) {
+  const reviewPath = join(directory, 'explanation-channels-review.json');
+  if (!existsSync(reviewPath)) return { review: null, validation: { verified: false, problem: 'independent_channel_review_missing' } };
+  let review = null;
+  try {
+    review = await json(reviewPath);
+    assert.equal(review.schema, 'sic.explanation-channels-review.v1', 'independent channel review schema');
+    assert.match(review.sourceSha, /^[0-9a-f]{40}$/, 'review source SHA');
+    for (const field of ['proofIndexSha256', 'registrySha256']) assert.match(review[field], /^[0-9a-f]{64}$/, field);
+    const proofPath = join(directory, 'explanation-channels-proof-index.json');
+    const registryPath = join(directory, 'explanation-channels-registry.json');
+    const proof = await fileDigest(proofPath), registry = await fileDigest(registryPath);
+    assert.equal(proof.sha256, review.proofIndexSha256, 'channel proof index digest');
+    assert.equal(registry.sha256, review.registrySha256, 'channel compiled registry digest');
+    assert.equal((await json(registryPath)).schema, 'sic.choice-reviewed-registry.v1', 'compiled semantic registry schema');
+    // A valid JSON proof is required, even when all channel counts are zero.
+    const index = await json(proofPath);
+    assert.equal(index.sourceSha, review.sourceSha, 'channel proof source SHA');
+    const counts = index.counts ?? index, channels = index.channels ?? index.fields;
+    for (const field of ['actions', 'recoveries']) {
+      assert.ok(Number.isSafeInteger(review[field]) && review[field] >= 0, `${field} review count`);
+      assert.equal(counts[field], review[field], `${field} proof count`);
+    }
+    assert.equal(review.operations, review.actions + review.recoveries, 'all actions and recoveries are in the review');
+    for (const channel of explanationChannels) {
+      const declared = review.channels?.[channel], indexed = channels?.[channel];
+      assert.ok(declared && indexed, `${channel}: independent proof counters`);
+      for (const status of explanationStatuses) {
+        assert.ok(Number.isSafeInteger(declared[status]) && declared[status] >= 0, `${channel}/${status} review count`);
+        assert.equal(indexed[status], declared[status], `${channel}/${status} proof count`);
+      }
+      assert.equal(explanationStatuses.reduce((sum, status) => sum + declared[status], 0), review.operations,
+        `${channel}: every operation, including recovery`);
+      assert.equal(indexed.structured_qualification_pending ?? 0, declared.structured_qualification_pending ?? 0,
+        `${channel}: pending qualification remains explicit`);
+    }
+    return { review, validation: { verified: true, reviewSha256: (await fileDigest(reviewPath)).sha256,
+      proofIndexSha256: proof.sha256, registrySha256: registry.sha256 } };
+  } catch (error) {
+    return { review, validation: { verified: false, problem: String(error.message ?? error) } };
+  }
+}
 const publicReturnHash = observation => observation
   && Array.isArray(observation.frame) && Array.isArray(observation.frames)
   && Number.isInteger(observation.level) && Number.isInteger(observation.levelsCompleted)
@@ -266,6 +313,27 @@ export function assessCampaignQualification(report) {
     fail('candidate_action_qualification');
   if (candidate.recoveryGaps !== 0 || candidate.qualifiedRecoveries !== candidate.recoveryEvents)
     fail('candidate_recovery_qualification');
+  const channels = report.explanationChannels, channelValidation = report.validation.explanationChannels;
+  if (!channels || channels.schema !== 'sic.explanation-channels-review.v1' || channelValidation?.verified !== true) {
+    fail('channel_qualification_not_verified');
+  } else {
+    if (channels.sourceSha !== report.sourceSha
+      || !/^[0-9a-f]{64}$/.test(channels.proofIndexSha256 ?? '') || !/^[0-9a-f]{64}$/.test(channels.registrySha256 ?? '')
+      || channelValidation.proofIndexSha256 !== channels.proofIndexSha256
+      || channelValidation.registrySha256 !== channels.registrySha256)
+      fail('channel_qualification_provenance');
+    const operations = candidate.observed.actions + candidate.recoveryEvents;
+    if (channels.actions !== candidate.observed.actions || channels.recoveries !== candidate.recoveryEvents
+      || channels.operations !== operations) fail('channel_qualification_coverage');
+    for (const name of explanationChannels) {
+      const counts = channels.channels?.[name];
+      if (!counts || explanationStatuses.some(status => !Number.isSafeInteger(counts[status]) || counts[status] < 0)
+        || explanationStatuses.reduce((sum, status) => sum + counts[status], 0) !== operations)
+        fail(`channel_${name}_coverage`);
+      if (!counts || counts.composed_qualified !== operations || counts.prewritten !== 0 || counts.absent !== 0
+        || (counts.structured_qualification_pending ?? 0) !== 0) fail(`channel_${name}_qualification`);
+    }
+  }
   const incomparable = report.games.filter(game => game.comparison.comparable !== true).map(game => game.code);
   const changed = report.games.filter(game => game.comparison.comparable === true
     && game.comparison.trajectoryUnchanged !== true).map(game => game.code);
@@ -307,6 +375,15 @@ function markdown(report) {
     report.qualification.gaps.length ? report.qualification.gaps.map(gap =>
       `- \`${gap.gate}\`${gap.games?.length ? `: ${gap.games.join(', ')}` : ''}`).join('\n') : 'All required qualification gates passed.', '',
     `Frozen-source SIC continuity: ${report.validation.continuity}.`, '',
+    '## Independent explanation channels', '',
+    report.validation.explanationChannels?.verified
+      ? 'The channel review is bound to its retained proof index and compiled registry. All three channels must cover every action and recovery independently.'
+      : `Independent channel review not verified: ${report.validation.explanationChannels?.problem ?? 'missing'}.`, '',
+    ...(report.explanationChannels?.channels ? [
+      '| Channel | Composed and qualified | Prewritten | Absent |', '| --- | ---: | ---: | ---: |',
+      ...explanationChannels.map(name => { const counts = report.explanationChannels.channels[name];
+        return `| ${name} | ${counts?.composed_qualified ?? 'UNKNOWN'} | ${counts?.prewritten ?? 'UNKNOWN'} | ${counts?.absent ?? 'UNKNOWN'} |`; }), '',
+    ] : []),
     '## Timing', '',
     `Peak candidate replay lots: ${report.timing.peakLotsBySide.candidate}. Peak retained baseline replay lots: ${report.timing.peakLotsBySide.baseline}. Cumulative retained replay duration: ${report.timing.cumulativeReplaySeconds.toFixed(3)} seconds.`,
     `Retained baseline replay time: ${report.timing.replaySecondsBySide.baseline.toFixed(3)} seconds. Candidate replay time: ${report.timing.replaySecondsBySide.candidate.toFixed(3)} seconds. Historical baseline execution is not new candidate compute.`,
@@ -398,8 +475,9 @@ export async function buildCampaignReport(input, output, attempt, expectedSource
   for (const name of ['sic-choice-rationale-campaign-report.mjs', 'sic-choice-rationale-artifact.mjs']) {
     aggregationInstrumentation.push({ path: `scripts/${name}`, ...await fileDigest(fileURLToPath(new URL(name, import.meta.url))) });
   }
-  const report = { archiveIntegrity, aggregationInstrumentation,
-    validation: { continuity: process.env.CONTINUITY_JOB_RESULT ?? 'not_in_this_aggregation' }, schema: 'sic.choice-rationale-report.v1', sourceSha: manifest.sourceSha, baselineSha: manifest.baselineSha,
+  const channelReview = await readExplanationChannelsReview(input);
+  const report = { archiveIntegrity, aggregationInstrumentation, explanationChannels: channelReview.review,
+    validation: { continuity: process.env.CONTINUITY_JOB_RESULT ?? 'not_in_this_aggregation', explanationChannels: channelReview.validation }, schema: 'sic.choice-rationale-report.v1', sourceSha: manifest.sourceSha, baselineSha: manifest.baselineSha,
     phases: manifest.phases, baselineCampaignSha: baselineManifest.sourceSha, baselineInventoryArtifact: baselineInventoryDirectory,
     retainedBaseline: baselineManifest.retainedBaseline ?? null,
     retainedBaselineInventoryArtifact: retainedBaselineInventoryDirectory,

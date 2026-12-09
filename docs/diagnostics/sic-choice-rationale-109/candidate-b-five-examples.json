@@ -1,0 +1,3371 @@
+{
+  "sourceSha": "97d663a4b4cf4d57d5f3b48d1db9785eeda5af57",
+  "runId": 48309172103,
+  "meaning": "Diagnostic examples, not a claim that all five are semantically qualified. Full retained choices, facts and raw byte offsets are included.",
+  "examples": [
+    {
+      "reviewStatusAtPublication": "admitted_by_frozen_b_audit_pending_stricter_current_review",
+      "sourceSha": "97d663a4b4cf4d57d5f3b48d1db9785eeda5af57",
+      "game": "DC22",
+      "kind": "action",
+      "operation": null,
+      "level": 1,
+      "sequence": 1,
+      "command": {
+        "id": 1
+      },
+      "family": "sic_remote_support_route",
+      "strategy": null,
+      "criterion": "remote.distinguish_actor_on_supported_landings",
+      "clauseShapeSha256": "5181f1c1c8b68f787cd252f14e5af64998d45e3759fd58ef32426ac194b92957",
+      "choice": {
+        "schema": "sic.choice.v1",
+        "criterion": "remote.distinguish_actor_on_supported_landings",
+        "clause": {
+          "kind": "link",
+          "relation": "so",
+          "lead": {
+            "kind": "action",
+            "verb": "support",
+            "subject": {
+              "kind": "noun",
+              "head": "floor",
+              "article": "the",
+              "modifier": "visible"
+            },
+            "object": {
+              "kind": "count",
+              "head": "landing",
+              "count": 2,
+              "modifier": "candidate"
+            }
+          },
+          "follow": {
+            "kind": "action",
+            "verb": "distinguish",
+            "subject": {
+              "kind": "noun",
+              "head": "direction",
+              "article": "the",
+              "modifier": "selected"
+            },
+            "object": {
+              "kind": "noun",
+              "head": "piece",
+              "article": "the",
+              "modifier": "controlled"
+            },
+            "tense": "can"
+          }
+        },
+        "facts": {
+          "kind": "initial",
+          "operation": "trial",
+          "probe": true,
+          "current": null,
+          "step": {
+            "command": {
+              "action_ref": "ACTION1",
+              "data": {}
+            },
+            "landing": null,
+            "floor": null,
+            "control": null
+          },
+          "model": {
+            "epoch": 1,
+            "scene": {
+              "arena": [
+                0,
+                10,
+                31,
+                53
+              ],
+              "panel": [
+                32,
+                10,
+                63,
+                53
+              ],
+              "template": "[13,5,[[0,3],[0,4],[1,3],[1,4],[2,3],[2,4],[3,0],[3,1],[3,2],[3,3],[3,4],[4,0],[4,1],[4,2],[4,3],[4,4],[5,0],[5,1],[5,2],[5,3],[5,4],[6,0],[6,1],[6,2],[6,3],[6,4],[7,0],[7,1],[7,2],[7,3],[7,4],[8,0],[8,1],[8,2],[8,3],[8,4],[9,0],[9,1],[9,2],[9,3],[9,4],[10,3],[10,4],[11,3],[11,4],[12,3],[12,4]]]",
+              "pitch": 2,
+              "candidates": [
+                {
+                  "at": [
+                    24,
+                    20
+                  ],
+                  "color": 11,
+                  "floor": 2
+                },
+                {
+                  "at": [
+                    10,
+                    40
+                  ],
+                  "color": 14,
+                  "floor": 2
+                }
+              ],
+              "controls": [
+                {
+                  "box": [
+                    42,
+                    17,
+                    54,
+                    21
+                  ],
+                  "color": 8
+                },
+                {
+                  "box": [
+                    42,
+                    34,
+                    54,
+                    38
+                  ],
+                  "color": 9
+                }
+              ],
+              "supports": [
+                9,
+                2,
+                8,
+                13
+              ]
+            },
+            "actor": null,
+            "target": null,
+            "effects": [
+              null,
+              null
+            ],
+            "evidence": [],
+            "stopped": false,
+            "count": 0
+          },
+          "route": null,
+          "remaining": 1,
+          "unmeasured": 2,
+          "matchingRegion": false,
+          "knownTransfer": false
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3882264d7cb6462e"
+        ],
+        "capturedAt": {
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3882264d7cb6462e",
+          "sequence": 0,
+          "level": 1,
+          "stepIndex": 0
+        }
+      },
+      "rawChoice": {
+        "schema": "sic.choice.v1",
+        "criterion": "remote.distinguish_actor_on_supported_landings",
+        "clause": {
+          "kind": "link",
+          "relation": "so",
+          "lead": {
+            "kind": "action",
+            "verb": "support",
+            "subject": {
+              "kind": "noun",
+              "head": "floor",
+              "article": "the",
+              "modifier": "visible"
+            },
+            "object": {
+              "kind": "count",
+              "head": "landing",
+              "count": 2,
+              "modifier": "candidate"
+            }
+          },
+          "follow": {
+            "kind": "action",
+            "verb": "distinguish",
+            "subject": {
+              "kind": "noun",
+              "head": "direction",
+              "article": "the",
+              "modifier": "selected"
+            },
+            "object": {
+              "kind": "noun",
+              "head": "piece",
+              "article": "the",
+              "modifier": "controlled"
+            },
+            "tense": "can"
+          }
+        },
+        "facts": {
+          "kind": "initial",
+          "operation": "trial",
+          "probe": true,
+          "current": null,
+          "step": {
+            "command": {
+              "action_ref": "ACTION1",
+              "data": {}
+            },
+            "landing": null,
+            "floor": null,
+            "control": null
+          },
+          "model": {
+            "epoch": 1,
+            "scene": {
+              "arena": [
+                0,
+                10,
+                31,
+                53
+              ],
+              "panel": [
+                32,
+                10,
+                63,
+                53
+              ],
+              "template": "[13,5,[[0,3],[0,4],[1,3],[1,4],[2,3],[2,4],[3,0],[3,1],[3,2],[3,3],[3,4],[4,0],[4,1],[4,2],[4,3],[4,4],[5,0],[5,1],[5,2],[5,3],[5,4],[6,0],[6,1],[6,2],[6,3],[6,4],[7,0],[7,1],[7,2],[7,3],[7,4],[8,0],[8,1],[8,2],[8,3],[8,4],[9,0],[9,1],[9,2],[9,3],[9,4],[10,3],[10,4],[11,3],[11,4],[12,3],[12,4]]]",
+              "pitch": 2,
+              "candidates": [
+                {
+                  "at": [
+                    24,
+                    20
+                  ],
+                  "color": 11,
+                  "floor": 2
+                },
+                {
+                  "at": [
+                    10,
+                    40
+                  ],
+                  "color": 14,
+                  "floor": 2
+                }
+              ],
+              "controls": [
+                {
+                  "box": [
+                    42,
+                    17,
+                    54,
+                    21
+                  ],
+                  "color": 8
+                },
+                {
+                  "box": [
+                    42,
+                    34,
+                    54,
+                    38
+                  ],
+                  "color": 9
+                }
+              ],
+              "supports": [
+                9,
+                2,
+                8,
+                13
+              ]
+            },
+            "actor": null,
+            "target": null,
+            "effects": [
+              null,
+              null
+            ],
+            "evidence": [],
+            "stopped": false,
+            "count": 0
+          },
+          "route": null,
+          "remaining": 1,
+          "unmeasured": 2,
+          "matchingRegion": false,
+          "knownTransfer": false
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3882264d7cb6462e"
+        ]
+      },
+      "audit": {
+        "status": "qualified",
+        "qualified": true,
+        "reasons": [],
+        "plan": "Issue Up.",
+        "why": "The visible floor supports 2 candidate landings so the selected direction can distinguish the controlled piece.",
+        "criterion": "remote.distinguish_actor_on_supported_landings",
+        "review": {
+          "criterion": "remote.distinguish_actor_on_supported_landings",
+          "variant": "actual-c9ff9f8f2273",
+          "catalogue": "docs/diagnostics/sic-choice-rationale-109/review-scope.json",
+          "tests": [
+            {
+              "path": "tests/sic-choice-route-rationales.test.ts",
+              "name": "remote support changes name safe support, measured phases and the refusal that changed the route"
+            }
+          ],
+          "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/route-criteria-review.md",
+          "sourceFingerprints": [
+            {
+              "path": "src/sic/choice-route-rationales.ts",
+              "sha256": "d4b8930d804801c8475b14a55ddb77ff493a58d8bf6508ac9a75cd892da1580a"
+            },
+            {
+              "path": "src/sic/remote-support-route.ts",
+              "sha256": "e83fc164925db7c0ca45c53f93608c17d55fef37b00da5c3242917223b1c9ad6"
+            }
+          ],
+          "actionReview": {
+            "sourceSha": "f3442e3993889cb0327c83308f1fa7008748bc29",
+            "game": "DC22",
+            "level": 1,
+            "sequence": 1
+          }
+        },
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": false
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3882264d7cb6462e",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3882264d7cb6462e"
+      ],
+      "acquired": true,
+      "projectionError": null,
+      "palette": [
+        "#FFFFFF",
+        "#CCCCCC",
+        "#999999",
+        "#666666",
+        "#333333",
+        "#000000",
+        "#E53AA3",
+        "#FF7BCC",
+        "#F93C31",
+        "#1E93FF",
+        "#88D8F1",
+        "#FFDC00",
+        "#FF851B",
+        "#921231",
+        "#4FCC30",
+        "#A356D6"
+      ],
+      "summary": {
+        "action": 1,
+        "latest": 1,
+        "count": 1,
+        "command": 1,
+        "title": "Identify which piece moves across the visible support",
+        "rationale": "Up has a supported landing next to the pieces at row 21, column 25 and row 41, column 11. Testing that direction can distinguish which piece receives the command.",
+        "expected": "One piece should shift by one cell while the other keeps its position.",
+        "reasoning": {
+          "goal": {
+            "kind": "action",
+            "verb": "issue",
+            "object": {
+              "kind": "input",
+              "command": 1
+            }
+          },
+          "why": {
+            "kind": "link",
+            "relation": "so",
+            "lead": {
+              "kind": "action",
+              "verb": "support",
+              "subject": {
+                "kind": "noun",
+                "head": "floor",
+                "article": "the",
+                "modifier": "visible"
+              },
+              "object": {
+                "kind": "count",
+                "head": "landing",
+                "count": 2,
+                "modifier": "candidate"
+              }
+            },
+            "follow": {
+              "kind": "action",
+              "verb": "distinguish",
+              "subject": {
+                "kind": "noun",
+                "head": "direction",
+                "article": "the",
+                "modifier": "selected"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "piece",
+                "article": "the",
+                "modifier": "controlled"
+              },
+              "tense": "can"
+            }
+          },
+          "finding": {
+            "kind": "action",
+            "verb": "change",
+            "subject": {
+              "kind": "count",
+              "head": "pixel",
+              "count": 9
+            },
+            "tense": "past"
+          },
+          "evidenceRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:228294ea1ec0d408"
+        },
+        "choice": {
+          "schema": "sic.choice.v1",
+          "criterion": "remote.distinguish_actor_on_supported_landings",
+          "clause": {
+            "kind": "link",
+            "relation": "so",
+            "lead": {
+              "kind": "action",
+              "verb": "support",
+              "subject": {
+                "kind": "noun",
+                "head": "floor",
+                "article": "the",
+                "modifier": "visible"
+              },
+              "object": {
+                "kind": "count",
+                "head": "landing",
+                "count": 2,
+                "modifier": "candidate"
+              }
+            },
+            "follow": {
+              "kind": "action",
+              "verb": "distinguish",
+              "subject": {
+                "kind": "noun",
+                "head": "direction",
+                "article": "the",
+                "modifier": "selected"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "piece",
+                "article": "the",
+                "modifier": "controlled"
+              },
+              "tense": "can"
+            }
+          },
+          "facts": {
+            "kind": "initial",
+            "operation": "trial",
+            "probe": true,
+            "current": null,
+            "step": {
+              "command": {
+                "action_ref": "ACTION1",
+                "data": {}
+              },
+              "landing": null,
+              "floor": null,
+              "control": null
+            },
+            "model": {
+              "epoch": 1,
+              "scene": {
+                "arena": [
+                  0,
+                  10,
+                  31,
+                  53
+                ],
+                "panel": [
+                  32,
+                  10,
+                  63,
+                  53
+                ],
+                "template": "[13,5,[[0,3],[0,4],[1,3],[1,4],[2,3],[2,4],[3,0],[3,1],[3,2],[3,3],[3,4],[4,0],[4,1],[4,2],[4,3],[4,4],[5,0],[5,1],[5,2],[5,3],[5,4],[6,0],[6,1],[6,2],[6,3],[6,4],[7,0],[7,1],[7,2],[7,3],[7,4],[8,0],[8,1],[8,2],[8,3],[8,4],[9,0],[9,1],[9,2],[9,3],[9,4],[10,3],[10,4],[11,3],[11,4],[12,3],[12,4]]]",
+                "pitch": 2,
+                "candidates": [
+                  {
+                    "at": [
+                      24,
+                      20
+                    ],
+                    "color": 11,
+                    "floor": 2
+                  },
+                  {
+                    "at": [
+                      10,
+                      40
+                    ],
+                    "color": 14,
+                    "floor": 2
+                  }
+                ],
+                "controls": [
+                  {
+                    "box": [
+                      42,
+                      17,
+                      54,
+                      21
+                    ],
+                    "color": 8
+                  },
+                  {
+                    "box": [
+                      42,
+                      34,
+                      54,
+                      38
+                    ],
+                    "color": 9
+                  }
+                ],
+                "supports": [
+                  9,
+                  2,
+                  8,
+                  13
+                ]
+              },
+              "actor": null,
+              "target": null,
+              "effects": [
+                null,
+                null
+              ],
+              "evidence": [],
+              "stopped": false,
+              "count": 0
+            },
+            "route": null,
+            "remaining": 1,
+            "unmeasured": 2,
+            "matchingRegion": false,
+            "knownTransfer": false
+          },
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3882264d7cb6462e"
+          ],
+          "capturedAt": {
+            "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3882264d7cb6462e",
+            "sequence": 0,
+            "level": 1,
+            "stepIndex": 0
+          }
+        },
+        "boardFinding": {
+          "kind": "action",
+          "verb": "change",
+          "subject": {
+            "kind": "count",
+            "head": "pixel",
+            "count": 9
+          },
+          "tense": "past"
+        },
+        "check": {
+          "matched": true,
+          "reason": "support_route_effect_observed"
+        },
+        "result": "One piece moved by one cell to row 39, column 11. The other kept its position. The piece that moved is the one controlled by this input.",
+        "evidence": [
+          {
+            "level": 1,
+            "beforeAction": 1,
+            "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3882264d7cb6462e",
+            "action": null
+          }
+        ],
+        "alternatives": [
+          {
+            "name": "Use the measured control to prepare the next landing",
+            "status": "skipped",
+            "reason": "Condition not met: The route starts with a measured change of support and the piece can stay on its current cell."
+          },
+          {
+            "name": "Move along a passage on the current layout",
+            "status": "skipped",
+            "reason": "Condition not met: The route starts with a movement across a measured support."
+          },
+          {
+            "name": "Test whether the control changes a distant passage",
+            "status": "skipped",
+            "reason": "Condition not met: The moving piece is on stable support and a remote control has no observed effect yet."
+          }
+        ],
+        "execution": {
+          "id": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3882264d7cb6462e",
+          "index": 0
+        },
+        "recordedEffect": true
+      },
+      "fields": {
+        "reason": {
+          "structured": "The visible floor supports 2 candidate landings so the selected direction can distinguish the controlled piece.",
+          "legacy": "Up has a supported landing next to the pieces at row 21, column 25 and row 41, column 11. Testing that direction can distinguish which piece receives the command.",
+          "category": "composed_qualified",
+          "displayText": "The visible floor supports 2 candidate landings so the selected direction can distinguish the controlled piece.",
+          "structuredQualificationPending": false,
+          "provenance": "reviewed_source_choice"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": "One piece should shift by one cell while the other keeps its position.",
+          "category": "prewritten",
+          "displayText": "One piece should shift by one cell while the other keeps its position.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        },
+        "result": {
+          "structured": "9 pixels changed. The return supported the prediction after Up.",
+          "legacy": "One piece moved by one cell to row 39, column 11. The other kept its position. The piece that moved is the one controlled by this input.",
+          "category": "prewritten",
+          "displayText": "One piece moved by one cell to row 39, column 11. The other kept its position. The piece that moved is the one controlled by this input.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        }
+      },
+      "recoveryLegacy": null,
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-01-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+          "artifactSha256": "d823a94eff29c3256c84b56264ea746b8220db01040a5faac6fcf78ce7d1f7bc",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 0,
+          "bytes": 70893,
+          "sha256": "b38c7e708e4a86eb395a0f0f0aea182e976613b5d265ddb17ad7871371387686"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-01-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+          "artifactSha256": "d823a94eff29c3256c84b56264ea746b8220db01040a5faac6fcf78ce7d1f7bc",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 0,
+          "bytes": 51159,
+          "sha256": "3e555ae10ad988215b170a50945d038270f9f6c3b328b6b73a70d0c058f805a7"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3882264d7cb6462e",
+        "sourceChoiceSha256": "dd99c43d24571e4f13a071a5dee4e65abdb6e483202298654a41fc8aeaaea92b",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3882264d7cb6462e"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:3882264d7cb6462e"
+        ],
+        "beforeSha256": "d2d88bc9774e7df95c933bc7e9c1a435b48ff1077068e463f2becb1c41d874f1",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-01-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+          "artifactSha256": "d823a94eff29c3256c84b56264ea746b8220db01040a5faac6fcf78ce7d1f7bc",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 51159,
+          "bytes": 6079,
+          "sha256": "fde634581b06d4e635d8589e0aa3c3754932fe090702f67ebaa7bf48285bce22"
+        }
+      }
+    },
+    {
+      "reviewStatusAtPublication": "admitted_by_frozen_b_audit_pending_stricter_current_review",
+      "sourceSha": "97d663a4b4cf4d57d5f3b48d1db9785eeda5af57",
+      "game": "WA30",
+      "kind": "action",
+      "operation": null,
+      "level": 2,
+      "sequence": 71,
+      "command": {
+        "id": 1
+      },
+      "family": "sic_framed_contact",
+      "strategy": null,
+      "criterion": "frames.identify_unmeasured_rigid_control",
+      "clauseShapeSha256": "c67d80fee12a52e65454da9e1f3bd10bb94c03e4f6808306ba65b79fbadd835d",
+      "choice": {
+        "schema": "sic.choice.v1",
+        "criterion": "frames.identify_unmeasured_rigid_control",
+        "clause": {
+          "kind": "link",
+          "relation": "so",
+          "lead": {
+            "kind": "action",
+            "verb": "remain",
+            "subject": {
+              "kind": "noun",
+              "head": "control",
+              "article": "the",
+              "of": {
+                "kind": "noun",
+                "head": "piece",
+                "article": "the"
+              }
+            },
+            "state": "unclear"
+          },
+          "follow": {
+            "kind": "action",
+            "verb": "rank",
+            "subject": {
+              "kind": "input",
+              "command": 1
+            },
+            "state": "first",
+            "destination": {
+              "preposition": "among",
+              "term": {
+                "kind": "noun",
+                "head": "command",
+                "article": "the",
+                "modifier": "untested",
+                "plural": true
+              }
+            },
+            "purpose": {
+              "kind": "action",
+              "verb": "measure",
+              "object": {
+                "kind": "noun",
+                "head": "translation",
+                "article": "the"
+              }
+            }
+          }
+        },
+        "facts": {
+          "kind": "initial",
+          "purpose": "control",
+          "input": "ACTION1",
+          "contact": false,
+          "inset": true,
+          "trials": [],
+          "known": {
+            "rotation": false,
+            "shape": false,
+            "color": false
+          },
+          "current": null,
+          "target": [
+            40,
+            24,
+            43,
+            27
+          ],
+          "step": null,
+          "model": {
+            "pair": null,
+            "inset": {
+              "body": [
+                12,
+                32,
+                15,
+                35
+              ],
+              "target": [
+                40,
+                24,
+                43,
+                27
+              ],
+              "surface": [
+                0,
+                0,
+                63,
+                62
+              ]
+            },
+            "surface": [
+              0,
+              0,
+              63,
+              62
+            ],
+            "blocked": [],
+            "tested": []
+          },
+          "route": null,
+          "index": 0
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:71:frame:465b9b1ff56e0e7b"
+        ],
+        "capturedAt": {
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:71:frame:465b9b1ff56e0e7b",
+          "sequence": 70,
+          "level": 2,
+          "stepIndex": 0
+        }
+      },
+      "rawChoice": {
+        "schema": "sic.choice.v1",
+        "criterion": "frames.identify_unmeasured_rigid_control",
+        "clause": {
+          "kind": "link",
+          "relation": "so",
+          "lead": {
+            "kind": "action",
+            "verb": "remain",
+            "subject": {
+              "kind": "noun",
+              "head": "control",
+              "article": "the",
+              "of": {
+                "kind": "noun",
+                "head": "piece",
+                "article": "the"
+              }
+            },
+            "state": "unclear"
+          },
+          "follow": {
+            "kind": "action",
+            "verb": "rank",
+            "subject": {
+              "kind": "input",
+              "command": 1
+            },
+            "state": "first",
+            "destination": {
+              "preposition": "among",
+              "term": {
+                "kind": "noun",
+                "head": "command",
+                "article": "the",
+                "modifier": "untested",
+                "plural": true
+              }
+            },
+            "purpose": {
+              "kind": "action",
+              "verb": "measure",
+              "object": {
+                "kind": "noun",
+                "head": "translation",
+                "article": "the"
+              }
+            }
+          }
+        },
+        "facts": {
+          "kind": "initial",
+          "purpose": "control",
+          "input": "ACTION1",
+          "contact": false,
+          "inset": true,
+          "trials": [],
+          "known": {
+            "rotation": false,
+            "shape": false,
+            "color": false
+          },
+          "current": null,
+          "target": [
+            40,
+            24,
+            43,
+            27
+          ],
+          "step": null,
+          "model": {
+            "pair": null,
+            "inset": {
+              "body": [
+                12,
+                32,
+                15,
+                35
+              ],
+              "target": [
+                40,
+                24,
+                43,
+                27
+              ],
+              "surface": [
+                0,
+                0,
+                63,
+                62
+              ]
+            },
+            "surface": [
+              0,
+              0,
+              63,
+              62
+            ],
+            "blocked": [],
+            "tested": []
+          },
+          "route": null,
+          "index": 0
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:71:frame:465b9b1ff56e0e7b"
+        ]
+      },
+      "audit": {
+        "status": "qualified",
+        "qualified": true,
+        "reasons": [],
+        "plan": "Issue Up.",
+        "why": "The control of the piece remains unclear so Up ranks first among the untested commands to measure the translation.",
+        "criterion": "frames.identify_unmeasured_rigid_control",
+        "review": {
+          "criterion": "frames.identify_unmeasured_rigid_control",
+          "variant": "actual-389cf54c67e4",
+          "catalogue": "docs/diagnostics/sic-choice-rationale-109/review-scope.json",
+          "tests": [
+            {
+              "path": "tests/sic-choice-route-rationales.test.ts",
+              "name": "framed motifs name the mismatched property and reserve does not become an invented reachability claim"
+            }
+          ],
+          "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/route-criteria-review.md",
+          "sourceFingerprints": [
+            {
+              "path": "src/sic/choice-route-rationales.ts",
+              "sha256": "d4b8930d804801c8475b14a55ddb77ff493a58d8bf6508ac9a75cd892da1580a"
+            },
+            {
+              "path": "src/sic/framed-contact.ts",
+              "sha256": "e4a43c2058e9605aefc4fbc61af885517ffa7322b8c027b3afe10c39e41101dc"
+            }
+          ],
+          "actionReview": {
+            "sourceSha": "f3442e3993889cb0327c83308f1fa7008748bc29",
+            "game": "WA30",
+            "level": 2,
+            "sequence": 71
+          }
+        },
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": false
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:71:frame:465b9b1ff56e0e7b",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:71:frame:465b9b1ff56e0e7b"
+      ],
+      "acquired": true,
+      "projectionError": null,
+      "palette": [
+        "#FFFFFF",
+        "#CCCCCC",
+        "#999999",
+        "#666666",
+        "#333333",
+        "#000000",
+        "#E53AA3",
+        "#FF7BCC",
+        "#F93C31",
+        "#1E93FF",
+        "#88D8F1",
+        "#FFDC00",
+        "#FF851B",
+        "#921231",
+        "#4FCC30",
+        "#A356D6"
+      ],
+      "summary": {
+        "action": 71,
+        "latest": 71,
+        "count": 1,
+        "command": 1,
+        "title": "Identify the piece that moves with a direction",
+        "rationale": "The board offers directional commands, and SIC still needs to identify which piece responds to one.",
+        "expected": "Compare the positions of the shapes and check for one that moves by a regular step.",
+        "reasoning": {
+          "goal": {
+            "kind": "action",
+            "verb": "issue",
+            "object": {
+              "kind": "input",
+              "command": 1
+            }
+          },
+          "why": {
+            "kind": "link",
+            "relation": "so",
+            "lead": {
+              "kind": "action",
+              "verb": "remain",
+              "subject": {
+                "kind": "noun",
+                "head": "control",
+                "article": "the",
+                "of": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the"
+                }
+              },
+              "state": "unclear"
+            },
+            "follow": {
+              "kind": "action",
+              "verb": "rank",
+              "subject": {
+                "kind": "input",
+                "command": 1
+              },
+              "state": "first",
+              "destination": {
+                "preposition": "among",
+                "term": {
+                  "kind": "noun",
+                  "head": "command",
+                  "article": "the",
+                  "modifier": "untested",
+                  "plural": true
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "measure",
+                "object": {
+                  "kind": "noun",
+                  "head": "translation",
+                  "article": "the"
+                }
+              }
+            }
+          },
+          "finding": {
+            "kind": "action",
+            "verb": "change",
+            "subject": {
+              "kind": "count",
+              "head": "pixel",
+              "count": 1
+            },
+            "tense": "past"
+          },
+          "evidenceRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:72:frame:91c85c87657877dd"
+        },
+        "choice": {
+          "schema": "sic.choice.v1",
+          "criterion": "frames.identify_unmeasured_rigid_control",
+          "clause": {
+            "kind": "link",
+            "relation": "so",
+            "lead": {
+              "kind": "action",
+              "verb": "remain",
+              "subject": {
+                "kind": "noun",
+                "head": "control",
+                "article": "the",
+                "of": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the"
+                }
+              },
+              "state": "unclear"
+            },
+            "follow": {
+              "kind": "action",
+              "verb": "rank",
+              "subject": {
+                "kind": "input",
+                "command": 1
+              },
+              "state": "first",
+              "destination": {
+                "preposition": "among",
+                "term": {
+                  "kind": "noun",
+                  "head": "command",
+                  "article": "the",
+                  "modifier": "untested",
+                  "plural": true
+                }
+              },
+              "purpose": {
+                "kind": "action",
+                "verb": "measure",
+                "object": {
+                  "kind": "noun",
+                  "head": "translation",
+                  "article": "the"
+                }
+              }
+            }
+          },
+          "facts": {
+            "kind": "initial",
+            "purpose": "control",
+            "input": "ACTION1",
+            "contact": false,
+            "inset": true,
+            "trials": [],
+            "known": {
+              "rotation": false,
+              "shape": false,
+              "color": false
+            },
+            "current": null,
+            "target": [
+              40,
+              24,
+              43,
+              27
+            ],
+            "step": null,
+            "model": {
+              "pair": null,
+              "inset": {
+                "body": [
+                  12,
+                  32,
+                  15,
+                  35
+                ],
+                "target": [
+                  40,
+                  24,
+                  43,
+                  27
+                ],
+                "surface": [
+                  0,
+                  0,
+                  63,
+                  62
+                ]
+              },
+              "surface": [
+                0,
+                0,
+                63,
+                62
+              ],
+              "blocked": [],
+              "tested": []
+            },
+            "route": null,
+            "index": 0
+          },
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:71:frame:465b9b1ff56e0e7b"
+          ],
+          "capturedAt": {
+            "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:71:frame:465b9b1ff56e0e7b",
+            "sequence": 70,
+            "level": 2,
+            "stepIndex": 0
+          }
+        },
+        "boardFinding": {
+          "kind": "action",
+          "verb": "change",
+          "subject": {
+            "kind": "count",
+            "head": "pixel",
+            "count": 1
+          },
+          "tense": "past"
+        },
+        "check": {
+          "matched": null,
+          "reason": "observe_the_contact_or_displacement"
+        },
+        "result": "One pixel changed at row 64, column 24.",
+        "evidence": [
+          {
+            "level": 2,
+            "action": 70,
+            "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:71:frame:465b9b1ff56e0e7b"
+          }
+        ],
+        "alternatives": [
+          {
+            "name": "Approach the matching motif",
+            "status": "skipped",
+            "reason": "Condition not met: Aligned motifs and a route over the observed surface."
+          },
+          {
+            "name": "Test access to the inlaid motif",
+            "status": "skipped",
+            "reason": "Condition not met: A candidate inset fits the moved piece on the observed lattice."
+          },
+          {
+            "name": "Test a contact that might change the motif",
+            "status": "skipped",
+            "reason": "Condition not met: A distinct surface can be tested from observed floor."
+          }
+        ],
+        "execution": {
+          "id": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:71:frame:465b9b1ff56e0e7b",
+          "index": 0
+        }
+      },
+      "fields": {
+        "reason": {
+          "structured": "The control of the piece remains unclear so Up ranks first among the untested commands to measure the translation.",
+          "legacy": "The board offers directional commands, and SIC still needs to identify which piece responds to one.",
+          "category": "composed_qualified",
+          "displayText": "The control of the piece remains unclear so Up ranks first among the untested commands to measure the translation.",
+          "structuredQualificationPending": false,
+          "provenance": "reviewed_source_choice"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": "Compare the positions of the shapes and check for one that moves by a regular step.",
+          "category": "prewritten",
+          "displayText": "Compare the positions of the shapes and check for one that moves by a regular step.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        },
+        "result": {
+          "structured": "1 pixel changed.",
+          "legacy": "One pixel changed at row 64, column 24.",
+          "category": "prewritten",
+          "displayText": "One pixel changed at row 64, column 24.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        }
+      },
+      "recoveryLegacy": null,
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-02-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+          "artifactSha256": "ea16f930359d81aefb4c06dfcb3bdcbbc421a1796a36d9731ceab2a361e6db2c",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 16795352,
+          "bytes": 241266,
+          "sha256": "4d482eabc2a3b82046edd89ba090dbe3911a6c8f96be8d6e6b6aaeeb076b5ce9"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-02-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+          "artifactSha256": "ea16f930359d81aefb4c06dfcb3bdcbbc421a1796a36d9731ceab2a361e6db2c",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 15978858,
+          "bytes": 143044,
+          "sha256": "b6d1582d4c449465675f43d63f8881f44ff0c1d98a2e14918696c1747a0750a9"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:71:frame:465b9b1ff56e0e7b",
+        "sourceChoiceSha256": "9bac14283173e36395e3e5d29a438b84aebd1840814fedd1ce34634ddd33ad2f",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:71:frame:465b9b1ff56e0e7b"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:71:frame:465b9b1ff56e0e7b"
+        ],
+        "beforeSha256": "7bb215afa780427434f4461b5cfa7023766b252def9034d1693e1ae62035b883",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-02-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+          "artifactSha256": "ea16f930359d81aefb4c06dfcb3bdcbbc421a1796a36d9731ceab2a361e6db2c",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 16121902,
+          "bytes": 91452,
+          "sha256": "6a3a948ab5b96f8abf690c6cde40ad8e7d54e8da8552f35334c8333a24e37df7"
+        }
+      }
+    },
+    {
+      "reviewStatusAtPublication": "semantic_gap_exit_claim_with_no_observed_exit",
+      "sourceSha": "97d663a4b4cf4d57d5f3b48d1db9785eeda5af57",
+      "game": "BP35",
+      "kind": "action",
+      "operation": null,
+      "level": 3,
+      "sequence": 64,
+      "command": {
+        "id": 4
+      },
+      "family": "sic_protect_gravity_route",
+      "strategy": null,
+      "criterion": "gravity.reach_protected_landing",
+      "clauseShapeSha256": "1e3fe3a09d1fb842ae945e62fbf4179da27633c08b310860888b2f9c91127c93",
+      "choice": {
+        "schema": "sic.choice.v1",
+        "criterion": "gravity.reach_protected_landing",
+        "clause": {
+          "kind": "link",
+          "relation": "and",
+          "lead": {
+            "kind": "link",
+            "relation": "and",
+            "lead": {
+              "kind": "link",
+              "relation": "so",
+              "lead": {
+                "kind": "action",
+                "verb": "have",
+                "subject": {
+                  "kind": "noun",
+                  "head": "column",
+                  "article": "the",
+                  "modifier": "selected"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "support",
+                  "article": "the",
+                  "modifier": "modeled"
+                }
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "supply",
+                "subject": {
+                  "kind": "noun",
+                  "head": "support",
+                  "article": "the"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "landing",
+                  "article": "the",
+                  "modifier": "safe"
+                },
+                "tense": "may"
+              }
+            },
+            "follow": {
+              "kind": "action",
+              "verb": "reach",
+              "subject": {
+                "kind": "noun",
+                "head": "route",
+                "article": "the",
+                "modifier": "modeled"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "stop",
+                "article": "the",
+                "modifier": "next"
+              },
+              "extent": {
+                "kind": "count",
+                "head": "command",
+                "count": 6
+              }
+            }
+          },
+          "follow": {
+            "kind": "action",
+            "verb": "reduce",
+            "subject": {
+              "kind": "noun",
+              "head": "route",
+              "article": "the",
+              "modifier": "modeled"
+            },
+            "object": {
+              "kind": "noun",
+              "head": "distance",
+              "article": "the",
+              "of": {
+                "kind": "noun",
+                "head": "exit",
+                "article": "the"
+              }
+            },
+            "extent": {
+              "kind": "count",
+              "head": "row",
+              "count": 6
+            }
+          }
+        },
+        "facts": {
+          "frontier": false,
+          "unknownEdit": false,
+          "direction": -1,
+          "at": 63,
+          "landing": 64,
+          "exit": null,
+          "protective": null,
+          "danger": null,
+          "solidVerified": false,
+          "scene": {
+            "layout": {
+              "pitch": 6,
+              "phase": [
+                3,
+                3
+              ],
+              "actor": 9,
+              "air": 10,
+              "toggle": 12,
+              "removable": 14
+            },
+            "actor": [
+              20,
+              37,
+              21,
+              40
+            ],
+            "columns": 10,
+            "tiles": [
+              "wall",
+              "wall",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "wall",
+              "wall",
+              "wall",
+              "air",
+              "off",
+              "off",
+              "off",
+              "wall",
+              "wall",
+              "wall",
+              "wall",
+              "wall",
+              "wall",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "wall",
+              "wall",
+              "wall",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "wall",
+              "wall",
+              "wall",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "wall",
+              "wall",
+              "wall",
+              "wall",
+              "wall",
+              "wall",
+              "wall",
+              "removable",
+              "removable",
+              "removable",
+              "wall",
+              "wall",
+              "wall",
+              "air",
+              "air",
+              "air",
+              "on",
+              "air",
+              "air",
+              "air",
+              "wall",
+              "wall",
+              "wall",
+              "air",
+              "air",
+              "air",
+              "on",
+              "air",
+              "air",
+              "air",
+              "wall",
+              "wall",
+              "wall",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "wall",
+              "wall",
+              "wall",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "wall"
+            ],
+            "at": 63,
+            "exit": null
+          },
+          "denied": [],
+          "routeBasis": {
+            "kind": "higher_outlet",
+            "moves": 6,
+            "rows": 6
+          }
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:64:frame:6898d33d2da10542"
+        ],
+        "capturedAt": {
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:64:frame:6898d33d2da10542",
+          "sequence": 63,
+          "level": 3,
+          "stepIndex": 0
+        }
+      },
+      "rawChoice": {
+        "schema": "sic.choice.v1",
+        "criterion": "gravity.reach_protected_landing",
+        "clause": {
+          "kind": "link",
+          "relation": "and",
+          "lead": {
+            "kind": "link",
+            "relation": "and",
+            "lead": {
+              "kind": "link",
+              "relation": "so",
+              "lead": {
+                "kind": "action",
+                "verb": "have",
+                "subject": {
+                  "kind": "noun",
+                  "head": "column",
+                  "article": "the",
+                  "modifier": "selected"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "support",
+                  "article": "the",
+                  "modifier": "modeled"
+                }
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "supply",
+                "subject": {
+                  "kind": "noun",
+                  "head": "support",
+                  "article": "the"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "landing",
+                  "article": "the",
+                  "modifier": "safe"
+                },
+                "tense": "may"
+              }
+            },
+            "follow": {
+              "kind": "action",
+              "verb": "reach",
+              "subject": {
+                "kind": "noun",
+                "head": "route",
+                "article": "the",
+                "modifier": "modeled"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "stop",
+                "article": "the",
+                "modifier": "next"
+              },
+              "extent": {
+                "kind": "count",
+                "head": "command",
+                "count": 6
+              }
+            }
+          },
+          "follow": {
+            "kind": "action",
+            "verb": "reduce",
+            "subject": {
+              "kind": "noun",
+              "head": "route",
+              "article": "the",
+              "modifier": "modeled"
+            },
+            "object": {
+              "kind": "noun",
+              "head": "distance",
+              "article": "the",
+              "of": {
+                "kind": "noun",
+                "head": "exit",
+                "article": "the"
+              }
+            },
+            "extent": {
+              "kind": "count",
+              "head": "row",
+              "count": 6
+            }
+          }
+        },
+        "facts": {
+          "frontier": false,
+          "unknownEdit": false,
+          "direction": -1,
+          "at": 63,
+          "landing": 64,
+          "exit": null,
+          "protective": null,
+          "danger": null,
+          "solidVerified": false,
+          "scene": {
+            "layout": {
+              "pitch": 6,
+              "phase": [
+                3,
+                3
+              ],
+              "actor": 9,
+              "air": 10,
+              "toggle": 12,
+              "removable": 14
+            },
+            "actor": [
+              20,
+              37,
+              21,
+              40
+            ],
+            "columns": 10,
+            "tiles": [
+              "wall",
+              "wall",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "wall",
+              "wall",
+              "wall",
+              "air",
+              "off",
+              "off",
+              "off",
+              "wall",
+              "wall",
+              "wall",
+              "wall",
+              "wall",
+              "wall",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "wall",
+              "wall",
+              "wall",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "wall",
+              "wall",
+              "wall",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "wall",
+              "wall",
+              "wall",
+              "wall",
+              "wall",
+              "wall",
+              "wall",
+              "removable",
+              "removable",
+              "removable",
+              "wall",
+              "wall",
+              "wall",
+              "air",
+              "air",
+              "air",
+              "on",
+              "air",
+              "air",
+              "air",
+              "wall",
+              "wall",
+              "wall",
+              "air",
+              "air",
+              "air",
+              "on",
+              "air",
+              "air",
+              "air",
+              "wall",
+              "wall",
+              "wall",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "wall",
+              "wall",
+              "wall",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "air",
+              "wall"
+            ],
+            "at": 63,
+            "exit": null
+          },
+          "denied": [],
+          "routeBasis": {
+            "kind": "higher_outlet",
+            "moves": 6,
+            "rows": 6
+          }
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:64:frame:6898d33d2da10542"
+        ]
+      },
+      "audit": {
+        "status": "qualified",
+        "qualified": true,
+        "reasons": [],
+        "plan": "Issue Right.",
+        "why": "The selected column has the modeled support so the support may supply the safe landing and the modeled route reaches the next stop over 6 commands and the modeled route reduces the distance of the exit over 6 rows.",
+        "criterion": "gravity.reach_protected_landing",
+        "review": {
+          "criterion": "gravity.reach_protected_landing",
+          "variant": "actual-a756afa3a073",
+          "catalogue": "docs/diagnostics/sic-choice-rationale-109/review-scope.json",
+          "tests": [
+            {
+              "path": "tests/sic-choice-route-rationales.test.ts",
+              "name": "gravity explanations preserve an inversion hypothesis and explain a protective edit"
+            }
+          ],
+          "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/route-criteria-review.md",
+          "sourceFingerprints": [
+            {
+              "path": "src/sic/choice-route-rationales.ts",
+              "sha256": "d4b8930d804801c8475b14a55ddb77ff493a58d8bf6508ac9a75cd892da1580a"
+            },
+            {
+              "path": "src/sic/protect-gravity-route.ts",
+              "sha256": "acdb05c28b6d49bf1e373fecdf96b274598e16a5675365497b341e0c715fd5b1"
+            }
+          ],
+          "actionReview": {
+            "sourceSha": "f3442e3993889cb0327c83308f1fa7008748bc29",
+            "game": "BP35",
+            "level": 3,
+            "sequence": 64
+          }
+        },
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": false
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:64:frame:6898d33d2da10542",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:64:frame:6898d33d2da10542"
+      ],
+      "acquired": true,
+      "projectionError": null,
+      "palette": [
+        "#FFFFFF",
+        "#CCCCCC",
+        "#999999",
+        "#666666",
+        "#333333",
+        "#000000",
+        "#E53AA3",
+        "#FF7BCC",
+        "#F93C31",
+        "#1E93FF",
+        "#88D8F1",
+        "#FFDC00",
+        "#FF851B",
+        "#921231",
+        "#4FCC30",
+        "#A356D6"
+      ],
+      "summary": {
+        "action": 64,
+        "latest": 64,
+        "count": 1,
+        "command": 4,
+        "title": "Move to the next protected landing or the exit",
+        "rationale": "This sideways move enters a clear path to row 7, column 5.",
+        "expected": "Check the piece at row 7, column 5.",
+        "reasoning": {
+          "goal": {
+            "kind": "action",
+            "verb": "issue",
+            "object": {
+              "kind": "input",
+              "command": 4
+            }
+          },
+          "why": {
+            "kind": "link",
+            "relation": "and",
+            "lead": {
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "link",
+                "relation": "so",
+                "lead": {
+                  "kind": "action",
+                  "verb": "have",
+                  "subject": {
+                    "kind": "noun",
+                    "head": "column",
+                    "article": "the",
+                    "modifier": "selected"
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "support",
+                    "article": "the",
+                    "modifier": "modeled"
+                  }
+                },
+                "follow": {
+                  "kind": "action",
+                  "verb": "supply",
+                  "subject": {
+                    "kind": "noun",
+                    "head": "support",
+                    "article": "the"
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "landing",
+                    "article": "the",
+                    "modifier": "safe"
+                  },
+                  "tense": "may"
+                }
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "reach",
+                "subject": {
+                  "kind": "noun",
+                  "head": "route",
+                  "article": "the",
+                  "modifier": "modeled"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "stop",
+                  "article": "the",
+                  "modifier": "next"
+                },
+                "extent": {
+                  "kind": "count",
+                  "head": "command",
+                  "count": 6
+                }
+              }
+            },
+            "follow": {
+              "kind": "action",
+              "verb": "reduce",
+              "subject": {
+                "kind": "noun",
+                "head": "route",
+                "article": "the",
+                "modifier": "modeled"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "distance",
+                "article": "the",
+                "of": {
+                  "kind": "noun",
+                  "head": "exit",
+                  "article": "the"
+                }
+              },
+              "extent": {
+                "kind": "count",
+                "head": "row",
+                "count": 6
+              }
+            }
+          },
+          "finding": {
+            "kind": "action",
+            "verb": "move",
+            "subject": {
+              "kind": "noun",
+              "head": "pattern",
+              "article": "a"
+            },
+            "tense": "past",
+            "origin": {
+              "kind": "site",
+              "column": 20,
+              "row": 38,
+              "unit": "pixel"
+            },
+            "destination": {
+              "preposition": "to",
+              "term": {
+                "kind": "site",
+                "column": 26,
+                "row": 38,
+                "unit": "pixel"
+              }
+            }
+          },
+          "evidenceRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:65:frame:93b7483c70d0e5c1"
+        },
+        "choice": {
+          "schema": "sic.choice.v1",
+          "criterion": "gravity.reach_protected_landing",
+          "clause": {
+            "kind": "link",
+            "relation": "and",
+            "lead": {
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "link",
+                "relation": "so",
+                "lead": {
+                  "kind": "action",
+                  "verb": "have",
+                  "subject": {
+                    "kind": "noun",
+                    "head": "column",
+                    "article": "the",
+                    "modifier": "selected"
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "support",
+                    "article": "the",
+                    "modifier": "modeled"
+                  }
+                },
+                "follow": {
+                  "kind": "action",
+                  "verb": "supply",
+                  "subject": {
+                    "kind": "noun",
+                    "head": "support",
+                    "article": "the"
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "landing",
+                    "article": "the",
+                    "modifier": "safe"
+                  },
+                  "tense": "may"
+                }
+              },
+              "follow": {
+                "kind": "action",
+                "verb": "reach",
+                "subject": {
+                  "kind": "noun",
+                  "head": "route",
+                  "article": "the",
+                  "modifier": "modeled"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "stop",
+                  "article": "the",
+                  "modifier": "next"
+                },
+                "extent": {
+                  "kind": "count",
+                  "head": "command",
+                  "count": 6
+                }
+              }
+            },
+            "follow": {
+              "kind": "action",
+              "verb": "reduce",
+              "subject": {
+                "kind": "noun",
+                "head": "route",
+                "article": "the",
+                "modifier": "modeled"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "distance",
+                "article": "the",
+                "of": {
+                  "kind": "noun",
+                  "head": "exit",
+                  "article": "the"
+                }
+              },
+              "extent": {
+                "kind": "count",
+                "head": "row",
+                "count": 6
+              }
+            }
+          },
+          "facts": {
+            "frontier": false,
+            "unknownEdit": false,
+            "direction": -1,
+            "at": 63,
+            "landing": 64,
+            "exit": null,
+            "protective": null,
+            "danger": null,
+            "solidVerified": false,
+            "scene": {
+              "layout": {
+                "pitch": 6,
+                "phase": [
+                  3,
+                  3
+                ],
+                "actor": 9,
+                "air": 10,
+                "toggle": 12,
+                "removable": 14
+              },
+              "actor": [
+                20,
+                37,
+                21,
+                40
+              ],
+              "columns": 10,
+              "tiles": [
+                "wall",
+                "wall",
+                "air",
+                "air",
+                "air",
+                "air",
+                "air",
+                "air",
+                "air",
+                "wall",
+                "wall",
+                "wall",
+                "air",
+                "off",
+                "off",
+                "off",
+                "wall",
+                "wall",
+                "wall",
+                "wall",
+                "wall",
+                "wall",
+                "air",
+                "air",
+                "air",
+                "air",
+                "air",
+                "air",
+                "air",
+                "wall",
+                "wall",
+                "wall",
+                "air",
+                "air",
+                "air",
+                "air",
+                "air",
+                "air",
+                "air",
+                "wall",
+                "wall",
+                "wall",
+                "air",
+                "air",
+                "air",
+                "air",
+                "air",
+                "air",
+                "air",
+                "wall",
+                "wall",
+                "wall",
+                "wall",
+                "wall",
+                "wall",
+                "wall",
+                "removable",
+                "removable",
+                "removable",
+                "wall",
+                "wall",
+                "wall",
+                "air",
+                "air",
+                "air",
+                "on",
+                "air",
+                "air",
+                "air",
+                "wall",
+                "wall",
+                "wall",
+                "air",
+                "air",
+                "air",
+                "on",
+                "air",
+                "air",
+                "air",
+                "wall",
+                "wall",
+                "wall",
+                "air",
+                "air",
+                "air",
+                "air",
+                "air",
+                "air",
+                "air",
+                "wall",
+                "wall",
+                "wall",
+                "air",
+                "air",
+                "air",
+                "air",
+                "air",
+                "air",
+                "air",
+                "wall"
+              ],
+              "at": 63,
+              "exit": null
+            },
+            "denied": [],
+            "routeBasis": {
+              "kind": "higher_outlet",
+              "moves": 6,
+              "rows": 6
+            }
+          },
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:64:frame:6898d33d2da10542"
+          ],
+          "capturedAt": {
+            "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:64:frame:6898d33d2da10542",
+            "sequence": 63,
+            "level": 3,
+            "stepIndex": 0
+          }
+        },
+        "boardFinding": {
+          "kind": "action",
+          "verb": "move",
+          "subject": {
+            "kind": "noun",
+            "head": "pattern",
+            "article": "a"
+          },
+          "tense": "past",
+          "origin": {
+            "kind": "site",
+            "column": 20,
+            "row": 38,
+            "unit": "pixel"
+          },
+          "destination": {
+            "preposition": "to",
+            "term": {
+              "kind": "site",
+              "column": 26,
+              "row": 38,
+              "unit": "pixel"
+            }
+          }
+        },
+        "check": {
+          "matched": true,
+          "reason": "safe_lateral_movement_observed"
+        },
+        "result": "The piece moved sideways and reached the projected stop.",
+        "evidence": [
+          {
+            "level": 2,
+            "action": 63,
+            "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:64:frame:6898d33d2da10542"
+          }
+        ],
+        "alternatives": [
+          {
+            "name": "Reuse and verify a known interaction",
+            "status": "skipped",
+            "reason": "Condition not met: A known input can be tested again at a current, compatible target."
+          },
+          {
+            "name": "Measure the effect of a needed control",
+            "status": "skipped",
+            "reason": "Condition not met: A needed effect is still unknown in the current situation."
+          }
+        ],
+        "execution": {
+          "id": "sic-plan:sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:64:frame:6898d33d2da10542",
+          "index": 0
+        }
+      },
+      "fields": {
+        "reason": {
+          "structured": "The selected column has the modeled support so the support may supply the safe landing and the modeled route reaches the next stop over 6 commands and the modeled route reduces the distance of the exit over 6 rows.",
+          "legacy": "This sideways move enters a clear path to row 7, column 5.",
+          "category": "composed_qualified",
+          "displayText": "The selected column has the modeled support so the support may supply the safe landing and the modeled route reaches the next stop over 6 commands and the modeled route reduces the distance of the exit over 6 rows.",
+          "structuredQualificationPending": false,
+          "provenance": "reviewed_source_choice"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": "Check the piece at row 7, column 5.",
+          "category": "prewritten",
+          "displayText": "Check the piece at row 7, column 5.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        },
+        "result": {
+          "structured": "A pattern moved from pixel (20, 38) to pixel (26, 38). The return supported the prediction after Right.",
+          "legacy": "The piece moved sideways and reached the projected stop.",
+          "category": "prewritten",
+          "displayText": "The piece moved sideways and reached the projected stop.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        }
+      },
+      "recoveryLegacy": null,
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-03-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+          "artifactSha256": "a07e04cc2f5ee880239b187a6e76db45f3ffa27ad4ad7dd247411c1d53e484ad",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 23231101,
+          "bytes": 528337,
+          "sha256": "86805f47c06b43b17eb1cb8b4d7d3e09a15d66349aa601c340d90f1ac3917a68"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-03-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+          "artifactSha256": "a07e04cc2f5ee880239b187a6e76db45f3ffa27ad4ad7dd247411c1d53e484ad",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 22366827,
+          "bytes": 435833,
+          "sha256": "a341a363eef79d9db42f920218427f1139b2a951ea458b5d963c33b3748c4e3e"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:64:frame:6898d33d2da10542",
+        "sourceChoiceSha256": "27dfd8bfab381afb0c5998e8b379d6943a313780185aa511fad7988c7b547abf",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:64:frame:6898d33d2da10542"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:64:frame:6898d33d2da10542"
+        ],
+        "beforeSha256": "7edb03dc8862668e3176072ab3ce2ae953a2aea51e990e73c952531d5c19bd31",
+        "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+        "acquired": {
+          "artifact": "choice-rationale-lot-03-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+          "artifactSha256": "a07e04cc2f5ee880239b187a6e76db45f3ffa27ad4ad7dd247411c1d53e484ad",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 22802660,
+          "bytes": 81257,
+          "sha256": "b36479f2703ccc64127fe5a7af0038a7e104262d3f7b89ef59b7bcfb665c9ffb"
+        }
+      }
+    },
+    {
+      "reviewStatusAtPublication": "unreviewed_conditional_route_and_search_limit",
+      "sourceSha": "97d663a4b4cf4d57d5f3b48d1db9785eeda5af57",
+      "game": "SS09",
+      "kind": "recovery",
+      "operation": "reset",
+      "level": 6,
+      "sequence": 398,
+      "command": null,
+      "family": null,
+      "strategy": null,
+      "criterion": "recovery.reset.actor_support_recovery",
+      "clauseShapeSha256": "a58e9bdaa9b2233926e80470400d9f495f2ba35fa999d3475e6a8c262f3c6dc0",
+      "choice": {
+        "schema": "sic.choice.v1",
+        "criterion": "recovery.reset.actor_support_recovery",
+        "clause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "action",
+              "verb": "reach",
+              "subject": {
+                "kind": "noun",
+                "head": "arrangement",
+                "article": "the",
+                "modifier": "current"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "destination",
+                "article": "the",
+                "modifier": "required",
+                "plural": true
+              },
+              "negative": true,
+              "tense": "can",
+              "instrument": {
+                "kind": "noun",
+                "head": "model",
+                "article": "the",
+                "modifier": "measured"
+              }
+            },
+            {
+              "kind": "action",
+              "verb": "allow",
+              "subject": {
+                "kind": "noun",
+                "head": "arrangement",
+                "article": "the",
+                "modifier": "initial"
+              },
+              "object": {
+                "kind": "noun",
+                "head": "route",
+                "article": "the",
+                "of": {
+                  "kind": "count",
+                  "head": "step",
+                  "count": 70
+                }
+              },
+              "tense": "can"
+            },
+            {
+              "kind": "action",
+              "verb": "fit",
+              "subject": {
+                "kind": "count",
+                "head": "command",
+                "count": 78
+              },
+              "object": {
+                "kind": "count",
+                "head": "command",
+                "count": 102,
+                "modifier": "remaining"
+              }
+            }
+          ]
+        },
+        "facts": {
+          "cause": {
+            "reason": "support_recovery",
+            "entry": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:c5984c68c2fb5e8e",
+            "route": [
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION3"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION3"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION3"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION3"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION3"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION2"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION3"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION2"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 0,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION3"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION2"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION2"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION2"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION3"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION1"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              },
+              {
+                "actor": 1,
+                "action": "ACTION4"
+              }
+            ],
+            "cost": 78,
+            "budget": 102,
+            "currentSearchExhausted": true
+          },
+          "method": "reset",
+          "reason": "sic_observed_recoverable_support_route",
+          "automatic": true,
+          "canUndo": false,
+          "canReset": true
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:399:frame:7a9f726661ec9948",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:c5984c68c2fb5e8e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:360:frame:7013144aa992d021"
+        ],
+        "goal": {
+          "kind": "action",
+          "verb": "reset",
+          "subject": {
+            "kind": "such",
+            "value": "SIC"
+          },
+          "object": {
+            "kind": "reference",
+            "unit": "level",
+            "index": 6
+          },
+          "purpose": {
+            "kind": "action",
+            "verb": "restore",
+            "object": {
+              "kind": "noun",
+              "head": "arrangement",
+              "article": "the",
+              "modifier": "earlier"
+            }
+          }
+        },
+        "capturedAt": {
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:399:frame:7a9f726661ec9948",
+          "level": 6,
+          "sequence": 398,
+          "stepIndex": 0
+        }
+      },
+      "rawChoice": null,
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "SIC resets level 6 to restore the earlier arrangement.",
+        "why": "The current arrangement cannot reach the required destinations with the measured model. The initial arrangement can allow the route of 70 steps. 78 commands fit 102 remaining commands.",
+        "criterion": "recovery.reset.actor_support_recovery",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:399:frame:7a9f726661ec9948",
+      "knownCitedEvidence": [],
+      "acquired": false,
+      "projectionError": null,
+      "palette": [
+        "#ffffff",
+        "#cccccc",
+        "#999999",
+        "#777777",
+        "#333333",
+        "#000000",
+        "#e03bca",
+        "#f5a9c8",
+        "#ef4141",
+        "#2765d3",
+        "#43d9eb",
+        "#ffe14a",
+        "#f59e29",
+        "#8b5a2b",
+        "#50b848",
+        "#9e6bdb"
+      ],
+      "summary": null,
+      "fields": {
+        "reason": {
+          "structured": "The current arrangement cannot reach the required destinations with the measured model. The initial arrangement can allow the route of 70 steps. 78 commands fit 102 remaining commands.",
+          "legacy": "SIC reset the level to try the route from the level entrance based on the observed foothold effect. The search from the current arrangement had reached its limit.",
+          "category": "prewritten",
+          "displayText": "SIC reset the level to try the route from the level entrance based on the observed foothold effect. The search from the current arrangement had reached its limit.",
+          "structuredQualificationPending": true,
+          "provenance": "legacy_wording"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": null,
+          "category": "absent",
+          "displayText": "Structured choice rationale unavailable",
+          "structuredQualificationPending": false,
+          "provenance": "missing"
+        },
+        "result": {
+          "structured": null,
+          "legacy": null,
+          "category": "absent",
+          "displayText": "Structured choice rationale unavailable",
+          "structuredQualificationPending": false,
+          "provenance": "missing"
+        }
+      },
+      "recoveryLegacy": {
+        "text": "SIC reset the level to try the route from the level entrance based on the observed foothold effect. The search from the current arrangement had reached its limit.",
+        "field": "summary.recovery",
+        "reason": "sic_observed_recoverable_support_route",
+        "level": 6,
+        "phase": {
+          "artifact": "choice-rationale-lot-06-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+          "artifactSha256": "513f36cbb7ac1f41cff3b3bc44c9292248c6ae8f58690baaa1c31a606749779f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 133780627,
+          "bytes": 308123,
+          "sha256": "9fc366feac2339467c964bdf6546b2ca2443cf9224403747d54d6d32ede25211"
+        }
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-06-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+          "artifactSha256": "513f36cbb7ac1f41cff3b3bc44c9292248c6ae8f58690baaa1c31a606749779f",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 261359324,
+          "bytes": 154972,
+          "sha256": "c871e8c68aba84d887845e1fe5969a481a303c274ae19effe170467aa1237754"
+        },
+        "recovery": {
+          "artifact": "choice-rationale-lot-06-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+          "artifactSha256": "513f36cbb7ac1f41cff3b3bc44c9292248c6ae8f58690baaa1c31a606749779f",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 133924589,
+          "bytes": 154972,
+          "sha256": "c871e8c68aba84d887845e1fe5969a481a303c274ae19effe170467aa1237754"
+        },
+        "beforeSha256": "b450e3b4fd46b6644419cd9a289aeebaadec5952e144d5cb1aae203f269b3b63",
+        "afterSha256": "b1b113297f4c9a27e64e0f09794940633423ef313de2af174b445eb1c217f181"
+      }
+    },
+    {
+      "reviewStatusAtPublication": "absent_after_explicit_undefined_serialization_error",
+      "sourceSha": "97d663a4b4cf4d57d5f3b48d1db9785eeda5af57",
+      "game": "FT09",
+      "kind": "action",
+      "operation": null,
+      "level": 1,
+      "sequence": 1,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 39,
+          "y": 39
+        }
+      },
+      "family": "sic_reconcile_observed_fields",
+      "strategy": null,
+      "criterion": "field.measure_unknown_cell_effect",
+      "clauseShapeSha256": "7a8bdc45f97ae6aec1f2edb09860fed7dd17c962e8295a75a17688381fd8c24c",
+      "choice": {
+        "schema": "sic.choice.v1",
+        "criterion": "field.measure_unknown_cell_effect",
+        "clause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "sentences",
+              "clauses": [
+                {
+                  "kind": "link",
+                  "relation": "and",
+                  "lead": {
+                    "kind": "action",
+                    "verb": "match",
+                    "subject": {
+                      "kind": "noun",
+                      "head": "cell",
+                      "article": "the",
+                      "ink": 9,
+                      "location": {
+                        "kind": "site",
+                        "column": 37,
+                        "row": 37,
+                        "unit": "pixel"
+                      }
+                    },
+                    "object": {
+                      "kind": "count",
+                      "head": "example",
+                      "count": 1,
+                      "modifier": "visible"
+                    },
+                    "negative": true
+                  },
+                  "follow": {
+                    "kind": "action",
+                    "verb": "predict",
+                    "subject": {
+                      "kind": "noun",
+                      "head": "model",
+                      "article": "the",
+                      "modifier": "fitted"
+                    },
+                    "object": {
+                      "kind": "noun",
+                      "head": "color",
+                      "article": "the",
+                      "ink": 8
+                    },
+                    "location": {
+                      "kind": "site",
+                      "column": 37,
+                      "row": 37,
+                      "unit": "pixel"
+                    }
+                  }
+                },
+                {
+                  "kind": "action",
+                  "verb": "require",
+                  "subject": {
+                    "kind": "noun",
+                    "head": "effect",
+                    "article": "the",
+                    "of": {
+                      "kind": "input",
+                      "command": 6,
+                      "point": [
+                        39,
+                        39
+                      ]
+                    }
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "test",
+                    "article": "the"
+                  },
+                  "purpose": {
+                    "kind": "action",
+                    "verb": "identify",
+                    "object": {
+                      "kind": "noun",
+                      "head": "response",
+                      "article": "the"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "action",
+              "verb": "rank",
+              "subject": {
+                "kind": "noun",
+                "head": "cell",
+                "article": "the",
+                "ink": 9,
+                "location": {
+                  "kind": "site",
+                  "column": 37,
+                  "row": 37,
+                  "unit": "pixel"
+                }
+              },
+              "state": "first",
+              "destination": {
+                "preposition": "among",
+                "term": {
+                  "kind": "count",
+                  "head": "cell",
+                  "count": 4,
+                  "modifier": "eligible"
+                }
+              },
+              "instrument": {
+                "kind": "noun",
+                "head": "boardOrder",
+                "article": "the"
+              }
+            }
+          ]
+        },
+        "facts": {
+          "box": [
+            36,
+            36,
+            41,
+            41
+          ],
+          "address": "36,36",
+          "actual": 9,
+          "expected": null,
+          "intermediate": false,
+          "sourcePoints": [
+            [
+              44,
+              44
+            ]
+          ],
+          "allowed": [
+            8
+          ],
+          "excludesActual": false,
+          "samples": [],
+          "alternatives": [
+            {
+              "address": "36,44",
+              "sources": 1
+            },
+            {
+              "address": "36,52",
+              "sources": 1
+            },
+            {
+              "address": "52,44",
+              "sources": 1
+            }
+          ]
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+        ],
+        "goal": {
+          "kind": "action",
+          "verb": "test",
+          "object": {
+            "kind": "noun",
+            "head": "effect",
+            "article": "the",
+            "of": {
+              "kind": "input",
+              "command": 6,
+              "point": [
+                39,
+                39
+              ]
+            }
+          }
+        },
+        "capturedAt": {
+          "observationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14",
+          "sequence": 0,
+          "level": 1,
+          "stepIndex": 0
+        }
+      },
+      "rawChoice": {
+        "schema": "sic.choice.v1",
+        "criterion": "field.measure_unknown_cell_effect",
+        "clause": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "sentences",
+              "clauses": [
+                {
+                  "kind": "link",
+                  "relation": "and",
+                  "lead": {
+                    "kind": "action",
+                    "verb": "match",
+                    "subject": {
+                      "kind": "noun",
+                      "head": "cell",
+                      "article": "the",
+                      "ink": 9,
+                      "location": {
+                        "kind": "site",
+                        "column": 37,
+                        "row": 37,
+                        "unit": "pixel"
+                      }
+                    },
+                    "object": {
+                      "kind": "count",
+                      "head": "example",
+                      "count": 1,
+                      "modifier": "visible"
+                    },
+                    "negative": true
+                  },
+                  "follow": {
+                    "kind": "action",
+                    "verb": "predict",
+                    "subject": {
+                      "kind": "noun",
+                      "head": "model",
+                      "article": "the",
+                      "modifier": "fitted"
+                    },
+                    "object": {
+                      "kind": "noun",
+                      "head": "color",
+                      "article": "the",
+                      "ink": 8
+                    },
+                    "location": {
+                      "kind": "site",
+                      "column": 37,
+                      "row": 37,
+                      "unit": "pixel"
+                    }
+                  }
+                },
+                {
+                  "kind": "action",
+                  "verb": "require",
+                  "subject": {
+                    "kind": "noun",
+                    "head": "effect",
+                    "article": "the",
+                    "of": {
+                      "kind": "input",
+                      "command": 6,
+                      "point": [
+                        39,
+                        39
+                      ]
+                    }
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "test",
+                    "article": "the"
+                  },
+                  "purpose": {
+                    "kind": "action",
+                    "verb": "identify",
+                    "object": {
+                      "kind": "noun",
+                      "head": "response",
+                      "article": "the"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "action",
+              "verb": "rank",
+              "subject": {
+                "kind": "noun",
+                "head": "cell",
+                "article": "the",
+                "ink": 9,
+                "location": {
+                  "kind": "site",
+                  "column": 37,
+                  "row": 37,
+                  "unit": "pixel"
+                }
+              },
+              "state": "first",
+              "destination": {
+                "preposition": "among",
+                "term": {
+                  "kind": "count",
+                  "head": "cell",
+                  "count": 4,
+                  "modifier": "eligible"
+                }
+              },
+              "instrument": {
+                "kind": "noun",
+                "head": "boardOrder",
+                "article": "the"
+              }
+            }
+          ]
+        },
+        "facts": {
+          "box": [
+            36,
+            36,
+            41,
+            41
+          ],
+          "address": "36,36",
+          "actual": 9,
+          "expected": null,
+          "intermediate": false,
+          "sourcePoints": [
+            [
+              44,
+              44
+            ]
+          ],
+          "allowed": [
+            8
+          ],
+          "excludesActual": false,
+          "samples": [],
+          "alternatives": [
+            {
+              "address": "36,44",
+              "sources": 1
+            },
+            {
+              "address": "36,52",
+              "sources": 1
+            },
+            {
+              "address": "52,44",
+              "sources": 1
+            }
+          ]
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+        ],
+        "goal": {
+          "kind": "action",
+          "verb": "test",
+          "object": {
+            "kind": "noun",
+            "head": "effect",
+            "article": "the",
+            "of": {
+              "kind": "input",
+              "command": 6,
+              "point": [
+                39,
+                39
+              ]
+            }
+          }
+        }
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "structured_choice_rationale_unavailable",
+          "missing_why",
+          "criterion_semantics_not_reviewed",
+          "return_not_acquired"
+        ],
+        "plan": null,
+        "why": null,
+        "criterion": "field.measure_unknown_cell_effect",
+        "review": null,
+        "unavailable": true,
+        "missingWhy": true,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+      ],
+      "acquired": false,
+      "projectionError": null,
+      "palette": [
+        "#FFFFFF",
+        "#CCCCCC",
+        "#999999",
+        "#666666",
+        "#333333",
+        "#000000",
+        "#E53AA3",
+        "#FF7BCC",
+        "#F93C31",
+        "#1E93FF",
+        "#88D8F1",
+        "#FFDC00",
+        "#FF851B",
+        "#921231",
+        "#4FCC30",
+        "#A356D6"
+      ],
+      "summary": {
+        "action": 1,
+        "latest": 1,
+        "count": 1,
+        "command": 6,
+        "title": "Review the command return",
+        "result": "This command has no retained decision or board evidence."
+      },
+      "fields": {
+        "reason": {
+          "structured": null,
+          "legacy": null,
+          "category": "absent",
+          "displayText": "Structured choice rationale unavailable",
+          "structuredQualificationPending": false,
+          "provenance": "missing"
+        },
+        "expectation": {
+          "structured": null,
+          "legacy": null,
+          "category": "absent",
+          "displayText": "Structured choice rationale unavailable",
+          "structuredQualificationPending": false,
+          "provenance": "missing"
+        },
+        "result": {
+          "structured": null,
+          "legacy": "This command has no retained decision or board evidence.",
+          "category": "prewritten",
+          "displayText": "This command has no retained decision or board evidence.",
+          "structuredQualificationPending": false,
+          "provenance": "legacy_wording"
+        }
+      },
+      "recoveryLegacy": null,
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-23-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+          "artifactSha256": "2f23ccac8f1646c28b0534ffed6193ba71116a8a172d84e6f23eedaced145be8",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 143871877,
+          "bytes": 52112,
+          "sha256": "e833f3edf3050a560bce823a0aa666c29b4bf69610b4206687313ca3abe41d29"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-23-97d663a4b4cf4d57d5f3b48d1db9785eeda5af57-attempt-1",
+          "artifactSha256": "2f23ccac8f1646c28b0534ffed6193ba71116a8a172d84e6f23eedaced145be8",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 283144588,
+          "bytes": 51543,
+          "sha256": "76084b8784477c7470b440a3af0457e51ef9aa75408799f02e9363cc712a36fc"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14",
+        "sourceChoiceSha256": "17e466c44e430e21483ffcda5d2d4cf5fc89a9d89483276bccab84edd3275561",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+        ],
+        "beforeSha256": "f480d2efd08717dcade103996c8df1801a8ecb2d1212e49951b7b167be59c33d",
+        "publicCommandSha256": "a1760b36a2a9a05c9d8aa81086a003883bfd65bd73f1e7fc9ad7e98d4f16d4e5"
+      }
+    }
+  ]
+}

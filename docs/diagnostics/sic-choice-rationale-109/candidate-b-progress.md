@@ -1,6 +1,6 @@
 # Candidate B — execution and review checkpoint
 
-This document is a restart point. It is not a completion claim.
+This document records the initial B execution checkpoint. The completed acquisition and comparison are now in [candidate-b-summary.md](candidate-b-summary.md); the next frozen run is recorded in [candidate-c-progress.md](candidate-c-progress.md). None of these documents claims full semantic qualification.
 
 ## Frozen campaign
 
@@ -28,4 +28,4 @@ Any source wording or causal-fact correction made after B must be checked on a l
 
 Candidate A has 19,768 public actions, 17,354 nonempty displayed reasons, 2,414 missing action reasons and one missing reset reason. All five reset positions and all public commands, returns, results and level prefixes match the reconstructed reference. A has no qualified actions in its original audit. The 74-game incomplete report is obsolete.
 
-No candidate B totals or qualification claims are available at this checkpoint. Preserve the distinction between reasons displayed and reasons qualified.
+B acquisition is now complete: 26 candidate lots and the reconstructed reference verified, 108 unchanged trajectories and one localized FT09 divergence, 19,694 candidate actions and 702 completed levels. The complete per-game publication is `candidate-b-per-game.csv`. Preserve the distinction between 18,728 structured reasons displayed across actions/recoveries and the 2,632 action admissions made by B's frozen historical registry; the latter are not certification under the strengthened current review.

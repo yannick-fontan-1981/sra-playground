@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { createWriteStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createWriteStream, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { once } from 'node:events';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,8 +19,13 @@ const choiceOf = row => row.kind === 'recovery' ? row.choice ?? null
   : row.decision?.resolutionEvidence?.choice ?? row.decision?.choice ?? row.choice ?? null;
 const keyOf = row => `${row.game ?? row.code}:${row.kind === 'recovery' ? row.operation + ':' : ''}${row.sequence}`;
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
+const atomicJson = (path, value) => {
+  writeFileSync(path + '.part', JSON.stringify(value, null, 2) + '\n');
+  renameSync(path + '.part', path);
+};
 const sourceKeys = ['action', 'latest', 'count', 'command', 'title', 'rationale', 'expected', 'reasoning', 'choice',
-  'boardFinding', 'check', 'result', 'evidence', 'alternatives', 'execution', 'returnedToStart', 'recordedEffect'];
+  'boardFinding', 'check', 'result', 'evidence', 'alternatives', 'execution', 'returnedToStart', 'recordedEffect',
+  'recovery', 'recoveryClause', 'recoveryEvents'];
 
 /** Offsets and line hashes refer to uncompressed UTF-8 bytes inside the ZIP member. */
 export async function* indexedArtifactLines(path, receipt) {
@@ -42,7 +47,16 @@ export async function* indexedArtifactLines(path, receipt) {
   if (receipt) assert.deepEqual(actual, receipt, `${path}: member receipt`);
 }
 
-function fieldsFor(row, choice) {
+export function retainedRecoveryLegacy(phase, operation, reason) {
+  const events = phase?.recoveryEvents ?? [];
+  const index = events.findIndex(event => event.method === operation && event.reason === reason);
+  if (index < 0) return null;
+  const event = events[index];
+  if (nonempty(event.rationale)) return { text: event.rationale, field: `summary.recoveryEvents[${index}].rationale` };
+  if (nonempty(phase.recovery)) return { text: phase.recovery, field: 'summary.recovery' };
+  return null;
+}
+function fieldsFor(row, choice, recoveryLegacy) {
   const step = row.summary ?? {}, palette = (row.publicBefore ?? row.before)?.palette ?? [];
   const render = clause => { try { return resolutionSentence(clause, palette, choice) ?? null; } catch { return null; } };
   const reasonText = row.audit?.why ?? null;
@@ -60,7 +74,7 @@ function fieldsFor(row, choice) {
       : nonempty(legacy) ? 'legacy_wording' : 'missing',
   });
   return {
-    reason: field(reasonText, step.rationale, row.audit?.qualified === true),
+    reason: field(reasonText, row.kind === 'recovery' ? row.rationale ?? recoveryLegacy?.text : step.rationale, row.audit?.qualified === true),
     expectation: field(expectedText, step.expected),
     result: field(resultTexts.join(' '), step.result),
   };
@@ -103,6 +117,7 @@ export async function extractCampaignChoices(parts, output, sourceSha, onlyLot) 
       }
     }
     mkdirSync(directory, { recursive: true });
+    if (existsSync(marker)) renameSync(marker, marker + '.previous');
     const receipt = await artifactJson(join(archive, 'receipt.json'));
     assert.equal(receipt.candidateSha, sourceSha);
     assert.equal(receipt.sides.candidate.sourceSha, sourceSha);
@@ -132,21 +147,35 @@ export async function extractCampaignChoices(parts, output, sourceSha, onlyLot) 
         recovered.set(key, { recovery: loc, beforeSha256: hash(row.before), afterSha256: hash(row.after) });
       }
     }
-    const variants = new Map(), counts = newCounts(), byGame = Object.fromEntries(receipt.games.map(code => [code, newCounts()]));
+    const variants = new Map(), recoveryPhases = new Map(), counts = newCounts(), byGame = Object.fromEntries(receipt.games.map(code => [code, newCounts()]));
     const detailMember = 'candidate.jsonl.audit.jsonl';
-    const gzip = createGzip({ level: 6 }), stream = createWriteStream(join(directory, 'actions.jsonl.gz'));
+    const actionsPath = join(directory, 'actions.jsonl.gz');
+    const gzip = createGzip({ level: 6 }), stream = createWriteStream(actionsPath + '.part');
     const finished = pipeline(gzip, stream); finished.catch(() => {});
     for await (const record of indexedArtifactLines(join(archive, detailMember), receipt.sides.candidate.files[detailMember])) {
       const row = record.row, code = row.game ?? row.code;
       assert.ok(allowed.has(code), `${name}: unmanifested detail game`);
       if (!['action', 'recovery'].includes(row.kind)) continue;
+      if (row.kind === 'action' && row.summary?.recoveryEvents?.length) {
+        for (const event of row.summary.recoveryEvents) {
+          const legacy = retainedRecoveryLegacy(row.summary, event.method, event.reason);
+          if (legacy) recoveryPhases.set(`${code}:${event.method}:${row.sequence}`, {
+            ...legacy, reason: event.reason, level: row.level, phase: location(detailMember, record),
+          });
+        }
+      }
       const key = keyOf(row), chronological = row.kind === 'action' ? raw.get(key) : recovered.get(key);
       assert.ok(chronological, `${key}: missing raw chronology`);
       const choice = choiceOf(row), sourceChoice = choice ?? row.rawChoice ?? null;
       if (row.kind === 'action') assert.equal(sourceChoice ? hash(sourceChoice) : null, chronological.sourceChoiceSha256, `${key}: retained pre-command choice`);
       const criterion = sourceChoice?.criterion ?? null;
       const clauseShapeSha256 = sourceChoice?.clause ? choiceClauseShapeSha256(sourceChoice.clause) : null;
-      const fields = fieldsFor(row, choice);
+      const recoveryLegacy = row.kind === 'recovery' ? recoveryPhases.get(key) ?? null : null;
+      if (recoveryLegacy) {
+        assert.equal(recoveryLegacy.reason, row.reason, `${key}: same retained recovery reason`);
+        assert.equal(recoveryLegacy.level, row.level, `${key}: same retained recovery level`);
+      }
+      const fields = fieldsFor(row, choice, recoveryLegacy);
       const compact = { sourceSha, game: code, kind: row.kind, operation: row.operation ?? null, level: row.level, sequence: row.sequence,
         command: row.command ?? null, family: row.family ?? null, strategy: row.strategy ?? null,
         criterion, clauseShapeSha256, choice, rawChoice: row.rawChoice ?? null, audit: row.audit,
@@ -154,7 +183,7 @@ export async function extractCampaignChoices(parts, output, sourceSha, onlyLot) 
         knownCitedEvidence: chronological.knownCitedEvidence ?? [], acquired: Boolean(chronological.acquired),
         projectionError: row.projectionError ?? null, palette: (row.publicBefore ?? row.before)?.palette ?? [],
         summary: row.summary ? Object.fromEntries(sourceKeys.filter(key => row.summary[key] !== undefined).map(key => [key, row.summary[key]])) : null,
-        fields, locations: { detail: location(detailMember, record), ...chronological } };
+        fields, recoveryLegacy, locations: { detail: location(detailMember, record), ...chronological } };
       countRow(counts, compact); countRow(byGame[code], compact);
       if (!gzip.write(JSON.stringify(compact) + '\n')) await once(gzip, 'drain');
       const variantKey = `${criterion ?? '<missing>'}:${clauseShapeSha256 ?? '<missing>'}`;
@@ -170,21 +199,22 @@ export async function extractCampaignChoices(parts, output, sourceSha, onlyLot) 
         receipt: row.receipt ?? null, proof: row.summary?.proof ?? null });
     }
     gzip.end(); await finished;
-    const members = { 'actions.jsonl.gz': await artifactDigest(join(directory, 'actions.jsonl.gz')) };
+    const members = { 'actions.jsonl.gz': await artifactDigest(actionsPath + '.part') };
+    renameSync(actionsPath + '.part', actionsPath);
     const variantReport = { sourceSha, label, archive: name, archiveIntegrity, instrumentation,
       qualificationMeaning: 'Campaign audit verdicts are retained unchanged. Clause-shape grouping is not semantic review. Expectation/result structured wording has no independent qualification in this campaign.',
       variants: [...variants.values()] };
-    writeFileSync(join(directory, 'variants.json'), JSON.stringify(variantReport, null, 2) + '\n');
+    atomicJson(join(directory, 'variants.json'), variantReport);
     members['variants.json'] = await artifactDigest(join(directory, 'variants.json'));
     const complete = { sourceSha, label, archive: name, archiveIntegrity, instrumentation, memberReceiptsVerified: true,
       counts, byGame, variantCount: variants.size, members, completedAt: new Date().toISOString() };
-    writeFileSync(marker, JSON.stringify(complete, null, 2) + '\n');
+    atomicJson(marker, complete);
     completed.push(complete);
     console.log(`${label}: ${counts.actions} actions, ${counts.recoveries} recoveries, ${variants.size} exact clause shapes`);
   }
   const result = { sourceSha, expectedLots: 26, extractedLots: completed.length, complete: completed.length === 26,
     fieldQualificationScope: 'Only campaign Why audits carry semantic verdicts. Structured expectation/result clauses remain explicitly unqualified.', lots: completed };
-  writeFileSync(join(output, onlyLot ? `extraction-${onlyLot}.json` : 'extraction.json'), JSON.stringify(result, null, 2) + '\n');
+  atomicJson(join(output, onlyLot ? `extraction-${onlyLot}.json` : 'extraction.json'), result);
   return result;
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

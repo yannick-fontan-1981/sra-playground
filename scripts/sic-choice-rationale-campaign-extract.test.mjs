@@ -4,9 +4,21 @@ import { createHash } from 'node:crypto';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { indexedArtifactLines } from './sic-choice-rationale-campaign-extract.mjs';
+import { indexedArtifactLines, retainedRecoveryLegacy } from './sic-choice-rationale-campaign-extract.mjs';
 
 const digest = data => createHash('sha256').update(data).digest('hex');
+test('recovery fallback comes from its actual phase and exact operation/reason, never an invented dictionary', () => {
+  const phase = { recovery: 'SIC reset the level to leave a repeated motion cycle that had stopped making progress.',
+    recoveryEvents: [{ method: 'reset', reason: 'sic_observed_motion_cycle' }] };
+  assert.deepEqual(retainedRecoveryLegacy(phase, 'reset', 'sic_observed_motion_cycle'),
+    { text: phase.recovery, field: 'summary.recovery' });
+  assert.equal(retainedRecoveryLegacy(phase, 'undo', 'sic_observed_motion_cycle'), null);
+  assert.equal(retainedRecoveryLegacy(phase, 'reset', 'another_stop'), null);
+  assert.equal(retainedRecoveryLegacy({ recovery: phase.recovery }, 'reset', 'sic_observed_motion_cycle'), null);
+  phase.recoveryEvents[0].rationale = 'Retained event-specific legacy wording.';
+  assert.deepEqual(retainedRecoveryLegacy(phase, 'reset', 'sic_observed_motion_cycle'),
+    { text: phase.recoveryEvents[0].rationale, field: 'summary.recoveryEvents[0].rationale' });
+});
 test('journal offsets and hashes identify exact UTF-8 records, including the terminating newline', async () => {
   const root = mkdtempSync(join(tmpdir(), 'sic-extraction-'));
   try {
