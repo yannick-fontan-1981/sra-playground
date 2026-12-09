@@ -52,3 +52,20 @@ L'historique qualité E est conservé octet pour octet dans `candidate-e-explain
 Les essais de développement locaux ne sont pas confondus avec la campagne. Une première écriture de trace SS08 a été interrompue par manque de place. Un deuxième essai propre sur `d06b3fb34ea858a10307d63e9093b2805e095479` a omis la référence additionnelle et a pris le secours 80 actions/90 secondes : SS08 s'arrête à la cinquième étape de niveau et SS09 au premier niveau. Ces limites diffèrent du manifeste, donc ces essais n'établissent ni régression ni validation des parcours. Leurs reçus et leur qualification exclue sont consignés dans `candidate-f-development-replay-limits.json`. La documentation du rejeu local exige désormais explicitement la référence de campagne et la vérification des budgets obtenus.
 
 Prochaine lecture : FT09 75 opérations/225 champs, SPOR 121 opérations/363 champs et ESCT 118 opérations/354 champs, chacun sur le nouveau gel propre. Les fins ESCT et ses champs encore sans attente restent des lacunes si les preuves F ne permettent pas une explication claire. Les cinq récupérations attendent aussi les nouveaux reçus. Une campagne fonctionnelle réussie ne les admettra pas automatiquement.
+
+
+## Point source vérifié et rejeux locaux — 9 décembre, 20 h 20 UTC
+
+F est figée sur **`4f9d2632957dfafcb9752a870435ca91d6ac4bc4`**, arbre `1f73cb325712bb8fd5537d1c587da9b31aa0984b`. Le run [48395000648](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648) a démarré sur cette source après consultation du rapport final E. La campagne et la continuité sont encore en cours à ce point ; aucun résultat global F n'est déclaré.
+
+Les trois rejeux locaux ont été exécutés successivement dans un checkout propre et immuable du gel F, avec la référence additionnelle explicitement fournie. Chaque budget obtenu, y compris sa provenance, est strictement égal à l'entrée du manifeste figé. Les reçus originaux et leurs empreintes sont conservés dans `candidate-f-local-native-checkpoint.json` et les trois fichiers qu'il référence.
+
+| Jeu | Niveaux terminés | Actions | Dernier niveau : temps actif / limite | Qualification à l'exécution figée |
+| --- | ---: | ---: | ---: | --- |
+| FT09 | 6/6 | 75 | 2 474 / 9 000 ms | Zéro raison admise avant revue |
+| SPOR | 6/6 | 121 | 17 325 / 29 000 ms | Zéro raison admise avant revue |
+| ESCT | 6/6 | 118 | 15 096 / 18 000 ms | Zéro raison admise avant revue |
+
+La revue porte désormais sur les 225, 363 et 354 champs exacts de ces nouveaux reçus. FT09 63/64 conserve le lien entre le motif, la case/couleur, l'essai et le retour autorisant la suite ; la fin 75 cite le changement physique observé dans Frame 1. Une lacune supplémentaire est repérée dans Why48 : « additional requirements » masque encore les contraintes concernées. Sur SPOR, les résultats5/8/10 omettent une partie des changements de l'animation et restent à retenir en orange. Les jugements complets et les nouvelles notes seront publiés après cette lecture, sans transférer une admission d'un champ à ses voisins.
+
+Prochain résultat attendu : notes et admissions indépendantes FT09/SPOR/ESCT, puis audit des26lots F et des5récupérations. ETA du run complet vers21h10–21h20UTC, soit18h10–18h20 à Recife, sous réserve de la file des runners et du contrôle final. Les107 autres notes restent historiquement C à ce point ; aucune nouvelle note F n'est encore attribuée.
