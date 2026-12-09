@@ -8,11 +8,12 @@ import { cropCompletionWitness, cropObservedAnimation } from './completion-evide
 import type { DirectionalReturn } from './directional-return.ts';
 import type { NativeResolution, RecordedResolutionReturn, ResolutionEvidence, ResolutionEvidenceSource, ResolutionStopEvidence } from './native-resolution.ts';
 import { isLevelCompletion } from './recovery.ts';
-import { projectResolutionReasoning, type ResolutionReasoning } from './resolution-reasoning.ts';
-import { action, count, noun, relate, such, type Clause } from './reasoning-english.ts';
+import { completedLevel, observedBoardClause, projectResolutionReasoning, type ResolutionReasoning } from './resolution-reasoning.ts';
+import { action, count, noun, reference, relate, such, type Clause } from './reasoning-english.ts';
 
 export interface ResolutionStep {
   readonly reasoning?: ResolutionReasoning;
+  readonly boardFinding?: Clause;
   readonly controlHoldingClaim?: NonNullable<NativeResolution['outcome']>['controlHoldingClaim'];
   readonly controlSprites?: readonly (readonly [string, NativeRows])[];
   readonly experimentReturn?: NonNullable<NativeResolution['outcome']>['experimentReturn'];
@@ -67,6 +68,7 @@ export interface ResolutionLevel {
   readonly timeline: readonly ResolutionStep[];
   readonly stop?: string;
   readonly stopEvidenceAction?: number;
+  readonly stopCode?: string;
   readonly stoppedAt?: { readonly action: number; readonly result: string; readonly plannedTest?: ResolutionEvidence['plannedTest'] };
   readonly repeatedReturns?: { readonly firstAction: number; readonly actions: number; readonly period: number;
     readonly setupInputs?: readonly number[] };
@@ -101,7 +103,7 @@ type Landmark = { readonly priority: number; readonly step: ResolutionStep; read
   readonly unchangedClick?: UnchangedClick };
 type Recovery = { readonly text: string; readonly clause: Clause };
 type MutableLevel = { actions: number; decisions: number; reasons: number; checks: number; contradictions: number; completedAt?: number; stop?: string;
-  stopEvidenceAction?: number;
+  stopEvidenceAction?: number; stopCode?: string;
   readonly actionsByNumber: Map<number, Landmark>; readonly recoveries: Map<number, Recovery>;
   readonly recordedEffects: Map<number, { text: string; proof?: ResolutionStep['proof']; supportingObservationRef?: string }>; };
 
@@ -333,6 +335,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const contradicted = check?.experimentVerdict === 'refuted' || check?.matched === false && check.experimentVerdict !== 'undecided';
   const evidence = plan?.resolutionEvidence;
   const reasoning = projectResolutionReasoning(receipt, plan, won);
+  const boardFinding = observedBoardClause(receipt, won);
   const title = transfer ? `Transfer the exposed member from support ${transfer.from} to support ${transfer.to}`
     : won && trial?.pressure?.kind === 'exit' ? 'Reach the destinations through the open door'
     : pressure?.title ?? (
@@ -387,6 +390,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
       ...(evidence?.plannedTest ? { plannedTest: evidence.plannedTest } : {}),
       ...(evidence?.experiment ? { experiment: evidence.experiment } : {}),
       ...(reasoning ? { reasoning } : {}),
+      ...(boardFinding ? { boardFinding } : {}),
       ...(evidence?.experiment && check?.experimentReturn && check.experimentReturn.experimentId === evidence.experiment.id
         && check.experimentReturn.effect === evidence.experiment.effect ? { experimentReturn: check.experimentReturn } : {}),
       ...(check?.controlHoldingClaim ? { controlHoldingClaim: check.controlHoldingClaim } : {}),
@@ -535,13 +539,14 @@ export class ResolutionHistory {
       actionsByNumber: new Map(), recoveries: new Map(), recordedEffects: new Map() };
     level.actions++;
     level.stop = undefined;
+    level.stopCode = undefined;
     level.stopEvidenceAction = undefined;
     if (action.completed) level.completedAt = action.sequence;
     this.levels.set(action.level, level);
     const step: ResolutionStep = { action: action.sequence, latest: action.sequence, command: action.command, count: 1,
       title: action.completed ? 'Complete the level' : 'Review the command return',
       result: action.completed ? 'The game recorded another completed level.' : 'This command has no retained decision or board evidence.',
-      ...(action.completed ? { completed: true as const } : {}) };
+      ...(action.completed ? { completed: true as const, boardFinding: completedLevel(action.level) } : {}) };
     level.actionsByNumber.set(action.sequence, { priority: action.completed ? 110 : 0, step });
   }
 
@@ -550,7 +555,7 @@ export class ResolutionHistory {
     if (sessionId !== this.session || !cause) return;
     const outcome = `SIC ${method === 'undo' ? 'undid the command' : 'reset the level'} to ${cause}.`;
     const searchLimit = reason === sicObservedRecoverableSupportRoute ? ' The search from the current arrangement had reached its limit.' : '';
-    const restart = action(method, { subject: such('SIC'), object: noun(method === 'undo' ? 'command' : 'level'), tense: 'past' });
+    const restart = action(method, { subject: such('SIC'), object: method === 'undo' ? noun('command') : reference('level', level), tense: 'past' });
     const clause = reason === sicObservedGameOver ? relate('because', restart,
       action('end', { subject: noun('game'), object: noun('trial'), tense: 'past' })) : restart;
     this.levels.get(level)?.recoveries.set(sequence, { text: outcome + searchLimit, clause });
@@ -559,7 +564,8 @@ export class ResolutionHistory {
   recordStop(sessionId: string, level: number, reason: string, evidence?: ResolutionStopEvidence): void {
     const current = this.levels.get(level);
     if (sessionId !== this.session || !current || current.completedAt) return;
-    current.stop = evidence?.description ?? stopCause[reason];
+    current.stop = evidence?.description ?? stopCause[reason] ?? reason;
+    current.stopCode = reason;
     const lossAction = evidence?.lossAction;
     current.stopEvidenceAction = lossAction !== undefined && current.actionsByNumber.has(lossAction) ? lossAction : undefined;
   }
@@ -670,13 +676,13 @@ export class ResolutionHistory {
           result: mergeReturnSentences(texts),
         } };
       });
-      const { actions, decisions, reasons, checks, contradictions, completedAt, stop, stopEvidenceAction } = record;
+      const { actions, decisions, reasons, checks, contradictions, completedAt, stop, stopCode, stopEvidenceAction } = record;
       const recentObjectives = stop ? countRecentObjectives(history) : undefined;
       const last = stop && history.at(-1)?.captured ? entries.at(-1)?.step : undefined;
       const plannedTest = waitingForTest(last);
       const stoppedAt = last ? { action: last.action, result: last.result, ...(plannedTest ? { plannedTest } : {}) } : undefined;
       const repeatedReturns = stop ? findRepeatedReturns(history, record.recoveries) : undefined;
-      return { level, actions, decisions, reasons, checks, contradictions, completedAt, stop, stopEvidenceAction, stoppedAt, repeatedReturns, recentObjectives,
+      return { level, actions, decisions, reasons, checks, contradictions, completedAt, stop, stopCode, stopEvidenceAction, stoppedAt, repeatedReturns, recentObjectives,
         phases: selectPhases(entries), timeline: entries.map(item => item.step), omitted: actions - decisions };
     });
   }

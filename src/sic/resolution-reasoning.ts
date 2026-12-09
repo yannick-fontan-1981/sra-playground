@@ -1,7 +1,7 @@
 import type { DirectionalReturn } from './directional-return.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
 import type { NativeResolution } from './native-resolution.ts';
-import { action, check, count, noun, pair, relate, site, such, type Clause } from './reasoning-english.ts';
+import { action, check, count, input, noun, pair, reference, relate, site, such, type Clause, type Term } from './reasoning-english.ts';
 
 type Evidence = NonNullable<NativeResolution['resolutionEvidence']>;
 type NativeOutcome = NonNullable<NativeResolution['outcome']>;
@@ -23,7 +23,59 @@ const destination = noun('destination', { modifier: 'marked' });
 const board = noun('board'), preview = noun('preview', { modifier: 'visible' });
 const expectedPosition = noun('position', { modifier: 'expected' });
 const arrival = (subject = actor, place = expectedPosition) => action('reach', { subject, object: place, tense: 'past' });
-const complete = action('confirm', { subject: noun('game'), object: such('level completion'), tense: 'past' });
+const pixelSite = (point: readonly [number, number, ...number[]]) => site(point[0] + 1, point[1] + 1, 'pixel');
+export const completedLevel = (level: number) => action('complete', { subject: such('SIC'), object: reference('level', level), tense: 'past' });
+
+function address(clause: Clause, command: Term): Clause {
+  if (clause.kind === 'test') return { ...clause, prediction: address(clause.prediction, command) };
+  if (clause.kind === 'link') return { ...clause, lead: address(clause.lead, command) };
+  return { ...clause, instrument: command };
+}
+
+/** The planner's command is the method of the test, not a timestamp attached to a claim. */
+function plannedBy(clause: Clause, receipt: DirectionalReturn) {
+  return address(clause, input(receipt.command, receipt.clickPosition));
+}
+
+export function observedBoardClause(receipt: DirectionalReturn, won: boolean): Clause | undefined {
+  if (won) return completedLevel(receipt.fromLevel);
+  const command = input(receipt.command, receipt.clickPosition);
+  if (receipt.gameOver || receipt.restart) return action(receipt.gameOver ? 'end' : 'restore', {
+    subject: noun('game'), object: receipt.gameOver ? reference('level', receipt.fromLevel) : noun('board'), tense: 'past',
+    destination: { preposition: 'after', term: command },
+  });
+  const motion = receipt.nativeCheck?.actorMotion;
+  if (motion) return action('move', { subject: noun('actor', { ink: motion.ink }), tense: 'past',
+    origin: site(motion.from[0] + 1, motion.from[1] + 1),
+    destination: { preposition: 'to', term: site(motion.to[0] + 1, motion.to[1] + 1) } });
+  if (receipt.translation) return action('move', { subject: noun('pattern', { article: 'a' }), tense: 'past',
+    origin: pixelSite(receipt.translation.from), destination: { preposition: 'to', term: pixelSite(receipt.translation.to) } });
+  const transient = receipt.publicResponse?.transient;
+  if (transient) return action('change', { subject: count('pixel', transient.changes.totalPixels), tense: 'past',
+    destination: { preposition: 'on', term: reference('frame', transient.frame) } });
+  const pixels = receipt.changes?.totalPixels;
+  if (pixels === undefined) return;
+  return pixels > 0 ? action('change', { subject: count('pixel', pixels), tense: 'past' })
+    : action('change', { subject: noun('board'), negative: true, tense: 'past', destination: { preposition: 'after', term: command } });
+}
+
+function contactOutcome(receipt: DirectionalReturn, reason: string, moved: Term, position: Term, target?: Term): Clause | undefined {
+  const motion = receipt.manipulation;
+  if (motion && ['target_pattern_displaced_one_cell', 'target_displaced_by_contact', 'crate_displaced_by_contact',
+    'crate_followed_retreating_actor'].includes(reason)) {
+    return action(motion.kind, { subject: noun('actor', { ink: motion.actor.color }), object, tense: 'past',
+      origin: pixelSite(motion.from), destination: { preposition: 'to', term: pixelSite(motion.to) } });
+  }
+  const finding = contactFinding(reason, moved, position);
+  if (!finding || finding.kind !== 'action') return finding;
+  if (reason === 'control_highlight_transferred' && receipt.clickPosition) {
+    return { ...finding, location: pixelSite(receipt.clickPosition) };
+  }
+  if (reason === 'crate_formed_crossing_foothold' && target) return { ...finding, location: target };
+  if (reason === 'aligned_actor_reached_goal') return { ...finding, instrument: input(receipt.command, receipt.clickPosition) };
+  if (reason === 'actor_pattern_at_target_cell' && target) return { ...finding, location: target };
+  return finding;
+}
 const compareLanding = action('match', { subject: noun('landing'), object: preview });
 const checkedLanding = { ...compareLanding, tense: 'past' as const };
 const missed = (subject = actor, place = expectedPosition) => ({ ...arrival(subject, place), negative: true as const });
@@ -37,21 +89,32 @@ export function contactFindingClauses(meaning: NonNullable<ContactFinding['meani
       hypothesis: action('affect', { subject: noun('mark', { ink: meaning.markInk }), object: noun('object', { modifier: 'nearby', plural: true }), tense: 'may' }),
     };
     case 'displacement': return {
-      observed: relate('and', action('move', { subject: noun('object', { ink: meaning.objectInk }), manner: 'one cell', tense: 'past' }),
-        action('appear', { subject: noun('pattern', { article: 'a' }), tense: 'past' })),
+      observed: relate('and', action('move', { subject: noun('object', { ink: meaning.objectInk }), tense: 'past',
+        origin: meaning.from && pixelSite(meaning.from),
+        destination: meaning.to ? { preposition: 'to', term: pixelSite(meaning.to) } : undefined }),
+      action('appear', { subject: noun('pattern', { article: 'a' }), tense: 'past', location: meaning.from && pixelSite(meaning.from) })),
     };
-    case 'appearance': return {
-      observed: action('change', { subject: noun('appearance', { of: object }), tense: 'past' }),
-      hypothesis: action('form', { subject: object, object: noun('foothold', { article: 'a' }), tense: 'may' }),
-    };
+    case 'appearance': {
+      const place = meaning.destination && pixelSite(meaning.destination);
+      return {
+        observed: action('change', { subject: noun('appearance', { of: object }), tense: 'past', location: place }),
+        hypothesis: action('form', { subject: object, object: noun('foothold', { article: 'a' }), tense: 'may', location: place }),
+      };
+    }
     case 'border': return {
       observed: action('border', { subject: count('object', meaning.count, undefined, 'matching'), object: noun('obstacle'), tense: 'past' }),
       hypothesis: check(action('pull', { subject: actor, object: noun('object', { plural: true }), tense: 'can' })),
     };
-    case 'destinations': return {
-      observed: action('show', { subject: board, object: { ...count('mark', 2, undefined, 'matching'), literal: true } }),
-      hypothesis: check(action('occupy', { subject: noun('actor', { modifier: 'both' }), object: noun('destination', { modifier: 'marked', plural: true }), tense: 'can' })),
-    };
+    case 'destinations': {
+      const [first, second] = meaning.sites ?? [];
+      const places = first && (second ? pair(pixelSite(first), pixelSite(second)) : pixelSite(first));
+      const marks = count('mark', meaning.sites?.length ?? 2, undefined, 'matching');
+      return {
+        observed: action('show', { subject: board, object: { ...marks, literal: meaning.sites?.length ? undefined : true }, location: places }),
+        hypothesis: places ? check(action('occupy', { subject: noun('actor', { plural: true }),
+          object: noun('destination', { modifier: 'marked', plural: true }), location: places, tense: 'can' })) : undefined,
+      };
+    }
   }
 }
 
@@ -66,16 +129,17 @@ function pressureFinding(reason: string, plates: number): Clause | undefined {
   if (!measured) return;
   const [, kind, , active, state] = measured;
   const condition = { preposition: 'with' as const, term: count('plate', Number(active), plates, undefined, 'active') };
-  if (state === 'unresolved') return unconfirmed(noun('passage', { modifier: 'open' }));
+  if (state === 'unresolved') return { ...unconfirmed(noun('passage', { modifier: 'open' })), destination: condition };
   if (state === 'closed') return { ...(kind === 'contrast' ? action('close', { subject: passage, tense: 'past' }) : remained('closed')),
     destination: condition };
   return action('open', { subject: passage, tense: 'past', destination: condition });
 }
 
-function contactGoal(plan: NativeResolution | null, reason: string): Clause {
-  const contact = plan?.frameContact, discovery = plan?.explorationTrial;
+function contactGoal(plan: NativeResolution | null, receipt: DirectionalReturn, reason: string): Clause {
+  const contact = plan?.frameContact, discovery = plan?.explorationTrial ?? receipt.explorationTrial;
   const pressure = discovery?.pressure;
-  if (contact) return check(action('enter', { subject: noun('sprite', { modifier: 'highlighted' }), object: markedSquare, tense: 'can' }));
+  if (contact) return check(action('enter', { subject: noun('sprite', { modifier: 'highlighted' }), object: noun('square', { modifier: 'marked', ink: contact.targetColors.length === 1 ? contact.targetColors[0] : undefined }),
+    location: pixelSite(contact.target), tense: 'can' }));
   if (pressure?.kind === 'exit') return action('reach', { object: noun('destination', { modifier: 'marked', plural: true }) });
   if (pressure) return check(action('open', { subject: passage, destination: { preposition: 'with', term: noun('plate', { modifier: 'all' }) } }));
   if (discovery?.alignment?.phase === 'probe' || reason === 'aligned_actor_reached_goal') return check(action('reach', { subject: actor, object: destination, tense: 'can' }));
@@ -84,7 +148,12 @@ function contactGoal(plan: NativeResolution | null, reason: string): Clause {
     case 'test_pull': return check(action('pull', { subject: actor, object, tense: 'can' }));
     case 'test_control_transfer': return action('select', { object: noun('actor', { modifier: 'matching' }) });
     case 'test_crossing': return check(action('cross', { subject: actor, object: noun('region'), tense: 'can' }));
-    default: return check(action('enter', { subject: actor, object: markedSquare, tense: 'can' }));
+    default: {
+      const location = discovery && pixelSite(discovery.target);
+      const enter = action('enter', { subject: actor, object: markedSquare, tense: 'can', location });
+      const displace = action('move', { subject: actor, object: noun('sprite', { modifier: 'visible' }), tense: 'can', location });
+      return check(discovery?.kind === 'test_mark' ? relate('or', enter, displace) : enter);
+    }
   }
 }
 
@@ -127,17 +196,46 @@ function experimentContext(evidence: Evidence | undefined, plan: NativeResolutio
   return { goal: purpose, why, planned, landing, movingActor, holder, effect };
 }
 
+function contextFinding(plan: NativeResolution | null, outcome: NativeOutcome) {
+  const point = plan?.reasoningContext?.destination;
+  return point && outcome.experimentReturn?.effect === 'move_actor'
+    ? arrival(noun('actor', { ink: plan?.reasoningContext?.actorInk }), site(point[0] + 1, point[1] + 1)) : undefined;
+}
+
 export function projectResolutionReasoning(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean): ResolutionReasoning | undefined {
   const observed = receipt.nativeCheck, scope = family(observed?.family ?? plan?.family);
   const evidenceRef = observed?.observationRef;
-  if (!scope || !observed || !evidenceRef?.startsWith(`${receipt.sessionId}:epoch:`)) return;
+  if (!observed || !evidenceRef?.startsWith(`${receipt.sessionId}:epoch:`)) return;
+  if (!scope) {
+    const finding = observedBoardClause(receipt, won);
+    const view = plan?.viewStrategy ?? receipt.decision?.viewStrategy;
+    const information = plan?.informationStrategy ?? receipt.decision?.informationStrategy;
+    const command = input(receipt.command, receipt.clickPosition);
+    const predictedArea = view?.expectedPixels;
+    const alternatives = information?.distinctOutcomes;
+    if (finding && predictedArea != null) return {
+      goal: check(action('reveal', { subject: command, object: count('pixel', predictedArea, undefined, 'new'), tense: 'can' })),
+      finding: observed.viewOutcome?.newPixels != null && !won ? action('reveal', { subject: command,
+        object: count('pixel', observed.viewOutcome.newPixels, undefined, 'new'), tense: 'past' }) : finding,
+      evidenceRef,
+    };
+    if (finding && alternatives != null) return {
+      goal: action('distinguish', { object: count('prediction', alternatives), instrument: command }),
+      finding,
+      evidenceRef,
+    };
+    return;
+  }
   const reason = observed.reason ?? '';
   const evidence = plan?.resolutionEvidence;
+  const complete = completedLevel(receipt.fromLevel);
   if (observed.experimentReturn) {
     const { goal, why, planned, effect, movingActor, landing, holder } = experimentContext(evidence, plan, observed);
     const result = observed.experimentReturn;
+    const comparison = contextFinding(plan, observed);
     const finding = won ? complete : result.reason === 'changed_premise'
       ? action('lose', { subject: noun('transfer', { modifier: 'planned' }), object: preview, tense: 'past' })
+      : result.verdict === 'refuted' && comparison ? { ...comparison, negative: true as const }
       : result.verdict === 'refuted' ? unconfirmed(expectedPosition)
       : result.verdict === 'undecided' ? unconfirmed(noun('pattern', { modifier: 'expected' }))
       : effect === 'select_actor' ? action('select', { subject: noun('highlight'), object: movingActor, tense: 'past' })
@@ -146,25 +244,29 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
       : effect === 'check_separation' && plan?.reasoningContext?.subjectCount === 0
         ? action('disappear', { subject: noun('pattern', { modifier: 'repeated', plural: true }), tense: 'past' })
       : effect === 'check_transfer' ? checkedLanding
-      : effect === 'move_reflector' ? action('move', { subject: reflector, tense: 'past' })
-      : effect === 'move_load' ? action('move', { subject: object, tense: 'past' })
+      : effect === 'move_reflector' ? action('move', { subject: reflector, tense: 'past', location: plan?.reasoningContext?.destination && landing })
+      : effect === 'move_load' ? action('move', { subject: object, tense: 'past', location: plan?.reasoningContext?.destination && landing })
       : effect === 'check_destinations' ? arrival(noun('actor', { modifier: 'both' }), noun('destination', { modifier: 'marked', plural: true }))
       : arrival(movingActor, landing);
-    return { goal, why, expected: planned, finding, decision: result.stop ? result.verdict === 'supported' ? 'end' : 'revise' : 'continue', evidenceRef };
+    return { goal: plannedBy(goal, receipt), why, expected: plannedBy(planned, receipt), finding, decision: result.stop ? result.verdict === 'supported' ? 'end' : 'revise' : 'continue', evidenceRef };
   }
   if (scope === 'contact') {
     const discovery = plan?.explorationTrial ?? receipt.explorationTrial;
-    const movingActor = discovery?.pressure?.ink !== undefined ? noun('actor', { ink: discovery.pressure.ink })
+    const actorInk = receipt.manipulation?.actor.color ?? discovery?.pressure?.ink ?? observed.actorMotion?.ink;
+    const movingActor = actorInk !== undefined ? noun('actor', { ink: actorInk })
       : receipt.clickPosition ? noun('sprite', { modifier: 'matching' }) : actor;
     const step = discovery?.steps[receipt.explorationStep ?? plan?.nextIndex ?? 0];
     const position = step ? site(step.position[0], step.position[1], 'pixel') : expectedPosition;
-    const goal = contactGoal(plan, reason);
-    const why = plan?.frameContact ? action('carry', { subject: noun('sprite', { modifier: 'adjacent' }), object: noun('highlight', { modifier: 'brightest' }) })
+    const goal = plannedBy(contactGoal(plan, receipt, reason), receipt);
+    const target = plan?.frameContact?.target ?? discovery?.target;
+    const place = target && pixelSite(target);
+    const why = plan?.frameContact ? action('carry', { subject: noun('sprite', { modifier: 'adjacent' }), object: noun('highlight', { modifier: 'brightest', ink: plan.frameContact.highlight }), location: pixelSite(plan.frameContact.actor) })
       : discovery?.pressure?.role && discovery.pressure.roleRefs.length ? action(discovery.pressure.role, { subject: movingActor, object, tense: 'can' })
       : discovery?.basis === 'similar_sprite' ? action('share', { subject: noun('sprite', { plural: true }), object: noun('spriteShape', { modifier: 'matching' }) }) : undefined;
     const contact = reason === 'actor_pattern_at_target_cell' ? receipt.contactDiscoveries?.findings[0]?.meaning : undefined;
     const finding = won ? complete : contact?.kind === 'occupation' ? contactFindingClauses(contact).observed : pressureFinding(reason, discovery?.pressure?.plates ?? 0)
-      ?? contactFinding(reason, movingActor, position);
+      ?? contactOutcome(receipt, reason, movingActor, position, reason === 'crate_formed_crossing_foothold'
+        ? discovery?.objectDestination && pixelSite(discovery.objectDestination) : place);
     if (finding) return { goal, why, finding, evidenceRef };
     return;
   }
@@ -183,7 +285,7 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
         : reason === 'paired_landing_and_remote_markers_observed'
       ? relate('and', reached, action('change', { subject: noun('indicator', { plural: true }), tense: 'past' }))
       : observed.matched === true ? reached : missed(moving, landing);
-    return { goal, finding, evidenceRef };
+    return { goal: plannedBy(goal, receipt), finding, evidenceRef };
   }
   const context = plan?.reasoningContext;
   const movingActor = noun('actor', { ink: context?.actorInk });
@@ -213,5 +315,5 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
     : observed.matched === true && context?.destination ? arrival(movingActor, landing)
     : observed.matched === true ? action('change', { subject: board, tense: 'past' })
     : unconfirmed(noun('effect', { modifier: 'expected' }));
-  return { goal, why, ...(context?.destination ? { expected: action('reach', { object: landing }) } : {}), finding, evidenceRef };
+  return { goal: plannedBy(goal, receipt), why, ...(context?.destination ? { expected: action('reach', { object: landing }) } : {}), finding, evidenceRef };
 }

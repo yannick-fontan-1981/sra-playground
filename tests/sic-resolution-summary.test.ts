@@ -10,7 +10,8 @@ import { observeScopedWinningReaction } from '../src/sic/observed-role-completio
 import { chooseSwitchingJump, type JumpTile, type SwitchingScene } from '../src/sic/switching-jump-route.ts';
 import { chooseStagedMarkStep } from '../src/sic/staged-marks.ts';
 import { action, check, count, hasBoundWording, noun, relate, renderSentence, site } from '../src/sic/reasoning-english.ts';
-import { projectResolutionReasoning } from '../src/sic/resolution-reasoning.ts';
+import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
+import { observedBoardClause, projectResolutionReasoning } from '../src/sic/resolution-reasoning.ts';
 import { sicObservedRecoverableSupportRoute, sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
 
 test('the same clause realizes a plan, a measured result, and a causal link', () => {
@@ -34,6 +35,29 @@ test('wording provenance distinguishes a fixed proposition from visibly bound te
   const plates = action('open', { subject: noun('passage'), destination: { preposition: 'with', term: count('plate', 2, 2, undefined, 'active') } });
   assert.equal(hasBoundWording(plates), true);
   assert.equal(hasBoundWording(action('show', { subject: noun('board'), object: { ...count('mark', 2), literal: true } })), false);
+});
+
+test('summary only realizes evidence-bound propositions, even for the same outcome code', () => {
+  const receipt: DirectionalReturn = {
+    sessionId: 'demo', sequence: 5, command: 4, fromLevel: 1, toLevel: 1, changes: null, translation: null, stationary: null,
+    nativeCheck: { family: 'sic_test_opening_sprite_contact', matched: true, reason: 'target_displaced_by_contact',
+      observationRef: 'demo:epoch:1:revision:7:frame:0123456789abcdef' },
+  };
+  const motion = { kind: 'push', from: [1, 2, 3, 4], to: [4, 2, 6, 4],
+    actor: { label: 'Visible pattern', color: 1, position: [1, 2, 3, 4], before: [[1]], after: [[1]] },
+    before: [[2]], after: [[2]], evidence: { before: [[2]], after: [[2]] },
+  } as const;
+  const palette = ['#000000', '#50b848'];
+  const sentence = (value: DirectionalReturn) => resolutionSentence(projectResolutionReasoning(value, null, false)?.finding, palette);
+  assert.equal(sentence(receipt), undefined);
+  assert.equal(sentence({ ...receipt, manipulation: motion }),
+    'The green actor pushed the movable object from pixel (2, 3) to pixel (5, 3).');
+  assert.equal(sentence({ ...receipt, manipulation: { ...motion, to: [10, 2, 12, 4] } }),
+    'The green actor pushed the movable object from pixel (2, 3) to pixel (11, 3).');
+  assert.equal(resolutionSentence(observedBoardClause(receipt, false), palette), undefined);
+  assert.equal(resolutionSentence(observedBoardClause(receipt, true), palette), 'SIC completed level 1.');
+  const pixels = { totalPixels: 14, regionCount: 2, samples: [] };
+  assert.equal(resolutionSentence(observedBoardClause({ ...receipt, changes: pixels }, false), palette), '14 pixels changed.');
 });
 
 test('a paired landing keeps exact return evidence, including an unconfirmed recheck', () => {
