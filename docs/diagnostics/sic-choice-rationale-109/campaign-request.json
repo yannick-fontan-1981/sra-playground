@@ -1,6 +1,12 @@
 {
   "schema": "sic.choice-rationale-request.v1",
   "phases": ["before"],
+  "replayLots": ["04", "06", "12", "21"],
+  "retainedBaseline": {
+    "campaignSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+    "runId": 48218391927,
+    "attempt": 1
+  },
   "baselineSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
-  "purpose": "Capture every baseline decision from L1 before changing the explanation producers. This run does not qualify the final zero-gap objective."
+  "purpose": "Replay the four baseline lots whose instrumentation exceeded the V8 string limit. Keep the identical production baseline, catalogue, original caps and serial L1 routes; retain the other 22 hashed lots from the first campaign. This repairs audit capture and does not qualify the zero-gap objective."
 }

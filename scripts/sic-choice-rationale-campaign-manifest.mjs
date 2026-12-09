@@ -42,6 +42,12 @@ export function createCampaignManifest(baseline = DEFAULT_BASELINE, count = 26) 
   }
   const phases = ['before', 'after'].filter(phase => request.phases.includes(phase))
     .map(phase => phase === 'before' ? 'baseline' : 'candidate');
+  if (request.retainedBaseline) {
+    assert.match(request.retainedBaseline.campaignSha ?? '', /^[0-9a-f]{40}$/, 'retained baseline campaign SHA');
+    assert.match(String(request.retainedBaseline.runId ?? ''), /^[1-9]\d*$/, 'retained baseline workflow run');
+    assert.ok(Number.isSafeInteger(request.retainedBaseline.attempt) && request.retainedBaseline.attempt >= 1,
+      'retained baseline attempt is frozen');
+  }
   const sources = Object.fromEntries(Object.entries(budgetPaths).map(([key, path]) => {
     const bytes = at(sourceSha, path), original = at(baselineSha, path);
     assert.equal(digest(bytes), digest(original), `${path}: original catalogue or budgets changed`);
@@ -80,11 +86,21 @@ export function createCampaignManifest(baseline = DEFAULT_BASELINE, count = 26) 
     lightest.estimateMs += game.estimateMs;
   }
   assert.deepEqual(groups.flatMap(group => group.games).sort(), games.map(game => game.code), 'each game belongs to exactly one lot');
+  const replayLots = request.replayLots ?? groups.map(group => group.label);
+  assert.ok(Array.isArray(replayLots) && replayLots.length && new Set(replayLots).size === replayLots.length,
+    'nonempty explicit replay lot selection');
+  assert.ok(replayLots.every(label => groups.some(group => group.label === label)), 'every selected lot belongs to the frozen partition');
+  if (replayLots.length < groups.length) {
+    assert.deepEqual(phases, ['baseline'], 'partial launches only repair baseline instrumentation');
+    assert.ok(request.retainedBaseline, 'unreplayed baseline lots need a frozen retained reference');
+    assert.ok(!request.baselineCampaignSha, 'partial baseline uses its own inventory plus explicit retained lots');
+  }
   const instrumentationFiles = ['scripts/check-sic-choice-rationale.mjs', 'scripts/sic-choice-rationale-audit.mjs'];
   return {
     schema: 'sic.choice-rationale-campaign.v1',
     generatedAt: new Date().toISOString(), sourceSha, baselineSha,
-    phases, request,
+    phases, request, replayLots,
+    retainedBaseline: request.retainedBaseline ?? null,
     baselineCampaignSha: request.baselineCampaignSha ?? sourceSha,
     baselineRunId: request.baselineRunId ?? null,
     sourceTree: git('rev-parse', `${sourceSha}^{tree}`).toString().trim(),
@@ -107,5 +123,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const manifest = createCampaignManifest(baseline);
   mkdirSync(dirname(resolve(output)), { recursive: true });
   writeFileSync(output, JSON.stringify(manifest, null, 2) + '\n');
-  console.log(JSON.stringify(manifest.groups.map(group => ({ label: group.label, codes: group.games.join(',') }))));
+  console.log(JSON.stringify(manifest.groups.filter(group => manifest.replayLots.includes(group.label))
+    .map(group => ({ label: group.label, codes: group.games.join(',') }))));
 }

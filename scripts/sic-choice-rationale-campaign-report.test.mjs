@@ -1,10 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { addActionAudit, compareTrajectories, countKeys, selectReceiptDirectory, simultaneousLots } from './sic-choice-rationale-campaign-report.mjs';
+import { addActionAudit, baselineLotSource, compareTrajectories, countKeys, selectReceiptDirectory, simultaneousLots } from './sic-choice-rationale-campaign-report.mjs';
 
 test('a missing receipt cannot become a zero-gap result, and attempts are selected before reading their verdicts', () => {
   assert.throws(() => selectReceiptDirectory([], 'lot-', 1), /Missing receipt/);
   assert.equal(selectReceiptDirectory(['lot-1', 'lot-2', 'lot-3', 'lot-junk'], 'lot-', 2), 'lot-2');
+});
+
+test('a repaired baseline uses declared instrumentation per lot without falling back to a successful older attempt', () => {
+  const original = { sourceSha: 'old-audit' };
+  const repaired = { sourceSha: 'streaming-audit', replayLots: ['04', '06', '12', '21'],
+    retainedBaseline: { campaignSha: original.sourceSha, attempt: 1 } };
+  assert.equal(baselineLotSource(repaired, original, '04'), repaired);
+  assert.equal(baselineLotSource(repaired, original, '07'), original);
+  assert.throws(() => baselineLotSource(repaired, null, '07'), /missing declared/);
+  assert.throws(() => baselineLotSource(repaired, { sourceSha: 'different-audit' }, '07'), /retained instrumentation/);
+  assert.throws(() => baselineLotSource(repaired, { ...original, replayLots: ['04'] }, '07'), /did not execute/);
+  assert.throws(() => selectReceiptDirectory(['lot-04-old-audit-attempt-1'], 'lot-04-streaming-audit-attempt-', 1), /Missing receipt/);
 });
 
 test('an action with a listed gap cannot be counted as qualified', () => {

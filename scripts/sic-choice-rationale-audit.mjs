@@ -1,5 +1,5 @@
 /** Read-only, fail-closed audit of the decision facts and the actual Full timeline. */
-import { appendFileSync, readFileSync, existsSync } from 'node:fs';
+import { appendFileSync, readFileSync, existsSync, openSync, readSync, closeSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { ResolutionHistory } from '../src/sic/resolution-summary.ts';
 import { readNativeResolution, readRecordedResolutionReturns, readResolutionStop, captureDecisionSprites } from '../src/sic/native-resolution.ts';
@@ -47,11 +47,11 @@ function primitiveFacts(value, depth = 0) {
 export function auditChoice({ step, decision, rawChoice, decisionRef, knownEvidence = new Set(), palette = [],
   reviewedCriteria = reviewedChoiceCriteria, projectionError, acquired = true, allMissingMessage = false }) {
   const reasons = [];
-  const render = clause => { try { return resolutionSentence(clause, palette); }
+  const choice = decision?.resolutionEvidence?.choice ?? decision?.choice;
+  const render = clause => { try { return resolutionSentence(clause, palette, choice); }
     catch (error) { projectionError ??= String(error); return undefined; } };
   const plan = render(step?.reasoning?.goal);
   const why = render(step?.reasoning?.why);
-  const choice = decision?.resolutionEvidence?.choice ?? decision?.choice;
   const sourceChoice = choice ?? rawChoice;
   const currentRef = choice?.capturedAt?.observationRef ?? decisionRef;
   const current = parseObservationRef(currentRef);
@@ -252,21 +252,72 @@ export class ChoiceRationaleRecorder {
   }
 }
 
-/** Recover a complete denominator even when the watchdog killed the child mid-prefix. */
-export function finishAuditJournal(journalPath, detailsPath, code, result) {
-  const events = existsSync(journalPath) ? readFileSync(journalPath, 'utf8').trim().split('\n').filter(Boolean).map(line => JSON.parse(line)) : [];
-  const selected = events.filter(event => event.code === code);
-  const executed = new Map(), acquired = new Map(), final = new Map();
-  for (const event of selected) {
-    if (event.kind === 'executed') executed.set(event.sequence, event);
-    if (event.kind === 'acquired') acquired.set(event.sequence, event);
-    if (event.kind === 'action') final.set(event.sequence, event);
+/** Bounded-memory journal scan. Positions are byte offsets, including UTF-8 text. */
+export function* readAuditJournal(journalPath, { startOffset = 0, chunkBytes = 1024 * 1024 } = {}) {
+  if (!existsSync(journalPath)) return;
+  if (!Number.isSafeInteger(startOffset) || startOffset < 0 || !Number.isSafeInteger(chunkBytes) || chunkBytes < 1)
+    throw new TypeError('Invalid journal scan bounds');
+  const fd = openSync(journalPath, 'r'), buffer = Buffer.allocUnsafe(chunkBytes);
+  let position = startOffset, lineStart = startOffset, parts = [];
+  try {
+    for (;;) {
+      const bytes = readSync(fd, buffer, 0, buffer.length, position);
+      if (!bytes) break;
+      let from = 0, newline;
+      while ((newline = buffer.indexOf(10, from)) >= 0 && newline < bytes) {
+        const tail = buffer.subarray(from, newline), line = parts.length ? Buffer.concat([...parts, tail]) : tail;
+        const length = position + newline + 1 - lineStart;
+        if (line.length) yield { offset: lineStart, length, event: JSON.parse(line.toString('utf8')) };
+        parts = []; from = newline + 1; lineStart = position + from;
+      }
+      if (from < bytes) parts.push(Buffer.from(buffer.subarray(from, bytes)));
+      position += bytes;
+    }
+    if (parts.length) {
+      const line = Buffer.concat(parts);
+      try { yield { offset: lineStart, length: position - lineStart, event: JSON.parse(line.toString('utf8')) }; }
+      catch (error) { yield { offset: lineStart, length: position - lineStart, error: String(error), truncated: true }; }
+    }
+  } finally { closeSync(fd); }
+}
+
+function readIndexedEvent(fd, { offset, length }) {
+  const buffer = Buffer.allocUnsafe(length);
+  let done = 0;
+  while (done < length) {
+    const bytes = readSync(fd, buffer, done, length - done, offset + done);
+    if (!bytes) throw new Error('Audit journal changed during reduction');
+    done += bytes;
   }
-  const rows = [];
-  for (const [sequence, execution] of executed) {
-    let row = final.get(sequence);
+  return JSON.parse(buffer.toString('utf8'));
+}
+
+/** Recover a complete denominator even when the watchdog killed the child mid-prefix.
+ * Index offsets only: even a multi-gigabyte lot keeps at most one action in memory.
+ */
+export function finishAuditJournal(journalPath, detailsPath, code, result, options = {}) {
+  const executed = new Map(), acquired = new Map(), final = new Map();
+  const others = [], issues = []; let last;
+  for (const entry of readAuditJournal(journalPath, options)) {
+    if (entry.error) { issues.push({ offset: entry.offset, length: entry.length, error: entry.error }); continue; }
+    const { event } = entry;
+    if ((event.code ?? event.game) !== code) continue;
+    const index = { offset: entry.offset, length: entry.length };
+    if (event.kind === 'executed') executed.set(event.sequence, index);
+    if (event.kind === 'acquired') acquired.set(event.sequence, index);
+    if (event.kind === 'action') final.set(event.sequence, index);
+    if (['recovery','stop','projection-error'].includes(event.kind)) others.push(index);
+    if (event.kind === 'audit-summary') last = event;
+  }
+  const rows = []; let recoveryEvents = 0, recoveryGaps = 0;
+  const fd = existsSync(journalPath) ? openSync(journalPath, 'r') : null;
+  try {
+  for (const [sequence, index] of executed) {
+    const finalIndex = final.get(sequence);
+    let row = finalIndex ? readIndexedEvent(fd, finalIndex) : null;
     if (!row) {
-      const returned = acquired.get(sequence);
+      const execution = readIndexedEvent(fd, index), returnedIndex = acquired.get(sequence);
+      const returned = returnedIndex ? readIndexedEvent(fd, returnedIndex) : null;
       const audit = auditChoice({ decision: execution.decision, rawChoice: execution.rawChoice,
         decisionRef: execution.decisionRef, knownEvidence: new Set(execution.knownEvidence),
         palette: execution.before.palette ?? [], acquired: Boolean(returned), projectionError: execution.projectionError, allMissingMessage: messageForAllMissing });
@@ -275,17 +326,24 @@ export function finishAuditJournal(journalPath, detailsPath, code, result) {
         acquiredState: returned?.acquiredState, publicBefore: execution.before, publicAfter: execution.after,
         family: execution.decision?.family ?? null, audit };
     }
-    rows.push(row);
+    rows.push({ kind: 'action', audit: row.audit });
     appendFileSync(detailsPath, JSON.stringify(row) + '\n');
   }
-  const others = selected.filter(event => ['recovery','stop','projection-error'].includes(event.kind));
-  for (const event of others) appendFileSync(detailsPath, JSON.stringify(event) + '\n');
-  const last = selected.findLast(event => event.kind === 'audit-summary');
+  for (const index of others) {
+    const event = readIndexedEvent(fd, index);
+    if (event.kind === 'recovery') { recoveryEvents++; recoveryGaps += Number(!event.audit?.qualified); }
+    appendFileSync(detailsPath, JSON.stringify(event) + '\n');
+  }
+  } finally { if (fd !== null) closeSync(fd); }
   const rationaleAudit = last?.rationaleAudit ?? { ...summarizeAudits(rows),
-    operations: rows.length + others.filter(event => event.kind === 'recovery').length,
-    recoveryEvents: others.filter(event => event.kind === 'recovery').length,
-    recoveryGaps: others.filter(event => event.kind === 'recovery' && !event.audit?.qualified).length,
+    operations: rows.length + recoveryEvents, recoveryEvents, recoveryGaps,
     coverageComplete: false, timelineActions: null };
+  if (issues.length) {
+    rationaleAudit.coverageComplete = false;
+    rationaleAudit.journalIssues = issues;
+    appendFileSync(detailsPath, JSON.stringify({ schema: 'sic.choice-audit.v1', code, game: code, kind: 'projection-error',
+      error: 'incomplete_journal_record', issues, audit: { qualified: false, status: 'gap' } }) + '\n');
+  }
   const summary = { schema: 'sic.choice-audit.v1', code, game: code, kind: 'audit-summary', rationaleAudit,
     interrupted: !last, reason: result.reason ?? null, eventTrace: last?.eventTrace ?? null };
   appendFileSync(detailsPath, JSON.stringify(summary) + '\n');

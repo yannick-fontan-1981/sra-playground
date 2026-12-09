@@ -1,3 +1,4 @@
+import { linePlacementRationale } from './choice-structure-rationales.ts';
 import { cellPatchCenter, cellPatchChanges, measureCellPatchFields, projectCellPatch,
   type CellPatchGeometry } from '../logos-engine/v6-cell-patch-observation.ts';
 import { lineWindows, NativeLineSearchDomainError, NativeLineSearchWorkBoundError, searchLines } from '../logos-engine/v6-supported-lines.ts';
@@ -23,7 +24,7 @@ type Training = { epoch: number; fields: Field[]; model: Marks | null };
 type Witness = { epoch: number; model: Marks; boundary: string; shape?: readonly number[] };
 type FieldStart = { geometry: CellPatchGeometry; initial: string };
 type Local = { epoch: number; geometry: CellPatchGeometry; initial: string; tried: Record<string, number>; stopped: boolean;
-  model?: Marks; needsConfirmation?: boolean; earlierFields?: FieldStart[];
+  model?: Marks; needsConfirmation?: boolean; earlierFields?: FieldStart[]; trialRefs?: Record<string, string[]>;
   returnedToStart?: { ref: string; restoredOrigin: readonly number[] } };
 type Proposal = NativeProposal & { local: Local; model: Marks; field: Field; point: NativePoint; trial: string; needId: string; witnessReply: boolean };
 const encode = (grid: readonly string[][]) => JSON.stringify(grid);
@@ -318,7 +319,7 @@ export function createSicObservedLinePlacement(): NativeFamily<Proposal> {
       const strategy = state.needsConfirmation ? 'verify_resized_marks' : selected.immediate_goal ? 'complete_observed_line'
         : selected !== ranked[0] ? 'contrast_equivalent_line_preparation' : 'prepare_line_against_response';
       const label = observedLineStrategies[strategy], ref = observation.observation_ref, parent = 'G_official_completion';
-      const evidence: [string, ...string[]] = [ref, ...new Set([memory.boundary, ...model.refs].filter(item => item !== ref))];
+      const evidence: [string, ...string[]] = [ref, ...new Set([memory.boundary, ...model.refs, ...ranked.flatMap(candidate => state.trialRefs?.[trialKey(candidate.point)] ?? [])].filter(item => item !== ref))];
       const [x, y] = cellPatchCenter(field.geometry, point) as [number, number];
       const action = { action_ref: 'ACTION6', data: { x, y } }, actions = [action];
       const binding = await ObservedInputDomain.makeLocusWitness(observation, rows, [x, y], { reason: label, evidence });
@@ -340,6 +341,12 @@ export function createSicObservedLinePlacement(): NativeFamily<Proposal> {
           || !state.needsConfirmation && tied.length === 1 && !!selected.strongest_reply,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, point_binding: binding, expected_after: null, resolutionExplanation: {
+          choice: linePlacementRationale({ selected: { point, value: selected.value, attempts: attempts(point), windows: selected.geometric_windows },
+            candidates: ranked.map(candidate => ({ point: candidate.point, value: candidate.value, attempts: attempts(candidate.point), windows: candidate.geometric_windows })),
+            immediate: selected.immediate_goal, ownLineLength: lineThrough(field, point, model.own)?.length ?? 0,
+            blocks: completesLine(field, point, model.other), vacant: count, lineLength: length, needsConfirmation: !!state.needsConfirmation,
+            strongestReply: selected.strongest_reply, replyForecast: selected.reply_forecast, restoredRef: revision?.observationRef,
+            grid: field.grid, markRoles: model }, revision ? [...new Set([...evidence, revision.observationRef])] : evidence),
           why: placementReason(field, model, selected, ranked[0]!, tied, state, attempts, fillsGrid), evidence, ...comparison,
           expected: selected.immediate_goal ? 'Look for the clicked square completing the line and check whether the game advances.'
             : fillsGrid ? `Check the controlled mark at ${cellLocation(point)} and whether a new grid appears when this one fills.`
@@ -389,7 +396,8 @@ export function createSicObservedLinePlacement(): NativeFamily<Proposal> {
         ...(matched === null ? { returnedToStart: {
           ref: after.observation_ref, restoredOrigin: (next?.field.geometry ?? proposal.field.geometry).origin,
         } } : {}),
-        tried: { ...tried, [proposal.trial]: (tried[proposal.trial] ?? 0) + 1 } };
+        tried: { ...tried, [proposal.trial]: (tried[proposal.trial] ?? 0) + 1 },
+        trialRefs: { ...state.trialRefs, [proposal.trial]: [...(state.trialRefs?.[proposal.trial] ?? []), after.observation_ref] } };
       if (next) {
         const earlierFields = (state.earlierFields ?? []).filter(item => independentField(item.geometry, next.field.geometry));
         local = { ...local, geometry: next.field.geometry, initial: encode(next.field.grid), model: next.roles,

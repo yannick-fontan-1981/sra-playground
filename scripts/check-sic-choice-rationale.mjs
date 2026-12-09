@@ -9,12 +9,24 @@ import {resolve} from 'node:path';
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { dirname, basename } from 'node:path';
 import { ChoiceRationaleRecorder, finishAuditJournal } from './sic-choice-rationale-audit.mjs';
 import { historicalReplayReferences, replayCampaignBudgets } from './sic-replay-budgets.mjs';
 import { superviseSicReplay } from './sic-replay-watchdog.mjs';
 const replayChild=process.env.SIC_REPLAY_CHILD==='1' && typeof process.send==='function';
+function sourceIdentity() {
+  const sourceSha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+  const sourceDirty=execFileSync('git',['status','--porcelain'],{encoding:'utf8'}).trim().length>0;
+  const files=execFileSync('git',['ls-files','-z','--cached','--others','--exclude-standard','--','src','scripts','package.json','package-lock.json'],{encoding:'utf8'}).split('\0').filter(Boolean);
+  const hash=createHash('sha256');
+  for(const file of [...new Set(files)].sort()) {
+    hash.update(file+'\0');
+    try { hash.update(readFileSync(file)); } catch(error) { if(error.code!=='ENOENT')throw error;hash.update('<deleted>'); }
+    hash.update('\0');
+  }
+  return {sourceSha,sourceDirty,sourceTreeFingerprint:hash.digest('hex')};
+}
 const load=file=>import(pathToFileURL(resolve(file)));
 const pinned=resolve('reference/v6/786dcf51ca57773d8e3a8948ce9ea3655e7baf8e/source/agents/yf_arc3_v6');
 const json=async file=>JSON.parse(await readFile(resolve(pinned,file),'utf8'));
@@ -61,7 +73,7 @@ async function run(code,requestedTarget,parallelWorkers) {
   const recoveries = { reset: 0, undo: 0 };
   const trajectory=createHash('sha256');
   const start=performance.now();
-  const sourceSha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+  const source=sourceIdentity(), {sourceSha}=source;
   const instrumentationSha=process.env.SIC_CHOICE_RATIONALE_INSTRUMENTATION_SHA??sourceSha;
   const audit=new ChoiceRationaleRecorder({code,sourceSha,instrumentationSha,journalPath:process.argv[4]+'.audit-events.jsonl'});
   const agent=new BrowserV6Agent({transport,targetLevels:target,levelBudgets,parallelWorkers,
@@ -107,7 +119,7 @@ async function run(code,requestedTarget,parallelWorkers) {
     }
     const wall=performance.now()-start;
     const snapshot=agent.snapshot;
-    return {code,sourceSha,instrumentationSha,startLevel:1,target,mode,parallelWorkers,wallMs:Math.round(wall),...audit.finalize(snapshot),recoveries,resumes,gaps:{continued:metric(continuedGaps),boundary:metric(boundaryGaps)},series:[...series.values()].filter(n=>n>1),pathKinds:[...series].filter(([,n])=>n>1).map(([id,n])=>({length:n,type:[...pathKinds.get(id)].sort().join("+")})),effects,decisions:Object.fromEntries(decisions),usage:Object.fromEntries(usage),actions:snapshot.actionCount,levels:board.levelsCompleted,reason:snapshot.reason,status:snapshot.status,
+    return {code,...source,instrumentationSha,startLevel:1,target,mode,parallelWorkers,wallMs:Math.round(wall),...audit.finalize(snapshot),recoveries,resumes,gaps:{continued:metric(continuedGaps),boundary:metric(boundaryGaps)},series:[...series.values()].filter(n=>n>1),pathKinds:[...series].filter(([,n])=>n>1).map(([id,n])=>({length:n,type:[...pathKinds.get(id)].sort().join("+")})),effects,decisions:Object.fromEntries(decisions),usage:Object.fromEntries(usage),actions:snapshot.actionCount,levels:board.levelsCompleted,reason:snapshot.reason,status:snapshot.status,
       ...(snapshot.status==='error'?{message:snapshot.message}:{}),authority:snapshot.sicActionCoverage?.sicOnly??0,solverFamilies:snapshot.coverage?.registeredFamilies.length,
       levelStats,
       ...(board.levelsCompleted < target ? { terminalDecisions: snapshot.trace
@@ -138,13 +150,15 @@ if (replayChild) {
   process.send({ kind:'result', result }, () => process.disconnect());
 } else for (const code of codes) {
   console.log(JSON.stringify({game:code,target,status:'started'}));
+  const journalPath=process.argv[4]+'.audit-events.jsonl';
+  const journalStart=existsSync(journalPath)?statSync(journalPath).size:0;
   const result=await superviseSicReplay(fileURLToPath(import.meta.url),[code,...process.argv.slice(3)],code);
   if(result.levelStats?.length) {
     await appendFile(process.argv[4]+'.levels',result.levelStats.map(level=>JSON.stringify({code,level})).join('\n')+'\n');
   }
-  const audit=finishAuditJournal(process.argv[4]+'.audit-events.jsonl',process.argv[4]+'.audit.jsonl',code,result);
+  const audit=finishAuditJournal(journalPath,process.argv[4]+'.audit.jsonl',code,result,{startOffset:journalStart});
   await appendFile(process.argv[4],JSON.stringify({...result,...audit,startLevel:1,mode,parallelWorkers,
-    sourceSha:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+    ...sourceIdentity(),
     instrumentationSha:process.env.SIC_CHOICE_RATIONALE_INSTRUMENTATION_SHA??execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
     detailsPath:basename(process.argv[4])+'.audit.jsonl',eventsPath:basename(process.argv[4])+'.audit-events.jsonl'})+'\n');
 }

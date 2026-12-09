@@ -1,3 +1,4 @@
+import { markerChoiceRationale, type MarkerChoiceFacts } from './choice-structure-rationales.ts';
 import {
   acquireConstellation, constellationAgreement, constellationBodyPixels, constellationCursorAt, constellationFocus,
   constellationJointGoal, constellationMaterial, constellationMechanicalPoseOptions, constellationMinus, constellationOutside,
@@ -36,7 +37,7 @@ const phaseLabels = {
 type MarkerAssignment = { ink: number; sites: readonly Point[] };
 type Step = { action: NativeCommand; cursor: Point; mode: 'acquire' | 'calibrate' | 'cycle' | 'move';
   poses?: readonly Point[]; expected_after: readonly Point[] | null; acquisition_focus_projection?: Point; unobserved_support_pixels?: number;
-  materialContact?: MaterialContact; oppositeUnmeasured?: true; markerAssignment?: MarkerAssignment };
+  materialContact?: MaterialContact; oppositeUnmeasured?: true; markerAssignment?: MarkerAssignment; acquisitionCandidates?: MarkerChoiceFacts['acquisitionCandidates'] };
 type PlacementExplanation = { pose: Point; markers: number; color: string; assignment: MarkerAssignment };
 type RigidProposal = NativeProposal & { steps: readonly Step[]; measured: NativeRecord; count: number; needId: string; dismissedContacts?: readonly string[] };
 type Proposal = RigidProposal | StopProposal;
@@ -197,12 +198,13 @@ export function nextMarkerProbe(measured: ConstellationEvidence, rows: NativeRow
       if (!inputs.includes(input) || !untried(input) || constellationOutside(new PointSet([point]), model).size
         || measured.bodies.some((body, i) => constellationBodyPixels(body, measured.poses[i]!).has(point))) return [];
       const independent = offsets.some(offset => vector[0] * offset[1] !== vector[1] * offset[0]);
-      return [{ input, point, rank: 4 * contactRisk(point) + 2 * Number(!independent) + Number(rows[y]![x] !== model.background) }];
+      const risk = contactRisk(point), backgroundMatching = rows[y]![x] === model.background;
+      return [{ input, point, rank: 4 * risk + 2 * Number(!independent) + Number(!backgroundMatching), risk, independent, backgroundMatching }];
     });
     candidates.sort((a, b) => a.rank - b.rank);
     const choice = candidates[0];
     return choice ? { action: command(choice.input), cursor, mode: 'acquire', expected_after: null,
-      acquisition_focus_projection: choice.point } : null;
+      acquisition_focus_projection: choice.point, acquisitionCandidates: candidates } : null;
   }
   if (measured.motion.size < 4) {
     const vectors = [...measured.motion.values()];
@@ -332,6 +334,7 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
       let step: Step | null = null;
       const route: Step[] = [];
       const comparisons: (ReturnType<typeof describeMarkerRouteStarts> | null)[] = [];
+      const choiceComparisons: Pick<MarkerChoiceFacts, 'routeCommands' | 'routeStarts' | 'reducingCommands'>[] = [];
       let destination: NativeBox | null = null;
       let finalPlacement: NativeBox | null = null;
       let colorSource: NativeBox | undefined;
@@ -362,6 +365,7 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
             step = { action: command(next.key), cursor, mode: 'move', poses: measured.poses,
               expected_after: poses, ...(next.contact ? { materialContact: next.contact } : {}) };
             comparisons.push(describeMarkerRouteStarts(next.routeStarts, next.key, next.commands));
+            choiceComparisons.push({ routeCommands: next.commands, routeStarts: next.routeStarts });
           }
         } else {
           const quantum = [...measured.motion.values()].flat().reduce((result, value) => gcd(result, Math.abs(value)), 0);
@@ -389,6 +393,7 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
               const hidden = constellationOutside(constellationBodyPixels(measured.bodies[active]!, next[active]!), model).size;
               if (hidden && route.length) break;
               route.push({ action: command(move[0]), cursor: at, mode: 'move', poses, expected_after: next, unobserved_support_pixels: hidden });
+              choiceComparisons.push({ reducingCommands: moves.map(([key]) => key) });
               const direction = addressedCommandLabel(move[0]) ?? move[0];
               comparisons.push(moves.length > 1 ? {
                 why: `${direction} is the first measured command that moves this piece closer to its assigned placement.`,
@@ -426,7 +431,15 @@ export function createSicVerifyMarkerPlacement(): NativeFamily<Proposal> {
       const focusColor = colorName(model.focus_color, observation.palette ?? []);
       return { status: 'proposed', kind: verifyMarkerPlacementId, actions,
         steps: steps.map((leg, index) => {
-          const explanation = explainMarkerStep(leg, active, placement, colorSource, measured.selector === leg.action.action_ref, focusColor, evidence);
+          const explanation = { ...explainMarkerStep(leg, active, placement, colorSource, measured.selector === leg.action.action_ref, focusColor, evidence),
+            choice: markerChoiceRationale({ mode: leg.mode, command: leg.action.action_ref, active, cursor: leg.cursor,
+              knownSelector: measured.selector === leg.action.action_ref, complete: measured.complete, acquisitionProjection: leg.acquisition_focus_projection,
+              oppositeUnmeasured: !!leg.oppositeUnmeasured, contact: leg.materialContact ? { expected: leg.materialContact.expected, color: leg.materialContact.region.color, box: leg.materialContact.region.box } : undefined,
+              source: colorSource, placement: placement ? { pose: placement.pose, markers: placement.markers, ink: placement.assignment.ink } : undefined,
+              from: active === null ? undefined : leg.poses?.[active] ?? leg.cursor, next: active === null ? undefined : leg.expected_after?.[active],
+              acquiredControls: [...measured.motion], unmeasured: keys.filter(key => !measured.motion.has(key) && key !== measured.selector
+                && !measured.tried.has(JSON.stringify([key, leg.cursor]))), assignment: placement?.assignment, acquisitionCandidates: leg.acquisitionCandidates,
+              ...choiceComparisons[index] }, evidence) };
           const compared = comparisons[index];
           return { ...leg, ...(placement ? { markerAssignment: placement.assignment } : {}), resolutionExplanation: compared ? { ...explanation, why: `${explanation.why} ${compared.why}`,
             ...(compared.alternatives.length ? { alternatives: compared.alternatives } : {}) } : explanation };

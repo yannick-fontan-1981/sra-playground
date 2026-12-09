@@ -1,3 +1,4 @@
+import { facetGrowthRationale } from './choice-structure-rationales.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { facetBox, facetInside, facetProject, facetShape, type FacetProjection } from '../logos-engine/v6-facet-examples-geometry.ts';
 import { acquireFacetSeed, facetCompoundPlan, type FacetCompoundCache, type FacetCompoundConfiguration,
@@ -31,7 +32,7 @@ const graph = compileStrategyGraph({ id: 'extend_visible_form_toward_reference',
     repeat_verified_side_extension: [{ fact: 'knownSide', expected: true, label: 'The visible result confirmed the previous use of this side' }],
   },
 }, ['empty', 'newTop', 'repeat', 'side', 'knownSide']);
-type State = { scope: string; count: number; stopped: boolean; rise: number | null; evidence: string[]; ports?: number[] };
+type State = { scope: string; count: number; stopped: boolean; rise: number | null; evidence: string[]; ports?: number[]; portRefs?: Record<number, string> };
 type Proposal = NativeProposal & { projection: FacetProjection; local: State; needId: string };
 const compoundSearch: FacetCompoundConfiguration = {
   maximum_units: 5,
@@ -155,7 +156,7 @@ export function createSicFacetGrowth(family = facetGrowthId, transferObservedFac
       const knownSide = side && !!local.ports?.includes(port);
       const repeat = !empty && !side && (local.rise !== null || !!projection.compound);
       const [x, y] = projection.offer.point, command = { action_ref: 'ACTION6', data: { x, y } };
-      const ref = observation.observation_ref, evidence: [string, ...string[]] = [ref, ...local.evidence.filter(value => value !== ref)];
+      const ref = observation.observation_ref, evidence: [string, ...string[]] = [ref, ...new Set([...local.evidence, ...(local.portRefs?.[port] ? [local.portRefs[port]!] : [])].filter(value => value !== ref))];
       const { selected, entries } = resolveStrategyGraph({ graph, mode: 'active', facts: {
         empty: { value: empty, evidence }, newTop: { value: !empty && !repeat && !side, evidence }, repeat: { value: repeat, evidence },
         side: { value: side && !knownSide, evidence }, knownSide: { value: knownSide, evidence },
@@ -198,7 +199,9 @@ export function createSicFacetGrowth(family = facetGrowthId, transferObservedFac
       } : undefined;
       return { status: 'proposed', kind: family, actions, local, projection, needId: need.id,
         steps: [{ action: command, expected_after: null, point_binding: binding,
-          ...(explanation ? { resolutionExplanation: explanation } : {}) }],
+          resolutionExplanation: { ...explanation, choice: facetGrowthRationale({ strategy, compound: !!compound, empty, side, knownSide, covered: !!covered,
+            rise, remainingUnits, prefix: current, destination, placements: destinations, reference: projection.reference_parts,
+            example: projection.example_box, support: projection.offer.support }, evidence) } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Match the proportions of the separate reference', mode: repeat || knownSide ? 'solving' : 'exploration',
           situation: repeat && local.rise !== null ? `The previous click raised the top by ${local.rise} pixels, with both sides extending upward.` : label,
@@ -245,6 +248,7 @@ export function createSicFacetGrowth(family = facetGrowthId, transferObservedFac
         const port = projection.offer.support.palette_value;
         state = { ...local, count: local.count + 1, stopped: !confirmed,
           ports: confirmed ? [...new Set([...(local.ports ?? []), port])] : local.ports ?? [],
+          ...(confirmed ? { portRefs: { ...local.portRefs, [port]: after.observation_ref } } : {}),
           evidence: [...local.evidence.slice(-5), after.observation_ref] };
         const seed = confirmed ? compoundSeedFocus(projection) : undefined;
         if (seed) {

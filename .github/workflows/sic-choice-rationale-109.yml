@@ -19,6 +19,8 @@ jobs:
       matrix: ${{ steps.inventory.outputs.matrix }}
       baseline_run_id: ${{ steps.inventory.outputs.baseline_run_id }}
       baseline_campaign_sha: ${{ steps.inventory.outputs.baseline_campaign_sha }}
+      retained_baseline_run_id: ${{ steps.inventory.outputs.retained_baseline_run_id }}
+      retained_baseline_campaign_sha: ${{ steps.inventory.outputs.retained_baseline_campaign_sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,6 +40,8 @@ jobs:
           const manifest = JSON.parse(readFileSync('qualification/manifest.json'));
           console.log('baseline_run_id=' + (manifest.baselineRunId ?? ''));
           console.log('baseline_campaign_sha=' + manifest.baselineCampaignSha);
+          console.log('retained_baseline_run_id=' + (manifest.retainedBaseline?.runId ?? ''));
+          console.log('retained_baseline_campaign_sha=' + (manifest.retainedBaseline?.campaignSha ?? ''));
           NODE
       - uses: actions/upload-artifact@v4
         with:
@@ -111,6 +115,13 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: ${{ needs.inventory.outputs.baseline_run_id }}
           pattern: choice-rationale-*-${{ needs.inventory.outputs.baseline_campaign_sha }}-attempt-*
+          path: parts
+      - uses: actions/download-artifact@v4
+        if: ${{ needs.inventory.outputs.retained_baseline_run_id != '' }}
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ needs.inventory.outputs.retained_baseline_run_id }}
+          pattern: choice-rationale-*-${{ needs.inventory.outputs.retained_baseline_campaign_sha }}-attempt-*
           path: parts
       - name: Verify every receipt and report all gaps
         run: |

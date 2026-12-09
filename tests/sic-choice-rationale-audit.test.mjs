@@ -3,7 +3,7 @@ import test from 'node:test';
 import { mkdtempSync, readFileSync, rmSync, appendFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { auditChoice, summarizeAudits, finishAuditJournal, ChoiceRationaleRecorder } from '../scripts/sic-choice-rationale-audit.mjs';
+import { auditChoice, summarizeAudits, finishAuditJournal, readAuditJournal, ChoiceRationaleRecorder } from '../scripts/sic-choice-rationale-audit.mjs';
 import { action, noun, site, relate, reference } from '../src/sic/reasoning-english.ts';
 
 const current = 'trial:epoch:2:revision:8:frame:current';
@@ -95,6 +95,47 @@ test('a watchdog interruption preserves the last executed action and counts its 
     assert.ok(rows[0].audit.reasons.includes('campaign_ended_before_final_summary'));
     assert.equal(result.rationaleAudit.coverageComplete, false);
     assert.equal(result.rationaleAudit.actions, 1);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('journal reduction streams split UTF-8 records and skips earlier game bytes', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'sic-choice-stream-'));
+  try {
+    const journal = join(dir, 'events.jsonl'), details = join(dir, 'details.jsonl');
+    const earlierGame = JSON.stringify({ code: 'PREVIOUS', kind: 'executed', sequence: 1, text: 'é'.repeat(40) }) + '\n';
+    appendFileSync(journal, earlierGame);
+    const startOffset = Buffer.byteLength(earlierGame);
+    const execution = { code: 'CURRENT', kind: 'executed', sequence: 2, decisionRef: current, knownEvidence: [older],
+      decision: fixture().decision, command: { id: 4 }, before: { palette: [] }, after: { state: 'NOT_FINISHED' }, text: 'é'.repeat(40) };
+    appendFileSync(journal, JSON.stringify(execution) + '\n');
+    appendFileSync(journal, JSON.stringify({ code: 'CURRENT', kind: 'action', sequence: 2, audit: { qualified: false, missingWhy: true }, text: '🧩' }) + '\n');
+    const scan = [...readAuditJournal(journal, { startOffset, chunkBytes: 7 })];
+    assert.equal(scan.length, 2);
+    assert.equal(scan[0].offset, startOffset);
+    assert.equal(scan[0].event.text, execution.text);
+    assert.equal(scan[1].event.text, '🧩');
+    const reduced = finishAuditJournal(journal, details, 'CURRENT', { reason: 'stop' }, { startOffset, chunkBytes: 7 });
+    const rows = readFileSync(details, 'utf8').trim().split('\n').map(JSON.parse);
+    assert.equal(rows.filter(row => row.kind === 'action').length, 1);
+    assert.equal(rows[0].text, '🧩');
+    assert.equal(reduced.rationaleAudit.actions, 1);
+    assert.equal(reduced.rationaleAudit.missingWhy, 1);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('a partial last journal write remains an explicit coverage gap', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'sic-choice-truncated-'));
+  try {
+    const journal = join(dir, 'events.jsonl'), details = join(dir, 'details.jsonl');
+    appendFileSync(journal, JSON.stringify({ code: 'TEST', kind: 'audit-summary', rationaleAudit: { actions: 0, coverageComplete: true } }) + '\n');
+    appendFileSync(journal, '{"code":"TEST","kind":"executed"');
+    const reduced = finishAuditJournal(journal, details, 'TEST', {});
+    assert.equal(reduced.rationaleAudit.coverageComplete, false);
+    assert.equal(reduced.rationaleAudit.journalIssues.length, 1);
+    const rows = readFileSync(details, 'utf8').trim().split('\n').map(JSON.parse);
+    assert.equal(rows[0].kind, 'projection-error');
+    assert.equal(rows[0].error, 'incomplete_journal_record');
+    assert.equal(rows[0].audit.qualified, false);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 

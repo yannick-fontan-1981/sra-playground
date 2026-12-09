@@ -1,3 +1,4 @@
+import { legendRecolorChoice } from './choice-visual-rationales.ts';
 import { measure } from '../logos-engine/v6-topological-recolor-geometry.ts';
 import { isJsonObject } from '../logos-engine/canonical.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -142,6 +143,9 @@ export function createSicLegendRecolor(family = legendRecolorId): NativeFamily<P
       const remainingRegions = unfinished.length === 1 ? 'This is the last region still needing its example color.'
         : `${unfinished.length} regions still need their example colors.`;
       const explanation = {
+        choice: legendRecolorChoice({ relation: body.relation_kind, pockets: body.pocket_count ?? null,
+          partialTopology: !!body.partial_topology, target: body.target, active, selecting,
+          shellPriority: shells.length > 0, unfinished: unfinished.length, pending: pending.length }, evidence),
         why: selecting ? `${topology} The example uses ${pigment} here, so select that swatch before painting.`
           : `${topology} The selected ${pigment} matches that example. ${remainingRegions}`,
         expected: selecting ? `Check whether the ${pigment} swatch gains the selection border while the field stays in place.`

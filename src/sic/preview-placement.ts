@@ -1,3 +1,4 @@
+import { previewPlacementChoice } from './choice-visual-rationales.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { PreviewPackingIncomplete, previewPackingAssignments, previewPackingTransform } from '../logos-engine/v6-preview-packing-calculus.ts';
@@ -26,7 +27,8 @@ type Strategy = keyof typeof previewPlacementStrategies;
 type Contribution = { piece: Piece; goal: Pose };
 type Transfer = { completed: number; controls: Record<string, Control>; evidence: string[] };
 type State = { epoch: number; scene: Scene; piece: Piece; goal: Pose; controls: Record<string, Control>; tried: string[];
-  evidence: string[]; count: number; stopped: boolean; pending?: Contribution[] };
+  evidence: string[]; count: number; stopped: boolean; pending?: Contribution[];
+  packingChoice?: { partitions: number; costs: number[]; selectedCost: number | null; unique: boolean } };
 type Proposal = NativeProposal & { local: State; strategy: Strategy; current: Pose; predicted: Pose | null;
   needId: string; nextPiece?: Contribution; route?: PreviewStep[] };
 type PreviewStep = { command: NativeCommand; pose: Pose };
@@ -157,11 +159,13 @@ async function prepare(rows: NativeRows, epoch: number, inputs: readonly NativeC
       const piece = movable[0]!;
       const goal = assignments.length === 1 ? assignments[0]!.poses.find(pose => pose.piece_ref === piece.id) : null;
       return goal ? { epoch, scene, piece, goal: { anchor: goal.anchor, mask: goal.mask },
-        controls: {}, tried: [], evidence: [], count: 0, stopped: false } : null;
+        controls: {}, tried: [], evidence: [], count: 0, stopped: false,
+        packingChoice: { partitions: assignments.length, costs: [], selectedCost: null, unique: true } } : null;
     }
     if (!learned) return null;
     const { packing_assignments: assignments } = await previewPackingAssignments(scene, execution);
     let best: { cost: number; placements: Contribution[] } | null = null;
+    const costs: number[] = [];
     for (const { poses } of assignments) {
       const placements: Contribution[] = [];
       let cost = movable.length;
@@ -174,12 +178,16 @@ async function prepare(rows: NativeRows, epoch: number, inputs: readonly NativeC
         cost += route.cost;
         placements.push({ piece, goal });
       }
-      if (placements.length === movable.length && cost <= budget && (!best || cost < best.cost)) best = { cost, placements };
+      if (placements.length === movable.length && cost <= budget) {
+        costs.push(cost);
+        if (!best || cost < best.cost) best = { cost, placements };
+      }
     }
     if (!best) return null;
     const [first, ...pending] = best.placements;
     return { ...first!, epoch, scene, pending, controls: learned.controls, evidence: learned.evidence,
-      tried: [], count: 0, stopped: false };
+      tried: [], count: 0, stopped: false,
+      packingChoice: { partitions: assignments.length, costs, selectedCost: best.cost, unique: assignments.length === 1 } };
   } catch (error) {
     if (error instanceof PreviewPackingIncomplete) return null;
     throw error;
@@ -281,8 +289,15 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
         needId: need.id,
         steps: actions.map((action, index) => ({ action, expected_after: series?.[index]?.pose ?? null,
           ...(binding ? { point_binding: binding } : {}),
-          resolutionExplanation: explainPreviewStep(phase, local, series?.[index]?.pose ?? selectedRoute?.pose ?? null,
-            (path?.length ?? 1) - index - 1, probeExplanation) })),
+          resolutionExplanation: { ...explainPreviewStep(phase, local, series?.[index]?.pose ?? selectedRoute?.pose ?? null,
+            (path?.length ?? 1) - index - 1, probeExplanation),
+            choice: previewPlacementChoice({ phase, cells: local.piece.mask.length, remainingPieces: local.pending?.length ?? 0,
+              selectedFits: ready, predictedFits: !!(series?.[index]?.pose ?? selectedRoute?.pose)
+                && poseKey((series?.[index]?.pose ?? selectedRoute?.pose)!) === poseKey(local.goal),
+              stepsLeft: (path?.length ?? 1) - index - 1, controls: Object.keys(local.controls).length,
+              eligibleProbes: commands.filter(({ action_ref }) => !measured(action_ref) && !triedHere(action_ref)).length,
+              packing: local.packingChoice ?? null,
+              assignedCells: previewCells(local.goal), selectedCells: previewCells(index ? series![index - 1]!.pose : current) }, evidence) } })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,

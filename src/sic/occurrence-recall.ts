@@ -1,3 +1,4 @@
+import { occurrenceRecallChoice } from './choice-visual-rationales.ts';
 import { measureOccurrenceScene } from '../logos-engine/v6-occurrence-scene.ts';
 import { normalizeCodeMask } from '../logos-engine/v6-code-program.ts';
 import { ObservedInputDomain, rotateMask } from '../logos-engine/v6-native-observer.ts';
@@ -306,10 +307,19 @@ export function createSicVerifyOccurrenceChoice(): NativeFamily<Proposal> {
         : start && recalled ? `The previous level advanced after a click on its only opening figure and was later completed. This board also starts with one figure.${recalibratedSize
           ? ' SIC found it by checking the earlier shape dimensions at a larger scale.' : ''}`
         : correspondenceReason(scene, chosen, rotationTest ? turns : scales, true);
+      const selectedPredictions = strategy === 'P02' ? supported : rotationTest ? turns : scales;
+      const selectedPrediction = explainingPrediction(selectedPredictions, chosen);
+      const relationFields = selectedPrediction?.key.split(':');
+      const relation = relationFields?.[1];
+      const choice = occurrenceRecallChoice({ mode: strategy === 'P02' ? 'supported' : visible ? 'framed' : start ? 'transferred_start'
+          : rotationTest ? 'rotation_test' : 'scale_test', minimum: selectedPrediction?.minimum ?? 1,
+        relation: relation === 'chosen' || relation === 'unchosen' || relation === 'seen' ? relation : 'previous',
+        withColor: relationFields?.[2] === 'true', candidates: visible ? scene.occurrences.length : selectedPrediction?.candidates.length ?? 1,
+        rules: selectedPredictions.length, supports: proof.length, rotationVerified, scaleVerified, color: chosen.color }, evidence);
       return { status: 'proposed', kind: verifyOccurrenceChoiceId, actions, local, scene, chosen, predictions, needId: need.id,
         ...(rotationTest ? { rotationTest: true } : {}), ...(scaleTest ? { scaleTest: true } : {}),
         steps: [{ action: command, expected_after: null, point_binding: binding,
-          resolutionExplanation: { why, evidence, expected: 'Look for exactly one segment of the progress strip changing color. If the level ends, check the game’s completion counter.' } }],
+          resolutionExplanation: { why, evidence, choice, expected: 'Look for exactly one segment of the progress strip changing color. If the level ends, check the game’s completion counter.' } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,

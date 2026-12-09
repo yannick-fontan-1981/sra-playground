@@ -1,3 +1,4 @@
+import { panelMatchingChoice } from './choice-visual-rationales.ts';
 import { measurePanelService, panelServiceProjection, remotePanelServiceChoices, type PanelLattice, type RemotePanelServiceChoice } from '../logos-engine/v6-panel-service-observation.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -291,6 +292,15 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
             : 'This room displays a receiver for the reserved material, and the measured state says it is ready.',
           expected: 'Check that this setting changes to the planned job while the existing stock stays in place.',
         };
+        const choice = panelMatchingChoice({ mode: 'workshop', editing: !!edit, pause: !!edit?.pause,
+          job: job?.kind ?? null, material: job ? layout.materials[job.input]! : null,
+          output: job?.kind === 'rewrite' && edit ? layout.materials[layout.rooms[stock.workers[edit.panel]!]!.output]! : null,
+          stock: reservation?.count ?? null, capacity: job?.kind === 'move'
+            ? layout.rooms[job.target]!.places.length - stock.stock[job.target]!.reduce((sum, n) => sum + n, 0) : null,
+          uniqueReceiver: !!receiverSite, ready: !!edit && !stock.hot[stock.workers[edit.panel]!],
+          jobs: turn.jobs.filter(Boolean).length, turns: turn.search?.turns ?? null,
+          favoredRemainingWork: !!turn.search?.favoredRemainingWork, search: turn.search ?? null,
+          requirements: { jobs: turn.jobs, stock, projectedStock: turn.expected } }, evidence);
         const binding = point && await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence });
         const next = { ...local, lattices, workshop: layout, workshopTurn: turn };
         return { status: 'proposed', kind: verifyPanelConfigurationId, actions: [command], local: next, symbols: local.symbols,
@@ -298,7 +308,7 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
           workshopAction: { expected: edit ? stock : turn.expected, ...(edit ? { edit: { panel: edit.panel,
             row: edit.cell.row, col: edit.cell.col, pause: edit.pause } } : {}) },
           binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-          steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}), resolutionExplanation: explanation }],
+          steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}), resolutionExplanation: { ...explanation, choice } }],
           sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
             edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
           sicSituationCard: { strategy, need: 'Use the available crates and schedule the next jobs', mode, situation: label,
@@ -400,6 +410,17 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
           : outputs.length ? 'Compare the selected material in each returned panel with the output its setting displays.'
           : 'Check the returned material and room marker in each panel against the prepared settings.',
       };
+      const choice = panelMatchingChoice({ mode: chain ? 'chain' : transfers ? 'transfer' : 'local', editing: !!point,
+        pause: false, job: editedTask ? editedTask.parameter ? 'move' : editedTask.next ? 'rewrite' : 'burn'
+          : localService?.kind === 'displayed_rewrite' || outputs.length ? 'rewrite' : 'burn',
+        material: editedTask?.panel.material ?? destination?.material ?? proposed?.panel.material ?? null,
+        output: editedTask?.next?.material ?? localService?.output ?? null, stock: null, capacity: null,
+        uniqueReceiver: localService?.kind === 'displayed_receiver', ready: !point, jobs: scene.panels.length,
+        turns: null, favoredRemainingWork: false, search: null,
+        requirements: chain ? chain.tasks.map(task => ({ material: task.panel.material, room: task.panel.room_marker,
+          transfer: !!task.parameter, next: task.next ?? null })) : transfers ? transfers.map(item => ({ material: item.panel.material,
+          room: item.roomMarker, receiver: item.receiverSite })) : choices.map(({ panel, service }) => ({ material: panel.material,
+          kind: service?.kind ?? null, input: service?.input ?? null, output: service?.output ?? null })) }, evidence);
       const parent = 'G_official_completion';
       const objective = { kind: 'apply_matching_material_activities', scope: ref.split(':revision:', 1)[0]!,
         subjects: ['current_materials', 'displayed_receivers'],
@@ -414,7 +435,7 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
         ...(destination ? { destination } : {}),
         ...(chain?.edit ? { chainEdit: { panelId: chain.edit.panel.id, row: chain.edit.control.row,
           ...(chain.edit.parameter ? { col: chain.edit.parameter.col } : {}), previous: projection } } : chain ? { chainReturn: chain.predicted } : {}),
-        steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}), resolutionExplanation: explanation }],
+        steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}), resolutionExplanation: { ...explanation, choice } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,

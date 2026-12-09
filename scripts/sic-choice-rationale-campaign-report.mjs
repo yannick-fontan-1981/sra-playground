@@ -29,6 +29,14 @@ export function selectReceiptDirectory(names, prefix, attempt) {
   assert.ok(candidates.length, `Missing receipt: ${prefix}`);
   return candidates.reduce((best, candidate) => candidate.attempt > best.attempt ? candidate : best).name;
 }
+/** Pick provenance from the frozen repair plan, never from a preferred verdict. */
+export function baselineLotSource(primary, retained, label) {
+  if (!primary.replayLots || primary.replayLots.includes(label)) return primary;
+  assert.ok(primary.retainedBaseline && retained, `${label}: missing declared retained baseline`);
+  assert.equal(retained.sourceSha, primary.retainedBaseline.campaignSha, `${label}: retained instrumentation source`);
+  assert.ok(!retained.replayLots || retained.replayLots.includes(label), `${label}: retained inventory did not execute this lot`);
+  return retained;
+}
 export function addActionAudit(counts, row) {
   assert.equal(row.kind, 'action');
   assert.equal(typeof row.audit?.qualified, 'boolean', 'every executed action requires an explicit audit verdict');
@@ -178,7 +186,7 @@ function compactGame(result, target) {
   if (!result) return { observed: false, actions: null, rationaleAudit: null,
     levels: Array.from({ length: target }, (_, index) => ({ level: index + 1, status: 'no_verified_receipt' })) };
   const { run, details } = result;
-  return { observed: true, sourceSha: run.sourceSha, artifact: result.artifact, actions: run.actions,
+  return { observed: true, sourceSha: run.sourceSha, instrumentationSha: run.instrumentationSha, artifact: result.artifact, actions: run.actions,
     officialLevelsCompleted: run.levels, reason: run.reason, status: run.status, target: run.target,
     rationaleAudit: run.rationaleAudit, reasons: details.reasons, recoveries: details.recoveries, stops: details.stops,
     projectionErrors: details.projections, families: Object.fromEntries(details.families),
@@ -255,14 +263,25 @@ export async function buildCampaignReport(input, output, attempt, expectedSource
   assert.equal(baselineManifest.baselineSha, manifest.baselineSha, 'same production baseline');
   assert.deepEqual(baselineManifest.sources, manifest.sources, 'same frozen catalogue and original budgets');
   assert.deepEqual(baselineManifest.groups, manifest.groups, 'same balanced partition');
+  let retainedBaselineManifest = null, retainedBaselineInventoryDirectory = null;
+  if (baselineManifest.retainedBaseline) {
+    const retained = baselineManifest.retainedBaseline;
+    assert.deepEqual(manifest.retainedBaseline, retained, 'retained baseline download provenance is explicit');
+    retainedBaselineInventoryDirectory = selectReceiptDirectory(directories,
+      `choice-rationale-inventory-${retained.campaignSha}-attempt-`, retained.attempt);
+    retainedBaselineManifest = json(join(input, retainedBaselineInventoryDirectory, 'manifest.json'));
+    assert.equal(retainedBaselineManifest.baselineSha, manifest.baselineSha, 'retained lots use the identical production baseline');
+    assert.deepEqual(retainedBaselineManifest.sources, manifest.sources, 'retained lots use the identical catalogue and budgets');
+    assert.deepEqual(retainedBaselineManifest.groups, manifest.groups, 'retained lots use the identical partition');
+  }
   const sourceManifests = { baseline: baselineManifest, candidate: manifest };
   const sidesToRead = manifest.phases.includes('candidate') ? ['baseline', 'candidate'] : ['baseline'];
   const collected = { baseline: new Map(), candidate: new Map() }, integrity = [], timing = [], selections = {};
   const timingSeen = new Set();
   for (const lot of manifest.groups) for (const side of sidesToRead) {
-    const sourceManifest = sourceManifests[side];
-    const sourceAttempt = sourceManifest.sourceSha === expectedSourceSha ? attempt
-      : Number(manifest.request.baselineAttempt ?? Number.MAX_SAFE_INTEGER);
+    const sourceManifest = side === 'baseline' ? baselineLotSource(baselineManifest, retainedBaselineManifest, lot.label) : sourceManifests[side];
+    const sourceAttempt = sourceManifest === retainedBaselineManifest ? baselineManifest.retainedBaseline.attempt
+      : sourceManifest.sourceSha === expectedSourceSha ? attempt : Number(manifest.request.baselineAttempt ?? Number.MAX_SAFE_INTEGER);
     let directory, receipt;
     try {
       directory = selectReceiptDirectory(directories, `choice-rationale-lot-${lot.label}-${sourceManifest.sourceSha}-attempt-`, sourceAttempt);
@@ -299,6 +318,12 @@ export async function buildCampaignReport(input, output, attempt, expectedSource
   }
   const report = { schema: 'sic.choice-rationale-report.v1', sourceSha: manifest.sourceSha, baselineSha: manifest.baselineSha,
     phases: manifest.phases, baselineCampaignSha: baselineManifest.sourceSha, baselineInventoryArtifact: baselineInventoryDirectory,
+    retainedBaseline: baselineManifest.retainedBaseline ?? null,
+    retainedBaselineInventoryArtifact: retainedBaselineInventoryDirectory,
+    baselineInstrumentationByLot: Object.fromEntries(manifest.groups.map(lot => {
+      const source = baselineLotSource(baselineManifest, retainedBaselineManifest, lot.label);
+      return [lot.label, { sourceSha: source.sourceSha, files: source.instrumentation }];
+    })),
     checkedAt, attempt, selectedArtifacts: selections, inventoryArtifact: inventoryDirectory,
     expectedGames: 109, expectedLevels: 708, integrity, totals: total, games, examples,
     qualified: total.candidate.coverageComplete && total.candidate.observed.actions > 0

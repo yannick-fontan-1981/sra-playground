@@ -1,3 +1,4 @@
+import { contrastControlsChoice } from './choice-visual-rationales.ts';
 import { isJsonObject } from '../logos-engine/canonical.ts';
 import { framedRows } from '../logos-engine/v6-coupled-displays.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -134,6 +135,9 @@ export function createSicContrastControls(id = contrastControlsId): NativeFamily
         status: 'proposed', kind: id, actions: [command], controls, receivers, tried: [...tried, target],
         epoch: observation.level_epoch, check: result.check, minimumChanges: result.minimumChanges, needId: need.id, target: box,
         steps: [{ action: command, expected_after: null, point_binding: binding, resolutionExplanation: { why, evidence,
+          choice: contrastControlsChoice({ initial: initialProbe, index: target, separation: chosen.separation, options,
+            changedControls, changedIndicators, continuing: !!prior,
+            distanceOrder: options.length === 1 ? 'only' : nearest === farthest ? 'tied' : chosen.separation === nearest ? 'nearest' : 'farthest' }, evidence),
           expected: result.minimumChanges === 1 ? 'Look for a visible change in at least one square away from the click.'
             : `Look for a visible change in at least ${result.minimumChanges} squares away from the click.` } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },

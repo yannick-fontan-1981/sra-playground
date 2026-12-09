@@ -1,3 +1,4 @@
+import { surfaceCopyChoice } from './choice-visual-rationales.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { advanceSurfacePose, makeSurfaceMasks, measureSurfaceLayout, observeSurface, paintSurface, surfaceAttachment, surfaceCrop, surfaceProgram,
   type SurfaceMeaning, type SurfaceMotion, type SurfaceState } from '../logos-engine/v6-surface-program.ts';
@@ -226,7 +227,8 @@ export function createSicSurfaceCopy(family = surfaceCopyId): NativeFamily<Propo
       }
       if (!path) return null;
       const [footprint, color] = path[0]!, want = footprint % 8;
-      const [best, alternative] = rankControls(current, named, models, masks, local.tried, want);
+      const rankedControls = rankControls(current, named, models, masks, local.tried, want);
+      const [best, alternative] = rankedControls;
       const swatch = color === hue ? null : scene.domain[color];
       const swatchAttempt = key([current, swatch?.data ?? null]);
       if (swatch && local.tried.includes(swatchAttempt)) return null;
@@ -269,18 +271,30 @@ export function createSicSurfaceCopy(family = surfaceCopyId): NativeFamily<Propo
         ...(alternative?.gain === best.gain ? { tied: { command: alternative.command.action_ref, variants: alternative.variants } } : {}),
       } : undefined;
       const explanations = [explainSurfaceStroke(route[0]!, goal, footprint, color, palette, agreed, experiment)];
+      const choiceReasons = [surfaceCopyChoice({ phase: swatch ? 'swatch' : stamp ? 'stamp' : 'control', color, active: hue,
+        pose, desired: want, models: models.length, agreed, gain: best?.gain ?? null, variants: best?.variants ?? null,
+        alternative: alternative ? { gain: alternative.gain, variants: alternative.variants } : null,
+        beforeMismatch: incorrect(grid, goal), afterMismatch: expected ? incorrect(expected[2], goal) : null,
+        attachment: !!stamp, commandsCompared: rankedControls.length, remainingStrokes: path.length }, evidence)];
       if (!swatch && !stamp && expected && agreed) {
         const tried = [...local.tried, attempt];
         let projected = expected;
         const visited = new Set([key(current), key(expected)]);
         while (route.length < Math.min(remaining, maximumCommittedActions)) {
-          const step = shortestSurfacePath(projected, goal, mainMasks)?.[0];
+          const nextPath = shortestSurfacePath(projected, goal, mainMasks);
+          const step = nextPath?.[0];
           if (!step || step[0] >= 8 || step[1] !== projected[1]) break;
-          const next = rankControls(projected, named, models, masks, tried, step[0])[0];
+          const nextRanked = rankControls(projected, named, models, masks, tried, step[0]);
+          const next = nextRanked[0], other = nextRanked[1];
           if (!next?.expected || next.gain <= 0 || visited.has(key(next.expected))) break;
           const leg = { ...next, current: projected };
           route.push(leg);
           explanations.push(explainSurfaceStroke(leg, goal, step[0], step[1], palette, true));
+          choiceReasons.push(surfaceCopyChoice({ phase: 'control', color: step[1], active: projected[1], pose: projected[0],
+            desired: step[0], models: models.length, agreed: true, gain: next.gain, variants: next.variants,
+            alternative: other ? { gain: other.gain, variants: other.variants } : null,
+            beforeMismatch: incorrect(projected[2], goal), afterMismatch: incorrect(next.expected[2], goal),
+            attachment: false, commandsCompared: nextRanked.length, remainingStrokes: nextPath!.length }, evidence));
           projected = next.expected;
           tried.push(next.attempt);
           visited.add(key(projected));
@@ -295,7 +309,7 @@ export function createSicSurfaceCopy(family = surfaceCopyId): NativeFamily<Propo
         ...(route.length > 1 ? { route, reference: region(rows, scene.ref) } : {}),
         attachmentPose: stamp ? pose : null,
         steps: route.map((step, index) => {
-          const explanation = explanations[index]!;
+          const explanation = { ...explanations[index]!, choice: choiceReasons[index]! };
           return { action: step.command, expected_after: route.length > 1 ? step.expected : null,
             resolutionExplanation: !prior && index === 0 ? {
               ...explanation,

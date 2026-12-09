@@ -1,3 +1,4 @@
+import { stopMarkerRationale } from './choice-structure-rationales.ts';
 import type { NativeBox, NativeExecution, NativeObservation, NativeProgramHandle, NativeProposal, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { Point } from '../logos-engine/v6-point-set.ts';
@@ -12,7 +13,7 @@ import { sicNeedId } from './need-identity.ts';
 
 export type StopControls = { motion: [string, Point][]; selector: string; refs: string[] };
 export type StopMemory = StopControls & { epoch: number; layout: StopLayout; scene: StopScene; confirmed: string[];
-  rejected: string[]; route: StopStep[]; retired?: boolean };
+  rejected: string[]; route: StopStep[]; retired?: boolean; confirmedRefs?: Record<string, string> };
 export type StopProposal = NativeProposal & { stopMemory: StopMemory; stopSteps: StopStep[]; needId: string };
 export const isStopProposal = (proposal: NativeProposal): proposal is StopProposal => Object.hasOwn(proposal, 'stopMemory');
 
@@ -188,7 +189,7 @@ export async function proposeStopPlacement(observation: NativeObservation, rows:
   const facts = { routeSupported: !probing && !selecting, knownInteraction: selecting, eligibleProbe: probing, mode };
   const decision = await decide?.run({ situation: facts }, { signal: execution?.signal });
   if (decision?.result !== strategy) return null;
-  const ref = observation.observation_ref, evidence: [string, ...string[]] = [ref, ...new Set(local.refs.filter(value => value !== ref))];
+  const ref = observation.observation_ref, evidence: [string, ...string[]] = [ref, ...new Set([...local.refs, ...Object.values(local.confirmedRefs ?? {})].filter(value => value !== ref))];
   const parent = 'G_official_completion';
   const objective = { kind: 'fit_visible_markers_after_contact', scope: ref.split(':revision:', 1)[0]!,
     subjects: ['selected_piece', 'fixed_stop', 'same_color_markers'], parentObjective: parent,
@@ -208,7 +209,17 @@ export async function proposeStopPlacement(observation: NativeObservation, rows:
   const alternatives = [...(assignment?.alternatives ?? []), ...(compared?.alternatives ?? [])];
   return { status: 'proposed', kind: 'sic_verify_marker_placement', actions, stopMemory: { ...local, route },
     stopSteps: steps, needId: need.id, steps: steps.map((step, i) => {
-      const explanation = explainStopStep(steps[i - 1]?.expected ?? scene, step, route, i, observation.palette ?? [], evidence);
+      const before = steps[i - 1]?.expected ?? scene, from = before.pieces[before.active]!, next = step.expected.pieces[before.active]!;
+      const final = route.at(-1)!.expected.pieces[before.active]!;
+      const contact = nextPlanMilestone(route, i + 1, future => future.effect !== null);
+      const explanation = { ...explainStopStep(before, step, route, i, observation.palette ?? [], evidence),
+        choice: stopMarkerRationale({ selecting: before.active !== step.expected.active, beforeCovered: coversStopMarkers(from), beforeMarkers: from.markers.length,
+          incomingCovered: coversStopMarkers(step.expected.pieces[step.expected.active]!), effect: step.effect?.startsWith('material:') ? 'material' : step.effect ? 'shape' : null,
+          knownEffect: !!effectKey(step) && local!.confirmed.includes(effectKey(step)!), color: from.color, nextColor: next.color, finalColor: final.color,
+          markers: final.markers.length, remainingMoves: route.length - i, contactIn: contact ? contact.moves + 1 : undefined,
+          nextContact: contact ? contact.step.effect?.startsWith('material:') ? 'material' : 'shape' : undefined,
+          finalCovered: coversStopMarkers(final), retained: !!(retained?.epoch === epoch && retained.route.length) || i > 0, routeStarts: i === 0 ? routeStarts : [],
+          assignment: i === 0 ? assignmentComparison : undefined, before, expected: step.expected, final }, evidence) };
       return { action: actions[i]!, expected_after: step.expected, resolutionExplanation: i === 0 && (compared || assignment)
         ? { ...explanation, why: [explanation.why, assignment?.why, compared?.why].filter(Boolean).join(' '),
           ...(alternatives.length ? { alternatives } : {}) } : explanation };
@@ -237,7 +248,8 @@ export function observeStopPlacement(local: StopMemory, step: StopStep, rows: Na
   if (stopSceneMatches(rows, layout, step.expected)) {
     const key = effectKey(step);
     return { ...local, scene: step.expected, route: local.route.slice(1), refs,
-      confirmed: key && !local.confirmed.includes(key) ? [...local.confirmed, key] : local.confirmed };
+      confirmed: key && !local.confirmed.includes(key) ? [...local.confirmed, key] : local.confirmed,
+      ...(key ? { confirmedRefs: { ...local.confirmedRefs, [key]: ref } } : {}) };
   }
   if (step.action === local.selector) {
     const active = scene.pieces.findIndex((_, i) => stopSceneMatches(rows, layout, { ...scene, active: i }));

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { closeSync, copyFileSync, existsSync, mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs';
+import { closeSync, copyFileSync, createReadStream, existsSync, mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 const [manifestPath, label, baselineDirectory, outputDirectory] = process.argv.slice(2);
@@ -14,7 +14,13 @@ const output = resolve(outputDirectory), baseline = resolve(baselineDirectory);
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 const lot = manifest.groups.find(group => group.label === label);
 assert.ok(lot, 'lot must belong to the frozen manifest');
+assert.ok(!manifest.replayLots || manifest.replayLots.includes(label), 'lot must belong to this explicit replay request');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+async function fileDigest(path) {
+  const hash = createHash('sha256'); let bytes = 0;
+  for await (const chunk of createReadStream(path)) { hash.update(chunk); bytes += chunk.length; }
+  return { sha256: hash.digest('hex'), bytes };
+}
 const head = cwd => execFileSync('git', ['rev-parse', 'HEAD'], { cwd, encoding: 'utf8' }).trim();
 assert.equal(head(candidateDirectory), manifest.sourceSha, 'candidate source');
 assert.equal(head(baseline), manifest.baselineSha, 'baseline source');
@@ -54,8 +60,7 @@ for (const [side, cwd, sourceSha] of [
   for (const suffix of ['.jsonl', '.jsonl.levels', '.jsonl.audit.jsonl', '.jsonl.audit-events.jsonl', '.log']) {
     const filename = side + suffix, path = join(output, filename);
     if (!existsSync(path)) continue;
-    const bytes = readFileSync(path);
-    files[filename] = { sha256: digest(bytes), bytes: bytes.length };
+    files[filename] = await fileDigest(path);
   }
   receipt.sides[side] = { sourceSha, startedAt, finishedAt: new Date().toISOString(),
     exitCode: result?.status ?? null, signal: result?.signal ?? null,

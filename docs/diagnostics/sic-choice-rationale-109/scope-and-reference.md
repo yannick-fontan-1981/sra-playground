@@ -46,6 +46,14 @@ FT09's original per-level ceilings are:
 
 The launch file is `campaign-request.json`. Its initial request runs `phases: ["before"]` only. A later candidate request uses `phases: ["after"]`, the exact `baselineCampaignSha` and `baselineRunId`; the report downloads and verifies those prior receipts. `phases: ["before", "after"]` requests a fresh pair. Ordinary checkpoints do not trigger a campaign: only a change to the launch file on `codex/sic-choice-rationale-109`, or a workflow dispatch, does.
 
+### Instrumentation repair without replaying verified lots
+
+The first baseline campaign (`22bab7af50e113e74ad49e4402d999a7665ef226`, Actions run `48218391927`) completed 22 lots. In lots 04, 06, 12 and 21, the original audit reducer attempted to read a cumulative JSONL journal larger than V8's string limit. Its `ERR_STRING_TOO_LONG` occurred after successful game returns; the reducer and later games in those lots did not finish. Those lots remain UNKNOWN in that report, including any completed games whose final receipt was interrupted.
+
+The repair request declares `replayLots: ["04", "06", "12", "21"]` and freezes `retainedBaseline` with the first campaign SHA, run ID and attempt. The matrix executes only those four lots with the streaming audit reducer and the **same production baseline**. The inventory still describes all 109 games, original caps and all 26 unchanged groups. The report chooses each lot's instrumentation from that declaration before examining its verdict; a missing repaired receipt cannot silently fall back to an old one. Both instrumentation inventories, every file hash and each game's instrumentation SHA are retained in the merged report.
+
+For the later candidate campaign, use the repaired campaign's `baselineCampaignSha` and `baselineRunId`, and keep the same `retainedBaseline` object. The report then downloads both baseline source runs, while the candidate matrix covers all 26 lots. No partial candidate campaign is allowed by this protocol.
+
 The baseline runs in a detached worktree. Only the two audit scripts are copied into it. Their hashes and the production source SHA are separate fields in every lot receipt. Results, detailed Full timeline projections, recoveries, stops and the streaming execution journal are all hashed and preserved, including failures. A late command that reaches the game before a watchdog stop remains in the audit denominator even when final summary projection was interrupted.
 
 The aggregator checks every game exactly once, source identities, file hashes, instrumentation hashes, chronological levels, the original budgets and the public-action denominator. It recounts the detailed audits rather than accepting totals alone. Missing artifacts remain UNKNOWN. A criterion without semantic review remains a gap even if its English sentence is nonempty. Counter categories overlap and must not be added to estimate the number of deficient actions.
