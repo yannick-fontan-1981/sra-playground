@@ -1,4 +1,5 @@
 import { cargoChoiceRationale } from './choice-route-rationales.ts';
+import { withCargoExpectation } from './choice-cargo-expectation.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeExecution, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -234,14 +235,26 @@ function explainCargoChoice(local: Memory, move: Move, index: number, evidence: 
   const subject = move.subject >= 0 ? move.subject : next?.subject ?? -1;
   const placement = subject >= 0 ? local.steps.find((step, i) => i >= index && step.intent === 'drop' && step.subject === subject)?.next.cargo[subject] : undefined;
   const rotated = move.intent === 'turn' ? move.next.cargo[move.subject] : undefined;
-  return cargoChoiceRationale({ intent: move.intent, input: move.input, subject: move.subject,
-    known: move.intent === 'move' ? local.moves : local.interactions.includes(move.intent), at, next: move.next,
+  const known = move.intent === 'move' ? local.moves : local.interactions.includes(move.intent);
+  const choice = cargoChoiceRationale({ intent: move.intent, input: move.input, subject: move.subject,
+    known, at, next: move.next,
     ...(next ? { nextInteraction: { intent: next.intent, subject: next.subject, actor: next.next.actor, cargo: next.next.cargo } } : {}),
     approach: nextIndex > index ? nextIndex - index : null, placement,
     fitsAfterTurn: !!(rotated && placement && cargoFootprint(placement) === cargoFootprint(rotated)
       && cargoFootprint(placement) !== cargoFootprint(at.cargo[move.subject]!)),
     turningCell: local.layout.pivot.includes(key(at.actor)), plan: local.plan, index, totalSteps: local.steps.length,
     floor: local.layout.floor, destinations: local.layout.destinations, pivot: local.layout.pivot }, evidence);
+  // Capture the same pre-command pose and material checks used by witnessed().
+  // The next public return remains an independent acceptance or refutation.
+  const { layout } = local;
+  return withCargoExpectation(choice, { guard: 'cargo_pose', intent: move.intent, input: move.input,
+    basis: known ? 'measured_operation' : 'unmeasured_operation',
+    grid: { origin: layout.origin, pitch: layout.pitch, core: layout.core },
+    actor: { ink: layout.actorColor, before: at.actor, after: move.next.actor },
+    heldBefore: at.held, heldAfter: move.next.held, subject: move.subject,
+    groups: move.next.cargo.map((after, group) => ({ before: at.cargo[group]!, after, freeInk: layout.freeColors[group]! })),
+    receivingCells: (layout.destinations[move.subject] ?? []).map(value => value.split(',').map(Number) as [number, number]),
+  });
 }
 
 function patch(rows: NativeRows, [x, y]: NativePoint, pitch: number) {

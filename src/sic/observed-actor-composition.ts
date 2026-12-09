@@ -85,6 +85,7 @@ import {
 } from './observed-platform-relay.ts';
 import { sicNeedId } from './need-identity.ts';
 import { actorChoiceRationale, actorStopRationale, type ActorChoiceFacts, type ActorChoiceSelection, type ActorStopFacts } from './choice-actor-rationales.ts';
+import { withActorRouteExpectation, type ActorRouteForecast } from './choice-actor-expectation.ts';
 import { chooseTransport } from './compose-transport.ts';
 import { composePlan } from './effect-composer.ts';
 import { isolatesControlChange } from './control-contrast.ts';
@@ -4722,6 +4723,56 @@ function actorChoiceFacts(o: NativeObservation, offer: Offer, step: Step, index:
   return facts;
 }
 
+/** Retain the very targets compared by after(), before any command is issued.
+ * Unknown trials have their own return contract and do not inherit a route forecast. */
+function actorRouteForecast(step: Step, h: History): ActorRouteForecast | undefined {
+  if (step.subjectTrial || step.supportTrial || step.experimentStep || step.coverage || step.detachedQuestion
+    || step.pressureTrial || step.circuitTrial !== undefined || step.controlTransfer || step.exchangeTrial) return;
+  const selection = step.select === undefined ? {} : { selection: { from: step.actor, to: step.select } };
+  if (step.transport && h.transport) {
+    const plan = step.transport, memory = h.transport;
+    const cell = (value: number) => point(transportCell(memory.grid, value));
+    return { kind: 'pose', guard: 'transport_pose', ...selection,
+      actors: memory.inks.map((ink, index) => ({ ink, from: cell(plan.state.subjects[index]!), to: cell(plan.after.subjects[index]!) })),
+      groups: [
+        { kind: 'load', before: plan.state.pieces.map(cell), after: plan.after.pieces.map(cell) },
+        { kind: 'support', before: plan.state.supports.map(cell), after: plan.after.supports.map(cell) },
+      ], fields: [] };
+  }
+  if (step.select !== undefined) return { kind: 'selection', guard: 'selected_actor', selection: { from: step.actor, to: step.select } };
+  const cell = (value: number) => point(decodeCell(value));
+  if (step.relay && h.shape && h.relayField) {
+    const plan = step.relay, field = h.relayField;
+    if (h.shape.inks.length !== plan.before.actors.length || plan.before.actors.length !== plan.after.actors.length) return;
+    return { kind: 'pose', guard: 'relay_pose',
+      actors: h.shape.inks.map((ink, index) => ({ ink, from: cell(plan.before.actors[index]!), to: cell(plan.after.actors[index]!) })),
+      groups: [
+        { kind: 'load', before: plan.before.loads.map(cell), after: plan.after.loads.map(cell) },
+        { kind: 'reflector', before: plan.before.reflectors.map(cell), after: plan.after.reflectors.map(cell) },
+        { kind: 'support', before: plan.before.supports.map(cell), after: plan.after.supports.map(cell) },
+        { kind: 'subject', before: (plan.before.subjects ?? []).map(cell), after: (plan.after.subjects ?? []).map(cell) },
+      ], fields: [
+        ...field.gates.map(gate => {
+          const control = gate.control ?? field.plate;
+          return { kind: 'passage' as const, at: cell(gate.cell), before: !relayGateClosed(gate, plan.before, field.plate), after: !relayGateClosed(gate, plan.after, field.plate),
+            ...(control === null ? {} : { control: cell(control), heldBefore: relayControlOccupied(plan.before, control), heldAfter: relayControlOccupied(plan.after, control) }) };
+        }),
+        ...(field.platforms ?? []).filter(mark => !plan.after.supports.includes(mark.cell)).map(mark => ({ kind: 'platform' as const,
+          at: cell(mark.cell), before: relayPlatformAvailable(mark, plan.before), after: relayPlatformAvailable(mark, plan.after),
+          control: cell(mark.control), heldBefore: relayControlOccupied(plan.before, mark.control), heldAfter: relayControlOccupied(plan.after, mark.control) })),
+      ] };
+  }
+  if (step.platform && h.platformField) {
+    const plan = step.platform, field = h.platformField;
+    return { kind: 'pose', guard: 'platform_pose', actors: [{ ink: step.actor, from: cell(plan.before.actor), to: cell(plan.after.actor) }],
+      groups: [
+        { kind: 'load', before: plan.before.loads.map(cell), after: plan.after.loads.map(cell) },
+        { kind: 'reflector', before: plan.before.reflectors.map(cell), after: plan.after.reflectors.map(cell) },
+      ], fields: field.platforms.map(mark => ({ kind: 'platform' as const, at: cell(mark.cell),
+        before: platformAvailable(mark, plan.before), after: platformAvailable(mark, plan.after), control: cell(mark.control) })) };
+  }
+}
+
 function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_binding?: unknown })[], evidence:string[], h: History, scene: Scene) {
   const strategy=offer.testsAccessTo?'test_effect_to_open_observed_access':offer.kind;
   const actions=steps.map(step=>step.action), reason=offer.experiment ? describeRiskExperiment(offer, steps[0]!, h).purpose : offer.phaseContrast
@@ -4775,7 +4826,7 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
       ...(facts.pressure?.evidence ?? []), ...(facts.hydraulic?.supportEvidence ? [facts.hydraulic.supportEvidence] : []),
       ...(facts.hydraulic?.responseEvidence ? [facts.hydraulic.responseEvidence] : []),
       ...(facts.reflection?.evidence ? [facts.reflection.evidence] : [])])];
-    const choice = actorChoiceRationale(facts,references);
+    const choice = withActorRouteExpectation(actorChoiceRationale(facts,references),actorRouteForecast(step,h));
     return { ...step, expected_after: step.to ? point(step.to) : null,
       resolutionExplanation: explanation || plannedTest || why || choice ? { ...explanation, ...(why ? { why } : {}), ...(plannedTest ? { plannedTest } : {}), ...(choice ? { choice } : {}) } : null };
   });

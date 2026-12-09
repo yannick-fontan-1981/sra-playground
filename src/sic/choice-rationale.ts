@@ -62,15 +62,38 @@ export function captureChoiceRationale(value: unknown, at: CapturedChoiceRationa
       && Number(source[2]) <= at.level;
   };
   if (!raw.evidence.every(supports)) return;
+  const evidenceRefs = raw.evidence as string[];
+  // The producer can cite a retained command return without knowing the host's
+  // public action counter. Bind only the just-received return: observation
+  // revision numbers can also include resets and must never become action IDs.
+  let hasActionEvidence = false;
+  const validActionEvidence = (ref: string): boolean => {
+    if (!supports(ref) || !evidenceRefs.includes(ref)) return false;
+    hasActionEvidence = true; return true;
+  };
+  const bindEvidenceAction = (value: unknown): unknown => {
+    if (Array.isArray(value)) return value.map(bindEvidenceAction);
+    const object = record(value);
+    if (!object) return value;
+    const bound = Object.fromEntries(Object.entries(object).map(([key, child]) => [key, bindEvidenceAction(child)]));
+    if (object.kind === 'noun' && object.evidenceActionRef !== undefined) {
+      const ref = object.evidenceActionRef;
+      if (ref === at.observationRef && at.sequence > 0) return reference('action', at.sequence);
+    }
+    return bound;
+  };
   try {
     // The renderer recognizes only the common typed grammar. Legacy strings
     // and unknown predicates cannot become a certificate by this route.
-    if (!isReasoningClause(raw.clause)) return;
-    if (raw.goal !== undefined && !isReasoningClause(raw.goal)) return;
-    if (raw.expected !== undefined && !isReasoningClause(raw.expected)) return;
+    if (!isReasoningClause(raw.clause, 0, validActionEvidence)) return;
+    if (raw.goal !== undefined && !isReasoningClause(raw.goal, 0, validActionEvidence)) return;
+    if (raw.expected !== undefined && !isReasoningClause(raw.expected, 0, validActionEvidence)) return;
     if (continuation && (!supports(continuation.observationRef) || continuation.action > at.sequence
       || continuation.matched === false || !continuation.guard)) return;
-    return structuredClone({ ...(raw as unknown as ChoiceRationale), capturedAt: at,
+    const bound = !hasActionEvidence ? raw : { ...raw, clause: bindEvidenceAction(raw.clause),
+      ...(raw.goal === undefined ? {} : { goal: bindEvidenceAction(raw.goal) }),
+      ...(raw.expected === undefined ? {} : { expected: bindEvidenceAction(raw.expected) }) };
+    return structuredClone({ ...(bound as unknown as ChoiceRationale), capturedAt: at,
       ...(continuation ? { continuation } : {}) });
   } catch { return; }
 }

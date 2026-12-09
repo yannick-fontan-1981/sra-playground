@@ -24,9 +24,9 @@ test('field choice distinguishes an unknown effect, replication and a reusable s
   assert.equal(unknown.criterion, 'field.measure_unknown_cell_effect');
   assert.equal(replication.criterion, 'field.replicate_single_cell_effect');
   assert.equal(reused.criterion, 'field.reuse_observed_cell_rewrite');
-  assert.match(renderSentence(unknown.clause, palette), /requires the test to identify the response/);
-  assert.match(renderSentence(replication.clause, palette), /1 measured cell changed.*requires 2 distinct cells/);
-  assert.match(renderSentence(reused.clause, palette), /2 distinct cells changed.*matches 2 examples/);
+  assert.match(renderSentence(unknown.clause, palette), /effect of this click is unknown.*identify the next color/);
+  assert.match(renderSentence(replication.clause, palette), /earlier click changed a blue cell to red.*same change at 2 distinct cells/);
+  assert.match(renderSentence(reused.clause, palette), /Clicks at 2 distinct cells changed blue cells to red.*satisfy 2 requirements/);
   assert.ok([unknown, replication, reused].every(choice => isReasoningClause(choice.clause)));
 });
 
@@ -34,8 +34,8 @@ test('the actual selector ordering changes the reason when evidence counts cease
   const unequal = render(facts);
   const tied = render({ ...facts, alternatives: [{ address: '18,12', sources: 2 }] });
   assert.match(unequal, /because 2 examples exceed 1 example/);
-  assert.match(tied, /column-then-row order/);
-  assert.doesNotMatch(unequal, /column-then-row order/);
+  assert.match(tied, /leftmost cell first.*uppermost row resolves/);
+  assert.doesNotMatch(unequal, /leftmost cell first.*uppermost row resolves/);
   assert.notEqual(unequal, tied);
 });
 
@@ -44,18 +44,18 @@ test('a known intermediate color requires another rewrite instead of asserting a
   const intermediate = fieldChoiceRationale({ ...facts, expected: 3, intermediate: true, samples, evidence: [ref(2), ref(3), ref(4)] });
   const direct = fieldChoiceRationale({ ...facts, expected: 3, allowed: [3], samples, evidence: [ref(2), ref(3), ref(4)] });
   assert.equal(intermediate.criterion, 'field.known_intermediate_rewrite');
-  assert.match(renderSentence(intermediate.clause, palette), /measured sequence has the unknown effect/);
-  assert.doesNotMatch(renderSentence(intermediate.clause, palette), /orange color matches/);
-  assert.match(renderSentence(direct.clause, palette), /orange color matches/);
+  assert.match(renderSentence(intermediate.clause, palette), /next change is unknown/);
+  assert.doesNotMatch(renderSentence(intermediate.clause, palette), /uses the confirmed change to satisfy/);
+  assert.match(renderSentence(direct.clause, palette), /uses the confirmed change to satisfy/);
 });
 test('an intermediate successor distinguishes a fully measured route from an unknown next effect',()=>{
   const shared={...facts,expected:3,intermediate:true,samples:[{address:'0,0',from:1,to:3},{address:'8,0',from:1,to:3}]};
   const open=render({...shared,successorPath:{values:[1,3],reachesAllowed:false}});
   const complete=render({...shared,successorPath:{values:[1,3,2],reachesAllowed:true}});
-  assert.match(open,/unknown effect after the orange color/);
-  assert.match(open,/next effect requires the measurement/);
-  assert.match(complete,/measured sequence of 2 cell rewrites can reach the red color/);
-  assert.doesNotMatch(complete,/unknown effect/);
+  assert.match(open,/This click should change the selected cell to orange.*next change is unknown/);
+  assert.match(open,/SIC can test the next click to find the allowed color/);
+  assert.match(complete,/measured sequence with 2 cell rewrites can reach red/);
+  assert.doesNotMatch(complete,/next change is unknown/);
   assert.notEqual(open,complete);
 });
 
@@ -67,15 +67,15 @@ test('group repair remains a probe until the measured effect is reusable', () =>
   const measured = fieldChoiceRationale({ ...facts, binary, expected: 2 });
   assert.equal(unmeasured.criterion, 'field.group_effect_probe');
   assert.equal(measured.criterion, 'field.group_repair');
-  assert.match(renderSentence(unmeasured.clause, palette), /requires the test/);
-  assert.match(renderSentence(unmeasured.clause, palette), /visible pattern suggests/);
-  assert.match(renderSentence(measured.clause, palette), /measured effect.*can reduce the mismatches from 5 cells to 3 cells/);
-  assert.match(renderSentence(measured.clause, palette), /other effects predicts 2 unmatched cells/);
-  assert.match(renderSentence(measured.clause, palette), /among 2 compared combinations with the lowest count of the clicks/);
+  assert.match(renderSentence(unmeasured.clause, palette), /effect of this click is unknown/);
+  assert.match(renderSentence(unmeasured.clause, palette), /verify the predicted change of 2 cells/);
+  assert.match(renderSentence(measured.clause, palette), /This click should reduce the mismatches from 5 cells to 3 cells/);
+  assert.match(renderSentence(measured.clause, palette), /2 cells would remain unmatched without this click/);
+  assert.match(renderSentence(measured.clause, palette), /uses the fewest clicks among 2 compared combinations/);
   assert.notEqual(renderSentence(unmeasured.clause), renderSentence(measured.clause));
   const preparatory = render({ ...facts, binary: { ...binary, mismatchesBefore: 3, mismatchesAfter: 5 }, expected: 2 });
-  assert.match(preparatory, /can increase the mismatches from 3 cells to 5 cells/);
-  assert.doesNotMatch(preparatory, /can reduce/);
+  assert.match(preparatory, /should increase the mismatches temporarily from 3 cells to 5 cells/);
+  assert.doesNotMatch(preparatory, /should reduce/);
   const only = render({ ...facts, binary: { ...binary,
     comparison: { ...binary.comparison, freeDimensions: 0, assignmentsCompared: 1, comparedClickCounts: [2] } }, expected: 2 });
   assert.doesNotMatch(only, /ranks first/);

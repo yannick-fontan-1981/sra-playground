@@ -7,6 +7,7 @@ import { sicNeedId } from './need-identity.ts';
 import { publicCompletionFrames } from './observed-role-completion.ts';
 import { exhaustedGroupTests } from './group-test-exhaustion.ts';
 import { describeUnresolvedScopeReturn } from './observed-group-effects.ts';
+import { scopeChoiceRationale, scopeOptionFacts, type ScopeChoiceBasis } from './choice-scope-rationale.ts';
 
 export const subsetExperimentId = 'sic_subset_experiment';
 const objective = 'G_official_completion';
@@ -25,7 +26,7 @@ const graph = compileStrategyGraph<Strategy, Strategy>({
 }, order);
 type Scene = { boxes: NativeBox[]; focus: number[]; universe_ref: string; scope_members: Record<string, number[]>;
   controls: { color: string; bbox: NativeBox; shape: readonly [number, number, unknown]; area: number }[] };
-type Choice = { point: NativePoint; shape?: string; group: number[] };
+type Choice = { point: NativePoint; shape?: string; group: number[]; markPixels?: number; markColumns?: number; density?: number };
 type State = { epoch: number; universe: string; possible: number[]; tried: string[]; press: Record<string, string>; navigation: Record<string, string>;
   posteriorRef?: string | null; lastAttemptRef?: string | null;
   narrowing?: { previousCount: number; response: 'LOCAL' | 'GLOBAL' } | null };
@@ -67,13 +68,17 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       });
       const distinct = candidates.filter(offer => offer.overlap < current.possible.length);
       const imbalance = (overlap: number) => Math.max(overlap, current.possible.length - overlap);
-      const [split, otherSplit] = distinct.filter(offer => Object.hasOwn(current.press, offer.shape))
+      const rankedSplits = distinct.filter(offer => Object.hasOwn(current.press, offer.shape))
         .sort((a, b) => imbalance(a.overlap) - imbalance(b.overlap));
-      const [trial, otherTrial] = !Object.keys(current.press).length ? distinct.filter(offer => !Object.hasOwn(current.navigation, offer.shape))
+      const [split, otherSplit] = rankedSplits;
+      const rankedTrials = !Object.keys(current.press).length ? distinct.filter(offer => !Object.hasOwn(current.navigation, offer.shape))
         .sort((a, b) => b.density - a.density) : [];
-      const [access, otherAccess] = current.possible.length > 2 ? candidates.filter(offer => !Object.hasOwn(current.press, offer.shape)) : [];
-      const [single, otherSingle] = current.possible.map(member => ({ point: center(scene.boxes[member]!), group: [member] }))
+      const [trial, otherTrial] = rankedTrials;
+      const rankedAccess = current.possible.length > 2 ? candidates.filter(offer => !Object.hasOwn(current.press, offer.shape)) : [];
+      const [access, otherAccess] = rankedAccess;
+      const rankedSingles = current.possible.map(member => ({ point: center(scene.boxes[member]!), group: [member] }))
         .filter(offer => !current.tried.includes(attempt(scene.focus, offer.point)));
+      const [single, otherSingle] = rankedSingles;
       const offers: Record<Strategy, Choice | undefined> = {
         separate_candidates: split, learn_group_control: trial, access_smaller_group: access, confirm_candidate: single,
       };
@@ -139,9 +144,24 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence: proof };
       const id = `subset:${need.id}`;
       const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, choice.point, { reason: label, evidence: proof });
+      const ranked: readonly Choice[] = { separate_candidates: rankedSplits, learn_group_control: rankedTrials,
+        access_smaller_group: rankedAccess, confirm_candidate: rankedSingles }[strategy];
+      const describe = (offer: Choice) => scopeOptionFacts({ point: offer.point, shape: offer.shape, group: offer.group,
+        color: offer.shape ? Number(scene.controls.find(control => center(control.bbox).every((value, i) => value === offer.point[i]))?.color) : undefined,
+        mode: !offer.shape ? 'candidate' : current.press[offer.shape] ? 'test' : current.navigation[offer.shape] ? 'navigate' : 'unmeasured',
+        effectRef: offer.shape ? current.press[offer.shape] ?? current.navigation[offer.shape] : undefined,
+        markPixels: offer.markPixels, markColumns: offer.markColumns, density: offer.density }, current.possible);
+      const basis: ScopeChoiceBasis = strategy === 'separate_candidates' ? 'known_split' : strategy === 'learn_group_control' ? 'dense_probe'
+        : strategy === 'access_smaller_group' ? prior ? 'known_navigation' : 'unknown_access'
+          : current.possible.length === 1 ? 'single_candidate' : 'first_candidate';
+      const compared = ranked.map(describe);
+      const sourceEvidence = [...new Set([...proof, ...compared.flatMap(offer => offer.effectRef ? [offer.effectRef] : [])])];
+      const sourceChoice = scopeChoiceRationale({ basis, selected: describe(choice), compared,
+        possible: current.possible, focus: scene.focus, totalSites: scene.boxes.length, knownSplits: rankedSplits.length,
+        ...(narrowing && narrowingRef ? { posterior: { ...narrowing, ref: narrowingRef } } : {}) }, sourceEvidence);
       return { status: 'proposed', kind: subsetExperimentId, choice, domain: current, key: attempt(scene.focus, choice.point),
         actions: [command], steps: [{ action: command, point_binding: witness, expected_after: null,
-          resolutionExplanation: { why, expected: reasons[strategy].expected, evidence: proof,
+          resolutionExplanation: { why, expected: reasons[strategy].expected, evidence: proof, choice: sourceChoice,
             ...(narrowingRef ? { primaryEvidence: narrowingRef } : {}), ...(revision ? { revision } : {}),
             ...(alternatives ? { alternatives } : {}) } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },

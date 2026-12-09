@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validReviewMatch, matchesReviewedFacts, choiceClauseShapeSha256 } from './sic-choice-rationale-review.mjs';
+import { validateEditorialReview } from './sic-explanation-editorial-review.mjs';
 
 const catalogueNames = ['review-root.json', 'review-architecture.json', 'review-audit.json', 'review-scope.json', 'review-prepared-audit.json', 'review-recovery.json', 'review-scope-b.json', 'review-ft09.json', 'review-architecture-b.json'];
 const directory = 'docs/diagnostics/sic-choice-rationale-109';
@@ -53,6 +54,7 @@ function normalizedTests(entry, variant) {
 }
 export function compileReviewRegistry(root, { requireAll = false, actionExamples } = {}) {
   const criteria = {}, pending = {}, catalogues = [], missingCatalogues = [], diagnostics = [];
+  const editorialDocuments = new Map();
   const postpone = (criterion, record) => { (pending[criterion] ??= []).push(record); };
   for (const filename of catalogueNames) {
     const catalogue = `${directory}/${filename}`, path = join(root, catalogue);
@@ -90,6 +92,9 @@ export function compileReviewRegistry(root, { requireAll = false, actionExamples
         if (paths.some(source => existsSync(join(root, source)) && reviewedHashes.has(source)
           && digest(readFileSync(join(root, source))) !== reviewedHashes.get(source))) reasons.push('reviewed_source_changed');
         if (!entry.reviewDocument) reasons.push('review_document_missing');
+        const editorial = validateEditorialReview(root, variant.editorialReview, 'reason',
+          variant.actionReview, variant.clauseShapeSha256, editorialDocuments);
+        reasons.push(...editorial.reasons);
         if (actionExamples && variant.actionReview && !reasons.includes('real_action_not_reviewed')) {
           const action = actionExamples[entry.criterion]?.find(row => row.game === variant.actionReview.game
             && row.level === variant.actionReview.level && (row.action ?? row.sequence) === variant.actionReview.sequence);
@@ -117,14 +122,22 @@ export function compileReviewRegistry(root, { requireAll = false, actionExamples
             diagnostics.push({ criterion: entry.criterion, id, field, note: 'Independent field review incomplete; legacy wording retained.' });
             continue;
           }
-          channels[field] = { clauseShapeSha256: review.clauseShapeSha256, actionReview: review.actionReview, tests: fieldTests };
+          const fieldEditorial = validateEditorialReview(root, review.editorialReview, field,
+            review.actionReview, review.clauseShapeSha256, editorialDocuments);
+          if (fieldEditorial.reasons.length) {
+            diagnostics.push({ criterion: entry.criterion, id, field, reasons: fieldEditorial.reasons,
+              note: 'Independent human clarity comparison incomplete; legacy wording retained.' });
+            continue;
+          }
+          channels[field] = { clauseShapeSha256: review.clauseShapeSha256, actionReview: review.actionReview,
+            tests: fieldTests, editorialReview: fieldEditorial.attestation };
         }
         const record = { id, catalogue, reviewed: true, match, tests, reviewDocument: entry.reviewDocument,
           ...(Object.keys(channels).length ? { channels } : {}),
           decisivePremise: entry.decisivePremise, epistemicStatus: variant.epistemicStatus ?? entry.epistemicStatus,
           sourceFingerprints: paths.map(source => ({ path: source, sha256: reviewedHashes.get(source) })),
           ...(variant.clauseShapeSha256 ? { clauseShapeSha256: variant.clauseShapeSha256 } : {}),
-          actionReview: variant.actionReview };
+          actionReview: variant.actionReview, editorialReview: editorial.attestation };
         (criteria[entry.criterion] ??= { variants: [] }).variants.push(record);
       }
     }
@@ -134,7 +147,7 @@ export function compileReviewRegistry(root, { requireAll = false, actionExamples
     const sources = new Set(entry.variants.map(variant => variant.catalogue));
     if (sources.size > 1) diagnostics.push({ criterion, catalogues: [...sources], note: 'Independent exact variants retained; no union of their fact guards.' });
   }
-  return { schema: 'sic.choice-reviewed-registry.v1', catalogues, missingCatalogues, diagnostics,
+  return { schema: 'sic.choice-reviewed-registry.v1', editorialStandard: 'human-causal-clarity-v1', catalogues, missingCatalogues, diagnostics,
     counts: { reviewedCriteria: Object.keys(criteria).length,
       reviewedVariants: Object.values(criteria).reduce((sum, entry) => sum + entry.variants.length, 0),
       pendingCriteria: Object.keys(pending).length, pendingVariants: Object.values(pending).reduce((sum, variants) => sum + variants.length, 0) },
@@ -151,7 +164,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     .map(([criterion, entry]) => [criterion, { variants: entry.variants.map(variant => ({ id: variant.id, match: variant.match,
       ...(variant.clauseShapeSha256 ? { clauseShapeSha256: variant.clauseShapeSha256 } : {}),
       ...(variant.channels ? { channels: variant.channels } : {}),
-      actionReview: variant.actionReview, reviewDocument: variant.reviewDocument })) }])) };
+      actionReview: variant.actionReview, editorialReview: variant.editorialReview,
+      reviewDocument: variant.reviewDocument })) }])) };
   writeFileSync(join(root, 'src/sic/choice-rationale-reviewed.json'), JSON.stringify(browser) + '\n');
   console.log(JSON.stringify({ counts: registry.counts, missingCatalogues: registry.missingCatalogues, diagnostics: registry.diagnostics }, null, 2));
 }

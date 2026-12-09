@@ -84,7 +84,8 @@ export function explanationClauseShape(clause: unknown): unknown {
   if (Array.isArray(clause)) return clause.map(explanationClauseShape);
   const record = clause as Record<string, unknown>;
   return Object.fromEntries(Object.keys(record).sort().filter(key => record[key] !== undefined)
-    .map(key => [key, explanationClauseShape(record[key])]));
+    .map(key => [key, key === 'evidenceActionRef' && typeof record[key] === 'string'
+      ? '<bound-evidence-ref>' : explanationClauseShape(record[key])]));
 }
 export const explanationClauseShapeSha256 = (clause: unknown): string => sha256Bytes(new TextEncoder()
   .encode(JSON.stringify(explanationClauseShape(clause)) ?? '<missing-clause>'));

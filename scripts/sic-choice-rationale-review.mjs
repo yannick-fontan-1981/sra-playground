@@ -20,7 +20,8 @@ export function choiceClauseShape(clause) {
   if (clause === null || typeof clause !== 'object') return clause;
   if (Array.isArray(clause)) return clause.map(choiceClauseShape);
   return Object.fromEntries(Object.keys(clause).sort().filter(key => clause[key] !== undefined)
-    .map(key => [key, choiceClauseShape(clause[key])]));
+    .map(key => [key, key === 'evidenceActionRef' && typeof clause[key] === 'string'
+      ? '<bound-evidence-ref>' : choiceClauseShape(clause[key])]));
 }
 export const choiceClauseShapeSha256 = clause => createHash('sha256')
   .update(JSON.stringify(choiceClauseShape(clause)) ?? '<missing-clause>').digest('hex');

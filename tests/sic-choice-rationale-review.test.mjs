@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { validReviewMatch, matchesReviewedFacts, findReviewedChoice, choiceClauseShapeSha256 } from '../scripts/sic-choice-rationale-review.mjs';
 import { compileReviewRegistry } from '../scripts/build-sic-choice-rationale-registry.mjs';
+import { editorialFixture } from './helpers/sic-editorial-review-fixture.mjs';
 
 const review = { exact: { variants: [{ id: 'known-effect', reviewed: true,
   match: { all: [{ path: 'known', eq: true }, { path: 'route.length', gt: 0 }] },
@@ -68,10 +69,11 @@ test('registry compilation never refreshes an old source review or silently acce
     mkdirSync(join(root, 'docs/diagnostics/sic-choice-rationale-109'), { recursive: true });
     const path = 'src/sic/fixture.ts', source = 'export const reviewed = true;\n';
     writeFileSync(join(root, path), source); writeFileSync(join(root, 'tests/fixture.test.ts'), '// counterexample fixture\n');
+    const variant = structuredClone(review.exact.variants[0]); editorialFixture(root, variant);
     const catalogue = { schema: 'sic.choice-criteria-review.v1', sourceFingerprints: [{ path,
       sha256: createHash('sha256').update(source).digest('hex') }], entries: [{ criterion: 'exact',
       source: [path], reviewDocument: 'reviewed-fixture.md', tests: review.exact.variants[0].tests,
-      variants: [review.exact.variants[0]] }] };
+      variants: [variant] }] };
     const location = join(root, 'docs/diagnostics/sic-choice-rationale-109/review-root.json');
     writeFileSync(location, JSON.stringify(catalogue));
     const first = compileReviewRegistry(root);
@@ -101,6 +103,7 @@ test('independent channels stay pending until explicitly reviewed on a frozen ac
       clauseShapeSha256: 'a'.repeat(64), actionReview: { ...variant.actionReview }, tests: variant.tests };
     variant.expectedReview = structuredClone(independent);
     variant.resultReview = structuredClone(independent);
+    editorialFixture(root, variant);
     const catalogue = { schema: 'sic.choice-criteria-review.v1', sourceFingerprints: [{ path,
       sha256: createHash('sha256').update(source).digest('hex') }], entries: [{ criterion: 'exact',
       source: [path], reviewDocument: 'reviewed-fixture.md', tests: variant.tests, variants: [variant] }] };

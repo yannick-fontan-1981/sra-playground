@@ -38,7 +38,10 @@ export function describeRecoveryReturn(method: 'undo' | 'reset', expectedLevel: 
     }
   }
   const board = noun('board', { modifier: 'observed' });
-  const clause = targetAvailable ? action('match', { subject: board,
+  const restored = targetAvailable && targetMatched && sameLevel;
+  const clause = restored ? action('restore', { subject: method === 'reset' ? noun('reset') : noun('operation', { modifier: 'return' }),
+    object: noun('arrangement', { modifier: method === 'reset' ? 'initial' : 'earlier', of: reference('level', returned.level) }), tense: 'past' })
+    : targetAvailable ? action('match', { subject: board,
     object: noun('arrangement', { modifier: method === 'reset' ? 'initial' : 'earlier' }),
     tense: 'past', ...(targetMatched ? {} : { negative: true as const }) })
     : action('change', { subject: board, tense: 'past', ...(changedPixels ? {} : { negative: true as const }) });
@@ -46,7 +49,7 @@ export function describeRecoveryReturn(method: 'undo' | 'reset', expectedLevel: 
     object: reference('level', returned.level), tense: 'past' });
   // Keep all official facts even when the grammar does not name an unfamiliar
   // terminal state. A matching board alone never claims an official victory.
-  return { clause: sentences(clause, levelClause), facts: { method, expectedLevel,
+  return { clause: restored ? clause : sentences(clause, levelClause), facts: { method, expectedLevel,
     returnedLevel: returned.level, returnedState: returned.state, changedPixels,
     targetAvailable, targetMatched, sameLevel } };
 }

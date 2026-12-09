@@ -8,6 +8,7 @@ import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
 import { observedTrackedRegions } from './completion-evidence.ts';
 import { colorName } from './contact-discoveries.ts';
 import { outletRecallRationale } from './choice-recalled-rationales.ts';
+import { markedCompartmentChoiceRationale, type MarkedCompartmentChoiceFacts, type MarkedCompartmentOptionFacts } from './choice-marked-compartment-rationale.ts';
 
 export const markedCompartmentFlowId = 'sic_follow_observed_compartment_readiness';
 export const markedCompartmentStrategies = {
@@ -308,6 +309,10 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
   let witness: Witness | null = null;
   let attempted: string[] = [];
   let flow: Flow | null = null;
+  // Diagnostic provenance follows the same acquired transitions as the native
+  // state. It does not enter priority, applicability or return guards.
+  let deliveryHistory: [string, string][] = [];
+  let flowEvidence: string[] = [];
   return {
     id: markedCompartmentFlowId,
     async proposeInGroup(group, observation, ...args) {
@@ -323,9 +328,12 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
     async observePublicOutcome(before, after, command, first, second, frames = []) {
       const observed = await acquireMarkedOutlet(witness, before, after, command, first, second, frames);
       if (observed === witness) return;
+      deliveryHistory = observed && (observed.wins ?? 1) > 1
+        ? [...deliveryHistory, observed.refs] : observed ? [observed.refs] : [];
       witness = observed;
       attempted = [];
       flow = null;
+      flowEvidence = [];
     },
     async propose(observation, rows, _inputs, remaining) {
       const memory = witness;
@@ -356,7 +364,12 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
         .sort((a, b) => rank(b) - rank(a) || (downstream ? downstream(b) - downstream(a) : 0)
           || a.box[0] - b.box[0] || a.box[1] - b.box[1]);
       // An unavailable outlet control does not invalidate the other ready inputs.
-      const marked = ordered.find(chamber => outletControl(scene, memory, chamber, rows) !== null);
+      const examined: { box: NativeBox; admitted: boolean }[] = [];
+      const marked = ordered.find(chamber => {
+        const admitted = outletControl(scene, memory, chamber, rows) !== null;
+        examined.push({ box: chamber.box, admitted });
+        return admitted;
+      });
       // A running process may temporarily cover its own highlighted outline.
       const pending = batching?.pending, wait = !marked && pending && pending.waits < 2;
       const choice = marked ?? (wait ? pending.chamber : null);
@@ -442,6 +455,22 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
         satisfactionContract: 'confirm_local_transition_then_official_delivery' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence };
       const id = `marked-compartment:${need.id}`;
+      const describe = (chamber: Chamber): MarkedCompartmentOptionFacts => ({ box: chamber.box, point: chamber.point,
+        filled: chamber.filled, contents: chamber.contents, outlet: isOutlet(chamber), alignedMixture: startsBatch(chamber),
+        sourceIndex: sourceAt(chamber), available: available(chamber), priority: rank(chamber),
+        ...(downstream ? { downstream: downstream(chamber) } : {}) });
+      const sourceFacts: MarkedCompartmentChoiceFacts = { strategy, selected: describe(choice), point: selected.choice.point, controlBox: selected.controlBox,
+        outlet: memory.outlet, mark: scene.mark, normal: scene.normal, background: scene.background,
+        priorityRules: priorities.map((rule, index) => ({ weight: rule.weight, criterion: (['confirmed_outlet', 'aligned_mixture', 'batch_source', 'available_material'] as const)[index]! })),
+        chambers: memory.chambers, wins: memory.wins ?? 1, deliveryHistory, outletRefs: memory.refs,
+        ...(memory.control ? { recalledControl: memory.control } : {}), examined, ordered: ordered.map(describe),
+        ...(alternative ? { alternative: describe(alternative) } : {}),
+        ...(direction ? { direction: { axis: direction.axis, sign: direction.sign } } : {}),
+        ...(concurrent ? { concurrent: describe(concurrent) } : {}),
+        ...(outletToCompare ? { outletToCompare: describe(outletToCompare) } : {}),
+        ...(batching ? { batch: batching, retainedBatch: !!flow, flowEvidence } : {}), wait: !!wait };
+      const sourceEvidence = [...new Set([...evidence, ...deliveryHistory.flat(), ...flowEvidence])];
+      const sourceChoice = markedCompartmentChoiceRationale(sourceFacts, sourceEvidence);
       return { status: 'proposed', kind: markedCompartmentFlowId, actions, changedRegion: localRegion(choice.box, rows), review,
         ...(selected.release ? { release: selected.release } : {}),
         ...(batching ? { flow: batching, source: sourceAt(choice),
@@ -451,7 +480,7 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
         ...(concurrent ? { concurrentRegion: concurrent.box } : {}),
         attempt: wait ? `wait:${pending.waits}:${attemptFor(choice)}` : attemptFor(choice), needId: need.id,
         steps: [{ action, ...(pointBinding ? { point_binding: pointBinding } : {}), expected_after: null,
-          resolutionExplanation: { purpose, why, expected, evidence,
+          resolutionExplanation: { purpose, why, expected, evidence, choice: sourceChoice,
             ...(outlet ? {} : { mode: 'measurement' as const }),
             ...(earlierDelivery ? { primaryEvidence: memory.refs[1] } : {}),
             ...(concurrent ? { boardFocus: [
@@ -513,6 +542,7 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
             ? { chamber: proposal.startProcess, waits: 0 } : proposal.wait && previous
               ? { ...previous, waits: previous.waits + 1 } : previous;
           flow = { sources: proposal.flow.sources, used, ...(pending ? { pending } : {}) };
+          flowEvidence = [...new Set([...flowEvidence, before.observation_ref, after.observation_ref])];
         }
         if (review && (confirmed || review.outletToCompare) && before.level_epoch === after.level_epoch) {
           const downstream = proposal.concurrentRegion && changed(first, second, proposal.concurrentRegion) ? proposal.concurrentRegion : null;
@@ -564,11 +594,13 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
       }
       return { events: [] };
     },
-    state: () => ({ witness, attempted, ...(flow ? { flow } : {}) }),
+    state: () => ({ witness, attempted, ...(flow ? { flow } : {}), deliveryHistory, flowEvidence }),
     restore(value: NativeRecord) {
       witness = structuredClone((value.witness as Witness | undefined) ?? null);
       flow = structuredClone((value.flow as Flow | undefined) ?? null);
       attempted = structuredClone((value.attempted as string[] | undefined) ?? []);
+      deliveryHistory = structuredClone((value.deliveryHistory as [string, string][] | undefined) ?? (witness ? [witness.refs] : []));
+      flowEvidence = structuredClone((value.flowEvidence as string[] | undefined) ?? []);
     },
   };
 }

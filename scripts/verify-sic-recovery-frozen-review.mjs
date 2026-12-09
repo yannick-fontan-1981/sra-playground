@@ -85,11 +85,12 @@ export function verifyRecoveryRecord(row, reference, entry) {
   const phrases = { reason: resolutionSentence(row.choice.clause, row.before.palette, row.choice),
     expectation: resolutionSentence(row.choice.expected, row.before.palette, row.choice),
     result: resolutionSentence(row.resultClause, row.before.palette, row.choice) };
-  assert.equal(phrases.reason, reference.audit.why, 'The reviewed pre-reset causal reason is unchanged');
+  same(row.choice.facts, reference.choice.facts, 'The original recovery cause and capability facts are unchanged');
   for (const text of Object.values(phrases)) assert.ok(text?.trim());
   return { game: row.game, level: row.level, sequence: row.sequence, operation: row.operation,
     choice: row.choice, expectedClause: row.choice.expected, resultClause: row.resultClause,
     resultFacts: row.resultFacts, targetAction: row.targetAction, palette: row.before.palette, phrases,
+    historicalReason: reference.audit.why, reasonTextChanged: phrases.reason !== reference.audit.why,
     clauseShapes: { reason: choiceClauseShapeSha256(row.choice.clause),
       expectation: choiceClauseShapeSha256(row.choice.expected), result: choiceClauseShapeSha256(row.resultClause) },
     verified: { identicalRecoveryPositionAndPublicReturns: true, preOperationEvidence: true,
@@ -149,14 +150,17 @@ export async function verifyFrozenRecoveries(archives, sourceSha, output) {
       assert.equal(row.startLevel, 1); assert.equal(row.parallelWorkers, 1); assert.equal(row.mode, 'sic');
       assert.equal(row.reason, 'target_levels_completed');
       nativeResults.push({ code: row.code, actions: row.actions, levels: row.levels,
-        trace: row.trace, ...identity, location: location(results, record) });
+        trace: row.trace, sourceDirty: row.sourceDirty,
+        sourceIdentitySchema: row.sourceIdentitySchema ?? 'historical-global-dirty-flag',
+        ...identity, location: location(results, record) });
     }
     receipts.push({ lot, archiveIntegrity, receiptSha256: hash(JSON.stringify(receipt)), games: receipt.games });
   }
   assert.deepEqual(examples.map(key).sort(), [...wanted.keys()].sort());
   assert.equal(nativeResults.length, new Set(reference.examples.map(row => row.game)).size);
   const packet = { schema: 'sic.recovery-frozen-source-review.v1', sourceSha,
-    sourceDirty: nativeResults.some(row => row.checkoutDirty), frozenIdentity,
+    sourceDirty: nativeResults.some(row => row.sourceDirty),
+    checkoutDirty: nativeResults.some(row => row.checkoutDirty), frozenIdentity,
     measuredSourceMatchesFrozenTree: true,
     historicalSourceSha: reference.sourceSha, historicalRunId: reference.runId,
     scope: 'Five native resets, four causal criteria. Source/counterexample review is separate from this factual verifier.',

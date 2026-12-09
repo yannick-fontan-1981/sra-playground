@@ -1,0 +1,43 @@
+# Candidate E — clarté humaine avant admission en blanc
+
+Branche de travail : `codex/sic-choice-rationale-109`.
+Point de reprise du 9 décembre 2026, après le gel D `65c352d3896eb186731cb1045c5e005e05712480`.
+Périmètre inchangé : **109 jeux / 708 niveaux**, SS10 L1–L5 en témoin supplémentaire.
+
+## État de D
+
+Run [48361543632](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48361543632). Les 26 lots de la première tentative sont acquis et vérifiés ; la **continuité SIC est réussie**. Le rapport final conserve **707 niveaux terminés** et échoue sur ESCT incomplet ; ses 109 reçus sont intègres. `candidate-d-first-report-summary.json` conserve les compteurs et les verrous ouverts.
+
+**KA59 est rétabli : sept niveaux, 311 actions et tous les préfixes identiques à la référence.** Le premier arrêt était la sérialisation d'une valeur `undefined` dans la justification d'une commande déjà sélectionnée, avant la première commande du niveau 6. Le correctif ne change ni la recherche ni les commandes.
+
+ESCT s'arrête au niveau 6 après 117 actions. `esct-d-timeout-diagnosis.md` compare les 117 commandes et états identiques à C, les cinq jeux ralentis du même lot, et une paire propre C/D dans le même environnement. Cette paire termine les six niveaux et 118 actions de chaque côté, budgets inchangés et tous les préfixes identiques ; durée totale D +0,75 %, niveau 6 D 14 611 ms contre C 15 151 ms actifs sous 18 000 ms. Le ralentissement distant n'est pas attribué à un CPU précis faute de mesure. Aucun changement moteur ou hausse de budget n'est justifié.
+
+### Reprise ciblée : défaut du lanceur identifié
+
+Le job du seul lot 26 a été relancé sur D. La tentative 2, job `148551981740`, a échoué **avant tout rejeu** : elle cherchait `choice-rationale-inventory-65c352d3896eb186731cb1045c5e005e05712480-attempt-2`, alors que le manifeste initial n'a pas été recréé. Les autres lots et la continuité n'ont pas été rejoués. Cette tentative ne donne aucun résultat supplémentaire sur ESCT.
+
+Le lanceur E acquiert désormais le dernier manifeste disponible pour le même SHA et une tentative antérieure ou égale, vérifie le SHA256 de l'archive et le SHA de source interne, puis conserve le reçu d'acquisition. Le test reproduit une reprise de tentative 2 avec le manifeste de tentative 1 sans télécharger les lots déjà terminés. Les échecs initiaux restent archivés. Il n'y aura pas de nouvelle campagne D complète ; le prochain gel E couvrira ESCT et les modifications réunies.
+
+## Exigence éditoriale
+
+La phrase dynamique doit améliorer la compréhension pour un humain : pourquoi ce choix, quel objet et quel lieu, quel mécanisme, à quel moment et quel effet sur la suite. Les hypothèses restent conditionnelles et les conséquences provisoirement défavorables doivent être expliquées. La preuve détaillée vérifie un texte déjà compréhensible.
+
+Le compilateur exige une comparaison réellement relue **par canal**, liée à la source et à l'action, à la forme de clause et à la phrase exacte du reçu natif. Voir `human-clarity-qualification.md`. Une revue sémantique historique seule ne constitue plus une admission éditoriale actuelle. Les rapports C/D et le témoin de registre D restent inchangés ; les nouvelles propositions sont encore en attente, avec héritage orange disponible. Le registre de développement vide à ce point est une mise en attente explicite, pas une déclaration de migration réussie ni une modification du site.
+
+## Lots intégrés au développement E
+
+- **FT09** : reçu d'induction produit avant la première commande et transmis entre niveaux ; repères spatiaux plus clairs ; explication des cellules temporairement dégradées et du clic déjà prévu qui les répare ; lien réel à l'action 63 depuis 64. Les 75 sélections, prémisses, retours et faits initiaux concordent dans le rejeu du producteur. Comparaison héritée/D/E de neuf cas décisifs dans `ft09-clarity-e-comparison.md`. Restent le gel, le rejeu natif complet et les attestations éditoriales par variante et canal.
+- **Acteurs** : attentes attachées au véritable contrat natif, raison inchangée. 279 actions natives ciblées et 154 opérations du critère concordent avec C ; potentiel 902/903 attentes sur C, avec un essai indécis laissé ouvert. Plateformes et transport demandent encore leurs propres revues. Voir `actor-route-expectations.md`.
+- **Portée et groupes** : 141 raisons auparavant absentes dans DICO/LP85, six critères. Les sélections natives sont identiques et les contre-épreuves varient densité, reçu acquis, hypothèse et géométrie. Voir `candidate-e-scope-source-review.md`. La revue demande encore de rendre le but général explicite dans la phrase et de clarifier que la densité règle l'ordre exploratoire ; aucune admission blanche.
+- **SPOR** : 103 raisons absentes reconstituées depuis les 121 actions publiques chronologiques, six critères et 16 combinaisons de priorité et départage. Les choix natifs sont identiques ; preuves antérieures d'effet, d'orientation de la sortie et d'utilisation du lot. Huit contre-épreuves passent. Voir `candidate-e-compartment-source-review.md`. Rejeu natif complet et qualification restent à faire.
+- **Cargo** : 445 attentes, dont 441 opérations connues et quatre hypothèses. Le retour contradictoire de l'action 356 est conservé comme tel. Les 47 actions natives du premier niveau concordent avec C. La provenance propre à chaque opération doit encore être conservée lors de son acquisition ; aucun reçu initial ne sera reconstruit depuis le seul dernier état connu.
+- **Récupérations** : les cinq causes sont recomposées depuis leurs faits réels. Le texte explique le dernier blocage, le niveau remis à son état initial, l'indisponibilité d'Undo et les connaissances conservées. Le coût de la route de soutien distingue 70 déplacements et huit clics de sélection. `candidate-e-recovery-proposal.json` conserve l'héritage exact et sa provenance, les propositions, attentes et retours séparés. Ce sont des propositions sur les faits historiques, pas de nouveaux reçus natifs E.
+- **Identité de source** : le prochain rejeu distingue `checkoutDirty` (sorties générées incluses) et `sourceDirty` (empreinte mesurée différente des blobs Git figés), sous schéma explicite v2. Les drapeaux historiques D ne sont pas réécrits. Le helper est inclus dans l'instrumentation déclarée.
+
+## Contrôles et prochaine étape
+
+81 contrôles ciblés réunis passent, puis les huit cas SPOR ; TypeScript passe. Les contrôles supplémentaires de reprise du manifeste et de causalité de récupération passent, ainsi que les sept tests de qualification et de liaison éditoriale exacte. Ce sont des contrôles ciblés, **pas la continuité E ni une campagne E**.
+
+Après les derniers correctifs de formulation portée et de provenance cargo : figer une source propre, rejouer FT09 depuis L1 et les jeux concernés avec leurs budgets d'origine, puis effectuer la continuité et la campagne sur cette source. Chaque admission doit pointer vers ses faits, contre-épreuves et retours effectivement obtenus. Les 244 raisons ciblées de portée et SPOR représentent un potentiel sur C, pas un nouveau compteur certifié de migration.
+
+Le site existant n'est pas encore republié. D a été contrôlée dans la prévisualisation gérée sur 4173 ; le port 4562 a retourné `ERR_CONNECTION_REFUSED` et demeure non validé. Les 109 notes C restent historiques et provisoires, séparées du taux de migration ; toute note E devra préciser la part réellement revue.

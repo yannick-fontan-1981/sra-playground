@@ -1,0 +1,612 @@
+{
+  "schema": "sic.recovery-clarity-proposal.v1",
+  "status": "Proposal recomposed over authentic historical facts and public returns; not a new native replay or editorial admission.",
+  "historicalSourceSha": "71ad8b32e1f0f18529e4221438ab02c45392f625",
+  "sourceFingerprints": [
+    {
+      "path": "src/sic/choice-recovery-rationale.ts",
+      "sha256": "91d11b33ec97ee111bacab19f7aa35cbee703f08575c7e687b7aa46891971fdf"
+    },
+    {
+      "path": "src/sic/recovery-return.ts",
+      "sha256": "0d3d7347eac4c9092f23b7af88fd36e4779b1e8ff3c5f024b72362d491a60401"
+    },
+    {
+      "path": "src/sic/reasoning-english.ts",
+      "sha256": "aaa1470fcac882e2a23adecc828f9cd45aa7e8eded601d434e20444701224fba"
+    }
+  ],
+  "examples": [
+    {
+      "game": "SS01",
+      "level": 6,
+      "sequence": 279,
+      "criterion": "recovery.reset.transport_deadlock",
+      "knownCause": {
+        "cause": {
+          "configurations": 97,
+          "edge": "158/ACTION1/120/136",
+          "previous": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:279:frame:f6f17b554ef78479",
+          "repair": {
+            "commands": 53,
+            "priorPushes": [
+              "ACTION1",
+              "ACTION4",
+              "ACTION2",
+              "ACTION3"
+            ],
+            "remainingPushes": []
+          }
+        },
+        "method": "reset",
+        "reason": "sic_observed_transport_deadlock",
+        "automatic": true,
+        "canReset": true,
+        "canUndo": false
+      },
+      "reference": {
+        "detail": {
+          "artifact": "choice-rationale-lot-10-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "557787e0311d011aa098f903da09d8fde21e71d0c6546ec2a868b3cefa385139",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 147212385,
+          "bytes": 156954,
+          "sha256": "a5fc12541c481963ce17d0cf18162c50d13cfe981f8ccfa9e85ef565bdc0a469"
+        },
+        "recovery": {
+          "artifact": "choice-rationale-lot-10-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "557787e0311d011aa098f903da09d8fde21e71d0c6546ec2a868b3cefa385139",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 101538881,
+          "bytes": 156954,
+          "sha256": "a5fc12541c481963ce17d0cf18162c50d13cfe981f8ccfa9e85ef565bdc0a469"
+        },
+        "beforeSha256": "0524c3162e595281842e79d74faca5aa6d1e23fb7edf100c8f1693688134b5d3",
+        "afterSha256": "18f484142f5a2a75ed93dac9eeb3c00a106bc80e35387293f108e25195e9cf72"
+      },
+      "inherited": {
+        "text": "SIC reset the level to recover a movable piece that could no longer reach its destination.",
+        "field": "summary.recoveryEvents[0].rationale",
+        "reason": "sic_observed_transport_deadlock",
+        "level": 6,
+        "phase": {
+          "artifact": "choice-rationale-lot-10-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "557787e0311d011aa098f903da09d8fde21e71d0c6546ec2a868b3cefa385139",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 102634273,
+          "bytes": 298155,
+          "sha256": "454ee1062ff2b7d66c2830c39443f31ca6aeb5542688eebb9041bd73e2c044d3"
+        }
+      },
+      "previousComposedReason": "The search of 97 arrangements has 0 routes. The earlier arrangement supported the projected route.",
+      "proposed": {
+        "reason": "The last push left no room to push the movable piece. SIC did not find a route among 97 arrangements with the measured rules. The earlier arrangement had a predicted route. SIC resets level 6 to restore the initial arrangement because it cannot undo the last command.",
+        "expectation": "Check that the board matches the initial arrangement of level 6.",
+        "result": "The reset restored the initial arrangement of level 6."
+      }
+    },
+    {
+      "game": "SS04",
+      "level": 4,
+      "sequence": 130,
+      "criterion": "recovery.reset.official_loss",
+      "knownCause": {
+        "cause": {
+          "command": "ACTION4",
+          "sequence": 130,
+          "remaining": 45,
+          "remainingMs": 91052.51661399998,
+          "newFatalChoice": true,
+          "state": "GAME_OVER"
+        },
+        "method": "reset",
+        "reason": "sic_observed_game_over",
+        "automatic": true,
+        "canReset": true,
+        "canUndo": false
+      },
+      "reference": {
+        "detail": {
+          "artifact": "choice-rationale-lot-21-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "a45e903a21b45f1e504c9e9f9d95e9adf2cbecc8246feb597f8461da2b395052",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 151832908,
+          "bytes": 179300,
+          "sha256": "97885634ffc4a7fed997ee69ef87936f1997795deb2e5a21d7674c969f23fb02"
+        },
+        "recovery": {
+          "artifact": "choice-rationale-lot-21-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "a45e903a21b45f1e504c9e9f9d95e9adf2cbecc8246feb597f8461da2b395052",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 37427471,
+          "bytes": 179300,
+          "sha256": "97885634ffc4a7fed997ee69ef87936f1997795deb2e5a21d7674c969f23fb02"
+        },
+        "beforeSha256": "6ea70042d20ac68410309a28ee74b26db57a696284f213dc1b89a2bd79b71e62",
+        "afterSha256": "abde07c3d1a3d9945d7070213433a6996946d7d1779413e5358f0a6034bb3f1a"
+      },
+      "inherited": {
+        "text": "SIC reset the level to resume from a playable state after the game reported game over.",
+        "field": "summary.recoveryEvents[0].rationale",
+        "reason": "sic_observed_game_over",
+        "level": 4,
+        "phase": {
+          "artifact": "choice-rationale-lot-21-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "a45e903a21b45f1e504c9e9f9d95e9adf2cbecc8246feb597f8461da2b395052",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 38498907,
+          "bytes": 327419,
+          "sha256": "509deb8189783f6bb91d131aaf0778a861ef1e41766a8cf641923e3f237b7a47"
+        }
+      },
+      "previousComposedReason": "The game ended the trial after Right. The budget has 45 remaining actions.",
+      "proposed": {
+        "reason": "The game ended the trial after Right. SIC has 45 remaining actions. SIC resets level 4 to restore the initial arrangement because it cannot undo the last command.",
+        "expectation": "Check that the board matches the initial arrangement of level 4.",
+        "result": "The reset restored the initial arrangement of level 4."
+      }
+    },
+    {
+      "game": "SS08",
+      "level": 7,
+      "sequence": 379,
+      "criterion": "recovery.reset.actor_revision_restart",
+      "knownCause": {
+        "cause": {
+          "reason": "revision_restart",
+          "checked": 2,
+          "previousMirrors": "[[835,[1,-64]]]",
+          "currentMirrors": "[[834,[1,-64]]]",
+          "laws": 2
+        },
+        "method": "reset",
+        "reason": "sic_observed_motion_cycle",
+        "automatic": true,
+        "canReset": true,
+        "canUndo": false
+      },
+      "reference": {
+        "detail": {
+          "artifact": "choice-rationale-lot-05-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "931410ce8e7b25a6c65f81bec9dcf7e953b6053c61dd2ec96438ec0b313e12b5",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 165807683,
+          "bytes": 169154,
+          "sha256": "f7858ceb1cc15738c1ea6a2c239209c62501a08d43b83b9e9d0b831b403f6ee8"
+        },
+        "recovery": {
+          "artifact": "choice-rationale-lot-05-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "931410ce8e7b25a6c65f81bec9dcf7e953b6053c61dd2ec96438ec0b313e12b5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 132676668,
+          "bytes": 169154,
+          "sha256": "f7858ceb1cc15738c1ea6a2c239209c62501a08d43b83b9e9d0b831b403f6ee8"
+        },
+        "beforeSha256": "4c2cefa8716ae470ceb77f37383b15b3a744071a3c5409a4078e1c638b7b8521",
+        "afterSha256": "d31c504fdf5d17fbc51a19ef933c3de4c7439680bc991503eca2d3313aab0753"
+      },
+      "inherited": {
+        "text": "SIC reset the level to leave a repeated motion cycle that had stopped making progress.",
+        "field": "summary.recoveryEvents[0].rationale",
+        "reason": "sic_observed_motion_cycle",
+        "level": 7,
+        "phase": {
+          "artifact": "choice-rationale-lot-05-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "931410ce8e7b25a6c65f81bec9dcf7e953b6053c61dd2ec96438ec0b313e12b5",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 133408937,
+          "bytes": 347486,
+          "sha256": "56694298cd3039629a60e62feb02eb3d05d1a6f3df0fdc4fdda5fff18106270d"
+        }
+      },
+      "previousComposedReason": "The search did not find the route after 2 tested arrangements. The reflectors changed the positions. The reset preserves 2 measured rules.",
+      "proposed": {
+        "reason": "The reflectors moved. SIC did not find a route among 2 tested arrangements. SIC keeps 2 rules from the earlier observations. SIC resets level 7 to restore the initial arrangement because it cannot undo the last command.",
+        "expectation": "Check that the board matches the initial arrangement of level 7.",
+        "result": "The reset restored the initial arrangement of level 7."
+      }
+    },
+    {
+      "game": "SS09",
+      "level": 6,
+      "sequence": 398,
+      "criterion": "recovery.reset.actor_support_recovery",
+      "knownCause": {
+        "cause": {
+          "reason": "support_recovery",
+          "entry": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:c5984c68c2fb5e8e",
+          "route": [
+            {
+              "actor": 0,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION3"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION3"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION3"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION3"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION3"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION2"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION3"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION2"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 0,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION3"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION2"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION2"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION2"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION3"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION1"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION4"
+            },
+            {
+              "actor": 1,
+              "action": "ACTION4"
+            }
+          ],
+          "cost": 78,
+          "budget": 102,
+          "currentSearchExhausted": true
+        },
+        "method": "reset",
+        "reason": "sic_observed_recoverable_support_route",
+        "automatic": true,
+        "canReset": true,
+        "canUndo": false
+      },
+      "reference": {
+        "detail": {
+          "artifact": "choice-rationale-lot-06-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "7459f914b77f5acd5d40ae741421ac95ce2f517a40f5148174ae49a7803ff594",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 261370753,
+          "bytes": 154972,
+          "sha256": "9744e9c36b8bd1e4ac5ec988ce83e1718725c53db2583b6869f4f04131aa3003"
+        },
+        "recovery": {
+          "artifact": "choice-rationale-lot-06-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "7459f914b77f5acd5d40ae741421ac95ce2f517a40f5148174ae49a7803ff594",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 133924589,
+          "bytes": 154972,
+          "sha256": "9744e9c36b8bd1e4ac5ec988ce83e1718725c53db2583b6869f4f04131aa3003"
+        },
+        "beforeSha256": "b450e3b4fd46b6644419cd9a289aeebaadec5952e144d5cb1aae203f269b3b63",
+        "afterSha256": "b1b113297f4c9a27e64e0f09794940633423ef313de2af174b445eb1c217f181"
+      },
+      "inherited": {
+        "text": "SIC reset the level to try the route from the level entrance based on the observed foothold effect. The search from the current arrangement had reached its limit.",
+        "field": "summary.recoveryEvents[0].rationale",
+        "reason": "sic_observed_recoverable_support_route",
+        "level": 6,
+        "phase": {
+          "artifact": "choice-rationale-lot-06-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "7459f914b77f5acd5d40ae741421ac95ce2f517a40f5148174ae49a7803ff594",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 133786633,
+          "bytes": 308315,
+          "sha256": "606e82f1148c23a713bf472771a509ffe9ec1e4e74993ed605d06faa41e2e40b"
+        }
+      },
+      "previousComposedReason": "The current arrangement cannot reach the required destinations with the measured model. The initial arrangement can allow the route of 70 steps. 78 commands fit 102 remaining commands.",
+      "proposed": {
+        "reason": "SIC cannot reach the required destinations from the current arrangement with the measured rules. SIC has a predicted route from the initial arrangement. The predicted route requires 70 moves and 8 selection clicks. SIC has 102 remaining commands. SIC resets level 6 to restore the initial arrangement because it cannot undo the last command.",
+        "expectation": "Check that the board matches the initial arrangement of level 6.",
+        "result": "The reset restored the initial arrangement of level 6."
+      }
+    },
+    {
+      "game": "SS09",
+      "level": 8,
+      "sequence": 648,
+      "criterion": "recovery.reset.actor_revision_restart",
+      "knownCause": {
+        "cause": {
+          "reason": "revision_restart",
+          "checked": 2,
+          "previousMirrors": "[[265,[1,64]],[452,[1,64]]]",
+          "currentMirrors": "[[266,[1,64]],[453,[1,64]]]",
+          "laws": 1
+        },
+        "method": "reset",
+        "reason": "sic_observed_motion_cycle",
+        "automatic": true,
+        "canReset": true,
+        "canUndo": false
+      },
+      "reference": {
+        "detail": {
+          "artifact": "choice-rationale-lot-06-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "7459f914b77f5acd5d40ae741421ac95ce2f517a40f5148174ae49a7803ff594",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 261525725,
+          "bytes": 159358,
+          "sha256": "5dd98a29402a23b8984bec87ae28f3e32036ddd34f828f34490c7931dd163025"
+        },
+        "recovery": {
+          "artifact": "choice-rationale-lot-06-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "7459f914b77f5acd5d40ae741421ac95ce2f517a40f5148174ae49a7803ff594",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 233848401,
+          "bytes": 159358,
+          "sha256": "5dd98a29402a23b8984bec87ae28f3e32036ddd34f828f34490c7931dd163025"
+        },
+        "beforeSha256": "6f15a7bcf7140f08c699dc3b23d21910d4a1f6d09c469dee03c1c11b3ddf1196",
+        "afterSha256": "14935a89f8af2886bbe72f71beaec2103d2bc0f17e7462234f6ecabc0c3860fa"
+      },
+      "inherited": {
+        "text": "SIC reset the level to leave a repeated motion cycle that had stopped making progress.",
+        "field": "summary.recoveryEvents[0].rationale",
+        "reason": "sic_observed_motion_cycle",
+        "level": 8,
+        "phase": {
+          "artifact": "choice-rationale-lot-06-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "7459f914b77f5acd5d40ae741421ac95ce2f517a40f5148174ae49a7803ff594",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 226842924,
+          "bytes": 302477,
+          "sha256": "c15048eb3f801d551992e83e14ae4362f5857494efabb0a7167a3e65641b6d6e"
+        }
+      },
+      "previousComposedReason": "The search did not find the route after 2 tested arrangements. The reflectors changed the positions. The reset preserves 1 measured rule.",
+      "proposed": {
+        "reason": "The reflectors moved. SIC did not find a route among 2 tested arrangements. SIC keeps 1 rule from the earlier observations. SIC resets level 8 to restore the initial arrangement because it cannot undo the last command.",
+        "expectation": "Check that the board matches the initial arrangement of level 8.",
+        "result": "The reset restored the initial arrangement of level 8."
+      }
+    }
+  ]
+}

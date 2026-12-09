@@ -9,7 +9,7 @@ import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
 import { colorName } from './contact-discoveries.ts';
 import type { AgendaEntry } from './strategy-agenda.ts';
-import { fieldChoiceRationale } from './choice-field-rationale.ts';
+import { fieldChoiceRationale, type FieldAlignmentProof, type FieldTemporaryTradeoff } from './choice-field-rationale.ts';
 import { actionFootprint, binaryChanges, binaryEffectClass, followsBinaryEffect, readBinaryField, solveBinaryField,
   type BinaryField, type BinaryFieldComparison, type FieldChange } from './binary-field-effects.ts';
 
@@ -27,14 +27,15 @@ type GroupedEffects = { marked: boolean; ordinary: boolean; stopped: boolean; co
   confirmations?: Record<string, string> };
 type State = { epoch: number; rule: Rule; size: NativePoint; pitch: NativePoint; rejected: string[];
   effects: { address: string; from: number; to: number; ref?: string }[]; firstRef: string; evidence: string[]; count: number;
-  recalled?: boolean; grouped?: GroupedEffects };
-type Transfer = { epoch: number; rule: Rule; evidence: string[] };
+  recalled?: boolean; grouped?: GroupedEffects; alignmentProof?: FieldAlignmentProof };
+type Transfer = { epoch: number; rule: Rule; evidence: string[]; alignmentProof?: FieldAlignmentProof };
 type Cell = { box: NativeBox; address: string; actual: number; expected: number | null; intermediate: boolean; sourcePoints: NativePoint[];
   correspondences?: FieldCorrespondence[];
   successorPath?: { values: number[]; reachesAllowed: boolean };
   binary?: { marked: boolean; effect?: string; projected?: true; changes: FieldChange[];
     offsets?: NativePoint[]; mark?: { ink: number; glyph: number[][] };
     effectEvidence?: string;
+    tradeoffs?: FieldTemporaryTradeoff[];
     comparison?: BinaryFieldComparison; constraintCount: number; mismatchesBefore: number; mismatchesAfter: number;
     selectedControls: string[]; omittedControlMismatches: number } };
 type ReferenceCell = { box: NativeBox; rows: NativeRows };
@@ -46,6 +47,18 @@ const equalPoint = (a: NativePoint, b: NativePoint) => pointOrder(a, b) === 0;
 const inside = ([l, t, r, b]: NativeBox, x: number, y: number) => l <= x && x <= r && t <= y && y <= b;
 const boardCell = ([x, y]: NativePoint) => `row ${y + 1}, column ${x + 1}`;
 const list = new Intl.ListFormat('en', { type: 'conjunction' });
+
+/** Retain the actual induction receipt for explanation only. These values never
+ * participate in selection, guards, effect confirmation or transfer eligibility. */
+function retainAlignmentProof(fit: Record<string, unknown> | undefined, sourceRef: string,
+  sourceLevel: number, equivalentFits: number): FieldAlignmentProof | undefined {
+  if (!fit) return;
+  const fields = ['window_count', 'holdout_correct', 'holdout_total', 'perfect_holdout_count', 'constant_baseline_correct'];
+  if (!fields.every(name => typeof fit[name] === 'number' && Number.isFinite(fit[name]))) return;
+  return { sourceRef, sourceLevel, windowCount: fit.window_count as number, correct: fit.holdout_correct as number,
+    checks: fit.holdout_total as number, perfectPatterns: fit.perfect_holdout_count as number,
+    baselineCorrect: fit.constant_baseline_correct as number, equivalentFits };
+}
 
 function fieldChanges(changes: readonly FieldChange[], palette: readonly string[]) {
   const first = changes.slice(0, 3).map(({ box: [x, y], from, to }) => {
@@ -158,12 +171,43 @@ function groupedCells(field: BinaryField, effects: GroupedEffects): Cell[] {
       }));
     const after = new Map(projected);
     for (const { box: [left, top], to } of changes) after.set([left, top].join(','), to);
+    // Explain a temporary regression from the selected plan itself, never from
+    // a later observed action. The last projected restoration must still hold
+    // after every remaining selected effect has been applied.
+    const newlyMatched = changes.filter(change => {
+      const constraint = field.constraints.get(change.box.slice(0, 2).join(','));
+      return constraint && !acceptsConstraint(constraint, change.from) && acceptsConstraint(constraint, change.to);
+    }).map(change => change.box.slice(0, 2).join(','));
+    const tradeoffs: FieldTemporaryTradeoff[] = changes.flatMap(change => {
+      const address = change.box.slice(0, 2).join(','), constraint = field.constraints.get(address);
+      if (!constraint || !acceptsConstraint(constraint, change.from) || acceptsConstraint(constraint, change.to)) return [];
+      let restoration: FieldTemporaryTradeoff['restoration'];
+      const values = new Map(after), index = planned.indexOf(control);
+      const remaining = index < 0 ? [] : pending === null ? planned.slice(index + 1) : planned.filter(item => item !== control);
+      for (const later of remaining) {
+        const effects = binaryChanges(field, later, values);
+        for (const effect of effects) {
+          const affected = effect.box.slice(0, 2).join(',');
+          if (affected === address && acceptsConstraint(constraint, effect.to)) restoration = {
+            controlBox: later.box, from: effect.from, to: effect.to,
+            affectsOnlyRestoredCell: effects.length === 1,
+            keepsNewMatches: newlyMatched.filter(point => !effects.some(effect => effect.box.slice(0, 2).join(',') === point)).length,
+            preserved: changes.filter(change => newlyMatched.includes(change.box.slice(0, 2).join(','))
+              && !effects.some(effect => effect.box.slice(0, 2).join(',') === change.box.slice(0, 2).join(',')))
+              .map(change => ({ box: change.box, to: change.to })),
+          };
+          values.set(affected, effect.to);
+        }
+      }
+      if (!acceptsConstraint(constraint, values.get(address) ?? constraint.actual)) restoration = undefined;
+      return [{ box: change.box, from: change.from, to: change.to, ...(restoration ? { restoration } : {}) }];
+    });
     const omitted = new Map(solutionValues);
     for (const { box: [x, y], to } of binaryChanges(field, control, solutionValues)) omitted.set([x, y].join(','), to);
     if (projected) for (const { box: [left, top], to } of changes) projected.set([left, top].join(','), to);
     return { box: control.box, address: control.address, actual,
       expected: pending === null ? field.colors.find(color => color !== actual)! : null,
-      intermediate: false, correspondences, binary: { marked: control.marked, effect: binaryEffectClass(control), changes,
+      intermediate: false, correspondences, binary: { marked: control.marked, effect: binaryEffectClass(control), changes, tradeoffs,
         ...(effects.confirmations?.[binaryEffectClass(control)] ? { effectEvidence: effects.confirmations[binaryEffectClass(control)] } : {}),
         ...(control.offsets ? { offsets: control.offsets } : {}), ...(control.mark ? { mark: control.mark } : {}),
         comparison, constraintCount: field.constraints.size, mismatchesBefore, mismatchesAfter: mismatchCount(after),
@@ -189,7 +233,8 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
       if (prior && (prior.grouped?.stopped || prior.count >= (prior.grouped ? 64 : 24))) return null;
       if (learns && !prior && !transfer) {
         const click = await execution?.readPriorClickScene?.((first, original, action) => {
-          const candidates = induceFields(extractFields(original, first)).flatMap(({ field, rule }) => {
+          const fits = induceFields(extractFields(original, first));
+          const candidates = fits.flatMap(({ field, rule, fit }) => {
             const table = fieldConstraints(field, rule);
             if (!table?.size) return [];
             const addresses = [...table].flatMap(([address, constraint]) => {
@@ -199,15 +244,18 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
             if (addresses.length !== 1) return [];
             const { address, box } = addresses[0]!, from = uniformValue(first, box), to = uniformValue(rows, box);
             if (from === null || to === null || from === to || !fieldUnchangedOutside(fieldBounds(field), box, first, rows)) return [];
-            return [{ rule, size: field.size, pitch: field.pitch, effects: [{ address, from, to }], sig: constraintSignature(table) }];
+            const alignmentProof = retainAlignmentProof(fit, original.observation_ref, original.level_epoch, fits.length);
+            return [{ rule, size: field.size, pitch: field.pitch, effects: [{ address, from, to }], sig: constraintSignature(table),
+              ...(alignmentProof ? { alignmentProof } : {}) }];
           });
           const match = candidates[0];
           return match && candidates.every(c => c.sig === match.sig) ? match : null;
         });
         if (!click || click.afterRef !== observation.observation_ref || click.levelEpoch !== observation.level_epoch) return null;
-        const { rule, size, pitch, effects } = click.scene;
+        const { rule, size, pitch, effects, alignmentProof } = click.scene;
         prior = { epoch: observation.level_epoch, rule, size, pitch, effects, rejected: [],
-          firstRef: click.beforeRef, evidence: [click.afterRef], count: 1 };
+          firstRef: click.beforeRef, evidence: [click.afterRef], count: 1,
+          ...(alignmentProof ? { alignmentProof } : {}) };
       }
       let fields = extractFields(observation, rows);
       const induced = prior ? [] : induceFields(fields);
@@ -230,9 +278,13 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
       if (!grouped && (prior?.grouped || !current
         || candidates.some(({ table }) => constraintSignature(table) !== constraintSignature(current.table)))) return null;
       const { rule, field } = grouped ?? current!;
+      const fitted = induced.find(candidate => candidate.field === field && candidate.rule === rule);
+      const alignmentProof = prior?.alignmentProof ?? recalled?.alignmentProof
+        ?? retainAlignmentProof(fitted?.fit, observation.observation_ref, observation.level_epoch, induced.length);
       const local: State = prior ?? { epoch: observation.level_epoch, rule, size: field.size, pitch: field.pitch, rejected: [],
         effects: [], firstRef: observation.observation_ref, evidence: recalled?.evidence ?? [], count: 0,
-        ...(recalled ? { recalled: true } : {}), ...(grouped ? { grouped: { marked: false, ordinary: false, stopped: false } } : {}) };
+        ...(recalled ? { recalled: true } : {}), ...(grouped ? { grouped: { marked: false, ordinary: false, stopped: false } } : {}),
+        ...(alignmentProof ? { alignmentProof } : {}) };
       const [w, h] = field.size, fieldBox = fieldBounds(field);
       const successors = observedSuccessors(local.effects), rejected = new Set(local.rejected);
       const cells: Cell[] = grouped && local.grouped ? groupedCells(grouped.binary, local.grouped) : [...current!.table].flatMap(([address, constraint]) => {
@@ -248,7 +300,8 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
       const learned = cells.find(cell => cell.expected !== null);
       const probe = cells.find(cell => cell.expected === null);
       const ref = observation.observation_ref;
-      const proof = [local.firstRef, ...local.evidence, ...(local.recalled ? transfer?.evidence ?? [] : [])];
+      const proof = [local.firstRef, ...local.evidence, ...(local.recalled ? transfer?.evidence ?? [] : []),
+        ...(local.alignmentProof ? [local.alignmentProof.sourceRef] : [])];
       const evidence: [string, ...string[]] = [ref, ...new Set(proof.filter(value => value !== ref))];
       const mode = execution?.reasoningMode ?? 'exploration';
       const facts = { repeatSupportedInteraction: !!learned, probeNeededInteraction: !!probe, mode };
@@ -268,7 +321,8 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
       const pointBinding = await ObservedInputDomain.makeLocusWitness(observation, rows, [x, y], { reason: label, evidence });
       if (!pointBinding) return null;
       const action = { action_ref: 'ACTION6', data: { x, y } }, actions = [action];
-      const alignment = { ...rule, cellSize: field.size, pitch: field.pitch, recalled: !!local.recalled };
+      const alignment = { ...rule, cellSize: field.size, pitch: field.pitch, recalled: !!local.recalled,
+        ...(local.alignmentProof ? { proof: local.alignmentProof } : {}) };
       let committedMismatchCount: number | undefined;
       const explain = (target: Cell, remainingCells: readonly Cell[]) => {
         const [left, top] = target.box;
@@ -410,7 +464,8 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
       const { field } = proposal, cell = proposal.route?.[index]?.cell ?? proposal.cell;
       const local = (index > 0 && state?.epoch === before.level_epoch ? state : null) ?? proposal.local;
       if (after.levels_completed > before.levels_completed) {
-        transfer = { epoch: before.level_epoch, rule: local.rule, evidence: [local.firstRef, before.observation_ref, after.observation_ref] };
+        transfer = { epoch: before.level_epoch, rule: local.rule, evidence: [local.firstRef, before.observation_ref, after.observation_ref],
+          ...(local.alignmentProof ? { alignmentProof: local.alignmentProof } : {}) };
         const [left, top, right, bottom] = field;
         const bounds: NativeBox = [Math.max(0, left), Math.max(0, top), Math.min(first[0]!.length - 1, right), Math.min(first.length - 1, bottom)];
         const fieldEdits = cell.binary?.changes;

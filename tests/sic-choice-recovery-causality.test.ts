@@ -36,8 +36,17 @@ test('the transport reset consumes a current closure proof, not a stale or absen
   const source = family.requestedStopRationale!(observation, sicObservedTransportDeadlock);
   const rendered = reset(source, sicObservedTransportDeadlock);
   assert.equal(rendered.choice.criterion, 'recovery.reset.transport_deadlock');
-  assert.match(rendered.why, /search of 97 arrangements has 0 routes.*earlier arrangement supported the projected route/);
+  assert.match(rendered.why, /did not find a route among 97 arrangements with the measured rules.*earlier arrangement had a predicted route/);
   assert.deepEqual(rendered.choice.evidence, [current, prior]);
+  memory.contactFrontier.deadlock.repair = { project: { steps: [{}] },
+    priorPushes: ['ACTION1'], remainingPushes: [] };
+  family.restore(memory);
+  const blocked = reset(family.requestedStopRationale!(observation, sicObservedTransportDeadlock), sicObservedTransportDeadlock);
+  assert.match(blocked.why, /The last push left no room to push the movable piece/);
+  memory.contactFrontier.deadlock.repair.remainingPushes = ['ACTION2'];
+  family.restore(memory);
+  assert.doesNotMatch(reset(family.requestedStopRationale!(observation, sicObservedTransportDeadlock), sicObservedTransportDeadlock).why,
+    /left no room/);
   memory.contactFrontier.deadlock.ref = prior;
   family.restore(memory);
   assert.equal(family.requestedStopReason!(observation), null);
@@ -46,7 +55,7 @@ test('the transport reset consumes a current closure proof, not a stale or absen
   family.restore(memory);
   assert.equal(family.requestedStopRationale!(observation, sicObservedTransportDeadlock), undefined);
   // Later source mutation cannot turn the retained pre-reset cause into a success.
-  assert.match(rendered.why, /97 arrangements has 0 routes/);
+  assert.match(rendered.why, /did not find a route among 97 arrangements/);
 });
 
 test('a reachable support transfer or an exhausted search budget cannot provide transport closure evidence', () => {
@@ -72,7 +81,7 @@ test('a revision reset retains the measured rules and changes its reason when th
   const source = family.requestedStopRationale!(observation, sicObservedMotionCycle);
   const rendered = reset(source, sicObservedMotionCycle);
   assert.equal(rendered.choice.criterion, 'recovery.reset.actor_revision_restart');
-  assert.match(rendered.why, /did not find the route after 2 tested arrangements.*reflectors changed.*preserves 1 measured rule/);
+  assert.match(rendered.why, /reflectors moved.*did not find a route among 2 tested arrangements.*keeps 1 rule from the earlier observations/);
   assert.deepEqual(rendered.choice.evidence, [current, prior]);
   const preserved: any = family.stateAfterLevelReset!(observation, [], undefined, sicObservedMotionCycle);
   assert.deepEqual(preserved.revisionGateLaws, laws);
@@ -98,7 +107,7 @@ test('support recovery names the retained entry route and refuses an unrecorded 
   const source = family.requestedStopRationale!(observation, sicObservedRecoverableSupportRoute);
   const rendered = reset(source, sicObservedRecoverableSupportRoute);
   assert.equal(rendered.choice.criterion, 'recovery.reset.actor_support_recovery');
-  assert.match(rendered.why, /current arrangement cannot reach.*measured model.*initial arrangement can allow.*2 steps.*3 commands fit 10 remaining commands/);
+  assert.match(rendered.why, /cannot reach the required destinations from the current arrangement with the measured rules.*predicted route from the initial arrangement.*requires 2 moves and 1 selection click.*10 remaining commands/);
   assert.deepEqual(rendered.choice.evidence, [current, entry, prior]);
   delete memory.mobileSupportRestart.cost;
   family.restore(memory);

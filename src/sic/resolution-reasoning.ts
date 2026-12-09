@@ -5,7 +5,7 @@ import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { NativeResolution } from './native-resolution.ts';
 import { action, check, count, input, noun, pair, reference, relate, sentences, site, such, type Clause, type Term } from './reasoning-english.ts';
 import { choiceCommandGoal, choiceReasonClause } from './choice-rationale.ts';
-import { fieldChangeClause, type FieldChoiceFacts } from './choice-field-rationale.ts';
+import { fieldChangeClause, fieldChangesClauses, type FieldChoiceFacts } from './choice-field-rationale.ts';
 import { followsBinaryEffect, type FieldChange } from './binary-field-effects.ts';
 
 type Evidence = NonNullable<NativeResolution['resolutionEvidence']>;
@@ -305,8 +305,8 @@ function observedFieldReturn(plan: NativeResolution | null, receipt: Directional
   const matched = carriersExist && followsBinaryEffect(facts.fieldBox, changes, boards.before, boards.after);
   if (!matched) return action('match', { subject: noun('return', { of: input(receipt.command, receipt.clickPosition) }),
     object: noun('footprint', { modifier: 'predicted' }), negative: true, tense: 'past' });
-  return sentences(...changes.map(change => fieldChangeClause(change, 'past')),
-    action('stay', { subject: noun('field', { modifier: 'remaining' }), state: 'unchanged', tense: 'past' }));
+  return sentences(...(facts.binary ? fieldChangesClauses(facts, changes, 'past') : changes.map(change => fieldChangeClause(change, 'past'))),
+    action('stay', { subject: noun('rest', { of: noun('field') }), state: 'unchanged', tense: 'past' }));
 }
 
 export function projectResolutionReasoning(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean,

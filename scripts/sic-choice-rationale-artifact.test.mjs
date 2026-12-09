@@ -64,6 +64,12 @@ test('an incomplete archive is retried and a missing lot cannot produce a comple
     const acquired = await acquireCampaignArchives({ root: join(root, 'good'), repo: 'owner/repo',
       sources: [{ runId: 9, sourceSha: sha, attempt: 1 }], token: 'mock', fetcher });
     assert.equal(acquired.length, 2); assert.equal(inventoryRequests, 2); assert.equal(lotRequests, 1);
+    const resumed = await acquireCampaignArchives({ root: join(root, 'partial-retry'), repo: 'owner/repo',
+      sources: [{ runId: 9, sourceSha: sha, attempt: 2 }], token: 'mock', fetcher, inventoryOnly: true });
+    assert.equal(resumed.length, 1); assert.equal(resumed[0].name, inventoryName);
+    assert.equal(lotRequests, 1, 'A replay job acquires only its original frozen inventory, not the completed lots.');
+    assert.deepEqual(JSON.parse(readFileSync(join(root, 'partial-retry/manifest.json'), 'utf8')),
+      { sourceSha: sha, groups: [{ label: '04' }] });
     await assert.rejects(acquireCampaignArchives({ root: join(root, 'missing'), repo: 'owner/repo',
       sources: [{ runId: 9, sourceSha: sha, attempt: 1 }], token: 'mock', fetcher: async url => url.includes('/runs/')
         ? new Response(JSON.stringify({ artifacts: [metadata(inventoryName, 1, inventory)] })) : new Response(inventory) }), /missing expected replay lot 04/);

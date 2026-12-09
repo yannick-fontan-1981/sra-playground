@@ -24,7 +24,8 @@ test('all five authentic recovery causes recompose, but original C cannot acquir
   assert.equal(reference.examples.length, 5);
   for (const original of reference.examples) {
     const choice = recomposeRecoveryDecision(original);
-    assert.equal(resolutionSentence(choice.clause, original.before.palette, choice), original.audit.why);
+    assert.deepEqual(choice.facts, original.choice.facts);
+    assert.match(resolutionSentence(choice.clause, original.before.palette, choice), /SIC resets level \d+ to restore the initial arrangement because it cannot undo the last command/);
     assert.equal(original.choice.expected, undefined);
     const { row, entry } = contractFixture(original);
     assert.equal(verifyRecoveryRecord(row, original, entry).verified.immediateReturn, true);

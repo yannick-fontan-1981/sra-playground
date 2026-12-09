@@ -3104,11 +3104,20 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         caption.textContent = 'Pattern, anchor and correspondences';
         detail.append(caption);
         const alignment = phase.choice?.facts.alignment as { recalled?: boolean; shape?: unknown; anchor?: unknown;
-          orientation?: unknown; roles?: unknown } | undefined;
+          orientation?: unknown; roles?: unknown;
+          proof?: { sourceRef: string; sourceLevel: number; windowCount: number; correct: number; checks: number;
+            perfectPatterns: number; baselineCorrect: number; equivalentFits: number } } | undefined;
         if (alignment) {
           detail.append(paragraph(alignment.recalled
             ? 'The earlier fitted alignment is reused here. The highlighted reference supplies the color that each symbol requires or excludes.'
             : 'The alignment is fitted from the observed patterns. The highlighted reference supplies the color that each symbol requires or excludes.'));
+          const proof = alignment.proof;
+          if (proof && knownExplanationEvidence.has(proof.sourceRef)
+            && [proof.sourceLevel, proof.windowCount, proof.correct, proof.checks, proof.perfectPatterns,
+              proof.baselineCorrect, proof.equivalentFits].every(Number.isSafeInteger)) {
+            detail.append(paragraph(`In level ${proof.sourceLevel}, SIC compared ${proof.windowCount} small patterns. Rules learned from the other patterns explained ${proof.correct} of ${proof.checks} relationships in a pattern left out of that learning step, including every tested relationship in ${proof.perfectPatterns} patterns.`));
+            detail.append(paragraph(`Always predicting the more common relation (same colour or different colour) would explain ${proof.baselineCorrect} relationships. ${proof.equivalentFits === 1 ? 'One alignment achieved the best score.' : `${proof.equivalentFits} alignments achieved the best score and predicted the same requirements.`}`));
+          }
           const review = reviewedExplanationChoice(phase.choice, knownExplanationEvidence);
           if (review?.reviewDocument && /^docs\/[a-zA-Z0-9_./-]+\.md$/.test(review.reviewDocument)
             && !review.reviewDocument.includes('..')) {
@@ -3122,8 +3131,9 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
               JSON.stringify(other[key as keyof typeof other]) === JSON.stringify(alignment[key as keyof typeof alignment]));
             const earlier = levels.flatMap(entry => entry.timeline.map(step => ({ level: entry.level, step })))
               .find(({ step }) => step.action < phase.action && step.choice?.facts.alignment
-                && !(step.choice.facts.alignment as typeof alignment)?.recalled
-                && sameRule(step.choice.facts.alignment as typeof alignment));
+                && (proof ? step.choice.capturedAt.observationRef === proof.sourceRef
+                  : !(step.choice.facts.alignment as typeof alignment)?.recalled
+                    && sameRule(step.choice.facts.alignment as typeof alignment)));
             if (earlier) {
               const link = document.createElement('button'); link.type = 'button'; link.className = 'sic-resolution-evidence-link';
               link.textContent = `Open the earlier fitted alignment · action ${earlier.step.action}`;
@@ -3132,24 +3142,26 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
           }
         }
         const patterns = new Map<string, FieldCorrespondence>();
+        const centre = (box: NativeBox) => `(${Math.floor((box[0] + box[2] + 1) / 2) + 1}, ${Math.floor((box[1] + box[3] + 1) / 2) + 1})`;
+        detail.append(paragraph('Board coordinates identify the centres of cells and patterns, in pixels from the upper-left corner starting at (1, 1). Symbol coordinates identify a square inside its small pattern.'));
         for (const vote of votes) patterns.set(vote.sourceBox.join(','), vote);
         for (const vote of patterns.values()) {
-          detail.append(renderFocusedFrames([[`Reference pattern at pixel (${vote.sourceBox[0] + 1}, ${vote.sourceBox[1] + 1})`, vote.glyph]],
+          detail.append(renderFocusedFrames([[`Reference pattern centred at pixel ${centre(vote.sourceBox)}`, vote.glyph]],
             [{ label: `Anchor · ${colorName(vote.referenceColor, palette)}`, box: [...vote.anchorCell, ...vote.anchorCell] }], palette));
         }
         const table = document.createElement('table'), header = document.createElement('tr');
         table.className = 'sic-correspondence-table';
-        for (const title of ['Pattern', 'Symbol', 'Relation to anchor', 'Corresponding field cell', 'Before action']) {
+        for (const title of ['Pattern centre', 'Symbol in the pattern', 'Relation to reference colour', 'Field cell centre', 'Before action']) {
           const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = title; header.append(cell);
         }
         const head = document.createElement('thead'), body = document.createElement('tbody');
         head.append(header); table.append(head, body);
         for (const vote of votes) {
           const row = document.createElement('tr');
-          const values = [`(${vote.sourceBox[0] + 1}, ${vote.sourceBox[1] + 1})`,
+          const values = [centre(vote.sourceBox),
             `${colorName(vote.symbolColor, palette)} · (${vote.sampleCell[0] + 1}, ${vote.sampleCell[1] + 1})`,
             `${vote.sameAsReference ? 'Same as' : 'Different from'} ${colorName(vote.referenceColor, palette)}`,
-            `(${vote.targetBox[0] + 1}, ${vote.targetBox[1] + 1})`,
+            centre(vote.targetBox),
             `${colorName(vote.actual, palette)} · ${vote.satisfied ? 'matched' : 'mismatched'}`];
           for (const value of values) { const cell = document.createElement('td'); cell.textContent = value; row.append(cell); }
           body.append(row);

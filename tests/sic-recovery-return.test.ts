@@ -16,7 +16,7 @@ test('a matching immediate reset return supports restoration without borrowing t
   assert.equal(result.facts.targetMatched, true);
   assert.equal(result.facts.changedPixels, 2);
   assert.equal(result.facts.returnedState, 'NOT_FINISHED');
-  assert.match(resolutionSentence(result.clause)!, /observed board matched the initial arrangement/);
+  assert.equal(resolutionSentence(result.clause), 'The reset restored the initial arrangement of level 2.');
   assert.doesNotMatch(resolutionSentence(result.clause)!, /complete|victory|won/);
 });
 
@@ -27,7 +27,7 @@ test('changing the decisive returned pixel reverses the result and leaves the pr
   assert.equal(contradicted.facts.targetMatched, false);
   assert.match(resolutionSentence(contradicted.clause)!, /did not match the initial arrangement/);
   assert.equal(resolutionSentence(captured.clause, [], captured), why);
-  assert.match(resolutionSentence(captured.expected, [], captured)!, /expected board matches the initial arrangement/);
+  assert.equal(resolutionSentence(captured.expected, [], captured), 'Check that the board matches the initial arrangement of level 2.');
 });
 
 test('a missing target supports only a changed-board observation, never restoration', () => {

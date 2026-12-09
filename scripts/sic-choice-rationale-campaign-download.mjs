@@ -28,7 +28,7 @@ async function apiJson(url, token, fetcher) {
   assert.ok(response.ok, `GitHub metadata request failed (${response.status})`);
   return response.json();
 }
-export async function acquireCampaignArchives({ root, repo, sources, token, fetcher = fetch, api = 'https://api.github.com' }) {
+export async function acquireCampaignArchives({ root, repo, sources, token, fetcher = fetch, api = 'https://api.github.com', inventoryOnly = false }) {
   assert.match(repo, /^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/);
   assert.ok(token, 'GITHUB_TOKEN is required for authorized artifact downloads');
   mkdirSync(root, { recursive: true });
@@ -41,7 +41,8 @@ export async function acquireCampaignArchives({ root, repo, sources, token, fetc
       assert.ok(Array.isArray(result.artifacts)); artifacts.push(...result.artifacts);
       if (result.artifacts.length < 100) break;
     }
-    const selected = selectCampaignArtifacts(artifacts, source.sourceSha, source.attempt);
+    const selected = selectCampaignArtifacts(artifacts, source.sourceSha, source.attempt)
+      .filter(artifact => !inventoryOnly || artifact.name.includes('-inventory-'));
     for (const artifact of selected) {
       assert.match(artifact.digest ?? '', /^sha256:[a-f0-9]{64}$/, `${artifact.name}: GitHub archive digest is required`);
       const destination = join(root, artifact.name + '.zip'), partial = destination + '.part';
@@ -71,20 +72,22 @@ export async function acquireCampaignArchives({ root, repo, sources, token, fetc
     }
     const inventory = selected.find(item => item.name.includes('-inventory-'));
     const manifest = await artifactJson(join(root, inventory.name + '.zip', 'manifest.json'));
-    const labels = manifest.replayLots ?? manifest.groups.map(group => group.label);
+    const labels = inventoryOnly ? [] : manifest.replayLots ?? manifest.groups.map(group => group.label);
     for (const label of labels) assert.ok(selected.some(item => item.name.startsWith(`choice-rationale-lot-${label}-`)),
       `${source.sourceSha}: missing expected replay lot ${label}`);
+    if (inventoryOnly) writeFileSync(join(root, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
   }
   writeFileSync(join(root, 'archive-acquisition.json'), JSON.stringify({ schema: 'sic.choice-archive-acquisition.v1',
     acquiredAt: new Date().toISOString(), repo, sources, archives: acquired }, null, 2) + '\n');
   return acquired;
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const inventoryOnly = process.argv[3] === '--inventory-only';
   const sources = [{ runId: process.env.GITHUB_RUN_ID, sourceSha: process.env.GITHUB_SHA, attempt: Number(process.env.GITHUB_RUN_ATTEMPT) }];
-  if (process.env.BASELINE_RUN_ID) sources.push({ runId: process.env.BASELINE_RUN_ID,
+  if (!inventoryOnly && process.env.BASELINE_RUN_ID) sources.push({ runId: process.env.BASELINE_RUN_ID,
     sourceSha: process.env.BASELINE_CAMPAIGN_SHA, attempt: Number.MAX_SAFE_INTEGER });
-  if (process.env.RETAINED_BASELINE_RUN_ID) sources.push({ runId: process.env.RETAINED_BASELINE_RUN_ID,
+  if (!inventoryOnly && process.env.RETAINED_BASELINE_RUN_ID) sources.push({ runId: process.env.RETAINED_BASELINE_RUN_ID,
     sourceSha: process.env.RETAINED_BASELINE_CAMPAIGN_SHA, attempt: 1 });
   await acquireCampaignArchives({ root: resolve(process.argv[2] ?? 'parts'), repo: process.env.GITHUB_REPOSITORY,
-    sources, token: process.env.GITHUB_TOKEN });
+    sources, token: process.env.GITHUB_TOKEN, inventoryOnly });
 }

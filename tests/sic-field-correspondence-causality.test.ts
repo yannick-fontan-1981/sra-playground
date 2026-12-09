@@ -74,11 +74,11 @@ test('the real grouped probe retains the central anchors and both consumed corre
       actual: 11, reference: 14, satisfied: false },
   ]);
   const text = why(choice, probe, observation.observation_ref);
-  assert.match(text, /green central cell.*anchors the transferred alignment/);
-  assert.match(text, /gray symbol.*excludes the green color at pixel \(45, 31\)/);
-  assert.match(text, /white symbol.*requires the green color at pixel \(45, 39\)/);
-  assert.match(text, /magenta mark.*upper neighbor/);
-  assert.doesNotMatch(text, /measured effect/);
+  assert.match(text, /center of each small pattern as a color reference.*white square directly above its green center/);
+  assert.match(text, /gray square.*cell directly above the selected cell to differ from green/);
+  assert.match(text, /large cell directly above this pattern must match green.*pixel \(48, 42\) is yellow/);
+  assert.match(text, /magenta mark points toward the cell directly above the selected cell/);
+  assert.doesNotMatch(text, /(?:earlier test|Action 63).*confirmed the effect/);
   assert.doesNotThrow(() => splitNativeState(proposal, 'field-pattern-votes'));
 });
 
@@ -92,9 +92,9 @@ test('changing the observed central reference changes the selected probe and the
   assert.deepEqual(changed.proposal.actions, [{ action_ref: 'ACTION6', data: { x: 55, y: 49 } }]);
   const choice = changed.proposal.steps![0]!.resolutionExplanation!.choice!;
   const text = why(choice, probe, changed.observation.observation_ref);
-  assert.match(text, /yellow central cell/);
-  assert.match(text, /requires the yellow color at pixel \(53, 39\)/);
-  assert.match(text, /excludes the yellow color at pixel \(53, 47\)/);
+  assert.match(text, /yellow center/);
+  assert.match(text, /white square.*cell directly above the selected cell to match yellow/);
+  assert.match(text, /large cell directly to the right of this pattern must differ from yellow/);
   assert.notEqual(text, why(original.proposal.steps![0]!.resolutionExplanation!.choice!, probe));
 });
 
@@ -122,7 +122,7 @@ test('a noncentral rotated source maps its actual sample instead of inventing a 
     evidence: [probe.ref] });
   const text = why(choice, probe);
   assert.match(text, /1 quarter rotation/);
-  assert.match(text, /row 1, column 1 anchors the fitted alignment/);
+  assert.match(text, /square of each small pattern at row 1, column 1 as a color reference/);
   assert.doesNotMatch(text, /central/);
 });
 
@@ -138,7 +138,7 @@ test('only the verified public footprint authorizes the next group repair and re
   assert.equal(choice.criterion, 'field.group_repair');
   assert.equal((choice.facts as unknown as FieldChoiceFacts).binary?.effectEvidence, after.observation_ref);
   assert.ok(choice.evidence.includes(after.observation_ref));
-  assert.match(why(choice, reuse, after.observation_ref), /measured effect/);
+  assert.match(why(choice, reuse, after.observation_ref), /(?:earlier test|Action 63).*confirmed the effect/);
   assert.doesNotThrow(() => splitNativeState(next, 'field-confirmed-footprint'));
 
   const contradicted = await proposalFor(probe);
@@ -162,12 +162,12 @@ test('the displayed expectation precedes action 63 and the displayed result inde
   const actual = projectResolutionReasoning(receipt, plan, false, { before: rows, after: probe.after.frame })!;
   const expected = resolutionSentence(actual.expected, probe.before.palette, choice)!;
   const result = resolutionSentence(actual.finding, probe.before.palette, choice)!;
-  assert.match(expected, /Check whether the yellow cell at pixel \(45, 31\) changes.*green/);
-  assert.match(expected, /Check whether the yellow cell at pixel \(45, 39\) changes.*green/);
-  assert.match(expected, /remaining field stays unchanged/);
-  assert.match(result, /yellow cell at pixel \(45, 31\) changed.*green/);
-  assert.match(result, /yellow cell at pixel \(45, 39\) changed.*green/);
-  assert.match(result, /remaining field stayed unchanged/);
+  assert.match(expected, /Check whether the yellow cell directly above the selected cell.*change to green/);
+  assert.match(expected, /selected yellow cell change to green/);
+  assert.match(expected, /rest of the field stays unchanged/);
+  assert.match(result, /yellow cell directly above the selected cell.*changed to green/);
+  assert.match(result, /selected yellow cell changed to green/);
+  assert.match(result, /rest of the field stayed unchanged/);
   const damaged = structuredClone(probe.after.frame); damaged[7][5] = 8;
   const refuted = projectResolutionReasoning(receipt, plan, false, { before: rows, after: damaged })!;
   assert.deepEqual(refuted.why, actual.why);

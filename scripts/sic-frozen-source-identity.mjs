@@ -1,6 +1,7 @@
 /** Reproduce the measured source fingerprint from immutable Git blobs.
- * The replay's sourceDirty flag covers the entire checkout, including generated
- * qualification output. Preserve that flag; validate the measured source itself.
+ * Historical replay sourceDirty flags cover the entire checkout, including
+ * generated qualification output. Version2 retains checkoutDirty separately and
+ * defines sourceDirty by this exact measured-source comparison.
  */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -35,6 +36,11 @@ export function verifyMeasuredSource(row, frozen) {
   assert.equal(row.sourceTreeFingerprint, frozen.sourceTreeFingerprint,
     'Every measured source byte must match the frozen Git tree, even when the checkout has generated output');
   assert.equal(typeof row.sourceDirty, 'boolean');
-  return { checkoutDirty: row.sourceDirty, measuredSourceMatchesFrozenTree: true,
+  if (row.sourceIdentitySchema === 'sic.measured-source-identity.v2') {
+    assert.equal(row.sourceDirty, false, 'A measured source mismatch cannot be qualified');
+    assert.equal(row.frozenSourceTreeFingerprint, frozen.sourceTreeFingerprint);
+    assert.equal(typeof row.checkoutDirty, 'boolean');
+  }
+  return { checkoutDirty: row.checkoutDirty ?? row.sourceDirty, measuredSourceMatchesFrozenTree: true,
     sourceSha: row.sourceSha, sourceTreeFingerprint: row.sourceTreeFingerprint };
 }

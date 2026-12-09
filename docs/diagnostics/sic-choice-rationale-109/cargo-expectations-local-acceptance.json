@@ -1,0 +1,878 @@
+{
+  "schema": "sic.cargo-expectation-local-acceptance.v1",
+  "date": "2026-12-09",
+  "sourceBase": "65c352d3896eb186731cb1045c5e005e05712480",
+  "sourceBaseCargoProducerSha256": "dea6ee83d581da6e2cfd21f770995f1dc1b88fdccb7d9b8ec1db7f63944dd8be",
+  "draftSourceFiles": [
+    {
+      "path": "src/sic/pivot-cargo.ts",
+      "sha256": "ded1e7ad15a149bc774bc9d9335aa01baedc42b951d673df574e6698bf12bb38",
+      "bytes": 50404
+    },
+    {
+      "path": "src/sic/choice-cargo-expectation.ts",
+      "sha256": "38963b38e6519c5ba72c3d17b9683ca8dc2fc9f83ffe17a963732be0adf63211",
+      "bytes": 7908
+    },
+    {
+      "path": "tests/sic-cargo-expectation.test.ts",
+      "sha256": "d0399a983a103f4230b199ad62d9ac486f7dfea72fae5efbc6b2da25bcdd1e47",
+      "bytes": 11214
+    },
+    {
+      "path": "tests/fixtures/sic-cargo-expectation-public.json.gz",
+      "sha256": "3ae8bbd92dbf9b43ed84bb5dae2a85cbbfb1d4d294d2d6f2c0397dbe924f3f6f",
+      "bytes": 85275
+    }
+  ],
+  "unchangedWhyComposerSha256": "892d837b0c251528bcba662aff78e4683d29386fccd05d7cb99fede203d716c3",
+  "newQualifiedOperations": 0,
+  "registryModified": false,
+  "legacyTextModified": false,
+  "pendingQualification": [
+    "Typed operation-specific measurement provenance is not retained for all historical known flags; do not backfill from final state.",
+    "Independent wording/semantic review for Why, Expectation and Observed.",
+    "Frozen-source chronological campaign and protected SIC continuity remain separate gates."
+  ],
+  "corpus": {
+    "source": "71ad8b32e1f0f18529e4221438ab02c45392f625",
+    "sourceRun": 48314867800,
+    "cases": 445,
+    "prefixes": 37,
+    "knownOperations": 441,
+    "newHypotheses": [
+      {
+        "sequence": 1,
+        "intent": "attach",
+        "text": "Check whether the cyan piece stays at row 7, column 10. Check whether all 3 tiles change color between row 8, column 10 and row 10, column 10 while the group stays in place. Check whether 2 other groups stay in place."
+      },
+      {
+        "sequence": 2,
+        "intent": "move",
+        "text": "Check whether the cyan piece moves from row 7, column 10 to row 6, column 10. Check whether all 3 tiles move with the cyan piece to occupy the cells between row 7, column 10 and row 9, column 10. Check whether 2 other groups stay in place."
+      },
+      {
+        "sequence": 9,
+        "intent": "turn",
+        "text": "Check whether the cyan piece stays at row 1, column 9. Check whether the clockwise rotation moves all 3 tiles to occupy the cells between row 1, column 6 and row 1, column 8. Check whether 2 other groups stay in place."
+      },
+      {
+        "sequence": 14,
+        "intent": "drop",
+        "text": "Check whether the cyan piece stays at row 1, column 5. Check whether all 3 tiles return to the yellow color while the group occupies the receiving cells between row 1, column 2 and row 1, column 4. Check whether 2 other groups stay in place."
+      }
+    ],
+    "criteria": {
+      "cargo.attach_modeled": 1,
+      "cargo.move_modeled": 1,
+      "cargo.move_measured": 374,
+      "cargo.turn_modeled": 1,
+      "cargo.drop_modeled": 1,
+      "cargo.attach_measured": 21,
+      "cargo.turn_measured": 25,
+      "cargo.drop_measured": 21
+    },
+    "projectedCommandsPreserved": 445,
+    "previousWhyCertificatesPreserved": 445,
+    "publicReturnsRechecked": 445,
+    "checksComparedWithC": 439,
+    "officialBoundariesFromPublicReturn": [
+      47,
+      84,
+      151,
+      239,
+      345,
+      447
+    ],
+    "publicReturnMismatches": 0,
+    "attachmentRefutation": {
+      "game": "GABA",
+      "level": 6,
+      "sequence": 356,
+      "index": 8,
+      "criterion": "cargo.attach_measured",
+      "known": true,
+      "intent": "attach",
+      "text": "Check that the cyan piece stays at row 1, column 2. Check that all 4 tiles change color between row 2, column 2 and row 5, column 2 while the group stays in place. Check that 3 other groups stay in place.",
+      "whyClausePreserved": true,
+      "rawChoice": {
+        "schema": "sic.choice.v1",
+        "criterion": "cargo.attach_measured",
+        "clause": {
+          "kind": "link",
+          "relation": "so",
+          "lead": {
+            "kind": "action",
+            "verb": "have",
+            "subject": {
+              "kind": "noun",
+              "head": "actor",
+              "article": "the"
+            },
+            "object": {
+              "kind": "count",
+              "head": "group",
+              "count": 1,
+              "modifier": "unaddressed"
+            },
+            "location": {
+              "kind": "noun",
+              "head": "cell",
+              "article": "the",
+              "modifier": "adjacent"
+            }
+          },
+          "follow": {
+            "kind": "action",
+            "verb": "test",
+            "subject": {
+              "kind": "input",
+              "command": 5
+            },
+            "object": {
+              "kind": "noun",
+              "head": "transfer",
+              "article": "the",
+              "of": {
+                "kind": "count",
+                "head": "tile",
+                "count": 4
+              }
+            },
+            "tense": "can"
+          }
+        },
+        "facts": {
+          "intent": "attach",
+          "input": "ACTION5",
+          "subject": 0,
+          "known": true,
+          "at": {
+            "actor": [
+              1,
+              0
+            ],
+            "cargo": [
+              [
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              [
+                [
+                  8,
+                  1
+                ]
+              ],
+              [
+                [
+                  4,
+                  2
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              [
+                [
+                  8,
+                  5
+                ],
+                [
+                  8,
+                  4
+                ],
+                [
+                  8,
+                  3
+                ]
+              ]
+            ],
+            "held": -1,
+            "delivered": 0
+          },
+          "next": {
+            "actor": [
+              1,
+              0
+            ],
+            "cargo": [
+              [
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              [
+                [
+                  8,
+                  1
+                ]
+              ],
+              [
+                [
+                  4,
+                  2
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              [
+                [
+                  8,
+                  5
+                ],
+                [
+                  8,
+                  4
+                ],
+                [
+                  8,
+                  3
+                ]
+              ]
+            ],
+            "held": 0,
+            "delivered": 0
+          },
+          "nextInteraction": {
+            "intent": "drop",
+            "subject": 0,
+            "actor": [
+              1,
+              4
+            ],
+            "cargo": [
+              [
+                [
+                  1,
+                  8
+                ],
+                [
+                  1,
+                  7
+                ],
+                [
+                  1,
+                  6
+                ],
+                [
+                  1,
+                  5
+                ]
+              ],
+              [
+                [
+                  8,
+                  1
+                ]
+              ],
+              [
+                [
+                  4,
+                  2
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              [
+                [
+                  8,
+                  5
+                ],
+                [
+                  8,
+                  4
+                ],
+                [
+                  8,
+                  3
+                ]
+              ]
+            ]
+          },
+          "approach": 5,
+          "placement": [
+            [
+              1,
+              8
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              5
+            ]
+          ],
+          "fitsAfterTurn": false,
+          "turningCell": false,
+          "plan": {
+            "length": 82,
+            "method": "compare_placements"
+          },
+          "index": 8,
+          "totalSteps": 82,
+          "floor": [
+            "0,0",
+            "1,0",
+            "2,0",
+            "3,0",
+            "4,0",
+            "5,0",
+            "6,0",
+            "7,0",
+            "8,0",
+            "0,1",
+            "2,1",
+            "4,1",
+            "9,1",
+            "0,2",
+            "2,2",
+            "5,2",
+            "6,2",
+            "7,2",
+            "8,2",
+            "0,3",
+            "3,3",
+            "5,3",
+            "7,3",
+            "9,3",
+            "0,4",
+            "2,4",
+            "3,4",
+            "5,4",
+            "7,4",
+            "9,4",
+            "0,5",
+            "2,5",
+            "5,5",
+            "7,5",
+            "9,5",
+            "0,6",
+            "2,6",
+            "5,6",
+            "7,6",
+            "8,6",
+            "9,6",
+            "0,7",
+            "2,7",
+            "5,7",
+            "8,7",
+            "9,7",
+            "0,8",
+            "2,8",
+            "4,8",
+            "5,8",
+            "7,8",
+            "9,8",
+            "0,9",
+            "1,9",
+            "2,9",
+            "3,9",
+            "4,9",
+            "5,9",
+            "7,9",
+            "8,9",
+            "9,9",
+            "9,0",
+            "1,1",
+            "3,1",
+            "8,1",
+            "1,2",
+            "3,2",
+            "4,2",
+            "1,3",
+            "8,3",
+            "1,4",
+            "8,4",
+            "8,5",
+            "9,2",
+            "2,3",
+            "4,3",
+            "1,5",
+            "3,5",
+            "4,5",
+            "1,6",
+            "3,6",
+            "4,6",
+            "1,7",
+            "3,7",
+            "4,7",
+            "1,8",
+            "3,8"
+          ],
+          "destinations": [
+            [
+              "1,5",
+              "1,6",
+              "1,7",
+              "1,8"
+            ],
+            [
+              "3,5",
+              "4,5",
+              "3,6",
+              "4,6",
+              "3,7",
+              "4,7",
+              "3,8"
+            ],
+            [
+              "3,5",
+              "4,5",
+              "3,6",
+              "4,6",
+              "3,7",
+              "4,7",
+              "3,8"
+            ],
+            [
+              "3,5",
+              "4,5",
+              "3,6",
+              "4,6",
+              "3,7",
+              "4,7",
+              "3,8"
+            ]
+          ],
+          "pivot": [
+            "9,2",
+            "2,3",
+            "4,3"
+          ],
+          "forecast": {
+            "guard": "cargo_pose",
+            "intent": "attach",
+            "input": "ACTION5",
+            "basis": "measured_operation",
+            "grid": {
+              "origin": [
+                7,
+                6
+              ],
+              "pitch": 5,
+              "core": 0
+            },
+            "actor": {
+              "ink": 10,
+              "before": [
+                1,
+                0
+              ],
+              "after": [
+                1,
+                0
+              ]
+            },
+            "heldBefore": -1,
+            "heldAfter": 0,
+            "subject": 0,
+            "groups": [
+              {
+                "before": [
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "after": [
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "freeInk": 7
+              },
+              {
+                "before": [
+                  [
+                    8,
+                    1
+                  ]
+                ],
+                "after": [
+                  [
+                    8,
+                    1
+                  ]
+                ],
+                "freeInk": 11
+              },
+              {
+                "before": [
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "after": [
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "freeInk": 11
+              },
+              {
+                "before": [
+                  [
+                    8,
+                    5
+                  ],
+                  [
+                    8,
+                    4
+                  ],
+                  [
+                    8,
+                    3
+                  ]
+                ],
+                "after": [
+                  [
+                    8,
+                    5
+                  ],
+                  [
+                    8,
+                    4
+                  ],
+                  [
+                    8,
+                    3
+                  ]
+                ],
+                "freeInk": 11
+              }
+            ],
+            "receivingCells": [
+              [
+                1,
+                5
+              ],
+              [
+                1,
+                6
+              ],
+              [
+                1,
+                7
+              ],
+              [
+                1,
+                8
+              ]
+            ]
+          }
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:348:frame:d9f750968ce8dd6a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:342:frame:3e9c0d6b5152fa98",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:343:frame:0e89dcbd1a6e1b48",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:344:frame:3a3edf41e4a11d51",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:345:frame:40e9ebaaa1d40f46",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:346:frame:d9f750968ce8dd6a"
+        ],
+        "expected": {
+          "kind": "sentences",
+          "clauses": [
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "action",
+                "verb": "stay",
+                "subject": {
+                  "kind": "noun",
+                  "head": "piece",
+                  "article": "the",
+                  "ink": 10
+                },
+                "location": {
+                  "kind": "site",
+                  "column": 2,
+                  "row": 1,
+                  "unit": "cell"
+                }
+              },
+              "certainty": "that"
+            },
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "link",
+                "relation": "while",
+                "lead": {
+                  "kind": "action",
+                  "verb": "change",
+                  "subject": {
+                    "kind": "count",
+                    "head": "tile",
+                    "count": 4,
+                    "total": 4
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "color"
+                  },
+                  "destination": {
+                    "preposition": "between",
+                    "term": {
+                      "kind": "pair",
+                      "left": {
+                        "kind": "site",
+                        "column": 2,
+                        "row": 2,
+                        "unit": "cell"
+                      },
+                      "right": {
+                        "kind": "site",
+                        "column": 2,
+                        "row": 5,
+                        "unit": "cell"
+                      }
+                    }
+                  }
+                },
+                "follow": {
+                  "kind": "action",
+                  "verb": "stay",
+                  "subject": {
+                    "kind": "noun",
+                    "head": "group",
+                    "article": "the"
+                  },
+                  "manner": "in place"
+                }
+              },
+              "certainty": "that"
+            },
+            {
+              "kind": "test",
+              "prediction": {
+                "kind": "action",
+                "verb": "stay",
+                "subject": {
+                  "kind": "count",
+                  "head": "group",
+                  "count": 3,
+                  "modifier": "other"
+                },
+                "manner": "in place"
+              },
+              "certainty": "that"
+            }
+          ]
+        }
+      },
+      "returnCheck": {
+        "matched": true,
+        "seal_prefix": true,
+        "reason": "attachment_distinguishes_touching_loads"
+      },
+      "recordedCheck": {
+        "matched": true,
+        "reason": "attachment_distinguishes_touching_loads",
+        "experimentVerdict": "refuted"
+      },
+      "sourceLocations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-20-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "edd7a6669fa49820f20c9f3ec8c87e29a5c6355580f513dc5ba57097f0e277ef",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 88764994,
+          "bytes": 287612,
+          "sha256": "5db70541d1f911ce3e663176d3dfa3ffc7e6c539eae1d1ff05b88dfc4c7bf353"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-20-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "edd7a6669fa49820f20c9f3ec8c87e29a5c6355580f513dc5ba57097f0e277ef",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 89291577,
+          "bytes": 228295,
+          "sha256": "fa5a42c74efc10eef417a30f51e6eb30ae3b179951d7d39eb53d2a015d358101"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:32e4d92d32164307",
+        "sourceChoiceSha256": "49b20688a9afbd5313e94d15e1bd220e6d34a9bf5b8ba518c75010eaaae28446",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:348:frame:d9f750968ce8dd6a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:342:frame:3e9c0d6b5152fa98",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:343:frame:0e89dcbd1a6e1b48",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:344:frame:3a3edf41e4a11d51",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:345:frame:40e9ebaaa1d40f46",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:346:frame:d9f750968ce8dd6a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:32e4d92d32164307"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:348:frame:d9f750968ce8dd6a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:342:frame:3e9c0d6b5152fa98",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:343:frame:0e89dcbd1a6e1b48",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:344:frame:3a3edf41e4a11d51",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:345:frame:40e9ebaaa1d40f46",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:346:frame:d9f750968ce8dd6a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:356:frame:32e4d92d32164307"
+        ],
+        "beforeSha256": "8e70c07a8a23cecb04a5c67bcd80075b1d9b69b09211b1ab7e77d75adb9789cb",
+        "publicCommandSha256": "e8e98768123683faf07ea4586bb803ae43def7f89bf7887be08af614bd910827",
+        "acquired": {
+          "artifact": "choice-rationale-lot-20-71ad8b32e1f0f18529e4221438ab02c45392f625-attempt-1",
+          "artifactSha256": "edd7a6669fa49820f20c9f3ec8c87e29a5c6355580f513dc5ba57097f0e277ef",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 89519872,
+          "bytes": 75204,
+          "sha256": "a3817ae797bf7f15f8078d46f4eb494b5bdd7c670203411984c1c66a4487d850"
+        }
+      },
+      "prefixBinding": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:348:frame:d9f750968ce8dd6a",
+      "prefixRevision": 348
+    },
+    "fixture": {
+      "sha256": "05d0a98aa2d36fccc739d6026e18456c156dfff7916a281ffaf61fae29258e67",
+      "cases": 12,
+      "sequences": [
+        1,
+        2,
+        3,
+        9,
+        14,
+        15,
+        23,
+        24,
+        30,
+        39,
+        48,
+        356
+      ]
+    },
+    "caution": "Source-level proposal reconstruction from retained C pre-command state. This is not a chronological game replay or a qualification admission."
+  },
+  "chronologicalNativeReplay": {
+    "schema": "sic.cargo-first-level-native-replay.v1",
+    "scope": "One native producer with the real game dispatcher, from level1; this is not the campaign wrapper or its timing gate.",
+    "sourceCompared": "71ad8b32e1f0f18529e4221438ab02c45392f625",
+    "sourceRun": 48314867800,
+    "game": "GABA",
+    "startLevel": 1,
+    "levelsCompleted": 1,
+    "actions": 47,
+    "commandAndCompletePublicStatesCompared": 47,
+    "differences": [],
+    "diagnosticActionLimit": 60,
+    "wallMs": 529,
+    "traceEncoding": "JSON.stringify([nativeCommand,completeBefore,completeAfter]) concatenated in chronological order",
+    "trace": "12dba50247a7b44fff5bb4c8636334de75607d8b485d049dd3e7d9ad1b5fd0f9"
+  },
+  "focusedTests": {
+    "command": "node --test tests/sic-cargo-expectation.test.ts tests/sic-pivot-cargo.test.ts",
+    "passed": 21,
+    "failed": 0,
+    "newTests": 18,
+    "unchangedTests": 3,
+    "logSha256": "f637265f6b857f315b87acfc10f6379ae400bfe6c5f322da8adb7d363a64b02a"
+  },
+  "typecheck": {
+    "command": "node node_modules/typescript/bin/tsc --noEmit",
+    "exitCode": 0,
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "evidenceFiles": [
+    {
+      "file": "cargo-expectations-corpus.json.gz",
+      "sha256": "9f7c8333ca44d18236790071e1abed33d38c31d69915fc7b369a6ac807dc972d",
+      "bytes": 189395
+    },
+    {
+      "file": "cargo-first-level-native-replay.json.gz",
+      "sha256": "3288f7ca12c733f675a07e3650ccfbf58037c8f4ef3d86f5ce641aa322f752b9",
+      "bytes": 5777
+    }
+  ]
+}

@@ -14,10 +14,11 @@ import { dirname, basename } from 'node:path';
 import { ChoiceRationaleRecorder, finishAuditJournal } from './sic-choice-rationale-audit.mjs';
 import { historicalReplayReferences, replayCampaignBudgets } from './sic-replay-budgets.mjs';
 import { superviseSicReplay } from './sic-replay-watchdog.mjs';
+import { frozenSourceFingerprint } from './sic-frozen-source-identity.mjs';
 const replayChild=process.env.SIC_REPLAY_CHILD==='1' && typeof process.send==='function';
 function sourceIdentity() {
   const sourceSha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-  const sourceDirty=execFileSync('git',['status','--porcelain'],{encoding:'utf8'}).trim().length>0;
+  const checkoutDirty=execFileSync('git',['status','--porcelain'],{encoding:'utf8'}).trim().length>0;
   const files=execFileSync('git',['ls-files','-z','--cached','--others','--exclude-standard','--','src','scripts','package.json','package-lock.json'],{encoding:'utf8'}).split('\0').filter(Boolean);
   const hash=createHash('sha256');
   for(const file of [...new Set(files)].sort()) {
@@ -25,7 +26,11 @@ function sourceIdentity() {
     try { hash.update(readFileSync(file)); } catch(error) { if(error.code!=='ENOENT')throw error;hash.update('<deleted>'); }
     hash.update('\0');
   }
-  return {sourceSha,sourceDirty,sourceTreeFingerprint:hash.digest('hex')};
+  const sourceTreeFingerprint=hash.digest('hex');
+  const frozen=frozenSourceFingerprint(sourceSha,process.cwd());
+  return {sourceIdentitySchema:'sic.measured-source-identity.v2',sourceSha,checkoutDirty,
+    sourceDirty:sourceTreeFingerprint!==frozen.sourceTreeFingerprint,
+    sourceTreeFingerprint,frozenSourceTreeFingerprint:frozen.sourceTreeFingerprint};
 }
 const load=file=>import(pathToFileURL(resolve(file)));
 const pinned=resolve('reference/v6/786dcf51ca57773d8e3a8948ce9ea3655e7baf8e/source/agents/yf_arc3_v6');

@@ -25,6 +25,11 @@ test('generated output does not disguise a source mutation or rewrite the origin
     mkdirSync(join(cwd, 'qualification')); writeFileSync(join(cwd, 'qualification/manifest.json'), '{}\n');
     assert.deepEqual(verifyMeasuredSource(measured(), frozen), { checkoutDirty: true, measuredSourceMatchesFrozenTree: true,
       sourceSha, sourceTreeFingerprint: frozen.sourceTreeFingerprint });
+    const v2 = { ...measured(), sourceIdentitySchema: 'sic.measured-source-identity.v2',
+      sourceDirty: false, checkoutDirty: true, frozenSourceTreeFingerprint: frozen.sourceTreeFingerprint };
+    assert.equal(verifyMeasuredSource(v2, frozen).checkoutDirty, true);
+    assert.throws(() => verifyMeasuredSource({ ...v2, sourceDirty: true }, frozen), /mismatch cannot be qualified/);
+    assert.throws(() => verifyMeasuredSource({ ...v2, frozenSourceTreeFingerprint: '0'.repeat(64) }, frozen));
     writeFileSync(join(cwd, 'src/decision.ts'), 'export const choice = 2;\n');
     assert.throws(() => verifyMeasuredSource(measured(), frozen), /Every measured source byte/);
     writeFileSync(join(cwd, 'src/decision.ts'), 'export const choice = 1;\n');

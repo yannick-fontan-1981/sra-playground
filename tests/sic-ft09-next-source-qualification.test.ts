@@ -10,8 +10,9 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const packet = JSON.parse(readFileSync(new URL('../docs/diagnostics/sic-choice-rationale-109/ft09-next-source-acceptance.json', import.meta.url), 'utf8'));
 const registry = compileReviewRegistry(root);
 const criteria = registry.criteria as BrowserReviewCriteria;
+const historical = JSON.parse(readFileSync(new URL('./fixtures/sic-ft09-d-browser-reviews.json', import.meta.url), 'utf8'));
 
-test('the new frozen producer admits the thirteen unchanged FT09 L6 actions through separate channel reviews', () => {
+test('the historical D registry admitted thirteen FT09 L6 actions; this does not grant current editorial admission', () => {
   assert.equal(packet.sourceDirty, false);
   assert.equal(packet.examples.length, 75);
   for (const example of packet.examples.filter((row: any) => row.level === 6)) {
@@ -19,12 +20,17 @@ test('the new frozen producer admits the thirteen unchanged FT09 L6 actions thro
     const knownEvidence = new Set<string>([...choice.evidence, ...(choice.continuation ? [choice.continuation.observationRef] : [])]);
     for (const [field, clause] of [['reason', choiceReasonClause(choice)], ['expectation', example.expectedClause],
       ['result', example.resultClause]] as const) {
-      const presented = explanationPresentation({ field, clause, choice, knownEvidence, criteria, legacy: 'Retained legacy wording.' });
+      const presented = explanationPresentation({ field, clause, choice, knownEvidence, criteria: historical.criteria, legacy: 'Retained legacy wording.' });
       assert.equal(presented.status, 'composed_qualified', `${example.sequence}: ${field}`);
-      const review = registry.criteria[choice.criterion].variants.find((variant: any) => variant.id === presented.variant);
+      const review = historical.criteria[choice.criterion].variants.find((variant: any) => variant.id === presented.variant);
       assert.equal(review.actionReview.sourceSha, packet.sourceSha);
       assert.equal(review.actionReview.sourceDirty, false);
     }
+  }
+  assert.equal(registry.editorialStandard, 'human-causal-clarity-v1');
+  for (const entry of Object.values(registry.criteria) as any[]) for (const variant of entry.variants) {
+    assert.ok(variant.editorialReview);
+    for (const channel of Object.values(variant.channels ?? {}) as any[]) assert.ok(channel.editorialReview);
   }
 });
 

@@ -96,7 +96,8 @@ export function createCampaignManifest(baseline = DEFAULT_BASELINE, count = 26) 
     assert.ok(!request.baselineCampaignSha, 'partial baseline uses its own inventory plus explicit retained lots');
   }
   const instrumentationFiles = ['scripts/check-sic-choice-rationale.mjs', 'scripts/sic-choice-rationale-audit.mjs',
-    'scripts/sic-choice-rationale-review.mjs', 'scripts/sic-choice-rationale-reviewed.json'];
+    'scripts/sic-choice-rationale-review.mjs', 'scripts/sic-choice-rationale-reviewed.json',
+    'scripts/sic-frozen-source-identity.mjs'];
   return {
     schema: 'sic.choice-rationale-campaign.v1',
     generatedAt: new Date().toISOString(), sourceSha, baselineSha,
