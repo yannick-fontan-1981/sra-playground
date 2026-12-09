@@ -189,7 +189,7 @@ export async function proposeStopPlacement(observation: NativeObservation, rows:
   const facts = { routeSupported: !probing && !selecting, knownInteraction: selecting, eligibleProbe: probing, mode };
   const decision = await decide?.run({ situation: facts }, { signal: execution?.signal });
   if (decision?.result !== strategy) return null;
-  const ref = observation.observation_ref, evidence: [string, ...string[]] = [ref, ...new Set([...local.refs, ...Object.values(local.confirmedRefs ?? {})].filter(value => value !== ref))];
+  const ref = observation.observation_ref, evidence: [string, ...string[]] = [ref, ...new Set(local.refs.filter(value => value !== ref))];
   const parent = 'G_official_completion';
   const objective = { kind: 'fit_visible_markers_after_contact', scope: ref.split(':revision:', 1)[0]!,
     subjects: ['selected_piece', 'fixed_stop', 'same_color_markers'], parentObjective: parent,
@@ -219,7 +219,7 @@ export async function proposeStopPlacement(observation: NativeObservation, rows:
           markers: final.markers.length, remainingMoves: route.length - i, contactIn: contact ? contact.moves + 1 : undefined,
           nextContact: contact ? contact.step.effect?.startsWith('material:') ? 'material' : 'shape' : undefined,
           finalCovered: coversStopMarkers(final), retained: !!(retained?.epoch === epoch && retained.route.length) || i > 0, routeStarts: i === 0 ? routeStarts : [],
-          assignment: i === 0 ? assignmentComparison : undefined, before, expected: step.expected, final }, evidence) };
+          assignment: i === 0 ? assignmentComparison : undefined, before, expected: step.expected, final }, [...new Set([...evidence, ...Object.values(local!.confirmedRefs ?? {})])]) };
       return { action: actions[i]!, expected_after: step.expected, resolutionExplanation: i === 0 && (compared || assignment)
         ? { ...explanation, why: [explanation.why, assignment?.why, compared?.why].filter(Boolean).join(' '),
           ...(alternatives.length ? { alternatives } : {}) } : explanation };

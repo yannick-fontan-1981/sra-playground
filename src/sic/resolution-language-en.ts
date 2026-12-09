@@ -1,9 +1,19 @@
+import { captureChoiceRationale, choiceReasonClause, type CapturedChoiceRationale } from './choice-rationale.ts';
 import { action, count, hasBoundWording, input, noun, reference, relate, renderSentence, such, type Clause } from './reasoning-english.ts';
 import type { ResolutionLevel, ResolutionStep } from './resolution-summary.ts';
 
-/** Only the grammar can produce summary prose. An ungrounded predicate stays an absent sentence. */
-export function resolutionSentence(clause: Clause | undefined, palette: readonly string[]): string | undefined {
-  return clause && hasBoundWording(clause, palette) ? renderSentence(clause, palette) : undefined;
+/** Legacy clauses need a visible binding. A captured source choice is bound by
+ * its decision facts and chronological evidence instead: adding a coordinate
+ * merely to pass a wording heuristic would not explain the decision. */
+export function resolutionSentence(clause: Clause | undefined, palette: readonly string[] = [],
+  choice?: CapturedChoiceRationale): string | undefined {
+  if (!clause) return;
+  if (hasBoundWording(clause, palette)) return renderSentence(clause, palette);
+  if (!choice || !captureChoiceRationale(choice, choice.capturedAt, choice.continuation)) return;
+  const encoded = JSON.stringify(clause);
+  const retained = [choice.clause, choice.goal, choice.expected, choiceReasonClause(choice)]
+    .some(source => source && JSON.stringify(source) === encoded);
+  return retained ? renderSentence(clause, palette) : undefined;
 }
 
 export function resultClauses(step: ResolutionStep): readonly (Clause | undefined)[] {

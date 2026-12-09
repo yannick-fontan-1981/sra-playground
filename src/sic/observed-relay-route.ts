@@ -212,7 +212,7 @@ export function createSicObservedRelayRoute(): NativeFamily<Proposal> {
       const label = decision.strategy === 'identify_relay_control' && traceableControl
         ? 'Select the relay linked by the visible wire to verify its direction' : observedRelayStrategies[decision.strategy];
       const action = decision.command, actions = [action];
-      const evidence: [string, ...string[]] = [ref, ...new Set([...memory.evidence, ...state.facts.slice(-5), ...Object.values(state.bindingRefs ?? {}), ...Object.values(state.directionRefs ?? {})].filter(value => value !== ref))];
+      const evidence: [string, ...string[]] = [ref, ...new Set([...memory.evidence, ...state.facts.slice(-5)].filter(value => value !== ref))];
       const control = decision.slot === null ? null : currentRelayControl(view, state.scene.controls[decision.slot]!);
       const binding = control && action.action_ref === 'ACTION6'
         ? await ObservedInputDomain.makeLocusWitness(observation, rows, control.point, { reason: label, evidence }) : null;
@@ -229,7 +229,8 @@ export function createSicObservedRelayRoute(): NativeFamily<Proposal> {
             choice: relayChoiceRationale({ strategy: decision.strategy, command: action.action_ref, slot: decision.slot, linked: Boolean(traceableControl),
               bound: decision.slot !== null && Boolean(state.bindings[decision.slot]), legs: route.legs.length, phase: decision.phase,
               direction: decision.direction, targetDirection: decision.leg?.direction, chosenTurns: decision.turns?.chosen, otherTurns: decision.turns?.other,
-              bindings: state.bindings, directions: state.directions, route }, evidence) } }],
+              bindings: state.bindings, directions: state.directions, route }, [...new Set([...evidence,
+                ...Object.values(state.bindingRefs ?? {}), ...Object.values(state.directionRefs ?? {})])]) } }],
         sicSituationCard: { strategy: decision.strategy, need: 'Prepare a visible path from the emitter to the receiver',
           situation: label, mode: decision.strategy === 'identify_relay_control' ? 'assimilation' : 'solving', evidence, agenda: [],
           source: route.source.bbox, control: control?.bbox ?? null, receivers: route.legs.map(leg => leg.receiver.bbox) },

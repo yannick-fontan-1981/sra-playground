@@ -4,6 +4,7 @@ import { codeProgramRationale, collectionEditRationale, composedProgramRationale
   programOriginRationale, type CodeProgramFacts, type ComposedProgramFacts, type OriginChoiceFacts } from '../src/sic/choice-program-rationales.ts';
 import { captureChoiceRationale, type ChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
+import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
 import { planNodeEffect } from '../src/sic/program-node-effects.ts';
 
 const earlier = 'program-choice:epoch:1:revision:2:frame:abcdef01';
@@ -11,7 +12,9 @@ const current = 'program-choice:epoch:2:revision:5:frame:abcdef02';
 const evidence = [current, earlier];
 const palette = ['#000000', '#ff0000', '#00ff00', '#0000ff', '#ffff00'];
 const text = (value: ChoiceRationale) => {
-  assert.ok(captureChoiceRationale(value, { observationRef: current, sequence: 4, level: 2, stepIndex: 0 }));
+  const captured = captureChoiceRationale(value, { observationRef: current, sequence: 4, level: 2, stepIndex: 0 });
+  assert.ok(captured);
+  assert.equal(resolutionSentence(value.clause, palette, captured), renderSentence(value.clause, palette));
   return renderSentence(value.clause, palette);
 };
 

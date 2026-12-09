@@ -348,9 +348,9 @@ export function projectRecalledRelation(transfer: RelationsAcquisition, previous
   const control = scene.settings[selected]!;
   const expected = project(scene.rooms, scene.relations, scene.settings, scene.grid.pitch, 1 << selected);
   const target = scene.rooms.find((room, i) => room.destination && !same(room.position, expected[i]!));
-  const evidence = [...new Set([observation.observation_ref, ...witness.refs, ...previous?.refs ?? []])];
+  const evidence = [...new Set([...witness.refs, ...previous?.refs ?? []])];
   return { scene, selected, expected, flips, control, target: target?.box ?? control.switchBox,
-    evidence, explanation: sharedRelationExplanation(scene, selected, expected, flips, evidence, observation.palette ?? [], plan.mask),
+    evidence, explanation: sharedRelationExplanation(scene, selected, expected, flips, [...new Set([observation.observation_ref, ...evidence])], observation.palette ?? [], plan.mask),
     novelty: !previous && transfer.training?.scene.rooms.length !== scene.rooms.length };
 }
 

@@ -2688,8 +2688,8 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     return span;
   };
   const showMetadata = (row: HTMLElement, caption: string, value: string) => appendField(row, caption, value);
-  const showField = (row: HTMLElement, caption: string, clause: Clause | undefined) => {
-    const text = utterance(clause);
+  const showField = (row: HTMLElement, caption: string, clause: Clause | undefined, choice?: ResolutionStep['choice']) => {
+    const text = resolutionSentence(clause, palette, choice);
     if (text) appendField(row, caption, wording(text));
     return text;
   };
@@ -2928,8 +2928,8 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         line.append(start);
         row.append(line);
       }
-      const planText = showField(row, 'Plan', reasoning?.goal);
-      const why = showField(row, 'Why', reasoning?.why);
+      const planText = showField(row, 'Plan', reasoning?.goal, phase.choice);
+      const why = showField(row, 'Why', reasoning?.why, phase.choice);
       if (!why && full) showMetadata(row, 'Why', 'Structured choice rationale unavailable');
       const expected = utterance(reasoning?.expected);
       const candidates = phase.controlHoldingClaim
@@ -2943,7 +2943,34 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       else if (phase.check?.experimentVerdict === 'refuted' || phase.check?.matched === false && phase.check.experimentVerdict !== 'undecided') {
         row.dataset.sicResolutionStatus = 'contradicted';
       }
-      if (phase.recovery && !showField(row, 'Recovery', phase.recoveryClause)) showMetadata(row, 'Recovery', phase.returnedToStart ? 'Restart' : 'Undo or restart');
+      if (phase.recoveryEvents?.length) {
+        for (const event of phase.recoveryEvents) {
+          showMetadata(row, 'Recovery', event.method === 'undo' ? 'Undo' : 'Reset level');
+          showField(row, 'Recovery plan', event.choice?.goal, event.choice);
+          if (!showField(row, 'Recovery why', event.choice?.clause, event.choice)) showMetadata(row, 'Recovery why', 'Structured choice rationale unavailable');
+          if (full && event.board) {
+            const details = document.createElement('details'), caption = document.createElement('summary');
+            caption.textContent = 'Board used to choose this recovery';
+            details.append(caption, renderFrames([['Before recovery', event.board]], palette));
+            row.append(details);
+          }
+          if (full && event.evidence?.length) {
+            const line = document.createElement('p');
+            line.append('Recovery evidence: ');
+            event.evidence.forEach((source, index) => {
+              if (index) line.append(' · ');
+              const action = source.beforeAction ?? source.action;
+              const label = source.beforeAction !== undefined ? 'Board before action ' + action : 'Return of action ' + action;
+              if (action !== null && levels.some(item => item.level === source.level && item.timeline.some(step => step.action === action))) {
+                const link = document.createElement('button'); link.type = 'button'; link.className = 'sic-resolution-evidence-link';
+                link.textContent = label; link.title = source.observationRef ?? '';
+                link.addEventListener('click', () => openAction(action, source.level)); line.append(link);
+              } else line.append(source.observationRef ?? 'Unresolved recovery evidence');
+            });
+            row.append(line);
+          }
+        }
+      } else if (phase.recovery && !showField(row, 'Recovery', phase.recoveryClause)) showMetadata(row, 'Recovery', phase.returnedToStart ? 'Restart' : 'Undo or restart');
       if (!full && (phase.proof || phase.reasoning)) {
         const evidenceAction = phase.proof?.action ?? phase.latest;
         const link = document.createElement('button');

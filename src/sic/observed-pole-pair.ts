@@ -433,7 +433,7 @@ export function createSicObservedPolePair(): NativeFamily<Proposal> {
         : { action_ref: state.input, data: {} };
       const strategy = stage === 0 ? 'bind_piece_in_coupled_pair' : stage === 1 ? 'rotate_out_of_coupling_axis' : 'confirm_outward_pair_motion';
       const label = observedPolePairStrategies[strategy], ref = observation.observation_ref, parent = 'G_official_completion';
-      const evidence: [string, ...string[]] = [ref, ...new Set([...memory.refs, ...(state.returnRef ? [state.returnRef] : [])].filter(value => value !== ref))];
+      const evidence: [string, ...string[]] = [ref, ...new Set(memory.refs.filter(value => value !== ref))];
       const binding = stage === 0 ? await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence }) : null;
       const goal = { kind: 'settle_coupled_pair_at_marked_destination', scope: ref.split(':revision:', 1)[0]!,
         subjects: ['selected_piece', 'coupled_partner', 'marked_destination'], parentObjective: parent,
@@ -444,7 +444,7 @@ export function createSicObservedPolePair(): NativeFamily<Proposal> {
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, ...(binding ? { point_binding: binding } : {}), expected_after: stage === 2 ? state.expected : null,
           resolutionExplanation: { ...pairExplanation(state, evidence), choice: polePairRationale({ stage, driver: state.driver, partner: state.partner,
-            goal: layout.goal, expected: state.expected, turn: memory.turns[state.input]!, priorRef: state.returnRef, pieces: was }, evidence) } }],
+            goal: layout.goal, expected: state.expected, turn: memory.turns[state.input]!, priorRef: state.returnRef, pieces: was }, [...new Set([...evidence, ...(state.returnRef ? [state.returnRef] : [])])]) } }],
         sicSituationCard: { strategy, mode: 'solving', need: 'Settle one piece on the marked destination', situation: label, evidence, agenda: [],
           selected: region, partner: box(layout.grid, state.partner), destination: box(layout.grid, layout.goal) },
         question: { reason: label, hypothesis_refs: evidence }, route_refs: evidence,

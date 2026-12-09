@@ -1,3 +1,5 @@
+import { choiceRationale } from './choice-rationale.ts';
+import { action as reasonAction, compareTerms, count as reasonCount, noun as reasonNoun, sentences as reasonSentences } from './reasoning-english.ts';
 import { inputChoiceRationale } from './choice-input-rationale.ts';
 import {bindWalkingSeries,describeInterruptedWalk,reviewInterruptedWalk,walkingPremise,walkingReturn,walkingRevision,type BoundWalkingStep} from './verified-walking-series.ts';
 import { acquirePanelService, type PanelServiceAcquisition } from './observed-panel-services.ts';
@@ -2780,6 +2782,33 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const coverage = state.coverage, proof = coverage?.deadlock;
       if (!coverage || !proof || proof.ref !== observation.observation_ref) return null;
       return coverage.recovered.includes(proof.key) ? 'sic_coverage_deadlock_already_recovered' : observedCoverageDeadlock;
+    },
+    requestedStopRationale(observation, reason) {
+      const ref = observation.observation_ref;
+      const loss = state.fieldLoss;
+      if (reason === sicObservedWeightShortage && loss?.ref === ref) return choiceRationale('recovery.source_weight_shortage',
+        compareTerms(reasonCount('piece', loss.available, undefined, 'available'), 'is less than', reasonCount('piece', loss.required, undefined, 'required')),
+        { available: loss.available, required: loss.required, dependencies: loss.dependencies, marks: loss.marks }, [ref]);
+      const reserve = state.pressureReserve;
+      if (reason === sicObservedWeightShortage && reserve?.shortage === ref && reserve.gate && reserve.bridge) return choiceRationale('recovery.source_pressure_weight_lost',
+        reasonSentences(reasonAction('have', { subject: reasonNoun('board'), object: reasonCount('piece', 0, undefined, 'movable') }),
+          reasonAction('require', { subject: reasonNoun('passage', { modifier: 'closed' }), object: reasonNoun('control', { modifier: 'held' }) })),
+        { losses: reserve.losses, initialPieces: reserve.initialPieces, gate: reserve.gate, bridge: reserve.bridge, remainingPieces: 0 }, [ref, ...reserve.refs]);
+      if (reason === sicObservedGameOver && state.exchangeThreat?.evidence[1] === ref) return choiceRationale('recovery.source_exchange_threat',
+        reasonAction('end', { subject: reasonNoun('transfer', { modifier: 'observed' }), object: reasonNoun('trial'), tense: 'past' }),
+        { threat: state.exchangeThreat }, state.exchangeThreat.evidence);
+      if (state.pullCircuitDeadlock?.ref === ref && state.pullCircuit && state.pullCircuitStart) return choiceRationale('recovery.source_circuit_deadlock',
+        reasonSentences(reasonAction('have', { subject: reasonNoun('model', { modifier: 'current' }), object: reasonCount('route', 0) }),
+          reasonAction('have', { subject: reasonNoun('arrangement', { modifier: 'initial' }), object: reasonNoun('route', { modifier: 'projected' }) })),
+        { start: state.pullCircuitStart, current: state.pullCircuit.pose, gates: state.pullCircuit.field.gates,
+          currentRouteExists: false, initialRouteExists: true }, [ref, ...(state.coverageTransfer ? [state.coverageTransfer.ref] : [])]);
+      const coverage = state.coverage;
+      if (coverage?.deadlock?.ref === ref && coverage.layout) return choiceRationale('recovery.source_coverage_deadlock',
+        reasonAction('have', { subject: reasonNoun('model', { modifier: 'measured' }), object: reasonCount('assignment', 0),
+          destination: { preposition: 'between', term: reasonNoun('mark', { plural: true, modifier: 'visible' }) } }),
+        { pieces: coverage.deadlock.bodies, marks: coverage.layout.marks, rejectedSurfaces: coverage.walls, assignmentPossible: false },
+        [ref, ...coverage.refs]);
+      return undefined;
     },
     stateAfterLevelReset(observation, rows, entry, cause) {
       const { fieldLoss, fieldCarry, fieldConsumption } = state;

@@ -216,11 +216,14 @@ export class ChoiceRationaleRecorder {
   }
   recovery(method, state, before, after) {
     const started = performance.now();
-    this.history.recordRecovery(state.sessionId, state.level, state.sequence, method, state.reason);
+    this.history.recordRecovery(state.sessionId, state.level, state.sequence, method, state.reason, state.recoveryChoice, before.frame);
     const value = { kind: 'recovery', operation: method, sessionId: state.sessionId, sequence: state.sequence,
       level: before.level, reason: state.reason, before, after, decision: clone(readNativeResolution(state)),
       availableDecision: clone({ proposal: state.proposal, trace: state.trace }),
-      audit: { qualified: false, status: 'gap', reasons: ['recovery_choice_not_structured'], missingWhy: true, unreviewed: true } };
+      choice: clone(state.recoveryChoice),
+      audit: auditChoice({ step: { reasoning: { goal: state.recoveryChoice?.goal, why: state.recoveryChoice?.clause } },
+        decision: { choice: state.recoveryChoice }, decisionRef: state.recoveryChoice?.capturedAt.observationRef,
+        knownEvidence: this.knownEvidence, palette: before.palette ?? [], allMissingMessage: true }) };
     this.write(value); this.events.push(value);
     this.eventHash.update(JSON.stringify([method, after.frame, after.frames, after.level, after.levelsCompleted, after.state]));
     this.auditMs += performance.now() - started;

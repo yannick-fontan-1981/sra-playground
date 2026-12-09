@@ -301,6 +301,8 @@ export interface NativeFamily<P extends NativeProposal = NativeProposal> {
   // execution is native scheduling context, never an extra Python source datum.
   /** Source refusal, read only after the real prefix has been fully acquired. */
   requestedStopReason?(observation: NativeObservation): string | null;
+  /** Read-only evidence emitted by the same source that requested the stop. */
+  requestedStopRationale?(observation: NativeObservation, reason: string): unknown;
   /** Transfer measured rules and recovery exclusions to an actual reset of this level. */
   stateAfterLevelReset?(observation: NativeObservation, rows: NativeRows, entry?: NativeRecord, cause?: string): NativeRecord | undefined;
   stateAfterActionUndo?(entry:NativeRecord):NativeRecord|undefined;

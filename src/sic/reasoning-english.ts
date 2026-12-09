@@ -40,6 +40,12 @@ const nouns = {
   move: 'move', reduction: 'reduction', forecast: 'forecast', site: 'site',
   extension: 'extension', pair: 'pair', panel: 'panel',
   role: 'role', measurement: 'measurement', grid: 'grid', direction: 'direction', resize: 'resize', approach: 'approach',
+  jump: 'jump', motion: 'motion', risk: 'risk', source: 'source', exchange: 'exchange',
+  occupancy: 'occupancy', suffix: 'suffix', recipient: 'recipient', priority: 'priority',
+  withdrawal: 'withdrawal',
+  inventory: 'inventory', threshold: 'threshold', refill: 'refill', cycle: 'cycle', push: 'push',
+  conservation: 'conservation', recovery: 'recovery', reset: 'reset',
+  relation: 'relation', preparation: 'preparation', press: 'press', counter: 'counter', track: 'track',
 } as const;
 
 const verbs = {
@@ -94,12 +100,16 @@ const verbs = {
   remove: ['remove', 'removes', 'removed'], redirect: ['redirect', 'redirects', 'redirected'],
   return: ['return', 'returns', 'returned'],
   remain: ['remain', 'remains', 'remained'],
+  allow: ['allow', 'allows', 'allowed'], exchange: ['exchange', 'exchanges', 'exchanged'],
+  lack: ['lack', 'lacks', 'lacked'],
+  advance: ['advance', 'advances', 'advanced'], free: ['free', 'frees', 'freed'], exclude: ['exclude', 'excludes', 'excluded'],
+  establish: ['establish', 'establishes', 'established'], enable: ['enable', 'enables', 'enabled'],
 } as const;
 
 const nounPlurals: Partial<Record<keyof typeof nouns, string>> = {
   reply: 'replies', match: 'matches', hypothesis: 'hypotheses', access: 'accesses',
   capacity: 'capacities', activity: 'activities', delivery: 'deliveries', swatch: 'swatches',
-  mismatch: 'mismatches', launch: 'launches', prefix: 'prefixes',
+  mismatch: 'mismatches', launch: 'launches', prefix: 'prefixes', suffix: 'suffixes',
 };
 const pluralNoun = (head: keyof typeof nouns) => nounPlurals[head] ?? nouns[head] + 's';
 
@@ -118,7 +128,11 @@ type Modifier = 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'm
   | 'unselected' | 'lower' | 'upper' | 'longer' | 'shorter' | 'lateral' | 'exposed' | 'required'
   | 'widest' | 'incoming' | 'opposite' | 'conflicting' | 'separate' | 'top' | 'total'
   | 'changed' | 'shared' | 'transferred' | 'search' | 'reference' | 'unplaced' | 'assigned' | 'placed' | 'held' | 'prepared'
-  | 'current' | 'blocked' | 'neighboring' | 'edited' | 'controlled' | 'complete' | 'compared' | 'combined' | 'surplus';
+  | 'current' | 'blocked' | 'neighboring' | 'edited' | 'controlled' | 'complete' | 'compared' | 'combined' | 'surplus'
+  | 'candidate' | 'following' | 'unfinished' | 'unverified' | 'temporary' | 'permanent' | 'simultaneous' | 'safe'
+  | 'reversible' | 'return' | 'selection' | 'reachable' | 'similar' | 'forward'
+  | 'remembered' | 'retained' | 'internal' | 'smaller' | 'behind' | 'occupied' | 'unplanned' | 'failed'
+  | 'equal' | 'unknown' | 'predicted';
 export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a'; modifier?: Modifier; plural?: true; ink?: number; of?: Term; location?: Term }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
   | { kind: 'reference'; unit: 'level' | 'frame' | 'action'; index: number }
@@ -130,14 +144,14 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a'; modifier?:
 type Action = {
   kind: 'action'; subject?: Term; verb: keyof typeof verbs; object?: Term;
   manner?: 'in place' | 'one cell' | 'elsewhere' | 'away';
-  state?: 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged';
+  state?: 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied';
   origin?: Term;
   instrument?: Term;
   location?: Term;
   extent?: Term;
   purpose?: Clause;
   destination?: { preposition: 'at' | 'onto' | 'to' | 'from' | 'through' | 'beyond' | 'on' | 'with' | 'after' | 'before' | 'among'
-    | 'by' | 'for' | 'without' | 'every' | 'within' | 'against' | 'under' | 'between' | 'around' | 'into' | 'toward'; term: Term };
+    | 'by' | 'for' | 'without' | 'every' | 'within' | 'against' | 'under' | 'between' | 'around' | 'into' | 'toward' | 'in' | 'behind'; term: Term };
   tense?: 'past' | 'present' | 'can' | 'may'; negative?: true;
 };
 

@@ -1,0 +1,3280 @@
+{
+  "baselineEngine": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+  "origin": "pre-command source objects from baseline campaign 48218391927; no current-command return",
+  "decisions": [
+    {
+      "game": "SS01",
+      "level": 1,
+      "sequence": 1,
+      "index": 0,
+      "experiment": {
+        "phase": "selectMarkedCursor",
+        "origin": -1,
+        "a": "ACTION6:12,39",
+        "b": "ACTION6:12,39",
+        "rule": "a_distinctive_colored_mark_on_a_homologous_piece_may_identify_the_controlled_cursor",
+        "refs": [],
+        "cursorTrial": {
+          "source": {
+            "box": [
+              14,
+              32,
+              16,
+              34
+            ],
+            "ink": 12
+          },
+          "target": {
+            "box": [
+              11,
+              38,
+              13,
+              40
+            ],
+            "ink": 12
+          },
+          "point": [
+            12,
+            39
+          ],
+          "offsets": [
+            [
+              1,
+              0
+            ]
+          ],
+          "ink": 0,
+          "shape": "[3,3,[[0,1],[1,0],[1,1],[1,2],[2,1]]]",
+          "stage": "select",
+          "command": "ACTION6:12,39",
+          "evidence": []
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:c62141ed0108269b"
+      ]
+    },
+    {
+      "game": "SS01",
+      "level": 1,
+      "sequence": 2,
+      "index": 0,
+      "experiment": {
+        "phase": "verifyMarkedCursor",
+        "origin": -1,
+        "a": "ACTION1",
+        "b": "ACTION1",
+        "rule": "test_whether_the_same_input_moves_the_clicked_body_while_the_old_body_stays",
+        "refs": [],
+        "cursorTrial": {
+          "binding": "[3,3,[[0,1],[1,0],[1,1],[1,2],[2,1]]]/0/12/12/[[1,0]]",
+          "command": "ACTION1",
+          "evidence": [
+            "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:980956aaf0263239"
+          ],
+          "feedback": true,
+          "ink": 0,
+          "offsets": [
+            [
+              1,
+              0
+            ]
+          ],
+          "passive": false,
+          "point": [
+            12,
+            39
+          ],
+          "shape": "[3,3,[[0,1],[1,0],[1,1],[1,2],[2,1]]]",
+          "source": {
+            "box": [
+              14,
+              32,
+              16,
+              34
+            ],
+            "ink": 12
+          },
+          "stage": "verify",
+          "target": {
+            "box": [
+              11,
+              38,
+              13,
+              40
+            ],
+            "ink": 12
+          }
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:980956aaf0263239",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:980956aaf0263239"
+      ]
+    },
+    {
+      "game": "SS01",
+      "level": 2,
+      "sequence": 37,
+      "index": 0,
+      "experiment": {
+        "phase": "witnessedPreview",
+        "origin": 0,
+        "a": "ACTION4",
+        "b": "ACTION4",
+        "rule": "subject_reaches_visible_indicator",
+        "refs": [],
+        "witnessedPreview": {
+          "kind": "action_conditioned_subject_arrival",
+          "key": "[\"524c84acc9ad5eca57fd7923\",\"8a38ca314eac876b094f582b\",\"ACTION4\",null]",
+          "actor": "524c84acc9ad5eca57fd7923",
+          "indicator": "8a38ca314eac876b094f582b",
+          "gesture": {
+            "op": "ACTION4"
+          },
+          "command": "ACTION4",
+          "from": [
+            54,
+            31
+          ],
+          "indicated": [
+            84,
+            60
+          ],
+          "peers": [],
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:b03a285600cc3e33",
+          "epoch": 2,
+          "basis": "observed_in_previous_level",
+          "witness": {
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:98d6b90a7d691037",
+            "arrived": [
+              89,
+              48
+            ],
+            "arrivedBox": [
+              44,
+              23,
+              45,
+              25
+            ],
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:22:frame:bb7508920ec07044",
+            "command": "ACTION4",
+            "epoch": 1,
+            "from": [
+              83,
+              48
+            ],
+            "fromBox": [
+              41,
+              23,
+              42,
+              25
+            ],
+            "geometry": {
+              "pivots": [
+                {
+                  "at": [
+                    57,
+                    36
+                  ],
+                  "role": "955458d83dd69373ad962b0b"
+                },
+                {
+                  "at": [
+                    36,
+                    78
+                  ],
+                  "role": "108685dd7d698e3b6699b03f"
+                },
+                {
+                  "at": [
+                    25,
+                    72
+                  ],
+                  "role": "2e137ad4ed76bd41110149d5"
+                },
+                {
+                  "at": [
+                    41,
+                    72
+                  ],
+                  "role": "f0137b4ab8e13053a765976d"
+                }
+              ]
+            },
+            "indicated": [
+              90,
+              48
+            ],
+            "indicatorChanged": true,
+            "indicatorForm": "c21417b2303973ff1afac20a1b03dfeab976ee46b2c40dd310c9fc86f9149ac8",
+            "interface": {
+              "indicator": [
+                "ebac49ed7585b4fb744f9560"
+              ],
+              "subject": []
+            },
+            "peers": [],
+            "subjectForm": "f8f4b355e08c8496430afc737ba598901c41a5d9209031c2aa7d6d8e6715dccc"
+          },
+          "calibration": {
+            "hit": 0,
+            "lastMiss": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:36:frame:c34bd15945d59dac",
+            "lastRival": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:29:frame:441a1442d99d06ac",
+            "miss": 8,
+            "rivalHit": 0,
+            "rivalMiss": 5
+          }
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:b03a285600cc3e33",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:22:frame:bb7508920ec07044",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:23:frame:98d6b90a7d691037"
+      ]
+    },
+    {
+      "game": "SS01",
+      "level": 2,
+      "sequence": 38,
+      "index": 0,
+      "experiment": {
+        "phase": "reconfigureMechanism",
+        "origin": 1,
+        "a": "ACTION1",
+        "b": "ACTION1",
+        "rule": "test_a_placement_that_opens_a_region_beyond_current_controls",
+        "refs": [
+          38
+        ],
+        "mechanism": {
+          "plan": {
+            "pitch": [
+              6,
+              6
+            ],
+            "controlEvidence": [
+              {
+                "op": "ACTION4",
+                "d": [
+                  6,
+                  0
+                ],
+                "basis": "pooled",
+                "support": 18
+              },
+              {
+                "op": "ACTION1",
+                "d": [
+                  0,
+                  -6
+                ],
+                "basis": "pooled",
+                "support": 5
+              },
+              {
+                "op": "ACTION2",
+                "d": [
+                  0,
+                  6
+                ],
+                "basis": "pooled",
+                "support": 3
+              },
+              {
+                "op": "ACTION3",
+                "d": [
+                  -6,
+                  0
+                ],
+                "basis": "untested",
+                "support": 0
+              }
+            ],
+            "p": "524c84acc9ad5eca57fd7923",
+            "c": "0ab58a635d9b5fa7dd8ddc40",
+            "actorPeers": [],
+            "indicatorOffset": [
+              0,
+              -1
+            ],
+            "witnessRefs": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:46a45d5b71d2775a",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0851411e5d51cca8"
+            ],
+            "fixed": [
+              [
+                41,
+                77
+              ]
+            ],
+            "start": [
+              59,
+              30
+            ],
+            "initialC": [
+              65,
+              29
+            ],
+            "support": [],
+            "home": 18,
+            "placed": [
+              47,
+              29
+            ],
+            "launch": [
+              77,
+              30
+            ],
+            "arrival": [
+              47,
+              60
+            ],
+            "use": [
+              53,
+              60
+            ],
+            "indicator": "d74c41540e5c4c1135206209",
+            "projectionBasis": "fitted_symmetry",
+            "steps": [
+              {
+                "op": "ACTION1",
+                "stage": "move",
+                "p": [
+                  59,
+                  30
+                ],
+                "c": [
+                  65,
+                  29
+                ],
+                "to": [
+                  59,
+                  24
+                ],
+                "placed": [
+                  65,
+                  29
+                ]
+              },
+              {
+                "op": "ACTION4",
+                "stage": "move",
+                "p": [
+                  59,
+                  24
+                ],
+                "c": [
+                  65,
+                  29
+                ],
+                "to": [
+                  65,
+                  24
+                ],
+                "placed": [
+                  65,
+                  29
+                ]
+              },
+              {
+                "op": "ACTION4",
+                "stage": "move",
+                "p": [
+                  65,
+                  24
+                ],
+                "c": [
+                  65,
+                  29
+                ],
+                "to": [
+                  71,
+                  24
+                ],
+                "placed": [
+                  65,
+                  29
+                ]
+              },
+              {
+                "op": "ACTION2",
+                "stage": "move",
+                "p": [
+                  71,
+                  24
+                ],
+                "c": [
+                  65,
+                  29
+                ],
+                "to": [
+                  71,
+                  30
+                ],
+                "placed": [
+                  65,
+                  29
+                ]
+              },
+              {
+                "op": "ACTION3",
+                "stage": "write",
+                "p": [
+                  71,
+                  30
+                ],
+                "c": [
+                  65,
+                  29
+                ],
+                "to": [
+                  65,
+                  30
+                ],
+                "placed": [
+                  59,
+                  29
+                ]
+              },
+              {
+                "op": "ACTION3",
+                "stage": "write",
+                "p": [
+                  65,
+                  30
+                ],
+                "c": [
+                  59,
+                  29
+                ],
+                "to": [
+                  59,
+                  30
+                ],
+                "placed": [
+                  53,
+                  29
+                ]
+              },
+              {
+                "op": "ACTION3",
+                "stage": "write",
+                "p": [
+                  59,
+                  30
+                ],
+                "c": [
+                  53,
+                  29
+                ],
+                "to": [
+                  53,
+                  30
+                ],
+                "placed": [
+                  47,
+                  29
+                ]
+              },
+              {
+                "op": "ACTION4",
+                "stage": "move",
+                "p": [
+                  53,
+                  30
+                ],
+                "c": [
+                  47,
+                  29
+                ],
+                "to": [
+                  59,
+                  30
+                ],
+                "placed": [
+                  47,
+                  29
+                ]
+              },
+              {
+                "op": "ACTION4",
+                "stage": "move",
+                "p": [
+                  59,
+                  30
+                ],
+                "c": [
+                  47,
+                  29
+                ],
+                "to": [
+                  65,
+                  30
+                ],
+                "placed": [
+                  47,
+                  29
+                ]
+              },
+              {
+                "op": "ACTION4",
+                "stage": "move",
+                "p": [
+                  65,
+                  30
+                ],
+                "c": [
+                  47,
+                  29
+                ],
+                "to": [
+                  71,
+                  30
+                ],
+                "placed": [
+                  47,
+                  29
+                ]
+              },
+              {
+                "op": "ACTION4",
+                "stage": "move",
+                "p": [
+                  71,
+                  30
+                ],
+                "c": [
+                  47,
+                  29
+                ],
+                "to": [
+                  77,
+                  30
+                ],
+                "placed": [
+                  47,
+                  29
+                ]
+              },
+              {
+                "op": "ACTION5",
+                "stage": "read",
+                "p": [
+                  77,
+                  30
+                ],
+                "c": [
+                  47,
+                  29
+                ],
+                "to": [
+                  47,
+                  60
+                ],
+                "placed": [
+                  47,
+                  29
+                ]
+              },
+              {
+                "op": "ACTION4",
+                "stage": "use",
+                "p": [
+                  47,
+                  60
+                ],
+                "c": [
+                  47,
+                  29
+                ],
+                "to": [
+                  53,
+                  60
+                ],
+                "placed": [
+                  47,
+                  29
+                ]
+              }
+            ],
+            "key": "[\"[\\\"524c84acc9ad5eca57fd7923\\\",\\\"d74c41540e5c4c1135206209\\\",\\\"ACTION5\\\",\\\"0ab58a635d9b5fa7dd8ddc40\\\",[65,29]]\",[59,30],[47,29],[77,30],[47,60],\"ACTION1\"]",
+            "basis": "move_to_change_access",
+            "otherSurface": true,
+            "otherSetups": 13,
+            "opensCells": 5,
+            "recoverable": false
+          },
+          "index": 0,
+          "cause": {
+            "tag": "projected_access_limit",
+            "frame": "db2a683b59e5eae4",
+            "revision": 38,
+            "op": "ACTION5",
+            "actor": "524c84acc9ad5eca57fd7923",
+            "from": [
+              59,
+              30
+            ],
+            "reachable": 18,
+            "arrival": [
+              47,
+              60
+            ]
+          },
+          "options": [
+            {
+              "site": "0ab58a635d9b5fa7dd8ddc40",
+              "initial": [
+                65,
+                29
+              ],
+              "placed": [
+                47,
+                29
+              ],
+              "launch": [
+                77,
+                30
+              ],
+              "arrival": [
+                47,
+                60
+              ],
+              "steps": 13,
+              "opensCells": 5,
+              "recoverable": false
+            }
+          ]
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:db2a683b59e5eae4",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:46a45d5b71d2775a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0851411e5d51cca8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:db2a683b59e5eae4"
+      ]
+    },
+    {
+      "game": "SS01",
+      "level": 2,
+      "sequence": 42,
+      "index": 0,
+      "experiment": {
+        "phase": "reconfigureMechanism",
+        "origin": 5,
+        "a": "ACTION3",
+        "b": "ACTION3",
+        "rule": "test_a_placement_that_opens_a_region_beyond_current_controls",
+        "refs": [
+          38
+        ],
+        "mechanism": {
+          "cause": {
+            "actor": "524c84acc9ad5eca57fd7923",
+            "arrival": [
+              47,
+              60
+            ],
+            "frame": "db2a683b59e5eae4",
+            "from": [
+              59,
+              30
+            ],
+            "op": "ACTION5",
+            "reachable": 18,
+            "revision": 38,
+            "tag": "projected_access_limit"
+          },
+          "index": 4,
+          "options": [
+            {
+              "arrival": [
+                47,
+                60
+              ],
+              "initial": [
+                65,
+                29
+              ],
+              "launch": [
+                77,
+                30
+              ],
+              "opensCells": 5,
+              "placed": [
+                47,
+                29
+              ],
+              "recoverable": false,
+              "site": "0ab58a635d9b5fa7dd8ddc40",
+              "steps": 13
+            }
+          ],
+          "plan": {
+            "actorPeers": [],
+            "arrival": [
+              47,
+              60
+            ],
+            "basis": "move_to_change_access",
+            "c": "0ab58a635d9b5fa7dd8ddc40",
+            "controlEvidence": [
+              {
+                "basis": "pooled",
+                "d": [
+                  6,
+                  0
+                ],
+                "op": "ACTION4",
+                "support": 18
+              },
+              {
+                "basis": "pooled",
+                "d": [
+                  0,
+                  -6
+                ],
+                "op": "ACTION1",
+                "support": 5
+              },
+              {
+                "basis": "pooled",
+                "d": [
+                  0,
+                  6
+                ],
+                "op": "ACTION2",
+                "support": 3
+              },
+              {
+                "basis": "untested",
+                "d": [
+                  -6,
+                  0
+                ],
+                "op": "ACTION3",
+                "support": 0
+              }
+            ],
+            "fixed": [
+              [
+                41,
+                77
+              ]
+            ],
+            "home": 18,
+            "indicator": "d74c41540e5c4c1135206209",
+            "indicatorOffset": [
+              0,
+              -1
+            ],
+            "initialC": [
+              65,
+              29
+            ],
+            "key": "[\"[\\\"524c84acc9ad5eca57fd7923\\\",\\\"d74c41540e5c4c1135206209\\\",\\\"ACTION5\\\",\\\"0ab58a635d9b5fa7dd8ddc40\\\",[65,29]]\",[59,30],[47,29],[77,30],[47,60],\"ACTION1\"]",
+            "launch": [
+              77,
+              30
+            ],
+            "opensCells": 5,
+            "otherSetups": 13,
+            "otherSurface": true,
+            "p": "524c84acc9ad5eca57fd7923",
+            "pitch": [
+              6,
+              6
+            ],
+            "placed": [
+              47,
+              29
+            ],
+            "projectionBasis": "fitted_symmetry",
+            "recoverable": false,
+            "start": [
+              59,
+              30
+            ],
+            "steps": [
+              {
+                "c": [
+                  65,
+                  29
+                ],
+                "op": "ACTION1",
+                "p": [
+                  59,
+                  30
+                ],
+                "placed": [
+                  65,
+                  29
+                ],
+                "stage": "move",
+                "to": [
+                  59,
+                  24
+                ]
+              },
+              {
+                "c": [
+                  65,
+                  29
+                ],
+                "op": "ACTION4",
+                "p": [
+                  59,
+                  24
+                ],
+                "placed": [
+                  65,
+                  29
+                ],
+                "stage": "move",
+                "to": [
+                  65,
+                  24
+                ]
+              },
+              {
+                "c": [
+                  65,
+                  29
+                ],
+                "op": "ACTION4",
+                "p": [
+                  65,
+                  24
+                ],
+                "placed": [
+                  65,
+                  29
+                ],
+                "stage": "move",
+                "to": [
+                  71,
+                  24
+                ]
+              },
+              {
+                "c": [
+                  65,
+                  29
+                ],
+                "op": "ACTION2",
+                "p": [
+                  71,
+                  24
+                ],
+                "placed": [
+                  65,
+                  29
+                ],
+                "stage": "move",
+                "to": [
+                  71,
+                  30
+                ]
+              },
+              {
+                "c": [
+                  65,
+                  29
+                ],
+                "op": "ACTION3",
+                "p": [
+                  71,
+                  30
+                ],
+                "placed": [
+                  59,
+                  29
+                ],
+                "stage": "write",
+                "to": [
+                  65,
+                  30
+                ]
+              },
+              {
+                "c": [
+                  59,
+                  29
+                ],
+                "op": "ACTION3",
+                "p": [
+                  65,
+                  30
+                ],
+                "placed": [
+                  53,
+                  29
+                ],
+                "stage": "write",
+                "to": [
+                  59,
+                  30
+                ]
+              },
+              {
+                "c": [
+                  53,
+                  29
+                ],
+                "op": "ACTION3",
+                "p": [
+                  59,
+                  30
+                ],
+                "placed": [
+                  47,
+                  29
+                ],
+                "stage": "write",
+                "to": [
+                  53,
+                  30
+                ]
+              },
+              {
+                "c": [
+                  47,
+                  29
+                ],
+                "op": "ACTION4",
+                "p": [
+                  53,
+                  30
+                ],
+                "placed": [
+                  47,
+                  29
+                ],
+                "stage": "move",
+                "to": [
+                  59,
+                  30
+                ]
+              },
+              {
+                "c": [
+                  47,
+                  29
+                ],
+                "op": "ACTION4",
+                "p": [
+                  59,
+                  30
+                ],
+                "placed": [
+                  47,
+                  29
+                ],
+                "stage": "move",
+                "to": [
+                  65,
+                  30
+                ]
+              },
+              {
+                "c": [
+                  47,
+                  29
+                ],
+                "op": "ACTION4",
+                "p": [
+                  65,
+                  30
+                ],
+                "placed": [
+                  47,
+                  29
+                ],
+                "stage": "move",
+                "to": [
+                  71,
+                  30
+                ]
+              },
+              {
+                "c": [
+                  47,
+                  29
+                ],
+                "op": "ACTION4",
+                "p": [
+                  71,
+                  30
+                ],
+                "placed": [
+                  47,
+                  29
+                ],
+                "stage": "move",
+                "to": [
+                  77,
+                  30
+                ]
+              },
+              {
+                "c": [
+                  47,
+                  29
+                ],
+                "op": "ACTION5",
+                "p": [
+                  77,
+                  30
+                ],
+                "placed": [
+                  47,
+                  29
+                ],
+                "stage": "read",
+                "to": [
+                  47,
+                  60
+                ]
+              },
+              {
+                "c": [
+                  47,
+                  29
+                ],
+                "op": "ACTION4",
+                "p": [
+                  47,
+                  60
+                ],
+                "placed": [
+                  47,
+                  29
+                ],
+                "stage": "use",
+                "to": [
+                  53,
+                  60
+                ]
+              }
+            ],
+            "support": [],
+            "use": [
+              53,
+              60
+            ],
+            "witnessRefs": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:46a45d5b71d2775a",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0851411e5d51cca8"
+            ]
+          }
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:42:frame:3e9303b395120a97",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:46a45d5b71d2775a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0851411e5d51cca8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:db2a683b59e5eae4"
+      ]
+    },
+    {
+      "game": "SS01",
+      "level": 2,
+      "sequence": 49,
+      "index": 0,
+      "experiment": {
+        "phase": "reconfigureMechanism",
+        "origin": 12,
+        "a": "ACTION5",
+        "b": "ACTION5",
+        "rule": "test_a_placement_that_opens_a_region_beyond_current_controls",
+        "refs": [
+          38
+        ],
+        "mechanism": {
+          "cause": {
+            "actor": "524c84acc9ad5eca57fd7923",
+            "arrival": [
+              47,
+              60
+            ],
+            "frame": "db2a683b59e5eae4",
+            "from": [
+              59,
+              30
+            ],
+            "op": "ACTION5",
+            "reachable": 18,
+            "revision": 38,
+            "tag": "projected_access_limit"
+          },
+          "index": 11,
+          "options": [
+            {
+              "arrival": [
+                47,
+                60
+              ],
+              "initial": [
+                65,
+                29
+              ],
+              "launch": [
+                77,
+                30
+              ],
+              "opensCells": 5,
+              "placed": [
+                47,
+                29
+              ],
+              "recoverable": false,
+              "site": "0ab58a635d9b5fa7dd8ddc40",
+              "steps": 13
+            }
+          ],
+          "plan": {
+            "actorPeers": [],
+            "arrival": [
+              47,
+              60
+            ],
+            "basis": "move_to_change_access",
+            "c": "0ab58a635d9b5fa7dd8ddc40",
+            "controlEvidence": [
+              {
+                "basis": "pooled",
+                "d": [
+                  6,
+                  0
+                ],
+                "op": "ACTION4",
+                "support": 18
+              },
+              {
+                "basis": "pooled",
+                "d": [
+                  0,
+                  -6
+                ],
+                "op": "ACTION1",
+                "support": 5
+              },
+              {
+                "basis": "pooled",
+                "d": [
+                  0,
+                  6
+                ],
+                "op": "ACTION2",
+                "support": 3
+              },
+              {
+                "basis": "untested",
+                "d": [
+                  -6,
+                  0
+                ],
+                "op": "ACTION3",
+                "support": 0
+              }
+            ],
+            "fixed": [
+              [
+                41,
+                77
+              ]
+            ],
+            "home": 18,
+            "indicator": "d74c41540e5c4c1135206209",
+            "indicatorOffset": [
+              0,
+              -1
+            ],
+            "initialC": [
+              65,
+              29
+            ],
+            "key": "[\"[\\\"524c84acc9ad5eca57fd7923\\\",\\\"d74c41540e5c4c1135206209\\\",\\\"ACTION5\\\",\\\"0ab58a635d9b5fa7dd8ddc40\\\",[65,29]]\",[59,30],[47,29],[77,30],[47,60],\"ACTION1\"]",
+            "launch": [
+              77,
+              30
+            ],
+            "opensCells": 5,
+            "otherSetups": 13,
+            "otherSurface": true,
+            "p": "524c84acc9ad5eca57fd7923",
+            "pitch": [
+              6,
+              6
+            ],
+            "placed": [
+              47,
+              29
+            ],
+            "projectionBasis": "fitted_symmetry",
+            "recoverable": false,
+            "start": [
+              59,
+              30
+            ],
+            "steps": [
+              {
+                "c": [
+                  65,
+                  29
+                ],
+                "op": "ACTION1",
+                "p": [
+                  59,
+                  30
+                ],
+                "placed": [
+                  65,
+                  29
+                ],
+                "stage": "move",
+                "to": [
+                  59,
+                  24
+                ]
+              },
+              {
+                "c": [
+                  65,
+                  29
+                ],
+                "op": "ACTION4",
+                "p": [
+                  59,
+                  24
+                ],
+                "placed": [
+                  65,
+                  29
+                ],
+                "stage": "move",
+                "to": [
+                  65,
+                  24
+                ]
+              },
+              {
+                "c": [
+                  65,
+                  29
+                ],
+                "op": "ACTION4",
+                "p": [
+                  65,
+                  24
+                ],
+                "placed": [
+                  65,
+                  29
+                ],
+                "stage": "move",
+                "to": [
+                  71,
+                  24
+                ]
+              },
+              {
+                "c": [
+                  65,
+                  29
+                ],
+                "op": "ACTION2",
+                "p": [
+                  71,
+                  24
+                ],
+                "placed": [
+                  65,
+                  29
+                ],
+                "stage": "move",
+                "to": [
+                  71,
+                  30
+                ]
+              },
+              {
+                "c": [
+                  65,
+                  29
+                ],
+                "op": "ACTION3",
+                "p": [
+                  71,
+                  30
+                ],
+                "placed": [
+                  59,
+                  29
+                ],
+                "stage": "write",
+                "to": [
+                  65,
+                  30
+                ]
+              },
+              {
+                "c": [
+                  59,
+                  29
+                ],
+                "op": "ACTION3",
+                "p": [
+                  65,
+                  30
+                ],
+                "placed": [
+                  53,
+                  29
+                ],
+                "stage": "write",
+                "to": [
+                  59,
+                  30
+                ]
+              },
+              {
+                "c": [
+                  53,
+                  29
+                ],
+                "op": "ACTION3",
+                "p": [
+                  59,
+                  30
+                ],
+                "placed": [
+                  47,
+                  29
+                ],
+                "stage": "write",
+                "to": [
+                  53,
+                  30
+                ]
+              },
+              {
+                "c": [
+                  47,
+                  29
+                ],
+                "op": "ACTION4",
+                "p": [
+                  53,
+                  30
+                ],
+                "placed": [
+                  47,
+                  29
+                ],
+                "stage": "move",
+                "to": [
+                  59,
+                  30
+                ]
+              },
+              {
+                "c": [
+                  47,
+                  29
+                ],
+                "op": "ACTION4",
+                "p": [
+                  59,
+                  30
+                ],
+                "placed": [
+                  47,
+                  29
+                ],
+                "stage": "move",
+                "to": [
+                  65,
+                  30
+                ]
+              },
+              {
+                "c": [
+                  47,
+                  29
+                ],
+                "op": "ACTION4",
+                "p": [
+                  65,
+                  30
+                ],
+                "placed": [
+                  47,
+                  29
+                ],
+                "stage": "move",
+                "to": [
+                  71,
+                  30
+                ]
+              },
+              {
+                "c": [
+                  47,
+                  29
+                ],
+                "op": "ACTION4",
+                "p": [
+                  71,
+                  30
+                ],
+                "placed": [
+                  47,
+                  29
+                ],
+                "stage": "move",
+                "to": [
+                  77,
+                  30
+                ]
+              },
+              {
+                "c": [
+                  47,
+                  29
+                ],
+                "op": "ACTION5",
+                "p": [
+                  77,
+                  30
+                ],
+                "placed": [
+                  47,
+                  29
+                ],
+                "stage": "read",
+                "to": [
+                  47,
+                  60
+                ]
+              },
+              {
+                "c": [
+                  47,
+                  29
+                ],
+                "op": "ACTION4",
+                "p": [
+                  47,
+                  60
+                ],
+                "placed": [
+                  47,
+                  29
+                ],
+                "stage": "use",
+                "to": [
+                  53,
+                  60
+                ]
+              }
+            ],
+            "support": [],
+            "use": [
+              53,
+              60
+            ],
+            "witnessRefs": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:46a45d5b71d2775a",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0851411e5d51cca8"
+            ]
+          }
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:49:frame:3d0a991a8d6e6bb6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:46a45d5b71d2775a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:0851411e5d51cca8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:38:frame:db2a683b59e5eae4"
+      ]
+    },
+    {
+      "game": "SS01",
+      "level": 2,
+      "sequence": 68,
+      "index": 0,
+      "experiment": {
+        "phase": "seekTerminalContact",
+        "origin": 31,
+        "a": "ACTION2",
+        "b": "ACTION2",
+        "rule": "approach_the_visible_contact_that_preceded_official_completion",
+        "refs": [],
+        "terminalContact": {
+          "witness": {
+            "actor": "524c84acc9ad5eca57fd7923",
+            "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:b03a285600cc3e33",
+            "at": [
+              102,
+              30
+            ],
+            "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:36:frame:c34bd15945d59dac",
+            "destination": [
+              101,
+              30
+            ],
+            "from": [
+              95,
+              30
+            ],
+            "marker": "ebac49ed7585b4fb744f9560",
+            "offset": [
+              1,
+              0
+            ],
+            "peers": 0,
+            "pitch": [
+              6,
+              6
+            ],
+            "q": "ACTION4",
+            "support": 17
+          },
+          "from": [
+            83,
+            54
+          ],
+          "to": [
+            83,
+            60
+          ],
+          "goal": [
+            83,
+            60
+          ],
+          "site": [
+            84,
+            60
+          ],
+          "peers": [],
+          "fixed": [],
+          "pitch": [
+            6,
+            6
+          ],
+          "op": "ACTION2",
+          "distance": 1,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:68:frame:acf2ce36e445a23a",
+          "key": "[\"acf2ce36e445a23a\",\"524c84acc9ad5eca57fd7923\",\"ebac49ed7585b4fb744f9560\",[84,60],\"ACTION2\"]",
+          "blockedStroke": "[\"524c84acc9ad5eca57fd7923\",\"ACTION2\",[83,54],[83,60],[[3,11,11],[3,11,3],[3,11,11]]]",
+          "contactBoxes": {
+            "piece": [
+              41,
+              26,
+              42,
+              28
+            ],
+            "marker": [
+              41,
+              29,
+              43,
+              31
+            ]
+          },
+          "currentMotionWitness": true
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:68:frame:acf2ce36e445a23a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:36:frame:c34bd15945d59dac",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:37:frame:b03a285600cc3e33"
+      ]
+    },
+    {
+      "game": "SS01",
+      "level": 3,
+      "sequence": 70,
+      "index": 0,
+      "experiment": {
+        "phase": "investigateContactFrontier",
+        "origin": -1,
+        "a": "ACTION2",
+        "b": "ACTION2",
+        "refs": [],
+        "rule": "test_support",
+        "contactProject": {
+          "actor": "524c84acc9ad5eca57fd7923",
+          "role": "8a38ca314eac876b094f582b",
+          "origin": [
+            0,
+            0
+          ],
+          "pitch": [
+            6,
+            6
+          ],
+          "width": 22,
+          "scoringObservationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:69:frame:772e2a88d111ccdb",
+          "step": {
+            "from": 273,
+            "to": 295,
+            "op": "ACTION2"
+          },
+          "project": {
+            "purpose": "test_support",
+            "site": 249,
+            "role": "785263556910e78f8733f870",
+            "steps": [
+              {
+                "from": 273,
+                "to": 295,
+                "op": "ACTION2"
+              },
+              {
+                "from": 295,
+                "to": 294,
+                "op": "ACTION3"
+              },
+              {
+                "from": 294,
+                "to": 316,
+                "op": "ACTION2"
+              },
+              {
+                "from": 316,
+                "to": 315,
+                "op": "ACTION3"
+              },
+              {
+                "op": "ACTION1",
+                "from": 315,
+                "to": 293,
+                "placed": 271,
+                "role": "785263556910e78f8733f870"
+              },
+              {
+                "op": "ACTION1",
+                "from": 293,
+                "to": 271,
+                "placed": 249,
+                "role": "785263556910e78f8733f870",
+                "boundary": true
+              }
+            ]
+          },
+          "parts": [
+            163,
+            293,
+            183
+          ],
+          "controlRole": "0ab58a635d9b5fa7dd8ddc40",
+          "acquired": false,
+          "transform": "ACTION5",
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:70:frame:fd8dd493974aee6a",
+          "terrain": 9,
+          "previousEntry": null,
+          "priorContact": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:44:frame:4e1d08ff612197da"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:70:frame:fd8dd493974aee6a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:70:frame:fd8dd493974aee6a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:44:frame:4e1d08ff612197da"
+      ]
+    },
+    {
+      "game": "SS01",
+      "level": 3,
+      "sequence": 74,
+      "index": 0,
+      "experiment": {
+        "phase": "investigateContactFrontier",
+        "origin": -1,
+        "a": "ACTION1",
+        "b": "ACTION1",
+        "refs": [],
+        "rule": "test_support",
+        "contactProject": {
+          "actor": "524c84acc9ad5eca57fd7923",
+          "role": "ebac49ed7585b4fb744f9560",
+          "origin": [
+            0,
+            0
+          ],
+          "pitch": [
+            6,
+            6
+          ],
+          "width": 22,
+          "scoringObservationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:69:frame:772e2a88d111ccdb",
+          "step": {
+            "from": 315,
+            "op": "ACTION1",
+            "placed": 271,
+            "role": "785263556910e78f8733f870",
+            "to": 293
+          },
+          "project": {
+            "purpose": "test_support",
+            "role": "785263556910e78f8733f870",
+            "site": 249,
+            "steps": [
+              {
+                "from": 315,
+                "op": "ACTION1",
+                "placed": 271,
+                "role": "785263556910e78f8733f870",
+                "to": 293
+              },
+              {
+                "boundary": true,
+                "from": 293,
+                "op": "ACTION1",
+                "placed": 249,
+                "role": "785263556910e78f8733f870",
+                "to": 271
+              }
+            ]
+          },
+          "parts": [
+            163,
+            293,
+            183
+          ],
+          "controlRole": "0ab58a635d9b5fa7dd8ddc40",
+          "acquired": false,
+          "transform": "ACTION5",
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:74:frame:66eb36c0dce668e6",
+          "terrain": 9,
+          "previousEntry": null,
+          "priorContact": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:44:frame:4e1d08ff612197da"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:74:frame:66eb36c0dce668e6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:74:frame:66eb36c0dce668e6",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:44:frame:4e1d08ff612197da"
+      ]
+    },
+    {
+      "game": "SS01",
+      "level": 3,
+      "sequence": 75,
+      "index": 0,
+      "experiment": {
+        "phase": "investigateContactFrontier",
+        "origin": -1,
+        "a": "ACTION1",
+        "b": "ACTION1",
+        "refs": [],
+        "rule": "test_support",
+        "contactProject": {
+          "actor": "524c84acc9ad5eca57fd7923",
+          "role": "ebac49ed7585b4fb744f9560",
+          "origin": [
+            0,
+            0
+          ],
+          "pitch": [
+            6,
+            6
+          ],
+          "width": 22,
+          "scoringObservationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:69:frame:772e2a88d111ccdb",
+          "step": {
+            "boundary": true,
+            "from": 293,
+            "op": "ACTION1",
+            "placed": 249,
+            "role": "785263556910e78f8733f870",
+            "to": 271
+          },
+          "project": {
+            "purpose": "test_support",
+            "role": "785263556910e78f8733f870",
+            "site": 249,
+            "steps": [
+              {
+                "boundary": true,
+                "from": 293,
+                "op": "ACTION1",
+                "placed": 249,
+                "role": "785263556910e78f8733f870",
+                "to": 271
+              }
+            ]
+          },
+          "parts": [
+            163,
+            271,
+            183
+          ],
+          "controlRole": "0ab58a635d9b5fa7dd8ddc40",
+          "acquired": false,
+          "transform": "ACTION5",
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:75:frame:fb92039744cc7cb8",
+          "terrain": 9,
+          "previousEntry": null,
+          "priorContact": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:44:frame:4e1d08ff612197da"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:75:frame:fb92039744cc7cb8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:75:frame:fb92039744cc7cb8",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:44:frame:4e1d08ff612197da"
+      ]
+    },
+    {
+      "game": "SS01",
+      "level": 3,
+      "sequence": 76,
+      "index": 0,
+      "experiment": {
+        "phase": "investigateContactFrontier",
+        "origin": -1,
+        "a": "ACTION1",
+        "b": "ACTION1",
+        "refs": [],
+        "rule": "test_support",
+        "contactProject": {
+          "actor": "524c84acc9ad5eca57fd7923",
+          "role": "ebac49ed7585b4fb744f9560",
+          "origin": [
+            0,
+            0
+          ],
+          "pitch": [
+            6,
+            6
+          ],
+          "width": 22,
+          "scoringObservationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:69:frame:772e2a88d111ccdb",
+          "step": {
+            "from": 271,
+            "to": 249,
+            "op": "ACTION1"
+          },
+          "project": {
+            "purpose": "test_support",
+            "site": 249,
+            "role": "785263556910e78f8733f870",
+            "steps": [
+              {
+                "from": 271,
+                "to": 249,
+                "op": "ACTION1"
+              }
+            ]
+          },
+          "parts": [
+            163,
+            183
+          ],
+          "controlRole": "0ab58a635d9b5fa7dd8ddc40",
+          "acquired": true,
+          "transform": "ACTION5",
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:76:frame:0792eccefb15fe52",
+          "terrain": 9,
+          "previousEntry": null,
+          "priorContact": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:44:frame:4e1d08ff612197da"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:76:frame:0792eccefb15fe52",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:76:frame:0792eccefb15fe52",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:44:frame:4e1d08ff612197da"
+      ]
+    },
+    {
+      "game": "SS01",
+      "level": 3,
+      "sequence": 78,
+      "index": 0,
+      "experiment": {
+        "phase": "investigateContactFrontier",
+        "origin": -1,
+        "a": "ACTION5",
+        "b": "ACTION5",
+        "refs": [],
+        "rule": "test_support",
+        "contactProject": {
+          "actor": "524c84acc9ad5eca57fd7923",
+          "role": "ebac49ed7585b4fb744f9560",
+          "origin": [
+            0,
+            0
+          ],
+          "pitch": [
+            6,
+            6
+          ],
+          "width": 22,
+          "scoringObservationRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:69:frame:772e2a88d111ccdb",
+          "step": {
+            "from": 271,
+            "op": "ACTION5",
+            "to": 187
+          },
+          "project": {
+            "purpose": "test_support",
+            "role": "785263556910e78f8733f870",
+            "site": 275,
+            "steps": [
+              {
+                "from": 271,
+                "op": "ACTION5",
+                "to": 187
+              },
+              {
+                "from": 187,
+                "op": "ACTION1",
+                "to": 165
+              },
+              {
+                "from": 165,
+                "op": "ACTION3",
+                "to": 164
+              },
+              {
+                "from": 164,
+                "op": "ACTION3",
+                "placed": 162,
+                "role": "785263556910e78f8733f870",
+                "to": 163
+              },
+              {
+                "from": 163,
+                "op": "ACTION1",
+                "to": 141
+              },
+              {
+                "from": 141,
+                "op": "ACTION3",
+                "to": 140
+              },
+              {
+                "from": 140,
+                "op": "ACTION2",
+                "placed": 184,
+                "role": "785263556910e78f8733f870",
+                "to": 162
+              },
+              {
+                "from": 162,
+                "op": "ACTION2",
+                "placed": 206,
+                "role": "785263556910e78f8733f870",
+                "to": 184
+              },
+              {
+                "from": 184,
+                "op": "ACTION4",
+                "to": 185
+              },
+              {
+                "from": 185,
+                "op": "ACTION2",
+                "to": 207
+              },
+              {
+                "from": 207,
+                "op": "ACTION3",
+                "placed": 205,
+                "role": "785263556910e78f8733f870",
+                "to": 206
+              },
+              {
+                "from": 206,
+                "op": "ACTION1",
+                "to": 184
+              },
+              {
+                "from": 184,
+                "op": "ACTION3",
+                "placed": 182,
+                "role": "0ab58a635d9b5fa7dd8ddc40",
+                "to": 183
+              },
+              {
+                "from": 183,
+                "op": "ACTION1",
+                "to": 161
+              },
+              {
+                "from": 161,
+                "op": "ACTION3",
+                "to": 160
+              },
+              {
+                "from": 160,
+                "op": "ACTION2",
+                "placed": 204,
+                "role": "0ab58a635d9b5fa7dd8ddc40",
+                "to": 182
+              },
+              {
+                "from": 182,
+                "op": "ACTION4",
+                "to": 183
+              },
+              {
+                "from": 183,
+                "op": "ACTION2",
+                "placed": 227,
+                "role": "785263556910e78f8733f870",
+                "to": 205
+              },
+              {
+                "from": 205,
+                "op": "ACTION2",
+                "placed": 249,
+                "role": "785263556910e78f8733f870",
+                "to": 227
+              },
+              {
+                "from": 227,
+                "op": "ACTION2",
+                "placed": 271,
+                "role": "785263556910e78f8733f870",
+                "to": 249
+              },
+              {
+                "from": 249,
+                "op": "ACTION1",
+                "to": 227
+              },
+              {
+                "from": 227,
+                "op": "ACTION4",
+                "to": 228
+              },
+              {
+                "from": 228,
+                "op": "ACTION1",
+                "to": 206
+              },
+              {
+                "from": 206,
+                "op": "ACTION4",
+                "to": 207
+              },
+              {
+                "from": 207,
+                "op": "ACTION5",
+                "to": 270
+              },
+              {
+                "from": 270,
+                "op": "ACTION4",
+                "placed": 272,
+                "role": "785263556910e78f8733f870",
+                "to": 271
+              },
+              {
+                "from": 271,
+                "op": "ACTION4",
+                "placed": 273,
+                "role": "785263556910e78f8733f870",
+                "to": 272
+              },
+              {
+                "from": 272,
+                "op": "ACTION4",
+                "placed": 274,
+                "role": "785263556910e78f8733f870",
+                "to": 273
+              },
+              {
+                "boundary": true,
+                "from": 273,
+                "op": "ACTION4",
+                "placed": 275,
+                "role": "785263556910e78f8733f870",
+                "to": 274
+              }
+            ]
+          },
+          "parts": [
+            163,
+            183
+          ],
+          "controlRole": "0ab58a635d9b5fa7dd8ddc40",
+          "acquired": false,
+          "transform": "ACTION5",
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:78:frame:afc53f548d473fbd",
+          "terrain": 9,
+          "previousEntry": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:883ed8837b289af5",
+          "priorContact": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:44:frame:4e1d08ff612197da"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:78:frame:afc53f548d473fbd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:78:frame:afc53f548d473fbd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:44:frame:4e1d08ff612197da",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:77:frame:883ed8837b289af5"
+      ]
+    },
+    {
+      "game": "TRIA",
+      "level": 1,
+      "sequence": 14,
+      "index": 0,
+      "experiment": {
+        "phase": "control",
+        "origin": 5,
+        "a": "ACTION3",
+        "b": "ACTION4",
+        "refs": [
+          13,
+          14
+        ],
+        "rule": "5|ACTION3|ACTION4"
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:f3f1f539d9c0c82c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:91775d4a471b5f91",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:f3f1f539d9c0c82c"
+      ]
+    },
+    {
+      "game": "RECR",
+      "level": 6,
+      "sequence": 93,
+      "index": 0,
+      "experiment": {
+        "phase": "localCapacity",
+        "origin": 1,
+        "a": "ACTION6:35,54",
+        "b": "ACTION6:35,54",
+        "rule": "translated_public_effect",
+        "localCapacity": {
+          "stage": "prepare",
+          "origin": "efb22ee3ffc75ea5",
+          "law": "[\"ACTION6:25,54\",\"ACTION5\",\"ACTION6:25,54\",[22,51],\"FAAFAFFAF\",\"FDDFDFFDF\",[44,15],\"DDDFDFFDF\",\"FAAFFFFFF\",[34,39],\"AFDAAAFFF\"]",
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:38:frame:228a3a2d5dad274b",
+          "training": "679662d376c41875",
+          "trainedSite": [
+            22,
+            51
+          ],
+          "a": "ACTION6:35,54",
+          "b": "ACTION5",
+          "c": "ACTION6:35,54",
+          "site": [
+            32,
+            51
+          ],
+          "siteB": [
+            54,
+            15
+          ],
+          "siteC": [
+            44,
+            39
+          ],
+          "firstBefore": "FAAFAFFAF",
+          "firstAfter": "FDDFDFFDF",
+          "beforeB": "DDDFDFFDF",
+          "afterB": "FAAFFFFFF",
+          "beforeC": "DFDDDDFFF",
+          "afterC": "AFDAAAFFF",
+          "revised": false,
+          "controlRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:92:frame:efb22ee3ffc75ea5"
+        },
+        "refs": []
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:93:frame:efb22ee3ffc75ea5",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:38:frame:228a3a2d5dad274b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:92:frame:efb22ee3ffc75ea5"
+      ]
+    },
+    {
+      "game": "REGN",
+      "level": 4,
+      "sequence": 31,
+      "index": 0,
+      "experiment": {
+        "phase": "confirmControl",
+        "origin": 0,
+        "a": "ACTION4",
+        "b": "ACTION3",
+        "refs": [
+          23,
+          21,
+          24
+        ],
+        "rule": "0|ACTION4|ACTION3",
+        "purpose": "replicate_contrast",
+        "expected": "still",
+        "prepEffect": "edit:14>5x28,14>8x27,14>9x4,3>14x2,5>14x19,5>8x17,5>9x46,8>14x20,8>5x22,8>9x14,9>14x16,9>5x26,9>8x4",
+        "predictedGap": false
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:31:frame:8627df98a4d96f6c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:23:frame:c72cf421e12e51d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:21:frame:8627df98a4d96f6c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:24:frame:575e3418ad220a49"
+      ]
+    },
+    {
+      "game": "REGN",
+      "level": 4,
+      "sequence": 32,
+      "index": 0,
+      "experiment": {
+        "phase": "frontierProbe",
+        "origin": 0,
+        "a": "ACTION7",
+        "b": "ACTION7",
+        "rule": "unmeasured_control_at_reachable_configuration",
+        "refs": [],
+        "frontier": {
+          "question": {
+            "target": 0,
+            "probe": "ACTION7",
+            "arrival": null,
+            "use": null
+          },
+          "next": null,
+          "use": false,
+          "after": false
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:8627df98a4d96f6c"
+      ]
+    },
+    {
+      "game": "REGN",
+      "level": 4,
+      "sequence": 33,
+      "index": 0,
+      "experiment": {
+        "phase": "frontierRoute",
+        "origin": 0,
+        "a": "ACTION4",
+        "b": "ACTION4",
+        "rule": "unmeasured_control_at_reachable_configuration",
+        "refs": [
+          23
+        ],
+        "frontier": {
+          "question": {
+            "target": 1,
+            "probe": "ACTION7",
+            "arrival": null,
+            "use": null
+          },
+          "next": 1,
+          "use": false,
+          "after": false
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:33:frame:8627df98a4d96f6c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:23:frame:c72cf421e12e51d3"
+      ]
+    },
+    {
+      "game": "REGN",
+      "level": 4,
+      "sequence": 38,
+      "index": 0,
+      "experiment": {
+        "phase": "testMechanismMobility",
+        "origin": 2,
+        "a": "ACTION7",
+        "b": "ACTION7",
+        "rule": "test_which_persistent_part_can_be_moved_from_this_repeated_configuration",
+        "refs": [
+          24,
+          38
+        ],
+        "mobilityProbe": {
+          "cause": {
+            "actor": "0c32aaa5609075691a2a0389",
+            "connection": "closed_public_cycle",
+            "cycle": {
+              "refs": [
+                28,
+                23,
+                24
+              ],
+              "startRevision": 35,
+              "word": [
+                "ACTION3",
+                "ACTION4",
+                "ACTION3"
+              ]
+            },
+            "floor": null,
+            "from": [
+              106,
+              98
+            ],
+            "movementRefs": [],
+            "op": "ACTION3",
+            "previous": 24,
+            "returnScene": 2,
+            "revision": 38,
+            "route": [],
+            "sourceScene": 1,
+            "tag": "stagnation_repeated_cycle",
+            "to": [
+              106,
+              106
+            ],
+            "walkRefs": [],
+            "zoneSize": 0
+          },
+          "actor": "0c32aaa5609075691a2a0389",
+          "op": "ACTION7",
+          "from": [
+            106,
+            106
+          ],
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:38:frame:575e3418ad220a49",
+          "sites": [
+            {
+              "role": "6a40e6cd5a3fce1e22a0bcf8",
+              "at": [
+                34,
+                3
+              ],
+              "peers": [
+                [
+                  38,
+                  3
+                ]
+              ],
+              "priorMove": null,
+              "contact": false
+            },
+            {
+              "role": "f8b217a7d9504bfa09c4e624",
+              "at": [
+                80,
+                34
+              ],
+              "peers": [],
+              "priorMove": null,
+              "contact": false
+            },
+            {
+              "role": "7d018066e19052a4e20a3477",
+              "at": [
+                80,
+                93
+              ],
+              "peers": [],
+              "priorMove": null,
+              "contact": false
+            },
+            {
+              "role": "ed1edeb7210944588c5a9d36",
+              "at": [
+                32,
+                99
+              ],
+              "peers": [],
+              "priorMove": null,
+              "contact": false
+            },
+            {
+              "role": "93bd5d19923bef88d19f2691",
+              "at": [
+                56,
+                99
+              ],
+              "peers": [],
+              "priorMove": null,
+              "contact": false
+            }
+          ],
+          "selection": {
+            "repeatedInput": false,
+            "withoutMeasuredDirection": true,
+            "tied": 0
+          }
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:38:frame:575e3418ad220a49",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:24:frame:575e3418ad220a49",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:38:frame:575e3418ad220a49"
+      ]
+    },
+    {
+      "game": "REGN",
+      "level": 4,
+      "sequence": 62,
+      "index": 0,
+      "experiment": {
+        "phase": "unreadIndicator",
+        "origin": 3,
+        "a": "ACTION7",
+        "b": "ACTION7",
+        "rule": "test_the_command_that_could_realize_this_displayed_arrival",
+        "refs": [
+          24,
+          41
+        ],
+        "unreadIndicator": {
+          "cue": {
+            "p": "0c32aaa5609075691a2a0389",
+            "r": "7ca98eab394c5d9f905cf374",
+            "origin": [
+              106,
+              106
+            ],
+            "site": [
+              8,
+              122
+            ],
+            "independent": 24,
+            "onset": 41,
+            "newDisplay": true,
+            "ordinary": false,
+            "foreign": false
+          },
+          "op": "ACTION7",
+          "word": [
+            "ACTION7"
+          ],
+          "ref": 24,
+          "stationary": 0,
+          "moved": 0,
+          "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:62:frame:c200bb6081c6a72c"
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:62:frame:c200bb6081c6a72c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:24:frame:575e3418ad220a49",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:41:frame:c200bb6081c6a72c"
+      ]
+    },
+    {
+      "game": "REGN",
+      "level": 4,
+      "sequence": 67,
+      "index": 0,
+      "experiment": {
+        "phase": "confirmA",
+        "origin": 0,
+        "a": "ACTION4",
+        "b": "ACTION3",
+        "refs": [
+          23,
+          21,
+          24,
+          32
+        ],
+        "rule": "0|ACTION4|ACTION3",
+        "purpose": "replicate_contrast",
+        "expected": "move:73d5957107ef698614a08feff6c98b75660dbf7c695d00c4d5e4f9f39d0a6474/0/4",
+        "prepEffect": "edit:14>5x28,14>8x27,14>9x4,3>14x2,5>14x19,5>8x17,5>9x46,8>14x20,8>5x22,8>9x14,9>14x16,9>5x26,9>8x4",
+        "predictedGap": false
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:67:frame:8627df98a4d96f6c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:23:frame:c72cf421e12e51d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:21:frame:8627df98a4d96f6c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:24:frame:575e3418ad220a49",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:8627df98a4d96f6c"
+      ]
+    },
+    {
+      "game": "REGN",
+      "level": 4,
+      "sequence": 68,
+      "index": 0,
+      "experiment": {
+        "a": "ACTION4",
+        "b": "ACTION3",
+        "expected": "move:73d5957107ef698614a08feff6c98b75660dbf7c695d00c4d5e4f9f39d0a6474/0/4",
+        "origin": 0,
+        "phase": "confirmB",
+        "predictedGap": false,
+        "prepEffect": "edit:14>5x28,14>8x27,14>9x4,3>14x2,5>14x19,5>8x17,5>9x46,8>14x20,8>5x22,8>9x14,9>14x16,9>5x26,9>8x4",
+        "purpose": "replicate_contrast",
+        "refs": [
+          23,
+          21,
+          24,
+          32,
+          68
+        ],
+        "rule": "0|ACTION4|ACTION3"
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:68:frame:c72cf421e12e51d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:23:frame:c72cf421e12e51d3",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:21:frame:8627df98a4d96f6c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:24:frame:575e3418ad220a49",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:32:frame:8627df98a4d96f6c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:68:frame:c72cf421e12e51d3"
+      ]
+    },
+    {
+      "game": "REGN",
+      "level": 5,
+      "sequence": 90,
+      "index": 0,
+      "experiment": {
+        "phase": "territorialAccess",
+        "origin": 0,
+        "a": "ACTION4",
+        "b": "ACTION4",
+        "refs": [
+          82,
+          80
+        ],
+        "rule": "contact",
+        "territorial": {
+          "goal": {
+            "basis": "translated_orbit",
+            "analogy": {
+              "near": [
+                5,
+                44
+              ],
+              "far": [
+                52,
+                40
+              ],
+              "landmark": "b9a0d74d75943cfd4dd3a9e75161f65572a872ec2219043cd0e135b5fae8eaf2",
+              "shift": [
+                47,
+                -4
+              ],
+              "corroborating": 1,
+              "refs": [
+                82,
+                83,
+                88,
+                89
+              ]
+            },
+            "actor": "42ec23adc996abfbb8b040bd272ba1c2e81255bd9ed9b9b80ac59fcb8ad728f1",
+            "from": [
+              9,
+              44
+            ],
+            "initial": [
+              9,
+              44
+            ],
+            "ground": 14,
+            "width": 64,
+            "stride": [
+              4,
+              4
+            ],
+            "foothold": [
+              56,
+              40
+            ],
+            "territory": [
+              [
+                2616,
+                1
+              ],
+              [
+                3128,
+                1
+              ]
+            ],
+            "home": [
+              [
+                2825,
+                1
+              ],
+              [
+                3081,
+                1
+              ],
+              [
+                3337,
+                1
+              ]
+            ],
+            "ops": [
+              {
+                "op": "ACTION4",
+                "d": [
+                  0,
+                  4
+                ],
+                "ref": 82,
+                "support": 2
+              },
+              {
+                "op": "ACTION3",
+                "d": [
+                  0,
+                  -4
+                ],
+                "ref": 83,
+                "support": 1
+              },
+              {
+                "op": "ACTION4",
+                "d": [
+                  0,
+                  -8
+                ],
+                "ref": 89,
+                "support": 1
+              }
+            ],
+            "homeSize": 3,
+            "initialAreaSize": 3,
+            "inInitialArea": true,
+            "visited": 3,
+            "rim": [
+              9,
+              44
+            ],
+            "blocked": [
+              9,
+              40
+            ],
+            "ordinary": "ACTION3",
+            "failed": 80,
+            "outsideSize": 2,
+            "alternatives": 4
+          },
+          "plan": {
+            "kind": "contact",
+            "site": {
+              "signature": "5d6c105bd5e608fdba090cf21139337006011899932d3bb0f8033824c78274da",
+              "fixed": [
+                "1,49",
+                "5,49",
+                "52,45"
+              ]
+            },
+            "siteAt": [
+              9,
+              49
+            ],
+            "ideal": null,
+            "landing": [
+              56,
+              48
+            ],
+            "program": [
+              {
+                "stage": "interact",
+                "op": "ACTION4",
+                "from": [
+                  9,
+                  44
+                ],
+                "to": [
+                  9,
+                  48
+                ],
+                "ref": 82
+              },
+              {
+                "op": "ACTION7",
+                "stage": "land"
+              }
+            ],
+            "key": "[\"42ec23adc996abfbb8b040bd272ba1c2e81255bd9ed9b9b80ac59fcb8ad728f1\",[56,40],\"contact\",\"5d6c105bd5e608fdba090cf21139337006011899932d3bb0f8033824c78274da\",[9,49],null,[9,44],[\"ACTION4\",\"ACTION7\"]]",
+            "score": 14.915037499278844,
+            "refs": [
+              82
+            ]
+          },
+          "cursor": 0,
+          "choices": [
+            {
+              "kind": "contact",
+              "site": [
+                9,
+                49
+              ],
+              "ideal": null,
+              "arrival": [
+                56,
+                48
+              ]
+            },
+            {
+              "kind": "contact",
+              "site": [
+                9,
+                40
+              ],
+              "ideal": null,
+              "arrival": [
+                56,
+                40
+              ]
+            },
+            {
+              "kind": "contact",
+              "site": [
+                11,
+                40
+              ],
+              "ideal": null,
+              "arrival": [
+                56,
+                40
+              ]
+            },
+            {
+              "kind": "contact",
+              "site": [
+                5,
+                49
+              ],
+              "ideal": null,
+              "arrival": [
+                56,
+                48
+              ]
+            },
+            {
+              "kind": "contact",
+              "site": [
+                5,
+                44
+              ],
+              "ideal": null,
+              "arrival": [
+                56,
+                40
+              ]
+            },
+            {
+              "kind": "contact",
+              "site": [
+                9,
+                52
+              ],
+              "ideal": null,
+              "arrival": [
+                56,
+                40
+              ]
+            }
+          ]
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:90:frame:f6ac479af59adba9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:585c8bba8fd204f7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:f6ac479af59adba9"
+      ]
+    },
+    {
+      "game": "REGN",
+      "level": 5,
+      "sequence": 91,
+      "index": 0,
+      "experiment": {
+        "phase": "territorialAccess",
+        "origin": 1,
+        "a": "ACTION4",
+        "b": "ACTION7",
+        "refs": [
+          82,
+          80
+        ],
+        "rule": "contact",
+        "territorial": {
+          "choices": [
+            {
+              "arrival": [
+                56,
+                48
+              ],
+              "ideal": null,
+              "kind": "contact",
+              "site": [
+                9,
+                49
+              ]
+            },
+            {
+              "arrival": [
+                56,
+                40
+              ],
+              "ideal": null,
+              "kind": "contact",
+              "site": [
+                9,
+                40
+              ]
+            },
+            {
+              "arrival": [
+                56,
+                40
+              ],
+              "ideal": null,
+              "kind": "contact",
+              "site": [
+                11,
+                40
+              ]
+            },
+            {
+              "arrival": [
+                56,
+                48
+              ],
+              "ideal": null,
+              "kind": "contact",
+              "site": [
+                5,
+                49
+              ]
+            },
+            {
+              "arrival": [
+                56,
+                40
+              ],
+              "ideal": null,
+              "kind": "contact",
+              "site": [
+                5,
+                44
+              ]
+            },
+            {
+              "arrival": [
+                56,
+                40
+              ],
+              "ideal": null,
+              "kind": "contact",
+              "site": [
+                9,
+                52
+              ]
+            }
+          ],
+          "cursor": 1,
+          "goal": {
+            "actor": "42ec23adc996abfbb8b040bd272ba1c2e81255bd9ed9b9b80ac59fcb8ad728f1",
+            "alternatives": 4,
+            "analogy": {
+              "corroborating": 1,
+              "far": [
+                52,
+                40
+              ],
+              "landmark": "b9a0d74d75943cfd4dd3a9e75161f65572a872ec2219043cd0e135b5fae8eaf2",
+              "near": [
+                5,
+                44
+              ],
+              "refs": [
+                82,
+                83,
+                88,
+                89
+              ],
+              "shift": [
+                47,
+                -4
+              ]
+            },
+            "basis": "translated_orbit",
+            "blocked": [
+              9,
+              40
+            ],
+            "failed": 80,
+            "foothold": [
+              56,
+              40
+            ],
+            "from": [
+              9,
+              44
+            ],
+            "ground": 14,
+            "home": [
+              [
+                2825,
+                1
+              ],
+              [
+                3081,
+                1
+              ],
+              [
+                3337,
+                1
+              ]
+            ],
+            "homeSize": 3,
+            "inInitialArea": true,
+            "initial": [
+              9,
+              44
+            ],
+            "initialAreaSize": 3,
+            "ops": [
+              {
+                "d": [
+                  0,
+                  4
+                ],
+                "op": "ACTION4",
+                "ref": 82,
+                "support": 2
+              },
+              {
+                "d": [
+                  0,
+                  -4
+                ],
+                "op": "ACTION3",
+                "ref": 83,
+                "support": 1
+              },
+              {
+                "d": [
+                  0,
+                  -8
+                ],
+                "op": "ACTION4",
+                "ref": 89,
+                "support": 1
+              }
+            ],
+            "ordinary": "ACTION3",
+            "outsideSize": 2,
+            "rim": [
+              9,
+              44
+            ],
+            "stride": [
+              4,
+              4
+            ],
+            "territory": [
+              [
+                2616,
+                1
+              ],
+              [
+                3128,
+                1
+              ]
+            ],
+            "visited": 3,
+            "width": 64
+          },
+          "plan": {
+            "ideal": null,
+            "key": "[\"42ec23adc996abfbb8b040bd272ba1c2e81255bd9ed9b9b80ac59fcb8ad728f1\",[56,40],\"contact\",\"5d6c105bd5e608fdba090cf21139337006011899932d3bb0f8033824c78274da\",[9,49],null,[9,44],[\"ACTION4\",\"ACTION7\"]]",
+            "kind": "contact",
+            "landing": [
+              56,
+              48
+            ],
+            "program": [
+              {
+                "from": [
+                  9,
+                  44
+                ],
+                "op": "ACTION4",
+                "ref": 82,
+                "stage": "interact",
+                "to": [
+                  9,
+                  48
+                ]
+              },
+              {
+                "op": "ACTION7",
+                "stage": "land"
+              }
+            ],
+            "refs": [
+              82
+            ],
+            "score": 14.915037499278844,
+            "site": {
+              "fixed": [
+                "1,49",
+                "5,49",
+                "52,45"
+              ],
+              "signature": "5d6c105bd5e608fdba090cf21139337006011899932d3bb0f8033824c78274da"
+            },
+            "siteAt": [
+              9,
+              49
+            ]
+          }
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:91:frame:585c8bba8fd204f7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:585c8bba8fd204f7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:f6ac479af59adba9"
+      ]
+    },
+    {
+      "game": "REGN",
+      "level": 5,
+      "sequence": 92,
+      "index": 0,
+      "experiment": {
+        "phase": "configuredTransfer",
+        "origin": 0,
+        "a": "ACTION4",
+        "b": "ACTION4",
+        "rule": "test_a_transfer_between_configured_sites",
+        "refs": [
+          89,
+          92
+        ],
+        "transfer": {
+          "plan": {
+            "id": "ae0385c73eb96d38817fd1107b9a8808f1574375eb20c42f73108df207e13bae|132/4/26/1977482687/2515512979|14,37|38,37|11,60|ACTION4|",
+            "shape": "132/4/26/1977482687/2515512979",
+            "role": "ae0385c73eb96d38817fd1107b9a8808f1574375eb20c42f73108df207e13bae",
+            "entry": [
+              14,
+              37
+            ],
+            "exit": [
+              38,
+              37
+            ],
+            "desired": [
+              39,
+              60
+            ],
+            "following": [
+              43,
+              60
+            ],
+            "prepare": [],
+            "steps": [
+              {
+                "stage": "approach",
+                "op": "ACTION4",
+                "from": [
+                  7,
+                  60
+                ],
+                "to": [
+                  11,
+                  60
+                ],
+                "sites": [
+                  [
+                    14,
+                    37
+                  ],
+                  [
+                    38,
+                    37
+                  ]
+                ]
+              },
+              {
+                "stage": "cross",
+                "op": "ACTION4",
+                "from": [
+                  11,
+                  60
+                ],
+                "to": [
+                  39,
+                  60
+                ],
+                "sites": [
+                  [
+                    14,
+                    37
+                  ],
+                  [
+                    38,
+                    37
+                  ]
+                ]
+              },
+              {
+                "stage": "use",
+                "op": "ACTION4",
+                "from": [
+                  39,
+                  60
+                ],
+                "to": [
+                  43,
+                  60
+                ],
+                "sites": [
+                  [
+                    14,
+                    37
+                  ],
+                  [
+                    38,
+                    37
+                  ]
+                ]
+              }
+            ],
+            "refs": [
+              89,
+              92
+            ],
+            "priority": 5.117647058823529,
+            "alternatives": [
+              {
+                "entry": [
+                  14,
+                  37
+                ],
+                "exit": [
+                  38,
+                  37
+                ],
+                "desired": [
+                  43,
+                  60
+                ],
+                "following": [
+                  47,
+                  60
+                ],
+                "prepare": []
+              }
+            ]
+          },
+          "index": 0
+        }
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:92:frame:f6ac479af59adba9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:89:frame:f6ac479af59adba9",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:92:frame:f6ac479af59adba9"
+      ]
+    },
+    {
+      "game": "CATR",
+      "level": 5,
+      "sequence": 69,
+      "index": 0,
+      "experiment": {
+        "phase": "localCapacity",
+        "origin": 6,
+        "a": "ACTION6:10,47",
+        "b": "ACTION6:6,51",
+        "rule": "translated_public_effect",
+        "localCapacity": {
+          "a": "ACTION6:10,47",
+          "afterB": "FFFFJJFJJ",
+          "afterC": "FMFFMFFMF",
+          "b": "ACTION6:6,51",
+          "beforeB": "FFFFEFFFF",
+          "beforeC": "FKFFKFFKF",
+          "c": "ACTION6:10,55",
+          "controlRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:308188880151bcfa",
+          "firstAfter": "FKFFKFFKF",
+          "firstBefore": "FMFFMFFMF",
+          "law": "[\"ACTION6:21,47\",\"ACTION6:17,51\",\"ACTION6:21,55\",[21,47],\"FMFFMFFMF\",\"FKFFKFFKF\",[18,48],\"FFFFEFFFF\",\"FFFFJJFJJ\",[21,55],\"FMFFMFFMF\"]",
+          "origin": "97635a3fd765b70e",
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:40:frame:e92e27317f149d0a",
+          "revised": false,
+          "site": [
+            10,
+            47
+          ],
+          "siteB": [
+            7,
+            48
+          ],
+          "siteC": [
+            10,
+            55
+          ],
+          "stage": "test",
+          "trainedSite": [
+            21,
+            47
+          ],
+          "training": "ce1fda4d59a5bad9"
+        },
+        "refs": []
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:69:frame:4f3435ecfbc4e4d0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:40:frame:e92e27317f149d0a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:308188880151bcfa"
+      ]
+    },
+    {
+      "game": "CATR",
+      "level": 5,
+      "sequence": 70,
+      "index": 0,
+      "experiment": {
+        "phase": "localCapacity",
+        "origin": 14,
+        "a": "ACTION6:10,47",
+        "b": "ACTION6:10,55",
+        "rule": "translated_public_effect",
+        "localCapacity": {
+          "a": "ACTION6:10,47",
+          "afterB": "FFFFJJFJJ",
+          "afterC": "FMFFMFFMF",
+          "b": "ACTION6:6,51",
+          "beforeB": "FFFFEFFFF",
+          "beforeC": "FKFFKFFKF",
+          "c": "ACTION6:10,55",
+          "controlRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:308188880151bcfa",
+          "firstAfter": "FKFFKFFKF",
+          "firstBefore": "FMFFMFFMF",
+          "law": "[\"ACTION6:21,47\",\"ACTION6:17,51\",\"ACTION6:21,55\",[21,47],\"FMFFMFFMF\",\"FKFFKFFKF\",[18,48],\"FFFFEFFFF\",\"FFFFJJFJJ\",[21,55],\"FMFFMFFMF\"]",
+          "origin": "97635a3fd765b70e",
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:40:frame:e92e27317f149d0a",
+          "revised": false,
+          "site": [
+            10,
+            47
+          ],
+          "siteB": [
+            7,
+            48
+          ],
+          "siteC": [
+            10,
+            55
+          ],
+          "stage": "use",
+          "trainedSite": [
+            21,
+            47
+          ],
+          "training": "ce1fda4d59a5bad9"
+        },
+        "refs": []
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:70:frame:78a5267721eee831",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:40:frame:e92e27317f149d0a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:58:frame:308188880151bcfa"
+      ]
+    }
+  ]
+}

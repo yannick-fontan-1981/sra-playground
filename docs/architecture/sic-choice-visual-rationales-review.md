@@ -28,7 +28,7 @@ All test names below refer to `tests/sic-choice-visual-rationales.test.ts`. The 
 
 - 17 constructor/source tests pass, including the independent public-legend source counterexample.
 - The selected verification command passes 90 tests: the 17 new tests, 12 audit guard tests and existing contrast, shared-arrival, profile continuity, queued control transfer, occurrence scaling and occurrence reference tests.
-- The existing `sic-legend-recolor-card.test.ts` cannot load its diagnostic fixture in this checkout: `docs/diagnostics/sic-hole-20261127/selection-window-public.json.gz` is absent. That pre-existing fixture-dependent test is reported separately; the new independent native legend test does run.
+- The first targeted run could not load `sic-legend-recolor-card.test.ts` because its diagnostic fixture was absent from the partial checkout. The exact tracked fixture has since been restored from Git HEAD, and all ten existing legend tests pass in the subsequent access-family validation. The independent native legend counterexample also passes.
 - A future observation reference is rejected. Mutating the original fact array after capture does not alter the captured Why. A continuation cites its authorizing previous return without converting the current action's future outcome into a decision fact.
 - `check-sic-choice-rationale.mjs` now reports `sourceDirty` and a SHA-256 `sourceTreeFingerprint` over source, scripts and package files. A local working-tree run is never represented as solely covered by its Git HEAD.
 - No campaign has been replayed by this migration task. The authoritative 109-game replay, per-game review and trajectory comparison remain separate gates.

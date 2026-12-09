@@ -42,6 +42,8 @@ export type BatteryDecision = {
   comparison?: Comparison;
   hypotheses?: readonly [string,string];
   resumeInput?: string;
+  selection?: { contrast: boolean; risk: TestInput['risk']; returnCost?: number;
+    alternatives: readonly { command: NativeCommand; contrast: boolean; risk: TestInput['risk']; returnCost?: number }[] };
 };
 export const emptyBattery = (): BatteryMemory => ({ rows: {}, edges: {} });
 export const inputKey = (c: NativeCommand) => JSON.stringify([c.action_ref, Object.entries(c.data).sort()]);
@@ -132,6 +134,10 @@ export function planElementTest(m: BatteryMemory, state: string, inputs: TestInp
     ...(chosen.cost===undefined && !next.inverse
       ? {fallback:['undo_if_checkpoint_available','reset_and_replay_if_level_recoverable'] as const} : {}),
     ...(next.inverse ? {inverse:next.inverse} : {}), alternatives: open.length - 1,
+    selection: { contrast: usableContrast(chosen), risk: next.risk,
+      ...(chosen.cost === undefined ? {} : { returnCost: chosen.cost }),
+      alternatives: open.map(option => ({ command: option.input.command, contrast: usableContrast(option), risk: option.input.risk,
+        ...(option.cost === undefined ? {} : { returnCost: option.cost }) })) },
     ...(chosen.cost!==undefined ? {returnCommands:chosen.cost} : {}), evidence:[...evidence,...chosen.refs],
   };
 }

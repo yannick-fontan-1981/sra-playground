@@ -2226,13 +2226,14 @@ function canDispatchAgentAction(): boolean {
 async function presentAgentRecovery(recover:()=>Promise<GameObservation>, method: 'undo' | 'reset'){
   const generation=selectionGeneration;
   const state=agentState;
+  const recoveryBoard=observation?.frame;
   busy=true;
   updateInterface();
   try{
     const next=await recover();
     await present(next,generation);
     if (generation===selectionGeneration && state?.sessionId && state.reason) {
-      resolutionHistory.recordRecovery(state.sessionId, state.level, state.sequence, method, state.reason);
+      resolutionHistory.recordRecovery(state.sessionId, state.level, state.sequence, method, state.reason, state.recoveryChoice, recoveryBoard);
     }
     return next;
   }catch(error){

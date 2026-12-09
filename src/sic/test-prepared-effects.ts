@@ -1,3 +1,6 @@
+import { choiceRationale } from './choice-rationale.ts';
+import { action as reasonAction, count as reasonCount, noun as reasonNoun, sentences as reasonSentences } from './reasoning-english.ts';
+import { preparedChoiceRationale } from './choice-prepared-rationale.ts';
 import { addressedCommandLabel, observedCommandLabel } from './public-command-label.ts';
 import {preparedSpatialSeries,spatialStance,type SpatialStep} from './prepared-spatial-series.ts';
 import {preparedWalk,preparedStance,preparedExperimentAt} from './prepared-walking-series.ts';
@@ -1004,8 +1007,11 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const actions=series?.map(step=>step.command)??[command];
       const revision = mechanismRevision(m.lastMechanismRefutation, experiment.mechanism, ref)
         ?? (experiment.contactProject || experiment.mechanism ? walkingRevision(m.lastWalkInterruption, ref) : undefined);
-      const explainStep = (index: number, explanation: Record<string, unknown> | null) =>
-        explanation && index === 0 && revision && !explanation.revision ? { ...explanation, revision } : explanation;
+      const explainStep = (index: number, explanation: Record<string, unknown> | null) => {
+        const choice = preparedChoiceRationale(experiment, index, evidence, m.configurations);
+        const detail: Record<string, unknown> = { ...explanation, ...(choice ? { choice } : {}) };
+        return index === 0 && revision && !detail.revision ? { ...detail, revision } : detail;
+      };
       return {
         status: 'proposed',
         kind: preparedEffectsId,
@@ -1271,6 +1277,17 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       return m.contactFrontier?.recoveredEdges?.includes(proof.edge)
         ? 'sic_transport_deadlock_already_recovered'
         : sicObservedTransportDeadlock;
+    },
+    requestedStopRationale(o, reason) {
+      const proof = m.contactFrontier?.deadlock;
+      if (reason !== sicObservedTransportDeadlock || !proof || proof.ref !== o.observation_ref) return;
+      return choiceRationale('recovery.source_transport_deadlock', reasonSentences(
+        reasonAction('have', { subject: reasonNoun('search', { of: reasonCount('arrangement', proof.configurations) }), object: reasonCount('route', 0) }),
+        reasonAction('support', { subject: reasonNoun('arrangement', { modifier: 'earlier' }),
+          object: reasonNoun('route', { modifier: 'projected' }), tense: 'past' })),
+        { configurations: proof.configurations, edge: proof.edge, previous: proof.previous,
+          repair: proof.repair ? { commands: proof.repair.project.steps.length, priorPushes: proof.repair.priorPushes,
+            remainingPushes: proof.repair.remainingPushes } : null }, [proof.ref, proof.previous]);
     },
     stateAfterLevelReset(o, _rows, entry) {
       if (!m.contactFrontier?.deadlock || !entry) return;

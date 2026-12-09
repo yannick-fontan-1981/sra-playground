@@ -1,3 +1,4 @@
+import { officialLossRationale } from '../sic/choice-recovery-rationale.ts';
 /**
  * Native migration runtime for explicitly registered V6 families.
  * This transfer boundary does not claim complete V6 router/V5 SRC parity.
@@ -1915,8 +1916,9 @@ export class NativeV6Runtime implements NativeV6Backend {
     // takes precedence over experimental stop requests.
     const officialStop = this.current!.levels_completed >= this.budgets!.targetLevels
       || ['WIN', 'GAME_OVER'].includes(this.current!.state);
-    const sourceStop = this.families.map(family => family.id === this.withdrawnPrimaryFamily ? null : family.requestedStopReason?.(this.observation!) ?? null)
-      .find(reason => reason !== null) ?? null;
+    const sourceStops = this.families.map(family => ({ family, reason: family.id === this.withdrawnPrimaryFamily ? null : family.requestedStopReason?.(this.observation!) ?? null }));
+    const sourceStopEntry = sourceStops.find(entry => entry.reason !== null);
+    const sourceStop = sourceStopEntry?.reason ?? null;
     const parent = this.caller?.attention.composition;
     const parentStop = parent?.owner === TYPED_MATERIAL_COMPOSITION_OWNER && parent.status === 'pending' && parent.binding?.phase === 'suspended'
       ? `composition_dependency_${parent.binding.suspension_reason}` : null;
@@ -1930,6 +1932,15 @@ export class NativeV6Runtime implements NativeV6Backend {
       && this.remainingActiveMs(this.current!.level) > 0;
     const stopReason = sourceStop===sicObservedUnplannedMaterialLoss&&this.undoCheckpoint&&!officialStop?sourceStop:recoverableLoss ? sicObservedGameOver
       : officialStop ? this.budgetReason() : sourceStop ?? incompleteStop ?? parentStop ?? this.budgetReason();
+    if (stopReason && isSicLevelRecovery(stopReason)) {
+      const choice = recoverableLoss && stopReason === sicObservedGameOver && lastWitness
+        ? officialLossRationale({ command: lastWitness.command.action_ref, sequence: this.actions,
+          remaining: this.remaining(), remainingMs: this.remainingActiveMs(this.current!.level), newFatalChoice: true,
+          state: this.current!.state }, [this.observation!.observation_ref])
+        : sourceStopEntry?.reason === stopReason ? sourceStopEntry.family.requestedStopRationale?.(this.observation!, stopReason) : undefined;
+      this.note({ kind: 'sic_recovery_choice', observation_ref: this.observation!.observation_ref, reason: stopReason,
+        ...(choice ? { choice } : {}) });
+    }
     let transfer: R | null = null;
     if (this.caller) {
       this.callerAcquisitions += prefix.witnessed.length;

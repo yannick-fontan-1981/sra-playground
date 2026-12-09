@@ -1,3 +1,5 @@
+import { selectRecoveryRationale } from '../sic/choice-recovery-rationale.ts';
+import type { CapturedChoiceRationale, ChoiceRationale } from '../sic/choice-rationale.ts';
 import type { GameObservation } from './browser-games.ts';
 import type { AgentAction } from './contracts.ts';
 import { isTerminalState } from './contracts.ts';
@@ -38,6 +40,7 @@ export interface V6AgentSnapshot extends V6BackendSnapshot {
   requiresNewSession: boolean;
   actionsPerLevel: number;
   targetLevels: number | null;
+  recoveryChoice?: CapturedChoiceRationale;
 }
 
 export interface V6AgentHost {
@@ -129,6 +132,7 @@ export class BrowserV6Agent {
   private stopRequested = false;
   private phase: HostPhase = null;
   private operation: Promise<void> | null = null;
+  private recoveryChoice?: CapturedChoiceRationale;
 
   constructor(options: V6AgentOptions) {
     this.host = options; this.transport = options.transport ?? new BrowserV6WorkerClient();
@@ -165,7 +169,7 @@ export class BrowserV6Agent {
       message: !this.operation && !this.requiresNewSession && problem ? problem : this.message,
       actionCount: this.actionCount, sequence: this.sequence, sessionId: this.sessionId,
       phase: this.pending?.phase ?? null, pendingAction, canStep, canRun: canStep,
-      canResetLevel,
+      canResetLevel, ...(this.recoveryChoice ? { recoveryChoice: this.recoveryChoice } : {}),
       paused: this.status === 'paused', busy: this.operation !== null, requiresNewSession: this.requiresNewSession,
       actionsPerLevel: this.actionsPerLevel, targetLevels: this.targetLevels,
     });
@@ -193,6 +197,7 @@ export class BrowserV6Agent {
       throw new V6AgentError('invalid', 'The V6 solver returned an inconsistent native reasoning state.');
     }
     this.knowledge = copiedSnapshot(result.snapshot);
+    this.recoveryChoice = undefined;
     // The validated snapshot is already detached and frozen. Reuse it while
     // copying the ticket and command, including between consecutive steps.
     this.pending = deepFreeze({ ...structuredClone({ ...result, snapshot: null }), snapshot: this.knowledge });
@@ -446,11 +451,22 @@ export class BrowserV6Agent {
       &&(this.host.canUndoAction?.()??this.host.canDispatch());
   }
 
+  private retainRecoveryChoice(method: 'undo' | 'reset', automatic: boolean): void {
+    const reason = this.pending?.reason;
+    const event = [...this.knowledge.trace].reverse().find(value => value && typeof value === 'object'
+      && (value as Record<string, unknown>).kind === 'sic_recovery_choice'
+      && (value as Record<string, unknown>).reason === reason) as { observation_ref?: string; choice?: ChoiceRationale } | undefined;
+    this.recoveryChoice = reason && event?.observation_ref ? selectRecoveryRationale(event.choice, method,
+      { reason, automatic, canUndo: this.canUndo(reason), canReset: this.hostCanReset() && !!this.knowledge.canResetLevel },
+      { observationRef: event.observation_ref, level: this.knowledge.level, sequence: this.sequence, stepIndex: 0 }) : undefined;
+  }
+
   private async acquireRecovery(epoch:number):Promise<boolean>{
     if(!this.canUndo(this.pending?.reason??null))return this.acquireLevelReset(epoch,true);
     const before=this.observed,sessionId=this.sessionId;
     if(!before||!sessionId||!this.stillCurrent(epoch)||this.stopRequested)return false;
     this.assertFresh(before,epoch,true);
+    this.retainRecoveryChoice('undo', true);
     this.phase='acting';this.state('acting','Undoing an observed unplanned loss of movable material…');
     if(!this.stillCurrent(epoch)||this.stopRequested)return false;
     this.assertFresh(before,epoch,true);
@@ -473,6 +489,7 @@ export class BrowserV6Agent {
     const before = this.observed, sessionId = this.sessionId;
     if (!before || !sessionId || !this.host.resetLevel || !this.stillCurrent(epoch)) return false;
     this.assertFresh(before, epoch, true);
+    this.retainRecoveryChoice('reset', automatic);
     this.phase = 'acting';
     const reason = this.pending?.reason;
     this.state('acting', automatic ? reason === sicObservedGameOver ? 'Resetting after the observed game over…'
@@ -522,7 +539,7 @@ export class BrowserV6Agent {
     this.epoch += 1; this.stopRequested = true; this.transport.reset(reason);
     this.sessionId = null; this.gameCode = null; this.observed = null; this.pending = null;
     this.usedTickets.clear(); this.actionCount = 0; this.sequence = 0; this.targetLevels = null;
-    this.knowledge = emptyV6Snapshot(); this.requiresNewSession = false;
+    this.knowledge = emptyV6Snapshot(); this.requiresNewSession = false; this.recoveryChoice = undefined;
     this.state('idle', reason);
   }
 

@@ -319,7 +319,7 @@ export function createSicObservedLinePlacement(): NativeFamily<Proposal> {
       const strategy = state.needsConfirmation ? 'verify_resized_marks' : selected.immediate_goal ? 'complete_observed_line'
         : selected !== ranked[0] ? 'contrast_equivalent_line_preparation' : 'prepare_line_against_response';
       const label = observedLineStrategies[strategy], ref = observation.observation_ref, parent = 'G_official_completion';
-      const evidence: [string, ...string[]] = [ref, ...new Set([memory.boundary, ...model.refs, ...ranked.flatMap(candidate => state.trialRefs?.[trialKey(candidate.point)] ?? [])].filter(item => item !== ref))];
+      const evidence: [string, ...string[]] = [ref, ...new Set([memory.boundary, ...model.refs].filter(item => item !== ref))];
       const [x, y] = cellPatchCenter(field.geometry, point) as [number, number];
       const action = { action_ref: 'ACTION6', data: { x, y } }, actions = [action];
       const binding = await ObservedInputDomain.makeLocusWitness(observation, rows, [x, y], { reason: label, evidence });
@@ -346,7 +346,8 @@ export function createSicObservedLinePlacement(): NativeFamily<Proposal> {
             immediate: selected.immediate_goal, ownLineLength: lineThrough(field, point, model.own)?.length ?? 0,
             blocks: completesLine(field, point, model.other), vacant: count, lineLength: length, needsConfirmation: !!state.needsConfirmation,
             strongestReply: selected.strongest_reply, replyForecast: selected.reply_forecast, restoredRef: revision?.observationRef,
-            grid: field.grid, markRoles: model }, revision ? [...new Set([...evidence, revision.observationRef])] : evidence),
+            grid: field.grid, markRoles: model }, [...new Set([...evidence, ...ranked.flatMap(candidate => state.trialRefs?.[trialKey(candidate.point)] ?? []),
+              ...(revision ? [revision.observationRef] : [])])]),
           why: placementReason(field, model, selected, ranked[0]!, tied, state, attempts, fillsGrid), evidence, ...comparison,
           expected: selected.immediate_goal ? 'Look for the clicked square completing the line and check whether the game advances.'
             : fillsGrid ? `Check the controlled mark at ${cellLocation(point)} and whether a new grid appears when this one fills.`

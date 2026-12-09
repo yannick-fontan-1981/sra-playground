@@ -156,7 +156,7 @@ export function createSicFacetGrowth(family = facetGrowthId, transferObservedFac
       const knownSide = side && !!local.ports?.includes(port);
       const repeat = !empty && !side && (local.rise !== null || !!projection.compound);
       const [x, y] = projection.offer.point, command = { action_ref: 'ACTION6', data: { x, y } };
-      const ref = observation.observation_ref, evidence: [string, ...string[]] = [ref, ...new Set([...local.evidence, ...(local.portRefs?.[port] ? [local.portRefs[port]!] : [])].filter(value => value !== ref))];
+      const ref = observation.observation_ref, evidence: [string, ...string[]] = [ref, ...local.evidence.filter(value => value !== ref)];
       const { selected, entries } = resolveStrategyGraph({ graph, mode: 'active', facts: {
         empty: { value: empty, evidence }, newTop: { value: !empty && !repeat && !side, evidence }, repeat: { value: repeat, evidence },
         side: { value: side && !knownSide, evidence }, knownSide: { value: knownSide, evidence },
@@ -201,7 +201,7 @@ export function createSicFacetGrowth(family = facetGrowthId, transferObservedFac
         steps: [{ action: command, expected_after: null, point_binding: binding,
           resolutionExplanation: { ...explanation, choice: facetGrowthRationale({ strategy, compound: !!compound, empty, side, knownSide, covered: !!covered,
             rise, remainingUnits, prefix: current, destination, placements: destinations, reference: projection.reference_parts,
-            example: projection.example_box, support: projection.offer.support }, evidence) } }],
+            example: projection.example_box, support: projection.offer.support }, [...new Set([...evidence, ...(local.portRefs?.[port] ? [local.portRefs[port]!] : [])])]) } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Match the proportions of the separate reference', mode: repeat || knownSide ? 'solving' : 'exploration',
           situation: repeat && local.rise !== null ? `The previous click raised the top by ${local.rise} pixels, with both sides extending upward.` : label,
