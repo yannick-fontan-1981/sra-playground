@@ -18,6 +18,8 @@ export interface ScopeOptionFacts {
 }
 export interface ScopeChoiceFacts {
   basis: ScopeChoiceBasis;
+  objective: 'find_global_response_member';
+  hypothesis: 'one_member_causes_global_response';
   selected: ScopeOptionFacts;
   /** The exact eligible ordering considered by the selecting branch. */
   compared: readonly ScopeOptionFacts[];
@@ -39,6 +41,7 @@ export function scopeOptionFacts(choice: Omit<ScopeOptionFacts, 'inside' | 'outs
  * learned behavior merely because a shape or a phrase is recognizable. */
 export function scopeChoiceRationale(f: ScopeChoiceFacts, evidence: readonly string[]) {
   const chosen = f.selected, remaining = f.possible.length;
+  if (f.objective !== 'find_global_response_member' || f.hypothesis !== 'one_member_causes_global_response') return undefined;
   if ((f.basis === 'known_split' || f.basis === 'known_navigation')
     && (!chosen.effectRef || !evidence.includes(chosen.effectRef))) return undefined;
   const control = noun('control', { modifier: 'selected', ink: chosen.color, location: site(chosen.point[0] + 1, chosen.point[1] + 1, 'pixel') });
@@ -46,6 +49,12 @@ export function scopeChoiceRationale(f: ScopeChoiceFacts, evidence: readonly str
   const cell = noun('cell', { modifier: 'selected', location: site(chosen.point[0] + 1, chosen.point[1] + 1, 'pixel') });
   const command = noun('click');
   const clauses: Clause[] = [];
+  if (f.basis === 'dense_probe') {
+    clauses.push(action('be', { subject: noun('hypothesis', { modifier: 'current' }), content: action('produce', {
+      subject: count('cell', 1), object: noun('response', { article: 'a' }), tense: 'can',
+      destination: { preposition: 'from', term: count('cell', f.totalSites, f.totalSites) } }) }));
+    clauses.push(action('find', { subject: such('SIC'), object: noun('cell', { article: 'this' }), tense: 'must' }));
+  }
   const allRespond = action('reach', { subject: noun('response'), object: count('cell', f.totalSites, f.totalSites) });
   const staysInside = action('stay', { subject: noun('response'), destination: { preposition: 'within', term: chosen.mode === 'candidate' ? noun('cell', { modifier: 'selected' }) : group } });
   const noKnownSplit = action('divide', {
@@ -63,8 +72,8 @@ export function scopeChoiceRationale(f: ScopeChoiceFacts, evidence: readonly str
   }));
   const next = f.compared[1];
   let expected: Clause;
-  const keepInside = relate('when', action('keep', { subject: noun('hypothesis', { modifier: 'current' }), object: count('answerCell', chosen.inside), destination: { preposition: 'within', term: group } }), allRespond);
-  const keepOutside = relate('when', action('keep', { subject: noun('hypothesis', { modifier: 'current' }), object: count('answerCell', chosen.outside), destination: { preposition: 'outside', term: group } }), staysInside);
+  const keepInside = relate('when', action('keep', { subject: such('SIC'), object: count('answerCell', chosen.inside), destination: { preposition: 'within', term: group } }), allRespond);
+  const keepOutside = relate('when', action('keep', { subject: such('SIC'), object: count('answerCell', chosen.outside), destination: { preposition: 'outside', term: group } }), staysInside);
   const preserveOnViewChange = relate('when', action('keep', { subject: such('SIC'), object: count('answerCell', remaining, remaining) }),
     action('change', { subject: command, object: noun('view') }));
   if (f.basis === 'known_split') {
@@ -79,12 +88,10 @@ export function scopeChoiceRationale(f: ScopeChoiceFacts, evidence: readonly str
     }
     expected = sentences(check(relate('or', allRespond, staysInside)), keepInside, keepOutside);
   } else if (f.basis === 'dense_probe') {
-    clauses.push(relate('because', action('test', { subject: such('SIC'), object: noun('control', { modifier: 'unmeasured' }), state: 'first' }),
-      action('have', { subject: noun('mark', { modifier: 'selected' }), object: noun('pixelDensity', { modifier: 'highest' }),
+    clauses.push(action('be', { subject: noun('effect', { of: noun('control', { article: 'this' }) }), state: 'unknown' }));
+    clauses.push(relate('because', action('rank', { subject: noun('testOrder', { modifier: 'current' }), object: noun('control', { article: 'this' }), state: 'first' }),
+      action('have', { subject: noun('mark', { article: 'its' }), object: noun('pixelDensity', { modifier: 'highest' }),
         destination: { preposition: 'among', term: count('control', f.compared.length, undefined, 'untested') } })));
-    if (chosen.markPixels !== undefined && chosen.markColumns !== undefined) clauses.push(action('have', {
-      subject: noun('mark', { modifier: 'selected' }), object: count('pixel', chosen.markPixels, undefined, 'filled'), extent: count('column', chosen.markColumns),
-    }));
     if (next && chosen.density === next.density) clauses.push(action('resolve', { subject: noun('testOrder', { modifier: 'current' }), object: noun('tie') }));
     expected = sentences(check(relate('or', action('change', { subject: command, object: noun('group', { modifier: 'visible' }) }),
       action('respond', { subject: group }))),

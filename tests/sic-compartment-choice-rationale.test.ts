@@ -163,6 +163,40 @@ test('a future delivery receipt cannot support a current explanation or change t
   assert.equal(captureChoiceRationale(choice, { observationRef: future.before.observation_ref, sequence: sample.row.sequence - 1, level: sample.row.level, stepIndex: 0 }), undefined);
 });
 
+test('batch purpose survives delivery through the acquired start receipt, never through a later return', async () => {
+  const samples = await reconstructed();
+  const start = samples.find(sample => sample.row.sequence === 93)!;
+  const continued = samples.find(sample => sample.row.sequence === 96)!;
+  const choice = sourceChoice(continued.proposal);
+  assert.equal(continued.memory.flow.pending, undefined, 'Delivery already cleared the transient pending process');
+  assert.deepEqual(choice.facts.batchOrigin.box, start.proposal.review.box);
+  assert.deepEqual(choice.facts.batchOrigin.contents, start.proposal.review.contents);
+  assert.deepEqual(choice.facts.batchOrigin.refs, [start.before.observation_ref, start.after.observation_ref]);
+  assert.match(renderSentence(choice.clause), /^The current batch is a test of the recorded mixture at pixel \(51, 24\)\./);
+  const missing = await changedProposal(continued, memory => { delete memory.batchOrigin; });
+  assert.deepEqual(missing.proposal.actions, continued.proposal.actions);
+  assert.equal(sourceChoice(missing.proposal), undefined, 'A restored batch without its acquired purpose stays unexplained');
+  const future = await changedProposal(continued, memory => {
+    memory.batchOrigin.refs[1] = continued.row.ref.replace(/revision:\d+/, 'revision:' + (continued.before.revision + 1));
+  });
+  assert.deepEqual(future.proposal.actions, continued.proposal.actions);
+  assert.equal(captureChoiceRationale(sourceChoice(future.proposal), { observationRef: future.before.observation_ref,
+    sequence: continued.row.sequence - 1, level: continued.row.level, stepIndex: 0 }), undefined);
+});
+
+test('each simultaneous observation explains the actual spatial reason for watching that compartment', async () => {
+  const concurrent = (await reconstructed()).filter(sample => sourceChoice(sample.proposal).facts.concurrent);
+  assert.equal(concurrent.length, 13);
+  for (const sample of concurrent) {
+    const choice = sourceChoice(sample.proposal), facts = choice.facts;
+    assert.ok(facts.concurrent.downstream > facts.selected.downstream);
+    assert.match(renderSentence(choice.clause), /farther along the horizontal axis toward the outlet/);
+    assert.match(renderSentence(choice.clause), /same turn may reveal a change/);
+    assert.match(renderSentence(choice.expected), /farther along the horizontal axis toward the outlet/);
+    assert.match(renderSentence(choice.expected), /changes during the same turn/);
+  }
+});
+
 function transferredOutlet(variant: boolean) {
   const ink = (value: number) => variant ? (value * 5 + 3) % 16 : value;
   const control = variant ? [26, 10, 31, 21] : [31, 12, 38, 26];

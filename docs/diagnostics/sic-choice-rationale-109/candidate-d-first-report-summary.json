@@ -133,6 +133,14 @@
     "status": "failed_before_replay",
     "cause": "Inventory artifact was requested with attempt 2 although inventory was retained from attempt 1.",
     "newGameEvidence": false,
-    "nextStep": "Fixed inventory acquisition on E; keep D attempt 1 and local paired ESCT results distinct."
+    "nextStep": "Fixed inventory acquisition on E; keep D attempt 1 and local paired ESCT results distinct.",
+    "dependentReport": {
+      "artifactId": 16322315476,
+      "sha256": "82ebd9ac1d6748285aff597fa517a01fd80358d9ed029f7c6fdff6f91ee0305f",
+      "candidateCompletedLevels": 707,
+      "candidateActions": 19767,
+      "allCandidateGameReceiptsRetainedFromAttempt": 1,
+      "qualified": false
+    }
   }
 }

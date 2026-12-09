@@ -1,13 +1,13 @@
 {
   "schema": "sic.ft09-clarity-prefix-review.v1",
-  "sourceHead": "65c352d3896eb186731cb1045c5e005e05712480",
+  "sourceHead": "06a9567629f2208ca403980ddee17c50d1d73b3c",
   "sourceDirty": true,
   "fixtureSourceSha": "c570fb3a5caaaf46a426182c676dadf97d4abff4",
   "scope": "Native field selector over 75 chronological retained public before/after frames; this is not a new game-runtime campaign.",
   "sourceFiles": {
-    "src/sic/choice-field-rationale.ts": "a1b069fb5a494bf8deaea587e8e5ce8eb77db24dd53fd6f4fd27a641870796fb",
+    "src/sic/choice-field-rationale.ts": "885f70edf691ece60cc855aabdf09372d495de721744fe5c792bb0380ed8caf5",
     "src/sic/window-relation.ts": "105576638b24816e97fb986ef062911afc46b3b266f13e4fbca5f006743b59a4",
-    "src/sic/reasoning-english.ts": "aaa1470fcac882e2a23adecc828f9cd45aa7e8eded601d434e20444701224fba",
+    "src/sic/reasoning-english.ts": "947c0fe61102b92a7ec45962c905356c1bed59c0da493209764c050c15cafb41",
     "src/sic/resolution-reasoning.ts": "a74ce7ec470ce1b0116b88db3569337bfcc49a3413263214f63d1c3ef204e154",
     "src/sic/choice-rationale.ts": "a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db",
     "src/sic/resolution-explanation-migration.ts": "bce249c6a7d5b926bc425d57ed931d3ad8fbcde5917027513d900388e9000e47",
@@ -3468,18 +3468,54 @@
                 }
               },
               "follow": {
-                "kind": "comparison",
-                "left": {
-                  "kind": "count",
-                  "head": "example",
-                  "count": 2
+                "kind": "link",
+                "relation": "while",
+                "lead": {
+                  "kind": "action",
+                  "verb": "give",
+                  "subject": {
+                    "kind": "count",
+                    "head": "pattern",
+                    "count": 2
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "requirement",
+                    "plural": true
+                  },
+                  "destination": {
+                    "preposition": "for",
+                    "term": {
+                      "kind": "noun",
+                      "head": "cell",
+                      "article": "this"
+                    }
+                  }
                 },
-                "relation": "exceeds",
-                "right": {
-                  "kind": "count",
-                  "head": "example",
-                  "count": 1
-                }
+                "follow": {
+                  "kind": "action",
+                  "verb": "give",
+                  "subject": {
+                    "kind": "count",
+                    "head": "pattern",
+                    "count": 1
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "requirement",
+                    "plural": true
+                  },
+                  "destination": {
+                    "preposition": "for",
+                    "term": {
+                      "kind": "noun",
+                      "head": "candidate",
+                      "article": "the",
+                      "modifier": "next"
+                    }
+                  }
+                },
+                "punctuation": "comma"
               }
             }
           ]
@@ -3900,7 +3936,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (32, 42) has a white square above and to the right of its orange center, so the large cell above and to the right of this pattern must match orange. The cell at pixel (40, 34) is blue. The white square of the pattern at pixel (32, 26) requires the selected blue cell to match orange. An earlier click changed a blue cell to orange. SIC tests a second cell to check whether it changes from blue to orange. Reuse of this effect requires the same change at 2 distinct cells. SIC selects the blue cell at pixel (40, 34) because 2 examples exceed 1 example.",
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (32, 42) has a white square above and to the right of its orange center, so the large cell above and to the right of this pattern must match orange. The cell at pixel (40, 34) is blue. The white square of the pattern at pixel (32, 26) requires the selected blue cell to match orange. An earlier click changed a blue cell to orange. SIC tests a second cell to check whether it changes from blue to orange. Reuse of this effect requires the same change at 2 distinct cells. SIC selects the blue cell at pixel (40, 34) because 2 patterns give requirements for this cell, while 1 pattern gives requirements for the next candidate.",
         "expectation": "Check whether the blue cell at pixel (40, 34) changes to orange. Check that the rest of the field stays unchanged.",
         "result": "The blue cell at pixel (40, 34) changed to orange. The rest of the field stayed unchanged."
       },
@@ -8169,18 +8205,54 @@
                 }
               },
               "follow": {
-                "kind": "comparison",
-                "left": {
-                  "kind": "count",
-                  "head": "example",
-                  "count": 3
+                "kind": "link",
+                "relation": "while",
+                "lead": {
+                  "kind": "action",
+                  "verb": "give",
+                  "subject": {
+                    "kind": "count",
+                    "head": "pattern",
+                    "count": 3
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "requirement",
+                    "plural": true
+                  },
+                  "destination": {
+                    "preposition": "for",
+                    "term": {
+                      "kind": "noun",
+                      "head": "cell",
+                      "article": "this"
+                    }
+                  }
                 },
-                "relation": "exceeds",
-                "right": {
-                  "kind": "count",
-                  "head": "example",
-                  "count": 1
-                }
+                "follow": {
+                  "kind": "action",
+                  "verb": "give",
+                  "subject": {
+                    "kind": "count",
+                    "head": "pattern",
+                    "count": 1
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "requirement",
+                    "plural": true
+                  },
+                  "destination": {
+                    "preposition": "for",
+                    "term": {
+                      "kind": "noun",
+                      "head": "candidate",
+                      "article": "the",
+                      "modifier": "next"
+                    }
+                  }
+                },
+                "punctuation": "comma"
               }
             }
           ]
@@ -8694,7 +8766,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (24, 32) has a gray square below and to the right of its red center, so the large cell below and to the right of this pattern must differ from red. The cell at pixel (32, 40) is red. 2 other squares supply 2 additional requirements for the selected cell. An earlier click changed a red cell to orange. SIC tests a second cell to check whether it changes from red to orange. Reuse of this effect requires the same change at 2 distinct cells. SIC selects the red cell at pixel (32, 40) because 3 examples exceed 1 example.",
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (24, 32) has a gray square below and to the right of its red center, so the large cell below and to the right of this pattern must differ from red. The cell at pixel (32, 40) is red. 2 other squares supply 2 additional requirements for the selected cell. An earlier click changed a red cell to orange. SIC tests a second cell to check whether it changes from red to orange. Reuse of this effect requires the same change at 2 distinct cells. SIC selects the red cell at pixel (32, 40) because 3 patterns give requirements for this cell, while 1 pattern gives requirements for the next candidate.",
         "expectation": "Check whether the red cell at pixel (32, 40) changes to orange. Check that the rest of the field stays unchanged.",
         "result": "The red cell at pixel (32, 40) changed to orange. The rest of the field stayed unchanged."
       },
@@ -16839,18 +16911,54 @@
                 }
               },
               "follow": {
-                "kind": "comparison",
-                "left": {
-                  "kind": "count",
-                  "head": "example",
-                  "count": 3
+                "kind": "link",
+                "relation": "while",
+                "lead": {
+                  "kind": "action",
+                  "verb": "give",
+                  "subject": {
+                    "kind": "count",
+                    "head": "pattern",
+                    "count": 3
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "requirement",
+                    "plural": true
+                  },
+                  "destination": {
+                    "preposition": "for",
+                    "term": {
+                      "kind": "noun",
+                      "head": "cell",
+                      "article": "this"
+                    }
+                  }
                 },
-                "relation": "exceeds",
-                "right": {
-                  "kind": "count",
-                  "head": "example",
-                  "count": 2
-                }
+                "follow": {
+                  "kind": "action",
+                  "verb": "give",
+                  "subject": {
+                    "kind": "count",
+                    "head": "pattern",
+                    "count": 2
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "requirement",
+                    "plural": true
+                  },
+                  "destination": {
+                    "preposition": "for",
+                    "term": {
+                      "kind": "noun",
+                      "head": "candidate",
+                      "article": "the",
+                      "modifier": "next"
+                    }
+                  }
+                },
+                "punctuation": "comma"
               }
             }
           ]
@@ -17330,7 +17438,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 26) has a gray square below and to the left of its blue center, so the large cell below and to the left of this pattern must differ from blue. The cell at pixel (32, 34) is blue. 2 other squares supply 2 additional requirements for the selected cell. The effect of this click is unknown. SIC tests the click at pixel (32, 34) to identify the next color. SIC selects the blue cell at pixel (32, 34) because 3 examples exceed 2 examples.",
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 26) has a gray square below and to the left of its blue center, so the large cell below and to the left of this pattern must differ from blue. The cell at pixel (32, 34) is blue. 2 other squares supply 2 additional requirements for the selected cell. The effect of this click is unknown. SIC tests the click at pixel (32, 34) to identify the next color. SIC selects the blue cell at pixel (32, 34) because 3 patterns give requirements for this cell, while 2 patterns give requirements for the next candidate.",
         "expectation": "Check whether the blue cell at pixel (32, 34) changes. Check that the rest of the field stays unchanged.",
         "result": "The blue cell at pixel (32, 34) changed to red. The rest of the field stayed unchanged."
       },
@@ -19964,18 +20072,54 @@
                 }
               },
               "follow": {
-                "kind": "comparison",
-                "left": {
-                  "kind": "count",
-                  "head": "example",
-                  "count": 2
+                "kind": "link",
+                "relation": "while",
+                "lead": {
+                  "kind": "action",
+                  "verb": "give",
+                  "subject": {
+                    "kind": "count",
+                    "head": "pattern",
+                    "count": 2
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "requirement",
+                    "plural": true
+                  },
+                  "destination": {
+                    "preposition": "for",
+                    "term": {
+                      "kind": "noun",
+                      "head": "cell",
+                      "article": "this"
+                    }
+                  }
                 },
-                "relation": "exceeds",
-                "right": {
-                  "kind": "count",
-                  "head": "example",
-                  "count": 1
-                }
+                "follow": {
+                  "kind": "action",
+                  "verb": "give",
+                  "subject": {
+                    "kind": "count",
+                    "head": "pattern",
+                    "count": 1
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "requirement",
+                    "plural": true
+                  },
+                  "destination": {
+                    "preposition": "for",
+                    "term": {
+                      "kind": "noun",
+                      "head": "candidate",
+                      "article": "the",
+                      "modifier": "next"
+                    }
+                  }
+                },
+                "punctuation": "comma"
               }
             }
           ]
@@ -20420,7 +20564,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 29 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 26) has a gray square directly below its blue center, so the large cell directly below this pattern must differ from blue. The cell at pixel (40, 34) is blue. The gray square of the pattern at pixel (32, 42) requires the selected blue cell to differ from orange. Clicks at 2 distinct cells changed blue cells to red. SIC uses the confirmed change to satisfy 2 requirements. SIC selects the blue cell at pixel (40, 34) because 2 examples exceed 1 example.",
+        "reason": "The return of action 29 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 26) has a gray square directly below its blue center, so the large cell directly below this pattern must differ from blue. The cell at pixel (40, 34) is blue. The gray square of the pattern at pixel (32, 42) requires the selected blue cell to differ from orange. Clicks at 2 distinct cells changed blue cells to red. SIC uses the confirmed change to satisfy 2 requirements. SIC selects the blue cell at pixel (40, 34) because 2 patterns give requirements for this cell, while 1 pattern gives requirements for the next candidate.",
         "expectation": "Check that the blue cell at pixel (40, 34) changes to red. Check that the rest of the field stays unchanged.",
         "result": "The blue cell at pixel (40, 34) changed to red. The rest of the field stayed unchanged."
       },
@@ -24904,18 +25048,54 @@
                 }
               },
               "follow": {
-                "kind": "comparison",
-                "left": {
-                  "kind": "count",
-                  "head": "example",
-                  "count": 2
+                "kind": "link",
+                "relation": "while",
+                "lead": {
+                  "kind": "action",
+                  "verb": "give",
+                  "subject": {
+                    "kind": "count",
+                    "head": "pattern",
+                    "count": 2
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "requirement",
+                    "plural": true
+                  },
+                  "destination": {
+                    "preposition": "for",
+                    "term": {
+                      "kind": "noun",
+                      "head": "cell",
+                      "article": "this"
+                    }
+                  }
                 },
-                "relation": "exceeds",
-                "right": {
-                  "kind": "count",
-                  "head": "example",
-                  "count": 1
-                }
+                "follow": {
+                  "kind": "action",
+                  "verb": "give",
+                  "subject": {
+                    "kind": "count",
+                    "head": "pattern",
+                    "count": 1
+                  },
+                  "object": {
+                    "kind": "noun",
+                    "head": "requirement",
+                    "plural": true
+                  },
+                  "destination": {
+                    "preposition": "for",
+                    "term": {
+                      "kind": "noun",
+                      "head": "candidate",
+                      "article": "the",
+                      "modifier": "next"
+                    }
+                  }
+                },
+                "punctuation": "comma"
               }
             }
           ]
@@ -25314,7 +25494,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (32, 42) has a white square above and to the left of its orange center, so the large cell above and to the left of this pattern must match orange. The cell at pixel (24, 34) is red. The white square of the pattern at pixel (24, 26) requires the selected red cell to match orange. The effect of this click is unknown. SIC tests the click at pixel (24, 34) to identify the next color. SIC selects the red cell at pixel (24, 34) because 2 examples exceed 1 example.",
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (32, 42) has a white square above and to the left of its orange center, so the large cell above and to the left of this pattern must match orange. The cell at pixel (24, 34) is red. The white square of the pattern at pixel (24, 26) requires the selected red cell to match orange. The effect of this click is unknown. SIC tests the click at pixel (24, 34) to identify the next color. SIC selects the red cell at pixel (24, 34) because 2 patterns give requirements for this cell, while 1 pattern gives requirements for the next candidate.",
         "expectation": "Check whether the red cell at pixel (24, 34) changes. Check that the rest of the field stays unchanged.",
         "result": "The red cell at pixel (24, 34) changed to orange. The rest of the field stayed unchanged."
       },
@@ -30186,25 +30366,45 @@
               "punctuation": "comma"
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 19
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 19
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 29,
-                "total": 29
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29,
+                  "total": 29
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -31208,7 +31408,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (26, 40) has a gray square directly above its green center, so the large cell directly above this pattern must differ from green. The cell at pixel (26, 32) is green. 4 other squares supply 4 additional requirements for the affected cells. The magenta mark points toward 4 adjacent cells. The neighbor directly below the selected cell is a pattern, so this pattern should stay unchanged. The earlier test confirmed the effect of this type of control. The green cell directly to the left of the selected cell and the green cell directly to the right of the selected cell should change temporarily to purple, although purple does not satisfy the requirements of these cells. The planned clicks at these cells would restore them to green, while the selected cell would stay purple. The plan with 19 clicks can satisfy all 29 requirements. 3 cells would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (26, 40) has a gray square directly above its green center, so the large cell directly above this pattern must differ from green. The cell at pixel (26, 32) is green. 4 other squares supply 4 additional requirements for the affected cells. The magenta mark points toward 4 adjacent cells. The neighbor directly below the selected cell is a pattern, so this pattern should stay unchanged. The earlier test confirmed the effect of this type of control. The green cell directly to the left of the selected cell and the green cell directly to the right of the selected cell should change temporarily to purple, although purple does not satisfy the requirements of these cells. The planned clicks at these cells would restore them to green, while the selected cell would stay purple. This click belongs to the earlier repair plan of 19 clicks, and this plan can satisfy all 29 requirements. 3 cells would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
         "expectation": "Check that the green cell directly to the left of the selected cell, the selected green cell, and the green cell directly to the right of the selected cell change to purple. Check that the purple cell directly above the selected cell changes to green. Check that the rest of the field stays unchanged.",
         "result": "The green cell directly to the left of the selected cell, the selected green cell, and the green cell directly to the right of the selected cell changed to purple. The purple cell directly above the selected cell changed to green. The rest of the field stayed unchanged."
       },
@@ -31628,25 +31828,45 @@
               "punctuation": "comma"
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 18
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 18
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 29,
-                "total": 29
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29,
+                  "total": 29
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -32614,7 +32834,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (50, 56) has a gray square above and to the left of its green center, so the large cell above and to the left of this pattern must differ from green. The cell at pixel (42, 48) is green. 5 other squares supply 5 additional requirements for the affected cells. The magenta mark points toward 4 adjacent cells. Action 44 confirmed the effect of this type of control. The green cell directly to the left of the selected cell, the green cell directly above the selected cell, the green cell directly below the selected cell, and the green cell directly to the right of the selected cell should change temporarily to purple, although purple does not satisfy the requirements of these cells. The planned clicks at these cells would restore them to green, while the selected cell would stay purple. The plan with 18 clicks can satisfy all 29 requirements. 5 cells would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (50, 56) has a gray square above and to the left of its green center, so the large cell above and to the left of this pattern must differ from green. The cell at pixel (42, 48) is green. 5 other squares supply 5 additional requirements for the affected cells. The magenta mark points toward 4 adjacent cells. Action 44 confirmed the effect of this type of control. The green cell directly to the left of the selected cell, the green cell directly above the selected cell, the green cell directly below the selected cell, and the green cell directly to the right of the selected cell should change temporarily to purple, although purple does not satisfy the requirements of these cells. The planned clicks at these cells would restore them to green, while the selected cell would stay purple. This click belongs to the earlier repair plan of 18 clicks, and this plan can satisfy all 29 requirements. 5 cells would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
         "expectation": "Check that the selected cell and 4 adjacent cells change from green to purple. Check that the rest of the field stays unchanged.",
         "result": "The selected cell and 4 adjacent cells changed from green to purple. The rest of the field stayed unchanged."
       },
@@ -32856,25 +33076,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 17
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 17
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 29,
-                "total": 29
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29,
+                  "total": 29
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -33283,7 +33523,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (10, 32) has a white square above and to the right of its purple center, so the large cell above and to the right of this pattern must match purple. The cell at pixel (18, 24) is green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 17 cells to 16 cells. The plan with 17 clicks can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (10, 32) has a white square above and to the right of its purple center, so the large cell above and to the right of this pattern must match purple. The cell at pixel (18, 24) is green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 17 cells to 16 cells. This click belongs to the earlier repair plan of 17 clicks, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
         "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
         "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
       },
@@ -33564,25 +33804,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 17
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 17
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 29,
-                "total": 29
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29,
+                  "total": 29
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -34062,7 +34322,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 46 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (26, 40) has a white square above and to the left of its green center, so the large cell above and to the left of this pattern must match green. The cell at pixel (18, 32) is purple. The gray square of the pattern at pixel (10, 32) requires the selected purple cell to differ from purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 16 cells to 15 cells. The plan with 17 clicks can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "reason": "The return of action 46 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (26, 40) has a white square above and to the left of its green center, so the large cell above and to the left of this pattern must match green. The cell at pixel (18, 32) is purple. The gray square of the pattern at pixel (10, 32) requires the selected purple cell to differ from purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 16 cells to 15 cells. This click belongs to the earlier repair plan of 17 clicks, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
         "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
         "result": "The selected purple cell changed to green. The rest of the field stayed unchanged."
       },
@@ -34333,25 +34593,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 17
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 17
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 29,
-                "total": 29
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29,
+                  "total": 29
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -34895,7 +35175,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 47 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (26, 40) has a gray square directly to the left of its green center, so the large cell directly to the left of this pattern must differ from green. The cell at pixel (18, 40) is green. 2 other squares supply 2 additional requirements for the affected cells. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 15 cells to 14 cells. The plan with 17 clicks can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "reason": "The return of action 47 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (26, 40) has a gray square directly to the left of its green center, so the large cell directly to the left of this pattern must differ from green. The cell at pixel (18, 40) is green. 2 other squares supply 2 additional requirements for the affected cells. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 15 cells to 14 cells. This click belongs to the earlier repair plan of 17 clicks, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
         "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
         "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
       },
@@ -35140,25 +35420,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 17
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 17
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 29,
-                "total": 29
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29,
+                  "total": 29
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -35574,7 +35874,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 48 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (26, 48) has a gray square below and to the left of its green center, so the large cell below and to the left of this pattern must differ from green. The cell at pixel (18, 56) is green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 14 cells to 13 cells. The plan with 17 clicks can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "reason": "The return of action 48 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (26, 48) has a gray square below and to the left of its green center, so the large cell below and to the left of this pattern must differ from green. The cell at pixel (18, 56) is green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 14 cells to 13 cells. This click belongs to the earlier repair plan of 17 clicks, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
         "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
         "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
       },
@@ -35816,25 +36116,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 17
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 17
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 29,
-                "total": 29
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29,
+                  "total": 29
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -36250,7 +36570,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 49 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (18, 8) has a white square directly to the right of its green center, so the large cell directly to the right of this pattern must match green. The cell at pixel (26, 8) is purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 13 cells to 12 cells. The plan with 17 clicks can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "reason": "The return of action 49 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (18, 8) has a white square directly to the right of its green center, so the large cell directly to the right of this pattern must match green. The cell at pixel (26, 8) is purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 13 cells to 12 cells. This click belongs to the earlier repair plan of 17 clicks, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
         "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
         "result": "The selected purple cell changed to green. The rest of the field stayed unchanged."
       },
@@ -36492,25 +36812,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 17
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 17
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 29,
-                "total": 29
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29,
+                  "total": 29
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -36926,7 +37266,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 50 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (42, 16) has a white square above and to the left of its purple center, so the large cell above and to the left of this pattern must match purple. The cell at pixel (34, 8) is green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 12 cells to 11 cells. The plan with 17 clicks can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "reason": "The return of action 50 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (42, 16) has a white square above and to the left of its purple center, so the large cell above and to the left of this pattern must match purple. The cell at pixel (34, 8) is green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 12 cells to 11 cells. This click belongs to the earlier repair plan of 17 clicks, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
         "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
         "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
       },
@@ -37171,25 +37511,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 17
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 17
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 29,
-                "total": 29
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29,
+                  "total": 29
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -37605,7 +37965,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 51 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (42, 16) has a gray square directly to the left of its purple center, so the large cell directly to the left of this pattern must differ from purple. The cell at pixel (34, 16) is purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 11 cells to 10 cells. The plan with 17 clicks can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "reason": "The return of action 51 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (42, 16) has a gray square directly to the left of its purple center, so the large cell directly to the left of this pattern must differ from purple. The cell at pixel (34, 16) is purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 11 cells to 10 cells. This click belongs to the earlier repair plan of 17 clicks, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
         "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
         "result": "The selected purple cell changed to green. The rest of the field stayed unchanged."
       },
@@ -37886,25 +38246,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 17
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 17
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 29,
-                "total": 29
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29,
+                  "total": 29
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -38384,7 +38764,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 52 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (42, 32) has a gray square above and to the left of its green center, so the large cell above and to the left of this pattern must differ from green. The cell at pixel (34, 24) is green. The white square of the pattern at pixel (42, 16) requires the selected green cell to match purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 10 cells to 9 cells. The plan with 17 clicks can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "reason": "The return of action 52 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (42, 32) has a gray square above and to the left of its green center, so the large cell above and to the left of this pattern must differ from green. The cell at pixel (34, 24) is green. The white square of the pattern at pixel (42, 16) requires the selected green cell to match purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 10 cells to 9 cells. This click belongs to the earlier repair plan of 17 clicks, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
         "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
         "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
       },
@@ -38662,25 +39042,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 17
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 17
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 29,
-                "total": 29
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29,
+                  "total": 29
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -39160,7 +39560,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 53 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (26, 40) has a white square above and to the right of its green center, so the large cell above and to the right of this pattern must match green. The cell at pixel (34, 32) is purple. The white square of the pattern at pixel (42, 32) requires the selected purple cell to match green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 9 cells to 8 cells. The plan with 17 clicks can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "reason": "The return of action 53 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (26, 40) has a white square above and to the right of its green center, so the large cell above and to the right of this pattern must match green. The cell at pixel (34, 32) is purple. The white square of the pattern at pixel (42, 32) requires the selected purple cell to match green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 9 cells to 8 cells. This click belongs to the earlier repair plan of 17 clicks, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
         "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
         "result": "The selected purple cell changed to green. The rest of the field stayed unchanged."
       },
@@ -39431,25 +39831,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 17
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 17
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 29,
-                "total": 29
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29,
+                  "total": 29
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -39993,7 +40413,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 54 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (26, 40) has a gray square directly to the right of its green center, so the large cell directly to the right of this pattern must differ from green. The cell at pixel (34, 40) is green. 2 other squares supply 2 additional requirements for the affected cells. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 8 cells to 7 cells. The plan with 17 clicks can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "reason": "The return of action 54 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (26, 40) has a gray square directly to the right of its green center, so the large cell directly to the right of this pattern must differ from green. The cell at pixel (34, 40) is green. 2 other squares supply 2 additional requirements for the affected cells. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 8 cells to 7 cells. This click belongs to the earlier repair plan of 17 clicks, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
         "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
         "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
       },
@@ -40271,25 +40691,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 17
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 17
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 29,
-                "total": 29
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29,
+                  "total": 29
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -40769,7 +41209,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 55 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (26, 40) has a white square below and to the right of its green center, so the large cell below and to the right of this pattern must match green. The cell at pixel (34, 48) is purple. The white square of the pattern at pixel (26, 48) requires the selected purple cell to match green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 7 cells to 6 cells. The plan with 17 clicks can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "reason": "The return of action 55 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (26, 40) has a white square below and to the right of its green center, so the large cell below and to the right of this pattern must match green. The cell at pixel (34, 48) is purple. The white square of the pattern at pixel (26, 48) requires the selected purple cell to match green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 7 cells to 6 cells. This click belongs to the earlier repair plan of 17 clicks, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
         "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
         "result": "The selected purple cell changed to green. The rest of the field stayed unchanged."
       },
@@ -41014,25 +41454,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 17
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 17
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 29,
-                "total": 29
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29,
+                  "total": 29
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -41448,7 +41908,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 56 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (26, 48) has a gray square below and to the right of its green center, so the large cell below and to the right of this pattern must differ from green. The cell at pixel (34, 56) is green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 6 cells to 5 cells. The plan with 17 clicks can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "reason": "The return of action 56 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (26, 48) has a gray square below and to the right of its green center, so the large cell below and to the right of this pattern must differ from green. The cell at pixel (34, 56) is green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 6 cells to 5 cells. This click belongs to the earlier repair plan of 17 clicks, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
         "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
         "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
       },
@@ -41690,25 +42150,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 17
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 17
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 29,
-                "total": 29
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29,
+                  "total": 29
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -42124,7 +42604,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 57 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (42, 32) has a white square directly below its green center, so the large cell directly below this pattern must match green. The cell at pixel (42, 40) is purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 5 cells to 4 cells. The plan with 17 clicks can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "reason": "The return of action 57 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (42, 32) has a white square directly below its green center, so the large cell directly below this pattern must match green. The cell at pixel (42, 40) is purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 5 cells to 4 cells. This click belongs to the earlier repair plan of 17 clicks, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
         "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
         "result": "The selected purple cell changed to green. The rest of the field stayed unchanged."
       },
@@ -42366,25 +42846,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 17
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 17
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 29,
-                "total": 29
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29,
+                  "total": 29
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -42800,7 +43300,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 58 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (50, 56) has a white square directly to the left of its green center, so the large cell directly to the left of this pattern must match green. The cell at pixel (42, 56) is purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 4 cells to 3 cells. The plan with 17 clicks can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "reason": "The return of action 58 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (50, 56) has a white square directly to the left of its green center, so the large cell directly to the left of this pattern must match green. The cell at pixel (42, 56) is purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 4 cells to 3 cells. This click belongs to the earlier repair plan of 17 clicks, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
         "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
         "result": "The selected purple cell changed to green. The rest of the field stayed unchanged."
       },
@@ -43071,25 +43571,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 17
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 17
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 29,
-                "total": 29
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29,
+                  "total": 29
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -43633,7 +44153,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 59 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (42, 32) has a gray square above and to the right of its green center, so the large cell above and to the right of this pattern must differ from green. The cell at pixel (50, 24) is green. 2 other squares supply 2 additional requirements for the affected cells. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 3 cells to 2 cells. The plan with 17 clicks can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "reason": "The return of action 59 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (42, 32) has a gray square above and to the right of its green center, so the large cell above and to the right of this pattern must differ from green. The cell at pixel (50, 24) is green. 2 other squares supply 2 additional requirements for the affected cells. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 3 cells to 2 cells. This click belongs to the earlier repair plan of 17 clicks, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
         "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
         "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
       },
@@ -43917,25 +44437,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 17
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 17
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 29,
-                "total": 29
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29,
+                  "total": 29
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -44415,7 +44955,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 60 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (42, 32) has a gray square below and to the right of its green center, so the large cell below and to the right of this pattern must differ from green. The cell at pixel (50, 40) is green. The gray square of the pattern at pixel (58, 32) requires the selected green cell to differ from green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 2 cells to 1 cell. The plan with 17 clicks can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "reason": "The return of action 60 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (42, 32) has a gray square below and to the right of its green center, so the large cell below and to the right of this pattern must differ from green. The cell at pixel (50, 40) is green. The gray square of the pattern at pixel (58, 32) requires the selected green cell to differ from green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 2 cells to 1 cell. This click belongs to the earlier repair plan of 17 clicks, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
         "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
         "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
       },
@@ -44655,25 +45195,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 1
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 1
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 29,
-                "total": 29
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 29,
+                  "total": 29
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -45041,7 +45601,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (50, 56) has a white square directly above its green center, so the large cell directly above this pattern must match green. The cell at pixel (50, 48) is purple. Action 61 confirmed the effect of this type of control. This click should reduce the mismatches from 1 cell to 0 cells. The plan with 1 click can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (50, 56) has a white square directly above its green center, so the large cell directly above this pattern must match green. The cell at pixel (50, 48) is purple. Action 61 confirmed the effect of this type of control. This click should reduce the mismatches from 1 cell to 0 cells. This click belongs to the earlier repair plan of 1 click, and this plan can satisfy all 29 requirements. 1 cell would remain unmatched without this click. This plan uses the fewest clicks among 2 compared combinations.",
         "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
         "result": "SIC completed level 5."
       },
@@ -46387,25 +46947,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 12
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 12
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 22,
-                "total": 22
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 22,
+                  "total": 22
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -46807,7 +47387,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (24, 34) has a white square directly below its green center, so the large cell directly below this pattern must match green. The cell at pixel (24, 42) is yellow. The magenta mark points toward the cell directly above the selected cell. The neighbor directly above the selected cell is a pattern, so this pattern should stay unchanged. Action 63 confirmed the effect of this type of control. This click should reduce the mismatches from 12 cells to 11 cells. The plan with 12 clicks can satisfy all 22 requirements. 1 cell would remain unmatched without this click.",
+        "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (24, 34) has a white square directly below its green center, so the large cell directly below this pattern must match green. The cell at pixel (24, 42) is yellow. The magenta mark points toward the cell directly above the selected cell. The neighbor directly above the selected cell is a pattern, so this pattern should stay unchanged. Action 63 confirmed the effect of this type of control. This click should reduce the mismatches from 12 cells to 11 cells. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 1 cell would remain unmatched without this click.",
         "expectation": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged.",
         "result": "The selected yellow cell changed to green. The rest of the field stayed unchanged."
       },
@@ -47078,25 +47658,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 12
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 12
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 22,
-                "total": 22
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 22,
+                  "total": 22
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -47505,7 +48105,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 64 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (48, 50) has a white square above and to the right of its green center, so the large cell above and to the right of this pattern must match green. The cell at pixel (56, 42) is yellow. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 11 cells to 10 cells. The plan with 12 clicks can satisfy all 22 requirements. 1 cell would remain unmatched without this click.",
+        "reason": "The return of action 64 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (48, 50) has a white square above and to the right of its green center, so the large cell above and to the right of this pattern must match green. The cell at pixel (56, 42) is yellow. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 11 cells to 10 cells. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 1 cell would remain unmatched without this click.",
         "expectation": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged.",
         "result": "The selected yellow cell changed to green. The rest of the field stayed unchanged."
       },
@@ -47899,25 +48499,45 @@
               "punctuation": "comma"
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 12
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 12
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 22,
-                "total": 22
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 22,
+                  "total": 22
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -48496,7 +49116,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 65 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (24, 34) has a white square directly to the left of its green center, so the large cell directly to the left of this pattern must match green. The cell at pixel (16, 34) is yellow. The gray square of the pattern at pixel (24, 34) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. The yellow cell directly above the selected cell should change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (16, 26) would restore this cell to yellow, while the selected cell would stay green. The plan with 12 clicks can satisfy all 22 requirements. 2 cells would remain unmatched without this click.",
+        "reason": "The return of action 65 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (24, 34) has a white square directly to the left of its green center, so the large cell directly to the left of this pattern must match green. The cell at pixel (16, 34) is yellow. The gray square of the pattern at pixel (24, 34) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. The yellow cell directly above the selected cell should change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (16, 26) would restore this cell to yellow, while the selected cell would stay green. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 2 cells would remain unmatched without this click.",
         "expectation": "Check that the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged.",
         "result": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged."
       },
@@ -48793,25 +49413,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 12
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 12
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 22,
-                "total": 22
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 22,
+                  "total": 22
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -49480,7 +50120,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 66 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 26) has a white square below and to the left of its green center, so the large cell below and to the left of this pattern must match green. The cell at pixel (32, 34) is yellow. 3 other squares supply 3 additional requirements for the affected cells. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 10 cells to 8 cells. The plan with 12 clicks can satisfy all 22 requirements. 2 cells would remain unmatched without this click.",
+        "reason": "The return of action 66 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 26) has a white square below and to the left of its green center, so the large cell below and to the left of this pattern must match green. The cell at pixel (32, 34) is yellow. 3 other squares supply 3 additional requirements for the affected cells. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 10 cells to 8 cells. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 2 cells would remain unmatched without this click.",
         "expectation": "Check that the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged.",
         "result": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged."
       },
@@ -49792,25 +50432,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 12
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 12
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 22,
-                "total": 22
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 22,
+                  "total": 22
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -50219,7 +50879,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 67 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 26) has a white square directly below its green center, so the large cell directly below this pattern must match green. The cell at pixel (40, 34) is yellow. The magenta mark points toward the cell directly above the selected cell. The neighbor directly above the selected cell is a pattern, so this pattern should stay unchanged. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 8 cells to 7 cells. The plan with 12 clicks can satisfy all 22 requirements. 1 cell would remain unmatched without this click.",
+        "reason": "The return of action 67 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 26) has a white square directly below its green center, so the large cell directly below this pattern must match green. The cell at pixel (40, 34) is yellow. The magenta mark points toward the cell directly above the selected cell. The neighbor directly above the selected cell is a pattern, so this pattern should stay unchanged. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 8 cells to 7 cells. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 1 cell would remain unmatched without this click.",
         "expectation": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged.",
         "result": "The selected yellow cell changed to green. The rest of the field stayed unchanged."
       },
@@ -50539,25 +51199,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 12
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 12
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 22,
-                "total": 22
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 22,
+                  "total": 22
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -51131,7 +51811,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 68 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 26) has a gray square below and to the right of its green center, so the large cell below and to the right of this pattern must differ from green. The cell at pixel (48, 34) is green. The white square of the pattern at pixel (40, 26) requires the yellow cell directly above the selected cell to match green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 7 cells to 5 cells. The plan with 12 clicks can satisfy all 22 requirements. 2 cells would remain unmatched without this click.",
+        "reason": "The return of action 68 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 26) has a gray square below and to the right of its green center, so the large cell below and to the right of this pattern must differ from green. The cell at pixel (48, 34) is green. The white square of the pattern at pixel (40, 26) requires the yellow cell directly above the selected cell to match green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 7 cells to 5 cells. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 2 cells would remain unmatched without this click.",
         "expectation": "Check that the yellow cell directly above the selected cell changes to green. Check that the selected green cell changes to yellow. Check that the rest of the field stays unchanged.",
         "result": "The yellow cell directly above the selected cell changed to green. The selected green cell changed to yellow. The rest of the field stayed unchanged."
       },
@@ -51451,25 +52131,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 12
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 12
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 22,
-                "total": 22
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 22,
+                  "total": 22
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -52047,7 +52747,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 69 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (24, 34) has a gray square above and to the left of its green center, so the large cell above and to the left of this pattern must differ from green. The cell at pixel (16, 26) is green. The white square of the pattern at pixel (16, 10) requires the yellow cell directly above the selected cell to match green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 5 cells to 3 cells. The plan with 12 clicks can satisfy all 22 requirements. 2 cells would remain unmatched without this click.",
+        "reason": "The return of action 69 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (24, 34) has a gray square above and to the left of its green center, so the large cell above and to the left of this pattern must differ from green. The cell at pixel (16, 26) is green. The white square of the pattern at pixel (16, 10) requires the yellow cell directly above the selected cell to match green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 5 cells to 3 cells. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 2 cells would remain unmatched without this click.",
         "expectation": "Check that the yellow cell directly above the selected cell changes to green. Check that the selected green cell changes to yellow. Check that the rest of the field stays unchanged.",
         "result": "The yellow cell directly above the selected cell changed to green. The selected green cell changed to yellow. The rest of the field stayed unchanged."
       },
@@ -52441,25 +53141,45 @@
               "punctuation": "comma"
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 12
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 12
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 22,
-                "total": 22
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 22,
+                  "total": 22
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -53042,7 +53762,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 70 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (24, 34) has a white square directly above its green center, so the large cell directly above this pattern must match green. The cell at pixel (24, 26) is yellow. The gray square of the pattern at pixel (16, 10) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. The yellow cell directly above the selected cell should change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (24, 18) would restore this cell to yellow, while the selected cell would stay green. The plan with 12 clicks can satisfy all 22 requirements. 2 cells would remain unmatched without this click.",
+        "reason": "The return of action 70 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (24, 34) has a white square directly above its green center, so the large cell directly above this pattern must match green. The cell at pixel (24, 26) is yellow. The gray square of the pattern at pixel (16, 10) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. The yellow cell directly above the selected cell should change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (24, 18) would restore this cell to yellow, while the selected cell would stay green. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 2 cells would remain unmatched without this click.",
         "expectation": "Check that the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged.",
         "result": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged."
       },
@@ -53436,25 +54156,45 @@
               "punctuation": "comma"
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 12
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 12
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 22,
-                "total": 22
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 22,
+                  "total": 22
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -54033,7 +54773,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 71 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (16, 10) has a white square below and to the left of its green center, so the large cell below and to the left of this pattern must match green. The cell at pixel (8, 18) is yellow. The gray square of the pattern at pixel (16, 10) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. The yellow cell directly above the selected cell should change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (8, 10) would restore this cell to yellow, while the selected cell would stay green. The plan with 12 clicks can satisfy all 22 requirements. 2 cells would remain unmatched without this click.",
+        "reason": "The return of action 71 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (16, 10) has a white square below and to the left of its green center, so the large cell below and to the left of this pattern must match green. The cell at pixel (8, 18) is yellow. The gray square of the pattern at pixel (16, 10) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. The yellow cell directly above the selected cell should change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (8, 10) would restore this cell to yellow, while the selected cell would stay green. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 2 cells would remain unmatched without this click.",
         "expectation": "Check that the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged.",
         "result": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged."
       },
@@ -54307,25 +55047,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 12
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 12
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 22,
-                "total": 22
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 22,
+                  "total": 22
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -54734,7 +55494,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 72 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (16, 10) has a gray square below and to the right of its green center, so the large cell below and to the right of this pattern must differ from green. The cell at pixel (24, 18) is green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 3 cells to 2 cells. The plan with 12 clicks can satisfy all 22 requirements. 1 cell would remain unmatched without this click.",
+        "reason": "The return of action 72 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (16, 10) has a gray square below and to the right of its green center, so the large cell below and to the right of this pattern must differ from green. The cell at pixel (24, 18) is green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 3 cells to 2 cells. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 1 cell would remain unmatched without this click.",
         "expectation": "Check that the selected green cell changes to yellow. Check that the rest of the field stays unchanged.",
         "result": "The selected green cell changed to yellow. The rest of the field stayed unchanged."
       },
@@ -55005,25 +55765,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 12
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 12
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 22,
-                "total": 22
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 22,
+                  "total": 22
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -55432,7 +56212,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 73 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 26) has a white square directly above its green center, so the large cell directly above this pattern must match green. The cell at pixel (40, 18) is yellow. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 2 cells to 1 cell. The plan with 12 clicks can satisfy all 22 requirements. 1 cell would remain unmatched without this click.",
+        "reason": "The return of action 73 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (40, 26) has a white square directly above its green center, so the large cell directly above this pattern must match green. The cell at pixel (40, 18) is yellow. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 2 cells to 1 cell. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 1 cell would remain unmatched without this click.",
         "expectation": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged.",
         "result": "The selected yellow cell changed to green. The rest of the field stayed unchanged."
       },
@@ -55706,25 +56486,45 @@
               }
             },
             {
-              "kind": "action",
-              "verb": "satisfy",
-              "subject": {
-                "kind": "noun",
-                "head": "plan",
-                "article": "the",
-                "with": {
-                  "kind": "count",
+              "kind": "link",
+              "relation": "and",
+              "lead": {
+                "kind": "action",
+                "verb": "belong",
+                "subject": {
+                  "kind": "noun",
                   "head": "click",
-                  "count": 12
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "noun",
+                  "head": "repairPlan",
+                  "article": "the",
+                  "modifier": "earlier",
+                  "of": {
+                    "kind": "count",
+                    "head": "click",
+                    "count": 12
+                  }
                 }
               },
-              "object": {
-                "kind": "count",
-                "head": "requirement",
-                "count": 22,
-                "total": 22
+              "follow": {
+                "kind": "action",
+                "verb": "satisfy",
+                "subject": {
+                  "kind": "noun",
+                  "head": "plan",
+                  "article": "this"
+                },
+                "object": {
+                  "kind": "count",
+                  "head": "requirement",
+                  "count": 22,
+                  "total": 22
+                },
+                "tense": "can"
               },
-              "tense": "can"
+              "punctuation": "comma"
             },
             {
               "kind": "action",
@@ -56107,7 +56907,7 @@
         "#A356D6"
       ],
       "phrases": {
-        "reason": "The return of action 74 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (16, 10) has a gray square directly to the left of its green center, so the large cell directly to the left of this pattern must differ from green. The cell at pixel (8, 10) is green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 1 cell to 0 cells. The plan with 12 clicks can satisfy all 22 requirements. 1 cell would remain unmatched without this click.",
+        "reason": "The return of action 74 supported the prediction. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The small pattern at pixel (16, 10) has a gray square directly to the left of its green center, so the large cell directly to the left of this pattern must differ from green. The cell at pixel (8, 10) is green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 1 cell to 0 cells. This click belongs to the earlier repair plan of 12 clicks, and this plan can satisfy all 22 requirements. 1 cell would remain unmatched without this click.",
         "expectation": "Check that the selected green cell changes to yellow. Check that the rest of the field stays unchanged.",
         "result": "SIC completed level 6."
       },

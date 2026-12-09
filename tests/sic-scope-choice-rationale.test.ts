@@ -6,6 +6,7 @@ import { measureNativeObservation, publicFrameHash } from '../src/logos-engine/v
 import { measureSubsetScene } from '../src/logos-engine/v6-subset-diagnosis.ts';
 import { createSicSubsetExperiment } from '../src/sic/subset-experiment.ts';
 import { createSicLearnScopeEffects } from '../src/sic/learn-scope-effects.ts';
+import { scopeChoiceRationale } from '../src/sic/choice-scope-rationale.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { action, count, noun, isReasoningClause, renderSentence } from '../src/sic/reasoning-english.ts';
 
@@ -142,4 +143,27 @@ test('scope quantities preserve their meaning and reject a false zero or malform
   assert.equal(isReasoningClause(malformed), false);
   assert.equal(isReasoningClause(action('test', { subject: noun('control', { with: { kind: 'unknown' } as any }) })), false);
   assert.equal(renderSentence(action('leave', { subject: noun('response', { article: undefined, modifier: 'either' }), object: { ...count('answerCell', 4), quantity: 'at most' } })), 'Either response leaves at most 4 possible answer cells.');
+});
+
+
+test('an unmeasured-control reason states the conditional goal and keeps density within trial ordering', async () => {
+  for (const family of ['sic_subset_experiment', 'sic_learn_scope_effects']) {
+    const row = observations.find(row => row.family === family && !row.nativeChoice.mode && row.nativeChoice.shape);
+    assert.ok(row);
+    const { choice } = await propose(row);
+    assert.equal(choice.criterion, 'scope.dense_probe');
+    assert.equal(choice.facts.objective, 'find_global_response_member');
+    assert.equal(choice.facts.hypothesis, 'one_member_causes_global_response');
+    assert.equal((choice.facts.selected as any).effectRef, undefined);
+    assert.equal(scopeChoiceRationale({ ...choice.facts, hypothesis: 'multiple_members' } as any, choice.evidence), undefined,
+      'A different premise cannot inherit the single-member explanation');
+    const reason = renderSentence(choice.clause);
+    assert.match(reason, /current hypothesis is that 1 cell can produce a response from/);
+    assert.match(reason, /SIC must find this cell/);
+    assert.match(reason, /effect of this control is unknown/);
+    assert.match(reason, /test order ranks this control first/);
+    assert.doesNotMatch(reason, /confirmed the test|control with the same shape tested/);
+    const expected = renderSentence(choice.expected!);
+    assert.match(expected, /changes the visible group or the selected group responds/);
+  }
 });

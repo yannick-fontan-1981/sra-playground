@@ -33,7 +33,8 @@ test('field choice distinguishes an unknown effect, replication and a reusable s
 test('the actual selector ordering changes the reason when evidence counts cease to break the tie', () => {
   const unequal = render(facts);
   const tied = render({ ...facts, alternatives: [{ address: '18,12', sources: 2 }] });
-  assert.match(unequal, /because 2 examples exceed 1 example/);
+  assert.match(unequal, /because 2 patterns give requirements for this cell, while 1 pattern gives requirements for the next candidate/);
+  assert.doesNotMatch(unequal, /examples exceed|conflicting requirements|unmatched requirements/);
   assert.match(tied, /leftmost cell first.*uppermost row resolves/);
   assert.doesNotMatch(unequal, /leftmost cell first.*uppermost row resolves/);
   assert.notEqual(unequal, tied);
@@ -70,6 +71,7 @@ test('group repair remains a probe until the measured effect is reusable', () =>
   assert.match(renderSentence(unmeasured.clause, palette), /effect of this click is unknown/);
   assert.match(renderSentence(unmeasured.clause, palette), /verify the predicted change of 2 cells/);
   assert.match(renderSentence(measured.clause, palette), /This click should reduce the mismatches from 5 cells to 3 cells/);
+  assert.match(renderSentence(measured.clause, palette), /This click belongs to the earlier repair plan of 2 clicks, and this plan can satisfy all 9 requirements/);
   assert.match(renderSentence(measured.clause, palette), /2 cells would remain unmatched without this click/);
   assert.match(renderSentence(measured.clause, palette), /uses the fewest clicks among 2 compared combinations/);
   assert.notEqual(renderSentence(unmeasured.clause), renderSentence(measured.clause));

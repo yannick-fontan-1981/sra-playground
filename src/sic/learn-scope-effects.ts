@@ -78,7 +78,7 @@ function choose(scene: Scene, local: State, recordChoice?: (facts: ScopeChoiceFa
       ...(offer.shape && mark ? { markPixels: mark.area, markColumns: mark.shape[0], density: offer.density } : {}) }, local.possible);
   };
   const retain = (choice: Choice, basis: ScopeChoiceBasis, compared: readonly Choice[]) => {
-    recordChoice?.({ basis, selected: describe(choice), compared: compared.map(describe), possible: local.possible,
+    recordChoice?.({ basis, objective: 'find_global_response_member', hypothesis: 'one_member_causes_global_response', selected: describe(choice), compared: compared.map(describe), possible: local.possible,
       focus, totalSites: boxes.length, knownSplits: rankedSplits.length });
     return choice;
   };

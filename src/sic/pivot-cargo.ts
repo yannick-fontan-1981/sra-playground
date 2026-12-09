@@ -1,5 +1,6 @@
 import { cargoChoiceRationale } from './choice-route-rationales.ts';
 import { withCargoExpectation } from './choice-cargo-expectation.ts';
+import { cargoOperationReceipt, linkedCargoOperation, retainCargoOperation, type CargoOperationEvidence, type CargoOperationReceipt } from './cargo-operation-evidence.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeExecution, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -22,12 +23,12 @@ type Intent = 'move' | 'attach' | 'turn' | 'drop';
 type Move = { input: string; intent: Intent; next: Position; subject: number };
 type CargoPlan = { length: number; method: 'shorter_sequences_first' | 'compare_placements' };
 type Memory = { epoch: number; layout: Layout; at: Position; steps: Move[]; plan?: CargoPlan;
-  refs: string[]; moves: boolean; interactions: Intent[]; failed: boolean };
+  refs: string[]; moves: boolean; interactions: Intent[]; failed: boolean; operationEvidence?: CargoOperationEvidence };
 type Landing = { point: NativePoint; pixels?: number[] };
 type Proposal = NativeProposal & { local: Memory; move: Move; needId: string; landings?: Landing[][]; floorSamples?: string[] };
 type ReceiverBinding = { cargo: number; receiver: number };
 type CargoWitness = { epoch: number; score: number; pitch: number; actorColor: number; core: number; interactions: Intent[]; refs: string[];
-  receivers?: ReceiverBinding[] };
+  receivers?: ReceiverBinding[]; operationEvidence?: CargoOperationEvidence };
 type Component = ReturnType<typeof geometricComponents>[number];
 type Field = Pick<Component, 'bbox' | 'color' | 'area'>;
 
@@ -247,6 +248,7 @@ function explainCargoChoice(local: Memory, move: Move, index: number, evidence: 
   // Capture the same pre-command pose and material checks used by witnessed().
   // The next public return remains an independent acceptance or refutation.
   const { layout } = local;
+  const operationReceipt = known ? linkedCargoOperation(local.operationEvidence, move.intent, layout, evidence[0]!) : undefined;
   return withCargoExpectation(choice, { guard: 'cargo_pose', intent: move.intent, input: move.input,
     basis: known ? 'measured_operation' : 'unmeasured_operation',
     grid: { origin: layout.origin, pitch: layout.pitch, core: layout.core },
@@ -254,7 +256,18 @@ function explainCargoChoice(local: Memory, move: Move, index: number, evidence: 
     heldBefore: at.held, heldAfter: move.next.held, subject: move.subject,
     groups: move.next.cargo.map((after, group) => ({ before: at.cargo[group]!, after, freeInk: layout.freeColors[group]! })),
     receivingCells: (layout.destinations[move.subject] ?? []).map(value => value.split(',').map(Number) as [number, number]),
+    requiredGuard: index === 0 ? 'cargo_step_bound' : 'cargo_landing_still_available',
+    ...(operationReceipt ? { operationReceipt } : {}),
   });
+}
+
+function acquiredCargoOperation(local: Memory, move: Move, beforeRef: string, afterRef: string,
+  confirmation: CargoOperationReceipt['confirmation'], extra: Pick<CargoOperationReceipt, 'completion' | 'refinement' | 'sourceFamily'> = {}) {
+  const { layout } = local;
+  return cargoOperationReceipt({ operation: move.intent, command: move.input, beforeRef, afterRef, confirmation,
+    signature: { pitch: layout.pitch, actorColor: layout.actorColor, core: layout.core },
+    contract: { origin: layout.origin, before: local.at, expected: move.next, subject: move.subject,
+      freeColors: layout.freeColors, receivingCells: layout.destinations[move.subject] ?? [] }, ...extra });
 }
 
 function patch(rows: NativeRows, [x, y]: NativePoint, pitch: number) {
@@ -576,7 +589,8 @@ function initial(rows: NativeRows, epoch: number, witness: CargoWitness | null):
   const prior = witness?.pitch === layout.pitch && witness.actorColor === layout.actorColor && witness.core === layout.core ? witness : null;
   if (!ordinary.length && !prior) return null;
   return { epoch, layout, steps, at: layout.initial, plan: { length: steps.length, method },
-    refs: prior?.refs ?? [], moves: !!prior, interactions: prior?.interactions ?? [], failed: false };
+    refs: prior?.refs ?? [], moves: !!prior, interactions: prior?.interactions ?? [], failed: false,
+    ...(prior?.operationEvidence ? { operationEvidence: structuredClone(prior.operationEvidence) } : {}) };
 }
 
 function acquireMotion(rows: NativeRows, ref: string, epoch: number, execution: NativeExecution | undefined): Memory | null {
@@ -595,8 +609,12 @@ function acquireMotion(rows: NativeRows, ref: string, epoch: number, execution: 
   });
   if (options.length !== 1) return null;
   const option = options[0]!;
+  const move: Move = { input, intent: 'move', next: option.at, subject: -1 };
+  const measured = acquiredCargoOperation({ ...option, at: option.layout.initial, epoch, refs: [], moves: false,
+    interactions: [], failed: false }, move, receipt.beforeRef, receipt.afterRef, 'prior_directional_scene',
+    receipt.family ? { sourceFamily: receipt.family } : {});
   return { ...option, epoch, plan: { length: option.steps.length, method: 'shorter_sequences_first' },
-    moves: true, interactions: [], failed: false, refs: [receipt.beforeRef, ref] };
+    moves: true, interactions: [], failed: false, refs: [receipt.beforeRef, ref], operationEvidence: { move: measured } };
 }
 
 export function createSicPivotCargo(family = pivotCargoId, transferObservedMotion = false): NativeFamily<Proposal> {
@@ -701,20 +719,27 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
     record(before, after, _action, first, second, proposal, index, frames = []) {
       const local = index > 0 && state?.epoch === proposal.local.epoch ? state : proposal.local;
       const move = local.steps[0]!;
+      const completedPlacement = after.levels_completed > before.levels_completed && move.intent === 'drop'
+        && move.next.delivered === (1 << move.next.cargo.length) - 1
+        && move.next.cargo.every((group, i) => group.every(tile => local.layout.destinations[i]!.includes(key(tile))));
+      const resolutionCompletion = completedPlacement
+        ? observedCompletionFrame(frames, [0, 0, first[0]!.length - 1, first.length - 1],
+          frame => witnessed(frame, local.layout, local.at, move)) : undefined;
       if ((!learns || transferObservedMotion) && after.levels_completed > before.levels_completed && local.moves && move.intent === 'drop'
         && move.next.delivered === (1 << local.at.cargo.length) - 1 && local.interactions.includes('attach')) {
         const { actorColor, core, pitch, freeColors, receiverColors } = local.layout;
         const receivers = receiverColors && [...new Map(freeColors.map((cargo, i) => [cargo, { cargo, receiver: receiverColors[i]! }])).values()];
         witness = { epoch: after.level_epoch, score: after.levels_completed, actorColor, core, pitch,
           interactions: [...new Set([...local.interactions, move.intent])], refs: [...local.refs.slice(-4), before.observation_ref, after.observation_ref],
+          operationEvidence: local.operationEvidence?.drop ? local.operationEvidence : retainCargoOperation(local.operationEvidence,
+            acquiredCargoOperation(local, move, before.observation_ref, after.observation_ref,
+              resolutionCompletion ? 'completion_animation' : 'official_progress',
+              { completion: { beforeScore: before.levels_completed, afterScore: after.levels_completed,
+                ...(resolutionCompletion ? { frameIndex: resolutionCompletion.frameIndex } : {}) } })),
           ...(receivers ? { receivers } : {}) };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
-        if (after.levels_completed > before.levels_completed && move.intent === 'drop'
-          && move.next.delivered === (1 << move.next.cargo.length) - 1
-          && move.next.cargo.every((group, i) => group.every(tile => local.layout.destinations[i]!.includes(key(tile))))) {
-          const resolutionCompletion = observedCompletionFrame(frames, [0, 0, first[0]!.length - 1, first.length - 1],
-            frame => witnessed(frame, local.layout, local.at, move));
+        if (completedPlacement) {
           if (resolutionCompletion) return { events: [], resolutionCompletion,
             reviewEvidence: 'The winning animation shows the last load released on its pads while the other loads stay on their matching pads.' };
         }
@@ -729,6 +754,9 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
           length: steps.length, method: direct ? 'shorter_sequences_first' : 'compare_placements',
         } : undefined;
         state = { ...local, layout: split.layout, at: split.next, steps: steps ?? [], plan, failed: !steps,
+          operationEvidence: local.operationEvidence?.attach ? local.operationEvidence : retainCargoOperation(local.operationEvidence,
+            acquiredCargoOperation(local, move, before.observation_ref, after.observation_ref, 'attachment_subset',
+              { refinement: { attached: split.changed, resting: split.resting, wholeGroupPrediction: 'refuted' } })),
           interactions: [...new Set<Intent>([...local.interactions, 'attach'])], refs: [...local.refs.slice(-5), after.observation_ref] };
         const changed = split.changed.length, total = changed + split.resting.length;
         const observed = `Only ${changed} of the ${total} touching tiles took on the attachment color. The rest kept their color and position. SIC now treats them as separate groups.`
@@ -741,6 +769,8 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
         return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'refuted', observed }, resolutionAnimation };
       }
       state = { ...local, failed: !matched, at: matched ? move.next : local.at, steps: matched ? local.steps.slice(1) : local.steps,
+        ...(matched ? { operationEvidence: local.operationEvidence?.[move.intent] ? local.operationEvidence : retainCargoOperation(local.operationEvidence,
+          acquiredCargoOperation(local, move, before.observation_ref, after.observation_ref, 'native_pose')) } : {}),
         moves: local.moves || matched && move.intent === 'move',
         interactions: matched && !local.interactions.includes(move.intent) ? [...local.interactions, move.intent] : local.interactions,
         refs: matched ? [...local.refs.slice(-5), after.observation_ref] : local.refs };

@@ -1,0 +1,739 @@
+{
+  "sourceSha": "06a9567629f2208ca403980ddee17c50d1d73b3c",
+  "priorSourceSha": "4883850849e62da2f508bb9932d0686e8002018c",
+  "qualification": "open",
+  "examples": [
+    {
+      "game": "DICO",
+      "sequence": 1,
+      "criterion": "scope.dense_probe",
+      "legacy": "SIC is looking for the cell that could trigger a response across the board. The mark at row 4, column 17 is linked by color to a group containing 4 of 8 possible answers. SIC tries this mark first because it has the most filled pixels per column among the untested marks linked to groups that divide the possibilities.",
+      "previousComposed": "The selected cyan control at pixel (17, 4) shares the same color with a group containing 4 of 8 possible answer cells. SIC tests the unmeasured control first because the selected mark has the highest number of filled pixels per column among 6 untested controls. The selected mark has 22 filled pixels over 6 columns. The current test order resolves the tie.",
+      "composed": "The current hypothesis is that 1 cell can produce a response from all 8 cells. SIC must find this cell. The selected cyan control at pixel (17, 4) shares the same color with a group containing 4 of 8 possible answer cells. The effect of this control is unknown. The current test order ranks this control first because its mark has the highest number of filled pixels per column among 6 untested controls. The current test order resolves the tie.",
+      "expected": "Check whether the click changes the visible group or the selected group responds. SIC keeps all 8 possible answer cells when the click changes the view. SIC keeps 4 possible answer cells within the selected group when the response reaches all 8 cells. SIC keeps 4 possible answer cells outside the selected group when the response stays within the selected group.",
+      "facts": {
+        "basis": "dense_probe",
+        "objective": "find_global_response_member",
+        "hypothesis": "one_member_causes_global_response",
+        "selected": {
+          "point": [
+            16,
+            3
+          ],
+          "shape": "[6,5,[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[1,0],[1,5],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[3,0],[3,5],[4,0],[4,1],[4,2],[4,3],[4,4],[4,5]]]",
+          "group": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "color": 10,
+          "mode": "unmeasured",
+          "markPixels": 22,
+          "markColumns": 6,
+          "density": 3.6666666666666665,
+          "inside": 4,
+          "outside": 4,
+          "worstRemaining": 4
+        },
+        "compared": [
+          {
+            "point": [
+              16,
+              3
+            ],
+            "shape": "[6,5,[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[1,0],[1,5],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[3,0],[3,5],[4,0],[4,1],[4,2],[4,3],[4,4],[4,5]]]",
+            "group": [
+              0,
+              1,
+              4,
+              5
+            ],
+            "color": 10,
+            "mode": "unmeasured",
+            "markPixels": 22,
+            "markColumns": 6,
+            "density": 3.6666666666666665,
+            "inside": 4,
+            "outside": 4,
+            "worstRemaining": 4
+          },
+          {
+            "point": [
+              37,
+              3
+            ],
+            "shape": "[6,5,[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[1,0],[1,5],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[3,0],[3,5],[4,0],[4,1],[4,2],[4,3],[4,4],[4,5]]]",
+            "group": [
+              2,
+              3,
+              6,
+              7
+            ],
+            "color": 15,
+            "mode": "unmeasured",
+            "markPixels": 22,
+            "markColumns": 6,
+            "density": 3.6666666666666665,
+            "inside": 4,
+            "outside": 4,
+            "worstRemaining": 4
+          },
+          {
+            "point": [
+              57,
+              3
+            ],
+            "shape": "[10,5,[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[1,0],[1,3],[1,4],[1,5],[1,6],[1,9],[2,0],[2,3],[2,6],[2,9],[3,0],[3,3],[3,4],[3,5],[3,6],[3,9],[4,0],[4,1],[4,2],[4,3],[4,4],[4,5],[4,6],[4,7],[4,8],[4,9]]]",
+            "group": [
+              5,
+              6,
+              7
+            ],
+            "color": 2,
+            "mode": "unmeasured",
+            "markPixels": 36,
+            "markColumns": 10,
+            "density": 3.6,
+            "inside": 3,
+            "outside": 5,
+            "worstRemaining": 5
+          },
+          {
+            "point": [
+              6,
+              3
+            ],
+            "shape": "[10,3,[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9]]]",
+            "group": [
+              0,
+              1,
+              4,
+              5
+            ],
+            "color": 10,
+            "mode": "unmeasured",
+            "markPixels": 30,
+            "markColumns": 10,
+            "density": 3,
+            "inside": 4,
+            "outside": 4,
+            "worstRemaining": 4
+          },
+          {
+            "point": [
+              27,
+              3
+            ],
+            "shape": "[10,3,[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9]]]",
+            "group": [
+              2,
+              3,
+              6,
+              7
+            ],
+            "color": 15,
+            "mode": "unmeasured",
+            "markPixels": 30,
+            "markColumns": 10,
+            "density": 3,
+            "inside": 4,
+            "outside": 4,
+            "worstRemaining": 4
+          },
+          {
+            "point": [
+              46,
+              3
+            ],
+            "shape": "[5,5,[[0,2],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3],[2,4],[3,2],[4,2]]]",
+            "group": [
+              5,
+              6,
+              7
+            ],
+            "color": 2,
+            "mode": "unmeasured",
+            "markPixels": 11,
+            "markColumns": 5,
+            "density": 2.2,
+            "inside": 3,
+            "outside": 5,
+            "worstRemaining": 5
+          }
+        ],
+        "possible": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "focus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "totalSites": 8,
+        "knownSplits": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:4c66a07b55379fb4"
+      ]
+    },
+    {
+      "game": "LP85",
+      "sequence": 143,
+      "criterion": "scope.dense_probe",
+      "legacy": "SIC tries the control at column 7, row 7. This control’s visible group contains 2 of the 12 remaining candidates. Among untested controls tied to groups that could divide the candidates, this one has the most filled pixels per column. If it tests the group, either scope of response would leave at most 10 candidates.",
+      "previousComposed": "The selected blue control at pixel (7, 7) shares the same color with a group containing 2 of 12 possible answer cells. SIC tests the unmeasured control first because the selected mark has the highest number of filled pixels per column among 23 untested controls. The selected mark has 4 filled pixels over 2 columns. The current test order resolves the tie.",
+      "composed": "The current hypothesis is that 1 cell can produce a response from all 12 cells. SIC must find this cell. The selected blue control at pixel (7, 7) shares the same color with a group containing 2 of 12 possible answer cells. The effect of this control is unknown. The current test order ranks this control first because its mark has the highest number of filled pixels per column among 23 untested controls. The current test order resolves the tie.",
+      "expected": "Check whether the click changes the visible group or the selected group responds. SIC keeps all 12 possible answer cells when the click changes the view. SIC keeps 2 possible answer cells within the selected group when the response reaches all 12 cells. SIC keeps 10 possible answer cells outside the selected group when the response stays within the selected group.",
+      "facts": {
+        "basis": "dense_probe",
+        "objective": "find_global_response_member",
+        "hypothesis": "one_member_causes_global_response",
+        "selected": {
+          "point": [
+            6,
+            6
+          ],
+          "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+          "group": [
+            3,
+            4
+          ],
+          "color": 9,
+          "worstRemaining": 10,
+          "mode": "unmeasured",
+          "markPixels": 4,
+          "markColumns": 2,
+          "density": 2,
+          "inside": 2,
+          "outside": 10
+        },
+        "compared": [
+          {
+            "point": [
+              6,
+              6
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "worstRemaining": 10,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10
+          },
+          {
+            "point": [
+              24,
+              6
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "worstRemaining": 10,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10
+          },
+          {
+            "point": [
+              24,
+              9
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "worstRemaining": 10,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10
+          },
+          {
+            "point": [
+              12,
+              12
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "worstRemaining": 10,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10
+          },
+          {
+            "point": [
+              36,
+              12
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "worstRemaining": 10,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10
+          },
+          {
+            "point": [
+              6,
+              15
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "color": 2,
+            "worstRemaining": 7,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 5,
+            "outside": 7
+          },
+          {
+            "point": [
+              24,
+              15
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "color": 2,
+            "worstRemaining": 7,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 5,
+            "outside": 7
+          },
+          {
+            "point": [
+              42,
+              15
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "worstRemaining": 10,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10
+          },
+          {
+            "point": [
+              9,
+              18
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "worstRemaining": 10,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10
+          },
+          {
+            "point": [
+              27,
+              18
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "color": 2,
+            "worstRemaining": 7,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 5,
+            "outside": 7
+          },
+          {
+            "point": [
+              30,
+              21
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "color": 2,
+            "worstRemaining": 7,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 5,
+            "outside": 7
+          },
+          {
+            "point": [
+              36,
+              21
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "color": 2,
+            "worstRemaining": 7,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 5,
+            "outside": 7
+          },
+          {
+            "point": [
+              42,
+              21
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "worstRemaining": 10,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10
+          },
+          {
+            "point": [
+              15,
+              24
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "worstRemaining": 10,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10
+          },
+          {
+            "point": [
+              33,
+              24
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "color": 2,
+            "worstRemaining": 7,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 5,
+            "outside": 7
+          },
+          {
+            "point": [
+              42,
+              24
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "color": 2,
+            "worstRemaining": 7,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 5,
+            "outside": 7
+          },
+          {
+            "point": [
+              21,
+              30
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "color": 2,
+            "worstRemaining": 7,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 5,
+            "outside": 7
+          },
+          {
+            "point": [
+              30,
+              30
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "worstRemaining": 10,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10
+          },
+          {
+            "point": [
+              24,
+              33
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "worstRemaining": 10,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10
+          },
+          {
+            "point": [
+              42,
+              36
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "worstRemaining": 10,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10
+          },
+          {
+            "point": [
+              30,
+              42
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "color": 2,
+            "worstRemaining": 7,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 5,
+            "outside": 7
+          },
+          {
+            "point": [
+              30,
+              45
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "worstRemaining": 10,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10
+          },
+          {
+            "point": [
+              42,
+              45
+            ],
+            "shape": "[2,2,[[0,0],[0,1],[1,0],[1,1]]]",
+            "group": [
+              3,
+              4
+            ],
+            "color": 9,
+            "worstRemaining": 10,
+            "mode": "unmeasured",
+            "markPixels": 4,
+            "markColumns": 2,
+            "density": 2,
+            "inside": 2,
+            "outside": 10
+          }
+        ],
+        "possible": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "focus": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "totalSites": 12,
+        "knownSplits": 0
+      },
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:143:frame:d99131cd6f7e95e0"
+      ]
+    }
+  ],
+  "initialProposalSha": "71ad8b32e1f0f18529e4221438ab02c45392f625",
+  "sourceDirty": true,
+  "combinedRevision": "SIC explicitly performs the conditional narrowing; the hypothesis does not act as a decision-making subject. This remains a source proposal, not a frozen native receipt.",
+  "sourceFingerprints": [
+    {
+      "path": "src/sic/choice-scope-rationale.ts",
+      "sha256": "f0a124f28f5e66e5284ad56489816b6a5e1f800c121ca8d7acc640ac92d0c151"
+    },
+    {
+      "path": "src/sic/subset-experiment.ts",
+      "sha256": "5f2bd8afaca6bba14f17c6974372bae9afc17e386a21f1e27401450f6fa399b6"
+    },
+    {
+      "path": "src/sic/learn-scope-effects.ts",
+      "sha256": "32caf5a7f49cd8aff4fe8c2f362c6bdc5c28f0261bde15f65af9c99d3bddc043"
+    },
+    {
+      "path": "src/sic/reasoning-english.ts",
+      "sha256": "947c0fe61102b92a7ec45962c905356c1bed59c0da493209764c050c15cafb41"
+    }
+  ]
+}

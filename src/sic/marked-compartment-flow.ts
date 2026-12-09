@@ -24,6 +24,7 @@ type OutletRelease = { box: NativeBox; pigments: number[]; empty: number[] };
 type Witness = { epoch: number; mark: number; normal: number; background: number; chambers: NativeBox[]; wins?: number;
   outlet: NativeBox; refs: [string, string]; concurrentDelivery?: true; control?: OutletControl };
 type Flow = { sources: NativeBox[]; used: number[]; pending?: { chamber: Chamber; waits: number } };
+type BatchOrigin = { box: NativeBox; contents: Chamber['contents']; refs: [string, string] };
 type CompartmentReview = Pick<Witness, 'mark' | 'normal' | 'background' | 'chambers'> & {
   box: NativeBox; filled: number; contents?: Chamber['contents']; wasMarked?: boolean; outlet?: OutletRelease;
   concurrent?: Pick<Chamber, 'filled' | 'contents'>;
@@ -313,6 +314,7 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
   // state. It does not enter priority, applicability or return guards.
   let deliveryHistory: [string, string][] = [];
   let flowEvidence: string[] = [];
+  let batchOrigin: BatchOrigin | null = null;
   return {
     id: markedCompartmentFlowId,
     async proposeInGroup(group, observation, ...args) {
@@ -334,6 +336,7 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
       attempted = [];
       flow = null;
       flowEvidence = [];
+      batchOrigin = null;
     },
     async propose(observation, rows, _inputs, remaining) {
       const memory = witness;
@@ -468,8 +471,8 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
         ...(direction ? { direction: { axis: direction.axis, sign: direction.sign } } : {}),
         ...(concurrent ? { concurrent: describe(concurrent) } : {}),
         ...(outletToCompare ? { outletToCompare: describe(outletToCompare) } : {}),
-        ...(batching ? { batch: batching, retainedBatch: !!flow, flowEvidence } : {}), wait: !!wait };
-      const sourceEvidence = [...new Set([...evidence, ...deliveryHistory.flat(), ...flowEvidence])];
+        ...(batching ? { batch: batching, retainedBatch: !!flow, flowEvidence, ...(batchOrigin ? { batchOrigin } : {}) } : {}), wait: !!wait };
+      const sourceEvidence = [...new Set([...evidence, ...deliveryHistory.flat(), ...flowEvidence, ...(batchOrigin?.refs ?? [])])];
       const sourceChoice = markedCompartmentChoiceRationale(sourceFacts, sourceEvidence);
       return { status: 'proposed', kind: markedCompartmentFlowId, actions, changedRegion: localRegion(choice.box, rows), review,
         ...(selected.release ? { release: selected.release } : {}),
@@ -535,6 +538,12 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
         attempted = [...attempted, proposal.attempt];
         const confirmed = proposal.release ? releaseConfirmed(first, second, proposal.release) : changed(first, second, proposal.changedRegion);
         if (proposal.flow) {
+          if (confirmed && proposal.startBatch && review?.contents) {
+            // Keep the observed mixture that started this experiment after a
+            // delivery clears pending. This receipt is diagnostic only.
+            batchOrigin = { box: structuredClone(review.box), contents: structuredClone(review.contents),
+              refs: [before.observation_ref, after.observation_ref] };
+          }
           const used = confirmed && proposal.startBatch ? [] : confirmed && (proposal.source ?? -1) >= 0
             ? [...proposal.flow.used, proposal.source!] : proposal.flow.used;
           const previous = proposal.flow.pending;
@@ -594,13 +603,14 @@ export function createSicMarkedCompartmentFlow(): NativeFamily<Proposal> {
       }
       return { events: [] };
     },
-    state: () => ({ witness, attempted, ...(flow ? { flow } : {}), deliveryHistory, flowEvidence }),
+    state: () => ({ witness, attempted, ...(flow ? { flow } : {}), deliveryHistory, flowEvidence, ...(batchOrigin ? { batchOrigin } : {}) }),
     restore(value: NativeRecord) {
       witness = structuredClone((value.witness as Witness | undefined) ?? null);
       flow = structuredClone((value.flow as Flow | undefined) ?? null);
       attempted = structuredClone((value.attempted as string[] | undefined) ?? []);
       deliveryHistory = structuredClone((value.deliveryHistory as [string, string][] | undefined) ?? (witness ? [witness.refs] : []));
       flowEvidence = structuredClone((value.flowEvidence as string[] | undefined) ?? []);
+      batchOrigin = structuredClone((value.batchOrigin as BatchOrigin | undefined) ?? null);
     },
   };
 }

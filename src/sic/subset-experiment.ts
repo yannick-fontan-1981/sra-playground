@@ -156,7 +156,7 @@ export function createSicSubsetExperiment(): NativeFamily<SubsetProposal> {
           : current.possible.length === 1 ? 'single_candidate' : 'first_candidate';
       const compared = ranked.map(describe);
       const sourceEvidence = [...new Set([...proof, ...compared.flatMap(offer => offer.effectRef ? [offer.effectRef] : [])])];
-      const sourceChoice = scopeChoiceRationale({ basis, selected: describe(choice), compared,
+      const sourceChoice = scopeChoiceRationale({ basis, objective: 'find_global_response_member', hypothesis: 'one_member_causes_global_response', selected: describe(choice), compared,
         possible: current.possible, focus: scene.focus, totalSites: scene.boxes.length, knownSplits: rankedSplits.length,
         ...(narrowing && narrowingRef ? { posterior: { ...narrowing, ref: narrowingRef } } : {}) }, sourceEvidence);
       return { status: 'proposed', kind: subsetExperimentId, choice, domain: current, key: attempt(scene.focus, choice.point),

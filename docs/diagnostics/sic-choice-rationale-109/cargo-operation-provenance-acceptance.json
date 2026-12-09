@@ -1,0 +1,941 @@
+{
+  "schema": "sic.cargo-operation-provenance-comparison.v1",
+  "sourceBase": "65c352d3896eb186731cb1045c5e005e05712480",
+  "sourceDirty": true,
+  "sourceTreeFingerprint": "5d23360e5ca9a2cbc824fb2c1cca5cf8a236b0433aa8f5de1d76e7183f30a2d0",
+  "referenceSource": "71ad8b32e1f0f18529e4221438ab02c45392f625",
+  "referenceRun": 48314867800,
+  "levels": 6,
+  "actions": 447,
+  "comparedFullCommandsAndPublicBeforeAfter": 447,
+  "differences": [],
+  "budgetsEqual": true,
+  "prefixesEqual": true,
+  "trace": "6e150708fd23daf07480d4e310a4fe9855659861132d179b26a9a9822cc412cc",
+  "knownWithOperationReceipt": 441,
+  "unknownWithoutOperationReceipt": 4,
+  "missingKnownOperationReceipts": [],
+  "receiptKinds": {
+    "native_pose": 441
+  },
+  "receipts": {
+    "move": {
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:ff5894922780ecfe",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:d10c927f352d0a69",
+      "command": "ACTION1",
+      "confirmation": "native_pose",
+      "contract": {
+        "before": {
+          "actor": [
+            9,
+            6
+          ],
+          "cargo": [
+            [
+              [
+                1,
+                6
+              ]
+            ],
+            [
+              [
+                7,
+                6
+              ]
+            ],
+            [
+              [
+                9,
+                9
+              ],
+              [
+                9,
+                8
+              ],
+              [
+                9,
+                7
+              ]
+            ]
+          ],
+          "delivered": 0,
+          "held": 2
+        },
+        "expected": {
+          "actor": [
+            9,
+            5
+          ],
+          "cargo": [
+            [
+              [
+                1,
+                6
+              ]
+            ],
+            [
+              [
+                7,
+                6
+              ]
+            ],
+            [
+              [
+                9,
+                8
+              ],
+              [
+                9,
+                7
+              ],
+              [
+                9,
+                6
+              ]
+            ]
+          ],
+          "delivered": 0,
+          "held": 2
+        },
+        "freeColors": [
+          7,
+          11,
+          11
+        ],
+        "origin": [
+          7,
+          6
+        ],
+        "receivingCells": [
+          "1,0",
+          "2,0",
+          "3,0",
+          "1,2"
+        ],
+        "subject": 2
+      },
+      "operation": "move",
+      "schema": "sic.cargo-operation-receipt.v1",
+      "signature": {
+        "actorColor": 10,
+        "core": 0,
+        "pitch": 5
+      }
+    },
+    "attach": {
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:d10c927f352d0a69",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:dad2631650c92187",
+      "command": "ACTION5",
+      "confirmation": "native_pose",
+      "contract": {
+        "before": {
+          "actor": [
+            9,
+            6
+          ],
+          "cargo": [
+            [
+              [
+                1,
+                6
+              ]
+            ],
+            [
+              [
+                7,
+                6
+              ]
+            ],
+            [
+              [
+                9,
+                9
+              ],
+              [
+                9,
+                8
+              ],
+              [
+                9,
+                7
+              ]
+            ]
+          ],
+          "delivered": 0,
+          "held": -1
+        },
+        "expected": {
+          "actor": [
+            9,
+            6
+          ],
+          "cargo": [
+            [
+              [
+                1,
+                6
+              ]
+            ],
+            [
+              [
+                7,
+                6
+              ]
+            ],
+            [
+              [
+                9,
+                9
+              ],
+              [
+                9,
+                8
+              ],
+              [
+                9,
+                7
+              ]
+            ]
+          ],
+          "delivered": 0,
+          "held": 2
+        },
+        "freeColors": [
+          7,
+          11,
+          11
+        ],
+        "origin": [
+          7,
+          6
+        ],
+        "receivingCells": [
+          "1,0",
+          "2,0",
+          "3,0",
+          "1,2"
+        ],
+        "subject": 2
+      },
+      "operation": "attach",
+      "schema": "sic.cargo-operation-receipt.v1",
+      "signature": {
+        "actorColor": 10,
+        "core": 0,
+        "pitch": 5
+      }
+    },
+    "turn": {
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:10:frame:ca06fd2c92311cdf",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:9:frame:3cdaeb1b36bca296",
+      "command": "ACTION5",
+      "confirmation": "native_pose",
+      "contract": {
+        "before": {
+          "actor": [
+            8,
+            0
+          ],
+          "cargo": [
+            [
+              [
+                1,
+                6
+              ]
+            ],
+            [
+              [
+                7,
+                6
+              ]
+            ],
+            [
+              [
+                8,
+                3
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                8,
+                1
+              ]
+            ]
+          ],
+          "delivered": 0,
+          "held": 2
+        },
+        "expected": {
+          "actor": [
+            8,
+            0
+          ],
+          "cargo": [
+            [
+              [
+                1,
+                6
+              ]
+            ],
+            [
+              [
+                7,
+                6
+              ]
+            ],
+            [
+              [
+                5,
+                0
+              ],
+              [
+                6,
+                0
+              ],
+              [
+                7,
+                0
+              ]
+            ]
+          ],
+          "delivered": 0,
+          "held": 2
+        },
+        "freeColors": [
+          7,
+          11,
+          11
+        ],
+        "origin": [
+          7,
+          6
+        ],
+        "receivingCells": [
+          "1,0",
+          "2,0",
+          "3,0",
+          "1,2"
+        ],
+        "subject": 2
+      },
+      "operation": "turn",
+      "schema": "sic.cargo-operation-receipt.v1",
+      "signature": {
+        "actorColor": 10,
+        "core": 0,
+        "pitch": 5
+      }
+    },
+    "drop": {
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:9c493f31a373ee97",
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:53c73e5e077b05e4",
+      "command": "ACTION5",
+      "confirmation": "native_pose",
+      "contract": {
+        "before": {
+          "actor": [
+            4,
+            0
+          ],
+          "cargo": [
+            [
+              [
+                1,
+                6
+              ]
+            ],
+            [
+              [
+                7,
+                6
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ]
+          ],
+          "delivered": 0,
+          "held": 2
+        },
+        "expected": {
+          "actor": [
+            4,
+            0
+          ],
+          "cargo": [
+            [
+              [
+                1,
+                6
+              ]
+            ],
+            [
+              [
+                7,
+                6
+              ]
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ]
+            ]
+          ],
+          "delivered": 4,
+          "held": -1
+        },
+        "freeColors": [
+          7,
+          11,
+          11
+        ],
+        "origin": [
+          7,
+          6
+        ],
+        "receivingCells": [
+          "1,0",
+          "2,0",
+          "3,0",
+          "1,2"
+        ],
+        "subject": 2
+      },
+      "operation": "drop",
+      "schema": "sic.cargo-operation-receipt.v1",
+      "signature": {
+        "actorColor": 10,
+        "core": 0,
+        "pitch": 5
+      }
+    }
+  },
+  "referenceLevelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 5999,
+      "budget": {
+        "actions": 57,
+        "activeTimeMs": 20000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GABA; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 47,
+      "ms": 6663,
+      "gameMs": 140,
+      "costs": {
+        "init": {
+          "ms": 620,
+          "count": 1
+        },
+        "advance": {
+          "ms": 4658,
+          "count": 47
+        },
+        "resume": {
+          "ms": 728,
+          "count": 8
+        }
+      },
+      "graph": "044e1943a75ac720d63106ea6feda3dd6538eed904640be4599db0231c89b6c9",
+      "deltas": 2552,
+      "acquiredRecords": 47,
+      "nodes": 641,
+      "traceEvents": 128,
+      "prefixHash": "0d8e377ccf65a5dba2b576f1d917a66478ccc0d59a03c6be1ae81550d1ea9a7d",
+      "scoredMs": 6375,
+      "settlementMs": 287
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 4524,
+      "budget": {
+        "actions": 45,
+        "activeTimeMs": 16000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GABA; level=2; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 37,
+      "ms": 5029,
+      "gameMs": 100,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 4192,
+          "count": 37
+        },
+        "resume": {
+          "ms": 329,
+          "count": 3
+        }
+      },
+      "graph": "1027d3402d450d0c854e9fee99a17f8b5a35b7991b61bbd192cd1bd73c7f7421",
+      "deltas": 3372,
+      "acquiredRecords": 84,
+      "nodes": 820,
+      "traceEvents": 128,
+      "prefixHash": "d8e84441f18b906b07106f0e72ad42f49a461e36cdb53e6e462dc31bbec2baa6",
+      "scoredMs": 4244,
+      "settlementMs": 785
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 8610,
+      "budget": {
+        "actions": 81,
+        "activeTimeMs": 23000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GABA; level=3; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 67,
+      "ms": 9570,
+      "gameMs": 180,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 7732,
+          "count": 67
+        },
+        "resume": {
+          "ms": 900,
+          "count": 5
+        }
+      },
+      "graph": "2d6f981762de33d61b4f54495cc93f34b8b87b3dd18f637ae8bbf5b6b1bae071",
+      "deltas": 4789,
+      "acquiredRecords": 151,
+      "nodes": 1170,
+      "traceEvents": 128,
+      "prefixHash": "a0627f59c092de0e16b6e6e10bb8de142ed57cf265c8da6d49bfc4375225e16c",
+      "scoredMs": 8742,
+      "settlementMs": 828
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 12891,
+      "budget": {
+        "actions": 106,
+        "activeTimeMs": 36000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GABA; level=4; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 88,
+      "ms": 14161,
+      "gameMs": 234,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 11418,
+          "count": 88
+        },
+        "resume": {
+          "ms": 1478,
+          "count": 6
+        }
+      },
+      "graph": "786c374f3de7a7bfe413da49b5821ffd4250ddaac52df530dd246d311106e665",
+      "deltas": 6533,
+      "acquiredRecords": 239,
+      "nodes": 1634,
+      "traceEvents": 128,
+      "prefixHash": "7caac7d46109ffbf5b01b2c8379443abafeb7a7133588dee28aba778cac70377",
+      "scoredMs": 12710,
+      "settlementMs": 1450
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 17768,
+      "budget": {
+        "actions": 128,
+        "activeTimeMs": 50000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GABA; level=5; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 106,
+      "ms": 19466,
+      "gameMs": 281,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 16059,
+          "count": 106
+        },
+        "resume": {
+          "ms": 1797,
+          "count": 7
+        }
+      },
+      "graph": "4ebb654761c75b32e8dd7326fd452e76fd7e90570ac27d7f72983b953f6ff64a",
+      "deltas": 8711,
+      "acquiredRecords": 345,
+      "nodes": 2319,
+      "traceEvents": 128,
+      "prefixHash": "865b551d1c70fe9086b7762930e160f85039918bd397876d352d576127adaba2",
+      "scoredMs": 16952,
+      "settlementMs": 2513
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 19555,
+      "budget": {
+        "actions": 120,
+        "activeTimeMs": 37000,
+        "source": "docs/architecture/sic-v8-validation.md :: GABA niveau 6, s\u00e9parer les charges au retour de l'attachement",
+        "timeBasis": "measured"
+      },
+      "actions": 102,
+      "ms": 21152,
+      "gameMs": 266,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 15997,
+          "count": 102
+        },
+        "resume": {
+          "ms": 3606,
+          "count": 9
+        }
+      },
+      "graph": "aca4c6bf88221217961e7171e99dd296b4fade591845de63de6e00e5883d8bf5",
+      "deltas": 11310,
+      "acquiredRecords": 447,
+      "nodes": 3001,
+      "traceEvents": 128,
+      "prefixHash": "6e150708fd23daf07480d4e310a4fe9855659861132d179b26a9a9822cc412cc",
+      "scoredMs": 19016,
+      "settlementMs": 2135
+    }
+  ],
+  "localLevelStats": [
+    {
+      "level": 1,
+      "won": true,
+      "activeMs": 7953,
+      "budget": {
+        "actions": 57,
+        "activeTimeMs": 20000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GABA; level=1; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 47,
+      "ms": 8913,
+      "gameMs": 312,
+      "costs": {
+        "init": {
+          "ms": 800,
+          "count": 1
+        },
+        "advance": {
+          "ms": 6201,
+          "count": 47
+        },
+        "resume": {
+          "ms": 861,
+          "count": 8
+        }
+      },
+      "graph": "f1f44f81a3a425a882de9204a504edf716225eeec69fc7ffe56ea4c8fc564d0a",
+      "deltas": 2554,
+      "acquiredRecords": 47,
+      "nodes": 643,
+      "traceEvents": 128,
+      "prefixHash": "0d8e377ccf65a5dba2b576f1d917a66478ccc0d59a03c6be1ae81550d1ea9a7d",
+      "scoredMs": 8488,
+      "settlementMs": 425
+    },
+    {
+      "level": 2,
+      "won": true,
+      "activeMs": 5605,
+      "budget": {
+        "actions": 45,
+        "activeTimeMs": 16000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GABA; level=2; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 37,
+      "ms": 6355,
+      "gameMs": 143,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 5212,
+          "count": 37
+        },
+        "resume": {
+          "ms": 429,
+          "count": 3
+        }
+      },
+      "graph": "9a75a025369a1ab48817e9106c6d0bc14763650cf06e9a09036a3e50b0321481",
+      "deltas": 3374,
+      "acquiredRecords": 84,
+      "nodes": 822,
+      "traceEvents": 128,
+      "prefixHash": "d8e84441f18b906b07106f0e72ad42f49a461e36cdb53e6e462dc31bbec2baa6",
+      "scoredMs": 5304,
+      "settlementMs": 1051
+    },
+    {
+      "level": 3,
+      "won": true,
+      "activeMs": 10784,
+      "budget": {
+        "actions": 81,
+        "activeTimeMs": 23000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GABA; level=3; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 67,
+      "ms": 12081,
+      "gameMs": 297,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 9598,
+          "count": 67
+        },
+        "resume": {
+          "ms": 1147,
+          "count": 5
+        }
+      },
+      "graph": "4caaefc09f91c7be44fdac00bf2a06107a73bd1b523a5f6c28f1e37947f73f09",
+      "deltas": 4791,
+      "acquiredRecords": 151,
+      "nodes": 1172,
+      "traceEvents": 128,
+      "prefixHash": "a0627f59c092de0e16b6e6e10bb8de142ed57cf265c8da6d49bfc4375225e16c",
+      "scoredMs": 11074,
+      "settlementMs": 1008
+    },
+    {
+      "level": 4,
+      "won": true,
+      "activeMs": 15431,
+      "budget": {
+        "actions": 106,
+        "activeTimeMs": 36000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GABA; level=4; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 88,
+      "ms": 17237,
+      "gameMs": 319,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 13435,
+          "count": 88
+        },
+        "resume": {
+          "ms": 2017,
+          "count": 6
+        }
+      },
+      "graph": "44d6a78e56d90e04598f1a14e9df880792c6fdd4d8c4fefb1cf18fda7d7d4cc9",
+      "deltas": 6541,
+      "acquiredRecords": 239,
+      "nodes": 1642,
+      "traceEvents": 128,
+      "prefixHash": "7caac7d46109ffbf5b01b2c8379443abafeb7a7133588dee28aba778cac70377",
+      "scoredMs": 15612,
+      "settlementMs": 1625
+    },
+    {
+      "level": 5,
+      "won": true,
+      "activeMs": 22121,
+      "budget": {
+        "actions": 128,
+        "activeTimeMs": 50000,
+        "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GABA; level=5; won=true",
+        "timeBasis": "measured"
+      },
+      "actions": 106,
+      "ms": 24538,
+      "gameMs": 390,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 19242,
+          "count": 106
+        },
+        "resume": {
+          "ms": 3053,
+          "count": 7
+        }
+      },
+      "graph": "05ad0107d5c2267f730338a51bdbca7e01ac5864ddf1e1b82836b23c8b88ebdc",
+      "deltas": 8725,
+      "acquiredRecords": 345,
+      "nodes": 2333,
+      "traceEvents": 128,
+      "prefixHash": "865b551d1c70fe9086b7762930e160f85039918bd397876d352d576127adaba2",
+      "scoredMs": 21777,
+      "settlementMs": 2761
+    },
+    {
+      "level": 6,
+      "won": true,
+      "activeMs": 26501,
+      "budget": {
+        "actions": 120,
+        "activeTimeMs": 37000,
+        "source": "docs/architecture/sic-v8-validation.md :: GABA niveau 6, s\u00e9parer les charges au retour de l'attachement",
+        "timeBasis": "measured"
+      },
+      "actions": 102,
+      "ms": 28897,
+      "gameMs": 372,
+      "costs": {
+        "init": {
+          "ms": 0,
+          "count": 0
+        },
+        "advance": {
+          "ms": 21102,
+          "count": 102
+        },
+        "resume": {
+          "ms": 5470,
+          "count": 9
+        }
+      },
+      "graph": "f54894f306b94fc7943ecf4ed72ed36d24d56015c0316c4b242e260a4506d19c",
+      "deltas": 11330,
+      "acquiredRecords": 447,
+      "nodes": 3021,
+      "traceEvents": 128,
+      "prefixHash": "6e150708fd23daf07480d4e310a4fe9855659861132d179b26a9a9822cc412cc",
+      "scoredMs": 26274,
+      "settlementMs": 2624
+    }
+  ],
+  "wallMs": 98421,
+  "caution": "Local modified source, isolated from E; final frozen SHA campaign and independent sentence review remain required.",
+  "sourceFiles": [
+    {
+      "path": "src/sic/pivot-cargo.ts",
+      "sha256": "2329ce0558ec87083010dccea7802e30b8f0ba9ed4723ef9ccf7d7f2be668dc8",
+      "bytes": 53371
+    },
+    {
+      "path": "src/sic/choice-cargo-expectation.ts",
+      "sha256": "28010288d56d0e908c040a00ce0bf406d2ebc2ed73f84cbf10175fbe91327861",
+      "bytes": 8262
+    },
+    {
+      "path": "src/sic/cargo-operation-evidence.ts",
+      "sha256": "df5b1c4c21b914535ebbafbc8d0ff31ffb1822a758ca6f513a298a8449dfb23f",
+      "bytes": 3355
+    },
+    {
+      "path": "tests/sic-cargo-operation-evidence.test.ts",
+      "sha256": "f3166da654fb74b30d7e200a7b2ffc34fe65d0f71c51539ff1f69176fb764fc2",
+      "bytes": 13278
+    },
+    {
+      "path": "tests/fixtures/sic-cargo-operation-evidence.json.gz",
+      "sha256": "25febad3c4576b82a13da17061fdfdbc3e3e39b4035dd93f6713affb15b98962",
+      "bytes": 37468
+    }
+  ],
+  "tests": {
+    "passed": 29,
+    "failed": 0,
+    "newProvenanceTests": 8,
+    "priorTests": 21,
+    "command": "node --test tests/sic-cargo-operation-evidence.test.ts tests/sic-cargo-expectation.test.ts tests/sic-pivot-cargo.test.ts",
+    "logSha256": "0c8fab40df7d7f12f4897a52d065a5c3b32ff2e9fe01e56d7cd3b08cbe8c9950"
+  },
+  "typecheck": {
+    "exitCode": 0,
+    "command": "node node_modules/typescript/bin/tsc --noEmit"
+  },
+  "qualifiedAdded": 0,
+  "legacyChanged": false,
+  "englishClausesChanged": false,
+  "localReplayFiles": [
+    {
+      "file": "provenance-gaba.jsonl",
+      "sha256": "875093c95a0dcdab9e2fbb5c7c0b8e7101f9fea4e9d818b7402470e579acdf4e",
+      "bytes": 58022
+    },
+    {
+      "file": "provenance-gaba.jsonl.levels",
+      "sha256": "ad72a48ac75c81968eb95584cfdbf87c6af8ae67bb7deef64078fcbcdf78e9f4",
+      "bytes": 4019
+    },
+    {
+      "file": "provenance-gaba.jsonl.audit-events.jsonl",
+      "sha256": "f186f1a339bd55aa0f4a338a565cf8d06348649cd3d273e67ce7f70bbae0d796",
+      "bytes": 267791308
+    },
+    {
+      "file": "provenance-gaba.jsonl.audit.jsonl",
+      "sha256": "e0c591a9afd0b29d310e7d46b85ce5d7c2b7872e0f8f028b5cd33b5ce25bda75",
+      "bytes": 133406087
+    }
+  ],
+  "operationLinks": {
+    "file": "cargo-operation-links.json.gz",
+    "sha256": "885df84649c50ef3b136fd94be94b5cee3fe6489a19ee0de6d7900cd5abe975f"
+  }
+}

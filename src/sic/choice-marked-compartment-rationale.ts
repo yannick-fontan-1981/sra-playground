@@ -22,6 +22,7 @@ export interface MarkedCompartmentChoiceFacts {
   concurrent?: MarkedCompartmentOptionFacts; outletToCompare?: MarkedCompartmentOptionFacts;
   batch?: { sources: readonly Box[]; used: readonly number[]; pending?: { chamber: { box: Box; point: Point; filled: number; contents: readonly (readonly [number, number])[] }; waits: number } };
   retainedBatch?: boolean; flowEvidence?: readonly string[]; wait: boolean;
+  batchOrigin?: { box: Box; contents: readonly (readonly [number, number])[]; refs: readonly [string, string] };
 }
 
 function chamber(box: Box, modifier: 'selected' | 'other' | 'marked' = 'selected'): Term {
@@ -35,6 +36,7 @@ export function markedCompartmentChoiceRationale(f: MarkedCompartmentChoiceFacts
   if (!f.outletRefs.every(ref => evidence.includes(ref))) return undefined;
   if (f.direction && (f.deliveryHistory.length < 2 || !f.deliveryHistory.flat().every(ref => evidence.includes(ref)))) return undefined;
   if (f.retainedBatch && (!f.flowEvidence?.length || !f.flowEvidence.every(ref => evidence.includes(ref)))) return undefined;
+  if (f.selected.sourceIndex >= 0 && (!f.batchOrigin || !f.batchOrigin.refs.every(ref => evidence.includes(ref)))) return undefined;
   const selected = f.selected, compartment = chamber(selected.box);
   const thisCompartment = noun('compartment', { modifier: 'selected' });
   const outlet = noun('outlet', { location: site(f.outlet[0] + 1, f.outlet[1] + 1, 'pixel') });
@@ -42,6 +44,8 @@ export function markedCompartmentChoiceRationale(f: MarkedCompartmentChoiceFacts
   const control = noun('control', { location: site(f.point[0] + 1, f.point[1] + 1, 'pixel') });
   const material = noun('material', { ...(selected.contents.length === 1 ? { ink: selected.contents[0]![0] } : { modifier: 'visible' as const }), article: undefined });
   const thisMaterial = noun('material', { article: 'this' });
+  const concurrentPosition = f.concurrent && f.direction ? action('be', { subject: chamber(f.concurrent.box, 'other'), state: 'farther',
+    along: noun('axis', { modifier: f.direction.axis === 0 ? 'horizontal' : 'vertical' }), destination: { preposition: 'toward', term: outlet } }) : null;
   const clauses: Clause[] = [];
   const basis = f.wait ? 'pending_process' : selected.outlet ? 'confirmed_outlet' : selected.alignedMixture ? 'aligned_mixture'
     : selected.sourceIndex >= 0 ? 'unused_source' : f.concurrent ? 'concurrent_input' : selected.available ? 'available_input' : 'marked_process';
@@ -68,8 +72,8 @@ export function markedCompartmentChoiceRationale(f: MarkedCompartmentChoiceFacts
       action('align', { subject: thisCompartment, destination: { preposition: 'with', term: outlet } })));
     clauses.push(action('use', { subject: such('SIC'), object: control, purpose: check(action('process', { subject: such('it'), object: noun('mixture', { article: 'this' }) })) }));
   } else if (selected.sourceIndex >= 0) {
-    if (f.batch?.pending) clauses.push(action('be', { subject: noun('batch', { modifier: 'current' }), object: noun('test', { article: 'a',
-      of: noun('mixture', { modifier: 'recorded', location: site(f.batch.pending.chamber.box[0] + 1, f.batch.pending.chamber.box[1] + 1, 'pixel') }) }) }));
+    clauses.push(action('be', { subject: noun('batch', { modifier: 'current' }), object: noun('test', { article: 'a',
+      of: noun('mixture', { modifier: 'recorded', location: site(f.batchOrigin!.box[0] + 1, f.batchOrigin!.box[1] + 1, 'pixel') }) }) }));
     clauses.push(action('be', { subject: compartment, object: noun('source', { article: 'a', modifier: 'unused' }),
       destination: { preposition: 'for', term: noun('batch', { modifier: 'current' }) } }));
     clauses.push(action('use', { subject: such('SIC'), object: control, purpose: action('supply', { object: noun('batch', { article: 'this' }), instrument: material }) }));
@@ -77,11 +81,15 @@ export function markedCompartmentChoiceRationale(f: MarkedCompartmentChoiceFacts
     clauses.push(priorDelivery());
     clauses.push(action('contain', { subject: compartment, object: material }));
     clauses.push(action('use', { subject: such('SIC'), object: control, purpose: check(action('move', { subject: thisMaterial, destination: { preposition: 'toward', term: thisOutlet } })) }));
-    if (f.concurrent) clauses.push(action('reveal', { subject: noun('turn', { modifier: 'same' }), object: noun('change', { article: 'a' }), destination: { preposition: 'in', term: chamber(f.concurrent.box, 'other') }, tense: 'may' }));
   } else {
     const mark = action('have', { subject: compartment, object: noun('mark', { article: 'a', ink: f.mark }) });
     clauses.push(selected.filled === 0 ? relate('but', mark, action('contain', { subject: thisCompartment, object: { ...count('pixel', 0, undefined, 'material'), quantity: 'no' } })) : mark);
     clauses.push(action('use', { subject: such('SIC'), object: control, purpose: check(relate('or', action('change', { subject: such('it'), object: thisCompartment }), action('appear', { subject: noun('material', { article: undefined }), destination: { preposition: 'in', term: noun('compartment', { article: 'a', modifier: 'neighboring' }) } }))) }));
+  }
+  if (concurrentPosition) {
+    clauses.push(concurrentPosition);
+    clauses.push(action('reveal', { subject: noun('turn', { modifier: 'same' }), object: noun('change', { article: 'a' }),
+      destination: { preposition: 'in', term: chamber(f.concurrent!.box, 'other') }, tense: 'may' }));
   }
   const refused = f.examined.filter(candidate => !candidate.admitted);
   if (refused.length) clauses.push(action('identify', { subject: such('SIC'), object: noun('control', { article: 'a', modifier: 'matching' }),
@@ -132,7 +140,7 @@ export function markedCompartmentChoiceRationale(f: MarkedCompartmentChoiceFacts
   let expected: Clause;
   if (selected.outlet) expected = sentences(check(action('be', { subject: noun('outlet', { location: site(selected.box[0] + 1, selected.box[1] + 1, 'pixel') }), state: 'empty', destination: { preposition: 'after', term: noun('click') } })),
     check(action('advance', { subject: noun('level') })));
-  else if (f.concurrent || f.outletToCompare) expected = sentences(changedContents,
+  else if (f.concurrent || f.outletToCompare) expected = sentences(changedContents, ...(concurrentPosition ? [concurrentPosition] : []),
     check(action('change', { subject: noun('material', { of: f.concurrent ? chamber(f.concurrent.box, 'other') : outlet }), destination: { preposition: 'during', term: noun('turn', { modifier: 'same' }) } })));
   else expected = sentences(changedContents, check(action('respond', { subject: noun('compartment', { modifier: 'neighboring', plural: true }) })));
   return choiceRationale('compartment.' + basis, sentences(...clauses), { ...f, tieBreak }, evidence, { expected });

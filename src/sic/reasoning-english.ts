@@ -67,7 +67,7 @@ const nouns = {
   trace: 'trace', endpoint: 'endpoint', correspondence: 'correspondence', exposure: 'exposure', light: 'light',
   room: 'room', relay: 'relay', junction: 'junction', period: 'period', blend: 'blend', transform: 'transform',
   occlusion: 'occlusion', seal: 'seal', collection: 'collection',
-  repair: 'repair', window: 'window', canvas: 'canvas', activation: 'activation',
+  repair: 'repair', repairPlan: 'repair plan', window: 'window', canvas: 'canvas', activation: 'activation',
   arrow: 'arrow', portal: 'portal', recoloring: 'recoloring', victim: 'victim', queue: 'queue', reinforcement: 'reinforcement',
   encounter: 'encounter', legend: 'legend', quota: 'quota', rival: 'rival', round: 'round', scale: 'scale', ratio: 'ratio',
   anchor: 'anchor', allowance: 'allowance', descent: 'descent', corridor: 'corridor', resource: 'resource', compartment: 'compartment',
@@ -78,6 +78,7 @@ const nouns = {
 
 const verbs = {
   be: ['be', 'is', 'was'],
+  belong: ['belong to', 'belongs to', 'belonged to'],
   process: ['process', 'processes', 'processed'],
   mean: ['mean', 'means', 'meant'], serve: ['serve as', 'serves as', 'served as'],
   explain: ['explain', 'explains', 'explained'],

@@ -1,5 +1,5 @@
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, color, compareTerms, count, input, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, color, count, input, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
 import type { BinaryFieldComparison } from './binary-field-effects.ts';
 import type { FieldCorrespondence } from '../logos-engine/v6-field-constraints.ts';
 
@@ -158,7 +158,10 @@ function selectionClause(facts: FieldChoiceFacts, selected: Term): Clause | unde
   if (!facts.alternatives.length) return;
   const otherCount = facts.alternatives[0]!.sources;
   if (facts.sourcePoints.length > otherCount) return relate('because', action('select', { subject: such('SIC'), object: selected }),
-    compareTerms(count('example', facts.sourcePoints.length), 'exceeds', count('example', otherCount)));
+    relate('while', action('give', { subject: count('pattern', facts.sourcePoints.length),
+      object: noun('requirement', { article: undefined, plural: true }), destination: { preposition: 'for', term: noun('cell', { article: 'this' }) } }),
+    action('give', { subject: count('pattern', otherCount), object: noun('requirement', { article: undefined, plural: true }),
+      destination: { preposition: 'for', term: noun('candidate', { modifier: 'next' }) } }), 'comma'));
   return sentences(action('select', { subject: such('SIC'), object: noun('cell', { modifier: 'leftmost' }), state: 'first',
     destination: { preposition: 'among', term: count('cell', facts.alternatives.length + 1, undefined, 'eligible') } }),
     action('resolve', { subject: noun('row', { modifier: 'uppermost' }), object: noun('tie', { modifier: 'remaining', plural: true }) }));
@@ -248,8 +251,12 @@ export function fieldChoiceRationale(facts: FieldChoiceFacts) {
           ...(binary.mismatchesAfter > binary.mismatchesBefore ? { manner: 'temporarily' as const } : {}),
           ...(binary.mismatchesAfter === binary.mismatchesBefore ? { destination: { preposition: 'at' as const, term: count('cell', binary.mismatchesBefore) } }
             : { origin: count('cell', binary.mismatchesBefore), destination: { preposition: 'to' as const, term: count('cell', binary.mismatchesAfter) } }) }));
-      clauses.push(action('satisfy', { subject: noun('plan', { with: count('click', binary.selectedControls.length) }),
-        object: count('requirement', binary.constraintCount, binary.constraintCount), tense: 'can' }));
+      // selectedControls is the complete plan selected before this prefix. It
+      // must not be presented as the number of commands still left to execute.
+      clauses.push(relate('and', action('belong', { subject: thisClick,
+        object: noun('repairPlan', { modifier: 'earlier', of: count('click', binary.selectedControls.length) }) }),
+      action('satisfy', { subject: noun('plan', { article: 'this' }),
+        object: count('requirement', binary.constraintCount, binary.constraintCount), tense: 'can' }), 'comma'));
       clauses.push(action('remain', { subject: count('cell', binary.omittedControlMismatches), state: 'unmatched',
         destination: { preposition: 'without', term: thisClick }, tense: 'would' }));
       if (binary.comparison && binary.comparison.assignmentsCompared > 1) clauses.push(action('use', {

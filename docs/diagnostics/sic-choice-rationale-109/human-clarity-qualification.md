@@ -1,6 +1,6 @@
 # Admission éditoriale des explications dynamiques
 
-La demande utilisateur du9décembre impose une amélioration de compréhension, en plus de la fidélité aux décisions. La qualification sémantique conserve ses gardes, empreintes de source, preuves antérieures, contre-épreuves et retours natifs. L'admission en blanc exige aussi une comparaison humaine séparée pour chaque canal.
+La demande utilisateur du 9 décembre impose une amélioration de compréhension, en plus de la fidélité aux décisions. La qualification sémantique conserve ses gardes, empreintes de source, preuves antérieures, contre-épreuves et retours natifs. L'admission en blanc exige aussi une comparaison humaine séparée pour chaque canal.
 
 Le contrôle de schéma ne juge pas la qualité d'une phrase. Il empêche simplement une absence de revue, un texte changé, une autre action ou une approbation du Why d'être présentés comme une revue du Check ou de l'Observed. Les véritables lectures et réserves restent documentées. Aucune approbation ne doit être générée automatiquement depuis la présence d'un AST, un taux de couverture ou une réussite de jeu.
 
@@ -9,7 +9,7 @@ Le contrôle de schéma ne juge pas la qualité d'une phrase. Il empêche simple
 Un document JSON de schéma `sic.explanation-editorial-comparisons.v1` contient `examples`. Chaque exemple lie :
 
 - `id`, `sourceSha`, `game`, `level`, `sequence`, `channel` (`reason`, `expectation` ou `result`) et `clauseShapeSha256` à l'action native réellement relue ;
-- `legacyText` (ou `null` si aucune formulation héritée n'existe), `composedText` et son `composedTextSha256` aux phrases exactes comparées ;
+- `legacyText` (ou `null` si aucune formulation héritée n'existe), `composedText` et son `composedTextSha256` aux phrases exactes comparées ; le composé doit aussi égaler `actionReview.phrase` (ou `actionReview.why` pour la raison) du reçu relu ;
 - `decisiveFacts` aux chemins des faits déterminants et `evidence` à leurs références réellement disponibles ;
 - `questions.why/how/where/when`, chacun avec `applicable`, `answered` si applicable et une `explanation` concrète de ce que le texte explique ; une dimension non pertinente demande aussi une justification ;
 - `grammaticalEnglish`, `understandableWithoutProofPanel`, `improvesExplanation` et `faithfulToDecision` aux conclusions de la lecture ;

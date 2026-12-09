@@ -1,5 +1,6 @@
 import { choiceRationale, type ChoiceRationale } from './choice-rationale.ts';
 import { action, check, count, noun, pair, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
+import type { CargoOperationReceipt } from './cargo-operation-evidence.ts';
 
 type Cell = readonly [number, number];
 type Intent = 'move' | 'attach' | 'turn' | 'drop';
@@ -19,6 +20,8 @@ export interface CargoStepForecast {
   readonly subject: number;
   readonly groups: readonly { readonly before: readonly Cell[]; readonly after: readonly Cell[]; readonly freeInk: number }[];
   readonly receivingCells: readonly Cell[];
+  readonly operationReceipt?: CargoOperationReceipt;
+  readonly requiredGuard?: 'cargo_step_bound' | 'cargo_landing_still_available';
 }
 
 const at = (cell: Cell) => site(cell[0] + 1, cell[1] + 1);
@@ -111,6 +114,8 @@ export function withCargoExpectation(choice: ChoiceRationale | undefined, foreca
   if (!choice || choice.invalid || choice.criterion !== `cargo.${forecast.intent}_${known ? 'measured' : 'modeled'}`
     || choice.facts.intent !== forecast.intent || choice.facts.known !== known || choice.facts.input !== forecast.input) return choice;
   const expected = cargoExpectedClause(forecast);
-  return expected ? choiceRationale(choice.criterion, choice.clause, { ...choice.facts, forecast }, choice.evidence,
+  const receipt = forecast.operationReceipt;
+  const evidence = receipt ? [...choice.evidence, receipt.beforeRef, receipt.afterRef] : choice.evidence;
+  return expected ? choiceRationale(choice.criterion, choice.clause, { ...choice.facts, forecast }, evidence,
     { ...(choice.goal ? { goal: choice.goal } : {}), expected }) : choice;
 }
