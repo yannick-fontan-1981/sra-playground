@@ -37,7 +37,7 @@ type Modifier = 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'm
   | 'both' | 'all' | 'upper-right' | 'verified' | 'earlier' | 'lost';
 type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a'; modifier?: Modifier; plural?: true; ink?: number; of?: Term }
   | { kind: 'site'; column: number; row: number; unit: 'cell' | 'pixel' }
-  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; state?: 'active' }
+  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; state?: 'active'; literal?: true }
   | { kind: 'such'; value: 'SIC' | 'it' | 'its place' | 'the same color' | 'level completion' }
   | { kind: 'pair'; left: Term; right: Term };
 
@@ -57,7 +57,7 @@ export type Clause = Action
 export const noun = (head: Noun, fields: Omit<Extract<Term, { kind: 'noun' }>, 'kind' | 'head'> = {}): Term =>
   ({ kind: 'noun', head, article: 'the', ...fields });
 export const site = (column: number, row: number, unit: 'cell' | 'pixel' = 'cell'): Term => ({ kind: 'site', column, row, unit });
-export const count = (head: Noun, count: number, total?: number, modifier?: Modifier, state?: 'active'): Term =>
+export const count = (head: Noun, count: number, total?: number, modifier?: Modifier, state?: 'active'): Extract<Term, { kind: 'count' }> =>
   ({ kind: 'count', head, count, total, modifier, state });
 export const such = (value: Extract<Term, { kind: 'such' }>['value']): Term => ({ kind: 'such', value });
 export const pair = (left: Term, right: Term): Term => ({ kind: 'pair', left, right });
@@ -108,4 +108,24 @@ export function renderClause(clause: Clause, palette: readonly string[] = []): s
 export function renderSentence(clause: Clause, palette: readonly string[] = []): string {
   const text = renderClause(clause, palette);
   return text.charAt(0).toUpperCase() + text.slice(1) + '.';
+}
+
+function hasBoundTerm(term: Term, palette: readonly string[]): boolean {
+  switch (term.kind) {
+    case 'site': return true;
+    case 'count': return !term.literal;
+    case 'noun': return (term.ink !== undefined && Boolean(palette[term.ink])) || Boolean(term.of && hasBoundTerm(term.of, palette));
+    case 'pair': return hasBoundTerm(term.left, palette) || hasBoundTerm(term.right, palette);
+    case 'such': return false;
+  }
+}
+
+/** Counts values visible in the sentence. Choosing a fixed proposition from a return does not bind a term. */
+export function hasBoundWording(clause: Clause, palette: readonly string[] = []): boolean {
+  switch (clause.kind) {
+    case 'test': return hasBoundWording(clause.prediction, palette);
+    case 'link': return hasBoundWording(clause.lead, palette) || hasBoundWording(clause.follow, palette);
+    case 'action': return [clause.subject, clause.object, clause.origin, clause.destination?.term]
+      .some(term => term && hasBoundTerm(term, palette));
+  }
 }

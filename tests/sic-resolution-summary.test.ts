@@ -9,7 +9,7 @@ import { isCompletionProof, ResolutionHistory } from '../src/sic/resolution-summ
 import { observeScopedWinningReaction } from '../src/sic/observed-role-completion.ts';
 import { chooseSwitchingJump, type JumpTile, type SwitchingScene } from '../src/sic/switching-jump-route.ts';
 import { chooseStagedMarkStep } from '../src/sic/staged-marks.ts';
-import { action, check, noun, relate, renderSentence, site } from '../src/sic/reasoning-english.ts';
+import { action, check, count, hasBoundWording, noun, relate, renderSentence, site } from '../src/sic/reasoning-english.ts';
 import { projectResolutionReasoning } from '../src/sic/resolution-reasoning.ts';
 import { sicObservedRecoverableSupportRoute, sicObservedUnplannedMaterialLoss } from '../src/logos-engine/v6-native-types.ts';
 
@@ -21,6 +21,19 @@ test('the same clause realizes a plan, a measured result, and a causal link', ()
     'Check whether the green actor can reach row 3, column 8.');
   assert.equal(renderSentence(relate('and', reached, matched), ['#000000', '#50b848']),
     'The green actor reached row 3, column 8 and the landing matched the visible preview.');
+});
+
+test('wording provenance distinguishes a fixed proposition from visibly bound terms', () => {
+  const fixed = action('follow', { subject: noun('object', { modifier: 'movable' }), object: noun('actor'), tense: 'past' });
+  const colored = action('follow', { ...fixed, object: noun('actor', { ink: 1 }) });
+  assert.equal(renderSentence(fixed), 'The movable object followed the actor.');
+  assert.equal(hasBoundWording(check(fixed)), false);
+  assert.equal(hasBoundWording(colored), false);
+  assert.equal(hasBoundWording(colored, ['#000000', '#50b848']), true);
+  assert.equal(hasBoundWording(relate('and', fixed, action('reach', { subject: noun('actor'), object: site(3, 8) }))), true);
+  const plates = action('open', { subject: noun('passage'), destination: { preposition: 'with', term: count('plate', 2, 2, undefined, 'active') } });
+  assert.equal(hasBoundWording(plates), true);
+  assert.equal(hasBoundWording(action('show', { subject: noun('board'), object: { ...count('mark', 2), literal: true } })), false);
 });
 
 test('a paired landing keeps exact return evidence, including an unconfirmed recheck', () => {

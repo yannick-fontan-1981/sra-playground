@@ -137,6 +137,8 @@
 .sic-resolution-actions>li[data-sic-resolution-status="contradicted"]{border-inline-start:3px solid #e9ac72}
 .sic-resolution-actions>li[data-sic-resolution-status="completed"]{border-inline-start:3px solid #78c6a3}
 .sic-resolution-field{font-weight:650;margin-inline-end:8px}
+.sic-wording-legend{font-size:.875em;color:var(--subtle)}
+#sic-summary-pane [data-sic-wording="prewritten"],#sic-summary-pane [data-sic-wording="fixed-clause"]{color:#ffb477}
 .sic-resolution-evidence-link{border:0;background:none;color:inherit;text-decoration:underline;padding:0;font:inherit;cursor:pointer}
 .sic-resolution-actions>li:focus{outline:2px solid currentColor;outline-offset:2px}
 .sic-resolution-actions details{margin:6px 0 4px}
