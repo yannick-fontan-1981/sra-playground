@@ -1,3 +1,4 @@
+import { inputChoiceRationale } from './choice-input-rationale.ts';
 import {bindWalkingSeries,describeInterruptedWalk,reviewInterruptedWalk,walkingPremise,walkingReturn,walkingRevision,type BoundWalkingStep} from './verified-walking-series.ts';
 import { acquirePanelService, type PanelServiceAcquisition } from './observed-panel-services.ts';
 import { acquireMarkedOutlet } from './marked-compartment-flow.ts';
@@ -1571,6 +1572,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           } : {}),
         }));
       const id = `public-input:${need.id}`, actions = steps?.map(step => step.action) ?? [command];
+      const comparisonChoice = inputChoice && (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier' || selected.id === 'test_repeated_marker' || selected.id === 'test_repeated_target')
+        ? inputChoiceRationale(inputChoice, frontier.depth, lastChange, candidates, proof) : undefined;
       const inputExplanation = inputChoice &&
         (selected.id === 'compare_public_input' || selected.id === 'revisit_input_frontier')
         ? explainInputChoice(inputChoice, frontier.depth, lastChange, candidates, observation.palette ?? []) : undefined;
@@ -1774,7 +1777,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
           ? { replayedInput: { test: frontierTest, setupCommands: frontier.depth - 1 } } : {}),
         steps: (coverageExplanation && steps ? steps.map(step => ({ ...step, resolutionExplanation: coverageExplanation })) : steps)
           ?? [{ action: command, expected_after: null, ...(witness ? { point_binding: witness } : {}),
-          ...(resolutionExplanation ? { resolutionExplanation } : {}) }],
+          ...(resolutionExplanation || comparisonChoice ? { resolutionExplanation: { ...resolutionExplanation, ...(comparisonChoice ? { choice: comparisonChoice } : {}) } } : {}) }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,

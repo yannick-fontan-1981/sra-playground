@@ -10,6 +10,7 @@ import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { planNodeEffect, readProgramReturn, type NodeEffectPlan, type PortAlternatives, type PortSamples } from './program-node-effects.ts';
 import { planNeighborProgram, reflectedInstruction, type NeighborProgramPlan } from './program-neighbor-effect.ts';
+import { programOriginRationale, type OriginChoiceFacts } from './choice-program-rationales.ts';
 
 export const programOriginId = 'sic_program_origin';
 export const learnProgramOriginId = 'sic_learn_program_origin';
@@ -74,7 +75,7 @@ function portAlternatives(rows: NativeRows, layout: Layout, rule: Rule, strokes?
     : fixedPortRule(layout.nodes, rule, null, strokes).map(node => [node]);
 }
 
-function measurementNode(layout: Layout, fills: (number | null)[], local: State): number | null {
+function measurementNode(layout: Layout, fills: (number | null)[], local: State) {
   const bands = fixedBands(layout.nodes);
   const widest = bands.slice(1, -1).sort((a, b) => b.length - a.length)[0];
   if (!widest || widest.length < 3) return null;
@@ -82,7 +83,8 @@ function measurementNode(layout: Layout, fills: (number | null)[], local: State)
   const choices = widest.map((node, i) => ({ node, rank: Math.abs(i - middle) }))
     .filter(({ node }) => fills[node] === layout.common_fill && !local.attempted.includes(node))
     .sort((a, b) => a.rank - b.rank);
-  return choices[0]?.node ?? null;
+  return choices[0] ? { node: choices[0].node, width: widest.length,
+    centralDistance: choices[0].rank, candidates: choices } : null;
 }
 
 function originFor(rows: NativeRows, layout: Layout, fills: (number | null)[], target: number, local: State): number | null {
@@ -143,7 +145,7 @@ function testNodeEffect(rows: NativeRows, layout: Layout, fills: (number | null)
   return planNodeEffect(layout.word, fills, layout.common_fill, target, local.blockedFills, local.attempted, tables);
 }
 
-function testNewInstruction(rows: NativeRows, layout: Layout, fills: (number | null)[], target: number, local: State): number | null {
+function testNewInstruction(rows: NativeRows, layout: Layout, fills: (number | null)[], target: number, local: State) {
   if (local.transferredTarget === undefined) return null;
   const symbols = [...new Set(layout.word)], novel = symbols.filter(symbol => !local.rules[symbol]?.length);
   if (novel.length !== 1) return null;
@@ -172,7 +174,7 @@ function testNewInstruction(rows: NativeRows, layout: Layout, fills: (number | n
     return [{ origin, support: routes.length, movement: Math.min(...routes.map(route => route.movement)) }];
   });
   trials.sort((a, b) => a.movement - b.movement || b.support - a.support || a.origin - b.origin);
-  return trials[0]?.origin ?? null;
+  return trials[0] ? { ...trials[0], alternatives: trials } : null;
 }
 
 function programTrace(proposal: Proposal, first: NativeRows, frames: readonly NativeRows[]) {
@@ -304,7 +306,7 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
       const effect = local.pending?.effect ?? (canProbe && !repeated ? testNodeEffect(rows, layout, fills, target, local) : null);
       const novel = canProbe && !effect && !neighbor ? testNewInstruction(rows, layout, fills, target, local) : null;
       const probe = canProbe && !effect && !neighbor && novel === null ? measurementNode(layout, fills, local) : null;
-      const node = local.pending?.node ?? origin ?? effect?.origin ?? neighbor?.origin ?? novel ?? probe;
+      const node = local.pending?.node ?? origin ?? effect?.origin ?? neighbor?.origin ?? novel?.origin ?? probe?.node ?? null;
       if (node === null || (local.pending && fills[node] !== local.pending.color)) return null;
       const evidence: [string, ...string[]] = [ref, ...local.evidence.filter(value => value !== ref)];
       const [x, y] = center(layout.nodes[node]!);
@@ -332,9 +334,19 @@ export function createSicProgramOrigin(family = programOriginId): NativeFamily<P
       const expected = command === click ? `Check that the piece appears at ${start} while the displayed instructions stay the same.`
         : solving ? 'Follow the piece as the instructions light up and look for it at the marked destination.'
           : 'Compare the instruction that lights up with the node the piece reaches at that step.';
+      const rationaleFacts: OriginChoiceFacts = { strategy, origin: center(layout.nodes[node]!), target: center(layout.nodes[target]!),
+        instructions: layout.word.length, placed: !!local.pending, word: layout.word,
+        ruleCounts: [...new Set(layout.word)].map(symbol => ({ symbol, count: applicableRules(local.rules[symbol] ?? []).length })),
+        rules: Object.fromEntries([...new Set(layout.word)].map(symbol => [symbol, applicableRules(local.rules[symbol] ?? [])])),
+        measuredPorts: local.measuredPorts,
+        attempted: local.attempted, ...(probe ? { probe } : {}), ...(novel ? { novel } : {}),
+        ...(effect ? { repeat: { nodes: effect.repeat, blocked: effect.blocked, ...effect.selection } } : {}),
+        ...(neighbor ? { neighbor: { repellers: neighbor.repellers, arrivals: neighbor.arrivals, ...neighbor.selection } } : {}),
+        ...(local.reflectedDirection === undefined ? {} : { reflectedDirection: local.reflectedDirection }) };
       return { status: 'proposed', kind: family, actions, strategy, layout, local, node, target, solving, fills, needId: need.id,
         ...(effect ? { effect } : {}), ...(neighbor ? { neighbor } : {}),
-        steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}), resolutionExplanation: { why, expected } }],
+        steps: [{ action: command, expected_after: null, ...(binding ? { point_binding: binding } : {}),
+          resolutionExplanation: { why, expected, evidence, choice: programOriginRationale(rationaleFacts, evidence) } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Find where the displayed program can start and reach the marked destination',
           mode: solving ? 'solving' : 'exploration', situation: label, agenda: entries, evidence,

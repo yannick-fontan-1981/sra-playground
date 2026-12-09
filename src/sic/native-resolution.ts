@@ -2,6 +2,7 @@ import { boardPixelLocation, publicActionLabels as actions } from './public-comm
 import { readControlHoldingClaim, type ControlHoldingClaim } from '../logos-engine/v6-control-language.ts';
 import { experimentEffects, readExperimentReturn, type ExperimentEffect, type ExperimentReturn } from './experiment-grammar.ts';
 import { maximumResolutionExplanationLength } from './plan-step.ts';
+import { captureChoiceRationale, type CapturedChoiceRationale } from './choice-rationale.ts';
 import { cropReturn } from '../logos-engine/v6-public-return-visuals.ts';
 import type { StrategyObjective } from './native-plan-receipt.ts';
 import { missingControlNeed, missingControlStrategy, type MissingControlWitness } from './missing-control-strategy.ts';
@@ -177,9 +178,11 @@ export interface ResolutionEvidenceSource {
   readonly observationRef?: string;
   readonly primary?: true;
   readonly supportsReturn?: true;
+  readonly beforeAction?: number;
 }
 
 export interface ResolutionEvidence {
+  readonly choice?: CapturedChoiceRationale;
   readonly experiment?: { readonly id: string; readonly phase: 'preparation' | 'test';
     readonly effect?: ExperimentEffect; readonly verifiedAccess?: true;
     readonly transferred?: readonly import('./experiment-grammar.ts').ExperimentFact[]; readonly retest?: string };
@@ -483,9 +486,11 @@ export function readRecordedResolutionReturns(agent: {
   });
 }
 
-function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observedRef, index }: {
+function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observedRef, index, choiceAt, continuation }: {
   proposal: TraceRecord; planReceipt: TraceRecord | null | undefined; scope: string; sequence: number;
   observedRef: unknown; index: number | null;
+  choiceAt?: CapturedChoiceRationale['capturedAt'];
+  continuation?: CapturedChoiceRationale['continuation'];
 }): ResolutionEvidence {
   const question = record(proposal.question);
   const template = record(proposal.bundle_template);
@@ -499,6 +504,7 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
     && (item.id === strategy || item.id === frontier?.strategy));
   const step = index === null || !Array.isArray(proposal.steps) ? null : record(proposal.steps[index]);
   const explanation = record(step?.resolutionExplanation);
+  const choice = choiceAt ? captureChoiceRationale(explanation?.choice, choiceAt, continuation) : undefined;
   const purpose = label(explanation?.purpose) ?? label(question?.reason) ?? label(card?.situation) ?? label(template?.purpose);
   const why = explanationText(explanation?.why)
     ?? selected?.reason
@@ -542,6 +548,12 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
   };
   const transferred = transferClaims.filter(fact => earlier(fact.evidence));
   const observations = new Map<string, NonNullable<ReturnType<typeof earlier>>>();
+  // Choice evidence is complete, including the initial board. Legacy evidence
+  // keeps its display limits; decision certificates never lose cited sources.
+  for (const ref of [...(choice?.evidence ?? []), ...(choice?.continuation ? [choice.continuation.observationRef] : [])]) {
+    const source = observation(ref);
+    if (source && source.revision >= 1 && source.revision <= currentRevision) observations.set(ref, source);
+  }
   const primaryRefs = explanation?.primaryEvidence;
   const primary = new Map<string, NonNullable<ReturnType<typeof earlier>>>();
   if (explanation?.citeDecisionBoard === true) {
@@ -605,6 +617,7 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
   const id = label(planReceipt?.id);
   const comparedInputs = readAgenda(explanation?.alternatives, (name): name is string => typeof name === 'string' && name.length > 0);
   return {
+    ...(choice ? { choice } : {}),
     ...(purpose ? { purpose } : {}), ...(why ? { why } : {}), ...(expected ? { expected } : {}),
     ...(experimentId && (phase === 'preparation' || phase === 'test') ? { experiment: { id: experimentId, phase,
       effect: experimentEffects.find(effect => effect === experiment?.effect),
@@ -624,7 +637,7 @@ function readResolutionEvidence({ proposal, planReceipt, scope, sequence, observ
       ...primary.values(),
       ...[...observations.values()].filter(source => !primary.has(source.observationRef))
         .sort((first, second) => second.revision - first.revision),
-    ].slice(0, 8)
+    ].slice(0, choice ? undefined : 8)
       .map(({ level, observationRef }) => ({ level, action: null, observationRef,
         ...(primary.has(observationRef) ? { primary: true as const } : {}) })),
     alternatives: [...comparedInputs, ...agenda].filter(item => item.result !== 'selected').map(item => ({
@@ -691,8 +704,20 @@ export function readNativeResolution(agent: {
     event?.kind === 'sic_native_plan' && event.family === family
     && typeof event.observationRef === 'string' && event.observationRef.startsWith(`${scope}${agent.level}:`))
     : result?.sic_plan ? entries.find(event => event?.kind === 'sic_native_plan' && event.id === result.sic_plan) : null;
+  const decisionIndex = natural(guard?.index);
+  const decisionObservationRef = label(guard?.observation_ref)
+    ?? (decisionIndex === 0 ? label(binding?.observation_ref) : label(result?.observation_ref));
+  const preceding = decisionIndex !== null && decisionIndex > 0 && result?.family === family
+    && result.index === decisionIndex - 1 && result.sic_plan === planReceipt?.id
+    && result.matched !== false && result.seal_prefix === false && typeof result.reason === 'string'
+    && typeof result.observation_ref === 'string' && typeof guard?.reason === 'string'
+    ? { action: natural(result.action) ?? agent.sequence, observationRef: result.observation_ref,
+      matched: result.matched === true ? true : null, reason: result.reason, guard: guard.reason } : undefined;
+  const choiceAt = decisionIndex !== null && decisionObservationRef
+    ? { observationRef: decisionObservationRef, sequence: agent.sequence, level: agent.level, stepIndex: decisionIndex } : undefined;
   const resolutionEvidence = pending && proposal && guard ? readResolutionEvidence({
     proposal, planReceipt, scope, sequence: agent.sequence, observedRef: result?.observation_ref, index: natural(guard.index),
+    choiceAt, continuation: preceding,
   }) : undefined;
   const receiptFamily = label(planReceipt?.family), receiptSize = natural(planReceipt?.planned);
   const releasedPlan = receiptFamily && receiptSize ? { family: receiptFamily, planned: receiptSize, objective: label(planReceipt?.objective) } : undefined;

@@ -2930,7 +2930,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       }
       const planText = showField(row, 'Plan', reasoning?.goal);
       const why = showField(row, 'Why', reasoning?.why);
-      if (phase.rationale && !why && full) showMetadata(row, 'Why', 'Structured choice rationale unavailable');
+      if (!why && full) showMetadata(row, 'Why', 'Structured choice rationale unavailable');
       const expected = utterance(reasoning?.expected);
       const candidates = phase.controlHoldingClaim
         ? [controlHoldingClause(phase.controlHoldingClaim), ...resultClauses(phase)] : resultClauses(phase);
@@ -3017,16 +3017,19 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
           caption.className = 'sic-resolution-field';
           caption.textContent = name;
           line.append(caption, ' ');
-          refs.forEach(({ action, level: sourceLevel }, index) => {
+          refs.forEach(({ action, level: sourceLevel, beforeAction, observationRef }, index) => {
             if (index) line.append(' · ');
-            const label = action === null ? 'Board observation in level ' + sourceLevel
+            const label = beforeAction !== undefined ? 'Board before action ' + beforeAction + (sourceLevel !== level.level ? ' · level ' + sourceLevel : '')
+              : action === null ? 'Board observation in level ' + sourceLevel
               : sourceLevel === level.level ? 'Action ' + action : 'Level ' + sourceLevel + ', action ' + action;
-            if (action !== null && levels.some(item => item.level === sourceLevel && item.timeline.some(step => step.action === action))) {
+            const targetAction = beforeAction ?? action;
+            if (targetAction !== null && levels.some(item => item.level === sourceLevel && item.timeline.some(step => step.action === targetAction))) {
               const link = document.createElement('button');
               link.type = 'button';
               link.className = 'sic-resolution-evidence-link';
               link.textContent = label;
-              link.addEventListener('click', () => openAction(action, sourceLevel));
+              link.addEventListener('click', () => openAction(targetAction, sourceLevel));
+              if (observationRef) link.title = observationRef;
               line.append(link);
             } else line.append(label);
           });

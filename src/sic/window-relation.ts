@@ -9,6 +9,7 @@ import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseInteraction, interactionModule } from './observed-interaction-card.ts';
 import { colorName } from './contact-discoveries.ts';
 import type { AgendaEntry } from './strategy-agenda.ts';
+import { fieldChoiceRationale } from './choice-field-rationale.ts';
 import { actionFootprint, binaryChanges, binaryEffectClass, followsBinaryEffect, readBinaryField, solveBinaryField,
   type BinaryField, type FieldChange } from './binary-field-effects.ts';
 
@@ -235,7 +236,8 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
         const region = boardCell([left, top]);
         const palette = observation.palette ?? [];
         if (target.binary) {
-          return { evidence, why: target.expected === null
+          return { evidence, choice: fieldChoiceRationale({ ...target, allowed: [], excludesActual: false,
+            samples: [], alternatives: [], evidence }), why: target.expected === null
             ? `The marking at ${region} suggests a control. SIC needs to verify which cells it changes to decide whether it can make the field match the examples.`
             : `The repair uses the measured effect of the control at ${region} to make the field match the examples.`,
           expected: `Check for predicted color changes at ${fieldChanges(target.binary.changes, palette)}. The rest of the field should stay as it was.` };
@@ -272,7 +274,12 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
           : ' SIC still needs to measure the effect of the click.';
         const confirmed = ` Clicks at ${samples.length} distinct cells changed ${color} to ${colorName(target.expected ?? target.actual, palette)}.`
           + (target.intermediate ? ' That gives an intermediate color on the way to a match.' : ' The examples allow that color here.');
-        return { evidence: [...new Set([...evidence, ...samples.flatMap(sample => sample.ref ? [sample.ref] : [])])],
+        const choiceEvidence = [...new Set([...evidence, ...samples.flatMap(sample => sample.ref ? [sample.ref] : [])])];
+        return { evidence: choiceEvidence,
+          choice: fieldChoiceRationale({ ...target, allowed: allowed ?? [], excludesActual: constraint?.ne.has(target.actual) ?? false,
+            samples, alternatives: remainingCells.filter(other => other !== target && !other.binary
+              && (other.expected === null) === (target.expected === null)).map(other => ({ address: other.address, sources: other.sourcePoints.length })),
+            evidence: choiceEvidence }),
           ...(refOfLastSample ? { primaryEvidence: refOfLastSample } : {}),
           why: mismatch + difference + order + (target.expected === null ? pending : confirmed), alternatives,
           expected: target.expected === null ? 'Measure the new cell value and check whether the other cells stay in place.'

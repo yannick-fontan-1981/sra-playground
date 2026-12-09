@@ -4,6 +4,7 @@ import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.t
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
+import { parallelPrefixRationale } from './choice-program-rationales.ts';
 
 export const parallelSymbolPrefixesId = 'sic_verify_parallel_symbol_prefixes';
 
@@ -96,7 +97,7 @@ function predictedRanks(rows: Strip[], glyph: string): { next: number[]; affecte
 
 // A command can advance several strips. Until the contrary is observed,
 // require a path that still works if every conflicting open prefix is lost.
-function nextCommand(rows: Strip[], learned: Retained, inputs: readonly NativeCommand[], remaining: number): NativeCommand | null {
+function nextCommand(rows: Strip[], learned: Retained, inputs: readonly NativeCommand[], remaining: number) {
   const covered = inputs.filter(command => learned.commands[command.action_ref]);
   const glyphs = new Set(covered.map(command => learned.commands[command.action_ref]!.glyph));
   if (rows.some(({ cells }) => cells.some(cell => !glyphs.has(cell.value)))) return null;
@@ -104,7 +105,7 @@ function nextCommand(rows: Strip[], learned: Retained, inputs: readonly NativeCo
   const queue: { ranks: number[]; first: NativeCommand | null; distance: number }[] = [{ ranks, first: null, distance: 0 }];
   const seen = new Set([ranks.join(',')]);
   for (const item of queue) {
-    if (same(item.ranks, spans)) return item.first;
+    if (same(item.ranks, spans)) return item.first ? { command: item.first, routeLength: item.distance, exploredStates: seen.size } : null;
     if (item.distance >= remaining || queue.length >= 4096) continue;
     const view = rows.map(({ cells }, i) => ({ cells, rank: item.ranks[i]! }));
     for (const command of covered) {
@@ -174,11 +175,16 @@ export function projectRecalledPrefixes(memory: SymbolPrefixAcquisition, observa
   const panels = previous?.panels ?? strips(observation);
   if (panels.length < 2 || panels.length > 4) return null;
   const view = readStrips(rows, panels, layout);
-  const command = view && nextCommand(view, layout, inputs, remaining);
-  if (!view || !command) return null;
+  const selection = view && nextCommand(view, layout, inputs, remaining);
+  if (!view || !selection) return null;
+  const { command } = selection;
   const proof = layout.commands[command.action_ref]!, { next: projected, affected } = predictedRanks(view, proof.glyph);
   const local = previous ?? { epoch: observation.level_epoch, panels, refs: [], stopped: false };
   return { command, layout, local, affected, projected, previous: view.map(({ rank }) => rank),
+    choiceFacts: { command: command.action_ref, glyph: proof.glyph, previous: view.map(({ rank }) => rank), projected,
+      lengths: view.map(({ cells }) => cells.length), affected,
+      resets: view.filter(({ rank }, i) => rank > 0 && projected[i] === 0).length,
+      routeLength: selection.routeLength, exploredStates: selection.exploredStates, available: inputs.map(input => input.action_ref) },
     box: view[affected[0]!]!.cells[view[affected[0]!]!.rank]!.box, evidence: [proof.ref, layout.boundary, ...local.refs],
     novelty: !previous };
 }
@@ -209,8 +215,9 @@ export function createSicVerifyParallelSymbolPrefixes(): NativeFamily<Proposal> 
       if (panels.length < 2 || panels.length > 4 || prior?.stopped) return null;
       const view = readStrips(rows, panels, layout);
       if (!view) return null;
-      const command = nextCommand(view, layout, inputs, remaining);
-      if (!command) return null;
+      const selection = nextCommand(view, layout, inputs, remaining);
+      if (!selection) return null;
+      const { command } = selection;
       const proof = layout.commands[command.action_ref]!, { next: projected, affected } = predictedRanks(view, proof.glyph);
       const local = prior ?? { epoch: observation.level_epoch, panels, refs: [], stopped: false };
       const ref = observation.observation_ref;
@@ -236,6 +243,10 @@ export function createSicVerifyParallelSymbolPrefixes(): NativeFamily<Proposal> 
           ? `The plan still completes all rows if ${resets === 1 ? 'the conflicting row loses its progress' : `${resets} conflicting rows lose their progress`}.`
           : 'The plan can keep the progress already made in the other rows.'}`,
         expected: `Check that ${affected.length === 1 ? 'this row advances' : 'these rows advance'} by one symbol and compare the positions in the other rows.`,
+        evidence, choice: parallelPrefixRationale({ command: command.action_ref, glyph: proof.glyph, previous, projected,
+          lengths: view.map(({ cells }) => cells.length), affected, resets,
+          routeLength: selection.routeLength, exploredStates: selection.exploredStates,
+          available: inputs.map(input => input.action_ref) }, evidence),
       };
       return { status: 'proposed', kind: parallelSymbolPrefixesId, local, needId: need.id, actions, layout, affected, projected,
         previous, steps: [{ action: command, expected_after: projected, resolutionExplanation }],

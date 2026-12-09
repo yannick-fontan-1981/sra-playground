@@ -10,6 +10,7 @@ import { choosePreparedConfiguration, preparedConfigurationFacts, preparedConfig
 import { bindExamples, codeInstructionEffect, readDemonstration, type CodeExample } from './code-demonstration.ts';
 import { observeProgramHazard, type ProgramHazard } from './program-timing.ts';
 import { boardPixelLocation } from './public-command-label.ts';
+import { codeProgramRationale, type CodeProgramFacts } from './choice-program-rationales.ts';
 
 export const codeRouteId = 'sic_code_route';
 export const verifyProgramConfigurationId = 'sic_verify_program_configuration';
@@ -133,6 +134,8 @@ function programMeasurement(local: State, program: CodeWord[], evidence: string[
   demonstration?: DemonstratorTest) {
   if (demonstration) {
     const { example, index, rows, mainUntried } = demonstration;
+    const visible = codeBits(rows, local.scene, example.columns);
+    const words = visible ? distinctInstructions(visible) : [];
     const alternatives = (local.scene.examples ?? []).flatMap((candidate, candidateIndex) =>
       candidateIndex <= index || local.examplesTried?.includes(candidateIndex) ? [] : [{
         id: `Run demonstrator ${candidateIndex + 1}`, applicability: 'applicable', result: 'lower_priority',
@@ -145,6 +148,9 @@ function programMeasurement(local: State, program: CodeWord[], evidence: string[
       why: `Demonstrator ${index + 1} is the first untried example in the visible order. ${pendingDemonstratorEffect(local, example, rows)}`,
       expected: 'Compare the example piece before and after each highlighted instruction. Check that the main piece and its settings stay fixed.',
       evidence,
+      choice: codeProgramRationale({ phase: 'demonstrator', columns: example.columns.length, program: words,
+        unknown: unknownEffects(local, words), exampleIndex: index, mainUntried,
+        untriedExamples: (local.scene.examples ?? []).flatMap((_, i) => local.examplesTried?.includes(i) ? [] : [i]) }, evidence),
       ...(alternatives.length ? { alternatives } : {}),
     };
   }
@@ -158,6 +164,8 @@ function programMeasurement(local: State, program: CodeWord[], evidence: string[
     why: `The marks are grouped into ${columns.length} columns. SIC presses the larger control below them at ${boardPixelLocation(...center(runControl))} to measure what the current sequence does before editing it. ${identifies}`.trim(),
     expected: 'Watch the piece as each column is highlighted. A stage can move it, change its shape or keep it in place.',
     evidence,
+    choice: codeProgramRationale({ phase: 'measure', columns: columns.length,
+      program: program.map(word => String(decodeCodeWord(word))), unknown }, evidence),
     boardFocus: [{ label: 'First column of settings', box: encloseReturnRegions(firstColumn[0]!, firstColumn.slice(1)) },
       { label: 'Larger control below the columns', box: runControl }],
     retainDecisionBoard: true,
@@ -166,10 +174,16 @@ function programMeasurement(local: State, program: CodeWord[], evidence: string[
 
 function programExplanation(local: State, wanted: CodeWord[] | null, restart: NativePoint | undefined,
   column: number, bit: number, program: CodeWord[], evidence: string[],
-  demonstration?: DemonstratorTest) {
+  demonstration?: DemonstratorTest, projected = false, routeSelection?: CodeProgramFacts['routeSelection']) {
   if (demonstration || !wanted) return programMeasurement(local, program, evidence, demonstration);
   const destination = restart ? 'the marked continuation tile' : local.scene.goalPose ? 'the receptacle with matching size, orientation and color' : 'the visible target';
   const timing = local.hazard ? ' The route also avoids the cells blocked at the measured stages.' : '';
+  const common: Omit<CodeProgramFacts, 'phase'> = { columns: local.scene.columns.length,
+    program: program.map(word => String(decodeCodeWord(word))), wanted: wanted.map(word => String(decodeCodeWord(word))),
+    unknown: unknownEffects(local, distinctInstructions(wanted)), target: local.scene.goal, restart, projected, routeSelection,
+    effects: distinctInstructions(wanted).flatMap(word => local.effects[word] ? [{ word, ...local.effects[word]! }] : []),
+    ...(local.scene.goalPose ? { goalPose: { scale: local.scene.goalPose.scale, rotation: local.scene.goalPose.rotation, hue: local.scene.goalPose.hue } } : {}),
+    ...(local.hazard ? { hazard: local.hazard } : {}) };
   if (column >= 0) {
     const word = String(decodeCodeWord(wanted[column]!));
     const effect = local.effects[word];
@@ -192,6 +206,8 @@ function programExplanation(local: State, wanted: CodeWord[] | null, restart: Na
         + `The first difference is at ${boardPixelLocation(...center(selected))}. This setting is ${next === 'on' ? 'off' : 'on'}.${timing}`,
       expected: `Setting ${bit + 1} from the top turns ${next} in instruction ${column + 1}. The other settings and the piece stay in place.`,
       evidence, ...(effect?.ref || local.wait?.word === word ? { primaryEvidence: effect?.ref ?? local.wait?.ref } : {}),
+      choice: codeProgramRationale({ ...common, phase: 'edit', column, bit, remainingEdits: count,
+        nextOn: next === 'on', selected: center(selected), effect, waiting: local.wait?.word === word }, evidence),
       boardFocus: [{ label: 'Setting to change', box: selected }],
       retainDecisionBoard: true,
       alternatives: [...otherEdits.slice(0, 3), { id: 'Run the current main program', applicability: 'inapplicable', result: 'skipped',
@@ -206,6 +222,7 @@ function programExplanation(local: State, wanted: CodeWord[] | null, restart: Na
     purpose: restart ? 'Run the program to the marked continuation tile' : 'Run the prepared route',
     why: `The switches now match the selected route. SIC runs it because the measured instructions predict a path to ${destination}.${timing}`,
     expected: forecast + check, evidence,
+    choice: codeProgramRationale({ ...common, phase: 'run' }, evidence),
   };
 }
 
@@ -287,7 +304,8 @@ function programViaRestart(scene: Scene, start: Pose, words: CodeWord[], effects
   }
   const path = programPaths(scene, start, words, motion, timing).filter(path => !same(path.at, start.at) && distances.has(path.at.join(',')))
     .sort((a, b) => distances.get(a.at.join(','))! - distances.get(b.at.join(','))! || a.edits - b.edits)[0];
-  return path ? { words: path.words, ...(same(path.at, scene.goal) ? {} : { restart: path.at }) } : null;
+  return path ? { words: path.words, remainingRuns: distances.get(path.at.join(','))! + 1, edits: path.edits,
+    ...(same(path.at, scene.goal) ? {} : { restart: path.at }) } : null;
 }
 
 function observedInstructions(proposal: Proposal, frames: readonly NativeRows[]) {
@@ -363,6 +381,10 @@ export function createSicVerifyProgramConfiguration(family = verifyProgramConfig
         if (!direct) staged = programViaRestart(scene, start, program, local.effects, local.refusedRestarts ?? [], timedWait);
       }
       const wanted = direct ?? staged?.words ?? null, restart = staged?.restart;
+      const routeSelection: CodeProgramFacts['routeSelection'] = wanted ? direct
+        ? { kind: 'fewest_edits', edits: wanted.reduce<number>((total, word, i) => total
+          + (decodeCodeWord(word) ^ decodeCodeWord(program[i]!)).toString(2).replaceAll('0', '').length, 0) }
+        : { kind: 'fewest_runs_then_edits', edits: staged!.edits, remainingRuns: staged!.remainingRuns } : undefined;
       const column = wanted ? program.findIndex((word, index) => !same(word, wanted[index])) : -1;
       const change = wanted && column >= 0 ? decodeCodeWord(program[column]!) ^ decodeCodeWord(wanted[column]!) : 0n;
       const weights = scene.columns[0]!.map((_, i, bits) => 1n << BigInt(bits.length - i - 1));
@@ -404,7 +426,7 @@ export function createSicVerifyProgramConfiguration(family = verifyProgramConfig
       const pointBinding = await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence });
       const steps = [{ action: command, expected_after: edit, point_binding: pointBinding,
         resolutionExplanation: programExplanation(local, wanted, restart, column, bit, program, evidence,
-          example ? { example, index: exampleIndex, rows, mainUntried: untried } : undefined) }];
+          example ? { example, index: exampleIndex, rows, mainUntried: untried } : undefined, false, routeSelection) }];
       const edits: ProgramLeg[] = [{ program, edit, run, ...(restart && !edit ? { restart } : {}) }];
       if (reuseEdit && edit && wanted) {
         let current = edit;
@@ -420,7 +442,7 @@ export function createSicVerifyProgramConfiguration(family = verifyProgramConfig
           const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence });
           edits.push({ program: current, edit: next, run, ...(restart && !next ? { restart } : {}) });
           steps.push({ action: command, expected_after: next, point_binding: witness,
-            resolutionExplanation: programExplanation(local, wanted, restart, column, bit, current, evidence) });
+            resolutionExplanation: programExplanation(local, wanted, restart, column, bit, current, evidence, undefined, true, routeSelection) });
           actions.push(command);
           if (!next) break;
           current = next;

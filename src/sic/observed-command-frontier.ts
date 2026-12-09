@@ -4,6 +4,7 @@ type Transition = { action: string; destination: string | null; evidence: string
 export type ObservedCommandGraph = Record<string, Transition[]>;
 export interface ObservedCommandChoice {
   readonly probe: string;
+  readonly evidence?: readonly string[];
   readonly alternative?: string;
   readonly criterion: 'only' | 'deferred' | 'fewer_returns' | 'encounter_order';
   readonly witnessedReturns: number;
@@ -76,7 +77,8 @@ export function observedCommandFrontier(graph: ObservedCommandGraph, current: st
     const witnessedReturns = attempts.get(best.probe) ?? 0;
     const alternativeReturns = alternative ? attempts.get(alternative) ?? 0 : 0;
     const nearestAlternatives = ranked.slice(0, 3).map(action => ({ action, returns: attempts.get(action) ?? 0, deferred: action === deferProbe }));
-    reportChoice({ probe: best.probe, alternative, witnessedReturns, alternativeReturns, otherInputs: ranked.length, nearestAlternatives,
+    const evidence = Object.values(graph).flatMap(edges => edges.filter(edge => edge.action === best!.probe || edge.action === alternative).map(edge => edge.evidence));
+    reportChoice({ probe: best.probe, alternative, witnessedReturns, alternativeReturns, otherInputs: ranked.length, nearestAlternatives, evidence,
       criterion: !alternative ? 'only' : alternative === deferProbe ? 'deferred'
         : witnessedReturns < alternativeReturns ? 'fewer_returns' : 'encounter_order' });
   }

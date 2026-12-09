@@ -12,6 +12,34 @@ const nouns = {
   observation: 'observation', arrangement: 'arrangement', access: 'access', plan: 'plan', test: 'test',
   action: 'action', limit: 'limit', contact: 'contact', response: 'response',
   appearance: 'appearance', obstacle: 'obstacle', cell: 'cell', connection: 'connection', exit: 'exit',
+  answer: 'answer', candidate: 'candidate', card: 'card', color: 'color', drop: 'drop', example: 'example',
+  feedback: 'feedback', group: 'group', inputValue: 'input', label: 'label', layout: 'layout', line: 'line',
+  model: 'model', opening: 'opening', operand: 'operand', opponent: 'opponent', orientation: 'orientation',
+  outline: 'outline', piece: 'piece', placement: 'placement', point: 'point', recipe: 'recipe', reply: 'reply',
+  request: 'request', rotation: 'rotation', rule: 'rule', scan: 'scan', score: 'score', search: 'search',
+  shape: 'shape', slot: 'slot', stock: 'stock', submission: 'submission', symbol: 'symbol', tile: 'tile',
+  turn: 'turn', width: 'width', height: 'height', center: 'center', count: 'count', spacing: 'spacing',
+  completion: 'completion', comparison: 'comparison', order: 'order', prefix: 'prefix', fill: 'fill',
+  guide: 'guide', operation: 'operation', selection: 'selection', click: 'click', match: 'match',
+  density: 'density', hypothesis: 'hypothesis', option: 'option', knowledge: 'knowledge',
+  column: 'column', row: 'row', alignment: 'alignment',
+  receiver: 'receiver', capacity: 'capacity', filter: 'filter', capture: 'capture', pigment: 'pigment',
+  swatch: 'swatch', pocket: 'pocket', setting: 'setting', distance: 'distance', cost: 'cost', signal: 'signal',
+  terminal: 'terminal', timing: 'timing', delay: 'delay', launch: 'launch', profile: 'profile', tool: 'tool',
+  material: 'material', worker: 'worker', activity: 'activity', delivery: 'delivery', reference: 'reference',
+  surface: 'surface', mismatch: 'mismatch', fit: 'fit', partition: 'partition', neighbor: 'neighbor',
+  boardOrder: 'column-then-row order', rewrite: 'cell rewrite',
+  length: 'length', tube: 'tube', layer: 'layer', contribution: 'contribution', span: 'span',
+  foundation: 'foundation', load: 'load', bearing: 'bearing', face: 'face', branch: 'branch', seed: 'seed',
+  pole: 'pole', network: 'network', size: 'size', instruction: 'instruction', program: 'program',
+  node: 'node', band: 'band', origin: 'origin', stack: 'stack', edit: 'edit', stage: 'stage',
+  support: 'support', run: 'run', variant: 'variant', interruption: 'interruption',
+  arrival: 'arrival', change: 'change', occurrence: 'occurrence', frame: 'frame', clear: 'clear',
+  displacement: 'displacement', assignment: 'assignment', overlap: 'overlap', movement: 'movement',
+  release: 'release', schedule: 'schedule', pause: 'pause', work: 'work', choice: 'choice',
+  move: 'move', reduction: 'reduction', forecast: 'forecast', site: 'site',
+  extension: 'extension', pair: 'pair', panel: 'panel',
+  role: 'role', measurement: 'measurement', grid: 'grid', direction: 'direction', resize: 'resize', approach: 'approach',
 } as const;
 
 const verbs = {
@@ -43,12 +71,54 @@ const verbs = {
   revise: ['revise', 'revises', 'revised'],
   stop: ['stop', 'stops', 'stopped'], restore: ['restore', 'restores', 'restored'],
   verify: ['verify', 'verifies', 'verified'], show: ['show', 'shows', 'showed'],
+  agree: ['agree', 'agrees', 'agreed'], classify: ['classify', 'classifies', 'classified'],
+  differ: ['differ', 'differs', 'differed'], fill: ['fill', 'fills', 'filled'], fit: ['fit', 'fits', 'fit'],
+  have: ['have', 'has', 'had'], minimize: ['minimize', 'minimizes', 'minimized'],
+  predict: ['predict', 'predicts', 'predicted'], prevent: ['prevent', 'prevents', 'prevented'],
+  produce: ['produce', 'produces', 'produced'], rotate: ['rotate', 'rotates', 'rotated'],
+  satisfy: ['satisfy', 'satisfies', 'satisfied'], supply: ['supply', 'supplies', 'supplied'],
+  preserve: ['preserve', 'preserves', 'preserved'], reduce: ['reduce', 'reduces', 'reduced'],
+  contain: ['contain', 'contains', 'contained'], divide: ['divide', 'divides', 'divided'],
+  eliminate: ['eliminate', 'eliminates', 'eliminated'],
+  align: ['align', 'aligns', 'aligned'],
+  find: ['find', 'finds', 'found'],
+  cover: ['cover', 'covers', 'covered'], paint: ['paint', 'paints', 'painted'],
+  toggle: ['toggle', 'toggles', 'toggled'], clear: ['clear', 'clears', 'cleared'],
+  deliver: ['deliver', 'delivers', 'delivered'], synchronize: ['synchronize', 'synchronizes', 'synchronized'],
+  reverse: ['reverse', 'reverses', 'reversed'], insert: ['insert', 'inserts', 'inserted'],
+  activate: ['activate', 'activates', 'activated'],
+  extend: ['extend', 'extends', 'extended'], shorten: ['shorten', 'shortens', 'shortened'],
+  narrow: ['narrow', 'narrows', 'narrowed'], resize: ['resize', 'resizes', 'resized'],
+  balance: ['balance', 'balances', 'balanced'], combine: ['combine', 'combines', 'combined'],
+  overlap: ['overlap', 'overlaps', 'overlapped'], cancel: ['cancel', 'cancels', 'cancelled'],
+  remove: ['remove', 'removes', 'removed'], redirect: ['redirect', 'redirects', 'redirected'],
+  return: ['return', 'returns', 'returned'],
+  remain: ['remain', 'remains', 'remained'],
 } as const;
+
+const nounPlurals: Partial<Record<keyof typeof nouns, string>> = {
+  reply: 'replies', match: 'matches', hypothesis: 'hypotheses', access: 'accesses',
+  capacity: 'capacities', activity: 'activities', delivery: 'deliveries', swatch: 'swatches',
+  mismatch: 'mismatches', launch: 'launches', prefix: 'prefixes',
+};
+const pluralNoun = (head: keyof typeof nouns) => nounPlurals[head] ?? nouns[head] + 's';
 
 type Noun = keyof typeof nouns;
 type Modifier = 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'marked' | 'matching' | 'movable'
   | 'nearby' | 'open' | 'paired' | 'planned' | 'repeated' | 'reserved' | 'selected' | 'visible' | 'highlighted'
-  | 'both' | 'all' | 'upper-right' | 'verified' | 'earlier' | 'lost' | 'preparatory' | 'new' | 'unmeasured' | 'first' | 'projected';
+  | 'both' | 'all' | 'upper-right' | 'verified' | 'earlier' | 'lost' | 'preparatory' | 'new' | 'unmeasured' | 'first' | 'projected'
+  | 'available' | 'compatible' | 'connected' | 'distinctive' | 'empty' | 'filled' | 'fitted' | 'intermediate'
+  | 'measured' | 'missing' | 'modeled' | 'next' | 'other' | 'remaining' | 'same' | 'shortest' | 'supported'
+  | 'tested' | 'unchanged' | 'unmatched' | 'worst-case' | 'clockwise' | 'counterclockwise'
+  | 'upward' | 'rightward' | 'downward' | 'leftward' | 'quarter' | 'half' | 'central' | 'positional'
+  | 'observed' | 'individual' | 'alternating' | 'loaded' | 'later' | 'different' | 'untested' | 'known'
+  | 'smallest' | 'highest' | 'eligible' | 'leftmost' | 'uppermost' | 'unaddressed'
+  | 'nearest' | 'farthest' | 'least' | 'identical' | 'enclosed' | 'remote' | 'initial' | 'final' | 'unfilled'
+  | 'stationary' | 'horizontal' | 'vertical' | 'successful' | 'free' | 'distinct' | 'second'
+  | 'unselected' | 'lower' | 'upper' | 'longer' | 'shorter' | 'lateral' | 'exposed' | 'required'
+  | 'widest' | 'incoming' | 'opposite' | 'conflicting' | 'separate' | 'top' | 'total'
+  | 'changed' | 'shared' | 'transferred' | 'search' | 'reference' | 'unplaced' | 'assigned' | 'placed' | 'held' | 'prepared'
+  | 'current' | 'blocked' | 'neighboring' | 'edited' | 'controlled' | 'complete' | 'compared' | 'combined' | 'surplus';
 export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a'; modifier?: Modifier; plural?: true; ink?: number; of?: Term; location?: Term }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
   | { kind: 'reference'; unit: 'level' | 'frame' | 'action'; index: number }
@@ -60,17 +130,20 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a'; modifier?:
 type Action = {
   kind: 'action'; subject?: Term; verb: keyof typeof verbs; object?: Term;
   manner?: 'in place' | 'one cell' | 'elsewhere' | 'away';
-  state?: 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first';
+  state?: 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged';
   origin?: Term;
   instrument?: Term;
   location?: Term;
   extent?: Term;
   purpose?: Clause;
-  destination?: { preposition: 'at' | 'onto' | 'to' | 'from' | 'through' | 'beyond' | 'on' | 'with' | 'after' | 'before' | 'among'; term: Term };
+  destination?: { preposition: 'at' | 'onto' | 'to' | 'from' | 'through' | 'beyond' | 'on' | 'with' | 'after' | 'before' | 'among'
+    | 'by' | 'for' | 'without' | 'every' | 'within' | 'against' | 'under' | 'between' | 'around' | 'into' | 'toward'; term: Term };
   tense?: 'past' | 'present' | 'can' | 'may'; negative?: true;
 };
 
 export type Clause = Action
+  | { kind: 'sentences'; clauses: readonly Clause[] }
+  | { kind: 'comparison'; left: Term; relation: 'exceeds' | 'is less than' | 'equals' | 'is at most'; right: Term }
   | { kind: 'test'; prediction: Clause; certainty: 'whether' | 'that' }
   | { kind: 'link'; relation: 'because' | 'when' | 'while' | 'and' | 'or' | 'so' | 'to'; lead: Clause; follow: Clause };
 
@@ -87,6 +160,9 @@ export const action = (verb: Action['verb'], fields: Omit<Action, 'kind' | 'verb
 export const check = (prediction: Clause, certainty: 'whether' | 'that' = 'whether'): Clause => ({ kind: 'test', prediction, certainty });
 export const relate = (relation: Extract<Clause, { kind: 'link' }>['relation'], lead: Clause, follow: Clause): Clause =>
   ({ kind: 'link', relation, lead, follow });
+export const compareTerms = (left: Term, relation: Extract<Clause, { kind: 'comparison' }>['relation'], right: Term): Clause =>
+  ({ kind: 'comparison', left, relation, right });
+export const sentences = (...clauses: readonly Clause[]): Clause => ({ kind: 'sentences', clauses });
 
 export function renderTerm(value: Term, palette: readonly string[] = []): string {
   switch (value.kind) {
@@ -101,14 +177,14 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
     case 'count': {
       const quantity = value.count === value.total && value.count > 1 ? (value.count === 2 ? 'both' : `all ${value.count}`)
         : value.total === undefined ? String(value.count) : `${value.count} of ${value.total}`;
-      return [quantity, value.modifier, nouns[value.head] + (value.total !== undefined || value.count !== 1 ? 's' : ''), value.state].filter(Boolean).join(' ');
+      return [quantity, value.modifier, value.total !== undefined || value.count !== 1 ? pluralNoun(value.head) : nouns[value.head], value.state].filter(Boolean).join(' ');
     }
     case 'noun': {
       const ink = value.ink !== undefined && palette[value.ink] ? colorName(value.ink, palette) : undefined;
       const quantifier = value.modifier === 'both' || value.modifier === 'all';
       const earlyModifier = quantifier || value.modifier === 'brightest' || value.modifier === 'selected';
       const body = [earlyModifier ? value.modifier : undefined, ink, earlyModifier ? undefined : value.modifier,
-        nouns[value.head] + (value.plural || quantifier ? 's' : '')].filter(Boolean).join(' ');
+        value.plural || quantifier ? pluralNoun(value.head) : nouns[value.head]].filter(Boolean).join(' ');
       const article = value.article === 'a' && /^[aeiou]/i.test(body) ? 'an' : value.article;
       return [quantifier ? undefined : article, body, value.of && `of ${renderTerm(value.of, palette)}`, value.location && 'at ' + renderTerm(value.location, palette)].filter(Boolean).join(' ');
     }
@@ -121,6 +197,13 @@ function plural(value: Term | undefined): boolean {
 }
 
 export function renderClause(clause: Clause, palette: readonly string[] = []): string {
+  if (clause.kind === 'sentences') return clause.clauses.map(part => {
+    const text = renderClause(part, palette); return text.charAt(0).toUpperCase() + text.slice(1);
+  }).join('. ');
+  if (clause.kind === 'comparison') {
+    const relation = plural(clause.left) ? { exceeds: 'exceed', 'is less than': 'are less than', equals: 'equal', 'is at most': 'are at most' }[clause.relation] : clause.relation;
+    return `${renderTerm(clause.left, palette)} ${relation} ${renderTerm(clause.right, palette)}`;
+  }
   if (clause.kind === 'test') return `check ${clause.certainty} ${renderClause(clause.prediction, palette)}`;
   if (clause.kind === 'link') return `${renderClause(clause.lead, palette)} ${clause.relation} ${renderClause(clause.follow, palette)}`;
   const { subject, object, origin, destination, tense, negative, state, manner, instrument, location, extent, purpose } = clause;
@@ -153,9 +236,52 @@ function hasBoundTerm(term: Term, palette: readonly string[]): boolean {
 /** Counts values visible in the sentence. Choosing a fixed proposition from a return does not bind a term. */
 export function hasBoundWording(clause: Clause, palette: readonly string[] = []): boolean {
   switch (clause.kind) {
+    case 'sentences': return clause.clauses.some(part => hasBoundWording(part, palette));
+    case 'comparison': return hasBoundTerm(clause.left, palette) || hasBoundTerm(clause.right, palette);
     case 'test': return hasBoundWording(clause.prediction, palette);
     case 'link': return hasBoundWording(clause.lead, palette) || hasBoundWording(clause.follow, palette);
     case 'action': return [clause.subject, clause.object, clause.origin, clause.destination?.term, clause.instrument, clause.location, clause.extent]
       .some(term => term && hasBoundTerm(term, palette)) || Boolean(clause.purpose && hasBoundWording(clause.purpose, palette));
+  }
+}
+
+/** Runtime boundary for optional narrative metadata. No unknown predicate,
+ * missing argument, non-finite measurement or prose string is an AST. */
+export function isReasoningClause(value: unknown, depth = 0): value is Clause {
+  if (depth > 48 || !value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const clause = value as Record<string, unknown>;
+  const term = (value: unknown, n = depth + 1): value is Term => {
+    if (n > 48 || !value || typeof value !== 'object' || Array.isArray(value)) return false;
+    const t = value as Record<string, unknown>, finite = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
+    switch (t.kind) {
+      case 'noun': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head)
+        && (t.ink === undefined || finite(t.ink)) && (t.of === undefined || term(t.of, n + 1))
+        && (t.location === undefined || term(t.location, n + 1));
+      case 'input': return finite(t.command) && (t.point === undefined || Array.isArray(t.point) && t.point.length === 2 && t.point.every(finite));
+      case 'reference': return ['level', 'frame', 'action'].includes(String(t.unit)) && finite(t.index);
+      case 'site': return ['cell', 'pixel'].includes(String(t.unit)) && finite(t.column) && finite(t.row);
+      case 'count': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head) && finite(t.count)
+        && (t.total === undefined || finite(t.total));
+      case 'such': return ['SIC', 'it', 'its place', 'the same color', 'level completion'].includes(String(t.value));
+      case 'pair': return term(t.left, n + 1) && term(t.right, n + 1);
+      default: return false;
+    }
+  };
+  const child = (v: unknown) => isReasoningClause(v, depth + 1);
+  switch (clause.kind) {
+    case 'sentences': return Array.isArray(clause.clauses) && clause.clauses.length > 0 && clause.clauses.every(child);
+    case 'comparison': return ['exceeds', 'is less than', 'equals', 'is at most'].includes(String(clause.relation))
+      && term(clause.left) && term(clause.right);
+    case 'test': return ['whether', 'that'].includes(String(clause.certainty)) && child(clause.prediction);
+    case 'link': return ['because', 'when', 'while', 'and', 'or', 'so', 'to'].includes(String(clause.relation))
+      && child(clause.lead) && child(clause.follow);
+    case 'action': {
+      if (typeof clause.verb !== 'string' || !Object.hasOwn(verbs, clause.verb)) return false;
+      if (!['subject', 'object', 'origin', 'instrument', 'location', 'extent'].every(key => clause[key] === undefined || term(clause[key]))) return false;
+      const destination = clause.destination as Record<string, unknown> | undefined;
+      return (!destination || typeof destination.preposition === 'string' && term(destination.term))
+        && (clause.purpose === undefined || child(clause.purpose));
+    }
+    default: return false;
   }
 }

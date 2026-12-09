@@ -1579,6 +1579,7 @@ export class NativeV6Runtime implements NativeV6Backend {
     if (preserved && !preserved.admitted) before = { admitted: false, reason: preserved.reason };
     const point = await ObservedInputDomain.pointGuard(this.current, command, proposal.steps![index] as { point_binding?: LocusWitness });
     this.note({ kind: 'before_guard', family: family.id, index, admitted: before.admitted, reason: before.reason, point_bound: point,
+      observation_ref: this.observation.observation_ref,
       ...(before.native_binding_receipt ? { native_binding_receipt: before.native_binding_receipt } : {}) });
     this.check(execution);
     if (!before.admitted || !point || this.budgetReason()) {

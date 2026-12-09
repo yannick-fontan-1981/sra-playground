@@ -4,6 +4,7 @@ import { measureContactMotion, type ContactMotion } from './contact-motion.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { NativeResolution } from './native-resolution.ts';
 import { action, check, count, input, noun, pair, reference, relate, site, such, type Clause, type Term } from './reasoning-english.ts';
+import { choiceCommandGoal, choiceReasonClause } from './choice-rationale.ts';
 
 type Evidence = NonNullable<NativeResolution['resolutionEvidence']>;
 type NativeOutcome = NonNullable<NativeResolution['outcome']>;
@@ -13,7 +14,7 @@ export interface ResolutionReasoning {
   readonly goal: Clause;
   readonly why?: Clause;
   readonly expected?: Clause;
-  readonly finding: Clause;
+  readonly finding?: Clause;
   readonly decision?: 'continue' | 'end' | 'revise';
   readonly evidenceRef: string;
 }
@@ -29,6 +30,8 @@ const pixelSite = (point: readonly [number, number, ...number[]]) => site(point[
 export const completedLevel = (level: number) => action('complete', { subject: such('SIC'), object: reference('level', level), tense: 'past' });
 
 function address(clause: Clause, command: Term): Clause {
+  if (clause.kind === 'sentences') return { ...clause, clauses: clause.clauses.map(part => address(part, command)) };
+  if (clause.kind === 'comparison') return clause;
   if (clause.kind === 'test') return { ...clause, prediction: address(clause.prediction, command) };
   if (clause.kind === 'link') return { ...clause, lead: address(clause.lead, command) };
   return { ...clause, instrument: command };
@@ -276,6 +279,20 @@ function contextFinding(plan: NativeResolution | null, outcome: NativeOutcome) {
 }
 
 export function projectResolutionReasoning(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean,
+  boards?: { readonly before: NativeRows; readonly after: NativeRows }): ResolutionReasoning | undefined {
+  const legacy = projectLegacyResolutionReasoning(receipt, plan, won, boards);
+  const choice = plan?.resolutionEvidence?.choice;
+  if (!choice) return legacy;
+  const finding = legacy?.finding ?? observedBoardClause(receipt, won);
+  return {
+    goal: choice.goal ?? legacy?.goal ?? choiceCommandGoal(receipt.command, receipt.clickPosition),
+    why: choiceReasonClause(choice), expected: choice.expected ?? legacy?.expected,
+    finding, evidenceRef: receipt.nativeCheck?.observationRef ?? choice.capturedAt.observationRef,
+    ...(legacy?.decision ? { decision: legacy.decision } : {}),
+  };
+}
+
+function projectLegacyResolutionReasoning(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean,
   boards?: { readonly before: NativeRows; readonly after: NativeRows }): ResolutionReasoning | undefined {
   const observed = receipt.nativeCheck, scope = family(observed?.family ?? plan?.family);
   const evidenceRef = observed?.observationRef;

@@ -12,6 +12,7 @@ import { chooseObservedProgram, chooseRespondentProgram, learnObservedProgram, l
   type ProgramChoice, type ProgramEdit, type ProgramWitness, type RetainedProgram } from './observed-program-continuation.ts';
 import type { ProgramBody, RespondentContext, ScheduledProgramStep } from './respondent-program-planner.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
+import { collectionEditRationale, composedProgramRationale } from './choice-program-rationales.ts';
 
 export const markedCollectionId = 'sic_marked_collection';
 export const markedCollectionStrategies = {
@@ -295,9 +296,25 @@ async function programProposal(observation: NativeObservation, rows: NativeRows,
   const point = choice.region && [Number(choice.action.data.x), Number(choice.action.data.y)] as NativePoint;
   const pointBinding = point && await ObservedInputDomain.makeLocusWitness(observation, rows, point, { reason: label, evidence });
   const alternatives = programAlternatives(choice, witness, observation.available_action_refs);
+  const selectedMove = witness.model.moves.find((entry: { label: number }) => entry.label === choice.word[0]);
+  const nextRun = choice.scheduled?.findIndex(step => step.kind === 'execute') ?? -1;
+  const choiceRationale = composedProgramRationale({ kind: choice.kind, edit: !!choice.region,
+    word: choice.word, layersBefore: choice.sceneMembers.length, affectedStacks: choice.affected.length,
+    measuredMove: selectedMove?.vectors.length === 1 ? selectedMove.vectors[0] : undefined,
+    interaction: choice.word[0] === witness.model.interaction.label,
+    prepareReturnProbe: choice.prepareReturnProbe, respondentProbe: !!choice.respondentProbe,
+    ...(choice.contactTrial?.destination ? { contact: { destination: [
+      Math.floor((choice.contactTrial.destination[0] + choice.contactTrial.destination[2]) / 2),
+      Math.floor((choice.contactTrial.destination[1] + choice.contactTrial.destination[3]) / 2)], pending: choice.contactTrial.pending } } : {}),
+    markedTerrain: choice.markedTerrain?.length,
+    ...(choice.roundBase && choice.closedRound ? { round: { base: choice.roundBase, ...choice.closedRound } } : {}),
+    respondentForecasts: choice.respondents?.length, ...(nextRun >= 0 ? { editsBeforeRun: nextRun + 1 } : {}),
+    remainingLayers: choice.forecast?.map(stack => stack.remaining), cost: choice.searchCost, alternatives: choice.searchAlternatives,
+  }, evidence);
   return { status: 'proposed', kind: markedCollectionId, actions, strategy: choice.kind, expected: null, needId: need.id, followUp: choice,
     steps: [{ action: choice.action, expected_after: choice.respondents ?? choice.respondentProbe?.origin ?? null,
       resolutionExplanation: { why: choice.region ? editReason(choice, witness) : executeReason(choice), expected: programEffect(choice, false), evidence,
+        choice: choiceRationale,
         ...(alternatives.length ? { alternatives } : {}) },
       ...(pointBinding ? { point_binding: pointBinding } : {}) }],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -374,7 +391,11 @@ export function createSicMarkedCollection(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: markedCollectionId, actions, strategy, expected, needId: need.id, ...(editFocus ? { editFocus } : {}),
         steps: [{ action: command, expected_after: null, ...(pointBinding ? { point_binding: pointBinding } : {}),
           resolutionExplanation: { why, expected: expected ? `Check that the edited sequence contains ${layerCount(expected.length)} in the predicted colors.`
-            : 'Watch whether the edited elements act in sequence and whether the game confirms progress.', evidence } }],
+            : 'Watch whether the edited elements act in sequence and whether the game confirms progress.', evidence,
+            choice: collectionEditRationale({ strategy, layers: scene.members.map(part => part.color),
+              markedMember: member?.color, markedContribution: contribution?.color,
+              markedMembers: scene.marked_members.length, markedControls: scene.marked_controls.length,
+              command: command.action_ref, runControls: nonPoint.length, confirmedEdit: local.edit ?? undefined }, evidence) } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Find what changing the marked collection does', mode: 'exploration',
           situation: label, agenda: entries, evidence, members: scene.members.map(part => part.bbox), addressedRegion: edited?.bbox ?? null },

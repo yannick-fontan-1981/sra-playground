@@ -3,7 +3,8 @@ import { calculateFixedProgram } from '../logos-engine/v6-fixed-program-calculat
 export type ProgramVisit = { active: number | null; node: number | null };
 export type PortSamples = Record<string, [number, number][]>;
 export type PortAlternatives = (number | null)[][];
-export type NodeEffectPlan = { origin: number; blocked: number[]; repeat: number[] };
+export type NodeEffectPlan = { origin: number; blocked: number[]; repeat: number[];
+  selection?: { support: number; alternatives: { origin: number; support: number }[] } };
 type ProgramReturn = { samples: PortSamples; interruption: number | null };
 type Port = [string, string, string | null];
 const variantLimit = 32;
@@ -70,5 +71,6 @@ export function planNodeEffect(word: string[], fills: (number | null)[], common:
     }
   }
   const candidates = [...support].sort((a, b) => b[1] - a[1] || a[0] - b[0]);
-  return candidates.length ? { origin: candidates[0]![0], blocked, repeat } : null;
+  return candidates.length ? { origin: candidates[0]![0], blocked, repeat,
+    selection: { support: candidates[0]![1], alternatives: candidates.map(([origin, support]) => ({ origin, support })) } } : null;
 }

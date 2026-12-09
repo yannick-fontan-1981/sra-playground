@@ -11,6 +11,7 @@ import { chooseInteraction, interactionModule } from './observed-interaction-car
 import { advanceSymbolTransaction, consolidateSymbolWorkspace, nextSymbolStep, rebindSymbolWorkspace, rememberSymbolExample,
   verifySymbolStep, type SymbolExamples, type SymbolStep, type SymbolTransaction, type SymbolWorkspaceEvidence } from './observed-symbol-transactions.ts';
 import { chooseVisibleInstruction, visibleInstructionModule, visibleInstructionRules, type VisibleInstruction } from './visible-instruction-card.ts';
+import { symbolChoiceRationale } from './choice-family-rationales.ts';
 
 export const symbolContributionId = 'sic_follow_and_verify_visible_instruction';
 export const symbolContributionStrategies = {
@@ -223,7 +224,13 @@ export function createSicSymbolContribution(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: symbolContributionId, strategy, guide: focus, appearance,
         ...(transfer ? { transfer } : {}),
         actions, needId: need.id, steps: [{ action: command, expected_after: null, point_binding: binding,
-          resolutionExplanation: explainSymbolChoice(strategy, transfer, observation.palette ?? [], rows[y]?.[x]) }],
+          resolutionExplanation: { ...explainSymbolChoice(strategy, transfer, observation.palette ?? [], rows[y]?.[x]),
+            choice: symbolChoiceRationale({ instruction: strategy, transferred: !!transfer,
+              value: transfer?.step.value ?? rows[y]?.[x], target: [x, y],
+              recipeInput: transfer ? 'recipe' in transfer.step.job : undefined,
+              intermediate: transfer?.step.intermediate, measuredDiagram: facts,
+            }, evidence),
+          } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
