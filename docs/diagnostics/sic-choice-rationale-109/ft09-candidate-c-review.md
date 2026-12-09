@@ -37,8 +37,8 @@ At action 63, the lower-right white instruction requires the clicked yellow cell
 to match the green reference, while another pattern requires its neighboring
 cell to differ from green. The marked control has no retained confirmed grouped
 effect yet. The reason identifies both constraints; the expectation predicts the
-two-cell change and its neutral 12-to-12 mismatch count; the result checks the
-actual returned pixels. Action 64 reuses that acquired grouped effect and predicts
+two-cell change, whose captured facts preserve the 12-to-12 mismatch count; the
+result checks the actual returned pixels. Action 64 reuses that acquired grouped effect and predicts
 12-to-11 mismatches. The proof controls are labelled **View pattern proof · action
 63** and **View pattern proof · action 64** in the resolution timeline.
 

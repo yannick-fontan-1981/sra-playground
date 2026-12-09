@@ -22,6 +22,17 @@ Le rapport final est postérieur à `candidate-c-progress.md`. Il remplace son �
 - KA59 : cinq niveaux terminés, 153 actions. Premier écart avant la commande 154, début du niveau 6. Journal : `Native state requires explicit JSON values`.
 - Temps C : 7 427,770 secondes cumulées de rejeux ; pic de 19 lots ; 2 967,381 secondes du manifeste au contrôle final. Le run complet a duré environ 69 minutes avec préparation.
 
+## Point vérifié avant le gel D — 9 décembre, 14 h 30 UTC−3
+
+- **KA59 corrigé**, commit `086a51a80c6be971daae22907a41e1180c276cb3` : sept niveaux, 311 commandes et tous les retours publics identiques à la référence, budgets figés. L'erreur est un champ `choice: undefined` produit à l'action145 dans le préfixe142–153, puis rejeté par la sauvegarde après153. Ce n'est pas un refus de la commande154. La justification du détour est désormais calculée depuis la projection native retenue ; voir `ka59-first-divergence.md` et `ka59-local-acceptance.json`. Onze raisons de L7 restent à composer et ne sont pas déclarées qualifiées.
+- **FT09 rejoué sur source propre `c570fb3a5caaaf46a426182c676dadf97d4abff4`** : six niveaux, 75 commandes, tous les avant/après publics et préfixes identiques à C/référence. Les compteurs de progression sont recalculés dans le préfixe46–61 ; C conservait à tort17→16 aux actions47–61. Le paquet `ft09-next-source-acceptance.json` conserve les75 opérations. Neuf variantes L6, soit13actions, ont une revue séparée raison/attente/résultat. Les autres variantes restent à revoir.
+- La preuve FT09 s'ouvre depuis les actions globales **63 et64**. Elle indique que le choix du motif central provient de l'induction avant l'action1 et donne accès à cette origine. Elle ne présente pas le résultat d'une commande comme preuve préalable de sa prédiction.
+- Les récupérations conservent maintenant le retour public immédiat, la cible antérieure et la comparaison des pixels. Les cinq récupérations de C restent historiquement non qualifiées ; leur nouvelle attente/résultat doivent être relus sur le rejeu figé suivant.
+- **109 notes provisoires publiées** au commit `a7da0facc4a8a9278624e2c70240f6e6b8022d29`. Revue éditoriale de327opérations, corpus durable de517cas, moyenne non pondérée2,0/5. FT09 C3,2/5 et KA59 C1,7/5 ; les corrections D ne modifient pas rétroactivement ces notes. Barème et calcul : `explainability-rubric.md` et `candidate-c-explainability.md`.
+- Les trois canaux gardent indépendamment leur ancienne formulation en orange, avec `Prewritten explanation`, tant que leur admission manque. L'interface affiche les comptes qualifié/orange/absent, les récupérations incluses.
+- La compilation standard conserve les catalogues réellement présents et signale les deux catalogues planifiés encore absents (`review-root.json`, `review-architecture-b.json`), comme le registre de C. Le contrôle facultatif `--require-all` échoue donc : aucune revue fictive n'a été créée pour le satisfaire. D reste explicitement une candidate à qualification ouverte ; ces absences font partie du travail restant.
+- Les runs distants ont été revérifiés avant le gel : C `48314867800` reste le dernier. Aucun second rejeu de C n'a été lancé. Les26archives C ont été téléchargées, vérifiées puis indexées ; elles couvrent109jeux et19 615opérations, récupérations incluses.
+
 ## Travaux en cours
 
 1. Reproduire KA59 depuis L1 ; comparer l'état avant154 à la référence `0fd59fb43e7c613a619e1eee74c2c8197c44210c`, localiser le champ optionnel fautif, corriger au producteur puis vérifier les sept niveaux et les critères de transfert applicables.
@@ -32,7 +43,15 @@ Le rapport final est postérieur à `candidate-c-progress.md`. Il remplace son �
 6. Figer D seulement après corrections ciblées ; lancer une campagne complète unique via Actions, avec continuité, catalogue/budgets inchangés et référence archivée réutilisée.
 7. Vérifier la livraison port4562 et le site existant, avec accès conservés.
 
-## ETA initial, à réviser sur preuves
+## ETA révisé avant le gel D
+
+- KA59 : correction et contrôle ciblé terminés. FT09 : contrôle ciblé terminé.
+- Prochain rejeu109/708 : **50–75minutes après lancement**, hors attente des runners ; une seule campagne D sur un SHA figé, référence archivée réutilisée.
+- Qualification complète : **12–24heures de travail effectif**, estimation large à réviser après les premiers lots. Le premier budget4–8heures était trop court : C ne conserve que285attentes composées pour19 615opérations. Le taux de présence d'un texte n'est pas une admission sémantique.
+- Deux lots E sont travaillés dans des sources isolées, sans modifier D : attentes des903actions `actors.follow_required_route` (dont un essai sans prédiction tranchée) et141raisons manquantes de portée/groupe dans DICO/LP85. Chaque lot demande source, contre-épreuve et retour figé ; leur préparation ne vaut pas qualification.
+- Les blocages de livraison finale sont la qualification des variantes, les attentes/résultats manquants et les11raisons KA59 L7. Le verdict de D et la livraison du site restent à vérifier.
+
+## ETA initial conservé pour traçabilité
 
 - Diagnostic/correction KA59 + rejeu ciblé : 30–60 minutes.
 - Nouvelle campagne après gel : 50–75 minutes hors attente des runners.

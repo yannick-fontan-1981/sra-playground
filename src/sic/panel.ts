@@ -16,7 +16,8 @@ import { isCompletionProof, recordedExplorationOutcome, resolutionExperiments, t
 import { action, count, noun, type Clause } from './reasoning-english.ts';
 import { preparationClause, repeatedReturnsClause, resolutionSentence, resultClauses, revisionClause, stoppedClause } from './resolution-language-en.ts';
 import { contactFindingClauses } from './resolution-reasoning.ts';
-import { explanationPresentation, type ExplanationField } from './resolution-explanation-migration.ts';
+import { explanationPresentation, reviewedExplanationChoice, type ExplanationField } from './resolution-explanation-migration.ts';
+import explainabilityRatings from '../../public/sic-explainability-ratings-summary.json';
 import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
 import { readSpriteRoles, rememberBoardSprites } from './sprite-role-ledger.ts';
 import ls20Directions from './ls20-direction-review.json';
@@ -2610,13 +2611,44 @@ function nativeLabel(value: string): string {
 }
 
 function renderResolutionSummary(panel: HTMLElement, levels: readonly ResolutionLevel[],
-  palette: readonly string[]): void {
+  palette: readonly string[], gameCode?: string): void {
   const host = panel.querySelector<HTMLElement>('#sic-summary-pane')!;
   const summary = host.querySelector<HTMLElement>('[data-sic-summary-content]')!;
   const selected = host.dataset.reviewLevel;
+  const ratingOpen = summary.querySelector<HTMLDetailsElement>('[data-sic-explanation-rating]')?.open ?? false;
   const expanded = new Map([...host.querySelectorAll<HTMLDetailsElement>('details[data-sic-phase]')]
     .map(item => [item.dataset.sicPhase, item.open]));
   summary.replaceChildren();
+  const historicalRating = gameCode && explainabilityRatings.perGame[gameCode as keyof typeof explainabilityRatings.perGame];
+  if (historicalRating) {
+    const detail = document.createElement('details'), caption = document.createElement('summary');
+    detail.dataset.sicExplanationRating = gameCode;
+    detail.open = ratingOpen;
+    caption.textContent = `Dynamic explanation quality · ${historicalRating.score.toFixed(1)}/5 · provisional · candidate C`;
+    detail.append(caption, paragraph(`Historical review of composed wording · ${explainabilityRatings.sourceSha.slice(0, 8)} · `
+      + `${historicalRating.reviewCoverage.reviewedSamples} of ${historicalRating.reviewCoverage.totalOperations} operations read. `
+      + 'Session migration is counted separately below.'));
+    const table = document.createElement('table'), head = document.createElement('thead'), header = document.createElement('tr');
+    table.className = 'sic-correspondence-table';
+    for (const title of ['Dimension', 'Score / 5', 'Review']) {
+      const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = title; header.append(cell);
+    }
+    head.append(header); table.append(head);
+    const body = document.createElement('tbody');
+    for (const [key, label] of [['clarity', 'Clarity'], ['fidelity', 'Fidelity to the decision'], ['continuity', 'Reasoning across actions'],
+      ['evidence', 'Evidence'], ['decisiveCoverage', 'Decisive moments']] as const) {
+      const dimension = historicalRating.dimensions[key], row = document.createElement('tr');
+      for (const text of [label, dimension.score.toFixed(1), dimension.reason]) {
+        const cell = document.createElement('td'); cell.textContent = text; row.append(cell);
+      }
+      body.append(row);
+    }
+    table.append(body);
+    const link = document.createElement('a'); link.href = historicalRating.detailUrl;
+    link.textContent = 'Open the calculation, reviewed actions and limitations'; link.target = '_blank'; link.rel = 'noopener noreferrer';
+    detail.append(table, paragraph(historicalRating.calculation), paragraph(historicalRating.limitations), link);
+    summary.append(detail);
+  }
   if (!levels.length) {
     summary.append(paragraph('No recorded actions'));
     return;
@@ -3071,6 +3103,34 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         detail.open = expanded.get(detail.dataset.sicPhase) ?? false;
         caption.textContent = 'Pattern, anchor and correspondences';
         detail.append(caption);
+        const alignment = phase.choice?.facts.alignment as { recalled?: boolean; shape?: unknown; anchor?: unknown;
+          orientation?: unknown; roles?: unknown } | undefined;
+        if (alignment) {
+          detail.append(paragraph(alignment.recalled
+            ? 'The earlier fitted alignment is reused here. The highlighted reference supplies the color that each symbol requires or excludes.'
+            : 'The alignment is fitted from the observed patterns. The highlighted reference supplies the color that each symbol requires or excludes.'));
+          const review = reviewedExplanationChoice(phase.choice, knownExplanationEvidence);
+          if (review?.reviewDocument && /^docs\/[a-zA-Z0-9_./-]+\.md$/.test(review.reviewDocument)
+            && !review.reviewDocument.includes('..')) {
+            const link = document.createElement('a');
+            link.href = 'https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/' + review.reviewDocument;
+            link.textContent = 'Why this reference was selected · source and counterexample review';
+            link.target = '_blank'; link.rel = 'noopener noreferrer'; detail.append(link);
+          }
+          if (alignment.recalled) {
+            const sameRule = (other: typeof alignment) => other && ['shape', 'anchor', 'orientation', 'roles'].every(key =>
+              JSON.stringify(other[key as keyof typeof other]) === JSON.stringify(alignment[key as keyof typeof alignment]));
+            const earlier = levels.flatMap(entry => entry.timeline.map(step => ({ level: entry.level, step })))
+              .find(({ step }) => step.action < phase.action && step.choice?.facts.alignment
+                && !(step.choice.facts.alignment as typeof alignment)?.recalled
+                && sameRule(step.choice.facts.alignment as typeof alignment));
+            if (earlier) {
+              const link = document.createElement('button'); link.type = 'button'; link.className = 'sic-resolution-evidence-link';
+              link.textContent = `Open the earlier fitted alignment · action ${earlier.step.action}`;
+              link.addEventListener('click', () => openAction(earlier.step.action, earlier.level)); detail.append(link);
+            }
+          }
+        }
         const patterns = new Map<string, FieldCorrespondence>();
         for (const vote of votes) patterns.set(vote.sourceBox.join(','), vote);
         for (const vote of patterns.values()) {
@@ -3289,7 +3349,7 @@ export function renderSicPanel(panel: HTMLElement, view: ShadowView | null, pale
   const groups = summarizeDirections(returns);
   renderBoardAndDirection(panel, board, palette, needsRestart, returns);
   renderDiscoveryPerspectives(panel, view, board, mode, returns, groups, palette, objectives);
-  renderResolutionSummary(panel, resolution, palette);
+  renderResolutionSummary(panel, resolution, palette, view?.gameCode);
   renderGameInformation(panel, view?.gameCode === 'STCK', ranks, view, groups, returns);
   renderContactObservations(panel, returns, board?.level, palette);
   renderMechanisms(panel, groups, returns, palette, board?.level);

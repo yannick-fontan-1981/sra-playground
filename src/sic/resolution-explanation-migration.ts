@@ -15,6 +15,7 @@ type Match = Readonly<Record<string, unknown>>;
 interface ReviewedVariant {
   readonly id: string;
   readonly match: Match;
+  readonly reviewDocument?: string;
   readonly clauseShapeSha256?: string;
   readonly channels?: Partial<Record<'expectation' | 'result', { readonly clauseShapeSha256: string }>>;
 }

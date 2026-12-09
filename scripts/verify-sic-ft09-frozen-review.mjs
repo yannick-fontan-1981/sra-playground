@@ -36,7 +36,7 @@ export async function verifyFrozenFt09Review(lotDirectory, campaignReportPath, o
   same(result.candidate.levels.map(level => [level.level, level.status, level.actions, level.prefixHash]),
     result.baseline.levels.map(level => [level.level, level.status, level.actions, level.prefixHash]), 'All six reference prefixes');
   const prepared = JSON.parse(readFileSync(join(root, directory, 'ft09-local-acceptance.json'), 'utf8'));
-  const catalogue = JSON.parse(readFileSync(join(root, directory, 'review-ft09.json'), 'utf8'));
+  const catalogue = JSON.parse(readFileSync(join(root, directory, 'review-ft09-candidate-c.json'), 'utf8'));
   for (const source of catalogue.sourceFingerprints) {
     const bytes = execFileSync('git', ['show', `${sourceSha}:${source.path}`], { cwd: root });
     assert.equal(sha256(bytes), source.sha256, `${source.path}: frozen source equals reviewed source`);
