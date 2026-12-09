@@ -357,7 +357,24 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
           const mismatchesBefore = committedMismatchCount ?? target.binary.mismatchesBefore;
           const mismatchesAfter = mismatchesBefore + target.binary.mismatchesAfter - target.binary.mismatchesBefore;
           committedMismatchCount = mismatchesAfter;
-          const binary = { ...target.binary, mismatchesBefore, mismatchesAfter };
+          // Describe the actual marked positions without treating a missing
+          // value carrier as a cell. This observation never selects a command
+          // or changes the effect model, prefix guard, or projected footprint.
+          const neighbors = target.binary.offsets?.map(offset => {
+            const [dx, dy] = offset, x = target.box[0] + dx * field.pitch[0], y = target.box[1] + dy * field.pitch[1];
+            const box = cellBox([x, y], field.size), address = [x, y].join(',');
+            const tile = field.groups[0]?.get(address);
+            const background = rows[target.box[1] - 1]?.[target.box[0] - 1];
+            const patch = cellRows(rows, box);
+            const centerX = (box[0] + box[2]) / 2, centerY = (box[1] + box[3]) / 2;
+            const kind = !inside(fieldBox, centerX, centerY) ? 'outside_field' as const
+              : grouped?.binary.controls.some(control => control.address === address) ? 'cell' as const
+              : tile?.glyph && tile.shape?.join() === rule.shape.join() ? 'pattern' as const
+              : background !== undefined && patch?.every(row => row.every(ink => ink === background)) ? 'empty' as const
+              : 'unclassified' as const;
+            return { offset, box, kind };
+          });
+          const binary = { ...target.binary, mismatchesBefore, mismatchesAfter, ...(neighbors ? { neighbors } : {}) };
           return { evidence: choiceEvidence, choice: fieldChoiceRationale({ ...target, binary, fieldBox, alignment, allowed: [], excludesActual: false,
             samples: [], alternatives: [], evidence: choiceEvidence, ...(local.explanationContext ? { explanationContext: local.explanationContext } : {}) }), why: target.expected === null
             ? `The marking at ${region} suggests a control. SIC needs to verify which cells it changes to decide whether it can make the field match the examples.`

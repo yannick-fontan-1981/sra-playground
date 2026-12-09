@@ -50,7 +50,7 @@ while (sequence <= 75) {
     const choice = captureChoiceRationale(step.resolutionExplanation.choice, baseline.choice.capturedAt, baseline.choice.continuation);
     assert.ok(choice, `${current}: finite and temporally available explanation facts`);
     const sourceFacts = structuredClone(choice.facts); delete sourceFacts.alignment.proof; delete sourceFacts.explanationContext;
-    if (sourceFacts.binary) delete sourceFacts.binary.tradeoffs;
+    if (sourceFacts.binary) { delete sourceFacts.binary.tradeoffs; delete sourceFacts.binary.neighbors; }
     assert.deepEqual(sourceFacts, baseline.choice.facts, `${current}: only retained alignment provenance was added to decision facts`);
     const won = row.after.levelsCompleted > row.before.levelsCompleted;
     const reasoning = projectResolutionReasoning(row.receipt, { family: 'sic_reconcile_observed_fields',

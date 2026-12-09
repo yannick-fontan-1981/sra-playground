@@ -2774,7 +2774,14 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       label.textContent = 'Prewritten explanation';
       span.append(label, ' · ', value.text);
     } else {
-      span.textContent = value.text;
+      const lead = field === 'reason' && value.status === 'composed_qualified'
+        ? /^(.*?[.!?])\s+([\s\S]+)$/.exec(value.text ?? '') : null;
+      if (lead && (value.text?.length ?? 0) > 160) {
+        const idea = document.createElement('strong');
+        idea.className = 'sic-explanation-lead';
+        idea.textContent = lead[1]!;
+        span.append(idea, ' ', lead[2]!);
+      } else span.textContent = value.text;
       if (value.status === 'composed_qualified') span.dataset.sicComposition = 'clause';
     }
     appendField(row, caption, span);

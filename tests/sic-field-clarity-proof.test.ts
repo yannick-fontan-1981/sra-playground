@@ -194,3 +194,49 @@ test('missing earlier words, unavailable returns and changed field plans restore
     assert.deepEqual(choice.expected, fieldChoiceRationale(original).expected);
   }
 });
+
+test('marked positions distinguish real cells, protected patterns, blank space and the field boundary from public pixels', () => {
+  const expected = new Map([[63, 'cell'], [64, 'pattern'], [65, 'empty'], [73, 'empty'], [74, 'empty'], [75, 'outside_field']]);
+  for (const [sequence, kind] of expected) {
+    const row = bySequence.get(sequence)!, facts = row.choice.facts;
+    const occupant = facts.binary.neighbors[0];
+    assert.equal(occupant.kind, kind);
+    assert.deepEqual(occupant.offset, [0, -1]);
+    const before = publicRows.get(sequence).before.frame;
+    if (kind === 'empty') {
+      const [x0, y0, x1, y1] = occupant.box;
+      const inks = new Set(before.slice(y0, y1 + 1).flatMap((line: number[]) => line.slice(x0, x1 + 1)));
+      assert.equal(inks.size, 1, `${sequence}: the retained public position is actually blank`);
+      assert.match(row.phrases.reason, /position directly above the selected cell is empty/);
+      assert.doesNotMatch(row.phrases.reason, /toward the cell directly above/);
+    } else if (kind === 'pattern') {
+      assert.ok(facts.correspondences.some((vote: any) => vote.sourceBox[0] === occupant.box[0] && vote.sourceBox[1] === occupant.box[1]));
+      assert.match(row.phrases.reason, /is a pattern, so this pattern should stay unchanged/);
+    } else if (kind === 'outside_field') {
+      assert.ok((occupant.box[1] + occupant.box[3]) / 2 < facts.fieldBox[1]);
+      assert.match(row.phrases.reason, /position directly above the selected cell is outside the field/);
+    }
+  }
+});
+
+test('changing a retained occupant withdraws the corresponding visual claim without changing the predicted footprint', () => {
+  const row = bySequence.get(65), facts = { ...structuredClone(row.choice.facts), evidence: row.choice.evidence };
+  const before = fieldChoiceRationale(facts);
+  facts.binary.neighbors[0].kind = 'unclassified';
+  const after = fieldChoiceRationale(facts);
+  assert.doesNotMatch(renderSentence(after.clause, row.palette), /is empty/);
+  assert.match(renderSentence(after.clause, row.palette), /did not identify a cell/);
+  assert.deepEqual(after.expected, before.expected, 'descriptive occupant evidence cannot rewrite the measured effect or the choice');
+});
+
+test('binary repairs preserve each distinct color requirement and lead the first experiment with its purpose', () => {
+  for (const sequence of [48, 60]) {
+    const row = bySequence.get(sequence);
+    assert.match(row.phrases.reason, /differ from green/);
+    assert.match(row.phrases.reason, /selected green cell to match purple/);
+    assert.doesNotMatch(row.phrases.reason, /additional requirements/);
+  }
+  assert.match(bySequence.get(67).phrases.reason, /white squares of the patterns.*require the yellow cell directly above the selected cell to match green/);
+  assert.match(bySequence.get(63).phrases.reason, /^SIC tests the yellow cell at pixel \(48, 42\) before the planned repair to verify the predicted change of 2 cells\./);
+  assert.match(bySequence.get(63).phrases.reason, /effect of this click is unknown/);
+});

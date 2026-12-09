@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { measureNativeObservation, publicFrameHash } from '../src/logos-engine/v6-native-observer.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
-import { composeCompartmentReturn, readCompartmentReturn } from '../src/sic/compartment-return.ts';
+import { composeCompartmentReturn, measureCompartmentLocalPatches, readCompartmentReturn } from '../src/sic/compartment-return.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
 import { createSicMarkedCompartmentFlow } from '../src/sic/marked-compartment-flow.ts';
 
@@ -198,6 +198,72 @@ test('each simultaneous observation explains the actual spatial reason for watch
   }
 });
 
+test('only an executed explanation in this level shortens repeated outlet context', async () => {
+  const samples = await reconstructed();
+  const first = samples.find(sample => sample.row.sequence === 16)!;
+  const next = samples.find(sample => sample.row.sequence === 17)!;
+  const firstChoice = sourceChoice(first.proposal), nextChoice = sourceChoice(next.proposal);
+  assert.equal(firstChoice.facts.outletContext, undefined);
+  assert.match(renderSentence(firstChoice.clause), /became empty after the earlier click/);
+  assert.equal(nextChoice.facts.outletContext.observation, first.before.observation_ref);
+  assert.ok(nextChoice.evidence.includes(first.before.observation_ref));
+  assert.doesNotMatch(renderSentence(nextChoice.clause), /became empty after the earlier click/);
+  assert.match(renderSentence(nextChoice.clause), /confirmed outlet/);
+  assert.equal(next.proposal.steps[0].resolutionExplanation.primaryEvidence, first.before.observation_ref);
+  const noContext = await changedProposal(next, memory => { delete memory.outletExplanation; });
+  assert.deepEqual(noContext.proposal.actions, next.proposal.actions);
+  assert.match(renderSentence(sourceChoice(noContext.proposal).clause), /became empty after the earlier click/);
+  const replaced = await changedProposal(next, memory => { memory.outletExplanation.outletEvidence = 'not-the-retained-outlet'; });
+  assert.equal(sourceChoice(replaced.proposal).facts.outletContext, undefined);
+  const future = await changedProposal(next, memory => {
+    memory.outletExplanation.observation = next.row.ref.replace(/revision:\d+/, 'revision:' + (next.before.revision + 1));
+  });
+  assert.deepEqual(future.proposal.actions, next.proposal.actions);
+  assert.equal(captureChoiceRationale(sourceChoice(future.proposal), { observationRef: future.before.observation_ref,
+    sequence: next.row.sequence - 1, level: next.row.level, stepIndex: 0 }), undefined);
+  const visited = new Set<number>();
+  for (const sample of samples.filter(sample => {
+    if (visited.has(sample.row.level)) return false;
+    visited.add(sample.row.level); return true;
+  })) {
+    assert.equal(sourceChoice(sample.proposal).facts.outletContext, undefined, 'A new level retains its own full context at ' + sample.row.sequence);
+  }
+});
+
+test('mixtures keep every measured color and neighboring checks name actual regions', async () => {
+  const samples = await reconstructed();
+  for (const sample of samples) {
+    const choice = sourceChoice(sample.proposal), facts = choice.facts;
+    const text = renderSentence(choice.clause, sample.row.before.palette);
+    if (facts.selected.contents.length > 1 && facts.selected.available) {
+      assert.doesNotMatch(text, /contains visible material/);
+      assert.match(text, /mixture/);
+    }
+    if (!facts.concurrent && !facts.outletToCompare && !facts.selected.outlet) {
+      const expected = renderSentence(choice.expected, sample.row.before.palette);
+      assert.doesNotMatch(expected, /neighboring compartments respond/);
+      assert.match(expected, /control at pixel/);
+      for (const neighbor of facts.localNeighbors) assert.match(expected,
+        new RegExp(`pixel \\(${neighbor.box[0] + 1}, ${neighbor.box[1] + 1}\\)`));
+    }
+  }
+});
+
+test('local patch measurement excludes other changes and keeps overlapping bounding boxes separate', () => {
+  const before = Array.from({ length: 8 }, () => Array<number>(8).fill(0));
+  const after = structuredClone(before);
+  for (let y = 1; y <= 5; y++) for (let x = 1; x <= 5; x++) if (x === 1 || y === 1 || x === 5 || y === 5) after[y]![x] = 2;
+  after[3]![3] = 4;
+  after[7]![7] = 5;
+  const patches = measureCompartmentLocalPatches(before, after, [0, 0, 6, 6]);
+  assert.deepEqual(patches, [
+    { box: [1, 1, 5, 5], pixels: 16, changes: [[0, 2, 16]] },
+    { box: [3, 3, 3, 3], pixels: 1, changes: [[0, 4, 1]] },
+  ]);
+  const translated = measureCompartmentLocalPatches(before.map(row => [0, ...row]), after.map(row => [0, ...row]), [1, 0, 7, 6]);
+  assert.deepEqual(translated.map(patch => patch.box), [[2, 1, 6, 5], [4, 3, 4, 3]]);
+});
+
 function transferredOutlet(variant: boolean) {
   const ink = (value: number) => variant ? (value * 5 + 3) % 16 : value;
   const control = variant ? [26, 10, 31, 21] : [31, 12, 38, 26];
@@ -266,8 +332,20 @@ test('each chronological compartment return retains material, uncertainty and ol
     texts.set(row.sequence, text);
     assert.doesNotMatch(text, /supported the prediction|contradicted the prediction|an other/);
     assert.equal(readCompartmentReturn(returned.resolutionObservation, row.afterRef, row.ref), undefined, 'A stale pair cannot be reused');
+    if (measured.localPatches?.length) {
+      const tampered = structuredClone(measured);
+      (tampered.localPatches![0] as any).pixels++;
+      assert.equal(readCompartmentReturn(tampered, row.ref, row.afterRef), undefined, 'Counts must equal the retained transitions');
+      assert.equal(readCompartmentReturn({ ...measured, measurementWindow: [0, 0, 0, 0] }, row.ref, row.afterRef), undefined,
+        'A patch outside the compared window cannot support the return');
+    }
   }
-  assert.match(texts.get(23)!, /stayed empty.*white mark stayed visible.*nearby region changed/);
+  assert.match(texts.get(23)!, /stayed empty.*white mark stayed visible.*black patch of the selected compartment.*changed to white over 4 pixels/);
+  for (const sequence of [23, 70, 83, 85, 96, 97, 103, 116]) {
+    assert.match(texts.get(sequence)!, /patch/);
+    assert.doesNotMatch(texts.get(sequence)!, /nearby region changed/);
+  }
+  for (const sequence of [31, 48]) assert.match(texts.get(sequence)!, /2 gray pixels do not match 30 green pixels, so this return did not confirm/);
   assert.match(texts.get(96)!, /kept 32 orange pixels.*white mark stayed visible/);
   assert.match(texts.get(84)!, /kept 32 orange pixels.*outlet.*stayed empty/);
   for (const sequence of [98, 106, 111, 119]) {

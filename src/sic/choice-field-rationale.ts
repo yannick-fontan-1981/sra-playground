@@ -56,6 +56,9 @@ export interface FieldChoiceFacts {
     readonly effectEvidence?: string;
     readonly tradeoffs?: readonly FieldTemporaryTradeoff[];
     readonly offsets?: readonly (readonly [number, number])[]; readonly mark?: { readonly ink: number; readonly glyph: readonly (readonly number[])[] };
+    /** Observed occupants of the marked positions, retained for explanation only. */
+    readonly neighbors?: readonly { readonly offset: readonly [number, number]; readonly box: readonly number[];
+      readonly kind: 'cell' | 'pattern' | 'empty' | 'outside_field' | 'unclassified' }[];
     readonly changes: readonly { readonly box?: readonly number[]; readonly from: number; readonly to: number }[];
     readonly comparison?: BinaryFieldComparison; readonly constraintCount: number; readonly mismatchesBefore: number;
     readonly mismatchesAfter: number; readonly selectedControls: readonly string[]; readonly omittedControlMismatches: number };
@@ -109,8 +112,8 @@ function referenceSquare(facts: FieldChoiceFacts, ink?: number, pattern?: Term, 
     ...(pattern ? { of: pattern } : {}), ...(central ? {} : { location: site(anchor[0]! + 1, anchor[1]! + 1) }) });
 }
 
-/** A concrete correspondence explains the selected site. The complete set stays
- * in the certificate/proof; additional requirements are counted, not discarded. */
+/** Preserve every distinct requirement on the selected cell and its affected
+ * neighbors. Repeated examples of the same requirement share one clause. */
 function mappingClauses(facts: FieldChoiceFacts): Clause[] {
   const { alignment, correspondences: votes } = facts;
   if (!alignment || !votes?.length) return [];
@@ -147,15 +150,16 @@ function mappingClauses(facts: FieldChoiceFacts): Clause[] {
   clauses.push(action('require', { subject: square, object: target,
     purpose: primary.sameAsReference ? action('match', { object: color(primary.referenceColor) })
       : action('differ', { destination: { preposition: 'from', term: color(primary.referenceColor) } }) }));
-  if (votes.length > 2 && !facts.binary && votes.every(vote => sameBox(vote.targetBox, facts.box))) {
+  if (votes.length > 2) {
     // Preserve the content of every distinct constraint on this cell. Repeated
     // examples of the same relation need not repeat its whole sentence, but a
     // required color or an already-satisfied exclusion must never disappear
     // behind a bare count of "additional requirements".
     const groups = new Map<string, FieldCorrespondence[]>();
     for (const vote of votes) {
-      if (vote.sameAsReference === primary.sameAsReference && vote.referenceColor === primary.referenceColor) continue;
-      const key = JSON.stringify([vote.sameAsReference, vote.referenceColor, vote.symbolColor]);
+      if (sameBox(vote.targetBox, primary.targetBox)
+        && vote.sameAsReference === primary.sameAsReference && vote.referenceColor === primary.referenceColor) continue;
+      const key = JSON.stringify([vote.targetBox, vote.sameAsReference, vote.referenceColor, vote.symbolColor]);
       groups.set(key, [...(groups.get(key) ?? []), vote]);
     }
     for (const group of groups.values()) {
@@ -175,9 +179,7 @@ function mappingClauses(facts: FieldChoiceFacts): Clause[] {
       object: effectCell(facts, { box: other.targetBox, from: other.actual, to: other.actual }),
       purpose: other.sameAsReference ? action('match', { object: color(other.referenceColor) })
         : action('differ', { destination: { preposition: 'from', term: color(other.referenceColor) } }) }));
-  } else if (votes.length > 2) clauses.push(action('supply', {
-    subject: count('square', votes.length - 1, undefined, 'other'), object: count('requirement', votes.length - 1, undefined, 'additional'),
-    destination: { preposition: 'for', term: noun('cell', { modifier: facts.binary ? 'affected' : 'selected', ...(facts.binary ? { plural: true as const } : {}) }) } }));
+  }
   return clauses;
 }
 
@@ -278,17 +280,37 @@ export function fieldChoiceRationale(facts: FieldChoiceFacts) {
   const correspondence = mappingClauses(facts), context = fieldExplanationContext(facts);
   const preserved = action('stay', { subject: restOfField(), state: 'unchanged' });
   if (binary) {
-    const clauses = [...correspondence];
+    // A first experiment starts with its purpose. The following sentences give
+    // the rule and constraints that make the experiment useful.
+    const clauses = expected === null ? [action('test', { subject: such('SIC'), object: selected,
+      purpose: action('verify', { object: noun('change', { modifier: 'predicted', of: count('cell', binary.changes.length) }) }),
+      destination: { preposition: 'before', term: noun('repair', { modifier: 'planned' }) } }), ...correspondence] : [...correspondence];
     if (binary.mark && binary.offsets?.length) {
-      const neighbors = binary.offsets.map(([dx, dy]) => noun('cell', {
-        relativeTo: { anchor: noun('cell', { modifier: 'selected' }), dx, dy, unit: 'cell' } }));
+      const neighbors = binary.offsets.map(([dx, dy]) => {
+        const occupant = binary.neighbors?.find(item => item.offset[0] === dx && item.offset[1] === dy);
+        return noun(!binary.neighbors || occupant?.kind === 'cell' ? 'cell' : 'position', {
+          relativeTo: { anchor: noun('cell', { modifier: 'selected' }), dx, dy, unit: 'cell' } });
+      });
       clauses.push(action('point', { subject: noun('mark', { ink: binary.mark.ink }),
         destination: { preposition: 'toward', term: binary.offsets.length === 4
           && binary.offsets.every(([dx, dy]) => Math.abs(dx) + Math.abs(dy) === 1)
           ? count('cell', 4, undefined, 'adjacent') : foldTerms(neighbors) } }));
       for (const [dx, dy] of binary.offsets) {
         const x = box[0] + dx * (facts.alignment?.pitch[0] ?? 0), y = box[1] + dy * (facts.alignment?.pitch[1] ?? 0);
-        if (facts.correspondences?.some(vote => vote.sourceBox[0] === x && vote.sourceBox[1] === y)) {
+        const occupant = binary.neighbors?.find(item => item.offset[0] === dx && item.offset[1] === dy);
+        const position = noun('position', {
+          relativeTo: { anchor: noun('cell', { modifier: 'selected' }), dx, dy, unit: 'cell' } });
+        if (occupant?.kind === 'empty') {
+          clauses.push(relate('so', action('be', { subject: position, state: 'empty' }),
+            action('stay', { subject: noun('position', { article: 'this' }), state: 'unchanged', tense: 'should' }), 'comma'));
+        } else if (occupant?.kind === 'outside_field') {
+          clauses.push(action('be', { subject: position,
+            destination: { preposition: 'outside', term: noun('field') } }));
+        } else if (occupant?.kind === 'unclassified') {
+          clauses.push(action('identify', { subject: such('SIC'), object: noun('cell', { article: 'a', location: position }),
+            negative: true, tense: 'past' }));
+        } else if (occupant?.kind === 'pattern'
+          || !occupant && facts.correspondences?.some(vote => vote.sourceBox[0] === x && vote.sourceBox[1] === y)) {
           clauses.push(relate('so', action('be', { subject: noun('neighbor', {
             relativeTo: { anchor: noun('cell', { modifier: 'selected' }), dx, dy, unit: 'cell' } }), object: noun('pattern', { article: 'a' }) }),
           action('stay', { subject: noun('pattern', { article: 'this' }), state: 'unchanged', tense: 'should' }), 'comma'));
@@ -297,9 +319,6 @@ export function fieldChoiceRationale(facts: FieldChoiceFacts) {
     }
     if (expected === null) {
       clauses.push(action('be', { subject: noun('effect', { of: thisClick }), state: 'unknown' }));
-      clauses.push(action('test', { subject: such('SIC'), object: locatedClick, purpose: action('verify', {
-        object: noun('change', { modifier: 'predicted', of: count('cell', binary.changes.length) }) }),
-        destination: { preposition: 'before', term: noun('repair', { modifier: 'planned' }) } }));
       clauses.push(...temporaryTradeoffClauses(facts));
       clauses.push(action('leave', { subject: noun('change', { modifier: 'predicted', plural: true }),
         object: count('cell', binary.mismatchesAfter, undefined, 'unmatched'), tense: 'would' }));

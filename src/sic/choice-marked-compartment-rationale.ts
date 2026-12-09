@@ -1,5 +1,5 @@
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, count, input, noun, pair, relate, sentences, site, such, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, color, count, input, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
 
 type Box = readonly [number, number, number, number];
 type Point = readonly [number, number];
@@ -23,6 +23,8 @@ export interface MarkedCompartmentChoiceFacts {
   batch?: { sources: readonly Box[]; used: readonly number[]; pending?: { chamber: { box: Box; point: Point; filled: number; contents: readonly (readonly [number, number])[] }; waits: number } };
   retainedBatch?: boolean; flowEvidence?: readonly string[]; wait: boolean;
   batchOrigin?: { box: Box; contents: readonly (readonly [number, number])[]; refs: readonly [string, string] };
+  outletContext?: { observation: string; outletEvidence: string };
+  localNeighbors?: readonly MarkedCompartmentOptionFacts[];
 }
 
 function chamber(box: Box, modifier: 'selected' | 'other' | 'marked' = 'selected'): Term {
@@ -37,12 +39,16 @@ export function markedCompartmentChoiceRationale(f: MarkedCompartmentChoiceFacts
   if (f.direction && (f.deliveryHistory.length < 2 || !f.deliveryHistory.flat().every(ref => evidence.includes(ref)))) return undefined;
   if (f.retainedBatch && (!f.flowEvidence?.length || !f.flowEvidence.every(ref => evidence.includes(ref)))) return undefined;
   if (f.selected.sourceIndex >= 0 && (!f.batchOrigin || !f.batchOrigin.refs.every(ref => evidence.includes(ref)))) return undefined;
+  if (f.outletContext && (f.outletContext.outletEvidence !== f.outletRefs[1]
+    || !evidence.includes(f.outletContext.observation))) return undefined;
   const selected = f.selected, compartment = chamber(selected.box);
   const thisCompartment = noun('compartment', { modifier: 'selected' });
   const outlet = noun('outlet', { location: site(f.outlet[0] + 1, f.outlet[1] + 1, 'pixel') });
-  const thisOutlet = noun('outlet', { article: 'this' });
+  const thisOutlet = noun('outlet', { modifier: 'confirmed', location: site(f.outlet[0] + 1, f.outlet[1] + 1, 'pixel') });
   const control = noun('control', { location: site(f.point[0] + 1, f.point[1] + 1, 'pixel') });
-  const material = noun('material', { ...(selected.contents.length === 1 ? { ink: selected.contents[0]![0] } : { modifier: 'visible' as const }), article: undefined });
+  const material = selected.contents.length > 1
+    ? noun('mixture', { article: 'a', of: termList(...selected.contents.filter(([, amount]) => amount > 0).map(([ink]) => color(ink))) })
+    : noun('material', { ...(selected.contents.length === 1 ? { ink: selected.contents[0]![0] } : { modifier: 'visible' as const }), article: undefined });
   const thisMaterial = noun('material', { article: 'this' });
   const concurrentPosition = f.concurrent && f.direction ? action('be', { subject: chamber(f.concurrent.box, 'other'), state: 'farther',
     along: noun('axis', { modifier: f.direction.axis === 0 ? 'horizontal' : 'vertical' }), destination: { preposition: 'toward', term: outlet } }) : null;
@@ -63,12 +69,12 @@ export function markedCompartmentChoiceRationale(f: MarkedCompartmentChoiceFacts
     clauses.push(action('use', { subject: such('SIC'), object: input(5), purpose: check(action('complete', { subject: noun('process', { modifier: 'pending', of: compartment }) })) }));
   } else if (selected.outlet) {
     clauses.push(action('contain', { subject: compartment, object: material }));
-    clauses.push(priorDelivery());
+    if (!f.outletContext) clauses.push(priorDelivery());
     if (f.recalledControl) clauses.push(action('have', { subject: control, object: noun('outline', { modifier: 'recorded' }) }));
     clauses.push(action('use', { subject: such('SIC'), object: f.recalledControl ? noun('control', { article: 'this' }) : control,
       purpose: check(action('release', { subject: thisOutlet, object: thisMaterial })) }));
   } else if (selected.alignedMixture) {
-    clauses.push(relate('and', action('contain', { subject: compartment, object: count('color', selected.contents.length, undefined, 'distinct') }),
+    clauses.push(relate('and', action('contain', { subject: compartment, object: material }),
       action('align', { subject: thisCompartment, destination: { preposition: 'with', term: outlet } })));
     clauses.push(action('use', { subject: such('SIC'), object: control, purpose: check(action('process', { subject: such('it'), object: noun('mixture', { article: 'this' }) })) }));
   } else if (selected.sourceIndex >= 0) {
@@ -78,9 +84,9 @@ export function markedCompartmentChoiceRationale(f: MarkedCompartmentChoiceFacts
       destination: { preposition: 'for', term: noun('batch', { modifier: 'current' }) } }));
     clauses.push(action('use', { subject: such('SIC'), object: control, purpose: action('supply', { object: noun('batch', { article: 'this' }), instrument: material }) }));
   } else if (selected.available) {
-    clauses.push(priorDelivery());
     clauses.push(action('contain', { subject: compartment, object: material }));
     clauses.push(action('use', { subject: such('SIC'), object: control, purpose: check(action('move', { subject: thisMaterial, destination: { preposition: 'toward', term: thisOutlet } })) }));
+    if (!f.outletContext) clauses.push(priorDelivery());
   } else {
     const mark = action('have', { subject: compartment, object: noun('mark', { article: 'a', ink: f.mark }) });
     clauses.push(selected.filled === 0 ? relate('but', mark, action('contain', { subject: thisCompartment, object: { ...count('pixel', 0, undefined, 'material'), quantity: 'no' } })) : mark);
@@ -142,6 +148,13 @@ export function markedCompartmentChoiceRationale(f: MarkedCompartmentChoiceFacts
     check(action('advance', { subject: noun('level') })));
   else if (f.concurrent || f.outletToCompare) expected = sentences(changedContents, ...(concurrentPosition ? [concurrentPosition] : []),
     check(action('change', { subject: noun('material', { of: f.concurrent ? chamber(f.concurrent.box, 'other') : outlet }), destination: { preposition: 'during', term: noun('turn', { modifier: 'same' }) } })));
+  else if (f.localNeighbors) expected = sentences(changedContents,
+    check(action('change', { subject: control })),
+    ...f.localNeighbors.map(neighbor => check(action('change', {
+      subject: noun('region', { modifier: neighbor.filled === 0 ? 'empty' : 'enclosed',
+        ...(neighbor.contents.length === 1 ? { containing: noun('material', { ink: neighbor.contents[0]![0], article: undefined }) } : {}),
+        location: site(neighbor.box[0] + 1, neighbor.box[1] + 1, 'pixel') }),
+    }))));
   else expected = sentences(changedContents, check(action('respond', { subject: noun('compartment', { modifier: 'neighboring', plural: true }) })));
   return choiceRationale('compartment.' + basis, sentences(...clauses), { ...f, tieBreak }, evidence, { expected });
 }

@@ -118,15 +118,16 @@ export function observedRouteChoiceRationale(facts: RouteChoiceFacts, evidence: 
       const tied = source.candidateMoves.filter(candidate => candidate.exitDistance === best).length;
       reason.push(action('avoid', { subject: noun('move', { modifier: 'selected' }), object: pair(body,
         mark ? noun('square', { modifier: 'marked', location: cell(facts, before.cue!) }) : noun('square', { of: body })) }));
-      reason.push(action('minimize', { subject: target(facts), object: noun('distance', { of: outline(facts) }),
-        destination: { preposition: 'among', term: count('square', source.candidateMoves.length, undefined, 'eligible') } }));
+      reason.push(action('compare', { subject: such('SIC'), object: count('square', source.candidateMoves.length, undefined, 'eligible') }));
+      reason.push(action('minimize', { subject: target(facts), object: noun('distance'),
+        destination: { preposition: 'to', term: outline(facts) } }));
       if (tied > 1) reason.push(action('resolve', { subject: noun('order', { of: noun('direction', { plural: true }) }), object: noun('tie') }));
       break;
     }
     case 'shield':
       if (chosen.basis?.kind === 'entrance') {
-        reason.push(action('predict', { subject: noun('model'), content: action('enter', { subject: rival(facts), object: target(facts, 'passage'),
-          destination: { preposition: 'before', term: body }, extent: count('turn', chosen.basis.lead!) }) }));
+        reason.push(action('predict', { subject: noun('model'), content: action('lead', { subject: rival(facts), object: body,
+          destination: { preposition: 'by', term: count('turn', chosen.basis.lead!) }, location: target(facts, 'passage') }) }));
         reason.push(action('reach', { subject: cursor(facts), object: target(facts, 'passage'), tense: 'can',
           destination: { preposition: 'within', term: count('move', chosen.basis.approach!) } }));
       } else reason.push(action('remain', { subject: target(facts, 'passage'), state: 'open', destination: { preposition: 'beside', term: rival(facts, chosen.rival!.cell) } }));
@@ -149,7 +150,9 @@ export function observedRouteChoiceRationale(facts: RouteChoiceFacts, evidence: 
         testToggle(facts, action('keep', { object: body, manner: 'in place', destination: { preposition: 'during', term: noun('preparation', { of: noun('route', { modifier: 'new' }) }) } })), 'comma'));
       break;
     case 'prepare':
-      reason.push(action('remain', { subject: body, state: 'held' }));
+      reason.push(action('keep', { subject: noun('plan'), object: body, manner: 'in place',
+        destination: { preposition: 'during', term: noun('preparation', { of: noun('route', { modifier: 'new' }) }) } }));
+      if (source.previousMatched === null) reason.push(action('remain', { subject: noun('hold', { of: body }), state: 'unconfirmed' }));
       reason.push(action('avoid', { subject: noun('route', { modifier: 'selected', location: target(facts, 'passage') }),
         object: pair(noun('square', { modifier: 'visited', plural: true }), pair(noun('rival', { modifier: 'visible', plural: true }), noun('mark', { of: noun('rival', { plural: true }), plural: true }))) }));
       reason.push(action('minimize', { subject: noun('route', { modifier: 'selected' }), object: noun('length'),
@@ -159,7 +162,8 @@ export function observedRouteChoiceRationale(facts: RouteChoiceFacts, evidence: 
       break;
     case 'release':
       reason.push(chosen.toggle ? action('point', { subject: mark!, destination: { preposition: 'through', term: noun('passage', { modifier: 'new', location: cell(facts, source.shelter!.opening!) }) } })
-        : action('remain', { subject: body, state: 'held', destination: { preposition: 'beside', term: noun('passage', { modifier: 'new' }) } }));
+        : action('be', { subject: noun('passage', { modifier: 'new', location: cell(facts, source.shelter!.opening!) }), state: 'open',
+          destination: { preposition: 'beside', term: body } }));
       reason.push(chosen.toggle ? action('allow', { subject: noun('mark', { modifier: 'last' }), object: noun('release', { of: body }) })
         : action('reach', { subject: cursor(facts), object: target(facts), tense: 'must', purpose: action('release', { object: body }) }));
       break;
@@ -202,16 +206,17 @@ export function observedRouteChoiceRationale(facts: RouteChoiceFacts, evidence: 
   if (!chosen.toggle) predicted.push(check(action('reach', { subject: cursor(facts), object: cell(facts, chosen.actor) })));
   if (chosen.toggle) {
     if (['contain', 'cage_interceptor'].includes(chosen.kind)) predicted.push(check(action('stay', { subject: rival(facts), location: target(facts) })),
-      check(action('remain', { subject: noun('mark', { modifier: 'next', of: rival(facts) }), state: 'visible',
-        ...(chosen.kind === 'cage_interceptor' ? { negative: true as const } : {}) })));
+      check(action('be', { subject: noun('mark', { modifier: 'next', of: rival(facts) }), state: 'visible' })));
     else if (chosen.kind === 'hold') predicted.push(check(action('stay', { subject: body, manner: 'in place' })),
       check(action('enter', { subject: noun('rival', { plural: true }), object: target(facts), negative: true })));
-    else if (chosen.kind === 'clear_interceptor') predicted.push(check(action('remain', { subject: target(facts, 'passage'), state: 'open' })),
-      check(action('remain', { subject: rival(facts), state: 'visible', negative: true })));
+    else if (chosen.kind === 'clear_interceptor') predicted.push(check(before.walls.includes(chosen.target)
+      ? action('open', { subject: target(facts, 'passage') })
+      : action('remain', { subject: target(facts, 'passage'), state: 'open' })),
+      check(action('be', { subject: rival(facts), state: 'visible', negative: true })));
     else predicted.push(check(action('be', { subject: target(facts), state: opens(chosen.kind) ? 'open' : 'closed' })));
   }
-  if (chosen.kind === 'prepare' && source.shelter?.phase === 'hold') predicted.push(check(action('remain', {
-    subject: noun('wall', { ink: facts.colors.wall, location: cell(facts, source.shelter.cell) }), state: 'closed' })));
+  if (chosen.kind === 'prepare' && source.shelter?.phase === 'hold') predicted.push(action('require', { subject: noun('plan'),
+    content: action('remain', { subject: noun('wall', { modifier: 'inferred', ink: facts.colors.wall, location: cell(facts, source.shelter.cell) }), state: 'closed' }) }));
   if (chosen.kind !== 'hold') predicted.push(chosen.carrier === null
     ? action('identify', { object: noun('position', { modifier: 'next', of: body }) })
     : check(action(chosen.carrier === before.carrier ? 'stay' : 'reach', { subject: body,
@@ -276,10 +281,13 @@ export function observedRouteReturnClause(result: RouteObservationFacts): Clause
       : action('occupy', { subject: rival(facts), object: target(facts), negative: true, tense: 'past' }));
     if (returned) findings.push(action('be', { subject: noun('mark', { modifier: 'next', of: rival(facts) }), state: 'visible',
       ...(returned.cue === null ? { negative: true as const } : {}), tense: 'past' }));
-    if (result.matched === null) findings.push(action('remain', { subject: noun('hold', { of: rival(facts) }), state: 'unclear' }));
+    if (result.matched === null) findings.push(relate('so',
+      action('cover', { subject: rival(facts), object: target(facts) }),
+      action('remain', { subject: noun('hold', { of: rival(facts) }), state: 'unconfirmed' }), 'comma'));
   } else if (chosen.kind === 'hold' && chosen.toggle && result.matched !== false) {
     findings.push(action('enter', { subject: noun('rival', { plural: true }), object: target(facts), negative: true, tense: 'past' }));
-    findings.push(action('remain', { subject: noun('hold', { of: marked(facts) }), state: 'unclear' }));
+    findings.push(relate('so', action('cover', { subject: marked(facts), object: target(facts) }),
+      action('remain', { subject: noun('hold', { of: marked(facts) }), state: 'unconfirmed' }), 'comma'));
   } else if (chosen.toggle && result.matched === true) {
     findings.push(action(opens(chosen.kind) ? 'open' : 'close', { subject: target(facts, 'passage'), tense: 'past' }));
     if (chosen.kind === 'clear_interceptor') findings.push(action('be', { subject: rival(facts), state: 'visible',
