@@ -2679,6 +2679,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       row.focus();
     }
   };
+  const engineKey = (value: string) => value.replace(/_/g, ' ');
   const utterance = (clause: Clause | undefined) => resolutionSentence(clause, palette);
   const wording = (text: string) => {
     const span = document.createElement('span');
@@ -2829,7 +2830,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         no_applicable_transferred_family: 'No applicable transferred strategy',
         observed_fatal_choices_exhausted: 'Previously fatal commands exhausted',
       };
-      showMetadata(content, 'Stop condition', labels[level.stopCode ?? ''] ?? nativeLabel(level.stopCode ?? 'unavailable'));
+      showMetadata(content, 'Stop condition', labels[level.stopCode ?? ''] ?? engineKey(level.stopCode ?? 'unavailable'));
     }
     const stopEvidenceAction = level.stopEvidenceAction;
     if (stopEvidenceAction !== undefined) {
@@ -3090,10 +3091,10 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         detail.append(summary);
         for (const option of phase.alternatives ?? []) {
           const status = { lower_priority: 'Lower priority', no_plan: 'No usable plan', skipped: 'Skipped', shadow: 'Compared in shadow mode', selected: 'Selected' }[option.status];
-          showMetadata(detail, nativeLabel(option.name), status);
+          showMetadata(detail, engineKey(option.name), status);
         }
         if (otherProof && figures) detail.append(figures);
-        if (phase.check?.reason && phase.count === 1) showMetadata(detail, 'Engine check', nativeLabel(phase.check.reason));
+        if (phase.check?.reason && phase.count === 1) showMetadata(detail, 'Engine check', engineKey(phase.check.reason));
         row.append(detail);
       }
       if (panel.querySelector(`[data-sic-method="${phase.action}"]`)) {
