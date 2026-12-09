@@ -11,5 +11,5 @@
     "runId": 48218391927,
     "attempt": 1
   },
-  "purpose": "Replay every one of the 26 balanced lots from L1 in SIC mode on one frozen candidate SHA. Compare every command, returned outcome, level prefix and Full timeline reason to the complete repaired baseline. Preserve all missing or unreviewed reasons as gaps."
+  "purpose": "Candidate B: replay all26 balanced lots fromL1 inSIC on one frozen source, compare every public command/return and every recovery with the complete repaired0fd59fb4 baseline, run the unchanged27-game continuity gate on the sameSHA, and retain every unreviewed/revised rationale variant as an explicit gap. This is the post-correction semantic review campaign; a missing qualification is not converted into a zero."
 }
