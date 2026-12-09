@@ -46,6 +46,7 @@ type TransferRoute = { part: NativePoint; contact: NativePoint; landing: NativeP
 type ComparedRoutes<Route> = Route & { count: number; alternatives: readonly Route[] };
 type Step = { input: string; intent: Intent; prediction: Move | null; target: NativePoint | null; waitForTransport?: true;
   choiceRoom?:NonNullable<DeliveryChoiceFacts['wait']>['room'];choiceSelection?:DeliveryChoiceFacts['selection'];choiceRoute?:DeliveryChoiceFacts['route'];
+  waitConstraint?:NonNullable<DeliveryChoiceFacts['wait']>['constraint'];
   intercept?: true;
   rendezvous?: { carrier: NativePoint; contact: NativePoint; part: NativePoint; turn: number };
   interceptApproach?: { stance: NativePoint; forecastTurns?: number };
@@ -964,7 +965,8 @@ function planParallelDelivery(local: State, scene: Scene, rows: NativeRows, obse
   if (step) return { step, parallel: { ...parallel, approach } };
   const world = JSON.stringify([scene.pose, scene.face, scene.boxes, occupied]), waited = parallel.waits[world] ?? 0;
   if (waited >= 4 || scene.boxes[key(ahead)]) return null;
-  return { step: { input: 'ACTION5', intent: 'motion', prediction: start, target: ahead, waitForTransport: true },
+  return { step: { input: 'ACTION5', intent: 'motion', prediction: start, target: ahead, waitForTransport: true,
+      waitConstraint:{reason:'no_new_approach',remaining:Object.keys(scene.boxes).length} },
     parallel: { ...parallel, approach, waits: { ...parallel.waits, [world]: waited + 1 } } };
 }
 
@@ -979,7 +981,8 @@ function allowDelivery(local: State, scene: Scene, rows: NativeRows, commands: R
   const choices = Object.entries(commands).flatMap(([input, delta]) => {
     const pose = add(scene.pose, delta);
     if (!orientedCouplingTile(rows, geometry, pose)?.every(row => row.every(value => value === geometry.background))) return [];
-    const step: Step = { input, intent: 'motion', prediction: { pose, face: delta, cargo: null }, target: reserved[0]!.box, waitForTransport: true };
+    const step: Step = { input, intent: 'motion', prediction: { pose, face: delta, cargo: null }, target: reserved[0]!.box, waitForTransport: true,
+      waitConstraint:{reason:'reserved_parts',remaining:positions(scene).filter(part=>!targets.has(key(part))).length} };
     return alreadyTried(step) ? [] : [step];
   });
   choices.sort((a, b) => roomDistance(b.prediction!.pose) - roomDistance(a.prediction!.pose));
@@ -1050,7 +1053,8 @@ function planPassage(local: State, scene: Scene, commands: Readonly<Record<strin
   if ((local.stalledWaits ?? 0) >= 5 || !peers.length) return null;
   const front = add(scene.pose, scene.face);
   if (!held && !Object.hasOwn(scene.boxes, key(front))) {
-    return { input: 'ACTION5', intent: 'motion', prediction: current, target: pending[0] ?? null, waitForTransport: true };
+    return { input: 'ACTION5', intent: 'motion', prediction: current, target: pending[0] ?? null, waitForTransport: true,
+      waitConstraint:{reason:'no_direct_route',remaining:pending.length,peers:peers.length,limit:5} };
   }
   const occupied = new Set([...parts, ...peers].map(key));
   for (const [input, delta] of Object.entries(commands)) {
@@ -1058,7 +1062,7 @@ function planPassage(local: State, scene: Scene, commands: Readonly<Record<strin
     if (!floor.has(key(pose)) || occupied.has(key(pose)) && !same(pose, held) ||
       cargo && (!floor.has(key(cargo)) || occupied.has(key(cargo)))) continue;
     return { input, intent: 'motion', prediction: { pose, face: held ? scene.face : delta, cargo },
-      target: pending[0] ?? null, waitForTransport: true };
+      target: pending[0] ?? null, waitForTransport: true,waitConstraint:{reason:'no_direct_route',remaining:pending.length,peers:peers.length,limit:5} };
   }
   return null;
 }
@@ -1144,7 +1148,8 @@ function planRelay(local: State, scene: Scene, rows: NativeRows, commands: Reado
   if (!input) return null;
   const ahead = add(scene.pose, relay.direction), pose = floor.has(key(ahead)) ? ahead : scene.pose;
   return { input, intent: 'motion', prediction: { pose, face: relay.direction, cargo: null },
-    target: parts.find(site => !geometry.targets.some(goal => same(site, goal))) ?? null, waitForTransport: true };
+    target: parts.find(site => !geometry.targets.some(goal => same(site, goal))) ?? null, waitForTransport: true,
+    waitConstraint:{reason:'no_accessible_parts',remaining:parts.filter(site=>!geometry.targets.some(goal=>same(site,goal))).length,limit:6} };
 }
 
 function pendingSectorPorts(network: SectorNetwork, parts: readonly NativePoint[], held: NativePoint | null) {
@@ -1192,7 +1197,8 @@ function planSectorRelay(local: State, scene: Scene, commands: Readonly<Record<s
     ?? delays[0]!;
   const ahead = add(scene.pose, face), pose = floor.has(key(ahead)) && !blocked.includes(key(ahead)) ? ahead : scene.pose;
   return { input, intent: 'motion', prediction: { pose, face, cargo: null },
-    target: parts.find(site => !local.geometry.targets.some(goal => same(site, goal))) ?? null, waitForTransport: true };
+    target: parts.find(site => !local.geometry.targets.some(goal => same(site, goal))) ?? null, waitForTransport: true,
+    waitConstraint:{reason:'no_accessible_parts',remaining:parts.filter(site=>!local.geometry.targets.some(goal=>same(site,goal))).length,limit:6} };
 }
 
 const deliveryWaitAttempt = (scene: Scene, input: string) => JSON.stringify([scene.pose, scene.face, scene.boxes, null, input]);
@@ -1678,6 +1684,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
             ...(step.interceptApproach?{interceptApproach:step.interceptApproach}:{}),...(step.choiceSelection?{selection:step.choiceSelection}:{}),
             ...(step.waitForTransport?{wait:{moves:!!motion&&!same(motion.pose,origin.pose),reserved:reserved.map(item=>({box:item.box,sources:item.sources})),
               source:parallel?'parallel':relay?'relay':sectorNetwork?'sector':passage?'passage':'reserved',
+              ...(step.waitConstraint?{constraint:step.waitConstraint}:{}),
               ...(step.choiceRoom?{room:step.choiceRoom}:{}),waits:local.waits??0,stalled:local.stalledWaits??0}}:{}),
             ...(step.choiceRoute?{route:step.choiceRoute}:step.route?.length?{route:{remaining:step.route.length-index,
               end:step.route.at(-1)!.prediction.pose,cargo:step.route.at(-1)!.prediction.cargo}}:{}),

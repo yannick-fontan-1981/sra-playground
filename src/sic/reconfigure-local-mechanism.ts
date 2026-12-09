@@ -14,11 +14,13 @@ import { pathToContact } from './mechanism-contact-routes.ts';
 import { plansForWitnessedSubjects } from './plan-witnessed-mechanism.ts';
 import { cellMatches } from './calibrate-spatial-controls.ts';
 export type MechanismPlan = {
+  rankBasis?: { criterion: string; factors: Record<string, number | boolean | string> };
   pitch?: XY;
   controlEvidence?: { op: string; d: XY; basis: string; support: number }[];
   actorPeers?: XY[];
   indicatorOffset?: XY;
   witnessRefs?: string[];
+  decisionEvidence?: string[];
   p: string;
   c: string;
   fixed: XY[];
@@ -55,6 +57,12 @@ export type MechanismTrial = {
   index: number;
   cause: MechanismReason;
   options: Option[];
+  selection?: {
+    rank: number; rejectedBeforeSelection: number;
+    compared: { key: string; rank: number; basis: MechanismPlan['basis']; factors: MechanismPlan['rankBasis'] | null }[];
+  };
+  guard?: { observation: string; index: number; actor: XY | null; piece: XY | null; indicatorExpected: XY | null; indicatorMatched: boolean | null };
+  previousReturn?: { observation: string; index: number; stage: LayoutStep['stage']; actor: XY | null; piece: XY | null; matched: true };
 };
 const point = (e: NativeEntity): XY => [e.bbox[0] + e.bbox[2], e.bbox[1] + e.bbox[3]];
 const k = (p: XY) => p.join();
@@ -94,13 +102,16 @@ function offer(
   rows: NativeRows
 ): Experiment | null {
   const step = t.plan.steps[t.index];
-  if (!step || !available.has(step.op) || !atCurrent(step, named(o, rows, t.plan), t.plan.pitch)) return null;
+  const body = named(o, rows, t.plan);
+  if (!step || !available.has(step.op) || !atCurrent(step, body, t.plan.pitch)) return null;
+  const indicatorExpected = step.stage === 'read' && t.plan.indicator
+    ? add(step.to, t.plan.indicatorOffset ?? [0, 0]) : null;
+  const indicatorMatched = indicatorExpected && t.plan.indicator
+    ? !!visualLayout(o, rows)[t.plan.indicator]?.some((r) => cellMatches(r.at, indicatorExpected, t.plan.pitch)) : null;
   if (
     step.stage === 'read' &&
     t.plan.indicator &&
-    !visualLayout(o, rows)[t.plan.indicator]?.some((r) =>
-      cellMatches(r.at, add(step.to, t.plan.indicatorOffset ?? [0, 0]), t.plan.pitch)
-    )
+    !indicatorMatched
   )
     return null;
   return {
@@ -119,7 +130,8 @@ function offer(
         ...t.plan.support,
       ]),
     ],
-    mechanism: t,
+    mechanism: { ...t, guard: { observation: o.observation_ref, index: t.index, actor: body.actor,
+      piece: body.site, indicatorExpected, indicatorMatched } },
   };
 }
 function priorSite(m: Memory, scene: number, c: NativeEntity, fixed: XY[]): XY | null {
@@ -212,7 +224,8 @@ export function offerMechanism(
       s,
       available,
       o,
-      rows
+      rows,
+      opening
     );
   }
   if (!cause && follow) {
@@ -299,7 +312,8 @@ export function offerMechanism(
       launch: XY | null = null,
       arrival: XY | null = null,
       use: XY | null = null,
-      opensCells = 0
+      opensCells = 0,
+      rankBasis?: MechanismPlan['rankBasis']
     ) {
       const placed = steps.filter((v) => v.stage === 'write').at(-1)!.placed,
         first = steps.find((v) => v.stage === 'write')!;
@@ -344,6 +358,7 @@ export function offerMechanism(
           otherSetups: possible,
           opensCells,
           recoverable,
+          ...(rankBasis ? { rankBasis } : {}),
         },
         rank,
       });
@@ -430,7 +445,8 @@ export function offerMechanism(
         [law.ref],
         24 + Math.min(2, anchored),
         0,
-        false
+        false, null, null, null, 0,
+        { criterion: 'consistent_remote_displacement', factors: { anchored, conflicts: false, observedOffsetX: law.offset[0], observedOffsetY: law.offset[1] } }
       );
     }
     for (const h of hypotheses.values()) {
@@ -452,7 +468,8 @@ export function offerMechanism(
         [h.ref],
         6 + 5 * h.geometry + Math.min(3, h.origins.size),
         0,
-        false
+        false, null, null, null, 0,
+        { criterion: 'conditional_remote_displacement', factors: { sameGeometry: h.geometry, origins: h.origins.size, conflicts: true } }
       );
     }
     const opposite = motors.find((m) => same(add(at, m.d), from));
@@ -474,7 +491,8 @@ export function offerMechanism(
             [opposite.refs[0]!],
             2 + Math.min(2, anchored),
             0,
-            false
+            false, null, null, null, 0,
+            { criterion: 'unmeasured_inverse_contact', factors: { anchored, oppositeMeasured: true, candidateMeasured: false } }
           );
         }
     }
@@ -485,6 +503,7 @@ export function offerMechanism(
         const end = priorSite(m, e, c, fixed);
         if (!end || !same(end, first.placed)) continue;
       }
+      const contactScore = contactEvidence(actors[0]!, c);
       const score =
         32 * Number(v.opened > 0) +
         Math.min(6, Math.log2(1 + v.opened)) +
@@ -492,7 +511,7 @@ export function offerMechanism(
         4 * Math.min(2, anchored) +
         3 * Number(v.recoverable) +
         Math.min(4, v.possible) +
-        contactEvidence(actors[0]!, c) -
+        contactScore -
         Math.log2(1 + v.path.length);
       submit(
         v.path,
@@ -505,7 +524,9 @@ export function offerMechanism(
         null,
         null,
         null,
-        v.opened
+        v.opened,
+        { criterion: 'contact_opening', factors: { opened: v.opened, witnessedMove: !!witnessedMove, anchored,
+          recoverable: v.recoverable, possible: v.possible, contactEvidence: contactScore, commands: v.path.length } }
       );
     }
     if (!near) continue;
@@ -536,7 +557,8 @@ export function offerMechanism(
           false,
           h.launch,
           h.arrival,
-          h.continuation
+          h.continuation, 0,
+          { criterion: 'preview_access_gain', factors: { gain: h.gain, commands: h.steps.length } }
         );
     }
   }
@@ -548,14 +570,18 @@ function choose(
   s: number,
   available: Set<string>,
   o: NativeObservation,
-  rows: NativeRows
+  rows: NativeRows,
+  compared = options
 ) {
   options.sort((a, b) => b.rank - a.rank);
-  for (const { plan } of options) {
-    const trial = {
+  for (const [order, { plan, rank }] of options.entries()) {
+    const trial: MechanismTrial = {
       plan,
       index: 0,
       cause,
+      selection: { rank, rejectedBeforeSelection: order, compared: compared.map(({ plan: candidate, rank: score }) => ({
+        key: candidate.key, rank: score, basis: candidate.basis, factors: candidate.rankBasis ?? null,
+      })) },
       options: options.slice(0, 12).map(({ plan: v }) => ({
         site: v.c,
         initial: v.initialC,
@@ -625,6 +651,7 @@ export function finishMechanism(
   }
   if (matched && !won && step.stage === 'read' && t.plan.otherSurface && actual.actor)
     state.foreignArrival = { actor: t.plan.p, at: actual.actor, revision: a.revision };
-  state.active = matched && !won && t.index + 1 < t.plan.steps.length ? { ...t, index: t.index + 1 } : null;
+  state.active = matched && !won && t.index + 1 < t.plan.steps.length ? { ...t, index: t.index + 1,
+    previousReturn: { observation: a.observation_ref, index: t.index, stage: step.stage, actor: actual.actor, piece: actual.site, matched: true } } : null;
   return { trial: t, stage: step.stage, premise, matched, won, before, actual, continued: !!state.active };
 }

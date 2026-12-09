@@ -29,6 +29,7 @@ type State = { epoch: number; rule: Rule; size: NativePoint; pitch: NativePoint;
   recalled?: boolean; grouped?: GroupedEffects };
 type Transfer = { epoch: number; rule: Rule; evidence: string[] };
 type Cell = { box: NativeBox; address: string; actual: number; expected: number | null; intermediate: boolean; sourcePoints: NativePoint[];
+  successorPath?: { values: number[]; reachesAllowed: boolean };
   binary?: { marked: boolean; effect?: string; projected?: true; changes: FieldChange[];
     comparison?: BinaryFieldComparison; constraintCount: number; mismatchesBefore: number; mismatchesAfter: number;
     selectedControls: string[]; omittedControlMismatches: number } };
@@ -98,17 +99,20 @@ function observedSuccessors(effects: State['effects']): Map<number, number> {
 }
 
 function nextObservedValue(constraint: Constraint, address: string, successors: ReadonlyMap<number, number>,
-  rejected: ReadonlySet<string>): number | null | undefined {
+  rejected: ReadonlySet<string>, retain?: (path: NonNullable<Cell['successorPath']>) => void): number | null | undefined {
   const { actual } = constraint, expected = successors.get(actual);
   if (expected === undefined) return null;
   const seen = new Set([actual]);
+  const values = [actual];
   let value: number | undefined = expected;
   while (value !== undefined) {
-    if (acceptsConstraint(constraint, value)) return expected;
+    values.push(value);
+    if (acceptsConstraint(constraint, value)) { retain?.({ values, reachesAllowed: true }); return expected; }
     if (seen.has(value) || rejected.has(address + ',' + value)) return undefined;
     seen.add(value);
     value = successors.get(value);
   }
+  retain?.({ values, reachesAllowed: false });
   return expected;
 }
 
@@ -222,9 +226,10 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
       const successors = observedSuccessors(local.effects), rejected = new Set(local.rejected);
       const cells: Cell[] = grouped && local.grouped ? groupedCells(grouped.binary, local.grouped) : [...current!.table].flatMap(([address, constraint]) => {
         if (acceptsConstraint(constraint, constraint.actual) || rejected.has(address + ',' + constraint.actual)) return [];
-        const expected = nextObservedValue(constraint, address, successors, rejected);
+        let successorPath: Cell['successorPath'];
+        const expected = nextObservedValue(constraint, address, successors, rejected, path => { successorPath = path; });
         if (expected === undefined) return [];
-        return [{ box: cellBox(point(address), field.size), address, actual: constraint.actual, expected,
+        return [{ box: cellBox(point(address), field.size), address, actual: constraint.actual, expected, successorPath,
           intermediate: expected !== null && !acceptsConstraint(constraint, expected), sourcePoints: [...constraint.sources].map(point) }];
       }).sort((a, b) => b.sourcePoints.length - a.sourcePoints.length || pointOrder(point(a.address), point(b.address)));
       const learned = cells.find(cell => cell.expected !== null);
@@ -293,7 +298,9 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
           : ' SIC still needs to measure the effect of the click.';
         const confirmed = ` Clicks at ${samples.length} distinct cells changed ${color} to ${colorName(target.expected ?? target.actual, palette)}.`
           + (target.intermediate ? ' That gives an intermediate color on the way to a match.' : ' The examples allow that color here.');
-        const choiceEvidence = [...new Set([...evidence, ...samples.flatMap(sample => sample.ref ? [sample.ref] : [])])];
+        const pathSamples = local.effects.filter(effect => target.successorPath?.values.slice(0, -1).includes(effect.from));
+        const choiceEvidence = [...new Set([...evidence, ...samples.flatMap(sample => sample.ref ? [sample.ref] : []),
+          ...pathSamples.flatMap(sample => sample.ref ? [sample.ref] : [])])];
         return { evidence: choiceEvidence,
           choice: fieldChoiceRationale({ ...target, allowed: allowed ?? [], excludesActual: constraint?.ne.has(target.actual) ?? false,
             samples, alternatives: remainingCells.filter(other => other !== target && !other.binary

@@ -103,6 +103,7 @@ export function planPanelBridge(walker: PanelWalker, rows: NativeRows, field: Na
   }
   targets.sort((a, b) => b.goal.gain - a.goal.gain);
   let best: { first: Edge; goal: Candidate; cost: number } | undefined;
+  const compared: { placement: Held; marker: NativeBox; gain: number; cost: number }[] = [];
   for (const { key, goal } of targets) {
     if (best && goal.gain < best.goal.gain) break;
     const seen = new Set([key]);
@@ -112,6 +113,7 @@ export function planPanelBridge(walker: PanelWalker, rows: NativeRows, field: Na
       for (const edge of reverse.get(node.key) ?? []) {
         if (edge.from === current) {
           const cost = node.depth + 1 + edge.move.accessCost;
+          if (cost <= budget) compared.push({ placement: goal.placement, marker: goal.marker, gain: goal.gain, cost });
           if (cost <= budget && (!best || cost < best.cost)) best = { first: edge, goal, cost };
         } else if (!seen.has(edge.from)) {
           seen.add(edge.from);
@@ -120,5 +122,5 @@ export function planPanelBridge(walker: PanelWalker, rows: NativeRows, field: Na
       }
     }
   }
-  return best && { ...best, target: { goal: best.goal, railInk, railPixels: [...railPixels] } };
+  return best && { ...best, compared, target: { goal: best.goal, railInk, railPixels: [...railPixels] } };
 }

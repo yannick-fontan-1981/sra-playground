@@ -222,6 +222,8 @@ export function projectRevalidatedPair(observation: NativeObservation, rows: Nat
       untested: available.filter(input => !local.samples.some(sample => sample.input === input)), samples: local.samples,
       previous: pair.boxes, projected, route, remaining: route?.actions.length ?? 1, retained: route === local.remainingRoute,
       gapBefore: gap(pair.boxes), gapAfter: projected ? gap(projected) : undefined,
+      approachAfter: route && projected && gap(projected) >= gap(pair.boxes)
+        ? (() => { const later = route.expected.findIndex((positions, step) => step > 0 && gap(positions) < gap(pair.boxes)); return later >= 0 ? later + 1 : undefined; })() : undefined,
       held: projected?.findIndex((box, member) => same(box, pair.boxes[member])) }, [observation.observation_ref, ...local.evidence]) };
 }
 
@@ -571,6 +573,8 @@ export function createSicVerifyCoupledRoute(): NativeFamily<Proposal> {
                 untested: available.filter(input => !local.samples.some(sample => sample.input === input)), samples: local.samples,
                 previous, projected, route: candidate.route, remaining: (candidate.route?.actions.length ?? 1) - index,
                 retained: route === local.remainingRoute, gapBefore: gap(previous), gapAfter: projected ? gap(projected) : undefined,
+                approachAfter: candidate.route && projected && gap(projected) >= gap(previous)
+                  ? (() => { const later = candidate.route!.expected.findIndex((positions, step) => step > index && gap(positions) < gap(previous)); return later >= 0 ? later - index + 1 : undefined; })() : undefined,
                 held: projected?.findIndex((box, member) => same(box, previous[member])), alternatives: openings }, evidence);
             })() } })),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,

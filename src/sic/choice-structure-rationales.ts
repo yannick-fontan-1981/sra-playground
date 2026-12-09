@@ -76,7 +76,8 @@ export function facetGrowthRationale(facts: FacetGrowthFacts, evidence: readonly
     criterion = 'facets.matching_seed_space';
     clause = relate('and', action('fit', { subject: noun('shape', { of: noun('example') }), object: noun('region', { modifier: 'empty' }) }),
       action('preserve', { subject: noun('placement', { modifier: 'initial' }), object: noun('region', { modifier: 'free' }),
-        destination: { preposition: 'for', term: noun('piece', { modifier: 'remaining', plural: true }) } }));
+        destination: { preposition: 'for', term: facts.compound ? noun('piece', { modifier: 'remaining', plural: true })
+          : noun('face', { modifier: 'lateral', plural: true }) }, tense: 'can' }));
   } else if (facts.side && !facts.knownSide) {
     criterion = 'facets.test_exposed_branch';
     clause = relate('so', action('require', { subject: noun('reference'), object: noun('branch', { modifier: 'lateral' }) }),
@@ -183,7 +184,7 @@ export function actuatorChoiceRationale(facts: ActuatorChoiceFacts, evidence: re
     const axis = noun('displacement', { modifier: facts.axis === 0 ? 'horizontal' : 'vertical' });
     clauses.push(action('stay', { subject: noun('effect', { of: axis }), state: 'unclear' }),
       action('change', { subject: noun('test', { modifier: 'selected' }), object: noun('position', { of: noun('mark', { of: noun('control') }) }),
-        destination: { preposition: 'on', term: noun('line', { modifier: facts.axis === 0 ? 'horizontal' : 'vertical' }) } }));
+        destination: { preposition: 'on', term: noun('line', { modifier: facts.axis === 0 ? 'horizontal' : 'vertical' }) }, tense: 'may' }));
     if (facts.goal) clauses.push(action('need', { subject: noun('route'), object: axis, destination: { preposition: 'to', term: cell(facts.goal) } }));
   } else if (facts.kind === 'select' && !facts.measuredRoute) {
     criterion = facts.goal ? 'actuators.select_displaced_piece' : 'actuators.expose_unmeasured_controls';
@@ -217,7 +218,7 @@ export function relayChoiceRationale(facts: RelayChoiceFacts, evidence: readonly
   if (facts.strategy === 'launch_configured_relay_route') {
     criterion = facts.legs ? 'relays.launch_aligned_chain' : 'relays.launch_direct_contact';
     clause = facts.legs ? relate('so', action('match', { subject: count('orientation', facts.legs, facts.legs, 'observed'), object: noun('route', { modifier: 'shortest' }) }),
-      action('test', { subject: noun('launch'), object: noun('route', { modifier: 'all' }), tense: 'can' }))
+      action('test', { subject: noun('launch'), object: noun('route', { modifier: 'planned' }), tense: 'can' }))
       : relate('so', action('align', { subject: noun('orientation', { modifier: 'measured' }), destination: { preposition: 'with', term: noun('receiver') } }),
         action('test', { subject: noun('launch'), object: noun('contact'), tense: 'can' }));
   } else if (facts.strategy === 'identify_relay_control') {
@@ -274,8 +275,9 @@ export function stagedMarkRationale(facts: StagedMarkFacts, evidence: readonly s
       relate('so', compareTerms(count('pixel', facts.previewWidth), 'exceeds', count('pixel', facts.referenceWidth)),
         check(action('preserve', { subject: noun('resize'), object: noun('mark', { modifier: 'combined', plural: true }), tense: 'can' }))));
   } else {
-    clause = relate('and', action('contain', { subject: count('layer', 1), object: count('contribution', facts.contributors, facts.donors) }),
-      action('cover', { subject: noun('outline'), object: noun('reference') }));
+    clause = relate('so', relate('and', action('contain', { subject: count('layer', 1), object: count('contribution', facts.contributors, facts.donors) }),
+      action('cover', { subject: noun('outline'), object: noun('reference') })),
+      check(action('complete', { subject: noun('placement', { modifier: 'next' }), object: noun('arrangement', { modifier: 'combined' }), tense: 'may' })));
   }
   return choiceRationale(`staged.${facts.kind}`, clause, { ...facts }, evidence,
     { goal: check(action('reach', { subject: noun('mark', { modifier: 'combined', plural: true }), object: noun('reference'), tense: 'can' })) });
@@ -395,7 +397,7 @@ export function carrierChoiceRationale(facts: CarrierChoiceFacts, evidence: read
       : facts.purpose === 'reveal'
         ? action('reveal', { subject: noun('route', { modifier: 'selected' }), object: noun('board', { modifier: 'unmeasured' }), tense: 'may' })
         : facts.pendingJump ? action('prepare', { subject: count('move', facts.pendingJump.railMoves), object: noun('jump', {
-          location: cell(facts.pendingJump.source), of: noun('landing', { location: cell(facts.pendingJump.landing) }) }), tense: 'can' })
+          location: cell(facts.pendingJump.source) }), destination: { preposition: 'to', term: noun('landing', { location: cell(facts.pendingJump.landing) }) }, tense: 'can' })
           : action('support', { subject: noun('motion', { modifier: 'measured' }), object: noun('route', { modifier: 'planned' }) }));
   } else if (facts.stage === 'select') {
     criterion = 'carriers.select_reachable_jump';
@@ -430,7 +432,7 @@ export function carrierChoiceRationale(facts: CarrierChoiceFacts, evidence: read
       : revision.learnedPlot ? action('reveal', { subject: noun('return', { modifier: 'earlier' }), object: noun('support', { modifier: 'new' }), tense: 'past' })
         : revision.learnedVacancy ? action('confirm', { subject: noun('return', { modifier: 'earlier' }), object: noun('motion', { of: noun('support', { modifier: 'following' }) }), tense: 'past' })
           : action('change', { subject: noun('return', { modifier: 'earlier' }), object: noun('group', { of: noun('support', { modifier: 'visible', plural: true }) }), tense: 'past' });
-    clause = relate('so', observed, clause);
+    clause = relate('and', observed, clause);
   }
   return choiceRationale(criterion, clause, { ...facts }, evidence, { goal: check(action('reduce', { object: noun('group', { of: noun('piece', { plural: true }) }), tense: 'can' })) });
 }
@@ -494,7 +496,7 @@ export function markerChoiceRationale(facts: MarkerChoiceFacts, evidence: readon
 export interface StopMarkerFacts {
   selecting: boolean; beforeCovered: boolean; beforeMarkers: number; incomingCovered: boolean; effect: 'material' | 'shape' | null;
   knownEffect: boolean; color: number; nextColor: number; finalColor: number; markers: number; remainingMoves: number;
-  contactIn?: number; nextContact?: 'material' | 'shape'; finalCovered: boolean; retained: boolean;
+  contactIn?: number; nextContact?: 'material' | 'shape'; requiredColorContactIn?: number; finalCovered: boolean; retained: boolean;
   routeStarts: readonly string[]; assignment?: { cost: number; alternatives: readonly { cost: number; colors: readonly number[] }[] };
   before: unknown; expected: unknown; final: unknown;
 }
@@ -509,12 +511,16 @@ export function stopMarkerRationale(facts: StopMarkerFacts, evidence: readonly s
         : action('prepare', { subject: noun('control', { modifier: 'measured' }), object: noun('selection', { of: noun('piece', { modifier: 'unfinished' }) }), tense: 'can' }));
   } else if (facts.effect) {
     criterion = facts.effect === 'material' ? 'markers.contact_required_color' : 'markers.contact_required_shape';
-    clause = relate('so', action('require', { subject: noun('fit', { of: count('mark', facts.markers) }), object: facts.effect === 'material'
+    const intermediateColor = facts.effect === 'material' && facts.nextColor !== facts.finalColor;
+    clause = relate(intermediateColor ? 'and' : 'so', action('require', { subject: noun('fit', { of: count('mark', facts.markers) }), object: facts.effect === 'material'
       ? noun('color', { ink: facts.finalColor }) : noun('shape', { modifier: 'projected' }) }),
       action('change', { subject: noun('contact', { modifier: facts.knownEffect ? 'measured' : 'untested' }),
         object: facts.effect === 'material' ? noun('color', { ink: facts.color }) : noun('shape'),
         ...(facts.effect === 'material' ? { destination: { preposition: 'to' as const, term: noun('color', { ink: facts.nextColor }) } } : {}),
         tense: facts.knownEffect ? 'can' : 'may' }));
+    if (intermediateColor && facts.requiredColorContactIn !== undefined) clause = relate('and', clause,
+      action('reach', { subject: noun('route', { modifier: 'projected' }), object: noun('contact', { of: noun('color', { ink: facts.finalColor }) }),
+        extent: count('move', facts.requiredColorContactIn), tense: 'can' }));
   } else if (facts.contactIn !== undefined) {
     criterion = facts.nextContact === 'material' ? 'markers.prepare_color_contact' : 'markers.prepare_shape_contact';
     clause = relate('so', action('require', { subject: noun('placement', { modifier: 'assigned' }), object: facts.nextContact === 'material'

@@ -1678,6 +1678,8 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         : contextualCommand === frontier.action ? walk ? bindPanel(uncover ? 'uncover_source' : transport?.bridge ? 'reach_bridge_control'
           : mechanism ? 'reach_mechanism_control' : approach ? 'reach_matching_marker' : 'reach_floor_edge', {
             target: walkTarget, peer: approach?.target.peer, linked: !!approach?.target.link, routeLength: walk.route.length,
+            ...(transport?.bridge ? { bridge: { gain: transport.bridge.goal.gain, cost: transport.bridge.cost,
+              marker: transport.bridge.goal.marker, support: transport.bridge.goal.placement.support, compared: transport.bridge.compared } } : {}),
             source: { walk, uncover: !!uncover, mechanism, bridge: transport?.bridge, approach, contact, opening } })
           : comparison ? bindPanel('compare_marker', { target: comparison.marker, peer: comparison.peer, linked: !!comparison.link, source: { comparison } })
           : terrainStep ? bindPanel('reuse_terrain_change', { target: terrainStep.region, actor: terrainStep.actor, source: { terrainStep, composed } })

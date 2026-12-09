@@ -32,7 +32,8 @@ type GuardedHold = { role: StationaryControl; rail: string; period: number; coun
 type CompletedNavigation = { epoch: number; score: number; before: string; after: string; actor: number; tint: number; inputs: string[] };
 type State = { epoch: number; score?: number; grid: Grid; last: Reading; previousObstacle: number | null; motions?: Motion[]; refs: string[]; consecutiveWaits: number; timing?: Timing; completed?: CompletedNavigation; stationary?: StationaryControl;
   openingSources?: Partial<Record<number, string>> };
-type Choice = { action: NativeCommand; kind: 'pulse' | 'wait' | 'move'; target: number; uncertain: boolean; entry?: number; selectedBy?: string };
+type Choice = { action: NativeCommand; kind: 'pulse' | 'wait' | 'move'; target: number; uncertain: boolean; entry?: number; selectedBy?: string;
+  avoided?: { target:number; blocked:boolean; threatened:boolean } };
 type Walk = { action: string; target: number; entry?: number; cost?:number };
 type Proposal = NativeProposal & { local: State; choice: Choice; walk?: Walk[]; hold?: GuardedHold; exitAfterProbe?: number[]; needId: string };
 
@@ -380,8 +381,10 @@ function chooseTimed({ grid, last, timing, consecutiveWaits }: State, path: Walk
     if (move) return { action: { action_ref: move[0], data: {} }, kind: 'move', target: pending, uncertain: true,selectedBy:'pending_scanned_pad' };
   }
   const first = path?.[0];
+  let avoided:Choice['avoided'];
   if (first && (hazardOnNextMove(last, first.target) || first.entry !== undefined && hazardOnNextMove(last, first.entry))) {
     if (!last.nextHazards?.includes(last.position) && consecutiveWaits < 4) return pulse(first.target, 'wait','wait_predicted_hazard');
+    avoided={target:first.entry??first.target,blocked:!!last.closedDoors?.includes(first.entry??first.target),threatened:true};
     path = route(last, grid, true);
   }
   const next = path?.[0];
@@ -393,6 +396,7 @@ function chooseTimed({ grid, last, timing, consecutiveWaits }: State, path: Walk
     && !timing?.scannedPads.includes(contact)) return pulse(contact, 'pulse','scan_unmeasured_marker');
   return { action: { action_ref: next.action, data: {} }, kind: 'move', target,selectedBy:'timed_route',
     uncertain: !last.memory[target] || !!pad && last.landings?.[contact] === undefined,
+    ...(avoided?{avoided}:{}),
     ...(entry === undefined ? {} : { entry }) };
 }
 
@@ -427,7 +431,8 @@ function chooseWithPulseReserve(local: State, path: Walk[] | null, destination: 
     if (hold) return { action: { action_ref: hold[0], data: {} }, kind: 'wait', target: contact, uncertain: true,selectedBy:'preserve_pulse_reserve' };
   }
   const alternate = route(last, grid, true, destination, local.timing?.clock)?.[0];
-  if (alternate && !last.closedDoors?.includes(alternate.entry ?? alternate.target)) return move(alternate,'protected_alternate');
+  if (alternate && !last.closedDoors?.includes(alternate.entry ?? alternate.target)) return {...move(alternate,'protected_alternate'),
+    avoided:{target:contact,blocked:closed,threatened:hazardOnNextMove(last,first.target)||hazardOnNextMove(last,contact)}};
   const refuge = directions.flatMap(([action, dx, dy]) => {
     const target = (y + dy) * grid.columns + x + dx;
     return x + dx >= 0 && x + dx < grid.columns && y + dy >= 0 && target < grid.size && last.memory[target] === 'free'
@@ -513,6 +518,7 @@ export function projectRecalledNavigation(transfer: NavigationAcquisition, previ
       uncertain: choice.uncertain, charges: last.charges, unknown: path?.filter(step => !last.memory[step.target]).length ?? Number(!last.memory[choice.target]),
       blocked: false, predictedDanger: !!last.nextHazards?.includes(choice.target), currentSafe: !last.nextHazards?.includes(last.position),
       waits: local.consecutiveWaits, ...(path ? { path: path.map(step => ({ target: coordinate(step.target, grid), cost: step.cost })) } : {}),
+      ...(choice.avoided?{avoided:{...choice.avoided,target:coordinate(choice.avoided.target,grid)}}:{}),
       ...(local.openingSources?.[choice.target] ? { openingEvidence: local.openingSources[choice.target] } : {}),
       riskCells: last.risk.length, patrolCells: last.sentryRisk?.length ?? 0, failedEntrances: last.failedEntrances?.length ?? 0 },
       [observation.observation_ref, ...local.refs, ...(local.openingSources?.[choice.target] ? [local.openingSources[choice.target]!] : [])]),
@@ -851,6 +857,7 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
                 charges:last.charges,unknown:pathForChoice?.filter(item=>!last.memory[item.target]).length??Number(!last.memory[target]),
                 blocked:!!last.closedDoors?.includes(entry),predictedDanger:!!last.nextHazards?.includes(entry),
                 currentSafe:!last.nextHazards?.includes(last.position),waits:local.consecutiveWaits,
+                ...(choice.avoided?{avoided:{...choice.avoided,target:coordinate(choice.avoided.target,grid)}}:{}),
                 ...(pathForChoice?{path:pathForChoice.map(item=>({target:coordinate(item.target,grid),...(item.cost===undefined?{}:{cost:item.cost})}))}:{}),
                 ...(grid.mechanisms?.pads[entry]?{marker:coordinate(entry,grid)}:{}),
                 ...(last.landings?.[entry]===undefined?{}:{knownLanding:coordinate(last.landings[entry],grid)}),

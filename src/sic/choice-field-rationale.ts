@@ -7,6 +7,7 @@ export interface FieldChoiceFacts {
   readonly actual: number;
   readonly expected: number | null;
   readonly intermediate: boolean;
+  readonly successorPath?: { readonly values: readonly number[]; readonly reachesAllowed: boolean };
   readonly sourcePoints: readonly (readonly [number, number])[];
   readonly allowed: readonly number[];
   readonly excludesActual: boolean;
@@ -69,8 +70,13 @@ export function fieldChoiceRationale(facts: FieldChoiceFacts) {
     knowledge = relate('and', action('change', { subject: count('cell', samples.length, undefined, 'distinct'),
       origin: noun('color', { ink: actual }), destination: { preposition: 'to', term: noun('color', { ink: expected }) }, tense: 'past' }),
       intermediate
-        ? action('require', { subject: noun('rewrite', { modifier: 'intermediate' }), object: noun('effect'),
-          purpose: action('match', { object: noun('example', { plural: true }) }) })
+        ? facts.successorPath?.reachesAllowed
+          ? action('reach', { subject: noun('sequence', { modifier: 'measured', of: count('rewrite', facts.successorPath.values.length - 1) }),
+            object: noun('color', { ink: facts.successorPath.values.at(-1) }), tense: 'can' })
+          : sentences(action('have', { subject: noun('sequence', { modifier: 'measured' }), object: noun('effect', { modifier: 'unknown' }),
+            destination: { preposition: 'after', term: noun('color', { ink: facts.successorPath?.values.at(-1) ?? expected }) } }),
+            action('require', { subject: noun('effect', { modifier: 'next' }), object: noun('measurement'),
+              purpose: action('match', { object: noun('example', { plural: true }) }) }))
         : action('match', { subject: noun('color', { ink: expected }), object: count('example', sourcePoints.length) }));
   }
   const constraint = facts.allowed.length === 1 ? relate('and', mismatch,

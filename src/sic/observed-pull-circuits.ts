@@ -9,15 +9,19 @@ type PressureGate = { at: Cell; marks: Cell[]; pattern: ObservedPressureLatch };
 type Control = Gate | PressureGate;
 type CoveredMark = { accent: number; rim: number; corner: number };
 type Pose = { actor: Cell; bodies: Cell[]; closed: boolean[] };
+type GateShift = { gate: Cell; delta: NativePoint; actor: boolean; bodies: Cell[] };
 type Field = { floor: Cell[]; fixed: Record<Cell, string>; marks: Record<Cell, string>; gates: Control[]; goal: Cell; goalPixels: string;
   coveredMarks?: Record<Cell, CoveredMark> };
-type Step = { action: NativeCommand; after: Pose; actuated?: true };
+type Step = { action: NativeCommand; after: Pose; actuated?: true;
+  gateMotion?: { actor: Cell; bodies: Cell[]; shifts: GateShift[] } };
 export type PullKnowledge = { grid: ObservedTravel['grid']; moves: ObservedTravel['moves']; actorInkCount: number; body: string; ref: string;
   actuatorRef?: string };
 export type PullCircuitBinding = { field: Field; pose: Pose; route?: string[] };
 type ReadScene = PullCircuitBinding & { occluded?: { at: Cell; fields: Field[] } };
 export type PullCircuitPlan = { start: Pose; field: Field; steps: Step[]; roles: PullKnowledge; evidence: string[];
   revelation?: PullCircuitBinding[]; route?: string[];
+  /** Source projection retained before the first gate change truncates issuance. */
+  choicePath?: Step[];
   routeEvidence?: { commands: number; reachesExit: boolean; retained: boolean } };
 type Move = { action: NativeCommand; delta: NativePoint };
 
@@ -150,10 +154,11 @@ function projectMove(field: Field, pose: Pose, action: NativeCommand, at: Cell, 
   if (!allows(pose, at) || pose.bodies.includes(at)) return;
   const pulled = pose.bodies.map(body => body === rear ? pose.actor : body).sort();
   const after: Pose = { actor: at, bodies: pulled, closed: pose.closed };
-  if (!settle(field, after, cell => allows(after, cell))) return;
+  const shifts: GateShift[] = [];
+  if (!settle(field, after, cell => allows(after, cell), value => shifts.push(value))) return;
   after.bodies.sort();
   const actuated = after.actor !== at || after.bodies.some((body, index) => body !== pulled[index]);
-  return { action, after, ...(actuated ? { actuated: true as const } : {}) };
+  return { action, after, ...(actuated ? { actuated: true as const, gateMotion: { actor: at, bodies: pulled, shifts } } : {}) };
 }
 
 function routePriority(field: Field, pitch: number) {
@@ -326,7 +331,7 @@ function findRoute(field: Field, start: Pose, moves: readonly Move[], remaining:
   }
 }
 
-function settle(field: Field, pose: Pose, allows: (cell: Cell) => boolean) {
+function settle(field: Field, pose: Pose, allows: (cell: Cell) => boolean, retainShift?: (value: GateShift) => void) {
   // A closure can move its occupant and thereby change which sensors are held.
   for (let wave = 0; wave <= field.gates.length; wave++) {
     const previous = pose.closed;
@@ -343,6 +348,7 @@ function settle(field: Field, pose: Pose, allows: (cell: Cell) => boolean) {
         cell = offset(cell, gate.delta);
         if (!allows(cell)) return false;
       }
+      retainShift?.({ gate: gate.at, delta: gate.delta, actor: shifted.has(pose.actor), bodies: pose.bodies.filter(cell => shifted.has(cell)) });
       if (shifted.has(pose.actor)) pose.actor = offset(pose.actor, gate.delta);
       pose.bodies = pose.bodies.map(body => shifted.has(body) ? offset(body, gate.delta) : body);
     }
@@ -461,7 +467,7 @@ export function planPullCircuit(roles: PullKnowledge, transfer: CoverageTransfer
     reachesExit: path.at(-1)!.after.actor === scene.field.goal,
     retained: !!retained,
   };
-  return { start: scene.pose, field: scene.field, steps, roles, evidence, routeEvidence, ...(route ? { route } : {}) };
+  return { start: scene.pose, field: scene.field, steps, roles, evidence, routeEvidence, choicePath: path, ...(route ? { route } : {}) };
 }
 
 export function observePullCircuitBinding(roles: PullKnowledge, transfer: CoverageTransfer, rows: NativeRows,

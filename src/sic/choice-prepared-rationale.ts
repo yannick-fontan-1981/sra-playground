@@ -33,46 +33,132 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
   if (contact) {
     const index = offset, step = contact.project.steps[index];
     if (!step) return;
-    const next = contact.project.steps.slice(index + 1).find(leg => leg.role || leg.op === contact.transform);
+    const nextIndex = contact.project.steps.findIndex((leg, i) => i > index && (leg.role || leg.op === contact.transform));
+    const next = nextIndex < 0 ? undefined : contact.project.steps[nextIndex];
+    const premise = contact.decisionPremises?.[index], nextPremise = nextIndex < 0 ? undefined : contact.decisionPremises?.[nextIndex];
     const landing = atCell(step.to, contact.width), target = atCell(contact.project.site, contact.width);
     const facts = { step, nextContact: next ?? null, purpose: contact.project.purpose, target: contact.project.site,
       width: contact.width, acquired: contact.acquired, priorContact: contact.priorContact ?? null,
       previousEntry: contact.previousEntry ?? null, scoring: contact.scoringObservationRef ?? null, transform: contact.transform,
-      alignment: contact.project.landing ?? null };
+      alignment: contact.project.landing ?? null, premise: premise ?? null, nextPremise: nextPremise ?? null,
+      preparations: contact.project.preparations ?? [], passenger: contact.project.passenger ?? null,
+      selection: contact.project.selection ?? null };
+    const refs = [...evidence, contact.ref,
+      ...[contact.previousEntry, contact.priorContact, contact.project.landing?.witness, contact.project.passenger?.witness,
+        ...(contact.project.preparations ?? []).map(preparation => preparation.observation)].filter((ref): ref is string => !!ref)];
     const goal = check(action('reach', { subject: noun('actor'), object: target }));
+    const prerequisite = (bound: typeof premise, boundary: boolean) => bound?.connectsRegions || boundary
+      ? relate('so', action('divide', { subject: noun('gap'), object: count('region', 2) }),
+        action('form', { subject: noun('object', { modifier: 'placed' }), object: noun('foothold'), tense: 'may' }))
+      : relate('so', action('occupy', { subject: noun('object', { modifier: 'movable' }), object: noun('landing', { modifier: 'required' }) }),
+        check(action('free', { subject: noun('displacement'), object: noun('landing') })));
+    const comparison = contact.project.selection?.criterion === 'shortest_contact'
+      ? [action('minimize', { subject: noun('test', { modifier: 'selected' }), object: noun('length', { of: noun('approach') }),
+        destination: { preposition: 'among', term: count('contact', contact.project.selection.compared.filter(candidate => candidate.purpose === 'test_contact').length, undefined, 'reachable') } })]
+      : contact.project.selection?.criterion === 'known_support_then_length'
+        ? [contact.project.selection.knownSupport
+          ? action('rank', { subject: noun('search'), object: noun('support', { modifier: 'measured' }),
+            destination: { preposition: 'before', term: noun('support', { modifier: 'unverified' }) } })
+          : action('have', { subject: noun('candidate', { plural: true, modifier: 'compared' }), object: noun('support', { modifier: 'measured' }), negative: true }),
+          action('minimize', { subject: noun('choice'), object: noun('length', { of: noun('route') }),
+            destination: { preposition: 'among', term: noun('candidate', { plural: true, modifier: contact.project.selection.knownSupport ? 'supported' : 'unverified' }) } })] : [];
     if (step.role && step.placed !== undefined) return emit(step.boundary ? 'prepare_boundary_support' : 'prepare_object_displacement',
-      sentences(action('occupy', { subject: noun('object', { modifier: 'movable' }), object: landing }),
-        action('prepare', { subject: noun('displacement', { modifier: 'projected' }), object: noun('access'),
-          purpose: check(action('reach', { subject: noun('actor'), object: step.boundary ? noun('region', { modifier: 'new' }) : landing })) })), facts, goal);
+      sentences(step.passenger && !step.boundary
+        ? action('distinguish', { subject: noun('test'), object: noun('motion', { of: noun('object') }),
+          destination: { preposition: 'from', term: noun('motion', { of: noun('actor') }) } })
+        : prerequisite(premise, !!step.boundary),
+        ...(premise?.destinationFree ? [action('have', { subject: noun('object', { modifier: 'movable' }), object: noun('landing', { modifier: 'free' }),
+          destination: { preposition: 'beyond', term: noun('position', { modifier: 'current' }) } })] : []),
+        ...(contact.project.purpose === 'test_support' && !step.boundary ? [action('require', { subject: noun('support', { modifier: 'planned' }),
+          object: noun('object'), location: noun('gap'), purpose: action('connect', { object: count('region', 2) }) })] : []),
+        ...(step.passenger ? [action('stay', { subject: noun('actor', { modifier: 'projected' }), manner: 'in place' }),
+          ...(step.passenger.pushes.length ? [action('enable', { subject: noun('placement', { modifier: 'projected' }),
+            object: count('push', step.passenger.pushes.length, undefined, 'reachable') })] : [])] : []),
+        check(action('move', { subject: noun(step.passenger ? 'transfer' : 'contact'), object: noun('object'), destination: { preposition: 'to', term: atCell(step.placed, contact.width) } })),
+        ...comparison), facts, goal, refs);
     if (step.op === contact.transform) return emit('test_aligned_transfer',
       relate('so', action('predict', { subject: noun('alignment', { modifier: 'current' }), object: landing }),
-        action('require', { subject: noun('transfer'), object: noun('test', { article: 'a' }), purpose: action('verify', { object: noun('arrival') }) })), facts, goal);
-    if (next) return emit('reach_contact_stance', requiredStance(atCell(next.from, contact.width),
-      check(action(next.role ? 'move' : 'transfer', { subject: noun(next.role ? 'object' : 'actor'), destination: { preposition: 'to', term: atCell(next.to, contact.width) } }))), facts, goal);
+        action('require', { subject: noun('transfer'), object: noun('test', { article: 'a' }), purpose: action('verify', { object: noun('arrival') }) })), facts, goal, refs);
+    if (next) return emit('reach_contact_stance', sentences(
+      next.role && !next.passenger ? action('require', { subject: noun('push', { modifier: 'planned' }), object: noun('actor'),
+        destination: { preposition: 'behind', term: noun('object', { modifier: 'movable' }) } })
+        : action('require', { subject: noun('transfer', { modifier: 'modeled' }), object: noun('alignment'), destination: { preposition: 'between', term: pair(noun('actor'), noun('reference')) } }),
+      ...(nextPremise?.destinationFree ? [action('lack', { subject: noun('destination', { of: noun('object') }), object: noun('obstacle') })] : []),
+      ...(next.role && (!next.passenger || next.boundary) ? [prerequisite(nextPremise, !!next.boundary)] : []),
+      next.passenger ? action('prepare', { subject: noun('route', { modifier: 'projected' }), object: noun('launch'),
+        purpose: check(action('move', { subject: noun('transfer'), object: noun('object'),
+          destination: { preposition: 'to', term: atCell(next.placed!, contact.width) } })) })
+        : requiredStance(atCell(next.from, contact.width),
+          check(action(next.role ? 'move' : 'transfer', { subject: noun(next.role ? 'object' : 'actor'),
+            destination: { preposition: 'to', term: atCell(next.role && next.placed !== undefined ? next.placed : next.to, contact.width) } }))),
+      ...comparison), facts, goal, refs);
     const precedent = contact.scoringObservationRef || contact.previousEntry;
     return emit(precedent ? 'reuse_witnessed_access' : 'test_reachable_mark', sentences(
       precedent ? contact.scoringObservationRef ? relate('when', action('complete', { subject: such('SIC'), object: noun('level', { modifier: 'earlier', article: 'a' }), tense: 'past' }), action('reach', { subject: noun('actor'), object: noun('mark', { modifier: 'matching' }), tense: 'past' })) : action('support', { subject: noun('return', { modifier: 'earlier' }), object: noun('access'), tense: 'past' })
         : action('have', { subject: noun('mark', { modifier: 'visible', location: target }), object: noun('effect', { modifier: 'unmeasured' }) }),
       action('reach', { subject: noun('route', { modifier: 'projected' }), object: target, tense: 'can' })), facts, goal,
-      [...evidence, ...(precedent ? [precedent] : [])]);
+      [...refs, ...(precedent ? [precedent] : [])]);
   }
   const mechanism = experiment.mechanism;
   if (mechanism) {
     const index = mechanism.index + offset, { plan, cause } = mechanism, step = plan.steps[index];
     if (!step) return;
     const next = plan.steps.slice(index).find(part => part.stage !== 'move');
-    const facts = { index, step, nextTest: next ?? null, cause, arrival: plan.arrival ?? null, witnessRefs: plan.witnessRefs };
+    const guard = mechanism.guard?.index === index ? mechanism.guard : null;
+    const previous = mechanism.previousReturn?.index === index - 1 ? mechanism.previousReturn : null;
+    const facts = { index, step, nextTest: next ?? null, cause, arrival: plan.arrival ?? null, witnessRefs: plan.witnessRefs ?? [],
+      basis: plan.basis, projectionBasis: plan.projectionBasis ?? null, home: plan.home, opensCells: plan.opensCells,
+      otherSetups: plan.otherSetups, otherSurface: plan.otherSurface ?? null, recoverable: plan.recoverable,
+      initialPlacement: plan.initialC, selectedPlacement: plan.placed, launch: plan.launch, use: plan.use,
+      controls: plan.controlEvidence ?? [], rankBasis: plan.rankBasis ?? null, selection: mechanism.selection ?? null,
+      decisionEvidence: plan.decisionEvidence ?? [],
+      guard, previousReturn: previous };
+    const refs = [...evidence, ...(plan.witnessRefs ?? []), ...(plan.decisionEvidence ?? []), ...(guard ? [guard.observation] : []), ...(previous ? [previous.observation] : [])];
     const inaccessible = action('reach', { subject: noun('route', { modifier: cause.tag === 'projected_access_limit' ? 'projected' : 'earlier' }),
       object: noun('region', { modifier: 'new' }), negative: true, tense: 'past' });
-    if (step.stage === 'move' && next) return emit('approach_mechanism_test', sentences(inaccessible,
-      requiredStance(point(next.p), check(action('change', { subject: noun('placement', { of: noun('piece') }), object: noun('access') })))), facts,
-      action('reach', { object: point(next.p) }));
-    if (step.stage === 'write') return emit('change_stalled_access', relate('so', inaccessible,
-      action('require', { subject: noun('access'), object: noun('test', { of: noun('placement', { modifier: 'different' }) }) })), facts,
-      check(action('move', { subject: noun('piece'), destination: { preposition: 'to', term: point(step.placed) } })));
-    return emit('read_prepared_access', relate('so', action('change', { subject: noun('placement', { modifier: 'projected' }),
-      object: noun('access'), tense: 'may' }), action('require', { subject: noun('arrival', { location: point(step.to) }), object: noun('test', { article: 'a' }) })), facts,
-      check(action('reach', { subject: noun('actor'), object: point(step.to) })));
+    const access = plan.arrival
+      ? action('predict', { subject: noun('relation', { modifier: plan.projectionBasis === 'translated_witness' ? 'transferred' : 'modeled',
+          of: pair(noun('actor'), noun('reference')) }), object: noun('arrival', { location: point(plan.arrival) }),
+          destination: { preposition: plan.otherSurface ? 'outside' : 'beyond', term: noun(plan.otherSurface ? 'region' : 'access', { modifier: 'current' }) } })
+      : plan.opensCells > 0
+        ? action('free', { subject: noun('displacement', { modifier: 'projected' }), object: count('cell', plan.opensCells), tense: 'may' })
+        : plan.otherSetups > 0
+          ? action('enable', { subject: noun('displacement', { modifier: 'projected' }), object: count('placement', plan.otherSetups, undefined, 'different'), tense: 'may' })
+          : action('have', { subject: noun('piece', { modifier: 'reachable' }), object: noun('displacement', { modifier: 'unverified' }) });
+    const score = mechanism.selection;
+    const competitor = score?.compared.filter(candidate => candidate.key !== plan.key).sort((a, b) => b.rank - a.rank)[0];
+    const ranking: Clause[] = competitor && score && score.rank >= competitor.rank ? [
+      compareTerms(count('score', score.rank, undefined, 'selected'), score.rank === competitor.rank ? 'equals' : 'exceeds', count('score', competitor.rank, undefined, 'competing')),
+      ...(score.rank === competitor.rank ? [action('follow', { subject: noun('choice'), object: noun('order', { of: noun('search') }) })] : []),
+    ] : [];
+    const selectedFactors = plan.rankBasis?.factors;
+    if (selectedFactors?.noWrite) ranking.unshift(action('require', { subject: noun('placement', { modifier: 'selected' }), object: noun('displacement'), negative: true }));
+    if (selectedFactors?.samePlacement) ranking.unshift(action('confirm', { subject: noun('return', { modifier: 'earlier' }), object: noun('placement', { modifier: 'current' }), tense: 'past' }));
+    if (selectedFactors?.unseenArrival) ranking.unshift(action('have', { subject: noun('arrival', { modifier: 'projected' }), object: count('visit', 0, undefined, 'recorded') }));
+    if (step.stage === 'move' && next) return emit('approach_mechanism_test', sentences(inaccessible, access,
+      next.stage === 'write'
+        ? action('require', { subject: noun('displacement', { modifier: 'planned' }), object: noun('contact'), destination: { preposition: 'with', term: noun('piece') } })
+        : action('require', { subject: noun('relation', { modifier: 'modeled' }), object: noun('alignment', { of: pair(noun('actor'), noun('reference')) }) }),
+      next.stage === 'write'
+        ? requiredStance(point(next.p), check(action('change', { subject: noun('placement', { of: noun('piece') }), object: noun('access') })))
+        : action('prepare', { subject: noun('route'), object: noun('alignment'), purpose: action('test', { object: noun('arrival', { modifier: 'predicted' }) }) }),
+      ...ranking), facts, action('reach', { object: point(next.p) }), refs);
+    if (step.stage === 'write') return emit('change_stalled_access', sentences(inaccessible, access,
+      ...(plan.recoverable ? [action('restore', { subject: noun('contact', { modifier: 'modeled' }), object: noun('placement', { modifier: 'initial' }), tense: 'can' })] : []),
+      check(action('change', { subject: noun('displacement'), object: noun('access') })), ...ranking), facts,
+      check(action('move', { subject: noun('piece'), destination: { preposition: 'to', term: point(step.placed) } })), refs);
+    if (step.stage === 'use') return emit('use_confirmed_access', sentences(
+      previous?.stage === 'read' && previous.matched
+        ? action('confirm', { subject: noun('return', { modifier: 'earlier' }), object: noun('arrival', { modifier: 'predicted' }), tense: 'past' })
+        : action('require', { subject: noun('continuation'), object: noun('arrival', { modifier: 'confirmed' }) }),
+      action('have', { subject: noun('landing', { modifier: 'projected' }), object: noun('neighbor', { modifier: 'open' }) }),
+      check(action('reach', { subject: second ?? noun('command'), object: noun('neighbor', { modifier: 'open' }) }))), facts,
+      check(action('reach', { subject: noun('actor'), object: point(step.to) })), refs);
+    return emit('read_prepared_access', sentences(access,
+      ...(guard?.indicatorMatched ? [action('mark', { subject: noun('indicator', { modifier: 'current' }), object: noun('arrival', { modifier: 'predicted' }) })] : []),
+      ...(plan.basis === 'use_prepared_access' ? [action('match', { subject: noun('placement', { modifier: 'current' }), object: noun('placement', { modifier: 'required' }) })] : []),
+      action('require', { subject: noun('transfer'), object: noun('test', { article: 'a' }), purpose: action('verify', { object: noun('arrival') }) }),
+      ...ranking), facts, check(action('reach', { subject: noun('actor'), object: point(step.to) })), refs);
   }
   const mobility = experiment.mobilityProbe;
   if (mobility) {
@@ -187,30 +273,92 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
   }
   const territory = experiment.territorial;
   if (territory) {
-    const step = territory.plan.program[territory.cursor + offset];
+    const territoryPoint = (p: readonly number[]) => site(p[0]! + 1, p[1]! + 1, 'pixel');
+    const index = territory.cursor + offset, step = territory.plan.program[index];
     if (!step) return;
-    const remaining = territory.plan.program.slice(territory.cursor + offset + 1);
+    const remaining = territory.plan.program.slice(index + 1);
     const next = remaining.find(leg => leg.stage !== 'approach');
     const stance = next?.from ?? territory.goal.rim;
-    const boundary = action('end', { subject: noun('route', { modifier: 'measured' }), location: point(territory.goal.rim) });
+    const previous = territory.previousReturn?.cursor === index - 1 ? territory.previousReturn : null;
+    const basis = territory.plan.choiceBasis, features = basis?.facts ?? {};
+    const boundary = territory.goal.failed !== null
+      ? action('cross', { subject: commandTerm(territory.goal.ordinary) ?? noun('movement', { modifier: 'earlier' }),
+        object: noun('border'), tense: 'past', negative: true })
+      : action('end', { subject: noun('route', { modifier: 'projected' }), location: territoryPoint(territory.goal.rim) });
+    const premises: Clause[] = [];
+    if (basis?.criterion === 'witnessed_reference_offset') premises.push(
+      action('match', { subject: pair(noun('actor'), noun('reference')), object: noun('role', { plural: true, modifier: 'observed' }) }),
+      action('predict', { subject: noun('offset', { modifier: 'measured', of: noun('arrival') }), object: noun('landing'),
+        destination: { preposition: 'outside', term: noun('region', { modifier: 'current' }) } }));
+    else if (basis?.criterion === 'reachable_marker_analogy') premises.push(
+      features.sameShape || features.sameSize
+        ? action('share', { subject: noun('mark', { plural: true, modifier: 'opposite' }),
+          object: noun(features.sameShape ? 'shape' : 'size', { modifier: 'same' }) })
+        : action('have', { subject: noun('mark', { modifier: 'reachable' }), object: noun('effect', { modifier: 'unmeasured' }) }),
+      action('suggest', { subject: noun(features.sameShape || features.sameSize ? 'match' : 'contact', { modifier: features.sameShape || features.sameSize ? 'visible' : 'available' }),
+        object: noun('crossing', { modifier: 'possible' }) }));
+    else if (basis?.criterion === 'independent_placement_test') premises.push(
+      relate('while', action('move', { subject: noun('control', { modifier: 'measured' }), object: noun('reference'), tense: 'past' }),
+        action('stay', { subject: noun('actor'), manner: 'in place', tense: 'past' })),
+      ...(features.bareProbe ? [action('move', { subject: noun('command', { modifier: 'compared' }), object: noun('actor'), tense: 'past', negative: true })] : []),
+      action('prepare', { subject: noun('displacement'), object: noun('alignment', { modifier: features.exactAim ? 'exact' : 'nearest' }),
+        purpose: check(action('change', { subject: noun('placement'), object: noun('effect', { of: noun('command') }) })) }));
+    else if (basis?.criterion === 'translated_orbit_walk') premises.push(
+      action('share', { subject: noun('reference', { plural: true }), object: noun('arrangement', { modifier: 'matching' }) }),
+      action('suggest', { subject: noun('translation', { modifier: 'observed' }), object: noun('region', { modifier: 'corresponding' }) }));
+    else if (basis?.criterion === 'retest_failed_boundary') premises.push(
+      action('change', { subject: noun('command', { modifier: 'different' }), object: noun('access'), tense: 'may' }),
+      action('require', { subject: noun('comparison'), object: noun('movement', { modifier: 'same' }),
+        destination: { preposition: 'after', term: noun('preparation', { modifier: 'different' }) } }));
+    const control = territory.control;
+    if (control && control.kind !== 'predict') {
+      const fork = control.kind === 'setup' ? control.intent : control.fork;
+      premises.push(action('hold', { subject: noun('comparison'), object: noun('position', { of: noun('piece', { modifier: 'tested' }) }), state: 'unchanged' }),
+        action('compare', { subject: noun('test'), object: noun('effect', { of: commandTerm(fork.trigger) ?? noun('command') }),
+          destination: { preposition: 'after', term: noun('placement', { plural: true, modifier: 'different', of: noun('reference') }) } }));
+    }
+    if (control?.kind === 'predict') premises.push(action('predict', { subject: noun('rule', { modifier: 'measured' }),
+      object: noun('arrival', { location: territoryPoint(control.forecast) }), destination: { preposition: 'after', term: noun('preparation', { modifier: 'matching' }) } }));
+    const capacity = territory.capacity;
+    if (capacity) premises.push(capacity.arm === 'reuse'
+      ? action('change', { subject: noun('sequence', { modifier: 'observed' }), object: noun('effect', { of: noun('placement') }), tense: 'past' })
+      : action('compare', { subject: noun('test'), object: noun('effect', { of: noun('sequence') }),
+        destination: { preposition: capacity.arm === 'bare' ? 'without' : 'after', term: commandTerm(capacity.arm === 'durationControl' ? capacity.rival : capacity.preparation) ?? noun('preparation') } }));
+    const confirmed: Clause[] = previous?.markerMatched
+      ? [action('confirm', { subject: noun('return', { modifier: 'earlier' }), object: noun('placement', { modifier: 'required' }), tense: 'past' })]
+      : previous?.actorMatched ? [action('confirm', { subject: noun('return', { modifier: 'earlier' }), object: noun('position', { modifier: 'required', of: noun('actor') }), tense: 'past' })] : [];
     const reasons: Record<typeof step.stage, Clause> = {
-      approach: requiredStance(point(stance), check(action('cross', { subject: noun('actor'), object: noun('border') }))),
+      approach: territory.plan.site
+        ? requiredStance(territoryPoint(stance), action('test', { object: noun('interaction', { modifier: 'unmeasured' }), destination: { preposition: 'with', term: noun('mark') } }))
+        : action('require', { subject: noun('test', { of: noun(territory.plan.kind === 'walk_to_analogue' ? 'region' : 'border',
+          { modifier: territory.plan.kind === 'walk_to_analogue' ? 'corresponding' : 'unverified' }) }),
+          object: noun('actor'), location: territoryPoint(territory.plan.kind === 'walk_to_analogue' ? territory.plan.landing : stance) }),
       challenge: action('require', { subject: noun('movement', { modifier: 'observed' }), object: noun('test', { article: 'a' }),
         destination: { preposition: 'beyond', term: noun('border', { modifier: 'measured' }) } }),
-      displace: action('change', { subject: noun('placement', { modifier: 'different' }), object: noun('access'), tense: 'may' }),
-      interact: action('have', { subject: noun('actor'), object: noun('contact', { modifier: 'available' }),
-        purpose: check(action('change', { subject: noun('contact'), object: noun('access') })) }),
-      land: action('predict', { subject: noun('plan'), object: noun('arrival', { location: point(territory.plan.landing) }),
-        destination: { preposition: 'beyond', term: noun('border', { modifier: 'measured' }) } }),
+      displace: relate('so', action('require', { subject: noun('crossing', { modifier: 'possible' }),
+        object: noun('alignment', { modifier: 'different' }) }),
+        check(action('move', { subject: second ?? noun('command'), object: noun('reference'), destination: { preposition: 'to', term: noun('placement', { modifier: 'required' }) } }))),
+      interact: control ? action('require', { subject: noun('comparison'), object: noun('return', { modifier: 'unmeasured' }) })
+        : check(action('change', { subject: noun('contact'), object: noun('access') })),
+      land: action('require', { subject: noun('crossing', { modifier: basis?.criterion === 'witnessed_reference_offset' ? 'predicted' : 'unconfirmed' }),
+        object: noun('test', { article: 'a' }), purpose: action('distinguish', { object: pair(noun('placement'), noun('transfer', { modifier: 'observed' })) }) }),
       explore: action('have', { subject: noun('region', { modifier: 'new' }), object: noun('access', { modifier: 'unmeasured' }) }),
       capacity_input: action('require', { subject: noun('comparison', { of: noun('access') }), object: noun('sequence', { modifier: 'different' }) }),
       capacity_read: action('reach', { subject: noun('sequence', { modifier: 'prepared' }), object: noun('command', { modifier: 'compared' }), tense: 'past' }),
       capacity_return: action('require', { subject: noun('comparison'), object: noun('arrangement', { modifier: 'same' }) }),
     };
-    return emit('boundary_' + step.stage, sentences(boundary, reasons[step.stage]),
+    const competitor = territory.selection?.compared.find(candidate => candidate.key !== territory.plan.key);
+    const ranking: Clause[] = competitor && territory.plan.score >= competitor.score ? [
+      compareTerms(count('score', territory.plan.score, undefined, 'selected'), territory.plan.score === competitor.score ? 'equals' : 'exceeds', count('score', competitor.score, undefined, 'competing')),
+      ...(territory.plan.score === competitor.score ? [action('follow', { subject: noun('choice'), object: noun('order', { of: noun('search') }) })] : []),
+    ] : [];
+    return emit('boundary_' + step.stage, sentences(boundary, ...premises, ...confirmed, reasons[step.stage], ...ranking),
       { goal: territory.goal, step, next: next ?? null, landing: territory.plan.landing, ideal: territory.plan.ideal ?? null,
-        score: territory.plan.score, alternatives: territory.choices },
-      check(action('cross', { subject: noun('actor'), object: noun('border') })));
+        score: territory.plan.score, scoreParts: territory.plan.scoreParts ?? null, alternatives: territory.choices,
+        kind: territory.plan.kind, choiceBasis: basis ?? null, selection: territory.selection ?? null,
+        previousReturn: previous, control: control ?? null, capacity: capacity ?? null },
+      check(action('cross', { subject: noun('actor'), object: noun('border') })),
+      [...evidence, ...(previous ? [previous.observation] : [])]);
   }
   return undefined;
 }

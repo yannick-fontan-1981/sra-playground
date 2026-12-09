@@ -44,9 +44,19 @@ test('a known intermediate color requires another rewrite instead of asserting a
   const intermediate = fieldChoiceRationale({ ...facts, expected: 3, intermediate: true, samples, evidence: [ref(2), ref(3), ref(4)] });
   const direct = fieldChoiceRationale({ ...facts, expected: 3, allowed: [3], samples, evidence: [ref(2), ref(3), ref(4)] });
   assert.equal(intermediate.criterion, 'field.known_intermediate_rewrite');
-  assert.match(renderSentence(intermediate.clause, palette), /intermediate cell rewrite requires/);
+  assert.match(renderSentence(intermediate.clause, palette), /measured sequence has the unknown effect/);
   assert.doesNotMatch(renderSentence(intermediate.clause, palette), /orange color matches/);
   assert.match(renderSentence(direct.clause, palette), /orange color matches/);
+});
+test('an intermediate successor distinguishes a fully measured route from an unknown next effect',()=>{
+  const shared={...facts,expected:3,intermediate:true,samples:[{address:'0,0',from:1,to:3},{address:'8,0',from:1,to:3}]};
+  const open=render({...shared,successorPath:{values:[1,3],reachesAllowed:false}});
+  const complete=render({...shared,successorPath:{values:[1,3,2],reachesAllowed:true}});
+  assert.match(open,/unknown effect after the orange color/);
+  assert.match(open,/next effect requires the measurement/);
+  assert.match(complete,/measured sequence of 2 cell rewrites can reach the red color/);
+  assert.doesNotMatch(complete,/unknown effect/);
+  assert.notEqual(open,complete);
 });
 
 test('group repair remains a probe until the measured effect is reusable', () => {

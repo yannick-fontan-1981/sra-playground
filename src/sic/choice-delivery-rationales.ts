@@ -1,4 +1,5 @@
 import { choiceRationale } from './choice-rationale.ts';
+import type { RetainedRouteDependency } from './retained-route-dependency.ts';
 import { action, check, compareTerms, count, input, noun, pair, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
 
 type Cell = readonly [number, number];
@@ -6,6 +7,11 @@ const at = (cell: Cell) => site(cell[0] + 1, cell[1] + 1);
 const cmd = (value: string) => input(Number(value.replace('ACTION','')));
 const target = (name: 'piece' | 'receiver' | 'control' | 'contact' | 'landing' | 'support', cell?: Cell): Term =>
   noun(name,{...(cell ? {location:at(cell)} : {})});
+function omittedStepReason(command:string,dependency:RetainedRouteDependency,goal:Term):Clause {
+  return action('predict',{subject:noun('model',{modifier:'selected'}),
+    object:dependency.result==='blocked'?noun('move',{modifier:'blocked'}):noun(dependency.result==='complete'?'match':'mismatch',{of:goal}),
+    destination:{preposition:'without',term:cmd(command)},instrument:count('command',dependency.remaining,undefined,'remaining')});
+}
 
 export interface DeliveryChoiceFacts {
   command:string; intent:'motion'|'attach'|'release'; index:number; pose:Cell; face:Cell; held:Cell|null;
@@ -18,7 +24,8 @@ export interface DeliveryChoiceFacts {
   rendezvous?:{carrier:Cell;contact:Cell;part:Cell;turn:number;limit:number};
   intercept?:boolean; interceptApproach?:{stance:Cell;forecastTurns?:number};
   wait?:{moves:boolean;reserved:readonly {box:Cell;sources:readonly string[]}[];source:'parallel'|'relay'|'sector'|'passage'|'reserved';
-    room?:{distance:number;alternatives:readonly {command:string;distance:number}[]}; waits:number;stalled:number};
+    room?:{distance:number;alternatives:readonly {command:string;distance:number}[]}; waits:number;stalled:number;
+    constraint?:{reason:'reserved_parts'|'no_accessible_parts'|'no_direct_route'|'no_new_approach';remaining:number;peers?:number;limit?:number}};
   route?:{remaining:number;end:Cell;cargo:Cell|null};
   handoff?:{kind:'relay'|'sector'|'passage';pending:number;sites:readonly Cell[]};
   selection?:{kind:'interception';mode:'contact'|'timed'|'approach'|'free_space';forecastTurns?:number;length?:number;rank:number;
@@ -74,6 +81,18 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
     if(f.intent==='release')clauses.push(check(action('stay',{subject:held,location:at(route.landing),destination:{preposition:'after',term:noun('detachment')}})));
   }else if(f.wait){
     const wait=f.wait;criterion=wait.moves?'delivery.clear_receiver_access':'delivery.observe_other_transport';
+    if(wait.constraint){
+      const condition=wait.constraint;
+      if(condition.reason==='no_accessible_parts'){
+        clauses.push(action('remain',{subject:count('piece',condition.remaining,undefined,'remaining'),destination:{preposition:'outside',term:noun('region',{modifier:'reachable'})}}));
+        clauses.push(action('require',{subject:noun('delivery',{modifier:'remaining'}),object:noun('transport',{of:noun('carrier',{modifier:'other'})})}));
+      }else if(condition.reason==='no_direct_route'){
+        clauses.push(action('find',{subject:noun('search'),object:noun('route',{modifier:'complete',of:noun('delivery')}),negative:true,tense:'past'}));
+        if(condition.peers!==undefined)clauses.push(action('occupy',{subject:count('carrier',condition.peers,undefined,'other'),object:noun('field')}));
+      }else if(condition.reason==='no_new_approach')clauses.push(action('lack',{subject:noun('arrangement',{modifier:'current'}),object:noun('approach',{modifier:'untested',of:noun('carrier',{modifier:'other'})})}));
+      else clauses.push(action('move',{subject:noun('carrier',{modifier:'other',plural:true}),object:count('piece',condition.remaining,undefined,'remaining'),tense:'past'}));
+      if(condition.limit!==undefined)clauses.push(compareTerms(count('turn',wait.stalled,undefined,'unchanged'),'is less than',count('turn',condition.limit,undefined,'allowed')));
+    }
     if(wait.reserved.length)clauses.push(action('move',{subject:noun('carrier',{modifier:'other',plural:wait.reserved.length>1?true:undefined}),object:count('piece',wait.reserved.length),tense:'past'}));
     else clauses.push(action('stay',{subject:count('receiver',f.pending.length,undefined,'unfilled'),state:'empty'}));
     if(wait.room){
@@ -114,6 +133,7 @@ export interface ContactChoiceFacts {
   prefixBefore:number;prefixAfter:number;predicted:boolean; moved:number; rootBefore:readonly number[];rootAfter?:readonly number[];
   reachBefore:number;reachAfter?:number;guides:number;receivers:boolean;counterexample:readonly string[];transferred:readonly string[];
   probeOrder:readonly string[];rejectedPhases:readonly string[];
+  omission?:RetainedRouteDependency;
   nextContact?:{after:number;moved:number;root:readonly number[];reach:number};
   crossed?:{axis:0|1;select:boolean;knownSelection:boolean;active:number|null;possible:number;progressBefore:readonly {matched:number;total:number}[];
     progressAfter:readonly {matched:number;total:number}[];nextContact?:{after:number;moved:number;axis:0|1}};
@@ -152,6 +172,7 @@ export function contactChoiceRationale(f:ContactChoiceFacts,evidence:readonly st
       clauses.push(action('allow',{subject:noun('support',{modifier:'projected'}),object:noun('alignment',{modifier:'required'})}));
     }
     if(f.guides)clauses.push(action('allow',{subject:count('guide',f.guides,undefined,'fixed'),object:noun('release',{of:noun('piece',{plural:true})})}));
+    if(f.omission)clauses.push(omittedStepReason(f.command,f.omission,noun('order',{modifier:'reference'})));
     if(f.transferred.length&&f.phase==='revalidate_contact_composition')clauses.push(check(action('preserve',{subject:noun('arrangement',{modifier:'new'}),object:noun('contact',{modifier:'measured'})})));
   }
   return choiceRationale(criterion,sentences(...clauses),{...f},evidence);
@@ -205,7 +226,7 @@ export interface ReceptionChoiceFacts {
   bearing?:Cell;dial?:{point:Cell;vector:Cell};alternatives?:readonly {vector:Cell;score:number}[];score?:number;beamEvidence?:string;
   exposure?:{filledBefore:number;filledAfter:number;total:number;newMatches:readonly Cell[];lostMatches:readonly Cell[];
     moved:readonly Cell[];recolored:readonly Cell[];next?:{after:number;matches:readonly Cell[]};restoresAll:boolean;continuedFrom?:string;
-    beforeFacing:number;afterFacing:number;beforeActor:Cell;afterActor:Cell};
+    beforeFacing:number;afterFacing:number;beforeActor:Cell;afterActor:Cell;omission?:RetainedRouteDependency};
 }
 export function receptionChoiceRationale(f:ReceptionChoiceFacts,evidence:readonly string[]){
   const clauses:Clause[]=[];let criterion:string;
@@ -224,6 +245,7 @@ export function receptionChoiceRationale(f:ReceptionChoiceFacts,evidence:readonl
       clauses.push(action('require',{subject:count('receiver',e.total-e.filledBefore,undefined,'unmatched'),object:noun('alignment',{of:pair(noun('piece',{plural:true}),noun('beam'))})}));
       clauses.push(action('preserve',{subject:noun('move',{modifier:'projected'}),object:count('match',e.filledAfter,undefined,'current')}));
     }
+    if(e.omission)clauses.push(omittedStepReason(f.command,e.omission,count('receiver',e.total,undefined,'required')));
   }else if(f.kind==='follow'){
     criterion='reception.test_adjacent_following';
     clauses.push(action('stay',{subject:target('piece',f.target?.pos),destination:{preposition:'beside',term:noun('actor')}}));

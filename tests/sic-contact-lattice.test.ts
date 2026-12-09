@@ -23,7 +23,9 @@ test('SIC plans selective displacement when a measured row has the reverse of th
   assert.ok(plan);
   assert.ok(plan.distance > 1);
   assert.equal(plan.route.length, plan.distance);
-  assert.deepEqual(plan.route[0], { command: plan.command, prediction: plan.prediction });
+  assert.deepEqual(plan.route[0], { command: plan.command, prediction: plan.prediction, omission:plan.omission });
+  assert.ok(plan.route.slice(0,16).every(step=>step.omission&&['blocked','incomplete','complete'].includes(step.omission.result)));
+  assert.ok(plan.route.slice(0,16).some(step=>step.omission?.result!=='complete'),'The selected physical model identifies an essential preparatory command');
   assert.deepEqual(plan.prediction.pieces, scene.pieces.map(({ id, bbox }) => [id, bbox]));
   const ordered = plan.route.at(-1)!.prediction.pieces.map(([, bbox]) => bbox);
   assert.ok(ordered.every(([x, y], index) => y === ordered[0]![1] && (!index || x > ordered[index - 1]![0])));

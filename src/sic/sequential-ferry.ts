@@ -8,7 +8,8 @@ type Cargo = { object: { bbox: NativeBox; palette_value: number; area: number };
 export type DeliveryState = { model: DeliveryModel; cargo: Cargo[]; delivered: number; held: NativeBox | null; refs: string[]; stopped: boolean;
   pickupOrder?: { evidence: string; from: NativeBox; basis: 'center' | 'reachable_row';
     options: { object: NativeBox; distance: number | null }[] } };
-export type DeliveryStep = { phase: 'approach' | 'take' | 'align' | 'cross' | 'release' | 'return'; target: NativeBox; command: string; expect: NativeBox };
+export type DeliveryStep = { phase: 'approach' | 'take' | 'align' | 'cross' | 'release' | 'return'; target: NativeBox; command: string; expect: NativeBox;
+  alignment?:{axis:'row'|'column';target:number;returnOverlap?:boolean} };
 const boxEqual = (a: NativeBox, b: NativeBox) => a.every((value, axis) => b[axis] === value);
 const shiftBox = ([l, t, r, b]: NativeBox, [x, y]: NativePoint): NativeBox => [l + x, t + y, r + x, b + y];
 const midpoint = (box: NativeBox, axis: number) => center(box)[axis]!;
@@ -75,7 +76,8 @@ export function nextDeliveryStep(state: DeliveryState, actor: NativeBox): Delive
   const other = state.cargo[state.delivered + 1];
   const vertical = (phase: 'approach' | 'align', target: NativeBox, row: number): DeliveryStep => {
     const [command, movement] = (row > y ? down : up);
-    return { phase, target, command, expect: shiftBox(actor, movement) };
+    return { phase, target, command, expect: shiftBox(actor, movement),alignment:{axis:'row',target:row,
+      ...(phase==='align'?{returnOverlap:intersects(shiftBox(actor,[homeApproach-x,row-y]),target)}:{})} };
   };
   if (x === crossing.to) {
     return state.held
@@ -104,7 +106,8 @@ export function nextDeliveryStep(state: DeliveryState, actor: NativeBox): Delive
   }
   const landing = x === crossing.from ? crossing.to : crossing.from;
   return { phase: x === crossing.from ? 'cross' : 'align', target: active.frame.bbox,
-    command: crossing.forward, expect: shiftBox(actor, [landing - x, 0]) };
+    command: crossing.forward, expect: shiftBox(actor, [landing - x, 0]),
+    ...(x===crossing.from?{}:{alignment:{axis:'column' as const,target:crossing.from}}) };
 }
 
 export function assessDelivery(state: DeliveryState, step: DeliveryStep, observation: NativeObservation,

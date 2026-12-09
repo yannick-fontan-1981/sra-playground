@@ -217,6 +217,7 @@ function multipleProposal(family: string, observation: NativeObservation, delive
         object: active.object.bbox, frame: active.frame.bbox, held: deliveries.held,
         movedTogether: !!deliveries.held, interaction: deliveries.model.interaction,
         delivered: deliveries.delivered, crossing: deliveries.model.crossing,
+        remainingPickups:deliveries.cargo.length-deliveries.delivered,...(transfer.alignment?{alignment:transfer.alignment}:{}),
         ...(nextPickup && next ? { nextPickup: next.object.bbox } : {}),
         ...(deliveries.pickupOrder ? { pickupOrder: { ...deliveries.pickupOrder, selected: deliveries.delivered,
           distance: deliveries.pickupOrder.options[deliveries.delivered]!.distance } } : {}) },

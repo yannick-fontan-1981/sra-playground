@@ -128,13 +128,16 @@ test('pickup is an interaction hypothesis and delivery requires a prior transpor
 });
 
 test('sequential transfer distinguishes setup for another pickup from crossing and preserved deposits',()=>{
-  const next=rendered(carryChoiceRationale({...carry,phase:'align',nextPickup:[8,8,10,10]},evidence));
-  const departure=rendered(carryChoiceRationale({...carry,phase:'align'},evidence));
+  const next=rendered(carryChoiceRationale({...carry,phase:'align',nextPickup:[8,8,10,10],alignment:{axis:'row',target:8,returnOverlap:true}},evidence));
+  const departure=rendered(carryChoiceRationale({...carry,phase:'align',crossing:{from:3,to:15,forward:'ACTION4',back:'ACTION3'}},evidence));
   assert.match(next.text,/next pickup requires/);assert.match(departure.text,/next crossing requires/);
+  assert.match(next.text,/projected return of the carrier overlaps the footprint of the next object.*preserves the attachment/);
+  assert.match(departure.text,/observed crossing begins.*current position.*differs from the departure/);
   const crossed=rendered(carryChoiceRationale({...carry,phase:'cross',crossing:{from:3,to:15,forward:'ACTION4',back:'ACTION3'}},evidence));
-  const returned=rendered(carryChoiceRationale({...carry,phase:'return',delivered:2,crossing:{from:3,to:15,forward:'ACTION4',back:'ACTION3'}},evidence));
+  const returned=rendered(carryChoiceRationale({...carry,phase:'return',delivered:2,remainingPickups:1,crossing:{from:3,to:15,forward:'ACTION4',back:'ACTION3'}},evidence));
   assert.match(crossed.text,/observed crossing connects 2 regions/);
   assert.match(returned.text,/2 deliveries remain complete/);
+  assert.match(returned.text,/1 remaining object needs the pickup from the initial region/);
 });
 
 test('sequential pickup retains the original competing distances and the change to reachable-row ranking',()=>{
@@ -176,6 +179,7 @@ test('navigation waiting distinguishes an exhausted reserve, a protected reserve
   const preserve=rendered(gridChoiceRationale({...grid,kind:'wait',command:'ACTION1',branch:'preserve_pulse_reserve',blocked:true},evidence));
   const periodic=rendered(gridChoiceRationale({...grid,kind:'wait',command:'ACTION1',branch:'hold_observed_period',hold:{period:3,count:2,proof:earlier}},evidence));
   assert.match(empty.text,/projected obstacle threatens.*check whether.*changes/i);
+  assert.match(empty.text,/reserve has 0 pulses/);
   assert.match(preserve.text,/closed passage blocks.*preserves.*reserve/);
   assert.match(periodic.text,/preserved the position.*model predicts.*every 3 turns/);
 });
@@ -194,6 +198,34 @@ test('a protected refuge uses risk and distance, while an uncertain route expose
   assert.match(refuge.text,/minimizes the recorded risk and the distance/);
   assert.match(route.text,/minimizes the cost.*missing knowledge.*2 unverified cells.*check whether/i);
   assert.match(known.text,/measured opening.*allows/);assert.doesNotMatch(known.text,/check whether/);
+});
+
+test('a revised grid route cites the closed passage or predicted hazard which rejected its predecessor',()=>{
+  const closed=rendered(gridChoiceRationale({...grid,branch:'protected_alternate',avoided:{target:[2,1],blocked:true,threatened:false}},evidence));
+  const hazard=rendered(gridChoiceRationale({...grid,branch:'protected_alternate',avoided:{target:[2,1],blocked:false,threatened:true}},evidence));
+  const timed=rendered(gridChoiceRationale({...grid,branch:'timed_route',avoided:{target:[2,1],blocked:false,threatened:true}},evidence));
+  assert.match(closed.text,/closed passage.*blocks the earlier route.*first move avoids the closed passage/);
+  assert.match(hazard.text,/projected obstacle threatens the earlier landing.*first move avoids the projected hazards/);
+  assert.doesNotMatch(hazard.text,/closed passage/);
+  assert.match(timed.text,/earlier landing.*minimizes the cost/);
+});
+
+test('grid waits distinguish a protected current position from a visible approaching obstacle',()=>{
+  const predicted=rendered(gridChoiceRationale({...grid,branch:'wait_predicted_hazard',kind:'wait',command:'ACTION5',predictedDanger:true,currentSafe:true},evidence));
+  const approaching=rendered(gridChoiceRationale({...grid,branch:'wait_approaching_obstacle',kind:'wait',command:'ACTION5',predictedDanger:false},evidence));
+  assert.match(predicted.text,/projected obstacle threatens.*does not threaten the current position/);
+  assert.match(approaching.text,/visible obstacle threatens.*check whether.*changes/i);
+  assert.doesNotMatch(approaching.text,/does not threaten the current position/);
+});
+
+test('a safe weighted step, a route continuation and a deliberate new scan retain their distinct premises',()=>{
+  const safe=rendered(gridChoiceRationale({...grid,branch:'weighted_safe_route'},evidence));
+  const continued=rendered(gridChoiceRationale({...grid,branch:'continue_guarded_route'},evidence));
+  const scan=rendered(gridChoiceRationale({...grid,branch:'reveal_unmapped_route',kind:'pulse',command:'ACTION5',unknown:4},evidence));
+  assert.match(safe.text,/minimizes the cost.*does not threaten the next landing/);
+  assert.match(continued.text,/measured opening.*allows/);
+  assert.doesNotMatch(continued.text,/check whether/);
+  assert.match(scan.text,/4 unverified cells.*reserve has 2 pulses.*check whether.*reveals/i);
 });
 
 test('the choice certificate refuses future proof instead of retroactively explaining the current command',()=>{

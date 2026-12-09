@@ -128,7 +128,7 @@ export function latticeChoiceRationale(facts: LatticeChoiceFacts, evidence: read
     criterion = facts.timing?.turns === 0 ? 'lattice.use_predicted_contact_window' : 'lattice.arrive_in_predicted_contact_window';
     clause = all([action('predict', { subject: noun('cycle', { modifier: 'observed' }), object: noun('pause', { of: noun('mark') }), location: pixel(facts.target) }),
       action('preserve', { subject: noun('pause', { modifier: 'predicted' }), object: noun('contact'), extent: count('turn', 2) }),
-      action('reach', { subject: noun('route', { modifier: 'selected' }), object: noun('contact'), extent: count('turn', facts.timing?.turns ?? 0) })]);
+      action('reach', { subject: noun('route', { modifier: 'selected' }), object: noun('contact'), extent: count('turn', facts.timing?.turns ?? 0), tense: 'can' })]);
     if (facts.timing?.fixedTurns !== undefined) clause = relate('and', clause,
       compareTerms(count('turn', facts.timing.turns), 'is at most', count('turn', facts.timing.fixedTurns)));
   } else if (facts.targetKind === 'calibration') {
@@ -213,12 +213,12 @@ export function coupledChoiceRationale(facts: CoupledChoiceFacts, evidence: read
     criterion = 'coupled.prepare_obstacle_position';
     clause = relate('so', action('require', { subject: noun('route', { modifier: 'modeled' }), object: noun('clearance', { of: noun('passage') }) }),
       action('move', { subject: noun('obstacle', { modifier: 'selected' }), destination: { preposition: 'to', term: noun('position', { modifier: 'planned' }) },
-        purpose: action('preserve', { object: noun('access', { of: noun('pair') }) }) }));
+        purpose: action('preserve', { object: noun('access', { of: noun('pair') }) }), tense: 'may' }));
   } else if (facts.stoppedMember !== undefined || facts.held !== undefined && facts.held >= 0 || facts.holder !== undefined) {
     criterion = facts.holder !== undefined ? 'coupled.hold_plate_during_approach' : 'coupled.hold_member_during_approach';
     clause = relate('while', action('hold', { subject: noun(facts.holder !== undefined ? 'plate' : facts.stoppedMember !== undefined ? 'obstacle' : 'model'), object: noun('piece'), tense: 'may',
       ...(facts.holder !== undefined ? { purpose: action('keep', { object: noun('passage'), state: 'open' }) } : {}) }),
-      action('approach', { subject: noun('piece', { modifier: 'other' }), object: noun('meeting', { modifier: 'modeled' }) }));
+      action('change', { subject: noun('piece', { modifier: 'other' }), object: noun('spacing'), tense: 'can' }));
   } else if (facts.crossing !== undefined) {
     criterion = 'coupled.cross_predicted_opening';
     clause = relate('so', action('open', { subject: noun('plate', { modifier: 'occupied' }), object: noun('passage'), tense: facts.knownGate ? 'can' : 'may' }),
@@ -233,7 +233,10 @@ export function coupledChoiceRationale(facts: CoupledChoiceFacts, evidence: read
     clause = facts.gapAfter === 0 ? action('predict', { subject: noun('control', { modifier: 'measured', plural: true }), object: noun('position', { modifier: 'shared' }) })
       : facts.gapAfter !== undefined && facts.gapBefore !== undefined ? relate('and',
         compareTerms(count('cell', facts.gapAfter), facts.gapAfter < facts.gapBefore ? 'is less than' : facts.gapAfter > facts.gapBefore ? 'exceeds' : 'equals', count('cell', facts.gapBefore)),
-        action('enable', { subject: noun('repositioning', { modifier: 'modeled' }), object: noun('approach', { modifier: 'later' }) }))
+        facts.approachAfter !== undefined && facts.gapAfter >= facts.gapBefore
+          ? action('reduce', { subject: noun('route', { modifier: 'projected' }), object: noun('spacing'), tense: 'can',
+            destination: { preposition: 'after', term: count('command', facts.approachAfter) } })
+          : action('enable', { subject: noun('repositioning', { modifier: 'modeled' }), object: noun('approach', { modifier: 'later' }) }))
         : action('support', { subject: noun('control', { modifier: 'measured', plural: true }), object: noun('meeting', { modifier: 'modeled' }) });
   }
   if (facts.kind !== 'probe') clause = relate('and', clause, action('project', { subject: noun('route', { modifier: facts.retained ? 'retained' : 'selected' }),
@@ -389,6 +392,7 @@ export function contactChoiceRationale(facts: ContactChoiceFacts, evidence: read
     clause = relate('so', facts.known ? action('confirm', { subject: noun('contact', { modifier: 'earlier' }), object: noun('transfer', { of: noun('piece', { modifier: 'other' }) }), tense: 'past' })
       : action('block', { subject: noun('separator'), object: noun('route', { modifier: 'direct', of: noun('piece', { modifier: 'other' }) }) }),
       action(facts.known ? 'move' : 'test', { subject: noun('contact', { modifier: 'selected' }), object: facts.known ? noun('piece', { modifier: 'other' }) : noun('transfer'),
+        ...(facts.known ? { tense: 'can' as const } : {}),
         purpose: action(facts.payload ? 'fill' : facts.carrier ? 'reach' : 'clear', { object: noun(facts.payload ? 'opening' : facts.carrier ? 'position' : 'passage', { modifier: facts.payload ? 'matching' : 'required' }) }) }));
   } else {
     criterion = facts.milestone === 'contact' ? 'contacts.prepare_reachable_transfer' : facts.milestone === 'selection' ? 'contacts.park_before_selection'
@@ -456,7 +460,7 @@ export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readon
     criterion = facts.inset ? 'frames.test_inset_fit' : facts.contact ? 'frames.test_matching_contact' : 'frames.test_contrasting_surface';
     clause = facts.inset || facts.contact ? relate('so', action('match', { subject: noun('motif', { modifier: 'visible' }), object: noun(facts.inset ? 'dimension' : 'shape', { ...(facts.inset ? { plural: true as const } : {}), of: noun('piece', { modifier: 'controlled' }) }) }),
       check(action('supply', { subject: noun('contact'), object: noun('access'), tense: 'may' })))
-      : relate('so', action('differ', { subject: noun('surface', { modifier: 'selected' }), object: noun('floor', { modifier: 'observed' }) }),
+      : relate('so', action('differ', { subject: noun('surface', { modifier: 'selected' }), destination: { preposition: 'from', term: noun('floor', { modifier: 'observed' }) } }),
         check(action('change', { subject: noun('contact'), object: noun('motif'), tense: 'may' })));
   }
   if (facts.reserve !== undefined && facts.distance !== undefined) {

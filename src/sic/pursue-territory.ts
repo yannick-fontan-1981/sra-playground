@@ -70,6 +70,8 @@ type Goal = {
   alternatives: number;
 };
 type Proposal = {
+  choiceBasis?: { criterion: string; facts: Record<string, number | boolean | string | XY | null> };
+  scoreParts?: { beforeLengthPenalty: number; lengthPenalty: number };
   kind:
     | 'compare_control'
     | 'prepare_control'
@@ -101,6 +103,9 @@ export type TerritorialTrial = {
   plan: Proposal;
   cursor: number;
   choices: { kind: string; site: XY | null; ideal: XY | null; arrival: XY }[];
+  selection?: { compared: { kind: string; key: string; score: number; choiceBasis: Proposal['choiceBasis'] | null }[] };
+  previousReturn?: { observation: string; cursor: number; stage: Stage; actor: XY | null; marker: XY | null;
+    success: boolean; crossed: boolean; markerMoved: boolean; actorMatched: boolean; markerMatched: boolean };
 };
 export type TerritorialMemory = {
   active: TerritorialTrial | null;
@@ -191,7 +196,8 @@ function hypotheses(
     landing: XY,
     program: Step[],
     score: number,
-    refs: number[]
+    refs: number[],
+    choiceBasis?: Proposal['choiceBasis']
   ) {
     if (!program.length) return;
     const first = program.find((x) => x.stage !== 'approach');
@@ -216,6 +222,8 @@ function hypotheses(
       program,
       key,
       score: score - Math.log2(1 + program.length),
+      scoreParts: { beforeLengthPenalty: score, lengthPenalty: Math.log2(1 + program.length) },
+      ...(choiceBasis ? { choiceBasis } : {}),
       refs: [...new Set([...refs, ...program.flatMap((x) => (x.ref ? [x.ref] : []))])],
     });
   }
@@ -231,7 +239,9 @@ function hypotheses(
         walk.at(-1)!.to!,
         walk,
         48 / (1 + failures),
-        t.analogy.refs
+        t.analogy.refs,
+        { criterion: 'translated_orbit_walk', facts: { failures, corroborating: t.analogy.corroborating,
+          near: t.analogy.near, far: t.analogy.far, shift: t.analogy.shift } }
       );
   }
   const route = navigation(t, t.rim.p);
@@ -247,7 +257,8 @@ function hypotheses(
         { stage: 'challenge', op: t.rim.stroke.op, from: t.rim.p, to: t.rim.at, ref: t.rim.stroke.ref },
       ],
       40,
-      t.ops.map((v) => v.ref)
+      t.ops.map((v) => v.ref),
+      { criterion: 'unmeasured_boundary_stroke', facts: { boundaryMeasured: false, op: t.rim.stroke.op } }
     );
   for (const v of imaginedPlacements(m, o, rows, t, available)) {
     submit(
@@ -258,7 +269,8 @@ function hypotheses(
       v.landing,
       v.program,
       v.value,
-      v.refs
+      v.refs,
+      v.choiceBasis
     );
   }
   const input = frameEvidence(m, o, rows, s, available);
@@ -282,7 +294,9 @@ function hypotheses(
         add(at, law.offset),
         [{ op: law.q, stage: 'land', from: t.from, to: add(at, law.offset) }],
         100,
-        law.refs
+        law.refs,
+        { criterion: 'witnessed_reference_offset', facts: { offset: law.offset, anchor: at,
+          targetContainsArrival: true, relocationRequired: false, reference: law.anchor, actor: law.role.signature } }
       );
       continue;
     }
@@ -310,7 +324,10 @@ function hypotheses(
           add(row.p, law.offset),
           [...row.path, { op: law.q, stage: 'land', from: t.from, to: add(row.p, law.offset) }],
           90 - metric(row.p, needed, t),
-          law.refs
+          law.refs,
+          { criterion: 'witnessed_reference_offset', facts: { offset: law.offset, anchor: row.p,
+            targetContainsArrival: true, relocationRequired: true, remainingDistance: metric(row.p, needed, t),
+            reference: law.anchor, actor: law.role.signature } }
         );
         break;
       }
@@ -355,7 +372,9 @@ function hypotheses(
             { op: t.rim.stroke.op, stage: 'challenge', from: t.rim.p, to: t.rim.at, ref: t.rim.stroke.ref },
           ],
           8 + (ordinary.has(op) ? 0 : 2),
-          [t.rim.tested]
+          [t.rim.tested],
+          { criterion: 'retest_failed_boundary', facts: { previousFailure: t.rim.tested,
+            differentCommand: op !== t.rim.stroke.op, unmeasuredMovement: !ordinary.has(op) } }
         );
       }
   }
@@ -378,6 +397,7 @@ function hypotheses(
     const at: XY = [...marker.position];
     let similarity = 0,
       landing = t.foothold;
+    let peerAnchor: XY | null = null;
     for (const peer of features) {
       if (peer === marker) continue;
       const anchor = diff(centre(peer), offset);
@@ -392,9 +412,14 @@ function hypotheses(
       if (metric(nearestTarget, anchor, t) <= 1.5) {
         similarity = matches;
         landing = nearestTarget;
+        peerAnchor = anchor;
       }
     }
     const proximity = 1 / (1 + metric(area, t.rim.p, t));
+    const contactBasis: NonNullable<Proposal['choiceBasis']> = { criterion: 'reachable_marker_analogy', facts: {
+      similarity, peerAnchor, proximity, reachableDistance: metric(here(t, nearest), area, t),
+      sameShape: similarity === 4, sameSize: similarity === 1,
+    } };
     // Approach a real site. Contact alone, operation at contact, and contact followed by a directional input are distinct experiments.
     for (const stroke of t.ops) {
       let best: { from: XY; to: XY; dist: number } | null = null;
@@ -416,9 +441,7 @@ function hypotheses(
         to: best.to,
         ref: stroke.ref,
       };
-      submit('contact', site, at, null, landing, [...path, interact], 7 + similarity * 2 + proximity, [
-        stroke.ref,
-      ]);
+      submit('contact', site, at, null, landing, [...path, interact], 7 + similarity * 2 + proximity, [stroke.ref], contactBasis);
       // First try to put an instrument closer to the near-side boundary or into alignment with the desired landing.
       const moved = add(at, stroke.d),
         improvement = metric(at, t.rim.p, t) - metric(moved, t.rim.p, t);
@@ -440,7 +463,9 @@ function hypotheses(
             landing,
             [...path, select, shift, { op, stage: 'land' }],
             9 + similarity + proximity + Math.max(0, improvement),
-            [stroke.ref]
+            [stroke.ref],
+            { ...contactBasis, facts: { ...contactBasis.facts, borderImprovement: improvement,
+              targetImprovement: metric(at, landing, t) - metric(moved, landing, t) } }
           );
         }
         submit(
@@ -455,7 +480,9 @@ function hypotheses(
             { op: stroke.op, stage: 'land' },
           ],
           8 + similarity + proximity,
-          [stroke.ref]
+          [stroke.ref],
+          { ...contactBasis, facts: { ...contactBasis.facts, borderImprovement: improvement,
+            targetImprovement: metric(at, landing, t) - metric(moved, landing, t) } }
         );
       }
       for (const op of other)
@@ -467,7 +494,7 @@ function hypotheses(
           landing,
           [...path, interact, { op, stage: 'land' }],
           8 + similarity * 2 + proximity,
-          [stroke.ref]
+          [stroke.ref], contactBasis
         );
     }
   }
@@ -509,7 +536,9 @@ export function offerTerritory(
         choices.push({ kind: p.kind, site: p.siteAt, ideal: p.ideal, arrival: p.landing });
         if (choices.length === 6) break;
       }
-      t = { goal: goalFor(map), plan, cursor: 0, choices };
+      t = { goal: goalFor(map), plan, cursor: 0, choices,
+        selection: { compared: plans.map(candidate => ({ kind: candidate.kind, key: candidate.key,
+          score: candidate.score, choiceBasis: candidate.choiceBasis ?? null })) } };
       break;
     }
   }
@@ -708,6 +737,11 @@ export function recordTerritory(m: Memory, t: TerritorialTrial, b: NativeObserva
       break;
     }
   }
+  if (state.active) state.active = { ...state.active, previousReturn: {
+    observation: a.observation_ref, cursor: t.cursor, stage: step.stage, actor: landed, marker: mark,
+    success, crossed, markerMoved, actorMatched: !!step.to && !!landed && same(landed, step.to),
+    markerMatched: !!step.expectedMarker && !!mark && same(mark, step.expectedMarker),
+  } };
   return {
     result:
       isWord && !won && !crossed && !success

@@ -21,6 +21,38 @@ const crossing:CrossingChoiceFacts={command:'ACTION1',axis:0,lane:1,cell:[2,1],c
 const reception:ReceptionChoiceFacts={command:'ACTION4',actor:[1,2],kind:'trial',direction:[1,0],measured:false,
   target:{pos:[3,2],color:7},receiver:{pos:[7,2],color:8}};
 
+test('an interfering carrier and a direct receiver transfer remain different interaction questions',()=>{
+  const interfere=rendered(deliveryChoiceRationale({...delivery,intercept:true,goal:[3,2]},evidence));
+  const transfer=rendered(deliveryChoiceRationale({...delivery,held:[1,0],transfer:{part:[3,2],contact:[2,2],landing:[7,2],handoff:false,moves:3,count:1,alternatives:[]}},evidence));
+  assert.equal(interfere.choice.criterion,'delivery.test_interfering_carrier');
+  assert.match(interfere.text,/other carrier occupies.*contact.*check whether Right clears.*delivery/i);
+  assert.doesNotMatch(interfere.text,/Right cleared/);
+  assert.equal(transfer.choice.criterion,'delivery.transfer_to_receiver');
+  assert.match(transfer.text,/receiver.*requires the placement.*piece/);
+  assert.doesNotMatch(transfer.text,/other carrier/);
+});
+
+test('approach preparation distinguishes a required facing position from a new direction after detachment',()=>{
+  const facing=rendered(deliveryChoiceRationale({...delivery,goal:[4,2],route:{remaining:2,end:[3,2],cargo:null}},evidence));
+  const detach=rendered(deliveryChoiceRationale({...delivery,intent:'release',held:[1,0]},evidence));
+  const motion=rendered(deliveryChoiceRationale({...delivery,measured:false},evidence));
+  assert.equal(facing.choice.criterion,'delivery.prepare_facing_contact');
+  assert.match(facing.text,/contact.*requires the position.*preserves the position of the other pieces/);
+  assert.equal(detach.choice.criterion,'delivery.change_approach_side');
+  assert.match(detach.text,/different direction of the approach.*detachment enables/);
+  assert.equal(motion.choice.criterion,'delivery.measure_free_movement');
+  assert.match(motion.text,/next contact needs.*orientation.*check whether Right changes/i);
+  assert.doesNotMatch(motion.text,/Right moved/);
+});
+
+test('an unfinished line selection names its missing contribution before a color-owner experiment',()=>{
+  const select=rendered(crossingChoiceRationale({...crossing,selecting:true},evidence));
+  const changed=rendered(crossingChoiceRationale({...crossing,selecting:true,progress:4},evidence));
+  assert.equal(select.choice.criterion,'crossings.select_unfinished_contributor');
+  assert.match(select.text,/2 filled cells are less than 5 required cells.*next cell.*contribution/);
+  assert.match(changed.text,/4 filled cells are less than 5 required cells/);
+});
+
 test('complete delivery retains real cost comparisons and distinguishes board-order from facing ties',()=>{
   const route={part:[3,2] as const,receiver:[7,2] as const,approach:[2,2] as const,actions:8,count:2,
     alternatives:[{part:[4,2] as const,receiver:[7,2] as const,approach:[3,2] as const,actions:8}]};
@@ -160,4 +192,28 @@ test('exposure preparation, a new match and a temporarily lost match give distin
   assert.match(gained.text,/matches the position and the color for 1 receiver/);
   assert.match(cleared.text,/earlier return confirmed.*removes 1 current match.*can restore 2 required matches/);
   assert.equal(new Set([setup.choice.criterion,gained.choice.criterion,cleared.choice.criterion]).size,3);
+});
+
+test('physical preparation states the failure projected when the same later commands omit this step',()=>{
+  const blocked=rendered(contactChoiceRationale({...contact,omission:{result:'blocked',remaining:7}},evidence));
+  const incomplete=rendered(contactChoiceRationale({...contact,omission:{result:'incomplete',remaining:7}},evidence));
+  assert.match(blocked.text,/selected model predicts the blocked move without Right with 7 remaining commands/);
+  assert.match(incomplete.text,/selected model predicts the mismatch of the reference order without Right/);
+  const exposure={filledBefore:0,filledAfter:0,total:2,newMatches:[],lostMatches:[],moved:[],recolored:[],
+    next:{after:3,matches:[[7,2] as const]},restoresAll:true,beforeFacing:0,afterFacing:1,beforeActor:[1,2] as const,afterActor:[1,2] as const};
+  const required=rendered(receptionChoiceRationale({...reception,kind:'exposure',exposure:{...exposure,omission:{result:'incomplete',remaining:4}}},evidence));
+  const redundant=rendered(receptionChoiceRationale({...reception,kind:'exposure',exposure:{...exposure,omission:{result:'complete',remaining:4}}},evidence));
+  assert.match(required.text,/model predicts the mismatch of 2 required receivers without Right/);
+  assert.match(redundant.text,/model predicts the match of 2 required receivers without Right/);
+  assert.doesNotMatch(redundant.text,/mismatch of 2 required receivers/);
+});
+
+test('waiting names the source constraint that transfers responsibility to another carrier',()=>{
+  const wait={moves:false,reserved:[],source:'relay' as const,waits:2,stalled:1};
+  const remote=rendered(deliveryChoiceRationale({...delivery,wait:{...wait,constraint:{reason:'no_accessible_parts',remaining:3,limit:6}}},evidence));
+  const blocked=rendered(deliveryChoiceRationale({...delivery,wait:{...wait,source:'passage',constraint:{reason:'no_direct_route',remaining:2,peers:1,limit:5}}},evidence));
+  assert.match(remote.text,/3 remaining pieces remain outside the reachable region.*requires the transport of the other carrier/);
+  assert.match(blocked.text,/search did not find the complete route.*1 other carrier occupies the field/);
+  assert.match(blocked.text,/1 unchanged turn is less than 5 allowed turns/);
+  assert.doesNotMatch(remote.text,/search did not find/);
 });

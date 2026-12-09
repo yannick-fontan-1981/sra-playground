@@ -89,6 +89,9 @@ test('joint movement distinguishes holding, spacing and preparation of a movable
   const facts: CoupledChoiceFacts = { kind: 'pair', input: 'ACTION4', previous: [[1, 1], [5, 1]], projected: [[2, 1], [4, 1]],
     route: ['ACTION4', 'ACTION4'], remaining: 2, gapBefore: 4, gapAfter: 2 };
   contrasts(coupledChoiceRationale, facts, { ...facts, gapAfter: 6 }, /2 cells are less than 4 cells/, /6 cells exceed 4 cells/);
+  contrasts(coupledChoiceRationale, { ...facts, gapAfter: 6, approachAfter: 3 }, { ...facts, gapAfter: 6, approachAfter: 5 },
+    /projected route can reduce the spacing after 3 commands/, /projected route can reduce the spacing after 5 commands/);
+  assert.match(rendered(coupledChoiceRationale({ ...facts, held: 0, gapAfter: 6 }, evidence)), /model may hold.*other piece can change the spacing/);
   contrasts(coupledChoiceRationale, { ...facts, kind: 'auxiliary', select: 'obstacle' }, { ...facts, kind: 'auxiliary', select: 'pair', knownSelection: true },
     /route requires.*obstacle.*selection can test/, /obstacle occupies.*selection can restore/);
   for (const variant of [{ kind: 'probe' as const, untested: ['ACTION4'] }, { held: 0 }, { selectedObstacle: true },

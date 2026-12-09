@@ -13,6 +13,7 @@ export type PanelChoiceFacts = {
   routeLength?: number; changedPixels?: number; linked?: boolean; predicted?: boolean;
   beforeDistance?: number; afterDistance?: number; selectorDepth?: number;
   comparison?: { distance: number; depth: number }[];
+  bridge?: { gain: number; cost: number; marker: NativeBox; support: NativeBox; compared: { gain: number; cost: number }[] };
   previousCommand?: string; source: Readonly<Record<string, unknown>>;
 };
 const where = (box?: NativeBox): Term | undefined => box && site(box[0]+1,box[1]+1,'pixel');
@@ -28,7 +29,13 @@ export function panelChoice(facts:PanelChoiceFacts,evidence:readonly string[]) {
   switch(phase) {
     case 'uncover_source': cause=relate('so',action('cover',{subject:noun('actor'),object:noun('pattern',{of:noun('source')})}),
       requires(noun('selection',{of:noun('destination')}),noun('pattern',{modifier:'visible'})));break;
-    case 'reach_bridge_control': cause=sentences(requires(noun('crossing',{modifier:'projected'}),noun('placement',{of:noun('support')})),
+    case 'reach_bridge_control': cause=sentences(
+      action('open',{subject:noun('placement',{modifier:'projected',of:noun('support'),location:where(facts.bridge?.support)}),
+        object:noun('access',{of:count('footing',facts.bridge?.gain??NaN,undefined,'additional')}),tense:'can',
+        origin:noun('mark',{location:where(facts.bridge?.marker)})}),
+        action('have',{subject:noun('route',{modifier:'selected'}),object:count('command',facts.bridge?.cost??NaN)}),
+        ...((facts.bridge?.compared.length??0)>1?[action('rank',{subject:noun('route',{modifier:'selected'}),state:'first',
+          instrument:noun('cost',{modifier:'lowest'}),destination:{preposition:'among',term:count('route',facts.bridge!.compared.length,undefined,'compared')}})]:[]),
       requires(noun('control',{of:noun('support')}),noun('actor',{location:where(target)})));break;
     case 'reach_mechanism_control': cause=sentences(action('change',{subject:noun('control'),object:noun('tool'),tense:'past',
       destination:{preposition:'with',term:noun('actor',{location:where(target)})}}),

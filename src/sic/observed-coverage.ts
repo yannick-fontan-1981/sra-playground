@@ -33,6 +33,7 @@ export type CoverageMovementStep = {
   landing: string;
   substrate: string;
   changed: NativeBox[];
+  nextContact?: { before: CoveragePose; after: CoveragePose; input: string };
 };
 export type CoveragePullSeries = { steps: CoverageMovementStep[]; gates: { cell: string; pixels: string }[] };
 
@@ -466,7 +467,21 @@ function bindPushSeries(route: ReturnType<typeof pushSteps>, initial: Position, 
       landing, substrate, changed,
     });
   }
+  bindCoverageDependencies(series, route.map(step=>({input:step.input,
+    before:{actor:step.from.actor,arrangement:arrangementOf(step.from.bodies)},
+    after:{actor:step.to.actor,arrangement:arrangementOf(step.to.bodies)}})));
   return series.length > 1 ? series : undefined;
+}
+
+/** Keep the physical dependency from the already selected complete route even
+ * when the issued prefix stops before changing direction or observing a gate. */
+function bindCoverageDependencies(steps: CoverageMovementStep[], route: {before:CoveragePose;after:CoveragePose;input:string}[]) {
+  for (const [index,step] of steps.entries()) {
+    const moved=step.after.arrangement.split(';').find(at=>!step.before.arrangement.split(';').includes(at));
+    const contact=route.slice(index+1).find(leg=>leg.before.arrangement!==leg.after.arrangement
+      &&(!moved||leg.before.arrangement.split(';').includes(moved)&&!leg.after.arrangement.split(';').includes(moved)));
+    if(contact)step.nextContact={before:contact.before,after:contact.after,input:contact.input};
+  }
 }
 
 function matchesCoveragePose(local: CoverageLearning, board: ReturnType<typeof readTravelGrid>, pose: CoveragePose) {
@@ -506,6 +521,11 @@ export function bindPullSeries(route: readonly PullStep[], actor: string, bodies
     steps.push({ command: { action_ref: input, data: {} }, before, after, landing, substrate, changed });
     before = after;
   }
+  let prior={actor,arrangement:arrangementOf(bodies)};
+  bindCoverageDependencies(steps,route.map(step=>{
+    const leg={input:step.input,before:prior,after:{actor:step.actor,arrangement:step.arrangement}};
+    prior=leg.after;return leg;
+  }));
   return steps.length > 1 ? { steps, gates } : undefined;
 }
 

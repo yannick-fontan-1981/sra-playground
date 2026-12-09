@@ -86,6 +86,19 @@ test('repeat and neighboring-node trials remain hypotheses before their return',
   assert.notEqual(repeat.criterion, neighbor.criterion);
 });
 
+test('placing the origin does not turn an unmeasured repetition or neighboring redirection into a fact', () => {
+  const repeat = programOriginRationale({ ...origin, strategy: 'run_node_effect_trial', placed: true,
+    repeat: { nodes: [1], blocked: [3], support: 2, alternatives: [{ origin: 0, support: 2 }] } }, evidence);
+  const neighbor = programOriginRationale({ ...origin, strategy: 'place_for_neighbor_effect_trial',
+    neighbor: { repellers: [1, 3], arrivals: [2, 5, 6], support: 4, alternatives: [{ origin: 0, support: 4 }] } }, evidence);
+  assert.equal(repeat.criterion, 'origin.run_repeat_hypothesis');
+  assert.match(text(repeat), /piece occupies.*may reach.*may repeat the incoming move/);
+  assert.doesNotMatch(text(repeat), /node repeated/);
+  assert.equal(neighbor.criterion, 'origin.prepare_neighbor_hypothesis');
+  assert.match(text(neighbor), /may reach.*may redirect the piece/);
+  assert.doesNotMatch(text(neighbor), /piece occupies/);
+});
+
 test('new instruction trials retain minimum extraneous movement and supporting hypotheses', () => {
   const facts = { ...origin, strategy: 'test_origin_for_new_instruction',
     novel: { support: 3, movement: 1, alternatives: [{ origin: 0, support: 3, movement: 1 }, { origin: 3, support: 5, movement: 2 }] } };
@@ -135,6 +148,20 @@ test('marked collection edits distinguish removal, insertion and a confirmed edi
 
 const composed: ComposedProgramFacts = { kind: 'compose_observed_program', edit: true, word: [1, 2], layersBefore: 1,
   affectedStacks: 2, measuredMove: [1, 0], interaction: false };
+
+test('running a prepared program keeps contact uncertainty and distinguishes guaranteed reduction from a surface comparison', () => {
+  const contact = composedProgramRationale({ ...composed, edit: false, contact: { destination: [8, 4], pending: true } }, evidence);
+  const bounded = composedProgramRationale({ ...composed, edit: false,
+    round: { base: [3, 1], initialLayers: 7, minimumReduction: 4, editCount: 0 } }, evidence);
+  const terrain = composedProgramRationale({ ...composed, edit: false, markedTerrain: 2 }, evidence);
+  assert.equal(contact.criterion, 'program.test_unfamiliar_contact');
+  assert.match(text(contact), /check whether the unmeasured instruction moves/);
+  assert.doesNotMatch(text(contact), /instruction moved/);
+  assert.equal(bounded.criterion, 'program.run_guaranteed_reduction');
+  assert.match(text(bounded), /worst-case forecast leaves 3 of 7 remaining layers/);
+  assert.equal(terrain.criterion, 'program.compare_unmeasured_surfaces');
+  assert.match(text(terrain), /preserves the measured support.*other stack may approach 2 unmeasured tiles/);
+});
 test('program preparation distinguishes identifying the bearer, cancelling motion and an unknown contact', () => {
   const bearer = composedProgramRationale({ ...composed, kind: 'bind_program_bearer', layersBefore: 0 }, evidence);
   const cancel = composedProgramRationale({ ...composed, prepareReturnProbe: true }, evidence);

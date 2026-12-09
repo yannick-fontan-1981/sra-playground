@@ -10,6 +10,8 @@ import { rememberBoardSprites, rememberRoleExperiment } from '../src/sic/sprite-
 import { cropReturn } from '../src/logos-engine/v6-public-return-visuals.ts';
 import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
 import { observeLs20Restart } from '../src/sic/recovery.ts';
+import { reviewedChoiceCriteria, findReviewedChoice } from './sic-choice-rationale-review.mjs';
+export { reviewedChoiceCriteria } from './sic-choice-rationale-review.mjs';
 const choiceGrammar = await import('../src/sic/choice-rationale.ts').catch(error => {
   if (error.code === 'ERR_MODULE_NOT_FOUND') return null;
   throw error;
@@ -19,7 +21,6 @@ const messageForAllMissing = readFileSync(new URL('../src/sic/panel.ts', import.
 
 // A criterion is admitted only after its source rule and counterfactual fixtures have
 // been reviewed. A bound color, coordinate or action number is never certification.
-export const reviewedChoiceCriteria = Object.freeze({});
 export const auditCountKeys = Object.freeze(['actions','unavailable','missingWhy','restatedPlan','missingChoice',
   'invalidChoice','untraceableEvidence','futureEvidence','foreignEvidence','unreviewed','qualified','gaps']);
 export const emptyAuditCounts = () => Object.fromEntries(auditCountKeys.map(key => [key, 0]));
@@ -73,7 +74,7 @@ export function auditChoice({ step, decision, rawChoice, decisionRef, knownEvide
     if (parsed.revision > current.revision || parsed.epoch > current.epoch) futureEvidence = true;
     if (ref !== currentRef && !knownEvidence.has(ref)) untraceableEvidence = true;
   }
-  const reviewed = choice && Object.hasOwn(reviewedCriteria, choice.criterion) && reviewedCriteria[choice.criterion];
+  const reviewed = findReviewedChoice(choice, reviewedCriteria);
   const unreviewed = !reviewed;
   for (const [condition, reason] of [[unavailable,'structured_choice_rationale_unavailable'],[missingWhy,'missing_why'],
     [restatedPlan,'plan_restatement'],[missingChoice,'source_choice_not_retained'],[invalidChoice,'invalid_source_choice'],

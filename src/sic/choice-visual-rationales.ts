@@ -1,5 +1,6 @@
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, compareTerms, count, noun, pair, relate, site, such, type Clause } from './reasoning-english.ts';
+import { action, check, compareTerms, count, noun, pair, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
+import type { CascadeChoice } from './logic-cascade.ts';
 
 // These constructors consume the values at the selecting branch. They do not
 // read a returned frame or reverse-engineer a legacy explanation.
@@ -96,16 +97,28 @@ export function displayCouplingChoice(facts: {
 
 export function cascadeChoice(facts: {
   distance: number; predictedActivation: number; settingsCompared: number; seen: boolean; hypotheses: number;
-  setting: unknown; terminals: number;
+  setting: unknown; terminals: number; ranking: CascadeChoice['ranking'];
 }, evidence: readonly string[]) {
-  const score = action('predict', { subject: num('hypothesis', facts.hypotheses, 'compatible'),
-    object: num('score', Math.round(facts.predictedActivation * 100)), destination: { preposition: 'for', term: all('terminal', facts.terminals) } });
-  const ranking = action('rank', { subject: field('search'), object: field('setting', 'selected'), state: 'first',
-    destination: { preposition: 'among', term: num('setting', facts.settingsCompared, 'untested') },
-    instrument: pair(field('score', 'projected'), noun('cost', { of: field('click', 'preparatory') })) });
+  const score = action('give', { subject: num('hypothesis', facts.hypotheses, 'compatible'),
+    object: noun('score', { modifier: 'projected', of: count('point', Math.round(facts.predictedActivation * 100), 100) }),
+    destination: { preposition: 'for', term: all('terminal', facts.terminals) } });
+  const { runner, preparationCost, skippedInaccessible, nextClicks } = facts.ranking;
+  const ranking = sentences(action('compare', { subject: field('search'), object: num('setting', facts.settingsCompared, 'untested'), tense: 'past' }),
+    action('reduce', { subject: noun('cost', { of: field('preparation') }), object: field('score', 'projected'),
+      destination: { preposition: 'by', term: num('point', Math.round(preparationCost * 100)) } }),
+    runner ? action('rank', { subject: field('setting', 'selected'), state: 'first',
+      destination: { preposition: 'before', term: field('setting', 'next') }, instrument: facts.ranking.score > runner.score
+        ? noun('score', { modifier: 'higher', of: field('comparison') })
+        : facts.distance < runner.distance ? noun('cost', { modifier: 'lower', of: field('preparation') }) : noun('order', { of: field('setting') }) })
+      : action('have', { subject: field('comparison'), object: num('setting', 1, 'remaining') }),
+    ...(skippedInaccessible ? [action('have', { subject: num('setting', skippedInaccessible, 'higher'), object: field('click', 'available'), negative: true })] : []));
+  const nextRank = nextClicks.length > 1 ? nextClicks[0]!.seen !== nextClicks[1]!.seen
+    ? action('rank', { subject: field('setting', 'new'), state: 'first', destination: { preposition: 'before', term: field('setting', 'known') } })
+    : action('rank', { subject: field('click', 'selected'), state: 'first', instrument: noun('order', { of: field('control') }) }) : undefined;
   return choiceRationale('display-coupling.activation-minus-preparation-cost.v1',
-    and(score, ranking, required(action('require', { subject: field('setting', 'selected'), object: num('click', facts.distance) }),
-      action('reach', { subject: field('click', 'selected'), object: field('setting', facts.distance > 1 ? facts.seen ? 'known' : 'intermediate' : 'selected'), tense: 'can' }))), facts, evidence);
+    sentences(score, ranking, required(action('require', { subject: field('setting', 'selected'), object: num('click', facts.distance) }),
+      action('reach', { subject: field('click', 'selected'), object: field('setting', facts.distance > 1 ? facts.seen ? 'known' : 'intermediate' : 'selected'), tense: 'can' })),
+      ...(nextRank ? [nextRank] : [])), facts, evidence);
 }
 
 export function surfaceCopyChoice(facts: {

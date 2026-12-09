@@ -94,6 +94,7 @@ export interface CarryChoiceFacts {
   beforeDistance?:number;afterDistance?:number;nominalCloser?:boolean;interaction?:string;delivered?:number;nextPickup?:Box;
   pickupOrder?:{basis:'center'|'reachable_row';from:Box;selected:number;distance:number|null;options:readonly {object:Box;distance:number|null}[];evidence:string};
   alternatives?:readonly {command:string;distance?:number;closer?:boolean}[];crossing?:{from:number;to:number;forward:string;back:string};
+  remainingPickups?:number;alignment?:{axis:'row'|'column';target:number;returnOverlap?:boolean};
   guarded?:{bank:number;afterBank:number;held:number|null;afterHeld:number|null;banks:readonly number[];afterBanks:readonly number[];
     hazards:readonly (readonly number[])[];protectedPairs:number;separatedPairs:number;radius:number;remaining:number;
     next?:{role:string;after:number;at:Point};revised:boolean;transportEvidence?:string;pickupDistances?:readonly number[];rejected:number};
@@ -134,8 +135,22 @@ export function carryChoiceRationale(f:CarryChoiceFacts,evidence:readonly string
   }else if(f.phase==='align'||f.phase==='cross'||f.phase==='return'){
     criterion='carry.'+(f.phase==='align'&&f.nextPickup?'prepare_following_pickup':f.phase==='cross'?'reuse_observed_crossing':f.phase==='return'?'return_after_deposit':'prepare_crossing_departure');
     if(f.phase==='return'&&f.delivered!==undefined)clauses.push(action('remain',{subject:count('delivery',f.delivered),state:'complete'}));
+    if(f.phase==='return'&&f.remainingPickups!==undefined)clauses.push(action('need',{subject:count('object',f.remainingPickups,undefined,'remaining'),object:noun('pickup'),
+      destination:{preposition:'from',term:noun('region',{modifier:'initial'})}}));
     if(f.phase==='cross'||f.phase==='return')clauses.push(action('connect',{subject:noun('crossing',{modifier:'observed'}),object:count('region',2)}));
     else clauses.push(action('require',{subject:noun(f.nextPickup?'pickup':'crossing',{modifier:'next'}),object:noun('alignment',{of:noun('carrier')})}));
+    if(f.phase==='align'&&f.nextPickup&&f.alignment?.returnOverlap){
+      clauses.push(action('overlap',{subject:noun('return',{modifier:'projected',of:noun('carrier')}),object:noun('footprint',{of:noun('object',{modifier:'next'})}),
+        destination:{preposition:'at',term:noun('row',{location:site(f.actor?.[0]??0,f.alignment.target,'pixel')})}}));
+      clauses.push(action('preserve',{subject:noun('alignment'),object:noun('attachment',{of:object})}));
+    }else if(f.phase==='align'&&f.crossing&&f.actor){
+      clauses.push(action('begin',{subject:noun('crossing',{modifier:'observed'}),location:px([f.crossing.from,f.actor[1]])}));
+      clauses.push(action('differ',{subject:noun('position',{modifier:'current',location:px([f.actor[0],f.actor[1]])}),
+        destination:{preposition:'from',term:noun('departure',{location:px([f.crossing.from,f.actor[1]])})}}));
+    }else if(f.phase==='cross'&&f.movedTogether){
+      clauses.push(action('follow',{subject:object,object:noun('carrier'),tense:'past'}));
+      clauses.push(action('require',{subject:noun('frame',{modifier:'matching'}),object:noun('transfer',{of:object}),destination:{preposition:'through',term:noun('gap')}}));
+    }
   }else if(f.beforeDistance!==undefined&&f.afterDistance!==undefined){
     criterion=f.held&&!f.movedTogether?'carry.test_attachment_with_minimum_gap':'carry.minimum_measured_gap';
     clauses.push(action('reduce',{subject:noun('displacement',{modifier:'measured',of:command(f.command)}),object:noun('distance'),
@@ -160,9 +175,16 @@ export interface GridChoiceFacts {
   charges:number;unknown:number;blocked:boolean;predictedDanger:boolean;currentSafe:boolean;waits:number;
   path?:readonly {target:Point;cost?:number}[];marker?:Point;knownLanding?:Point;openingEvidence?:string;
   hold?:{period:number;count:number;proof:string};riskCells:number;patrolCells:number;failedEntrances:number;
+  avoided?:{target:Point;blocked:boolean;threatened:boolean};
 }
 export function gridChoiceRationale(f:GridChoiceFacts,evidence:readonly string[]){
   const clauses:Clause[]=[];const criterion='grid.'+f.branch;
+  if(f.avoided){
+    clauses.push(f.avoided.blocked?action('block',{subject:noun('passage',{modifier:'closed',location:at(f.avoided.target)}),object:noun('route',{modifier:'earlier'})})
+      :action('threaten',{subject:noun('obstacle',{modifier:'projected'}),object:noun('landing',{modifier:'earlier',location:at(f.avoided.target)})}));
+    clauses.push(action('avoid',{subject:noun('move',{modifier:'first'}),object:f.avoided.blocked
+      ?noun('passage',{modifier:'closed'}):noun('hazard',{modifier:'projected',plural:true})}));
+  }
   if(f.kind==='pulse'){
     if(f.blocked)clauses.push(action('block',{subject:noun('passage',{modifier:'closed'}),object:noun('route',{modifier:'selected'})}));
     else if(f.marker)clauses.push(action('lack',{subject:noun('landing',{of:noun('mark',{modifier:'directional',location:at(f.marker)})}),object:noun('measurement')}));
@@ -172,9 +194,11 @@ export function gridChoiceRationale(f:GridChoiceFacts,evidence:readonly string[]
     clauses.push(check(action(f.blocked?'open':'reveal',{subject:command(f.command),object:noun(f.blocked?'passage':'layout')})));
   }else if(f.kind==='wait'){
     clauses.push(f.blocked?action('block',{subject:noun('passage',{modifier:'closed'}),object:noun('crossing',{modifier:'next'})})
-      :action('threaten',{subject:noun('obstacle',{modifier:f.predictedDanger?'projected':'visible'}),object:noun('crossing',{modifier:'next'})}));
+      :action('threaten',{subject:noun('obstacle',{modifier:f.predictedDanger||f.branch==='wait_predicted_hazard'?'projected':'visible'}),object:noun('crossing',{modifier:'next'})}));
     if(f.command!=='ACTION5')clauses.push(action('preserve',{subject:noun('direction',{of:noun('wall',{modifier:'adjacent'})}),object:pair(noun('position'),noun('reserve',{of:noun('pulse',{plural:true})}))}));
     else clauses.push(check(action('change',{subject:noun('obstacle'),object:noun('position')})));
+    if(f.branch==='wait_exhausted_reserve')clauses.push(action('have',{subject:noun('reserve'),object:count('pulse',f.charges)}));
+    if(f.branch==='wait_predicted_hazard')clauses.push(action('threaten',{subject:noun('obstacle',{modifier:'projected'}),object:noun('position',{modifier:'current'}),negative:true}));
     if(f.hold){
       clauses.push(action('preserve',{subject:command(f.command),object:noun('position'),tense:'past'}));
       clauses.push(action('predict',{subject:noun('model'),object:noun('motion',{of:noun('obstacle')}),destination:{preposition:'every',term:count('turn',f.hold.period)}}));
@@ -190,6 +214,7 @@ export function gridChoiceRationale(f:GridChoiceFacts,evidence:readonly string[]
   }else{
     clauses.push(action('minimize',{subject:noun('route',{modifier:'selected'}),object:noun('cost',{of:pair(noun('movement'),pair(noun('knowledge',{modifier:'missing'}),noun('risk',{modifier:'recorded'})))})}));
     if(f.unknown)clauses.push(action('contain',{subject:noun('route',{modifier:'selected'}),object:count('cell',f.unknown,undefined,'unverified')}));
+    if(f.branch==='weighted_safe_route')clauses.push(action('threaten',{subject:noun('obstacle',{modifier:'projected'}),object:noun('landing',{modifier:'next'}),negative:true}));
     if(f.uncertain)clauses.push(check(action('enter',{subject:noun('piece'),object:noun('cell',{location:at(f.target)})})));
     else clauses.push(action('allow',{subject:noun('opening',{modifier:'measured',location:at(f.target)}),object:noun('access',{of:noun('destination')})}));
   }

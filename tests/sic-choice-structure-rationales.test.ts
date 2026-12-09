@@ -60,6 +60,8 @@ test('a facet experiment remains hypothetical until the face effect is measured'
   const trial = facetGrowthRationale(base, evidence), known = facetGrowthRationale({ ...base, knownSide: true }, evidence);
   assert.match(sentence(trial), /reference requires.*branch.*can test/);
   assert.match(sentence(known), /earlier return confirmed.*3 remaining pieces/);
+  assert.match(sentence(facetGrowthRationale({ ...base, empty: true, compound: false, remainingUnits: 0 }, evidence)),
+    /initial placement can preserve.*for the lateral faces/);
   for (const facts of [
     { ...base, empty: true, side: false }, { ...base, covered: true },
     { ...base, compound: false, side: false, strategy: 'measure_visible_extension' },
@@ -117,6 +119,7 @@ test('relay choices separate unknown mapping, recognized heading and the actual 
   assert.match(sentence(relayChoiceRationale({ ...base, bound: true }, evidence)), /earlier selection identified/);
   assert.match(sentence(relayChoiceRationale({ ...base, linked: true }, evidence)), /visible line connects/);
   const rotate = { ...base, strategy: 'align_relay_with_receiver', command: 'ACTION3', chosenTurns: 1, otherTurns: 3 };
+  assert.match(sentence(relayChoiceRationale({ ...base, strategy: 'launch_configured_relay_route' }, evidence)), /launch can test the planned route/);
   const shorter = relayChoiceRationale(rotate, evidence), tie = relayChoiceRationale({ ...rotate, chosenTurns: 2, otherTurns: 2 }, evidence);
   assert.match(sentence(shorter), /1 turn is less than 3 turns/);
   assert.match(sentence(tie), /2 turns equal 2 turns/);
@@ -141,6 +144,8 @@ test('the staged-mark producer retains why the covered source wins before any de
   for (const kind of ['align_reference', 'combine', 'narrow', 'advance'] as const) {
     sentence(stagedMarkRationale({ ...ready.choiceFacts!, kind, contributors: 2, missing: 0, previewWidth: 30 }, evidence));
   }
+  assert.match(sentence(stagedMarkRationale({ ...ready.choiceFacts!, kind: 'advance', contributors: 2, missing: 0 }, evidence)),
+    /both contributions.*outline covers.*whether.*placement may complete/);
 });
 
 test('span alignment changes its explanation after a refused click, while load sharing stays predicted', () => {
@@ -189,6 +194,11 @@ test('a supported carrier jump distinguishes removal, preserved support, dock an
   assert.match(sentence(preserve), /modeled jump can preserve/);
   assert.notEqual(reduce.criterion, preserve.criterion);
   assert.match(sentence(carrierChoiceRationale({ ...base, peerTrial: true }, evidence)), /whether.*can preserve/);
+  const revisedRoute = sentence(carrierChoiceRationale({ ...base, stage: 'move', purpose: 'reduce',
+    knownVector: point(1, 0), pendingJump: { source: point(1, 1), landing: point(3, 1), railMoves: 2 },
+    revision: { newPieces: 1, learnedPlot: false, learnedVacancy: false, entering: 0, leaving: 0 } }, evidence));
+  assert.match(revisedRoute, /earlier return revealed.*and the earlier return confirmed.*2 moves can prepare the jump at row 2, column 2 to the landing at row 2, column 4/);
+  assert.doesNotMatch(revisedRoute, /so the earlier return confirmed|jump of the landing/);
   for (const facts of [{ ...base, dock: true }, { ...base, stage: 'select' as const }, { ...base, stage: 'probe' as const },
     { ...base, stage: 'move' as const, reframes: true }, { ...base, stage: 'move' as const, purpose: 'survey_ingress' as const },
     { ...base, stage: 'move' as const, purpose: 'reveal' as const }, { ...base, stage: 'move' as const, purpose: 'reduce' as const,
@@ -229,6 +239,12 @@ test('stop coverage explains preparatory movement by the required contact, witho
   const trial = stopMarkerRationale({ ...base, effect: 'shape' }, evidence), measured = stopMarkerRationale({ ...base, effect: 'shape', knownEffect: true }, evidence);
   assert.match(sentence(trial), /untested contact may change/);
   assert.match(sentence(measured), /measured contact can change/);
+  const intermediate = sentence(stopMarkerRationale({ ...base, effect: 'material', color: 0, nextColor: 1, finalColor: 2,
+    requiredColorContactIn: 4 }, evidence));
+  const direct = sentence(stopMarkerRationale({ ...base, effect: 'material', color: 0, nextColor: 2, finalColor: 2 }, evidence));
+  assert.match(intermediate, /requires.*color and.*contact may change.*projected route can reach.*contact.*over 4 moves/);
+  assert.match(direct, /requires.*color so.*contact may change/);
+  assert.doesNotMatch(direct, /over 4 moves/);
   for (const facts of [{ ...base, selecting: true, beforeCovered: true }, { ...base, selecting: true, beforeMarkers: 0, incomingCovered: true },
     { ...base, effect: 'material' as const, nextColor: 2 }, { ...base, contactIn: undefined, retained: true,
       assignment: { cost: 9, alternatives: [{ cost: 11, colors: [2, 1] }] } }]) sentence(stopMarkerRationale(facts, evidence));

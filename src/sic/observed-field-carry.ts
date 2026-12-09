@@ -38,7 +38,8 @@ export type FieldCarryPlan = {
   memory: FieldCarryMemory; steps: Step[]; start: Pose | BridgePose; target: Cell; label: string;
   marks: Marks; evidence: string[]; observe: boolean; testControl?: true;
   localRoute?: { purpose: 'hold_control' | 'leave_range' | 'test_control' | 'reach_reflection' | 'reach_exit'; commands: number };
-  composition?: { key: string; signatures: string[]; target: readonly [Cell, Cell]; at?: number; opens?: Cell[] };
+  composition?: { key: string; signatures: string[]; target: readonly [Cell, Cell]; at?: number; opens?: Cell[];
+    searches?: { kind: 'exit' | 'access' | 'interaction'; found: boolean; commands: number | null }[] };
   reflectiveRoute?: true;
   reflectionTrial?: true;
   routeGates?: Gate[];
@@ -557,6 +558,7 @@ function planObjectComposition(scene: Scene, rows: NativeRows, memory: FieldCarr
     after.bodies.some((right, index) => left < index && index >= scene.bodies.length && adjacent(cell, right)
       && !adjacent(before.bodies[left]!, before.bodies[index]!)));
   const newAccess = (before: Pose, after: Pose) => after.bodies.some(cell => activeMarks.has(cell) && !before.bodies.includes(cell));
+  const searches: NonNullable<NonNullable<FieldCarryPlan['composition']>['searches']> = [];
   const search = (kind: 'exit' | 'access' | 'interaction') => {
     const path = findCompositionFrontier({
       start, key: pose => `${pose.actor}|${pose.bodies.join(';')}`, depth: remaining, limit: 18_000,
@@ -571,6 +573,7 @@ function planObjectComposition(scene: Scene, rows: NativeRows, memory: FieldCarr
         return kind === 'access' ? isAccess(pair) : !!pair;
       }),
     });
+    searches.push({ kind, found: !!path, commands: path?.length ?? null });
     if (!path) return;
     const steps = path.slice(0, maximumCommittedActions), last = path.at(-1)!;
     const relation = relations.find(relation => kind === 'access' ? isAccess(relation.cells(last.after.bodies))
@@ -584,6 +587,7 @@ function planObjectComposition(scene: Scene, rows: NativeRows, memory: FieldCarr
         : kind === 'access' ? 'Compose two observed objects to test access'
           : 'Test a reachable composition of two observed objects',
       marks: scene.marks, evidence, observe: false, composition: {
+        searches: [...searches],
         signatures, key: kind === 'exit' ? 'exit:' + scene.exit : relation!.id, target: pair ?? [scene.exit, scene.exit],
         ...(kind !== 'exit' && steps.length === path.length ? { at: steps.length - 1 } : {}),
         ...(opens.length ? { opens } : {}),

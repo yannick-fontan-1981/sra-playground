@@ -212,12 +212,15 @@ export async function proposeStopPlacement(observation: NativeObservation, rows:
       const before = steps[i - 1]?.expected ?? scene, from = before.pieces[before.active]!, next = step.expected.pieces[before.active]!;
       const final = route.at(-1)!.expected.pieces[before.active]!;
       const contact = nextPlanMilestone(route, i + 1, future => future.effect !== null);
+      const requiredColorContact = next.color !== final.color ? nextPlanMilestone(route, i + 1,
+        future => !!future.effect?.startsWith('material:') && future.expected.pieces[before.active]?.color === final.color) : null;
       const explanation = { ...explainStopStep(before, step, route, i, observation.palette ?? [], evidence),
         choice: stopMarkerRationale({ selecting: before.active !== step.expected.active, beforeCovered: coversStopMarkers(from), beforeMarkers: from.markers.length,
           incomingCovered: coversStopMarkers(step.expected.pieces[step.expected.active]!), effect: step.effect?.startsWith('material:') ? 'material' : step.effect ? 'shape' : null,
           knownEffect: !!effectKey(step) && local!.confirmed.includes(effectKey(step)!), color: from.color, nextColor: next.color, finalColor: final.color,
           markers: final.markers.length, remainingMoves: route.length - i, contactIn: contact ? contact.moves + 1 : undefined,
           nextContact: contact ? contact.step.effect?.startsWith('material:') ? 'material' : 'shape' : undefined,
+          requiredColorContactIn: requiredColorContact ? requiredColorContact.moves + 1 : undefined,
           finalCovered: coversStopMarkers(final), retained: !!(retained?.epoch === epoch && retained.route.length) || i > 0, routeStarts: i === 0 ? routeStarts : [],
           assignment: i === 0 ? assignmentComparison : undefined, before, expected: step.expected, final }, [...new Set([...evidence, ...Object.values(local!.confirmedRefs ?? {})])]) };
       return { action: actions[i]!, expected_after: step.expected, resolutionExplanation: i === 0 && (compared || assignment)

@@ -91,13 +91,11 @@ jobs:
           path: qualification/${{ matrix.label }}/
           if-no-files-found: error
           retention-days: 30
-  report:
-    needs: [inventory, replay]
-    if: ${{ always() && needs.inventory.result == 'success' }}
+  sic-continuity:
+    needs: inventory
+    name: Required SIC continuity on the frozen source
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    env:
-      REPLAY_JOB_RESULT: ${{ needs.replay.result }}
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -105,26 +103,56 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - uses: actions/download-artifact@v4
+          cache: npm
+      - name: Prepare unchanged continuity checks
+        run: |
+          npm ci
+          node scripts/prepare-python.mjs
+      - name: Execute the protected continuity contract
+        run: |
+          mkdir -p continuity
+          date -u +%Y-%m-%dT%H:%M:%SZ > continuity/started-at.txt
+          git rev-parse HEAD > continuity/source-sha.txt
+          set +e
+          npm run test:sic-continuity 2>&1 | tee continuity/full.log
+          continuity_status=${PIPESTATUS[0]}
+          date -u +%Y-%m-%dT%H:%M:%SZ > continuity/finished-at.txt
+          echo "$continuity_status" > continuity/exit-code.txt
+          exit "$continuity_status"
+      - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          pattern: choice-rationale-*-${{ github.sha }}-attempt-*
-          path: parts
-      - uses: actions/download-artifact@v4
-        if: ${{ needs.inventory.outputs.baseline_run_id != '' }}
+          name: choice-rationale-continuity-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: continuity/
+          if-no-files-found: error
+          retention-days: 30
+  report:
+    needs: [inventory, replay, sic-continuity]
+    if: ${{ always() && needs.inventory.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      REPLAY_JOB_RESULT: ${{ needs.replay.result }}
+      CONTINUITY_JOB_RESULT: ${{ needs.sic-continuity.result }}
+    steps:
+      - uses: actions/checkout@v4
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: ${{ needs.inventory.outputs.baseline_run_id }}
-          pattern: choice-rationale-*-${{ needs.inventory.outputs.baseline_campaign_sha }}-attempt-*
-          path: parts
-      - uses: actions/download-artifact@v4
-        if: ${{ needs.inventory.outputs.retained_baseline_run_id != '' }}
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: ${{ needs.inventory.outputs.retained_baseline_run_id }}
-          pattern: choice-rationale-*-${{ needs.inventory.outputs.retained_baseline_campaign_sha }}-attempt-*
-          path: parts
+          node-version: 24
+      - name: Acquire and verify every archive in serial order
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASELINE_RUN_ID: ${{ needs.inventory.outputs.baseline_run_id }}
+          BASELINE_CAMPAIGN_SHA: ${{ needs.inventory.outputs.baseline_campaign_sha }}
+          RETAINED_BASELINE_RUN_ID: ${{ needs.inventory.outputs.retained_baseline_run_id }}
+          RETAINED_BASELINE_CAMPAIGN_SHA: ${{ needs.inventory.outputs.retained_baseline_campaign_sha }}
+        run: node scripts/sic-choice-rationale-campaign-download.mjs parts
       - name: Verify every receipt and report all gaps
         run: |
+          mkdir -p qualification
+          cp parts/archive-acquisition.json qualification/archive-acquisition.json
           node scripts/sic-choice-rationale-campaign-report.mjs parts qualification "${{ github.run_attempt }}" "${{ github.sha }}"
       - uses: actions/upload-artifact@v4
         if: always()

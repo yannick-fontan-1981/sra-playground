@@ -13,9 +13,12 @@ const why = relate('because', action('require', { subject: noun('route'), object
   action('open', { subject: noun('passage'), tense: 'past', destination: { preposition: 'after', term: reference('action', 2) } }));
 const choice = { schema: 'sic.choice.v1', criterion: 'fixture_verified_access', clause: why,
   facts: { passageOpen: true, requiredActor: 1 }, evidence: [older, current] };
+const reviewedFixture = { fixture_verified_access: { variants: [{ id: 'retained_open_passage', reviewed: true,
+  match: { path: 'passageOpen', eq: true }, tests: ['synthetic counterfactual fixture'], sourceFingerprints: [],
+  actionReview: { sourceSha: 'synthetic-source', game: 'FIXTURE', level: 2, sequence: 3 } }] } };
 const fixture = (overrides = {}) => ({ step: { rationale: 'The earlier return opened the route.', reasoning: { goal, why } },
   decision: { resolutionEvidence: { choice } }, decisionRef: current, knownEvidence: new Set([older]),
-  reviewedCriteria: { fixture_verified_access: { test: 'synthetic counterfactual fixture' } }, ...overrides });
+  reviewedCriteria: reviewedFixture, ...overrides });
 
 test('every action without Why is counted, including the silent baseline UI case', () => {
   const silent = auditChoice({ step: {}, decisionRef: current });

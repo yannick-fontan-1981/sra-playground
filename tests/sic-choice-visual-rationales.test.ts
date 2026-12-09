@@ -78,11 +78,17 @@ test('display: novelty precedes distance, while a retained successful spacing ch
 });
 
 test('cascade: an intermediate revisit is justified by a ranked untested setting, not by invented activation certainty', () => {
-  const facts = { distance: 3, predictedActivation: 0.75, settingsCompared: 6, seen: true, hypotheses: 4, setting: 5, terminals: 2 };
+  const facts = { distance: 3, predictedActivation: 0.75, settingsCompared: 6, seen: true, hypotheses: 4, setting: 5, terminals: 2,
+    ranking: { goalSetting: 7, score: 0.51, preparationCost: 0.24, skippedInaccessible: 0,
+      runner: { setting: 6, distance: 2, score: 0.4, predictedActivation: 0.52 }, nextClicks: [{ index: 2, setting: 5, seen: true }] } };
   const preparatory = cascadeChoice(facts, evidence);
-  const immediate = cascadeChoice({ ...facts, distance: 1, seen: false, predictedActivation: 0.25 }, evidence);
-  assert.match(text(preparatory), /4 compatible hypotheses predict 75 scores.*both terminals.*3 clicks.*known setting/);
-  assert.match(text(immediate), /25 scores.*1 click.*selected setting/);
+  const immediate = cascadeChoice({ ...facts, distance: 1, seen: false, predictedActivation: 0.25,
+    ranking: { ...facts.ranking, score: 0.25, preparationCost: 0, runner: { ...facts.ranking.runner, score: 0.25, distance: 2 } } }, evidence);
+  assert.match(text(preparatory), /4 compatible hypotheses give the projected score of 75 of 100 points.*both terminals.*3 clicks.*known setting/);
+  assert.match(text(preparatory), /higher score of the comparison/);
+  assert.match(text(immediate), /25 of 100 points.*1 click.*selected setting/);
+  assert.match(text(immediate), /lower cost of the preparation/);
+  assert.doesNotMatch(text(immediate), /higher score/);
   assert.doesNotMatch(text(preparatory), /will activate|confirmed activation/);
   assertSource(preparatory); assertSource(immediate);
 });

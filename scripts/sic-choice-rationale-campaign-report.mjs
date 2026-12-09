@@ -2,26 +2,16 @@
 // node scripts/sic-choice-rationale-campaign-report.mjs PARTS OUT ATTEMPT SOURCE_SHA
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
-import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
+import { artifactEntries, artifactJson as json, artifactLines as lines, artifactDigest as fileDigest } from './sic-choice-rationale-artifact.mjs';
 
 export const countKeys = ['actions', 'unavailable', 'missingWhy', 'restatedPlan', 'missingChoice',
   'invalidChoice', 'untraceableEvidence', 'futureEvidence', 'foreignEvidence', 'unreviewed', 'qualified', 'gaps'];
 const emptyCounts = () => Object.fromEntries(countKeys.map(key => [key, 0]));
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const json = path => JSON.parse(readFileSync(path, 'utf8'));
-const lines = async function* (path) {
-  const input = createInterface({ input: createReadStream(path), crlfDelay: Infinity });
-  for await (const line of input) if (line.trim()) yield JSON.parse(line);
-};
-async function fileDigest(path) {
-  const digest = createHash('sha256'); let bytes = 0;
-  for await (const chunk of createReadStream(path)) { digest.update(chunk); bytes += chunk.length; }
-  return { sha256: digest.digest('hex'), bytes };
-}
 export function selectReceiptDirectory(names, prefix, attempt) {
   const candidates = names.filter(name => name.startsWith(prefix)).map(name => ({ name, suffix: name.slice(prefix.length) }))
     .filter(({ suffix }) => /^[1-9]\d*$/.test(suffix)).map(item => ({ ...item, attempt: Number(item.suffix) }))
@@ -178,7 +168,7 @@ async function verifyLotSide({ path, side, receipt, manifest, lot }) {
     assert.equal(run.rationaleAudit.recoveryEvents, detail.recoveries.length, `${run.code}: every recovery audited`);
     assert.equal(run.rationaleAudit.recoveryGaps, detail.recoveries.filter(row => !row.audit?.qualified).length, `${run.code}: recovery gaps`);
     if (run.recoveries) assert.equal((run.recoveries.reset ?? 0) + (run.recoveries.undo ?? 0), detail.recoveries.length, `${run.code}: recovery operations`);
-    validated.set(run.code, { run, details: detail, artifact: basename(path) });
+    validated.set(run.code, { run, details: detail, artifact: basename(path).replace(/\.zip$/, '') });
   }
   return validated;
 }
@@ -238,6 +228,7 @@ function markdown(report) {
     report.integrity.length ? report.integrity.map(issue => `- Lot ${issue.lot ?? 'inventory'}${issue.side ? ` ${issue.side}` : ''}: ${issue.problem}`).join('\n') : 'All expected receipts, sources, counters and original budgets match.', '',
     '## Timing', '',
     `Peak overlapping replay lots: ${report.timing.peakLots}. Cumulative replay duration: ${report.timing.cumulativeReplaySeconds.toFixed(3)} seconds.`,
+    `Retained baseline replay time: ${report.timing.replaySecondsBySide.baseline.toFixed(3)} seconds. Candidate replay time: ${report.timing.replaySecondsBySide.candidate.toFixed(3)} seconds. Historical baseline execution is not new candidate compute.`,
     `From manifest generation to this final aggregation check: ${report.timing.manifestToFinalCheckSeconds.toFixed(3)} seconds. GitHub checkout/setup before manifest generation is outside this interval.`, '',
     '## Examples', '',
     ...report.examples.map(example => `- **${example.code} L${example.level}, action ${example.action}** — ${example.why}\n  Criterion: \`${example.criterion}\`. Evidence: ${(example.evidence ?? []).map(ref => `\`${ref}\``).join(', ')}.`),
@@ -248,9 +239,10 @@ function markdown(report) {
 }
 export async function buildCampaignReport(input, output, attempt, expectedSourceSha) {
   assert.ok(Number.isSafeInteger(attempt) && attempt >= 1, 'positive workflow attempt');
-  const directories = readdirSync(input, { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name);
+  const entries = artifactEntries(input), directories = [...entries.keys()];
+  const artifactPath = (name, member) => join(input, entries.get(name), ...(member ? [member] : []));
   const inventoryDirectory = selectReceiptDirectory(directories, `choice-rationale-inventory-${expectedSourceSha}-attempt-`, attempt);
-  const manifest = json(join(input, inventoryDirectory, 'manifest.json'));
+  const manifest = await json(artifactPath(inventoryDirectory, 'manifest.json'));
   assert.equal(manifest.sourceSha, expectedSourceSha, 'one pinned candidate source');
   assert.equal(manifest.games.length, 109); assert.equal(manifest.expectedGames, 109); assert.equal(manifest.expectedLevels, 708);
   assert.equal(manifest.games.reduce((sum, game) => sum + game.levels, 0), 708);
@@ -259,7 +251,7 @@ export async function buildCampaignReport(input, output, attempt, expectedSource
   const baselineInventoryDirectory = manifest.baselineCampaignSha === expectedSourceSha ? inventoryDirectory
     : selectReceiptDirectory(directories, `choice-rationale-inventory-${manifest.baselineCampaignSha}-attempt-`,
       Number(manifest.request.baselineAttempt ?? Number.MAX_SAFE_INTEGER));
-  const baselineManifest = json(join(input, baselineInventoryDirectory, 'manifest.json'));
+  const baselineManifest = await json(artifactPath(baselineInventoryDirectory, 'manifest.json'));
   assert.equal(baselineManifest.baselineSha, manifest.baselineSha, 'same production baseline');
   assert.deepEqual(baselineManifest.sources, manifest.sources, 'same frozen catalogue and original budgets');
   assert.deepEqual(baselineManifest.groups, manifest.groups, 'same balanced partition');
@@ -269,7 +261,7 @@ export async function buildCampaignReport(input, output, attempt, expectedSource
     assert.deepEqual(manifest.retainedBaseline, retained, 'retained baseline download provenance is explicit');
     retainedBaselineInventoryDirectory = selectReceiptDirectory(directories,
       `choice-rationale-inventory-${retained.campaignSha}-attempt-`, retained.attempt);
-    retainedBaselineManifest = json(join(input, retainedBaselineInventoryDirectory, 'manifest.json'));
+    retainedBaselineManifest = await json(artifactPath(retainedBaselineInventoryDirectory, 'manifest.json'));
     assert.equal(retainedBaselineManifest.baselineSha, manifest.baselineSha, 'retained lots use the identical production baseline');
     assert.deepEqual(retainedBaselineManifest.sources, manifest.sources, 'retained lots use the identical catalogue and budgets');
     assert.deepEqual(retainedBaselineManifest.groups, manifest.groups, 'retained lots use the identical partition');
@@ -286,7 +278,7 @@ export async function buildCampaignReport(input, output, attempt, expectedSource
     try {
       directory = selectReceiptDirectory(directories, `choice-rationale-lot-${lot.label}-${sourceManifest.sourceSha}-attempt-`, sourceAttempt);
       (selections[lot.label] ??= {})[side] = directory;
-      receipt = json(join(input, directory, 'receipt.json'));
+      receipt = await json(artifactPath(directory, 'receipt.json'));
       assert.equal(receipt.label, lot.label); assert.deepEqual(receipt.games, lot.games);
       assert.equal(receipt.candidateSha, sourceManifest.sourceSha); assert.equal(receipt.baselineSha, sourceManifest.baselineSha);
       assert.equal(receipt.instrumentationSha, sourceManifest.sourceSha);
@@ -298,7 +290,7 @@ export async function buildCampaignReport(input, output, attempt, expectedSource
       integrity.push({ lot: lot.label, side, problem: error.message }); continue;
     }
       try {
-        const verified = await verifyLotSide({ path: join(input, directory), side, receipt, manifest: sourceManifest, lot });
+        const verified = await verifyLotSide({ path: artifactPath(directory), side, receipt, manifest: sourceManifest, lot });
         for (const [code, value] of verified) {
           assert.ok(!collected[side].has(code), `${code}: duplicate verified receipt`);
           collected[side].set(code, value);
@@ -316,7 +308,12 @@ export async function buildCampaignReport(input, output, attempt, expectedSource
     if (examples.length === 5 || exampleGames.has(example.code) || criteria.has(example.criterion)) continue;
     examples.push(example); exampleGames.add(example.code); criteria.add(example.criterion);
   }
-  const report = { schema: 'sic.choice-rationale-report.v1', sourceSha: manifest.sourceSha, baselineSha: manifest.baselineSha,
+  const archiveIntegrity = {};
+  for (const name of new Set([inventoryDirectory, baselineInventoryDirectory, retainedBaselineInventoryDirectory,
+    ...Object.values(selections).flatMap(sides => Object.values(sides))].filter(Boolean))) {
+    if (entries.get(name).endsWith('.zip')) archiveIntegrity[name] = await fileDigest(artifactPath(name));
+  }
+  const report = { archiveIntegrity, validation: { continuity: process.env.CONTINUITY_JOB_RESULT ?? 'not_in_this_aggregation' }, schema: 'sic.choice-rationale-report.v1', sourceSha: manifest.sourceSha, baselineSha: manifest.baselineSha,
     phases: manifest.phases, baselineCampaignSha: baselineManifest.sourceSha, baselineInventoryArtifact: baselineInventoryDirectory,
     retainedBaseline: baselineManifest.retainedBaseline ?? null,
     retainedBaselineInventoryArtifact: retainedBaselineInventoryDirectory,
@@ -332,6 +329,10 @@ export async function buildCampaignReport(input, output, attempt, expectedSource
     behavior: { changedGames: games.filter(game => game.comparison.comparable && !game.comparison.trajectoryUnchanged).map(game => game.code),
       incomparableGames: games.filter(game => !game.comparison.comparable).map(game => game.code) },
     timing: { peakLots: simultaneousLots(timing),
+      replaySecondsBySide: Object.fromEntries(['baseline', 'candidate'].map(side => [side, timing.reduce((sum, lot) => {
+        const receipt = lot.sides[side];
+        return sum + (receipt ? Math.max(0, Date.parse(receipt.finishedAt) - Date.parse(receipt.startedAt)) : 0);
+      }, 0) / 1000])),
       cumulativeReplaySeconds: timing.reduce((sum, lot) => sum + Object.values(lot.sides).reduce((ms, side) =>
         ms + Math.max(0, Date.parse(side.finishedAt) - Date.parse(side.startedAt)), 0), 0) / 1000,
       manifestToFinalCheckSeconds: (Date.parse(checkedAt) - Date.parse(manifest.generatedAt)) / 1000 } };

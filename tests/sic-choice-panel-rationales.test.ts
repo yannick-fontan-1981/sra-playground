@@ -6,7 +6,8 @@ import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
 const ref='panel-review:epoch:2:revision:12:frame:abc';
 const base={command:{action_ref:'ACTION6',data:{x:45,y:9}},target:[18,14,19,15] as const,peer:[4,8,5,9] as const,
   actor:[8,12,9,13] as const,routeLength:4,changedPixels:2,beforeDistance:8,afterDistance:4,
-  selectorDepth:2,comparison:[{distance:6,depth:2},{distance:10,depth:1}],previousCommand:'ACTION6:49,9',source:{measuredReturn:ref}};
+  selectorDepth:2,comparison:[{distance:6,depth:2},{distance:10,depth:1}],previousCommand:'ACTION6:49,9',
+  bridge:{gain:12,cost:5,marker:[4,8,5,9] as const,support:[8,4,23,7] as const,compared:[{gain:12,cost:5},{gain:12,cost:7}]},source:{measuredReturn:ref}};
 function explain(phase:PanelChoicePhase,fields:Partial<PanelChoiceFacts>={}){
   const raw=panelChoice({...base,phase,...fields},[ref]);
   const choice=captureChoiceRationale(raw,{observationRef:ref,sequence:11,level:2,stepIndex:0});assert.ok(choice);
@@ -37,4 +38,13 @@ test('an observed transient response is not made permanent by a changed test con
 test('an attached support stays an experiment until a crossing placement is planned',()=>{
   const experiment=explain('move_attached_support',{predicted:false}),crossing=explain('move_attached_support',{predicted:true});
   assert.match(experiment.why,/attachment requires the confirmation/);assert.match(crossing.why,/projected crossing requires/);
+});
+test('bridge access retains the additional reachable floor and measured preparation cost',()=>{
+  const original=explain('reach_bridge_control');
+  const changed=explain('reach_bridge_control',{bridge:{...base.bridge,gain:3,cost:8}});
+  assert.match(original.why,/access of 12 additional footings/);
+  assert.match(original.why,/selected route has 5 commands/);
+  assert.match(changed.why,/access of 3 additional footings/);
+  assert.match(changed.why,/selected route has 8 commands/);
+  assert.notEqual(original.why,changed.why);
 });

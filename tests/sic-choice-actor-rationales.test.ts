@@ -215,6 +215,57 @@ test('an unrecognized actor mechanism is an explicit coverage gap',()=>{
   assert.equal(actorChoiceRationale({...base,kind:'unrecognized_choice'},evidence),undefined);
 });
 
+test('a witnessed exchange justifies an access model but reversing it remains a new test',()=>{
+  const reversal=render({...base,exchangeTrial:{from:[2,3],to:[7,3],evidence:prior}});
+  const access=render({...base,relay:{goals:base.goals,remaining:3,addedSupports:[],movedLoads:[],swap:'actor',
+    finalActors:[[8,2],[8,6]],future:{kind:'transfer',at:[5,3],target:[8,2],remaining:2,command:'ACTION5',evidence:prior}}});
+  assert.equal(reversal.choice.criterion,'actors.test_reverse_exchange');
+  assert.match(reversal.text,/remote patterns exchanged.*check whether Down restores/i);
+  assert.equal(access.choice.criterion,'actors.exchange_for_access');
+  assert.match(access.text,/measured exchange can allow.*other region.*measured transfer requires.*alignment/);
+  assert.doesNotMatch(reversal.text,/Down restored/);
+});
+
+test('object placement and held access explain the later physical dependency rather than only the route',()=>{
+  const relay:NonNullable<ActorChoiceFacts['relay']>={goals:base.goals,remaining:4,addedSupports:[],movedLoads:[[3,3]],
+    finalActors:[[8,2],[8,6]],future:{kind:'contact',at:[4,3],remaining:2,command:'ACTION4',objectFrom:[[5,3]],objectTo:[[6,3]]}};
+  const placement=render({...base,relay,objectMove:{from:[[3,3]],to:[[4,3]]}});
+  assert.equal(placement.choice.criterion,'actors.prepare_object_placement');
+  assert.match(placement.text,/displacement of 1 movable object requires.*contact.*prepare the clearance/);
+  const hold={...relay,movedLoads:[],held:{control:[4,5] as const,before:true,after:true}};
+  const preserved=render({...base,relay:hold});
+  const released=render({...base,relay:{...hold,held:{...hold.held,after:false}}});
+  assert.equal(preserved.choice.criterion,'actors.preserve_conditional_access');
+  assert.match(preserved.text,/crossing open while.*control.*stays occupied/);
+  assert.doesNotMatch(preserved.text,/check whether.*release/);
+  assert.match(released.text,/check whether the release.*preserves the loaded footholds/i);
+});
+
+test('an observed retained support differs from a newly proposed joint contact',()=>{
+  const retained=render({...base,detached:{target:[5,3],required:[3,3],payload:false,finish:true,arrives:false,known:true}});
+  assert.equal(retained.choice.criterion,'actors.use_retained_control_effect');
+  assert.match(retained.text,/held control preserved the observed support.*simultaneous occupancy/);
+  const joint=render({...base,contact:{at:[3,3],stance:[2,3],rowLength:2,unknownCommand:false,observedCapacity:0,withdrawal:false}});
+  const bounded=render({...base,contact:{at:[3,3],stance:[2,3],rowLength:2,unknownCommand:false,observedCapacity:1,withdrawal:false}});
+  assert.equal(joint.choice.criterion,'actors.test_joint_contact');
+  assert.match(joint.text,/reachable row contains 2 objects.*check whether Down moves 2 objects/i);
+  assert.doesNotMatch(joint.text,/moved 1 object/);
+  assert.match(bounded.text,/moved 1 object.*earlier test/);
+});
+
+test('bound experiments distinguish a witnessed loss, a proposed holder and an established access relation',()=>{
+  const loss=render({...base,experiment:{goal:'separate_from_loss_risk',terminal:false,effect:'control',lossEvidence:prior}});
+  const access=render({...base,experiment:{goal:'gain_access',terminal:false,effect:'control',destination:[4,4],passage:[6,4],holder:'reflector'}});
+  const destinations=render({...base,experiment:{goal:'occupy_destinations',terminal:true,effect:'control',knownAccess:prior}});
+  assert.equal(loss.choice.criterion,'actors.separate_from_loss_risk');
+  assert.match(loss.text,/earlier approach ended the trial.*avoids the repeated pattern/);
+  assert.equal(access.choice.criterion,'actors.gain_access');
+  assert.match(access.text,/share the color.*check whether the reflector holds.*releases both pieces/i);
+  assert.doesNotMatch(access.text,/reflector kept/);
+  assert.equal(destinations.choice.criterion,'actors.occupy_destinations');
+  assert.match(destinations.text,/reflector kept the passage open.*simultaneous occupancy/);
+});
+
 test('source recoveries distinguish consumed material, cyclic motion and an available route from the entry',()=>{
   const cases:ActorStopFacts[]=[
     {reason:'material_loss',before:3,remaining:2,unexpected:['4,3'],expected:[],command:'ACTION2',beforeRef:prior},

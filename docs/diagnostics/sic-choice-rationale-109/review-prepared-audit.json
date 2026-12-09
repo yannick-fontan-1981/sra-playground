@@ -1,0 +1,987 @@
+{
+  "schema": "sic.choice-criteria-review.v1",
+  "owner": "audit_design",
+  "version": 1,
+  "status": "pending_post_fix_action_review",
+  "subject": "Prepared contact, relative access and territorial choice corrections",
+  "sourceCommits": [],
+  "candidateA": {
+    "sourceSha": "f3442e3993889cb0327c83308f1fa7008748bc29",
+    "interpretation": "The cited candidate-A cases exposed defects. Their old wording cannot validate corrected clauses."
+  },
+  "priorDefects": [
+    {
+      "criterion": "prepared.reach_contact_stance",
+      "game": "CASC",
+      "level": 5,
+      "sequence": 67,
+      "issue": "The old reason used next.to (actor arrival) as the object destination; next.placed is the actual object destination."
+    },
+    {
+      "criterion": "prepared.prepare_object_displacement",
+      "game": "CASC",
+      "level": 5,
+      "sequence": 68,
+      "issue": "The old reason omitted the free cell beyond the object and the precondition for actor access."
+    },
+    {
+      "criterion": "prepared.read_prepared_access",
+      "game": "SS01",
+      "level": 2,
+      "sequence": 49,
+      "issue": "The actual current indicator guard and source relative-access model were lost."
+    },
+    {
+      "criterion": "prepared.read_prepared_access",
+      "game": "SS01",
+      "level": 2,
+      "sequence": 50,
+      "issue": "Use was mislabeled as read and omitted the already acquired arrival confirmation."
+    },
+    {
+      "criterion": "prepared.boundary_land",
+      "game": "REGN",
+      "level": 5,
+      "sequence": 91,
+      "issue": "The old reason only said the plan predicted the arrival; the shape/size/relative-transfer hypothesis and real selection factors were missing."
+    }
+  ],
+  "interpretation": {
+    "reviewed": "No corrected variant is qualified yet. Local source tests are separate from actual campaign action review.",
+    "chronology": "All captures precede the command. A matched return is attached only to the next source trial. The earlier captured clause is immutable.",
+    "match": "Provisional exact field guards for registry integration; null actionReview always prevents admission. Equality between two paths needs a dedicated matcher or a conservative pending status.",
+    "sourceSha": "Use the enclosing commit/tree hashes; no claim that an earlier HEAD includes uncommitted changes.",
+    "commandChanges": "No selection order, movement computation, command, guard verdict, or reconciliation outcome was intentionally changed. Full clean campaign hash comparison remains required."
+  },
+  "localValidation": {
+    "sourceCounterexampleTestFile": "tests/sic-choice-prepared-physical-rationale.test.ts",
+    "existingFixtureFile": "tests/sic-choice-prepared-rationale.test.ts",
+    "newTestCount": 12,
+    "tests": "Source tests cover contact geometry, a public-gap change, immutable capture, isolated cargo, complete mechanism rank receipts, indicator rejection, matched-vs-refuted reads, independent placement, learned-vs-analogy crossing, changed marker shape, acquired marker return and pixel units.",
+    "campaignReplayedByThisCatalogue": false,
+    "typecheck": "npm run typecheck passed",
+    "combinedTestsPassed": 66,
+    "command": "node --test tests/sic-choice-prepared-physical-rationale.test.ts tests/sic-choice-prepared-rationale.test.ts tests/sic-contact-frontier.test.ts tests/sic-controlled-parts.test.ts tests/sic-zone-progress.test.ts tests/sic-territory-motive.test.mjs tests/sic-territorial-word-memory.test.mjs tests/sic-passenger-transport.test.ts tests/sic-transport-landing.test.ts"
+  },
+  "entries": [
+    {
+      "criterion": "prepared.reach_contact_stance",
+      "constructor": "preparedChoiceRationale",
+      "source": [
+        "src/sic/contact-frontier-search.ts",
+        "src/sic/contact-frontier.ts",
+        "src/sic/choice-prepared-rationale.ts"
+      ],
+      "reviewDocument": "docs/architecture/sic-choice-prepared-physical-review.md",
+      "evidence": [
+        "current pre-command observation",
+        "referenced earlier public returns retained by the producer; never the current command's future return"
+      ],
+      "variants": [
+        {
+          "id": "opposing-push-gap",
+          "when": "nextContact is a physical push into a connecting gap",
+          "match": {
+            "all": [
+              {
+                "path": "nextContact.role",
+                "exists": true
+              },
+              {
+                "not": {
+                  "path": "nextContact.passenger",
+                  "exists": true
+                }
+              },
+              {
+                "path": "nextPremise.oppositeStance",
+                "eq": true
+              },
+              {
+                "path": "nextPremise.connectsRegions",
+                "eq": true
+              }
+            ]
+          },
+          "decisivePremise": "The actor must reach the cell behind the object; its actual final cell is nextContact.placed. Moving the object into the gap may create support between floor regions.",
+          "sourceAndCounterexampleReviewed": true,
+          "reviewed": false,
+          "status": "pending_post_fix_action_review",
+          "tests": [
+            {
+              "path": "tests/sic-choice-prepared-physical-rationale.test.ts",
+              "testName": "contact source retains the opposing stance, empty landing and correct final object position"
+            },
+            {
+              "path": "tests/sic-choice-prepared-physical-rationale.test.ts",
+              "testName": "changing the public gap changes the causal premise, not just the destination label"
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": "Read the rendered Why and source receipt on a new clean candidate action after this correction."
+        },
+        {
+          "id": "opposing-push-floor",
+          "when": "nextContact is a physical push to an empty floor destination",
+          "match": {
+            "all": [
+              {
+                "path": "nextContact.role",
+                "exists": true
+              },
+              {
+                "not": {
+                  "path": "nextContact.passenger",
+                  "exists": true
+                }
+              },
+              {
+                "path": "nextPremise.oppositeStance",
+                "eq": true
+              },
+              {
+                "path": "nextPremise.destinationOnFloor",
+                "eq": true
+              }
+            ]
+          },
+          "decisivePremise": "The object occupies the actor's required landing, and the cell beyond the object is empty. This is the contact precondition, before testing displacement.",
+          "sourceAndCounterexampleReviewed": true,
+          "reviewed": false,
+          "status": "pending_post_fix_action_review",
+          "tests": [
+            {
+              "path": "tests/sic-choice-prepared-physical-rationale.test.ts",
+              "testName": "changing the public gap changes the causal premise, not just the destination label"
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": "Read the rendered Why and source receipt on a new clean candidate action after this correction."
+        }
+      ],
+      "remainingUnreviewedVariants": [
+        "Future transform or passenger launch: semantic correction present, but no separate launch action counterexample and post-fix replay yet."
+      ]
+    },
+    {
+      "criterion": "prepared.prepare_object_displacement",
+      "constructor": "preparedChoiceRationale",
+      "source": [
+        "src/sic/contact-frontier-search.ts",
+        "src/sic/contact-frontier.ts",
+        "src/sic/choice-prepared-rationale.ts"
+      ],
+      "reviewDocument": "docs/architecture/sic-choice-prepared-physical-review.md",
+      "evidence": [
+        "current pre-command observation",
+        "referenced earlier public returns retained by the producer; never the current command's future return"
+      ],
+      "variants": [
+        {
+          "id": "ordinary-push",
+          "when": "step is a physical push on ordinary floor",
+          "match": {
+            "all": [
+              {
+                "path": "step.role",
+                "exists": true
+              },
+              {
+                "not": {
+                  "path": "step.passenger",
+                  "exists": true
+                }
+              },
+              {
+                "not": {
+                  "path": "step.boundary",
+                  "eq": true
+                }
+              },
+              {
+                "path": "premise.destinationFree",
+                "eq": true
+              }
+            ]
+          },
+          "decisivePremise": "The object blocks the actor's required landing and the next object cell is free; displacement is still tested.",
+          "sourceAndCounterexampleReviewed": false,
+          "reviewed": false,
+          "status": "pending_post_fix_action_review",
+          "tests": [],
+          "actionReview": null,
+          "remainingReview": "The new source geometry is tested, but a direct rendered physical-push decision plus a changed physical premise must be independently reviewed."
+        },
+        {
+          "id": "isolated-passenger",
+          "when": "transfer keeps actor stationary and enables recorded pushes",
+          "match": {
+            "all": [
+              {
+                "path": "step.passenger",
+                "exists": true
+              },
+              {
+                "not": {
+                  "path": "step.boundary",
+                  "eq": true
+                }
+              },
+              {
+                "path": "step.passenger.pushes.length",
+                "gt": 0
+              }
+            ]
+          },
+          "decisivePremise": "A modeled transfer isolates the cargo response from actor movement and produces the reachable push options retained by the passenger planner.",
+          "sourceAndCounterexampleReviewed": true,
+          "reviewed": false,
+          "status": "pending_post_fix_action_review",
+          "tests": [
+            {
+              "path": "tests/sic-choice-prepared-physical-rationale.test.ts",
+              "testName": "an isolated passenger transfer retains the cargo source and explains the pushes it enables"
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": "Read the rendered Why and source receipt on a new clean candidate action after this correction."
+        }
+      ],
+      "remainingUnreviewedVariants": [
+        "Passenger transfer with zero retained push options needs its later dependency reviewed explicitly; do not admit this variant by the criterion name."
+      ]
+    },
+    {
+      "criterion": "prepared.prepare_boundary_support",
+      "constructor": "preparedChoiceRationale",
+      "source": [
+        "src/sic/contact-frontier-search.ts",
+        "src/sic/contact-frontier.ts",
+        "src/sic/choice-prepared-rationale.ts"
+      ],
+      "reviewDocument": "docs/architecture/sic-choice-prepared-physical-review.md",
+      "evidence": [
+        "current pre-command observation",
+        "referenced earlier public returns retained by the producer; never the current command's future return"
+      ],
+      "variants": [
+        {
+          "id": "physical-gap-push",
+          "when": "physical push into the connecting gap",
+          "match": {
+            "all": [
+              {
+                "path": "step.boundary",
+                "eq": true
+              },
+              {
+                "not": {
+                  "path": "step.passenger",
+                  "exists": true
+                }
+              },
+              {
+                "path": "premise.connectsRegions",
+                "eq": true
+              }
+            ]
+          },
+          "decisivePremise": "The destination bridges distinct floor regions; the placed object may form a foothold. Successful entry is still required to confirm support.",
+          "sourceAndCounterexampleReviewed": false,
+          "reviewed": false,
+          "status": "pending_post_fix_action_review",
+          "tests": [],
+          "actionReview": null,
+          "remainingReview": "The source geometry and future stance are covered; the direct boundary command's actual Why and support-return dependency still require separate review."
+        }
+      ],
+      "remainingUnreviewedVariants": [
+        "Boundary passenger deposit and inherited support roles have different dependencies and are not admitted by this catalogue."
+      ]
+    },
+    {
+      "criterion": "prepared.approach_mechanism_test",
+      "constructor": "preparedChoiceRationale",
+      "source": [
+        "src/sic/reconfigure-local-mechanism.ts",
+        "src/sic/plan-witnessed-mechanism.ts",
+        "src/sic/reachable-preview-configurations.ts",
+        "src/sic/choice-prepared-rationale.ts"
+      ],
+      "reviewDocument": "docs/architecture/sic-choice-prepared-physical-review.md",
+      "evidence": [
+        "current pre-command observation",
+        "referenced earlier public returns retained by the producer; never the current command's future return"
+      ],
+      "variants": [
+        {
+          "id": "witnessed-remote-access",
+          "when": "selected plan forecasts arrival outside current component",
+          "match": {
+            "all": [
+              {
+                "path": "step.stage",
+                "eq": "move"
+              },
+              {
+                "path": "otherSurface",
+                "eq": true
+              },
+              {
+                "path": "rankBasis.criterion",
+                "eq": "witnessed_preview_access"
+              }
+            ]
+          },
+          "decisivePremise": "The current route cannot reach the target region; the retained relative model predicts an outside arrival after the required contact or launch alignment. The exact rank comparison and source factors remain available.",
+          "sourceAndCounterexampleReviewed": true,
+          "reviewed": false,
+          "status": "pending_post_fix_action_review",
+          "tests": [
+            {
+              "path": "tests/sic-choice-prepared-physical-rationale.test.ts",
+              "testName": "mechanism source retains every compared score, its physical factors and actual selected command"
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": "Also compare the actual prepare/launch wording and projected-vs-stagnant cause on a new action; the original projected-vs-stalled counterexample is in tests/sic-choice-prepared-rationale.test.ts."
+        }
+      ],
+      "remainingUnreviewedVariants": [
+        "Move before a standalone displacement, untested movement controls, and alternatives rejected by guards need distinct review."
+      ]
+    },
+    {
+      "criterion": "prepared.change_stalled_access",
+      "constructor": "preparedChoiceRationale",
+      "source": [
+        "src/sic/reconfigure-local-mechanism.ts",
+        "src/sic/plan-witnessed-mechanism.ts",
+        "src/sic/reachable-preview-configurations.ts",
+        "src/sic/choice-prepared-rationale.ts"
+      ],
+      "reviewDocument": "docs/architecture/sic-choice-prepared-physical-review.md",
+      "evidence": [
+        "current pre-command observation",
+        "referenced earlier public returns retained by the producer; never the current command's future return"
+      ],
+      "variants": [
+        {
+          "id": "projected-opening",
+          "when": "displacement forecasts additional reachable cells",
+          "match": {
+            "all": [
+              {
+                "path": "step.stage",
+                "eq": "write"
+              },
+              {
+                "path": "opensCells",
+                "gt": 0
+              },
+              {
+                "path": "arrival",
+                "eq": null
+              }
+            ]
+          },
+          "decisivePremise": "The displacement may open the exact number of additional cells computed by pathToContact; recoverability refers to restoring the object placement.",
+          "sourceAndCounterexampleReviewed": false,
+          "reviewed": false,
+          "status": "pending_post_fix_action_review",
+          "tests": [],
+          "actionReview": null,
+          "remainingReview": "Read the rendered Why and source receipt on a new clean candidate action after this correction."
+        },
+        {
+          "id": "prepared-transfer",
+          "when": "write establishes a relative model that reaches a new region",
+          "match": {
+            "all": [
+              {
+                "path": "step.stage",
+                "eq": "write"
+              },
+              {
+                "path": "otherSurface",
+                "eq": true
+              },
+              {
+                "path": "arrival",
+                "exists": true
+              }
+            ]
+          },
+          "decisivePremise": "The modeled arrival lies outside the old component; changing the reference placement supplies the geometric precondition for that transfer.",
+          "sourceAndCounterexampleReviewed": false,
+          "reviewed": false,
+          "status": "pending_post_fix_action_review",
+          "tests": [],
+          "actionReview": null,
+          "remainingReview": "Read the rendered Why and source receipt on a new clean candidate action after this correction."
+        }
+      ],
+      "remainingUnreviewedVariants": [
+        "Remote consistent, conditional, inverse-contact, zero-opening and remaining-placement cases need direct action counterexamples and replay."
+      ]
+    },
+    {
+      "criterion": "prepared.read_prepared_access",
+      "constructor": "preparedChoiceRationale",
+      "source": [
+        "src/sic/reconfigure-local-mechanism.ts",
+        "src/sic/plan-witnessed-mechanism.ts",
+        "src/sic/reachable-preview-configurations.ts",
+        "src/sic/choice-prepared-rationale.ts"
+      ],
+      "reviewDocument": "docs/architecture/sic-choice-prepared-physical-review.md",
+      "evidence": [
+        "current pre-command observation",
+        "referenced earlier public returns retained by the producer; never the current command's future return"
+      ],
+      "variants": [
+        {
+          "id": "live-indicator",
+          "when": "the current read guard observed the indicator at the predicted arrival",
+          "match": {
+            "all": [
+              {
+                "path": "step.stage",
+                "eq": "read"
+              },
+              {
+                "path": "guard.indicatorMatched",
+                "eq": true
+              },
+              {
+                "path": "guard.observation",
+                "exists": true
+              }
+            ]
+          },
+          "decisivePremise": "The indicator is checked against the selected arrival before the read; the same read is rejected when the public indicator is elsewhere.",
+          "sourceAndCounterexampleReviewed": true,
+          "reviewed": false,
+          "status": "pending_post_fix_action_review",
+          "tests": [
+            {
+              "path": "tests/sic-choice-prepared-physical-rationale.test.ts",
+              "testName": "read uses an actually matching indicator; a different indicator blocks the same prepared read"
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": "The helper includes guard only when guard.index equals the current facts.index. Review that source invariant and a newly rendered real action before qualification."
+        },
+        {
+          "id": "future-read-prefix",
+          "when": "read was captured as a later prefix step before its indicator check",
+          "match": {
+            "all": [
+              {
+                "path": "step.stage",
+                "eq": "read"
+              },
+              {
+                "path": "guard",
+                "eq": null
+              }
+            ]
+          },
+          "decisivePremise": "The model forecasts the access; the explanation must not claim a future indicator match.",
+          "sourceAndCounterexampleReviewed": true,
+          "reviewed": false,
+          "status": "pending_post_fix_action_review",
+          "tests": [
+            {
+              "path": "tests/sic-choice-prepared-physical-rationale.test.ts",
+              "testName": "read uses an actually matching indicator; a different indicator blocks the same prepared read"
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": "Read the rendered Why and source receipt on a new clean candidate action after this correction."
+        }
+      ],
+      "remainingUnreviewedVariants": [
+        "Separate translated-witness/fitted-symmetry/same-ray models, no-write setup bonus, current-placement reuse and new-site bonus before admission."
+      ]
+    },
+    {
+      "criterion": "prepared.use_confirmed_access",
+      "constructor": "preparedChoiceRationale",
+      "source": [
+        "src/sic/reconfigure-local-mechanism.ts",
+        "src/sic/plan-witnessed-mechanism.ts",
+        "src/sic/reachable-preview-configurations.ts",
+        "src/sic/choice-prepared-rationale.ts"
+      ],
+      "reviewDocument": "docs/architecture/sic-choice-prepared-physical-review.md",
+      "evidence": [
+        "current pre-command observation",
+        "referenced earlier public returns retained by the producer; never the current command's future return"
+      ],
+      "variants": [
+        {
+          "id": "acquired-read",
+          "when": "the immediately preceding read return matched the predicted arrival",
+          "match": {
+            "all": [
+              {
+                "path": "step.stage",
+                "eq": "use"
+              },
+              {
+                "path": "previousReturn.stage",
+                "eq": "read"
+              },
+              {
+                "path": "previousReturn.matched",
+                "eq": true
+              }
+            ]
+          },
+          "decisivePremise": "The already acquired read return confirms arrival; the selected neighboring cell is open and outside the earlier reachable set, so a movement tests usable access.",
+          "sourceAndCounterexampleReviewed": true,
+          "reviewed": false,
+          "status": "pending_post_fix_action_review",
+          "tests": [
+            {
+              "path": "tests/sic-choice-prepared-physical-rationale.test.ts",
+              "testName": "only the acquired read return authorizes confirmed use; neither future outcome changes the earlier why"
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": "Read the rendered Why and source receipt on a new clean candidate action after this correction."
+        },
+        {
+          "id": "anticipated-use",
+          "when": "no read return was yet available at initial prefix capture",
+          "match": {
+            "all": [
+              {
+                "path": "step.stage",
+                "eq": "use"
+              },
+              {
+                "path": "previousReturn",
+                "eq": null
+              }
+            ]
+          },
+          "decisivePremise": "Use remains conditional on a confirmed arrival. The future return never rewrites the earlier Why.",
+          "sourceAndCounterexampleReviewed": true,
+          "reviewed": false,
+          "status": "pending_post_fix_action_review",
+          "tests": [
+            {
+              "path": "tests/sic-choice-prepared-physical-rationale.test.ts",
+              "testName": "only the acquired read return authorizes confirmed use; neither future outcome changes the earlier why"
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": "Read the rendered Why and source receipt on a new clean candidate action after this correction."
+        }
+      ],
+      "remainingUnreviewedVariants": []
+    },
+    {
+      "criterion": "prepared.boundary_land",
+      "constructor": "preparedChoiceRationale",
+      "source": [
+        "src/sic/pursue-territory.ts",
+        "src/sic/imagine-territory-placement.ts",
+        "src/sic/choice-prepared-rationale.ts"
+      ],
+      "reviewDocument": "docs/architecture/sic-choice-prepared-physical-review.md",
+      "evidence": [
+        "current pre-command observation",
+        "referenced earlier public returns retained by the producer; never the current command's future return"
+      ],
+      "variants": [
+        {
+          "id": "witnessed-relative-rule",
+          "when": "matching actor/reference roles reuse the measured relative offset",
+          "match": {
+            "path": "choiceBasis.criterion",
+            "eq": "witnessed_reference_offset"
+          },
+          "decisivePremise": "The measured offset puts the selected arrival inside the other region. It predicts the new crossing; it does not prove its future success.",
+          "sourceAndCounterexampleReviewed": true,
+          "reviewed": false,
+          "status": "pending_post_fix_action_review",
+          "tests": [
+            {
+              "path": "tests/sic-choice-prepared-physical-rationale.test.ts",
+              "testName": "a witnessed relative transfer and an analogy produce different reasons before the same boundary test"
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": "Read the rendered Why and source receipt on a new clean candidate action after this correction."
+        },
+        {
+          "id": "shape-analogy",
+          "when": "a reachable marker has a same-shape peer at the other region",
+          "match": {
+            "all": [
+              {
+                "path": "choiceBasis.criterion",
+                "eq": "reachable_marker_analogy"
+              },
+              {
+                "path": "choiceBasis.facts.sameShape",
+                "eq": true
+              }
+            ]
+          },
+          "decisivePremise": "The visible shape match suggests a possible connection; contact is confirmed separately and the crossing remains unconfirmed.",
+          "sourceAndCounterexampleReviewed": true,
+          "reviewed": false,
+          "status": "pending_post_fix_action_review",
+          "tests": [
+            {
+              "path": "tests/sic-choice-prepared-physical-rationale.test.ts",
+              "testName": "a witnessed relative transfer and an analogy produce different reasons before the same boundary test"
+            },
+            {
+              "path": "tests/sic-choice-prepared-physical-rationale.test.ts",
+              "testName": "actual marker comparison loses its shape cause when the opposite public marker no longer matches"
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": "Read the rendered Why and source receipt on a new clean candidate action after this correction."
+        },
+        {
+          "id": "size-analogy",
+          "when": "same-size peer without same-shape evidence",
+          "match": {
+            "all": [
+              {
+                "path": "choiceBasis.criterion",
+                "eq": "reachable_marker_analogy"
+              },
+              {
+                "path": "choiceBasis.facts.sameShape",
+                "eq": false
+              },
+              {
+                "path": "choiceBasis.facts.sameSize",
+                "eq": true
+              }
+            ]
+          },
+          "decisivePremise": "Only size similarity is claimed; the unknown crossing still needs a test.",
+          "sourceAndCounterexampleReviewed": true,
+          "reviewed": false,
+          "status": "pending_post_fix_action_review",
+          "tests": [
+            {
+              "path": "tests/sic-choice-prepared-physical-rationale.test.ts",
+              "testName": "a witnessed relative transfer and an analogy produce different reasons before the same boundary test"
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": "Read the rendered Why and source receipt on a new clean candidate action after this correction."
+        },
+        {
+          "id": "independent-preparation-control",
+          "when": "a measured independent displacement prepares a probe already tried without it",
+          "match": {
+            "all": [
+              {
+                "path": "choiceBasis.criterion",
+                "eq": "independent_placement_test"
+              },
+              {
+                "path": "choiceBasis.facts.bareProbe",
+                "eq": true
+              }
+            ]
+          },
+          "decisivePremise": "The control moved the reference while the actor stayed still. The same probe previously failed to move the actor; the new placement tests a conditional effect.",
+          "sourceAndCounterexampleReviewed": true,
+          "reviewed": false,
+          "status": "pending_post_fix_action_review",
+          "tests": [
+            {
+              "path": "tests/sic-choice-prepared-physical-rationale.test.ts",
+              "testName": "independent placement source preserves the measured preparation and bare control but keeps transfer hypothetical"
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": "Read the rendered Why and source receipt on a new clean candidate action after this correction."
+        },
+        {
+          "id": "independent-preparation-no-bare-return",
+          "when": "there is no earlier bare probe return",
+          "match": {
+            "all": [
+              {
+                "path": "choiceBasis.criterion",
+                "eq": "independent_placement_test"
+              },
+              {
+                "path": "choiceBasis.facts.bareProbe",
+                "eq": false
+              }
+            ]
+          },
+          "decisivePremise": "The displacement is measured but the probe's bare effect is unknown; no negative response is invented.",
+          "sourceAndCounterexampleReviewed": true,
+          "reviewed": false,
+          "status": "pending_post_fix_action_review",
+          "tests": [
+            {
+              "path": "tests/sic-choice-prepared-physical-rationale.test.ts",
+              "testName": "independent placement source preserves the measured preparation and bare control but keeps transfer hypothetical"
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": "Read the rendered Why and source receipt on a new clean candidate action after this correction."
+        }
+      ],
+      "remainingUnreviewedVariants": [
+        "Zero-similarity contact, ordinary-limit, reopen-limit, translated-orbit, capacity and control subfamilies require their own action/counterexample reviews."
+      ]
+    },
+    {
+      "criterion": "prepared.boundary_displace",
+      "constructor": "preparedChoiceRationale",
+      "source": [
+        "src/sic/pursue-territory.ts",
+        "src/sic/imagine-territory-placement.ts",
+        "src/sic/choice-prepared-rationale.ts"
+      ],
+      "reviewDocument": "docs/architecture/sic-choice-prepared-physical-review.md",
+      "evidence": [
+        "current pre-command observation",
+        "referenced earlier public returns retained by the producer; never the current command's future return"
+      ],
+      "variants": [
+        {
+          "id": "independent-alignment",
+          "when": "measured independent actuator aligns a reference for an unresolved crossing",
+          "match": {
+            "path": "choiceBasis.criterion",
+            "eq": "independent_placement_test"
+          },
+          "decisivePremise": "Measured reference movement supplies the preparation; the bare probe observation is stated only when retained. The reference placement is not called a confirmed transfer.",
+          "sourceAndCounterexampleReviewed": true,
+          "reviewed": false,
+          "status": "pending_post_fix_action_review",
+          "tests": [
+            {
+              "path": "tests/sic-choice-prepared-physical-rationale.test.ts",
+              "testName": "independent placement source preserves the measured preparation and bare control but keeps transfer hypothetical"
+            },
+            {
+              "path": "tests/sic-choice-prepared-physical-rationale.test.ts",
+              "testName": "territorial continuation cites the actual marker return without calling it a confirmed crossing"
+            }
+          ],
+          "actionReview": null,
+          "remainingReview": "Read the rendered Why and source receipt on a new clean candidate action after this correction."
+        }
+      ],
+      "remainingUnreviewedVariants": [
+        "Known relative-offset relocation and marker movement toward the border have different prerequisites and remain pending."
+      ]
+    },
+    {
+      "criterion": "prepared.boundary_approach",
+      "constructor": "preparedChoiceRationale",
+      "source": [
+        "src/sic/pursue-territory.ts",
+        "src/sic/imagine-territory-placement.ts",
+        "src/sic/choice-prepared-rationale.ts"
+      ],
+      "reviewDocument": "docs/architecture/sic-choice-prepared-physical-review.md",
+      "evidence": [
+        "current pre-command observation",
+        "referenced earlier public returns retained by the producer; never the current command's future return"
+      ],
+      "variants": [],
+      "remainingUnreviewedVariants": [
+        "Source facts and chronology are retained; stage-specific source/counterexample and post-fix action review are still required. The generic boundary stage must not be admitted wholesale."
+      ]
+    },
+    {
+      "criterion": "prepared.boundary_challenge",
+      "constructor": "preparedChoiceRationale",
+      "source": [
+        "src/sic/pursue-territory.ts",
+        "src/sic/imagine-territory-placement.ts",
+        "src/sic/choice-prepared-rationale.ts"
+      ],
+      "reviewDocument": "docs/architecture/sic-choice-prepared-physical-review.md",
+      "evidence": [
+        "current pre-command observation",
+        "referenced earlier public returns retained by the producer; never the current command's future return"
+      ],
+      "variants": [],
+      "remainingUnreviewedVariants": [
+        "Source facts and chronology are retained; stage-specific source/counterexample and post-fix action review are still required. The generic boundary stage must not be admitted wholesale."
+      ]
+    },
+    {
+      "criterion": "prepared.boundary_interact",
+      "constructor": "preparedChoiceRationale",
+      "source": [
+        "src/sic/pursue-territory.ts",
+        "src/sic/imagine-territory-placement.ts",
+        "src/sic/choice-prepared-rationale.ts"
+      ],
+      "reviewDocument": "docs/architecture/sic-choice-prepared-physical-review.md",
+      "evidence": [
+        "current pre-command observation",
+        "referenced earlier public returns retained by the producer; never the current command's future return"
+      ],
+      "variants": [],
+      "remainingUnreviewedVariants": [
+        "Source facts and chronology are retained; stage-specific source/counterexample and post-fix action review are still required. The generic boundary stage must not be admitted wholesale."
+      ]
+    },
+    {
+      "criterion": "prepared.boundary_explore",
+      "constructor": "preparedChoiceRationale",
+      "source": [
+        "src/sic/pursue-territory.ts",
+        "src/sic/imagine-territory-placement.ts",
+        "src/sic/choice-prepared-rationale.ts"
+      ],
+      "reviewDocument": "docs/architecture/sic-choice-prepared-physical-review.md",
+      "evidence": [
+        "current pre-command observation",
+        "referenced earlier public returns retained by the producer; never the current command's future return"
+      ],
+      "variants": [],
+      "remainingUnreviewedVariants": [
+        "Source facts and chronology are retained; stage-specific source/counterexample and post-fix action review are still required. The generic boundary stage must not be admitted wholesale."
+      ]
+    },
+    {
+      "criterion": "prepared.boundary_capacity_input",
+      "constructor": "preparedChoiceRationale",
+      "source": [
+        "src/sic/pursue-territory.ts",
+        "src/sic/imagine-territory-placement.ts",
+        "src/sic/choice-prepared-rationale.ts"
+      ],
+      "reviewDocument": "docs/architecture/sic-choice-prepared-physical-review.md",
+      "evidence": [
+        "current pre-command observation",
+        "referenced earlier public returns retained by the producer; never the current command's future return"
+      ],
+      "variants": [],
+      "remainingUnreviewedVariants": [
+        "Source facts and chronology are retained; stage-specific source/counterexample and post-fix action review are still required. The generic boundary stage must not be admitted wholesale."
+      ]
+    },
+    {
+      "criterion": "prepared.boundary_capacity_read",
+      "constructor": "preparedChoiceRationale",
+      "source": [
+        "src/sic/pursue-territory.ts",
+        "src/sic/imagine-territory-placement.ts",
+        "src/sic/choice-prepared-rationale.ts"
+      ],
+      "reviewDocument": "docs/architecture/sic-choice-prepared-physical-review.md",
+      "evidence": [
+        "current pre-command observation",
+        "referenced earlier public returns retained by the producer; never the current command's future return"
+      ],
+      "variants": [],
+      "remainingUnreviewedVariants": [
+        "Source facts and chronology are retained; stage-specific source/counterexample and post-fix action review are still required. The generic boundary stage must not be admitted wholesale."
+      ]
+    },
+    {
+      "criterion": "prepared.boundary_capacity_return",
+      "constructor": "preparedChoiceRationale",
+      "source": [
+        "src/sic/pursue-territory.ts",
+        "src/sic/imagine-territory-placement.ts",
+        "src/sic/choice-prepared-rationale.ts"
+      ],
+      "reviewDocument": "docs/architecture/sic-choice-prepared-physical-review.md",
+      "evidence": [
+        "current pre-command observation",
+        "referenced earlier public returns retained by the producer; never the current command's future return"
+      ],
+      "variants": [],
+      "remainingUnreviewedVariants": [
+        "Source facts and chronology are retained; stage-specific source/counterexample and post-fix action review are still required. The generic boundary stage must not be admitted wholesale."
+      ]
+    },
+    {
+      "criterion": "prepared.test_aligned_transfer",
+      "constructor": "preparedChoiceRationale",
+      "source": [
+        "src/sic/contact-frontier-search.ts",
+        "src/sic/contact-frontier.ts",
+        "src/sic/choice-prepared-rationale.ts"
+      ],
+      "reviewDocument": "docs/architecture/sic-choice-prepared-physical-review.md",
+      "evidence": [
+        "current pre-command observation",
+        "referenced earlier public returns retained by the producer; never the current command's future return"
+      ],
+      "variants": [],
+      "remainingUnreviewedVariants": [
+        "Only source evidence was added here. The existing alignment-to-arrival clause still needs an explicit physical relation/dependency and its own counterexample. Not qualified."
+      ]
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "src/sic/choice-prepared-rationale.ts",
+      "sha256": "2ab182ab886ab5eeaa43f72feb87e97e82eae2b621c88075b6aafd5509e12f69"
+    },
+    {
+      "path": "src/sic/contact-frontier-search.ts",
+      "sha256": "c53052269675564ec535b194168a177edd7e0d040510a64c3ad8531786b8efda"
+    },
+    {
+      "path": "src/sic/contact-frontier.ts",
+      "sha256": "6a20300930bff2e2ee0ce5ad9497f2dedd6fbaf18faf80d1c0009dda68992e52"
+    },
+    {
+      "path": "src/sic/imagine-territory-placement.ts",
+      "sha256": "6e56555d77edcfe00a92eee659cc246236b604b75eea56b64bc849c458882698"
+    },
+    {
+      "path": "src/sic/mechanism-contact-routes.ts",
+      "sha256": "1c0c93eaac630372c2b7f15e4764e3c09c835570b8cfcd61c0592e049642c3f0"
+    },
+    {
+      "path": "src/sic/passenger-transport.ts",
+      "sha256": "50fbb8fdbea849d73edb70cfaa164f5e4d72bb7b7b923214fd805f28aa1eea9e"
+    },
+    {
+      "path": "src/sic/plan-witnessed-mechanism.ts",
+      "sha256": "7ffdf49044b770347f2659299aa504c78d674896d4f428fb1733e3930ccb9131"
+    },
+    {
+      "path": "src/sic/pursue-territory.ts",
+      "sha256": "3db98a2f2cbab5c59d963b13218abb7302b8d24a25d98c2012aa64de3e08a9fd"
+    },
+    {
+      "path": "src/sic/reachable-preview-configurations.ts",
+      "sha256": "e07c00779e1ec2e710cf3c52da14794ea240ee505b3740ead9747c91503e814a"
+    },
+    {
+      "path": "src/sic/reconfigure-local-mechanism.ts",
+      "sha256": "4696f6ff80efa567ef1a066e10c008c22d9e93c7b3474eb4aedd0e8a16200f5a"
+    },
+    {
+      "path": "src/sic/transport-landing-plan.ts",
+      "sha256": "ebc36c3ce545454c44d1e1324bc06cf6278535e3881f58d0bbe2273cef62b08a"
+    },
+    {
+      "path": "tests/sic-choice-prepared-physical-rationale.test.ts",
+      "sha256": "3aafe043c1f6d6267dca4795a42b09b1bea77e0bb865f85d91b231db37f6bbe7"
+    },
+    {
+      "path": "tests/sic-choice-prepared-rationale.test.ts",
+      "sha256": "24ca85bfd39a41b17856350ad72179e636efa38c6521896dd053aa2a8cb3f1b0"
+    }
+  ]
+}

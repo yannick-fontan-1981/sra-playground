@@ -1,0 +1,15 @@
+{
+  "schema": "sic.choice-rationale-request.v1",
+  "phases": [
+    "after"
+  ],
+  "baselineSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+  "baselineCampaignSha": "47ce366164c7403af5b11d258c1974cd810c4d8f",
+  "baselineRunId": 48222169718,
+  "retainedBaseline": {
+    "campaignSha": "22bab7af50e113e74ad49e4402d999a7665ef226",
+    "runId": 48218391927,
+    "attempt": 1
+  },
+  "purpose": "Candidate B: replay all26 balanced lots fromL1 inSIC on one frozen source, compare every public command/return and every recovery with the complete repaired0fd59fb4 baseline, run the unchanged27-game continuity gate on the sameSHA, and retain every unreviewed/revised rationale variant as an explicit gap. This is the post-correction semantic review campaign; a missing qualification is not converted into a zero."
+}

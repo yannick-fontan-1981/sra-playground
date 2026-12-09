@@ -17,6 +17,7 @@ import { observedCompletionFrame } from './completion-evidence.ts';
 import { observeMatchedReceivers, receiverBounds, receiverMatchCount, receptionCellBox as cellBox } from './receiver-completion.ts';
 import { publicActionLabels } from './public-command-label.ts';
 import { receptionChoiceRationale } from './choice-delivery-rationales.ts';
+import { retainedRouteDependencies } from './retained-route-dependency.ts';
 
 export const directionalReceptionId = 'sic_directional_reception';
 export const learnDirectionalReceptionId = 'sic_learn_reception_from_motion';
@@ -461,6 +462,8 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
     const unavailable = route.findIndex(operation => !commands.has(operation));
     const routeDetails = exposureRouteDetails(board, current, unavailable < 0 ? route : route.slice(0, unavailable), rules.project);
     const comparison = memory.route.length ? undefined : compareExposureStarts(board, routeDetails, commands, rules.project);
+    const omissions=retainedRouteDependencies(routeDetails.map(step=>step.before),routeDetails.map(step=>step.operation),rules.project,
+      state=>occupiedReceivers(board,state).length===board.goals.length);
     const continuedFrom = memory.route.length ? memory.refs.at(-1) : undefined;
     for (const [index, { operation, before: prior, after: forecast }] of
       routeDetails.slice(0, fitted ? Math.min(remaining, maximumCommittedActions) : 1).entries()) {
@@ -491,6 +494,7 @@ export function createSicDirectionalReception(family = directionalReceptionId, t
                 restoresAll:routeDetails.at(-1)!.summary.filled===board.goals.length,
                 ...(next<0?{}:{next:{after:next-index,matches:points(routeDetails[next]!.summary.newMatches)}}),
                 ...(index===0&&continuedFrom?{continuedFrom}:{}),beforeFacing:prior.facing,afterFacing:forecast.facing,
+                ...(omissions[index]?{omission:omissions[index]}:{}),
                 beforeActor:exposurePoint(prior.actor,board.width),afterActor:exposurePoint(forecast.actor,board.width)}},evidence); })() } });
       forecasts.push(forecast);
     }
