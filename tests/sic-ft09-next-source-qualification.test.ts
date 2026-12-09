@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { compileReviewRegistry } from '../scripts/build-sic-choice-rationale-registry.mjs';
 import { choiceReasonClause } from '../src/sic/choice-rationale.ts';
-import { explanationPresentation, type BrowserReviewCriteria } from '../src/sic/resolution-explanation-migration.ts';
+import { explanationPresentation, matchesExplanationFacts, type BrowserReviewCriteria } from '../src/sic/resolution-explanation-migration.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const packet = JSON.parse(readFileSync(new URL('../docs/diagnostics/sic-choice-rationale-109/ft09-next-source-acceptance.json', import.meta.url), 'utf8'));
@@ -21,8 +21,9 @@ test('the historical D registry admitted thirteen FT09 L6 actions; this does not
     for (const [field, clause] of [['reason', choiceReasonClause(choice)], ['expectation', example.expectedClause],
       ['result', example.resultClause]] as const) {
       const presented = explanationPresentation({ field, clause, choice, knownEvidence, criteria: historical.criteria, legacy: 'Retained legacy wording.' });
-      assert.equal(presented.status, 'composed_qualified', `${example.sequence}: ${field}`);
-      const review = historical.criteria[choice.criterion].variants.find((variant: any) => variant.id === presented.variant);
+      assert.equal(presented.status, 'prewritten', `${example.sequence}: ${field}: no exact editorial attestation`);
+      const review = historical.criteria[choice.criterion].variants.find((variant: any) => matchesExplanationFacts(choice.facts, variant.match));
+      assert.ok(review, `${example.sequence}: historical semantic record retained`);
       assert.equal(review.actionReview.sourceSha, packet.sourceSha);
       assert.equal(review.actionReview.sourceDirty, false);
     }
@@ -60,7 +61,7 @@ test('the isolated semantic proposal binds seventy-five source cases while new p
     for (const [field, clause] of [['reason', choiceReasonClause(choice)], ['expectation', example.expectedClause],
       ['result', example.resultClause]] as const) {
       assert.equal(explanationPresentation({ field, clause, choice, knownEvidence, criteria: proposedCriteria,
-        legacy: 'Retained legacy wording.' }).status, 'composed_qualified', `${example.sequence}: ${field}`);
+        legacy: 'Retained legacy wording.' }).status, 'prewritten', `${example.sequence}: ${field}: semantic proposal has no editorial admission`);
     }
     const wrongRoles = structuredClone(choice); wrongRoles.facts.alignment.roles = { 0: false, 2: true };
     assert.equal(explanationPresentation({ field: 'reason', clause: choiceReasonClause(wrongRoles), choice: wrongRoles,

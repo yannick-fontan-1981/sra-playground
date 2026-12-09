@@ -2,14 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { choiceReasonClause } from '../src/sic/choice-rationale.ts';
-import { explanationPresentation, type BrowserReviewCriteria } from '../src/sic/resolution-explanation-migration.ts';
+import { explanationPresentation, matchesExplanationFacts, type BrowserReviewCriteria } from '../src/sic/resolution-explanation-migration.ts';
 
 const packet = JSON.parse(readFileSync(new URL('../docs/diagnostics/sic-choice-rationale-109/ft09-candidate-c-acceptance.json', import.meta.url), 'utf8'));
 const registry = JSON.parse(readFileSync(new URL('../docs/diagnostics/sic-choice-rationale-109/ft09-candidate-c-browser-review.json', import.meta.url), 'utf8'));
 assert.equal(registry.sourceSha, packet.sourceSha);
 const criteria = registry.criteria as BrowserReviewCriteria;
 
-test('historical candidate C: all thirteen frozen FT09 L6 actions have independently admitted reason, expectation and result', () => {
+test('historical C semantic records remain intact but cannot grant the current exact editorial admission', () => {
   assert.equal(packet.examples.length, 13);
   for (const example of packet.examples) {
     const choice = example.choice;
@@ -17,8 +17,10 @@ test('historical candidate C: all thirteen frozen FT09 L6 actions have independe
     for (const [field, clause] of [['reason', choiceReasonClause(choice)], ['expectation', example.expectedClause],
       ['result', example.resultClause]] as const) {
       const presented = explanationPresentation({ field, clause, choice, knownEvidence, criteria, legacy: 'Retained legacy wording.' });
-      assert.equal(presented.status, 'composed_qualified', `${example.sequence}: ${field}`);
-      assert.equal(presented.variant, example.variant, `${example.sequence}: reviewed variant`);
+      assert.equal(presented.status, 'prewritten', `${example.sequence}: ${field}: no current editorial attestation`);
+      const retained = criteria[choice.criterion]!.variants.find(variant => variant.id === example.variant)!;
+      assert.ok(retained, `${example.sequence}: historical reviewed variant retained`);
+      assert.ok(matchesExplanationFacts(choice.facts, retained.match));
     }
   }
 });

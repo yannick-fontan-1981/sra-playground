@@ -4,6 +4,12 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 
 const digest = value => createHash('sha256').update(value).digest('hex');
+/** Isolated display-gate test attestation. Never used by a real catalogue. */
+export function syntheticTextAttestation(text, channel) {
+  return { actionReview: { phrase: text }, editorialReview: {
+    schema: 'sic.explanation-editorial-review.v1', channel, composedTextSha256: digest(text),
+  } };
+}
 export function editorialFixture(root, variant) {
   const document = 'docs/diagnostics/sic-choice-rationale-109/synthetic-editorial-fixture.json';
   mkdirSync(join(root, 'docs/diagnostics/sic-choice-rationale-109'), { recursive: true });

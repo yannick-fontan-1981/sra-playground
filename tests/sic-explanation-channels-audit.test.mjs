@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { action, noun } from '../src/sic/reasoning-english.ts';
+import { action, noun, renderSentence } from '../src/sic/reasoning-english.ts';
 import { captureChoiceRationale, choiceRationale } from '../src/sic/choice-rationale.ts';
 import { choiceClauseShapeSha256 } from '../scripts/sic-choice-rationale-review.mjs';
 import { auditExplanationOperation } from '../scripts/sic-explanation-channels-audit.mjs';
 import { describeRecoveryReturn } from '../src/sic/recovery-return.ts';
+import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
+import { syntheticTextAttestation } from './helpers/sic-editorial-review-fixture.mjs';
 
 const before = 'channel-review:epoch:1:revision:3:frame:abc';
 const after = 'channel-review:epoch:1:revision:4:frame:def';
@@ -15,9 +17,11 @@ const choice = captureChoiceRationale(choiceRationale('test.exact', why, { block
   { observationRef: before, sequence: 2, level: 1, stepIndex: 0 });
 const variant = { id: 'blocked', reviewed: true, match: { path: 'blocked', eq: true },
   tests: [{ path: 'tests/fixture.test.ts', name: 'counterexample' }], sourceFingerprints: [],
-  actionReview: { sourceSha: 'frozen-source', game: 'TEST', sequence: 3 },
+  ...syntheticTextAttestation(resolutionSentence(why, [], choice), 'reason'),
+  actionReview: { sourceSha: 'frozen-source', game: 'TEST', sequence: 3, phrase: resolutionSentence(why, [], choice) },
   clauseShapeSha256: choiceClauseShapeSha256(why), channels: {
-    expectation: { clauseShapeSha256: choiceClauseShapeSha256(expected) }, result: { clauseShapeSha256: choiceClauseShapeSha256(observed) },
+    expectation: { clauseShapeSha256: choiceClauseShapeSha256(expected), ...syntheticTextAttestation(resolutionSentence(expected, [], choice), 'expectation') },
+    result: { clauseShapeSha256: choiceClauseShapeSha256(observed), ...syntheticTextAttestation(renderSentence(observed), 'result') },
   } };
 const criteria = { 'test.exact': { variants: [variant] } };
 const row = { kind: 'action', sequence: 3, choice, acquired: true, palette: [],
@@ -59,7 +63,8 @@ test('a refused Why does not suppress independently reviewed Check and observed 
   const resultClause = describeRecoveryReturn('reset', 1, [[0, 0], [2, 3]],
     { frame: target, level: 1, state: 'NOT_FINISHED' }, target).clause;
   const channelOnly = { ...variant, reviewed: false, reasonReviewed: false,
-    channels: { ...variant.channels, result: { clauseShapeSha256: choiceClauseShapeSha256(resultClause) } } };
+    channels: { ...variant.channels, result: { clauseShapeSha256: choiceClauseShapeSha256(resultClause),
+      ...syntheticTextAttestation(resolutionSentence(resultClause, [], choice), 'result') } } };
   const reviewed = { 'test.exact': { variants: [channelOnly] } };
   const recovery = { kind: 'recovery', choice, palette: [], resultClause,
     locations: { recovery: { member: 'raw.jsonl' } }, recoveryLegacy: { text: 'Prior recovery reason.' } };

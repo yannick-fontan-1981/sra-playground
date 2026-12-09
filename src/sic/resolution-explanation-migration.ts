@@ -12,14 +12,22 @@ export interface ExplanationPresentation {
   readonly variant?: string;
 }
 type Match = Readonly<Record<string, unknown>>;
-interface ReviewedVariant {
+interface ReviewedText {
+  readonly actionReview?: { readonly phrase?: string; readonly why?: string };
+  readonly editorialReview?: {
+    readonly schema: string;
+    readonly channel: ExplanationField;
+    readonly composedTextSha256: string;
+  };
+}
+interface ReviewedVariant extends ReviewedText {
   readonly id: string;
   readonly match: Match;
   /** Explicit in the current registry. Absent only in retained historical fixtures. */
   readonly reasonReviewed?: boolean;
   readonly reviewDocument?: string;
   readonly clauseShapeSha256?: string;
-  readonly channels?: Partial<Record<'expectation' | 'result', { readonly clauseShapeSha256: string }>>;
+  readonly channels?: Partial<Record<'expectation' | 'result', ReviewedText & { readonly clauseShapeSha256: string }>>;
 }
 export type BrowserReviewCriteria = Readonly<Record<string, { readonly variants: readonly ReviewedVariant[] }>>;
 const browserCriteria = reviews.criteria as unknown as BrowserReviewCriteria;
@@ -92,6 +100,17 @@ export function explanationClauseShape(clause: unknown): unknown {
 export const explanationClauseShapeSha256 = (clause: unknown): string => sha256Bytes(new TextEncoder()
   .encode(JSON.stringify(explanationClauseShape(clause)) ?? '<missing-clause>'));
 
+/** A factual branch and clause shape establish eligibility, not a human reading
+ * of every possible binding. Only the separately attested wording can be white.
+ * Changing a color, position, continuation or palette requires its own reading;
+ * this display gate has no effect on the commands selected by SIC. */
+function exactEditorialText(review: ReviewedText | undefined, field: ExplanationField, text: string): boolean {
+  const attestation = review?.editorialReview;
+  const reviewedText = review?.actionReview?.phrase ?? (field === 'reason' ? review?.actionReview?.why : undefined);
+  return attestation?.schema === 'sic.explanation-editorial-review.v1' && attestation.channel === field
+    && reviewedText === text && attestation.composedTextSha256 === sha256Bytes(new TextEncoder().encode(text));
+}
+
 /** The preceding observation must still resolve to a retained public board/return.
  * A valid-looking reference, or a clause with coordinates, is insufficient. */
 function reviewedExplanationChoices(choice: CapturedChoiceRationale | undefined,
@@ -123,11 +142,13 @@ export function explanationPresentation({ field, clause, legacy, choice, knownEv
   readonly palette?: readonly string[];
   readonly criteria?: BrowserReviewCriteria;
 }): ExplanationPresentation {
-  const variant = reviewedExplanationChoices(choice, knownEvidence, criteria).find(variant => field === 'reason' ? variant.reasonReviewed !== false
-    : variant.channels?.[field]?.clauseShapeSha256 === explanationClauseShapeSha256(clause));
+  const text = clause && resolutionSentence(clause, palette, choice);
+  const variant = text && reviewedExplanationChoices(choice, knownEvidence, criteria).find(variant => field === 'reason'
+    ? variant.reasonReviewed !== false && exactEditorialText(variant, field, text)
+    : variant.channels?.[field]?.clauseShapeSha256 === explanationClauseShapeSha256(clause)
+      && exactEditorialText(variant.channels[field], field, text));
   const restatement = field === 'reason' && choice?.goal && equal(explanationClauseShape(choice.clause), explanationClauseShape(choice.goal));
   const source = choice && (field === 'reason' ? choiceReasonClause(choice) : field === 'expectation' ? choice.expected : clause);
-  const text = clause && resolutionSentence(clause, palette, choice);
   if (variant && !restatement && source && equal(clause, source) && text) {
     return { status: 'composed_qualified', text, variant: variant.id };
   }

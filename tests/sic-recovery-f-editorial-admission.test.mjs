@@ -17,8 +17,12 @@ test('five native recovery returns retain their original initial-board captures 
   assert.equal(proof.recoveries.length, 5); assert.deepEqual(catalogue.conflicts, []);
   const criteria = Object.fromEntries(catalogue.entries.map(entry => [entry.criterion, { variants: entry.variants.map(variant => ({
     ...variant, reasonReviewed: variant.reviewed,
+    editorialReview: variant.reviewed ? validateEditorialReview(root, variant.editorialReview, 'reason',
+      variant.actionReview, variant.clauseShapeSha256).attestation : undefined,
     channels: Object.fromEntries([['expectation', variant.expectedReview], ['result', variant.resultReview]]
-      .filter(([, review]) => review.reviewed).map(([channel, review]) => [channel, review])),
+      .filter(([, review]) => review.reviewed).map(([channel, review]) => [channel, { ...review,
+        editorialReview: validateEditorialReview(root, review.editorialReview, channel,
+          review.actionReview, review.clauseShapeSha256).attestation }])),
   })) }]));
   const counts = { composed_qualified: 0, prewritten: 0, absent: 0 };
   for (const { compact: row } of proof.recoveries) {

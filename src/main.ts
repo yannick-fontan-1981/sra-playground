@@ -165,6 +165,11 @@ app.innerHTML = `
             <div role="group" aria-roledescription="slide" aria-label="Ethical principles" inert>
               <p><strong>The design of artificial intelligence should begin with ethical principles.</strong> Symbolic reasoning makes deliberate design possible through explicit concepts, relations, and reasoning structures rooted in human intelligence. SRA draws its meaning and purpose from this human source, enabling us to take responsibility for the intelligence we build and thereby fulfill the ethical principle that guides its design.</p>
             </div>
+            <div role="group" aria-roledescription="slide" aria-label="Human understanding" inert>
+              <blockquote class="design-premise-quote">
+                <p>Humanity should not merely teach machines to produce answers. We should also teach them to reason in ways that humans can inspect, challenge, correct, and understand.</p>
+              </blockquote>
+            </div>
           </div>
         </div>
         <div class="design-premise-footer">
@@ -172,6 +177,7 @@ app.innerHTML = `
             <button type="button" id="design-premise-rotation" aria-controls="design-premise-slides">Pause rotation</button>
             <button type="button" data-premise-select aria-pressed="true">Symbolic reasoning</button>
             <button type="button" data-premise-select aria-pressed="false">Ethical principles</button>
+            <button type="button" data-premise-select aria-pressed="false">Human understanding</button>
           </div>
           <a class="text-link" href="/motivation.html">Start here: Motivation ${icon('arrow')}</a>
         </div>
