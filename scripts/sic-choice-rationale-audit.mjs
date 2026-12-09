@@ -9,6 +9,7 @@ import { measureContactDiscoveries } from '../src/sic/contact-discoveries.ts';
 import { rememberBoardSprites, rememberRoleExperiment } from '../src/sic/sprite-role-ledger.ts';
 import { cropReturn } from '../src/logos-engine/v6-public-return-visuals.ts';
 import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
+import { observeLs20Restart } from '../src/sic/recovery.ts';
 const choiceGrammar = await import('../src/sic/choice-rationale.ts').catch(error => {
   if (error.code === 'ERR_MODULE_NOT_FOUND') return null;
   throw error;
@@ -46,8 +47,10 @@ function primitiveFacts(value, depth = 0) {
 export function auditChoice({ step, decision, rawChoice, decisionRef, knownEvidence = new Set(), palette = [],
   reviewedCriteria = reviewedChoiceCriteria, projectionError, acquired = true, allMissingMessage = false }) {
   const reasons = [];
-  const plan = resolutionSentence(step?.reasoning?.goal, palette);
-  const why = resolutionSentence(step?.reasoning?.why, palette);
+  const render = clause => { try { return resolutionSentence(clause, palette); }
+    catch (error) { projectionError ??= String(error); return undefined; } };
+  const plan = render(step?.reasoning?.goal);
+  const why = render(step?.reasoning?.why);
   const choice = decision?.resolutionEvidence?.choice ?? decision?.choice;
   const sourceChoice = choice ?? rawChoice;
   const currentRef = choice?.capturedAt?.observationRef ?? decisionRef;
@@ -78,7 +81,7 @@ export function auditChoice({ step, decision, rawChoice, decisionRef, knownEvide
     [untraceableEvidence,'untraceable_evidence'],[unreviewed,'criterion_semantics_not_reviewed'],
     [Boolean(projectionError),'summary_projection_error'],[!acquired,'return_not_acquired']]) if (condition) reasons.push(reason);
   const sourceClause = choice && (choiceGrammar?.choiceReasonClause ? choiceGrammar.choiceReasonClause(choice) : choice.clause);
-  if (choice && why && resolutionSentence(sourceClause, palette) !== why) reasons.push('source_clause_differs_from_rendered_why');
+  if (choice && why && render(sourceClause) !== why) reasons.push('source_clause_differs_from_rendered_why');
   if (choice?.capturedAt?.stepIndex > 0 && !choice.continuation) reasons.push('continuation_return_not_retained');
   const qualified = reasons.length === 0;
   return { status: qualified ? 'qualified' : 'gap', qualified, reasons, plan: plan ?? null, why: why ?? null,
@@ -152,7 +155,9 @@ export class ChoiceRationaleRecorder {
     draft.acquired = true;
     draft.acquiredState = clone({ sequence: state.sequence, level: state.level, phase: state.phase,
       reason: state.reason, status: state.status, trace: state.trace });
-    const boundary = before.level !== after.level || before.state !== after.state;
+    const restart = before.gameCode === 'LS20' && before.level === after.level
+      ? observeLs20Restart(before.frame, after.frame, after.frames) : undefined;
+    const boundary = before.level !== after.level || before.state !== after.state || Boolean(restart);
     try {
       rememberBoardSprites(before); rememberBoardSprites(after);
       const gate = decision?.explorationTrial?.pressure?.gate;
@@ -165,7 +170,7 @@ export class ChoiceRationaleRecorder {
       const manipulation = rememberRoleExperiment(before, after, sequence, action.id, decision, outcome);
       const receipt = observeDirectionalReturn({ sessionId, sequence, command: action.id, fromLevel: before.level, toLevel: after.level,
         ...(action.id === 6 ? { clickPosition: [action.data.x, action.data.y] } : {}),
-        frameCount: Math.max(1, after.frames.length), animation: samplePublicAnimation(after.frames),
+        restart, frameCount: Math.max(1, after.frames.length), animation: samplePublicAnimation(after.frames),
         completionEvidence: measureCompletionBars(before.frame, after.frames, after.levelsCompleted > before.levelsCompleted),
         decision: decision ? captureDecisionSprites(decision, before.frame, boundary ? null : after.frame) : undefined,
         explorationTrial: decision?.explorationTrial, explorationStep: decision?.nextIndex ?? undefined,

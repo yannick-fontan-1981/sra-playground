@@ -1,0 +1,6 @@
+{
+  "schema": "sic.choice-rationale-request.v1",
+  "phases": ["before"],
+  "baselineSha": "0fd59fb43e7c613a619e1eee74c2c8197c44210c",
+  "purpose": "Capture every baseline decision from L1 before changing the explanation producers. This run does not qualify the final zero-gap objective."
+}
