@@ -257,7 +257,10 @@ export interface NativeResolution {
   readonly steps: readonly NativeStep[];
   readonly nextIndex: number | null;
   readonly reasoningContext?: { readonly strategy?: string; readonly goal?: string; readonly holder?: 'reflector' | 'load';
-    readonly actorInk?: number; readonly destination?: NativePoint; readonly crossing?: true; readonly transfer?: true;
+    readonly actorInk?: number; readonly origin?: NativePoint; readonly destination?: NativePoint;
+    readonly target?: NativePoint; readonly crossing?: true; readonly transfer?: true;
+    readonly experimentMark?: NativePoint; readonly experimentPassage?: NativePoint;
+    readonly calibration?: { readonly mark?: number; readonly firstEligible?: true; readonly reversalFrom?: NativePoint };
     readonly subjectCount?: number };
   readonly outcome: { readonly family: string; readonly matched: boolean | null; readonly reason: string | null;
     readonly observed?: string;
@@ -883,11 +886,26 @@ export function readNativeResolution(agent: {
   const passageStep = Array.isArray(passageRoute?.steps) ? record(passageRoute.steps[routeIndex]) : null;
   const rawDestination = reasoningStep?.expected_after;
   const destination = observationPoint(rawDestination);
+  const calibration = record(actorOffer?.calibration), reversal = record(calibration?.reversal);
+  const relayPoint = (value: unknown): NativePoint | undefined => {
+    const cell = natural(value);
+    return cell !== null && cell < 64 * 64 ? [cell % 64, Math.floor(cell / 64)] : undefined;
+  };
   const reasoningContext: NativeResolution['reasoningContext'] = proposal ? {
     strategy: label(actorOffer?.kind) ?? label(choice?.kind) ?? undefined,
     goal: label(spatialGoal?.kind) ?? undefined,
     holder: spatialGoal?.holder === 'reflector' || spatialGoal?.holder === 'load' ? spatialGoal.holder : undefined,
-    actorInk: natural(reasoningStep?.select ?? reasoningStep?.actor) ?? undefined, destination,
+    actorInk: natural(reasoningStep?.select ?? reasoningStep?.actor) ?? undefined,
+    origin: observationPoint(reasoningStep?.from), destination,
+    target: observationPoint(record(reasoningStep?.contact)?.target) ?? observationPoint(reasoningStep?.contact)
+      ?? observationPoint(actorOffer?.target),
+    ...(spatialGoal?.kind === 'gain_access' ? {
+      experimentMark: relayPoint(spatialGoal.expected), experimentPassage: relayPoint(spatialGoal.passage),
+    } : {}),
+    ...(calibration ? { calibration: {
+      mark: natural(calibration.mark) ?? undefined, firstEligible: calibration.firstEligible === true ? true : undefined,
+      reversalFrom: observationPoint(reversal?.from),
+    } } : {}),
     ...(passageStep?.crossing ? { crossing: true } : {}),
     ...(Array.isArray(relayStep?.projected) && relayStep.projected.length ? { transfer: true }
       : actorOffer?.kind === 'verify_visible_transport_destination' && destination ? { transfer: true } : {}),

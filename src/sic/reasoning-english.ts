@@ -10,7 +10,7 @@ const nouns = {
   spriteShape: 'shape', water: 'water', positionCue: 'position cue', floor: 'floor', border: 'border',
   pixel: 'pixel', prediction: 'prediction', step: 'step', budget: 'budget', sequence: 'sequence',
   observation: 'observation', arrangement: 'arrangement', access: 'access', plan: 'plan', test: 'test',
-  action: 'action', limit: 'limit',
+  action: 'action', limit: 'limit', contact: 'contact', holder: 'holder', movement: 'movement', response: 'response',
   appearance: 'appearance', obstacle: 'obstacle', cell: 'cell', connection: 'connection', exit: 'exit',
 } as const;
 
@@ -32,6 +32,9 @@ const verbs = {
   reset: ['reset', 'resets', 'reset'], undo: ['undo', 'undoes', 'undid'],
   select: ['select', 'selects', 'selected'], share: ['share', 'shares', 'shared'], stay: ['stay', 'stays', 'stayed'],
   test: ['test', 'tests', 'tested'], transfer: ['transfer', 'transfers', 'transferred'], use: ['use', 'uses', 'used'],
+  rank: ['rank', 'ranks', 'ranked'], prepare: ['prepare', 'prepares', 'prepared'],
+  identify: ['identify', 'identifies', 'identified'], need: ['need', 'needs', 'needed'], lead: ['lead', 'leads', 'led'],
+  connect: ['connect', 'connects', 'connected'],
   reveal: ['reveal', 'reveals', 'revealed'], distinguish: ['distinguish', 'distinguishes', 'distinguished'],
   record: ['record', 'records', 'recorded'], repeat: ['repeat', 'repeats', 'repeated'],
   require: ['require', 'requires', 'required'], issue: ['issue', 'issues', 'issued'],
@@ -44,8 +47,8 @@ const verbs = {
 type Noun = keyof typeof nouns;
 type Modifier = 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'marked' | 'matching' | 'movable'
   | 'nearby' | 'open' | 'paired' | 'planned' | 'repeated' | 'reserved' | 'selected' | 'visible' | 'highlighted'
-  | 'both' | 'all' | 'upper-right' | 'verified' | 'earlier' | 'lost' | 'preparatory' | 'new';
-export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a'; modifier?: Modifier; plural?: true; ink?: number; of?: Term }
+  | 'both' | 'all' | 'upper-right' | 'verified' | 'earlier' | 'lost' | 'preparatory' | 'new' | 'unmeasured' | 'first' | 'projected';
+export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a'; modifier?: Modifier; plural?: true; ink?: number; of?: Term; location?: Term }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
   | { kind: 'reference'; unit: 'level' | 'frame' | 'action'; index: number }
   | { kind: 'site'; column: number; row: number; unit: 'cell' | 'pixel' }
@@ -56,12 +59,13 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a'; modifier?:
 type Action = {
   kind: 'action'; subject?: Term; verb: keyof typeof verbs; object?: Term;
   manner?: 'in place' | 'one cell' | 'elsewhere' | 'away';
-  state?: 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible';
+  state?: 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first';
   origin?: Term;
   instrument?: Term;
   location?: Term;
   extent?: Term;
-  destination?: { preposition: 'at' | 'onto' | 'to' | 'from' | 'through' | 'beyond' | 'on' | 'with' | 'after' | 'before'; term: Term };
+  purpose?: Clause;
+  destination?: { preposition: 'at' | 'onto' | 'to' | 'from' | 'through' | 'beyond' | 'on' | 'with' | 'after' | 'before' | 'among'; term: Term };
   tense?: 'past' | 'present' | 'can' | 'may'; negative?: true;
 };
 
@@ -101,11 +105,11 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
     case 'noun': {
       const ink = value.ink !== undefined && palette[value.ink] ? colorName(value.ink, palette) : undefined;
       const quantifier = value.modifier === 'both' || value.modifier === 'all';
-      const earlyModifier = quantifier || value.modifier === 'brightest';
+      const earlyModifier = quantifier || value.modifier === 'brightest' || value.modifier === 'selected';
       const body = [earlyModifier ? value.modifier : undefined, ink, earlyModifier ? undefined : value.modifier,
         nouns[value.head] + (value.plural || quantifier ? 's' : '')].filter(Boolean).join(' ');
       const article = value.article === 'a' && /^[aeiou]/i.test(body) ? 'an' : value.article;
-      return [quantifier ? undefined : article, body, value.of && `of ${renderTerm(value.of, palette)}`].filter(Boolean).join(' ');
+      return [quantifier ? undefined : article, body, value.of && `of ${renderTerm(value.of, palette)}`, value.location && 'at ' + renderTerm(value.location, palette)].filter(Boolean).join(' ');
     }
   }
 }
@@ -118,7 +122,7 @@ function plural(value: Term | undefined): boolean {
 export function renderClause(clause: Clause, palette: readonly string[] = []): string {
   if (clause.kind === 'test') return `check ${clause.certainty} ${renderClause(clause.prediction, palette)}`;
   if (clause.kind === 'link') return `${renderClause(clause.lead, palette)} ${clause.relation} ${renderClause(clause.follow, palette)}`;
-  const { subject, object, origin, destination, tense, negative, state, manner, instrument, location, extent } = clause;
+  const { subject, object, origin, destination, tense, negative, state, manner, instrument, location, extent, purpose } = clause;
   const [base, singular, past] = verbs[clause.verb];
   const verb = tense === 'may' ? `may${negative ? ' not' : ''} ${base}` : tense === 'can' ? `can${negative ? 'not' : ''} ${base}`
     : negative ? `${tense === 'past' ? 'did' : plural(subject) ? 'do' : 'does'} not ${base}`
@@ -126,7 +130,8 @@ export function renderClause(clause: Clause, palette: readonly string[] = []): s
   return [subject && renderTerm(subject, palette), verb, object && renderTerm(object, palette), state, manner,
     origin && `from ${renderTerm(origin, palette)}`,
     destination && `${destination.preposition} ${renderTerm(destination.term, palette)}`,
-    extent && 'over ' + renderTerm(extent, palette), location && 'at ' + renderTerm(location, palette), instrument && 'with ' + renderTerm(instrument, palette)].filter(Boolean).join(' ');
+    extent && 'over ' + renderTerm(extent, palette), location && 'at ' + renderTerm(location, palette), instrument && 'with ' + renderTerm(instrument, palette),
+    purpose && 'to ' + renderClause(purpose, palette)].filter(Boolean).join(' ');
 }
 
 export function renderSentence(clause: Clause, palette: readonly string[] = []): string {
@@ -138,7 +143,7 @@ function hasBoundTerm(term: Term, palette: readonly string[]): boolean {
   switch (term.kind) {
     case 'site': case 'reference': case 'input': return true;
     case 'count': return !term.literal;
-    case 'noun': return (term.ink !== undefined && Boolean(palette[term.ink])) || Boolean(term.of && hasBoundTerm(term.of, palette));
+    case 'noun': return (term.ink !== undefined && Boolean(palette[term.ink])) || Boolean(term.of && hasBoundTerm(term.of, palette)) || Boolean(term.location && hasBoundTerm(term.location, palette));
     case 'pair': return hasBoundTerm(term.left, palette) || hasBoundTerm(term.right, palette);
     case 'such': return false;
   }
@@ -150,6 +155,6 @@ export function hasBoundWording(clause: Clause, palette: readonly string[] = [])
     case 'test': return hasBoundWording(clause.prediction, palette);
     case 'link': return hasBoundWording(clause.lead, palette) || hasBoundWording(clause.follow, palette);
     case 'action': return [clause.subject, clause.object, clause.origin, clause.destination?.term, clause.instrument, clause.location, clause.extent]
-      .some(term => term && hasBoundTerm(term, palette));
+      .some(term => term && hasBoundTerm(term, palette)) || Boolean(clause.purpose && hasBoundWording(clause.purpose, palette));
   }
 }
