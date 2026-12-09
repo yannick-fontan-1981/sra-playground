@@ -3078,8 +3078,17 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
           showExplanation(row, 'Recovery observed', 'result', event.resultClause, undefined, event.choice);
           if (full && event.board) {
             const details = document.createElement('details'), caption = document.createElement('summary');
-            caption.textContent = 'Board used to choose this recovery';
-            details.append(caption, renderFrames([['Before recovery', event.board], ['After recovery', event.afterBoard ?? null]], palette));
+            caption.textContent = 'Compare the recovery with its expected arrangement';
+            details.append(caption, renderFrames([
+              [event.method === 'reset' ? 'Initial arrangement' : 'Earlier arrangement', event.targetBoard ?? null],
+              ['Before recovery', event.board], ['After recovery', event.afterBoard ?? null]], palette));
+            if (event.targetAction !== undefined && level.timeline.some(step => step.action === event.targetAction)) {
+              const link = document.createElement('button');
+              link.type = 'button'; link.className = 'sic-resolution-evidence-link';
+              link.textContent = `See the expected arrangement before action ${event.targetAction}`;
+              link.addEventListener('click', () => openAction(event.targetAction!, level.level));
+              details.append(link);
+            }
             row.append(details);
           }
           if (full && event.evidence?.length) {

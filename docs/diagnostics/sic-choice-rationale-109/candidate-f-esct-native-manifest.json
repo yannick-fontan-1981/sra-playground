@@ -1,0 +1,12 @@
+{
+  "candidate": "F",
+  "sourceScope": "Complete clean local native ESCT F replay from level 1. All 118 action triples are read; remote campaign aggregation and field admission remain separate.",
+  "associatedCampaignRunId": 48395000648,
+  "games": [
+    {
+      "code": "ESCT",
+      "proof": "esct-f-editorial-source-proof.json.gz",
+      "receipt": "candidate-f-esct-native-quality-receipt.json"
+    }
+  ]
+}

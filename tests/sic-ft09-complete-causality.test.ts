@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { measureNativeObservation, publicFrameHash } from '../src/logos-engine/v6-native-observer.ts';
@@ -12,6 +13,9 @@ import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
 import type { NativeResolution } from '../src/sic/native-resolution.ts';
 
 const packet = JSON.parse(readFileSync(new URL('../docs/diagnostics/sic-choice-rationale-109/ft09-next-source-acceptance.json', import.meta.url), 'utf8'));
+// Historical source facts above remain archived. Current result composition is
+// compared with its own independently captured F wording, not an older AST.
+const nativeF = JSON.parse(gunzipSync(readFileSync(new URL('../docs/diagnostics/sic-choice-rationale-109/ft09-f-editorial-source-proof.json.gz', import.meta.url))).toString());
 const fixture = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/sic-ft09-public-returns.json.gz', import.meta.url))).toString());
 const examples = new Map<number, any>(packet.examples.map((row: any) => [row.sequence, row]));
 const publicRows = new Map<number, any>(fixture.examples.map((row: any) => [row.sequence, row]));
@@ -119,23 +123,29 @@ test('every grouped comparison and omitted-control explanation refers to the act
 });
 
 test('every FT09 observed clause is reconstructed from the acquired public return independently of Why and Check', () => {
-  for (const [sequence, example] of examples) {
+  assert.equal(nativeF.sourceSha, '4f9d2632957dfafcb9752a870435ca91d6ac4bc4');
+  assert.equal(nativeF.sourceDirty, false);
+  for (const example of nativeF.examples) {
+    const sequence = example.sequence;
+    assert.equal(example.machineChecks.commandAndReturnMatchBaseline, true);
     const row = publicRows.get(sequence), won = row.after.levelsCompleted > row.before.levelsCompleted;
-    const actual = projectResolutionReasoning(row.receipt, planFor(example.choice), won,
-      { before: row.before.frame, after: row.after.frame })!;
+    assert.equal(createHash('sha256').update(JSON.stringify(row.before)).digest('hex'), example.publicBeforeSha256);
+    assert.equal(createHash('sha256').update(JSON.stringify(row.after)).digest('hex'), example.publicAfterSha256);
+    const actual = projectResolutionReasoning(example.receipt, planFor(example.choice), won,
+      { before: row.before.frame, after: row.after.frame, frames: row.after.frames })!;
     assert.deepEqual(plain(actual.why), plain(choiceReasonClause(example.choice)), `${sequence}: original pre-command reason`);
     assert.deepEqual(plain(actual.expected), plain(example.expectedClause), `${sequence}: original prediction`);
     assert.deepEqual(plain(actual.finding), plain(example.resultClause), `${sequence}: actual observed return`);
     let changed;
     if (won) {
-      const incomplete = { ...row.receipt, toLevel: row.receipt.fromLevel, nativeCheck: { ...row.receipt.nativeCheck,
+      const incomplete = { ...example.receipt, toLevel: example.receipt.fromLevel, nativeCheck: { ...example.receipt.nativeCheck,
         matched: false, reason: 'counterexample_no_completion' } };
       changed = projectResolutionReasoning(incomplete, planFor(example.choice), false,
         { before: row.before.frame, after: row.before.frame })!;
     } else {
       const damaged = structuredClone(row.after.frame), [x, y] = example.choice.facts.fieldBox;
       damaged[y][x] = (damaged[y][x] + 1) % 16;
-      changed = projectResolutionReasoning(row.receipt, planFor(example.choice), false,
+      changed = projectResolutionReasoning(example.receipt, planFor(example.choice), false,
         { before: row.before.frame, after: damaged })!;
       assert.match(resolutionSentence(changed.finding, row.before.palette, example.choice)!, /did not match the predicted footprint/);
     }

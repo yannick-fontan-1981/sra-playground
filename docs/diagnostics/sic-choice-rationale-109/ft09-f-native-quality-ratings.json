@@ -1,0 +1,2726 @@
+{
+  "schema": "sic.explainability-ratings.v1",
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "runId": null,
+  "rubric": "docs/diagnostics/sic-choice-rationale-109/explainability-rubric.md",
+  "noteQualityScope": "Editorial review of composed candidate wording, including wording awaiting semantic qualification. Prewritten wording is excluded. Scores are provisional and do not certify migration or runtime behavior.",
+  "calculation": "Arithmetic mean of five equally weighted dimensions, each 0–5. Vocabulary is part of clarity. Migration percentage is not an input.",
+  "reviewer": "/root/ft09_clarity",
+  "reviewDate": "2026-12-09",
+  "corpusSha256": "cfe996e9cffa6aa7b240590cf32e76b2bcd80206faf14361d28709bc70b5c5bd",
+  "reviewSha256": "4172dc15cca2a657b492203a3f1613ed9cf3fdfc05827662448f143962602d75",
+  "gameCount": 1,
+  "meanScore": 4.4,
+  "perGame": {
+    "FT09": {
+      "score": 4.4,
+      "maxScore": 5,
+      "provisional": true,
+      "dimensions": {
+        "clarity": {
+          "score": 4,
+          "reason": "Les 225 champs ont été relus. La première explication du plan est conservée puis les continuations nomment le nouveau motif, la cible et le retour utile : 63 passe à 181 mots et 64 à 97 mots. Les priorités et contraintes distinctes de 5/12/13/26/27/28/29 sont explicites. Il reste trois raisons qui cachent une exigence derrière un nombre (48/60/67), quatre qui ne disent pas pourquoi la position vide au-dessus ne reçoit aucun effet (65/73/74/75), ainsi que de longues listes de réparations croisées 42/45. Ces sept Why ne sont pas admis."
+        },
+        "fidelity": {
+          "score": 4,
+          "reason": "Les 75 choix, attentes préalables, preuves déjà acquises, faits de comparaison et retours physiques ont été rapprochés de leurs captures natives. La priorité au nombre de motifs précède maintenant le départage gauche/haut; les exclusions et égalités utiles sont préservées dans les cas corrigés. L’effet inconnu reste inconnu avant son test. Les sept omissions ou repères trompeurs nouvellement relevés empêchent une note maximale; la fidélité AST/source ne les approuve pas."
+        },
+        "continuity": {
+          "score": 4.5,
+          "reason": "La continuation 64 cite réellement le plan et le test 63. Le contexte court possède la première phrase et un retour réellement acquis; les tests sans ce contexte rétablissent l’explication complète. Les six fins 4/11/25/41/62/75 décrivent la dernière modification physique sur Frame 1 puis la complétion officielle. Les préparations 31–34 distinguent le changement connu de l’effet suivant inconnu; le lien vers le test rouge 37 et les rappels des restaurations 69/70/73/75 peuvent encore être plus directs."
+        },
+        "evidence": {
+          "score": 4.5,
+          "reason": "Les 225 champs restent liés aux phrases exactes, aux empreintes des producteurs 4f9d2632, aux lignes préalables/exécutées/acquises et aux images publiques vérifiées. Le repère central a son essai mesuré avant action 1 : 28 relations sur 32, contre 20 pour la référence constante. Les actions 63/64 réutilisent ce reçu et 64 cite le retour réel 63. Les vérifications des zones vides ont aussi permis de retenir des phrases insuffisantes. Le parent a contrôlé les ouvertures de preuve 63/64/75 ; cette revue ne prétend pas avoir parcouru tous les accès graphiques du site."
+        },
+        "decisiveCoverage": {
+          "score": 5,
+          "reason": "39/39 moments repérés disposent des trois textes composés, des faits source et d’une preuve préalable. Valeur = 5 × 39/39, arrondie à 0,1. Ce calcul mesure le contenu candidat disponible et ne vaut pas admission sémantique.",
+          "numerator": 39,
+          "denominator": 39,
+          "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+        }
+      },
+      "calculation": "(4 + 4 + 4.5 + 4.5 + 5) / 5 = 4.4",
+      "reviewedSamples": [
+        "FT09:L1:action:1",
+        "FT09:L1:action:2",
+        "FT09:L1:action:3",
+        "FT09:L1:action:4",
+        "FT09:L2:action:5",
+        "FT09:L2:action:6",
+        "FT09:L2:action:7",
+        "FT09:L2:action:8",
+        "FT09:L2:action:9",
+        "FT09:L2:action:10",
+        "FT09:L2:action:11",
+        "FT09:L3:action:12",
+        "FT09:L3:action:13",
+        "FT09:L3:action:14",
+        "FT09:L3:action:15",
+        "FT09:L3:action:16",
+        "FT09:L3:action:17",
+        "FT09:L3:action:18",
+        "FT09:L3:action:19",
+        "FT09:L3:action:20",
+        "FT09:L3:action:21",
+        "FT09:L3:action:22",
+        "FT09:L3:action:23",
+        "FT09:L3:action:24",
+        "FT09:L3:action:25",
+        "FT09:L4:action:26",
+        "FT09:L4:action:27",
+        "FT09:L4:action:28",
+        "FT09:L4:action:29",
+        "FT09:L4:action:30",
+        "FT09:L4:action:31",
+        "FT09:L4:action:32",
+        "FT09:L4:action:33",
+        "FT09:L4:action:34",
+        "FT09:L4:action:35",
+        "FT09:L4:action:36",
+        "FT09:L4:action:37",
+        "FT09:L4:action:38",
+        "FT09:L4:action:39",
+        "FT09:L4:action:40",
+        "FT09:L4:action:41",
+        "FT09:L5:action:42",
+        "FT09:L5:action:43",
+        "FT09:L5:action:44",
+        "FT09:L5:action:45",
+        "FT09:L5:action:46",
+        "FT09:L5:action:47",
+        "FT09:L5:action:48",
+        "FT09:L5:action:49",
+        "FT09:L5:action:50",
+        "FT09:L5:action:51",
+        "FT09:L5:action:52",
+        "FT09:L5:action:53",
+        "FT09:L5:action:54",
+        "FT09:L5:action:55",
+        "FT09:L5:action:56",
+        "FT09:L5:action:57",
+        "FT09:L5:action:58",
+        "FT09:L5:action:59",
+        "FT09:L5:action:60",
+        "FT09:L5:action:61",
+        "FT09:L5:action:62",
+        "FT09:L6:action:63",
+        "FT09:L6:action:64",
+        "FT09:L6:action:65",
+        "FT09:L6:action:66",
+        "FT09:L6:action:67",
+        "FT09:L6:action:68",
+        "FT09:L6:action:69",
+        "FT09:L6:action:70",
+        "FT09:L6:action:71",
+        "FT09:L6:action:72",
+        "FT09:L6:action:73",
+        "FT09:L6:action:74",
+        "FT09:L6:action:75"
+      ],
+      "sampledActions": [
+        {
+          "id": "FT09:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The white square above and to the left of the red center of the small pattern at pixel (48, 48) requires the blue cell at pixel (40, 40) above and to the left of this pattern to match red. The effect of this click is unknown. SIC tests the click at pixel (40, 40) to identify the next color. SIC selects the leftmost cell first among 4 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check whether the blue cell at pixel (40, 40) changes. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (40, 40) changed to red. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 0,
+              "bytes": 84757,
+              "sha256": "f8947158d7573daea5acef7508e8b49f924149fb0dfcd331d13c2b13893e0522"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 0,
+              "bytes": 58536,
+              "sha256": "f01b075236dd6e46aa118a4f9c969bb259a5340ac9531fe43c719a2ed8e2a05b"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 58536,
+              "bytes": 6675,
+              "sha256": "48199a9e962c0b715bf33a943be1dece781f75c97840cdfd89120f7ca9d433a6"
+            }
+          }
+        },
+        {
+          "id": "FT09:L1:action:2",
+          "level": 1,
+          "sequence": 2,
+          "kind": "action",
+          "texts": {
+            "reason": "SIC uses the alignment from action 1. The white square directly to the left of the red center of the small pattern at pixel (48, 48) requires the blue cell at pixel (40, 48) directly to the left of this pattern to match red. An earlier click changed a blue cell to red. SIC tests a second cell to check whether it changes from blue to red. Reuse of this effect requires the same change at 2 distinct cells. SIC selects the leftmost cell first among 3 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check whether the blue cell at pixel (40, 48) changes to red. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (40, 48) changed to red. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 84757,
+              "bytes": 108272,
+              "sha256": "18738040e852d3baeaf0d5f60eaab99d270563bd238022c811b1a2d4dac1416c"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 65211,
+              "bytes": 75618,
+              "sha256": "63377e816ae56611015dac5dfc19ba24c04476083db0279c3085a63d48805b6b"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 140829,
+              "bytes": 10503,
+              "sha256": "cd15d222fc9d3e66470e4b14969c9e8602c0e5ae7f10a40e7386026abf3a3796"
+            }
+          }
+        },
+        {
+          "id": "FT09:L1:action:3",
+          "level": 1,
+          "sequence": 3,
+          "kind": "action",
+          "texts": {
+            "reason": "SIC uses the alignment from the earlier explanation. The white square below and to the left of the red center of the small pattern at pixel (48, 48) requires the blue cell at pixel (40, 56) below and to the left of this pattern to match red. Clicks at 2 distinct cells changed blue cells to red. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 2 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the blue cell at pixel (40, 56) changes to red. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (40, 56) changed to red. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 193029,
+              "bytes": 125990,
+              "sha256": "fcef9669ef1f39ea95c0fcad1571458aa34a7f84a86ffdd930f13af956050a13"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 151332,
+              "bytes": 89930,
+              "sha256": "c5c31abba496e3cd365fb00fb8e3aa2ab59a3af0f83b86578ead00d6ff01ce44"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 241262,
+              "bytes": 13850,
+              "sha256": "6b6e9633714d26b7daf1fde6c10c567e85d0d0a4455b3a2fee8cfcc861aea832"
+            }
+          }
+        },
+        {
+          "id": "FT09:L1:action:4",
+          "level": 1,
+          "sequence": 4,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 3 supported the prediction. SIC uses the alignment from the earlier explanation. The white square directly to the right of the red center of the small pattern at pixel (48, 48) requires the blue cell at pixel (56, 48) directly to the right of this pattern to match red. Clicks at 2 distinct cells changed blue cells to red. SIC uses the confirmed change to satisfy 1 requirement.",
+            "expectation": "Check that the blue cell at pixel (56, 48) changes to red. Check that the rest of the field stays unchanged.",
+            "result": "Frame 1 shows that the blue cell at pixel (56, 48) changed to red. The rest of the field stayed unchanged. SIC completed level 1."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 319019,
+              "bytes": 151557,
+              "sha256": "af42fa8fd17b6edfeb503fa4c2cc81c0c121017ee6bdbea7104776b7cc06d5b3"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 255112,
+              "bytes": 98094,
+              "sha256": "f6f0cfff58578a697450d258d7ddc0c0da444825401adff9c4e956cbbc0b88c5"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 353206,
+              "bytes": 19055,
+              "sha256": "3701ab021214bbbc1e2c6299e7bfd7ebcfe599c30b185ffd0bd0eb496b9607c4"
+            }
+          }
+        },
+        {
+          "id": "FT09:L2:action:5",
+          "level": 2,
+          "sequence": 5,
+          "kind": "action",
+          "texts": {
+            "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The white square above and to the left of the orange center of the small pattern at pixel (32, 42) requires the blue cell at pixel (24, 34) above and to the left of this pattern to match orange. The white square of the pattern at pixel (32, 26) requires the selected blue cell to match orange. The effect of this click is unknown. SIC tests the click at pixel (24, 34) to identify the next color. SIC gives priority to eligible cells with the most pattern requirements. SIC selects the leftmost cell first among 2 tied cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check whether the blue cell at pixel (24, 34) changes. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (24, 34) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 470576,
+              "bytes": 129108,
+              "sha256": "bc7c6cd9ea5eb0555e4d6657c8c87a9116ad6b24c645741452be31e8fe01cc70"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 372261,
+              "bytes": 87044,
+              "sha256": "1cf277c825c59d2e10aa48d118620cc2f6d406924956c4d45acd23fed7ba9543"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 459305,
+              "bytes": 19834,
+              "sha256": "bbff38ff71c2630d914f007a6f7d55741588282bf6919a7c357199f1a5a4e2ac"
+            }
+          }
+        },
+        {
+          "id": "FT09:L2:action:6",
+          "level": 2,
+          "sequence": 6,
+          "kind": "action",
+          "texts": {
+            "reason": "SIC uses the alignment from action 5. The white square above and to the right of the orange center of the small pattern at pixel (32, 42) requires the blue cell at pixel (40, 34) above and to the right of this pattern to match orange. The white square of the pattern at pixel (32, 26) requires the selected blue cell to match orange. An earlier click changed a blue cell to orange. SIC tests a second cell to check whether it changes from blue to orange. Reuse of this effect requires the same change at 2 distinct cells. SIC selects the blue cell at pixel (40, 34) because 2 patterns give requirements for this cell, while 1 pattern gives requirements for the next candidate.",
+            "expectation": "Check whether the blue cell at pixel (40, 34) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (40, 34) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 599684,
+              "bytes": 149283,
+              "sha256": "582884bc33c2119c397ebbc8ebb5559d687aff2bcf22e95debe7a58b23120fbe"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 479139,
+              "bytes": 99046,
+              "sha256": "90c17985610461c8bbce8c6a354007230c4c124fa28fac38b5387fce13c012a8"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 578185,
+              "bytes": 24066,
+              "sha256": "33bf2d263496b565e16dea154bd802285b6f3d3950139d96d3a1fb02992561ce"
+            }
+          }
+        },
+        {
+          "id": "FT09:L2:action:7",
+          "level": 2,
+          "sequence": 7,
+          "kind": "action",
+          "texts": {
+            "reason": "SIC uses the alignment from the earlier explanation. The white square above and to the left of the orange center of the small pattern at pixel (32, 26) requires the blue cell at pixel (24, 18) above and to the left of this pattern to match orange. Clicks at 2 distinct cells changed blue cells to orange. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 5 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the blue cell at pixel (24, 18) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (24, 18) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 748967,
+              "bytes": 197710,
+              "sha256": "9e436182935d187adc7b41130a75f4fe8532ffd6a3b87e62dfd852f104199bff"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 602251,
+              "bytes": 146137,
+              "sha256": "abfe9f920b6b401256b47fd1da46f56f8461c0ab4d560d2d3a92dade45e6190c"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 748388,
+              "bytes": 27977,
+              "sha256": "fd88a15e94cf547b97ef8d5d24ce6144ac59a6523e76036ab1196978846c4741"
+            }
+          }
+        },
+        {
+          "id": "FT09:L2:action:8",
+          "level": 2,
+          "sequence": 8,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 7 supported the prediction. SIC uses the alignment from the earlier explanation. The white square directly to the left of the orange center of the small pattern at pixel (32, 26) requires the blue cell at pixel (24, 26) directly to the left of this pattern to match orange. Clicks at 2 distinct cells changed blue cells to orange. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 4 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the blue cell at pixel (24, 26) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (24, 26) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 946677,
+              "bytes": 199533,
+              "sha256": "93432949dd5b64115b7204788faf39b8097f700947b9461e9ee79a882a40f73b"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 776365,
+              "bytes": 147263,
+              "sha256": "ee5ad17795cafe5fa77f8e66e198a327c1aa64b2fd013025e8a80c4379eb3ab0"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 923628,
+              "bytes": 28589,
+              "sha256": "d8fa27a421f892668125101ba063093a34559872376a5141de745fb824ec3b8f"
+            }
+          }
+        },
+        {
+          "id": "FT09:L2:action:9",
+          "level": 2,
+          "sequence": 9,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 8 supported the prediction. SIC uses the alignment from the earlier explanation. The white square below and to the left of the orange center of the small pattern at pixel (32, 42) requires the blue cell at pixel (24, 50) below and to the left of this pattern to match orange. Clicks at 2 distinct cells changed blue cells to orange. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 3 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the blue cell at pixel (24, 50) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (24, 50) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 1146210,
+              "bytes": 201106,
+              "sha256": "b9e2edaca9432394761b72e5470ac86a2a1f448998c4dbb53a3b28243c07d116"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 952217,
+              "bytes": 148019,
+              "sha256": "39e260cd7cb401fff3114e3999aecf36c15e873a4e2f9f42e51cfcca7e46cb35"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 1100236,
+              "bytes": 29168,
+              "sha256": "00c22cb0cc764cc94983c560e80b9de8521375313ebeaa979c58b7fd32226d58"
+            }
+          }
+        },
+        {
+          "id": "FT09:L2:action:10",
+          "level": 2,
+          "sequence": 10,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 9 supported the prediction. SIC uses the alignment from the earlier explanation. The white square directly below the orange center of the small pattern at pixel (32, 42) requires the blue cell at pixel (32, 50) directly below this pattern to match orange. Clicks at 2 distinct cells changed blue cells to orange. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 2 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the blue cell at pixel (32, 50) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (32, 50) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 1347316,
+              "bytes": 201731,
+              "sha256": "2f815d494bf0bee1c48be6b89834be16e6da5af9e354b90f5b278df4eaefbdfc"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 1129404,
+              "bytes": 148778,
+              "sha256": "c1395537df1148ecde85fa3cc8784bd8b5d5f0639a4064161d5a890bc18fde76"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 1278182,
+              "bytes": 29750,
+              "sha256": "c5a793241e785d3a1e31748ac37021a5079b19766e43fd4ec0e5ac3ea132999a"
+            }
+          }
+        },
+        {
+          "id": "FT09:L2:action:11",
+          "level": 2,
+          "sequence": 11,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 10 supported the prediction. SIC uses the alignment from the earlier explanation. The white square directly to the right of the orange center of the small pattern at pixel (32, 26) requires the blue cell at pixel (40, 26) directly to the right of this pattern to match orange. Clicks at 2 distinct cells changed blue cells to orange. SIC uses the confirmed change to satisfy 1 requirement.",
+            "expectation": "Check that the blue cell at pixel (40, 26) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "Frame 1 shows that the blue cell at pixel (40, 26) changed to orange. The rest of the field stayed unchanged. SIC completed level 2."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 1549047,
+              "bytes": 219026,
+              "sha256": "2545bccb3621ed0dd069779f12384de8c4b3363ca2b5d2fd32c3f7c7b89ee21c"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 1307932,
+              "bytes": 156607,
+              "sha256": "2f8a9c1325b82e04907abac6d4f0f5d71348a78e88ea5d587c016335bfca7a0a"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 1464539,
+              "bytes": 36412,
+              "sha256": "588c9806d6e16d7527ef3f44e579714d8611db8807315f52315605547f444647"
+            }
+          }
+        },
+        {
+          "id": "FT09:L3:action:12",
+          "level": 3,
+          "sequence": 12,
+          "kind": "action",
+          "texts": {
+            "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The gray square above and to the right of the red center of the small pattern at pixel (24, 32) requires the red cell at pixel (32, 24) above and to the right of this pattern to differ from red. The white square of the pattern at pixel (32, 16) requires the selected red cell to match orange. The effect of this click is unknown. SIC tests the click at pixel (32, 24) to identify the next color. SIC gives priority to eligible cells with the most pattern requirements. SIC selects the leftmost cell first among 2 tied cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check whether the red cell at pixel (32, 24) changes. Check that the rest of the field stays unchanged.",
+            "result": "The red cell at pixel (32, 24) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 1768073,
+              "bytes": 169120,
+              "sha256": "fe12c05004e624d9be563f8a87ecd4f71b17b374e51df28003c2b1a62c2a583e"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 1500951,
+              "bytes": 109259,
+              "sha256": "e460402c8c63382f68c7c5cba24e57810fde795ace56dd5f6217f72be9331786"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 1610210,
+              "bytes": 37477,
+              "sha256": "66800f8bf151018c54b6e9614df1077422c8abcda066960f9e0ef59ae6a6d7cb"
+            }
+          }
+        },
+        {
+          "id": "FT09:L3:action:13",
+          "level": 3,
+          "sequence": 13,
+          "kind": "action",
+          "texts": {
+            "reason": "SIC uses the alignment from action 12. The gray square below and to the right of the red center of the small pattern at pixel (24, 32) requires the red cell at pixel (32, 40) below and to the right of this pattern to differ from red. The white square of the pattern at pixel (32, 48) requires the selected red cell to match orange. An earlier click changed a red cell to orange. SIC tests a second cell to check whether it changes from red to orange. Reuse of this effect requires the same change at 2 distinct cells. SIC selects the red cell at pixel (32, 40) because 3 patterns give requirements for this cell, while 1 pattern gives requirements for the next candidate.",
+            "expectation": "Check whether the red cell at pixel (32, 40) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The red cell at pixel (32, 40) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 1937193,
+              "bytes": 189523,
+              "sha256": "7f2fde37eb5ec6d55cf8a2063b8a1a9f443012d96886d99ecb811f86a30c3779"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 1647687,
+              "bytes": 121335,
+              "sha256": "c3bfe6d50a25a78a762f68d956b25749e34302b4017e1d0fd3d1a28e82b9f4b9"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 1769022,
+              "bytes": 41830,
+              "sha256": "32e4ca3f01907fdaea338a1c046316eb58a793c39105acedd5743305148226c3"
+            }
+          }
+        },
+        {
+          "id": "FT09:L3:action:14",
+          "level": 3,
+          "sequence": 14,
+          "kind": "action",
+          "texts": {
+            "reason": "SIC uses the alignment from the earlier explanation. The gray square above and to the left of the red center of the small pattern at pixel (24, 32) requires the red cell at pixel (16, 24) above and to the left of this pattern to differ from red. Clicks at 2 distinct cells changed red cells to orange. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 12 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the red cell at pixel (16, 24) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The red cell at pixel (16, 24) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 2126716,
+              "bytes": 322673,
+              "sha256": "e32b4546f299d8af147563f55b6bc2fe307be085e5c4a74bf4753b1ef554a963"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 1810852,
+              "bytes": 252297,
+              "sha256": "0722b79715b639872c6c7c3466b348e1c74e0b04ba203df666d9d2e363f6c1d2"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 2063149,
+              "bytes": 46853,
+              "sha256": "1d71bdfaf49174aab973ca07bb7491c219395529993e0ee395f0d5580bb9e408"
+            }
+          }
+        },
+        {
+          "id": "FT09:L3:action:15",
+          "level": 3,
+          "sequence": 15,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 14 supported the prediction. SIC uses the alignment from the earlier explanation. The gray square directly to the left of the red center of the small pattern at pixel (24, 32) requires the red cell at pixel (16, 32) directly to the left of this pattern to differ from red. Clicks at 2 distinct cells changed red cells to orange. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 11 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the red cell at pixel (16, 32) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The red cell at pixel (16, 32) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 2449389,
+              "bytes": 324397,
+              "sha256": "ad55d60bb284e60d20ff32c28ec0b3cb2907745f73e02c034cb091fad64e904a"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 2110002,
+              "bytes": 253315,
+              "sha256": "43621251cc60addb4d609218efdf7139ac95b21264425eeeba5acc51e3417bfb"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 2363317,
+              "bytes": 47469,
+              "sha256": "f0c602c69026fa2d08c2d1363f25e27e4f82a0f3463ffe0764f684b8465e8a5c"
+            }
+          }
+        },
+        {
+          "id": "FT09:L3:action:16",
+          "level": 3,
+          "sequence": 16,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 15 supported the prediction. SIC uses the alignment from the earlier explanation. The white square above and to the left of the orange center of the small pattern at pixel (32, 16) requires the red cell at pixel (24, 8) above and to the left of this pattern to match orange. Clicks at 2 distinct cells changed red cells to orange. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 10 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the red cell at pixel (24, 8) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The red cell at pixel (24, 8) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 2773786,
+              "bytes": 325957,
+              "sha256": "ab065fab2382308e33fce0eebead261103a46d66bd88ef4a6a5ed152d9dcb2f3"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 2410786,
+              "bytes": 254045,
+              "sha256": "4e11960d0f34c75965ace915d278e538102b1f9484bbd6cd3f5d68277467cde0"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 2664831,
+              "bytes": 47971,
+              "sha256": "6324c7252a2f932e276d91b132bd954493b909534b7e068899c748f26087aae6"
+            }
+          }
+        },
+        {
+          "id": "FT09:L3:action:17",
+          "level": 3,
+          "sequence": 17,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 16 supported the prediction. SIC uses the alignment from the earlier explanation. The white square directly to the left of the orange center of the small pattern at pixel (32, 16) requires the red cell at pixel (24, 16) directly to the left of this pattern to match orange. Clicks at 2 distinct cells changed red cells to orange. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 9 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the red cell at pixel (24, 16) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The red cell at pixel (24, 16) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 3099743,
+              "bytes": 326879,
+              "sha256": "a89e9a3a750052d319908bf422eb53722ff5666b7e2585172c36502eb02139ae"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 2712802,
+              "bytes": 254869,
+              "sha256": "7e36ba1d9f1428bab17758e1b7432820f63a0e85939c8f39ca14a9605159df86"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 2967671,
+              "bytes": 48629,
+              "sha256": "ad12fb83c0a737e59c0337c73571f8e73ba92507b7ac3c25d6fe34f6aec1d6e5"
+            }
+          }
+        },
+        {
+          "id": "FT09:L3:action:18",
+          "level": 3,
+          "sequence": 18,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 17 supported the prediction. SIC uses the alignment from the earlier explanation. The white square directly to the left of the orange center of the small pattern at pixel (32, 48) requires the red cell at pixel (24, 48) directly to the left of this pattern to match orange. Clicks at 2 distinct cells changed red cells to orange. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 8 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the red cell at pixel (24, 48) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The red cell at pixel (24, 48) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 3426622,
+              "bytes": 328180,
+              "sha256": "216a99c9cf088c785f0ade3a5114662011b5ef709f8a087448834bb524d767f2"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 3016300,
+              "bytes": 255675,
+              "sha256": "02fcbbaf11c4030403b67bfab3e812d5e971fd58f8d381bc51c62dd83c20dc01"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 3271975,
+              "bytes": 49209,
+              "sha256": "a722b834792b400fc5db98189eefb14e5f9a19ed25f53f7d160eb414a22df663"
+            }
+          }
+        },
+        {
+          "id": "FT09:L3:action:19",
+          "level": 3,
+          "sequence": 19,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 18 supported the prediction. SIC uses the alignment from the earlier explanation. The white square below and to the left of the orange center of the small pattern at pixel (32, 48) requires the red cell at pixel (24, 56) below and to the left of this pattern to match orange. Clicks at 2 distinct cells changed red cells to orange. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 7 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the red cell at pixel (24, 56) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The red cell at pixel (24, 56) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 3754802,
+              "bytes": 329959,
+              "sha256": "947d301e578dcd4a0a692915a3116a91021c8cec1c184247be651291e996fc4d"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 3321184,
+              "bytes": 256480,
+              "sha256": "6fbb292af6d5ada5d0d78665dd9b1cb4d185fbbd734d0fe6e02b0568805af3ed"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 3577664,
+              "bytes": 49714,
+              "sha256": "64d7e1849015c767aca5433e0a74cd9f4da14658cc3337becccfd0ae3a515b4c"
+            }
+          }
+        },
+        {
+          "id": "FT09:L3:action:20",
+          "level": 3,
+          "sequence": 20,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 19 supported the prediction. SIC uses the alignment from the earlier explanation. The white square directly above the orange center of the small pattern at pixel (32, 16) requires the red cell at pixel (32, 8) directly above this pattern to match orange. Clicks at 2 distinct cells changed red cells to orange. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 6 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the red cell at pixel (32, 8) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The red cell at pixel (32, 8) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 4084761,
+              "bytes": 330759,
+              "sha256": "d5f6959ba1fb21e8cea06ca1f22cd48544624489960ae8df170d7f4c643efc4b"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 3627378,
+              "bytes": 257269,
+              "sha256": "eec70d7418ff283755f8b8ce45a5058e252b860f2171334a6101bc5e47071eae"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 3884647,
+              "bytes": 50366,
+              "sha256": "50ef39161b050718233db686845fa26ff5f9c63a7014da42ee0d26d4573a3f98"
+            }
+          }
+        },
+        {
+          "id": "FT09:L3:action:21",
+          "level": 3,
+          "sequence": 21,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 20 supported the prediction. SIC uses the alignment from the earlier explanation. The white square directly below the orange center of the small pattern at pixel (32, 48) requires the red cell at pixel (32, 56) directly below this pattern to match orange. Clicks at 2 distinct cells changed red cells to orange. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 5 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the red cell at pixel (32, 56) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The red cell at pixel (32, 56) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 4415520,
+              "bytes": 332090,
+              "sha256": "a4faefafcc0732219933bac2fef40a07d5862f660d9229ccfc43273c04785116"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 3935013,
+              "bytes": 258089,
+              "sha256": "ddf5a644bf3a4d60a1020d7a610d067276dc33561847203dbc35a7cdf01b4889"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 4193102,
+              "bytes": 50950,
+              "sha256": "e57f632e1bb975b08895d8bf684d127962f6b778c0a518fe6e88f45cb7964bb3"
+            }
+          }
+        },
+        {
+          "id": "FT09:L3:action:22",
+          "level": 3,
+          "sequence": 22,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 21 supported the prediction. SIC uses the alignment from the earlier explanation. The white square above and to the right of the orange center of the small pattern at pixel (32, 16) requires the red cell at pixel (40, 8) above and to the right of this pattern to match orange. Clicks at 2 distinct cells changed red cells to orange. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 4 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the red cell at pixel (40, 8) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The red cell at pixel (40, 8) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 4747610,
+              "bytes": 333835,
+              "sha256": "339d777d1b76327e58ca4133e94d7c9df76d167ad6e8b2a335851f5d038a489d"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 4244052,
+              "bytes": 258884,
+              "sha256": "bbcb0f464909b925ca9c4a6f92e1de44463066fabc21338b78341067ba2989da"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 4502936,
+              "bytes": 51452,
+              "sha256": "528ba506d95f8fc4e45650d1fff6004a2b409742785c70ee9643151f458019ee"
+            }
+          }
+        },
+        {
+          "id": "FT09:L3:action:23",
+          "level": 3,
+          "sequence": 23,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 22 supported the prediction. SIC uses the alignment from the earlier explanation. The white square below and to the right of the orange center of the small pattern at pixel (32, 48) requires the red cell at pixel (40, 56) below and to the right of this pattern to match orange. Clicks at 2 distinct cells changed red cells to orange. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 3 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the red cell at pixel (40, 56) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The red cell at pixel (40, 56) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 5081445,
+              "bytes": 334917,
+              "sha256": "22796ae9b3207c836cffdb8ee55fa63452585b2fe8fe28623b65d54ff52c009e"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 4554388,
+              "bytes": 259541,
+              "sha256": "3d55d1a1316417e1f8cd0dc7e683c67be735aead7f7cf65b25ef016c6b5ffaea"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 4813929,
+              "bytes": 52112,
+              "sha256": "40e282cc4dd32207cedeba43bca29f06a58eda9c9fffa59b3637ce40608d4136"
+            }
+          }
+        },
+        {
+          "id": "FT09:L3:action:24",
+          "level": 3,
+          "sequence": 24,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 23 supported the prediction. SIC uses the alignment from the earlier explanation. The gray square directly to the right of the red center of the small pattern at pixel (40, 32) requires the red cell at pixel (48, 32) directly to the right of this pattern to differ from red. Clicks at 2 distinct cells changed red cells to orange. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 2 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the red cell at pixel (48, 32) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The red cell at pixel (48, 32) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 5416362,
+              "bytes": 335481,
+              "sha256": "1ddf321c910a0da987d3d8154803631d31f484da66e5b41c6fca899d842d3b1e"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 4866041,
+              "bytes": 260261,
+              "sha256": "a8b48ead535dcf7262758e35779da41d6ae6192cc19e479120dcfd6b587735a0"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 5126302,
+              "bytes": 52696,
+              "sha256": "9ea9baec0baa9443c6a72fc941985f9229eda808165d8a8c70586a5c91c85934"
+            }
+          }
+        },
+        {
+          "id": "FT09:L3:action:25",
+          "level": 3,
+          "sequence": 25,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 24 supported the prediction. SIC uses the alignment from the earlier explanation. The gray square below and to the right of the red center of the small pattern at pixel (40, 32) requires the red cell at pixel (48, 40) below and to the right of this pattern to differ from red. Clicks at 2 distinct cells changed red cells to orange. SIC uses the confirmed change to satisfy 1 requirement.",
+            "expectation": "Check that the red cell at pixel (48, 40) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "Frame 1 shows that the red cell at pixel (48, 40) changed to orange. The rest of the field stayed unchanged. SIC completed level 3."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 5751843,
+              "bytes": 361658,
+              "sha256": "d438a9c5fa0687b4274d992ea240b8e4d9173272a03ab905363d1f7bbc5b742b"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 5178998,
+              "bytes": 267719,
+              "sha256": "6cc1858e9af926f478894613342d7304a3e7ace5e0356911cd343a74b43bd6bb"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 5446717,
+              "bytes": 62905,
+              "sha256": "463d17e30fe12b5725a04298c4187a60918d511c9538f5a614305799c63b761c"
+            }
+          }
+        },
+        {
+          "id": "FT09:L4:action:26",
+          "level": 4,
+          "sequence": 26,
+          "kind": "action",
+          "texts": {
+            "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The gray square below and to the left of the blue center of the small pattern at pixel (40, 26) requires the blue cell at pixel (32, 34) below and to the left of this pattern to differ from blue. The gray squares of the patterns at pixel (32, 42) and pixel (24, 26) require the selected blue cell to differ from orange. The effect of this click is unknown. SIC tests the click at pixel (32, 34) to identify the next color. SIC selects the blue cell at pixel (32, 34) because 3 patterns give requirements for this cell, while 2 patterns give requirements for the next candidate.",
+            "expectation": "Check whether the blue cell at pixel (32, 34) changes. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (32, 34) changed to red. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 6113501,
+              "bytes": 222444,
+              "sha256": "ebf9bb1cc4f3dbd4d9a4608c00727af7bd1cfb418b2dd4a3f40d2ba7ab70171d"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 5509622,
+              "bytes": 137344,
+              "sha256": "3c28205aa9ded294ae1360568da7ae92d647192b7fe318c026a952cc97beca56"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 5646966,
+              "bytes": 63800,
+              "sha256": "444b1f2f9f2ce09b2f363e1a71400aeae78067a73c1778a3be8a4f84652624b3"
+            }
+          }
+        },
+        {
+          "id": "FT09:L4:action:27",
+          "level": 4,
+          "sequence": 27,
+          "kind": "action",
+          "texts": {
+            "reason": "SIC uses the alignment from action 26. The white square above and to the left of the orange center of the small pattern at pixel (32, 42) requires the blue cell at pixel (24, 34) above and to the left of this pattern to match orange. The white square of the pattern at pixel (24, 26) requires the selected blue cell to match orange. An earlier click changed a blue cell to red. SIC tests a second cell to check whether it changes from blue to red. Reuse of this effect requires the same change at 2 distinct cells. SIC gives priority to eligible cells with the most pattern requirements. SIC selects the leftmost cell first among 4 tied cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check whether the blue cell at pixel (24, 34) changes to red. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (24, 34) changed to red. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 6335945,
+              "bytes": 240597,
+              "sha256": "9d801df96143ca5da186db0c44ca243d0604c30ed6ade29c4db73a927853a7f3"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 5710766,
+              "bytes": 147826,
+              "sha256": "d1d0e1b29b0149dc57062169c417acccfdf8621e5376fffcd1fcd7d1c1e0ae34"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 5858592,
+              "bytes": 67935,
+              "sha256": "f129aaba1b67f1694188da9fa55ecb1333bfefdc186f5e1998e68d6fb305023a"
+            }
+          }
+        },
+        {
+          "id": "FT09:L4:action:28",
+          "level": 4,
+          "sequence": 28,
+          "kind": "action",
+          "texts": {
+            "reason": "SIC uses the alignment from the earlier explanation. The gray square above and to the left of the blue center of the small pattern at pixel (40, 26) requires the blue cell at pixel (32, 18) above and to the left of this pattern to differ from blue. The gray square of the pattern at pixel (24, 26) requires the selected blue cell to differ from orange. Clicks at 2 distinct cells changed blue cells to red. SIC uses the confirmed change to satisfy 2 requirements. SIC gives priority to eligible cells with the most pattern requirements. SIC selects the leftmost cell first among 3 tied cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the blue cell at pixel (32, 18) changes to red. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (32, 18) changed to red. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 6576542,
+              "bytes": 291082,
+              "sha256": "31f05df1add948be9eb6cefc79926015772b51728e7d66cda67bb94b98aa42cc"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 5926527,
+              "bytes": 194210,
+              "sha256": "ee94084e77f35cbdc3e3377425148c7f8558160aaa3b13a73f6ea16ed0d6ddbb"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 6120737,
+              "bytes": 72198,
+              "sha256": "da2060f08faf1827d0d35dd3ad00ca12c3d9bdeae61a8e9e4add677163c426d6"
+            }
+          }
+        },
+        {
+          "id": "FT09:L4:action:29",
+          "level": 4,
+          "sequence": 29,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 28 supported the prediction. SIC uses the alignment from the earlier explanation. The gray square directly to the left of the blue center of the small pattern at pixel (40, 26) requires the blue cell at pixel (32, 26) directly to the left of this pattern to differ from blue. The gray square of the pattern at pixel (24, 26) requires the selected blue cell to differ from orange. Clicks at 2 distinct cells changed blue cells to red. SIC uses the confirmed change to satisfy 2 requirements. SIC gives priority to eligible cells with the most pattern requirements. SIC selects the leftmost cell first among 2 tied cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the blue cell at pixel (32, 26) changes to red. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (32, 26) changed to red. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 6867624,
+              "bytes": 292307,
+              "sha256": "7fcf4814152db926d3c60ede9c4f2b5125434801ad74736f4c5cd459088e1e70"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 6192935,
+              "bytes": 195071,
+              "sha256": "e903df80dca92572f7d284130e312aa9b2d60197a810440e959d340c7d8fb581"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 6388006,
+              "bytes": 72778,
+              "sha256": "ecbf49f32c3078c0b786d48640d736950aaf81bb998a671bdb8564366adf3fc4"
+            }
+          }
+        },
+        {
+          "id": "FT09:L4:action:30",
+          "level": 4,
+          "sequence": 30,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 29 supported the prediction. SIC uses the alignment from the earlier explanation. The gray square directly below the blue center of the small pattern at pixel (40, 26) requires the blue cell at pixel (40, 34) directly below this pattern to differ from blue. The gray square of the pattern at pixel (32, 42) requires the selected blue cell to differ from orange. Clicks at 2 distinct cells changed blue cells to red. SIC uses the confirmed change to satisfy 2 requirements. SIC selects the blue cell at pixel (40, 34) because 2 patterns give requirements for this cell, while 1 pattern gives requirements for the next candidate.",
+            "expectation": "Check that the blue cell at pixel (40, 34) changes to red. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (40, 34) changed to red. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 7159931,
+              "bytes": 293989,
+              "sha256": "534893c9ff01f3830b9e4c9990ad3149ec2c6abcf6680608443cd67f8de5fe21"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 6460784,
+              "bytes": 195685,
+              "sha256": "7b1017fcc5f1ac3699036d84cea8e765a70322f2050bdcce164184656aec4033"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 6656469,
+              "bytes": 73283,
+              "sha256": "5de84c26b55a5a28080741bd0a00cfdae35d566a82da6048c68f9686e66cf9a1"
+            }
+          }
+        },
+        {
+          "id": "FT09:L4:action:31",
+          "level": 4,
+          "sequence": 31,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 30 supported the prediction. SIC uses the alignment from the earlier explanation. The white square directly above the orange center of the small pattern at pixel (24, 26) requires the blue cell at pixel (24, 18) directly above this pattern to match orange. Clicks at 2 distinct cells changed blue cells to red. This click should change the selected cell to red, so SIC can test the next click to find the allowed color. The next change is unknown. SIC selects the leftmost cell first among 6 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the blue cell at pixel (24, 18) changes to red. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (24, 18) changed to red. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 7453920,
+              "bytes": 294140,
+              "sha256": "1cd962e89aae5cad3b6e906d756085105ab6beed5dd5c0e072771e751588ffd6"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 6729752,
+              "bytes": 195207,
+              "sha256": "6f16c8aa8905297ee732f4c8ee507e91a69f2444ee9e8139c3698b33fbf30acd"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 6924959,
+              "bytes": 75927,
+              "sha256": "f78fb11a1da9c4ced9c77a1f2117c3bf988b278fac25bc2c5a7872a33fd9a283"
+            }
+          }
+        },
+        {
+          "id": "FT09:L4:action:32",
+          "level": 4,
+          "sequence": 32,
+          "kind": "action",
+          "texts": {
+            "reason": "SIC uses the alignment from the earlier explanation. The white square below and to the left of the orange center of the small pattern at pixel (32, 42) requires the blue cell at pixel (24, 50) below and to the left of this pattern to match orange. Clicks at 6 distinct cells changed blue cells to red. This click should change the selected cell to red, so SIC can test the next click to find the allowed color. The next change is unknown. SIC selects the leftmost cell first among 5 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the blue cell at pixel (24, 50) changes to red. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (24, 50) changed to red. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 7748060,
+              "bytes": 270036,
+              "sha256": "ed15a38eac98e7639d16674505fb4e50e5168fad70a255ec641d20dd8faa2838"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 7000886,
+              "bytes": 165444,
+              "sha256": "52d01b2c3685dd1d82e8c17107e93ce071e9203485269f1d02efbfd5cb84ebd7"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 7166330,
+              "bytes": 80501,
+              "sha256": "a977774efd96eadd4012d8b11f83dbb7e21dba1069e00b752570e013bd861479"
+            }
+          }
+        },
+        {
+          "id": "FT09:L4:action:33",
+          "level": 4,
+          "sequence": 33,
+          "kind": "action",
+          "texts": {
+            "reason": "SIC uses the alignment from the earlier explanation. The white square directly below the orange center of the small pattern at pixel (32, 42) requires the blue cell at pixel (32, 50) directly below this pattern to match orange. Clicks at 7 distinct cells changed blue cells to red. This click should change the selected cell to red, so SIC can test the next click to find the allowed color. The next change is unknown. SIC selects the leftmost cell first among 4 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the blue cell at pixel (32, 50) changes to red. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (32, 50) changed to red. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 8018096,
+              "bytes": 279682,
+              "sha256": "2ee95fb90060ddb9267e3ff1d3792be769a5a47774aa23f933c3db7f017d7500"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 7246831,
+              "bytes": 171209,
+              "sha256": "396e76e88a71558e2c5bfe5e9637cf29e5e3cd8feff995a7d04069ebecd450bd"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 7418040,
+              "bytes": 84627,
+              "sha256": "9a3f8da196574ef96a0dc46e287970f667ffcb0769af3516d149ab22589c7976"
+            }
+          }
+        },
+        {
+          "id": "FT09:L4:action:34",
+          "level": 4,
+          "sequence": 34,
+          "kind": "action",
+          "texts": {
+            "reason": "SIC uses the alignment from the earlier explanation. The white square below and to the right of the orange center of the small pattern at pixel (32, 42) requires the blue cell at pixel (40, 50) below and to the right of this pattern to match orange. Clicks at 8 distinct cells changed blue cells to red. This click should change the selected cell to red, so SIC can test the next click to find the allowed color. The next change is unknown. SIC selects the leftmost cell first among 3 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the blue cell at pixel (40, 50) changes to red. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (40, 50) changed to red. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 8297778,
+              "bytes": 283985,
+              "sha256": "2450af67ba4768dd31d3fdd4b8d4d4523eb6cb03e6715c8671791f81d93a69cb"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 7502667,
+              "bytes": 173612,
+              "sha256": "cc2135dec42971be1314ad3883fcbd659ebef3d9b8eed436642eab471714713d"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 7676279,
+              "bytes": 85989,
+              "sha256": "dad956ae3c12be456f923cc569aefbe9d482c0e56ce25994bc6c9db2de9629fe"
+            }
+          }
+        },
+        {
+          "id": "FT09:L4:action:35",
+          "level": 4,
+          "sequence": 35,
+          "kind": "action",
+          "texts": {
+            "reason": "SIC uses the alignment from the earlier explanation. The gray square above and to the right of the blue center of the small pattern at pixel (40, 26) requires the blue cell at pixel (48, 18) above and to the right of this pattern to differ from blue. Clicks at 9 distinct cells changed blue cells to red. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 2 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the blue cell at pixel (48, 18) changes to red. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (48, 18) changed to red. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 8581763,
+              "bytes": 298469,
+              "sha256": "3b561c42a66c2787210ae12ec753f0bd3cc70edd25193851f2779740e5b547ee"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 7762268,
+              "bytes": 187920,
+              "sha256": "240df82c9383ac594f892481282687b0b9ee24bb7c0d0e57dcc99cb62341eb1b"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 7950188,
+              "bytes": 87076,
+              "sha256": "d4c7f17464c25ee8bcc033a630e8ebd38d6dc6e4c922bafc0c04b2b3afcd551f"
+            }
+          }
+        },
+        {
+          "id": "FT09:L4:action:36",
+          "level": 4,
+          "sequence": 36,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 35 supported the prediction. SIC uses the alignment from the earlier explanation. The gray square directly to the right of the blue center of the small pattern at pixel (40, 26) requires the blue cell at pixel (48, 26) directly to the right of this pattern to differ from blue. Clicks at 9 distinct cells changed blue cells to red. SIC uses the confirmed change to satisfy 1 requirement.",
+            "expectation": "Check that the blue cell at pixel (48, 26) changes to red. Check that the rest of the field stays unchanged.",
+            "result": "The blue cell at pixel (48, 26) changed to red. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 8880232,
+              "bytes": 296532,
+              "sha256": "07ac9c612c324e76da6c622aacfa9a09a06fdf0b0c8fa98e912c99cd1cc95216"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 8037264,
+              "bytes": 186723,
+              "sha256": "fd0835785e413885fb2fb1ed167bd9c7f0fc538a5c64c01475ce3bfa2bdd6f3b"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 8223987,
+              "bytes": 87649,
+              "sha256": "25c46d590584837f839946e1c081ae75bbdd8cd3b51c289a32c95a76bc322436"
+            }
+          }
+        },
+        {
+          "id": "FT09:L4:action:37",
+          "level": 4,
+          "sequence": 37,
+          "kind": "action",
+          "texts": {
+            "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The white square above and to the left of the orange center of the small pattern at pixel (32, 42) requires the red cell at pixel (24, 34) above and to the left of this pattern to match orange. The white square of the pattern at pixel (24, 26) requires the selected red cell to match orange. The effect of this click is unknown. SIC tests the click at pixel (24, 34) to identify the next color. SIC selects the red cell at pixel (24, 34) because 2 patterns give requirements for this cell, while 1 pattern gives requirements for the next candidate.",
+            "expectation": "Check whether the red cell at pixel (24, 34) changes. Check that the rest of the field stays unchanged.",
+            "result": "The red cell at pixel (24, 34) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 9176764,
+              "bytes": 288256,
+              "sha256": "bac57071b7750a132d76961cb3061aad3759fe131f83be271356c6140f174a0a"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 8311636,
+              "bytes": 175218,
+              "sha256": "f681a04abca94e374fbb6e1469d8fd2ea6311396f105587818da1b122a4cd7bb"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 8486854,
+              "bytes": 88745,
+              "sha256": "6dcc7256ddb96e1f7b306b91762d4fb92690e173a507ecb4b85d4ca7f31beff8"
+            }
+          }
+        },
+        {
+          "id": "FT09:L4:action:38",
+          "level": 4,
+          "sequence": 38,
+          "kind": "action",
+          "texts": {
+            "reason": "SIC uses the alignment from action 37. The white square directly above the orange center of the small pattern at pixel (24, 26) requires the red cell at pixel (24, 18) directly above this pattern to match orange. An earlier click changed a red cell to orange. SIC tests a second cell to check whether it changes from red to orange. Reuse of this effect requires the same change at 2 distinct cells. SIC selects the leftmost cell first among 4 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check whether the red cell at pixel (24, 18) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The red cell at pixel (24, 18) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 9465020,
+              "bytes": 284110,
+              "sha256": "ddbb90e0546ad1bd83c28892f43aa610a98582cfc55c878369e5f3e3b8b1701d"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 8575599,
+              "bytes": 173113,
+              "sha256": "96ddd52d15bca9c61995ad8297d2778931a372b2e1b8486784fe7e540f30f5fa"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 8748712,
+              "bytes": 89459,
+              "sha256": "30df645eeaa3aa60e2d8b48c77b2dcd289cafbb037a677eb6688124290be7f6f"
+            }
+          }
+        },
+        {
+          "id": "FT09:L4:action:39",
+          "level": 4,
+          "sequence": 39,
+          "kind": "action",
+          "texts": {
+            "reason": "SIC uses the alignment from the earlier explanation. The white square below and to the left of the orange center of the small pattern at pixel (32, 42) requires the red cell at pixel (24, 50) below and to the left of this pattern to match orange. Clicks at 2 distinct cells changed red cells to orange. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 3 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the red cell at pixel (24, 50) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The red cell at pixel (24, 50) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 9749130,
+              "bytes": 309445,
+              "sha256": "44ccaca03dc3a60c710b6c3ab78e7f778918e90cff0eb82a5805d7eee721c597"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 8838171,
+              "bytes": 197736,
+              "sha256": "012f837da8b2d078ae269fe505604690b7daf2c4ba4d530ea7f16a195d6a13ea"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 9035907,
+              "bytes": 90305,
+              "sha256": "2454714a550c78633672997233a77ad5ca811a546042fd86384df31664f49861"
+            }
+          }
+        },
+        {
+          "id": "FT09:L4:action:40",
+          "level": 4,
+          "sequence": 40,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 39 supported the prediction. SIC uses the alignment from the earlier explanation. The white square directly below the orange center of the small pattern at pixel (32, 42) requires the red cell at pixel (32, 50) directly below this pattern to match orange. Clicks at 2 distinct cells changed red cells to orange. SIC uses the confirmed change to satisfy 1 requirement. SIC selects the leftmost cell first among 2 eligible cells. The uppermost row resolves the remaining ties.",
+            "expectation": "Check that the red cell at pixel (32, 50) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "The red cell at pixel (32, 50) changed to orange. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 10058575,
+              "bytes": 308813,
+              "sha256": "5b5b17b9f59003d6a821c9c5f7cd493e87f133fe571f12d0c8af80b2915bec52"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 9126212,
+              "bytes": 197587,
+              "sha256": "0a6b9da7e5367a6d5c89c411147e9da545927799aa70ad869461715e433ed6df"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 9323799,
+              "bytes": 89880,
+              "sha256": "9cb8a48c5a0f890a17b17af0d58b336ac7f362dae6ce6ad82a5935476d7f7a05"
+            }
+          }
+        },
+        {
+          "id": "FT09:L4:action:41",
+          "level": 4,
+          "sequence": 41,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 40 supported the prediction. SIC uses the alignment from the earlier explanation. The white square below and to the right of the orange center of the small pattern at pixel (32, 42) requires the red cell at pixel (40, 50) below and to the right of this pattern to match orange. Clicks at 2 distinct cells changed red cells to orange. SIC uses the confirmed change to satisfy 1 requirement.",
+            "expectation": "Check that the red cell at pixel (40, 50) changes to orange. Check that the rest of the field stays unchanged.",
+            "result": "Frame 1 shows that the red cell at pixel (40, 50) changed to orange. The rest of the field stayed unchanged. SIC completed level 4."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 10367388,
+              "bytes": 326465,
+              "sha256": "ff3526d4caf32756a2db6e047a3eca950d9195b4572369a70c37c36768686b7b"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 9413679,
+              "bytes": 206395,
+              "sha256": "026fd6d1d4cd9f9a01546e810c8091d770f9c78636bf57e086707c34b8556b4c"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 9620074,
+              "bytes": 93506,
+              "sha256": "882784bdc429f222d077172f61a6984fe1f5025bdbfc0c12016e0993da66792a"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:42",
+          "level": 5,
+          "sequence": 42,
+          "kind": "action",
+          "texts": {
+            "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The gray square below and to the right of the green center of the small pattern at pixel (18, 8) requires the green cell at pixel (26, 16) below and to the right of this pattern to differ from green. 3 other squares supply 3 additional requirements for the affected cells. The magenta mark points toward 4 adjacent cells. The effect of this click is unknown. SIC tests the click at pixel (26, 16) before the planned repair to verify the predicted change of 5 cells. The green cell directly to the left of the selected cell, the green cell directly above the selected cell, and the green cell directly to the right of the selected cell would change temporarily to purple, although purple does not satisfy the requirements of these cells. The planned clicks at these cells would restore them to green, while the selected cell would stay purple. The predicted changes would leave 14 unmatched cells. The plan with 21 clicks can satisfy 29 requirements if tests confirm the predicted effects. This plan uses the fewest clicks among 2 compared combinations.",
+            "expectation": "Check whether the selected cell and 4 adjacent cells change from green to purple. Check that the rest of the field stays unchanged.",
+            "result": "The selected cell and 4 adjacent cells changed from green to purple. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 10693853,
+              "bytes": 301083,
+              "sha256": "1a14e1ee7b5a27ab28e3354c4483540534091d9ad7f4feba1b7143f31b06ddfc"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 9713580,
+              "bytes": 182604,
+              "sha256": "5880f20b45b50bea7abf67b960d8d7b3fa346454dbce1ae99bdd73d1f2fce5c0"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 9896184,
+              "bytes": 93427,
+              "sha256": "5e877cc1a7fbeccc68255eceb8af644c7299d92d289c30f7f96c4744324ac11c"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:43",
+          "level": 5,
+          "sequence": 43,
+          "kind": "action",
+          "texts": {
+            "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The white square directly below the green center of the small pattern at pixel (18, 8) requires the purple cell at pixel (18, 16) directly below this pattern to match green. The effect of this click is unknown. SIC tests the click at pixel (18, 16) before the planned repair to verify the predicted change of 1 cell. The predicted changes would leave 13 unmatched cells. The plan with 20 clicks can satisfy 29 requirements if tests confirm the predicted effects. This plan uses the fewest clicks among 2 compared combinations.",
+            "expectation": "Check whether the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
+            "result": "The selected purple cell changed to green. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 10994936,
+              "bytes": 297864,
+              "sha256": "13fe8a9a6c5ec26dabc699177aa559911fe9761b980b7cbda5281c1875f1feb5"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 9989611,
+              "bytes": 183167,
+              "sha256": "756cd0e7d600b4ddef2329b295b314c56cf23572cb905cbe27973985356b1191"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 10172778,
+              "bytes": 90929,
+              "sha256": "f4225c08d0dc76de064ec88c4dd1fd00616c95339e4f629a3f9bfd767804d5d7"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:44",
+          "level": 5,
+          "sequence": 44,
+          "kind": "action",
+          "texts": {
+            "reason": "SIC continues the repair plan from action 43. The gray square directly above the green center of the small pattern at pixel (26, 40) requires the green cell at pixel (26, 32) directly above this pattern to differ from green. 4 other squares supply 4 additional requirements for the affected cells. The magenta mark points toward 4 adjacent cells. The neighbor directly below the selected cell is a pattern, so this pattern should stay unchanged. The earlier test confirmed the effect of this type of control. The green cell directly to the left of the selected cell and the green cell directly to the right of the selected cell should change temporarily to purple, although purple does not satisfy the requirements of these cells. The planned clicks at these cells would restore them to green, while the selected cell would stay purple. 3 cells would remain unmatched without this click.",
+            "expectation": "Check that the green cell directly to the left of the selected cell, the selected green cell, and the green cell directly to the right of the selected cell change to purple. Check that the purple cell directly above the selected cell changes to green. Check that the rest of the field stays unchanged.",
+            "result": "The green cell directly to the left of the selected cell, the selected green cell, and the green cell directly to the right of the selected cell changed to purple. The purple cell directly above the selected cell changed to green. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 11292800,
+              "bytes": 311310,
+              "sha256": "5929c0b62a4c9a83779fa8c81eb3689f184f2cdd72020b70b406e112cfcaba3a"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 10263707,
+              "bytes": 190139,
+              "sha256": "db243d87789261f97793e4cea6bb4a10a1d7c76606c0a74d56134877fbf6b37e"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 10453846,
+              "bytes": 92900,
+              "sha256": "e5c20f19fc57858c29b9a9e22e040a77c23f74e355961fab5fc93f5c6ecbeb1f"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:45",
+          "level": 5,
+          "sequence": 45,
+          "kind": "action",
+          "texts": {
+            "reason": "SIC continues the repair plan from the earlier explanation. The gray square above and to the left of the green center of the small pattern at pixel (50, 56) requires the green cell at pixel (42, 48) above and to the left of this pattern to differ from green. 5 other squares supply 5 additional requirements for the affected cells. The magenta mark points toward 4 adjacent cells. Action 44 confirmed the effect of this type of control. The green cell directly to the left of the selected cell, the green cell directly above the selected cell, the green cell directly below the selected cell, and the green cell directly to the right of the selected cell should change temporarily to purple, although purple does not satisfy the requirements of these cells. The planned clicks at these cells would restore them to green, while the selected cell would stay purple. 5 cells would remain unmatched without this click.",
+            "expectation": "Check that the selected cell and 4 adjacent cells change from green to purple. Check that the rest of the field stays unchanged.",
+            "result": "The selected cell and 4 adjacent cells changed from green to purple. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 11604110,
+              "bytes": 313591,
+              "sha256": "4ca9754bdd6ff691c4f656d631e3068c5100001c26d1ccc85b968d76a8ab6db2"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 10546746,
+              "bytes": 192392,
+              "sha256": "49730f259cfea86b67879eaf1d16a0534134b0d8306ccc130aef68d562f89277"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 10739138,
+              "bytes": 94042,
+              "sha256": "561c809d5b8ed9a9f4b3af8f524de0766360f75dcc94ba2e5f69796eaf610226"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:46",
+          "level": 5,
+          "sequence": 46,
+          "kind": "action",
+          "texts": {
+            "reason": "SIC continues the repair plan from the earlier explanation. The white square above and to the right of the purple center of the small pattern at pixel (10, 32) requires the green cell at pixel (18, 24) above and to the right of this pattern to match purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 17 cells to 16 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
+            "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 11917701,
+              "bytes": 482737,
+              "sha256": "6254f04738eac7fb5d659e2ba0d506c2e9367f508d048f27827dac03595fc6d5"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 10833180,
+              "bytes": 369483,
+              "sha256": "37c13751bbb27ecbe4c7be201c2df1eae9cbb833cf9c7e2a58bd13438925d4d6"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 11202663,
+              "bytes": 93188,
+              "sha256": "5d199d262f4c7bcfa00710a869b60ed0da23947ea7cc918fabd053bd7f531e50"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:47",
+          "level": 5,
+          "sequence": 47,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 46 supported the prediction. SIC continues the repair plan from the earlier explanation. The white square above and to the left of the green center of the small pattern at pixel (26, 40) requires the purple cell at pixel (18, 32) above and to the left of this pattern to match green. The gray square of the pattern at pixel (10, 32) requires the selected purple cell to differ from purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 16 cells to 15 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
+            "result": "The selected purple cell changed to green. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 12400438,
+              "bytes": 486501,
+              "sha256": "f557b3a0a4a3df18e71d39a7f59476e40099779d65c843909ee1c777d569b1da"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 11295851,
+              "bytes": 371395,
+              "sha256": "693bb92959a64758fd5ae15573434abf189a308d38ffa252f2d2998e07b593fd"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 11667246,
+              "bytes": 93216,
+              "sha256": "f81ab6424213eeb9af5f173fda18dd16cc46f592683e994d03af4b33555504a4"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:48",
+          "level": 5,
+          "sequence": 48,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 47 supported the prediction. SIC continues the repair plan from the earlier explanation. The gray square directly to the left of the green center of the small pattern at pixel (26, 40) requires the green cell at pixel (18, 40) directly to the left of this pattern to differ from green. 2 other squares supply 2 additional requirements for the affected cells. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 15 cells to 14 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
+            "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 12886939,
+              "bytes": 487047,
+              "sha256": "83e0b73dc316ab4a6ce475a6d8ed077b9fd4b3a932f08c71f25fc024b323dcf2"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 11760462,
+              "bytes": 371954,
+              "sha256": "56884274236b9c943c92f0c8ed8b0de765651435853994e3e0c1466b2c13f107"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 12132416,
+              "bytes": 93169,
+              "sha256": "1d53f6783e5a1296c6d5f236102f502824fc24f26bab453e08a20d6711220e78"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:49",
+          "level": 5,
+          "sequence": 49,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 48 supported the prediction. SIC continues the repair plan from the earlier explanation. The gray square below and to the left of the green center of the small pattern at pixel (26, 48) requires the green cell at pixel (18, 56) below and to the left of this pattern to differ from green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 14 cells to 13 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
+            "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 13373986,
+              "bytes": 483851,
+              "sha256": "c79a464ff1c9ada963470b01c21211235b7affc6625b16a2e36ffe2f77fcf9ee"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 12225585,
+              "bytes": 370255,
+              "sha256": "bc25063723031954d243ee11b851e9d927cdc8438cbfa957bd602c2fb1ec1cf9"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 12595840,
+              "bytes": 93047,
+              "sha256": "73baf15ff0b95a25881a3eb6ec8c39a26cbe7a73cc772d14bb234147e8bdd20d"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:50",
+          "level": 5,
+          "sequence": 50,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 49 supported the prediction. SIC continues the repair plan from the earlier explanation. The white square directly to the right of the green center of the small pattern at pixel (18, 8) requires the purple cell at pixel (26, 8) directly to the right of this pattern to match green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 13 cells to 12 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
+            "result": "The selected purple cell changed to green. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 13857837,
+              "bytes": 483593,
+              "sha256": "c5f321478d886fe03a5fcf4416b8f92525c89a7783cbac17022fcbf1312584c4"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 12688887,
+              "bytes": 370244,
+              "sha256": "96c42b241ce124c4e55172c641d905537cea0da61cd8024cb9cd7948ac0930d0"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 13059131,
+              "bytes": 92997,
+              "sha256": "506df765a4aa90308eb6d82c87942ce529e13b1961a6559408e001445ee70c36"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:51",
+          "level": 5,
+          "sequence": 51,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 50 supported the prediction. SIC continues the repair plan from the earlier explanation. The white square above and to the left of the purple center of the small pattern at pixel (42, 16) requires the green cell at pixel (34, 8) above and to the left of this pattern to match purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 12 cells to 11 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
+            "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 14341430,
+              "bytes": 483689,
+              "sha256": "ead50e258842f38e8c3ce083a24f7d62cca8686b316fa3fa3f6e8763a5ef3616"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 13152128,
+              "bytes": 370379,
+              "sha256": "e69359fa9eb969f97cfaf7bdcf06ea802bd362582b3917e3fc7bafd18e58528a"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 13522507,
+              "bytes": 93026,
+              "sha256": "d8080955c50fecb77cdc68a6ffbbd359b447f229a5a9442e03e36c06b4526d21"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:52",
+          "level": 5,
+          "sequence": 52,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 51 supported the prediction. SIC continues the repair plan from the earlier explanation. The gray square directly to the left of the purple center of the small pattern at pixel (42, 16) requires the purple cell at pixel (34, 16) directly to the left of this pattern to differ from purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 11 cells to 10 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
+            "result": "The selected purple cell changed to green. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 14825119,
+              "bytes": 483842,
+              "sha256": "0d8c658199fdc5dcace0c318df6ef159e0adfafc142e2b1ccad03faad280b448"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 13615533,
+              "bytes": 370576,
+              "sha256": "1cff05a5894629f98cf4cac2526b5a3b23b4ae338ed651a99bc5d97e8d807d4d"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 13986109,
+              "bytes": 92983,
+              "sha256": "cbe21406301b581c744fbde1fdb0cb18281a020c8e84b511921644f5dd6b17c1"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:53",
+          "level": 5,
+          "sequence": 53,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 52 supported the prediction. SIC continues the repair plan from the earlier explanation. The gray square above and to the left of the green center of the small pattern at pixel (42, 32) requires the green cell at pixel (34, 24) above and to the left of this pattern to differ from green. The white square of the pattern at pixel (42, 16) requires the selected green cell to match purple. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 10 cells to 9 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
+            "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 15308961,
+              "bytes": 486257,
+              "sha256": "3592ad4b54c332773b69a0f8fe620ddd60bdaab06887f314f0a160918886598b"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 14079092,
+              "bytes": 372042,
+              "sha256": "4e0114794c041d17908970a385386b7e8daab7dd553966e476c466571e0eb1cd"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 14451134,
+              "bytes": 92860,
+              "sha256": "d7dc4396c9e28aa911af85b91529fcee9d2bd4a9d4f29224f3bffc14ecf85081"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:54",
+          "level": 5,
+          "sequence": 54,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 53 supported the prediction. SIC continues the repair plan from the earlier explanation. The white square above and to the right of the green center of the small pattern at pixel (26, 40) requires the purple cell at pixel (34, 32) above and to the right of this pattern to match green. The white square of the pattern at pixel (42, 32) requires the selected purple cell to match green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 9 cells to 8 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
+            "result": "The selected purple cell changed to green. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 15795218,
+              "bytes": 486068,
+              "sha256": "fd6013b5b5fc716afa98bd9be2563f7fe12daab34ecafd58c38c760f3ec35305"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 14543994,
+              "bytes": 372073,
+              "sha256": "5b518154af029ee8fd3cf7a68d5c6c82c8f27297ddc126808a09890aec2d0962"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 14916067,
+              "bytes": 92813,
+              "sha256": "f0abb18e2ed006bcb22d9ca620806facb321fc9a225eabadd148525f2d164fc6"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:55",
+          "level": 5,
+          "sequence": 55,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 54 supported the prediction. SIC continues the repair plan from the earlier explanation. The gray square directly to the right of the green center of the small pattern at pixel (26, 40) requires the green cell at pixel (34, 40) directly to the right of this pattern to differ from green. 2 other squares supply 2 additional requirements for the affected cells. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 8 cells to 7 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
+            "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 16281286,
+              "bytes": 486833,
+              "sha256": "ba124c120b9b1a7df75b09bc96d8cfba1e0beeae27e1909c318a6892a459ed27"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 15008880,
+              "bytes": 372697,
+              "sha256": "1997fdffea30dc4c89b2ec74ce49fe4fe68bc027cb71b6c32d30f01d9cf9ec0f"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 15381577,
+              "bytes": 92841,
+              "sha256": "8404cb55a7dc7fc9f6df513969f449e7a4e64ffe29b3df16ecea7ced93bcfb17"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:56",
+          "level": 5,
+          "sequence": 56,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 55 supported the prediction. SIC continues the repair plan from the earlier explanation. The white square below and to the right of the green center of the small pattern at pixel (26, 40) requires the purple cell at pixel (34, 48) below and to the right of this pattern to match green. The white square of the pattern at pixel (26, 48) requires the selected purple cell to match green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 7 cells to 6 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
+            "result": "The selected purple cell changed to green. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 16768119,
+              "bytes": 486060,
+              "sha256": "65732ce8d721add3f9f52b402b3f4ebbe8c5354ca888be89459677b5a3bb528b"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 15474418,
+              "bytes": 372264,
+              "sha256": "048e029636de87b5b40d2589d8072e6c0ee0052ba134f6bf455ac8e42e00e007"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 15846682,
+              "bytes": 92796,
+              "sha256": "07fa27af7f27d9e5176638739a6c73a7ad404c6b967c21764cfa516f7110ee01"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:57",
+          "level": 5,
+          "sequence": 57,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 56 supported the prediction. SIC continues the repair plan from the earlier explanation. The gray square below and to the right of the green center of the small pattern at pixel (26, 48) requires the green cell at pixel (34, 56) below and to the right of this pattern to differ from green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 6 cells to 5 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
+            "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 17254179,
+              "bytes": 477744,
+              "sha256": "654864e52ed4e731d1d319116b361f80aa9ca3d0df14007d3d4ca27f5691eb28"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 15939478,
+              "bytes": 371080,
+              "sha256": "0c9ad00712980e57613c2a79c986431056ae903a6e39d9e8b493291377555de9"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 16310558,
+              "bytes": 86836,
+              "sha256": "6c4b9b60fcc6aec64d18a9f4b7d18379ba1af685138d72dbb438a505586f7140"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:58",
+          "level": 5,
+          "sequence": 58,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 57 supported the prediction. SIC continues the repair plan from the earlier explanation. The white square directly below the green center of the small pattern at pixel (42, 32) requires the purple cell at pixel (42, 40) directly below this pattern to match green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 5 cells to 4 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
+            "result": "The selected purple cell changed to green. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 17731923,
+              "bytes": 471495,
+              "sha256": "31330e285a02475d776a2548482ce6a32e49c25559a78b92ef2a970237624afd"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 16397394,
+              "bytes": 365266,
+              "sha256": "ef2f60906b50d3482c8ffb98fe485c2950bc752962e5610279503ec5127caade"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 16762660,
+              "bytes": 86589,
+              "sha256": "b4df963f61fe9dcc71189ae2f91ab1ce830aa36c832e2c0c2c03b4f4e19e5899"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:59",
+          "level": 5,
+          "sequence": 59,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 58 supported the prediction. SIC continues the repair plan from the earlier explanation. The white square directly to the left of the green center of the small pattern at pixel (50, 56) requires the purple cell at pixel (42, 56) directly to the left of this pattern to match green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 4 cells to 3 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
+            "result": "The selected purple cell changed to green. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 18203418,
+              "bytes": 469970,
+              "sha256": "589ef93356c5aac1bd41363b494fac4741b3472b5223b6a588ef1d913168b9c6"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 16849249,
+              "bytes": 365170,
+              "sha256": "38acae041a75970338639cb407045104bf3cf9f1e893864b1a9b738cfeac1d8b"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 17214419,
+              "bytes": 85226,
+              "sha256": "2b02b420c2e3c3b05c530d90de2d1a8c443d981637ea08d4f3d89aac9faf787a"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:60",
+          "level": 5,
+          "sequence": 60,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 59 supported the prediction. SIC continues the repair plan from the earlier explanation. The gray square above and to the right of the green center of the small pattern at pixel (42, 32) requires the green cell at pixel (50, 24) above and to the right of this pattern to differ from green. 2 other squares supply 2 additional requirements for the affected cells. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 3 cells to 2 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
+            "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 18673388,
+              "bytes": 471742,
+              "sha256": "0a73a64d8d427dc73d3e1867590fdb85dad7c4159b0fd18e4cd61ddb5076538d"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 17299645,
+              "bytes": 365765,
+              "sha256": "06e05b66d47dfdacc8784421bf415ba66e543daf94284277d24cf436f7da4360"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 17665410,
+              "bytes": 85119,
+              "sha256": "a752f5aff91eb1921784cff211238bf7705047d46cf611e1bf2a8aaff310ef82"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:61",
+          "level": 5,
+          "sequence": 61,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 60 supported the prediction. SIC continues the repair plan from the earlier explanation. The gray square below and to the right of the green center of the small pattern at pixel (42, 32) requires the green cell at pixel (50, 40) below and to the right of this pattern to differ from green. The gray square of the pattern at pixel (58, 32) requires the selected green cell to differ from green. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 2 cells to 1 cell. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected green cell changes to purple. Check that the rest of the field stays unchanged.",
+            "result": "The selected green cell changed to purple. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 19145130,
+              "bytes": 475705,
+              "sha256": "da8b504db987fc44fa57f43f6238e2438cc3f796c204cf8cbfaf49822a30e9fe"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 17750529,
+              "bytes": 365415,
+              "sha256": "9bc13a62d4cf99414c9d203b95084f50da3eccf0dd4ac39d63f5d0375a73f227"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 18115944,
+              "bytes": 89581,
+              "sha256": "25460281dd931dbea9ea51962cd0fd853688ffcd71c1ca79f2ae143bc238a9b3"
+            }
+          }
+        },
+        {
+          "id": "FT09:L5:action:62",
+          "level": 5,
+          "sequence": 62,
+          "kind": "action",
+          "texts": {
+            "reason": "SIC continues the repair plan from the earlier explanation. The white square directly above the green center of the small pattern at pixel (50, 56) requires the purple cell at pixel (50, 48) directly above this pattern to match green. Action 61 confirmed the effect of this type of control. This click should reduce the mismatches from 1 cell to 0 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected purple cell changes to green. Check that the rest of the field stays unchanged.",
+            "result": "Frame 1 shows that the selected purple cell changed to green. The rest of the field stayed unchanged. SIC completed level 5."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 19620835,
+              "bytes": 315852,
+              "sha256": "c08660a7787ad48fdb8ebe83d2565a495e4f1c0e9d34735f6cca8c1b67992fb8"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 18205525,
+              "bytes": 187206,
+              "sha256": "7a378a25844d37a63b34cd089b9d15b3bee4567b8a25170de8b2416f07d0356f"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 18392731,
+              "bytes": 94718,
+              "sha256": "b2707d1a7a58ff278ece793d54d5f423b1d92f51d6ec64f3ebce72d44734cb36"
+            }
+          }
+        },
+        {
+          "id": "FT09:L6:action:63",
+          "level": 6,
+          "sequence": 63,
+          "kind": "action",
+          "texts": {
+            "reason": "The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The white square directly above the green center of the small pattern at pixel (48, 50) requires the yellow cell at pixel (48, 42) directly above this pattern to match green. The gray square of the pattern at pixel (40, 26) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The effect of this click is unknown. SIC tests the click at pixel (48, 42) before the planned repair to verify the predicted change of 2 cells. The yellow cell directly above the selected cell would change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (48, 34) would restore this cell to yellow, while the selected cell would stay green. The predicted changes would leave 12 unmatched cells. The plan with 13 clicks can satisfy 22 requirements if tests confirm the predicted effects.",
+            "expectation": "Check whether the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged.",
+            "result": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 19936687,
+              "bytes": 288762,
+              "sha256": "0236cf633393ba9b5fda7fbb43f52c43101a476c90e8c61afdc31464c63914a4"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 18487449,
+              "bytes": 176924,
+              "sha256": "7d1472f7af6880c27e86f7e7b147384e63de555df42cc9d1ac91e7ed3c9112de"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 18664373,
+              "bytes": 90971,
+              "sha256": "d267a41356b7e12462d6c2bd2d69bc15cc9e87d66b13397da0c7dcaef307d34e"
+            }
+          }
+        },
+        {
+          "id": "FT09:L6:action:64",
+          "level": 6,
+          "sequence": 64,
+          "kind": "action",
+          "texts": {
+            "reason": "SIC continues the repair plan from action 63. The white square directly below the green center of the small pattern at pixel (24, 34) requires the yellow cell at pixel (24, 42) directly below this pattern to match green. The magenta mark points toward the cell directly above the selected cell. The neighbor directly above the selected cell is a pattern, so this pattern should stay unchanged. Action 63 confirmed the effect of this type of control. This click should reduce the mismatches from 12 cells to 11 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged.",
+            "result": "The selected yellow cell changed to green. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 20225449,
+              "bytes": 456850,
+              "sha256": "15999cb4f216165a523cbb7b89a75fb3166b445e044cedff27598057ad6a1bad"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 18755344,
+              "bytes": 344866,
+              "sha256": "34b3d6f6a194e971a0aded1d582f9bda305a98fc048af975ee60d16dca31d750"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 19100210,
+              "bytes": 91695,
+              "sha256": "2808452413f5aa19d598fa16cfd6549c8e6404c637972507c4ef37c80574b08b"
+            }
+          }
+        },
+        {
+          "id": "FT09:L6:action:65",
+          "level": 6,
+          "sequence": 65,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 64 supported the prediction. SIC continues the repair plan from the earlier explanation. The white square above and to the right of the green center of the small pattern at pixel (48, 50) requires the yellow cell at pixel (56, 42) above and to the right of this pattern to match green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 11 cells to 10 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged.",
+            "result": "The selected yellow cell changed to green. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 20682299,
+              "bytes": 454086,
+              "sha256": "c5779d97d9a827c08388083ca4bb429ae902b2d86dcf998352ee72b483c93bc9"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 19191905,
+              "bytes": 342673,
+              "sha256": "a7ad791406a8ab5bd12d9b57933925bf5b6c2262aa957bd2ee27e935573a776c"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 19534578,
+              "bytes": 90998,
+              "sha256": "6a7a51afc2a8d96d4a089e44d68d077bf9a0de9776c029badd6181c3f52958d0"
+            }
+          }
+        },
+        {
+          "id": "FT09:L6:action:66",
+          "level": 6,
+          "sequence": 66,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 65 supported the prediction. SIC continues the repair plan from the earlier explanation. The white square directly to the left of the green center of the small pattern at pixel (24, 34) requires the yellow cell at pixel (16, 34) directly to the left of this pattern to match green. The gray square of the pattern at pixel (24, 34) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. The yellow cell directly above the selected cell should change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (16, 26) would restore this cell to yellow, while the selected cell would stay green. 2 cells would remain unmatched without this click.",
+            "expectation": "Check that the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged.",
+            "result": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 21136385,
+              "bytes": 460242,
+              "sha256": "0dd06bae9146c9fecd3de0bcc715018224bf0ab312ad325d390b73a54a260075"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 19625576,
+              "bytes": 346330,
+              "sha256": "65dc140b4a35d9cd2905c95b4df1503f4d8025656a3d5d42cf502a37ca0e69bd"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 19971906,
+              "bytes": 89339,
+              "sha256": "cfa2a7c11d183d8d299716e2f28b2c5b2f0fcd706a4ee4ae6b16a20528d264e5"
+            }
+          }
+        },
+        {
+          "id": "FT09:L6:action:67",
+          "level": 6,
+          "sequence": 67,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 66 supported the prediction. SIC continues the repair plan from the earlier explanation. The white square below and to the left of the green center of the small pattern at pixel (40, 26) requires the yellow cell at pixel (32, 34) below and to the left of this pattern to match green. 3 other squares supply 3 additional requirements for the affected cells. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 10 cells to 8 cells. 2 cells would remain unmatched without this click.",
+            "expectation": "Check that the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged.",
+            "result": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 21596627,
+              "bytes": 454727,
+              "sha256": "7f8cc37f102804ba554642b9af8e9f1175e81c244c18f95126e57b402521c0cc"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 20061245,
+              "bytes": 343278,
+              "sha256": "489592593856536d913d10925082b48ec8158f731ea16ecc01e915e315e10d35"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 20404523,
+              "bytes": 88914,
+              "sha256": "7fa649b50dd117ebe378933bb348f30ca3ac73e5cbfd4b50acff8f0fb3e1c8bb"
+            }
+          }
+        },
+        {
+          "id": "FT09:L6:action:68",
+          "level": 6,
+          "sequence": 68,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 67 supported the prediction. SIC continues the repair plan from the earlier explanation. The white square directly below the green center of the small pattern at pixel (40, 26) requires the yellow cell at pixel (40, 34) directly below this pattern to match green. The magenta mark points toward the cell directly above the selected cell. The neighbor directly above the selected cell is a pattern, so this pattern should stay unchanged. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 8 cells to 7 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged.",
+            "result": "The selected yellow cell changed to green. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 22051354,
+              "bytes": 450160,
+              "sha256": "b79de65b3e85c7242ebe93499a45532a476237a9792aa10762ece3eb1fc079fd"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 20493437,
+              "bytes": 341022,
+              "sha256": "2566a6e504f904abd56072dd20786dc77a6fd5bef1fb7b3fc0a73b7ecb36331b"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 20834459,
+              "bytes": 87994,
+              "sha256": "51610ee7d4bd3ca5cbf799ee626af97d920584f321d78d38f64c44dddbaa054b"
+            }
+          }
+        },
+        {
+          "id": "FT09:L6:action:69",
+          "level": 6,
+          "sequence": 69,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 68 supported the prediction. SIC continues the repair plan from the earlier explanation. The gray square below and to the right of the green center of the small pattern at pixel (40, 26) requires the green cell at pixel (48, 34) below and to the right of this pattern to differ from green. The white square of the pattern at pixel (40, 26) requires the yellow cell directly above the selected cell to match green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 7 cells to 5 cells. 2 cells would remain unmatched without this click.",
+            "expectation": "Check that the yellow cell directly above the selected cell changes to green. Check that the selected green cell changes to yellow. Check that the rest of the field stays unchanged.",
+            "result": "The yellow cell directly above the selected cell changed to green. The selected green cell changed to yellow. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 22501514,
+              "bytes": 451026,
+              "sha256": "074d6bc0b706f3f89f5ef9bacba122deefd53072a217e53f4e83a424fd479d57"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 20922453,
+              "bytes": 341981,
+              "sha256": "282b1da7c224a941fe59034d07c2837b780506ebc655a2de34db40961af4cd43"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 21264434,
+              "bytes": 86410,
+              "sha256": "336a2ba615524a53bb250c23347d975b8848b185ab50e5682f6fb717a1996702"
+            }
+          }
+        },
+        {
+          "id": "FT09:L6:action:70",
+          "level": 6,
+          "sequence": 70,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 69 supported the prediction. SIC continues the repair plan from the earlier explanation. The gray square above and to the left of the green center of the small pattern at pixel (24, 34) requires the green cell at pixel (16, 26) above and to the left of this pattern to differ from green. The white square of the pattern at pixel (16, 10) requires the yellow cell directly above the selected cell to match green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 5 cells to 3 cells. 2 cells would remain unmatched without this click.",
+            "expectation": "Check that the yellow cell directly above the selected cell changes to green. Check that the selected green cell changes to yellow. Check that the rest of the field stays unchanged.",
+            "result": "The yellow cell directly above the selected cell changed to green. The selected green cell changed to yellow. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 22952540,
+              "bytes": 448733,
+              "sha256": "5da89cead13ea511135265dab5c1423e1fdffb03c1265d262ba952d5070592ad"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 21350844,
+              "bytes": 340264,
+              "sha256": "7bff32b70c8ebc686257ace9ddd18098fd69fb6c873622538232dd8fdd92e923"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 21691108,
+              "bytes": 85911,
+              "sha256": "1f8e010499c3d16166e5e9fda6bce92da0ab07c290132a514f86fcd67b362443"
+            }
+          }
+        },
+        {
+          "id": "FT09:L6:action:71",
+          "level": 6,
+          "sequence": 71,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 70 supported the prediction. SIC continues the repair plan from the earlier explanation. The white square directly above the green center of the small pattern at pixel (24, 34) requires the yellow cell at pixel (24, 26) directly above this pattern to match green. The gray square of the pattern at pixel (16, 10) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. The yellow cell directly above the selected cell should change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (24, 18) would restore this cell to yellow, while the selected cell would stay green. 2 cells would remain unmatched without this click.",
+            "expectation": "Check that the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged.",
+            "result": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 23401273,
+              "bytes": 451066,
+              "sha256": "b173cdc7227641c6f59744f9e8ed06dae267a1022d33a70865f31f3da01aac89"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 21777019,
+              "bytes": 341743,
+              "sha256": "0ee44103539a105853d91f6168447d22e9ad1224800696ee04507c85065e466d"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 22118762,
+              "bytes": 85214,
+              "sha256": "81ae6aa5ad9dcee9bf5079171aa61b9a4f009349bfb01a89038192136d5bbda3"
+            }
+          }
+        },
+        {
+          "id": "FT09:L6:action:72",
+          "level": 6,
+          "sequence": 72,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 71 supported the prediction. SIC continues the repair plan from the earlier explanation. The white square below and to the left of the green center of the small pattern at pixel (16, 10) requires the yellow cell at pixel (8, 18) below and to the left of this pattern to match green. The gray square of the pattern at pixel (16, 10) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. The yellow cell directly above the selected cell should change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (8, 10) would restore this cell to yellow, while the selected cell would stay green. 2 cells would remain unmatched without this click.",
+            "expectation": "Check that the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged.",
+            "result": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 23852339,
+              "bytes": 448505,
+              "sha256": "ba615bf9efe56755619d1c0f970b0a0962b89055b70024d795370dbd908e2240"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 22203976,
+              "bytes": 341113,
+              "sha256": "1c802791d75d9fa061cb273a155691c0b6548cff7a3f37eefaaeccfc53fe4f84"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 22545089,
+              "bytes": 83401,
+              "sha256": "7085a5b1b456d9c2c5e8e2b4dfe0ad89fdd1d6ed4d4d59ac3157aaa015fd15f2"
+            }
+          }
+        },
+        {
+          "id": "FT09:L6:action:73",
+          "level": 6,
+          "sequence": 73,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 72 supported the prediction. SIC continues the repair plan from the earlier explanation. The gray square below and to the right of the green center of the small pattern at pixel (16, 10) requires the green cell at pixel (24, 18) below and to the right of this pattern to differ from green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 3 cells to 2 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected green cell changes to yellow. Check that the rest of the field stays unchanged.",
+            "result": "The selected green cell changed to yellow. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 24300844,
+              "bytes": 437749,
+              "sha256": "ed29c3ffab304b9a8a05ca916007699521b92cbbb2e93be2649b35f03ee3ec23"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 22628490,
+              "bytes": 335299,
+              "sha256": "e08cb97be36c3b8a7daaf750cc9e4cc14a592d2ce2d6bc930816dbc6bd39cb40"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 22963789,
+              "bytes": 82687,
+              "sha256": "864e2d9ce7fb1afb7794222ebf0134749b47853cf523b3cde9d567887b26c88f"
+            }
+          }
+        },
+        {
+          "id": "FT09:L6:action:74",
+          "level": 6,
+          "sequence": 74,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 73 supported the prediction. SIC continues the repair plan from the earlier explanation. The white square directly above the green center of the small pattern at pixel (40, 26) requires the yellow cell at pixel (40, 18) directly above this pattern to match green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 2 cells to 1 cell. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged.",
+            "result": "The selected yellow cell changed to green. The rest of the field stayed unchanged."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 24738593,
+              "bytes": 436420,
+              "sha256": "855303eca204e3f5143290c68d0b8e95a7207cd0b0610c6e8e3aedc361c5081c"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 23046476,
+              "bytes": 334964,
+              "sha256": "1745f367772f124c53d93dc09cbb577e7918157f9aff8eb36f61c2583499b5cc"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 23381440,
+              "bytes": 81871,
+              "sha256": "aaae9cd1e0e22b05727b6dec7077cf62c15b216d3e0ce569a0e7b6198ef688ee"
+            }
+          }
+        },
+        {
+          "id": "FT09:L6:action:75",
+          "level": 6,
+          "sequence": 75,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 74 supported the prediction. SIC continues the repair plan from the earlier explanation. The gray square directly to the left of the green center of the small pattern at pixel (16, 10) requires the green cell at pixel (8, 10) directly to the left of this pattern to differ from green. The magenta mark points toward the cell directly above the selected cell. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 1 cell to 0 cells. 1 cell would remain unmatched without this click.",
+            "expectation": "Check that the selected green cell changes to yellow. Check that the rest of the field stays unchanged.",
+            "result": "Frame 1 shows that the selected green cell changed to yellow. The rest of the field stayed unchanged. SIC completed level 6."
+          },
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 25175013,
+              "bytes": 449837,
+              "sha256": "4bea4b3abde7de6f7432a0db23f69b04aee547dfe60239213fb924b8b8e39797"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 23463311,
+              "bytes": 334400,
+              "sha256": "a45a30b64b2ec9bc19514db612884ef638ca06d3e87834109d9f33380a8d853b"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 23797711,
+              "bytes": 83370,
+              "sha256": "4af04e557b158a5172abdd4e0dadca6f05318601c09c3ceb42f0bd3684c86219"
+            }
+          }
+        }
+      ],
+      "reviewCoverage": {
+        "reviewedSamples": 75,
+        "totalOperations": 75,
+        "sampledVariants": 36,
+        "observedVariants": 36,
+        "completedLevels": 6,
+        "targetLevels": 6
+      },
+      "limitations": [
+        "Un parcours complet FT09 ne qualifie pas toutes les variantes futures ni les autres jeux.",
+        "Sept Why demeurent orange ; les 225 clauses présentes ne représentent pas 225 admissions.",
+        "La couverture décisive 39/39 mesure la présence de contenu et de preuve, pas sa qualification sémantique.",
+        "Les notes E et C conservent leurs SHA, périmètres et jugements historiques; ces constats F ne les remplacent pas rétroactivement.",
+        "Le reçu natif F conserve zéro raison blanche avant revue ; les 218 champs blancs et 7 orange proviennent d’une projection séparée du registre après revue."
+      ],
+      "additionalReviewEvidence": [
+        "docs/diagnostics/sic-choice-rationale-109/ft09-f-editorial-review.md",
+        "docs/diagnostics/sic-choice-rationale-109/ft09-f-qualification-review-notes.json",
+        "docs/diagnostics/sic-choice-rationale-109/ft09-f-editorial-comparisons.json",
+        "docs/diagnostics/sic-choice-rationale-109/ft09-f-editorial-source-proof.json.gz",
+        "docs/diagnostics/sic-choice-rationale-109/ft09-f-editorial-admission-projection.json",
+        "docs/diagnostics/sic-choice-rationale-109/candidate-f-ft09-native-quality-receipt.json"
+      ],
+      "historicalMigration": {
+        "fields": {
+          "reason": {
+            "composed_qualified": 0,
+            "prewritten": 75,
+            "absent": 0,
+            "structured_qualification_pending": 75
+          },
+          "expectation": {
+            "composed_qualified": 0,
+            "prewritten": 75,
+            "absent": 0,
+            "structured_qualification_pending": 75
+          },
+          "result": {
+            "composed_qualified": 0,
+            "prewritten": 75,
+            "absent": 0,
+            "structured_qualification_pending": 75
+          }
+        },
+        "allThreeQualified": 0,
+        "denominator": 75,
+        "allThreeQualifiedPercent": 0,
+        "scope": "Frozen clean local F replay before editorial admission; not the current UI registry and not a remote campaign aggregation."
+      },
+      "sampleSha256": "d4b2fd943cff1b18580d2a1414b732ccc880d6f8918966c24a5241c1a0b7957d"
+    }
+  }
+}

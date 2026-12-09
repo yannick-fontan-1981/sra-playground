@@ -1,0 +1,943 @@
+L1 A1 outlines.test_outline_motion
+OLD WHY: The nearby outline fits the frame’s opening at board position (19.5, 17.5). Test whether this direction controls that outline.
+WHY: The dimensions of the outline matches the opening of the frame. Check whether Up moves the outline at pixel (27, 29).
+OLD CHECK: Check whether the controlled outline leaves board position (27.5, 29.5) and appears at board position (27.5, 25.5).
+CHECK: null
+OLD OBSERVED: The outline left board position (27.5, 29.5) and appeared at board position (27.5, 25.5).
+OBSERVED: A pattern moved from pixel (27, 29) to pixel (27, 25). The return supported the prediction after Up.
+
+L1 A2 outlines.approach_framed_locus
+OLD WHY: The measured direction brings the outline closer to the frame’s matching opening at board position (19.5, 17.5).
+WHY: The measured direction of Up can move the outline. The modeled displacement reduces the distance of the matching frame from 16 pixels to 12 pixels. The selection gives the priority to the earlier direction. The test of the frame requires the exact fit.
+OLD CHECK: Check whether the controlled outline leaves board position (27.5, 25.5) and appears at board position (27.5, 21.5).
+CHECK: null
+OLD OBSERVED: The outline left board position (27.5, 25.5) and appeared at board position (27.5, 21.5).
+OBSERVED: A pattern moved from pixel (27, 25) to pixel (27, 21). The return supported the prediction after Up.
+
+L1 A3 outlines.approach_framed_locus
+OLD WHY: The measured direction brings the outline closer to the frame’s matching opening at board position (19.5, 17.5).
+WHY: The return of action 2 supported the prediction. The measured direction of Up can move the outline. The modeled displacement reduces the distance of the matching frame from 12 pixels to 8 pixels. The selection gives the priority to the earlier direction. The test of the frame requires the exact fit.
+OLD CHECK: Check whether the controlled outline leaves board position (27.5, 21.5) and appears at board position (27.5, 17.5).
+CHECK: null
+OLD OBSERVED: The outline left board position (27.5, 21.5) and appeared at board position (27.5, 17.5).
+OBSERVED: 30 pixels changed. The return supported the prediction after Up.
+
+L1 A4 outlines.approach_framed_locus
+OLD WHY: The measured direction brings the outline closer to the frame’s matching opening at board position (19.5, 17.5).
+WHY: The nominal direction of Left may move the outline. The modeled displacement reduces the distance of the matching frame from 8 pixels to 4 pixels. The selected direction minimizes the largest gap of the axis among 1 compared direction. The test of the frame requires the exact fit.
+OLD CHECK: Check whether the controlled outline leaves board position (27.5, 17.5) and appears at board position (23.5, 17.5).
+CHECK: null
+OLD OBSERVED: The outline left board position (27.5, 17.5) and appeared at board position (23.5, 17.5).
+OBSERVED: 77 pixels changed. The return supported the prediction after Left.
+
+L1 A5 outlines.approach_framed_locus
+OLD WHY: The measured direction brings the outline closer to the frame’s matching opening at board position (19.5, 17.5).
+WHY: The measured direction of Left can move the outline. The modeled displacement reduces the distance of the matching frame from 4 pixels to 0 pixels. The selection gives the priority to the earlier direction. The test of the frame requires the exact fit.
+OLD CHECK: Check whether the controlled outline leaves board position (23.5, 17.5) and appears at board position (19.5, 17.5).
+CHECK: null
+OLD OBSERVED: The outline left board position (23.5, 17.5) and appeared at board position (19.5, 17.5).
+OBSERVED: 25 pixels changed. The return supported the prediction after Left.
+
+L1 A6 outlines.test_framed_operator
+OLD WHY: The controlled outline now fits inside the frame at board position (19.5, 17.5). This alignment gives SIC a place to test the command.
+WHY: The controlled outline fits the frame at pixel (19, 17). Check whether Space opens the frame.
+OLD CHECK: Check whether the surrounding frame opens or stays in place.
+CHECK: null
+OLD OBSERVED: The surrounding frame opened at board position (19.5, 17.5).
+OBSERVED: 62 pixels changed. The return supported the prediction after Space.
+
+L1 A7 outlines.accompany_marked_body
+OLD WHY: The measured direction brings the controlled outline closer to the receiving outline at board position (47.5, 17.5), the destination being tested with the marked body.
+WHY: The nominal direction of Right may move the outline. The modeled displacement reduces the distance of the matching outline from 28 pixels to 24 pixels. The selected direction minimizes the largest gap of the axis among 1 compared direction.
+OLD CHECK: Check whether the controlled outline leaves board position (19.5, 17.5) and appears at board position (23.5, 17.5).
+CHECK: null
+OLD OBSERVED: The outline left board position (19.5, 17.5) and appeared at board position (23.5, 17.5).
+OBSERVED: 59 pixels changed. The return supported the prediction after Right.
+
+L1 A8 outlines.accompany_marked_body
+OLD WHY: The measured direction brings the controlled outline closer to the receiving outline at board position (47.5, 17.5), the destination being tested with the marked body.
+WHY: The measured direction of Right can move the outline. The modeled displacement reduces the distance of the matching outline from 24 pixels to 20 pixels. The selection gives the priority to the earlier direction.
+OLD CHECK: Check whether the controlled outline leaves board position (23.5, 17.5) and appears at board position (27.5, 17.5).
+CHECK: null
+OLD OBSERVED: The outline left board position (23.5, 17.5) and appeared at board position (27.5, 17.5).
+OBSERVED: 77 pixels changed. The return supported the prediction after Right.
+
+L1 A9 outlines.accompany_marked_body
+OLD WHY: The measured direction brings the controlled outline closer to the receiving outline at board position (47.5, 17.5), the destination being tested with the marked body.
+WHY: The measured direction of Right can move the outline. The modeled displacement reduces the distance of the matching outline from 20 pixels to 16 pixels. The selection gives the priority to the earlier direction.
+OLD CHECK: Check whether the controlled outline leaves board position (27.5, 17.5) and appears at board position (31.5, 17.5).
+CHECK: null
+OLD OBSERVED: The outline left board position (27.5, 17.5) and appeared at board position (31.5, 17.5).
+OBSERVED: 43 pixels changed. The return supported the prediction after Right.
+
+L1 A10 outlines.accompany_marked_body
+OLD WHY: The measured direction brings the controlled outline closer to the receiving outline at board position (47.5, 17.5), the destination being tested with the marked body.
+WHY: The measured direction of Right can move the outline. The modeled displacement reduces the distance of the matching outline from 16 pixels to 12 pixels. The selection gives the priority to the earlier direction.
+OLD CHECK: Check whether the controlled outline leaves board position (31.5, 17.5) and appears at board position (35.5, 17.5).
+CHECK: null
+OLD OBSERVED: The outline left board position (31.5, 17.5) and appeared at board position (35.5, 17.5).
+OBSERVED: 91 pixels changed. The return supported the prediction after Right.
+
+L1 A11 outlines.accompany_marked_body
+OLD WHY: The measured direction brings the controlled outline closer to the receiving outline at board position (47.5, 17.5), the destination being tested with the marked body.
+WHY: The measured direction of Right can move the outline. The modeled displacement reduces the distance of the matching outline from 12 pixels to 8 pixels. The selection gives the priority to the earlier direction.
+OLD CHECK: Check whether the controlled outline leaves board position (35.5, 17.5) and appears at board position (39.5, 17.5).
+CHECK: null
+OLD OBSERVED: The outline left board position (35.5, 17.5) and appeared at board position (39.5, 17.5).
+OBSERVED: 45 pixels changed. The return supported the prediction after Right.
+
+L1 A12 outlines.test_marker_turn
+OLD WHY: The neighboring body and its separate marker are visible. Test whether this command brings them together.
+WHY: The mark occupies the position outside the moving outline. The marked piece remains beside the controlled outline at pixel (36, 18). Check whether Space reaches the mark at pixel (36, 14).
+OLD CHECK: Check whether the marked body reaches the marker at board position (35, 13).
+CHECK: null
+OLD OBSERVED: The marked body reached the marker at board position (35, 13).
+OBSERVED: 55 pixels changed. The return supported the prediction after Space.
+
+L1 A13 outlines.accompany_marked_body
+OLD WHY: The measured direction brings the controlled outline closer to the receiving outline at board position (47.5, 17.5), the destination being tested with the marked body.
+WHY: The measured direction of Right can move the outline. The modeled displacement reduces the distance of the matching outline from 8 pixels to 4 pixels. The selection gives the priority to the earlier direction.
+OLD CHECK: Check whether the controlled outline leaves board position (39.5, 17.5) and appears at board position (43.5, 17.5).
+CHECK: null
+OLD OBSERVED: The outline left board position (39.5, 17.5) and appeared at board position (43.5, 17.5).
+OBSERVED: 47 pixels changed. The return supported the prediction after Right.
+
+L1 A14 outlines.accompany_marked_body
+OLD WHY: The measured direction brings the controlled outline closer to the receiving outline at board position (47.5, 17.5), the destination being tested with the marked body.
+WHY: The measured direction of Right can move the outline. The modeled displacement reduces the distance of the matching outline from 4 pixels to 0 pixels. The selection gives the priority to the earlier direction.
+OLD CHECK: Check whether the controlled outline leaves board position (43.5, 17.5) and appears at board position (47.5, 17.5).
+CHECK: null
+OLD OBSERVED: The outline left board position (43.5, 17.5) and appeared at board position (47.5, 17.5).
+OBSERVED: 79 pixels changed. The return supported the prediction after Right.
+
+L1 A15 outlines.accompany_marked_body
+OLD WHY: Both outlines are at board position (47.5, 17.5). Reuse the measured direction to move the controlled outline past that point and test whether the marked piece joins its matching outline.
+WHY: The measured direction of Right can move the outline. 2 outlines share the position at pixel (47, 17). Check whether the continuation brings the marked piece into the contact of the matching outline.
+OLD CHECK: Check whether the controlled outline leaves board position (47.5, 17.5) and appears at board position (51.5, 17.5). Look for contact between the marked piece and its matching outline.
+CHECK: null
+OLD OBSERVED: The outline left board position (47.5, 17.5) and appeared at board position (51.5, 17.5). The marked piece and its matching outline now appear as a single connected shape.
+OBSERVED: 50 pixels changed. The return supported the prediction after Right.
+
+L1 A16 outlines.verify_outline_contact
+OLD WHY: The marked piece and matching outline now form one visible shape. This command previously changed the frame when the moving outline fit inside it, so SIC tests what it does at this contact.
+WHY: The marked piece and the matching outline form 1 shape. Space opened the frame. Check whether Space changes the current contact.
+OLD CHECK: Watch for a change at the joined shape and check whether the game advances.
+CHECK: null
+OLD OBSERVED: The marked piece was already joined to the outline. After the command, the animation shows the entire square fill with the outline’s color. The game recorded another completed level.
+OBSERVED: SIC completed level 1.
+
+L2 A17 route_intervention.contain_approach
+OLD WHY: The mark at row 3, column 2 indicates the next position of the piece headed for the outline. The rival’s current square at row 2, column 4 is the first conflict on the near part of that route. SIC approaches its visible square at row 2, column 4 and checks again for a change of position.
+WHY: The orange rival at row 2, column 4 occupies the conflicting square of the projected route of the green marked piece at row 2, column 2 at row 2, column 4. The orange rival lacks the visible mark of the next position. The magenta cursor approaches the square at row 2, column 4 to check whether Space may hold the orange rival.
+OLD CHECK: The cursor should reach row 5, column 6. The piece headed for the outline should advance to row 3, column 2.
+CHECK: Check whether the magenta cursor reaches row 5, column 6. Check whether the green marked piece at row 2, column 2 reaches row 3, column 2.
+OLD OBSERVED: The cursor reached row 5, column 6. The piece headed for the outline moved to its announced square at row 3, column 2. The rival stayed at row 2, column 4. SIC checks the rival’s position again before trying containment.
+OBSERVED: The magenta cursor reached row 5, column 6. The green marked piece reached the marked square at row 3, column 2. The orange rival was at row 2, column 4. The capture of the orange rival requires the new check.
+
+L2 A18 route_intervention.contain_approach
+OLD WHY: SIC continues the interception of the same rival. SIC approaches its visible square at row 2, column 4 and checks again for a change of position.
+WHY: SIC keeps the earlier choice of the orange rival at row 2, column 4. The orange rival lacks the visible mark of the next position. The magenta cursor approaches the square at row 2, column 4 to check whether Space may hold the orange rival.
+OLD CHECK: The cursor should reach row 4, column 6. Check where the piece headed for the outline goes.
+CHECK: Check whether the magenta cursor reaches row 4, column 6. Identify the next position of the green marked piece at row 3, column 2.
+OLD OBSERVED: The cursor reached row 4, column 6. The piece headed for the outline stayed in place. The rival stayed at row 2, column 4. SIC checks the rival’s position again before trying containment.
+OBSERVED: The magenta cursor reached row 4, column 6. The green marked piece at row 3, column 2 stayed in place. The orange rival was at row 2, column 4. The capture of the orange rival requires the new check.
+
+L2 A19 route_intervention.contain_approach
+OLD WHY: SIC continues the interception of the same rival. SIC approaches its visible square at row 2, column 4 and checks again for a change of position.
+WHY: SIC keeps the earlier choice of the orange rival at row 2, column 4. The orange rival lacks the visible mark of the next position. The magenta cursor approaches the square at row 2, column 4 to check whether Space may hold the orange rival.
+OLD CHECK: The cursor should reach row 3, column 6. Check where the piece headed for the outline goes.
+CHECK: Check whether the magenta cursor reaches row 3, column 6. Identify the next position of the green marked piece at row 3, column 2.
+OLD OBSERVED: The cursor reached row 3, column 6. The piece headed for the outline stayed in place. The rival stayed at row 2, column 4. Its marker now points to row 3, column 4. SIC checks the rival’s position again before trying containment.
+OBSERVED: The magenta cursor reached row 3, column 6. The green marked piece at row 3, column 2 stayed in place. The orange rival was at row 2, column 4. The small mark of the orange rival points to row 3, column 4. The capture of the orange rival requires the new check.
+
+L2 A20 route_intervention.contain_approach
+OLD WHY: SIC continues the interception of the same rival. Its announced square at row 3, column 4 is as close to the cursor as the rival or closer.
+WHY: SIC keeps the earlier choice of the orange rival at row 2, column 4. The small mark of the orange rival at row 3, column 4 is the nearest target. The magenta cursor approaches the square at row 3, column 4 to check whether Space may hold the orange rival.
+OLD CHECK: The cursor should reach row 3, column 5. Check where the piece headed for the outline goes.
+CHECK: Check whether the magenta cursor reaches row 3, column 5. Identify the next position of the green marked piece at row 3, column 2.
+OLD OBSERVED: The cursor reached row 3, column 5. The piece headed for the outline stayed in place. The rival moved to row 3, column 4. SIC checks the rival’s position again before trying containment.
+OBSERVED: The magenta cursor reached row 3, column 5. The green marked piece at row 3, column 2 stayed in place. The orange rival was at row 3, column 4. The capture of the orange rival requires the new check. The small mark of the green marked piece points to row 2, column 2.
+
+L2 A21 route_intervention.contain_approach
+OLD WHY: SIC continues the interception of the same rival. SIC approaches its visible square at row 3, column 4 and checks again for a change of position.
+WHY: SIC keeps the earlier choice of the orange rival at row 3, column 4. The orange rival lacks the visible mark of the next position. The magenta cursor approaches the square at row 3, column 4 to check whether Space may hold the orange rival.
+OLD CHECK: The cursor should reach row 3, column 4. The piece headed for the outline should advance to row 2, column 2.
+CHECK: Check whether the magenta cursor reaches row 3, column 4. Check whether the green marked piece at row 3, column 2 reaches row 2, column 2.
+OLD OBSERVED: The cursor reached row 3, column 4. The piece headed for the outline moved to its announced square at row 2, column 2. The rival stayed at row 3, column 4. Its marker now points to row 2, column 4. SIC checks the rival’s position again before trying containment.
+OBSERVED: The magenta cursor reached row 3, column 4. The green marked piece reached the marked square at row 2, column 2. The orange rival was at row 3, column 4. The small mark of the orange rival points to row 2, column 4. The capture of the orange rival requires the new check. The small mark of the green marked piece points to row 2, column 3.
+
+L2 A22 route_intervention.contain_test
+OLD WHY: The cursor now shares a square with the interfering piece. Closing this square tests whether that piece can be held out of the route.
+WHY: The magenta cursor and the orange rival share the square at row 3, column 4, so check whether Space may close the square at row 3, column 4 to hold the orange rival outside the route of the green marked piece at row 2, column 2.
+OLD CHECK: Check whether the rival stays in this square and whether its next-position marker is still visible. The piece headed for the outline should advance to row 2, column 3.
+CHECK: Check whether the orange rival stays at the square at row 3, column 4. Check whether the next mark of the orange rival remains visible. Check whether the green marked piece at row 2, column 2 reaches row 2, column 3.
+OLD OBSERVED: The rival stayed in the target square and no next-position mark was visible. The piece headed for the outline moved to its announced square at row 2, column 3.
+OBSERVED: The magenta cursor at row 3, column 4 stayed in place. The green marked piece reached the marked square at row 2, column 3. The orange rival at row 3, column 4 stayed in place. The next mark of the orange rival was not visible. The small mark of the green marked piece points to row 2, column 4.
+
+L2 A23 route_intervention.divert_approach
+OLD WHY: A side branch appears before the blocked square on the selected route. The cursor can reach it at least as quickly as the wall. Closing the branch first tests whether the marked piece will continue toward the outline.
+WHY: The passage at row 3, column 8 appears before the first wall of the selected route. The approach of the passage at row 3, column 8 requires 4 moves. The approach of the first wall requires 6 moves. The magenta cursor approaches the square at row 3, column 8 to check whether Space may close the square at row 3, column 8 to redirect the green marked piece at row 2, column 3 toward the green matching outline at row 2, column 11.
+OLD CHECK: The cursor should reach row 3, column 5. The piece headed for the outline should advance to row 2, column 4.
+CHECK: Check whether the magenta cursor reaches row 3, column 5. Check whether the green marked piece at row 2, column 3 reaches row 2, column 4.
+OLD OBSERVED: The cursor reached row 3, column 5. The piece headed for the outline moved to its announced square at row 2, column 4.
+OBSERVED: The magenta cursor reached row 3, column 5. The green marked piece reached the marked square at row 2, column 4. The small mark of the green marked piece points to row 2, column 5.
+
+L2 A24 route_intervention.divert_approach
+OLD WHY: A side branch appears before the blocked square on the selected route. The cursor can reach it at least as quickly as the wall. Closing the branch first tests whether the marked piece will continue toward the outline.
+WHY: The passage at row 3, column 8 appears before the first wall of the selected route. The approach of the passage at row 3, column 8 requires 3 moves. The approach of the first wall requires 5 moves. The magenta cursor approaches the square at row 3, column 8 to check whether Space may close the square at row 3, column 8 to redirect the green marked piece at row 2, column 4 toward the green matching outline at row 2, column 11.
+OLD CHECK: The cursor should reach row 3, column 6. The piece headed for the outline should advance to row 2, column 5.
+CHECK: Check whether the magenta cursor reaches row 3, column 6. Check whether the green marked piece at row 2, column 4 reaches row 2, column 5.
+OLD OBSERVED: The cursor reached row 3, column 6. The piece headed for the outline moved to its announced square at row 2, column 5.
+OBSERVED: The magenta cursor reached row 3, column 6. The green marked piece reached the marked square at row 2, column 5. The small mark of the green marked piece points to row 2, column 6.
+
+L2 A25 route_intervention.divert_approach
+OLD WHY: A side branch appears before the blocked square on the selected route. The cursor can reach it at least as quickly as the wall. Closing the branch first tests whether the marked piece will continue toward the outline.
+WHY: The passage at row 3, column 8 appears before the first wall of the selected route. The approach of the passage at row 3, column 8 requires 2 moves. The approach of the first wall requires 4 moves. The magenta cursor approaches the square at row 3, column 8 to check whether Space may close the square at row 3, column 8 to redirect the green marked piece at row 2, column 5 toward the green matching outline at row 2, column 11.
+OLD CHECK: The cursor should reach row 3, column 7. The piece headed for the outline should advance to row 2, column 6.
+CHECK: Check whether the magenta cursor reaches row 3, column 7. Check whether the green marked piece at row 2, column 5 reaches row 2, column 6.
+OLD OBSERVED: The cursor reached row 3, column 7. The piece headed for the outline moved to its announced square at row 2, column 6.
+OBSERVED: The magenta cursor reached row 3, column 7. The green marked piece reached the marked square at row 2, column 6. The small mark of the green marked piece points to row 2, column 7.
+
+L2 A26 route_intervention.divert_approach
+OLD WHY: A side branch appears before the blocked square on the selected route. The cursor can reach it at least as quickly as the wall. Closing the branch first tests whether the marked piece will continue toward the outline.
+WHY: The passage at row 3, column 8 appears before the first wall of the selected route. The approach of the passage at row 3, column 8 requires 1 move. The approach of the first wall requires 3 moves. The magenta cursor approaches the square at row 3, column 8 to check whether Space may close the square at row 3, column 8 to redirect the green marked piece at row 2, column 6 toward the green matching outline at row 2, column 11.
+OLD CHECK: The cursor should reach row 3, column 8. The piece headed for the outline should advance to row 2, column 7.
+CHECK: Check whether the magenta cursor reaches row 3, column 8. Check whether the green marked piece at row 2, column 6 reaches row 2, column 7.
+OLD OBSERVED: The cursor reached row 3, column 8. The piece headed for the outline moved to its announced square at row 2, column 7.
+OBSERVED: The magenta cursor reached row 3, column 8. The green marked piece reached the marked square at row 2, column 7. The small mark of the green marked piece points to row 2, column 8.
+
+L2 A27 route_intervention.divert_test
+OLD WHY: A side branch appears before the blocked square on the selected route. The cursor can reach it at least as quickly as the wall. Closing the branch first tests whether the marked piece will continue toward the outline.
+WHY: The passage at row 3, column 8 appears before the first wall of the selected route. The approach of the passage at row 3, column 8 requires 0 moves. The approach of the first wall requires 2 moves. Check whether Space may close the square at row 3, column 8 to redirect the green marked piece at row 2, column 7 toward the green matching outline at row 2, column 11.
+OLD CHECK: Check whether the selected square becomes a wall. The piece headed for the outline should advance to row 2, column 8.
+CHECK: Check whether the square at row 3, column 8 is closed. Check whether the green marked piece at row 2, column 7 reaches row 2, column 8.
+OLD OBSERVED: The target changed to a wall. The piece headed for the outline moved to its announced square at row 2, column 8.
+OBSERVED: The magenta cursor at row 3, column 8 stayed in place. The green marked piece reached the marked square at row 2, column 8. The passage at row 3, column 8 closed.
+
+L2 A28 route_intervention.open_approach
+OLD WHY: SIC compares corridors to the outline, favoring the visible rail and routes with fewer walls. The first wall on the selected corridor is at row 2, column 9.
+WHY: The gray wall at row 2, column 9 is the first wall of the selected route of the green marked piece at row 2, column 8. SIC minimizes the cost of the route of the green matching outline at row 2, column 11. The walls and the steps at the unmarked squares increase the cost of the route. The repeated visits increase the same cost. The magenta cursor approaches the gray wall at row 2, column 9 to test the opening of the gray wall at row 2, column 9.
+OLD CHECK: The cursor should reach row 2, column 8. Check where the piece headed for the outline goes.
+CHECK: Check whether the magenta cursor reaches row 2, column 8. Identify the next position of the green marked piece at row 2, column 8.
+OLD OBSERVED: The cursor reached row 2, column 8. The wall at row 2, column 9 is still closed. Opening it is the next test. The piece headed for the outline stayed in place.
+OBSERVED: The magenta cursor reached row 2, column 8. The green marked piece at row 2, column 8 stayed in place. The gray wall at row 2, column 9 remains closed.
+
+L2 A29 route_intervention.open_approach
+OLD WHY: SIC compares corridors to the outline, favoring the visible rail and routes with fewer walls. The first wall on the selected corridor is at row 2, column 9.
+WHY: The gray wall at row 2, column 9 is the first wall of the selected route of the green marked piece at row 2, column 8. SIC minimizes the cost of the route of the green matching outline at row 2, column 11. The walls and the steps at the unmarked squares increase the cost of the route. The repeated visits increase the same cost. The magenta cursor approaches the gray wall at row 2, column 9 to test the opening of the gray wall at row 2, column 9.
+OLD CHECK: The cursor should reach row 2, column 9. Check where the piece headed for the outline goes.
+CHECK: Check whether the magenta cursor reaches row 2, column 9. Identify the next position of the green marked piece at row 2, column 8.
+OLD OBSERVED: The cursor reached row 2, column 9. The wall on that square is still closed. Opening it is the next test. The piece headed for the outline stayed in place.
+OBSERVED: The magenta cursor reached row 2, column 9. The green marked piece at row 2, column 8 stayed in place. The gray wall at row 2, column 9 remains closed.
+
+L2 A30 route_intervention.open_test
+OLD WHY: SIC compares corridors to the outline, favoring the visible rail and routes with fewer walls. The first wall on the selected corridor is at row 2, column 9.
+WHY: The gray wall at row 2, column 9 is the first wall of the selected route of the green marked piece at row 2, column 8. SIC minimizes the cost of the route of the green matching outline at row 2, column 11. The walls and the steps at the unmarked squares increase the cost of the route. The repeated visits increase the same cost. Check whether Space may open the gray wall at row 2, column 9 to free the route of the green marked piece at row 2, column 8.
+OLD CHECK: Check whether the selected wall opens. Check where the piece headed for the outline goes.
+CHECK: Check whether the square at row 2, column 9 is open. Identify the next position of the green marked piece at row 2, column 8.
+OLD OBSERVED: The target changed from a wall to an open square. The piece headed for the outline stayed in place.
+OBSERVED: The magenta cursor at row 2, column 9 stayed in place. The green marked piece at row 2, column 8 stayed in place. The passage at row 2, column 9 opened. The small mark of the green marked piece points to row 2, column 9.
+
+L2 A31 route_intervention.accompany_approach
+OLD WHY: This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free. The announced move can proceed.
+WHY: The selected move avoids the green marked piece at row 2, column 8 and the marked square at row 2, column 9. The square at row 2, column 10 minimizes the distance of the green matching outline at row 2, column 11 among 3 eligible squares.
+OLD CHECK: The cursor should reach row 2, column 10. The piece headed for the outline should advance to row 2, column 9.
+CHECK: Check whether the magenta cursor reaches row 2, column 10. Check whether the green marked piece at row 2, column 8 reaches row 2, column 9.
+OLD OBSERVED: The cursor reached row 2, column 10. The piece headed for the outline moved to its announced square at row 2, column 9.
+OBSERVED: The magenta cursor reached row 2, column 10. The green marked piece reached the marked square at row 2, column 9. The small mark of the green marked piece points to row 2, column 10.
+
+L2 A32 route_intervention.accompany_approach
+OLD WHY: This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free. The announced move can proceed.
+WHY: The selected move avoids the green marked piece at row 2, column 9 and the marked square at row 2, column 10. The square at row 2, column 11 minimizes the distance of the green matching outline at row 2, column 11 among 3 eligible squares.
+OLD CHECK: The cursor should reach row 2, column 11. The piece headed for the outline should advance to row 2, column 10.
+CHECK: Check whether the magenta cursor reaches row 2, column 11. Check whether the green marked piece at row 2, column 9 reaches row 2, column 10.
+OLD OBSERVED: The cursor reached row 2, column 11. The piece headed for the outline moved to its announced square at row 2, column 10.
+OBSERVED: The magenta cursor reached row 2, column 11. The green marked piece reached the marked square at row 2, column 10. The small mark of the green marked piece points to row 2, column 11.
+
+L2 A33 route_intervention.accompany_approach
+OLD WHY: This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free. Another square is equally close, so SIC uses the first eligible direction in its usual order.
+WHY: The selected move avoids the green marked piece at row 2, column 10 and the marked square at row 2, column 11. The square at row 1, column 11 minimizes the distance of the green matching outline at row 2, column 11 among 3 eligible squares. The order of the directions resolves the tie.
+OLD CHECK: The cursor should reach row 1, column 11. The piece headed for the outline should advance to row 2, column 11.
+CHECK: Check whether the magenta cursor reaches row 1, column 11. Check whether the green marked piece at row 2, column 10 reaches row 2, column 11.
+OLD OBSERVED: The animation shows the marked piece leave its last square and appear inside the matching outline. The game recorded another completed level.
+OBSERVED: The green marked piece left row 2, column 10. The green marked piece appeared in the green matching outline at row 2, column 11. Level 2 is complete.
+
+L3 A34 route_intervention.open_approach
+OLD WHY: The wall at row 2, column 5 blocks the marked piece’s observed heading. The rival markers leave the nearby route clear, so SIC attempts to open the way.
+WHY: The gray wall at row 2, column 5 blocks the observed heading of the green marked piece at row 2, column 2. The marks of the rivals do not occupy 2 first squares at the selected route. The magenta cursor approaches the gray wall at row 2, column 5 to test the opening of the gray wall at row 2, column 5.
+OLD CHECK: The cursor should reach row 5, column 6. The piece headed for the outline should advance to row 2, column 3.
+CHECK: Check whether the magenta cursor reaches row 5, column 6. Check whether the green marked piece at row 2, column 2 reaches row 2, column 3.
+OLD OBSERVED: The cursor reached row 5, column 6. The wall at row 2, column 5 is still closed. Opening it is the next test. The piece headed for the outline moved to its announced square at row 2, column 3.
+OBSERVED: The magenta cursor reached row 5, column 6. The green marked piece reached the marked square at row 2, column 3. The gray wall at row 2, column 5 remains closed. The small mark of the green marked piece points to row 2, column 4.
+
+L3 A35 route_intervention.open_approach
+OLD WHY: The wall at row 2, column 5 blocks the marked piece’s observed heading. The rival markers leave the nearby route clear, so SIC attempts to open the way.
+WHY: The gray wall at row 2, column 5 blocks the observed heading of the green marked piece at row 2, column 3. The marks of the rivals do not occupy 2 first squares at the selected route. The magenta cursor approaches the gray wall at row 2, column 5 to test the opening of the gray wall at row 2, column 5.
+OLD CHECK: The cursor should reach row 4, column 6. The piece headed for the outline should advance to row 2, column 4.
+CHECK: Check whether the magenta cursor reaches row 4, column 6. Check whether the green marked piece at row 2, column 3 reaches row 2, column 4.
+OLD OBSERVED: The cursor reached row 4, column 6. The wall at row 2, column 5 is still closed. Opening it is the next test. The piece headed for the outline moved to its announced square at row 2, column 4.
+OBSERVED: The magenta cursor reached row 4, column 6. The green marked piece reached the marked square at row 2, column 4. The gray wall at row 2, column 5 remains closed.
+
+L3 A36 route_intervention.open_approach
+OLD WHY: The wall at row 2, column 5 blocks the marked piece’s observed heading. The rival markers leave the nearby route clear, so SIC attempts to open the way.
+WHY: The gray wall at row 2, column 5 blocks the observed heading of the green marked piece at row 2, column 4. The marks of the rivals do not occupy 2 first squares at the selected route. The magenta cursor approaches the gray wall at row 2, column 5 to test the opening of the gray wall at row 2, column 5.
+OLD CHECK: The cursor should reach row 3, column 6. The piece headed for the outline should stay in place.
+CHECK: Check whether the magenta cursor reaches row 3, column 6. Check whether the green marked piece at row 2, column 4 stays in place.
+OLD OBSERVED: The cursor reached row 3, column 6. The wall at row 2, column 5 is still closed. Opening it is the next test. The piece headed for the outline stayed in place.
+OBSERVED: The magenta cursor reached row 3, column 6. The green marked piece at row 2, column 4 stayed in place. The gray wall at row 2, column 5 remains closed.
+
+L3 A37 route_intervention.open_continue
+OLD WHY: The wall at row 2, column 5 blocks the marked piece’s observed heading. The rival markers leave the nearby route clear, so SIC attempts to open the way.
+WHY: The return of action 36 supported the prediction. The gray wall at row 2, column 5 remains closed. The magenta cursor at row 3, column 6 approaches the gray wall at row 2, column 5 to prepare the opening of the gray wall at row 2, column 5.
+OLD CHECK: The cursor should reach row 2, column 6. The piece headed for the outline should stay in place.
+CHECK: Check whether the magenta cursor reaches row 2, column 6. Check whether the green marked piece at row 2, column 4 stays in place.
+OLD OBSERVED: The cursor reached row 2, column 6. The wall at row 2, column 5 is still closed. Opening it is the next test. The piece headed for the outline stayed in place.
+OBSERVED: The magenta cursor reached row 2, column 6. The green marked piece at row 2, column 4 stayed in place. The gray wall at row 2, column 5 remains closed.
+
+L3 A38 route_intervention.open_continue
+OLD WHY: The wall at row 2, column 5 blocks the marked piece’s observed heading. The rival markers leave the nearby route clear, so SIC attempts to open the way.
+WHY: The return of action 37 supported the prediction. The gray wall at row 2, column 5 remains closed. The magenta cursor at row 2, column 6 approaches the gray wall at row 2, column 5 to prepare the opening of the gray wall at row 2, column 5.
+OLD CHECK: The cursor should reach row 2, column 5. The piece headed for the outline should stay in place.
+CHECK: Check whether the magenta cursor reaches row 2, column 5. Check whether the green marked piece at row 2, column 4 stays in place.
+OLD OBSERVED: The cursor reached row 2, column 5. The wall on that square is still closed. Opening it is the next test. The piece headed for the outline stayed in place.
+OBSERVED: The magenta cursor reached row 2, column 5. The green marked piece at row 2, column 4 stayed in place. The gray wall at row 2, column 5 remains closed.
+
+L3 A39 route_intervention.open_test
+OLD WHY: The wall at row 2, column 5 blocks the marked piece’s observed heading. The rival markers leave the nearby route clear, so SIC attempts to open the way.
+WHY: The return of action 38 supported the prediction. The gray wall at row 2, column 5 remains closed. The magenta cursor occupies the square at row 2, column 5, so check whether Space opens the gray wall at row 2, column 5.
+OLD CHECK: Check whether the selected wall opens. Check where the piece headed for the outline goes.
+CHECK: Check whether the square at row 2, column 5 is open. Identify the next position of the green marked piece at row 2, column 4.
+OLD OBSERVED: The target changed from a wall to an open square. The piece headed for the outline stayed in place.
+OBSERVED: The magenta cursor at row 2, column 5 stayed in place. The green marked piece at row 2, column 4 stayed in place. The passage at row 2, column 5 opened. The small mark of the green marked piece points to row 2, column 5.
+
+L3 A40 route_intervention.shield_approach
+OLD WHY: The model lets the interfering piece enter the corridor here 5 turns before the marked piece passes. The cursor can reach the entrance in 7 moves in time to close it.
+WHY: The model predicts that the brown rival enters the passage at row 5, column 9 before the green marked piece at row 2, column 4 over 5 turns. The magenta cursor can reach the passage at row 5, column 9 within 7 moves. The magenta cursor approaches the square at row 5, column 9 to check whether Space may close the square at row 5, column 9 to block the entry of the brown rival.
+OLD CHECK: The cursor should reach row 3, column 5. The piece headed for the outline should advance to row 2, column 5.
+CHECK: Check whether the magenta cursor reaches row 3, column 5. Check whether the green marked piece at row 2, column 4 reaches row 2, column 5.
+OLD OBSERVED: The cursor reached row 3, column 5. The piece headed for the outline moved to its announced square at row 2, column 5.
+OBSERVED: The magenta cursor reached row 3, column 5. The green marked piece reached the marked square at row 2, column 5. The small mark of the green marked piece points to row 3, column 5.
+
+L3 A41 route_intervention.shield_approach
+OLD WHY: The side entrance chosen earlier is still open. SIC keeps the plan to close it while the rival remains visible.
+WHY: The passage at row 5, column 9 remains open beside the brown rival at row 2, column 8. The magenta cursor approaches the square at row 5, column 9 to check whether Space may close the square at row 5, column 9 to block the entry of the brown rival.
+OLD CHECK: The cursor should reach row 4, column 5. The piece headed for the outline should advance to row 3, column 5.
+CHECK: Check whether the magenta cursor reaches row 4, column 5. Check whether the green marked piece at row 2, column 5 reaches row 3, column 5.
+OLD OBSERVED: The cursor reached row 4, column 5. The piece headed for the outline moved to its announced square at row 3, column 5.
+OBSERVED: The magenta cursor reached row 4, column 5. The green marked piece reached the marked square at row 3, column 5. The small mark of the green marked piece points to row 4, column 5.
+
+L3 A42 route_intervention.shield_approach
+OLD WHY: The side entrance chosen earlier is still open. SIC keeps the plan to close it while the rival remains visible.
+WHY: The passage at row 5, column 9 remains open beside the brown rival at row 2, column 8. The magenta cursor approaches the square at row 5, column 9 to check whether Space may close the square at row 5, column 9 to block the entry of the brown rival.
+OLD CHECK: The cursor should reach row 5, column 5. The piece headed for the outline should advance to row 4, column 5.
+CHECK: Check whether the magenta cursor reaches row 5, column 5. Check whether the green marked piece at row 3, column 5 reaches row 4, column 5.
+OLD OBSERVED: The cursor reached row 5, column 5. The piece headed for the outline moved to its announced square at row 4, column 5.
+OBSERVED: The magenta cursor reached row 5, column 5. The green marked piece reached the marked square at row 4, column 5. The small mark of the green marked piece points to row 5, column 5.
+
+L3 A43 route_intervention.shield_approach
+OLD WHY: The side entrance chosen earlier is still open. SIC keeps the plan to close it while the rival remains visible.
+WHY: The passage at row 5, column 9 remains open beside the brown rival at row 3, column 8. The magenta cursor approaches the square at row 5, column 9 to check whether Space may close the square at row 5, column 9 to block the entry of the brown rival.
+OLD CHECK: The cursor should reach row 5, column 6. The piece headed for the outline should advance to row 5, column 5.
+CHECK: Check whether the magenta cursor reaches row 5, column 6. Check whether the green marked piece at row 4, column 5 reaches row 5, column 5.
+OLD OBSERVED: The cursor reached row 5, column 6. The piece headed for the outline moved to its announced square at row 5, column 5.
+OBSERVED: The magenta cursor reached row 5, column 6. The green marked piece reached the marked square at row 5, column 5. The small mark of the green marked piece points to row 5, column 6.
+
+L3 A44 route_intervention.shield_approach
+OLD WHY: The side entrance chosen earlier is still open. SIC keeps the plan to close it while the rival remains visible.
+WHY: The passage at row 5, column 9 remains open beside the brown rival at row 3, column 8. The magenta cursor approaches the square at row 5, column 9 to check whether Space may close the square at row 5, column 9 to block the entry of the brown rival.
+OLD CHECK: The cursor should reach row 5, column 7. The piece headed for the outline should advance to row 5, column 6.
+CHECK: Check whether the magenta cursor reaches row 5, column 7. Check whether the green marked piece at row 5, column 5 reaches row 5, column 6.
+OLD OBSERVED: The cursor reached row 5, column 7. The piece headed for the outline moved to its announced square at row 5, column 6.
+OBSERVED: The magenta cursor reached row 5, column 7. The green marked piece reached the marked square at row 5, column 6. The small mark of the green marked piece points to row 6, column 6.
+
+L3 A45 route_intervention.shield_approach
+OLD WHY: The side entrance chosen earlier is still open. SIC keeps the plan to close it while the rival remains visible.
+WHY: The passage at row 5, column 9 remains open beside the brown rival at row 3, column 9. The magenta cursor approaches the square at row 5, column 9 to check whether Space may close the square at row 5, column 9 to block the entry of the brown rival.
+OLD CHECK: The cursor should reach row 5, column 8. The piece headed for the outline should advance to row 6, column 6.
+CHECK: Check whether the magenta cursor reaches row 5, column 8. Check whether the green marked piece at row 5, column 6 reaches row 6, column 6.
+OLD OBSERVED: The cursor reached row 5, column 8. The piece headed for the outline moved to its announced square at row 6, column 6.
+OBSERVED: The magenta cursor reached row 5, column 8. The green marked piece reached the marked square at row 6, column 6. The small mark of the green marked piece points to row 6, column 7.
+
+L3 A46 route_intervention.shield_approach
+OLD WHY: The side entrance chosen earlier is still open. SIC keeps the plan to close it while the rival remains visible.
+WHY: The passage at row 5, column 9 remains open beside the brown rival at row 3, column 9. The magenta cursor approaches the square at row 5, column 9 to check whether Space may close the square at row 5, column 9 to block the entry of the brown rival.
+OLD CHECK: The cursor should reach row 5, column 9. The piece headed for the outline should advance to row 6, column 7.
+CHECK: Check whether the magenta cursor reaches row 5, column 9. Check whether the green marked piece at row 6, column 6 reaches row 6, column 7.
+OLD OBSERVED: The cursor reached row 5, column 9. The piece headed for the outline moved to its announced square at row 6, column 7.
+OBSERVED: The magenta cursor reached row 5, column 9. The green marked piece reached the marked square at row 6, column 7. The small mark of the green marked piece points to row 6, column 8.
+
+L3 A47 route_intervention.shield_test
+OLD WHY: The side entrance chosen earlier is still open. SIC keeps the plan to close it while the rival remains visible.
+WHY: The passage at row 5, column 9 remains open beside the brown rival at row 4, column 9. Check whether Space may close the square at row 5, column 9 to block the entry of the brown rival.
+OLD CHECK: Check whether the selected square becomes a wall. The piece headed for the outline should advance to row 6, column 8.
+CHECK: Check whether the square at row 5, column 9 is closed. Check whether the green marked piece at row 6, column 7 reaches row 6, column 8.
+OLD OBSERVED: The target changed to a wall. The piece headed for the outline moved to its announced square at row 6, column 8.
+OBSERVED: The magenta cursor at row 5, column 9 stayed in place. The green marked piece reached the marked square at row 6, column 8. The passage at row 5, column 9 closed. The small mark of the green marked piece points to row 5, column 8.
+
+L3 A48 route_intervention.accompany_approach
+OLD WHY: This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free. Another square is equally close, so SIC uses the first eligible direction in its usual order.
+WHY: The selected move avoids the green marked piece at row 6, column 8 and the marked square at row 5, column 8. The square at row 6, column 9 minimizes the distance of the green matching outline at row 8, column 11 among 3 eligible squares. The order of the directions resolves the tie.
+OLD CHECK: The cursor should reach row 6, column 9. The piece headed for the outline should advance to row 5, column 8.
+CHECK: Check whether the magenta cursor reaches row 6, column 9. Check whether the green marked piece at row 6, column 8 reaches row 5, column 8.
+OLD OBSERVED: The cursor reached row 6, column 9. The piece headed for the outline moved to its announced square at row 5, column 8.
+OBSERVED: The magenta cursor reached row 6, column 9. The green marked piece reached the marked square at row 5, column 8. The small mark of the green marked piece points to row 6, column 8.
+
+L3 A49 route_intervention.accompany_approach
+OLD WHY: This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free. Another square is equally close, so SIC uses the first eligible direction in its usual order.
+WHY: The selected move avoids the green marked piece at row 5, column 8 and the marked square at row 6, column 8. The square at row 7, column 9 minimizes the distance of the green matching outline at row 8, column 11 among 3 eligible squares. The order of the directions resolves the tie.
+OLD CHECK: The cursor should reach row 7, column 9. The piece headed for the outline should advance to row 6, column 8.
+CHECK: Check whether the magenta cursor reaches row 7, column 9. Check whether the green marked piece at row 5, column 8 reaches row 6, column 8.
+OLD OBSERVED: The cursor reached row 7, column 9. The piece headed for the outline moved to its announced square at row 6, column 8.
+OBSERVED: The magenta cursor reached row 7, column 9. The green marked piece reached the marked square at row 6, column 8. The small mark of the green marked piece points to row 6, column 9.
+
+L3 A50 route_intervention.accompany_approach
+OLD WHY: This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free. Another square is equally close, so SIC uses the first eligible direction in its usual order.
+WHY: The selected move avoids the green marked piece at row 6, column 8 and the marked square at row 6, column 9. The square at row 8, column 9 minimizes the distance of the green matching outline at row 8, column 11 among 3 eligible squares. The order of the directions resolves the tie.
+OLD CHECK: The cursor should reach row 8, column 9. The piece headed for the outline should advance to row 6, column 9.
+CHECK: Check whether the magenta cursor reaches row 8, column 9. Check whether the green marked piece at row 6, column 8 reaches row 6, column 9.
+OLD OBSERVED: The cursor reached row 8, column 9. The piece headed for the outline moved to its announced square at row 6, column 9.
+OBSERVED: The magenta cursor reached row 8, column 9. The green marked piece reached the marked square at row 6, column 9. The small mark of the green marked piece points to row 7, column 9.
+
+L3 A51 route_intervention.accompany_approach
+OLD WHY: This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free. The announced move can proceed.
+WHY: The selected move avoids the green marked piece at row 6, column 9 and the marked square at row 7, column 9. The square at row 8, column 10 minimizes the distance of the green matching outline at row 8, column 11 among 3 eligible squares.
+OLD CHECK: The cursor should reach row 8, column 10. The piece headed for the outline should advance to row 7, column 9.
+CHECK: Check whether the magenta cursor reaches row 8, column 10. Check whether the green marked piece at row 6, column 9 reaches row 7, column 9.
+OLD OBSERVED: The cursor reached row 8, column 10. The piece headed for the outline moved to its announced square at row 7, column 9.
+OBSERVED: The magenta cursor reached row 8, column 10. The green marked piece reached the marked square at row 7, column 9. The small mark of the green marked piece points to row 8, column 9.
+
+L3 A52 route_intervention.accompany_approach
+OLD WHY: This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free. The announced move can proceed.
+WHY: The selected move avoids the green marked piece at row 7, column 9 and the marked square at row 8, column 9. The square at row 8, column 11 minimizes the distance of the green matching outline at row 8, column 11 among 3 eligible squares.
+OLD CHECK: The cursor should reach row 8, column 11. The piece headed for the outline should advance to row 8, column 9.
+CHECK: Check whether the magenta cursor reaches row 8, column 11. Check whether the green marked piece at row 7, column 9 reaches row 8, column 9.
+OLD OBSERVED: The cursor reached row 8, column 11. The piece headed for the outline moved to its announced square at row 8, column 9.
+OBSERVED: The magenta cursor reached row 8, column 11. The green marked piece reached the marked square at row 8, column 9. The small mark of the green marked piece points to row 8, column 10.
+
+L3 A53 route_intervention.accompany_approach
+OLD WHY: This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free. Another square is equally close, so SIC uses the first eligible direction in its usual order.
+WHY: The selected move avoids the green marked piece at row 8, column 9 and the marked square at row 8, column 10. The square at row 7, column 11 minimizes the distance of the green matching outline at row 8, column 11 among 3 eligible squares. The order of the directions resolves the tie.
+OLD CHECK: The cursor should reach row 7, column 11. The piece headed for the outline should advance to row 8, column 10.
+CHECK: Check whether the magenta cursor reaches row 7, column 11. Check whether the green marked piece at row 8, column 9 reaches row 8, column 10.
+OLD OBSERVED: The cursor reached row 7, column 11. The piece headed for the outline moved to its announced square at row 8, column 10.
+OBSERVED: The magenta cursor reached row 7, column 11. The green marked piece reached the marked square at row 8, column 10. The small mark of the green marked piece points to row 8, column 11.
+
+L3 A54 route_intervention.accompany_approach
+OLD WHY: This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free. Another square is equally close, so SIC uses the first eligible direction in its usual order.
+WHY: The selected move avoids the green marked piece at row 8, column 10 and the marked square at row 8, column 11. The square at row 6, column 11 minimizes the distance of the green matching outline at row 8, column 11 among 3 eligible squares. The order of the directions resolves the tie.
+OLD CHECK: The cursor should reach row 6, column 11. The piece headed for the outline should advance to row 8, column 11.
+CHECK: Check whether the magenta cursor reaches row 6, column 11. Check whether the green marked piece at row 8, column 10 reaches row 8, column 11.
+OLD OBSERVED: The animation shows the marked piece leave its last square and appear inside the matching outline. The game recorded another completed level.
+OBSERVED: The green marked piece left row 8, column 10. The green marked piece appeared in the green matching outline at row 8, column 11. Level 3 is complete.
+
+L4 A55 route_intervention.accompany_approach
+OLD WHY: This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free. Another square is equally close, so SIC uses the first eligible direction in its usual order.
+WHY: The selected move avoids the green marked piece at row 2, column 2 and the marked square at row 2, column 3. The square at row 7, column 6 minimizes the distance of the green matching outline at row 8, column 10 among 4 eligible squares. The order of the directions resolves the tie.
+OLD CHECK: The cursor should reach row 7, column 6. The piece headed for the outline should advance to row 2, column 3.
+CHECK: Check whether the magenta cursor reaches row 7, column 6. Check whether the green marked piece at row 2, column 2 reaches row 2, column 3.
+OLD OBSERVED: The cursor reached row 7, column 6. The piece headed for the outline moved to its announced square at row 2, column 3.
+OBSERVED: The magenta cursor reached row 7, column 6. The green marked piece reached the marked square at row 2, column 3. The small mark of the green marked piece points to row 2, column 4.
+
+L4 A56 route_intervention.open_approach
+OLD WHY: The wall at row 2, column 6 blocks the marked piece’s observed heading. The rival markers leave the nearby route clear, so SIC attempts to open the way.
+WHY: The gray wall at row 2, column 6 blocks the observed heading of the green marked piece at row 2, column 3. The marks of the rivals do not occupy 2 first squares at the selected route. The magenta cursor approaches the gray wall at row 2, column 6 to test the opening of the gray wall at row 2, column 6.
+OLD CHECK: The cursor should reach row 6, column 6. The piece headed for the outline should advance to row 2, column 4.
+CHECK: Check whether the magenta cursor reaches row 6, column 6. Check whether the green marked piece at row 2, column 3 reaches row 2, column 4.
+OLD OBSERVED: The cursor reached row 6, column 6. The wall at row 2, column 6 is still closed. Opening it is the next test. The piece headed for the outline moved to its announced square at row 2, column 4.
+OBSERVED: The magenta cursor reached row 6, column 6. The green marked piece reached the marked square at row 2, column 4. The gray wall at row 2, column 6 remains closed. The small mark of the green marked piece points to row 2, column 5.
+
+L4 A57 route_intervention.open_approach
+OLD WHY: The wall at row 2, column 6 blocks the marked piece’s observed heading. The rival markers leave the nearby route clear, so SIC attempts to open the way.
+WHY: The gray wall at row 2, column 6 blocks the observed heading of the green marked piece at row 2, column 4. The marks of the rivals do not occupy 2 first squares at the selected route. The magenta cursor approaches the gray wall at row 2, column 6 to test the opening of the gray wall at row 2, column 6.
+OLD CHECK: The cursor should reach row 5, column 6. The piece headed for the outline should advance to row 2, column 5.
+CHECK: Check whether the magenta cursor reaches row 5, column 6. Check whether the green marked piece at row 2, column 4 reaches row 2, column 5.
+OLD OBSERVED: The cursor reached row 5, column 6. The wall at row 2, column 6 is still closed. Opening it is the next test. The piece headed for the outline moved to its announced square at row 2, column 5.
+OBSERVED: The magenta cursor reached row 5, column 6. The green marked piece reached the marked square at row 2, column 5. The gray wall at row 2, column 6 remains closed. The small mark of the green marked piece points to row 3, column 5.
+
+L4 A58 route_intervention.open_approach
+OLD WHY: The wall at row 4, column 5 blocks the marked piece’s observed heading. The rival markers leave the nearby route clear, so SIC attempts to open the way.
+WHY: The gray wall at row 4, column 5 blocks the observed heading of the green marked piece at row 2, column 5. The marks of the rivals do not occupy 2 first squares at the selected route. The magenta cursor approaches the gray wall at row 4, column 5 to test the opening of the gray wall at row 4, column 5.
+OLD CHECK: The cursor should reach row 4, column 6. The piece headed for the outline should advance to row 3, column 5.
+CHECK: Check whether the magenta cursor reaches row 4, column 6. Check whether the green marked piece at row 2, column 5 reaches row 3, column 5.
+OLD OBSERVED: The cursor reached row 4, column 6. The wall at row 4, column 5 is still closed. Opening it is the next test. The piece headed for the outline moved to its announced square at row 3, column 5.
+OBSERVED: The magenta cursor reached row 4, column 6. The green marked piece reached the marked square at row 3, column 5. The gray wall at row 4, column 5 remains closed. The small mark of the green marked piece points to row 3, column 6.
+
+L4 A59 route_intervention.accompany_approach
+OLD WHY: This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free. Another square is equally close, so SIC uses the first eligible direction in its usual order.
+WHY: The selected move avoids the green marked piece at row 3, column 5 and the marked square at row 3, column 6. The square at row 5, column 6 minimizes the distance of the green matching outline at row 8, column 10 among 3 eligible squares. The order of the directions resolves the tie.
+OLD CHECK: The cursor should reach row 5, column 6. The piece headed for the outline should advance to row 3, column 6.
+CHECK: Check whether the magenta cursor reaches row 5, column 6. Check whether the green marked piece at row 3, column 5 reaches row 3, column 6.
+OLD OBSERVED: The cursor reached row 5, column 6. The piece headed for the outline moved to its announced square at row 3, column 6.
+OBSERVED: The magenta cursor reached row 5, column 6. The green marked piece reached the marked square at row 3, column 6. The small mark of the green marked piece points to row 3, column 7.
+
+L4 A60 route_intervention.accompany_approach
+OLD WHY: This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free. Another square is equally close, so SIC uses the first eligible direction in its usual order.
+WHY: The selected move avoids the green marked piece at row 3, column 6 and the marked square at row 3, column 7. The square at row 6, column 6 minimizes the distance of the green matching outline at row 8, column 10 among 4 eligible squares. The order of the directions resolves the tie.
+OLD CHECK: The cursor should reach row 6, column 6. The piece headed for the outline should advance to row 3, column 7.
+CHECK: Check whether the magenta cursor reaches row 6, column 6. Check whether the green marked piece at row 3, column 6 reaches row 3, column 7.
+OLD OBSERVED: The cursor reached row 6, column 6. The piece headed for the outline moved to its announced square at row 3, column 7.
+OBSERVED: The magenta cursor reached row 6, column 6. The green marked piece reached the marked square at row 3, column 7. The small mark of the green marked piece points to row 2, column 7.
+
+L4 A61 route_intervention.accompany_approach
+OLD WHY: This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free. Another square is equally close, so SIC uses the first eligible direction in its usual order.
+WHY: The selected move avoids the green marked piece at row 3, column 7 and the marked square at row 2, column 7. The square at row 7, column 6 minimizes the distance of the green matching outline at row 8, column 10 among 4 eligible squares. The order of the directions resolves the tie.
+OLD CHECK: The cursor should reach row 7, column 6. The piece headed for the outline should advance to row 2, column 7.
+CHECK: Check whether the magenta cursor reaches row 7, column 6. Check whether the green marked piece at row 3, column 7 reaches row 2, column 7.
+OLD OBSERVED: The cursor reached row 7, column 6. The piece headed for the outline moved to its announced square at row 2, column 7.
+OBSERVED: The magenta cursor reached row 7, column 6. The green marked piece reached the marked square at row 2, column 7. The small mark of the green marked piece points to row 2, column 8.
+
+L4 A62 route_intervention.accompany_approach
+OLD WHY: This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free. Another square is equally close, so SIC uses the first eligible direction in its usual order.
+WHY: The selected move avoids the green marked piece at row 2, column 7 and the marked square at row 2, column 8. The square at row 8, column 6 minimizes the distance of the green matching outline at row 8, column 10 among 4 eligible squares. The order of the directions resolves the tie.
+OLD CHECK: The cursor should reach row 8, column 6. The piece headed for the outline should advance to row 2, column 8.
+CHECK: Check whether the magenta cursor reaches row 8, column 6. Check whether the green marked piece at row 2, column 7 reaches row 2, column 8.
+OLD OBSERVED: The cursor reached row 8, column 6. The piece headed for the outline moved to its announced square at row 2, column 8.
+OBSERVED: The magenta cursor reached row 8, column 6. The green marked piece reached the marked square at row 2, column 8. The small mark of the green marked piece points to row 2, column 9.
+
+L4 A63 route_intervention.accompany_approach
+OLD WHY: This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free. The announced move can proceed.
+WHY: The selected move avoids the green marked piece at row 2, column 8 and the marked square at row 2, column 9. The square at row 8, column 7 minimizes the distance of the green matching outline at row 8, column 10 among 4 eligible squares.
+OLD CHECK: The cursor should reach row 8, column 7. The piece headed for the outline should advance to row 2, column 9.
+CHECK: Check whether the magenta cursor reaches row 8, column 7. Check whether the green marked piece at row 2, column 8 reaches row 2, column 9.
+OLD OBSERVED: The cursor reached row 8, column 7. The piece headed for the outline moved to its announced square at row 2, column 9.
+OBSERVED: The magenta cursor reached row 8, column 7. The green marked piece reached the marked square at row 2, column 9. The small mark of the green marked piece points to row 2, column 10.
+
+L4 A64 route_intervention.contain_approach
+OLD WHY: The mark at row 2, column 10 indicates the next position of the piece headed for the outline. The rival’s next-position mark at row 5, column 9 is the first conflict on the near part of that route. Its current square at row 6, column 9 is the closer interception point.
+WHY: The small mark of the yellow rival at row 5, column 9 occupies the conflicting square of the projected route of the green marked piece at row 2, column 9 at row 5, column 9. The yellow rival at row 6, column 9 is the nearest target. The magenta cursor approaches the square at row 6, column 9 to check whether Space may hold the yellow rival.
+OLD CHECK: The cursor should reach row 7, column 7. The piece headed for the outline should advance to row 2, column 10.
+CHECK: Check whether the magenta cursor reaches row 7, column 7. Check whether the green marked piece at row 2, column 9 reaches row 2, column 10.
+OLD OBSERVED: The cursor reached row 7, column 7. The piece headed for the outline moved to its announced square at row 2, column 10. The rival moved to row 5, column 9. SIC checks the rival’s position again before trying containment.
+OBSERVED: The magenta cursor reached row 7, column 7. The green marked piece reached the marked square at row 2, column 10. The yellow rival was at row 5, column 9. The capture of the yellow rival requires the new check. The small mark of the green marked piece points to row 3, column 10.
+
+L4 A65 route_intervention.open_approach
+OLD WHY: The wall at row 4, column 10 blocks the marked piece’s observed heading. The rival markers leave the nearby route clear, so SIC attempts to open the way.
+WHY: The gray wall at row 4, column 10 blocks the observed heading of the green marked piece at row 2, column 10. The marks of the rivals do not occupy 2 first squares at the selected route. The magenta cursor approaches the gray wall at row 4, column 10 to test the opening of the gray wall at row 4, column 10.
+OLD CHECK: The cursor should reach row 6, column 7. The piece headed for the outline should advance to row 3, column 10.
+CHECK: Check whether the magenta cursor reaches row 6, column 7. Check whether the green marked piece at row 2, column 10 reaches row 3, column 10.
+OLD OBSERVED: The cursor reached row 6, column 7. The wall at row 4, column 10 is still closed. Opening it is the next test. The piece headed for the outline moved to its announced square at row 3, column 10.
+OBSERVED: The magenta cursor reached row 6, column 7. The green marked piece reached the marked square at row 3, column 10. The gray wall at row 4, column 10 remains closed. The small mark of the green marked piece points to row 3, column 11.
+
+L4 A66 route_intervention.contain_approach
+OLD WHY: The mark at row 3, column 11 indicates the next position of the piece headed for the outline. The rival’s next-position mark at row 5, column 10 is the first conflict on the near part of that route. Its current square at row 5, column 9 is the closer interception point.
+WHY: The small mark of the yellow rival at row 5, column 10 occupies the conflicting square of the projected route of the green marked piece at row 3, column 10 at row 5, column 10. The yellow rival at row 5, column 9 is the nearest target. The magenta cursor approaches the square at row 5, column 9 to check whether Space may hold the yellow rival.
+OLD CHECK: The cursor should reach row 5, column 7. The piece headed for the outline should advance to row 3, column 11.
+CHECK: Check whether the magenta cursor reaches row 5, column 7. Check whether the green marked piece at row 3, column 10 reaches row 3, column 11.
+OLD OBSERVED: The cursor reached row 5, column 7. The piece headed for the outline moved to its announced square at row 3, column 11. The rival moved to row 5, column 10. SIC checks the rival’s position again before trying containment.
+OBSERVED: The magenta cursor reached row 5, column 7. The green marked piece reached the marked square at row 3, column 11. The yellow rival was at row 5, column 10. The capture of the yellow rival requires the new check. The small mark of the green marked piece points to row 4, column 11.
+
+L4 A67 route_intervention.contain_approach
+OLD WHY: SIC continues the interception of the same rival. SIC approaches its visible square at row 5, column 10 and checks again for a change of position.
+WHY: SIC keeps the earlier choice of the yellow rival at row 5, column 10. The yellow rival lacks the visible mark of the next position. The magenta cursor approaches the square at row 5, column 10 to check whether Space may hold the yellow rival.
+OLD CHECK: The cursor should reach row 5, column 8. The piece headed for the outline should advance to row 4, column 11.
+CHECK: Check whether the magenta cursor reaches row 5, column 8. Check whether the green marked piece at row 3, column 11 reaches row 4, column 11.
+OLD OBSERVED: The cursor reached row 5, column 8. The piece headed for the outline moved to its announced square at row 4, column 11. The rival stayed at row 5, column 10. Its marker now points to row 5, column 9. SIC checks the rival’s position again before trying containment.
+OBSERVED: The magenta cursor reached row 5, column 8. The green marked piece reached the marked square at row 4, column 11. The yellow rival was at row 5, column 10. The small mark of the yellow rival points to row 5, column 9. The capture of the yellow rival requires the new check. The small mark of the green marked piece points to row 5, column 11.
+
+L4 A68 route_intervention.contain_approach
+OLD WHY: SIC continues the interception of the same rival. Its announced square at row 5, column 9 is as close to the cursor as the rival or closer.
+WHY: SIC keeps the earlier choice of the yellow rival at row 5, column 10. The small mark of the yellow rival at row 5, column 9 is the nearest target. The magenta cursor approaches the square at row 5, column 9 to check whether Space may hold the yellow rival.
+OLD CHECK: The cursor should reach row 5, column 9. The piece headed for the outline should advance to row 5, column 11.
+CHECK: Check whether the magenta cursor reaches row 5, column 9. Check whether the green marked piece at row 4, column 11 reaches row 5, column 11.
+OLD OBSERVED: The cursor reached row 5, column 9. The piece headed for the outline moved to its announced square at row 5, column 11. The rival moved to row 5, column 9. SIC checks the rival’s position again before trying containment.
+OBSERVED: The magenta cursor reached row 5, column 9. The green marked piece reached the marked square at row 5, column 11. The yellow rival was at row 5, column 9. The capture of the yellow rival requires the new check. The small mark of the green marked piece points to row 5, column 10.
+
+L4 A69 route_intervention.contain_test
+OLD WHY: The cursor now shares a square with the interfering piece. Closing this square tests whether that piece can be held out of the route.
+WHY: The magenta cursor and the yellow rival share the square at row 5, column 9, so check whether Space may close the square at row 5, column 9 to hold the yellow rival outside the route of the green marked piece at row 5, column 11.
+OLD CHECK: Check whether the rival stays in this square and whether its next-position marker is still visible. The piece headed for the outline should advance to row 5, column 10.
+CHECK: Check whether the yellow rival stays at the square at row 5, column 9. Check whether the next mark of the yellow rival remains visible. Check whether the green marked piece at row 5, column 11 reaches row 5, column 10.
+OLD OBSERVED: The rival stayed in the target square and no next-position mark was visible. The piece headed for the outline moved to its announced square at row 5, column 10.
+OBSERVED: The magenta cursor at row 5, column 9 stayed in place. The green marked piece reached the marked square at row 5, column 10. The yellow rival at row 5, column 9 stayed in place. The next mark of the yellow rival was not visible. The hold of the yellow rival remains unclear. The small mark of the green marked piece points to row 5, column 11.
+
+L4 A70 route_intervention.contain_approach
+OLD WHY: The mark at row 5, column 11 indicates the next position of the piece headed for the outline. The rival’s current square at row 6, column 10 is the first conflict on the near part of that route. Its current square at row 6, column 10 is the closer interception point.
+WHY: The brown rival at row 6, column 10 occupies the conflicting square of the projected route of the green marked piece at row 5, column 10 at row 6, column 10. The brown rival at row 6, column 10 is the nearest target. The magenta cursor approaches the square at row 6, column 10 to check whether Space may hold the brown rival.
+OLD CHECK: The cursor should reach row 6, column 9. The piece headed for the outline should advance to row 5, column 11.
+CHECK: Check whether the magenta cursor reaches row 6, column 9. Check whether the green marked piece at row 5, column 10 reaches row 5, column 11.
+OLD OBSERVED: The cursor reached row 6, column 9. The piece headed for the outline moved to its announced square at row 5, column 11. The rival moved to row 7, column 10. SIC checks the rival’s position again before trying containment.
+OBSERVED: The magenta cursor reached row 6, column 9. The green marked piece reached the marked square at row 5, column 11. The brown rival was at row 7, column 10. The capture of the brown rival requires the new check. The small mark of the green marked piece points to row 5, column 10.
+
+L4 A71 route_intervention.contain_approach
+OLD WHY: SIC continues the interception of the same rival. SIC approaches its visible square at row 7, column 10 and checks again for a change of position.
+WHY: SIC keeps the earlier choice of the brown rival at row 7, column 10. The brown rival lacks the visible mark of the next position. The magenta cursor approaches the square at row 7, column 10 to check whether Space may hold the brown rival.
+OLD CHECK: The cursor should reach row 7, column 9. The piece headed for the outline should advance to row 5, column 10.
+CHECK: Check whether the magenta cursor reaches row 7, column 9. Check whether the green marked piece at row 5, column 11 reaches row 5, column 10.
+OLD OBSERVED: The cursor reached row 7, column 9. The piece headed for the outline moved to its announced square at row 5, column 10. The rival stayed at row 7, column 10. SIC checks the rival’s position again before trying containment.
+OBSERVED: The magenta cursor reached row 7, column 9. The green marked piece reached the marked square at row 5, column 10. The brown rival was at row 7, column 10. The capture of the brown rival requires the new check. The small mark of the green marked piece points to row 6, column 10.
+
+L4 A72 route_intervention.contain_approach
+OLD WHY: SIC continues the interception of the same rival. SIC approaches its visible square at row 7, column 10 and checks again for a change of position.
+WHY: SIC keeps the earlier choice of the brown rival at row 7, column 10. The brown rival lacks the visible mark of the next position. The magenta cursor approaches the square at row 7, column 10 to check whether Space may hold the brown rival.
+OLD CHECK: The cursor should reach row 7, column 10. The piece headed for the outline should advance to row 6, column 10.
+CHECK: Check whether the magenta cursor reaches row 7, column 10. Check whether the green marked piece at row 5, column 10 reaches row 6, column 10.
+OLD OBSERVED: The cursor reached row 7, column 10. The piece headed for the outline moved to its announced square at row 6, column 10. The rival stayed at row 7, column 10. Its marker now points to row 6, column 10. SIC checks the rival’s position again before trying containment.
+OBSERVED: The magenta cursor reached row 7, column 10. The green marked piece reached the marked square at row 6, column 10. The brown rival was at row 7, column 10. The small mark of the brown rival points to row 6, column 10. The capture of the brown rival requires the new check. The small mark of the green marked piece points to row 6, column 11.
+
+L4 A73 route_intervention.contain_test
+OLD WHY: The cursor now shares a square with the interfering piece. Closing this square tests whether that piece can be held out of the route.
+WHY: The magenta cursor and the brown rival share the square at row 7, column 10, so check whether Space may close the square at row 7, column 10 to hold the brown rival outside the route of the green marked piece at row 6, column 10.
+OLD CHECK: Check whether the rival stays in this square and whether its next-position marker is still visible. The piece headed for the outline should advance to row 6, column 11.
+CHECK: Check whether the brown rival stays at the square at row 7, column 10. Check whether the next mark of the brown rival remains visible. Check whether the green marked piece at row 6, column 10 reaches row 6, column 11.
+OLD OBSERVED: The rival stayed in the target square and no next-position mark was visible. The piece headed for the outline moved to its announced square at row 6, column 11.
+OBSERVED: The magenta cursor at row 7, column 10 stayed in place. The green marked piece reached the marked square at row 6, column 11. The brown rival at row 7, column 10 stayed in place. The next mark of the brown rival was not visible. The small mark of the green marked piece points to row 7, column 11.
+
+L4 A74 route_intervention.accompany_approach
+OLD WHY: This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free. The announced move can proceed.
+WHY: The selected move avoids the green marked piece at row 6, column 11 and the marked square at row 7, column 11. The square at row 8, column 10 minimizes the distance of the green matching outline at row 8, column 10 among 3 eligible squares.
+OLD CHECK: The cursor should reach row 8, column 10. The piece headed for the outline should advance to row 7, column 11.
+CHECK: Check whether the magenta cursor reaches row 8, column 10. Check whether the green marked piece at row 6, column 11 reaches row 7, column 11.
+OLD OBSERVED: The cursor reached row 8, column 10. The piece headed for the outline moved to its announced square at row 7, column 11.
+OBSERVED: The magenta cursor reached row 8, column 10. The green marked piece reached the marked square at row 7, column 11. The small mark of the green marked piece points to row 8, column 11.
+
+L4 A75 route_intervention.accompany_approach
+OLD WHY: This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free. Another square is equally close, so SIC uses the first eligible direction in its usual order.
+WHY: The selected move avoids the green marked piece at row 7, column 11 and the marked square at row 8, column 11. The square at row 7, column 10 minimizes the distance of the green matching outline at row 8, column 10 among 3 eligible squares. The order of the directions resolves the tie.
+OLD CHECK: The cursor should reach row 7, column 10. The piece headed for the outline should advance to row 8, column 11.
+CHECK: Check whether the magenta cursor reaches row 7, column 10. Check whether the green marked piece at row 7, column 11 reaches row 8, column 11.
+OLD OBSERVED: The cursor reached row 7, column 10. The piece headed for the outline moved to its announced square at row 8, column 11.
+OBSERVED: The magenta cursor reached row 7, column 10. The green marked piece reached the marked square at row 8, column 11. The small mark of the green marked piece points to row 8, column 10.
+
+L4 A76 route_intervention.accompany_approach
+OLD WHY: This adjacent square is closest to the outline among the steps that leave the marked piece and its announced square free. Another square is equally close, so SIC uses the first eligible direction in its usual order.
+WHY: The selected move avoids the green marked piece at row 8, column 11 and the marked square at row 8, column 10. The square at row 6, column 10 minimizes the distance of the green matching outline at row 8, column 10 among 3 eligible squares. The order of the directions resolves the tie.
+OLD CHECK: The cursor should reach row 6, column 10. The piece headed for the outline should advance to row 8, column 10.
+CHECK: Check whether the magenta cursor reaches row 6, column 10. Check whether the green marked piece at row 8, column 11 reaches row 8, column 10.
+OLD OBSERVED: The animation shows the marked piece leave its last square and appear inside the matching outline. The game recorded another completed level.
+OBSERVED: The green marked piece left row 8, column 11. The green marked piece appeared in the green matching outline at row 8, column 10. Level 4 is complete.
+
+L5 A77 route_intervention.meet_approach
+OLD WHY: The marked piece and a rival could reach the same square. The forecast gives the cursor time to reach that square on the predicted turn.
+WHY: The model predicts that the green marked piece at row 3, column 3 reaches the square at row 3, column 5 within 4 turns. A visible rival may reach the square at row 3, column 5 within 4 turns. The magenta cursor can reach the square at row 3, column 5 within 4 turns to prepare the hold of the green marked piece at row 3, column 3.
+OLD CHECK: The cursor should reach row 5, column 6. The piece headed for the outline should advance to row 2, column 3.
+CHECK: Check whether the magenta cursor reaches row 5, column 6. Check whether the green marked piece at row 3, column 3 reaches row 2, column 3.
+OLD OBSERVED: The cursor reached row 5, column 6. The piece headed for the outline moved to its announced square at row 2, column 3.
+OBSERVED: The magenta cursor reached row 5, column 6. The green marked piece reached the marked square at row 2, column 3. The small mark of the green marked piece points to row 2, column 4.
+
+L5 A78 route_intervention.meet_approach
+OLD WHY: The cursor continues toward the previously selected meeting square before trying to hold the marked piece there.
+WHY: SIC keeps the earlier meeting at the square at row 3, column 5. The magenta cursor can reach the square at row 3, column 5 within 3 turns to prepare the hold of the green marked piece at row 2, column 3.
+OLD CHECK: The cursor should reach row 4, column 6. The piece headed for the outline should advance to row 2, column 4.
+CHECK: Check whether the magenta cursor reaches row 4, column 6. Check whether the green marked piece at row 2, column 3 reaches row 2, column 4.
+OLD OBSERVED: The cursor reached row 4, column 6. The piece headed for the outline moved to its announced square at row 2, column 4.
+OBSERVED: The magenta cursor reached row 4, column 6. The green marked piece reached the marked square at row 2, column 4. The small mark of the green marked piece points to row 2, column 5.
+
+L5 A79 route_intervention.meet_approach
+OLD WHY: The cursor continues toward the previously selected meeting square before trying to hold the marked piece there.
+WHY: SIC keeps the earlier meeting at the square at row 3, column 5. The magenta cursor can reach the square at row 3, column 5 within 2 turns to prepare the hold of the green marked piece at row 2, column 4.
+OLD CHECK: The cursor should reach row 3, column 6. The piece headed for the outline should advance to row 2, column 5.
+CHECK: Check whether the magenta cursor reaches row 3, column 6. Check whether the green marked piece at row 2, column 4 reaches row 2, column 5.
+OLD OBSERVED: The cursor reached row 3, column 6. The piece headed for the outline moved to its announced square at row 2, column 5.
+OBSERVED: The magenta cursor reached row 3, column 6. The green marked piece reached the marked square at row 2, column 5. The small mark of the green marked piece points to row 3, column 5.
+
+L5 A80 route_intervention.meet_approach
+OLD WHY: The cursor continues toward the previously selected meeting square before trying to hold the marked piece there.
+WHY: SIC keeps the earlier meeting at the square at row 3, column 5. The magenta cursor can reach the square at row 3, column 5 within 1 turn to prepare the hold of the green marked piece at row 2, column 5.
+OLD CHECK: The cursor should reach row 3, column 5. The piece headed for the outline should advance to row 3, column 5.
+CHECK: Check whether the magenta cursor reaches row 3, column 5. Check whether the green marked piece at row 2, column 5 reaches row 3, column 5.
+OLD OBSERVED: The cursor reached row 3, column 5. The piece headed for the outline moved to its announced square at row 3, column 5.
+OBSERVED: The magenta cursor reached row 3, column 5. The green marked piece reached the marked square at row 3, column 5. The small mark of the green marked piece points to row 3, column 6.
+
+L5 A81 route_intervention.hold_test
+OLD WHY: The rival’s next-position mark points to the marked piece. The cursor is already on that square and can try holding the marked piece while preparing another way out.
+WHY: The small mark of the red rival at row 3, column 5 points to the green marked piece at row 3, column 5. The magenta cursor and the green marked piece at row 3, column 5 share the square at row 3, column 5, so check whether Space may close the square at row 3, column 5 to keep the green marked piece at row 3, column 5 in place during the preparation of the new route.
+OLD CHECK: Check whether the marked piece stays and the rival is kept out.
+CHECK: Check whether the green marked piece at row 3, column 5 stays in place. Check whether the rivals do not enter the square at row 3, column 5.
+OLD OBSERVED: The piece headed for the outline stayed in place. The rival did not enter the held square in this return.
+OBSERVED: The magenta cursor at row 3, column 5 stayed in place. The green marked piece at row 3, column 5 stayed in place. The rivals did not enter the square at row 3, column 5. The hold of the green marked piece remains unclear. The small mark of the green marked piece points to row 3, column 6.
+
+L5 A82 route_intervention.prepare_approach
+OLD WHY: The marked piece is held in place. Opening this neighboring square gives it the shortest route found that avoids the earlier path and the visible rival positions and markers.
+WHY: The green marked piece at row 3, column 5 remains held. The selected route at the passage at row 4, column 5 avoids the visited squares and the visible rivals and the marks of the rivals. The selected route minimizes the length among 1 compared route.
+OLD CHECK: The cursor should reach row 4, column 5. The piece headed for the outline should stay in place.
+CHECK: Check whether the magenta cursor reaches row 4, column 5. Check whether the gray wall at row 3, column 5 remains closed. Check whether the green marked piece at row 3, column 5 stays in place.
+OLD OBSERVED: The cursor reached row 4, column 5. The piece headed for the outline stayed in place.
+OBSERVED: The magenta cursor reached row 4, column 5. The green marked piece at row 3, column 5 stayed in place. The small mark of the green marked piece points to row 3, column 6.
+
+L5 A83 route_intervention.prepare_test
+OLD WHY: The marked piece is held in place. Opening this neighboring square gives it the shortest route found that avoids the earlier path and the visible rival positions and markers.
+WHY: The green marked piece at row 3, column 5 remains held. The selected route at the passage at row 4, column 5 avoids the visited squares and the visible rivals and the marks of the rivals. The selected route minimizes the length among 1 compared route.
+OLD CHECK: Check whether the selected wall opens. The piece headed for the outline should stay in place.
+CHECK: Check whether the square at row 4, column 5 is open. Check whether the gray wall at row 3, column 5 remains closed. Check whether the green marked piece at row 3, column 5 stays in place.
+OLD OBSERVED: The target changed from a wall to an open square. The piece headed for the outline stayed in place.
+OBSERVED: The magenta cursor at row 4, column 5 stayed in place. The green marked piece at row 3, column 5 stayed in place. The passage at row 4, column 5 opened. The small mark of the green marked piece points to row 3, column 6.
+
+L5 A84 route_intervention.release_approach
+OLD WHY: The new passage is open. The cursor must reach the square holding the marked piece before it can release it.
+WHY: The green marked piece at row 3, column 5 remains held beside the new passage. The magenta cursor must reach the square at row 3, column 5 to release the green marked piece at row 3, column 5.
+OLD CHECK: The cursor should reach row 3, column 5. The piece headed for the outline should stay in place.
+CHECK: Check whether the magenta cursor reaches row 3, column 5. Check whether the green marked piece at row 3, column 5 stays in place.
+OLD OBSERVED: The cursor reached row 3, column 5. The piece headed for the outline stayed in place.
+OBSERVED: The magenta cursor reached row 3, column 5. The green marked piece at row 3, column 5 stayed in place. The small mark of the green marked piece points to row 4, column 5.
+
+L5 A85 route_intervention.release_test
+OLD WHY: The next-position mark now points through the new opening. This is the cue SIC was waiting for before releasing the marked piece.
+WHY: The small mark of the green marked piece at row 4, column 5 points through the new passage at row 4, column 5. The last mark allows the release of the green marked piece at row 3, column 5.
+OLD CHECK: Check whether the selected wall opens. The piece headed for the outline should advance to row 4, column 5.
+CHECK: Check whether the square at row 3, column 5 is open. Check whether the green marked piece at row 3, column 5 reaches row 4, column 5.
+OLD OBSERVED: The target changed from a wall to an open square. The piece headed for the outline moved to its announced square at row 4, column 5.
+OBSERVED: The magenta cursor at row 3, column 5 stayed in place. The green marked piece reached the marked square at row 4, column 5. The passage at row 3, column 5 opened. The small mark of the green marked piece points to row 5, column 5.
+
+L5 A86 route_intervention.seal_test
+OLD WHY: The marked piece has left this square. The cursor can close the passage behind it to reduce the chance of a rival following.
+WHY: The green marked piece at row 4, column 5 left the square at row 3, column 5. Check whether Space may close the square at row 3, column 5 to block the route of the rivals behind the green marked piece at row 4, column 5.
+OLD CHECK: Check whether the selected square becomes a wall. The piece headed for the outline should advance to row 5, column 5.
+CHECK: Check whether the square at row 3, column 5 is closed. Check whether the green marked piece at row 4, column 5 reaches row 5, column 5.
+OLD OBSERVED: The target changed to a wall. The piece headed for the outline moved to its announced square at row 5, column 5.
+OBSERVED: The magenta cursor at row 3, column 5 stayed in place. The green marked piece reached the marked square at row 5, column 5. The passage at row 3, column 5 closed. The small mark of the green marked piece points to row 6, column 5.
+
+L5 A87 route_intervention.escort_approach
+OLD WHY: A small mark at row 30, column 24 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 6, column 5 indicates the next position of the green marked piece at row 5, column 5. The magenta cursor approaches the green matching outline at row 8, column 3 to check whether the green marked piece at row 5, column 5 advances to row 6, column 5.
+OLD CHECK: The cursor should reach row 4, column 5. The piece headed for the outline should advance to row 6, column 5.
+CHECK: Check whether the magenta cursor reaches row 4, column 5. Check whether the green marked piece at row 5, column 5 reaches row 6, column 5.
+OLD OBSERVED: The cursor reached row 4, column 5. The piece headed for the outline moved to its announced square at row 6, column 5.
+OBSERVED: The magenta cursor reached row 4, column 5. The green marked piece reached the marked square at row 6, column 5. The small mark of the green marked piece points to row 6, column 6.
+
+L5 A88 route_intervention.escort_approach
+OLD WHY: A small mark at row 30, column 28 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 6, column 6 indicates the next position of the green marked piece at row 6, column 5. The magenta cursor approaches the green matching outline at row 8, column 3 to check whether the green marked piece at row 6, column 5 advances to row 6, column 6.
+OLD CHECK: The cursor should reach row 5, column 5. The piece headed for the outline should advance to row 6, column 6.
+CHECK: Check whether the magenta cursor reaches row 5, column 5. Check whether the green marked piece at row 6, column 5 reaches row 6, column 6.
+OLD OBSERVED: The cursor reached row 5, column 5. The piece headed for the outline moved to its announced square at row 6, column 6.
+OBSERVED: The magenta cursor reached row 5, column 5. The green marked piece reached the marked square at row 6, column 6. The small mark of the green marked piece points to row 7, column 6.
+
+L5 A89 route_intervention.escort_approach
+OLD WHY: A small mark at row 34, column 28 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 7, column 6 indicates the next position of the green marked piece at row 6, column 6. The magenta cursor approaches the green matching outline at row 8, column 3 to check whether the green marked piece at row 6, column 6 advances to row 7, column 6.
+OLD CHECK: The cursor should reach row 6, column 5. The piece headed for the outline should advance to row 7, column 6.
+CHECK: Check whether the magenta cursor reaches row 6, column 5. Check whether the green marked piece at row 6, column 6 reaches row 7, column 6.
+OLD OBSERVED: The cursor reached row 6, column 5. The piece headed for the outline moved to its announced square at row 7, column 6.
+OBSERVED: The magenta cursor reached row 6, column 5. The green marked piece reached the marked square at row 7, column 6. The small mark of the green marked piece points to row 8, column 6.
+
+L5 A90 route_intervention.escort_approach
+OLD WHY: A small mark at row 38, column 28 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 8, column 6 indicates the next position of the green marked piece at row 7, column 6. The magenta cursor approaches the green matching outline at row 8, column 3 to check whether the green marked piece at row 7, column 6 advances to row 8, column 6.
+OLD CHECK: The cursor should reach row 7, column 5. The piece headed for the outline should advance to row 8, column 6.
+CHECK: Check whether the magenta cursor reaches row 7, column 5. Check whether the green marked piece at row 7, column 6 reaches row 8, column 6.
+OLD OBSERVED: The cursor reached row 7, column 5. The piece headed for the outline moved to its announced square at row 8, column 6.
+OBSERVED: The magenta cursor reached row 7, column 5. The green marked piece reached the marked square at row 8, column 6. The small mark of the green marked piece points to row 8, column 5.
+
+L5 A91 route_intervention.escort_approach
+OLD WHY: A small mark at row 38, column 24 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 8, column 5 indicates the next position of the green marked piece at row 8, column 6. The magenta cursor approaches the green matching outline at row 8, column 3 to check whether the green marked piece at row 8, column 6 advances to row 8, column 5.
+OLD CHECK: The cursor should reach row 8, column 5. The piece headed for the outline should advance to row 8, column 5.
+CHECK: Check whether the magenta cursor reaches row 8, column 5. Check whether the green marked piece at row 8, column 6 reaches row 8, column 5.
+OLD OBSERVED: The cursor reached row 8, column 5. The piece headed for the outline moved to its announced square at row 8, column 5.
+OBSERVED: The magenta cursor reached row 8, column 5. The green marked piece reached the marked square at row 8, column 5. The small mark of the green marked piece points to row 8, column 4.
+
+L5 A92 route_intervention.escort_approach
+OLD WHY: A small mark at row 38, column 20 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 8, column 4 indicates the next position of the green marked piece at row 8, column 5. The magenta cursor approaches the green matching outline at row 8, column 3 to check whether the green marked piece at row 8, column 5 advances to row 8, column 4.
+OLD CHECK: The cursor should reach row 8, column 4. The piece headed for the outline should advance to row 8, column 4.
+CHECK: Check whether the magenta cursor reaches row 8, column 4. Check whether the green marked piece at row 8, column 5 reaches row 8, column 4.
+OLD OBSERVED: The cursor reached row 8, column 4. The piece headed for the outline moved to its announced square at row 8, column 4.
+OBSERVED: The magenta cursor reached row 8, column 4. The green marked piece reached the marked square at row 8, column 4. The small mark of the green marked piece points to row 8, column 3.
+
+L5 A93 route_intervention.escort_approach
+OLD WHY: A small mark at row 38, column 16 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 8, column 3 indicates the next position of the green marked piece at row 8, column 4. The magenta cursor approaches the green matching outline at row 8, column 3 to check whether the green marked piece at row 8, column 4 advances to row 8, column 3.
+OLD CHECK: The cursor should reach row 8, column 3. The piece headed for the outline should advance to row 8, column 3.
+CHECK: Check whether the magenta cursor reaches row 8, column 3. Check whether the green marked piece at row 8, column 4 reaches row 8, column 3.
+OLD OBSERVED: The animation shows the marked piece leave its last square and appear inside the matching outline. The game recorded another completed level.
+OBSERVED: The green marked piece left row 8, column 4. The green marked piece appeared in the green matching outline at row 8, column 3. Level 5 is complete.
+
+L6 A94 route_intervention.open_approach
+OLD WHY: The wall at row 2, column 4 blocks the marked piece’s observed heading. The rival markers leave the nearby route clear, so SIC attempts to open the way.
+WHY: The gray wall at row 2, column 4 blocks the observed heading of the green marked piece at row 2, column 2. The marks of the rivals do not occupy 2 first squares at the selected route. The magenta cursor approaches the gray wall at row 2, column 4 to test the opening of the gray wall at row 2, column 4.
+OLD CHECK: The cursor should reach row 5, column 6. The piece headed for the outline should advance to row 2, column 3.
+CHECK: Check whether the magenta cursor reaches row 5, column 6. Check whether the green marked piece at row 2, column 2 reaches row 2, column 3.
+OLD OBSERVED: The cursor reached row 5, column 6. The wall at row 2, column 4 is still closed. Opening it is the next test. The piece headed for the outline moved to its announced square at row 2, column 3.
+OBSERVED: The magenta cursor reached row 5, column 6. The green marked piece reached the marked square at row 2, column 3. The gray wall at row 2, column 4 remains closed.
+
+L6 A95 route_intervention.open_approach
+OLD WHY: The wall at row 2, column 4 blocks the marked piece’s observed heading. The rival markers leave the nearby route clear, so SIC attempts to open the way.
+WHY: The gray wall at row 2, column 4 blocks the observed heading of the green marked piece at row 2, column 3. The marks of the rivals do not occupy 2 first squares at the selected route. The magenta cursor approaches the gray wall at row 2, column 4 to test the opening of the gray wall at row 2, column 4.
+OLD CHECK: The cursor should reach row 4, column 6. The piece headed for the outline should stay in place.
+CHECK: Check whether the magenta cursor reaches row 4, column 6. Check whether the green marked piece at row 2, column 3 stays in place.
+OLD OBSERVED: The cursor reached row 4, column 6. The wall at row 2, column 4 is still closed. Opening it is the next test. The piece headed for the outline stayed in place.
+OBSERVED: The magenta cursor reached row 4, column 6. The green marked piece at row 2, column 3 stayed in place. The gray wall at row 2, column 4 remains closed.
+
+L6 A96 route_intervention.open_continue
+OLD WHY: The wall at row 2, column 4 blocks the marked piece’s observed heading. The rival markers leave the nearby route clear, so SIC attempts to open the way.
+WHY: The return of action 95 supported the prediction. The gray wall at row 2, column 4 remains closed. The magenta cursor at row 4, column 6 approaches the gray wall at row 2, column 4 to prepare the opening of the gray wall at row 2, column 4.
+OLD CHECK: The cursor should reach row 3, column 6. The piece headed for the outline should stay in place.
+CHECK: Check whether the magenta cursor reaches row 3, column 6. Check whether the green marked piece at row 2, column 3 stays in place.
+OLD OBSERVED: The cursor reached row 3, column 6. The wall at row 2, column 4 is still closed. Opening it is the next test. The piece headed for the outline stayed in place.
+OBSERVED: The magenta cursor reached row 3, column 6. The green marked piece at row 2, column 3 stayed in place. The gray wall at row 2, column 4 remains closed.
+
+L6 A97 route_intervention.open_continue
+OLD WHY: The wall at row 2, column 4 blocks the marked piece’s observed heading. The rival markers leave the nearby route clear, so SIC attempts to open the way.
+WHY: The return of action 96 supported the prediction. The gray wall at row 2, column 4 remains closed. The magenta cursor at row 3, column 6 approaches the gray wall at row 2, column 4 to prepare the opening of the gray wall at row 2, column 4.
+OLD CHECK: The cursor should reach row 2, column 6. The piece headed for the outline should stay in place.
+CHECK: Check whether the magenta cursor reaches row 2, column 6. Check whether the green marked piece at row 2, column 3 stays in place.
+OLD OBSERVED: The cursor reached row 2, column 6. The wall at row 2, column 4 is still closed. Opening it is the next test. The piece headed for the outline stayed in place.
+OBSERVED: The magenta cursor reached row 2, column 6. The green marked piece at row 2, column 3 stayed in place. The gray wall at row 2, column 4 remains closed.
+
+L6 A98 route_intervention.open_continue
+OLD WHY: The wall at row 2, column 4 blocks the marked piece’s observed heading. The rival markers leave the nearby route clear, so SIC attempts to open the way.
+WHY: The return of action 97 supported the prediction. The gray wall at row 2, column 4 remains closed. The magenta cursor at row 2, column 6 approaches the gray wall at row 2, column 4 to prepare the opening of the gray wall at row 2, column 4.
+OLD CHECK: The cursor should reach row 2, column 5. The piece headed for the outline should stay in place.
+CHECK: Check whether the magenta cursor reaches row 2, column 5. Check whether the green marked piece at row 2, column 3 stays in place.
+OLD OBSERVED: The cursor reached row 2, column 5. The wall at row 2, column 4 is still closed. Opening it is the next test. The piece headed for the outline stayed in place.
+OBSERVED: The magenta cursor reached row 2, column 5. The green marked piece at row 2, column 3 stayed in place. The gray wall at row 2, column 4 remains closed.
+
+L6 A99 route_intervention.open_continue
+OLD WHY: The wall at row 2, column 4 blocks the marked piece’s observed heading. The rival markers leave the nearby route clear, so SIC attempts to open the way.
+WHY: The return of action 98 supported the prediction. The gray wall at row 2, column 4 remains closed. The magenta cursor at row 2, column 5 approaches the gray wall at row 2, column 4 to prepare the opening of the gray wall at row 2, column 4.
+OLD CHECK: The cursor should reach row 2, column 4. The piece headed for the outline should stay in place.
+CHECK: Check whether the magenta cursor reaches row 2, column 4. Check whether the green marked piece at row 2, column 3 stays in place.
+OLD OBSERVED: The cursor reached row 2, column 4. The wall on that square is still closed. Opening it is the next test. The piece headed for the outline stayed in place.
+OBSERVED: The magenta cursor reached row 2, column 4. The green marked piece at row 2, column 3 stayed in place. The gray wall at row 2, column 4 remains closed.
+
+L6 A100 route_intervention.open_test
+OLD WHY: The wall at row 2, column 4 blocks the marked piece’s observed heading. The rival markers leave the nearby route clear, so SIC attempts to open the way.
+WHY: The return of action 99 supported the prediction. The gray wall at row 2, column 4 remains closed. The magenta cursor occupies the square at row 2, column 4, so check whether Space opens the gray wall at row 2, column 4.
+OLD CHECK: Check whether the selected wall opens. Check where the piece headed for the outline goes.
+CHECK: Check whether the square at row 2, column 4 is open. Identify the next position of the green marked piece at row 2, column 3.
+OLD OBSERVED: The target changed from a wall to an open square. The piece headed for the outline stayed in place.
+OBSERVED: The magenta cursor at row 2, column 4 stayed in place. The green marked piece at row 2, column 3 stayed in place. The passage at row 2, column 4 opened. The small mark of the green marked piece points to row 2, column 4.
+
+L6 A101 route_intervention.escort_approach
+OLD WHY: A small mark at row 14, column 20 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 2, column 4 indicates the next position of the green marked piece at row 2, column 3. The magenta cursor approaches the green matching outline at row 8, column 11 to check whether the green marked piece at row 2, column 3 advances to row 2, column 4.
+OLD CHECK: The cursor should reach row 3, column 4. The piece headed for the outline should advance to row 2, column 4.
+CHECK: Check whether the magenta cursor reaches row 3, column 4. Check whether the green marked piece at row 2, column 3 reaches row 2, column 4.
+OLD OBSERVED: The cursor reached row 3, column 4. The piece headed for the outline moved to its announced square at row 2, column 4.
+OBSERVED: The magenta cursor reached row 3, column 4. The green marked piece reached the marked square at row 2, column 4. The small mark of the green marked piece points to row 2, column 5.
+
+L6 A102 route_intervention.escort_approach
+OLD WHY: A small mark at row 14, column 24 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 2, column 5 indicates the next position of the green marked piece at row 2, column 4. The magenta cursor approaches the green matching outline at row 8, column 11 to check whether the green marked piece at row 2, column 4 advances to row 2, column 5.
+OLD CHECK: The cursor should reach row 4, column 4. The piece headed for the outline should advance to row 2, column 5.
+CHECK: Check whether the magenta cursor reaches row 4, column 4. Check whether the green marked piece at row 2, column 4 reaches row 2, column 5.
+OLD OBSERVED: The cursor reached row 4, column 4. The piece headed for the outline moved to its announced square at row 2, column 5.
+OBSERVED: The magenta cursor reached row 4, column 4. The green marked piece reached the marked square at row 2, column 5. The small mark of the green marked piece points to row 2, column 6.
+
+L6 A103 route_intervention.escort_approach
+OLD WHY: A small mark at row 14, column 28 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 2, column 6 indicates the next position of the green marked piece at row 2, column 5. The magenta cursor approaches the green matching outline at row 8, column 11 to check whether the green marked piece at row 2, column 5 advances to row 2, column 6.
+OLD CHECK: The cursor should reach row 5, column 4. The piece headed for the outline should advance to row 2, column 6.
+CHECK: Check whether the magenta cursor reaches row 5, column 4. Check whether the green marked piece at row 2, column 5 reaches row 2, column 6.
+OLD OBSERVED: The cursor reached row 5, column 4. The piece headed for the outline moved to its announced square at row 2, column 6.
+OBSERVED: The magenta cursor reached row 5, column 4. The green marked piece reached the marked square at row 2, column 6. The small mark of the green marked piece points to row 2, column 7.
+
+L6 A104 route_intervention.escort_approach
+OLD WHY: A small mark at row 14, column 32 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 2, column 7 indicates the next position of the green marked piece at row 2, column 6. The magenta cursor approaches the green matching outline at row 8, column 11 to check whether the green marked piece at row 2, column 6 advances to row 2, column 7.
+OLD CHECK: The cursor should reach row 6, column 4. The piece headed for the outline should advance to row 2, column 7.
+CHECK: Check whether the magenta cursor reaches row 6, column 4. Check whether the green marked piece at row 2, column 6 reaches row 2, column 7.
+OLD OBSERVED: The cursor reached row 6, column 4. The piece headed for the outline moved to its announced square at row 2, column 7.
+OBSERVED: The magenta cursor reached row 6, column 4. The green marked piece reached the marked square at row 2, column 7. The small mark of the green marked piece points to row 2, column 8.
+
+L6 A105 route_intervention.escort_approach
+OLD WHY: A small mark at row 14, column 36 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 2, column 8 indicates the next position of the green marked piece at row 2, column 7. The magenta cursor approaches the green matching outline at row 8, column 11 to check whether the green marked piece at row 2, column 7 advances to row 2, column 8.
+OLD CHECK: The cursor should reach row 7, column 4. The piece headed for the outline should advance to row 2, column 8.
+CHECK: Check whether the magenta cursor reaches row 7, column 4. Check whether the green marked piece at row 2, column 7 reaches row 2, column 8.
+OLD OBSERVED: The cursor reached row 7, column 4. The piece headed for the outline moved to its announced square at row 2, column 8.
+OBSERVED: The magenta cursor reached row 7, column 4. The green marked piece reached the marked square at row 2, column 8. The small mark of the green marked piece points to row 2, column 9.
+
+L6 A106 route_intervention.escort_approach
+OLD WHY: A small mark at row 14, column 40 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 2, column 9 indicates the next position of the green marked piece at row 2, column 8. The magenta cursor approaches the green matching outline at row 8, column 11 to check whether the green marked piece at row 2, column 8 advances to row 2, column 9.
+OLD CHECK: The cursor should reach row 8, column 4. The piece headed for the outline should advance to row 2, column 9.
+CHECK: Check whether the magenta cursor reaches row 8, column 4. Check whether the green marked piece at row 2, column 8 reaches row 2, column 9.
+OLD OBSERVED: The cursor reached row 8, column 4. The piece headed for the outline moved to its announced square at row 2, column 9.
+OBSERVED: The magenta cursor reached row 8, column 4. The green marked piece reached the marked square at row 2, column 9. The small mark of the green marked piece points to row 2, column 8.
+
+L6 A107 route_intervention.escort_approach
+OLD WHY: A small mark at row 14, column 36 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 2, column 8 indicates the next position of the green marked piece at row 2, column 9. The magenta cursor approaches the green matching outline at row 8, column 11 to check whether the green marked piece at row 2, column 9 advances to row 2, column 8.
+OLD CHECK: The cursor should reach row 8, column 5. The piece headed for the outline should advance to row 2, column 8.
+CHECK: Check whether the magenta cursor reaches row 8, column 5. Check whether the green marked piece at row 2, column 9 reaches row 2, column 8.
+OLD OBSERVED: The cursor reached row 8, column 5. The piece headed for the outline moved to its announced square at row 2, column 8.
+OBSERVED: The magenta cursor reached row 8, column 5. The green marked piece reached the marked square at row 2, column 8. The small mark of the green marked piece points to row 2, column 7.
+
+L6 A108 route_intervention.escort_approach
+OLD WHY: A small mark at row 14, column 32 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 2, column 7 indicates the next position of the green marked piece at row 2, column 8. The magenta cursor approaches the green matching outline at row 8, column 11 to check whether the green marked piece at row 2, column 8 advances to row 2, column 7.
+OLD CHECK: The cursor should reach row 8, column 6. The piece headed for the outline should advance to row 2, column 7.
+CHECK: Check whether the magenta cursor reaches row 8, column 6. Check whether the green marked piece at row 2, column 8 reaches row 2, column 7.
+OLD OBSERVED: The cursor reached row 8, column 6. The piece headed for the outline moved to its announced square at row 2, column 7.
+OBSERVED: The magenta cursor reached row 8, column 6. The green marked piece reached the marked square at row 2, column 7. The small mark of the green marked piece points to row 3, column 7.
+
+L6 A109 route_intervention.escort_approach
+OLD WHY: A small mark at row 18, column 32 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 3, column 7 indicates the next position of the green marked piece at row 2, column 7. The magenta cursor approaches the green matching outline at row 8, column 11 to check whether the green marked piece at row 2, column 7 advances to row 3, column 7.
+OLD CHECK: The cursor should reach row 8, column 7. The piece headed for the outline should advance to row 3, column 7.
+CHECK: Check whether the magenta cursor reaches row 8, column 7. Check whether the green marked piece at row 2, column 7 reaches row 3, column 7.
+OLD OBSERVED: The cursor reached row 8, column 7. The piece headed for the outline moved to its announced square at row 3, column 7.
+OBSERVED: The magenta cursor reached row 8, column 7. The green marked piece reached the marked square at row 3, column 7. The small mark of the green marked piece points to row 4, column 7.
+
+L6 A110 route_intervention.escort_approach
+OLD WHY: A small mark at row 22, column 32 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 4, column 7 indicates the next position of the green marked piece at row 3, column 7. The magenta cursor approaches the green matching outline at row 8, column 11 to check whether the green marked piece at row 3, column 7 advances to row 4, column 7.
+OLD CHECK: The cursor should reach row 8, column 8. The piece headed for the outline should advance to row 4, column 7.
+CHECK: Check whether the magenta cursor reaches row 8, column 8. Check whether the green marked piece at row 3, column 7 reaches row 4, column 7.
+OLD OBSERVED: The cursor reached row 8, column 8. The piece headed for the outline moved to its announced square at row 4, column 7.
+OBSERVED: The magenta cursor reached row 8, column 8. The green marked piece reached the marked square at row 4, column 7. The small mark of the green marked piece points to row 5, column 7.
+
+L6 A111 route_intervention.escort_approach
+OLD WHY: A small mark at row 26, column 32 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 5, column 7 indicates the next position of the green marked piece at row 4, column 7. The magenta cursor approaches the green matching outline at row 8, column 11 to check whether the green marked piece at row 4, column 7 advances to row 5, column 7.
+OLD CHECK: The cursor should reach row 8, column 9. The piece headed for the outline should advance to row 5, column 7.
+CHECK: Check whether the magenta cursor reaches row 8, column 9. Check whether the green marked piece at row 4, column 7 reaches row 5, column 7.
+OLD OBSERVED: The cursor reached row 8, column 9. The piece headed for the outline moved to its announced square at row 5, column 7.
+OBSERVED: The magenta cursor reached row 8, column 9. The green marked piece reached the marked square at row 5, column 7. The small mark of the green marked piece points to row 6, column 7.
+
+L6 A112 route_intervention.reach_interceptor_approach
+OLD WHY: A visible rival is on the open rail to the outline or has announced a square on it. SIC gives priority to the threat closest to the outline, then to the one the cursor can reach sooner.
+WHY: The small mark of the brown rival at row 8, column 9 occupies the open track of the green matching outline at row 8, column 11. The nearest threat ranks first along the track of the green matching outline at row 8, column 11. The distance of the magenta cursor resolves the remaining ties.
+OLD CHECK: The cursor should reach row 7, column 9. The piece headed for the outline should advance to row 6, column 7.
+CHECK: Check whether the magenta cursor reaches row 7, column 9. Check whether the green marked piece at row 5, column 7 reaches row 6, column 7.
+OLD OBSERVED: The cursor reached row 7, column 9. The piece headed for the outline moved to its announced square at row 6, column 7.
+OBSERVED: The magenta cursor reached row 7, column 9. The green marked piece reached the marked square at row 6, column 7. The small mark of the green marked piece points to row 6, column 8.
+
+L6 A113 route_intervention.reach_interceptor_approach
+OLD WHY: A visible rival is on the open rail to the outline or has announced a square on it. SIC gives priority to the threat closest to the outline, then to the one the cursor can reach sooner.
+WHY: The brown rival at row 8, column 9 occupies the open track of the green matching outline at row 8, column 11. The nearest threat ranks first along the track of the green matching outline at row 8, column 11. The distance of the magenta cursor resolves the remaining ties.
+OLD CHECK: The cursor should reach row 8, column 9. The piece headed for the outline should advance to row 6, column 8.
+CHECK: Check whether the magenta cursor reaches row 8, column 9. Check whether the green marked piece at row 6, column 7 reaches row 6, column 8.
+OLD OBSERVED: The cursor reached row 8, column 9. The piece headed for the outline moved to its announced square at row 6, column 8.
+OBSERVED: The magenta cursor reached row 8, column 9. The green marked piece reached the marked square at row 6, column 8. The small mark of the green marked piece points to row 7, column 8.
+
+L6 A114 route_intervention.cage_interceptor_test
+OLD WHY: The cursor shares a square with the rival on the route to the outline. The marked piece and its next-position mark are clear of that square, so SIC can test containing the rival here.
+WHY: The magenta cursor and the brown rival share the square at row 8, column 9. The green marked piece at row 6, column 8 and the small mark of the green marked piece at row 7, column 8 do not occupy the square at row 8, column 9. Check whether Space may close the square at row 8, column 9 to hold the brown rival outside the route of the green marked piece at row 6, column 8.
+OLD CHECK: Check whether the rival stays in this square and whether its next-position marker is still visible. The piece headed for the outline should advance to row 7, column 8.
+CHECK: Check whether the brown rival stays at the square at row 8, column 9. Check whether the next mark of the brown rival does not remain visible. Check whether the green marked piece at row 6, column 8 reaches row 7, column 8.
+OLD OBSERVED: The rival stayed in the target square and no next-position mark was visible. The piece headed for the outline moved to its announced square at row 7, column 8.
+OBSERVED: The magenta cursor at row 8, column 9 stayed in place. The green marked piece reached the marked square at row 7, column 8. The brown rival at row 8, column 9 stayed in place. The next mark of the brown rival was not visible. The hold of the brown rival remains unclear. The small mark of the green marked piece points to row 8, column 8.
+
+L6 A115 route_intervention.clear_interceptor_test
+OLD WHY: The cursor is at the square where the rival was contained. Reopening it now tests whether the rail can be restored with the rival gone.
+WHY: The magenta cursor occupies the earlier square of the brown rival at row 8, column 9. Check whether Space may open the gray wall at row 8, column 9 to check whether the brown rival disappears from the track of the green matching outline at row 8, column 11.
+OLD CHECK: Check whether the rail reopens and the rival is absent. The piece headed for the outline should advance to row 8, column 8.
+CHECK: Check whether the passage at row 8, column 9 remains open. Check whether the brown rival does not remain visible. Check whether the green marked piece at row 7, column 8 reaches row 8, column 8.
+OLD OBSERVED: The rail reopened and the contained rival was no longer visible there. The piece headed for the outline moved to its announced square at row 8, column 8.
+OBSERVED: The magenta cursor at row 8, column 9 stayed in place. The green marked piece reached the marked square at row 8, column 8. The passage at row 8, column 9 opened. The brown rival was not visible at the square at row 8, column 9. The small mark of the green marked piece points to row 8, column 9.
+
+L6 A116 route_intervention.escort_approach
+OLD WHY: A small mark at row 38, column 40 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 8, column 9 indicates the next position of the green marked piece at row 8, column 8. The magenta cursor approaches the green matching outline at row 8, column 11 to check whether the green marked piece at row 8, column 8 advances to row 8, column 9.
+OLD CHECK: The cursor should reach row 8, column 10. The piece headed for the outline should advance to row 8, column 9.
+CHECK: Check whether the magenta cursor reaches row 8, column 10. Check whether the green marked piece at row 8, column 8 reaches row 8, column 9.
+OLD OBSERVED: The cursor reached row 8, column 10. The piece headed for the outline moved to its announced square at row 8, column 9.
+OBSERVED: The magenta cursor reached row 8, column 10. The green marked piece reached the marked square at row 8, column 9. The small mark of the green marked piece points to row 8, column 10.
+
+L6 A117 route_intervention.escort_approach
+OLD WHY: A small mark at row 38, column 44 signals the marked piece’s next square. The cursor follows toward the matching outline while SIC checks that move.
+WHY: The small mark of the green marked piece at row 8, column 10 indicates the next position of the green marked piece at row 8, column 9. The magenta cursor approaches the green matching outline at row 8, column 11 to check whether the green marked piece at row 8, column 9 advances to row 8, column 10.
+OLD CHECK: The cursor should reach row 8, column 11. The piece headed for the outline should advance to row 8, column 10.
+CHECK: Check whether the magenta cursor reaches row 8, column 11. Check whether the green marked piece at row 8, column 9 reaches row 8, column 10.
+OLD OBSERVED: The cursor reached row 8, column 11. The piece headed for the outline moved to its announced square at row 8, column 10.
+OBSERVED: The magenta cursor reached row 8, column 11. The green marked piece reached the marked square at row 8, column 10. The small mark of the green marked piece points to row 8, column 11.
+
+L6 A118 prepared.reach_contact_stance
+OLD WHY: An earlier level advanced after a move aimed at a matching mark. The route leaves the contact temporarily to reach the pushing position at row 11, column 10.
+WHY: The planned push requires the actor behind the movable object. The destination of the object lacks the obstacle. The movable object occupies the required landing so check whether the displacement frees the landing. The planned contact requires the actor at row 11, column 10 so the measured route prepares the position to check whether the object moves to row 11, column 8.
+OLD CHECK: Check that the controlled piece reaches row 11, column 12 and the object stays in place for this step.
+CHECK: null
+OLD OBSERVED: The animation shows the marked piece leave its last square and appear inside the matching outline. The remaining projected steps were still pending. The game recorded another completed level.
+OBSERVED: SIC completed level 6.

@@ -1,0 +1,12 @@
+{
+  "candidate": "F",
+  "associatedCampaignRunId": 48395000648,
+  "sourceScope": "Clean local native FT09 F at 4f9d2632957dfafcb9752a870435ca91d6ac4bc4, from L1:75 actions, six completed levels, no recovery. The remote campaign remains separate evidence.",
+  "games": [
+    {
+      "code": "FT09",
+      "proof": "ft09-f-editorial-source-proof.json.gz",
+      "receipt": "candidate-f-ft09-native-quality-receipt.json"
+    }
+  ]
+}

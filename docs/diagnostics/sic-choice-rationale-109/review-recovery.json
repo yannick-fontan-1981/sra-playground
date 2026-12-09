@@ -1,100 +1,121 @@
 {
   "schema": "sic.choice-criteria-review.v1",
-  "owner": "recovery-causal-review",
-  "sourceCandidate": "97d663a4b4cf4d57d5f3b48d1db9785eeda5af57",
-  "method": "Independent source and counterexample review; only exact operation wrappers are considered. Native examples remain required.",
+  "owner": "independent-recovery-field-review",
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "sourceFingerprints": [
-    {
-      "path": "src/logos-engine/v6-native-runtime.ts",
-      "sha256": "4f9a2b063fa88c8d3def2be36dcb3ef59271a1e029c39149d7eefcdddbcd5717"
-    },
     {
       "path": "src/runtime/v6-agent.ts",
       "sha256": "57b4eae1add544a4478589c62c68e6750d946a793221518460b83b41b846d5a4"
+    },
+    {
+      "path": "src/sic/active-recovery.ts",
+      "sha256": "0542603a9994454c0db85b7cd7d8fca94e0ddecd2644e8617a85660cac4b6190"
+    },
+    {
+      "path": "src/sic/choice-recovery-rationale.ts",
+      "sha256": "29276b2dd2cdd53d7061e601ee86d60ac88e474699bd562554102dbb59cbcc31"
+    },
+    {
+      "path": "src/sic/choice-actor-revision-recovery.ts",
+      "sha256": "5d42b19f62bdaa971e2cf3ec80803534af3415bcef194e7ffdd705e0418fc790"
+    },
+    {
+      "path": "src/sic/actor-revision-recovery-evidence.ts",
+      "sha256": "70fac2716969659b2868db283b404dd3d6c8ae3cc3cf933630bd24d9a984268f"
     },
     {
       "path": "src/sic/choice-actor-rationales.ts",
       "sha256": "06c8dc3a3fd32cb9e9c66a82a3c68896ddc80f775e7be3079a45b9ff63cf1266"
     },
     {
-      "path": "src/sic/choice-rationale.ts",
-      "sha256": "b7da12e91c3a52eb9e2756ca8e5cb7eba2a85bc1485585e70e951cf2f69b1029"
-    },
-    {
-      "path": "src/sic/choice-recovery-rationale.ts",
-      "sha256": "187dca1e63f5fc169bc888d44cbcba23b8970dfc536c6c8d711dd3ec25de25c1"
-    },
-    {
-      "path": "src/sic/compose-support-plan.ts",
-      "sha256": "75e59fec22162c15bd6c8f5c578f7300bd84fb315f381b9222396dce9cee1b1e"
-    },
-    {
-      "path": "src/sic/contact-frontier.ts",
-      "sha256": "6a20300930bff2e2ee0ce5ad9497f2dedd6fbaf18faf80d1c0009dda68992e52"
-    },
-    {
       "path": "src/sic/observed-actor-composition.ts",
-      "sha256": "8dc54e43fa87216f8f11632d3d1b5c266dc36d090832ffae5477b2d9382231ee"
-    },
-    {
-      "path": "src/sic/observed-relay-plan.ts",
-      "sha256": "03ac4822c97484a64eeb7ca3f7a0881faef3720a30cbac90efd5785bf84d360d"
+      "sha256": "37544abce8c616c5f1b6d3b03ba0d94b8fdeab235c1cedff62d5bc537cf59838"
     },
     {
       "path": "src/sic/test-prepared-effects.ts",
-      "sha256": "fefe8732710ccfbecb2af0461458060490b6746115cc8bde2d04a9b58b88425b"
+      "sha256": "47916289047d55f711db61230981d331c2746f053b2e38a6164a1e8024f15e4d"
+    },
+    {
+      "path": "src/sic/choice-rationale.ts",
+      "sha256": "a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db"
+    },
+    {
+      "path": "src/sic/reasoning-english.ts",
+      "sha256": "d1ae779ed704c324268a309e13a117192d8f587323f2a1ced5c785c56c26f2e7"
+    },
+    {
+      "path": "src/sic/resolution-language-en.ts",
+      "sha256": "7c3f11fc6340b4729700b28627c19864ca4b33e2e85fcf3ad84d79b69bb5e715"
+    },
+    {
+      "path": "src/sic/resolution-summary.ts",
+      "sha256": "0572bb558ede291f260e01960cc9d97d2208a609c426eb0c49e9a5b0b8b8abda"
+    },
+    {
+      "path": "src/sic/recovery-return.ts",
+      "sha256": "0d3d7347eac4c9092f23b7af88fd36e4779b1e8ff3c5f024b72362d491a60401"
     }
   ],
   "entries": [
     {
-      "criterion": "recovery.reset.transport_deadlock",
+      "criterion": "recovery.reset.actor_revision_restart",
       "source": [
-        {
-          "path": "src/sic/choice-recovery-rationale.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/sic/choice-rationale.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/runtime/v6-agent.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/logos-engine/v6-native-runtime.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/sic/test-prepared-effects.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/sic/contact-frontier.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/sic/compose-support-plan.ts",
-          "symbol": "reviewed source / recovery producer"
-        }
+        "src/runtime/v6-agent.ts",
+        "src/sic/active-recovery.ts",
+        "src/sic/choice-recovery-rationale.ts",
+        "src/sic/choice-actor-revision-recovery.ts",
+        "src/sic/actor-revision-recovery-evidence.ts",
+        "src/sic/choice-actor-rationales.ts",
+        "src/sic/observed-actor-composition.ts",
+        "src/sic/test-prepared-effects.ts",
+        "src/sic/choice-rationale.ts",
+        "src/sic/reasoning-english.ts",
+        "src/sic/resolution-language-en.ts",
+        "src/sic/resolution-summary.ts",
+        "src/sic/recovery-return.ts"
       ],
-      "decisivePremise": "An exhaustive closure proof under the retained support model leaves no accessible route after the observed push, while the earlier arrangement supplied a route. The failed edge is retained across reset.",
-      "epistemicStatus": "The source cause is captured before Reset; the reset outcome is not its evidence. A route is reachable only under the retained model, not a promise of official completion.",
-      "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/recovery-criteria-review.md",
-      "tests": [
-        {
-          "path": "tests/sic-choice-recovery-causality.test.ts",
-          "name": "the transport reset consumes a current closure proof, not a stale or absent one"
-        },
-        {
-          "path": "tests/sic-choice-recovery-causality.test.ts",
-          "name": "a reachable support transfer or an exhausted search budget cannot provide transport closure evidence"
-        }
-      ],
+      "decisivePremise": "The retained pre-reset cause and host capabilities; each result is independently compared with the recorded initial pixels.",
+      "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-review.md",
       "variants": [
         {
-          "id": "observed-reset",
-          "when": "Current closed-support proof and retained earlier arrangement; the host can reset and cannot undo.",
+          "id": "recovery-f-ss08-379",
+          "reviewed": false,
+          "sourceAndCounterexampleReviewed": true,
+          "clauseShapeSha256": "e56596746e9560d0c216a9290920c1ecff553d36bcfab817ed0ae4fa7254632b",
+          "tests": [
+            {
+              "path": "tests/sic-choice-recovery-rationale.test.ts",
+              "name": "changing Undo availability changes the recovery choice and keeps the same observed material loss"
+            },
+            {
+              "path": "tests/sic-choice-recovery-rationale.test.ts",
+              "name": "a missing source cause or a future observation remains a recovery gap"
+            }
+          ],
+          "actionReview": {
+            "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+            "sourceDirty": false,
+            "game": "SS08",
+            "level": 7,
+            "sequence": 379,
+            "phrase": "The reflector moved from row 14, column 4 to row 14, column 3. SIC did not find a route among 2 tested arrangements with the measured rules. 4 searches reached the search limit. The passage at row 13, column 12 stays open while the mark at row 10, column 5 stays occupied. The passage at row 15, column 17 stays open while the mark at row 10, column 5 stays empty. SIC keeps these rules for the next search. SIC resets level 7 to restore the initial arrangement because it cannot undo the last command.",
+            "journal": {
+              "artifact": "choice-rationale-lot-05-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "bb142adbe30b741c015b3affb1e803cc4689a0d19368f44f2e01ba9a428bb283",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 133922649,
+              "bytes": 218636,
+              "sha256": "655e980a26a7ed082004628114cc7bf6992d250d66f490e86ea5c4aa3d281a0b"
+            },
+            "frozenReview": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-source-proof.json.gz"
+          },
+          "editorialReview": {
+            "schema": "sic.explanation-editorial-review.v1",
+            "reviewed": false,
+            "document": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-comparisons.json",
+            "sha256": "b7adcb55c3dd6b3773a372b68fdc38cbfd81b63a19bbbb341921b3102be240ef",
+            "exampleId": "SS08:7:379:recovery-reset:reason"
+          },
           "match": {
             "all": [
               {
@@ -102,86 +123,565 @@
                 "eq": "reset"
               },
               {
+                "path": "reason",
+                "eq": "sic_observed_motion_cycle"
+              },
+              {
                 "path": "automatic",
                 "eq": true
+              },
+              {
+                "path": "canUndo",
+                "eq": false
               },
               {
                 "path": "canReset",
                 "eq": true
               },
               {
+                "path": "cause.reason",
+                "eq": "revision_restart"
+              },
+              {
+                "path": "cause.state",
+                "exists": false
+              },
+              {
+                "path": "cause.newFatalChoice",
+                "exists": false
+              },
+              {
+                "path": "cause.currentSearchExhausted",
+                "exists": false
+              },
+              {
+                "path": "cause.revisionDetail",
+                "exists": true
+              }
+            ]
+          },
+          "expectedReview": {
+            "reviewed": true,
+            "sourceAndCounterexampleReviewed": true,
+            "clauseShapeSha256": "b45c5598f39af88c2fa304e90dd168ef16e2b31a87124c7e21df21fd37953182",
+            "tests": [
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "changing the decisive returned pixel reverses the result and leaves the pre-reset reason unchanged"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "a missing target supports only a changed-board observation, never restoration"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "Undo checks the earlier command arrangement and a different returned level remains explicit"
+              }
+            ],
+            "actionReview": {
+              "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "sourceDirty": false,
+              "game": "SS08",
+              "level": 7,
+              "sequence": 379,
+              "phrase": "Check that the board matches the initial arrangement of level 7.",
+              "journal": {
+                "artifact": "choice-rationale-lot-05-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "bb142adbe30b741c015b3affb1e803cc4689a0d19368f44f2e01ba9a428bb283",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 133922649,
+                "bytes": 218636,
+                "sha256": "655e980a26a7ed082004628114cc7bf6992d250d66f490e86ea5c4aa3d281a0b"
+              },
+              "frozenReview": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-source-proof.json.gz"
+            },
+            "editorialReview": {
+              "schema": "sic.explanation-editorial-review.v1",
+              "reviewed": true,
+              "document": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-comparisons.json",
+              "sha256": "b7adcb55c3dd6b3773a372b68fdc38cbfd81b63a19bbbb341921b3102be240ef",
+              "exampleId": "SS08:7:379:recovery-reset:expectation"
+            }
+          },
+          "resultReview": {
+            "reviewed": true,
+            "sourceAndCounterexampleReviewed": true,
+            "clauseShapeSha256": "e3e370aa6d7ed47d91f0b7356b32da8dfc6969302666c68004057a21fbd1d72c",
+            "tests": [
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "changing the decisive returned pixel reverses the result and leaves the pre-reset reason unchanged"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "a missing target supports only a changed-board observation, never restoration"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "Undo checks the earlier command arrangement and a different returned level remains explicit"
+              }
+            ],
+            "actionReview": {
+              "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "sourceDirty": false,
+              "game": "SS08",
+              "level": 7,
+              "sequence": 379,
+              "phrase": "The reset restored the initial arrangement of level 7.",
+              "journal": {
+                "artifact": "choice-rationale-lot-05-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "bb142adbe30b741c015b3affb1e803cc4689a0d19368f44f2e01ba9a428bb283",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 133922649,
+                "bytes": 218636,
+                "sha256": "655e980a26a7ed082004628114cc7bf6992d250d66f490e86ea5c4aa3d281a0b"
+              },
+              "frozenReview": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-source-proof.json.gz"
+            },
+            "editorialReview": {
+              "schema": "sic.explanation-editorial-review.v1",
+              "reviewed": true,
+              "document": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-comparisons.json",
+              "sha256": "b7adcb55c3dd6b3773a372b68fdc38cbfd81b63a19bbbb341921b3102be240ef",
+              "exampleId": "SS08:7:379:recovery-reset:result"
+            }
+          }
+        },
+        {
+          "id": "recovery-f-ss09-648",
+          "reviewed": false,
+          "sourceAndCounterexampleReviewed": true,
+          "clauseShapeSha256": "5e27afbbc41a695158fd6adb1a61de18e4e54821410f29c13dc18441f8f75794",
+          "tests": [
+            {
+              "path": "tests/sic-choice-recovery-rationale.test.ts",
+              "name": "changing Undo availability changes the recovery choice and keeps the same observed material loss"
+            },
+            {
+              "path": "tests/sic-choice-recovery-rationale.test.ts",
+              "name": "a missing source cause or a future observation remains a recovery gap"
+            }
+          ],
+          "actionReview": {
+            "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+            "sourceDirty": false,
+            "game": "SS09",
+            "level": 8,
+            "sequence": 648,
+            "phrase": "The reflectors were at row 5, column 10 and row 8, column 5. The reflectors are at row 5, column 11 and row 8, column 6. SIC tested 2 arrangements. SIC has no remaining plan. The passage at row 8, column 7 stays open while the mark at row 14, column 5 stays occupied. SIC keeps this rule for the next search. SIC resets level 8 to restore the initial arrangement because it cannot undo the last command.",
+            "journal": {
+              "artifact": "choice-rationale-lot-06-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "44f4fb3d58d85bd5e3dfcdc22de6e85b34d1b3743ad4a2129f532714f80a944a",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 235234074,
+              "bytes": 231806,
+              "sha256": "f070a02186a9b52baa407f23a715b5383a9bc90eec701c1cc8244055d344f0d9"
+            },
+            "frozenReview": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-source-proof.json.gz"
+          },
+          "editorialReview": {
+            "schema": "sic.explanation-editorial-review.v1",
+            "reviewed": false,
+            "document": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-comparisons.json",
+            "sha256": "b7adcb55c3dd6b3773a372b68fdc38cbfd81b63a19bbbb341921b3102be240ef",
+            "exampleId": "SS09:8:648:recovery-reset:reason"
+          },
+          "match": {
+            "all": [
+              {
+                "path": "method",
+                "eq": "reset"
+              },
+              {
+                "path": "reason",
+                "eq": "sic_observed_motion_cycle"
+              },
+              {
+                "path": "automatic",
+                "eq": true
+              },
+              {
                 "path": "canUndo",
                 "eq": false
+              },
+              {
+                "path": "canReset",
+                "eq": true
+              },
+              {
+                "path": "cause.reason",
+                "eq": "revision_restart"
+              },
+              {
+                "path": "cause.state",
+                "exists": false
+              },
+              {
+                "path": "cause.newFatalChoice",
+                "exists": false
+              },
+              {
+                "path": "cause.currentSearchExhausted",
+                "exists": false
+              },
+              {
+                "path": "cause.revisionDetail",
+                "exists": true
+              }
+            ]
+          },
+          "expectedReview": {
+            "reviewed": true,
+            "sourceAndCounterexampleReviewed": true,
+            "clauseShapeSha256": "b45c5598f39af88c2fa304e90dd168ef16e2b31a87124c7e21df21fd37953182",
+            "tests": [
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "changing the decisive returned pixel reverses the result and leaves the pre-reset reason unchanged"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "a missing target supports only a changed-board observation, never restoration"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "Undo checks the earlier command arrangement and a different returned level remains explicit"
+              }
+            ],
+            "actionReview": {
+              "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "sourceDirty": false,
+              "game": "SS09",
+              "level": 8,
+              "sequence": 648,
+              "phrase": "Check that the board matches the initial arrangement of level 8.",
+              "journal": {
+                "artifact": "choice-rationale-lot-06-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "44f4fb3d58d85bd5e3dfcdc22de6e85b34d1b3743ad4a2129f532714f80a944a",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 235234074,
+                "bytes": 231806,
+                "sha256": "f070a02186a9b52baa407f23a715b5383a9bc90eec701c1cc8244055d344f0d9"
+              },
+              "frozenReview": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-source-proof.json.gz"
+            },
+            "editorialReview": {
+              "schema": "sic.explanation-editorial-review.v1",
+              "reviewed": true,
+              "document": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-comparisons.json",
+              "sha256": "b7adcb55c3dd6b3773a372b68fdc38cbfd81b63a19bbbb341921b3102be240ef",
+              "exampleId": "SS09:8:648:recovery-reset:expectation"
+            }
+          },
+          "resultReview": {
+            "reviewed": true,
+            "sourceAndCounterexampleReviewed": true,
+            "clauseShapeSha256": "e3e370aa6d7ed47d91f0b7356b32da8dfc6969302666c68004057a21fbd1d72c",
+            "tests": [
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "changing the decisive returned pixel reverses the result and leaves the pre-reset reason unchanged"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "a missing target supports only a changed-board observation, never restoration"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "Undo checks the earlier command arrangement and a different returned level remains explicit"
+              }
+            ],
+            "actionReview": {
+              "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "sourceDirty": false,
+              "game": "SS09",
+              "level": 8,
+              "sequence": 648,
+              "phrase": "The reset restored the initial arrangement of level 8.",
+              "journal": {
+                "artifact": "choice-rationale-lot-06-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "44f4fb3d58d85bd5e3dfcdc22de6e85b34d1b3743ad4a2129f532714f80a944a",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 235234074,
+                "bytes": 231806,
+                "sha256": "f070a02186a9b52baa407f23a715b5383a9bc90eec701c1cc8244055d344f0d9"
+              },
+              "frozenReview": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-source-proof.json.gz"
+            },
+            "editorialReview": {
+              "schema": "sic.explanation-editorial-review.v1",
+              "reviewed": true,
+              "document": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-comparisons.json",
+              "sha256": "b7adcb55c3dd6b3773a372b68fdc38cbfd81b63a19bbbb341921b3102be240ef",
+              "exampleId": "SS09:8:648:recovery-reset:result"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "criterion": "recovery.reset.actor_support_recovery",
+      "source": [
+        "src/runtime/v6-agent.ts",
+        "src/sic/active-recovery.ts",
+        "src/sic/choice-recovery-rationale.ts",
+        "src/sic/choice-actor-revision-recovery.ts",
+        "src/sic/actor-revision-recovery-evidence.ts",
+        "src/sic/choice-actor-rationales.ts",
+        "src/sic/observed-actor-composition.ts",
+        "src/sic/test-prepared-effects.ts",
+        "src/sic/choice-rationale.ts",
+        "src/sic/reasoning-english.ts",
+        "src/sic/resolution-language-en.ts",
+        "src/sic/resolution-summary.ts",
+        "src/sic/recovery-return.ts"
+      ],
+      "decisivePremise": "The retained pre-reset cause and host capabilities; each result is independently compared with the recorded initial pixels.",
+      "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-review.md",
+      "variants": [
+        {
+          "id": "recovery-f-ss09-398",
+          "reviewed": false,
+          "sourceAndCounterexampleReviewed": true,
+          "clauseShapeSha256": "d1db6f2c39f5f127230e62918ba2c151d417cffe3a15f81230bc01a5c6b90b4b",
+          "tests": [
+            {
+              "path": "tests/sic-choice-recovery-rationale.test.ts",
+              "name": "changing Undo availability changes the recovery choice and keeps the same observed material loss"
+            },
+            {
+              "path": "tests/sic-choice-recovery-rationale.test.ts",
+              "name": "a missing source cause or a future observation remains a recovery gap"
+            }
+          ],
+          "actionReview": {
+            "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+            "sourceDirty": false,
+            "game": "SS09",
+            "level": 6,
+            "sequence": 398,
+            "phrase": "SIC cannot reach the required destinations from the current arrangement with the measured rules. SIC has a predicted route from the initial arrangement. The predicted route requires 70 moves and 8 selection clicks. SIC has 102 remaining commands. SIC resets level 6 to restore the initial arrangement because it cannot undo the last command.",
+            "journal": {
+              "artifact": "choice-rationale-lot-06-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "44f4fb3d58d85bd5e3dfcdc22de6e85b34d1b3743ad4a2129f532714f80a944a",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 134647892,
+              "bytes": 200922,
+              "sha256": "eb83b72de4fc73a05e8fcd600f4f02efa3117bb68bd0cca6bd65b518a6dc27b8"
+            },
+            "frozenReview": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-source-proof.json.gz"
+          },
+          "editorialReview": {
+            "schema": "sic.explanation-editorial-review.v1",
+            "reviewed": false,
+            "document": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-comparisons.json",
+            "sha256": "b7adcb55c3dd6b3773a372b68fdc38cbfd81b63a19bbbb341921b3102be240ef",
+            "exampleId": "SS09:6:398:recovery-reset:reason"
+          },
+          "match": {
+            "all": [
+              {
+                "path": "method",
+                "eq": "reset"
+              },
+              {
+                "path": "reason",
+                "eq": "sic_observed_recoverable_support_route"
+              },
+              {
+                "path": "automatic",
+                "eq": true
+              },
+              {
+                "path": "canUndo",
+                "eq": false
+              },
+              {
+                "path": "canReset",
+                "eq": true
+              },
+              {
+                "path": "cause.reason",
+                "eq": "support_recovery"
+              },
+              {
+                "path": "cause.state",
+                "exists": false
+              },
+              {
+                "path": "cause.newFatalChoice",
+                "exists": false
+              },
+              {
+                "path": "cause.currentSearchExhausted",
+                "eq": true
+              },
+              {
+                "path": "cause.revisionDetail",
+                "exists": false
+              }
+            ]
+          },
+          "expectedReview": {
+            "reviewed": true,
+            "sourceAndCounterexampleReviewed": true,
+            "clauseShapeSha256": "b45c5598f39af88c2fa304e90dd168ef16e2b31a87124c7e21df21fd37953182",
+            "tests": [
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "changing the decisive returned pixel reverses the result and leaves the pre-reset reason unchanged"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "a missing target supports only a changed-board observation, never restoration"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "Undo checks the earlier command arrangement and a different returned level remains explicit"
+              }
+            ],
+            "actionReview": {
+              "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "sourceDirty": false,
+              "game": "SS09",
+              "level": 6,
+              "sequence": 398,
+              "phrase": "Check that the board matches the initial arrangement of level 6.",
+              "journal": {
+                "artifact": "choice-rationale-lot-06-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "44f4fb3d58d85bd5e3dfcdc22de6e85b34d1b3743ad4a2129f532714f80a944a",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 134647892,
+                "bytes": 200922,
+                "sha256": "eb83b72de4fc73a05e8fcd600f4f02efa3117bb68bd0cca6bd65b518a6dc27b8"
+              },
+              "frozenReview": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-source-proof.json.gz"
+            },
+            "editorialReview": {
+              "schema": "sic.explanation-editorial-review.v1",
+              "reviewed": true,
+              "document": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-comparisons.json",
+              "sha256": "b7adcb55c3dd6b3773a372b68fdc38cbfd81b63a19bbbb341921b3102be240ef",
+              "exampleId": "SS09:6:398:recovery-reset:expectation"
+            }
+          },
+          "resultReview": {
+            "reviewed": true,
+            "sourceAndCounterexampleReviewed": true,
+            "clauseShapeSha256": "e3e370aa6d7ed47d91f0b7356b32da8dfc6969302666c68004057a21fbd1d72c",
+            "tests": [
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "changing the decisive returned pixel reverses the result and leaves the pre-reset reason unchanged"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "a missing target supports only a changed-board observation, never restoration"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "Undo checks the earlier command arrangement and a different returned level remains explicit"
+              }
+            ],
+            "actionReview": {
+              "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "sourceDirty": false,
+              "game": "SS09",
+              "level": 6,
+              "sequence": 398,
+              "phrase": "The reset restored the initial arrangement of level 6.",
+              "journal": {
+                "artifact": "choice-rationale-lot-06-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "44f4fb3d58d85bd5e3dfcdc22de6e85b34d1b3743ad4a2129f532714f80a944a",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 134647892,
+                "bytes": 200922,
+                "sha256": "eb83b72de4fc73a05e8fcd600f4f02efa3117bb68bd0cca6bd65b518a6dc27b8"
+              },
+              "frozenReview": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-source-proof.json.gz"
+            },
+            "editorialReview": {
+              "schema": "sic.explanation-editorial-review.v1",
+              "reviewed": true,
+              "document": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-comparisons.json",
+              "sha256": "b7adcb55c3dd6b3773a372b68fdc38cbfd81b63a19bbbb341921b3102be240ef",
+              "exampleId": "SS09:6:398:recovery-reset:result"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "criterion": "recovery.reset.transport_deadlock",
+      "source": [
+        "src/runtime/v6-agent.ts",
+        "src/sic/active-recovery.ts",
+        "src/sic/choice-recovery-rationale.ts",
+        "src/sic/choice-actor-revision-recovery.ts",
+        "src/sic/actor-revision-recovery-evidence.ts",
+        "src/sic/choice-actor-rationales.ts",
+        "src/sic/observed-actor-composition.ts",
+        "src/sic/test-prepared-effects.ts",
+        "src/sic/choice-rationale.ts",
+        "src/sic/reasoning-english.ts",
+        "src/sic/resolution-language-en.ts",
+        "src/sic/resolution-summary.ts",
+        "src/sic/recovery-return.ts"
+      ],
+      "decisivePremise": "The retained pre-reset cause and host capabilities; each result is independently compared with the recorded initial pixels.",
+      "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-review.md",
+      "variants": [
+        {
+          "id": "recovery-f-ss01-279",
+          "reviewed": false,
+          "sourceAndCounterexampleReviewed": true,
+          "clauseShapeSha256": "a14c0264fd461a932bf8d5b6362d020869a6833a7fa75900ef3eefaf52325aaf",
+          "tests": [
+            {
+              "path": "tests/sic-choice-recovery-rationale.test.ts",
+              "name": "changing Undo availability changes the recovery choice and keeps the same observed material loss"
+            },
+            {
+              "path": "tests/sic-choice-recovery-rationale.test.ts",
+              "name": "a missing source cause or a future observation remains a recovery gap"
+            }
+          ],
+          "actionReview": {
+            "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+            "sourceDirty": false,
+            "game": "SS01",
+            "level": 6,
+            "sequence": 279,
+            "phrase": "The last push left no room to push the movable piece. SIC did not find a route among 97 arrangements with the measured rules. The earlier arrangement had a predicted route. SIC resets level 6 to restore the initial arrangement because it cannot undo the last command.",
+            "journal": {
+              "artifact": "choice-rationale-lot-10-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "b535aea14f706652319c73c68d514761a46ed0f0e43fe5c67b610d435c0c80be",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 101744777,
+              "bytes": 192363,
+              "sha256": "0c629364db17b3e9fe506e17a58b47c5863a6e5ee643ee3b63a77d9b06e1e6fb"
+            },
+            "frozenReview": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-source-proof.json.gz"
+          },
+          "editorialReview": {
+            "schema": "sic.explanation-editorial-review.v1",
+            "reviewed": false,
+            "document": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-comparisons.json",
+            "sha256": "b7adcb55c3dd6b3773a372b68fdc38cbfd81b63a19bbbb341921b3102be240ef",
+            "exampleId": "SS01:6:279:recovery-reset:reason"
+          },
+          "match": {
+            "all": [
+              {
+                "path": "method",
+                "eq": "reset"
               },
               {
                 "path": "reason",
                 "eq": "sic_observed_transport_deadlock"
               },
               {
-                "path": "cause.configurations",
-                "gt": 0
-              },
-              {
-                "path": "cause.edge",
-                "exists": true
-              },
-              {
-                "path": "cause.previous",
-                "exists": true
-              }
-            ]
-          },
-          "reviewed": false,
-          "sourceAndCounterexampleReviewed": true,
-          "pending": "Source and counterexamples read at candidate B source. Await receipt-verified native candidate B recovery, exact phrase and all pre-reset evidence."
-        }
-      ]
-    },
-    {
-      "criterion": "recovery.reset.official_loss",
-      "source": [
-        {
-          "path": "src/sic/choice-recovery-rationale.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/sic/choice-rationale.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/runtime/v6-agent.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/logos-engine/v6-native-runtime.ts",
-          "symbol": "reviewed source / recovery producer"
-        }
-      ],
-      "decisivePremise": "The immediately observed GAME_OVER follows the captured public command; that fatal state-command has not already been rejected, and both action and time budgets permit a new attempt.",
-      "epistemicStatus": "The source cause is captured before Reset; the reset outcome is not its evidence. A route is reachable only under the retained model, not a promise of official completion.",
-      "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/recovery-criteria-review.md",
-      "tests": [
-        {
-          "path": "tests/sic-choice-recovery-causality.test.ts",
-          "name": "an official-loss reset is specific to the fatal command and an available retry budget"
-        }
-      ],
-      "variants": [
-        {
-          "id": "observed-reset",
-          "when": "A newly recorded official loss with remaining action/time budget and available Reset.",
-          "match": {
-            "all": [
-              {
-                "path": "method",
-                "eq": "reset"
-              },
-              {
                 "path": "automatic",
-                "eq": true
-              },
-              {
-                "path": "canReset",
                 "eq": true
               },
               {
@@ -189,8 +689,204 @@
                 "eq": false
               },
               {
+                "path": "canReset",
+                "eq": true
+              },
+              {
+                "path": "cause.reason",
+                "exists": false
+              },
+              {
+                "path": "cause.state",
+                "exists": false
+              },
+              {
+                "path": "cause.newFatalChoice",
+                "exists": false
+              },
+              {
+                "path": "cause.currentSearchExhausted",
+                "exists": false
+              },
+              {
+                "path": "cause.revisionDetail",
+                "exists": false
+              }
+            ]
+          },
+          "expectedReview": {
+            "reviewed": true,
+            "sourceAndCounterexampleReviewed": true,
+            "clauseShapeSha256": "b45c5598f39af88c2fa304e90dd168ef16e2b31a87124c7e21df21fd37953182",
+            "tests": [
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "changing the decisive returned pixel reverses the result and leaves the pre-reset reason unchanged"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "a missing target supports only a changed-board observation, never restoration"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "Undo checks the earlier command arrangement and a different returned level remains explicit"
+              }
+            ],
+            "actionReview": {
+              "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "sourceDirty": false,
+              "game": "SS01",
+              "level": 6,
+              "sequence": 279,
+              "phrase": "Check that the board matches the initial arrangement of level 6.",
+              "journal": {
+                "artifact": "choice-rationale-lot-10-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "b535aea14f706652319c73c68d514761a46ed0f0e43fe5c67b610d435c0c80be",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 101744777,
+                "bytes": 192363,
+                "sha256": "0c629364db17b3e9fe506e17a58b47c5863a6e5ee643ee3b63a77d9b06e1e6fb"
+              },
+              "frozenReview": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-source-proof.json.gz"
+            },
+            "editorialReview": {
+              "schema": "sic.explanation-editorial-review.v1",
+              "reviewed": true,
+              "document": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-comparisons.json",
+              "sha256": "b7adcb55c3dd6b3773a372b68fdc38cbfd81b63a19bbbb341921b3102be240ef",
+              "exampleId": "SS01:6:279:recovery-reset:expectation"
+            }
+          },
+          "resultReview": {
+            "reviewed": true,
+            "sourceAndCounterexampleReviewed": true,
+            "clauseShapeSha256": "e3e370aa6d7ed47d91f0b7356b32da8dfc6969302666c68004057a21fbd1d72c",
+            "tests": [
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "changing the decisive returned pixel reverses the result and leaves the pre-reset reason unchanged"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "a missing target supports only a changed-board observation, never restoration"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "Undo checks the earlier command arrangement and a different returned level remains explicit"
+              }
+            ],
+            "actionReview": {
+              "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "sourceDirty": false,
+              "game": "SS01",
+              "level": 6,
+              "sequence": 279,
+              "phrase": "The reset restored the initial arrangement of level 6.",
+              "journal": {
+                "artifact": "choice-rationale-lot-10-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "b535aea14f706652319c73c68d514761a46ed0f0e43fe5c67b610d435c0c80be",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 101744777,
+                "bytes": 192363,
+                "sha256": "0c629364db17b3e9fe506e17a58b47c5863a6e5ee643ee3b63a77d9b06e1e6fb"
+              },
+              "frozenReview": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-source-proof.json.gz"
+            },
+            "editorialReview": {
+              "schema": "sic.explanation-editorial-review.v1",
+              "reviewed": true,
+              "document": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-comparisons.json",
+              "sha256": "b7adcb55c3dd6b3773a372b68fdc38cbfd81b63a19bbbb341921b3102be240ef",
+              "exampleId": "SS01:6:279:recovery-reset:result"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "criterion": "recovery.reset.official_loss",
+      "source": [
+        "src/runtime/v6-agent.ts",
+        "src/sic/active-recovery.ts",
+        "src/sic/choice-recovery-rationale.ts",
+        "src/sic/choice-actor-revision-recovery.ts",
+        "src/sic/actor-revision-recovery-evidence.ts",
+        "src/sic/choice-actor-rationales.ts",
+        "src/sic/observed-actor-composition.ts",
+        "src/sic/test-prepared-effects.ts",
+        "src/sic/choice-rationale.ts",
+        "src/sic/reasoning-english.ts",
+        "src/sic/resolution-language-en.ts",
+        "src/sic/resolution-summary.ts",
+        "src/sic/recovery-return.ts"
+      ],
+      "decisivePremise": "The retained pre-reset cause and host capabilities; each result is independently compared with the recorded initial pixels.",
+      "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-review.md",
+      "variants": [
+        {
+          "id": "recovery-f-ss04-130",
+          "reviewed": true,
+          "sourceAndCounterexampleReviewed": true,
+          "clauseShapeSha256": "a140d7eb0b13e72d9d69345cf8b1b18472b88daa7bf4804fb633020d26f75dc6",
+          "tests": [
+            {
+              "path": "tests/sic-choice-recovery-rationale.test.ts",
+              "name": "changing Undo availability changes the recovery choice and keeps the same observed material loss"
+            },
+            {
+              "path": "tests/sic-choice-recovery-rationale.test.ts",
+              "name": "a missing source cause or a future observation remains a recovery gap"
+            }
+          ],
+          "actionReview": {
+            "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+            "sourceDirty": false,
+            "game": "SS04",
+            "level": 4,
+            "sequence": 130,
+            "phrase": "The game ended the trial after Right. SIC has 45 remaining actions. SIC resets level 4 to restore the initial arrangement because it cannot undo the last command.",
+            "journal": {
+              "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 37586380,
+              "bytes": 197438,
+              "sha256": "6d84487850b8cb2a39da5124242239317eb2b62790b03d253fa9a54df4112245"
+            },
+            "frozenReview": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-source-proof.json.gz"
+          },
+          "editorialReview": {
+            "schema": "sic.explanation-editorial-review.v1",
+            "reviewed": true,
+            "document": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-comparisons.json",
+            "sha256": "b7adcb55c3dd6b3773a372b68fdc38cbfd81b63a19bbbb341921b3102be240ef",
+            "exampleId": "SS04:4:130:recovery-reset:reason"
+          },
+          "match": {
+            "all": [
+              {
+                "path": "method",
+                "eq": "reset"
+              },
+              {
                 "path": "reason",
                 "eq": "sic_observed_game_over"
+              },
+              {
+                "path": "automatic",
+                "eq": true
+              },
+              {
+                "path": "canUndo",
+                "eq": false
+              },
+              {
+                "path": "canReset",
+                "eq": true
+              },
+              {
+                "path": "cause.reason",
+                "exists": false
               },
               {
                 "path": "cause.state",
@@ -201,214 +897,111 @@
                 "eq": true
               },
               {
-                "path": "cause.remaining",
-                "gt": 0
-              },
-              {
-                "path": "cause.remainingMs",
-                "gt": 0
-              }
-            ]
-          },
-          "reviewed": false,
-          "sourceAndCounterexampleReviewed": true,
-          "pending": "Source and counterexamples read at candidate B source. Await receipt-verified native candidate B recovery, exact phrase and all pre-reset evidence."
-        }
-      ]
-    },
-    {
-      "criterion": "recovery.reset.actor_revision_restart",
-      "source": [
-        {
-          "path": "src/sic/choice-recovery-rationale.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/sic/choice-rationale.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/runtime/v6-agent.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/logos-engine/v6-native-runtime.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/sic/choice-actor-rationales.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/sic/observed-actor-composition.ts",
-          "symbol": "reviewed source / recovery producer"
-        }
-      ],
-      "decisivePremise": "At least two arrangements have been checked without a retained route, the reflector arrangement changed, and at least one independently measured gate law survives Reset for the revised search.",
-      "epistemicStatus": "The source cause is captured before Reset; the reset outcome is not its evidence. A route is reachable only under the retained model, not a promise of official completion.",
-      "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/recovery-criteria-review.md",
-      "tests": [
-        {
-          "path": "tests/sic-choice-recovery-causality.test.ts",
-          "name": "a revision reset retains the measured rules and changes its reason when the recovery cause changes"
-        }
-      ],
-      "variants": [
-        {
-          "id": "observed-reset",
-          "when": "A layout-revision restart preserves measured laws; distinct from a repeated-position-cycle reset.",
-          "match": {
-            "all": [
-              {
-                "path": "method",
-                "eq": "reset"
-              },
-              {
-                "path": "automatic",
-                "eq": true
-              },
-              {
-                "path": "canReset",
-                "eq": true
-              },
-              {
-                "path": "canUndo",
-                "eq": false
-              },
-              {
-                "path": "reason",
-                "eq": "sic_observed_motion_cycle"
-              },
-              {
-                "path": "cause.reason",
-                "eq": "revision_restart"
-              },
-              {
-                "path": "cause.checked",
-                "gte": 2
-              },
-              {
-                "path": "cause.laws",
-                "gt": 0
-              },
-              {
-                "path": "cause.previousMirrors",
-                "exists": true
-              },
-              {
-                "path": "cause.currentMirrors",
-                "exists": true
-              }
-            ]
-          },
-          "reviewed": false,
-          "sourceAndCounterexampleReviewed": true,
-          "pending": "Source and counterexamples read at candidate B source. Await receipt-verified native candidate B recovery, exact phrase and all pre-reset evidence."
-        }
-      ]
-    },
-    {
-      "criterion": "recovery.reset.actor_support_recovery",
-      "source": [
-        {
-          "path": "src/sic/choice-recovery-rationale.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/sic/choice-rationale.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/runtime/v6-agent.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/logos-engine/v6-native-runtime.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/sic/choice-actor-rationales.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/sic/observed-actor-composition.ts",
-          "symbol": "reviewed source / recovery producer"
-        },
-        {
-          "path": "src/sic/observed-relay-plan.ts",
-          "symbol": "reviewed source / recovery producer"
-        }
-      ],
-      "decisivePremise": "The current support search exhausts its reachable modeled states; an already computed route exists from the observed entry and its actual command cost, including changes of selected actor, fits the remaining budget.",
-      "epistemicStatus": "The source cause is captured before Reset; the reset outcome is not its evidence. A route is reachable only under the retained model, not a promise of official completion.",
-      "reviewDocument": "docs/diagnostics/sic-choice-rationale-109/recovery-criteria-review.md",
-      "tests": [
-        {
-          "path": "tests/sic-choice-recovery-causality.test.ts",
-          "name": "support recovery names the retained entry route and refuses an unrecorded cost instead of inventing zero"
-        },
-        {
-          "path": "tests/sic-choice-recovery-causality.test.ts",
-          "name": "entry recovery needs a closed current search and an available entry route; a limit alone stays undecided"
-        }
-      ],
-      "variants": [
-        {
-          "id": "observed-reset",
-          "when": "Support-route recovery after exact state-space exhaustion, with a retained entry route and budget receipt.",
-          "match": {
-            "all": [
-              {
-                "path": "method",
-                "eq": "reset"
-              },
-              {
-                "path": "automatic",
-                "eq": true
-              },
-              {
-                "path": "canReset",
-                "eq": true
-              },
-              {
-                "path": "canUndo",
-                "eq": false
-              },
-              {
-                "path": "reason",
-                "eq": "sic_observed_recoverable_support_route"
-              },
-              {
-                "path": "cause.reason",
-                "eq": "support_recovery"
-              },
-              {
                 "path": "cause.currentSearchExhausted",
-                "eq": true
+                "exists": false
               },
               {
-                "path": "cause.route.length",
-                "gt": 0
-              },
-              {
-                "path": "cause.cost",
-                "gt": 0
-              },
-              {
-                "path": "cause.budget",
-                "gt": 0
-              },
-              {
-                "path": "cause.entry",
-                "exists": true
+                "path": "cause.revisionDetail",
+                "exists": false
               }
             ]
           },
-          "reviewed": false,
-          "sourceAndCounterexampleReviewed": true,
-          "pending": "Source and counterexamples read at candidate B source. Await receipt-verified native candidate B recovery, exact phrase and all pre-reset evidence."
+          "expectedReview": {
+            "reviewed": true,
+            "sourceAndCounterexampleReviewed": true,
+            "clauseShapeSha256": "b45c5598f39af88c2fa304e90dd168ef16e2b31a87124c7e21df21fd37953182",
+            "tests": [
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "changing the decisive returned pixel reverses the result and leaves the pre-reset reason unchanged"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "a missing target supports only a changed-board observation, never restoration"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "Undo checks the earlier command arrangement and a different returned level remains explicit"
+              }
+            ],
+            "actionReview": {
+              "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "sourceDirty": false,
+              "game": "SS04",
+              "level": 4,
+              "sequence": 130,
+              "phrase": "Check that the board matches the initial arrangement of level 4.",
+              "journal": {
+                "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 37586380,
+                "bytes": 197438,
+                "sha256": "6d84487850b8cb2a39da5124242239317eb2b62790b03d253fa9a54df4112245"
+              },
+              "frozenReview": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-source-proof.json.gz"
+            },
+            "editorialReview": {
+              "schema": "sic.explanation-editorial-review.v1",
+              "reviewed": true,
+              "document": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-comparisons.json",
+              "sha256": "b7adcb55c3dd6b3773a372b68fdc38cbfd81b63a19bbbb341921b3102be240ef",
+              "exampleId": "SS04:4:130:recovery-reset:expectation"
+            }
+          },
+          "resultReview": {
+            "reviewed": true,
+            "sourceAndCounterexampleReviewed": true,
+            "clauseShapeSha256": "e3e370aa6d7ed47d91f0b7356b32da8dfc6969302666c68004057a21fbd1d72c",
+            "tests": [
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "changing the decisive returned pixel reverses the result and leaves the pre-reset reason unchanged"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "a missing target supports only a changed-board observation, never restoration"
+              },
+              {
+                "path": "tests/sic-recovery-return.test.ts",
+                "name": "Undo checks the earlier command arrangement and a different returned level remains explicit"
+              }
+            ],
+            "actionReview": {
+              "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "sourceDirty": false,
+              "game": "SS04",
+              "level": 4,
+              "sequence": 130,
+              "phrase": "The reset restored the initial arrangement of level 4.",
+              "journal": {
+                "artifact": "choice-rationale-lot-21-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+                "artifactSha256": "744e991e40ce0437cd5795a86b8b05b7e6d5575e3f71bc21e74949da4002a666",
+                "member": "candidate.jsonl.audit-events.jsonl",
+                "offset": 37586380,
+                "bytes": 197438,
+                "sha256": "6d84487850b8cb2a39da5124242239317eb2b62790b03d253fa9a54df4112245"
+              },
+              "frozenReview": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-source-proof.json.gz"
+            },
+            "editorialReview": {
+              "schema": "sic.explanation-editorial-review.v1",
+              "reviewed": true,
+              "document": "docs/diagnostics/sic-choice-rationale-109/recovery-f-editorial-comparisons.json",
+              "sha256": "b7adcb55c3dd6b3773a372b68fdc38cbfd81b63a19bbbb341921b3102be240ef",
+              "exampleId": "SS04:4:130:recovery-reset:result"
+            }
+          }
         }
       ]
     }
-  ]
+  ],
+  "conflicts": [],
+  "status": "Active exact F editorial admissions; held fields retain their legacy or remain absent. See the immutable candidate-F catalogue and its field comparisons.",
+  "activation": {
+    "candidate": "F",
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "catalogue": "review-recovery-candidate-f.json",
+    "scope": "Explicit independent channel admissions; frozen native replay counters and quality scores remain unchanged."
+  }
 }

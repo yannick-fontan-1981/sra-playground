@@ -1,0 +1,2234 @@
+{
+  "schema": "sic.native-editorial-admission-check.v1",
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "game": "SPOR",
+  "scope": "Isolated compiler/presentation check using frozen F producers and the separately read SPOR catalogue. Not the live site, remote campaign or global activation.",
+  "editorialCounts": {
+    "reason": {
+      "accept": 28,
+      "hold": 93
+    },
+    "expectation": {
+      "accept": 100,
+      "hold": 21
+    },
+    "result": {
+      "accept": 103,
+      "hold": 18
+    }
+  },
+  "displayCounts": {
+    "reason": {
+      "composed_qualified": 26,
+      "prewritten": 95,
+      "absent": 0
+    },
+    "expectation": {
+      "composed_qualified": 100,
+      "prewritten": 21,
+      "absent": 0
+    },
+    "result": {
+      "composed_qualified": 103,
+      "prewritten": 18,
+      "absent": 0
+    }
+  },
+  "missingComposed": 0,
+  "admissionObstructions": [
+    {
+      "criterion": "compartment.marked_process",
+      "blockedVariant": "spor-f-action-23",
+      "channel": "reason",
+      "refusedField": "SPOR:2:24:reason",
+      "approvedField": "SPOR:2:23:reason"
+    },
+    {
+      "criterion": "compartment.marked_process",
+      "blockedVariant": "spor-f-action-27",
+      "channel": "reason",
+      "refusedField": "SPOR:2:24:reason",
+      "approvedField": "SPOR:2:27:reason"
+    }
+  ],
+  "records": [
+    {
+      "id": "SPOR:1:1:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-1",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:2:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-2",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:3:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-3",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:4:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-4",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:5:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-5",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:6:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-6",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:7:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-7",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:8:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-8",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:9:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-9",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:10:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-10",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:11:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-11",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:12:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:1:13:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-13",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:14:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:2:15:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:2:16:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-16",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:17:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:2:18:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:2:19:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:2:20:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:2:21:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:2:22:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:2:23:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:24:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:2:25:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:2:26:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:2:27:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:28:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:3:29:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:3:30:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-30",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:31:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:3:32:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:3:33:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:3:34:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:3:35:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:3:36:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:3:37:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:3:38:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:3:39:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:3:40:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:3:41:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-41",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:42:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:3:43:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:3:44:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-41",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:45:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:4:46:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-46",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:47:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:4:48:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:4:49:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:4:50:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:4:51:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:4:52:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:4:53:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:4:54:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:4:55:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:4:56:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:4:57:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:4:58:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-58",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:59:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:4:60:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:4:61:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-58",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:62:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:63:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:64:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:65:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:66:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:67:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:68:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:69:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:70:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:71:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:72:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:73:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:74:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:75:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:76:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:77:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:78:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:79:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:80:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:81:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:82:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:83:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:84:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:85:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:86:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:87:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:88:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:89:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:90:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:91:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:92:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:93:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-93",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:94:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-94",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:95:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-95",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:96:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:97:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:98:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:99:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:100:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:101:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:102:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:103:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:104:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:105:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:106:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-106",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:107:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:108:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:109:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:110:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:111:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:112:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:113:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:114:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:115:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:116:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-116",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:117:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:118:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:119:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-119",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:120:reason",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-120",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:121:reason",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:1:1:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-1",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:2:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-2",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:3:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-3",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:4:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-4",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:5:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-5",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:6:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-6",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:7:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-7",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:8:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-8",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:9:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-9",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:10:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-10",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:11:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-11",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:12:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-12",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:13:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-13",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:14:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-14",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:15:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:2:16:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-16",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:17:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-17",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:18:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-18",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:19:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-19",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:20:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-20",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:21:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-21",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:22:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-22",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:23:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:2:24:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:2:25:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-25",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:26:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-26",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:27:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:2:28:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-28",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:29:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:3:30:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-30",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:31:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-31",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:32:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-32",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:33:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-33",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:34:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-34",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:35:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-35",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:36:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-36",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:37:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-37",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:38:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-38",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:39:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-39",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:40:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-40",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:41:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:3:42:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-42",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:43:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-43",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:44:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:3:45:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-45",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:46:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-46",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:47:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-47",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:48:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-48",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:49:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-49",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:50:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-50",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:51:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-51",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:52:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-52",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:53:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-53",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:54:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-54",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:55:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-55",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:56:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-56",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:57:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-57",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:58:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:4:59:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-59",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:60:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-60",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:61:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:4:62:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-62",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:63:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:64:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-64",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:65:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-65",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:66:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-66",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:67:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-67",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:68:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-68",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:69:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-69",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:70:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-70",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:71:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-70",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:72:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-68",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:73:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-73",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:74:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-74",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:75:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-75",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:76:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-67",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:77:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-68",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:78:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-69",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:79:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-74",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:80:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-80",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:81:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-81",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:82:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-82",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:83:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-83",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:84:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-83",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:85:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-85",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:86:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-86",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:87:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-87",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:88:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-88",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:89:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-89",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:90:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-90",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:91:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-91",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:92:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:93:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:94:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-94",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:95:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-95",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:96:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:97:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:98:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-98",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:99:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-99",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:100:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-100",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:101:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-101",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:102:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-102",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:103:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-103",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:104:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-104",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:105:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-105",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:106:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:107:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-107",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:108:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-108",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:109:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:110:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:111:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-111",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:112:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-112",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:113:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-113",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:114:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-114",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:115:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-115",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:116:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:117:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:118:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-118",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:119:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:120:expectation",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:121:expectation",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-121",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:1:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-1",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:2:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-2",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:3:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-3",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:4:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-4",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:5:result",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:1:6:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-6",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:7:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-7",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:8:result",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:1:9:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-9",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:10:result",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:1:11:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-11",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:12:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-12",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:13:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-13",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:1:14:result",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:2:15:result",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:2:16:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-16",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:17:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-17",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:18:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-18",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:19:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-19",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:20:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-20",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:21:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-21",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:22:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-22",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:23:result",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:2:24:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-24",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:25:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-25",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:26:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-26",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:27:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-24",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:2:28:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-28",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:29:result",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:3:30:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-30",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:31:result",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:3:32:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-32",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:33:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-33",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:34:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-34",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:35:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-35",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:36:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-36",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:37:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-37",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:38:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-38",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:39:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-39",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:40:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-40",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:41:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-41",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:42:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-42",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:43:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-43",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:44:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-41",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:3:45:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-45",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:46:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-46",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:47:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-47",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:48:result",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:4:49:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-49",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:50:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-50",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:51:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-51",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:52:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-52",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:53:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-53",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:54:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-54",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:55:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-55",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:56:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-56",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:57:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-57",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:58:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-58",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:59:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-59",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:60:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-60",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:61:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-58",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:4:62:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-62",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:63:result",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:64:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-64",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:65:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-65",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:66:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-66",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:67:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-67",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:68:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-68",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:69:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-69",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:70:result",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:71:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-71",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:72:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-68",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:73:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-73",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:74:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-74",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:75:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-75",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:76:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-67",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:77:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-68",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:78:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-78",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:79:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-79",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:80:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-80",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:81:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-81",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:82:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-82",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:83:result",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:84:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-84",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:85:result",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:5:86:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-86",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:87:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-87",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:88:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-88",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:89:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-89",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:90:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-90",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:5:91:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-91",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:92:result",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:93:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-93",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:94:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-94",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:95:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-95",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:96:result",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:97:result",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:98:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-98",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:99:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-99",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:100:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-100",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:101:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-101",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:102:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-102",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:103:result",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:104:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-104",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:105:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-105",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:106:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-106",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:107:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-107",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:108:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-108",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:109:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-109",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:110:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-110",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:111:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-111",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:112:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-112",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:113:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-113",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:114:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-114",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:115:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-115",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:116:result",
+      "status": "prewritten",
+      "variant": null,
+      "review": "hold"
+    },
+    {
+      "id": "SPOR:6:117:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-117",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:118:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-118",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:119:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-119",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:120:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-120",
+      "review": "accept"
+    },
+    {
+      "id": "SPOR:6:121:result",
+      "status": "composed_qualified",
+      "variant": "spor-f-action-121",
+      "review": "accept"
+    }
+  ]
+}

@@ -58,12 +58,18 @@ export function auditExplanationOperation(row, criteria, knownEvidence) {
   const audit = auditChoice({ step: summary, decision: { choice }, rawChoice: row.rawChoice,
     decisionRef: row.decisionRef, knownEvidence, palette: row.palette, reviewedCriteria: criteria,
     acquired: recovery ? Boolean(row.locations?.recovery) : row.acquired, projectionError: row.projectionError });
-  const eligible = audit.qualified ? criteria : {};
+  // A withheld Why must not withhold independently reviewed Check/Observed.
+  // Capture, chronology, acquisition and projection integrity remain common
+  // gates; the editorial decision and wording of Why apply only to that field.
+  const reasonOnlyProblems = new Set(['structured_choice_rationale_unavailable', 'missing_why',
+    'plan_restatement', 'criterion_semantics_not_reviewed', 'source_clause_differs_from_rendered_why']);
+  const sourceEligible = audit.reasons.every(reason => reasonOnlyProblems.has(reason)) ? criteria : {};
   const reasonClause = recovery && choice ? choiceReasonClause(choice) : summary.reasoning?.why;
   const expectedClause = recovery ? choice?.expected : summary.reasoning?.expected;
   const resultCandidates = recovery ? [row.resultClause]
     : summary.controlHoldingClaim ? [controlHoldingClause(summary.controlHoldingClaim), ...resultClauses(summary)] : resultClauses(summary);
   const describe = (field, clause, legacy) => {
+    const eligible = field === 'reason' ? audit.qualified ? criteria : {} : sourceEligible;
     const presentation = explanationPresentation({ field, clause, legacy, choice, criteria: eligible, knownEvidence, palette: row.palette });
     const structured = resolutionSentence(clause, row.palette, choice);
     return { status: presentation.status, ...(presentation.variant ? { variant: presentation.variant } : {}),

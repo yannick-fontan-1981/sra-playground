@@ -11,24 +11,666 @@
   },
   "current": {
     "candidate": "F",
-    "sourceSha": null,
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
     "runId": null,
-    "reviewedGames": 0,
+    "reviewedGames": 3,
     "totalGames": 109,
-    "meanScore": null,
+    "meanScore": 3.8,
     "meanScoreScope": "Only games with an explicit native F wording review. Not comparable to the historical 109-game mean while coverage differs.",
-    "corpusSha256": null,
-    "reviewSha256": null,
-    "nativeReceipts": [],
-    "nativeProofs": [],
+    "corpusSha256": "d998f1dbcd1c6c8ff0de51fc155ae49ca99051cf829f716eca3a958b796aa2f4",
+    "reviewSha256": "db312271f3aafa9256db17dd037c558b2d510d71b5f18829fd258a7e5ed741d1",
+    "nativeReceipts": [
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-ft09-native-quality-receipt.json",
+        "sha256": "d9c361db5e21d82833d2bb4f2e3236adf0bdc2d97d7a51e2a841020f0484fdc8",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "games": [
+          "FT09"
+        ],
+        "kind": "clean_local_native_replay"
+      },
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-spor-native-quality-receipt.json",
+        "sha256": "6d4431c5ce558285d603d8bb66d365643582c37d659f650fdb2767590e4a47f4",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "games": [
+          "SPOR"
+        ],
+        "kind": "clean_local_native_replay"
+      },
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-esct-native-quality-receipt.json",
+        "sha256": "6a2ccfd9177a7e0cc860eab12446fab3fc7c04ebde640903efa25b0427074257",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "sourceDirty": false,
+        "games": [
+          "ESCT"
+        ],
+        "kind": "clean_local_native_replay"
+      }
+    ],
+    "nativeProofs": [
+      {
+        "game": "FT09",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-ft09-native-quality-receipt.json",
+        "proofPath": "/workspace/scratch/4429860ada02/sra-playground/docs/diagnostics/sic-choice-rationale-109/ft09-f-editorial-source-proof.json.gz",
+        "proofSha256": "b569ae6854a1c95c7fc7a8ace2b5148c78b5444dc2e16611cec3c40750a49114",
+        "receiptSha256": "d9c361db5e21d82833d2bb4f2e3236adf0bdc2d97d7a51e2a841020f0484fdc8",
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "sourceFingerprints": [
+          {
+            "path": "src/sic/window-relation.ts",
+            "sha256": "ee1b5901ff234ccaab386728241a65bc05f050676f3a886987d1bbc1ace4e51b"
+          },
+          {
+            "path": "src/sic/choice-field-rationale.ts",
+            "sha256": "4d8a8f2c45109c822165c45b4995aad52a73dba7064bf78e4f8f0a4897fbb361"
+          },
+          {
+            "path": "src/sic/binary-field-effects.ts",
+            "sha256": "e2e4a715f4ce9f5acd1b38046d4fb5db15244e3a169b5ea3ad5f2eaaae015799"
+          },
+          {
+            "path": "src/sic/choice-rationale.ts",
+            "sha256": "a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db"
+          },
+          {
+            "path": "src/sic/reasoning-english.ts",
+            "sha256": "d1ae779ed704c324268a309e13a117192d8f587323f2a1ced5c785c56c26f2e7"
+          },
+          {
+            "path": "src/sic/resolution-reasoning.ts",
+            "sha256": "759ee451145058fb23f7caedbce43ecedd0cdcc6fcfa6d80b41b1c8fb86f1b6f"
+          },
+          {
+            "path": "src/sic/resolution-language-en.ts",
+            "sha256": "7c3f11fc6340b4729700b28627c19864ca4b33e2e85fcf3ad84d79b69bb5e715"
+          },
+          {
+            "path": "src/sic/resolution-summary.ts",
+            "sha256": "0572bb558ede291f260e01960cc9d97d2208a609c426eb0c49e9a5b0b8b8abda"
+          },
+          {
+            "path": "src/sic/completion-evidence.ts",
+            "sha256": "864d749fecc086762c832e9170806cbf259096a0c36f493e61fe77a53ccc6558"
+          },
+          {
+            "path": "src/sic/native-resolution.ts",
+            "sha256": "51f04e7d93d6de2bb216f6f57380dd6057c254a2fd4e785f4727bcb914afb2a1"
+          },
+          {
+            "path": "src/logos-engine/v6-native-runtime.ts",
+            "sha256": "03a00ed54325a35d6d1fe652c64120bbaed4bf129778a9eb00e467d24f9a18e6"
+          },
+          {
+            "path": "src/logos-engine/v6-field-constraints.ts",
+            "sha256": "979bdf17a934e8267d1a2ec83e72c8a734790c5eb9e2dfffd60f528de78dc73d"
+          },
+          {
+            "path": "src/sic/resolution-explanation-migration.ts",
+            "sha256": "ea5a77f2aa636884e49384dd815f6bc4585d29998564563d023bd185c6b6b703"
+          },
+          {
+            "path": "scripts/sic-choice-rationale-review.mjs",
+            "sha256": "609b719ea41a00ed6efbe9ed3da786957322680f30dd89789f9b71aac99b6fec"
+          }
+        ],
+        "files": {
+          "FT09.jsonl": {
+            "sha256": "d9c361db5e21d82833d2bb4f2e3236adf0bdc2d97d7a51e2a841020f0484fdc8",
+            "bytes": 16177
+          },
+          "FT09.jsonl.audit.jsonl": {
+            "sha256": "d5edbb26f40cbdd1bd1e582359f6cb3aa7ddb56930d5499e9373192a6bc76d4c",
+            "bytes": 25711007
+          },
+          "FT09.jsonl.audit-events.jsonl": {
+            "sha256": "9e0e2b79416a68180e4051402fdb1ce627418f8aa7de69d9bd4d59647f42ff07",
+            "bytes": 49592172
+          }
+        },
+        "baseline": {
+          "sourceSha": "c570fb3a5caaaf46a426182c676dadf97d4abff4",
+          "fixture": "tests/fixtures/sic-ft09-public-returns.json.gz",
+          "sha256": "2237ca7d5f752e263973a3bd5e4bbd3aa585b960d52108dcbb95521f3ae68e20"
+        },
+        "replay": {
+          "startLevel": 1,
+          "workers": 1,
+          "mode": "sic",
+          "actions": 75,
+          "levels": 6,
+          "trace": "40f02e926de47cbfa120ca39d0e78c4c0a51de0ae9dfa039389564be36d8dbb9",
+          "counts": [
+            {
+              "level": 1,
+              "actions": 4,
+              "prefixHash": "aad75de79d835cace7021e511a80b8cfed9f1b3b1f5d32013ae43d3898be8940"
+            },
+            {
+              "level": 2,
+              "actions": 7,
+              "prefixHash": "57ee1b4a11114b063e0f825eed6c87de2d2d9b8ff24e485224ae840e056370cc"
+            },
+            {
+              "level": 3,
+              "actions": 14,
+              "prefixHash": "8b278453556dffaed53f86d4d87d27f740e37f22799c5f363cd837efeed084e5"
+            },
+            {
+              "level": 4,
+              "actions": 16,
+              "prefixHash": "c1fadc58cec90ca07597f75f5917858a5b51676fdef3049a082f83904961c145"
+            },
+            {
+              "level": 5,
+              "actions": 21,
+              "prefixHash": "11113beda5d9a15645af0bdd565fda610465c97c646bd54813e7aedbdd91da5d"
+            },
+            {
+              "level": 6,
+              "actions": 13,
+              "prefixHash": "40f02e926de47cbfa120ca39d0e78c4c0a51de0ae9dfa039389564be36d8dbb9"
+            }
+          ]
+        },
+        "induction": {
+          "sourceRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14",
+          "sourceLevel": 1,
+          "windowCount": 4,
+          "correct": 28,
+          "checks": 32,
+          "perfectPatterns": 3,
+          "baselineCorrect": 20,
+          "equivalentFits": 1,
+          "originAction": 1,
+          "origin": "Measured on the public board before action 1; retained, not measured again at 63 or 64.",
+          "locations": {
+            "detail": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit.jsonl",
+              "offset": 0,
+              "bytes": 84757,
+              "sha256": "f8947158d7573daea5acef7508e8b49f924149fb0dfcd331d13c2b13893e0522"
+            },
+            "executed": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 0,
+              "bytes": 58536,
+              "sha256": "f01b075236dd6e46aa118a4f9c969bb259a5340ac9531fe43c719a2ed8e2a05b"
+            },
+            "acquired": {
+              "replay": "ft09-native-4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+              "member": "FT09.jsonl.audit-events.jsonl",
+              "offset": 58536,
+              "bytes": 6675,
+              "sha256": "48199a9e962c0b715bf33a943be1dece781f75c97840cdfd89120f7ca9d433a6"
+            }
+          },
+          "rule": {
+            "shape": [
+              3,
+              3
+            ],
+            "anchor": [
+              1,
+              1
+            ],
+            "orientation": 0,
+            "roles": {
+              "0": true,
+              "2": false
+            }
+          }
+        }
+      },
+      {
+        "game": "SPOR",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-spor-native-quality-receipt.json",
+        "proofPath": "/workspace/scratch/4429860ada02/sra-playground/docs/diagnostics/sic-choice-rationale-109/spor-f-editorial-source-proof.json.gz",
+        "proofSha256": "8150beaab2ab3ed37282118989e2ca20c3741d7d96b82cf9944d7fabb3fcafc5",
+        "receiptSha256": "6d4431c5ce558285d603d8bb66d365643582c37d659f650fdb2767590e4a47f4",
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "sourceFingerprints": [
+          {
+            "path": "src/sic/marked-compartment-flow.ts",
+            "sha256": "4790406ebb1f530828334f81ed33d6ef24b618233d77628e364d06a24510c870"
+          },
+          {
+            "path": "src/sic/choice-marked-compartment-rationale.ts",
+            "sha256": "b91964b239a8562b02c9712589d55db1b821ed2cdedc37affdeaccf82e77f80b"
+          },
+          {
+            "path": "src/sic/choice-rationale.ts",
+            "sha256": "a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db"
+          },
+          {
+            "path": "src/sic/reasoning-english.ts",
+            "sha256": "d1ae779ed704c324268a309e13a117192d8f587323f2a1ced5c785c56c26f2e7"
+          },
+          {
+            "path": "src/sic/resolution-reasoning.ts",
+            "sha256": "759ee451145058fb23f7caedbce43ecedd0cdcc6fcfa6d80b41b1c8fb86f1b6f"
+          },
+          {
+            "path": "src/sic/resolution-language-en.ts",
+            "sha256": "7c3f11fc6340b4729700b28627c19864ca4b33e2e85fcf3ad84d79b69bb5e715"
+          },
+          {
+            "path": "src/sic/native-resolution.ts",
+            "sha256": "51f04e7d93d6de2bb216f6f57380dd6057c254a2fd4e785f4727bcb914afb2a1"
+          },
+          {
+            "path": "scripts/sic-choice-rationale-review.mjs",
+            "sha256": "609b719ea41a00ed6efbe9ed3da786957322680f30dd89789f9b71aac99b6fec"
+          },
+          {
+            "path": "src/sic/compartment-return.ts",
+            "sha256": "26a41e3f22975f4d330d2a0f77b4a6380487a39c44ce69014c359164ac8cb5fb"
+          },
+          {
+            "path": "src/sic/prepared-return.ts",
+            "sha256": "f5b53901b070ab9a1b0afeccd0647e4beafb5ab44b207b2365621e4bc260dda1"
+          },
+          {
+            "path": "src/sic/choice-input-rationale.ts",
+            "sha256": "fd5c2d28e30a02ee2086c064a9d4b02cc4eac3d54b7054b4c51076e8082fe4ca"
+          },
+          {
+            "path": "src/sic/choice-prepared-rationale.ts",
+            "sha256": "c8260c8c86a1ac81aa9be94d51a45bbcf48f93bdfa46a5a05a9847dd0c4a6890"
+          },
+          {
+            "path": "src/sic/configuration-trial-explanation.ts",
+            "sha256": "af6bc4d4d07599786adbf9c419500268ca2e7512dd9cef0ec05dd9f9322fdac6"
+          },
+          {
+            "path": "src/sic/test-prepared-effects.ts",
+            "sha256": "47916289047d55f711db61230981d331c2746f053b2e38a6164a1e8024f15e4d"
+          },
+          {
+            "path": "src/sic/public-input-exploration.ts",
+            "sha256": "768357ef18c9fbb0822242d87cebca1eaddaffda3211ff6f3b196cf0763c48e6"
+          },
+          {
+            "path": "src/sic/input-return.ts",
+            "sha256": "1068c2a6b93d5a49ae782ebef78d62dc005ab2ccdba3d0543779d35a500442aa"
+          },
+          {
+            "path": "src/logos-engine/v6-native-runtime.ts",
+            "sha256": "03a00ed54325a35d6d1fe652c64120bbaed4bf129778a9eb00e467d24f9a18e6"
+          }
+        ],
+        "files": {
+          "SPOR.jsonl": {
+            "sha256": "6d4431c5ce558285d603d8bb66d365643582c37d659f650fdb2767590e4a47f4",
+            "bytes": 26700
+          },
+          "SPOR.jsonl.audit.jsonl": {
+            "sha256": "588b6313a5407d2636c5f2ce10b5f7f1a388a78d1086fe3556160837b6540659",
+            "bytes": 79790689
+          },
+          "SPOR.jsonl.audit-events.jsonl": {
+            "sha256": "912521f998f334814df58ed24a204a02fb281aeec35a68edab79113d5ff6b56d",
+            "bytes": 157343190
+          }
+        },
+        "baseline": {
+          "sourceSha": "71ad8b32e1f0f18529e4221438ab02c45392f625",
+          "fixture": "tests/fixtures/sic-compartment-choice-public.json.gz",
+          "sha256": "ade9e55fe65a4addf8d0c857fecaece56c891dab6e17538137913bc576c7393f"
+        },
+        "replay": {
+          "startLevel": 1,
+          "workers": 1,
+          "mode": "sic",
+          "actions": 121,
+          "levels": 6,
+          "trace": "e9d1391feb5cbfccc0f1cd6136478a63542de64eb85fc8e6e71fdb94aa0b55ac",
+          "counts": [
+            {
+              "level": 1,
+              "actions": 14,
+              "prefixHash": "e00e189c359a7ae72c9f5a38f69c53daac3ef3b6c48b73eca423d6783531e8e1"
+            },
+            {
+              "level": 2,
+              "actions": 14,
+              "prefixHash": "edf66eb6bdc7fb0cf05a3dce7ba2b9e6c1cca952392592c0b6833b4a6ed11658"
+            },
+            {
+              "level": 3,
+              "actions": 17,
+              "prefixHash": "c0b37ff9e0c7e44d6ac98272db3698f89cac5b5d28f079426483e9e68928e197"
+            },
+            {
+              "level": 4,
+              "actions": 17,
+              "prefixHash": "be09d0d1267283adbae9bc7b99d8aee02c8bce78cd767c2fc7a07b747512b409"
+            },
+            {
+              "level": 5,
+              "actions": 29,
+              "prefixHash": "3308a5691f806e2773a18d58e89cb966dce9e155219f85e13908f8d668596a6b"
+            },
+            {
+              "level": 6,
+              "actions": 30,
+              "prefixHash": "e9d1391feb5cbfccc0f1cd6136478a63542de64eb85fc8e6e71fdb94aa0b55ac"
+            }
+          ]
+        }
+      },
+      {
+        "game": "ESCT",
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "receiptPath": "docs/diagnostics/sic-choice-rationale-109/candidate-f-esct-native-quality-receipt.json",
+        "proofPath": "/workspace/scratch/4429860ada02/sra-playground/docs/diagnostics/sic-choice-rationale-109/esct-f-editorial-source-proof.json.gz",
+        "proofSha256": "5e523c4d65568cd9ddcfa34cf258177dce295900c8eced93424ac48f467e70f8",
+        "receiptSha256": "6a2ccfd9177a7e0cc860eab12446fab3fc7c04ebde640903efa25b0427074257",
+        "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+        "sourceFingerprints": [
+          {
+            "path": "src/sic/observed-route-intervention.ts",
+            "sha256": "844d8781188dd38c4c63a4a2f64f53ba432016495baf5c88737c55c1c3f854ba"
+          },
+          {
+            "path": "src/sic/choice-observed-route-rationale.ts",
+            "sha256": "353d911379035c7145fc6892ce0ce8ff62fa6f36a30aa15e90e13cb7d699ffe7"
+          },
+          {
+            "path": "src/sic/choice-rationale.ts",
+            "sha256": "a7a87bb4dd1aa56443fd54f967a0f9ac11feb90a681260d7adfc2704d26e37db"
+          },
+          {
+            "path": "src/sic/reasoning-english.ts",
+            "sha256": "d1ae779ed704c324268a309e13a117192d8f587323f2a1ced5c785c56c26f2e7"
+          },
+          {
+            "path": "src/sic/resolution-reasoning.ts",
+            "sha256": "759ee451145058fb23f7caedbce43ecedd0cdcc6fcfa6d80b41b1c8fb86f1b6f"
+          },
+          {
+            "path": "src/sic/resolution-language-en.ts",
+            "sha256": "7c3f11fc6340b4729700b28627c19864ca4b33e2e85fcf3ad84d79b69bb5e715"
+          },
+          {
+            "path": "src/sic/native-resolution.ts",
+            "sha256": "51f04e7d93d6de2bb216f6f57380dd6057c254a2fd4e785f4727bcb914afb2a1"
+          },
+          {
+            "path": "src/logos-engine/v6-native-runtime.ts",
+            "sha256": "03a00ed54325a35d6d1fe652c64120bbaed4bf129778a9eb00e467d24f9a18e6"
+          },
+          {
+            "path": "src/logos-engine/v6-native-types.ts",
+            "sha256": "d148eb149a1f5321611d01a851c542e60cb7e7ec2d8924a673e6c9bd40b5de7e"
+          }
+        ],
+        "files": {
+          "ESCT.jsonl": {
+            "sha256": "6a2ccfd9177a7e0cc860eab12446fab3fc7c04ebde640903efa25b0427074257",
+            "bytes": 22054
+          },
+          "ESCT.jsonl.audit.jsonl": {
+            "sha256": "0bfcbc858db14ebc9fb4c1f5b88ffd0df45100bd9f694d213199064a16fea77c",
+            "bytes": 54501226
+          },
+          "ESCT.jsonl.audit-events.jsonl": {
+            "sha256": "977dc77859ed85f821854aa244cd05a4977b8b77c7aeabaf9ddf39224143bb78",
+            "bytes": 107359382
+          }
+        },
+        "baseline": {
+          "sourceSha": "d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
+          "runId": 48378843208,
+          "actions": 118,
+          "levels": 6,
+          "fullActionAndPublicReturnTraceEqual": true,
+          "completedLevelPrefixesEqual": 6
+        },
+        "replay": {
+          "actions": 118,
+          "levels": 6,
+          "trace": "59f699cae3803de03a511ccd66d05bc71ae5df61e2dcdcfb7e869ab0b8f06ef8",
+          "reason": "target_levels_completed",
+          "levelStats": [
+            {
+              "level": 1,
+              "won": true,
+              "activeMs": 4851,
+              "budget": {
+                "actions": 21,
+                "activeTimeMs": 14000,
+                "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=1; won=true",
+                "timeBasis": "measured"
+              },
+              "actions": 16,
+              "ms": 5290,
+              "gameMs": 174,
+              "costs": {
+                "init": {
+                  "ms": 651,
+                  "count": 1
+                },
+                "advance": {
+                  "ms": 2817,
+                  "count": 16
+                },
+                "resume": {
+                  "ms": 1324,
+                  "count": 14
+                }
+              },
+              "graph": "4f28da000fca58297f1186536eefa8c3222d47f3d1e51b0b9f027fe6a9214c42",
+              "deltas": 3799,
+              "acquiredRecords": 16,
+              "nodes": 610,
+              "traceEvents": 92,
+              "prefixHash": "9861fc98ec4274351a8b2e035076a5356bd18a012440ce37a5933a6800e8357e",
+              "scoredMs": 5069,
+              "settlementMs": 220
+            },
+            {
+              "level": 2,
+              "won": true,
+              "activeMs": 5478,
+              "budget": {
+                "actions": 22,
+                "activeTimeMs": 12000,
+                "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=2; won=true",
+                "timeBasis": "measured"
+              },
+              "actions": 17,
+              "ms": 6085,
+              "gameMs": 181,
+              "costs": {
+                "init": {
+                  "ms": 0,
+                  "count": 0
+                },
+                "advance": {
+                  "ms": 4106,
+                  "count": 17
+                },
+                "resume": {
+                  "ms": 1310,
+                  "count": 17
+                }
+              },
+              "graph": "b447b0f7091341326db4c4be77e4ee1332a0a7a2392921267e45ab569d13ed13",
+              "deltas": 7697,
+              "acquiredRecords": 33,
+              "nodes": 888,
+              "traceEvents": 128,
+              "prefixHash": "aa17dde1be31cda1c70095f977a29e0816ac7101981a9b72f17249bda1edebd8",
+              "scoredMs": 5863,
+              "settlementMs": 221
+            },
+            {
+              "level": 3,
+              "won": true,
+              "activeMs": 8844,
+              "budget": {
+                "actions": 26,
+                "activeTimeMs": 15000,
+                "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=3; won=true",
+                "timeBasis": "measured"
+              },
+              "actions": 21,
+              "ms": 9608,
+              "gameMs": 199,
+              "costs": {
+                "init": {
+                  "ms": 0,
+                  "count": 0
+                },
+                "advance": {
+                  "ms": 6227,
+                  "count": 21
+                },
+                "resume": {
+                  "ms": 2556,
+                  "count": 18
+                }
+              },
+              "graph": "f3a55092b99f27c84d83f7b1ddb421989bc91adcc77d048c6f3483eefad405d1",
+              "deltas": 11915,
+              "acquiredRecords": 54,
+              "nodes": 1273,
+              "traceEvents": 128,
+              "prefixHash": "96583f36a5010d8e7a1ac71aa8625b263d15bd950f113c8ccaa75e1ef1c17a1b",
+              "scoredMs": 9248,
+              "settlementMs": 360
+            },
+            {
+              "level": 4,
+              "won": true,
+              "activeMs": 11845,
+              "budget": {
+                "actions": 27,
+                "activeTimeMs": 16000,
+                "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=4; won=true",
+                "timeBasis": "measured"
+              },
+              "actions": 22,
+              "ms": 12703,
+              "gameMs": 211,
+              "costs": {
+                "init": {
+                  "ms": 0,
+                  "count": 0
+                },
+                "advance": {
+                  "ms": 8920,
+                  "count": 22
+                },
+                "resume": {
+                  "ms": 2887,
+                  "count": 22
+                }
+              },
+              "graph": "844454562d6eb238ff938e129ccb5a7fd3d36f392b16ed24f6e8fdcec935d903",
+              "deltas": 17162,
+              "acquiredRecords": 76,
+              "nodes": 1835,
+              "traceEvents": 128,
+              "prefixHash": "56225454e20ebe7ba19d59de8ef77bfbe66d6039b170cec77908573a6e04681d",
+              "scoredMs": 12187,
+              "settlementMs": 516
+            },
+            {
+              "level": 5,
+              "won": true,
+              "activeMs": 9307,
+              "budget": {
+                "actions": 22,
+                "activeTimeMs": 14000,
+                "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=ESCT; level=5; won=true",
+                "timeBasis": "measured"
+              },
+              "actions": 17,
+              "ms": 9958,
+              "gameMs": 166,
+              "costs": {
+                "init": {
+                  "ms": 0,
+                  "count": 0
+                },
+                "advance": {
+                  "ms": 7104,
+                  "count": 17
+                },
+                "resume": {
+                  "ms": 2161,
+                  "count": 17
+                }
+              },
+              "graph": "edb234086bc9f27709d71cc6755eadec8d3a4a601b850dbdd5a756e496e6191b",
+              "deltas": 21187,
+              "acquiredRecords": 93,
+              "nodes": 2240,
+              "traceEvents": 128,
+              "prefixHash": "dbbc34afa6e7e28d81068cb69b5ddd15ca9b2441223b92d576ccf0edfc4cfaa2",
+              "scoredMs": 9453,
+              "settlementMs": 505
+            },
+            {
+              "level": 6,
+              "won": true,
+              "activeMs": 15096,
+              "budget": {
+                "actions": 30,
+                "activeTimeMs": 18000,
+                "source": "docs/architecture/sic-v8-validation.md :: ESCT niveau 6, libérer le rail occupé avant l'interception",
+                "timeBasis": "measured"
+              },
+              "actions": 25,
+              "ms": 16154,
+              "gameMs": 278,
+              "costs": {
+                "init": {
+                  "ms": 0,
+                  "count": 0
+                },
+                "advance": {
+                  "ms": 11116,
+                  "count": 25
+                },
+                "resume": {
+                  "ms": 3889,
+                  "count": 20
+                }
+              },
+              "graph": "bbf39f6643631516b1cb391fecbd49244b8041e1adef296acea815224c9c38c3",
+              "deltas": 26066,
+              "acquiredRecords": 118,
+              "nodes": 2861,
+              "traceEvents": 128,
+              "prefixHash": "59f699cae3803de03a511ccd66d05bc71ae5df61e2dcdcfb7e869ab0b8f06ef8",
+              "scoredMs": 15508,
+              "settlementMs": 646
+            }
+          ],
+          "budgetDifferences": [],
+          "budgetQualification": "original_caps_match",
+          "concurrencyNote": "One worker is verified from the receipt. Other process concurrency must be documented by the replay caller."
+        }
+      }
+    ],
     "reportUrl": "https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/docs/diagnostics/sic-choice-rationale-109/candidate-f-explainability.md",
-    "reviewDate": null,
-    "sourceScope": null
+    "reviewDate": "2026-12-09",
+    "sourceScope": "Complete reading of314 operations and942 fields on three clean local native F trajectories at 4f9d2632. The remote 109-game run is separate evidence. Exact field admissions and remaining failures are recorded independently."
   },
   "calculation": "Arithmetic mean of five equally weighted dimensions, each 0–5. Vocabulary is part of clarity. Migration percentage is not an input.",
   "clarityPriority": "Clarity is the primary editorial question: can a nontechnical reader follow why, how, where and when? A numerical mean does not override a material clarity limitation or admit a phrase.",
   "migrationScope": "Quality of composed wording is separate from migration and semantic admission. Historical migration counts are not current F counts. Source-only proposals are not native reviews.",
-  "updateNote": "F est en préparation. Aucune note F ne découle des corrections source ou des tests. Les dernières revues natives E de FT09 et SPOR et les107notes C historiques restent conservées avec leurs cinq axes, empreintes et périmètres. La nouvelle revue attend les reçus F propres et les comparaisons séparées Why/Check/Observed.",
+  "updateNote": "FT09, SPOR et ESCT ont chacun une revue native F complète de leurs textes locaux : 75, 121 et 118 opérations. Les106 autres jeux gardent leur note historique à ce point. Les jeux complets et la continuité de la campagne distante sont contrôlés séparément ; une victoire ne valide pas une phrase.",
   "previousProgress": {
     "candidate": "E",
     "sourceSha": "d634ed055be4d381f9fcf57d31f436cc0c84a3a8",
@@ -2040,17 +2682,189 @@
         "detailUrl": null
       },
       "candidateF": {
-        "status": "awaiting_native_review",
-        "score": null,
+        "status": "reviewed_native_wording",
+        "score": 3.3,
         "maxScore": 5,
         "provisional": true,
-        "sourceSha": null,
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
         "runId": null,
-        "dimensions": null,
-        "calculation": null,
-        "reviewCoverage": null,
-        "limitations": "No native F wording quality review for this game has been recorded. Earlier scores retain their own source and scope.",
-        "detailUrl": null
+        "dimensions": {
+          "clarity": {
+            "score": 2.5,
+            "reason": "The 101 route expectations distinguish the magenta cursor, green marked piece and colored rivals, and the physical returns are concrete. However, reasons repeatedly restate the plan, stack coordinates and use awkward phrases such as “distance of the outline” and “2 first squares”. The first-level composed expectations remain absent; the old English is often easier. Exact short continuations at A37–39 and A96–100 and the release/seal pair A85–86 are useful exceptions."
+          },
+          "fidelity": {
+            "score": 3,
+            "reason": "All route text is composed from the exact captured facts and its return from the matching acquired receipt. Significant wording errors remain: A40 blurs a five-turn lead with a time interval; A69/114 presuppose a previously visible rival marker; A115 Check says the rail remains open although it is closed before the test. A81 preserves an undecided hold but A82–84 do not explain the later confidence. Those exact fields are held separately."
+          },
+          "continuity": {
+            "score": 3,
+            "reason": "Opening prefixes now retain the physical return after every actual step: all eight earlier gaps are closed. Continuing reasons cite the previous acquired action, and A78–80 identify a retained meeting instead of inventing a fresh forecast. The marker/open/release/seal sequence A83–86 can be followed. Repeated long reasons, unexplained uncertainty at A81–84, 17 missing Check clauses, and generic level endings A16/118 still break the level narrative."
+          },
+          "evidence": {
+            "score": 4,
+            "reason": "The native proof binds all 118 operations to exact raw detail/executed/acquired byte offsets and SHA-256 values, frozen producer bytes and original budgets. For 101 route actions, colored source scenes and before/after facts reproduce the exact clauses. A33/54/76/93 retain actual arrival animation rather than inferring arrival from completion alone. The first-level pixel-count results and final fallback still fail to explain their useful physical evidence, and an undecided covered intervention needs clearer interpretation."
+          },
+          "decisiveCoverage": {
+            "score": 3.9,
+            "reason": "36/46 moments repérés disposent des trois textes composés, des faits source et d’une preuve préalable. Valeur = 5 × 36/46, arrondie à 0,1. Ce calcul mesure le contenu candidat disponible et ne vaut pas admission sémantique.",
+            "numerator": 36,
+            "denominator": 46,
+            "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+          }
+        },
+        "calculation": "(2.5 + 3 + 3 + 4 + 3.9) / 5 = 3.3",
+        "reviewCoverage": {
+          "reviewedSamples": 118,
+          "totalOperations": 118,
+          "sampledVariants": 41,
+          "observedVariants": 41,
+          "completedLevels": 6,
+          "targetLevels": 6
+        },
+        "limitations": "Complete reading of 118 operations and all 41 source Why shapes on the clean local native F replay at 4f9d2632957dfafcb9752a870435ca91d6ac4bc4. Quality remains provisional because semantic admission and public UI verification are separate and unfinished. The remote campaign is associated, not substituted for this replay. The 17 non-route choices were textually read but their producer counterexamples were not independently reconstructed for admission. No 50fd development score or wrong-budget run is transferred. Decisive coverage is the reproducible mechanical 36/46 indicator, not a claim that every important causal turn is covered.",
+        "channelReview": {
+          "reason": {
+            "composed": 118,
+            "finding": "All 118 exact Why fields compared with their old wording. The inactive editorial packet recommends 19 exact fields for admission and holds 99, notably repeated plans, obscure comparisons, timing and certainty errors. No recommendation changes the frozen campaign color."
+          },
+          "expectation": {
+            "composed": 101,
+            "finding": "All 118 Check slots read independently. Seventeen composed expectations are absent (A1–16 and A118); their old text exists. Of 101 composed fields, 96 are recommended and A69/82/83/114/115 are held for marker visibility, covered-wall verification or the opening-versus-still-open distinction."
+          },
+          "result": {
+            "composed": 118,
+            "finding": "All 118 exact Observed fields compared independently. All 101 route returns now contain physical observations, including every active-prefix action. Eighty-four exact fields are recommended; 34 are held for generic/lost physical evidence, abstract recheck language, or an unexplained undecided hold. A16 and A118 retain generic composed completion sentences."
+          }
+        },
+        "sampleSha256": "b82dcf65814de83af7153adcbdc81802afecaee29086a39678e71e8b27fa99ae",
+        "reviewedSamples": [
+          "ESCT:L1:action:1",
+          "ESCT:L1:action:2",
+          "ESCT:L1:action:3",
+          "ESCT:L1:action:4",
+          "ESCT:L1:action:5",
+          "ESCT:L1:action:6",
+          "ESCT:L1:action:7",
+          "ESCT:L1:action:8",
+          "ESCT:L1:action:9",
+          "ESCT:L1:action:10",
+          "ESCT:L1:action:11",
+          "ESCT:L1:action:12",
+          "ESCT:L1:action:13",
+          "ESCT:L1:action:14",
+          "ESCT:L1:action:15",
+          "ESCT:L1:action:16",
+          "ESCT:L2:action:17",
+          "ESCT:L2:action:18",
+          "ESCT:L2:action:19",
+          "ESCT:L2:action:20",
+          "ESCT:L2:action:21",
+          "ESCT:L2:action:22",
+          "ESCT:L2:action:23",
+          "ESCT:L2:action:24",
+          "ESCT:L2:action:25",
+          "ESCT:L2:action:26",
+          "ESCT:L2:action:27",
+          "ESCT:L2:action:28",
+          "ESCT:L2:action:29",
+          "ESCT:L2:action:30",
+          "ESCT:L2:action:31",
+          "ESCT:L2:action:32",
+          "ESCT:L2:action:33",
+          "ESCT:L3:action:34",
+          "ESCT:L3:action:35",
+          "ESCT:L3:action:36",
+          "ESCT:L3:action:37",
+          "ESCT:L3:action:38",
+          "ESCT:L3:action:39",
+          "ESCT:L3:action:40",
+          "ESCT:L3:action:41",
+          "ESCT:L3:action:42",
+          "ESCT:L3:action:43",
+          "ESCT:L3:action:44",
+          "ESCT:L3:action:45",
+          "ESCT:L3:action:46",
+          "ESCT:L3:action:47",
+          "ESCT:L3:action:48",
+          "ESCT:L3:action:49",
+          "ESCT:L3:action:50",
+          "ESCT:L3:action:51",
+          "ESCT:L3:action:52",
+          "ESCT:L3:action:53",
+          "ESCT:L3:action:54",
+          "ESCT:L4:action:55",
+          "ESCT:L4:action:56",
+          "ESCT:L4:action:57",
+          "ESCT:L4:action:58",
+          "ESCT:L4:action:59",
+          "ESCT:L4:action:60",
+          "ESCT:L4:action:61",
+          "ESCT:L4:action:62",
+          "ESCT:L4:action:63",
+          "ESCT:L4:action:64",
+          "ESCT:L4:action:65",
+          "ESCT:L4:action:66",
+          "ESCT:L4:action:67",
+          "ESCT:L4:action:68",
+          "ESCT:L4:action:69",
+          "ESCT:L4:action:70",
+          "ESCT:L4:action:71",
+          "ESCT:L4:action:72",
+          "ESCT:L4:action:73",
+          "ESCT:L4:action:74",
+          "ESCT:L4:action:75",
+          "ESCT:L4:action:76",
+          "ESCT:L5:action:77",
+          "ESCT:L5:action:78",
+          "ESCT:L5:action:79",
+          "ESCT:L5:action:80",
+          "ESCT:L5:action:81",
+          "ESCT:L5:action:82",
+          "ESCT:L5:action:83",
+          "ESCT:L5:action:84",
+          "ESCT:L5:action:85",
+          "ESCT:L5:action:86",
+          "ESCT:L5:action:87",
+          "ESCT:L5:action:88",
+          "ESCT:L5:action:89",
+          "ESCT:L5:action:90",
+          "ESCT:L5:action:91",
+          "ESCT:L5:action:92",
+          "ESCT:L5:action:93",
+          "ESCT:L6:action:94",
+          "ESCT:L6:action:95",
+          "ESCT:L6:action:96",
+          "ESCT:L6:action:97",
+          "ESCT:L6:action:98",
+          "ESCT:L6:action:99",
+          "ESCT:L6:action:100",
+          "ESCT:L6:action:101",
+          "ESCT:L6:action:102",
+          "ESCT:L6:action:103",
+          "ESCT:L6:action:104",
+          "ESCT:L6:action:105",
+          "ESCT:L6:action:106",
+          "ESCT:L6:action:107",
+          "ESCT:L6:action:108",
+          "ESCT:L6:action:109",
+          "ESCT:L6:action:110",
+          "ESCT:L6:action:111",
+          "ESCT:L6:action:112",
+          "ESCT:L6:action:113",
+          "ESCT:L6:action:114",
+          "ESCT:L6:action:115",
+          "ESCT:L6:action:116",
+          "ESCT:L6:action:117",
+          "ESCT:L6:action:118"
+        ],
+        "evidenceDocuments": [
+          "docs/diagnostics/sic-choice-rationale-109/esct-f-editorial-review.md",
+          "docs/diagnostics/sic-choice-rationale-109/esct-f-editorial-source-proof.json.gz",
+          "docs/diagnostics/sic-choice-rationale-109/esct-f-editorial-comparisons.json",
+          "docs/diagnostics/sic-choice-rationale-109/candidate-f-esct-native-quality-receipt.json"
+        ],
+        "detailUrl": "https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/docs/diagnostics/sic-choice-rationale-109/candidate-f-explainability.md#esct"
       }
     },
     "ETAG": {
@@ -2523,17 +3337,154 @@
         "detailUrl": "https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/docs/diagnostics/sic-choice-rationale-109/candidate-e-explainability.md#ft09"
       },
       "candidateF": {
-        "status": "awaiting_native_review",
-        "score": null,
+        "status": "reviewed_native_wording",
+        "score": 4.4,
         "maxScore": 5,
         "provisional": true,
-        "sourceSha": null,
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
         "runId": null,
-        "dimensions": null,
-        "calculation": null,
-        "reviewCoverage": null,
-        "limitations": "No native F wording quality review for this game has been recorded. Earlier scores retain their own source and scope.",
-        "detailUrl": null
+        "dimensions": {
+          "clarity": {
+            "score": 4,
+            "reason": "Les 225 champs ont été relus. La première explication du plan est conservée puis les continuations nomment le nouveau motif, la cible et le retour utile : 63 passe à 181 mots et 64 à 97 mots. Les priorités et contraintes distinctes de 5/12/13/26/27/28/29 sont explicites. Il reste trois raisons qui cachent une exigence derrière un nombre (48/60/67), quatre qui ne disent pas pourquoi la position vide au-dessus ne reçoit aucun effet (65/73/74/75), ainsi que de longues listes de réparations croisées 42/45. Ces sept Why ne sont pas admis."
+          },
+          "fidelity": {
+            "score": 4,
+            "reason": "Les 75 choix, attentes préalables, preuves déjà acquises, faits de comparaison et retours physiques ont été rapprochés de leurs captures natives. La priorité au nombre de motifs précède maintenant le départage gauche/haut; les exclusions et égalités utiles sont préservées dans les cas corrigés. L’effet inconnu reste inconnu avant son test. Les sept omissions ou repères trompeurs nouvellement relevés empêchent une note maximale; la fidélité AST/source ne les approuve pas."
+          },
+          "continuity": {
+            "score": 4.5,
+            "reason": "La continuation 64 cite réellement le plan et le test 63. Le contexte court possède la première phrase et un retour réellement acquis; les tests sans ce contexte rétablissent l’explication complète. Les six fins 4/11/25/41/62/75 décrivent la dernière modification physique sur Frame 1 puis la complétion officielle. Les préparations 31–34 distinguent le changement connu de l’effet suivant inconnu; le lien vers le test rouge 37 et les rappels des restaurations 69/70/73/75 peuvent encore être plus directs."
+          },
+          "evidence": {
+            "score": 4.5,
+            "reason": "Les 225 champs restent liés aux phrases exactes, aux empreintes des producteurs 4f9d2632, aux lignes préalables/exécutées/acquises et aux images publiques vérifiées. Le repère central a son essai mesuré avant action 1 : 28 relations sur 32, contre 20 pour la référence constante. Les actions 63/64 réutilisent ce reçu et 64 cite le retour réel 63. Les vérifications des zones vides ont aussi permis de retenir des phrases insuffisantes. Le parent a contrôlé les ouvertures de preuve 63/64/75 ; cette revue ne prétend pas avoir parcouru tous les accès graphiques du site."
+          },
+          "decisiveCoverage": {
+            "score": 5,
+            "reason": "39/39 moments repérés disposent des trois textes composés, des faits source et d’une preuve préalable. Valeur = 5 × 39/39, arrondie à 0,1. Ce calcul mesure le contenu candidat disponible et ne vaut pas admission sémantique.",
+            "numerator": 39,
+            "denominator": 39,
+            "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+          }
+        },
+        "calculation": "(4 + 4 + 4.5 + 4.5 + 5) / 5 = 4.4",
+        "reviewCoverage": {
+          "reviewedSamples": 75,
+          "totalOperations": 75,
+          "sampledVariants": 36,
+          "observedVariants": 36,
+          "completedLevels": 6,
+          "targetLevels": 6
+        },
+        "limitations": "Un parcours complet FT09 ne qualifie pas toutes les variantes futures ni les autres jeux. Sept Why demeurent orange ; les 225 clauses présentes ne représentent pas 225 admissions. La couverture décisive 39/39 mesure la présence de contenu et de preuve, pas sa qualification sémantique. Les notes E et C conservent leurs SHA, périmètres et jugements historiques; ces constats F ne les remplacent pas rétroactivement. Le reçu natif F conserve zéro raison blanche avant revue ; les 218 champs blancs et 7 orange proviennent d’une projection séparée du registre après revue.",
+        "channelReview": {
+          "reason": {
+            "composed": 75,
+            "accepted": 68,
+            "held": 7,
+            "finding": "75 Why relus indépendamment ; 68 avis favorables. Retenir 48/60/67 pour les exigences locales masquées et 65/73/74/75 pour le voisin inexistant et l’effet manquant inexpliqué. Les sept anciens défauts E aux actions 5/12/13/26/27/28/29 sont corrigés dans les nouvelles phrases F, sans réévaluer E."
+          },
+          "expectation": {
+            "composed": 75,
+            "accepted": 75,
+            "held": 0,
+            "finding": "75 Check relus indépendamment. Les premiers essais gardent l’incertitude, les répétitions restent des tests, les changements connus nomment les couleurs et les voisins affectés ; le reste inchangé est testable. Un Why retenu ne bloque pas ces attentes validées."
+          },
+          "result": {
+            "composed": 75,
+            "accepted": 75,
+            "held": 0,
+            "finding": "75 Observed relus indépendamment. Chaque phrase décrit le changement physique réellement acquis ; les six fins de niveau incluent Frame 1, la cellule et la couleur modifiées, la conservation du reste et la complétion officielle. Aucun verdict générique seul ne remplace cette description."
+          }
+        },
+        "sampleSha256": "d4b2fd943cff1b18580d2a1414b732ccc880d6f8918966c24a5241c1a0b7957d",
+        "reviewedSamples": [
+          "FT09:L1:action:1",
+          "FT09:L1:action:2",
+          "FT09:L1:action:3",
+          "FT09:L1:action:4",
+          "FT09:L2:action:5",
+          "FT09:L2:action:6",
+          "FT09:L2:action:7",
+          "FT09:L2:action:8",
+          "FT09:L2:action:9",
+          "FT09:L2:action:10",
+          "FT09:L2:action:11",
+          "FT09:L3:action:12",
+          "FT09:L3:action:13",
+          "FT09:L3:action:14",
+          "FT09:L3:action:15",
+          "FT09:L3:action:16",
+          "FT09:L3:action:17",
+          "FT09:L3:action:18",
+          "FT09:L3:action:19",
+          "FT09:L3:action:20",
+          "FT09:L3:action:21",
+          "FT09:L3:action:22",
+          "FT09:L3:action:23",
+          "FT09:L3:action:24",
+          "FT09:L3:action:25",
+          "FT09:L4:action:26",
+          "FT09:L4:action:27",
+          "FT09:L4:action:28",
+          "FT09:L4:action:29",
+          "FT09:L4:action:30",
+          "FT09:L4:action:31",
+          "FT09:L4:action:32",
+          "FT09:L4:action:33",
+          "FT09:L4:action:34",
+          "FT09:L4:action:35",
+          "FT09:L4:action:36",
+          "FT09:L4:action:37",
+          "FT09:L4:action:38",
+          "FT09:L4:action:39",
+          "FT09:L4:action:40",
+          "FT09:L4:action:41",
+          "FT09:L5:action:42",
+          "FT09:L5:action:43",
+          "FT09:L5:action:44",
+          "FT09:L5:action:45",
+          "FT09:L5:action:46",
+          "FT09:L5:action:47",
+          "FT09:L5:action:48",
+          "FT09:L5:action:49",
+          "FT09:L5:action:50",
+          "FT09:L5:action:51",
+          "FT09:L5:action:52",
+          "FT09:L5:action:53",
+          "FT09:L5:action:54",
+          "FT09:L5:action:55",
+          "FT09:L5:action:56",
+          "FT09:L5:action:57",
+          "FT09:L5:action:58",
+          "FT09:L5:action:59",
+          "FT09:L5:action:60",
+          "FT09:L5:action:61",
+          "FT09:L5:action:62",
+          "FT09:L6:action:63",
+          "FT09:L6:action:64",
+          "FT09:L6:action:65",
+          "FT09:L6:action:66",
+          "FT09:L6:action:67",
+          "FT09:L6:action:68",
+          "FT09:L6:action:69",
+          "FT09:L6:action:70",
+          "FT09:L6:action:71",
+          "FT09:L6:action:72",
+          "FT09:L6:action:73",
+          "FT09:L6:action:74",
+          "FT09:L6:action:75"
+        ],
+        "evidenceDocuments": [
+          "docs/diagnostics/sic-choice-rationale-109/ft09-f-editorial-review.md",
+          "docs/diagnostics/sic-choice-rationale-109/ft09-f-qualification-review-notes.json",
+          "docs/diagnostics/sic-choice-rationale-109/ft09-f-editorial-comparisons.json",
+          "docs/diagnostics/sic-choice-rationale-109/ft09-f-editorial-source-proof.json.gz",
+          "docs/diagnostics/sic-choice-rationale-109/ft09-f-editorial-admission-projection.json",
+          "docs/diagnostics/sic-choice-rationale-109/candidate-f-ft09-native-quality-receipt.json"
+        ],
+        "detailUrl": "https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/docs/diagnostics/sic-choice-rationale-109/candidate-f-explainability.md#ft09"
       }
     },
     "FUIT": {
@@ -6459,17 +7410,202 @@
         "detailUrl": "https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/docs/diagnostics/sic-choice-rationale-109/candidate-e-explainability.md#spor"
       },
       "candidateF": {
-        "status": "awaiting_native_review",
-        "score": null,
+        "status": "reviewed_native_wording",
+        "score": 3.8,
         "maxScore": 5,
         "provisional": true,
-        "sourceSha": null,
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
         "runId": null,
-        "dimensions": null,
-        "calculation": null,
-        "reviewCoverage": null,
-        "limitations": "No native F wording quality review for this game has been recorded. Earlier scores retain their own source and scope.",
-        "detailUrl": null
+        "dimensions": {
+          "clarity": {
+            "score": 3,
+            "reason": "Les 363 champs natifs ont été relus contre l’héritage. Les douze essais initiaux nomment la cible et le vrai départage, sans «0 tests equal 0 tests». Les retours donnent les couleurs, le marquage et l’incertitude, avec cinq vidanges finales repérées à la frame 12. Mais 84 Why répètent l’acquisition de la sortie ; plusieurs mélanges deviennent «visible material». Les aperçus 15/29/63/92 restent sans repère humain et huit résultats parlent d’une région «nearby» non localisée. La lecture du niveau complet exige encore un effort significatif."
+          },
+          "fidelity": {
+            "score": 4,
+            "reason": "Les 121 choix, attentes préalables et résultats sont reconstruits depuis les faits effectivement retenus ; commandes, vues et toutes les animations égalent la trajectoire publique de référence. Aux actions 23/96, le contenu inchangé n’est plus transformé en transfert réussi par le garde natif. 98/106/111/119 distinguent une correspondance non retrouvée d’un compartiment vide. À 14, la fin officielle ne confirme pas les couleurs attendues, absentes des 26 frames de l’ancien plateau. Les omissions de #5/#8/#10 et la sélection insuffisante de certains repères restent des limites de fidélité narrative malgré ces faits exacts."
+          },
+          "continuity": {
+            "score": 3,
+            "reason": "Les 18 attentes auparavant absentes sont composées. Les résultats répondent désormais à des essais précis : gray au lieu de white à 12, matériau conservé à 84, lot encore indécis à 98/106/111/119, sortie vidée sans fin de niveau à 32/46/49/75/95/108. La chaîne reste incomplète : le motif du plan est répété au lieu d’expliquer le progrès courant, le retest 24/117 manque de justification, et les Why 12/14 n’expliquent pas assez la préparation. À 31/48, source vide et sortie remplie ne sont pas reliées à la raison de l’incertitude sur le transfert."
+          },
+          "evidence": {
+            "score": 4,
+            "reason": "Le reçu F propre, les captures avant commande, les acquisitions, les empreintes de journaux et les 121 références préalables sont vérifiés séparément. Les nouvelles observations conservent les boîtes, couleurs, quantités, correspondances et frames de fin ; les cinq sorties gagnantes utilisent réellement la frame 12 de l’ancien plateau. La revue a inspecté les animations ciblées : #5 comporte un clignotement rouge temporaire que le texte omet ; #8/#10 perdent la localisation du principal changement. La preuve est donc exploitable pour accepter ou refuser un champ, mais le parcours graphique du site doit encore être vérifié après activation."
+          },
+          "decisiveCoverage": {
+            "score": 5,
+            "reason": "35/35 moments repérés disposent des trois textes composés, des faits source et d’une preuve préalable. Valeur = 5 × 35/35, arrondie à 0,1. Ce calcul mesure le contenu candidat disponible et ne vaut pas admission sémantique.",
+            "numerator": 35,
+            "denominator": 35,
+            "scope": "Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification."
+          }
+        },
+        "calculation": "(3 + 4 + 3 + 4 + 5) / 5 = 3.8",
+        "reviewCoverage": {
+          "reviewedSamples": 121,
+          "totalOperations": 121,
+          "sampledVariants": 26,
+          "observedVariants": 26,
+          "completedLevels": 6,
+          "targetLevels": 6
+        },
+        "limitations": "Revue complète des 121 opérations et 363 champs de la seule trajectoire native locale F sur 4f9d2632957dfafcb9752a870435ca91d6ac4bc4, avec 26 variantes de Why et 35/35 moments candidats. Cette note reste provisoire : répétitions de plan, repères insuffisants, réponses temporaires ou principales omises et chaîne causale de quelques retests restent à corriger. La couverture 5/5 mesure la présence du contenu candidat, pas sa clarté ni son admission. Le catalogue séparé accepte éditorialement 28 Why, 100 Check et 103 Observed ; deux Why sont en plus suspendus par collision de garde, soit 229 champs admissibles dans le contrôle isolé. E 2.9/5 sur d634ed05 demeure historique et inchangée. Aucun résultat local n’est renommé campagne distante F ; aucun blanc n’est déduit de la note.",
+        "channelReview": {
+          "reason": {
+            "composed": 121,
+            "editorialAccepted": 28,
+            "editorialHeld": 93,
+            "eligibleAfterGuardCheck": 26,
+            "finding": "Les douze Why initiaux expliquent l’inconnu et le vrai départage. Des raisons locales de marquage, mélange et première acquisition sont lisibles. 93 Why restent retenus pour répétition du plan, perte du repère de mélange ou préparation insuffisante ; deux acceptations supplémentaires (#23/#27) sont suspendues parce que leurs gardes admettraient aussi le retest #24 refusé."
+          },
+          "expectation": {
+            "composed": 121,
+            "editorialAccepted": 100,
+            "editorialHeld": 21,
+            "eligibleAfterGuardCheck": 100,
+            "finding": "Les 18 attentes manquantes sur E existent sur F. Cent attentes nomment le contrôle/couleur attendue ou les régions à comparer avant le geste. Vingt et une restent retenues : 17 réponses de voisins sans région précise et quatre aperçus décrits seulement par coordonnées."
+          },
+          "result": {
+            "composed": 121,
+            "editorialAccepted": 103,
+            "editorialHeld": 18,
+            "eligibleAfterGuardCheck": 103,
+            "finding": "Les contenus, marques, correspondances incertaines, vidanges et fins officielles sont distingués. Dix-huit résultats restent orange : #5 omet le clignotement temporaire ; #8/#10 perdent le changement principal ; #14 reste un compte de pixels à la fin du niveau ; #15/#29/#63/#92 n’identifient pas le symbole suivi ; huit «nearby» restent non localisés ; #31/#48 n’expliquent pas l’incertitude du transfert malgré les deux changements observés."
+          }
+        },
+        "sampleSha256": "3fe4f96520b7c826a926229c0d09f4a670946b96c9aa58becbf2dabb57bdbd54",
+        "reviewedSamples": [
+          "SPOR:L1:action:1",
+          "SPOR:L1:action:2",
+          "SPOR:L1:action:3",
+          "SPOR:L1:action:4",
+          "SPOR:L1:action:5",
+          "SPOR:L1:action:6",
+          "SPOR:L1:action:7",
+          "SPOR:L1:action:8",
+          "SPOR:L1:action:9",
+          "SPOR:L1:action:10",
+          "SPOR:L1:action:11",
+          "SPOR:L1:action:12",
+          "SPOR:L1:action:13",
+          "SPOR:L1:action:14",
+          "SPOR:L2:action:15",
+          "SPOR:L2:action:16",
+          "SPOR:L2:action:17",
+          "SPOR:L2:action:18",
+          "SPOR:L2:action:19",
+          "SPOR:L2:action:20",
+          "SPOR:L2:action:21",
+          "SPOR:L2:action:22",
+          "SPOR:L2:action:23",
+          "SPOR:L2:action:24",
+          "SPOR:L2:action:25",
+          "SPOR:L2:action:26",
+          "SPOR:L2:action:27",
+          "SPOR:L2:action:28",
+          "SPOR:L3:action:29",
+          "SPOR:L3:action:30",
+          "SPOR:L3:action:31",
+          "SPOR:L3:action:32",
+          "SPOR:L3:action:33",
+          "SPOR:L3:action:34",
+          "SPOR:L3:action:35",
+          "SPOR:L3:action:36",
+          "SPOR:L3:action:37",
+          "SPOR:L3:action:38",
+          "SPOR:L3:action:39",
+          "SPOR:L3:action:40",
+          "SPOR:L3:action:41",
+          "SPOR:L3:action:42",
+          "SPOR:L3:action:43",
+          "SPOR:L3:action:44",
+          "SPOR:L3:action:45",
+          "SPOR:L4:action:46",
+          "SPOR:L4:action:47",
+          "SPOR:L4:action:48",
+          "SPOR:L4:action:49",
+          "SPOR:L4:action:50",
+          "SPOR:L4:action:51",
+          "SPOR:L4:action:52",
+          "SPOR:L4:action:53",
+          "SPOR:L4:action:54",
+          "SPOR:L4:action:55",
+          "SPOR:L4:action:56",
+          "SPOR:L4:action:57",
+          "SPOR:L4:action:58",
+          "SPOR:L4:action:59",
+          "SPOR:L4:action:60",
+          "SPOR:L4:action:61",
+          "SPOR:L4:action:62",
+          "SPOR:L5:action:63",
+          "SPOR:L5:action:64",
+          "SPOR:L5:action:65",
+          "SPOR:L5:action:66",
+          "SPOR:L5:action:67",
+          "SPOR:L5:action:68",
+          "SPOR:L5:action:69",
+          "SPOR:L5:action:70",
+          "SPOR:L5:action:71",
+          "SPOR:L5:action:72",
+          "SPOR:L5:action:73",
+          "SPOR:L5:action:74",
+          "SPOR:L5:action:75",
+          "SPOR:L5:action:76",
+          "SPOR:L5:action:77",
+          "SPOR:L5:action:78",
+          "SPOR:L5:action:79",
+          "SPOR:L5:action:80",
+          "SPOR:L5:action:81",
+          "SPOR:L5:action:82",
+          "SPOR:L5:action:83",
+          "SPOR:L5:action:84",
+          "SPOR:L5:action:85",
+          "SPOR:L5:action:86",
+          "SPOR:L5:action:87",
+          "SPOR:L5:action:88",
+          "SPOR:L5:action:89",
+          "SPOR:L5:action:90",
+          "SPOR:L5:action:91",
+          "SPOR:L6:action:92",
+          "SPOR:L6:action:93",
+          "SPOR:L6:action:94",
+          "SPOR:L6:action:95",
+          "SPOR:L6:action:96",
+          "SPOR:L6:action:97",
+          "SPOR:L6:action:98",
+          "SPOR:L6:action:99",
+          "SPOR:L6:action:100",
+          "SPOR:L6:action:101",
+          "SPOR:L6:action:102",
+          "SPOR:L6:action:103",
+          "SPOR:L6:action:104",
+          "SPOR:L6:action:105",
+          "SPOR:L6:action:106",
+          "SPOR:L6:action:107",
+          "SPOR:L6:action:108",
+          "SPOR:L6:action:109",
+          "SPOR:L6:action:110",
+          "SPOR:L6:action:111",
+          "SPOR:L6:action:112",
+          "SPOR:L6:action:113",
+          "SPOR:L6:action:114",
+          "SPOR:L6:action:115",
+          "SPOR:L6:action:116",
+          "SPOR:L6:action:117",
+          "SPOR:L6:action:118",
+          "SPOR:L6:action:119",
+          "SPOR:L6:action:120",
+          "SPOR:L6:action:121"
+        ],
+        "evidenceDocuments": [
+          "docs/diagnostics/sic-choice-rationale-109/candidate-f-spor-native-quality-receipt.json",
+          "docs/diagnostics/sic-choice-rationale-109/spor-f-editorial-source-proof.json.gz",
+          "docs/diagnostics/sic-choice-rationale-109/spor-f-qualification-review-notes.json",
+          "docs/diagnostics/sic-choice-rationale-109/spor-f-admission-check.json",
+          "docs/diagnostics/sic-choice-rationale-109/spor-f-editorial-review.md"
+        ],
+        "detailUrl": "https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/docs/diagnostics/sic-choice-rationale-109/candidate-f-explainability.md#spor"
       }
     },
     "SS01": {

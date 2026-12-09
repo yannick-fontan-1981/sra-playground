@@ -40,3 +40,19 @@ test('native update refuses E relabelled as F, dirty receipts, altered receipt b
   const noChannel = structuredClone(review); delete noChannel.games.FT09.channelReview.expectation;
   assert.throws(() => buildNativeQualityUpdate(corpus, noChannel, { candidate: 'E', previous, receiptDocuments: receipts() }), /three separately written channel findings/);
 });
+
+test('mixed native origins remain explicit and a remote receipt requires its matching run and archive', () => {
+  const mixed = structuredClone(corpus);
+  mixed.runId = null; mixed.associatedCampaignRunId = 42;
+  Object.assign(mixed.nativeProofs[0], { kind: 'github_actions_native_replay', runId: 42,
+    artifact: { id: 7, name: 'test-fixture-archive', sha256: 'a'.repeat(64) }, receiptMember: 'candidate.jsonl' });
+  const update = buildNativeQualityUpdate(mixed, review, { candidate: 'E', previous, receiptDocuments: receipts() });
+  assert.equal(update.nativeReceipts[0].kind, 'github_actions_native_replay');
+  assert.equal(update.nativeReceipts[0].runId, 42);
+  assert.equal(update.nativeReceipts[1].kind, 'clean_local_native_replay');
+  assert.equal(update.nativeReceipts[1].runId, undefined);
+  mixed.nativeProofs[0].runId = 43;
+  assert.throws(() => buildNativeQualityUpdate(mixed, review, { candidate: 'E', previous, receiptDocuments: receipts() }), /run must match/);
+  mixed.nativeProofs[0].runId = 42; delete mixed.nativeProofs[0].artifact.sha256;
+  assert.throws(() => buildNativeQualityUpdate(mixed, review, { candidate: 'E', previous, receiptDocuments: receipts() }), /verified remote archive/);
+});

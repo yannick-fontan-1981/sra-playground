@@ -41,10 +41,22 @@ export function buildNativeQualityUpdate(corpus, review, { candidate, previous, 
     assert.equal(sha256, proof.receiptSha256, `${code}: native receipt differs from the reviewed corpus`);
     if (proof.sourceTreeFingerprint) assert.equal(receipt.sourceTreeFingerprint, proof.sourceTreeFingerprint,
       `${code}: frozen native source fingerprint changed`);
+    const kind = proof.kind ?? 'clean_local_native_replay';
+    assert.ok(['clean_local_native_replay', 'github_actions_native_replay'].includes(kind), `${code}: explicit native receipt origin`);
+    if (kind === 'github_actions_native_replay') {
+      assert.ok(Number.isSafeInteger(proof.runId) && proof.runId > 0, `${code}: remote native run is required`);
+      assert.equal(proof.runId, corpus.runId ?? corpus.associatedCampaignRunId, `${code}: native run must match the corpus`);
+      assert.ok(Number.isSafeInteger(proof.artifact?.id) && proof.artifact.id > 0
+        && typeof proof.artifact.name === 'string' && proof.artifact.name.length > 0
+        && /^[0-9a-f]{64}$/.test(proof.artifact.sha256 ?? '')
+        && typeof proof.receiptMember === 'string' && proof.receiptMember.length > 0,
+      `${code}: verified remote archive and receipt member are required`);
+    }
     nativeReceipts.push({ path: document.path, sha256, sourceSha: corpus.sourceSha, sourceDirty: false,
-      games: [code], kind: 'clean_local_native_replay' });
+      games: [code], kind, ...(kind === 'github_actions_native_replay'
+        ? { runId: proof.runId, artifact: structuredClone(proof.artifact), receiptMember: proof.receiptMember } : {}) });
   }
-  ratings.noteQualityScope = review.noteQualityScope ?? `Editorial review of composed candidate ${candidate} wording on ${ratings.gameCount} clean local native trajectories. Missing fields remain gaps. This does not certify admission, a remote campaign or migration completion.`;
+  ratings.noteQualityScope = review.noteQualityScope ?? `Editorial review of composed candidate ${candidate} wording on ${ratings.gameCount} source-bound native trajectories. Each receipt retains its local or GitHub Actions origin. Missing fields remain gaps. This does not certify admission or migration completion.`;
   return { schema: 'sic.explainability-candidate-update.v1', candidate, sourceSha: corpus.sourceSha,
     previousProgressSha256: hash(previous ?? null), nativeReceipts, nativeProofs: structuredClone(corpus.nativeProofs), ratings,
     note: review.progressNote ?? `Revues natives ${candidate} liées à leur source : ` + Object.entries(ratings.perGame)

@@ -11,6 +11,7 @@ import { join, resolve } from 'node:path';
 import { choiceClauseShapeSha256, matchesReviewedFacts, validReviewMatch } from './sic-choice-rationale-review.mjs';
 import { resolutionSentence } from '../src/sic/resolution-language-en.ts';
 import { choiceReasonClause } from '../src/sic/choice-rationale.ts';
+import { suspendConflictingEditorialAdmissions } from './sic-editorial-admission-conflicts.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const directory = 'docs/diagnostics/sic-choice-rationale-109';
@@ -155,13 +156,19 @@ export function compileFt09EditorialCatalogue(proof, notes, options = {}) {
   const comparisonSha256 = digest(json(comparisons));
   for (const entry of entries.values()) for (const variant of entry.variants)
     for (const review of [variant, variant.expectedReview, variant.resultReview]) review.editorialReview.sha256 = comparisonSha256;
+  // An approved sibling is not permission to display an explicitly refused
+  // native phrase. Narrow admission when factual guards overlap; keep the
+  // original judgments intact so the resulting loss of coverage is visible.
+  const admission = suspendConflictingEditorialAdmissions({ game: 'FT09', entries: [...entries.values()],
+    actions: proof.examples, judgments: examples });
   return { comparisons, catalogue: { schema: 'sic.choice-criteria-review.v1', owner: 'separate-native-editorial-review',
     sourceSha: proof.sourceSha, historicalCatalogue: `${directory}/review-ft09-candidate-${candidate === 'e' ? 'd' : 'e'}.json`,
     status: `Native ${candidateLabel} at ${proof.sourceSha} only. ${examples.filter(example => example.verdict === 'approved').length} of ${examples.length} independently read fields approved. Channel admission is independent.`,
     sourceFingerprints: producers, admissionCompatibility: { historicalFingerprints: proof.sourceFingerprints.filter(source => admissionOnly.has(source.path)),
       note: 'Admission modules do not produce prose. Current gates are verified by separate channel tests; no producer fingerprint is refreshed.',
       tests: ['tests/sic-resolution-explanation-migration.test.ts', 'tests/sic-choice-rationale-review.test.mjs'] },
-    entries: [...entries.values()] } };
+    admissionConflicts: admission.conflicts,
+    entries: admission.entries } };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

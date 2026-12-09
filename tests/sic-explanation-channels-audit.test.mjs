@@ -4,6 +4,7 @@ import { action, noun } from '../src/sic/reasoning-english.ts';
 import { captureChoiceRationale, choiceRationale } from '../src/sic/choice-rationale.ts';
 import { choiceClauseShapeSha256 } from '../scripts/sic-choice-rationale-review.mjs';
 import { auditExplanationOperation } from '../scripts/sic-explanation-channels-audit.mjs';
+import { describeRecoveryReturn } from '../src/sic/recovery-return.ts';
 
 const before = 'channel-review:epoch:1:revision:3:frame:abc';
 const after = 'channel-review:epoch:1:revision:4:frame:def';
@@ -51,4 +52,26 @@ test('old recoveries retain absent expectation/result and never borrow the next 
   assert.equal(result.fields.reason.status, 'composed_qualified');
   assert.equal(result.fields.expectation.status, 'absent');
   assert.equal(result.fields.result.status, 'absent');
+});
+
+test('a refused Why does not suppress independently reviewed Check and observed recovery pixels', () => {
+  const target = [[0, 1], [2, 3]];
+  const resultClause = describeRecoveryReturn('reset', 1, [[0, 0], [2, 3]],
+    { frame: target, level: 1, state: 'NOT_FINISHED' }, target).clause;
+  const channelOnly = { ...variant, reviewed: false, reasonReviewed: false,
+    channels: { ...variant.channels, result: { clauseShapeSha256: choiceClauseShapeSha256(resultClause) } } };
+  const reviewed = { 'test.exact': { variants: [channelOnly] } };
+  const recovery = { kind: 'recovery', choice, palette: [], resultClause,
+    locations: { recovery: { member: 'raw.jsonl' } }, recoveryLegacy: { text: 'Prior recovery reason.' } };
+  const projection = auditExplanationOperation(recovery, reviewed, new Set([before, after]));
+  assert.deepEqual(projection.audit.reasons, ['criterion_semantics_not_reviewed']);
+  assert.deepEqual(Object.values(projection.fields).map(field => field.status),
+    ['prewritten', 'composed_qualified', 'composed_qualified']);
+  assert.equal(projection.fields.result.text, 'The reset restored the initial arrangement of level 1.');
+  for (const evidence of ['channel-review:epoch:1:revision:4:frame:future', 'different-session:epoch:1:revision:2:frame:foreign']) {
+    const unsupported = { ...recovery, choice: { ...choice, evidence: [evidence] } };
+    const held = auditExplanationOperation(unsupported, reviewed, new Set([before, evidence]));
+    assert.ok(held.audit.futureEvidence || held.audit.foreignEvidence);
+    assert.deepEqual(Object.values(held.fields).map(field => field.status), ['prewritten', 'absent', 'absent']);
+  }
 });

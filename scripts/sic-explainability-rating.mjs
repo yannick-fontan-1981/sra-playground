@@ -93,7 +93,7 @@ export function buildGameQualityCorpus(game, rows, indexed) {
       scope: 'Presence of composed reason, expectation and result plus retained source facts and prior evidence at mechanically identified moments; not semantic qualification.' },
     historicalMigration: { fields: indexed.fields, allThreeQualified: count(row => ['reason', 'expectation', 'result'].every(name => row.fields[name].category === 'composed_qualified')),
       denominator: rows.length, allThreeQualifiedPercent: rows.length ? round(100 * count(row => ['reason', 'expectation', 'result'].every(name => row.fields[name].category === 'composed_qualified')) / rows.length) : 0,
-      scope: 'Frozen candidate C extraction verdicts; not a fresh admission under a later registry.' },
+      scope: `Frozen native extraction verdicts at ${rows[0]?.sourceSha ?? 'the retained source'}; not a fresh admission under a later registry.` },
     sourceEvidence: { sourceChoiceRetained: count(row => Boolean((row.choice ?? row.rawChoice)?.facts && (row.choice ?? row.rawChoice)?.clause)),
       priorEvidenceLinked: count(row => row.knownCitedEvidence?.length > 0), acquired: count(row => row.acquired),
       campaignQualifiedReasons: indexed.campaignQualifiedReasons },

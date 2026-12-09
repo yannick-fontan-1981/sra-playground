@@ -147,7 +147,7 @@ const pending = [], groups = new Map(), triples = new Map();
 for (const example of examples) {
   const shapes = {};
   for (const channel of ['reason', 'expectation', 'result']) {
-    const clause = example[channel + 'Clause'], text = example.phrases[channel];
+    const clause = example[channel === 'expectation' ? 'expectedClause' : channel + 'Clause'], text = example.phrases[channel];
     const shape = clause ? choiceClauseShapeSha256(clause) : null;
     const id = `SPOR:${example.level}:${example.sequence}:${channel}`;
     shapes[channel] = shape;
