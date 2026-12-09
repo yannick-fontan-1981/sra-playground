@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
-import { validReviewMatch, matchesReviewedFacts, findReviewedChoice } from '../scripts/sic-choice-rationale-review.mjs';
+import { validReviewMatch, matchesReviewedFacts, findReviewedChoice, choiceClauseShapeSha256 } from '../scripts/sic-choice-rationale-review.mjs';
 import { compileReviewRegistry } from '../scripts/build-sic-choice-rationale-registry.mjs';
 
 const review = { exact: { variants: [{ id: 'known-effect', reviewed: true,
@@ -41,6 +41,25 @@ test('malformed or unrecognized guards cannot become true through negation', () 
     { path: 'stage', in: ['measure', 'test'] }, { path: 'cost', lte: 3 }] }), true);
 });
 
+test('a reviewed clause shape binds its logical branch while coordinates and counts stay parameters', () => {
+  const clause = { kind: 'link', relation: 'so',
+    lead: { kind: 'action', verb: 'require', subject: { kind: 'noun', head: 'transfer' },
+      object: { kind: 'count', head: 'slot', count: 2 } },
+    follow: { kind: 'action', verb: 'prepare', tense: 'may', object: { kind: 'site', row: 3, column: 4, unit: 'cell' } } };
+  const variant = { ...review.exact.variants[0], clauseShapeSha256: choiceClauseShapeSha256(clause) };
+  const registry = { exact: { variants: [variant] } };
+  const choice = { criterion: 'exact', facts: { known: true, route: [1] }, clause };
+  assert.ok(findReviewedChoice(choice, registry));
+  const moved = structuredClone(choice); moved.clause.lead.object.count = 5; moved.clause.follow.object.row = 9;
+  assert.ok(findReviewedChoice(moved, registry));
+  for (const changed of [
+    { ...clause, relation: 'and' },
+    { ...clause, follow: { ...clause.follow, tense: 'past' } },
+    { ...clause, lead: { ...clause.lead, negative: true } },
+    { kind: 'sentences', clauses: [clause, clause.follow] }, undefined,
+  ]) assert.equal(findReviewedChoice({ ...choice, clause: changed }, registry), null);
+});
+
 test('registry compilation never refreshes an old source review or silently accepts a missing catalogue', () => {
   const root = mkdtempSync(join(tmpdir(), 'sic-review-registry-'));
   try {
@@ -57,7 +76,7 @@ test('registry compilation never refreshes an old source review or silently acce
     writeFileSync(location, JSON.stringify(catalogue));
     const first = compileReviewRegistry(root);
     assert.equal(first.counts.reviewedVariants, 1);
-    assert.equal(first.missingCatalogues.length, 4);
+    assert.equal(first.missingCatalogues.length, 6);
     assert.throws(() => compileReviewRegistry(root, { requireAll: true }), /All delegated review catalogues/);
     writeFileSync(join(root, path), 'export const changedAfterReview = true;\n');
     const stale = compileReviewRegistry(root);

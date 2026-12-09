@@ -12,6 +12,11 @@ export const countKeys = ['actions', 'unavailable', 'missingWhy', 'restatedPlan'
 const emptyCounts = () => Object.fromEntries(countKeys.map(key => [key, 0]));
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const publicReturnHash = observation => observation
+  && Array.isArray(observation.frame) && Array.isArray(observation.frames)
+  && Number.isInteger(observation.level) && Number.isInteger(observation.levelsCompleted)
+  && typeof observation.state === 'string'
+  ? hash([observation.frame, observation.frames, observation.level, observation.levelsCompleted, observation.state]) : null;
 export function selectReceiptDirectory(names, prefix, attempt) {
   const candidates = names.filter(name => name.startsWith(prefix)).map(name => ({ name, suffix: name.slice(prefix.length) }))
     .filter(({ suffix }) => /^[1-9]\d*$/.test(suffix)).map(item => ({ ...item, attempt: Number(item.suffix) }))
@@ -68,7 +73,8 @@ async function readDetailFile(path, allowedCodes, sourceSha, instrumentationSha)
       const after = row.publicAfter ?? row.after;
       game.actions.push({ sequence: row.sequence, level: row.level, command: row.command,
         commandHash: row.command ? hash(row.command) : null,
-        returnHash: after ? hash([after.frame, after.frames, after.level, after.levelsCompleted, after.state]) : null });
+        returnHash: publicReturnHash(after) });
+      if (row.projectionError) game.projections++;
       const choice = availableChoice(row);
       if (row.audit.qualified && !game.examples.some(example => example.criterion === row.audit.criterion)) {
         game.examples.push({ code, level: row.level, action: row.sequence, family,
@@ -77,6 +83,8 @@ async function readDetailFile(path, allowedCodes, sourceSha, instrumentationSha)
       }
     } else if (row.kind === 'recovery') {
       game.recoveries.push({ operation: row.operation, sequence: row.sequence, level: row.level,
+        beforeHash: publicReturnHash(row.publicBefore ?? row.before),
+        returnHash: publicReturnHash(row.publicAfter ?? row.after),
         reason: row.reason, audit: row.audit ?? null });
     } else if (row.kind === 'stop') {
       game.stops.push({ sequence: row.sequence, level: row.level, reason: row.reason });
@@ -91,9 +99,10 @@ async function readDetailFile(path, allowedCodes, sourceSha, instrumentationSha)
 export function compareTrajectories(before, after) {
   if (!before || !after) return { comparable: false, reason: 'missing_verified_receipt' };
   const firstDifferent = property => {
+    const properties = Array.isArray(property) ? property : [property];
     for (let index = 0; index < Math.max(before.details.actions.length, after.details.actions.length); index++) {
       const a = before.details.actions[index], b = after.details.actions[index];
-      if (!a || !b || a[property] !== b[property]) return { index: index + 1,
+      if (!a || !b || properties.some(key => a[key] !== b[key])) return { index: index + 1,
         before: a ? { sequence: a.sequence, level: a.level, command: a.command } : null,
         after: b ? { sequence: b.sequence, level: b.level, command: b.command } : null };
     }
@@ -101,21 +110,46 @@ export function compareTrajectories(before, after) {
   };
   const firstCommandDifference = firstDifferent('commandHash');
   const firstReturnDifference = firstDifferent('returnHash');
+  const firstActionPositionDifference = firstDifferent(['sequence', 'level']);
   const missingReturn = [...before.details.actions, ...after.details.actions].some(action => !action.returnHash || !action.commandHash);
-  const recoveryBefore = before.details.recoveries.map(({ operation, sequence, level }) => ({ operation, sequence, level }));
-  const recoveryAfter = after.details.recoveries.map(({ operation, sequence, level }) => ({ operation, sequence, level }));
-  const officialResultChanged = before.run.levels !== after.run.levels || before.run.reason !== after.run.reason;
+  const recoverySnapshot = ({ operation, sequence, level, beforeHash, returnHash }) => ({ operation, sequence, level, beforeHash, returnHash });
+  const recoveryBefore = before.details.recoveries.map(recoverySnapshot);
+  const recoveryAfter = after.details.recoveries.map(recoverySnapshot);
+  const missingRecoveryReturn = [...recoveryBefore, ...recoveryAfter].some(recovery => !recovery.beforeHash || !recovery.returnHash);
+  const levelSnapshot = ({ level, won, actions, prefixHash }) => ({ level, won, actions, prefixHash: prefixHash ?? null });
+  const levelsBefore = (before.run.levelStats ?? []).map(levelSnapshot);
+  const levelsAfter = (after.run.levelStats ?? []).map(levelSnapshot);
+  const firstRecordDifference = (left, right) => {
+    for (let index = 0; index < Math.max(left.length, right.length); index++) {
+      if (!equal(left[index], right[index])) return { index: index + 1, before: left[index] ?? null, after: right[index] ?? null };
+    }
+    return null;
+  };
+  const firstRecoveryDifference = firstRecordDifference(recoveryBefore, recoveryAfter);
+  const firstLevelDifference = firstRecordDifference(levelsBefore, levelsAfter);
+  const missingLevelPrefix = before.run.levels > levelsBefore.length || after.run.levels > levelsAfter.length
+    || [...levelsBefore, ...levelsAfter].some(level => !level.prefixHash);
+  const levelResultsChanged = !equal(levelsBefore.map(({ prefixHash, ...result }) => result),
+    levelsAfter.map(({ prefixHash, ...result }) => result));
+  const levelPrefixesChanged = !equal(levelsBefore.map(({ level, prefixHash }) => ({ level, prefixHash })),
+    levelsAfter.map(({ level, prefixHash }) => ({ level, prefixHash })));
+  const officialResultChanged = before.run.levels !== after.run.levels || before.run.reason !== after.run.reason
+    || before.run.status !== after.run.status || before.run.target !== after.run.target
+    || !equal(levelsBefore.map(({ level, won }) => ({ level, won })), levelsAfter.map(({ level, won }) => ({ level, won })));
   const commandsChanged = Boolean(firstCommandDifference), returnsChanged = Boolean(firstReturnDifference);
-  const recoveryChanged = !equal(recoveryBefore, recoveryAfter);
+  const recoveryChanged = Boolean(firstRecoveryDifference);
   const commonPrefixLevels = [];
   for (const previous of before.run.levelStats ?? []) {
     const current = after.run.levelStats?.find(level => level.level === previous.level);
     if (!previous.prefixHash || !current?.prefixHash || previous.prefixHash !== current.prefixHash) break;
     commonPrefixLevels.push(previous.level);
   }
-  return { comparable: !missingReturn, commandsChanged, returnsChanged, recoveryChanged, officialResultChanged,
-    trajectoryUnchanged: !missingReturn && !commandsChanged && !returnsChanged && !recoveryChanged && !officialResultChanged,
-    firstCommandDifference, firstReturnDifference, commonPrefixLevels,
+  const comparable = !missingReturn && !missingRecoveryReturn && !missingLevelPrefix;
+  return { comparable, commandsChanged, returnsChanged, recoveryChanged, officialResultChanged,
+    levelResultsChanged, levelPrefixesChanged, missingReturn, missingRecoveryReturn, missingLevelPrefix,
+    trajectoryUnchanged: comparable && !commandsChanged && !returnsChanged && !firstActionPositionDifference
+      && !recoveryChanged && !officialResultChanged && !levelResultsChanged && !levelPrefixesChanged,
+    firstCommandDifference, firstReturnDifference, firstActionPositionDifference, firstRecoveryDifference, firstLevelDifference, commonPrefixLevels,
     traceBefore: before.run.trace ?? null, traceAfter: after.run.trace ?? null,
     eventTraceBefore: before.run.eventTrace ?? null, eventTraceAfter: after.run.eventTrace ?? null };
 }
@@ -177,7 +211,7 @@ function compactGame(result, target) {
     levels: Array.from({ length: target }, (_, index) => ({ level: index + 1, status: 'no_verified_receipt' })) };
   const { run, details } = result;
   return { observed: true, sourceSha: run.sourceSha, instrumentationSha: run.instrumentationSha, artifact: result.artifact, actions: run.actions,
-    officialLevelsCompleted: run.levels, reason: run.reason, status: run.status, target: run.target,
+    officialLevelsCompleted: run.levels, reason: run.reason, status: run.status, message: run.message ?? null, target: run.target,
     rationaleAudit: run.rationaleAudit, reasons: details.reasons, recoveries: details.recoveries, stops: details.stops,
     projectionErrors: details.projections, families: Object.fromEntries(details.families),
     levels: Array.from({ length: target }, (_, index) => {
@@ -196,10 +230,49 @@ function totals(rows, side, integrity) {
   return { verifiedGames: known.length, missingGames: rows.length - known.length,
     coverageComplete: known.length === rows.length && !integrity.some(issue => !issue.side || issue.side === side),
     observed: counts, recoveryEvents: known.reduce((sum, row) => sum + row.recoveries.length, 0), recoveryGaps,
+    displayedReasons: counts.actions - counts.missingWhy,
+    displayedRecoveryReasons: known.reduce((sum, row) => sum + row.recoveries.filter(recovery =>
+      typeof recovery.audit?.why === 'string' && recovery.audit.why.trim().length > 0).length, 0),
+    qualifiedRecoveries: known.reduce((sum, row) => sum + row.recoveries.filter(recovery => recovery.audit?.qualified === true).length, 0),
+    projectionErrors: known.reduce((sum, row) => sum + row.projectionErrors, 0),
     fullTimelineMissingGames: known.filter(row => !row.rationaleAudit.coverageComplete).map(row => row.code),
     officialCompletedLevels: known.reduce((sum, row) => sum + (row.officialLevelsCompleted ?? 0), 0),
     reachedLevels: known.reduce((sum, row) => sum + row.levels.filter(level => level.status === 'won' || level.status === 'stopped').length, 0),
     unreachedLevels: known.reduce((sum, row) => sum + row.levels.filter(level => level.status === 'not_reached').length, 0) };
+}
+/** A complete set of explanations cannot waive a missing result, changed route or failed continuity gate. */
+export function assessCampaignQualification(report) {
+  const gaps = [], fail = (gate, games) => gaps.push({ gate, ...(games ? { games } : {}) });
+  if (report.expectedGames !== 109 || report.expectedLevels !== 708 || report.games.length !== 109
+    || new Set(report.games.map(game => game.code)).size !== 109
+    || report.games.reduce((sum, game) => sum + game.target, 0) !== 708) fail('frozen_cohort_incomplete');
+  if (report.integrity.length) fail('receipt_integrity');
+  for (const side of ['baseline', 'candidate']) {
+    const total = report.totals[side];
+    if (total.coverageComplete !== true || total.verifiedGames !== report.expectedGames || total.missingGames !== 0)
+      fail(`${side}_receipt_coverage`);
+    const incomplete = report.games.filter(game => !game[side].observed
+      || game[side].officialLevelsCompleted !== game.target || game[side].levels.length !== game.target
+      || game[side].levels.some((level, index) => level.level !== index + 1 || level.status !== 'won')).map(game => game.code);
+    if (total.officialCompletedLevels !== report.expectedLevels || total.reachedLevels !== report.expectedLevels
+      || total.unreachedLevels !== 0 || incomplete.length) fail(`${side}_level_results`, incomplete);
+    if (total.fullTimelineMissingGames.length) fail(`${side}_timeline_incomplete`, total.fullTimelineMissingGames);
+    if (total.projectionErrors !== 0) fail(`${side}_projection_errors`);
+  }
+  const candidate = report.totals.candidate;
+  const explanationFlags = countKeys.filter(key => !['actions', 'qualified', 'gaps'].includes(key));
+  if (!(candidate.observed.actions > 0) || candidate.observed.qualified !== candidate.observed.actions
+    || candidate.observed.gaps !== 0 || explanationFlags.some(key => candidate.observed[key] !== 0))
+    fail('candidate_action_qualification');
+  if (candidate.recoveryGaps !== 0 || candidate.qualifiedRecoveries !== candidate.recoveryEvents)
+    fail('candidate_recovery_qualification');
+  const incomparable = report.games.filter(game => game.comparison.comparable !== true).map(game => game.code);
+  const changed = report.games.filter(game => game.comparison.comparable === true
+    && game.comparison.trajectoryUnchanged !== true).map(game => game.code);
+  if (incomparable.length) fail('trajectory_incomparable', incomparable);
+  if (changed.length) fail('trajectory_changed', changed);
+  if (report.validation.continuity !== 'success') fail('continuity_not_verified');
+  return { qualified: gaps.length === 0, gaps };
 }
 const tableValue = (game, field) => game.observed ? game.rationaleAudit[field] : 'UNKNOWN';
 function markdown(report) {
@@ -211,7 +284,11 @@ function markdown(report) {
     'The observed counters describe retained actions only. Missing games, unreached levels, unreviewed criteria and interrupted summaries remain explicit gaps.', '',
     '| Measure | Before | After |', '| --- | ---: | ---: |',
     ...countKeys.map(key => `| ${key} | ${before.observed[key]} | ${after.observed[key]} |`),
+    `| displayed action reasons | ${before.displayedReasons} | ${after.displayedReasons} |`,
+    `| displayed recovery reasons | ${before.displayedRecoveryReasons} | ${after.displayedRecoveryReasons} |`,
+    `| qualified recoveries | ${before.qualifiedRecoveries} | ${after.qualifiedRecoveries} |`,
     `| recovery gaps | ${before.recoveryGaps} | ${after.recoveryGaps} |`,
+    `| projection errors | ${before.projectionErrors} | ${after.projectionErrors} |`,
     `| verified games | ${before.verifiedGames}/109 | ${after.verifiedGames}/109 |`,
     `| official completed levels | ${before.officialCompletedLevels}/708 | ${after.officialCompletedLevels}/708 |`,
     `| reached levels | ${before.reachedLevels}/708 | ${after.reachedLevels}/708 |`, '',
@@ -226,6 +303,10 @@ function markdown(report) {
     }), '',
     '## Integrity gaps', '',
     report.integrity.length ? report.integrity.map(issue => `- Lot ${issue.lot ?? 'inventory'}${issue.side ? ` ${issue.side}` : ''}: ${issue.problem}`).join('\n') : 'All expected receipts, sources, counters and original budgets match.', '',
+    '## Final qualification gates', '',
+    report.qualification.gaps.length ? report.qualification.gaps.map(gap =>
+      `- \`${gap.gate}\`${gap.games?.length ? `: ${gap.games.join(', ')}` : ''}`).join('\n') : 'All required qualification gates passed.', '',
+    `Frozen-source SIC continuity: ${report.validation.continuity}.`, '',
     '## Timing', '',
     `Peak overlapping replay lots: ${report.timing.peakLots}. Cumulative replay duration: ${report.timing.cumulativeReplaySeconds.toFixed(3)} seconds.`,
     `Retained baseline replay time: ${report.timing.replaySecondsBySide.baseline.toFixed(3)} seconds. Candidate replay time: ${report.timing.replaySecondsBySide.candidate.toFixed(3)} seconds. Historical baseline execution is not new candidate compute.`,
@@ -313,7 +394,12 @@ export async function buildCampaignReport(input, output, attempt, expectedSource
     ...Object.values(selections).flatMap(sides => Object.values(sides))].filter(Boolean))) {
     if (entries.get(name).endsWith('.zip')) archiveIntegrity[name] = await fileDigest(artifactPath(name));
   }
-  const report = { archiveIntegrity, validation: { continuity: process.env.CONTINUITY_JOB_RESULT ?? 'not_in_this_aggregation' }, schema: 'sic.choice-rationale-report.v1', sourceSha: manifest.sourceSha, baselineSha: manifest.baselineSha,
+  const aggregationInstrumentation = [];
+  for (const name of ['sic-choice-rationale-campaign-report.mjs', 'sic-choice-rationale-artifact.mjs']) {
+    aggregationInstrumentation.push({ path: `scripts/${name}`, ...await fileDigest(fileURLToPath(new URL(name, import.meta.url))) });
+  }
+  const report = { archiveIntegrity, aggregationInstrumentation,
+    validation: { continuity: process.env.CONTINUITY_JOB_RESULT ?? 'not_in_this_aggregation' }, schema: 'sic.choice-rationale-report.v1', sourceSha: manifest.sourceSha, baselineSha: manifest.baselineSha,
     phases: manifest.phases, baselineCampaignSha: baselineManifest.sourceSha, baselineInventoryArtifact: baselineInventoryDirectory,
     retainedBaseline: baselineManifest.retainedBaseline ?? null,
     retainedBaselineInventoryArtifact: retainedBaselineInventoryDirectory,
@@ -323,9 +409,6 @@ export async function buildCampaignReport(input, output, attempt, expectedSource
     })),
     checkedAt, attempt, selectedArtifacts: selections, inventoryArtifact: inventoryDirectory,
     expectedGames: 109, expectedLevels: 708, integrity, totals: total, games, examples,
-    qualified: total.candidate.coverageComplete && total.candidate.observed.actions > 0
-      && total.candidate.observed.gaps === 0 && total.candidate.recoveryGaps === 0
-      && total.candidate.fullTimelineMissingGames.length === 0,
     behavior: { changedGames: games.filter(game => game.comparison.comparable && !game.comparison.trajectoryUnchanged).map(game => game.code),
       incomparableGames: games.filter(game => !game.comparison.comparable).map(game => game.code) },
     timing: { peakLots: simultaneousLots(timing),
@@ -336,6 +419,8 @@ export async function buildCampaignReport(input, output, attempt, expectedSource
       cumulativeReplaySeconds: timing.reduce((sum, lot) => sum + Object.values(lot.sides).reduce((ms, side) =>
         ms + Math.max(0, Date.parse(side.finishedAt) - Date.parse(side.startedAt)), 0), 0) / 1000,
       manifestToFinalCheckSeconds: (Date.parse(checkedAt) - Date.parse(manifest.generatedAt)) / 1000 } };
+  report.qualification = assessCampaignQualification(report);
+  report.qualified = report.qualification.qualified;
   mkdirSync(output, { recursive: true });
   writeFileSync(join(output, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
   writeFileSync(join(output, 'report.json'), JSON.stringify(report, null, 2) + '\n');

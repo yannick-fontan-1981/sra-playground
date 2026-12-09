@@ -10,6 +10,21 @@ const operators = new Set(['eq', 'ne', 'in', 'exists', 'gt', 'gte', 'lt', 'lte']
 const own = (object, key) => object !== null && typeof object === 'object' && Object.hasOwn(object, key);
 const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
+/** Additional branch restriction for an independently reviewed rendered clause.
+ * Bound numbers (positions, colors, counts and command identifiers) are parameters;
+ * predicates, tense, negation, logical relations and every optional clause stay in
+ * the shape. This fingerprint narrows a review; it never supplies a causal review.
+ */
+export function choiceClauseShape(clause) {
+  if (typeof clause === 'number') return '<bound-number>';
+  if (clause === null || typeof clause !== 'object') return clause;
+  if (Array.isArray(clause)) return clause.map(choiceClauseShape);
+  return Object.fromEntries(Object.keys(clause).sort().filter(key => clause[key] !== undefined)
+    .map(key => [key, choiceClauseShape(clause[key])]));
+}
+export const choiceClauseShapeSha256 = clause => createHash('sha256')
+  .update(JSON.stringify(choiceClauseShape(clause)) ?? '<missing-clause>').digest('hex');
+
 export function validReviewMatch(match, depth = 0) {
   if (!match || typeof match !== 'object' || Array.isArray(match) || depth > 20) return false;
   const keys = Object.keys(match);
@@ -72,12 +87,15 @@ export function findReviewedChoice(choice, criteria = reviewedChoiceCriteria) {
       || !variant.actionReview?.sourceSha || !variant.actionReview?.game
       || !Number.isSafeInteger(variant.actionReview?.sequence)
       || !matchesReviewedFacts(choice.facts, variant.match)) continue;
+    if (variant.clauseShapeSha256 !== undefined && (!/^[0-9a-f]{64}$/.test(variant.clauseShapeSha256)
+      || choiceClauseShapeSha256(choice.clause) !== variant.clauseShapeSha256)) continue;
     if (!Array.isArray(variant.sourceFingerprints)
       || variant.sourceFingerprints.some(source => typeof source.path !== 'string'
         || !/^(src|scripts)\/[a-zA-Z0-9_./-]+$/.test(source.path) || source.path.includes('..')
         || currentHash(source.path) !== source.sha256)) continue;
     return { criterion: choice.criterion, variant: variant.id, catalogue: variant.catalogue,
       tests: variant.tests, reviewDocument: variant.reviewDocument, sourceFingerprints: variant.sourceFingerprints,
+      ...(variant.clauseShapeSha256 ? { clauseShapeSha256: variant.clauseShapeSha256 } : {}),
       actionReview: { sourceSha: variant.actionReview.sourceSha, game: variant.actionReview.game,
         level: variant.actionReview.level, sequence: variant.actionReview.sequence } };
   }

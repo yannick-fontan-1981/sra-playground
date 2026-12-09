@@ -48,7 +48,7 @@ export interface ResolutionStep {
   readonly returnedToStart?: true;
   readonly recovery?: string;
   readonly recoveryClause?: Clause;
-  readonly recoveryEvents?: readonly { method: 'undo' | 'reset'; reason: string; choice?: ResolutionEvidence['choice']; evidence?: ResolutionEvidence['observations']; board?: NativeRows }[];
+  readonly recoveryEvents?: readonly { method: 'undo' | 'reset'; reason: string; rationale?: string; choice?: ResolutionEvidence['choice']; evidence?: ResolutionEvidence['observations']; board?: NativeRows }[];
   readonly contactFindings?: readonly ContactFinding[];
   readonly recordedEffect?: true;
   readonly publicResponse?: true;
@@ -566,7 +566,7 @@ export class ResolutionHistory {
       action('end', { subject: noun('game'), object: noun('trial'), tense: 'past' })) : restart;
     const entries = this.levels.get(level)?.recoveries;
     entries?.set(sequence, { text: outcome + searchLimit, clause,
-      events: [...entries.get(sequence)?.events ?? [], { method, reason, ...(choice ? { choice } : {}), ...(before ? { board: before } : {}) }] });
+      events: [...entries.get(sequence)?.events ?? [], { method, reason, rationale: outcome + searchLimit, ...(choice ? { choice } : {}), ...(before ? { board: before } : {}) }] });
   }
 
   recordStop(sessionId: string, level: number, reason: string, evidence?: ResolutionStopEvidence): void {

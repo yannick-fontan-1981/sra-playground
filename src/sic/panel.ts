@@ -15,6 +15,7 @@ import { isCompletionProof, recordedExplorationOutcome, resolutionExperiments, t
 import { action, count, noun, type Clause } from './reasoning-english.ts';
 import { preparationClause, repeatedReturnsClause, resolutionSentence, resultClauses, revisionClause, stoppedClause } from './resolution-language-en.ts';
 import { contactFindingClauses } from './resolution-reasoning.ts';
+import { explanationPresentation, type ExplanationField } from './resolution-explanation-migration.ts';
 import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
 import { readSpriteRoles, rememberBoardSprites } from './sprite-role-ledger.ts';
 import ls20Directions from './ls20-direction-review.json';
@@ -2679,6 +2680,18 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       row.focus();
     }
   };
+  const knownExplanationEvidence = new Set<string>();
+  for (const entry of levels) for (const step of entry.timeline) {
+    if (step.decisionBoard && step.choice) knownExplanationEvidence.add(step.choice.capturedAt.observationRef);
+    if (step.reasoning?.evidenceRef) knownExplanationEvidence.add(step.reasoning.evidenceRef);
+    for (const recovery of step.recoveryEvents ?? []) if (recovery.choice && recovery.board)
+      knownExplanationEvidence.add(recovery.choice.capturedAt.observationRef);
+    for (const source of [...step.evidence ?? [], ...step.recoveryEvents?.flatMap(event => event.evidence ?? []) ?? []]) {
+      const action = source.beforeAction ?? source.action;
+      if (source.observationRef && action !== null && levels.some(level => level.level === source.level
+        && level.timeline.some(candidate => candidate.action === action))) knownExplanationEvidence.add(source.observationRef);
+    }
+  }
   const engineKey = (value: string) => value.replace(/_/g, ' ');
   const utterance = (clause: Clause | undefined) => resolutionSentence(clause, palette);
   const wording = (text: string) => {
@@ -2700,15 +2713,34 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
     line.append(name, ' ', value);
     row.append(line);
   };
+  const explain = (field: ExplanationField, clause: Clause | undefined, legacy: string | undefined, choice?: ResolutionStep['choice']) =>
+    explanationPresentation({ field, clause, legacy, choice, palette, knownEvidence: knownExplanationEvidence });
+  const appendExplanation = (row: HTMLElement, caption: string, value: ReturnType<typeof explain>, field: ExplanationField) => {
+    const span = document.createElement('span');
+    span.dataset.sicExplanation = value.status;
+    span.dataset.sicExplanationField = field;
+    if (value.variant) span.dataset.sicReviewVariant = value.variant;
+    if (value.status === 'prewritten') {
+      span.className = 'sic-prewritten-explanation';
+      const label = document.createElement('strong');
+      label.className = 'sic-explanation-status';
+      label.textContent = 'Prewritten explanation';
+      span.append(label, ' · ', value.text);
+    } else {
+      span.textContent = value.text;
+      if (value.status === 'composed_qualified') span.dataset.sicComposition = 'clause';
+    }
+    appendField(row, caption, span);
+    return value.text;
+  };
+  const showExplanation = (row: HTMLElement, caption: string, field: ExplanationField, clause: Clause | undefined,
+    legacy: string | undefined, choice?: ResolutionStep['choice']) => appendExplanation(row, caption, explain(field, clause, legacy, choice), field);
   const showFinding = (row: HTMLElement, caption: string, step: ResolutionStep) => {
     const candidates = step.controlHoldingClaim
       ? [controlHoldingClause(step.controlHoldingClaim), ...resultClauses(step)] : resultClauses(step);
-    for (const candidate of candidates) {
-      const text = showField(row, caption, candidate);
-      if (text) return text;
-    }
-    showMetadata(row, caption, 'No structured observation recorded');
-    return undefined;
+    const presentations = candidates.map(clause => explain('result', clause, step.result, step.choice));
+    return appendExplanation(row, caption, presentations.find(item => item.status === 'composed_qualified')
+      ?? presentations[0] ?? explain('result', undefined, step.result, step.choice), 'result');
   };
   const showControlClaim = (row: HTMLElement, step: ResolutionStep) => {
     const claim = step.controlHoldingClaim!;
@@ -2781,8 +2813,8 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
           detail.append(summary, previous);
           trial.append(detail);
         }
-        showField(trial, 'Why it started', intent?.why);
-        showField(trial, 'Test', intent?.expected && utterance(intent.expected) !== title ? intent.expected : undefined);
+        showExplanation(trial, 'Why it started', 'reason', intent?.why, first.rationale, first.choice);
+        showExplanation(trial, 'Test', 'expectation', intent?.expected, first.expected, first.choice);
         const start = first.evidence?.find(item => item.primary && item.level === level.level && item.action !== null);
         if (start?.action != null) {
           const action = start.action, link = document.createElement('button');
@@ -2846,7 +2878,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       const last = level.timeline.find(step => step.action === action);
       if (last) showFinding(content, `Last return · action ${action}`, last);
       if (plannedTest && last) {
-        showField(content, 'Test still open', last.reasoning?.expected);
+        showExplanation(content, 'Test still open', 'expectation', last.reasoning?.expected, last.expected, last.choice);
         if (plannedTest.setupCommands > 0) showField(content, 'Pending setup', preparationClause(plannedTest.setupCommands, true));
       }
       const lastAction = document.createElement('button');
@@ -2928,14 +2960,9 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         line.append(start);
         row.append(line);
       }
-      const planText = showField(row, 'Plan', reasoning?.goal, phase.choice);
-      const why = showField(row, 'Why', reasoning?.why, phase.choice);
-      if (!why && full) showMetadata(row, 'Why', 'Structured choice rationale unavailable');
-      const expected = utterance(reasoning?.expected);
-      const candidates = phase.controlHoldingClaim
-        ? [controlHoldingClause(phase.controlHoldingClaim), ...resultClauses(phase)] : resultClauses(phase);
-      const findingText = candidates.map(utterance).find(Boolean);
-      if (full && expected && expected !== planText && expected !== findingText) showField(row, 'Check', reasoning?.expected);
+      showField(row, 'Plan', reasoning?.goal, phase.choice);
+      showExplanation(row, 'Why', 'reason', reasoning?.why, phase.rationale, phase.choice);
+      if (full || phase.expected || reasoning?.expected) showExplanation(row, 'Check', 'expectation', reasoning?.expected, phase.expected, phase.choice);
       showFinding(row, reasoning?.decision === 'continue' ? 'Continue' : reasoning?.decision === 'revise' ? 'Revise'
         : reasoning?.decision === 'end' || phase.completed ? 'Outcome' : 'Observed', phase);
       if (phase.controlHoldingClaim) showControlClaim(row, phase);
@@ -2947,7 +2974,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
         for (const event of phase.recoveryEvents) {
           showMetadata(row, 'Recovery', event.method === 'undo' ? 'Undo' : 'Reset level');
           showField(row, 'Recovery plan', event.choice?.goal, event.choice);
-          if (!showField(row, 'Recovery why', event.choice?.clause, event.choice)) showMetadata(row, 'Recovery why', 'Structured choice rationale unavailable');
+          showExplanation(row, 'Recovery why', 'reason', event.choice?.clause, event.rationale ?? phase.recovery, event.choice);
           if (full && event.board) {
             const details = document.createElement('details'), caption = document.createElement('summary');
             caption.textContent = 'Board used to choose this recovery';
@@ -2970,7 +2997,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
             row.append(line);
           }
         }
-      } else if (phase.recovery && !showField(row, 'Recovery', phase.recoveryClause)) showMetadata(row, 'Recovery', phase.returnedToStart ? 'Restart' : 'Undo or restart');
+      } else if (phase.recovery) showExplanation(row, 'Recovery', 'reason', phase.recoveryClause, phase.recovery);
       if (!full && (phase.proof || phase.reasoning)) {
         const evidenceAction = phase.proof?.action ?? phase.latest;
         const link = document.createElement('button');

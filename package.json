@@ -5,8 +5,8 @@
   "type": "module",
   "description": "Interactive games and native TypeScript symbolic reasoning with Logos Engine.",
   "scripts": {
-    "dev": "node scripts/prepare-python.mjs && node scripts/generate-content-pages.mjs && node scripts/generate-game-gallery.mjs && vite --host 0.0.0.0",
-    "build": "node scripts/prepare-python.mjs && node scripts/generate-content-pages.mjs && node scripts/generate-game-gallery.mjs && tsc --noEmit && vite build",
+    "dev": "node scripts/build-sic-choice-rationale-registry.mjs && node scripts/prepare-python.mjs && node scripts/generate-content-pages.mjs && node scripts/generate-game-gallery.mjs && vite --host 0.0.0.0",
+    "build": "node scripts/build-sic-choice-rationale-registry.mjs && node scripts/prepare-python.mjs && node scripts/generate-content-pages.mjs && node scripts/generate-game-gallery.mjs && tsc --noEmit && vite build",
     "content:generate": "node scripts/generate-content-pages.mjs && node scripts/generate-game-gallery.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test tests/*.test.ts",
