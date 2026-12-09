@@ -441,6 +441,12 @@ function contactProjector(route: PeriodicContactRoute, timed: boolean) {
   };
 }
 
+/** Reuse the native one-command model for retained-route explanations. This
+ * factory performs no search and does not alter the selected path. */
+export function createPeriodicContactProjection(route: PeriodicContactRoute, timed: boolean) {
+  return route.payloads || route.carriers ? createPeriodicPayloadProjection(route, timed) : contactProjector(route, timed);
+}
+
 export function planPeriodicContact(route: PeriodicContactRoute, directions: readonly Direction[], limit: number) {
   const timed = calibratedPeriodicContact(route);
   const project = route.payloads ? createPeriodicPayloadProjection(route, timed) : contactProjector(route, timed);

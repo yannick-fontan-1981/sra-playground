@@ -1,4 +1,5 @@
 import { contactChoiceRationale, type ContactChoiceFacts } from './choice-route-rationales.ts';
+import { contactDetourChoiceRationale, type ContactDetour, type ContactDetourChoiceFacts } from './choice-contact-detour-rationale.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
@@ -10,7 +11,7 @@ import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { describeAxisTranslation, maximumCommittedActions, nextPlanMilestone, unchangedOutside } from './plan-step.ts';
 import { contactBox, identifyContactRoute, identifyMaskedContactRoute, identifyRelayContactRoute, observeContactRoute, planContacts, selectionPoint,
   type ContactCalibration, type ContactRoute, type ContactRouteMove } from './rectangular-contact-route.ts';
-import { calibratedPeriodicContact, choosePeriodicSample, matchesPeriodicContact, matchesPeriodicPlacements, measurePeriodicContact, observePeriodicContact,
+import { calibratedPeriodicContact, choosePeriodicSample, createPeriodicContactProjection, matchesPeriodicContact, matchesPeriodicPlacements, measurePeriodicContact, observePeriodicContact,
   observedPeriodicExtension, periodicContactBox, planPeriodicContact, projectPeriodicSnapshot,
   type PeriodicContactRoute, type PeriodicContactMove, type PeriodicPose } from './periodic-contact-route.ts';
 import { planPeriodicRelay } from './periodic-relay-planner.ts';
@@ -20,6 +21,13 @@ export const translateCoupledPiecesId = 'sic_translate_coupled_pieces';
 export const learnContactAccessId = 'sic_learn_contact_access';
 
 const directions = [['ACTION1', 0, -1], ['ACTION2', 0, 1], ['ACTION3', -1, 0], ['ACTION4', 1, 0]] as const;
+
+// A missing causal certificate is an explanation gap. It must not become an
+// explicit undefined field in the lossless native prefix ledger.
+function contactChoiceMetadata(facts: ContactDetourChoiceFacts, evidence: readonly string[]) {
+  const choice = contactDetourChoiceRationale(facts, evidence) ?? contactChoiceRationale(facts, evidence);
+  return choice ? { choice } : {};
+}
 
 type Model = {
   pitch: number;
@@ -109,6 +117,53 @@ export function periodicChoiceWindow(route: PeriodicContactRoute, path: readonly
   };
   return { source, at: at(preceding.sources[source]!), period: rhythm.period, phase: before.phases[source]!,
     extensionAfter, arrivalAfter: extensionAfter - 1, stance: at(preceding.actor), landing: at(next.step.pose.actor), reach: rhythm.reach };
+}
+
+/** A longer immediate distance can be necessary to go around observed terrain.
+ * Verify the already selected suffix with the same one-command model, then
+ * retain what that suffix does if this move is omitted. No route is reselected. */
+export function periodicDetourDependency(route: PeriodicContactRoute, path: readonly PeriodicContactMove[], index: number): ContactDetour | undefined {
+  const move = path[index], before = path[index - 1]?.pose ?? route.pose;
+  // The single-piece geometric claim does not establish a multi-body detour.
+  if (!move || !calibratedPeriodicContact(route) || route.carriers || route.payloads
+    || move.direction[0] === 'ACTION6' || distinctPeriodicStep(move)) return;
+  const [width, height] = route.size;
+  const at = (cell: number): NativePoint => {
+    const box = periodicContactBox(route, cell); return [box[0], box[1]];
+  };
+  const from = at(before.actor), to = at(move.pose.actor), target = at(route.goal);
+  const distance = (point: NativePoint) => Math.abs(point[0] - target[0]) + Math.abs(point[1] - target[1]);
+  const distanceBefore = distance(from), distanceAfter = distance(to);
+  if (distanceAfter <= distanceBefore) return;
+  const x = before.actor % width, y = Math.floor(before.actor / width);
+  const closer = directions.flatMap(([, dx, dy]) => {
+    const nx = x + dx, ny = y + dy;
+    if (nx < 0 || ny < 0 || nx >= width || ny >= height) return [];
+    const cell = ny * width + nx;
+    return distance(at(cell)) < distanceBefore ? [cell] : [];
+  });
+  if (!closer.length || closer.some(cell => route.field[cell] !== 1 && route.field[cell] !== 2)) return;
+  const blocked = closer.map(cell => ({ at: at(cell), terrain: route.field[cell] === 1 ? 'separator' as const : 'obstacle' as const }));
+  const project = createPeriodicContactProjection(route, true);
+  const samePose = (a: PeriodicPose, b: PeriodicPose) => a.actor === b.actor
+    && JSON.stringify(a.sources) === JSON.stringify(b.sources) && JSON.stringify(a.phases) === JSON.stringify(b.phases);
+  let selected = before;
+  for (const expected of path.slice(index)) {
+    const projected = project(selected, expected.direction);
+    if (!projected || !samePose(projected.pose, expected.pose)) return;
+    selected = projected.pose;
+  }
+  if (selected.actor !== route.goal) return;
+  let omitted = before;
+  let refusedAfter: number | undefined;
+  for (let later = index + 1; later < path.length; later++) {
+    const projected = project(omitted, path[later]!.direction);
+    if (!projected) { refusedAfter = later - index; break; }
+    omitted = projected.pose;
+  }
+  if (refusedAfter === undefined && omitted.actor === route.goal) return;
+  return { from, to, target, distanceBefore, distanceAfter, blocked, remainingCommands: path.length - index,
+    without: at(omitted.actor), ...(refusedAfter === undefined ? {} : { refusedAfter }) };
 }
 
 function explainPairStep(local: State, path: readonly Move[], index: number, supported: boolean) {
@@ -470,7 +525,7 @@ async function proposeContactRoute(id: string, observation: NativeObservation, r
   return {
     status: 'proposed', kind: id, contactRoute: route, contactMove: move, needId: need.id, actions,
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-    steps: [{ action, expected_after: points, resolutionExplanation: { choice: contactChoiceRationale({ kind: 'contact_route', selecting: !!click, contact: move.contact !== null,
+    steps: [{ action, expected_after: points, resolutionExplanation: { ...contactChoiceMetadata({ kind: 'contact_route', selecting: !!click, contact: move.contact !== null,
         known: true, milestone: milestone?.step.input === 'ACTION6' ? 'selection' : milestone?.step.contact != null ? 'contact' : 'goal',
         movesToMilestone: approachMoves, before: position, expected: move.position, plan: route.path, controls: route, targets: scene.pieces.map(piece => piece.goalOptions ?? [piece.goal]),
         remaining: route.path.length, model: scene, dependency }, evidence), why: `${reason} The plan uses ${route.path.length} remaining ${route.path.length === 1 ? 'command' : 'commands'} to fit the pieces into their openings.`, expected },
@@ -553,9 +608,10 @@ async function proposePeriodicRoute(id: string, observation: NativeObservation, 
     periodicMoves: batch, needId: need.id, actions,
     binding: { observation_ref: ref, level_epoch: route.epoch },
     steps: actions.map((action, i) => ({ action, expected_after: timed ? batch[i]!.pose : null,
-      resolutionExplanation: { ...explainTimedStep(route, batch[i]!, timed, path, i), choice: (() => {
+      resolutionExplanation: { ...explainTimedStep(route, batch[i]!, timed, path, i), ...(() => {
         const move = batch[i]!, before = batch[i - 1]?.pose ?? route.pose, next = nextPlanMilestone(path, i, distinctPeriodicStep);
-        return contactChoiceRationale({ kind: 'periodic', selecting: move.direction[0] === 'ACTION6',
+        const dependency = contactChoiceDependency(dependencyPose(route.pose), dependencyPath, i, dependencyTargets, dependencyFootprints);
+        return contactChoiceMetadata({ kind: 'periodic', selecting: move.direction[0] === 'ACTION6',
           contact: move.contact !== null || move.payloadContact !== undefined || move.carrierContact !== undefined, known: timed,
           automatic: move.automatic.length, payload: move.payloadContact !== undefined, carrier: move.carrierContact !== undefined, timed,
           pendingRhythms: route.rhythms.filter(rhythm => !rhythm?.period || !rhythm.reach).length, stationary: before.actor === move.pose.actor,
@@ -564,7 +620,7 @@ async function proposePeriodicRoute(id: string, observation: NativeObservation, 
           targets: [route.goal, ...(route.payloads?.map(payload => payload.goal) ?? []), ...(route.carriers?.map(carrier => carrier.goal) ?? [])],
           remaining: path.length - i, model: { rhythms: route.rhythms, sources: route.sources, field: route.field, calibration: route.calibration,
             origin: route.origin, size: route.size, step: route.step, goal: route.goal, carriers: route.carriers, payloads: route.payloads },
-          dependency: contactChoiceDependency(dependencyPose(route.pose), dependencyPath, i, dependencyTargets, dependencyFootprints),
+          dependency, detour: timed && !dependency ? periodicDetourDependency(route, path, i) : undefined,
           extensionWindow: timed ? periodicChoiceWindow(route, path, i) : undefined }, evidence);
       })() },
       ...(witness ? { point_binding: witness } : {}) })),
@@ -678,9 +734,9 @@ export function createSicTranslateCoupledPieces(id = translateCoupledPiecesId): 
         ...(walk.length > 1 ? { walk, focusValues: visibleFocus } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         steps: actions.map((action, index) => ({ action, expected_after: (walk[index] ?? move).position.pieces,
-          resolutionExplanation: { ...explainPairStep(local, path!, index, supportedContact === true), choice: (() => {
+          resolutionExplanation: { ...explainPairStep(local, path!, index, supportedContact === true), ...(() => {
             const leg = path![index]!, next = path!.find((candidate, i) => i >= index && (!!candidate.click || candidate.contact !== undefined));
-            return contactChoiceRationale({ kind: 'pair', selecting: !!leg.click, contact: leg.contact !== undefined,
+            return contactChoiceMetadata({ kind: 'pair', selecting: !!leg.click, contact: leg.contact !== undefined,
               known: supportedContact === true, milestone: next?.click ? 'selection' : next?.contact !== undefined ? 'contact' : 'goal',
               before: path![index - 1]?.position ?? local.position, expected: leg.position, plan: path, controls: local.controls,
               targets: local.model.targets, remaining: path!.length - index, model: local.model,
