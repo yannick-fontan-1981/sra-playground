@@ -269,13 +269,24 @@ export function createSicWindowRelation(family = windowRelationId): NativeFamily
       if (!pointBinding) return null;
       const action = { action_ref: 'ACTION6', data: { x, y } }, actions = [action];
       const alignment = { ...rule, cellSize: field.size, pitch: field.pitch, recalled: !!local.recalled };
+      let committedMismatchCount: number | undefined;
       const explain = (target: Cell, remainingCells: readonly Cell[]) => {
         const [left, top] = target.box;
         const region = boardCell([left, top]);
         const palette = observation.palette ?? [];
         if (target.binary) {
           const choiceEvidence = [...new Set([...evidence, ...(target.binary.effectEvidence ? [target.binary.effectEvidence] : [])])];
-          return { evidence: choiceEvidence, choice: fieldChoiceRationale({ ...target, fieldBox, alignment, allowed: [], excludesActual: false,
+          // A nondirectional repair may commit several independent ordinary
+          // clicks. Their local deltas were measured against the same planning
+          // board, but the later command follows the already committed prefix.
+          // Carry only this diagnostic count; selection, guards and effects keep
+          // their original facts and commands. Directional projections already
+          // retain the same cumulative count and follow this rule unchanged.
+          const mismatchesBefore = committedMismatchCount ?? target.binary.mismatchesBefore;
+          const mismatchesAfter = mismatchesBefore + target.binary.mismatchesAfter - target.binary.mismatchesBefore;
+          committedMismatchCount = mismatchesAfter;
+          const binary = { ...target.binary, mismatchesBefore, mismatchesAfter };
+          return { evidence: choiceEvidence, choice: fieldChoiceRationale({ ...target, binary, fieldBox, alignment, allowed: [], excludesActual: false,
             samples: [], alternatives: [], evidence: choiceEvidence }), why: target.expected === null
             ? `The marking at ${region} suggests a control. SIC needs to verify which cells it changes to decide whether it can make the field match the examples.`
             : `The repair uses the measured effect of the control at ${region} to make the field match the examples.`,

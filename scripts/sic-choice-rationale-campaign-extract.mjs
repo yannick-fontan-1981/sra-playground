@@ -60,8 +60,8 @@ function fieldsFor(row, choice, recoveryLegacy) {
   const step = row.summary ?? {}, palette = (row.publicBefore ?? row.before)?.palette ?? [];
   const render = clause => { try { return resolutionSentence(clause, palette, choice) ?? null; } catch { return null; } };
   const reasonText = row.audit?.why ?? null;
-  const expectedText = render(step.reasoning?.expected);
-  const clauses = row.kind === 'action' ? resultClauses(step) : [];
+  const expectedText = render(row.kind === 'recovery' ? choice?.expected : step.reasoning?.expected);
+  const clauses = row.kind === 'action' ? resultClauses(step) : [row.resultClause];
   const resultTexts = [...new Set(clauses.map(render).filter(nonempty))];
   const field = (structured, legacy, qualified = false) => ({
     structured: nonempty(structured) ? structured : null, legacy: nonempty(legacy) ? legacy : null,
@@ -144,7 +144,10 @@ export async function extractCampaignChoices(parts, output, sourceSha, onlyLot) 
         raw.get(key).acquired = loc;
       } else {
         assert.ok(!recovered.has(key), `${key}: duplicate recovery position`);
-        recovered.set(key, { recovery: loc, beforeSha256: hash(row.before), afterSha256: hash(row.after) });
+        const choice = choiceOf(row), cited = [...new Set([...(choice?.evidence ?? []), choice?.continuation?.observationRef].filter(Boolean))];
+        const known = new Set(row.knownEvidence ?? []);
+        recovered.set(key, { recovery: loc, beforeSha256: hash(row.before), afterSha256: hash(row.after),
+          ...(row.knownEvidence ? { knownCitedEvidence: cited.filter(ref => known.has(ref)), citedEvidence: cited } : {}) });
       }
     }
     const variants = new Map(), recoveryPhases = new Map(), counts = newCounts(), byGame = Object.fromEntries(receipt.games.map(code => [code, newCounts()]));
@@ -183,6 +186,8 @@ export async function extractCampaignChoices(parts, output, sourceSha, onlyLot) 
         knownCitedEvidence: chronological.knownCitedEvidence ?? [], acquired: Boolean(chronological.acquired),
         projectionError: row.projectionError ?? null, palette: (row.publicBefore ?? row.before)?.palette ?? [],
         summary: row.summary ? Object.fromEntries(sourceKeys.filter(key => row.summary[key] !== undefined).map(key => [key, row.summary[key]])) : null,
+        ...(row.kind === 'recovery' && row.resultClause ? { resultClause: row.resultClause, resultFacts: row.resultFacts,
+          ...(row.targetAction !== undefined ? { targetAction: row.targetAction } : {}) } : {}),
         fields, recoveryLegacy, locations: { detail: location(detailMember, record), ...chronological } };
       countRow(counts, compact); countRow(byGame[code], compact);
       if (!gzip.write(JSON.stringify(compact) + '\n')) await once(gzip, 'drain');

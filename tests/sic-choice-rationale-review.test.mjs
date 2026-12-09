@@ -86,3 +86,39 @@ test('registry compilation never refreshes an old source review or silently acce
     assert.throws(() => compileReviewRegistry(root), /exact criterion, no wildcard/);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+test('independent channels stay pending until explicitly reviewed on a frozen action', () => {
+  const root = mkdtempSync(join(tmpdir(), 'sic-channel-registry-'));
+  try {
+    mkdirSync(join(root, 'src/sic'), { recursive: true });
+    mkdirSync(join(root, 'tests'), { recursive: true });
+    mkdirSync(join(root, 'docs/diagnostics/sic-choice-rationale-109'), { recursive: true });
+    const path = 'src/sic/fixture.ts', source = 'export const reviewed = true;\n';
+    writeFileSync(join(root, path), source);
+    writeFileSync(join(root, 'tests/fixture.test.ts'), '// counterexample fixture\n');
+    const variant = structuredClone(review.exact.variants[0]);
+    const independent = { reviewed: false, sourceAndCounterexampleReviewed: true,
+      clauseShapeSha256: 'a'.repeat(64), actionReview: { ...variant.actionReview }, tests: variant.tests };
+    variant.expectedReview = structuredClone(independent);
+    variant.resultReview = structuredClone(independent);
+    const catalogue = { schema: 'sic.choice-criteria-review.v1', sourceFingerprints: [{ path,
+      sha256: createHash('sha256').update(source).digest('hex') }], entries: [{ criterion: 'exact',
+      source: [path], reviewDocument: 'reviewed-fixture.md', tests: variant.tests, variants: [variant] }] };
+    const location = join(root, 'docs/diagnostics/sic-choice-rationale-109/review-root.json');
+    const compile = () => { writeFileSync(location, JSON.stringify(catalogue)); return compileReviewRegistry(root); };
+    assert.equal(compile().criteria.exact.variants[0].channels, undefined);
+    variant.expectedReview.reviewed = true;
+    let compiled = compile().criteria.exact.variants[0];
+    assert.ok(compiled.channels.expectation);
+    assert.equal(compiled.channels.result, undefined);
+    variant.resultReview.reviewed = true;
+    variant.resultReview.actionReview.sourceDirty = true;
+    assert.equal(compile().criteria.exact.variants[0].channels.result, undefined);
+    delete variant.resultReview.actionReview.sourceDirty;
+    assert.ok(compile().criteria.exact.variants[0].channels.result);
+    variant.actionReview.sourceDirty = true;
+    const dirty = compile();
+    assert.equal(dirty.criteria.exact, undefined);
+    assert.ok(dirty.pending.exact[0].reasons.includes('reviewed_action_source_not_frozen'));
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});

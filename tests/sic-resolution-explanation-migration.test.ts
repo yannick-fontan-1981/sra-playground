@@ -61,3 +61,15 @@ test('browser and campaign admissions agree on fact guards and logical clause sh
   assert.equal(explanationClauseShapeSha256(clause), choiceClauseShapeSha256(clause));
   assert.notEqual(explanationClauseShapeSha256({ ...clause, relation: 'and' }), choiceClauseShapeSha256(clause));
 });
+
+test('independent result reviews are searched without inheriting the first Why variant result', () => {
+  const base = criteria['reviewed.cause']!.variants[0]!;
+  const reviewed = { 'reviewed.cause': { variants: [
+    { ...base, id: 'ordinary-return', channels: { result: { clauseShapeSha256: explanationClauseShapeSha256(clause) } } },
+    { ...base, id: 'other-return', channels: { result: { clauseShapeSha256: explanationClauseShapeSha256(expected) } } },
+  ] } };
+  assert.equal(explanationPresentation({ ...input, criteria: reviewed }).variant, 'ordinary-return');
+  assert.equal(explanationPresentation({ ...input, field: 'result', clause: expected, criteria: reviewed }).variant, 'other-return');
+  const unreviewed = { ...expected, negative: true as const };
+  assert.equal(explanationPresentation({ ...input, field: 'result', clause: unreviewed, criteria: reviewed }).status, 'prewritten');
+});

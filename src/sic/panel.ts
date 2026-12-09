@@ -2736,13 +2736,50 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
   };
   const showExplanation = (row: HTMLElement, caption: string, field: ExplanationField, clause: Clause | undefined,
     legacy: string | undefined, choice?: ResolutionStep['choice']) => appendExplanation(row, caption, explain(field, clause, legacy, choice), field);
-  const showFinding = (row: HTMLElement, caption: string, step: ResolutionStep) => {
+  const findingPresentation = (step: ResolutionStep) => {
     const candidates = step.controlHoldingClaim
       ? [controlHoldingClause(step.controlHoldingClaim), ...resultClauses(step)] : resultClauses(step);
     const presentations = candidates.map(clause => explain('result', clause, step.result, step.choice));
-    return appendExplanation(row, caption, presentations.find(item => item.status === 'composed_qualified')
-      ?? presentations[0] ?? explain('result', undefined, step.result, step.choice), 'result');
+    return presentations.find(item => item.status === 'composed_qualified')
+      ?? presentations[0] ?? explain('result', undefined, step.result, step.choice);
   };
+  const showFinding = (row: HTMLElement, caption: string, step: ResolutionStep) =>
+    appendExplanation(row, caption, findingPresentation(step), 'result');
+  const coverage = document.createElement('details'), coverageCaption = document.createElement('summary');
+  const coverageTable = document.createElement('table'), coverageHead = document.createElement('tr');
+  const counts = Object.fromEntries(['reason', 'expectation', 'result'].map(field => [field,
+    { composed_qualified: 0, prewritten: 0, absent: 0 }])) as Record<ExplanationField, Record<ReturnType<typeof explain>['status'], number>>;
+  let actionCount = 0, recoveryCount = 0;
+  for (const level of levels) for (const step of level.timeline) {
+    actionCount++;
+    counts.reason[explain('reason', step.reasoning?.why, step.rationale, step.choice).status]++;
+    counts.expectation[explain('expectation', step.reasoning?.expected, step.expected, step.choice).status]++;
+    counts.result[findingPresentation(step).status]++;
+    for (const recovery of step.recoveryEvents ?? []) {
+      recoveryCount++;
+      counts.reason[explain('reason', recovery.choice?.clause, recovery.rationale ?? step.recovery, recovery.choice).status]++;
+      counts.expectation[explain('expectation', recovery.choice?.expected, undefined, recovery.choice).status]++;
+      counts.result[explain('result', recovery.resultClause, undefined, recovery.choice).status]++;
+    }
+  }
+  coverage.dataset.sicExplanationCoverage = 'session';
+  coverageCaption.textContent = `Session explanation coverage · ${actionCount} actions · ${recoveryCount} recoveries`;
+  coverage.append(coverageCaption);
+  coverageTable.className = 'sic-correspondence-table';
+  for (const title of ['Channel', 'Composed and qualified', 'Prewritten (orange)', 'Absent']) {
+    const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = title; coverageHead.append(cell);
+  }
+  const coverageBody = document.createElement('tbody'), coverageHeader = document.createElement('thead');
+  coverageHeader.append(coverageHead); coverageTable.append(coverageHeader, coverageBody);
+  for (const [field, label] of [['reason', 'Why'], ['expectation', 'Check'], ['result', 'Observed']] as const) {
+    const line = document.createElement('tr'); line.dataset.sicCoverageField = field;
+    for (const value of [label, counts[field].composed_qualified, counts[field].prewritten, counts[field].absent]) {
+      const cell = document.createElement('td'); cell.textContent = String(value); line.append(cell);
+    }
+    coverageBody.append(line);
+  }
+  coverage.append(coverageTable, paragraph('Orange explanations remain migration gaps. Each channel is reviewed separately.'));
+  summary.insertBefore(coverage, controls);
   const showControlClaim = (row: HTMLElement, step: ResolutionStep) => {
     const claim = step.controlHoldingClaim!;
     const detail = document.createElement('details'), label = document.createElement('summary');
@@ -2976,10 +3013,12 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
           showMetadata(row, 'Recovery', event.method === 'undo' ? 'Undo' : 'Reset level');
           showField(row, 'Recovery plan', event.choice?.goal, event.choice);
           showExplanation(row, 'Recovery why', 'reason', event.choice?.clause, event.rationale ?? phase.recovery, event.choice);
+          showExplanation(row, 'Recovery check', 'expectation', event.choice?.expected, undefined, event.choice);
+          showExplanation(row, 'Recovery observed', 'result', event.resultClause, undefined, event.choice);
           if (full && event.board) {
             const details = document.createElement('details'), caption = document.createElement('summary');
             caption.textContent = 'Board used to choose this recovery';
-            details.append(caption, renderFrames([['Before recovery', event.board]], palette));
+            details.append(caption, renderFrames([['Before recovery', event.board], ['After recovery', event.afterBoard ?? null]], palette));
             row.append(details);
           }
           if (full && event.evidence?.length) {
@@ -3066,7 +3105,17 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
           ]);
           detail.append(renderFocusedFrames([['Correspondences before the command', phase.decisionBoard.rows]], focused, palette));
         }
-        row.append(detail);
+        const inspect = document.createElement('button');
+        inspect.type = 'button'; inspect.className = 'sic-resolution-evidence-link';
+        inspect.dataset.sicPatternProofAction = String(phase.action);
+        inspect.textContent = `View pattern proof · action ${phase.action}`;
+        inspect.addEventListener('click', () => {
+          detail.open = true;
+          const observation = row.querySelector<HTMLDetailsElement>(`[data-sic-phase="${level.level}:${phase.action}:observation"]`);
+          if (observation) observation.open = true;
+          detail.tabIndex = -1; detail.focus();
+        });
+        row.append(inspect, detail);
       }
       const revision = phase.revision;
       const linkedRevision = revision && revision.action !== null && levels.some(item =>

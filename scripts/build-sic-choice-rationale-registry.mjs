@@ -76,6 +76,7 @@ export function compileReviewRegistry(root, { requireAll = false, actionExamples
         if (variant.reviewed !== true) reasons.push('variant_not_reviewed');
         if (variant.sourceAndCounterexampleReviewed === false) reasons.push('counterexample_not_reviewed');
         if (!variant.actionReview?.sourceSha || !variant.actionReview?.game || !Number.isSafeInteger(variant.actionReview?.sequence)) reasons.push('real_action_not_reviewed');
+        if (variant.actionReview?.sourceDirty === true) reasons.push('reviewed_action_source_not_frozen');
         if (filename === 'review-audit.json') {
           if (independentlyNarrowedAudit[key]) match = independentlyNarrowedAudit[key];
           else if (variant.reviewed) reasons.push(independentlyPendingAudit[key] ?? 'independent_variant_guard_pending');
@@ -108,7 +109,8 @@ export function compileReviewRegistry(root, { requireAll = false, actionExamples
         for (const [field, review] of Object.entries({ expectation: variant.expectedReview, result: variant.resultReview })) {
           if (!review) continue;
           const fieldTests = normalizedTests(entry, review);
-          if (!/^[0-9a-f]{64}$/.test(review.clauseShapeSha256 ?? '') || !review.actionReview?.sourceSha
+          if (review.reviewed !== true || review.actionReview?.sourceDirty === true
+            || !/^[0-9a-f]{64}$/.test(review.clauseShapeSha256 ?? '') || !review.actionReview?.sourceSha
             || !review.actionReview?.game || !Number.isSafeInteger(review.actionReview?.sequence)
             || !fieldTests.length || fieldTests.some(test => !existsSync(join(root, test.path)))
             || review.sourceAndCounterexampleReviewed !== true) {

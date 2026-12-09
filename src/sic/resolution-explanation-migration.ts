@@ -90,16 +90,21 @@ export const explanationClauseShapeSha256 = (clause: unknown): string => sha256B
 
 /** The preceding observation must still resolve to a retained public board/return.
  * A valid-looking reference, or a clause with coordinates, is insufficient. */
+function reviewedExplanationChoices(choice: CapturedChoiceRationale | undefined,
+  knownEvidence: ReadonlySet<string>, criteria: BrowserReviewCriteria): readonly ReviewedVariant[] {
+  if (!choice?.capturedAt || !captureChoiceRationale(choice, choice.capturedAt, choice.continuation)) return [];
+  if (choice.capturedAt.stepIndex > 0 && !choice.continuation) return [];
+  const current = choice.capturedAt.observationRef;
+  if (!knownEvidence.has(current)) return [];
+  const cited = [...choice.evidence, ...(choice.continuation ? [choice.continuation.observationRef] : [])];
+  if (!cited.every(ref => knownEvidence.has(ref))) return [];
+  const shape = explanationClauseShapeSha256(choice.clause);
+  return criteria[choice.criterion]?.variants.filter(variant => matchesExplanationFacts(choice.facts, variant.match)
+    && (!variant.clauseShapeSha256 || variant.clauseShapeSha256 === shape)) ?? [];
+}
 export function reviewedExplanationChoice(choice: CapturedChoiceRationale | undefined,
   knownEvidence: ReadonlySet<string>, criteria: BrowserReviewCriteria = browserCriteria): ReviewedVariant | undefined {
-  if (!choice || !captureChoiceRationale(choice, choice.capturedAt, choice.continuation)) return;
-  if (choice.capturedAt.stepIndex > 0 && !choice.continuation) return;
-  const current = choice.capturedAt.observationRef;
-  if (!knownEvidence.has(current)) return;
-  const cited = [...choice.evidence, ...(choice.continuation ? [choice.continuation.observationRef] : [])];
-  if (!cited.every(ref => knownEvidence.has(ref))) return;
-  return criteria[choice.criterion]?.variants.find(variant => matchesExplanationFacts(choice.facts, variant.match)
-    && (!variant.clauseShapeSha256 || variant.clauseShapeSha256 === explanationClauseShapeSha256(choice.clause)));
+  return reviewedExplanationChoices(choice, knownEvidence, criteria)[0];
 }
 
 /** Legacy prose remains visible until this exact source branch and field have an
@@ -114,12 +119,12 @@ export function explanationPresentation({ field, clause, legacy, choice, knownEv
   readonly palette?: readonly string[];
   readonly criteria?: BrowserReviewCriteria;
 }): ExplanationPresentation {
-  const variant = reviewedExplanationChoice(choice, knownEvidence, criteria);
+  const variant = reviewedExplanationChoices(choice, knownEvidence, criteria).find(variant => field === 'reason'
+    || variant.channels?.[field]?.clauseShapeSha256 === explanationClauseShapeSha256(clause));
   const restatement = field === 'reason' && choice?.goal && equal(explanationClauseShape(choice.clause), explanationClauseShape(choice.goal));
   const source = choice && (field === 'reason' ? choiceReasonClause(choice) : field === 'expectation' ? choice.expected : clause);
-  const independent = field === 'reason' || variant?.channels?.[field]?.clauseShapeSha256 === explanationClauseShapeSha256(clause);
   const text = clause && resolutionSentence(clause, palette, choice);
-  if (variant && !restatement && independent && source && equal(clause, source) && text) {
+  if (variant && !restatement && source && equal(clause, source) && text) {
     return { status: 'composed_qualified', text, variant: variant.id };
   }
   if (legacy?.trim()) return { status: 'prewritten', text: legacy.trim() };
