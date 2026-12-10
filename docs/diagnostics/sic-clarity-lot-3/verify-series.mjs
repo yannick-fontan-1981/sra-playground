@@ -9,6 +9,9 @@ import { gunzipSync } from 'node:zlib';
 import { resolutionSentence, resultClauses } from '../../../src/sic/resolution-language-en.ts';
 import { explanationPresentation } from '../../../src/sic/resolution-explanation-migration.ts';
 
+import { configuredScene } from '../../../src/logos-engine/v6-configured-arrivals.ts';
+import { measureArrivalTiming, planTimedArrival, timedNetwork } from '../../../src/sic/shared-arrival-timing.ts';
+
 const read = name => readFileSync(new URL(name, import.meta.url));
 const json = name => JSON.parse(read(name));
 const hash = data => createHash('sha256').update(data).digest('hex');
@@ -205,8 +208,81 @@ function verifySlotRevision(files, prefix, reading, review) {
   assert.deepEqual(measured[189].board.targetValues.map(([slot]) => final[slot]), [11, 11, 11]);
 }
 
-for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '04', '04b', '05']) {
-  assert.match(series, /^(03|04|04b|05)$/);
+function verifyTiming(files, prefix, reading) {
+  const packet = n => JSON.parse(files.get(prefix + 'SMLP/action-' + n + '.json.gz'));
+  const previous = gunzipSync(read('evidence-804e4e/SMLP/chronological-reading.jsonl.gz')).toString().trim().split('\n').map(JSON.parse);
+  const ref = n => packet(n).receipt.nativeCheck.observationRef;
+  const changes = [], paired = [];
+  let timing, delays, launch, grid, effects;
+  for (const [i, current] of reading.entries()) {
+    const n = i + 1, p = packet(n), { facts: f, command, before, after } = p;
+    const prior = previous[i];
+    for (const k of ['level', 'command', 'legacy', 'decisionRef', 'evidence', 'capturedAt']) assert.deepEqual(current[k], prior[k]);
+    for (const k of ['beforeSha256', 'afterSha256']) assert.equal(current.proof[k], prior.proof[k]);
+    assert.equal(current.candidate.Observed, prior.candidate.Observed);
+    if (!f.proof) {
+      assert.deepEqual(current.candidate, prior.candidate);
+      if (current.criterion === 'shared-arrival.measure' && f.timed) {
+        const scene = configuredScene(before.frame) ?? configuredScene(before.frame, grid);
+        grid = scene.grid;
+        timing = measureArrivalTiming(scene, timedNetwork(scene), after.frames, delays);
+        assert.ok(timing);
+        launch = n;
+        effects = delays ? {} : undefined;
+        delays = timing.delays;
+      }
+      continue;
+    }
+    changes.push(n);
+    assert.equal(prior.candidate.Check, null);
+    assert.ok(current.candidate.Check && current.candidate.Why !== prior.candidate.Why);
+    const scene = configuredScene(before.frame) ?? configuredScene(before.frame, grid);
+    const network = timedNetwork(scene);
+    assert.deepEqual(f.proof.start, scene.actors);
+    assert.deepEqual(f.scene.actors, packet(launch).facts.scene.actors);
+    assert.deepEqual(f.proof.receiver, scene.target);
+    assert.deepEqual(f.proof.gates, network.gates.map(({ point, open }) => ({ point, open })));
+    assert.equal(f.scene.launchRef, ref(launch));
+    assert.equal(p.decisionRef, ref(n - 1));
+    if (n > launch + 1) {
+      assert.equal(f.proof.previous.ref, ref(n - 1));
+      const old = packet(n - 1).facts.proof.gates;
+      assert.deepEqual(f.proof.previous.changes, f.proof.gates.filter(g =>
+        old.some(prev => String(prev.point) === String(g.point) && prev.open !== g.open)));
+    }
+    const comparison = { eligible: new Set(), byFirstEdit: new Map() };
+    const best = planTimedArrival(scene, network, timing, 96, effects, [], () => false, comparison);
+    assert.equal(f.orders, timing.orders.length);
+    assert.deepEqual(f.observed, timing.observed);
+    assert.deepEqual(f.proof.plan, best.edits);
+    assert.equal(f.matchingOrders, best.matchingOrders);
+    assert.equal(f.baselineMatching, comparison.current.matchingOrders);
+    assert.deepEqual(f.ticks, best.ticks);
+    assert.deepEqual(f.proof.options, [...comparison.byFirstEdit].map(([first, v]) => ({ first, matches: v.matchingOrders, edits: v.edits })));
+    if (command.id === 6) {
+      assert.deepEqual([command.data.x, command.data.y], best.edits[0].point);
+      const returned = configuredScene(after.frame, grid);
+      assert.deepEqual(returned.actors, scene.actors);
+      assert.deepEqual(returned.target, scene.target);
+      const next = timedNetwork(returned);
+      const toggles = network.gates.filter(g => next.gates.some(q =>
+        String(g.point) === String(q.point) && g.open !== q.open)).map(g => g.point);
+      assert.deepEqual(toggles, best.edits[0].toggles);
+      if (toggles.length === 2) paired.push(n);
+      if (effects) effects[String(best.edits[0].point)] = toggles;
+    } else {
+      assert.equal(n, 37);
+      assert.equal(command.id, 5);
+      assert.deepEqual([f.orders, f.matchingOrders, f.ticks, f.edits], [12, 8, [18], 0]);
+      assert.ok(f.proof.options.some(o => o.matches === 8 && o.edits > 0));
+    }
+  }
+  assert.deepEqual(paired, [42, 48, 56]);
+  assert.deepEqual(changes, [33,34,35,36,37,39,40,41,42,43,46,47,48,49,52,53,54,55,56,57,58]);
+}
+
+for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '04', '04b', '05', '05b']) {
+  assert.match(series, /^(03|04|04b|05|05b)$/);
   const index = json('series-' + series + '-verification.json');
   const prefix = 'evidence-' + index.sourceSha.slice(0, 6) + '/';
   const manifest = json(prefix + 'manifest.json');
@@ -276,8 +352,9 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
     assert.equal(review.game, g);
     assert.equal(review.nativeSourceSha ?? review.sourceSha, index.sourceSha);
     assert.equal(String(review.runId ?? review.nativeRunId), String(index.runId));
+    if (series === '05b') verifyTiming(files, prefix, reading);
     if (series === '04b') verifySlotRevision(files, prefix, reading, review);
-    if (series === '05') {
+    if (['05','05b','06'].includes(series)) {
       assert.equal(native.eventTrace, ref.eventTrace);
       assert.equal(native.rationaleAudit.recoveryEvents, g === 'SS01' ? 1 : 0);
     }
@@ -293,7 +370,7 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
       assert.equal(packet.level, row.level);
       assert.equal(packet.decisionRef, row.decisionRef);
       assert.deepEqual(packet.proof, row.proof);
-      if (series === '05' || series === '04b') {
+      if (['04b', '05', '05b', '06'].includes(series)) {
         for (const key of ['command', 'criterion', 'evidence', 'capturedAt', 'continuation']) assert.deepEqual(row[key], packet[key], id + ' ' + key);
         assert.equal(row.packet, entry.proof);
         assert.equal(row.levelAction, n - game.counts.slice(0, row.level - 1).reduce((sum, count) => sum + count, 0));
@@ -351,7 +428,7 @@ for (const series of process.argv.length > 2 ? process.argv.slice(2) : ['03', '0
         count.keepPrewritten += 3 - Object.keys(passed).length;
       }
     }
-    if (series === '04b' || series === '05') {
+    if (['04b', '05', '05b', '06'].includes(series)) {
       assert.equal(review.whiteAdmissionsAdded, 0);
       const byAction = (a, b) => a.action - b.action || a.channel.localeCompare(b.channel);
       assert.deepEqual(review.admissionCandidates.sort(byAction), expectedCandidates.sort(byAction));
