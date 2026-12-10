@@ -1,0 +1,76 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-artifact.v1",
+  "viewerSha": "4a2f94be9b65e2c9fbddadb59c9a57bbbc9ca85c",
+  "runId": 48472069950,
+  "artifactId": 16366643415,
+  "archiveSha256": "c4951c71d8a621d4c45f641c72935bad38f05a1dfd9928fd87959c997cc59d98",
+  "verified": true,
+  "visualReview": "All twelve full-page screenshots inspected: exact legacy/candidate separation and colors, readable uncut text, before/after board order, visible navigation and provenance control. No missing or clipped field found. Field-by-field editorial verdicts remain bound to native sources 0ebd49b4 and 475de557. This browser run does not certify new native behavior.",
+  "files": [
+    {
+      "path": "GORI-A29.png",
+      "sha256": "cd2ed9f3fb3f40c79ac1c3d57584ffb2953560a2e47d39858f0eb3d2b15c80ba",
+      "bytes": 250293
+    },
+    {
+      "path": "GORI-A43.png",
+      "sha256": "01627e7f5041bc75b71c3cd73c6f2c93694cb2c0facb0d99b9812634cf766784",
+      "bytes": 271533
+    },
+    {
+      "path": "GORI-A5.png",
+      "sha256": "67f8417214c66eff51ba03feed1c071175021893e9ce9dde4b1f88649f7b1deb",
+      "bytes": 246871
+    },
+    {
+      "path": "GORI-A6.png",
+      "sha256": "774da6390f90db357e667f412c668c3d7dd383227a6868dd656d6880ee17447b",
+      "bytes": 266060
+    },
+    {
+      "path": "KLOT-A1.png",
+      "sha256": "6fd3be45324871ae018ba0ae51a0e741fae769cbf4eabcebeb1e62272925aa75",
+      "bytes": 282305
+    },
+    {
+      "path": "KLOT-A100.png",
+      "sha256": "721acb73217179802a79cf2431b1d708103e6a4f837a7799661249eae3296f80",
+      "bytes": 280829
+    },
+    {
+      "path": "KLOT-A62.png",
+      "sha256": "47e01ba904c9fb02997aaf9931a76f9630f2e546229a5bc76a8d0ef8bf366efa",
+      "bytes": 255883
+    },
+    {
+      "path": "KLOT-A8.png",
+      "sha256": "66cd54b1cdeddd571dbabb9058c354f4c116c4ff8dbd2231cdc4e9192ef4a471",
+      "bytes": 298424
+    },
+    {
+      "path": "REGN-A132.png",
+      "sha256": "c9d9782c2015d809251e1e1550035fa27af02b9b10ccd39b09fccfb8a635cc96",
+      "bytes": 248472
+    },
+    {
+      "path": "REGN-A3.png",
+      "sha256": "011f010d28f01502ea5b26c3cfb1814b1a74568fbb53a1623fa412b7c6505ec1",
+      "bytes": 232249
+    },
+    {
+      "path": "REGN-A67.png",
+      "sha256": "e941fcf601d6c250ed0d3863b4873ce69d4dab285eea5ab83a0aa4784d0e1fd5",
+      "bytes": 214339
+    },
+    {
+      "path": "REGN-A92.png",
+      "sha256": "f83de78a67e94e689829cbcd2bdf947c525648a78340a326655417a69be9ceba",
+      "bytes": 218777
+    },
+    {
+      "path": "viewer-check.json",
+      "sha256": "4255be379d44f8ff6268a9a0a8e3b45f083fab45244bc732b29b5f0849612cdf",
+      "bytes": 8009
+    }
+  ]
+}

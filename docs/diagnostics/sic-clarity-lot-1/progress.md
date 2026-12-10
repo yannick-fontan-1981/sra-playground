@@ -1,5 +1,15 @@
 # SIC clarity — lot 1 — point de reprise
 
+## Dernier résultat et prochaine action
+
+**Viewer terminé : `4a2f94be9b65e2c9fbddadb59c9a57bbbc9ca85c`, run 48472069950.** 12 actions, 36 champs, 24 images et 12 liens contrôlés ; les 12 captures ont été inspectées. Rapport/captures/empreintes : `viewer-4a2f94be/`. La tentative précédente a été conservée comme échec du contrôle HTTP gzip, sans résultat positif attribué.
+
+**Série 03 en cours : `42e7cd34789dd5807f255b8952930dd635c1bd3d`, run 48471840399.** TypeScript et tests du SHA figé passent. CD82/DC22/ETAG sont en rejeu séquentiel depuis L1 ; ne pas relancer ce run. Attendre ses reçus, comparer les 18 préfixes et les trois traces à F, puis lire les parcours complets dans l’ordre. Les notes F échantillonnées demeurent inchangées.
+
+**Série 04 demandée : EVAS/FITE/FUIT**, parent sauvegardé `4a2f94be9b65e2c9fbddadb59c9a57bbbc9ca85c`. Le SHA exact à évaluer est le commit contenant `series-04-evas-fite-fuit-physical-preparation`. EVAS sépare le cycle de 160 frames et le trajet projeté de 16 frames ; FITE explique la séparation physique avec les positions actuelles des rivaux ; FUIT fournit la chronologie du producteur commun inchangé, avec ses questions ouvertes. Tests locaux des changements EVAS/FITE : 46/46. Attendre le typecheck et les reçus de ce nouveau SHA avant toute admission.
+
+**Prochaine action exacte :** collecter d’abord le run 48471840399 et ses preuves, puis le run de série 04. Ouvrir CD82 A1/A88/A90/A111, DC22 A1/A389/A630, ETAG A1/A131/A274 ; continuer chaque niveau dans l’ordre. Revoir ensuite EVAS A86, FITE A64, FUIT A174 dans leur chronologie native.
+
 ## Série 03 : gel CD82 / DC22 / ETAG
 
 Parent sauvegardé : `bdb0710f3edf409b1414bfb6a23c8705dc6b1b7b`. Le commit qui contient `series-03-cd82-dc22-etag-preparation-and-contact` est la source exacte à vérifier. Les trois reçus F et leurs notes échantillonnées ont été relus avant relance : 18 niveaux, 1 015 actions. Les corrections capturent le geste préparatoire et sa cible physique, gardent les hypothèses ouvertes et ajoutent des Check indépendants. Elles ne changent ni les commandes sélectionnées ni leurs limites.
