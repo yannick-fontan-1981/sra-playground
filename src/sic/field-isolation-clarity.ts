@@ -1,6 +1,7 @@
-import { currentControl, fieldStates } from '../logos-engine/v6-field-service-observation.ts';
+import { currentControl, fieldDirections, fieldStates } from '../logos-engine/v6-field-service-observation.ts';
 import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { choiceRationale } from './choice-rationale.ts';
+import { firstSceneChange } from './completion-evidence.ts';
 import { action, check, compareTerms, count, input, noun, reference, relate, sentences, site, such, termList,
   type Clause, type Term } from './reasoning-english.ts';
 import type { SupplyChoice, SupplyLayout } from './supply-distribution.ts';
@@ -52,7 +53,9 @@ export function fieldIsolationChoice(local: State, target: Target, evidence: rea
       destination: { preposition: 'outside', term: control } }));
   } else if (phase === 'repeat') {
     why = sentences(action('change', { subject: noun('click', { modifier: 'first' }), object: count('field', fields.length), tense: 'past' }),
-      clickFor(target, action('compare', { object: noun('change', { plural: true }), destination: { preposition: 'in', term: tracked } })));
+      clickFor(target, action('compare', { object: noun('change', { plural: true }), destination: { preposition: 'in', term: tracked } })),
+      check(action('repeat', { subject: noun('change', { plural: true }) })),
+      check(action('depend', { subject: noun('change', { plural: true }), object: noun('appearance', { modifier: 'current', of: tracked }) })));
     expected = sentences(action('compare', { object: noun('direction', { of: noun('change', { plural: true, location: tracked }) }),
       destination: { preposition: 'with', term: noun('direction', { modifier: 'earlier', plural: true }) } }),
       action('compare', { object: noun('appearance', { of: tracked }), destination: { preposition: 'with', term: noun('appearance', { modifier: 'earlier', of: tracked }) } }));
@@ -184,6 +187,8 @@ export interface FieldMeasure {
   readonly opaqueBefore: boolean;
   readonly opaqueAfter: boolean;
   readonly isolated: boolean;
+  readonly repeatedDirection?: -1 | 1;
+  readonly reference?: { readonly kind: 'after_first_click' | 'initial'; readonly expectedDigest: string; readonly observedDigest: string };
 }
 export interface ContentsMeasure {
   readonly role: 'source' | 'compartment' | 'receiver' | 'relay';
@@ -205,23 +210,37 @@ export interface FieldIsolationReturn {
   readonly controlState?: 'open' | 'closed' | 'turned';
   readonly outcome: string;
   readonly continuation?: Phase;
-  readonly completion?: { readonly level: number; readonly animationFrame: number };
+  readonly alignedControl?: { readonly point: NativePoint; readonly field: NativeBox };
+  readonly completion?: { readonly level: number; readonly animationFrame: number; readonly beforeAnimationFrame?: number; readonly effectOnly?: true };
 }
 const span = (value: any): readonly [number, number] | null => value?.pixel_extent_interval?.length === 2
   && value.pixel_extent_interval.every(Number.isFinite) ? [value.pixel_extent_interval[0], value.pixel_extent_interval[1]] : null;
 
 export function measureIsolationReturn(local: State, target: Target, before: NativeRows, after: NativeRows,
   fields: readonly Field[], beforeRef: string, afterRef: string, outcome: string, continuation?: Phase,
-  completion?: FieldIsolationReturn['completion']): FieldIsolationReturn | undefined {
+  completion?: FieldIsolationReturn['completion'], acquired?: { readonly gate: Target | null; readonly other: string | null }): FieldIsolationReturn | undefined {
   if (!validRaster(before) || !validRaster(after) || before.length !== after.length || before[0]!.length !== after[0]!.length
     || ![target.bbox, ...fields.map(field => field.bbox)].every(box => containsBox(before, box) && containsBox(after, box))) return;
   const first = fieldStates(before, fields), last = fieldStates(after, fields);
   const oldControl = currentControl(before, target), newControl = currentControl(after, target);
+  const initialDirection = local.phase === 'repeat' && local.history.length >= 2 ? fieldDirections(local.history[0]!, local.history[1]!) : null;
+  const direction = initialDirection ? fieldDirections(first, last) : null;
+  const referenceKind = local.phase === 'reverse' ? 'after_first_click' : local.phase === 'restore' ? 'initial' : null;
+  const referenceState = referenceKind ? local.history[referenceKind === 'initial' ? 0 : 1] : undefined;
+  const isolated = acquired?.other && fields.find(field => field.id === acquired.other);
   return { schema: 'sic.field-isolation-return.v1', beforeRef, afterRef, kind: local.phase, control: target.point,
     fields: fields.map(field => ({ box: field.bbox, from: span(first[field.id]), to: span(last[field.id]),
       changed: first[field.id].appearance_digest !== last[field.id].appearance_digest,
-      opaqueBefore: !!first[field.id].opaque_replacement, opaqueAfter: !!last[field.id].opaque_replacement, isolated: field.id === local.other })),
+      opaqueBefore: !!first[field.id].opaque_replacement, opaqueAfter: !!last[field.id].opaque_replacement, isolated: field.id === local.other,
+      ...(!first[field.id].opaque_replacement && !last[field.id].opaque_replacement && direction && initialDirection
+        && (direction[field.id] === 1 || direction[field.id] === -1) && direction[field.id] === initialDirection[field.id]
+        ? { repeatedDirection: direction[field.id] as -1 | 1 } : {}),
+      ...(referenceKind && typeof referenceState?.[field.id]?.appearance_digest === 'string'
+        ? { reference: { kind: referenceKind, expectedDigest: referenceState[field.id].appearance_digest,
+          observedDigest: last[field.id].appearance_digest } } : {}) })),
     contents: [], ...(oldControl && newControl && oldControl.orientation !== newControl.orientation ? { controlState: 'turned' as const } : {}),
+    ...(local.phase === 'restore' && continuation === 'isolate' && acquired?.gate && isolated
+      ? { alignedControl: { point: acquired.gate.point, field: isolated.bbox } } : {}),
     outcome, ...(continuation ? { continuation } : {}), ...(completion ? { completion } : {}) };
 }
 
@@ -249,6 +268,33 @@ export function measureSupplyReturn(choice: SupplyChoice, layout: SupplyLayout, 
     ...(completion ? { completion } : {}) };
 }
 
+/** The buffered chamber can fill and release during one command. Comparing
+ * only the command's first board with the release frame hides that event when
+ * both have the same empty area. Use a measured full chamber in this same
+ * old-level animation as the comparison anchor; never infer it from a score. */
+export function measureSupplyCompletionReturn(choice: SupplyChoice, layout: SupplyLayout, before: NativeRows, frames: readonly NativeRows[],
+  beforeRef: string, afterRef: string, outcome: string, completion: NonNullable<FieldIsolationReturn['completion']>): FieldIsolationReturn | undefined {
+  const index = completion.animationFrame - 1;
+  if (!Number.isSafeInteger(index) || index < 0 || !frames[index]) return;
+  const transition = firstSceneChange(before, frames);
+  if (transition >= 0 && index >= transition) return;
+  const after = frames[index]!;
+  if (!layout.stored && layout.buffered && validRaster(after) && containsBox(after, layout.relay.box)
+    && pixels(after, layout.relay.box, layout.relay.empty) > 0) {
+    for (let earlier = index - 1; earlier >= 0; earlier--) {
+      const frame = frames[earlier]!;
+      if (!validRaster(frame) || ![layout.relay.box, ...layout.receivers.map(receiver => receiver.box)]
+        .every(box => containsBox(frame, box) && containsBox(after, box))) return;
+      if (pixels(frame, layout.relay.box, layout.relay.empty) !== 0) continue;
+      const gain = layout.receivers.some(receiver => pixels(after, receiver.box, receiver.empty) < pixels(frame, receiver.box, receiver.empty));
+      if (!gain) continue;
+      return measureSupplyReturn(choice, layout, frame, after, beforeRef, afterRef, outcome,
+        { ...completion, beforeAnimationFrame: earlier + 1 });
+    }
+  }
+  return measureSupplyReturn(choice, layout, before, after, beforeRef, afterRef, outcome, completion);
+}
+
 export function readFieldIsolationReturn(value: unknown, beforeRef: string, afterRef: string): FieldIsolationReturn | undefined {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return;
   const f = value as FieldIsolationReturn;
@@ -261,13 +307,22 @@ export function readFieldIsolationReturn(value: unknown, beforeRef: string, afte
     || !Array.isArray(f.control) || f.control.length !== 2 || !f.control.every(integer) || typeof f.outcome !== 'string'
     || !Array.isArray(f.fields) || !Array.isArray(f.contents) || f.fields.length > 6 || f.contents.length > 10) return;
   if (!f.fields.every(m => m && box(m.box) && interval(m.from) && interval(m.to)
-    && [m.changed, m.opaqueBefore, m.opaqueAfter, m.isolated].every(value => typeof value === 'boolean'))) return;
+    && [m.changed, m.opaqueBefore, m.opaqueAfter, m.isolated].every(value => typeof value === 'boolean')
+    && (m.repeatedDirection === undefined || [-1, 1].includes(m.repeatedDirection) && !m.opaqueBefore && !m.opaqueAfter)
+    && (m.reference === undefined || m.reference && ['after_first_click', 'initial'].includes(m.reference.kind)
+      && typeof m.reference.expectedDigest === 'string' && !!m.reference.expectedDigest
+      && typeof m.reference.observedDigest === 'string' && !!m.reference.observedDigest))) return;
   if (!f.contents.every(m => m && box(m.box) && ['source', 'compartment', 'receiver', 'relay'].includes(m.role)
     && ['empty', 'material'].includes(m.unit) && integer(m.from) && integer(m.to) && typeof m.changed === 'boolean'
     && Math.max(m.from, m.to) <= (m.box[2] - m.box[0] + 1) * (m.box[3] - m.box[1] + 1))) return;
   if (f.controlState !== undefined && !['open', 'closed', 'turned'].includes(f.controlState)) return;
   if (f.continuation !== undefined && !['discover', 'repeat', 'reverse', 'restore', 'isolate', 'serve'].includes(f.continuation)) return;
-  if (f.completion && (!integer(f.completion.level) || !f.completion.level || !integer(f.completion.animationFrame) || !f.completion.animationFrame)) return;
+  if (f.alignedControl && (!Array.isArray(f.alignedControl.point) || f.alignedControl.point.length !== 2
+    || !f.alignedControl.point.every(integer) || !box(f.alignedControl.field))) return;
+  if (f.completion && (!integer(f.completion.level) || !f.completion.level || !integer(f.completion.animationFrame) || !f.completion.animationFrame
+    || f.completion.beforeAnimationFrame !== undefined && (!integer(f.completion.beforeAnimationFrame) || !f.completion.beforeAnimationFrame
+      || f.completion.beforeAnimationFrame >= f.completion.animationFrame)
+    || f.completion.effectOnly !== undefined && f.completion.effectOnly !== true)) return;
   return f;
 }
 
@@ -278,6 +333,8 @@ const intervalTerm = ([low, high]: readonly [number, number]) => low === high ? 
  * reserved for the five-lot integration; the live inherited result stays orange. */
 export function composeFieldIsolationReturn(f: FieldIsolationReturn): Clause {
   const clauses: Clause[] = [];
+  if (f.completion?.beforeAnimationFrame !== undefined) clauses.push(action('compare', {
+    object: reference('frame', f.completion.beforeAnimationFrame), destination: { preposition: 'with', term: reference('frame', f.completion.animationFrame) } }));
   if (f.controlState) clauses.push(action(f.controlState === 'turned' ? 'rotate' : f.controlState === 'open' ? 'open' : 'close', {
     subject: noun('control', { location: at(f.control) }), tense: 'past' }));
   for (const field of f.fields) {
@@ -288,10 +345,21 @@ export function composeFieldIsolationReturn(f: FieldIsolationReturn): Clause {
     else if (field.from && field.to && !field.opaqueBefore) clauses.push(action('change', { subject: noun('span', { modifier: 'filled', of: subject }),
       origin: intervalTerm(field.from), destination: { preposition: 'to', term: intervalTerm(field.to) }, tense: 'past' }));
     else if (field.to) clauses.push(action('have', { subject, object: noun('span', { modifier: 'measured', of: intervalTerm(field.to) }) }));
+    if (field.repeatedDirection) clauses.push(action('repeat', { subject: noun('change', { location: subject }),
+      object: noun('direction', { of: noun('change', { modifier: 'first' }) }), tense: 'past' }));
   }
+  const references = f.fields.map(field => field.reference);
+  if (references.length && references.every(ref => ref && ref.kind === references[0]!.kind && ref.expectedDigest === ref.observedDigest)) {
+    const tracked = list(f.fields.map(field => named('field', field.box)));
+    clauses.push(action('match', { subject: noun('appearance', { of: tracked }),
+      object: noun('appearance', { modifier: references[0]!.kind === 'initial' ? 'initial' : 'recorded', of: tracked }),
+      ...(references[0]!.kind === 'after_first_click' ? { destination: { preposition: 'after' as const, term: noun('click', { modifier: 'first' }) } } : {}), tense: 'past' }));
+  }
+  if (f.alignedControl) clauses.push(action('align', { subject: noun('control', { location: at(f.alignedControl.point) }),
+    destination: { preposition: 'with', term: named('field', f.alignedControl.field) } }));
   for (const part of f.contents) {
     const subject = named(part.role, part.box);
-    if (part.from !== part.to) clauses.push(action('change', { subject: noun('count', { of: noun('pixel', { modifier: part.unit, plural: true }), location: at(middle(part.box)) }),
+    if (part.from !== part.to) clauses.push(action('change', { subject: noun('count', { of: noun('pixel', { modifier: part.unit, plural: true, location: subject }) }),
       origin: count('pixel', part.from, undefined, part.unit), destination: { preposition: 'to', term: count('pixel', part.to, undefined, part.unit) }, tense: 'past' }));
     else clauses.push(action('keep', { subject, object: count('pixel', part.to, undefined, part.unit), tense: 'past' }));
   }
@@ -300,10 +368,12 @@ export function composeFieldIsolationReturn(f: FieldIsolationReturn): Clause {
   const sources = f.contents.filter(part => part.role === 'source' && part.unit === 'material' && part.to < part.from);
   const release = f.outcome === 'stored_supply_released_to_receivers' || f.outcome === 'stored_supply_released_by_its_gate';
   const delivery = f.outcome === 'observed_stock_delivered_to_a_basin' || f.outcome === 'receiver_saturation_observed';
-  const origins = release && stores.length ? stores : sources;
+  const origins = release ? stores.length ? stores : f.kind === 'release_store' ? sources : [] : sources;
   if ((release || delivery) && origins.length && receivers.length) clauses.push(action('move', { subject: noun('material', { article: undefined }),
     origin: list(origins.map(part => named(part.role, part.box))),
     destination: { preposition: 'into', term: list(receivers.map(part => named('receiver', part.box))) }, tense: 'past' }));
+  if (release && f.kind !== 'release_store' && !stores.length) clauses.push(action('remain', {
+    subject: noun('release', { of: noun('material', { article: undefined }), location: noun('compartment') }), state: 'unconfirmed' }));
   if (f.outcome === 'stock_decreased_without_resolved_storage_rise') clauses.push(action('remain', {
     subject: noun('destination', { of: noun('material', { modifier: 'transferred' }) }), state: 'unconfirmed' }));
   else if (f.outcome === 'upstream_relay_primed_before_storage') clauses.push(action('change', {
@@ -319,9 +389,10 @@ export function composeFieldIsolationReturn(f: FieldIsolationReturn): Clause {
   if (f.outcome === 'field_prediction_refuted' || f.outcome === 'supply_return_contradicted') clauses.push(action('support', {
     subject: noun('return'), object: noun('prediction'), tense: 'past', negative: true }));
   if (f.completion) {
-    if (f.controlState || f.fields.some(field => field.changed) || f.contents.some(part => part.changed)) clauses.push(action('show', {
+    if (f.completion.beforeAnimationFrame === undefined && (f.controlState || f.fields.some(field => field.changed) || f.contents.some(part => part.changed))) clauses.push(action('show', {
       subject: reference('frame', f.completion.animationFrame), object: noun('change', { modifier: 'measured', plural: true }), tense: 'past' }));
     clauses.push(action('complete', { subject: such('SIC'), object: reference('level', f.completion.level), tense: 'past' }));
+    if (f.completion.effectOnly) clauses.push(action('remain', { subject: noun('condition', { modifier: 'exact', of: noun('completion') }), state: 'unconfirmed' }));
   }
   if (!clauses.length) clauses.push(action('remain', { subject: noun('effect', { of: input(6, f.control) }), state: 'unconfirmed' }));
   return sentences(...clauses);

@@ -5,7 +5,8 @@ import type { SupplyChoice, SupplyLayout } from '../src/sic/supply-distribution.
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { isReasoningClause, renderSentence } from '../src/sic/reasoning-english.ts';
 import { fieldIsolationChoice, fieldSupplyChoice, supplyChoiceFacts, measureIsolationReturn, measureSupplyReturn,
-  readFieldIsolationReturn, composeFieldIsolationReturn } from '../src/sic/field-isolation-clarity.ts';
+  measureSupplyCompletionReturn, readFieldIsolationReturn, composeFieldIsolationReturn } from '../src/sic/field-isolation-clarity.ts';
+import { fieldStates } from '../src/logos-engine/v6-field-service-observation.ts';
 
 const beforeRef = 'clarity:epoch:1:revision:0:frame:0123456789abcdef';
 const afterRef = 'clarity:epoch:1:revision:1:frame:fedcba9876543210';
@@ -109,4 +110,75 @@ test('a clipped or malformed board cannot turn a missing measurement into an emp
   assert.equal(measureIsolationReturn(local, target, first, nonfinite, [field], beforeRef, afterRef, 'field_comparison_supported'), undefined);
   const outside = { ...field, bbox: [20, 10, 25, 15] as NativeBox };
   assert.equal(measureIsolationReturn(local, target, first, first, [outside], beforeRef, afterRef, 'field_comparison_supported'), undefined);
+});
+
+test('a buffered release compares the full chamber within the animation, not equal endpoints across the command', () => {
+  const first = rows(), full = rows(), released = rows();
+  const stock = { box: [1, 1, 4, 1] as NativeBox, palette: 2 };
+  const storage = { box: [6, 6, 7, 7] as NativeBox, empty: 0 };
+  const receiver = { box: [12, 12, 13, 13] as NativeBox, empty: 0, gate: { ...target, orientation: 'horizontal' } };
+  const layout: SupplyLayout = { stored: false, buffered: true, stock, relay: storage, pump: target,
+    receivers: [receiver], openOrientation: 'horizontal' };
+  const choice: SupplyChoice = { kind: 'test_release', target };
+  for (let x = 1; x <= 4; x++) first[1]![x] = 2;
+  for (let x = 6; x <= 7; x++) { first[7]![x] = 2; released[7]![x] = 2; }
+  for (let y = 6; y <= 7; y++) for (let x = 6; x <= 7; x++) full[y]![x] = 2;
+  released[13]![12] = 2; released[13]![13] = 2;
+  const direct = measureSupplyReturn(choice, layout, first, released, beforeRef, afterRef, 'stored_supply_released_to_receivers');
+  assert.ok(direct);
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(direct)), /Material moved from the source/);
+  assert.match(renderSentence(composeFieldIsolationReturn(direct)), /release.*remains unconfirmed/);
+  const actual = measureSupplyCompletionReturn(choice, layout, first, [full, released], beforeRef, afterRef,
+    'stored_supply_released_to_receivers', { level: 3, animationFrame: 2 });
+  assert.ok(actual); assert.ok(readFieldIsolationReturn(actual, beforeRef, afterRef));
+  assert.equal(actual.completion?.beforeAnimationFrame, 1);
+  assert.deepEqual(actual.contents.filter(part => part.role === 'compartment').map(part => [part.from, part.to]), [[0, 2]]);
+  assert.match(renderSentence(composeFieldIsolationReturn(actual)), /^Compare frame 1 with frame 2/);
+  assert.match(renderSentence(composeFieldIsolationReturn(actual)), /Material moved from the compartment.*into the receiver/);
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(actual)), /Material moved from the source/);
+  const missingPeak = measureSupplyCompletionReturn(choice, layout, first, [released], beforeRef, afterRef,
+    'stored_supply_released_to_receivers', { level: 3, animationFrame: 1 });
+  assert.ok(missingPeak);
+  assert.equal(missingPeak.completion?.beforeAnimationFrame, undefined);
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(missingPeak)), /Material moved/);
+  assert.equal(readFieldIsolationReturn({ ...actual, completion: { level: 3, animationFrame: 2, beforeAnimationFrame: 2 } }, beforeRef, afterRef), undefined);
+  const noGain = structuredClone(released); noGain[13]![12] = 0; noGain[13]![13] = 0;
+  const unsupported = measureSupplyCompletionReturn(choice, layout, first, [full, noGain], beforeRef, afterRef,
+    'stored_supply_released_to_receivers', { level: 3, animationFrame: 2 });
+  assert.ok(unsupported);
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(unsupported)), /Material moved/);
+});
+
+test('repeat and reversal compare the exact retained direction and appearance, not only the span', () => {
+  const field = { id: 'field', bbox: [10, 10, 13, 15] as NativeBox, axis: 1, side: 0, fill_palette: 2, alternative_fill_palette: 0 };
+  const initial = rows(), once = rows(), twice = rows();
+  for (let x = 10; x <= 13; x++) { once[15]![x] = 2; twice[15]![x] = 2; twice[14]![x] = 2; }
+  const history = [fieldStates(initial, [field]), fieldStates(once, [field])];
+  const repeated = measureIsolationReturn({ ...local, phase: 'repeat', fields: [field], history }, target,
+    once, twice, [field], beforeRef, afterRef, 'field_comparison_supported', 'reverse');
+  assert.ok(repeated); assert.equal(repeated.fields[0]!.repeatedDirection, 1);
+  assert.match(renderSentence(composeFieldIsolationReturn(repeated)), /repeated the direction of the first change/);
+  const reversed = measureIsolationReturn({ ...local, phase: 'reverse', fields: [field], history }, target,
+    twice, once, [field], beforeRef, afterRef, 'field_comparison_supported', 'restore');
+  assert.ok(reversed);
+  assert.match(renderSentence(composeFieldIsolationReturn(reversed)), /matched the recorded appearance.*after the first click/);
+  const sameSpanWrongAppearance = structuredClone(once); sameSpanWrongAppearance[10]![10] = 7;
+  const falseMatch = measureIsolationReturn({ ...local, phase: 'reverse', fields: [field], history }, target,
+    twice, sameSpanWrongAppearance, [field], beforeRef, afterRef, 'field_prediction_refuted');
+  assert.ok(falseMatch);
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(falseMatch)), /matched the recorded appearance/);
+  const restored = measureIsolationReturn({ ...local, phase: 'restore', fields: [field], history }, target,
+    once, initial, [field], beforeRef, afterRef, 'field_comparison_supported', 'isolate', undefined,
+    { gate: target, other: 'field' });
+  assert.ok(restored);
+  assert.match(renderSentence(composeFieldIsolationReturn(restored)), /matched the initial appearance/);
+  assert.match(renderSentence(composeFieldIsolationReturn(restored)), /control at pixel \(4, 4\) aligns with the field/);
+});
+
+test('an effect-only winning witness keeps the exact winning condition open', () => {
+  const result = measureIsolationReturn({ ...local, phase: 'serve' }, target, rows(), rows(), [], beforeRef, afterRef,
+    'isolated_field_preserved', undefined, { level: 1, animationFrame: 2, effectOnly: true });
+  assert.ok(result);
+  assert.match(renderSentence(composeFieldIsolationReturn(result)), /SIC completed level 1/);
+  assert.match(renderSentence(composeFieldIsolationReturn(result)), /exact condition of the completion remains unconfirmed/);
 });

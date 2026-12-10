@@ -105,3 +105,11 @@ test('a measurement run does not call retained instruction effects unmeasured', 
   assert.doesNotMatch(retained, /unmeasured|unknown/);
   assert.match(retained, /uses Space.*measure.*after each highlighted instruction/);
 });
+test('unchanged instruction shapes do not claim that their highlighting colors stayed unchanged', () => {
+  const f: ProgramOriginReturn = { ...returned(), phase: 'placement', completedLevel: null, moves: [],
+    placement: { color: 6, confirmed: true, instructionsUnchanged: true, otherNodesUnchanged: true } };
+  const text = renderSentence(composeProgramOriginReturn(f));
+  assert.match(text, /shapes of 3 displayed instructions and the other nodes stayed unchanged/);
+  assert.doesNotMatch(text, /3 displayed instructions stayed unchanged/);
+  assert.match(renderSentence(programOriginExplanation(facts(), [beforeRef]).expected!), /shapes of 3 displayed instructions/);
+});

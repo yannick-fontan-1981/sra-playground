@@ -4,7 +4,7 @@ import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-nat
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
-import { fieldIsolationChoice, fieldSupplyChoice, supplyChoiceFacts, measureIsolationReturn, measureSupplyReturn } from './field-isolation-clarity.ts';
+import { fieldIsolationChoice, fieldSupplyChoice, supplyChoiceFacts, measureIsolationReturn, measureSupplyReturn, measureSupplyCompletionReturn } from './field-isolation-clarity.ts';
 import { sicNeedId } from './need-identity.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { acquireSupplyCalibration, bindSupply, chooseSupplyCommand, compareSupplyControls, consolidateSupply, observeDirectSupplyDelivery,
@@ -261,11 +261,14 @@ export function createSicFieldIsolation(family = fieldIsolationId): NativeFamily
           const release = observeSupplyRelease(prior.layout, first, frames, proposal.choice);
           if (release) {
             supply = { ...supply, releaseObserved: true };
+            const measured = release.frameIndex !== null ? measureSupplyCompletionReturn(proposal.choice, prior.layout, first, frames,
+              before.observation_ref, after.observation_ref, 'stored_supply_released_to_receivers',
+              { level: before.level_epoch, animationFrame: release.frameIndex + 1 }) : undefined;
+            const comparison = measured?.completion?.beforeAnimationFrame;
             return { events: [], reviewEvidence: `The animation shows material leaving storage and reaching ${release.receivers} receiving areas.`,
-              resolutionCompletion: { frameIndex: release.frameIndex, bounds: release.bounds },
-              ...(release.frameIndex !== null && frames[release.frameIndex] ? { resolutionObservation: measureSupplyReturn(proposal.choice, prior.layout, first,
-                frames[release.frameIndex]!, before.observation_ref, after.observation_ref, 'stored_supply_released_to_receivers',
-                { level: before.level_epoch, animationFrame: release.frameIndex + 1 }) } : {}) };
+              resolutionCompletion: { frameIndex: release.frameIndex, bounds: release.bounds,
+                ...(comparison === undefined ? {} : { beforeFrameIndex: comparison - 1 }) },
+              ...(measured ? { resolutionObservation: measured } : {}) };
           }
           if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
             const direct = observeDirectSupplyDelivery(prior.layout, first, frames, proposal.choice);
@@ -303,7 +306,7 @@ export function createSicFieldIsolation(family = fieldIsolationId): NativeFamily
             if (proof) return { events: [], resolutionCompletion: { ...proof, effectOnly: true },
               ...(proof.frameIndex !== null && oldFrames[proof.frameIndex] ? { resolutionObservation: measureIsolationReturn(local, target, first,
                 oldFrames[proof.frameIndex]!, local.fields, before.observation_ref, after.observation_ref, 'isolated_field_preserved', undefined,
-                { level: before.level_epoch, animationFrame: proof.frameIndex + 1 }) } : {}),
+                { level: before.level_epoch, animationFrame: proof.frameIndex + 1, effectOnly: true }) } : {}),
               reviewEvidence: 'The animation shows a change in the active field while the isolated field keeps its previous appearance. The exact winning condition remains open.' };
           }
           return { events: [], reviewEvidence: 'SIC repeated the measured field control after turning the isolating control. The separate effects on the fields remain unverified in the final return.' };
@@ -361,7 +364,8 @@ export function createSicFieldIsolation(family = fieldIsolationId): NativeFamily
       ]) : undefined;
       return { events: [], reviewEvidence,
         resolutionObservation: measureIsolationReturn(local, target, first, second, next.fields, before.observation_ref, after.observation_ref,
-          next.stopped ? 'field_prediction_refuted' : 'field_comparison_supported', next.stopped ? undefined : next.phase),
+          next.stopped ? 'field_prediction_refuted' : 'field_comparison_supported', next.stopped ? undefined : next.phase, undefined,
+          { gate: next.gate, other: next.other }),
         ...(proof ? { resolutionAnimation: proof } : {}) };
     },
     state: () => ({ state, supply, distribution }),

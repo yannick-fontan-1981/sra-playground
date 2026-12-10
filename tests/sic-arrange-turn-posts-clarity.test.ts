@@ -56,6 +56,9 @@ test('selection, placement and launch retain different questions and the visible
   assert.match(renderSentence(selecting.expected!), /selection marks/);
   assert.match(renderSentence(placing.expected!), /appears at pixel \(11, 15\)/);
   assert.match(renderSentence(placing.expected!), /stays in place/);
+  assert.match(renderSentence(placing.clause), /Move the selected piece to pixel \(11, 15\)/);
+  assert.doesNotMatch(renderSentence(placing.clause), /Move it /,
+    'the final instruction must name the selected post after discussing the moving piece and route turns');
   assert.match(renderSentence(launching.clause), /room for the moving piece/);
   assert.match(renderSentence(launching.expected!), /enters the opening.*downward heading/);
 });
@@ -121,6 +124,25 @@ test('a placement result distinguishes unfinished preparation from launch readin
   assert.match(renderSentence(composeTurnPostReturn(base)), /1 remaining repositioning/);
   assert.doesNotMatch(renderSentence(composeTurnPostReturn(base)), /can test the launch/);
   assert.match(renderSentence(composeTurnPostReturn({ ...base, remainingPlacements: 0 })), /SIC can test the launch/);
+});
+
+test('a crowded placement groups the unchanged posts while retaining their measured positions', () => {
+  const facts = choice('place');
+  const additions = [0, 1, 2, 3].map(i => ({ color: 4, quarters: 1, point: [2 + i * 4, 22] as const }));
+  facts.posts = [...facts.posts, ...additions];
+  facts.layout = [...facts.layout!, ...additions.map(post => post.point)];
+  const certificate = turnPostChoiceRationale(facts, [beforeRef]);
+  assert.match(renderSentence(certificate.expected!), /the other pieces of the planned layout stay in place/);
+  assert.deepEqual(certificate.facts.posts, facts.posts, 'grouping the prose cannot erase the actual positions');
+  const returned: TurnPostReturnFacts = {
+    schema: 'sic.turn-post-return.v1', beforeRef, afterRef, choice: facts, confirmed: true,
+    observed: 'placement', frameIndex: null, displacement: null, returnedToStart: false,
+    selectionMarks: 0, positions: facts.layout, otherPostsUnchanged: true,
+    remainingPlacements: 0, completedLevel: null,
+  };
+  assert.match(renderSentence(composeTurnPostReturn(returned)), /The other pieces of the planned layout stayed in place/);
+  assert.doesNotMatch(renderSentence(composeTurnPostReturn({ ...returned, otherPostsUnchanged: false })), /other pieces.*stayed/,
+    'a group claim still requires the observed preservation of every other post');
 });
 
 test('return reader rejects malformed or mismatched proof before the renderer can use it', () => {

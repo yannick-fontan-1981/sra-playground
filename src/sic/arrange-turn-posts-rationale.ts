@@ -60,6 +60,9 @@ const moving = (facts: TurnPostChoiceFacts, located = false) => noun('piece', {
 const post = (facts: TurnPostChoiceFacts, index = facts.index!, point = facts.posts[index]!.point) => noun('piece', {
   modifier: 'movable', ink: facts.posts[index]!.color, location: pixel(point),
 });
+const otherPosts = (facts: TurnPostChoiceFacts) => facts.posts.length >= 5
+  ? noun('piece', { modifier: 'other', plural: true, of: noun('layout', { modifier: 'planned' }) })
+  : termList(...facts.posts.flatMap((_, index) => index === facts.index ? [] : [post(facts, index)]));
 
 function projectedTurn(facts: TurnPostChoiceFacts): Clause {
   const step = facts.proof?.route.find(step => step.index === facts.index);
@@ -104,10 +107,11 @@ export function turnPostChoiceRationale(facts: TurnPostChoiceFacts, evidence: re
       check(action('stay', { subject: noun('piece', { modifier: 'movable', plural: true }), manner: 'in place' })));
   } else if (facts.kind === 'place') {
     why = sentences(action('identify', { subject: noun('mark', { modifier: 'selection', plural: true }), object: post(facts) }),
-      projectedTurn(facts), action('move', { object: such('it'), destination: { preposition: 'to', term: pixel(facts.point!) } }));
+      projectedTurn(facts), action('move', { object: noun('piece', { modifier: 'selected', ink: facts.posts[facts.index!]!.color }),
+        destination: { preposition: 'to', term: pixel(facts.point!) } }));
     expected = sentences(check(action('appear', { subject: noun('piece', { modifier: 'selected', ink: facts.posts[facts.index!]!.color }),
         destination: { preposition: 'at', term: pixel(facts.point!) } })),
-      check(action('stay', { subject: termList(...facts.posts.flatMap((_, index) => index === facts.index ? [] : [post(facts, index)])), manner: 'in place' })));
+      check(action('stay', { subject: otherPosts(facts), manner: 'in place' })));
   } else {
     why = sentences(action('match', { subject: noun('position', { modifier: 'visible', plural: true, of: noun('piece', { modifier: 'movable', plural: true }) }),
       object: noun('layout', { modifier: 'planned' }) }),
@@ -159,7 +163,7 @@ export function composeTurnPostReturn(result: TurnPostReturnFacts): Clause {
     }), tense: 'can', destination: { preposition: 'to', term: pixel(facts.layout![facts.index!]!) } }));
   } else if (result.observed === 'placement') {
     clauses.push(action('move', { subject: post(facts), tense: 'past', destination: { preposition: 'to', term: pixel(facts.point!) } }));
-    if (result.otherPostsUnchanged) clauses.push(action('stay', { subject: termList(...facts.posts.flatMap((_, index) => index === facts.index ? [] : [post(facts, index)])), manner: 'in place', tense: 'past' }));
+    if (result.otherPostsUnchanged) clauses.push(action('stay', { subject: otherPosts(facts), manner: 'in place', tense: 'past' }));
     if (result.remainingPlacements === 0) clauses.push(action('match', { subject: noun('layout', { modifier: 'visible' }), object: noun('layout', { modifier: 'planned' }) }),
       action('test', { subject: such('SIC'), object: noun('launch'), tense: 'can' }));
     else if (result.remainingPlacements !== null) clauses.push(action('require', { subject: noun('plan'),

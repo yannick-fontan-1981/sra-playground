@@ -17,6 +17,7 @@ const marks = (indexes: readonly number[], facts: ProgramOriginFacts) =>
   termList(...indexes.map(index => noun('mark', { location: pixel(facts.nodes[index]!) })));
 const piece = () => noun('piece');
 const displayed = (total: number) => count('instruction', total, undefined, 'displayed');
+const instructionShapes = (total: number) => noun('shape', { plural: true, of: displayed(total) });
 
 /** Read the branch's retained facts before execution. No English string or
  * eventual success is used to reconstruct the choice. */
@@ -68,13 +69,13 @@ export function programOriginExplanation(facts: ProgramOriginFacts, evidence: re
       purpose: action('measure', { object: noun('position', { of: piece() }),
         destination: { preposition: 'after', term: noun('instruction', { article: 'each', modifier: 'highlighted' }) } }) }));
   }
-  if (facts.placed) clauses.push(action('stay', { subject: displayed(facts.instructions), state: 'unchanged' }));
+  if (facts.placed) clauses.push(action('stay', { subject: instructionShapes(facts.instructions), state: 'unchanged' }));
   const expected = facts.placed
     ? sentences(action('compare', { object: pair(noun('instruction', { modifier: 'highlighted' }), noun('position', { of: piece() })) }),
         ...(facts.strategy.includes('compatible_origin') || facts.repeat || facts.neighbor
           ? [check(action('reach', { subject: piece(), object: destination }))] : []))
     : sentences(check(action('appear', { subject: piece(), location: pixel(facts.origin) }), 'that'),
-        check(action('stay', { subject: pair(displayed(facts.instructions), noun('node', { modifier: 'other', plural: true })), state: 'unchanged' }), 'that'));
+        check(action('stay', { subject: pair(instructionShapes(facts.instructions), noun('node', { modifier: 'other', plural: true })), state: 'unchanged' }), 'that'));
   return choiceRationale(criterion, sentences(...clauses), { ...facts }, evidence, { expected });
 }
 
@@ -186,7 +187,7 @@ export function composeProgramOriginReturn(f: ProgramOriginReturn): Clause {
     clauses.push(p.confirmed ? action('appear', { subject: noun('piece', { ink: p.color! }), location: pixel(f.origin), tense: 'past' })
       : action('confirm', { subject: noun('return'), object: noun('placement', { location: pixel(f.origin) }), tense: 'past', negative: true }));
     if (p.instructionsUnchanged && p.otherNodesUnchanged) clauses.push(action('stay', {
-      subject: pair(displayed(f.instructions), noun('node', { modifier: 'other', plural: true })), state: 'unchanged', tense: 'past' }));
+      subject: pair(instructionShapes(f.instructions), noun('node', { modifier: 'other', plural: true })), state: 'unchanged', tense: 'past' }));
     if (p.confirmed) clauses.push(action('allow', { subject: noun('placement', { modifier: 'confirmed' }),
       object: noun('run', { of: noun('program', { modifier: 'displayed' }) }), instrument: input(f.launch) }));
   } else {
