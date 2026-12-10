@@ -216,6 +216,23 @@ function mixedReturn(choice: CapturedChoiceRationale, receipt: DirectionalReturn
   if (final) {
     result.push(action('match', { subject: noun('pattern', { ink: output }), object: noun('request', { location: at(request.box) }),
       tense: 'past' }));
+    // An identical spare is trackable only when every image has a
+    // single complete copy of its mask, continuous with the previous one.
+    const spare = retained.filter(p => isType(a, p));
+    if (spare.length === 1 && old.filter(p => isType(a, p)).length === selected.length + 1
+      && !contains(selected, spare[0]!)) {
+      const origin = spare[0]!;
+      let last = origin;
+      const continuous = frames.every(rows => {
+        const copies = shapes(rows).filter(p => isType(a, p)), next = copies[0];
+        if (!next || copies.length !== 1 || center(next.box).some((value, i) => Math.abs(value - center(last.box)[i]!) > 1)) return false;
+        last = next;
+        return true;
+      });
+      if (continuous && !same(last.box, origin.box)) result.push(action('move', {
+        subject: noun('piece', { modifier: 'unselected', with: noun('pattern', { article: 'a', ink: a.ink }) }), origin: at(origin.box),
+        destination: { preposition: 'to', term: at(last.box) }, tense: 'past' }));
+    }
     if (oldSquares.length) result.push(action('remain', { subject: count('square', oldSquares.length, oldSquares.length),
       state: 'visible', location: positions(oldSquares), tense: 'past' }));
   } else result.push(action('require', { subject: noun('target'), object: noun('pattern', { article: 'a', ink: request.ink,

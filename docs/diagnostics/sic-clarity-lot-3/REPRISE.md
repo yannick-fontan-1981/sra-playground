@@ -1,5 +1,15 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre · Préparation de la série 15
+
+Dernière tête contrôlée `1249f74029d292a097deafbcc928b8224fb77ed6`. Le [run 14](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48612403068) vérifie le choix avant rotation, la portée du clic et le déplacement du curseur. Le dernier décompte qualifié reste 1 007 propositions, 1 234 hérités sur 03–13.
+
+SU15 sur 12, 2,3/5 et 306 champs hérités. Les cent contrôles absents après A22 ont été recomposés hors ligne en utilisant les prémisses de l’action courante. Les tests de matériau passent (28 dans l’exécution locale ciblée, quatre fichiers sources contrôlés par TypeScript). Comparer le modèle du prochain clic au modèle de livraison à long terme. À A97 conserver le troisième motif rose. A118 ne le montre pas. La lecture native doit encore établir les gains.
+
+La première exécution locale de continuité sur le code 12 a produit seize témoins validés avant une interruption de LS20. Les cohortes restantes sont contrôlées séparément, sans réunir des versions sources différentes. Le retour nul du processus est un incident d’exécution, pas un verdict de jeu. La vérification complète du dernier assemblage reste prioritaire.
+
+**Suite immédiate** — geler SU15 seul depuis L1, conserver les 122 commandes et vérifier les 737 images. Comparer les 100 Check à l’hérité en particulier sur A82–88 et A119–122. Archiver 14 et 15 avec les contrôles de continuité disponibles.
+
 ## 10 décembre · Préparation de la série 14
 
 Dernière tête contrôlée `c4f195dc4618161781c85771ceb1670715172253`. Les contrôles des séries 03–13 et les deux audits de réécriture confirment les 1 007 propositions, 1 234 champs hérités et les 392 images de chaque paire de rejeux. Notes antérieures conservées pour POLA 2,8, SS01 2,8 et SMLP 4,2 jusqu’aux nouveaux reçus.

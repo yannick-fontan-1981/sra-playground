@@ -253,3 +253,7 @@ Le repère temporel résout les 16 réserves de la première revue de SYME. Refa
 ## Série 14 · Projections et retours
 
 Un état prédit sur le plateau stabilisé laisse ouverte l’occupation intermédiaire. Le choix peut citer un franchissement prévu à partir de deux positions sur le même axe. L’Observed ne peut lui attribuer une durée qu’après lecture des images. Un saut de deux cases invalide l’hypothèse de vacance continue. Préserver le témoin négatif de POLA A23. Pour les clics de comparaison, indiquer ce qui peut répondre sous le clic et ce qui peut changer ailleurs, indépendamment du départage par la taille ou l’ordre de test.
+
+## Série 15 · Effet immédiat d’une combinaison
+
+Un choix de rapprochement n’établit pas que la fusion sera terminée au prochain clic. Les contrôles de préparation, de fusion, de conservation des motifs et d’entrée dans une boîte de réception restent distincts. Le motif rose supplémentaire d’A97 est recherché sur toutes les images par son empreinte et sa position, indépendamment du contrôle des deux motifs sélectionnés.

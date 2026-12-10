@@ -1,5 +1,5 @@
 import { materialStepChoice } from './choice-material-step.ts';
-import { mergeDemandChoice } from './choice-motion-rationales.ts';
+import { checkedMaterialChoice } from './choice-material-check.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBoardFocus, NativeBox, NativeEntity, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal,
   NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -855,7 +855,7 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
         resolutionExplanation: { evidence, ...(delivery ?? { why, expected: picked.intent === 'advance'
           ? 'Look for the mobile to advance while the square stays in place.'
           : 'Check whether the square and the mobile get close enough for the square to change color or size.' }),
-          choice: mergeDemandChoice({ variant: 'contact', intent: picked.intent, criterion: String(picked.choiceFacts?.criterion ?? ''),
+          choice: checkedMaterialChoice({ variant: 'contact', intent: picked.intent, criterion: String(picked.choiceFacts?.criterion ?? ''),
             recipeKnown: local.contacts > 0, recipeInduced: false, matchingDemand: delivering, compatibleInputs: false,
             gap: distance(local.world.square.at, local.world.mobile.at), reach: local.scene.radius.lower,
             beforeClearance: null, projectedClearance: null, reserved: 0, excluded: picked.intent === 'advance' ? 2 : 0,
@@ -929,7 +929,7 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
       binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
       steps: [{ action, point_binding: pointBinding, expected_after: null,
         resolutionExplanation: { ...(jointExplanation ? { ...jointExplanation, evidence } : { why, expected }),
-          choice: mergeDemandChoice({ variant: choice.joint ? 'joint' : 'mixed', intent: choice.intent,
+          choice: checkedMaterialChoice({ variant: choice.joint ? 'joint' : 'mixed', intent: choice.intent,
             criterion: String(choice.choiceFacts?.criterion ?? ''), recipeKnown: !!choice.choiceFacts?.recipe,
             recipeInduced: choice.intent === 'produce_square' && !choice.choiceFacts?.recipe,
             matchingDemand: delivering, compatibleInputs: choice.focus.length === 2,

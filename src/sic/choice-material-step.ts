@@ -1,5 +1,6 @@
 import type { NativeBox, NativePoint } from '../logos-engine/v6-native-types.ts';
 import { mergeDemandChoice } from './choice-motion-rationales.ts';
+import { checkedMaterialChoice } from './choice-material-check.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action, check, compareTerms, count, noun, pair, relate, sentences, site, such } from './reasoning-english.ts';
 
@@ -19,9 +20,10 @@ const measured = (gap: number) => count('pixel', Number(gap.toFixed(1)));
 /** Keep the exact distances for comparison. Round only a reported measurement,
  * never the reach test or the coordinates used to choose the click. */
 export function materialStepChoice(f: Facts, evidence: readonly string[], step: Step) {
+  if (f.variant !== 'single') return checkedMaterialChoice(f, evidence);
   const fallback = () => mergeDemandChoice(f, evidence);
   const stock = f.before, { first, second, point, receiver } = step;
-  if (f.variant !== 'single' || f.recipeInduced || f.requested !== 1 || !Array.isArray(stock)
+  if (f.recipeInduced || f.requested !== 1 || !Array.isArray(stock)
     || stock.length !== f.totalPieces || !f.selection || !f.demand || !evidence.length || !evidence.every(Boolean)
     || !valid(first) || !stock.some(p => matches(p, first)) || !point.every(integer) || !f.reach || !integer(f.reach)) return fallback();
   const d = f.demand as Square, s = f.selection as Record<string, unknown>;
