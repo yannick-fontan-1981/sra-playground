@@ -2,6 +2,8 @@
 
 ## État sauvegardé
 
+Validation de `f8a2d8497f18411e0ddcaf392e4929759abc5a15`, run [48466261560](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48466261560) : TypeScript réussi ; 65/66 tests réussis. Le seul échec est une assertion GORI qui omettait l'article dans « showed the motion ». Le producteur n'est pas modifié ; la regexp est corrigée dans le commit suivant. Aucun jeu natif n'a été lancé par ce run. Lire le nouveau run avant toute autre relance.
+
 Producteur KLOT et inventaire sauvegardés : `a4b04c58bcd67a56ed9413f0be5b65265a28c10e`. La série suivante réunit les producteurs KLOT/GORI, les tests, l'extracteur, le viewer séparé et une demande Actions ciblée KLOT/GORI/REGN. Aucun texte n'est encore admis ; la requête de rejeu déclenche seulement les validations ciblées. Le SHA exécuté est celui du commit contenant cette demande et figure dans l'artefact. Lire le résultat du run existant avant toute relance.
 
 Dernier point de reprise déjà poussé : `ea80cd6c222e0f4586f298737b35547cd61721df`. La sauvegarde suivante ajoute le producteur KLOT, ses contre-exemples et l'inventaire F des 18 jeux restants. Sources et tests sont préparés ; leur exécution reste ouverte. Voir [revue source](series-01-source-review.md) et [inventaire](remainder-inventory.md).

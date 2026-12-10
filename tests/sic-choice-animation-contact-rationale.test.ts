@@ -52,7 +52,7 @@ test('a learned contact names the measured start, intended target and next aim b
     source: [2, 8, 4, 10], peer: [15, 8, 17, 10], measuredFrameCount: 7, tried: [[10, 2]] };
   const candidate = animationContactChoiceRationale(facts, evidence)!;
   const why = resolutionSentence(candidate.clause)!;
-  assert.match(why, /earlier animation showed motion from pixel \(4, 10\).*stationary piece at pixel \(17, 10\)/);
+  assert.match(why, /earlier animation showed the motion from pixel \(4, 10\).*stationary piece at pixel \(17, 10\)/);
   assert.match(why, /Click at pixel \(9, 4\).*because.*measured route predicts.*may reach/);
   assert.equal(animationContactChoiceRationale({ ...facts, source: null }, evidence), undefined,
     'Missing tracked source evidence must remain an explanation gap');

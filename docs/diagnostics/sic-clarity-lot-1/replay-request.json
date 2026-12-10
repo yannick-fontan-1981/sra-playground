@@ -1,6 +1,6 @@
 {
   "schema": "sic.clarity-lot-1-request.v1",
-  "requestId": "priority-series-01",
+  "requestId": "priority-series-01-test-article-fix",
   "branch": "codex/sic-clarity-lot-1",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
@@ -20,5 +20,11 @@
   ],
   "scope": "Priority three only. Exact pushed commit, one worker, serial L1-to-completion replays. Compare all level budgets, action counts and public-return prefix hashes to retained F receipts. No full campaign, integration, publication, rating update or automatic editorial admission.",
   "nextAction": "Read the complete retained actions in order and review Why, Check and Observed separately against the inherited phrase; keep every pending or weaker channel orange.",
-  "printChronologicalReading": true
+  "printChronologicalReading": true,
+  "previousRun": {
+    "id": 48466261560,
+    "sourceSha": "f8a2d8497f18411e0ddcaf392e4929759abc5a15",
+    "nativeStarted": false,
+    "reason": "Correct one test article; no native replay has yet run."
+  }
 }
