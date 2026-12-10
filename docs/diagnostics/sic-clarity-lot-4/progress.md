@@ -1,9 +1,24 @@
-# SIC — reprise du lot 4
+# SIC — point de reprise du lot 4
 
-Branche `codex/sic-clarity-lot-4` depuis `966661d1a2537918c5bb9be20f980efafdabd2ef`. Dernière source vérifiée `a60842f246499e4317f9eb2f0bb7b9fe8f66c748`. [Série 10](series-10/README.md) terminée en 600 actions et 16 niveaux, 68 tests, quatre contrôles F identiques pour chaque jeu. GABA A281 explique enfin pourquoi deux pivots restent nécessaires après un premier alignement. MIND A13 réunit les réponses de dix règles. HANO A37 distingue un futur transfert du suivant.
+Branche `codex/sic-clarity-lot-4`, issue du main de la PR #318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Dernier SHA de code vérifié `6568ecba126890753873a2e692d428cbcb946483`. [Index](review-index.json) · [Actions Playground](playground-actions.md) · [Cas communs](common-integration.md).
 
-[HPDL](series-09/HPDL-native-review-10fd60d6.md) 54/54, 3,8/5, 35/38/0 éligibles. [HANO historique](series-09/HANO-review-10fd60d6.md) 60/60, 3,8/5, 50/60/0 sur 10fd. [MIND historique](series-08/MIND-full-16bdfeec.md) 93/93, 4,1/5 sur 16bd. [Série 09](series-09/README.md) et [série 08](series-08/README.md). L'index du palier précédent reste associé à ses propres sources jusqu'à consolidation des matrices.
+**11 jeux relus intégralement sur 21, 1 792 actions et 5 376 champs examinés.** Les matrices proposent 986 Why, 1 358 Check et 17 Observed en blanc. Aucun changement au registre commun. Les 17 raisons encore absentes sur les trois priorités restent GARE A1–16 et PIPE A13. Le contrôle du viewer, le rapprochement des cinq lots, l'intégration sur main, la campagne complète et la publication restent à faire ensemble.
 
-**Série 11 soumise** — GABA A357, vérifier la tuile qui interdit Down avant le déplacement latéral. CRAF A91, rattacher les deux verts à la recette consommatrice. ZIPP A1, justifier la liaison verticale écartée. **Prochaine action** — lire les trois reçus L1 sur le SHA du push, comparer les champs modifiés aux textes hérités et vérifier les images. PORT ensuite.
+## Résultat vérifié
 
-Les [priorités](playground-actions.md) et les [réserves communes](common-integration.md) restent en vigueur. Aucun raccordement au registre commun, aucune campagne globale ou publication.
+[Série 11](series-11/README.md) sur `6568ecba`. Typage et 101 tests réussis. Les 654 gestes des 18 niveaux sont identiques à F sur les quatre contrôles. En GABA A357 l'ordre de livrer le groupe est remplacé par la séparation de la tuile, le blocage de Down et le détour Left. CRAF A91 nomme la recette à deux verts. ZIPP A1 indique la liaison à droite qui exclut le voisin du dessous. Les preuves et les décisions par champ sont dans les matrices.
+
+| Revue complète | Source | Note sur 5 | Why / Check / Observed proposés |
+|---|---|---:|---:|
+| [HPDL](series-09/HPDL-native-review-10fd60d6.md) | 10fd60d6 | 3,8 | 35 / 38 / 0 |
+| [HANO](series-10/HANO-review-a60842f2.md) | a60842f2 | 4,0 | 60 / 60 / 0 |
+| [MIND](series-10/MIND-full-a60842f2.md) | a60842f2 | 4,2 | 93 / 93 / 0 |
+| [GABA](series-11/GABA-6568ecba.md) | 6568ecba | 3,9 | 219 / 447 / 2 |
+| [CRAF](series-11/CRAF-full-6568ecba.md) | 6568ecba | 4,2 | 106 / 106 / 0 |
+| [ZIPP](series-11/ZIPP-native-review-6568ecba.md) | 6568ecba | 4,0 | 100 / 100 / 0 |
+
+[Série 10](series-10/README.md) · [Série 09](series-09/README.md) · [Série 08](series-08/README.md) · [Bilan antérieur sur d34b1d49](delivery.md). Les notes antérieures restent attribuées à leur propre source.
+
+## Prochaine action précise
+
+PORT A26–27, A101–104, S5I5 A194–195 et SC25 A71–77 sur b525faab puis rejouer les trois correctifs privés depuis L1. Comparer les trois champs séparément. La projection des reçus F pour AS66, LS19, SKBN et SS02 est disponible sans nouveau rejeu. Les revoir après la série 12.

@@ -2,7 +2,7 @@
   "schema": "sic.lot4.review-index.v1",
   "branch": "codex/sic-clarity-lot-4",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
-  "codeFreeze": "d34b1d497de7a9d7ef388d6a1b864c5b6aaaa1da",
+  "codeFreeze": "6568ecba126890753873a2e692d428cbcb946483",
   "status": "Saved review checkpoint for five-lot integration: private source changes verified on individually attributed L1 receipts, remaining text scopes and shared cases explicit.",
   "sources": [
     {
@@ -238,6 +238,94 @@
           "signal": null
         }
       }
+    },
+    {
+      "sourceSha": "16bdfeec90922c1fd5196987584369201e865e00",
+      "runId": "48549299005",
+      "archive": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48549299005/artifacts/16407337205",
+      "archiveSha256": "943fdc7568d406e826366f1510eb41ef75e1aa5ae5f82d3b7caf588acef8fe37",
+      "receiptSha256": "d733844684915d38b61a890dde46732fef22cad261cc04665332180170c921c0",
+      "runValidation": {
+        "typecheck": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "targeted-tests": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "native-replay": {
+          "exitCode": 0,
+          "signal": null
+        }
+      },
+      "receipt": "series-08/receipt.json"
+    },
+    {
+      "sourceSha": "10fd60d6b8b65ddd8c83035bea7b7991acaba6b0",
+      "runId": "48550738326",
+      "archive": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550738326/artifacts/16408635567",
+      "archiveSha256": "3de2b7c94e1c4c1f783b6878adaf24999925d88c80ebe4ee5401df1e3b78e067",
+      "receiptSha256": "dbcaddc12b3827715d46796c4ba48e345e7c2b81d657dea4bbb5495194dbd9e5",
+      "runValidation": {
+        "typecheck": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "targeted-tests": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "native-replay": {
+          "exitCode": 0,
+          "signal": null
+        }
+      },
+      "receipt": "series-09/receipt.json"
+    },
+    {
+      "sourceSha": "a60842f246499e4317f9eb2f0bb7b9fe8f66c748",
+      "runId": "48552165913",
+      "archive": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48552165913/artifacts/16408907021",
+      "archiveSha256": "b2b8bd67b87de65dae35c65dcc87a121f55888886db3636fc427d432fd356090",
+      "receiptSha256": "805aae18ea27e9f8cd67b10c62da97d7eed30cb1b6d82c2e41f66e62cd44ebc1",
+      "runValidation": {
+        "typecheck": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "targeted-tests": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "native-replay": {
+          "exitCode": 0,
+          "signal": null
+        }
+      },
+      "receipt": "series-10/receipt.json"
+    },
+    {
+      "sourceSha": "6568ecba126890753873a2e692d428cbcb946483",
+      "runId": "48553431672",
+      "archive": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48553431672/artifacts/16409736225",
+      "archiveSha256": "ade0338e24ad4fc6e30bd4fae7af844046b9c9f74becc76a8d881e9d7f59883a",
+      "receiptSha256": "7b85141d075b9aafb29beaa5f21391f96b6b5304c4467fad57326a91c2d0bb02",
+      "runValidation": {
+        "typecheck": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "targeted-tests": {
+          "exitCode": 0,
+          "signal": null
+        },
+        "native-replay": {
+          "exitCode": 0,
+          "signal": null
+        }
+      },
+      "receipt": "series-11/receipt.json"
     }
   ],
   "games": [
@@ -599,22 +687,22 @@
       "game": "CRAF",
       "totalActions": 106,
       "levels": 6,
-      "reviewedActions": 63,
-      "reviewedFields": 189,
-      "score": 3.6,
-      "reviewFile": "series-02/CRAF-native-review-78666b51.json.gz",
+      "reviewedActions": 106,
+      "reviewedFields": 318,
+      "score": 4.2,
+      "reviewFile": "series-11/CRAF-full-6568ecba.json.gz",
       "eligibleWhyCheckObserved": [
-        44,
-        63,
+        106,
+        106,
         0
       ],
-      "sourceSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
-      "runId": "48482958716",
+      "sourceSha": "6568ecba126890753873a2e692d428cbcb946483",
+      "runId": "48553431672",
       "historicalF": false,
-      "completeTextReview": false,
+      "completeTextReview": true,
       "native": {
         "game": "CRAF",
-        "sourceSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+        "sourceSha": "6568ecba126890753873a2e692d428cbcb946483",
         "sourceDirty": false,
         "startLevel": 1,
         "workers": 1,
@@ -627,56 +715,56 @@
         "sameEffects": true,
         "sameLevelPrefixes": true,
         "sameBudgets": true,
-        "recoveryEvents": 0,
         "perLevel": [
           {
             "level": 1,
             "won": true,
             "actions": 9,
-            "activeMs": 3455,
+            "activeMs": 3001,
             "prefixHash": "7c16581499aadaa9539c60d2d6a687e5fd72adc937576a4011ef7380c991a331"
           },
           {
             "level": 2,
             "won": true,
             "actions": 11,
-            "activeMs": 3836,
+            "activeMs": 3393,
             "prefixHash": "a703cec0517ee2962ded618b6f7d9df8215f73fc617d58d5eb549478592e3a68"
           },
           {
             "level": 3,
             "won": true,
             "actions": 16,
-            "activeMs": 6173,
+            "activeMs": 5333,
             "prefixHash": "ef28b1a8cb65763bda159d74ffed05741cdc95251c9c9b8aa80813508c56a10c"
           },
           {
             "level": 4,
             "won": true,
             "actions": 19,
-            "activeMs": 7797,
+            "activeMs": 6692,
             "prefixHash": "8a8648f4279395cb97b26684582a7c278dfa1e7e3c28a39aea3d70a07dfe2eb4"
           },
           {
             "level": 5,
             "won": true,
             "actions": 24,
-            "activeMs": 10261,
+            "activeMs": 8770,
             "prefixHash": "5adef232b5500e842b1ac15433d1ee35a2c63abd9046b2d52ec17c8c44f6b63a"
           },
           {
             "level": 6,
             "won": true,
             "actions": 27,
-            "activeMs": 11481,
+            "activeMs": 10106,
             "prefixHash": "35ede3d950cc656d021d22f93eee9d75aafd29b6cbff327f1c993883bea7da58"
           }
         ],
+        "recoveryEvents": 0,
         "receiptApplication": "individual_source_only"
       },
       "runtimeAdmissionsActivated": 0,
-      "scoreQualification": "Provisional on these exact reviewed actions only.",
-      "integrityLimit": "Runner-native final locators and hashes preserved; 63 final row hashes not independently recomputed after local executor outage."
+      "scoreQualification": "All actions of the cited individual L1 receipt. Field proposals only.",
+      "reviewNote": "series-11/CRAF-full-6568ecba.md"
     },
     {
       "game": "FOGW",
@@ -764,22 +852,22 @@
       "game": "GABA",
       "totalActions": 447,
       "levels": 6,
-      "reviewedActions": 14,
-      "reviewedFields": 42,
-      "score": 3.5,
-      "reviewFile": "series-03/review-745d9eb4.json.gz",
+      "reviewedActions": 447,
+      "reviewedFields": 1341,
+      "score": 3.9,
+      "reviewFile": "series-11/GABA-6568ecba.json.gz",
       "eligibleWhyCheckObserved": [
-        1,
-        14,
-        0
+        219,
+        447,
+        2
       ],
-      "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
-      "runId": "48475744479",
+      "sourceSha": "6568ecba126890753873a2e692d428cbcb946483",
+      "runId": "48553431672",
       "historicalF": false,
-      "completeTextReview": false,
+      "completeTextReview": true,
       "native": {
         "game": "GABA",
-        "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+        "sourceSha": "6568ecba126890753873a2e692d428cbcb946483",
         "sourceDirty": false,
         "startLevel": 1,
         "workers": 1,
@@ -792,76 +880,77 @@
         "sameEffects": true,
         "sameLevelPrefixes": true,
         "sameBudgets": true,
-        "recoveryEvents": 0,
         "perLevel": [
           {
             "level": 1,
             "won": true,
             "actions": 47,
-            "activeMs": 6090,
+            "activeMs": 5602,
             "prefixHash": "0d8e377ccf65a5dba2b576f1d917a66478ccc0d59a03c6be1ae81550d1ea9a7d"
           },
           {
             "level": 2,
             "won": true,
             "actions": 37,
-            "activeMs": 4530,
+            "activeMs": 3754,
             "prefixHash": "d8e84441f18b906b07106f0e72ad42f49a461e36cdb53e6e462dc31bbec2baa6"
           },
           {
             "level": 3,
             "won": true,
             "actions": 67,
-            "activeMs": 8740,
+            "activeMs": 7475,
             "prefixHash": "a0627f59c092de0e16b6e6e10bb8de142ed57cf265c8da6d49bfc4375225e16c"
           },
           {
             "level": 4,
             "won": true,
             "actions": 88,
-            "activeMs": 13106,
+            "activeMs": 12094,
             "prefixHash": "7caac7d46109ffbf5b01b2c8379443abafeb7a7133588dee28aba778cac70377"
           },
           {
             "level": 5,
             "won": true,
             "actions": 106,
-            "activeMs": 18665,
+            "activeMs": 15507,
             "prefixHash": "865b551d1c70fe9086b7762930e160f85039918bd397876d352d576127adaba2"
           },
           {
             "level": 6,
             "won": true,
             "actions": 102,
-            "activeMs": 22412,
+            "activeMs": 19434,
             "prefixHash": "6e150708fd23daf07480d4e310a4fe9855659861132d179b26a9a9822cc412cc"
           }
         ],
+        "recoveryEvents": 0,
         "receiptApplication": "individual_source_only"
       },
       "runtimeAdmissionsActivated": 0,
-      "scoreQualification": "Provisional on these exact reviewed actions only."
+      "scoreQualification": "All actions of the cited individual L1 receipt. Field proposals only.",
+      "reviewNote": "series-11/GABA-6568ecba.md"
     },
     {
       "game": "HANO",
       "totalActions": 60,
       "levels": 4,
-      "reviewedActions": 28,
-      "reviewedFields": 84,
-      "score": 3.2,
-      "reviewFile": "series-03/review-745d9eb4.json.gz",
+      "reviewedActions": 60,
+      "reviewedFields": 180,
+      "score": 4,
+      "reviewFile": "series-10/HANO-review-a60842f2.json.gz",
       "eligibleWhyCheckObserved": [
-        0,
-        14,
+        60,
+        60,
         0
       ],
-      "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
-      "runId": "48475744479",
+      "sourceSha": "a60842f246499e4317f9eb2f0bb7b9fe8f66c748",
+      "runId": "48552165913",
       "historicalF": false,
-      "completeTextReview": false,
+      "completeTextReview": true,
       "native": {
         "game": "HANO",
-        "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+        "sourceSha": "a60842f246499e4317f9eb2f0bb7b9fe8f66c748",
         "sourceDirty": false,
         "startLevel": 1,
         "workers": 1,
@@ -874,62 +963,63 @@
         "sameEffects": true,
         "sameLevelPrefixes": true,
         "sameBudgets": true,
-        "recoveryEvents": 0,
         "perLevel": [
           {
             "level": 1,
             "won": true,
             "actions": 6,
-            "activeMs": 1541,
+            "activeMs": 2169,
             "prefixHash": "408b29ae198b9fb6c4cd85cff5958c67637634e7ace5c7207b1e5c7f7aac367e"
           },
           {
             "level": 2,
             "won": true,
             "actions": 10,
-            "activeMs": 1766,
+            "activeMs": 2330,
             "prefixHash": "14e4dc41fe2cad4a38b0ee5d0f32c36949dd63a15e0cf28ef0ddf670d849d904"
           },
           {
             "level": 3,
             "won": true,
             "actions": 14,
-            "activeMs": 2698,
+            "activeMs": 3520,
             "prefixHash": "7b9c9242417542ccf31f0b2b634d568c73ea216890bf7958f7cdbaa184f20368"
           },
           {
             "level": 4,
             "won": true,
             "actions": 30,
-            "activeMs": 6504,
+            "activeMs": 8337,
             "prefixHash": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb"
           }
         ],
+        "recoveryEvents": 0,
         "receiptApplication": "individual_source_only"
       },
       "runtimeAdmissionsActivated": 0,
-      "scoreQualification": "Provisional on these exact reviewed actions only."
+      "scoreQualification": "All actions of the cited individual L1 receipt. Field proposals only.",
+      "reviewNote": "series-10/HANO-review-a60842f2.md"
     },
     {
       "game": "HPDL",
       "totalActions": 54,
       "levels": 6,
-      "reviewedActions": 18,
-      "reviewedFields": 54,
-      "score": 3.6,
-      "reviewFile": "series-04/review-1bdb9353.json.gz",
+      "reviewedActions": 54,
+      "reviewedFields": 162,
+      "score": 3.8,
+      "reviewFile": "series-09/HPDL-native-review-10fd60d6.json.gz",
       "eligibleWhyCheckObserved": [
-        11,
-        14,
+        35,
+        38,
         0
       ],
-      "sourceSha": "1bdb93530c95b7e3d682f3fb0fdefb2969759214",
-      "runId": "48479980776",
+      "sourceSha": "10fd60d6b8b65ddd8c83035bea7b7991acaba6b0",
+      "runId": "48550738326",
       "historicalF": false,
-      "completeTextReview": false,
+      "completeTextReview": true,
       "native": {
         "game": "HPDL",
-        "sourceSha": "1bdb93530c95b7e3d682f3fb0fdefb2969759214",
+        "sourceSha": "10fd60d6b8b65ddd8c83035bea7b7991acaba6b0",
         "sourceDirty": false,
         "startLevel": 1,
         "workers": 1,
@@ -942,55 +1032,56 @@
         "sameEffects": true,
         "sameLevelPrefixes": true,
         "sameBudgets": true,
-        "recoveryEvents": 0,
         "perLevel": [
           {
             "level": 1,
             "won": true,
             "actions": 3,
-            "activeMs": 1811,
+            "activeMs": 2216,
             "prefixHash": "f7846b0ca5124e398aaf804a8cfd7ae2087694da1576a9cc12f7c5f9248db9cf"
           },
           {
             "level": 2,
             "won": true,
             "actions": 6,
-            "activeMs": 2304,
+            "activeMs": 2855,
             "prefixHash": "b011368dd62e32a83aece3e61e84372b45fd851bd60e9aaae257dd432d4a3c81"
           },
           {
             "level": 3,
             "won": true,
             "actions": 7,
-            "activeMs": 2620,
+            "activeMs": 3428,
             "prefixHash": "955e21e228f495a249ec2318679ecdf840529aeeccb4ddab9118986759f4d6c1"
           },
           {
             "level": 4,
             "won": true,
             "actions": 7,
-            "activeMs": 2831,
+            "activeMs": 3519,
             "prefixHash": "a1c15b30143163d05365c169bd4122c4290c398dcc06a1302f53492f887f26df"
           },
           {
             "level": 5,
             "won": true,
             "actions": 11,
-            "activeMs": 4506,
+            "activeMs": 6158,
             "prefixHash": "a0602bcceebc7de12ea90d0f8392f241b9a7afc4568af2e8fbd2f6e4884d436e"
           },
           {
             "level": 6,
             "won": true,
             "actions": 20,
-            "activeMs": 20531,
+            "activeMs": 26679,
             "prefixHash": "08163cf885f8d1190aff44dc452a0371fe491974fd30a56fba9abae96c1b2e65"
           }
         ],
+        "recoveryEvents": 0,
         "receiptApplication": "individual_source_only"
       },
       "runtimeAdmissionsActivated": 0,
-      "scoreQualification": "Provisional on these exact reviewed actions only."
+      "scoreQualification": "All actions of the cited individual L1 receipt. Field proposals only.",
+      "reviewNote": "series-09/HPDL-native-review-10fd60d6.md"
     },
     {
       "game": "LS19",
@@ -1021,22 +1112,22 @@
       "game": "MIND",
       "totalActions": 93,
       "levels": 6,
-      "reviewedActions": 32,
-      "reviewedFields": 96,
-      "score": 3.8,
-      "reviewFile": "series-04/78666b51/review-78666b51.json.gz",
+      "reviewedActions": 93,
+      "reviewedFields": 279,
+      "score": 4.2,
+      "reviewFile": "series-10/MIND-full-a60842f2.json.gz",
       "eligibleWhyCheckObserved": [
-        31,
-        26,
+        93,
+        93,
         0
       ],
-      "sourceSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
-      "runId": "48482958716",
+      "sourceSha": "a60842f246499e4317f9eb2f0bb7b9fe8f66c748",
+      "runId": "48552165913",
       "historicalF": false,
-      "completeTextReview": false,
+      "completeTextReview": true,
       "native": {
         "game": "MIND",
-        "sourceSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+        "sourceSha": "a60842f246499e4317f9eb2f0bb7b9fe8f66c748",
         "sourceDirty": false,
         "startLevel": 1,
         "workers": 1,
@@ -1049,55 +1140,56 @@
         "sameEffects": true,
         "sameLevelPrefixes": true,
         "sameBudgets": true,
-        "recoveryEvents": 0,
         "perLevel": [
           {
             "level": 1,
             "won": true,
             "actions": 8,
-            "activeMs": 2148,
+            "activeMs": 3018,
             "prefixHash": "d2af6be8e55804dace772b7227f902dc86056bea5dedae2a4b1532f3c0c87a50"
           },
           {
             "level": 2,
             "won": true,
             "actions": 8,
-            "activeMs": 1201,
+            "activeMs": 1618,
             "prefixHash": "9f38a5c35f0a01e49e2ba5e2d938847a32885c6318e0ecc8a1aa5b6f5dce854e"
           },
           {
             "level": 3,
             "won": true,
             "actions": 15,
-            "activeMs": 2986,
+            "activeMs": 3992,
             "prefixHash": "87c9e8ea28823f9739418f2da13069e3bf4d7328efbb01da1b368d85dd55962f"
           },
           {
             "level": 4,
             "won": true,
             "actions": 20,
-            "activeMs": 4297,
+            "activeMs": 5397,
             "prefixHash": "a274d547bfcbce2b2f800fd747dfa6e290203a4a76354e31b4050f3ce089efdf"
           },
           {
             "level": 5,
             "won": true,
             "actions": 18,
-            "activeMs": 4193,
+            "activeMs": 5047,
             "prefixHash": "92f4417e31aab2a43dd3f53313cd204c6a36b2f19d5f231a9643c8b80bb47a26"
           },
           {
             "level": 6,
             "won": true,
             "actions": 24,
-            "activeMs": 5879,
+            "activeMs": 7443,
             "prefixHash": "7a9cac0f1e17d2904152b04479b45764a0834dff75c3426db1e90333f2785001"
           }
         ],
+        "recoveryEvents": 0,
         "receiptApplication": "individual_source_only"
       },
       "runtimeAdmissionsActivated": 0,
-      "scoreQualification": "Provisional on these exact reviewed actions only."
+      "scoreQualification": "All actions of the cited individual L1 receipt. Field proposals only.",
+      "reviewNote": "series-10/MIND-full-a60842f2.md"
     },
     {
       "game": "PORT",
@@ -1778,22 +1870,22 @@
       "game": "ZIPP",
       "totalActions": 101,
       "levels": 6,
-      "reviewedActions": 42,
-      "reviewedFields": 126,
-      "score": 3.5,
-      "reviewFile": "series-07/ZIPP-review-f12a6fb9.json.gz",
+      "reviewedActions": 101,
+      "reviewedFields": 303,
+      "score": 4,
+      "reviewFile": "series-11/ZIPP-native-review-6568ecba.json.gz",
       "eligibleWhyCheckObserved": [
-        31,
-        41,
+        100,
+        100,
         0
       ],
-      "sourceSha": "f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def",
-      "runId": "48479074026",
+      "sourceSha": "6568ecba126890753873a2e692d428cbcb946483",
+      "runId": "48553431672",
       "historicalF": false,
-      "completeTextReview": false,
+      "completeTextReview": true,
       "native": {
         "game": "ZIPP",
-        "sourceSha": "f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def",
+        "sourceSha": "6568ecba126890753873a2e692d428cbcb946483",
         "sourceDirty": false,
         "startLevel": 1,
         "workers": 1,
@@ -1806,55 +1898,56 @@
         "sameEffects": true,
         "sameLevelPrefixes": true,
         "sameBudgets": true,
-        "recoveryEvents": 0,
         "perLevel": [
           {
             "level": 1,
             "won": true,
             "actions": 8,
-            "activeMs": 2510,
+            "activeMs": 1628,
             "prefixHash": "7c92860e00cbd14f4a72df8223947e8fb000259a4aa84526f9908bade20d2dd0"
           },
           {
             "level": 2,
             "won": true,
             "actions": 15,
-            "activeMs": 2641,
+            "activeMs": 1694,
             "prefixHash": "f33dc900368a10c8bf6b9b83b09e72d3feaa4702a603044870b5b687726020d2"
           },
           {
             "level": 3,
             "won": true,
             "actions": 15,
-            "activeMs": 3152,
+            "activeMs": 2072,
             "prefixHash": "0fc3b2b3d1632a2c5fb318ea61f0eb7f0aa0a99d0a3e2efaa1f907300503e8d3"
           },
           {
             "level": 4,
             "won": true,
             "actions": 15,
-            "activeMs": 2939,
+            "activeMs": 1944,
             "prefixHash": "877e7379de7f487efe4d5044d37a3dd759724860ae2d3b894765798bcf208245"
           },
           {
             "level": 5,
             "won": true,
             "actions": 24,
-            "activeMs": 4920,
+            "activeMs": 3218,
             "prefixHash": "f5361df934aec663ecaa506a7dcd5e46aa1a29e59822e5243abb3454f32b3872"
           },
           {
             "level": 6,
             "won": true,
             "actions": 24,
-            "activeMs": 5830,
+            "activeMs": 4123,
             "prefixHash": "8f725af33c34c91c07b8e5142e80682200e882c2c0d2ddc8e3f9bc782c4d5d94"
           }
         ],
+        "recoveryEvents": 0,
         "receiptApplication": "individual_source_only"
       },
       "runtimeAdmissionsActivated": 0,
-      "scoreQualification": "Provisional on these exact reviewed actions only."
+      "scoreQualification": "All actions of the cited individual L1 receipt. Field proposals only.",
+      "reviewNote": "series-11/ZIPP-native-review-6568ecba.md"
     }
   ],
   "qualification": {
@@ -1862,7 +1955,7 @@
     "newRuntimeAdmissions": 0,
     "notASitePublication": true,
     "noMainIntegration": true,
-    "noteScope": "Only explicitly reviewed actions and their retained native source.",
+    "noteScope": "Chronological review by case and repeated variant, with only the cited native source credited. See each matrix for the exact scope.",
     "replayScope": "Seventeen individual native receipts, not a combined campaign on the final code freeze.",
     "viewerChecked": false,
     "sharedIntegrationDeferred": true,
@@ -1874,31 +1967,31 @@
       "GRIL",
       "GARE",
       "PIPE",
+      "CRAF",
+      "GABA",
+      "HANO",
+      "HPDL",
+      "MIND",
       "SERI",
-      "TICT"
+      "TICT",
+      "ZIPP"
     ],
     "partialReviewGames": [
       "AS66",
       "CN04",
-      "CRAF",
       "FOGW",
-      "GABA",
-      "HANO",
-      "HPDL",
       "LS19",
-      "MIND",
       "PORT",
       "S5I5",
       "SC25",
       "SKBN",
       "SS02",
-      "WA30",
-      "ZIPP"
+      "WA30"
     ],
-    "reviewedActions": 1128,
-    "reviewedFields": 3384,
+    "reviewedActions": 1792,
+    "reviewedFields": 5376,
     "totalActions": 3882,
-    "unreviewedActions": 2754,
+    "unreviewedActions": 2090,
     "totalLevels": 136,
     "nativeReplayedGames": 17,
     "nativeReplayedActions": 2734,
@@ -1906,7 +1999,7 @@
     "remainingSharedMissingWhy": 17,
     "filledInitiallyMissingWhy": 111,
     "newRuntimeAdmissions": 0,
-    "playgroundAnchors": 136,
+    "playgroundAnchors": 232,
     "priorityDynamicWhyPresence": {
       "initiallyMissing": 128,
       "newlyProduced": 111,
@@ -1926,35 +2019,17 @@
       "notEditorialAdmission": true
     },
     "editoriallyEligibleFields": {
-      "Why": 491,
-      "Check": 686,
-      "Observed": 15,
-      "total": 1192
+      "Why": 986,
+      "Check": 1358,
+      "Observed": 17,
+      "total": 2361
     },
-    "notAdmittedFields": 2192
+    "notAdmittedFields": 3015
   },
   "sourceAudits": [
     "source-identity-78666b51.json",
     "source-identity-1d433334.json",
     "source-identity-d34b1d49.json"
   ],
-  "nextExactAction": {
-    "lot": {
-      "game": "GABA",
-      "level": 1,
-      "globalActions": "15–47",
-      "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
-      "runId": 48475744479,
-      "replayFirst": false,
-      "method": "Read the existing chronological receipt after the reviewed A1–14, compare Why/Check/Observed independently and extend the score only to that newly read scope."
-    },
-    "shared": {
-      "priority": [
-        "GRIL L6 A40–43",
-        "GARE L5 A39–41",
-        "PIPE L5 A49–51"
-      ],
-      "file": "common-integration.md"
-    }
-  }
+  "nextExactAction": "PORT A26–27, A101–104, S5I5 A194–195 et SC25 A71–77 sur b525faab puis rejouer les trois correctifs privés depuis L1."
 }

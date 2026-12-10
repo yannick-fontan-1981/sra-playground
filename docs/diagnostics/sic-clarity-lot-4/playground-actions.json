@@ -244,12 +244,22 @@
     },
     {
       "game": "CRAF",
-      "sourceSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
-      "runId": 48482958716,
-      "reviewFile": "series-02/CRAF-native-review-78666b51.json.gz",
-      "purpose": "Case vide avant chargement, stock et symbole solide ; consommateur futur encore à relier.",
-      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "sourceSha": "6568ecba126890753873a2e692d428cbcb946483",
+      "runId": 48553431672,
+      "reviewFile": "series-11/CRAF-full-6568ecba.json.gz",
+      "purpose": "Relier la recette au consommateur qui ne dispose pas d’assez d’autres exemplaires.",
+      "numberingEvidence": "series-11/receipt.json",
       "anchors": [
+        {
+          "level": 1,
+          "globalAction": 5,
+          "localAction": 5
+        },
+        {
+          "level": 1,
+          "globalAction": 9,
+          "localAction": 9
+        },
         {
           "level": 2,
           "globalAction": 15,
@@ -266,6 +276,36 @@
           "localAction": 4
         },
         {
+          "level": 3,
+          "globalAction": 27,
+          "localAction": 7
+        },
+        {
+          "level": 4,
+          "globalAction": 45,
+          "localAction": 9
+        },
+        {
+          "level": 4,
+          "globalAction": 48,
+          "localAction": 12
+        },
+        {
+          "level": 5,
+          "globalAction": 60,
+          "localAction": 5
+        },
+        {
+          "level": 5,
+          "globalAction": 72,
+          "localAction": 17
+        },
+        {
+          "level": 6,
+          "globalAction": 84,
+          "localAction": 5
+        },
+        {
           "level": 6,
           "globalAction": 91,
           "localAction": 12
@@ -279,6 +319,11 @@
           "level": 6,
           "globalAction": 99,
           "localAction": 20
+        },
+        {
+          "level": 6,
+          "globalAction": 104,
+          "localAction": 25
         },
         {
           "level": 6,
@@ -343,11 +388,11 @@
     },
     {
       "game": "GABA",
-      "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
-      "runId": 48475744479,
-      "reviewFile": "series-03/review-745d9eb4.json.gz",
-      "purpose": "Apprentissage de rotation, accroche et libération ; seulement les 14 premiers gestes sont relus.",
-      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "sourceSha": "6568ecba126890753873a2e692d428cbcb946483",
+      "runId": 48553431672,
+      "reviewFile": "series-11/GABA-6568ecba.json.gz",
+      "purpose": "Côté de la tuile et du groupe, pivots supplémentaires, prise partielle, détour et dépôt.",
+      "numberingEvidence": "series-11/receipt.json",
       "anchors": [
         {
           "level": 1,
@@ -366,6 +411,11 @@
         },
         {
           "level": 1,
+          "globalAction": 9,
+          "localAction": 9
+        },
+        {
+          "level": 1,
           "globalAction": 10,
           "localAction": 10
         },
@@ -373,21 +423,246 @@
           "level": 1,
           "globalAction": 14,
           "localAction": 14
+        },
+        {
+          "level": 1,
+          "globalAction": 23,
+          "localAction": 23
+        },
+        {
+          "level": 1,
+          "globalAction": 29,
+          "localAction": 29
+        },
+        {
+          "level": 1,
+          "globalAction": 30,
+          "localAction": 30
+        },
+        {
+          "level": 1,
+          "globalAction": 31,
+          "localAction": 31
+        },
+        {
+          "level": 1,
+          "globalAction": 39,
+          "localAction": 39
+        },
+        {
+          "level": 3,
+          "globalAction": 108,
+          "localAction": 24
+        },
+        {
+          "level": 3,
+          "globalAction": 135,
+          "localAction": 51
+        },
+        {
+          "level": 4,
+          "globalAction": 166,
+          "localAction": 15
+        },
+        {
+          "level": 4,
+          "globalAction": 174,
+          "localAction": 23
+        },
+        {
+          "level": 4,
+          "globalAction": 175,
+          "localAction": 24
+        },
+        {
+          "level": 4,
+          "globalAction": 186,
+          "localAction": 35
+        },
+        {
+          "level": 4,
+          "globalAction": 187,
+          "localAction": 36
+        },
+        {
+          "level": 5,
+          "globalAction": 249,
+          "localAction": 10
+        },
+        {
+          "level": 5,
+          "globalAction": 250,
+          "localAction": 11
+        },
+        {
+          "level": 5,
+          "globalAction": 251,
+          "localAction": 12
+        },
+        {
+          "level": 5,
+          "globalAction": 281,
+          "localAction": 42
+        },
+        {
+          "level": 5,
+          "globalAction": 284,
+          "localAction": 45
+        },
+        {
+          "level": 5,
+          "globalAction": 285,
+          "localAction": 46
+        },
+        {
+          "level": 5,
+          "globalAction": 289,
+          "localAction": 50
+        },
+        {
+          "level": 5,
+          "globalAction": 292,
+          "localAction": 53
+        },
+        {
+          "level": 5,
+          "globalAction": 293,
+          "localAction": 54
+        },
+        {
+          "level": 5,
+          "globalAction": 319,
+          "localAction": 80
+        },
+        {
+          "level": 5,
+          "globalAction": 322,
+          "localAction": 83
+        },
+        {
+          "level": 5,
+          "globalAction": 323,
+          "localAction": 84
+        },
+        {
+          "level": 5,
+          "globalAction": 325,
+          "localAction": 86
+        },
+        {
+          "level": 5,
+          "globalAction": 329,
+          "localAction": 90
+        },
+        {
+          "level": 6,
+          "globalAction": 346,
+          "localAction": 1
+        },
+        {
+          "level": 6,
+          "globalAction": 347,
+          "localAction": 2
+        },
+        {
+          "level": 6,
+          "globalAction": 348,
+          "localAction": 3
+        },
+        {
+          "level": 6,
+          "globalAction": 356,
+          "localAction": 11
+        },
+        {
+          "level": 6,
+          "globalAction": 357,
+          "localAction": 12
+        },
+        {
+          "level": 6,
+          "globalAction": 358,
+          "localAction": 13
+        },
+        {
+          "level": 6,
+          "globalAction": 366,
+          "localAction": 21
+        },
+        {
+          "level": 6,
+          "globalAction": 383,
+          "localAction": 38
+        },
+        {
+          "level": 6,
+          "globalAction": 409,
+          "localAction": 64
+        },
+        {
+          "level": 6,
+          "globalAction": 440,
+          "localAction": 95
+        },
+        {
+          "level": 6,
+          "globalAction": 447,
+          "localAction": 102
         }
       ]
     },
     {
       "game": "HANO",
-      "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
-      "runId": 48475744479,
-      "reviewFile": "series-03/review-745d9eb4.json.gz",
-      "purpose": "Accès au support, transfert conservant l’ordre et empilement final ; A47–54 hors revue.",
-      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "sourceSha": "a60842f246499e4317f9eb2f0bb7b9fe8f66c748",
+      "runId": 48552165913,
+      "reviewFile": "series-10/HANO-review-a60842f2.json.gz",
+      "purpose": "Identifier le bon support central et distinguer un appui temporaire du dépôt final.",
+      "numberingEvidence": "series-10/receipt.json",
       "anchors": [
         {
           "level": 1,
           "globalAction": 3,
           "localAction": 3
+        },
+        {
+          "level": 2,
+          "globalAction": 13,
+          "localAction": 7
+        },
+        {
+          "level": 2,
+          "globalAction": 14,
+          "localAction": 8
+        },
+        {
+          "level": 2,
+          "globalAction": 15,
+          "localAction": 9
+        },
+        {
+          "level": 2,
+          "globalAction": 16,
+          "localAction": 10
+        },
+        {
+          "level": 3,
+          "globalAction": 19,
+          "localAction": 3
+        },
+        {
+          "level": 3,
+          "globalAction": 20,
+          "localAction": 4
+        },
+        {
+          "level": 3,
+          "globalAction": 21,
+          "localAction": 5
+        },
+        {
+          "level": 3,
+          "globalAction": 22,
+          "localAction": 6
         },
         {
           "level": 4,
@@ -406,6 +681,36 @@
         },
         {
           "level": 4,
+          "globalAction": 37,
+          "localAction": 7
+        },
+        {
+          "level": 4,
+          "globalAction": 38,
+          "localAction": 8
+        },
+        {
+          "level": 4,
+          "globalAction": 39,
+          "localAction": 9
+        },
+        {
+          "level": 4,
+          "globalAction": 40,
+          "localAction": 10
+        },
+        {
+          "level": 4,
+          "globalAction": 41,
+          "localAction": 11
+        },
+        {
+          "level": 4,
+          "globalAction": 42,
+          "localAction": 12
+        },
+        {
+          "level": 4,
           "globalAction": 44,
           "localAction": 14
         },
@@ -413,6 +718,26 @@
           "level": 4,
           "globalAction": 46,
           "localAction": 16
+        },
+        {
+          "level": 4,
+          "globalAction": 51,
+          "localAction": 21
+        },
+        {
+          "level": 4,
+          "globalAction": 52,
+          "localAction": 22
+        },
+        {
+          "level": 4,
+          "globalAction": 53,
+          "localAction": 23
+        },
+        {
+          "level": 4,
+          "globalAction": 54,
+          "localAction": 24
         },
         {
           "level": 4,
@@ -428,16 +753,26 @@
     },
     {
       "game": "HPDL",
-      "sourceSha": "1bdb93530c95b7e3d682f3fb0fdefb2969759214",
-      "runId": 48479980776,
-      "reviewFile": "series-04/review-1bdb9353.json.gz",
-      "purpose": "Capacité déjà acquise et prochain palier ; couleur immédiate et réglage final.",
-      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "sourceSha": "10fd60d6b8b65ddd8c83035bea7b7991acaba6b0",
+      "runId": 48550738326,
+      "reviewFile": "series-09/HPDL-native-review-10fd60d6.json.gz",
+      "purpose": "Filtre, sortie de recoloration et lancement par Space. Les encres 9 et 10 restent confondues.",
+      "numberingEvidence": "series-09/receipt.json",
       "anchors": [
         {
           "level": 5,
           "globalAction": 26,
           "localAction": 3
+        },
+        {
+          "level": 5,
+          "globalAction": 29,
+          "localAction": 6
+        },
+        {
+          "level": 5,
+          "globalAction": 30,
+          "localAction": 7
         },
         {
           "level": 5,
@@ -448,6 +783,36 @@
           "level": 5,
           "globalAction": 33,
           "localAction": 10
+        },
+        {
+          "level": 6,
+          "globalAction": 39,
+          "localAction": 5
+        },
+        {
+          "level": 6,
+          "globalAction": 40,
+          "localAction": 6
+        },
+        {
+          "level": 6,
+          "globalAction": 44,
+          "localAction": 10
+        },
+        {
+          "level": 6,
+          "globalAction": 45,
+          "localAction": 11
+        },
+        {
+          "level": 6,
+          "globalAction": 52,
+          "localAction": 18
+        },
+        {
+          "level": 6,
+          "globalAction": 53,
+          "localAction": 19
         },
         {
           "level": 6,
@@ -498,12 +863,72 @@
     },
     {
       "game": "MIND",
-      "sourceSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
-      "runId": 48482958716,
-      "reviewFile": "series-04/78666b51/review-78666b51.json.gz",
-      "purpose": "A69 est un témoin hors note ; A75 le cite, A81 utilise le retour de A75. Minimisation limitée aux essais comparés.",
-      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "sourceSha": "a60842f246499e4317f9eb2f0bb7b9fe8f66c748",
+      "runId": 48552165913,
+      "reviewFile": "series-10/MIND-full-a60842f2.json.gz",
+      "purpose": "Une règle au premier essai, puis les réponses distinctes de toutes les règles compatibles.",
+      "numberingEvidence": "series-10/receipt.json",
       "anchors": [
+        {
+          "level": 1,
+          "globalAction": 4,
+          "localAction": 4
+        },
+        {
+          "level": 2,
+          "globalAction": 9,
+          "localAction": 1
+        },
+        {
+          "level": 2,
+          "globalAction": 10,
+          "localAction": 2
+        },
+        {
+          "level": 2,
+          "globalAction": 11,
+          "localAction": 3
+        },
+        {
+          "level": 2,
+          "globalAction": 12,
+          "localAction": 4
+        },
+        {
+          "level": 2,
+          "globalAction": 13,
+          "localAction": 5
+        },
+        {
+          "level": 3,
+          "globalAction": 27,
+          "localAction": 11
+        },
+        {
+          "level": 4,
+          "globalAction": 32,
+          "localAction": 1
+        },
+        {
+          "level": 4,
+          "globalAction": 36,
+          "localAction": 5
+        },
+        {
+          "level": 4,
+          "globalAction": 37,
+          "localAction": 6
+        },
+        {
+          "level": 4,
+          "globalAction": 39,
+          "localAction": 8
+        },
+        {
+          "level": 4,
+          "globalAction": 40,
+          "localAction": 9
+        },
         {
           "level": 5,
           "globalAction": 69,
@@ -868,12 +1293,47 @@
     },
     {
       "game": "ZIPP",
-      "sourceSha": "f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def",
-      "runId": 48479074026,
-      "reviewFile": "series-07/ZIPP-review-f12a6fb9.json.gz",
-      "purpose": "Préserver l’accès aux cellules restantes, éviter une fin prématurée et constater les nouveaux liens.",
-      "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
+      "sourceSha": "6568ecba126890753873a2e692d428cbcb946483",
+      "runId": 48553431672,
+      "reviewFile": "series-11/ZIPP-native-review-6568ecba.json.gz",
+      "purpose": "Connexion imposée au tour antérieur, voisin exclu et limites de la première route complète.",
+      "numberingEvidence": "series-11/receipt.json",
       "anchors": [
+        {
+          "level": 1,
+          "globalAction": 1,
+          "localAction": 1
+        },
+        {
+          "level": 2,
+          "globalAction": 10,
+          "localAction": 2
+        },
+        {
+          "level": 2,
+          "globalAction": 13,
+          "localAction": 5
+        },
+        {
+          "level": 3,
+          "globalAction": 24,
+          "localAction": 1
+        },
+        {
+          "level": 3,
+          "globalAction": 25,
+          "localAction": 2
+        },
+        {
+          "level": 5,
+          "globalAction": 54,
+          "localAction": 1
+        },
+        {
+          "level": 5,
+          "globalAction": 68,
+          "localAction": 15
+        },
         {
           "level": 5,
           "globalAction": 69,
@@ -883,6 +1343,26 @@
           "level": 6,
           "globalAction": 78,
           "localAction": 1
+        },
+        {
+          "level": 6,
+          "globalAction": 79,
+          "localAction": 2
+        },
+        {
+          "level": 6,
+          "globalAction": 80,
+          "localAction": 3
+        },
+        {
+          "level": 6,
+          "globalAction": 81,
+          "localAction": 4
+        },
+        {
+          "level": 6,
+          "globalAction": 82,
+          "localAction": 5
         },
         {
           "level": 6,

@@ -1,85 +1,210 @@
-# Lot 4 — actions exactes à ouvrir dans Playground
+# Actions à ouvrir dans Playground — lot 4
 
-Utiliser la version de la branche du lot, ou la version commune après intégration. Démarrer SIC depuis le niveau 1 : les apprentissages précédents font partie des preuves. Ouvrir ensuite les entrées de **Resolution Summary** indiquées ci-dessous. Le site publié n’a pas été mis à jour par ce lot.
+Lancer SIC depuis le niveau 1 pour retrouver ses observations antérieures. Dans **Resolution Summary**, A désigne le rang global depuis L1 et le rang local repart à 1 à chaque niveau. Les chiffres de chaque ligne proviennent de la source individuelle de la revue. Les matrices montrent les propositions éditoriales. Le site public et le registre commun sont inchangés.
 
-**A** désigne l’action globale depuis L1 ; **local** désigne son rang dans le niveau. Les rangs viennent des reçus natifs cités. Une nouvelle grille n’est pas nécessairement un nouveau niveau officiel. Le [JSON associé](playground-actions.json) conserve les sources ; les matrices de [l’index](review-index.json) portent les textes, faits et références.
+[Repères détaillés](playground-actions.json) · [Index des revues](review-index.json)
 
-## Priorités
+## GRIL
 
-| Jeu et niveau | Actions à ouvrir | Point à suivre |
+Contour de sélection, puis comparaison des catalogues, déplacement immédiat et vue projetée. [Revue](gril/review-2c1678a3.json.gz) · [Run 2c1678a3](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48470656875)
+
+| Niveau | Actions globales A | Rangs locaux |
 |---|---|---|
-| GRIL L6 | A40 (local 1), A41 (local 2), A42 (local 3), A43 (local 4), A48 (local 9), A49 (local 10), A57 (local 18), A60 (local 21), A63 (local 24), A64 (local 25), A74 (local 35) | Contour de sélection, puis comparaison des catalogues ; déplacement immédiat et vue projetée. |
-| GARE L4 | A22 (local 4), A23 (local 5), A25 (local 7), A26 (local 8), A27 (local 9) | Première réception avant que le même train reparte ; horizon intermédiaire distinct du remplissage final. |
-| GARE L5 | A39 (local 5), A41 (local 7), A44 (local 10), A47 (local 13), A48 (local 14), A50 (local 16) | Première réception avant que le même train reparte ; horizon intermédiaire distinct du remplissage final. |
-| GARE L6 | A52 (local 2), A54 (local 4), A56 (local 6) | Première réception avant que le même train reparte ; horizon intermédiaire distinct du remplissage final. |
-| PIPE L3 | A13 (local 1), A14 (local 2) | Sens de rotation inconnu, témoin antérieur et raccordement confirmé dans la frame gagnante. |
-| PIPE L5 | A49 (local 8), A50 (local 9), A51 (local 10) | Sens de rotation inconnu, témoin antérieur et raccordement confirmé dans la frame gagnante. |
-| PIPE L6 | A84 (local 24) | Sens de rotation inconnu, témoin antérieur et raccordement confirmé dans la frame gagnante. |
+| L6 | 40–43, 48–49, 57, 60, 63–64, 74 | 1–4, 9–10, 18, 21, 24–25, 35 |
 
-## Autres jeux du lot
+## GARE
 
-| Jeu et niveau | Actions à ouvrir | Point à suivre |
+Première réception avant que le même train reparte, horizon intermédiaire distinct du remplissage final. [Revue](gare/review-ed3accf7.json) · [Run ed3accf7](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48471529024)
+
+| Niveau | Actions globales A | Rangs locaux |
 |---|---|---|
-| AS66 L3 | A14 (local 1) | Pièces couplées, place libérée et passage terminal ; historique F. |
-| AS66 L9 | A147 (local 1), A161 (local 15) | Pièces couplées, place libérée et passage terminal ; historique F. |
-| CN04 L1 | A7 (local 7) | Témoin de rotation et repère actuel du contrôle avant/après sélection. |
-| CN04 L6 | A202 (local 11), A203 (local 12), A240 (local 49) | Témoin de rotation et repère actuel du contrôle avant/après sélection. |
-| CRAF L2 | A15 (local 6), A17 (local 8) | Case vide avant chargement, stock et symbole solide ; consommateur futur encore à relier. |
-| CRAF L3 | A24 (local 4) | Case vide avant chargement, stock et symbole solide ; consommateur futur encore à relier. |
-| CRAF L6 | A91 (local 12), A94 (local 15), A99 (local 20), A106 (local 27) | Case vide avant chargement, stock et symbole solide ; consommateur futur encore à relier. |
-| FOGW L1 | A1 (local 1), A4 (local 4), A9 (local 9), A11 (local 11) | Tester les directions encore non mesurées et localiser le porteur cyan ainsi que le support bleu. |
-| FOGW L4 | A48 (local 5), A69 (local 26), A70 (local 27), A72 (local 29) | Relier le retour au départ et l’attente à la reprise ; après A69, identifier le porteur devenu blanc à A70–72. |
-| GABA L1 | A1 (local 1), A2 (local 2), A6 (local 6), A10 (local 10), A14 (local 14) | Apprentissage de rotation, accroche et libération ; seulement les 14 premiers gestes sont relus. |
-| HANO L1 | A3 (local 3) | Accès au support, transfert conservant l’ordre et empilement final ; A47–54 hors revue. |
-| HANO L4 | A31 (local 1), A32 (local 2), A33 (local 3), A44 (local 14), A46 (local 16), A55 (local 25), A60 (local 30) | Accès au support, transfert conservant l’ordre et empilement final ; A47–54 hors revue. |
-| HPDL L5 | A26 (local 3), A32 (local 9), A33 (local 10) | Capacité déjà acquise et prochain palier ; couleur immédiate et réglage final. |
-| HPDL L6 | A54 (local 20) | Capacité déjà acquise et prochain palier ; couleur immédiate et réglage final. |
-| LS19 L8 | A315 (local 37), A317 (local 39), A320 (local 42), A322 (local 44), A324 (local 46), A325 (local 47) | Réserve, ravitaillement et contacts préservant la sortie ; historique F. |
-| MIND L5 | A69 (local 18) | A69 est un témoin hors note ; A75 le cite, A81 utilise le retour de A75. Minimisation limitée aux essais comparés. |
-| MIND L6 | A70 (local 1), A75 (local 6), A76 (local 7), A81 (local 12), A93 (local 24) | A69 est un témoin hors note ; A75 le cite, A81 utilise le retour de A75. Minimisation limitée aux essais comparés. |
-| PORT L6 | A104 (local 6), A105 (local 7), A110 (local 12), A111 (local 13), A114 (local 16), A116 (local 18) | Nouvelle paire, franchissements et sortie pendant une animation non stable. |
-| S5I5 L5 | A124 (local 6), A125 (local 7), A144 (local 26), A145 (local 27), A146 (local 28) | Hypothèses de rotation et comparaison de la même barre bleue avec marqueur fixe. |
-| S5I5 L6 | A147 (local 1) | Hypothèses de rotation et comparaison de la même barre bleue avec marqueur fixe. |
-| S5I5 L8 | A218 (local 2) | Hypothèses de rotation et comparaison de la même barre bleue avec marqueur fixe. |
-| SC25 L4 | A39 (local 5), A50 (local 16) | Exemple, tir, ouverture, recharge après contact et incertitude terminale. |
-| SC25 L6 | A111 (local 5), A116 (local 10), A122 (local 16), A123 (local 17), A139 (local 33), A140 (local 34), A152 (local 46), A153 (local 47) | Exemple, tir, ouverture, recharge après contact et incertitude terminale. |
-| SERI L5 | A18 (local 2) | Carte de référence, périodes, sens et dernière victoire issue d’un sondage. |
-| SERI L6 | A29 (local 9), A54 (local 34) | Carte de référence, périodes, sens et dernière victoire issue d’un sondage. |
-| SKBN L5 | A89 (local 20), A90 (local 21) | Marche de préparation puis poussée vers une destination ; historique F. |
-| SKBN L6 | A91 (local 1), A109 (local 19) | Marche de préparation puis poussée vers une destination ; historique F. |
-| SS02 L5 | A227 (local 41), A243 (local 57), A252 (local 66) | Poussée projetée au-delà du préfixe engagé, réalisation puis barrière ouverte ; historique F. |
-| SS02 L8 | A525 (local 63) | Poussée projetée au-delà du préfixe engagé, réalisation puis barrière ouverte ; historique F. |
-| TICT L2 | A6 (local 3) | Départage d’ex æquo, nouvelle grille et diagonale terminale à nommer. |
-| TICT L6 | A48 (local 4), A49 (local 5), A58 (local 14) | Départage d’ex æquo, nouvelle grille et diagonale terminale à nommer. |
-| WA30 L9 | A553 (local 6), A556 (local 9), A557 (local 10), A558 (local 11), A559 (local 12), A575 (local 28), A586 (local 39), A595 (local 48), A596 (local 49), A609 (local 62), A612 (local 65), A613 (local 66) | Transfert et contact prévu ; position devant démontrée ; réfutation localisée à la cellule et au bord retenus ; réserve ancienne décrite comme ancienne. |
-| ZIPP L5 | A69 (local 16) | Préserver l’accès aux cellules restantes, éviter une fin prématurée et constater les nouveaux liens. |
-| ZIPP L6 | A78 (local 1), A83 (local 6), A101 (local 24) | Préserver l’accès aux cellules restantes, éviter une fin prématurée et constater les nouveaux liens. |
+| L4 | 22–23, 25–27 | 4–5, 7–9 |
+| L5 | 39, 41, 44, 47–48, 50 | 5, 7, 10, 13–14, 16 |
+| L6 | 52, 54, 56 | 2, 4, 6 |
 
-## Contrôle du lecteur
+## PIPE
 
-Lire Why comme la raison disponible avant le geste, Check comme la vérification attendue, puis Observed comme le retour mesuré. Ouvrir le témoin antérieur quand le choix dépend d’une mesure déjà acquise. Les trois verdicts restent séparés : un Why éligible ne blanchit pas un Observed qui perd un fait utile.
+Sens de rotation inconnu, témoin antérieur et raccordement confirmé dans la frame gagnante. [Revue](pipe/review-822f7bb7.json.gz) · [Run 822f7bb7](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48469574987)
 
-Les inspections effectuées portent sur les images natives. La vérification de l’interface finale de Playground, des couleurs de texte et des liens est réservée au rapprochement commun. Aucun contrôle de ce rendu final n’est revendiqué ici.
+| Niveau | Actions globales A | Rangs locaux |
+|---|---|---|
+| L3 | 13–14 | 1–2 |
+| L5 | 49–51 | 8–10 |
+| L6 | 84 | 24 |
 
-## Sources
-- GRIL : `2c1678a3163b142d6ca0745f90e015c555adef61`, [run 48470656875](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48470656875).
-- GARE : `ed3accf70678e8e32a7cafe601a9e7b56dbef820`, [run 48471529024](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48471529024).
-- PIPE : `822f7bb72ed008baf0704e9d6761283b1546147c`, [run 48469574987](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48469574987).
-- AS66 : `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, [run 48395000648](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648).
-- CN04 : `1bdb93530c95b7e3d682f3fb0fdefb2969759214`, [run 48479980776](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479980776).
-- CRAF : `78666b5195d8e41e6f8d094ecdf0677781bf1d03`, [run 48482958716](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48482958716).
-- FOGW : `d2bb9230ca263f06a019e71bf52acae5dee4c097`, [run 48481898597](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48481898597).
-- GABA : `745d9eb4618e91b1188c01d86f503f8eb59ace42`, [run 48475744479](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48475744479).
-- HANO : `745d9eb4618e91b1188c01d86f503f8eb59ace42`, [run 48475744479](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48475744479).
-- HPDL : `1bdb93530c95b7e3d682f3fb0fdefb2969759214`, [run 48479980776](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479980776).
-- LS19 : `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, [run 48395000648](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648).
-- MIND : `78666b5195d8e41e6f8d094ecdf0677781bf1d03`, [run 48482958716](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48482958716).
-- PORT : `b525faabad37ac45a63c6fc51a8fb4ca7983f799`, [run 48479717980](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479717980).
-- S5I5 : `b525faabad37ac45a63c6fc51a8fb4ca7983f799`, [run 48479717980](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479717980).
-- SC25 : `b525faabad37ac45a63c6fc51a8fb4ca7983f799`, [run 48479717980](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479717980).
-- SERI : `57a94cee059e66d9b3ff5651528bef8e57ebbb93`, [run 48478834894](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48478834894).
-- SKBN : `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, [run 48395000648](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648).
-- SS02 : `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, [run 48395000648](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648).
-- TICT : `f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def`, [run 48479074026](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479074026).
-- WA30 : `d34b1d497de7a9d7ef388d6a1b864c5b6aaaa1da`, [run 48493388728](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48493388728).
-- ZIPP : `f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def`, [run 48479074026](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479074026).
+## AS66
+
+Pièces couplées, place libérée et passage terminal, historique F. [Revue](series-02/AS66-field-review-F.json) · [Run 4f9d2632](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648)
+
+| Niveau | Actions globales A | Rangs locaux |
+|---|---|---|
+| L3 | 14 | 1 |
+| L9 | 147, 161 | 1, 15 |
+
+## CN04
+
+Témoin de rotation et repère actuel du contrôle avant/après sélection. [Revue](series-02/CN04-native-review-1bdb9353.json.gz) · [Run 1bdb9353](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479980776)
+
+| Niveau | Actions globales A | Rangs locaux |
+|---|---|---|
+| L1 | 7 | 7 |
+| L6 | 202–203, 240 | 11–12, 49 |
+
+## CRAF
+
+Relier la recette au consommateur qui ne dispose pas d’assez d’autres exemplaires. [Revue](series-11/CRAF-full-6568ecba.md) · [Run 6568ecba](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48553431672)
+
+| Niveau | Actions globales A | Rangs locaux |
+|---|---|---|
+| L1 | 5, 9 | 5, 9 |
+| L2 | 15, 17 | 6, 8 |
+| L3 | 24, 27 | 4, 7 |
+| L4 | 45, 48 | 9, 12 |
+| L5 | 60, 72 | 5, 17 |
+| L6 | 84, 91, 94, 99, 104, 106 | 5, 12, 15, 20, 25, 27 |
+
+## FOGW
+
+Directions non mesurées, support bleu et suivi de la couleur actuelle du porteur. [Revue](series-03/d2bb9230/review-d2bb9230.json.gz) · [Run d2bb9230](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48481898597)
+
+| Niveau | Actions globales A | Rangs locaux |
+|---|---|---|
+| L1 | 1, 4, 9, 11 | 1, 4, 9, 11 |
+| L4 | 48, 69–70, 72 | 5, 26–27, 29 |
+
+## GABA
+
+Côté de la tuile et du groupe, pivots supplémentaires, prise partielle, détour et dépôt. [Revue](series-11/GABA-6568ecba.md) · [Run 6568ecba](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48553431672)
+
+| Niveau | Actions globales A | Rangs locaux |
+|---|---|---|
+| L1 | 1–2, 6, 9–10, 14, 23, 29–31, 39 | 1–2, 6, 9–10, 14, 23, 29–31, 39 |
+| L3 | 108, 135 | 24, 51 |
+| L4 | 166, 174–175, 186–187 | 15, 23–24, 35–36 |
+| L5 | 249–251, 281, 284–285, 289, 292–293, 319, 322–323, 325, 329 | 10–12, 42, 45–46, 50, 53–54, 80, 83–84, 86, 90 |
+| L6 | 346–348, 356–358, 366, 383, 409, 440, 447 | 1–3, 11–13, 21, 38, 64, 95, 102 |
+
+## HANO
+
+Identifier le bon support central et distinguer un appui temporaire du dépôt final. [Revue](series-10/HANO-review-a60842f2.md) · [Run a60842f2](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48552165913)
+
+| Niveau | Actions globales A | Rangs locaux |
+|---|---|---|
+| L1 | 3 | 3 |
+| L2 | 13–16 | 7–10 |
+| L3 | 19–22 | 3–6 |
+| L4 | 31–33, 37–42, 44, 46, 51–55, 60 | 1–3, 7–12, 14, 16, 21–25, 30 |
+
+## HPDL
+
+Filtre, sortie de recoloration et lancement par Space. Les encres 9 et 10 restent confondues. [Revue](series-09/HPDL-native-review-10fd60d6.md) · [Run 10fd60d6](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550738326)
+
+| Niveau | Actions globales A | Rangs locaux |
+|---|---|---|
+| L5 | 26, 29–30, 32–33 | 3, 6–7, 9–10 |
+| L6 | 39–40, 44–45, 52–54 | 5–6, 10–11, 18–20 |
+
+## LS19
+
+Réserve, ravitaillement et contacts préservant la sortie, historique F. [Revue](series-04/LS19-field-review-F.json) · [Run 4f9d2632](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648)
+
+| Niveau | Actions globales A | Rangs locaux |
+|---|---|---|
+| L8 | 315, 317, 320, 322, 324–325 | 37, 39, 42, 44, 46–47 |
+
+## MIND
+
+Une règle au premier essai, puis les réponses distinctes de toutes les règles compatibles. [Revue](series-10/MIND-full-a60842f2.md) · [Run a60842f2](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48552165913)
+
+| Niveau | Actions globales A | Rangs locaux |
+|---|---|---|
+| L1 | 4 | 4 |
+| L2 | 9–13 | 1–5 |
+| L3 | 27 | 11 |
+| L4 | 32, 36–37, 39–40 | 1, 5–6, 8–9 |
+| L5 | 69 | 18 |
+| L6 | 70, 75–76, 81, 93 | 1, 6–7, 12, 24 |
+
+## PORT
+
+Nouvelle paire, franchissements et sortie pendant une animation non stable. [Revue](PORT-review-b525faab.json.gz) · [Run b525faab](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479717980)
+
+| Niveau | Actions globales A | Rangs locaux |
+|---|---|---|
+| L6 | 104–105, 110–111, 114, 116 | 6–7, 12–13, 16, 18 |
+
+## S5I5
+
+Hypothèses de rotation et comparaison de la même barre bleue avec marqueur fixe. [Revue](S5I5-review-b525faab.json.gz) · [Run b525faab](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479717980)
+
+| Niveau | Actions globales A | Rangs locaux |
+|---|---|---|
+| L5 | 124–125, 144–146 | 6–7, 26–28 |
+| L6 | 147 | 1 |
+| L8 | 218 | 2 |
+
+## SC25
+
+Exemple, tir, ouverture, recharge après contact et incertitude terminale. [Revue](SC25-review-b525faab.json.gz) · [Run b525faab](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479717980)
+
+| Niveau | Actions globales A | Rangs locaux |
+|---|---|---|
+| L4 | 39, 50 | 5, 16 |
+| L6 | 111, 116, 122–123, 139–140, 152–153 | 5, 10, 16–17, 33–34, 46–47 |
+
+## SERI
+
+Carte de référence, périodes, sens et dernière victoire issue d’un sondage. [Revue](series-06/SERI-review-57a94cee.json.gz) · [Run 57a94cee](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48478834894)
+
+| Niveau | Actions globales A | Rangs locaux |
+|---|---|---|
+| L5 | 18 | 2 |
+| L6 | 29, 54 | 9, 34 |
+
+## SKBN
+
+Marche de préparation puis poussée vers une destination, historique F. [Revue](series-06/SKBN-review.json.gz) · [Run 4f9d2632](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648)
+
+| Niveau | Actions globales A | Rangs locaux |
+|---|---|---|
+| L5 | 89–90 | 20–21 |
+| L6 | 91, 109 | 1, 19 |
+
+## SS02
+
+Poussée projetée au-delà du préfixe engagé, réalisation puis barrière ouverte, historique F. [Revue](series-06/SS02-review.json.gz) · [Run 4f9d2632](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648)
+
+| Niveau | Actions globales A | Rangs locaux |
+|---|---|---|
+| L5 | 227, 243, 252 | 41, 57, 66 |
+| L8 | 525 | 63 |
+
+## TICT
+
+Départage d’ex æquo, nouvelle grille et diagonale terminale à nommer. [Revue](series-07/TICT-review-f12a6fb9.json.gz) · [Run f12a6fb9](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479074026)
+
+| Niveau | Actions globales A | Rangs locaux |
+|---|---|---|
+| L2 | 6 | 3 |
+| L6 | 48–49, 58 | 4–5, 14 |
+
+## WA30
+
+Transfert et contact prévu, relation devant démontrée par pose+face=cible, puis retour de réfutation à la cellule et au bord retenus, réserve ancienne décrite comme ancienne. [Revue](series-07/WA30-native-review-d34b1d49.json.gz) · [Run d34b1d49](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48493388728)
+
+| Niveau | Actions globales A | Rangs locaux |
+|---|---|---|
+| L9 | 553, 556–559, 575, 586, 595–596, 609, 612–613 | 6, 9–12, 28, 39, 48–49, 62, 65–66 |
+
+## ZIPP
+
+Connexion imposée au tour antérieur, voisin exclu et limites de la première route complète. [Revue](series-11/ZIPP-native-review-6568ecba.md) · [Run 6568ecba](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48553431672)
+
+| Niveau | Actions globales A | Rangs locaux |
+|---|---|---|
+| L1 | 1 | 1 |
+| L2 | 10, 13 | 2, 5 |
+| L3 | 24–25 | 1–2 |
+| L5 | 54, 68–69 | 1, 15–16 |
+| L6 | 78–83, 101 | 1–6, 24 |
+
