@@ -24,7 +24,7 @@ function subject(value: ReflectedSubject | null): Term {
   if (!value) return noun('contributor', { modifier: 'selected' });
   return value.kind === 'piece' ? noun('piece', { ink: value.color, location: at(value.point) })
     : noun('line', { modifier: value.kind === 'horizontal_axis' ? 'horizontal' : 'vertical',
-      of: noun('reflection'), location: at(value.point) });
+      of: noun('reflection', { article: undefined }), location: at(value.point) });
 }
 
 /** The selected native reflection family supplies these display facts. This
@@ -79,9 +79,9 @@ export function reflectedPlacementChoice(f: ReflectionChoiceFacts, d: Reflection
       instrument: f.orthogonal ? noun('order', { modifier: 'observed' }) : noun('priority', { of: noun('role', { of: selected }) }),
     })] : [];
     why = sentences(...required, observedBasis, position, result, ...sample, ...priority);
-    const fixed = d.selected?.kind === 'piece' ? noun('line', { of: noun('reflection'), plural: true }) : pieces;
+    const fixed = d.selected?.kind === 'piece' ? noun('line', { of: noun('reflection', { article: undefined }), plural: true }) : pieces;
     expected = sentences(check(relate('and', action('reach', { subject: selected, object: at(d.projected.point) }),
-      action('stay', { subject: fixed, manner: 'in place' }))), check(coverage), ...sample.map(clause => check(clause)));
+      action('stay', { subject: fixed, manner: 'in place' }))), coverage, ...sample);
   }
   return choiceRationale('reflection_detail.' + criterion, why, { ...f, display: d }, evidence,
     { goal: action('cover', { object: count('cell', f.total, f.total, 'marked'), instrument: cover }), expected });

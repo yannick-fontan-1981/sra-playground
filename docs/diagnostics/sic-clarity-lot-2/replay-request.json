@@ -10,5 +10,12 @@
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
-  "notes": "Existing F receipts and sampled reviews reread. Three family-specific producer changes; original budgets and native chronological harness. No automatic admission or rating."
+  "notes": "Existing F receipts and sampled reviews reread. Three family-specific producer changes; original budgets and native chronological harness. No automatic admission or rating.",
+  "revision": 2,
+  "previousRun": {
+    "sourceSha": "ce67dbad2d9f54e363e9f7b60c12e9c20cfc284c",
+    "runId": 48467884509,
+    "conclusion": "failed_before_replay",
+    "reason": "AR25 reflection article in two rendered-string counterexamples"
+  }
 }

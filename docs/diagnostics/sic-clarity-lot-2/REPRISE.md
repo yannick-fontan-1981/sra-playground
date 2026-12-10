@@ -78,3 +78,10 @@ Les reçus F et notes existantes ont été relus avant ces changements. Attendus
 - BP35 : distinguer l'ouverture haute de la sortie encore inconnue ; nommer le support et l'arrêt attendus, comparer les profondeurs seulement quand la relation numérique est vraie. Ne pas prétendre disposer d'un ancien témoin de propagation non conservé.
 - CATL : conserver le prédicat, ses sous-conditions, leurs valeurs et la correspondance vrai/faux vers la couleur du label. Comparer le compteur avant/après dans Check ; rester dans la grammaire publiée.
 - Prochaine action exacte : lire le run ciblé déclenché par ce changement de `replay-request.json`, source du commit de cette série. En cas d'échec, exploiter son reçu avant de relancer. Après succès, relire les 700 actions dans l'ordre et lier chaque champ à sa preuve ; aucun blanc ou score n'est déduit du rejeu.
+
+
+### Correction de contrôle avant le rejeu de la série 2
+
+- `ce67dbad2d9f54e363e9f7b60c12e9c20cfc284c`, run `48467884509` : typecheck réussi, deux assertions de rendu AR25 échouées (`line of the reflection`). Aucun des trois jeux n'a été rejoué dans ce run. Journaux conservés dans l'artefact `16365290835`.
+- Le producteur AR25 construit désormais `line of reflection` et évite l'imbrication `Check whether … should cover`. Les six contre-exemples AR25 passent localement avec la grammaire publiée.
+- Le nouveau changement de demande relance uniquement AR25, BP35 et CATL. Lire ce run avant toute autre relance.
