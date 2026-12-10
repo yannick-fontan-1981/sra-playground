@@ -223,7 +223,7 @@ type Modifier = 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower 
   | 'small' | 'large' | 'unused' | 'farther' | 'best' | 'fewest' | 'settled' | 'indicated' | 'targeted' | 'most' | 'tied'
   | 'earliest' | 'unmarked' | 'visited' | 'returned' | 'unexpected';
 export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 'these' | 'each' | 'its' | 'their' | 'no'; modifier?: Modifier; plural?: true; ink?: number; of?: Term; with?: Term; containing?: Term; location?: Term;
-    rankFromLeft?: number; contrast?: true | 'swatch'; relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' }; evidenceActionRef?: string }
+    numberLabel?: number; widthPixels?: number; rankFromLeft?: number; contrast?: true | 'swatch'; relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' }; evidenceActionRef?: string }
   | { kind: 'color'; ink: number; contrast?: true | 'swatch' }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
   | { kind: 'reference'; unit: 'turn' | 'receiver' | 'level' | 'frame' | 'action' | 'step'; index: number }
@@ -331,7 +331,7 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
       const quantifier = value.modifier === 'both' || value.modifier === 'all';
       const earlyModifier = quantifier || (value.contrast && ['visible','controlled','leftmost','rightmost'].includes(value.modifier??'')) || value.modifier === 'brightest' || value.modifier === 'selected'
         || value.modifier === 'larger' || value.modifier === 'smaller' || value.modifier === 'largest' || value.modifier === 'smallest';
-      const body = [value.rankFromLeft && rankWord(value.rankFromLeft), earlyModifier ? value.modifier : undefined, ink, earlyModifier ? undefined : value.modifier,
+      const body = [value.widthPixels && value.widthPixels+'-pixel-wide', value.rankFromLeft && rankWord(value.rankFromLeft), earlyModifier ? value.modifier : undefined, ink, earlyModifier ? undefined : value.modifier,
         value.plural || quantifier ? pluralNoun(value.head) : nouns[value.head]].filter(Boolean).join(' ');
       const article = value.article === 'a' && /^[aeiou]/i.test(body) && !/^unique\b/i.test(body) ? 'an' : value.article;
       const relative = value.relativeTo;
@@ -344,7 +344,7 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
           : !relative.dy ? (Math.abs(relative.dx) === 1 ? 'directly ' : '') + axis(relative.dx, horizontal)
             : axis(relative.dy, vertical) + ' and ' + axis(relative.dx, horizontal)) + ' ' + renderTerm(relative.anchor, palette);
       })();
-      return [quantifier ? undefined : article, body, value.rankFromLeft && 'from the left', value.of && `of ${renderTerm(value.of, palette)}`, value.with && `with ${renderTerm(value.with, palette)}`, value.containing && `containing ${renderTerm(value.containing, palette)}`, value.location && 'at ' + renderTerm(value.location, palette), position].filter(Boolean).join(' ');
+      return [quantifier || value.numberLabel ? undefined : article, body, value.numberLabel, value.rankFromLeft && 'from the left', value.of && `of ${renderTerm(value.of, palette)}`, value.with && `with ${renderTerm(value.with, palette)}`, value.containing && `containing ${renderTerm(value.containing, palette)}`, value.location && 'at ' + renderTerm(value.location, palette), position].filter(Boolean).join(' ');
     }
   }
 }
@@ -438,6 +438,8 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
       case 'color': return finite(t.ink);
       case 'noun': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head)
         && (t.article === undefined || ['the', 'a', 'this', 'these', 'each', 'its', 'their', 'no'].includes(String(t.article)))
+        && (t.numberLabel === undefined || Number.isSafeInteger(t.numberLabel) && Number(t.numberLabel)>0 && t.rankFromLeft===undefined)
+        && (t.widthPixels === undefined || Number.isSafeInteger(t.widthPixels) && Number(t.widthPixels)>0)
         && (t.rankFromLeft === undefined || Number.isSafeInteger(t.rankFromLeft) && Number(t.rankFromLeft)>0)
         && (t.evidenceActionRef === undefined || typeof t.evidenceActionRef === 'string' && (!validActionEvidence || validActionEvidence(t.evidenceActionRef)))
         && (t.ink === undefined || finite(t.ink)) && (t.of === undefined || term(t.of, n + 1))

@@ -32,7 +32,11 @@ export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: re
   let criterion: string;
   if (facts.value === null) {
     criterion = facts.knownSubmission ? 'feedback.reuse_submission' : 'feedback.test_only_submission_control';
-    clauses.push(action('occupy', { subject: count('tile', facts.prefix.length, facts.prefix.length), object: count('slot', facts.slots, facts.slots) }));
+    const complete = facts.prefix.length === facts.slots && facts.slots > 0;
+    const filled = complete && facts.knownSubmission
+      ? noun('sequence',{of:termList(...facts.prefix.map(ink=>({kind:'color' as const,ink})))})
+      : count('tile', facts.prefix.length, facts.prefix.length);
+    clauses.push(action('occupy', { subject: filled, object: count('slot', facts.slots, facts.slots) }));
     const witness = facts.submissionEvidence;
     const supported = facts.knownSubmission && witness?.command === facts.command && witness.beforeRef !== witness.afterRef
       && witness.values.length > 0 && evidence.includes(witness.beforeRef) && evidence.includes(witness.afterRef);

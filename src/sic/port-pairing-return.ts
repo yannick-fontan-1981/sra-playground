@@ -1,6 +1,7 @@
+import type { GeometryControl } from './port-geometry-control.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import { PointSet, pointKey, type Point } from '../logos-engine/v6-point-set.ts';
-import { compatiblePorts, placedPorts, portAgreement, type PortModel, type PortPose } from '../logos-engine/v6-port-assembly.ts';
+import { compatiblePorts, placedPorts, portAgreement, portCells, portNeighbors, portView, type PortModel, type PortPose } from '../logos-engine/v6-port-assembly.ts';
 import { portPairingLandmarks } from './choice-port-pairing.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
@@ -41,10 +42,107 @@ export function completesPortPairing(model: PortModel, poses: readonly PortPose[
   return [...counts.values()].every(count => count === 2) ? counts.size : 0;
 }
 
+// Selection may reveal the control *inside* the previous footprint. On later
+// clicks it can sit outside that footprint. Always compare the remaining
+// material separately, in absolute board coordinates.
+export function shapeObservation(family: string, model: PortModel, poses: readonly PortPose[],
+    control: GeometryControl, changed: { model: PortModel; part: number; next: GeometryControl | null },
+    beforeRef: string, afterRef: string) {
+  const views = poses.map((pose,i) => placedPorts(model, i, pose)[0].sorted());
+  const [returned] = placedPorts(changed.model, changed.part, changed.model.poses[changed.part]!);
+  return { schema: 'sic.port-shape-return.v1', family, beforeRef, afterRef, poses,
+    phase: model.phase, unit: model.unit, background: model.background, marker: model.marker,
+    views, control, returned: returned.sorted(), nextControl: changed.next?.cell ?? null };
+}
+
+const normalized = (cells: PointSet) => {
+  const x = Math.min(...[...cells].map(p => p[0])), y = Math.min(...[...cells].map(p => p[1]));
+  return new PointSet([...cells].map(([a,b]): Point => [a-x, b-y]));
+};
+
+function shapeFinding(r: DirectionalReturn, choice: CapturedChoiceRationale, boards: Boards) {
+  const c = r.nativeCheck, q = choice.facts;
+  const f = c?.observationFacts as ReturnType<typeof shapeObservation> | undefined;
+  if (!c || c.matched !== true || c.reason !== 'piece_geometry_changed_at_local_control'
+    || !f || f.schema !== 'sic.port-shape-return.v1' || f.family !== c.family
+    || !['sic_port_pairing', 'sic_connect_pieces_after_observed_motion'].includes(c.family)
+    || f.beforeRef !== choice.capturedAt.observationRef || f.afterRef !== c.observationRef
+    || !choice.evidence.includes(f.beforeRef) || q.strategy !== 'test_piece_geometry'
+    || q.input !== 'ACTION6' || r.command !== 6 || !point(q.point) || !same(q.point,r.clickPosition)
+    || !f.control || !point(f.control.cell) || !same(q.control, f.control)
+    || !point(f.phase) || !Number.isSafeInteger(f.unit) || f.unit < 1 || f.unit > 64
+    || f.phase.some(n => n < 0 || n >= f.unit) || !same(q.grid,{ unit:f.unit,phase:f.phase })
+    || ![f.background,f.marker,f.control.ink].every(Number.isSafeInteger)
+    || new Set([f.background,f.marker,f.control.ink]).size !== 3
+    || !Array.isArray(f.poses) || !f.poses.every(pose) || !same(f.poses,q.poses)
+    || !Array.isArray(f.views) || f.views.length < 2 || f.views.length !== f.poses.length
+    || f.views.some(view => !Array.isArray(view) || !view.length || !view.every(point))
+    || !Array.isArray(f.returned) || !f.returned.length || !f.returned.every(point)
+    || !(f.nextControl === null || point(f.nextControl))) return;
+  const { part, ink, cell } = f.control;
+  if (!Number.isSafeInteger(part) || part !== q.part || !f.views[part] || !point(q.pieceCell)
+    || !same(q.point, cell.map((n,i) => f.phase[i]! + n*f.unit + Math.floor(f.unit/2)))) return;
+  const { before, after } = boards, width = before[0]?.length, height = before.length;
+  if (!width || after.length !== height || [...before, ...after].some(row => row.length !== width)) return;
+  const model: PortModel = { width, height, phase:f.phase, unit:f.unit, background:f.background,
+    marker:f.marker, poses:[], bodies:[] };
+  const prior = portCells(before,model), current = portCells(after,model);
+  const others = new PointSet(f.views.flatMap((view,i) => i === part ? [] : view));
+  const previous = new PointSet(f.views[part]), next = new PointSet(f.returned);
+  previous.delete(cell);
+  if (!previous.size || !next.size || !previous.has(q.pieceCell) || !previous.disjoint(others) || !next.disjoint(others)
+    || previous.disjoint(next)) return;
+  const shape = normalized(next);
+  if ([0,1,2,3].some(turn => portView(previous,new PointSet(),turn)[0].equals(shape))) return;
+  // A partially redrawn square is not evidence that an old cell vanished.
+  const tracked = previous.union(next).add(cell);
+  if (f.nextControl) tracked.add(f.nextControl);
+  for (const p of tracked) {
+    const x = f.phase[0] + p[0] * f.unit, y = f.phase[1] + p[1] * f.unit;
+    for (const rows of [before, after]) {
+      const ink = rows[y]?.[x];
+      for (let i = 0; i < f.unit; i++) for (let j = 0; j < f.unit; j++) {
+        if (ink === undefined || rows[y+i]?.[x+j] !== ink) return;
+      }
+    }
+  }
+  if ([...others].some(p => !prior.has(pointKey(p)) || prior.get(pointKey(p))!.value !== current.get(pointKey(p))?.value)) return;
+
+  // Account for all visible cells, including the case where the control
+  // disappears. An extra patch of the same ink makes identity ambiguous.
+  function verify(raw: ReturnType<typeof portCells>, body: PointSet, control: Point | null) {
+    const visible = [...raw.values()].filter(v => !others.has(v.point));
+    const controls = visible.filter(v => v.value === ink);
+    const material = new PointSet(visible.filter(v => v.value !== ink).map(v => v.point));
+    return body.equals(material) && (control === null ? controls.length === 0 :
+      controls.length === 1 && same(controls[0]!.point,control) && !portNeighbors(control).disjoint(body));
+  }
+  if (!verify(prior,previous,cell) || !verify(current,next,f.nextControl)) return;
+  const reports: Clause[] = [];
+  const control = noun('cell', { ink });
+  if (!f.nextControl) reports.push(action('disappear', { subject:control, origin:grid(cell), tense:'past' }));
+  else if (same(cell,f.nextControl)) reports.push(action('stay',{subject:control,location:grid(cell),tense:'past'}));
+  else reports.push(action('move',{subject:control,origin:grid(cell),destination:{preposition:'to',term:grid(f.nextControl)},tense:'past'}));
+
+  const body = noun('rest',{of:noun('piece',{modifier:'selected'})});
+  reports.push(action('change',{subject:body,object:noun('shape',{article:'its'}),tense:'past'}));
+  const added = next.difference(previous), removed = previous.difference(next);
+  for (const [cells, verb] of [[added,'occupy'],[removed,'leave']] as const) {
+    if (!cells.size) continue;
+    const object = cells.size === 1 ? noun('cell',{location:grid(cells.sorted()[0]!)}) :
+      count('cell',cells.size,undefined,verb === 'occupy' ? 'new' : undefined);
+    reports.push(action(verb,{subject:such('it'),object,tense:'past'}));
+  }
+  reports.push(action('stay',{subject: f.views.length === 2 ? noun('piece',{modifier:'other'})
+    : noun('piece',{modifier:'other',plural:true}),manner:'in place',tense:'past'}));
+  return sentences(...reports);
+}
+
 /** Require a single moving piece. Re-read its pose on exactly the two
  * public boards bound by the check, including the designated winning frame. */
 export function portPairingFinding(r: DirectionalReturn, choice: CapturedChoiceRationale, won: boolean,
     boards: Boards): Clause | undefined {
+  if (choice.criterion === 'ports.test_local_shape_control') return won ? undefined : shapeFinding(r, choice, boards);
   const check = r.nativeCheck, q = choice.facts;
   const f = check?.observationFacts as ReturnType<typeof pairingObservation> | undefined;
   if (!check?.observationRef || check.matched === false || !f || f.schema !== 'sic.port-pairing-return.v1'

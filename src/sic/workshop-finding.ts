@@ -176,7 +176,8 @@ function symbolResult(r: DirectionalReturn, choice: CapturedChoiceRationale, f: 
   const i = f.frameIndex;
   if (won && i === null) {
     if (!s.selected || s.transferred || f.after != null) return;
-    return sentences(action('match', { subject: selected, object: noun('request', { location }), tense: 'past' }),
+    return sentences(action('match', { subject: selected, object: noun('request', { location }), tense: 'past',
+      destination:{preposition:'before',term:noun('submission')} }),
       action('accept', { subject: noun('game'), object: noun('delivery'), tense: 'past' }), finish(r));
   }
   const board = won ? typeof i === 'number' && Number.isInteger(i) && i >= 0 && boards.frames?.[i] : boards.after;
@@ -185,6 +186,8 @@ function symbolResult(r: DirectionalReturn, choice: CapturedChoiceRationale, f: 
     ...(won ? { destination: { preposition: 'in' as const, term: reference('frame', Number(i) + 1) } } : {}) }),
   action('disappear', { subject: outline, origin: noun('stock'), tense: 'past' })];
   if (won) result.push(finish(r));
+  else if (delivery && r.fromLevel === r.toLevel && !r.restart && !r.gameOver)
+    result.push(action('advance', { subject:noun('level'), tense:'past', negative:true }));
   return sentences(...result);
 }
 

@@ -72,7 +72,7 @@ test('public A25–A27 names the intermediate T handoff before the final fill', 
   }
   assert.match(texts[0]!.why, /from pixel \(45, 34\) to the receiving position at pixel \(45, 44\)/);
   assert.match(texts[0]!.why, /when the next move is complete/);
-  assert.match(texts[0]!.why, /matching slot at pixel \(45, 54\).*when SIC completes 2 moves after this shift/);
+  assert.match(texts[0]!.why, /2 moves after this shift, .*matching slot at pixel \(45, 54\)/);
   assert.match(texts[1]!.why, /from pixel \(45, 34\) to the receiving position at pixel \(45, 44\)/);
   assert.match(texts[1]!.check, /receiving position at pixel \(45, 44\)/);
   assert.match(texts[2]!.why, /from pixel \(45, 44\) to the matching slot at pixel \(45, 54\)/);
@@ -124,8 +124,8 @@ for (const sampleCase of [
     { col: sampleCase.destination[0], row: sampleCase.destination[1] });
   assert.equal(route.firstRetainedReception.effect.fills, false);
   assert.ok(result.why.includes(`The current shift aligns the receiving position at pixel ${sampleCase.receiving} with the transfer arm at pixel ${sampleCase.arm}.`));
-  assert.ok(result.why.includes(`to the receiving position at pixel ${sampleCase.receiving} when SIC completes ${sampleCase.horizon} moves after this shift.`));
-  assert.ok(result.why.includes(`to the matching slot at pixel (40, 44) when SIC completes ${sampleCase.remaining} moves after this shift.`));
+  assert.ok(result.why.split(". ").some(line=>line.startsWith(`${sampleCase.horizon} moves after this shift, `) && line.includes(`to the receiving position at pixel ${sampleCase.receiving}`)));
+  assert.ok(result.why.split(". ").some(line=>line.startsWith(`${sampleCase.remaining} moves after this shift, `) && line.includes("to the matching slot at pixel (40, 44)")));
   assert.doesNotMatch(result.check, /transferred load occupies/,
     'a later reception must not become an immediate Check');
 });
@@ -141,7 +141,7 @@ test('public A48 and A52 name the matching slot positioned now and do not repeat
     assert.equal(reception.effect.fills, true);
     assert.deepEqual(reception.effect.destination, { row: 8, col: 7 });
     assert.match(result.why, /current shift aligns the matching slot at pixel \(40, 44\) with the transfer arm at pixel \(40, 39\)/);
-    assert.equal(result.why.split('to the matching slot at pixel (40, 44) when SIC completes 2 moves after this shift.').length - 1, 1);
+    assert.equal(result.why.split('. ').filter(line=>line.startsWith('2 moves after this shift, ') && line.includes('to the matching slot at pixel (40, 44)')).length, 1);
     assert.doesNotMatch(result.check, /transferred load occupies/);
   }
 });

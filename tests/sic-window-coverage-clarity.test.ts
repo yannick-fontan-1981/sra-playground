@@ -37,7 +37,7 @@ test('the two public clicks on receiver six retain different immediate colors an
   assert.equal(first.raw.facts.edit.desired, 14);
   assert.equal(first.raw.facts.edit.remainingAfter, 1);
   assert.equal(last.raw.facts.edit.remainingAfter, 0);
-  assert.match(first.why, /selected receiver at pixel \(55, 31\) to produce light green/);
+  assert.match(first.why, /receiver 6 at pixel \(55, 31\) to produce light green/);
   assert.match(first.why, /planned recoloring at pixel \(60, 30\) from blue to red/);
   assert.match(first.why, /1 remaining change after Click/);
   assert.match(first.check, /planned recoloring at pixel \(60, 30\) changes from blue to red/);

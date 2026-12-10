@@ -1,46 +1,36 @@
 {
-  "series": "31b",
+  "series": "32",
   "groups": [
     [
-      "AS66",
-      "LS19"
+      "CN04",
+      "SC25"
     ],
     [
-      "SS02"
+      "PORT",
+      "TICT",
+      "ZIPP"
     ],
     [
-      "SKBN",
-      "SK48"
+      "CRAF",
+      "HPDL",
+      "FOGW"
     ],
     [
-      "PIPE",
-      "SERI",
-      "GRIL"
-    ],
-    [
-      "SC25",
-      "GARE",
-      "GABA"
-    ],
-    [
-      "WA30"
-    ],
-    [
-      "LS20",
-      "TR87"
+      "MIND",
+      "HANO",
+      "S5I5"
     ]
   ],
   "tests": [
-    "tests/sic-slide-projection-clarity.test.ts",
-    "tests/sic-framed-step-clarity.test.ts",
-    "tests/sic-push-access-clarity.test.ts",
-    "tests/sic-transport-occupation-clarity.test.ts",
-    "tests/sic-visual-pattern-rank.test.ts",
+    "tests/sic-delivery-contact-return.test.ts",
+    "tests/sic-port-shape-return.test.ts",
+    "tests/sic-choice-prepared-rationale.test.ts",
+    "tests/sic-port-pairing-return.test.ts",
+    "tests/sic-window-coverage-clarity.test.ts",
+    "tests/sic-field-progress-return.test.ts",
     "tests/sic-lot4-groups.test.ts",
-    "tests/sic-choice-radial-rationale.test.ts",
-    "tests/sic-radial-rotation-proof.test.ts",
-    "tests/sic-radial-primary-link.test.ts",
-    "tests/sic-radial-opening-finding.test.ts",
-    "tests/sic-delivery-contact-return.test.ts"
+    "tests/sic-ordered-support-clarity.test.ts",
+    "tests/sic-rail-transfer-clarity.test.ts",
+    "tests/sic-feedback-trial-clarity.test.ts"
   ]
 }

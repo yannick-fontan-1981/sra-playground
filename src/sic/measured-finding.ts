@@ -117,7 +117,7 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
       : check.family === 'sic_pivot_cargo' ? !won && boards && pivotCargoFinding(receipt,choice,boards.before,boards.after)
       : ['sic_ordered_support_transfer','sic_follow_and_verify_visible_instruction','sic_verify_ordered_feedback'].includes(check.family) ? boards && workshopFinding(receipt, choice, won, boards)
       : ['sic_reception_access','sic_window_coverage','sic_verify_trace_coverage'].includes(check.family) ? boards && progressFinding(receipt,choice,won,boards)
-      : check.family === 'sic_port_pairing' ? boards && portPairingFinding(receipt, choice, won, boards)
+      : check.family === 'sic_port_pairing' || (check.family === 'sic_connect_pieces_after_observed_motion' && choice.criterion === 'ports.test_local_shape_control') ? boards && portPairingFinding(receipt, choice, won, boards)
       : check.family === 'sic_route_by_measured_extensions' ? boards && extensionFinding(receipt, choice, won, boards)
       : check.family === 'sic_reproduce_cue' ? !won && boards && linkedCueFinding(receipt, choice, boards)
       : check.family === 'sic_catalogue_comparison' ? !won && (catalogueFinding(receipt, choice)

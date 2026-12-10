@@ -21,7 +21,12 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
   if (preview) {
     const destination = point(preview.indicated), command = commandTerm(preview.command) ?? second;
     if (!command) return;
+    const earlier = commandTerm(preview.witness.command);
+    const supported = earlier && Array.isArray(preview.witness.arrived) && preview.witness.arrived.length===2
+      && preview.witness.arrived.every(Number.isFinite) && preview.witness.before && preview.witness.after && preview.witness.before !== preview.witness.after;
     return emit('recheck_witnessed_preview', sentences(
+      ...(supported ? [action('produce', { subject: earlier, object: noun('arrival', { article:'a' }),
+        destination:{preposition:'at',term:point(preview.witness.arrived)}, tense:'past' })] : []),
       action('predict', { subject: noun('indicator', { modifier: 'matching' }), object: noun('arrival', { article: 'a' }), tense: 'past',
         ...(preview.basis === 'observed_in_previous_level' ? { destination: { preposition: 'in' as const, term: noun('level', { article: 'a', modifier: 'earlier' }) } } : {}) }),
       action('mark', { subject: noun('indicator', { modifier: 'current' }), object: destination }),

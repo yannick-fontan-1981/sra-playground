@@ -16,7 +16,8 @@ const middle = (box: NativeBox): NativePoint => [Math.floor((box[0] + box[2]) / 
  * execution. They are distinct from the complete configuration's total cost. */
 export function windowCoverageChoice(facts: WindowCoverageFacts, evidence: readonly string[]) {
   const edit = facts.edit;
-  const receiver = noun('receiver', { modifier: 'selected', ...(edit?.receiverBox ? { location: pixel(middle(edit.receiverBox)) } : {}) });
+  const receiver = noun('receiver', { ...(edit?.field==='second_field' && Number.isSafeInteger(edit.receiver) && edit.receiver!>=0
+    ? {numberLabel:edit.receiver!+1} : {modifier:'selected' as const}), ...(edit?.receiverBox ? { location: pixel(middle(edit.receiverBox)) } : {}) });
   const command = facts.command ? input(Number(facts.command.replace(/^ACTION/, ''))) : noun('command');
   // A PAINT receiver's second field sets the color it will produce. The click
   // sets that field and does not itself recolor the sequence.

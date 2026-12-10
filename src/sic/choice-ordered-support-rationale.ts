@@ -36,7 +36,6 @@ function isStep(value: unknown): value is Step {
     && 'source_support_index' in value && Number.isInteger(value.source_support_index)
     && 'destination_support_index' in value && Number.isInteger(value.destination_support_index);
 }
-const width = (extent: number) => noun('width', { article: 'a', of: count('pixel', extent) });
 
 // Inspect only the chosen route, starting at the projected end of this transfer.
 // A temporary base must both receive a smaller piece directly and leave again.
@@ -69,17 +68,17 @@ export function supportChoiceRationale(facts: SupportChoiceFacts, evidence: read
   const from = support(facts, facts.source, false), to = support(facts, facts.destination, false);
   const selection = noun('piece', { modifier: 'exposed', location: source });
   const selected = noun('piece', { modifier: 'selected' });
-  const moving = noun('piece', { ink: facts.memberInk, with: width(facts.extent) });
+  const moving = noun('piece', { ink: facts.memberInk, widthPixels: facts.extent });
   const compatible = facts.receiving === null
     ? action('be', { subject: to, state: 'empty' })
     : action('fit', { subject: moving, tense: 'can', destination: { preposition: 'on',
-      term: noun('piece', { modifier: 'wider', with: width(facts.receiving) }) } });
+      term: noun('piece', { widthPixels: facts.receiving }) } });
   const transfer = facts.selection
     ? action('select', { subject: such('SIC'), object: facts.receiving === null
-      ? noun('piece', { modifier: 'top', ink: facts.memberInk, with: width(facts.extent), location: source }) : selection,
+      ? noun('piece', { modifier: 'top', ink: facts.memberInk, widthPixels: facts.extent, location: source }) : selection,
       purpose: action('transfer', { object: such('it'), destination: { preposition: 'to', term: destination } }) })
     : action('move', { subject: such('SIC'), tense: 'can', object: facts.receiving === null
-      ? noun('piece', { modifier: 'selected', ink: facts.memberInk, with: width(facts.extent) }) : selected,
+      ? noun('piece', { modifier: 'selected', ink: facts.memberInk, widthPixels: facts.extent }) : selected,
       origin: source, destination: { preposition: 'to', term: destination },
       purpose: action('preserve', { object: noun('order', { of: noun('width', { plural: true }) }) }) });
   const clauses: Clause[] = [
@@ -95,10 +94,10 @@ export function supportChoiceRationale(facts: SupportChoiceFacts, evidence: read
     const { step, immediate } = temporary.arrival;
     clauses.push(action('enable', { subject: noun('placement', { article: 'this', modifier: 'temporary' }),
       object: noun('transfer', { article: immediate ? 'the' : 'a', modifier: immediate ? 'next' : 'later',
-        of: noun('piece', { with: width(step.extent) }) }),
+        of: noun('piece', { widthPixels: step.extent }) }),
       origin: support(facts, step.source_support_index, false),
       destination: { preposition: 'onto', term: facts.memberInk === undefined
-        ? noun('piece', { with: width(facts.extent) }) : noun('piece', { ink: facts.memberInk }) } }));
+        ? noun('piece', { widthPixels: facts.extent }) : noun('piece', { ink: facts.memberInk }) } }));
   } else if (temporary && facts.destination === facts.target) {
     clauses.push(action('be', { subject: noun('placement', { article: 'this' }),
       object: noun('step', { article: 'a', modifier: 'temporary' }) }));
@@ -106,17 +105,17 @@ export function supportChoiceRationale(facts: SupportChoiceFacts, evidence: read
   const next = facts.route[1], sourceAfter = facts.expected[facts.source]?.at(-1);
   if (facts.nextExposed !== null) {
     clauses.push(action('expose', { subject: noun('transfer', { modifier: 'planned' }),
-      object: noun('piece', { with: width(facts.nextExposed), location: from }),
+      object: noun('piece', { widthPixels: facts.nextExposed, location: from }),
       purpose: action('enable', { object: noun('transfer', { modifier: 'following' }) }) }));
   } else if (isStep(next) && next.destination_support_index === facts.source && next.extent > facts.extent
     && facts.expected[next.source_support_index]?.at(-1) === next.extent
     && (sourceAfter === undefined || sourceAfter > next.extent)) {
-    const incoming = noun('piece', { with: width(next.extent) });
+    const incoming = noun('piece', { widthPixels: next.extent });
     clauses.push(sourceAfter === undefined
       ? action('free', { subject: noun('transfer', { article: 'this' }), object: from,
         destination: { preposition: 'for', term: incoming } })
       : action('expose', { subject: noun('transfer', { article: 'this' }),
-        object: noun('piece', { with: width(sourceAfter), location: from }),
+        object: noun('piece', { widthPixels: sourceAfter, location: from }),
         purpose: action('receive', { object: incoming }) }));
   }
 
@@ -125,10 +124,10 @@ export function supportChoiceRationale(facts: SupportChoiceFacts, evidence: read
     ? check(action('select', { subject: noun('click'), object: facts.memberInk === undefined ? selection
       : noun('piece', { ink: facts.memberInk, location: noun('top', { of: noun('stack', { location: source }) }) }) }))
     : sentences(check(facts.receiving === null ? arrival : relate('and', arrival,
-      action('be', { subject: noun('piece', { with: width(facts.receiving) }),
+      action('be', { subject: noun('piece', { widthPixels: facts.receiving }),
         destination: { preposition: 'under', term: selected } }))),
       check(relate('and', sourceAfter === undefined ? action('be', { subject: from, state: 'empty' })
-        : action('expose', { subject: from, object: noun('piece', { with: width(sourceAfter) }) }),
+        : action('expose', { subject: from, object: noun('piece', { widthPixels: sourceAfter }) }),
       action('stay', { subject: noun('piece', { modifier: 'other', plural: true }), manner: 'in place' }))));
   return choiceRationale(facts.selection ? 'supports.select_exposed_transfer' : 'supports.place_on_wider_or_empty_receiver',
     sentences(...clauses), { ...facts }, evidence, { expected });

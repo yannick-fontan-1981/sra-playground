@@ -1,4 +1,4 @@
-import { completesPortPairing, pairingObservation } from './port-pairing-return.ts';
+import { completesPortPairing, pairingObservation, shapeObservation } from './port-pairing-return.ts';
 import { portPairingChoiceRationale, portPairingLandmarks } from './choice-port-pairing.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -374,8 +374,12 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
       const { local, strategy } = proposal, choice = proposal.choices[index]!;
       const measured = { ...local, model: unpackModel(local.model) };
       if (strategy === 'test_piece_geometry' && local.control) {
-        const matched = !!observeGeometryControl(after, first, second, measured.model, local.poses, local.control);
-        return { matched, seal_prefix: true, reason: matched ? 'piece_geometry_changed_at_local_control' : 'local_control_did_not_verify_piece_geometry',
+        const changed = observeGeometryControl(after, first, second, measured.model, local.poses, local.control);
+        const matched = !!changed;
+        return { matched, seal_prefix: true,
+          ...(changed ? { resolutionObservation: shapeObservation(family, measured.model, local.poses, local.control,
+            changed, before.observation_ref, after.observation_ref) } : {}),
+          reason: matched ? 'piece_geometry_changed_at_local_control' : 'local_control_did_not_verify_piece_geometry',
           observed: matched ? 'The selected piece changed shape while the other pieces kept their positions.'
             : 'The return did not verify a shape change caused by the attached cell.' };
       }
