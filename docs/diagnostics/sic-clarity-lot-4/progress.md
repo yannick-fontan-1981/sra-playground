@@ -285,3 +285,12 @@ L’audit `source-identity-78666b51.json` rattache les 39 fichiers privés ou as
 L’audit conserve les booléens bruts `sameEffects=false` de GARE/PIPE et leur contrôle physique séparé. Il ne transforme pas les rejeux individuels en campagne commune. Les ancres vérifiées PORT/S5I5/SC25/AS66/LS19/SKBN/SS02 sont sauvegardées avec leurs sources et numéros locaux.
 
 **Prochaine action :** finir les verdicts WA30/CRAF et la formalisation AS66/LS19 par les données GitHub accessibles, puis ajouter le tableau des 21 jeux et la reprise commune. Aucune modification de source supplémentaire n’est en attente.
+
+
+## WA30 d2bb : revue sauvegardée hors exécuteur
+
+Sur `d2bb9230`, run `48481898597`, les 70 actions / 210 champs sont qualifiés séparément : **3,5/5**, 39 Why, 47 Check et 2 Observed éligibles. Les 53 Why et 10 Check modifiés ont été relus sur les lignes natives ; les 147 champs identiques gardent leurs verdicts après contrôle d’identité. Les 23 images antérieures sont identiques octet pour octet, six images supplémentaires ont été inspectées via les journaux natifs.
+
+Les coûts de portion et de trajet complet, l’espace partagé, la rotation sur place, le premier essai de reprise et le Check d’attente sont précisés. A612–613 ne présente plus les anciennes positions comme courantes et reste orange quand le fait courant manque. Les pertes « facing » et « other side » sont maintenant réexaminées pour déterminer si les faits privés permettent une correction complète ; elles ne sont pas transférées automatiquement à l’intégration commune.
+
+**Prochaine action exacte :** terminer CRAF sur `78666b51` ; borner ces deux pertes WA30 et corriger ce qui est disponible dans le producteur privé. Extraire les preuves F AS66/LS19 en lecture seule pour clore leurs matrices, sans relancer les jeux.
