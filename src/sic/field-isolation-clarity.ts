@@ -92,9 +92,10 @@ export function fieldIsolationChoice(local: State, target: Target, evidence: rea
     const isolatedField = isolated ? named('field', isolated.bbox) : noun('field', { modifier: 'other' });
     const active = fields.filter(field => field.id !== local.other);
     const activeFields = active.length ? list(active.map(field => named('field', field.bbox))) : noun('field', { modifier: 'active' });
-    const prior = local.previousServe?.afterRef === evidence[0] && isolatedEffect(local.previousServe)
-      && isolated && local.previousServe.fields.some(field => field.isolated && sameBox(field.box, isolated.bbox))
-      && local.previousServe.fields.every(field => fields.some(tracked => sameBox(field.box, tracked.bbox))) ? local.previousServe : undefined;
+    const retained = local.previousServe;
+    const prior = retained && retained.afterRef === evidence[0] && isolatedEffect(retained)
+      && isolated && retained.fields.some(field => field.isolated && sameBox(field.box, isolated.bbox))
+      && retained.fields.every(field => fields.some(tracked => sameBox(field.box, tracked.bbox))) ? retained : undefined;
     const activeChange = active.length ? anyOf(active.map(field => action('change', { subject: named('field', field.bbox) })))
       : action('change', { subject: activeFields });
     why = sentences(...(prior ? [
@@ -201,14 +202,15 @@ export function fieldSupplyChoice(facts: SupplyFacts, evidence: readonly string[
       ? relate('or', action('fill', { subject: supply, object: relay }), receiverGain) : receiverGain));
   } else {
     const empty = count('pixel', storage!.empty, undefined, 'empty');
-    const prior = facts.previousReturn?.afterRef === evidence[0] && facts.previousReturn.kind === 'test_release'
-      && facts.previousReturn.contents.some(part => part.role === 'source' && part.unit === 'material' && source
+    const retained = facts.previousReturn;
+    const prior = retained && retained.afterRef === evidence[0] && retained.kind === 'test_release'
+      && retained.contents.some(part => part.role === 'source' && part.unit === 'material' && source
         && sameBox(part.box, source.box) && part.to < part.from && part.to === source.material)
-      && facts.previousReturn.contents.some(part => part.role === 'compartment' && part.unit === 'empty'
+      && retained.contents.some(part => part.role === 'compartment' && part.unit === 'empty'
         && sameBox(part.box, storage!.box) && part.to === part.from && part.to === storage!.empty)
-      && facts.previousReturn.contents.filter(part => part.role === 'receiver').length > 0
-      && facts.previousReturn.contents.filter(part => part.role === 'receiver').every(part => !part.changed)
-      ? facts.previousReturn : undefined;
+      && retained.contents.filter(part => part.role === 'receiver').length > 0
+      && retained.contents.filter(part => part.role === 'receiver').every(part => !part.changed)
+      ? retained : undefined;
     why = sentences(...(kind === 'test_release' && prior ? [
       action('confirm', { subject: noun('return', { modifier: 'earlier', evidenceActionRef: prior.afterRef }),
         object: noun('release', { of: supply }), tense: 'past', negative: true }),

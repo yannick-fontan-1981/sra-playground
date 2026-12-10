@@ -1455,6 +1455,17 @@
       "job": 148927194794,
       "phase": "typecheck before native",
       "cause": "TRCP proof expression could return an empty string; no native replay."
+    },
+    {
+      "sha": "4c297f143e61450679a958ea6acd9699bbec8849",
+      "run": 48493219026,
+      "job": 148969005016,
+      "phase": "typecheck before tests and native replay",
+      "cause": "Seven TS18048 diagnostics on optional previousServe / previousReturn accesses; fixed by local retained aliases and explicit guards. No phrase, policy or choice changed.",
+      "artifact": 16375856739,
+      "archiveSha256": "afc21e4cd2fc5dedbcbb76d753086b0c49a8bf487b8b37aaea26e219cc1b2d8c",
+      "testsRun": 0,
+      "nativeActions": 0
     }
   ]
 }

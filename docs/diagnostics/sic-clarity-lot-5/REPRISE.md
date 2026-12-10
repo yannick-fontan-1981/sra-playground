@@ -89,3 +89,10 @@ Ouvertures prioritaires actuelles, en démarrant SIC depuisL1 :
 ## Historique
 
 [checkpoint-history-through-ec486ea.md](checkpoint-history-through-ec486ea.md) conserve les anciens points de reprise, leurs sources et leurs prochaines actions telles qu'elles étaient alors. Le présent fichier est le point de reprise courant ; les anciens états ne lui sont pas substitués.
+
+
+## Arrêt de typage du gel 4c297f14 et reprise ciblée
+
+Le run48493219026, job148969005016, s'est arrêté avant les tests et les jeux : sept diagnostics TS18048 sur deux retours facultatifs du composeur VALV. L'artefact16375856739 conserve ce contrôle, SHA256 `afc21e4cd2fc5dedbcbb76d753086b0c49a8bf487b8b37aaea26e219cc1b2d8c`.
+
+Le correctif du présent commit ajoute deux alias locaux et leurs gardes d'existence, sans changer les phrases ni les décisions. Prochaine action exacte : vérifier le nouveau CI lié à ce gel, avec les mêmes31tests et le même parcours VC33/VALV depuisL1 (13niveaux/249actions attendus), puis relire les textes et les preuves. Aucun résultat natif n'est attribué au SHA4c297f14.
