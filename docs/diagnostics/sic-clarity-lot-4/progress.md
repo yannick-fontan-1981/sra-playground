@@ -337,3 +337,12 @@ Source `1d433334430e6531bba4949b8f08673cb2d48821`, run `48487371366`, job `14894
 Artefact `16374740258`, 44 080 982 octets, digest déclaré par GitHub `2fc147fb9642023ce20b58b30dbde342f37e4690308298e8466d440391edd504`. Limite d’intégrité explicitement conservée : pas de nouveau téléchargement/hash indépendant de ce ZIP après l’arrêt local ; reçu et métadonnées sont lus dans GitHub. La revue du delta éditorial est en cours, sans lui attribuer encore une nouvelle note.
 
 **Prochaine action exacte :** fermer les verdicts des seuls champs WA30 modifiés et les matrices AS66/LS19 F déjà relues, puis sauvegarder index, addendum d’identité des deux sources WA30, actions Playground et dossier commun. Plus aucun rejeu prévu sans autre défaut concret.
+
+
+## Addendum d’identité au gel final WA30
+
+Le complément `source-identity-1d433334.json` est vérifié : depuis le gel `78666b51`, la comparaison GitHub de 45 fichiers modifiés ne contient que deux chemins sous `src/`, les deux producteurs WA30 attendus. Leurs blobs sont relus au SHA final. Le contrôle précédent des autres producteurs, des 33 fichiers de frontière et des cinq agrégateurs est conservé avec sa propre source.
+
+Les résultats ne sont pas réattribués globalement : WA30 utilise maintenant son reçu `1d433334` / run `48487371366`, les seize autres jeux rejoués gardent leurs SHAs natifs, et les quatre jeux communs restent sur F. La revue finale WA30 porte sur 28 Why modifiés ; les 182 autres champs sont comparés pour identité avant conservation des verdicts.
+
+**Prochaine action exacte :** recevoir et commettre cette dernière matrice WA30 et les deux matrices F AS66/LS19, puis consolider `progress.md` avec l’index complet, les notes bornées et les actions Playground. Aucun nouveau code ni rejeu supplémentaire n’est prévu.
