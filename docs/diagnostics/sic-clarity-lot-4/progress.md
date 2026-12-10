@@ -1,5 +1,11 @@
 # SIC clarté — lot 4
 
+## Relectures enregistrées avant la clôture des dernières séries
+
+- Source native GARE finale en cours de contrôle : `ed3accf70678e8e32a7cafe601a9e7b56dbef820`, run `48471529024`. Les revues intégrales GRIL2c et GARE822 sont conservées sous leurs propres SHA.
+- Série6 : SERI54/54 actions,162 champs, note2,3/5 ;28 Check et12 Observed éligibles séparément, aucun Why. SKBN62/109,186 champs, note1,8/5 : orange conservé. SKBN A22/A90 n'ont que le retour du niveau suivant pour l'occupation finale ; A109 montre effectivement les quatre marques occupées. Ne pas propager une validation du score aux images absentes.
+- Prochaine action exacte : clore SS02 pour la série6, PORT/S5I5/SC25 pour la série5 et les livraisons3/7, puis rapprocher les cas communs. Sources F existantes réutilisées, sans nouveau rejeu de ces jeux ni mutation commune.
+
 ## GRIL final vérifié ; GARE — première réception préparée
 
 - GRIL source `2c1678a3163b142d6ca0745f90e015c555adef61`, run `48470656875` : typecheck, **22 tests** et rejeu L1 réussis. **6/6 niveaux, 74 actions**, traces/effets/préfixes/plafonds identiques à F. Seuls les Check A57/A60/A63/A64 changent par rapport à822. A57/A60 deviennent éligibles ; A63/A64 gardent orange en raison de la couleur commune ambiguë. Revue finale : Why31 éligibles/42 orange/1 ouvert, Check48/26, Observed0/74 ; note3,3/5 sur74 actions.
