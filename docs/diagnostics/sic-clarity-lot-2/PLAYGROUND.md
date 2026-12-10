@@ -1,4 +1,17 @@
 # Playground — où regarder dans les 22 jeux du lot 2
+## Deuxième campagne · Rendu contrôlé sur la branche du lot
+
+Le [run 48608536952](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48608536952) sur `ea1d227e` a vérifié le composant de Playground sur les reçus des 22 jeux et une partie complète de R11L lancée avec **Solve All** depuis L1. Les [21 captures et les contrôles détaillés](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48608536952/artifacts/16437228007) concernent la version compilée de la branche. La publication v382 reste inchangée.
+
+Les [592 repères vérifiés](campaign-2/browser.json) donnent la couleur de Why, Check puis Observed dans cet ordre. W désigne le blanc et O l’orange avec **Prewritten explanation**. Les 1 163 blancs et 613 orange concordent avec le registre. Les 1 772 comparaisons d’images et 3 846 vérifications de liens ont réussi. L’[index par jeu](campaign-2/review-index.json) sépare les contrôles du rendu et les admissions sur le parcours complet.
+
+- **R11L L4 A42–44** · Sur le retour d’A42, chercher le centre prévu en (33, 56). Le placement du marqueur en (20, 59) a été refusé. A43 sélectionne l’autre marqueur. À A44, le lien de preuve ramène à A42 et le nouveau calcul donne (25, 44) après arrondi vers le bas. Les neuf champs sont blancs. À A52, Observed reste orange car la position finale ne peut pas se déduire du plateau suivant.
+- **UPST L4 A40–41** · La pièce rouge en (39, 42) passe de 9 à 13 pixels. Elle atteint la taille de la référence violette. Le passage en (50, 42) reste fermé, ce qui explique le prochain essai.
+- **CATR A52–55** · Les cinq cadres connus ont été occupés sans progression officielle. A54 a libéré le cadre en (53, 21). À A55, distinguer le retour attendu de la pièce dans le cadre et la validation du niveau par le jeu.
+
+## Archive du premier passage · Navigation et repères de la v382
+
+Les indications sur les limites des contrôles et les propositions en attente ci-dessous décrivent la première revue, avant l’intégration commune.
 
 **Les numéros A sont les numéros à saisir dans Action number.** Le nombre entre parenthèses donne seulement le rang à l’intérieur du niveau. Exemple : CATR, L5 **A111** (64) signifie saisir **111**, et non 64.
 

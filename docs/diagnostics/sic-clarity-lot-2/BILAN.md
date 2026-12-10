@@ -10,7 +10,11 @@
 
 Les [385 décisions](campaign-2/validated.json) contiennent l’hérité, les anciennes variantes, le texte retenu, le critère, la référence avant le geste, le retour pour Observed et la signature. Deux textes blancs ont changé, le Check de R11L A2 et le Why de CATR A50. Les 152 autres signatures renouvelées conservent la phrase précédente. Les [comptes et empreintes](campaign-2/account.json) et la [référence par jeu](campaign-2/baseline.json) distinguent ces renouvellements des gains. Aucun champ déjà admis n’a été retiré.
 
-**Vérification du rendu en cours** · [48608536952](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48608536952) sur `ea1d227e`. Le registre a été reconstruit à l’identique et le contrôle de continuité a réussi. La partie R11L lancée sur la version compilée a retrouvé les six niveaux et 97 actions. Les trois champs A42–44 ont les signatures et couleurs attendues. Vérifier ensuite les 592 actions ciblées sur les 22 jeux. Ne pas déduire un résultat d’affichage des seules signatures.
+**Rendu contrôlé sur `ea1d227e`** · [Run 48608536952 et artefact 16437228007](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48608536952/artifacts/16437228007). Sur 592 actions ciblées des 22 jeux, le composant réel de Playground a affiché 1 163 champs blancs et 613 orange. Les 385 avis individuels concordent avec leurs textes affichés, dont les 383 nouveaux blancs. Les contrôles couvrent 1 772 comparaisons d’images pixel par pixel et 3 846 liens de preuve. Les [résultats du navigateur](campaign-2/browser.json) distinguent les contrôles sur reçus de la partie lancée en direct.
+
+Le bouton **Solve All** de la version compilée a mené R11L du premier au sixième niveau en 97 actions. Les neuf champs A42–44 étaient visibles, blancs et conformes aux signatures prévues. Le reçu natif compte 3, 12, 20, 17, 19 et 26 actions par niveau. Le contrôle en direct complète la lecture des actions sur reçus. Le site privé n’a pas été modifié.
+
+Un [second passage dans Chromium 141](campaign-2/compiled-browser.json) sur `40a0b739` a reproduit les 1 776 champs et couleurs et les 1 772 comparaisons d’images. Les 82 liens échantillonnés recoupent le contrôle GitHub. Les 35 tests du dossier d’intégration et les 9 tests de référence passent sans exclusion.
 
 ## Lecture par jeu
 

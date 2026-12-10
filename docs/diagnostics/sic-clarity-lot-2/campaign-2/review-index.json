@@ -7,7 +7,7 @@
     "expectation",
     "result"
   ],
-  "scope": "Prior scores are historical. After scores are targeted editorial estimates.",
+  "scope": "Prior scores are historical. After scores are targeted editorial estimates. See browser.json for direct render checks.",
   "rows": [
     {
       "game": "R11L",
@@ -47,6 +47,13 @@
         "source": "ad9a5958bf6dc98899502ce4f1ed937a64724335",
         "run": 48605177814,
         "artifact": 16434320397
+      },
+      "displayChecked": {
+        "actions": 57,
+        "white": 164,
+        "orange": 7,
+        "images": 171,
+        "links": 195
       }
     },
     {
@@ -87,6 +94,13 @@
         "source": "b0f70823c1a9acb6fb0445d5ba6ffc191491e9f5",
         "run": 48601497854,
         "artifact": 16430039607
+      },
+      "displayChecked": {
+        "actions": 34,
+        "white": 101,
+        "orange": 1,
+        "images": 102,
+        "links": 393
       }
     },
     {
@@ -127,6 +141,13 @@
         "source": "b0f70823c1a9acb6fb0445d5ba6ffc191491e9f5",
         "run": 48601497854,
         "artifact": 16430039607
+      },
+      "displayChecked": {
+        "actions": 24,
+        "white": 67,
+        "orange": 5,
+        "images": 72,
+        "links": 163
       }
     },
     {
@@ -167,6 +188,13 @@
         "source": "b0598931d974533f90cbb2d4e8cd3d3b5aecb833",
         "run": 48603492783,
         "artifact": 16431154637
+      },
+      "displayChecked": {
+        "actions": 10,
+        "white": 22,
+        "orange": 8,
+        "images": 30,
+        "links": 54
       }
     },
     {
@@ -207,6 +235,13 @@
         "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
         "run": 48573613590,
         "artifact": 16418232746
+      },
+      "displayChecked": {
+        "actions": 12,
+        "white": 14,
+        "orange": 22,
+        "images": 36,
+        "links": 69
       }
     },
     {
@@ -247,6 +282,13 @@
         "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
         "run": 48573613590,
         "artifact": 16419573776
+      },
+      "displayChecked": {
+        "actions": 7,
+        "white": 10,
+        "orange": 11,
+        "images": 21,
+        "links": 11
       }
     },
     {
@@ -287,6 +329,13 @@
         "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
         "run": 48573613590,
         "artifact": 16419626606
+      },
+      "displayChecked": {
+        "actions": 16,
+        "white": 29,
+        "orange": 19,
+        "images": 48,
+        "links": 127
       }
     },
     {
@@ -327,6 +376,13 @@
         "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
         "run": 48573613590,
         "artifact": 16420750406
+      },
+      "displayChecked": {
+        "actions": 11,
+        "white": 17,
+        "orange": 16,
+        "images": 33,
+        "links": 81
       }
     },
     {
@@ -367,6 +423,13 @@
         "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
         "run": 48573613590,
         "artifact": 16418957702
+      },
+      "displayChecked": {
+        "actions": 2,
+        "white": 4,
+        "orange": 2,
+        "images": 6,
+        "links": 11
       }
     },
     {
@@ -407,6 +470,13 @@
         "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
         "run": 48573613590,
         "artifact": 16419751962
+      },
+      "displayChecked": {
+        "actions": 3,
+        "white": 6,
+        "orange": 3,
+        "images": 9,
+        "links": 18
       }
     },
     {
@@ -447,6 +517,13 @@
         "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
         "run": 48573613590,
         "artifact": 16418198733
+      },
+      "displayChecked": {
+        "actions": 13,
+        "white": 15,
+        "orange": 24,
+        "images": 39,
+        "links": 177
       }
     },
     {
@@ -487,6 +564,13 @@
         "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
         "run": 48573613590,
         "artifact": 16419626606
+      },
+      "displayChecked": {
+        "actions": 59,
+        "white": 64,
+        "orange": 113,
+        "images": 177,
+        "links": 160
       }
     },
     {
@@ -527,6 +611,13 @@
         "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
         "run": 48573613590,
         "artifact": 16420591458
+      },
+      "displayChecked": {
+        "actions": 7,
+        "white": 14,
+        "orange": 7,
+        "images": 21,
+        "links": 36
       }
     },
     {
@@ -567,6 +658,13 @@
         "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
         "run": 48573613590,
         "artifact": 16418957702
+      },
+      "displayChecked": {
+        "actions": 49,
+        "white": 50,
+        "orange": 97,
+        "images": 147,
+        "links": 349
       }
     },
     {
@@ -607,6 +705,13 @@
         "source": "11e9a7be13ab3a55491920873054c519ef4bf556",
         "run": 48603060246,
         "artifact": 16432706171
+      },
+      "displayChecked": {
+        "actions": 60,
+        "white": 120,
+        "orange": 60,
+        "images": 180,
+        "links": 253
       }
     },
     {
@@ -647,6 +752,13 @@
         "source": "b0598931d974533f90cbb2d4e8cd3d3b5aecb833",
         "run": 48603492783,
         "artifact": 16431154637
+      },
+      "displayChecked": {
+        "actions": 59,
+        "white": 140,
+        "orange": 37,
+        "images": 177,
+        "links": 523
       }
     },
     {
@@ -687,6 +799,13 @@
         "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
         "run": 48573613590,
         "artifact": 16419626606
+      },
+      "displayChecked": {
+        "actions": 20,
+        "white": 35,
+        "orange": 25,
+        "images": 60,
+        "links": 56
       }
     },
     {
@@ -727,6 +846,13 @@
         "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
         "run": 48573613590,
         "artifact": 16420245596
+      },
+      "displayChecked": {
+        "actions": 11,
+        "white": 22,
+        "orange": 11,
+        "images": 33,
+        "links": 118
       }
     },
     {
@@ -767,6 +893,13 @@
         "source": "11e9a7be13ab3a55491920873054c519ef4bf556",
         "run": 48603060246,
         "artifact": 16432706171
+      },
+      "displayChecked": {
+        "actions": 42,
+        "white": 126,
+        "orange": 0,
+        "images": 126,
+        "links": 200
       }
     },
     {
@@ -807,6 +940,13 @@
         "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
         "run": 48573613590,
         "artifact": 16420600536
+      },
+      "displayChecked": {
+        "actions": 45,
+        "white": 74,
+        "orange": 61,
+        "images": 131,
+        "links": 408
       }
     },
     {
@@ -847,6 +987,13 @@
         "source": "bee68c12a1b41bd2bdc857ad60f4a1d3255efd46",
         "run": 48607372979,
         "artifact": 16434771257
+      },
+      "displayChecked": {
+        "actions": 28,
+        "white": 64,
+        "orange": 20,
+        "images": 84,
+        "links": 186
       }
     },
     {
@@ -887,7 +1034,20 @@
         "source": "fb3ba5155ed0f95a2fd41c57be6899fd77dc68c5",
         "run": 48573613590,
         "artifact": 16420196465
+      },
+      "displayChecked": {
+        "actions": 23,
+        "white": 5,
+        "orange": 64,
+        "images": 69,
+        "links": 258
       }
     }
-  ]
+  ],
+  "browser": {
+    "source": "ea1d227ee3060f2ac9e4c064ad94959b2d3844e9",
+    "run": 48608536952,
+    "artifact": 16437228007,
+    "artifactSha256": "76fd751a48ca8699b026d45aa35d6c6512ceb2ed2f599e05269e00c9b59a15d6"
+  }
 }
