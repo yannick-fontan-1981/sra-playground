@@ -1,77 +1,63 @@
 {
-  "series": "series03-private-producers",
+  "series": "series-02-06-private-producers",
   "games": [
-    "FOGW",
-    "GABA",
-    "HANO"
+    "CN04",
+    "CRAF",
+    "SERI"
   ],
   "replay": true,
   "tests": [
-    "tests/sic-ordered-support-clarity.test.ts",
-    "tests/sic-reception-access-clarity.test.ts",
-    "tests/sic-cargo-expectation.test.ts",
-    "tests/sic-choice-progress-rationales.test.ts",
-    "tests/sic-choice-navigation-rationales.test.ts",
-    "tests/sic-choice-route-rationales.test.ts"
+    "tests/sic-port-pairing-clarity.test.ts",
+    "tests/sic-symbol-contribution-clarity.test.ts",
+    "tests/sic-visual-pattern-clarity.test.ts",
+    "tests/sic-choice-family-rationales.test.ts"
   ],
   "focus": {
-    "FOGW": [
-      1,
-      2,
-      3,
-      4,
-      18,
-      44,
-      45,
-      46,
-      47,
-      48,
-      52,
-      56,
-      57,
-      58,
-      59,
-      60,
-      61,
-      62,
-      69,
-      70,
-      71,
-      72,
-      173
+    "CN04": [
+      28,
+      29,
+      30,
+      31,
+      39,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      202,
+      203,
+      239,
+      240
     ],
-    "GABA": [
-      1,
-      2,
-      3,
-      4,
-      9,
-      10,
-      13,
-      14,
-      447
-    ],
-    "HANO": [
+    "CRAF": [
       1,
       2,
       3,
       4,
       5,
       6,
-      31,
-      32,
-      39,
-      40,
-      43,
-      44,
-      45,
-      46,
-      55,
-      56,
-      57,
-      58,
-      59,
-      60
+      7,
+      8,
+      9,
+      91,
+      94,
+      99,
+      104,
+      106
+    ],
+    "SERI": [
+      1,
+      4,
+      11,
+      12,
+      16,
+      18,
+      20,
+      21,
+      23,
+      29
     ]
   }
 }

@@ -145,3 +145,17 @@ Le dossier LS19 confirme un producteur partagé avec LS20, TR87 et quelques gest
 Le run série07 `48474969792` a démarré sur `d6af95037f371627148990af41a02c7880a2aa41`. La requête du présent commit lance ensuite FOGW/GABA/HANO depuisL1 avec les six fichiers de tests, sans remplacer un autre run en attente.
 
 **Prochaine action exacte :** vérifier le run FOGW/GABA/HANO associé au SHA de ce commit et les reçus de série07, puis relire les trois canaux dans leurs portées documentées. Sauvegarder les jugements avec les empreintes des textes et leurs preuves avant de réviser les notes.
+
+
+## Série 02/06 — gel CN04, CRAF, SERI après revue F
+
+Parent vérifié : `745d9eb4618e91b1188c01d86f503f8eb59ace42`. Les producteurs privés CN04 (port-pairing), CRAF (symbol-contribution), SERI (visual-pattern) et leurs preuves locales sont ajoutés. Aucun choix ni commande n’est modifié. CN04 distingue désormais la cellule actuelle de la position attestée par une sélection antérieure : la transition A202→A203 ne réutilise plus une ancienne position comme une acquisition actuelle. CRAF conserve la multiplicité des contributions ; SERI distingue l’ordre du motif de l’ordre d’entrée. Les branches communes restent héritées.
+
+Validation locale : 39 tests dans quatre fichiers. Les notes F restent inchangées tant que le reçu natif et les trois champs n’ont pas été relus sur le nouveau SHA. La demande jointe rejoue CN04, CRAF, SERI depuis L1. Prochaine action exacte : récupérer le reçu du run déclenché par ce commit, vérifier les 400 actions contre F puis relire les champs composés avec les preuves et images de la nouvelle source.
+
+### Deux autres reçus vérifiés, conservés sur leurs sources
+
+- FOGW/GABA/HANO sur `745d9eb4`, run [48475744479](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48475744479) : 6+6+4 niveaux, 173+447+60 = 680 actions ; traces, effets, préfixes et budgets identiques à F, zéro récupération ; TypeScript et 77 tests réussis. Revue éditoriale native encore ouverte sur les 89 actions du périmètre annoncé.
+- TICT/WA30/ZIPP sur `d6af9503`, run [48474969792](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48474969792) : 6+9+6 niveaux, 58+613+101 = 772 actions ; quatre comparaisons réussies, zéro récupération ; TypeScript et tests ciblés réussis. Les reçus et empreintes d’archives sont archivés dans series-03 et series-07. Ce résultat ne qualifie pas les corrections privées suivantes : TICT A6 départage final, ZIPP progression et point de départ du trait, WA30 détails de transfert encore en revue.
+
+Les revues chronologiques PORT/S5I5/SC25 sur `e331b3a0` ont repéré des corrections privées supplémentaires : but de couverture et hypothèse de transfert, alternatives du Check, copie exemple→panneau et hausse de jauge attendue après un contact futur. Leur seconde version sera rejouée sur une source distincte ; aucune promotion en blanc anticipée.
