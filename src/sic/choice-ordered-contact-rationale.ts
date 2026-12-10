@@ -28,7 +28,8 @@ export interface OrderedContactDisplay {
   readonly receivers?: readonly ReceiverOrder[];
   readonly fixedGuides?: readonly NativeBox[];
   readonly stock?: readonly { ink: number; available: number; required: number }[];
-  readonly later?: { after: number; support: ContactSupportDisplay; landing: NativePoint };
+  readonly later?: { after: number; support: ContactSupportDisplay; landing: NativePoint;
+    motion?: { before: ContactSupportDisplay; command: string } };
   readonly crossesLink?: true;
 }
 const pixel = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
@@ -198,10 +199,21 @@ export function orderedContactChoice(f: ContactChoiceFacts, d: OrderedContactDis
       why.push(action('prepare', { subject: noun('move', { modifier: 'projected' }),
         object: noun('contact', { of: count('piece', later.moved) }), destination: { preposition: 'after', term: count('command', later.after, undefined, 'later') } }));
       if (d.later?.after === later.after) {
-        const target = d.later.support;
-        why.push(action('reach', { subject: noun('endpoint', { of: support(target) }), object: pixel(target.tip), tense: 'should',
-          destination: { preposition: 'at', term: noun('contact', { modifier: 'next' }) } }),
-        action('occupy', { subject: noun('piece', { article: 'a' }), object: pixel(d.later.landing), tense: 'should',
+        const { support: target, motion } = d.later;
+        const from = motion?.before;
+        const shift = from && !same(from.root, target.root);
+        const contact = noun('contact', { modifier: 'next' });
+        if (motion && from && (shift || !same(from.tip, target.tip))) {
+          const verb = shift ? 'shift' : target.tip[target.axis] > from.tip[target.axis] ? 'extend' : 'shorten';
+          why.push(action(verb, { subject: input(Number(motion.command.slice(6))), tense: 'should',
+            object: shift ? noun('support', { modifier: target.axis ? 'vertical' : 'horizontal' }) : support(from),
+            origin: pixel(shift ? from.root : from.tip),
+            destination: { preposition: 'to', term: pixel(shift ? target.root : target.tip) }, location: contact }));
+        }
+        if (!from || shift || same(from.tip, target.tip)) why.push(action('reach', {
+          subject: noun('endpoint', { of: support(target) }), object: pixel(target.tip), tense: 'should',
+          destination: { preposition: 'at', term: contact } }));
+        why.push(action('occupy', { subject: noun('piece', { article: 'a' }), object: pixel(d.later.landing), tense: 'should',
           destination: { preposition: 'at', term: noun('contact', { modifier: 'next' }) } }));
       }
     } else if (!lostMatches && !gainedMatches && !f.receivers) why.push(action('prepare', {
@@ -223,7 +235,12 @@ export function orderedContactChoice(f: ContactChoiceFacts, d: OrderedContactDis
     expected.push(check(action('be', { subject: noun('origin', { of: support(current) }), location: pixel(next.root) })),
       check(action('be', { subject: noun('endpoint', { of: support(current) }), location: pixel(next.tip) })));
     // Receiver checks below cover the full assignment, including unmoved pieces.
-    if (!f.receivers || !d.receivers?.length) {
+    if (f.receivers && d.receivers?.length) {
+      if (f.moved === 0 && d.landings.length === 0 && f.order.length > 0
+        && d.receivers.reduce((total, guide) => total + guide.pieces.length, 0) === f.order.length) {
+        expected.push(check(action('stay', { subject: noun('piece', { plural: true }), manner: 'in place' })));
+      }
+    } else {
       if (d.landings.length) expected.push(...d.landings.map(({ point, ink }) => check(action('occupy', {
         subject: noun('piece', { article: 'a', ...(ink === null ? {} : { ink }) }), object: pixel(point),
       }))));

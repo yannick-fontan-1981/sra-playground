@@ -279,9 +279,60 @@ test('A159 uses the chosen future leg, not the current horizontal endpoint, for 
   assert.equal(later.support.axis, 1);
   const { why, check } = rendered(row.facts, { ...row.facts.display, later }, row);
   assert.match(why, /after 6 later commands/);
-  assert.match(why, /vertical support.*should reach pixel \(38, 29\) at the next contact/);
+  assert.match(why, /Down should extend the vertical support.*from pixel \(38, 23\) to pixel \(38, 29\) at the next contact/);
   assert.match(why, /piece should occupy pixel \(38, 35\) at the next contact/);
   assert.doesNotMatch(check, /38, 35|next contact/);
+});
+
+// Only the pre-command route, decision evidence and display facts are retained.
+const plans = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/sic-ordered-contact-paths-a738.json.gz', import.meta.url))).toString());
+
+test('the future contact uses the last leg of the selected path even after a reversal or a selection', () => {
+  for (const [n, expected] of [
+    [172, 'Up should shorten the vertical support at pixel (38, 5) from pixel (38, 47) to pixel (38, 41)'],
+    [213, 'Up should shorten the vertical support at pixel (38, 5) from pixel (38, 47) to pixel (38, 41)'],
+    [249, 'Up should shorten the vertical support at pixel (38, 5) from pixel (38, 47) to pixel (38, 41)'],
+    [261, 'Left should shorten the horizontal support at pixel (8, 23) from pixel (50, 23) to pixel (44, 23)'],
+    [290, 'Up should shorten the vertical support at pixel (20, 5) from pixel (20, 47) to pixel (20, 41)'],
+    [327, 'Up should shorten the vertical support at pixel (38, 5) from pixel (38, 47) to pixel (38, 41)'],
+    [343, 'Left should shorten the horizontal support at pixel (8, 29) from pixel (50, 29) to pixel (44, 29)'],
+    [310, 'Left should shift the vertical support from pixel (38, 5) to pixel (32, 5)'],
+    [182, 'Right should shift the vertical support from pixel (38, 5) to pixel (44, 5)'],
+  ] as const) {
+    const row = plans.crossed.find((item: { sequence: number }) => item.sequence === n);
+    const later = projectedCrossedContact(row.layout, row.path, 0);
+    assert.ok(later?.motion);
+    const { why, check } = rendered(row.facts, { ...row.facts.display, later }, row);
+    assert.ok(why.includes(expected + ' at the next contact.'), 'A' + n + ': ' + why);
+    assert.doesNotMatch(check, /next contact|later commands/);
+    // There is no contact in the selected prefix if the last leg is removed.
+    assert.equal(projectedCrossedContact(row.layout, row.path.slice(0, -1), 0), null);
+  }
+});
+
+test('an omitted or unmatched contact leg cannot supply an operation for this prediction', () => {
+  const row = plans.crossed.find((item: { sequence: number }) => item.sequence === 172);
+  const later = projectedCrossedContact(row.layout, row.path, 0);
+  assert.ok(later);
+  for (const candidate of [projectedCrossedContact(row.layout, row.path, 0, false), { ...later, after: later.after + 1 }]) {
+    assert.ok(candidate);
+    const { why } = rendered(row.facts, { ...row.facts.display, later: candidate }, row);
+    assert.doesNotMatch(why, /Up should shorten/);
+  }
+});
+
+test('receivers retain the stationary check exactly when all assigned piece boxes stay fixed', () => {
+  const stationary: number[] = [];
+  for (const row of plans.receivers) {
+    const receivers = receivingOrders(row.receiverLayout, row.after);
+    const { check } = rendered(row.facts, { ...row.facts.display, receivers }, row);
+    const unchanged = JSON.stringify([...row.before.pieces].sort()) === JSON.stringify([...row.after.pieces].sort());
+    assert.equal(check.includes('the pieces stay in place'), unchanged, 'A' + row.sequence);
+    assert.equal((check.match(/occupies pixel/g) ?? []).length, 4);
+    if (unchanged) stationary.push(row.sequence);
+  }
+  assert.equal(plans.receivers.length, 27);
+  assert.deepEqual(stationary, [102, 103, 104, 106, 107, 108, 109, 113, 114, 115, 116, 117, 120]);
 });
 
 test('A261 acquires a withdrawal limit rather than a refusal; A262 carries only that measured return', async () => {

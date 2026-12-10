@@ -34,6 +34,10 @@ Le correctif propre enregistre pour chaque autre pièce ses positions avant et p
 
 [Rejeu 48505029560](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48505029560), job 149008637353, source `6e0047b498234cd48652034bb1122c15336d7121`. 292 tests, 8 niveaux et 561 actions vérifiés ; 62 projections contrôlées. [Revue](re86-review-6e0047b4.md) : 4,3/5 ; 551 Why, 561 Check et zéro Observed proposés. A155 rétablit que les autres pièces peuvent rester en place ; A163 dit qu’on atteint la pose. A411 et neuf autres détours restent orange.
 
+## Série 14 — SK48, sens du prochain contact
+
+Parent `fdf8d3205f1dfcc3412ff00752fcb1249abc2271`. A172 et A343 : la destination est la même que la pointe actuelle, mais le futur geste est un retrait. Le producteur garde la pose immédiatement avant le contact prévu et la commande du chemin choisi. Les 13 Check de stabilité visés requièrent l’égalité de toutes les boîtes avant/après. Les positions de 14 témoins mobiles servent de contrôles négatifs.
+
 ## Prochaine action exacte
 
-SK48 sur 65c45cd3 : finir le dossier des 348 actions. Reprendre A172 (L6, 15e geste) et A343 (L8, 37e) : l’hérité dit que la pointe se rétracte, le composé ne conserve que son arrivée. Rattacher le verbe du contact futur à la pose immédiatement précédente dans le chemin choisi. Contrôler les 137 cas et les positions fixes des guides. Rejouer SK48 seul depuis L1 et revoir les différences, puis arrêter la série.
+Récupérer le run du dernier changement de replay-request.json. Vérifier typage, tests et **SK48 seul depuis L1, huit préfixes et 348 actions F**. Relire le delta contre 65c45cd3 : 137 Why et 13 Check attendus, confirmer les nombres réels. Vérifier d’abord A172, A213, A249, A261, A290, A327, A343 puis les autres gestes de même famille. Mettre à jour la note de SK48, les comptes par champ, le guide et le bilan. Aucun autre rejeu prévu.

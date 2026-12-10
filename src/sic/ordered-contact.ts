@@ -203,14 +203,18 @@ function crossedPieceSites(layout: CrossedPiercingLayout, previous: CrossedPose,
     .map(({ at }) => crossedCell(layout, at % layout.width, Math.floor(at / layout.width)));
 }
 
-export function projectedCrossedContact(layout: CrossedPiercingLayout, path: readonly CrossedPiercingStep[], index: number) {
+export function projectedCrossedContact(layout: CrossedPiercingLayout, path: readonly CrossedPiercingStep[], index: number,
+  includeMotion = true) {
   for (let n = index + 1; n < path.length; n++) {
     const leg = path[n]!;
     if (leg.select) continue;
     const from = path[n - 1]!;
     if (!crossedPieceSites(layout, from.pose, leg.pose).length) continue;
     const projected = crossedContactDisplay(layout, from.pose, leg.pose, from.active, leg.active, null, null, [], []);
-    return { after: n - index, support: projected.after![leg.active]!, landing: projected.landings[0]!.point };
+    // A later leg can reverse an intervening extension. Its origin belongs
+    // to n - 1, even when its endpoint coincides with the current endpoint.
+    return { after: n - index, support: projected.after![leg.active]!, landing: projected.landings[0]!.point,
+      ...(includeMotion ? { motion: { before: projected.before[leg.active]!, command: leg.action } } : {}) };
   }
   return null;
 }
@@ -413,10 +417,12 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
         probe ? scene.pose.heads.flatMap((_head, index) => predictCrossedPiercing(scene.layout, scene.pose, index, probe.vector) ? [index] : []) : [],
         probe ? directions.filter(({ action, vector }) => !previous.tried.includes(action)
           && scene.pose.heads.some((_head, index) => predictCrossedPiercing(scene.layout, scene.pose, index, vector))).map(move => move.action) : []);
-      const later = projectedCrossedContact(scene.layout, path, i);
+      const step = path[i];
+      const explainsContact = !!step && !step.select && equal(
+        crossedReferenceProgress(scene.layout, path[i - 1]?.pose ?? scene.pose), crossedReferenceProgress(scene.layout, step.pose));
+      const later = projectedCrossedContact(scene.layout, path, i, explainsContact);
       // before() checks a retained step against the then-current links.
       // No statement here assumes that a new rail change has already occurred.
-      const step = path[i];
       const crosses = i > 0 && step && !step.select
         && path[i - 1]!.pose.heads[step.active]!.line !== step.pose.heads[step.active]!.line;
       return { ...display, ...(later ? { later } : {}),

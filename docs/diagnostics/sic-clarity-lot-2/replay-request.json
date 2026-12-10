@@ -1,20 +1,20 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "series-13-retain-each-other-piece-projection",
+  "series": "series-14-ordered-contact-direction-and-stationarity",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "RE86"
+    "SK48"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
   "revision": 1,
   "previousRuns": [
     {
-      "game": "RE86",
+      "game": "SK48",
       "sourceSha": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
       "runId": 48503388745
     }
   ],
-  "notes": "Why must keep the useful inherited statement about the other pieces independently of Check. Capture the actual paired pre-command projections for each other piece and require all positions to agree before saying they can stay. One targeted L1 replay of eight levels; same F budgets, all prefixes. No shared renderer or registry change."
+  "notes": "Only the lot-specific ordered-contact producer and tests. Retain pre-contact support and planned command to expose extension, withdrawal or shift in the selected route. Keep present movement distinct from later operation and name predicted stationary pieces only where supported. SK48 L1-L8, same budgets, all F prefix hashes, compare with the reviewed 65c45cd3."
 }
