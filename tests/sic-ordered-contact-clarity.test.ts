@@ -6,7 +6,10 @@ import { crossedContactDisplay, orderedContactChoice, rootedContactDisplay, type
 import type { ContactChoiceFacts } from '../src/sic/choice-delivery-rationales.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
-import { createSicVerifyContactOrder } from '../src/sic/ordered-contact.ts';
+import { createSicVerifyContactOrder, projectedCrossedContact } from '../src/sic/ordered-contact.ts';
+import { crossedContactFocus, receivingOrders, rootedContactFocus, type CoupledContact, type WithdrawalLimit } from '../src/sic/ordered-contact-evidence.ts';
+import { measureRootedLine } from '../src/logos-engine/v6-rooted-line-observation.ts';
+import { measureStockedPiercing } from '../src/sic/stocked-piercing.ts';
 import { readCrossedPiercing } from '../src/sic/crossed-piercing.ts';
 import { defaultRecoveryPack } from '../src/sic/active-recovery.ts';
 import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
@@ -37,7 +40,8 @@ function rendered(f: ContactChoiceFacts, display: OrderedContactDisplay, row = s
 
 test('F A1 identifies the observed base and endpoint without promising an unknown shift', () => {
   const { why, check } = rooted(1);
-  assert.match(why, /Up lacks the measured effect of the horizontal support at pixel \(14, 39\)/);
+  assert.match(why, /SIC has no measurement of the effect of Up on the horizontal support at pixel \(14, 39\)/);
+  assert.doesNotMatch(why, /Up lacks|Up has no effect/);
   assert.match(why, /Up ranks first among 4 unmeasured commands/);
   assert.match(check, /endpoint.*pixel \(23, 39\)/);
   assert.match(check, /nearby pieces/);
@@ -188,3 +192,123 @@ test('only current-scope evidence can capture the prepared rationale', () => {
   const wrong = { ...choice, evidence: choice.evidence.map(ref => 'foreign' + ref) };
   assert.equal(captureChoiceRationale(wrong, { observationRef: row.decisionRef, sequence: 0, level: row.level, stepIndex: 0 }), undefined);
 });
+
+// Minimal projection of the a738 native audit. A12 and A261 retain the
+// command, compared poses, public frames and observation refs of that leg.
+const audit = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/sic-ordered-contact-a738.json.gz', import.meta.url))).toString()).samples;
+
+async function acquire(family: ReturnType<typeof createSicVerifyContactOrder>, sequence: number) {
+  const row = audit[sequence];
+  const observation = async (frame_rows: number[][], ref: string, revision: number) => ({
+    ...await measureNativeObservation({ frame_rows, frame_hash: ref.split(':').at(-1)!, level: row.level,
+      levels_completed: row.level - 1, state: 'NOT_FINISHED', available_action_refs: ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4', 'ACTION6'] },
+    revision), level_epoch: row.level, observation_ref: ref,
+  });
+  const before = await observation(row.before, row.decisionRef, sequence), after = await observation(row.after, row.afterRef, sequence + 1);
+  return family.record(before, after, row.proposal.actions[0], row.before, row.after, row.proposal, 0, [row.after]);
+}
+
+test('the A12 refutation witnesses a full-cell chain, distinct from the three projected arrivals', async () => {
+  const family = createSicVerifyContactOrder(policy, defaultRecoveryPack);
+  for (const n of [1, 2, 3, 4]) await acquire(family, n);
+  const receipt = await acquire(family, 12);
+  const coupled = family.state().coupled as CoupledContact;
+  assert.deepEqual(coupled, { command: 'ACTION2', shift: 6, moved: 3, refs: [audit[12].decisionRef, audit[12].afterRef] });
+  assert.doesNotThrow(() => retainNativeJson(family.state()));
+  assert.ok(receipt.resolutionAnimation?.bounds);
+  const row = audit[12], immediate = rendered(row.facts, row.facts.display, row);
+  assert.match(immediate.why, /3 pieces should move after Down/);
+  assert.match(immediate.why, /contact of 1 piece after 1 later command/);
+  for (const n of [13, 20, 43]) {
+    const step = audit[n], { why } = rendered(step.facts, { ...step.facts.display, coupled }, step);
+    assert.match(why, /Down moved 3 pieces together/);
+    if (n === 13) assert.match(why, /during action 12/);
+    if (n === 43) assert.match(why, /3 pieces should move after Right/);
+    const noWitness = rendered({ ...step.facts, transferred: [] }, { ...step.facts.display, coupled }, step);
+    assert.doesNotMatch(noWitness.why, /moved 3 pieces together/);
+  }
+});
+
+test('A11 tracks the current support instead of the base at the beginning of A5', () => {
+  for (const n of [5, 11]) {
+    const row = audit[n], observed = measureRootedLine(row.before)!;
+    assert.ok(observed);
+    const focus = rootedContactFocus(row.before, row.previous, row.projection, observed.reference_root, []);
+    assert.ok(focus.length <= 4);
+    assert.deepEqual(focus[0]!.box, n === 5 ? [11, 30, 22, 41] : [11, 18, 46, 23]);
+    assert.ok(focus.some(({ box }) => box[1] <= observed.reference_root[1] && box[3] >= observed.reference_root[3]));
+    assert.doesNotThrow(() => retainNativeJson(focus));
+  }
+});
+
+test('A98 and A124 use receiving-guide assignments, never a mobile-support prefix', () => {
+  for (const n of [98, 124]) {
+    const row = audit[n], receivers = receivingOrders(row.receiverLayout, row.projection);
+    assert.deepEqual(receivers.map(item => item.complete), n === 98 ? [false, false] : [true, true]);
+    const { why, check, choice } = rendered(row.facts, { ...row.facts.display, receivers }, row);
+    assert.match(why, /receiving guide/);
+    assert.match(why, /from pixel \(38, 7\) toward pixel \(38, 24\)/);
+    assert.match(why, /from pixel \(26, 7\) toward pixel \(26, 24\)/);
+    assert.doesNotMatch(why + check, /prefix|0 of 4|fixed guide/);
+    if (n === 124) assert.match(check, /pixel \(38, 21\)/);
+    assert.doesNotThrow(() => retainNativeJson(choice));
+  }
+  const swapped = structuredClone(audit[124].projection);
+  [swapped.pieces[0][1], swapped.pieces[1][1]] = [swapped.pieces[1][1], swapped.pieces[0][1]];
+  assert.deepEqual(receivingOrders(audit[124].receiverLayout, swapped).map(item => item.complete), [false, true]);
+});
+
+test('the A125 stock has six copies but only three target positions and a visible reference', () => {
+  const row = audit[125], scene = measureStockedPiercing(row.before), reference = measureRootedLine(row.before, true);
+  assert.ok(scene && reference);
+  const display = rootedContactDisplay(row.previous, row.projection, reference.reference_root, row.facts.remaining, []);
+  const stock = [...new Set<string>(reference.order)].map((ink, type) => ({ ink: Number(ink),
+    available: scene.placement.stock.filter(item => item.type === type).length,
+    required: scene.layout.order.filter(item => item === type).length }));
+  assert.deepEqual(stock.map(item => [item.available, item.required]), [[3, 2], [3, 1]]);
+  const { why } = rendered(row.facts, { ...display, stock }, row);
+  assert.match(why, /pieces of the same material can fill/i);
+  assert.match(why, /reference order requires 2 of 3 pieces/);
+  assert.match(why, /reference order at pixel/);
+});
+
+test('A159 uses the chosen future leg, not the current horizontal endpoint, for the next vertical contact', () => {
+  const row = audit[159], later = projectedCrossedContact(row.layout, row.next, 0);
+  assert.ok(later);
+  assert.equal(later.after, 6);
+  assert.equal(later.support.axis, 1);
+  const { why, check } = rendered(row.facts, { ...row.facts.display, later }, row);
+  assert.match(why, /after 6 later commands/);
+  assert.match(why, /vertical support.*should reach pixel \(38, 29\) at the next contact/);
+  assert.match(why, /piece should occupy pixel \(38, 35\) at the next contact/);
+  assert.doesNotMatch(check, /38, 35|next contact/);
+});
+
+test('A261 acquires a withdrawal limit rather than a refusal; A262 carries only that measured return', async () => {
+  const family = createSicVerifyContactOrder(policy, defaultRecoveryPack);
+  const receipt = await acquire(family, 261);
+  const crossed = family.state().crossed as { layout: { innerStockOnly?: true }; refusals: unknown[]; withdrawal: WithdrawalLimit };
+  assert.equal(crossed.layout.innerStockOnly, true);
+  assert.equal(crossed.refusals.length, 0);
+  assert.deepEqual(crossed.withdrawal.refs, [audit[261].decisionRef, audit[262].decisionRef]);
+  assert.doesNotThrow(() => retainNativeJson(family.state()));
+  assert.ok(receipt.resolutionAnimation);
+  const row = audit[262], { why } = rendered(row.facts, { ...row.facts.display, withdrawal: crossed.withdrawal }, row);
+  assert.match(why, /Action 261 shortened the vertical support from pixel \(44, 23\) to pixel \(44, 17\)/);
+  assert.match(why, /pieces stayed in place/);
+  assert.match(why, /new route keeps the pieces within the tracks/);
+  assert.match(why, /control of the horizontal support/);
+  assert.doesNotMatch(why, /refusal|changed connections/);
+});
+
+test('A348 keeps the three landings, both current origins and the two distinct end orders in one bounded comparison', () => {
+  const row = audit[348], focus = crossedContactFocus(row.before, row.layout, row.previous, row.projection);
+  assert.equal(focus.length, 4);
+  assert.ok(focus.every(({ box: [l, t, r, b] }) => l >= 0 && t >= 0 && r < row.before[0].length && b < row.before.length));
+  const { why } = rendered(row.facts, row.facts.display, row);
+  assert.match(why, /3 pieces should move after Up/);
+  assert.match(why, /pixel \(14, 29\).*pixel \(20, 29\).*pixel \(38, 29\)/);
+  assert.match(why, /from pixel \(8, 29\) along the horizontal support toward pixel \(38, 29\)/);
+  assert.match(why, /from pixel \(38, 5\) along the vertical support toward pixel \(38, 29\)/);
+});
+

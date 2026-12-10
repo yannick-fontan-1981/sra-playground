@@ -1,23 +1,32 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "series-11-revealed-grid-timing-and-refutation",
+  "series": "series-12-contact-motion-and-placement-evidence",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "SNAR"
+    "SK48",
+    "SNAR",
+    "RE86"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
-  "revision": 2,
-  "previousRun": {
-    "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
-    "runId": 48487009279,
-    "conclusion": "native_verified_163_actions_complete_text_and_selected_image_review"
-  },
-  "notes": "Own revealed-grid family only. Capture the actually used previous motion and last rejected probe; distinguish observed occupancy from prediction; explain waiting versus crossing and the immediate next segment. Fifteen clarity tests passed locally with exact dependencies. Full typecheck and four family acquisition tests plus lot tests in CI, then SNAR L1-L6 with unchanged original budgets and all F level prefixes. No shared grammar, renderer, registry, main integration or site publication. Correct missing optional retained-state fields to explicit null; preserve stale rejection clearing. Add canonical(state) production serialization assertions after acquisition returns. Do not credit the failed prior attempt.",
-  "previousAttempt": {
-    "sourceSha": "4e97bc543e526eea447716fbadc873dc494ae831",
-    "runId": 48496073860,
-    "status": "native_json_failure_before_acquired_action"
-  }
+  "revision": 1,
+  "previousRuns": [
+    {
+      "game": "SK48",
+      "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+      "runId": 48487009279
+    },
+    {
+      "game": "SNAR",
+      "sourceSha": "613e24d6e7282022f69b0029a8352297a895907f",
+      "runId": 48497681757
+    },
+    {
+      "game": "RE86",
+      "sourceSha": "3c2eb27fe0d14d11e3a36ac82033c3293d8f9257",
+      "runId": 48493618837
+    }
+  ],
+  "notes": "Check recorded support, guide and contact facts, witnessed patrol movement versus unselected crossing, and marker probe exclusion and route progress. Compare with the three reviewed sources and all F prefixes; preserve native budgets. No shared producer, admission registry or viewer changes."
 }

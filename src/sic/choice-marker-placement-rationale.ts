@@ -17,6 +17,11 @@ export interface MarkerPlacementDisplay {
   readonly unobservedSupportPixels?: number;
   readonly acquisitionOffsets?: readonly NativePoint[];
   readonly backgroundInk?: number;
+  /** Opposite probes actually rejected by the native acquisition filter, before ranking. */
+  readonly excludedProbes?: readonly {
+    readonly input: string; readonly point: NativePoint;
+    readonly reason: 'unavailable' | 'already_tested' | 'outside' | 'occupied';
+  }[];
 }
 
 
@@ -76,7 +81,18 @@ export function markerPlacementChoice(f: MarkerChoiceFacts, d: MarkerPlacementDi
       if (f.source || f.contact) why.push(action('require', { subject: target, object: color(f.placement.ink) }));
       else if (f.reducingCommands?.includes(f.command)) why.push(action('reduce', { subject: button,
         object: noun('distance', { of: piece }), destination: { preposition: 'to', term: target } }));
-      else why.push(action('prepare', { subject: noun('move', { modifier: 'projected' }), object: target }));
+      else if (f.from && f.routeCommands !== undefined) {
+        // This is the geometry of the chosen route, never a claim that BFS
+        // ranked the moves by distance. Detours need not reduce the gap.
+        const pose = f.placement.pose;
+        const gap = (at: NativePoint) => Math.abs(at[0] - pose[0]) + Math.abs(at[1] - pose[1]);
+        const beforeGap = gap(f.from), afterGap = gap(f.next);
+        if (afterGap === 0 && beforeGap > 0) why.push(action('reach', {
+          subject: piece, object: target, tense: 'should' }));
+        else if (afterGap < beforeGap) why.push(action('reduce', { subject: button,
+          object: noun('distance', { of: piece }), destination: { preposition: 'to', term: target } }));
+        else why.push(action('prepare', { subject: noun('move', { modifier: 'projected' }), object: target }));
+      } else why.push(action('prepare', { subject: noun('move', { modifier: 'projected' }), object: target }));
     }
     if (f.contact) why.push(action('change', { subject: noun('contact', { modifier: 'projected', location: pixel(center(f.contact.box)) }),
       object: noun('color', { of: piece }), destination: { preposition: 'to', term: color(f.contact.color) }, tense: 'may' }));
@@ -124,6 +140,20 @@ export function markerPlacementChoice(f: MarkerChoiceFacts, d: MarkerPlacementDi
           if (selected.backgroundMatching && candidates.some(candidate => !candidate.backgroundMatching) && d.backgroundInk !== undefined)
             why.push(action('match', { subject: noun('pixel', { modifier: 'visible', location: pixel(f.acquisitionProjection) }),
               object: color(d.backgroundInk) }));
+        }
+        for (const excluded of d.excludedProbes ?? []) {
+          // An absent candidate alone is not evidence of a collision.
+          if (excluded.input === f.command || candidates.some(candidate => candidate.input === excluded.input)) continue;
+          const other = command(excluded.input);
+          const reason = excluded.reason === 'occupied'
+            ? action('occupy', { subject: noun('piece', { article: 'a', modifier: 'measured' }), object: pixel(excluded.point) })
+            : excluded.reason === 'outside'
+            ? action('be', { subject: noun('landing', { modifier: 'projected', with: other }),
+              destination: { preposition: 'outside', term: noun('board') } })
+            : excluded.reason === 'already_tested'
+            ? action('use', { subject: noun('test', { modifier: 'earlier' }), object: other, location: pixel(f.cursor), tense: 'past' })
+            : action('be', { subject: other, object: noun('command', { article: 'a', modifier: 'available' }), negative: true });
+          why.push(relate('because', action('exclude', { subject: noun('search'), object: other, tense: 'past' }), reason));
         }
         if (tied.length > 1) why.push(action('rank', { subject: button, state: 'first',
           destination: { preposition: 'among', term: termList(...tied.map(candidate => command(candidate.input))) },

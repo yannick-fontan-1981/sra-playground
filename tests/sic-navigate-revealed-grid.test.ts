@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { canonical } from '../src/logos-engine/canonical.ts';
 import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
-import { createSicNavigateRevealedGrid } from '../src/sic/navigate-revealed-grid.ts';
+import { createSicNavigateRevealedGrid, projectRecalledNavigation, observeRecalledNavigation } from '../src/sic/navigate-revealed-grid.ts';
 
 type Family = ReturnType<typeof createSicNavigateRevealedGrid>;
 type Proposal = Parameters<Family['after']>[0];
@@ -88,4 +88,51 @@ test('a rejected entry retains only its actual before/after evidence and is clea
   assert.equal(next.entryRejection, null);
   assert.doesNotThrow(() => canonical(family.state()), 'clearing the rejection must not introduce undefined');
   assert.equal(next.last.position, 1);
+});
+
+
+test('a retained obstacle movement keeps its actual before/after references across later stationary returns', async () => {
+  const family = createSicNavigateRevealedGrid(), proposal = fixture('pulse');
+  delete proposal.local.grid.actorPixels;
+  delete proposal.local.grid.mechanisms;
+  delete proposal.local.timing;
+  proposal.choice = { ...proposal.choice, kind: 'wait' };
+  proposal.local.last.obstacle = 4;
+  proposal.local.last.obstacles = [4];
+  proposal.local.last.risk = [4];
+  proposal.local.last.memory[3] = 'wall';
+  const withObstacle = (cell: number) => {
+    const rows = rowsAt(0, true);
+    rows[2]![2] = 0;
+    rows[Math.floor(cell / 3) * 4]![cell % 3 * 4] = 10;
+    return rows;
+  };
+  const first = withObstacle(4), moved = withObstacle(1);
+  const before = await observe(first, 1), motion = await observe(moved, 2), held = await observe(moved, 3);
+  await family.record(before, motion, proposal.actions[0]!, first, moved, proposal, 0, [first, moved]);
+  const afterMotion = (family.state() as { state: Proposal['local'] }).state;
+  assert.equal(afterMotion.previousObstacle, 4);
+  assert.equal(afterMotion.previousObstacleRef, before.observation_ref);
+  assert.equal(afterMotion.previousObstacleAfterRef, motion.observation_ref);
+  await family.record(motion, held, proposal.actions[0]!, moved, moved,
+    { ...proposal, local: afterMotion }, 0, [moved]);
+  const afterHold = (family.state() as { state: Proposal['local'] }).state;
+  assert.equal(afterHold.readingRef, held.observation_ref);
+  assert.equal(afterHold.previousObstacleRef, before.observation_ref);
+  assert.equal(afterHold.previousObstacleAfterRef, motion.observation_ref,
+    'a stationary return must not claim the earlier movement');
+  assert.doesNotThrow(() => canonical(family.state()));
+  const projected = projectRecalledNavigation({ epoch: held.level_epoch - 1, grid: afterHold.grid,
+    movement: motion.observation_ref, won: held.levels_completed }, afterHold, held, moved);
+  assert.ok(projected);
+  const gate = projected.rationale.facts.obstacleGate as unknown as { motions: { beforeRef: string; afterRef: string }[] };
+  assert.equal(gate.motions[0]!.beforeRef, before.observation_ref);
+  assert.equal(gate.motions[0]!.afterRef, motion.observation_ref,
+    'the rationale must cite the actual acquired motion, not the latest reading');
+  const later = await observe(moved, 4);
+  const recalled = observeRecalledNavigation(projected, moved, later.observation_ref);
+  assert.equal(recalled.local.readingRef, later.observation_ref);
+  assert.equal(recalled.local.previousObstacleAfterRef, motion.observation_ref,
+    'the recalled acquisition path must retain the same movement witness');
+  assert.doesNotThrow(() => canonical(recalled.local));
 });

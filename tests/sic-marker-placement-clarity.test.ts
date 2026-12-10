@@ -294,3 +294,33 @@ test('all actual native counterexamples retain JSON-safe facts and source eviden
     assert.ok(choice.expected);
   }
 });
+
+test('material routes describe actual progress, arrival and a detour without inventing a greedy ranking', () => {
+  const sample = nativeSample(143), original = structuredClone(sample.facts);
+  const f = { ...original, command: 'ACTION2', from: [33, 21], next: [33, 24],
+    placement: { pose: [15, 30], markers: 3, ink: 12 }, routeCommands: 9 };
+  delete f.contact; delete f.source; delete f.reducingCommands;
+  const describe = (from: number[], next: number[]) => renderSentence(
+    markerPlacementChoice({ ...f, from, next }, { highlightInk: 0, pieceInk: 12 }, sample.evidence).clause, palette);
+  const closer = describe([33, 21], [33, 24]);
+  assert.match(closer, /Down reduces the distance/);
+  assert.match(closer, /shortest route within the model/);
+  assert.doesNotMatch(closer, /ranks first|order of measurement/);
+  assert.match(describe([15, 27], [15, 30]), /should reach the assigned placement/);
+  assert.doesNotMatch(describe([15, 33], [15, 36]), /reduces the distance|should reach the assigned placement/);
+});
+
+test('acquisition explains an actual opposite exclusion without inferring it from absent candidates', () => {
+  const sample = nativeSample(7), f = structuredClone(sample.facts);
+  f.acquisitionCandidates = f.acquisitionCandidates.filter((x: { input: string }) => x.input !== 'ACTION4');
+  const render = (reason?: 'occupied' | 'already_tested') => renderSentence(markerPlacementChoice(f, {
+    ...f.display, ...(reason ? { excludedProbes: [{ input: 'ACTION4', point: [11, 12], reason }] } : {}),
+  }, sample.evidence).clause, palette);
+  assert.doesNotMatch(render(), /excluded Right|occupies pixel/);
+  assert.match(render('occupied'), /search excluded Right because a measured piece occupies pixel \(12, 13\)/);
+  assert.match(render('already_tested'), /search excluded Right because the earlier test used Right/);
+  assert.doesNotMatch(render('already_tested'), /occupies pixel/);
+  // If the opposite survives, the actual tie takes priority over a stale exclusion.
+  f.acquisitionCandidates = structuredClone(sample.facts.acquisitionCandidates);
+  assert.doesNotMatch(render('occupied'), /excluded Right/);
+});

@@ -59,9 +59,9 @@ function validGate(gate: GridObstacleGate, f: RevealedGridChoiceFacts, evidence:
 
 /** Preserve the distinction between a current occupancy, a retained movement
  * and a forecast. A cleared source guard is not a promise of future safety. */
-function gateClauses(gate: GridObstacleGate, past: boolean, includeClearance: boolean): Clause[] {
+function gateClauses(gate: GridObstacleGate, past: boolean, includeClearance: boolean, unselected = false): Clause[] {
   const clauses: Clause[] = [], tense = past ? 'past' as const : 'present' as const;
-  const crossing = (p: Point) => noun('crossing', { modifier: past ? 'earlier' : 'next', location: at(p) });
+  const crossing = (p: Point) => noun('crossing', { modifier: unselected ? 'unselected' : 'next', location: at(p) });
   for (const p of gate.occupied) clauses.push(action('occupy', { subject: noun('obstacle', { modifier: 'observed' }), object: crossing(p), tense }));
   for (const p of gate.patrol) clauses.push(action('occupy', { subject: noun('patrol', { modifier: 'observed' }), object: crossing(p), tense }));
   for (const p of gate.projected) clauses.push(action('threaten', { subject: noun('obstacle', { modifier: 'projected' }), object: crossing(p), tense }));
@@ -168,9 +168,10 @@ export function revealedGridChoiceRationale(f: RevealedGridChoiceFacts, evidence
     if (f.avoided) {
       if (f.avoided.blocked) clauses.push(action('block', { subject: noun('passage', { modifier: 'closed', location: at(f.avoided.target) }),
         object: noun('route', { modifier: 'earlier' }), ...(f.stepIndex ? { tense: 'past' as const } : {}) }));
-      if (f.avoidedGate) clauses.push(...gateClauses(f.avoidedGate, f.stepIndex > 0, false));
+      if (f.avoidedGate) clauses.push(...gateClauses(f.avoidedGate, f.stepIndex > 0, false, true));
       clauses.push(action('avoid', { subject: noun('move', { modifier: 'initial', of: noun('route', { modifier: 'selected' }) }),
-        object: noun(f.avoided.blocked ? 'passage' : 'landing', { modifier: f.avoided.blocked ? 'closed' : 'earlier', location: at(f.avoided.target) }) }));
+        object: noun(f.avoided.blocked ? 'passage' : 'cell', { modifier: f.avoided.blocked ? 'closed' : 'unselected', location: at(f.avoided.target) }),
+        ...(f.stepIndex ? { tense: 'past' as const } : {}) }));
     } else if (f.waits > 0 && f.stepIndex === 0 && f.obstacleGate) clauses.push(...gateClauses(f.obstacleGate, false, true));
     if (f.branch === 'safe_refuge') clauses.push(action('threaten', { subject: noun('obstacle', { modifier: 'projected' }), object: noun('route', { modifier: 'earlier' }) }),
       action('avoid', { subject: noun('cell', { modifier: 'free', location: at(f.target) }), object: noun('hazard', { modifier: 'projected', plural: true }) }),
@@ -208,6 +209,8 @@ export function revealedGridChoiceRationale(f: RevealedGridChoiceFacts, evidence
       if (f.branch === 'weighted_safe_route' && f.waits === 0 && f.obstacleGate) clauses.push(...gateClauses(f.obstacleGate, false, true));
       checks.push(check(action('reach', { subject: piece, object: target })),
         f.uncertain ? check(action('be', { subject: entrance, state: 'open' }))
+          : f.remainingRoute?.length === 1 && same(f.target, f.destination) && !same(f.destination, f.exit)
+            ? check(action('remain', { subject: destination, state: 'open' }))
           : sentences(check(action('remain', { subject: noun('cell', { modifier: 'following', plural: true, of: noun('route') }), state: 'open' })),
             action('compare', { object: noun('cell', { modifier: 'following', plural: true, of: noun('route') }), destination: { preposition: 'with', term: noun('map', { modifier: 'recorded' }) } })));
     }

@@ -34,7 +34,7 @@ type StationaryControl = { input: string; at: number; wall: number; before: stri
 type GuardedHold = { role: StationaryControl; rail: string; period: number; count: number; target: number };
 type CompletedNavigation = { epoch: number; score: number; before: string; after: string; actor: number; tint: number; inputs: string[] };
 type State = { epoch: number; score?: number; grid: Grid; last: Reading; previousObstacle: number | null; motions?: Motion[]; refs: string[]; consecutiveWaits: number; timing?: Timing; completed?: CompletedNavigation; stationary?: StationaryControl;
-  openingSources?: Partial<Record<number, string>>; readingRef?: string; previousObstacleRef?: string | null; entryRejection?: EntryRejection | null };
+  openingSources?: Partial<Record<number, string>>; readingRef?: string; previousObstacleRef?: string | null; previousObstacleAfterRef?: string | null; entryRejection?: EntryRejection | null };
 type Choice = { action: NativeCommand; kind: 'pulse' | 'wait' | 'move'; target: number; uncertain: boolean; entry?: number; selectedBy?: string;
   avoided?: { target:number; blocked:boolean; threatened:boolean } };
 type Walk = { action: string; target: number; entry?: number; cost?:number };
@@ -544,6 +544,7 @@ export function observeRecalledNavigation({ local, choice }: NonNullable<ReturnT
   return { matched, stopped: false, local: { ...local, last: next, readingRef: ref, entryRejection,
     previousObstacle: next.obstacle !== local.last.obstacle ? local.last.obstacle : local.previousObstacle,
     previousObstacleRef: (next.obstacle !== local.last.obstacle ? local.readingRef : local.previousObstacleRef) ?? null,
+    previousObstacleAfterRef: (next.obstacle !== local.last.obstacle ? ref : local.previousObstacleAfterRef) ?? null,
     ...(local.grid.actorPixels ? { motions: track(local.last, next, local.grid, local.motions, local.readingRef, ref) } : {}),
     refs: [...local.refs.slice(-4), ref], consecutiveWaits: choice.kind === 'wait' ? local.consecutiveWaits + 1 : 0 } };
 }
@@ -600,6 +601,7 @@ function acquireNavigationStep(local: State, choice: Choice, after: NativeObserv
   const state: State = { ...local, ...noteMeasuredOpenings(local, next, after.observation_ref), ...(stationary ? { stationary } : {}), score: after.levels_completed, last: next, readingRef: after.observation_ref, entryRejection,
     previousObstacle: next.obstacle !== local.last.obstacle ? local.last.obstacle : local.previousObstacle,
     previousObstacleRef: (next.obstacle !== local.last.obstacle ? beforeRef : local.previousObstacleRef) ?? null,
+    previousObstacleAfterRef: (next.obstacle !== local.last.obstacle ? after.observation_ref : local.previousObstacleAfterRef) ?? null,
     ...(local.grid.actorPixels ? { motions: track(local.last, next, local.grid, local.motions, beforeRef, after.observation_ref) } : {}),
     ...(timing ? { timing: { start: timing.start, patrols: updateTracks(reset ? [] : timing.patrols, next.sentries ?? [], local.grid),
       walls: updateTracks(reset ? [] : timing.walls, next.obstacles, local.grid),
@@ -773,7 +775,7 @@ function capturedObstacleGate(local: State, checkedCells: readonly number[]): Gr
   const { grid, last, timing } = local, checked = [...new Set(checkedCells)];
   const motions = timing ? [] : grid.actorPixels ? local.motions ?? []
     : last.obstacle !== null && local.previousObstacle !== null
-      ? [{ from: local.previousObstacle, at: last.obstacle, beforeRef: local.previousObstacleRef, afterRef: local.readingRef }] : [];
+      ? [{ from: local.previousObstacle, at: last.obstacle, beforeRef: local.previousObstacleRef, afterRef: local.previousObstacleAfterRef }] : [];
   const approaching = !timing && checked.some(target => grid.actorPixels
     ? local.motions?.some(({ at, from }) => target === 2 * at - from && axisDistance(at, target, grid) === 1)
     : last.obstacle !== null && local.previousObstacle !== null && target === 2 * last.obstacle - local.previousObstacle);

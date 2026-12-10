@@ -36,6 +36,20 @@ test('A163 leads with the next measured exit and does not recycle the previous u
   assert.equal(raw.facts.unknown, 1); assert.equal(raw.facts.remainingUnknown, 0); assert.equal(raw.facts.exitNext, true);
 });
 
+test('a single remaining leg to a passage checks that passage, not nonexistent later cells or level completion', () => {
+  const f: RevealedGridChoiceFacts = { ...base(), branch: 'weighted_safe_route', command: 'ACTION4',
+    from: [3, 7], target: [4, 7], entry: [4, 7], destination: [4, 7], exit: [14, 1], unknown: 0,
+    remainingRoute: [{ target: [4, 7], known: true, cost: 1 }], remainingUnknown: 0 };
+  const { check } = render(f);
+  assert.match(check, /controlled piece reaches the cell at row 8, column 5/);
+  assert.match(check, /marked passage at row 8, column 5 remains open/);
+  assert.doesNotMatch(check, /following cells|completes|exit/);
+  const longer = render({ ...f, destination: [5, 7],
+    remainingRoute: [{ target: [4, 7], known: true, cost: 1 }, { target: [5, 7], known: true, cost: 2 }] });
+  assert.match(longer.check, /following cells of the route remain open/);
+  assert.doesNotMatch(longer.check, /marked passage.*remains open/);
+});
+
 test('known immediate entry remains distinct from uncertainty farther along the route', () => {
   const { why, check } = render(base());
   assert.match(why, /cell at row 5, column 2 is a measured opening/);
@@ -104,8 +118,9 @@ test('a continued detour attributes observed occupancy to its initial move, not 
     avoided: { target: [11, 3], blocked: false, threatened: true },
     avoidedGate: { mode: 'timed', capturedRef: ref, checked: [[11, 3]], occupied: [[11, 3]], patrol: [], projected: [],
       approaching: false, neighborRequired: true, motions: [] } });
-  assert.match(why, /observed obstacle occupied the earlier crossing at row 4, column 12/);
-  assert.match(why, /initial move of the selected route avoids the earlier landing/);
+  assert.match(why, /observed obstacle occupied the unselected crossing at row 4, column 12/);
+  assert.match(why, /initial move of the selected route avoided the unselected cell at row 4, column 12/);
+  assert.doesNotMatch(why, /next crossing at row 4, column 12|earlier landing|route avoids/);
   assert.match(why, /cell at row 4, column 11 is a measured opening/);
   assert.match(check, /piece reaches the cell at row 4, column 11/);
   assert.doesNotMatch(why, /projected obstacle|current position.*safe/);
@@ -118,6 +133,21 @@ test('an unverified approach to a closed destination explains retaining an avail
   assert.match(why, /Up tests the entry/);
   assert.match(why, /has 3 pulses/);
   assert.match(why, /This move preserves the reserve.*to test the closed passage at row 8, column 5/);
+});
+
+test('an initial detour names the rejected crossing separately from its next selected cell', () => {
+  const { why, check } = render({ ...base(), command: 'ACTION3', kind: 'move', stepIndex: 0,
+    from: [13, 7], target: [12, 7], entry: [12, 7], destination: [14, 1], exit: [14, 1],
+    uncertain: false, targetKnown: true, entryKnown: true, obstacles: [], patrols: [[13, 6]], nextHazards: [],
+    avoided: { target: [13, 6], blocked: false, threatened: true },
+    avoidedGate: { mode: 'timed', capturedRef: ref, checked: [[13, 6]], occupied: [], patrol: [[13, 6]],
+      projected: [], approaching: false, neighborRequired: true, motions: [] },
+    remainingRoute: [{ target: [12, 7], known: true }], remainingUnknown: 0 });
+  assert.match(why, /observed patrol occupies the unselected crossing at row 7, column 14/);
+  assert.doesNotMatch(why, /next crossing at row 7, column 14|earlier landing|patrol occupied/);
+  assert.match(why, /initial move of the selected route avoids the unselected cell at row 7, column 14/);
+  assert.match(why, /cell at row 8, column 13 is a measured opening/);
+  assert.match(check, /piece reaches the cell at row 8, column 13/);
 });
 
 test('missing source support cannot turn an unknown cell into a measured opening or a zero reserve into a pulse', () => {
