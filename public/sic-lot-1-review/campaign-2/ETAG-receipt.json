@@ -1,17 +1,17 @@
 {
   "code": "ETAG",
   "sourceIdentitySchema": "sic.measured-source-identity.v2",
-  "sourceSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+  "sourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
   "checkoutDirty": false,
   "sourceDirty": false,
-  "sourceTreeFingerprint": "439681ba0a0e0327e8dc4dc4c8d027bac9224b5a08d9b7cfe3157d2b20a9fdd4",
-  "frozenSourceTreeFingerprint": "439681ba0a0e0327e8dc4dc4c8d027bac9224b5a08d9b7cfe3157d2b20a9fdd4",
-  "instrumentationSha": "195f23c161021d9e74001a7eefbc99e63adbf5ea",
+  "sourceTreeFingerprint": "5f99d0576392ea3e2ee44e5171d21d19cf8129b2e9c9c35b4c0c605268f8a401",
+  "frozenSourceTreeFingerprint": "5f99d0576392ea3e2ee44e5171d21d19cf8129b2e9c9c35b4c0c605268f8a401",
+  "instrumentationSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
   "startLevel": 1,
   "target": 6,
   "mode": "sic",
   "parallelWorkers": 1,
-  "wallMs": 54696,
+  "wallMs": 51628,
   "rationaleAudit": {
     "actions": 274,
     "unavailable": 0,
@@ -70,7 +70,7 @@
     ]
   },
   "eventTrace": "5403450124ae3742a92b50926400edeab77f7fd14a6cc71a0e3781b30b498666",
-  "auditMs": 2025,
+  "auditMs": 1896,
   "recoveries": {
     "reset": 0,
     "undo": 0
@@ -79,11 +79,11 @@
   "gaps": {
     "continued": {
       "count": 223,
-      "median": 25
+      "median": 22
     },
     "boundary": {
       "count": 50,
-      "median": 990
+      "median": 883
     }
   },
   "series": [
@@ -4955,212 +4955,212 @@
     {
       "level": 1,
       "won": true,
-      "activeMs": 1898,
+      "activeMs": 1741,
       "budget": {
         "actions": 80,
         "activeTimeMs": 90000,
         "source": "no_level_reference"
       },
       "actions": 7,
-      "ms": 2038,
-      "gameMs": 44,
+      "ms": 1865,
+      "gameMs": 39,
       "costs": {
         "init": {
-          "ms": 696,
+          "ms": 610,
           "count": 1
         },
         "advance": {
-          "ms": 852,
+          "ms": 801,
           "count": 7
         },
         "resume": {
-          "ms": 350,
+          "ms": 324,
           "count": 4
         }
       },
-      "graph": "35b20e91e4c19ef99890443cc0a2b3f5cd496a204aa851d6f1faa07079d4369d",
+      "graph": "24ef17b1c95039c1280a51934a5b70d73a654f9f689fc4dee84d4aa917ceca35",
       "deltas": 1529,
       "acquiredRecords": 7,
       "nodes": 470,
       "traceEvents": 34,
       "prefixHash": "fa59891322e73aeb1069b27230f36be95d4245bd53e3f195965b5f93c5ec4eaf",
-      "scoredMs": 1939,
-      "settlementMs": 98
+      "scoredMs": 1768,
+      "settlementMs": 96
     },
     {
       "level": 2,
       "won": true,
-      "activeMs": 4339,
+      "activeMs": 4127,
       "budget": {
         "actions": 80,
         "activeTimeMs": 90000,
         "source": "no_level_reference"
       },
       "actions": 35,
-      "ms": 4870,
-      "gameMs": 175,
+      "ms": 4603,
+      "gameMs": 150,
       "costs": {
         "init": {
           "ms": 0,
           "count": 0
         },
         "advance": {
-          "ms": 3813,
+          "ms": 3588,
           "count": 35
         },
         "resume": {
-          "ms": 450,
+          "ms": 482,
           "count": 6
         }
       },
-      "graph": "c8050975303eb81c04204a09e840b07f10ea9a21a6b7f77b1f7ad2ef69f2b410",
+      "graph": "eaf9f643b2141310b085c1eca75a057af68e67c1820c3d283c0ae04c1bf7ebb1",
       "deltas": 2989,
       "acquiredRecords": 42,
       "nodes": 652,
       "traceEvents": 128,
       "prefixHash": "7d636c82ddaecf0375ab9e6b1222a1fc06021affc63a7b6fe3cfe54b4ecf6ca9",
-      "scoredMs": 4568,
-      "settlementMs": 302
+      "scoredMs": 4318,
+      "settlementMs": 285
     },
     {
       "level": 3,
       "won": true,
-      "activeMs": 6414,
+      "activeMs": 6119,
       "budget": {
         "actions": 80,
         "activeTimeMs": 90000,
         "source": "no_level_reference"
       },
       "actions": 40,
-      "ms": 7108,
-      "gameMs": 195,
+      "ms": 6676,
+      "gameMs": 158,
       "costs": {
         "init": {
           "ms": 0,
           "count": 0
         },
         "advance": {
-          "ms": 5609,
+          "ms": 5335,
           "count": 40
         },
         "resume": {
-          "ms": 782,
+          "ms": 729,
           "count": 7
         }
       },
-      "graph": "bad0acd11611005dd7bf21a59b4e6b93d351d13576575a03f1eee8019bf2b412",
-      "deltas": 4782,
+      "graph": "7c73a19dbdb84afde220f76a14167983942610d1bc64cabfbb0b565c6d841527",
+      "deltas": 4780,
       "acquiredRecords": 82,
-      "nodes": 954,
+      "nodes": 952,
       "traceEvents": 128,
       "prefixHash": "d07295768a0b2bc02f0e2f83b2a35981e9cb8a8a5fd398016f798aa39378fc47",
-      "scoredMs": 6703,
-      "settlementMs": 406
+      "scoredMs": 6287,
+      "settlementMs": 388
     },
     {
       "level": 4,
       "won": true,
-      "activeMs": 8259,
+      "activeMs": 8109,
       "budget": {
         "actions": 80,
         "activeTimeMs": 90000,
         "source": "no_level_reference"
       },
       "actions": 46,
-      "ms": 8983,
-      "gameMs": 230,
+      "ms": 8774,
+      "gameMs": 192,
       "costs": {
         "init": {
           "ms": 0,
           "count": 0
         },
         "advance": {
-          "ms": 6821,
+          "ms": 6695,
           "count": 46
         },
         "resume": {
-          "ms": 1350,
+          "ms": 1349,
           "count": 9
         }
       },
-      "graph": "b3b0883109dbecadc2626f4548d1a93e0f2e7ccd5800263df903e798102b63e7",
-      "deltas": 7088,
+      "graph": "859157a20889cfe527eaa43085c7e2c2f76977479ad6acbbbf21501fe2865b25",
+      "deltas": 7087,
       "acquiredRecords": 128,
-      "nodes": 1343,
+      "nodes": 1342,
       "traceEvents": 128,
       "prefixHash": "31ae7fb7d1570f02c405624820c000e1bf22690a3a5d258df6fed4781a530b42",
-      "scoredMs": 8445,
-      "settlementMs": 538
+      "scoredMs": 8266,
+      "settlementMs": 508
     },
     {
       "level": 5,
       "won": true,
-      "activeMs": 11832,
+      "activeMs": 11625,
       "budget": {
         "actions": 80,
         "activeTimeMs": 90000,
         "source": "no_level_reference"
       },
       "actions": 66,
-      "ms": 12998,
-      "gameMs": 324,
+      "ms": 12629,
+      "gameMs": 264,
       "costs": {
         "init": {
           "ms": 0,
           "count": 0
         },
         "advance": {
-          "ms": 10032,
+          "ms": 10033,
           "count": 66
         },
         "resume": {
-          "ms": 1693,
+          "ms": 1533,
           "count": 11
         }
       },
-      "graph": "99dc5d8fa6572ba5871ea2af7ae78a30dcb5b9eff74312e07fbf833369593c71",
-      "deltas": 9961,
+      "graph": "2c727b7f56420cec38f3ff230d9d53031be8101a350b8533604603e8c1313694",
+      "deltas": 9960,
       "acquiredRecords": 194,
-      "nodes": 1873,
+      "nodes": 1872,
       "traceEvents": 128,
       "prefixHash": "9a40397cfc463edf35081b0e9d464aaa51320605bd9e3696136a85558718b0b2",
-      "scoredMs": 12419,
-      "settlementMs": 580
+      "scoredMs": 12107,
+      "settlementMs": 522
     },
     {
       "level": 6,
       "won": true,
-      "activeMs": 16791,
+      "activeMs": 15269,
       "budget": {
         "actions": 80,
         "activeTimeMs": 90000,
         "source": "no_level_reference"
       },
       "actions": 80,
-      "ms": 18123,
-      "gameMs": 379,
+      "ms": 16460,
+      "gameMs": 313,
       "costs": {
         "init": {
           "ms": 0,
           "count": 0
         },
         "advance": {
-          "ms": 14574,
+          "ms": 13245,
           "count": 80
         },
         "resume": {
-          "ms": 2129,
+          "ms": 1950,
           "count": 13
         }
       },
-      "graph": "f4fc274d8dae41660195e20353c6ca87bbf0ef57ab88686ea8a3234c4ce82297",
-      "deltas": 13415,
+      "graph": "b9bd583974aca2a1255bfe68a1e2127cfa8d1531146a6751b76e5b64bca235b2",
+      "deltas": 13413,
       "acquiredRecords": 274,
-      "nodes": 2558,
+      "nodes": 2556,
       "traceEvents": 128,
       "prefixHash": "07b73e6e24a00c5f06ad367675c145e59bac9681d2e1911becb12e7dfb537baa",
-      "scoredMs": 17448,
-      "settlementMs": 675
+      "scoredMs": 15819,
+      "settlementMs": 641
     }
   ],
   "trace": "07b73e6e24a00c5f06ad367675c145e59bac9681d2e1911becb12e7dfb537baa",

@@ -1,0 +1,40 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-request.v1",
+  "requestId": "series-04",
+  "campaign": 2,
+  "checkComparisonOrder": true,
+  "checkReadingOrder": true,
+  "actions": {
+    "ETAG": [
+      1,
+      8,
+      9,
+      13,
+      14,
+      15,
+      24,
+      25,
+      32,
+      41,
+      83,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      170,
+      175,
+      196,
+      201,
+      208,
+      272,
+      273,
+      274
+    ]
+  },
+  "nativeSources": {
+    "ETAG": "1ab0eafe625d44100d8df1280289ba37c0eb6a90"
+  }
+}

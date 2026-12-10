@@ -1,0 +1,30 @@
+{
+  "sourceSha": "1ab0eafe625d44100d8df1280289ba37c0eb6a90",
+  "files": [
+    {
+      "path": "ETAG-source-proof.json.gz",
+      "sha256": "005381375f73659ac062c6a40f7044ac8de62ae276491f37f44deee153269ea9"
+    },
+    {
+      "path": "ETAG-receipt.json",
+      "sha256": "e75b18eb447a76aa6d719e3ea3f764c97e8a3dd41de83df5226df6997aa50d32"
+    },
+    {
+      "path": "ETAG-route-comparison.json",
+      "sha256": "139aebfdc8e45e6c3c38a7d055b40f86a1a6cf1b77fd3aa34f3b382e877d74d8"
+    },
+    {
+      "path": "viewer/etag.json.gz",
+      "sha256": "aa5491b4833f670ed94006afe9cea1732cef167ed6a3fc764e63aae2dcfcd2db"
+    },
+    {
+      "path": "ETAG-delta.json",
+      "sha256": "9abb8389b24a44feb68606b18e7bbd3c124a4a1f3a417060bf582cafadfc1eb4"
+    },
+    {
+      "path": "ETAG-comparisons.pending.json",
+      "sha256": "d4b719a3f396de05aed0b8a111fa35ac320fdd422cca1f2854bdcc19f82707af"
+    }
+  ],
+  "run": 48641856266
+}
