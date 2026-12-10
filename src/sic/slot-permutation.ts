@@ -8,7 +8,8 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { diagonalSlotContours, fitDisjointSlotCycles, measureBentSlotCycles, projectionWithinLimit, radialSlotPermutations } from './slot-field-transforms.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { colorName } from './contact-discoveries.ts';
-import { slotChoiceRationale, type SlotChoiceFacts } from './choice-family-rationales.ts';
+import type { SlotChoiceFacts } from './choice-family-rationales.ts';
+import { slotStepChoice } from './choice-slot-step.ts';
 
 export const slotPermutationId = 'sic_slot_permutation';
 export const verifySlotPermutationId = 'sic_verify_slot_permutation';
@@ -105,9 +106,9 @@ function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, pos
       const colors = [...new Set(alternatives.map(option => color(option[slot]!)))];
       return {
         ...evidence,
-        choice: slotChoiceRationale({ ...captured, phase: 'distinguish', distinguishing: {
+        choice: slotStepChoice({ ...captured, phase: 'distinguish', distinguishing: {
           position: positions[slot]!, colors: [...new Set(alternatives.map(option => option[slot]!))],
-        } }, rationaleEvidence),
+        } }, rationaleEvidence, model?.evidence),
         why: `${alternatives.length} rearrangements fit the earlier return for this control. They predict different colors at ${at(slot)} in the current layout.`,
         expected: `Check the color at ${at(slot)}. The candidate rearrangements predict ${colors.join(' or ')} there.`,
         boardFocus: [focus(slot, 'Slot that distinguishes the effects')],
@@ -117,7 +118,7 @@ function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, pos
     return {
       ...evidence,
       ...comparison,
-      choice: slotChoiceRationale({ ...captured, phase: 'measure', target: positions[target]!, targetInk: ink }, rationaleEvidence),
+      choice: slotStepChoice({ ...captured, phase: 'measure', target: positions[target]!, targetInk: ink }, rationaleEvidence),
       why: `The mark at ${at(target)} needs ${color(ink)}. ${trialReason ?? 'SIC needs to measure what this control does on the current layout.'} Testing it can reveal a way to move colors toward their marks.`,
       expected: 'Compare the position of each color before and after the click.',
       boardFocus: [focus(target, 'Marked destination')],
@@ -134,6 +135,7 @@ function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, pos
   const intermediate = comparisonSlot === undefined ? ''
     : movement ? ` This click brings ${color(movement.ink)} from ${at(movement.from)} to ${at(movement.to)}.`
       : ` This click is projected to change ${at(comparisonSlot)} from ${color(values[comparisonSlot]!)} to ${color(prediction[comparisonSlot]!)}.`;
+  const sourceSlot = comparisonSlot === undefined ? undefined : route[0]?.[comparisonSlot];
   const progress = match
     ? `The shortest route using measured controls is projected to match the ${color(match.ink)} mark at ${at(match.target)} in ${match.clicks} ${match.clicks === 1 ? 'click' : 'clicks'}, counting this one.`
     : 'This click is part of the shortest measured route to the marked colors.';
@@ -144,12 +146,18 @@ function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, pos
   return {
     ...evidence,
     ...comparison,
-    choice: slotChoiceRationale({ ...captured, phase: 'route', routeLength: route.length, targetCount: targets.size,
+    choice: slotStepChoice({ ...captured, phase: 'route', routeLength: route.length, targetCount: targets.size,
       matchesBefore: previously, matchesAfter: matched,
       movement: movement ? { from: positions[movement.from]!, to: positions[movement.to]!, ink: movement.ink,
         target: positions[movement.target]!, clicks: movement.clicks } : undefined,
       necessary: needed ? { target: positions[needed.target]!, wanted: needed.ink, without: needed.without } : undefined,
-    }, rationaleEvidence),
+    }, rationaleEvidence, model?.evidence, model && match && comparisonSlot !== undefined && sourceSlot !== undefined ? {
+      modelRef: model.evidence,
+      source: { point: positions[sourceSlot]!, ink: values[sourceSlot]! },
+      focus: { point: positions[comparisonSlot]!, before: values[comparisonSlot]!, predicted: prediction[comparisonSlot]! },
+      marks: [...targets].map(([i, wanted]) => ({ point: positions[i]!, wanted, before: values[i]!, predicted: prediction[i]! })),
+      milestone: { point: positions[match.target]!, wanted: match.ink, clicks: match.clicks },
+    } : undefined),
     why: `${progress}${finish}${intermediate}${consequence}${matched < previously
       ? ` The route temporarily reduces the number of matches from ${previously} to ${matched}.` : ''}`,
     expected: `${comparisonSlot === undefined ? '' : `Check for ${color(prediction[comparisonSlot]!)} at ${at(comparisonSlot)}. `}SIC expects ${matched} of ${targets.size} target colors in place after this click.`,

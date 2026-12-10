@@ -1,3 +1,4 @@
+import { profileFitChoice } from './choice-profile-fit.ts';
 import { profileTransferChoice } from './choice-visual-rationales.ts';
 import { project } from '../logos-engine/v6-ranked-workshop-geometry.ts';
 import { profiles, relations, supports } from '../logos-engine/v6-ranked-workshop-methods.ts';
@@ -582,17 +583,19 @@ export function createSicVerifyProfileTransfer(): NativeFamily<Proposal> {
         const step = continuation.length > 1 ? continuation[index] : undefined;
         const context = step?.scene ?? scene, prepared = step?.preparation ?? preparation;
         const destination = prepared?.nextReceiver ?? step?.preparation.target ?? target;
-        return { ...explainProfileStep(context, step?.preparation.phase ?? phase, step?.preparation.target ?? target, actions[index]!, prepared,
-          index === 0 ? label : undefined),
-        choice: profileTransferChoice({ phase: step?.preparation.phase ?? phase, held: context.held, focus: context.focus,
+        const transfer = { phase: step?.preparation.phase ?? phase, held: context.held, focus: context.focus,
           target: destination, profile: context.bands[context.focus]!.profile.values, receiver: context.bands[destination]!.receiver.values,
           nextProfile: context.bands[prepared?.projected.focus ?? context.focus + (actions[index]!.action_ref === 'ACTION1' ? -1 : 1)]?.profile.values ?? null,
           compatibleProfiles: context.bands.filter(band => equal(band.profile.values, context.bands[destination]!.receiver.values)).length,
           projectedProfile: prepared?.projected.profiles[context.focus] ?? null, receiverFilled: receiverFilled(context.bands[context.focus]!.receiver),
           movesToFit: prepared?.movesToFit ?? null, probe: !!prepared?.ordering?.probe || !!prepared?.plannedProbe,
           compareHeights: !!prepared?.ordering?.compareHeights || !!prepared?.plannedProbe?.compareHeights,
-          measured: index === 0 ? reused : !!(prepared && acquired && preparationProof(prepared, local, acquired)), preparation: !!prepared }, evidence),
-        alternatives: compareProfileInputs(context, actions[index]!, inputs, destination, acquired?.toolControl) };
+          measured: index === 0 ? reused : !!(prepared && acquired && preparationProof(prepared, local, acquired)), preparation: !!prepared };
+        return { ...explainProfileStep(context, step?.preparation.phase ?? phase, step?.preparation.target ?? target, actions[index]!, prepared,
+          index === 0 ? label : undefined),
+          choice: profileFitChoice(transfer, evidence, context.bands, actions[index]!.action_ref)
+            ?? profileTransferChoice(transfer, evidence),
+          alternatives: compareProfileInputs(context, actions[index]!, inputs, destination, acquired?.toolControl) };
       });
       return { status: 'proposed', kind: verifyProfileTransferId, actions, local, scene, strategy: phase, target, attempt, needId: need.id,
         ...(preparation ? { preparation } : {}), ...(continuation.length > 1 ? { continuation } : {}),

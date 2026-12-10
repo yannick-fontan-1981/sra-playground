@@ -37,7 +37,11 @@ Les chronologies complètes et les paquets ciblés sont conservés sous `evidenc
 | PRTL | 18 | 8 | 12 | 0 | 34 |
 | Total | 87 | 31 | 50 | 0 | 180 |
 
-**Prochaine action exacte** — Terminer la série 04 sur les producteurs propres de LKEY, LP85 et POLA. Geler les trois sources ensemble, vérifier le rejeu depuis L1 et relire en priorité LKEY A1–8/A15/A119, LP85 A1/A12/A61/A110/A185/A189 et POLA A1–2/A39–40. Les reçus et [les neuf comparaisons F](series-04-prereview.json) ont été lus. Ne modifier ni l’admission globale, ni la grammaire commune.
+### Gel de la série 04
+
+Le bilan 03 est poussé en `ee1c4f8b02b55107066cf71d14f6e0d6e4d83b6e`. Les trois producteurs de la série 04 ont passé TypeScript et 29 tests locaux ciblés. Leurs prévisualisations ne valent pas un reçu de la source gelée. La demande de rejeu concerne uniquement ces trois jeux, en série depuis L1.
+
+**Prochaine action exacte** — Récupérer l’artefact du push qui modifie `replay-request.json` pour la série 04, contrôler son SHA, ses 20 niveaux et ses 348 actions de référence et relire en priorité LKEY A1–8/A15/A119, LP85 A1/A12/A61/A110/A185/A189 et POLA A1–2/A39–40. Les reçus et [les neuf comparaisons F](series-04-prereview.json) ont été lus. Ne modifier ni l’admission globale, ni la grammaire commune.
 
 ## Historique des paliers précédents
 

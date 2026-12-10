@@ -1,0 +1,148 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "lot": 3,
+  "series": "series-04",
+  "game": "POLA",
+  "reference": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648,
+    "trace": "3e6790dc0350e699729577d778dc31011e019d86014f086f9b67bc47b429e472",
+    "levels": 6,
+    "actions": 40,
+    "counts": [
+      2,
+      3,
+      4,
+      7,
+      9,
+      15
+    ],
+    "review": "series-04-prereview.json",
+    "samples": [
+      "POLA:L1:action:1",
+      "POLA:L6:action:40",
+      "POLA:L1:action:2"
+    ]
+  },
+  "sourceFiles": [
+    {
+      "path": "src/sic/paired-reorientation.ts",
+      "sha256": "6b64132a10c17ca9cb3c839cfe1530d49ec0591b14dab5cf65ce591c598c2c7e"
+    },
+    {
+      "path": "src/sic/observed-pole-pair.ts",
+      "sha256": "30d89bf74925618662d532883ccec26c7321293c5a0deaa681306e9c449f35ba"
+    },
+    {
+      "path": "src/sic/choice-pole-orientation-clarity.ts",
+      "sha256": "a412fe2db53a6275b43a0bfac4c895e172fc9416bf121adff771d4665a42aab2"
+    },
+    {
+      "path": "tests/sic-pole-orientation-clarity.test.ts",
+      "sha256": "19058a5620ad92150767779dd5b4963c1ff042000300acbd9feed3a8a27d1554"
+    }
+  ],
+  "sourceStatus": "Prévisualisation hors gel. Aucun résultat de ce fichier n’est attribué au SHA de F ni au futur SHA du rejeu CI.",
+  "changes": [
+    "A1 et A2 viennent de paired-reorientation. La géométrie des faces distingue la pièce déjà alignée et celle à sélectionner. Le second geste reste un essai, libéré seulement après vérification de la sélection et des deux orientations dans la scène attendue.",
+    "A39 et A40 viennent de observed-pole-pair. Une continuation dont la disposition concorde avec la prévision relie la sélection au tour mesuré suivant. Seule la projection de la pièce sélectionnée sur la case marquée, avec partenaires de même orientation sur son axe et sans déplacement des autres, reçoit cette explication.",
+    "Les cas sans ces preuves gardent les producteurs existants. Aucun geste, mécanisme de recherche, budget, rendu commun ou registre modifié."
+  ],
+  "validation": {
+    "dedicatedTests": 7,
+    "relatedTests": 54,
+    "strictScopedTypescript": "passed",
+    "preview": {
+      "backend": "Pont Python du dépôt exécuté par CPython dans un lanceur local temporaire, faute de Pyodide local. Le rejeu CI reste nécessaire.",
+      "sourceDirty": true,
+      "levels": 6,
+      "actions": 40,
+      "recoveries": {
+        "reset": 0,
+        "undo": 0
+      },
+      "trace": "3e6790dc0350e699729577d778dc31011e019d86014f086f9b67bc47b429e472",
+      "matchingReferenceTrace": true,
+      "changes": [
+        {
+          "action": 1,
+          "level": 1,
+          "criterion": "orientation.select_across_axis.v1",
+          "legacy": {
+            "Why": "Only one piece has its marked faces on the line through the target. Select the other piece so a quarter-turn can bring its marked faces onto that line.",
+            "Check": "The selection mark should appear without any change to the pieces’ positions or orientations.",
+            "Observed": "The intended piece gained the selection mark. Neither piece moved or turned."
+          },
+          "localPreview": {
+            "Why": "Both pieces and the marked cell at pixel (27, 26) share a horizontal line. The marked faces of the piece at pixel (42, 26) align with this line. Select the piece at pixel (22, 26) so a quarter turn can align its marked faces with the same line.",
+            "Check": "Check whether the selection mark appears on the piece at pixel (22, 26). Check whether both pieces keep their positions and their orientations.",
+            "Observed": "1 pixel changed. The return supported the prediction after Click."
+          },
+          "priorSample": "POLA:L1:action:1"
+        },
+        {
+          "action": 2,
+          "level": 1,
+          "criterion": "orientation.test_marked_alignment.v1",
+          "legacy": {
+            "Why": "The intended piece has the selection mark. This turn tests whether matching the other piece’s face orientation moves a piece onto the marked cell.",
+            "Check": "Check whether a piece reaches the marked cell and the game records completion.",
+            "Observed": "The marked cell is visible before the turn. In the winning animation, a piece occupies that same cell. The game recorded another completed level."
+          },
+          "localPreview": {
+            "Why": "The return of action 1 supported the prediction. The piece at pixel (22, 26) has the selection mark. Right may rotate its marked faces by a quarter turn to match the orientation of the piece at pixel (42, 26). This alignment may move a piece onto the marked cell at pixel (27, 26).",
+            "Check": "Check whether a piece occupies the marked cell at pixel (27, 26) and the game records level completion.",
+            "Observed": "SIC completed level 1."
+          },
+          "priorSample": "POLA:L1:action:2"
+        },
+        {
+          "action": 39,
+          "level": 6,
+          "criterion": "poles.prepare_marked_arrival.v1",
+          "legacy": {
+            "Why": "Continue the projected route because the visible arrangement matches its last check. Select the piece at row 8, column 8 so its marked faces can be turned.",
+            "Check": "This piece should gain the selection mark. Every piece should stay in its cell.",
+            "Observed": "The selected piece is now marked. The occupied cells and orientations are unchanged."
+          },
+          "localPreview": {
+            "Why": "The visible arrangement matches the earlier prediction. Select the piece at row 8, column 8 to prepare a quarter turn. Its marked faces should match the orientation of the piece at row 4, column 8 and the piece at row 5, column 8 after the clockwise turn. The model predicts that the piece at row 8, column 8 reaches the marked cell at row 6, column 8 after the turn.",
+            "Check": "Check whether the selection mark appears on the piece at row 8, column 8. Check whether all pieces keep their positions and their orientations.",
+            "Observed": "2 pixels changed. The return supported the prediction after Click."
+          },
+          "priorSample": null
+        },
+        {
+          "action": 40,
+          "level": 6,
+          "criterion": "poles.project_marked_arrival.v1",
+          "legacy": {
+            "Why": "Continue the projected route because the visible arrangement matches its last check. Turn the marked faces of the selected piece at row 8, column 8. Its new orientation changes which other pieces it can move with.",
+            "Check": "Compare the returned face orientations and occupied cells with the projection. A piece occupies the marked cell.",
+            "Observed": "The returned face orientations identify a quarter-turn clockwise. A piece occupies the marked cell. The game recorded another completed level."
+          },
+          "localPreview": {
+            "Why": "The visible arrangement matches the earlier prediction. Right should rotate the selected piece at row 8, column 8 by a quarter turn. Its marked faces should match the orientation of the piece at row 4, column 8 and the piece at row 5, column 8 after the clockwise turn. The model predicts that the selected piece moves onto the marked cell at row 6, column 8.",
+            "Check": "Check whether the selected piece moves onto the marked cell at row 6, column 8. Check whether the other pieces keep their positions and their orientations. Check whether the selected piece, the piece at row 4, column 8, and the piece at row 5, column 8 share the same orientation.",
+            "Observed": "SIC completed level 6."
+          },
+          "priorSample": "POLA:L6:action:40"
+        }
+      ]
+    },
+    "counterchecks": [
+      "autre sélection ou orientation modifiée",
+      "paire verticale déplacée et sens inverse",
+      "continuation périmée",
+      "commande mesurée absente ou contradictoire",
+      "autre occupant ou cible déjà occupée",
+      "liaison du clic déplacée",
+      "tour non mesuré"
+    ]
+  },
+  "limitations": [
+    "Les résultats dynamiques génériques perdent le changement de sélection, la rotation et la preuve d’occupation dans l’animation. Garder Observed hérité en orange.",
+    "Aucune admission ni note native sur cette prévisualisation."
+  ],
+  "nextExactAction": "Relire sur le SHA gelé les six niveaux depuis L1, notamment A1–2 et A38–40. Vérifier le point de sélection, la direction des faces, les deux partenaires, la première occupation de la cible dans les images et la fin officielle, champ par champ."
+}
