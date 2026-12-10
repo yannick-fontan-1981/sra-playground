@@ -1,0 +1,63 @@
+name: SIC lot 2 retained evidence export
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/sic-clarity-lot-2]
+    paths:
+      - .github/workflows/sic-clarity-lot-2-evidence.yml
+      - docs/diagnostics/sic-clarity-lot-2/evidence-export-request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: sic-clarity-lot-2-evidence-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  export:
+    name: Retained evidence ${{ matrix.key }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - key: c410
+            run: 48476486819
+            artifact: sic-clarity-lot-2-c410d7e48445083be6e8b3c3903ab8e19637667c-attempt-1
+          - key: series5a
+            run: 48480804182
+            artifact: sic-clarity-lot-2-98fad8daecf669d72878416491c0d373c90f23a1-attempt-1
+          - key: d693
+            run: 48482544000
+            artifact: sic-clarity-lot-2-d693e56307b373918d39644c2491a4cbe6c23afd-attempt-1
+          - key: a988
+            run: 48483478029
+            artifact: sic-clarity-lot-2-a988df137c8d010bb5db96f8a6dd5ba161234eb3-attempt-1
+    env:
+      SIC_LOT2_OUTPUT: /tmp/sic-lot2-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Download existing source receipts
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.run }}
+          name: ${{ matrix.artifact }}
+          path: source-artifact
+      - name: Validate chronological evidence and export metadata
+        run: node scripts/sic-clarity-lot-2-export-evidence.mjs "${{ matrix.key }}" source-artifact "$SIC_LOT2_OUTPUT"
+      - name: Export exact native pixels and recover the interrupted gallery
+        run: python3 scripts/sic-clarity-lot-2-export-evidence.py "${{ matrix.key }}" source-artifact "$SIC_LOT2_OUTPUT"
+      - name: Retain recovered evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sic-lot2-evidence-${{ matrix.key }}-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: /tmp/sic-lot2-evidence/
+          if-no-files-found: error
+          retention-days: 30

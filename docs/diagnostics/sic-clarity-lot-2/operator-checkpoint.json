@@ -1,7 +1,7 @@
 {
   "repo": "yannick-fontan-1981/sra-playground",
   "branch": "codex/sic-clarity-lot-2",
-  "head": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+  "head": "dcbf155ee934e5bde07a7615d56f9c38d335b28f",
   "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "priority": {
@@ -1019,7 +1019,428 @@
         "actions": 195
       }
     },
-    "nativeErrors": []
+    "nativeErrors": [],
+    "results": [
+      {
+        "code": "COMB",
+        "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+        "status": "verified",
+        "problems": [],
+        "levels": 6,
+        "actions": 90,
+        "commandsByLevel": [
+          8,
+          7,
+          11,
+          15,
+          23,
+          26
+        ],
+        "trace": "80c6811d4aa24dc191d81b44e45949e23dea345b57f40eb5d3ff846703cad585",
+        "baselineTrace": "80c6811d4aa24dc191d81b44e45949e23dea345b57f40eb5d3ff846703cad585",
+        "sameFTrace": true,
+        "audit": {
+          "actions": 90,
+          "unavailable": 0,
+          "missingWhy": 0,
+          "restatedPlan": 0,
+          "missingChoice": 0,
+          "invalidChoice": 0,
+          "untraceableEvidence": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "unreviewed": 90,
+          "qualified": 0,
+          "gaps": 90,
+          "operations": 90,
+          "recoveryEvents": 0,
+          "recoveryGaps": 0,
+          "timelineActions": 90,
+          "coverageComplete": true,
+          "levelCoverage": [
+            {
+              "level": 1,
+              "actions": 8,
+              "timeline": 8,
+              "completedAt": 8
+            },
+            {
+              "level": 2,
+              "actions": 7,
+              "timeline": 7,
+              "completedAt": 15
+            },
+            {
+              "level": 3,
+              "actions": 11,
+              "timeline": 11,
+              "completedAt": 26
+            },
+            {
+              "level": 4,
+              "actions": 15,
+              "timeline": 15,
+              "completedAt": 41
+            },
+            {
+              "level": 5,
+              "actions": 23,
+              "timeline": 23,
+              "completedAt": 64
+            },
+            {
+              "level": 6,
+              "actions": 26,
+              "timeline": 26,
+              "completedAt": 90
+            }
+          ]
+        },
+        "wallMs": 25034,
+        "series": [],
+        "baselineSeries": []
+      },
+      {
+        "code": "RE86",
+        "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+        "status": "verified",
+        "problems": [],
+        "levels": 8,
+        "actions": 561,
+        "commandsByLevel": [
+          26,
+          47,
+          61,
+          52,
+          76,
+          46,
+          98,
+          155
+        ],
+        "trace": "84051177248408ec33e9ec8107c0a602f3edc80c418aeed0548ea4849b080963",
+        "baselineTrace": "84051177248408ec33e9ec8107c0a602f3edc80c418aeed0548ea4849b080963",
+        "sameFTrace": true,
+        "audit": {
+          "actions": 561,
+          "unavailable": 0,
+          "missingWhy": 0,
+          "restatedPlan": 0,
+          "missingChoice": 0,
+          "invalidChoice": 0,
+          "untraceableEvidence": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "unreviewed": 561,
+          "qualified": 0,
+          "gaps": 561,
+          "operations": 561,
+          "recoveryEvents": 0,
+          "recoveryGaps": 0,
+          "timelineActions": 561,
+          "coverageComplete": true,
+          "levelCoverage": [
+            {
+              "level": 1,
+              "actions": 26,
+              "timeline": 26,
+              "completedAt": 26
+            },
+            {
+              "level": 2,
+              "actions": 47,
+              "timeline": 47,
+              "completedAt": 73
+            },
+            {
+              "level": 3,
+              "actions": 61,
+              "timeline": 61,
+              "completedAt": 134
+            },
+            {
+              "level": 4,
+              "actions": 52,
+              "timeline": 52,
+              "completedAt": 186
+            },
+            {
+              "level": 5,
+              "actions": 76,
+              "timeline": 76,
+              "completedAt": 262
+            },
+            {
+              "level": 6,
+              "actions": 46,
+              "timeline": 46,
+              "completedAt": 308
+            },
+            {
+              "level": 7,
+              "actions": 98,
+              "timeline": 98,
+              "completedAt": 406
+            },
+            {
+              "level": 8,
+              "actions": 155,
+              "timeline": 155,
+              "completedAt": 561
+            }
+          ]
+        },
+        "wallMs": 133384,
+        "series": [
+          11,
+          4,
+          13,
+          12,
+          9,
+          16,
+          2,
+          15,
+          14,
+          3,
+          11,
+          3,
+          5,
+          3,
+          16,
+          7,
+          6,
+          2,
+          14,
+          12,
+          3,
+          10,
+          7,
+          15,
+          8,
+          3,
+          3,
+          8,
+          8,
+          14,
+          16,
+          16,
+          4,
+          2,
+          8,
+          6,
+          6,
+          16,
+          16,
+          16,
+          5
+        ],
+        "baselineSeries": [
+          11,
+          4,
+          13,
+          12,
+          9,
+          16,
+          2,
+          15,
+          14,
+          3,
+          11,
+          3,
+          5,
+          3,
+          16,
+          7,
+          6,
+          2,
+          14,
+          12,
+          3,
+          10,
+          7,
+          15,
+          8,
+          3,
+          3,
+          8,
+          8,
+          14,
+          16,
+          16,
+          4,
+          2,
+          8,
+          6,
+          6,
+          16,
+          16,
+          16,
+          5
+        ]
+      },
+      {
+        "code": "RECR",
+        "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+        "status": "verified",
+        "problems": [],
+        "levels": 6,
+        "actions": 134,
+        "commandsByLevel": [
+          3,
+          29,
+          31,
+          11,
+          15,
+          45
+        ],
+        "trace": "4be4de76c6c24bedf078832d5615149b4a0558ee6783abaa817c8b349eaf6b04",
+        "baselineTrace": "4be4de76c6c24bedf078832d5615149b4a0558ee6783abaa817c8b349eaf6b04",
+        "sameFTrace": true,
+        "audit": {
+          "actions": 134,
+          "unavailable": 0,
+          "missingWhy": 0,
+          "restatedPlan": 0,
+          "missingChoice": 0,
+          "invalidChoice": 0,
+          "untraceableEvidence": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "unreviewed": 134,
+          "qualified": 0,
+          "gaps": 134,
+          "operations": 134,
+          "recoveryEvents": 0,
+          "recoveryGaps": 0,
+          "timelineActions": 134,
+          "coverageComplete": true,
+          "levelCoverage": [
+            {
+              "level": 1,
+              "actions": 3,
+              "timeline": 3,
+              "completedAt": 3
+            },
+            {
+              "level": 2,
+              "actions": 29,
+              "timeline": 29,
+              "completedAt": 32
+            },
+            {
+              "level": 3,
+              "actions": 31,
+              "timeline": 31,
+              "completedAt": 63
+            },
+            {
+              "level": 4,
+              "actions": 11,
+              "timeline": 11,
+              "completedAt": 74
+            },
+            {
+              "level": 5,
+              "actions": 15,
+              "timeline": 15,
+              "completedAt": 89
+            },
+            {
+              "level": 6,
+              "actions": 45,
+              "timeline": 45,
+              "completedAt": 134
+            }
+          ]
+        },
+        "wallMs": 83688,
+        "series": [],
+        "baselineSeries": []
+      },
+      {
+        "code": "CWSE",
+        "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+        "status": "verified",
+        "problems": [],
+        "levels": 6,
+        "actions": 195,
+        "commandsByLevel": [
+          4,
+          5,
+          40,
+          31,
+          36,
+          79
+        ],
+        "trace": "6c91655b9494547ad9303fcb7e0199842229e8d173816885f4ad25bef53f4682",
+        "baselineTrace": "6c91655b9494547ad9303fcb7e0199842229e8d173816885f4ad25bef53f4682",
+        "sameFTrace": true,
+        "audit": {
+          "actions": 195,
+          "unavailable": 0,
+          "missingWhy": 0,
+          "restatedPlan": 0,
+          "missingChoice": 0,
+          "invalidChoice": 0,
+          "untraceableEvidence": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "unreviewed": 195,
+          "qualified": 0,
+          "gaps": 195,
+          "operations": 195,
+          "recoveryEvents": 0,
+          "recoveryGaps": 0,
+          "timelineActions": 195,
+          "coverageComplete": true,
+          "levelCoverage": [
+            {
+              "level": 1,
+              "actions": 4,
+              "timeline": 4,
+              "completedAt": 4
+            },
+            {
+              "level": 2,
+              "actions": 5,
+              "timeline": 5,
+              "completedAt": 9
+            },
+            {
+              "level": 3,
+              "actions": 40,
+              "timeline": 40,
+              "completedAt": 49
+            },
+            {
+              "level": 4,
+              "actions": 31,
+              "timeline": 31,
+              "completedAt": 80
+            },
+            {
+              "level": 5,
+              "actions": 36,
+              "timeline": 36,
+              "completedAt": 116
+            },
+            {
+              "level": 6,
+              "actions": 79,
+              "timeline": 79,
+              "completedAt": 195
+            }
+          ]
+        },
+        "wallMs": 89018,
+        "series": [
+          2
+        ],
+        "baselineSeries": [
+          2
+        ]
+      }
+    ],
+    "exportError": "RangeError: Invalid string length, after native receipt and review rows were saved"
   },
   "cwseCorrectionEntries": [
     {
@@ -1575,7 +1996,7 @@
     }
   ],
   "series6": {
-    "status": "requested_by_next_commit",
+    "status": "pending",
     "games": [
       "SEQN",
       "SK48",
@@ -1585,7 +2006,263 @@
     "expected": {
       "levels": 28,
       "actions": 1106
-    }
+    },
+    "source": "dcbf155ee934e5bde07a7615d56f9c38d335b28f",
+    "run": 48485888455
   },
-  "checkpointNote": "head identifies the verified parent at time of save; the commit containing this file may be newer. No credentials or private input."
+  "evidenceExport": {
+    "status": "requested_by_containing_commit",
+    "sources": [
+      {
+        "key": "c410",
+        "sourceSha": "c410d7e48445083be6e8b3c3903ab8e19637667c",
+        "runId": 48476486819,
+        "artifactId": 16368138820,
+        "artifactName": "sic-clarity-lot-2-c410d7e48445083be6e8b3c3903ab8e19637667c-attempt-1",
+        "artifactDigest": "sha256:db2b74fef99bf113a16daa0f10798531e2b12518185709abf834b58ff644d969",
+        "games": {
+          "COLM": {
+            "actions": [
+              1,
+              7,
+              9,
+              18,
+              20,
+              21,
+              42,
+              43,
+              73,
+              103
+            ],
+            "animations": [
+              42,
+              103
+            ]
+          }
+        },
+        "rebuildGallery": false
+      },
+      {
+        "key": "series5a",
+        "sourceSha": "98fad8daecf669d72878416491c0d373c90f23a1",
+        "runId": 48480804182,
+        "artifactId": 16370493982,
+        "artifactName": "sic-clarity-lot-2-98fad8daecf669d72878416491c0d373c90f23a1-attempt-1",
+        "artifactDigest": "sha256:09d97d9a889c6f90d428a34ef34b38fdea4cf91524c3439344d80b491a51e5b3",
+        "games": {
+          "AR25": {
+            "actions": [
+              19,
+              33,
+              79,
+              132,
+              133,
+              209,
+              210,
+              225,
+              226,
+              255
+            ],
+            "animations": []
+          },
+          "SELE": {
+            "actions": [
+              10,
+              14,
+              36,
+              37,
+              38,
+              40,
+              44,
+              47,
+              48,
+              68,
+              70,
+              82,
+              96,
+              97,
+              117
+            ],
+            "animations": [
+              14,
+              47,
+              117
+            ]
+          }
+        },
+        "rebuildGallery": false
+      },
+      {
+        "key": "d693",
+        "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+        "runId": 48482544000,
+        "artifactId": 16371366380,
+        "artifactName": "sic-clarity-lot-2-d693e56307b373918d39644c2491a4cbe6c23afd-attempt-1",
+        "artifactDigest": "sha256:5f83de94492e63ba850b1bfab3ba5eb5ac9c24657862e070b8108e1681b9a9b0",
+        "games": {
+          "COMB": {
+            "actions": [
+              1,
+              2,
+              4,
+              12,
+              13,
+              14,
+              15,
+              19,
+              20,
+              41,
+              42,
+              60,
+              64,
+              78,
+              80,
+              89,
+              90
+            ],
+            "animations": [
+              90
+            ]
+          },
+          "RE86": {
+            "actions": [
+              1,
+              4,
+              26,
+              47,
+              61,
+              407,
+              408,
+              489,
+              490,
+              560,
+              561
+            ],
+            "animations": [
+              561
+            ]
+          },
+          "RECR": {
+            "actions": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              10,
+              24,
+              34,
+              56,
+              72,
+              73,
+              74,
+              75,
+              86,
+              90,
+              134
+            ],
+            "animations": [
+              3,
+              5,
+              74,
+              134
+            ]
+          },
+          "CWSE": {
+            "actions": [
+              8,
+              11,
+              39,
+              40,
+              41,
+              42,
+              49,
+              58,
+              64,
+              73,
+              80,
+              93,
+              113,
+              116,
+              132,
+              157,
+              184,
+              195
+            ],
+            "animations": [
+              195
+            ]
+          }
+        },
+        "rebuildGallery": true
+      },
+      {
+        "key": "a988",
+        "sourceSha": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+        "runId": 48483478029,
+        "artifactId": 16371950911,
+        "artifactName": "sic-clarity-lot-2-a988df137c8d010bb5db96f8a6dd5ba161234eb3-attempt-1",
+        "artifactDigest": "sha256:3f45e5a651fa5d065512a0de8b34948c8149b4f8daa525b6bcdae6c77e8206d2",
+        "games": {
+          "CGWL": {
+            "actions": [
+              31,
+              58,
+              64,
+              105,
+              106,
+              113,
+              125,
+              128,
+              129,
+              147,
+              155,
+              167
+            ],
+            "animations": [
+              125,
+              167
+            ]
+          },
+          "MEMO": {
+            "actions": [
+              1,
+              6,
+              7,
+              11,
+              32,
+              33,
+              41,
+              42,
+              43,
+              60
+            ],
+            "animations": [
+              60
+            ]
+          },
+          "LOGI": {
+            "actions": [
+              1,
+              2,
+              7,
+              16,
+              20,
+              21,
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "animations": [
+              30
+            ]
+          }
+        },
+        "rebuildGallery": false
+      }
+    ]
+  },
+  "checkpointNote": "Parent head at save; no native source is inferred from the commit containing this checkpoint."
 }

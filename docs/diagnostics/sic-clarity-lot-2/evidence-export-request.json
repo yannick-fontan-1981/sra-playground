@@ -1,0 +1,256 @@
+{
+  "schema": "sic.clarity-lot-2-evidence-export-request.v1",
+  "purpose": "Read original receipts only, recover d693 gallery and inspect native pixels while local runtime is unavailable.",
+  "revision": 1,
+  "sources": [
+    {
+      "key": "c410",
+      "sourceSha": "c410d7e48445083be6e8b3c3903ab8e19637667c",
+      "runId": 48476486819,
+      "artifactId": 16368138820,
+      "artifactName": "sic-clarity-lot-2-c410d7e48445083be6e8b3c3903ab8e19637667c-attempt-1",
+      "artifactDigest": "sha256:db2b74fef99bf113a16daa0f10798531e2b12518185709abf834b58ff644d969",
+      "games": {
+        "COLM": {
+          "actions": [
+            1,
+            7,
+            9,
+            18,
+            20,
+            21,
+            42,
+            43,
+            73,
+            103
+          ],
+          "animations": [
+            42,
+            103
+          ]
+        }
+      },
+      "rebuildGallery": false
+    },
+    {
+      "key": "series5a",
+      "sourceSha": "98fad8daecf669d72878416491c0d373c90f23a1",
+      "runId": 48480804182,
+      "artifactId": 16370493982,
+      "artifactName": "sic-clarity-lot-2-98fad8daecf669d72878416491c0d373c90f23a1-attempt-1",
+      "artifactDigest": "sha256:09d97d9a889c6f90d428a34ef34b38fdea4cf91524c3439344d80b491a51e5b3",
+      "games": {
+        "AR25": {
+          "actions": [
+            19,
+            33,
+            79,
+            132,
+            133,
+            209,
+            210,
+            225,
+            226,
+            255
+          ],
+          "animations": []
+        },
+        "SELE": {
+          "actions": [
+            10,
+            14,
+            36,
+            37,
+            38,
+            40,
+            44,
+            47,
+            48,
+            68,
+            70,
+            82,
+            96,
+            97,
+            117
+          ],
+          "animations": [
+            14,
+            47,
+            117
+          ]
+        }
+      },
+      "rebuildGallery": false
+    },
+    {
+      "key": "d693",
+      "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+      "runId": 48482544000,
+      "artifactId": 16371366380,
+      "artifactName": "sic-clarity-lot-2-d693e56307b373918d39644c2491a4cbe6c23afd-attempt-1",
+      "artifactDigest": "sha256:5f83de94492e63ba850b1bfab3ba5eb5ac9c24657862e070b8108e1681b9a9b0",
+      "games": {
+        "COMB": {
+          "actions": [
+            1,
+            2,
+            4,
+            12,
+            13,
+            14,
+            15,
+            19,
+            20,
+            41,
+            42,
+            60,
+            64,
+            78,
+            80,
+            89,
+            90
+          ],
+          "animations": [
+            90
+          ]
+        },
+        "RE86": {
+          "actions": [
+            1,
+            4,
+            26,
+            47,
+            61,
+            407,
+            408,
+            489,
+            490,
+            560,
+            561
+          ],
+          "animations": [
+            561
+          ]
+        },
+        "RECR": {
+          "actions": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            10,
+            24,
+            34,
+            56,
+            72,
+            73,
+            74,
+            75,
+            86,
+            90,
+            134
+          ],
+          "animations": [
+            3,
+            5,
+            74,
+            134
+          ]
+        },
+        "CWSE": {
+          "actions": [
+            8,
+            11,
+            39,
+            40,
+            41,
+            42,
+            49,
+            58,
+            64,
+            73,
+            80,
+            93,
+            113,
+            116,
+            132,
+            157,
+            184,
+            195
+          ],
+          "animations": [
+            195
+          ]
+        }
+      },
+      "rebuildGallery": true
+    },
+    {
+      "key": "a988",
+      "sourceSha": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+      "runId": 48483478029,
+      "artifactId": 16371950911,
+      "artifactName": "sic-clarity-lot-2-a988df137c8d010bb5db96f8a6dd5ba161234eb3-attempt-1",
+      "artifactDigest": "sha256:3f45e5a651fa5d065512a0de8b34948c8149b4f8daa525b6bcdae6c77e8206d2",
+      "games": {
+        "CGWL": {
+          "actions": [
+            31,
+            58,
+            64,
+            105,
+            106,
+            113,
+            125,
+            128,
+            129,
+            147,
+            155,
+            167
+          ],
+          "animations": [
+            125,
+            167
+          ]
+        },
+        "MEMO": {
+          "actions": [
+            1,
+            6,
+            7,
+            11,
+            32,
+            33,
+            41,
+            42,
+            43,
+            60
+          ],
+          "animations": [
+            60
+          ]
+        },
+        "LOGI": {
+          "actions": [
+            1,
+            2,
+            7,
+            16,
+            20,
+            21,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "animations": [
+            30
+          ]
+        }
+      },
+      "rebuildGallery": false
+    }
+  ]
+}
