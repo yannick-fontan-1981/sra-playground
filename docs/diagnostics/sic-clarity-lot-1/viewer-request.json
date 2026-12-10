@@ -1,108 +1,90 @@
 {
   "schema": "sic.clarity-lot-1-viewer-request.v1",
-  "requestId": "series-03-06-chronological-reading-and-comparison",
-  "scope": "Check the selected wording of every field in order. Compare the two versions and both images at the specified decisions. No replay or publication.",
+  "requestId": "series-07-08-both-modes-frames-and-reset",
+  "scope": "Verify every retained field, frame and evidence link in both modes in order, including independent recoveries. Take screenshots and test the summary at the selected decisions. No replay or publication.",
   "actions": {
-    "CD82": [
-      1,
-      21,
-      88,
-      90,
-      111
-    ],
-    "DC22": [
-      1,
-      389,
-      553,
-      569,
-      570,
-      630
-    ],
-    "ETAG": [
+    "SP80": [
       1,
       8,
-      131,
-      135,
-      274
-    ],
-    "EVAS": [
-      1,
-      17,
-      18,
-      86
-    ],
-    "FITE": [
-      1,
-      34,
-      43,
-      61,
-      64
-    ],
-    "FUIT": [
-      1,
-      174,
-      190
-    ],
-    "G50T": [
-      1,
-      28,
-      258,
-      301
-    ],
-    "GIGO": [
-      1,
-      25,
-      26,
-      27,
-      70
-    ],
-    "HOLE": [
-      1,
-      43,
-      67,
-      78
-    ],
-    "ISOS": [
-      1,
-      2,
-      3,
-      7,
-      33
-    ],
-    "KEYD": [
-      1,
+      75,
       81,
-      107,
-      126,
+      82,
+      83,
+      109,
+      110
+    ],
+    "SS03": [
+      1,
+      37,
+      47,
+      272,
+      331,
+      342,
+      343,
+      344,
+      347,
+      483,
+      490,
+      491
+    ],
+    "SS04": [
+      1,
+      119,
+      120,
+      129,
+      130,
       131,
       132,
-      133,
-      141,
-      153
+      166,
+      363,
+      364,
+      442,
+      443
     ],
-    "SB26": [
+    "SWCH": [
       1,
-      9,
-      44,
+      151,
+      158,
+      159,
+      160,
+      161,
+      162,
+      165,
+      168,
+      169,
+      198
+    ],
+    "THER": [
+      1,
+      25,
+      41,
       45,
-      86,
-      87,
-      124
+      46,
+      47
+    ],
+    "TU93": [
+      1,
+      30,
+      176,
+      190,
+      191,
+      193,
+      194,
+      196,
+      197,
+      203,
+      204,
+      205
     ]
   },
   "nativeSources": {
-    "ISOS": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
-    "KEYD": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
-    "SB26": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
-    "CD82": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
-    "DC22": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
-    "ETAG": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
-    "EVAS": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
-    "FITE": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
-    "FUIT": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
-    "G50T": "1cbf184b1993db969491a811fd242a7ecadd962f",
-    "GIGO": "1cbf184b1993db969491a811fd242a7ecadd962f",
-    "HOLE": "1cbf184b1993db969491a811fd242a7ecadd962f"
+    "SP80": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+    "SS03": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+    "SS04": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+    "SWCH": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+    "THER": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+    "TU93": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2"
   },
+  "checkComparisonOrder": true,
   "checkReadingOrder": true
 }

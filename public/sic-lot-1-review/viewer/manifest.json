@@ -520,6 +520,32 @@
       },
       "fields": 141,
       "nativeReplay": false
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-install.v1",
+      "game": "TU93",
+      "sourceSha": "7deb0a6a133a1f3c46a687d790820b761a2ea9c2",
+      "reviewSha256": "706b313f828f14aa2bb11808c60307757b1311fad5d914efcfccf8b24e14a751",
+      "proofSha256": "0639cb600fb9dfe70948b37be566908f20449fe30c5e837647256af8f1ca5205",
+      "counts": {
+        "reason": {
+          "approved": 0,
+          "rejected": 205,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 23,
+          "rejected": 182,
+          "pending": 0
+        },
+        "result": {
+          "approved": 0,
+          "rejected": 205,
+          "pending": 0
+        }
+      },
+      "fields": 615,
+      "nativeReplay": false
     }
   ]
 }

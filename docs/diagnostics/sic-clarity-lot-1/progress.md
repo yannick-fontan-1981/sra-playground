@@ -1,5 +1,9 @@
 # SIC — clarté du lot 1
 
+## Série 08 · Catalogues et demande de contrôle navigateur
+
+THER poussé sur `4fc22f1fa2c660521ed6dd2732be0d9b66967ad6`. [TU93](reviews-7deb0a6a/TU93-review-7deb0a6a.md) termine les [1 350 verdicts](reviews-7deb0a6a/audit.json) de `7deb0a6a`, run 48574670714. 14 Why et 210 Check blancs, 1 126 orange, aucun Observed blanc. Sur les six jeux, 774 blancs, 3 711 orange et 4 485 verdicts. Les essais locaux de Chromium sur SS04 et de TypeScript ont été interrompus. Vérifier la [demande de contrôle du viewer](viewer-request.json) sur son propre SHA, les 43 niveaux dans les deux modes et la continuité isolée de `061acd6c`. Les projections du lot ne changent aucune admission commune.
+
 ## Série 08 · THER
 
 SWCH poussé sur `a8f10898aeaa7a2ee36fa2b7536f4ceacfbd5b57`. [THER](reviews-7deb0a6a/THER-review-7deb0a6a.md), source `7deb0a6a`, run 48574670714. 141 verdicts, 17 Check blancs et 124 orange, note 2,8/5. Les 22 éditions de L2–6 ont une solution unique et des comptes remesurés sur la première image. La disparition de ces informations dans Observed reste ouverte. Suivre TU93 jusqu’à A205 en distinguant la position prévue de chaque mobile de celle qui peut réellement être relue.

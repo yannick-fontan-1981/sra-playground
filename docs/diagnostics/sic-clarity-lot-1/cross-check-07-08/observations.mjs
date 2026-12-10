@@ -121,4 +121,29 @@ function tubes() {
   }
   return {commands:a.length-26,finalEdits:records}
 }
-console.log(JSON.stringify({SP80:sp80(),circuits:circuits(),SWCH:floor(),THER:tubes()},null,2))
+function patrols(){
+  const a=session('7deb0a6a','TU93')
+  const overlap=[], positions=[]
+  function shown([row,column]){return [column+1,row+1]}
+  function matches(frame,[row,column],body,mark) {
+    const square = frame.slice(row,row+3).flatMap(r=>r.slice(column,column+3))
+    return square.filter(v=>v===body).length===8 && square.filter(v=>v===mark).length===1
+  }
+  for(const x of a.slice(178)){
+    const {expected:g}=x.choice.facts.guardState
+    const frame=x.publicAfter.frame
+    const hidden=g.patrols.some(p=>p.position.every((v,i)=>v===g.pursuer[i]))
+    if(hidden)overlap.push(x.sequence)
+    const visible=fr=>matches(fr,g.at,9,4)&&g.patrols.every(p=>matches(fr,p.position,g.patrolBody,15))
+    assert.ok(visible(frame))
+    assert.equal(matches(frame,g.pursuer,g.pursuerBody,11),!hidden)
+    if(x.sequence===205) {
+      const simultaneous=x.publicAfter.frames.flatMap((fr,j)=>visible(fr)&&matches(fr,g.pursuer,g.pursuerBody,11)?[j+1]:[])
+      assert.deepEqual(simultaneous,[12,13])
+      positions.push({actor:shown(g.at),patrols:g.patrols.map(p=>shown(p.position)),pursuer:shown(g.pursuer),simultaneous})
+    }
+  }
+  assert.deepEqual(overlap,[190,196])
+  return {checked:a.length-178,overlap,positions}
+}
+console.log(JSON.stringify({SP80:sp80(),circuits:circuits(),SWCH:floor(),THER:tubes(),TU93:patrols()},null,2))
