@@ -201,7 +201,10 @@ if(decisions){
   }
   save('field-reviews.json',registry);
   // Sparse action indices are serialized as null by JSON. Verify the two files byte for byte.
-  if(!process.argv.includes('--draft'))assert.ok(readFileSync('src/sic/exact-field-reviews.json').equals(readFileSync(join(out,'field-reviews.json'))),
+  if(process.argv.includes('--archive-c4')) {
+    assert.ok(!process.argv.includes('--draft'));
+    assert.equal(hash(readFileSync(join(out,'field-reviews.json'))),read(new URL('account.json',import.meta.url)).registrySha256);
+  } else if(!process.argv.includes('--draft'))assert.ok(readFileSync('src/sic/exact-field-reviews.json').equals(readFileSync(join(out,'field-reviews.json'))),
     'The rebuilt registry differs from the signed JSON');
   console.log('REGISTRY',hash(readFileSync(join(out,'field-reviews.json'))));
   save('field-review-viewer.json',{sources,cases});
