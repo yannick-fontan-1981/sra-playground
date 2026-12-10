@@ -53,10 +53,11 @@ leur rendu appartient à l'intégration commune.
 
 Le JSON voisin contient, pour chacune des 56 actions, les deux textes exacts,
 les décisions de champ, références, coordonnées, projection et retour natif.
-Aux victoires A18/A34/A50/A56, le checker a mesuré les frames 3/7/3/5.
-Les triptyques ne montrent que le premier retour et le plateau stabilisé ;
-pour A18/A34/A50 ce dernier est déjà le niveau suivant. La présence de ces faits
-n'est donc pas présentée comme une inspection visuelle de la frame gagnante.
+Aux victoires A18/A34/A50/A56, les frames gagnantes **3/7/3/5** ont ensuite
+été extraites de GARE-review.json et examinées directement. Les quatre images
+montrent les trains et charges à leurs positions projetées. Cette vérification
+complète les triptyques dont le retour stabilisé d'A18/A34/A50 montrait déjà
+le niveau suivant. L'interface Playground n'a pas été vérifiée.
 
 ## Correction spécifique suivante
 

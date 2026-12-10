@@ -34,7 +34,9 @@ test('catalogue discovery distinguishes an unknown background from a reused view
   assert.match(explain(first).why, /color of the empty space is unconfirmed/);
   assert.match(explain(first).why, /test order ranks Left first among 2 untried directions/);
   assert.match(explain(first).why, /red shape at pixel \(7, 10\)/);
-  assert.match(explain(reused).why, /Left exposed the empty space in an earlier view/);
+  assert.match(explain(reused).why, /Left changed the view in an earlier test/);
+  assert.doesNotMatch(explain(reused).why, /exposed the empty space/, 'A retained changed view does not prove an earlier empty-space exposure');
+  assert.match(explain(first).why, /empty pixels may exclude a card/);
   assert.doesNotMatch(explain(reused).why, /unconfirmed|untried/);
   assert.match(explain(first).check, /cards stay unchanged/);
   assert.equal(singleCatalogueRationale(scene, rows, { ...selected, directionOrder: ['ACTION4'] }, [ref(2)]), undefined);
@@ -61,6 +63,7 @@ test('changing subject locates the new selector and checks selection without pre
     target: 3, submitted: [2], selectorOrder: [3] });
   assert.match(explain(changed).why, /submission of the red card/);
   assert.match(explain(changed).why, /green control at pixel \(19, 4\)/);
+  assert.match(explain(changed).why, /Click at pixel \(19, 4\) can open the green cards/);
   assert.match(explain(changed).check, /shows the green cards while the visible shapes stay in place/);
   assert.doesNotMatch(explain(changed).check, /shift|move/);
 });
@@ -81,7 +84,7 @@ test('selecting a shape for information is distinct from executing its first shi
   const moving = joint(local, scene, { kind: 'move', palette: 2, action: { action_ref: 'ACTION4', data: {} },
     box: [6, 9, 7, 10], preview });
   assert.equal(selecting.criterion, 'catalogue.joint.select_before_projected_shift');
-  assert.match(explain(selecting).why, /requires the selection of the red control at pixel \(8, 4\)/);
+  assert.match(explain(selecting).why, /rightward shift of the red shape.*requires the selection of the red control at pixel \(8, 4\)/);
   assert.match(explain(selecting).why, /cost of 3 commands/);
   assert.match(explain(selecting).check, /visible shapes stay in place/);
   assert.equal(moving.criterion, 'catalogue.joint.test_projected_shift');
@@ -100,13 +103,20 @@ test('selecting a shape for information is distinct from executing its first shi
   assert.equal((moving.facts.projection as any).strideBasis, 'shape_scale_hypothesis');
 });
 
-test('a measured stride checks the immediate destination, not the final projected view', () => {
+test('a measured stride checks immediate displacement without presenting the hidden origin as a visible anchor', () => {
   const moving = joint({ ...local, step: 3 }, scene, { kind: 'move', palette: 2, action: { action_ref: 'ACTION4', data: {} },
     box: [6, 9, 7, 10], preview });
-  assert.match(explain(moving).check, /from pixel \(7, 10\) to pixel \(10, 10\)/);
-  assert.doesNotMatch(explain(moving).check, /to pixel \(13, 10\)/);
+  assert.match(explain(moving).check, /red shape at pixel \(7, 10\) moves 3 pixels toward the rightmost edge/);
+  assert.doesNotMatch(explain(moving).check, /from pixel|moves 6 pixels/);
   assert.deepEqual((moving.facts.projection as any).next, [9, 9]);
   assert.deepEqual((moving.facts.projection as any).projected, [12, 9]);
+  const hiddenOrigin = { ...local, step: 2, subjects: local.subjects.map(subject =>
+    subject.palette === 2 ? { ...subject, origin: [4, 8] as NativePoint } : subject) };
+  const hidden = joint(hiddenOrigin, scene, { kind: 'move', palette: 2, action: { action_ref: 'ACTION4', data: {} },
+    box: [4, 8, 5, 9], preview });
+  assert.match(explain(hidden).check, /shape at pixel \(7, 10\) moves 2 pixels/);
+  assert.doesNotMatch(explain(hidden).check, /pixel \(5, 9\)/);
+  assert.deepEqual((hidden.facts.projection as any).from, [4, 8], 'The hidden model origin remains in facts, not the visible locator');
 });
 
 test('opening unseen cards, opening identified cards and submitting are separate cases', () => {
@@ -119,6 +129,7 @@ test('opening unseen cards, opening identified cards and submitting are separate
     box: slots[2]!.bbox, card: 2 });
   assert.equal(unseen.criterion, 'catalogue.joint.read_unseen_cards');
   assert.match(explain(unseen).why, /SIC did not compare the red cards/);
+  assert.match(explain(unseen).why, /to compare the possible arrangements of the visible shapes/);
   assert.equal(beforeSubmit.criterion, 'catalogue.joint.select_before_submission');
   assert.match(explain(beforeSubmit).why, /1 compatible card/);
   assert.equal(submit.criterion, 'catalogue.joint.submit_unique_card');

@@ -323,12 +323,15 @@ function railPreference(selected: Choice, alternative?: Choice) {
 function retainedRailChoiceFacts(choice: Choice, board: Board, selection: RailSelection,
   options: readonly Choice[], effect: TransferEvidence | undefined, retainedReturn: string | null): RailChoiceFacts {
   const { move, prediction, continuation } = choice;
+  const transferTrace: TransferEvidence[] = [];
+  project(board, move, transferTrace);
   let rest: RailChoiceFacts['continuation'] = null;
   if (continuation?.moves[0]) {
     const next = continuation.moves[0];
     const nextBefore = prediction.trains[next.train]!;
     let projected: Board = { ...board, trains: prediction.trains, stock: prediction.stock };
-    const nextPrediction = project(projected, next);
+    const nextTransfers: TransferEvidence[] = [];
+    const nextPrediction = project(projected, next, nextTransfers);
     let terminalEffect: TransferEvidence | null = null;
     for (const following of continuation.moves) {
       const forecast = project(projected, following);
@@ -336,14 +339,15 @@ function retainedRailChoiceFacts(choice: Choice, board: Board, selection: RailSe
       terminalEffect = railTransferEvidence(projected, { move: following, prediction: forecast }) ?? terminalEffect;
       projected = { ...projected, trains: forecast.trains, stock: forecast.stock };
     }
-    if (nextPrediction) rest = { ...continuation, nextBefore, nextAfter: nextPrediction.trains[next.train]!, terminalEffect };
+    if (nextPrediction) rest = { ...continuation, nextBefore, nextAfter: nextPrediction.trains[next.train]!, nextTransfers, terminalEffect };
   }
   return {
     grid: board.grid, sourceBoard: { trains: board.trains, arms: board.arms, rails: board.rails, stock: board.stock },
     before: board.trains[move.train]!, after: prediction.trains[move.train]!, move, selection,
     prediction: { filled: prediction.filled, exposed: prediction.exposed, disturbed: prediction.disturbed,
       transfers: prediction.transfers, arms: prediction.arms },
-    effect: effect ?? null,
+    effect: effect ?? null, transferTrace,
+    exposedSites: transferTrace.filter(item => item.exposes && !projectedBay(prediction.trains, item.source)?.box).map(item => item.source),
     alternatives: options.filter(option => key(option.move.rail) !== key(move.rail)).sort(compareRailEffects).map(option => ({
       move: option.move, filled: option.prediction.filled, exposed: option.prediction.exposed,
       disturbed: option.prediction.disturbed, transfers: option.prediction.transfers,

@@ -76,7 +76,8 @@ export function radialTurnChoiceRationale(facts: RadialTurnChoiceFacts, evidence
       : observed,
   ];
   if (facts.turn === null) {
-    clauses.push(action('need', { subject: noun('layout', { modifier: 'planned' }), object: ports(facts.target),
+    clauses.push(action('be', { subject: noun('direction', { of: noun('rotation') }), state: 'unknown' }));
+    clauses.push(action('need', { subject: noun('layout', { modifier: 'connected' }), object: ports(facts.target),
       destination: { preposition: 'on', term: thisTile() } }));
   } else {
     clauses.push(relate('so', action('confirm', {
@@ -95,13 +96,16 @@ export function radialTurnChoiceRationale(facts: RadialTurnChoiceFacts, evidence
         destination: { preposition: 'on', term: thisTile() } }));
       const clicks = clicksToTarget(facts);
       if (clicks !== undefined) clauses.push(action('require', {
-        subject: noun('orientation', { modifier: 'planned', of: thisTile() }), object: count('click', clicks) }));
+        subject: noun('orientation', { modifier: 'planned', of: thisTile() }), object: count('click', clicks),
+        origin: noun('orientation', { modifier: 'current', of: thisTile() }) }));
     }
   }
   // Only the first mismatch found by the source scan may claim this priority.
   if (!facts.completesLayout && facts.unmatchedCells[0] === facts.selectedCell) {
-    clauses.push(action('rank', { subject: noun('scan'), object: thisTile(), state: 'first',
-      destination: { preposition: 'among', term: count('tile', facts.unmatchedCells.length, undefined, 'unmatched') } }));
+    clauses.push(facts.unmatchedCells.length === 1
+      ? action('remain', { subject: count('tile', 1), state: 'unmatched' })
+      : action('rank', { subject: noun('scan'), object: thisTile(), state: 'first',
+        destination: { preposition: 'among', term: count('tile', facts.unmatchedCells.length, undefined, 'unmatched') } }));
   }
   return choiceRationale(facts.turn === null ? 'ports.measure_rotation' : 'ports.reuse_rotation',
     sentences(...clauses), { ...facts, clicksToTarget: clicksToTarget(facts) }, evidence,

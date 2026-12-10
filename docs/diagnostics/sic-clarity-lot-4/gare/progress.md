@@ -1,91 +1,99 @@
-# GARE — série prioritaire du lot 4
+# GARE — reprise du lot 4
 
-## Identité et portée
-Base lue : `966661d1a2537918c5bb9be20f980efafdabd2ef` (main, PR #318).
-La preuve native réutilisée reste F : `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`.
-Source candidate sauvegardée : `318ba8da720b2afec7bdef2ad486280f2f27fc71`.
-Aucun verdict GARE n'est réattribué à la nouvelle source avant son rejeu.
-La note **0,9/5** reste la note F sur **A1 et A56 seulement**. Pas de nouvelle admission blanche.
+Branche : `codex/sic-clarity-lot-4`. Base main : `966661d1a2537918c5bb9be20f980efafdabd2ef`.
+Dernière source rejouée et relue : **6148e78ed7574c5b6a00d4ff17d9d289f8783249**.
+Run **48466933820**, job **148881220470**. Checkpoint parent : **ffd0e748**.
+GitHub source canonique ; aucun merge main ni publication de site dans ce lot.
 
-## Reçu existant relu
-`../../sic-choice-rationale-109/candidate-f-native-receipts/GARE.json` :
-six niveaux terminés depuis L1, **56 actions**, aucun reset/undo.
-Par niveau : **7, 9, 2, 16, 16, 6**.
-Empreinte finale : `ed547a8b2551602137ca68a2415a851f6c5866d8a0c26626e94729d71ab00d7d`.
-Les 56 Why et 56 Check composés sont absents ; les 168 champs affichés sont orange.
-Les notes F ne relisent que **GARE L1 A1** et **GARE L6 A56**.
-Le reçu donne **16 actions** de `sic_framed_reception` (L1–L2) puis **40 actions** de `sic_follow_visible_rail_transfers` (L3–L6).
+## Résultat vérifié et note
 
-## Correction spécifique proposée
-`src/sic/observed-rail-transfers.ts` appelle le nouveau producteur
-`src/sic/choice-rail-transfer-rationale.ts` au moment du choix, après la sélection existante.
-Le certificat conserve la grille mesurée, le train avant/après, le rail cliqué,
-le classement exact, l'effet projeté et la continuation retenue. Le choix, son
-comparateur et les commandes restent inchangés.
+GARE depuis L1, six niveaux, 56 actions (**7/9/2/16/16/6**), aucun reset/undo,
+un worker. Empreinte et six préfixes identiques à F. L'audit parent explique
+`sameEffects=false` par 25 différences de longueur d'evidence à l'index9,
+les indices physiques0–8 restent identiques.
 
-La préparation nomme le train à déplacer maintenant, le déplacement suivant et
-le transfert terminal qui justifie cet ordre. La continuation cite le retour
-qui a réellement confirmé l'étape précédente. Sa référence est stockée dans
-`continuationEvidence`, métadonnée sans influence sur le choix. Elle n'est écrite
-qu'après `matches(board, proposal.projection)` dans `record()`, et elle est
-annulée dès qu'une autre famille agit ou qu'un nouveau retour est enregistré.
-Elle ne prend jamais par défaut la référence de l'observation courante. Un ancien
-snapshot sans cette preuve ne dit pas que l'étape a été confirmée. Le Check est un champ séparé :
-déplacement attendu, charge conservée à bord ou charge reçue à l'emplacement prévu.
-Les positions d'un transfert sont explicitement **projetées** ; elles ne sont
-pas présentées comme des positions déjà visibles avant le clic.
+La revue `review-6148e78e.json/.md` conserve les 56 actions et les trois champs
+comparés séparément. 42 triptyques et les quatre frames gagnantes3/7/3/5 ont été vus.
+**2,8/5** seulement sur ce périmètre ; F **0,9/5 sur A1/A56** reste historique.
+Aucun champ n'est admis automatiquement : l'hérité reste orange.
 
-Le panneau conserve l'hérité et ajoute les repères **Train before the click**
-et **Rail clicked**. Les retours enregistrent `sic.rail-transfer-return.v1`,
-avec l'état mesuré séparé de la projection. Une victoire sans image de l'effet
-garde `observed: null` et `confirmed: false`.
+## Correction spécifique suivante, prête pour le prochain SHA
 
-## Exemple avant / cible à vérifier
-Au dernier geste F, **GARE L6 A56**, clic public **(14,33)** :
-le composé Why et Check étaient absents ; Observed disait seulement
-`SIC completed level 6.`
-L'hérité gardait le déplacement de trois cases et un transfert vers la case compatible.
-La correction vise à retrouver le train actuel, le déplacement et le transfert
-par leurs positions mesurées et projetées. Le texte exact après correction doit
-être extrait du nouveau reçu : aucune phrase inventée ici n'est déclarée relue.
-Le test synthétique de préparation exige déjà que le texte cite le train actuel,
-le prochain déplacement et le transfert projeté au pixel **(23,18)** vers
-la case compatible au pixel **(23,23)**.
+Le premier producteur avait créé40Why/40Check traçables mais sautait les
+transferts intermédiaires. La seconde correction reprend la trace exacte de
+`project()`, sans modifier le comparateur, les commandes ni l'état de sélection.
 
-## Intégration commune demandée
-1. **Lexique** : `train`, `rail`, `arm` n'existent pas dans
-   `reasoning-english.ts`. Le producteur emploie `carrier`, `cell` et
-   `projected transfer` ; cette limite peut être moins naturelle que l'hérité.
-   Garder orange tant que l'identification de l'objet n'est pas meilleure.
-   Test proposé : singulier/pluriel et accord de ces trois noms, puis comparaison
-   de GARE L3 A17/A18 et L6 A51–A56 sur les mêmes images.
-2. **Observed** : brancher un adaptateur du retour
-   `sic.rail-transfer-return.v1` dans `resolution-reasoning.ts`.
-   Le producteur enregistre les faits mais ne modifie pas ce rendu partagé.
-   Test proposé : retour conforme, retour contradictoire, victoire avec image
-   vérifiée, victoire sans image. Ne jamais traiter la projection comme observée.
-3. **L1–L2** : `sic_framed_reception` est commun. A1 requiert le motif des
-   bandes, le support réellement déplacé de cinq pixels et le point de clic
-   relatif acquis. Les 16 décisions ne sont pas couvertes par le producteur
-   ferroviaire spécifique.
-4. **Admission** : compiler les jugements Why/Check/Observed champ par champ
-   après lecture chronologique ; aucune règle commune n'est élargie ici.
+- Le geste courant explique les transferts qu'il déclenche, y compris les
+  dépôts/reprises n'ayant pas encore rempli ou dévoilé un objectif.
+- Les transferts d'une même charge sont groupés en une chaîne avec leurs sites.
+- Le train est qualifié chargé ou vide d'après ses cases mesurées.
+- Un train vidé est nommé explicitement, ce qui explique son retour à l'étape suivante.
+- Le transfert du prochain geste est daté « when the next move is complete » ;
+  l'effet terminal plus lointain est daté après les mouvements restants.
+- Le Check nomme chaque réception finale et chaque objectif dévoilé, y compris
+  le L enlevé qui découvre T à L6A51.
+- La prémisse « no available alignment » et l'égalité de progrès avant un
+  départage par nombre de transferts sont préservées.
+- La répétition `over N cells` est retirée du producteur ; direction et distance
+  restent dans la phrase de déplacement courant.
 
-## Tests et prochaine action
-Tests proposés :
-`tests/sic-choice-rail-transfer-rationale.test.ts` et
-`tests/sic-observed-rail-transfers.test.ts`.
-Ils couvrent le motif causal d'une préparation, les six priorités réelles du
-comparateur, les deux attentes de charge, le lien avec l'action précédente,
-le refus d'une preuve future et la copie du certificat avant mutation des faits.
-Le témoin natif reçoit un plateau concordant, puis une observation distincte du
-même plateau : la continuation doit citer le premier retour, pas l'observation
-plus récente. Il vérifie aussi l'effacement de cette preuve après l'action d'une
-autre famille et l'absence de confirmation sur un retour non conforme.
+La preuve de continuation reste `continuationEvidence`, écrite seulement après
+le retour concordant dans `record()`, jamais l'observation courante par défaut.
+Aucun nouvel état de planification n'est ajouté. Les positions de transfert
+sont présentées comme des projections, et le retour mesuré reste séparé.
 
-**Statut à la création : non exécutés** (environnement local hors ligne).
-Prochaine action exacte : sur le SHA contenant ces fichiers, lancer ces tests et
-le typecheck via GitHub Actions, rejouer **GARE depuis L1 avec un seul worker**,
-comparer les six préfixes et les commandes au reçu F, extraire les 56 actions,
-puis relire L3 A17/A18, L4 A19–A24 et L6 A51–A56 dans l'ordre avec leurs images.
-Conserver la note historique jusqu'à la fin de cette lecture.
+## Exemples avant / après local, non encore qualifiés nativement
+
+**L4A22→A23** : avant, le Why annonçait un déplacement à gauche puis à droite
+sans la reprise de T. Le nouveau producteur nomme le déplacement de T
+**(15,44)→(15,34)** via **(15,39)**, le train désormais vide à **(15,44)**,
+puis son retour vers **(25,44)** pour recevoir L. La régression appelle le vrai
+producteur sur les frames publiques, enregistre le retour concordant, puis
+vérifie que A23 cite cette référence exacte.
+
+**L4A25→A26→A27** : le dépôt de T **(45,34)→(45,44)** via **(45,39)**
+est annoncé puis vérifié avant le remplissage final à **(45,54)** via **(45,49)**.
+Le terminal ne paraît plus immédiat lorsqu'il reste deux gestes.
+
+**L6A51** : les sept transferts comprennent désormais la cascade C depuis
+**(40,4)** vers **(40,44)** et la levée L **(35,44)→(35,34)** qui découvre T.
+Why et Check portent les deux effets.
+
+## Tests exécutés localement
+
+Node24.22.3, **11tests réussis, 0échec** :
+`tests/sic-choice-rail-transfer-rationale.test.ts`,
+`tests/sic-observed-rail-transfers.test.ts`,
+`tests/sic-rail-transfer-clarity.test.ts`.
+Le troisième fichier utilise exclusivement les frames publiques du run6148,
+avec les routes retenues enregistrées, dans
+`tests/fixtures/sic-rail-transfer-clarity.json`.
+Cas réels A22→23, A25→26→27, A51 et A53 ; pas de coordonnées en production.
+
+Ces tests locaux ne remplacent pas le prochain rejeu depuisL1. Pas de hausse
+de note ni d'admission basée sur ce futur candidat.
+
+## Intégration commune restant ouverte
+
+1. Lexique `train/rail/arm` et formulation des noms de lieux :
+   `carrier/cell/projected transfer` reste moins direct que l'hérité.
+   Comparer séparément Why/Check sur A17–18/A22–27/A51–56.
+2. Adaptateur Observed pour `sic.rail-transfer-return.v1` dans
+   `resolution-reasoning.ts`. Tester retour concordant, contradictoire,
+   victoire avec image et victoire sans image. Ne jamais réutiliser une
+   projection comme observation.
+3. Les16actionsL1–L2 appartiennent au producteur commun
+   `sic_framed_reception` et gardent Why/Check absents.
+4. Admission blanche par champ après rapprochement et revue, pas de règle élargie ici.
+
+## Prochaine action exacte
+
+Le parent commit/push les cinq fichiers source/test/fixture de cette correction,
+relève le nouveauSHA, exécute les trois tests et le typecheck,
+puis rejoue **GARE depuisL1, un worker**. Comparer les six préfixes,
+commandes et effets physiques à6148/F. Relire les40actions du producteur modifié,
+en priorité **L4A22→23 et A25→27, L6A51→56** ; conserver tous les journaux en artefacts.
+La note2,8 reste attribuée à6148jusqu'à cette relecture.
+
+Actions exactes Playground : GARE L3A17–18 ; L4A19–34 (focus21–27) ;
+L5A35–36,39–41,44–50 ; L6A51–56. Ces numéros sont les séquences globales.

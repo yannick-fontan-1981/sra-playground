@@ -1,5 +1,15 @@
 # SIC clarté — lot 4
 
+## Gel des corrections de revue — second rejeu prioritaire demandé
+
+- Dernier checkpoint documentaire : `ffd0e74831c259d5f1644843d17145c36ae899a3`.
+- Les trois revues intégrales du natif `6148e78e` sont conservées : GRIL 222 champs, GARE 168, PIPE 252, soit 642 jugements séparés. Notes strictement liées à cette source : GRIL 3,0 ; GARE 2,8 ; PIPE 3,1 sur 5. Une éligibilité éditoriale n'active pas le registre commun.
+- GRIL corrigé après lecture : rôle de l'espace vide dans l'exclusion ; sélection ouvrant le catalogue ; direction du déplacement préparé ; lien entre arrangements ; ancre visible distincte de l'origine du modèle dans Check.
+- GARE corrigé : transferts immédiats et relais intermédiaires issus de `project()`, trains chargés/vides, prochain transfert puis effet terminal daté, remplissage et exposition simultanés. Contre-épreuves avec cadres publics A22–23, A25–27, A51, A53.
+- PIPE corrigé : direction inconnue explicitée au premier test ; orientation requise pour le réseau connecté ; nombre de clics compté depuis l'orientation actuelle ; cas d'une seule tuile restante.
+- Rejeu `priority-native-3` demandé dans ce commit : GRIL/GARE/PIPE depuis L1, un worker, plafonds F, typecheck + dix fichiers de tests. Les journaux restent dans l'artefact.
+- Prochaine action exacte : vérifier le run de ce gel, comparer les 18 préfixes et les 214 commandes/retours ; lire les nouveaux textes dans leur ordre et n'actualiser la note que sur leur SHA. CN04 et CRAF sont préparés à partir de F pour le checkpoint suivant.
+
 ## Checkpoint de lecture — priorité et préparation de la série 2
 
 - Dernier résultat natif vérifié : source `6148e78e`, run `48466933820`, checkpoint de preuve `472bf8e45647be2e3b0d292ae653ffc6dd09f850`.

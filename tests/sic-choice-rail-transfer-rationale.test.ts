@@ -26,7 +26,7 @@ test('a preparation binds the current carrier, next shift and later transfer wit
   assert.ok(choice.expected && isReasoningClause(choice.expected));
   assert.equal(choice.criterion, 'rail.prepare_later_transfer');
   const text = renderSentence(choice.clause);
-  assert.match(text, /model does not predict the filled slot/i);
+  assert.match(text, /no available alignment projects a filled slot/i);
   assert.match(text, /next move should move the carrier/i);
   assert.match(text, /projected transfer at pixel \(23, 18\) should move the load/i);
   assert.match(text, /matching slot at pixel \(23, 23\)/i);
@@ -67,7 +67,7 @@ test('Check distinguishes carrying loads unchanged from placing a load and uncov
   const effect = { ...facts.continuation!.terminalEffect!, fills: false, exposes: true };
   const uncover = railTransferChoice({ ...facts, effect, continuation: null }, [current]);
   const check = renderSentence(uncover.expected!);
-  assert.match(check, /load occupies the receiving slot/i);
+  assert.match(check, /load occupies the receiving position/i);
   assert.match(check, /slot at pixel \(23, 13\) is visible/i);
   assert.doesNotMatch(check, /completed|confirmed/i);
   assert.match(check, /model predicts a transfer at pixel \(18, 8\)/i);

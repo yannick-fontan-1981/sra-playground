@@ -1,5 +1,5 @@
 {
-  "series": "priority-native-2",
+  "series": "priority-native-3",
   "games": [
     "GRIL",
     "GARE",
@@ -15,7 +15,8 @@
     "tests/sic-observed-rail-transfers.test.ts",
     "tests/sic-choice-radial-rationale.test.ts",
     "tests/sic-radial-explanation-return.test.ts",
-    "tests/sic-radial-rotation-proof.test.ts"
+    "tests/sic-radial-rotation-proof.test.ts",
+    "tests/sic-rail-transfer-clarity.test.ts"
   ],
   "focus": {
     "GRIL": [
@@ -36,6 +37,12 @@
       48,
       49,
       50,
+      56,
+      57,
+      58,
+      63,
+      64,
+      65,
       69,
       70,
       71,
@@ -91,6 +98,7 @@
       1,
       2,
       3,
+      13,
       14,
       15,
       29,

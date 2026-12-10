@@ -25,7 +25,8 @@ test('the first asymmetric turn locates the tile, retains scan priority and sepa
   const { why, expected, captured } = read();
   assert.match(why, /^Test a quarter turn of the tile at row 2, column 2 with Click at pixel \(17, 29\)\./);
   assert.match(why, /This tile has an upward opening and a rightward opening\./);
-  assert.match(why, /planned layout needs a rightward opening and a downward opening/);
+  assert.match(why, /direction of the rotation is unknown/);
+  assert.match(why, /connected layout needs a rightward opening and a downward opening/);
   assert.match(why, /scan ranks this tile first among 3 unmatched tiles/);
   assert.match(expected, /rightward opening and a downward opening if it rotates 1 quarter turn in the clockwise direction/);
   assert.match(expected, /upward opening and a leftward opening if it rotates 1 quarter turn in the counterclockwise direction/);
@@ -60,7 +61,7 @@ test('an intermediate orientation does not masquerade as the planned orientation
   const { why, expected, captured } = read({ ...base, before: [0], target: [2], turn: 1, rotationProofRef: current, predicted: [1] });
   assert.match(why, /should supply a rightward opening/);
   assert.match(why, /planned layout needs a downward opening/);
-  assert.match(why, /planned orientation of this tile requires 2 clicks/);
+  assert.match(why, /planned orientation of this tile requires 2 clicks from the current orientation of this tile/);
   assert.match(expected, /has a rightward opening/);
   assert.doesNotMatch(expected, /has a downward opening/);
   assert.doesNotMatch(why, /orientation matches|connect all/);
@@ -108,4 +109,17 @@ test('an intervening observation is not relabeled as the return that measured th
   assert.equal(captured.facts.rotationProofRef, earlier);
   assert.equal(radialTurnChoiceRationale({ ...base, turn: 1, predicted: [1, 2] }, evidence), undefined);
   assert.equal(radialTurnChoiceRationale({ ...base, turn: 1, rotationProofRef: earlier, predicted: [1, 2] }, [current]), undefined);
+});
+
+
+test('the last unmatched tile keeps the current click inside the total and does not invent a ranking among one', () => {
+  const { why, expected, captured } = read({
+    ...base, before: [3], target: [2], turn: 1, rotationProofRef: current, predicted: [0],
+    selectedCell: 8, unmatchedCells: [8],
+  });
+  assert.match(why, /planned orientation of this tile requires 3 clicks from the current orientation of this tile/);
+  assert.match(why, /1 tile remains unmatched/);
+  assert.doesNotMatch(why, /first among 1|connect all|orientation matches/);
+  assert.match(expected, /has an upward opening/);
+  assert.equal(captured.facts.clicksToTarget, 3);
 });

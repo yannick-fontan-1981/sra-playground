@@ -115,7 +115,25 @@
       "50": 3,
       "56": 5
     },
-    "note": "The native checker independently matched winning frames at these indices; the triptychs show first-return and settled-return only. A56 settled panel remains on the winning board. No claim of Playground UI validation."
+    "note": "All four checker-selected winning frames were additionally extracted from GARE-review.json and inspected directly after the initial triptych review. They show the projected train/load placement; no Playground UI validation.",
+    "winningFramesInspected": [
+      {
+        "sequence": 18,
+        "frameIndex": 3
+      },
+      {
+        "sequence": 34,
+        "frameIndex": 7
+      },
+      {
+        "sequence": 50,
+        "frameIndex": 3
+      },
+      {
+        "sequence": 56,
+        "frameIndex": 5
+      }
+    ]
   },
   "native": {
     "levels": 6,

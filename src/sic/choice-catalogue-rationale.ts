@@ -88,7 +88,8 @@ export function singleCatalogueRationale(scene: CatalogueDisplay, rows: NativeRo
       action('record', { subject: such('SIC'), object: noun('submission', { of: noun('card', { ink: scene.palette }) }), tense: 'past' }),
       action('need', { subject: shape(display, control.palette), object: noun('comparison', { of: cards(control.palette) }) }),
       action('rank', { subject: noun('order', { of: noun('control', { plural: true }) }), object: selector(control), state: 'first',
-        destination: { preposition: 'among', term: count('control', selected.selectorOrder.length, undefined, 'remaining') } }));
+        destination: { preposition: 'among', term: count('control', selected.selectorOrder.length, undefined, 'remaining') } }),
+      action('open', { subject: gesture, object: cards(control.palette), tense: 'can' }));
     expected = check(relate('while', action('show', { subject: gesture, object: cards(control.palette) }), fixedField()));
     goal = action('open', { object: cards(control.palette), instrument: gesture });
   } else {
@@ -99,13 +100,14 @@ export function singleCatalogueRationale(scene: CatalogueDisplay, rows: NativeRo
         action('remain', { subject: count('card', scene.cards.length, scene.cards.length), object: noun('candidate', { plural: true }) }));
     const known = selected.knownViews.includes(selected.command.action_ref);
     why = sentences(uncertain,
-      known ? action('expose', { subject: gesture, object: noun('space', { modifier: 'empty' }), tense: 'past',
-        destination: { preposition: 'in', term: noun('view', { article: 'a', modifier: 'earlier' }) } })
+      known ? action('change', { subject: gesture, object: noun('view'), tense: 'past',
+        destination: { preposition: 'in', term: noun('test', { article: 'a', modifier: 'earlier' }) } })
         : action('rank', { subject: noun('testOrder'), object: gesture, state: 'first',
           destination: { preposition: 'among', term: count('direction', selected.directionOrder.length, undefined, 'untried') } }),
       action('move', { subject: gesture, object: subject, tense: 'may',
         purpose: action('expose', { object: noun('space', { modifier: 'empty' }),
-          destination: { preposition: 'for', term: noun('comparison', { of: cards(scene.palette) }) } }) }));
+          destination: { preposition: 'for', term: noun('comparison', { of: cards(scene.palette) }) } }) }),
+      action('exclude', { subject: noun('pixel', { modifier: 'empty', plural: true }), object: noun('card', { article: 'a' }), tense: 'may' }));
     expected = sentences(
       check(relate('while', action('move', { subject }), action('stay', { subject: cards(scene.palette), state: 'unchanged' }))),
       check(action('expose', { subject: gesture, object: noun('space', { modifier: 'empty' }) })),
@@ -168,7 +170,7 @@ export function jointCatalogueRationale(local: JointCatalogue, scene: SlottedCat
     if (projection) {
       criterion = 'select_before_projected_shift';
       why = sentences(
-        action('require', { subject: noun('shift', { modifier: 'planned', of: subject }), object: noun('selection', { of: selector(control) }) }),
+        action('require', { subject: noun('shift', { modifier: projection.direction === 'left' ? 'leftward' : 'rightward', of: subject }), object: noun('selection', { of: selector(control) }) }),
         action('be', { subject: cards(scene.palette), state: 'visible' }),
         ...projectedGain(display, projection));
     } else if (known) {
@@ -183,7 +185,8 @@ export function jointCatalogueRationale(local: JointCatalogue, scene: SlottedCat
       why = sentences(
         action('compare', { subject: such('SIC'), object: cards(choice.palette), tense: 'past', negative: true }),
         action('open', { subject: gesture, object: cards(choice.palette), tense: 'can', instrument: selector(control),
-          purpose: action('identify', { object: subject }) }));
+          purpose: action('compare', { object: noun('arrangement', { modifier: 'possible', plural: true,
+            of: noun('shape', { modifier: 'visible', plural: true }) }) }) }));
     }
     expected = check(relate('while', action('show', { subject: gesture, object: cards(choice.palette) }), fixedField()));
     goal = action('open', { object: cards(choice.palette), instrument: gesture });
@@ -199,7 +202,9 @@ export function jointCatalogueRationale(local: JointCatalogue, scene: SlottedCat
     const motion = local.step === null
       ? action('move', { subject, destination: { preposition: 'toward',
           term: noun('edge', { modifier: projection.direction === 'left' ? 'leftmost' : 'rightmost', of: noun('field') }) } })
-      : action('move', { subject, origin: pixel(projection.from), destination: { preposition: 'to', term: pixel(projection.next) } });
+      : action('move', { subject, object: count('pixel', Math.abs(projection.next[0] - projection.from[0])),
+          destination: { preposition: 'toward', term: noun('edge', {
+            modifier: projection.direction === 'left' ? 'leftmost' : 'rightmost', of: noun('field') }) } });
     expected = sentences(
       check(relate('while', motion, action('stay', { subject: noun('shape', { modifier: 'other', plural: true }), manner: 'in place' }))),
       check(action('stay', { subject: cards(scene.palette), state: 'unchanged' })),
