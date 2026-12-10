@@ -1,4 +1,15 @@
-# SIC — reprise du lot 4
+# SIC · lot 4 · deuxième passe de lecture
+
+Les [quatre liens GRIL](series-18/links-final.json) ont été revérifiés sur la source 19e5f602, [Chromium 45b093dc](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48616085196). Les 24 champs et les 24 images concordent. Les quatre liens PIPE restent couverts par la première vérification du gel a6c98319.
+
+| Série | Source vérifiée | Portée |
+|---|---|---|
+| [23](series-23/README.md) | a2a65831 et c0b8c90f | 228 commandes. PORT 110 retours proposés, SERI 33, TICT 49. |
+| [25](series-25/GABA.md) | [c0b8c90f](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48615755273) | GABA A1–447. Les 439 mouvements intermédiaires ont leur constat. 310 retours proposés. |
+
+Les admissions de production ne changent pas. Prochaine vérification sur HPDL L6 A44–45, après la séparation des deux teintes sous la palette de ce reçu.
+
+## Historique de travail
 
 Branche `codex/sic-clarity-lot-4`, issue de main après la PR #318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Dernier gel de code vérifié `df61125cbbc05a50ab896a0842747e6c99190f7e`, [run 48560920199](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48560920199). Dernier commit de matrices contrôlé `84e37299d7872f45e08f1eba6cb337608c4f51b0`.
 
