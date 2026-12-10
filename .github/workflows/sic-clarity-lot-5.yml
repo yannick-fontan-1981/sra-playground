@@ -31,7 +31,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   targeted:
-    name: Lot 5 VALV and VOIS placement links and checks
+    name: Lot 5 GLOB program starts and measurements
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
@@ -73,7 +73,7 @@ jobs:
           mkdir -p lot5-artifacts
           git rev-parse HEAD > lot5-artifacts/source.sha
           npm run typecheck 2>&1 | tee lot5-artifacts/typecheck.log
-          test_files=(tests/sic-population-placement-clarity.test.ts tests/sic-field-isolation-clarity.test.ts tests/sic-lot5-return-export.test.mjs)
+          test_files=(tests/sic-program-origin-clarity.test.ts tests/sic-choice-program-rationales.test.ts tests/sic-lot5-return-export.test.mjs)
           for test_file in "${test_files[@]}"; do test -f "$test_file"; done
           node --test "${test_files[@]}" 2>&1 | tee lot5-artifacts/tests.log
       - name: Check archive reader syntax
@@ -82,33 +82,26 @@ jobs:
           node --check scripts/sic-clarity-lot-5-archive-pair.mjs
       - run: node scripts/prepare-python.mjs
         if: steps.scope.outputs.replay == 'true'
-      - name: Replay VALV and VOIS from L1
+      - name: Replay GLOB from L1
         if: steps.scope.outputs.replay == 'true'
-        run: node scripts/check-sic-choice-rationale.mjs VALV,VOIS auto lot5-artifacts/series-concise.jsonl 1 sic > lot5-artifacts/replay.log 2>&1
+        run: node scripts/check-sic-choice-rationale.mjs GLOB auto lot5-artifacts/series-glob.jsonl 1 sic > lot5-artifacts/replay.log 2>&1
       - name: Compare F public trajectories and export actual and proposed sentences
         if: always() && steps.scope.outputs.replay == 'true'
         run: |
-          if test -f lot5-artifacts/series-concise.jsonl; then
-            node scripts/sic-clarity-lot-5-report.mjs lot5-artifacts/series-concise.jsonl
+          if test -f lot5-artifacts/series-glob.jsonl; then
+            node scripts/sic-clarity-lot-5-report.mjs lot5-artifacts/series-glob.jsonl > lot5-artifacts/report.log 2>&1
           fi
-      - name: Reopen the previous VALV and VOIS measurements
-        if: steps.scope.outputs.replay == 'true'
-        uses: actions/download-artifact@v4
-        with:
-          name: sic-clarity-lot-5-72f7960ac2127f86618bf490b428fe3197739a7a-attempt-1
-          run-id: 48552560803
-          github-token: ${{ github.token }}
-          path: lot5-proof-inputs/previous
       - name: Recompute source-bound decisive coverage
         if: steps.scope.outputs.replay == 'true'
-        run: node scripts/sic-clarity-lot-5-quality.mjs lot5-artifacts series-concise
-      - name: Verify source-bound proof bytes and decisive frames
+        run: node scripts/sic-clarity-lot-5-quality.mjs lot5-artifacts series-glob
+      - name: Compare every command, frame, citation and proof against the archived replay
         if: steps.scope.outputs.replay == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python3 -m venv /tmp/lot5-proof-venv
-          /tmp/lot5-proof-venv/bin/pip --disable-pip-version-check install --quiet Pillow==10.4.0
-          /tmp/lot5-proof-venv/bin/python -m py_compile scripts/sic-clarity-lot-5-proof-recovery.py
-          /tmp/lot5-proof-venv/bin/python scripts/sic-clarity-lot-5-proof-recovery.py --placement-links
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16368867565/zip" > "$RUNNER_TEMP/lot5-7f8293b2.zip"
+          python3 docs/diagnostics/sic-clarity-lot-5/verify-glob-replay.py lot5-artifacts "$GITHUB_SHA" \
+            --archive "$RUNNER_TEMP/lot5-7f8293b2.zip" > lot5-artifacts/verification.json 2> lot5-artifacts/verification.log
       - name: Retain journals and exact-source evidence
         if: always()
         uses: actions/upload-artifact@v4
