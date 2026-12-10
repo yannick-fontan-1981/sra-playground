@@ -287,7 +287,7 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
           return { action, expected_after: legs[index]!.predicted,
             resolutionExplanation: {
               ...explanation,
-              choice: learns ? choice : explainTransportOccupation(choice, legs[index]!, geometry.targets),
+              choice: explainTransportOccupation(choice, legs[index]!, geometry.targets, learns),
               ...(onlyStart ? { why: `${explanation.why} Every other available direction either hits an obstruction or leaves a piece where it cannot be pushed to a marked site.` } : {}),
               ...(index === 0 && alternatives.length ? { alternatives } : {}),
               ...(index === 0 && routePoints.length > 2
@@ -319,7 +319,7 @@ function createSicTransportContact(family: string, readPeerPush: ReadPushWitness
         ? measureWithAppearance(second, proposal.geometry, retained.appearance) : measure(second, proposal.geometry.targets);
       const matched = scored ? null : !!scene && sameGeometry(layers(scene), proposal.geometry) && equal(jointStatePair(scene), proposal.route[index]!.predicted);
       return { matched, seal_prefix: !matched || index + 1 >= proposal.route.length, reason: scored ? 'official_boundary' : matched ? 'observed_joint_occupation' : 'joint_occupation_contradicted',
-        ...(!learns && matched && scene ? { resolutionObservation: {
+        ...(matched && scene ? { resolutionObservation: {
           schema: 'sic.transport-occupation.return.v1', family,
           beforeRef: before.observation_ref, afterRef: after.observation_ref,
           before: proposal.route[index]!.before, after: jointStatePair(scene), marks: layers(scene).targets,

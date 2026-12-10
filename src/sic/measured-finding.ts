@@ -103,7 +103,7 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
       : check.family === 'sic_follow_visible_rail_transfers' ? boards && railFinding(receipt,choice,won,boards)
       : check.family === 'sic_framed_reception' || check.family === 'sic_follow_observed_framed_transfer'
         ? boards && framedFinding(receipt,choice,won,boards)
-      : check.family === 'sic_transport_contact' ? !won && transportOccupationFinding(receipt,choice)
+      : check.family === 'sic_transport_contact' || check.family === 'sic_learn_transport_access' ? !won && transportOccupationFinding(receipt,choice)
       : check.family === 'sic_verify_oriented_delivery' ? !won && deliveryWalkFinding(receipt,choice)
       : check.family === 'sic_paired_passage' ? boards && passageFinding(receipt,choice,won,boards)
       : check.family === 'sic_verify_pattern_choice' ? boards && filledCard(receipt,choice,won,boards)

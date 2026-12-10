@@ -6,7 +6,7 @@ import { measuredFinding } from '../src/sic/measured-finding.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
 import { explainTransportOccupation } from '../src/sic/transport-occupation-clarity.ts';
 
-function make(walk = false, shift = 0, deposit = false) {
+function make(walk = false, shift = 0, deposit = false, learnedAccess = false) {
   const p = (x, y) => [x + shift, y + shift];
   const stance = p(1, 2), from = p(2, 2), to = p(3, 2);
   const fixed = p(3, 1), futureSite = deposit ? to : p(4, 1);
@@ -14,11 +14,11 @@ function make(walk = false, shift = 0, deposit = false) {
   const before = [walk ? p(1, 3) : stance, [from, fixed]];
   const predicted = [walk ? stance : from, walk ? [from, fixed] : [fixed, to]];
   const beforeRef = 'review:epoch:2:revision:8:frame:abcd', afterRef = 'review:epoch:2:revision:9:frame:efab';
-  const family = 'sic_transport_contact';
+  const family = learnedAccess ? 'sic_learn_transport_access' : 'sic_transport_contact';
   const base = transportContactChoice({ push: !walk, occupied: 1, projected: deposit ? 2 : 1, targets: 2,
-    nextPush: true, movesToPush: Number(walk), shortest: deposit ? 1 : 5, onlyStart: false,
+    nextPush: true, movesToPush: Number(walk), shortest: learnedAccess ? null : deposit ? 1 : 5, onlyStart: false,
     learned: true, vacates: false, stance, from, to, futureSite }, [beforeRef]);
-  const projected = explainTransportOccupation(base, { before, predicted, push: !walk }, marks);
+  const projected = explainTransportOccupation(base, { before, predicted, push: !walk }, marks, learnedAccess);
   const choice = captureChoiceRationale(projected, { observationRef: beforeRef, sequence: 7, level: 2, stepIndex: 0 });
   assert.ok(choice?.expected);
   const plan = { family, resolutionEvidence: { choice } };
@@ -33,7 +33,7 @@ function make(walk = false, shift = 0, deposit = false) {
 
 test('Last approach reaches the stance, preserving all blocks without claiming a push', () => {
   const a = make(true);
-  assert.match(a.why, /reach row 3, column 2 to push the block at row 3, column 3/);
+  assert.match(a.why, /reach the square at row 3, column 2 directly to the left of the block at row 3, column 3 to push this block to row 3, column 4/);
   assert.match(a.why, /requires 1 move\./);
   assert.match(a.check, /reaches row 3, column 2 and the blocks stay in place/);
   assert.match(renderSentence(a.observed()), /blocks stayed in place.*behind the block at row 3, column 3/);
@@ -68,4 +68,17 @@ test('Deposit requires both measured blocks, not just the count or agreement', (
     assert.equal(b.observed(), undefined);
   }
   assert.equal(measuredFinding(a.receipt, a.plan, true), undefined);
+});
+
+test('Learned access tests both positions without inferring a shortest route from induced geometry', () => {
+  const a = make(true, 3, false, true);
+  assert.doesNotMatch(a.why, /shortest/);
+  assert.match(a.check, /reaches row 6, column 5 and the blocks stay in place/);
+  assert.match(renderSentence(a.observed()), /behind the block at row 6, column 6/);
+  delete a.plan.resolutionEvidence.choice.facts.learnedAccess;
+  assert.equal(a.observed(), undefined);
+  const b = make(false, 3, true, true);
+  assert.match(b.check, /moves onto the mark at row 6, column 7/);
+  assert.match(renderSentence(b.observed()), /both marks are occupied/);
+  assert.equal(measuredFinding(b.receipt, b.plan, true), undefined);
 });

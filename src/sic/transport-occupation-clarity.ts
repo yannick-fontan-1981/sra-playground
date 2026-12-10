@@ -7,7 +7,8 @@ type Cells = readonly NativePoint[];
 type Occupancy = readonly [NativePoint, Cells];
 type Leg = { before: Occupancy; predicted: Occupancy; push: boolean };
 const criterion = 'transport-contact.push-stance-and-joint-occupation.v1';
-const family = 'sic_transport_contact';
+const direct = 'sic_transport_contact';
+const learned = 'sic_learn_transport_access';
 const schema = 'sic.transport-occupation.return.v1';
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const point = (p: unknown): p is NativePoint => Array.isArray(p) && p.length === 2
@@ -36,20 +37,18 @@ function displacement(before: Occupancy, after: Occupancy, push: boolean) {
   return { delta, moved: { from: removed[0]!, to: added[0]! } };
 }
 
-/** Only the direct, joint-occupancy planner. The learned-access planner
- * also handles induced geometry and keeps its own certificate. */
-export function explainTransportOccupation(base: ChoiceRationale, leg: Leg, marks: Cells): ChoiceRationale {
+/** Use joint occupancy for both sources, keeping their certificates distinct.
+ * Induced geometry has no shortest-path proof. Never infer one from a prefix. */
+export function explainTransportOccupation(base: ChoiceRationale, leg: Leg, marks: Cells, learnedAccess = false): ChoiceRationale {
   const { before, predicted, push } = leg;
   const { stance, from, to, futureSite, movesToPush, shortest } = base.facts;
   if (base.criterion !== criterion || !state(before) || !state(predicted) || !cells(marks)
     || base.facts.push !== push || !base.facts.nextPush || !point(stance) || !point(from) || !point(to)
-    || !point(futureSite) || !has(marks, futureSite) || !has(before[1], from)
+    || !has(before[1], from)
     || !unit(movement(stance, from)) || !same(movement(stance, from), movement(from, to))
     || typeof movesToPush !== 'number' || !Number.isSafeInteger(movesToPush) || movesToPush < 0
-    || (movesToPush === 0) !== push || typeof shortest !== 'number' || !Number.isSafeInteger(shortest)
-    || shortest <= movesToPush || base.facts.targets !== marks.length
-    || filled(marks, before[1]) !== base.facts.occupied || filled(marks, predicted[1]) !== base.facts.projected
-    || base.facts.vacates || base.facts.onlyStart) return base;
+    || (movesToPush === 0) !== push || base.facts.targets !== marks.length
+    || filled(marks, before[1]) !== base.facts.occupied || filled(marks, predicted[1]) !== base.facts.projected) return base;
 
   const step = displacement(before, predicted, push);
   if (!step || push && (!same(step.moved, { from, to }) || !same(before[0], stance))
@@ -59,16 +58,19 @@ export function explainTransportOccupation(base: ChoiceRationale, leg: Leg, mark
   const why: Clause[] = push
     ? [action('push', { subject: noun('piece', { modifier: 'controlled', location: at(stance) }),
       object: block(from), destination, tense: 'should' })]
-    : [action('reach', { subject: actor, object: at(stance), tense: 'must',
-      purpose: action('push', { object: block(from), destination }) }),
+    : [action('reach', { subject: actor, object: noun('square', { location: at(stance),
+      relativeTo: { anchor: block(from), dx: stance[0] - from[0], dy: stance[1] - from[1], unit: 'square' } }), tense: 'must',
+      purpose: action('push', { object: noun('block', { article: 'this' }), destination }) }),
       action('require', { subject: noun('approach', { article: 'this' }), object: count('move', movesToPush) })];
-  if (!same(futureSite, to)) why.push(action('be', {
+  const routed = point(futureSite) && has(marks, futureSite);
+  if (routed && !same(futureSite, to)) why.push(action('be', {
     subject: noun('destination', { modifier: 'planned', of: noun('block', { article: 'this' }) }),
     object: mark(futureSite) }));
   if (push && has(marks, to)) why.push(action('be', {
     subject: marks.length === 1 ? noun('mark') : count('mark', filled(marks, predicted[1]), marks.length),
     tense: 'should', state: 'occupied', destination: { preposition: 'after', term: noun('push', { article: 'this' }) } }));
-  if (shortest > 1) why.push(action('predict', { subject: noun('model'),
+  const minimum = typeof shortest === 'number' && Number.isSafeInteger(shortest) && shortest > movesToPush;
+  if (minimum) why.push(action('predict', { subject: noun('model'),
     content: action('require', { subject: noun('route', { modifier: 'shortest' }), object: count('command', shortest),
       purpose: action('fill', { object: marks.length === 1 ? noun('mark') : noun('mark', { modifier: 'all' }) }) }) }));
 
@@ -79,13 +81,16 @@ export function explainTransportOccupation(base: ChoiceRationale, leg: Leg, mark
   const expected = push ? sentences(check(relate('and', arrival,
     action('move', { subject: block(from), destination })), 'that'), ...(fixed ? [check(still, 'that')] : []))
     : check(relate('and', arrival, still), 'that');
-  return choiceRationale(criterion, sentences(...why), { ...base.facts, before, predicted, marks }, base.evidence, { expected });
+  const reason = routed && minimum && !base.facts.vacates && !base.facts.onlyStart ? sentences(...why) : base.clause;
+  return choiceRationale(criterion, reason, { ...base.facts, before, predicted, marks,
+    ...(learnedAccess ? { learnedAccess: true } : {}) }, base.evidence, { expected });
 }
 
 /** A measured scene must match both the actor and every block. No next
  * board, future push, completed level or free-standing match flag suffices. */
 export function transportOccupationFinding(receipt: DirectionalReturn, choice: CapturedChoiceRationale): Clause | undefined {
   const c = receipt.nativeCheck, f = c?.observationFacts, q = choice.facts;
+  const family = q.learnedAccess === true ? learned : direct;
   if (!c || !f || c.family !== family || c.reason !== 'observed_joint_occupation' || c.matched !== true
     || f.schema !== schema || f.family !== family || choice.criterion !== criterion
     || receipt.fromLevel !== receipt.toLevel || f.beforeRef !== choice.capturedAt.observationRef

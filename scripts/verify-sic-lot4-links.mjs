@@ -17,11 +17,14 @@ assert.ok(archive && output, 'Pass an audit file or extracted archive directory 
 const file = statSync(archive).isDirectory() ? join(archive, 'candidate.jsonl.audit.jsonl') : archive;
 const out = resolve(output);
 mkdirSync(out, { recursive: true });
-const pairs = { GRIL: [[40, 29], [41, 32], [42, 35], [72, 61]], PIPE: [[49, 42], [50, 42], [51, 42], [84, 61]] };
+const links = { GRIL: [[40, 29], [41, 32], [42, 35], [72, 61]], PIPE: [[49, 42], [50, 42], [51, 42], [84, 61]] };
+const focus = process.env.SIC_VIEW_SAMPLE ? JSON.parse(readFileSync(process.env.SIC_VIEW_SAMPLE,'utf8')) : null;
+const pairs = !focus ? links : Object.fromEntries(Object.entries(focus).map(([g,ns]) => [g,ns.map(n=>[n,links[g]?.find(([j])=>j===n)?.[1]??null])]));
 const only = process.argv[5];
 if (only) assert.ok(Object.hasOwn(pairs,only));
 const targets = only ? {[only]:pairs[only]} : pairs;
-const expectedLinks = Object.values(targets).reduce((n,v)=>n+v.length,0);
+const expectedCases = Object.values(targets).flat();
+const expectedLinks = expectedCases.filter(([,w])=>w).length;
 const sha = content => createHash('sha256').update(content).digest('hex');
 const audit = createHash('sha256');
 const report = { schema: 'sic.lot4.primary-links.v1', nativeReplay: false,
@@ -123,9 +126,16 @@ try {
     for (const [n, target] of cases) {
       const { step, level, local, refs } = index.get(n);
       const witness = index.get(target);
-      const sample = { game, n, level, local, target, targetLevel: witness.level, targetLocal: witness.local, views: [] };
+      const sample = { game, n, level, local, target, targetLevel: witness?.level, targetLocal: witness?.local, views: [] };
       report.cases.push(sample);
       try {
+        if (target === null) {
+          await page.locator('select.sic-resolution-level').selectOption(String(level));
+          await page.locator('.sic-resolution-jump input').fill(String(n));
+          await page.locator('.sic-resolution-jump button').click();
+          await checkRow(n, sample);
+          continue;
+        }
         const primary = step.evidence?.filter(ref => ref.primary && ref.action === target && ref.level === witness.level);
         assert.equal(primary?.length, 1, 'Missing or ambiguous primary evidence');
         const ref = primary[0].observationRef;
@@ -151,10 +161,11 @@ try {
   }
   assert.deepEqual(report.errors, []);
   assert.equal(report.links, expectedLinks);
-  assert.equal(report.fields, 6*expectedLinks);
+  assert.equal(report.fields, 3*(expectedCases.length+expectedLinks));
   report.verified = true;
 } finally {
   save();
+  console.log('SIC_VISITS '+JSON.stringify(report.cases.flatMap(c=>c.views.map(v=>[c.game,v.n,v.local,Object.values(v.fields).map(f=>f.status==='prewritten'?0:1).join('')]))));
   console.log('SIC_LINKS ' + JSON.stringify({ source: report.sourceSha, viewer: report.viewerSha, fields: report.fields,
     images: report.images, links: report.links, errors: report.errors }));
   await browser?.close();

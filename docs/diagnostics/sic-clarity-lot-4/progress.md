@@ -1,10 +1,12 @@
 # SIC · lot 4 · état de reprise
 
+**Troisième passe · série 29** — [Contrôles par geste et par champ](pass-3/README.md). Reprendre SKBN L5 A89–90 et le témoin SK48 sur le transport appris, puis rapprocher les trois lecteurs de la série 21.
+
 [**Bilan de la deuxième passe**](second-pass.md) · [219 repères Playground](playground-pass-2.md) · [Index avec les SHA](pass-2-index.json) · [Raccords communs](common-integration.md) · [Journal des séries](history-pass-2.md)
 
 Branche `codex/sic-clarity-lot-4`. Départ `380188801e0527709e74cc6c558049deff42d0ec`. La PR #319 a intégré la première passe sur main `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65`. La branche de travail a avancé jusqu’à cette base sans réécriture. La version privée 382 reste la référence de lecture. Aucun changement d’admission, aucune fusion sur main et aucune publication depuis ce chantier.
 
-## Derniers contrôles
+## Derniers contrôles de la deuxième passe
 
 - Dernière source modifiée et rejouée pour HPDL · [f494cb81e4d463d36b1357f2b18e9c17fb0a2838](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48617003732). Le filtre de L6 A44/10 passe du violet au bleu, puis du bleu au cyan à A45/11. Les autres jeux conservent leur propre source.
 - Matrices individuelles réunies au commit [11380f0f](https://github.com/yannick-fontan-1981/sra-playground/commit/11380f0f945836e92d673678c6bb381e9aeae576). Les 18 rejeux depuis L1 couvrent 111 niveaux et 2 843 gestes, hors témoin SK48. Les 1 039 autres gestes sont comparés sur archive dans la [série 21](series-21/README.md). Ils n’ont pas de nouvelle note.
@@ -14,7 +16,7 @@ Branche `codex/sic-clarity-lot-4`. Départ `380188801e0527709e74cc6c558049deff42
 
 La remise [e0929f86](https://github.com/yannick-fontan-1981/sra-playground/commit/e0929f86b66e8f3f506a2019d1c34185a8c65cb2) a été relue sur GitHub. Les 18 fichiers compressés correspondent octet pour octet aux matrices vérifiées. Les 219 repères reprennent les numéros de la projection. Les 546 commandes de SS02 apparaissent aussi dans le contrôle de continuité. Elles ne comptent pas comme un nouveau rejeu éditorial.
 
-## Prochaine action exacte
+## Point de départ de la troisième passe
 
 Ouvrir **AS66 L7 A126/10 puis A127/11** avec le responsable des déplacements partagés. Comparer la destination ligne 2, colonne 9 avant et après Down. Le centre était déjà occupé et le départ attendu ne porte pas la couleur requise. Une confirmation de position ne permet pas encore d’annoncer un franchissement. Réutiliser la [contre-épreuve](series-21/README.md), puis rapprocher LS19 L6 A174/1 et SS02 L5 A252/66 des producteurs communs. Avant toute admission, confronter les propositions au registre de la source d’intégration et recontrôler les images et liens.
 

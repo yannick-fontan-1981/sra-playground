@@ -1,0 +1,12 @@
+{
+  "series": "29",
+  "groups": [
+    [
+      "SKBN",
+      "SK48"
+    ]
+  ],
+  "tests": [
+    "tests/sic-transport-occupation-clarity.test.ts"
+  ]
+}
