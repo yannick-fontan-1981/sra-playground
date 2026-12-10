@@ -1,0 +1,82 @@
+{
+  "ref": {
+    "main": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+    "head": "7478138f2982176d478f6eb3f3468525b45c17a1",
+    "ahead": 46,
+    "behind": 0
+  },
+  "prs": [
+    [
+      320,
+      "open",
+      "SIC · Distinguer les pièces et leurs positions dans SS01 et SS05 (lot 3, série 17)"
+    ],
+    [
+      319,
+      "closed",
+      "SIC — intégrer les cinq lots et activer les explications vérifiées par champ"
+    ],
+    [
+      318,
+      "closed",
+      "SIC G: freeze reviewed explanations and expose the retained reasoning viewer"
+    ]
+  ],
+  "other": {
+    "1": {
+      "head": "e52876338b479c57ea5c6043e15df6b2644c8687",
+      "base": "21426d573b0ee07d75fa4e218830c5bf15a8419f",
+      "count": 300,
+      "overlap": [
+        "src/sic/choice-prepared-rationale.ts",
+        "src/sic/reasoning-english.ts",
+        "src/sic/resolution-reasoning.ts",
+        "src/sic/choice-route-rationales.ts"
+      ],
+      "intermediate": "9f10b880091189b36e3ea2a546d3069ea91e9ecc",
+      "counts": [
+        136,
+        239
+      ],
+      "comparisonHead": "1ab0eafe625d44100d8df1280289ba37c0eb6a90"
+    },
+    "2": {
+      "head": "69941fbe6266ae9d5a2f31cbde801676fe15a2ba",
+      "base": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+      "count": 172,
+      "overlap": [
+        "src/sic/choice-prepared-rationale.ts",
+        "src/sic/measured-finding.ts",
+        "src/sic/reasoning-english.ts",
+        "src/sic/resolution-reasoning.ts"
+      ],
+      "comparisonHead": "02fc62173a89c4117e760058928ff9d6bcb9a521"
+    },
+    "3": {
+      "head": "56452b6fe0c7ea15c71497c0ac756c7b3a5910a7",
+      "base": "a43e434d",
+      "count": 16,
+      "overlap": [
+        "src/sic/choice-prepared-rationale.ts"
+      ],
+      "comparisonHead": "56452b6fe0c7ea15c71497c0ac756c7b3a5910a7"
+    },
+    "5": {
+      "head": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "base": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+      "count": 119,
+      "overlap": [
+        "src/sic/choice-prepared-rationale.ts",
+        "src/sic/choice-route-rationales.ts",
+        "src/sic/coupled-motion.ts",
+        "src/sic/framed-contact.ts",
+        "src/sic/public-input-exploration.ts",
+        "src/sic/reasoning-english.ts",
+        "src/sic/resolution-reasoning.ts",
+        "src/sic/test-prepared-effects.ts"
+      ],
+      "comparisonHead": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    }
+  },
+  "checkedAt": "2026-12-10 20:42:48 UTC"
+}

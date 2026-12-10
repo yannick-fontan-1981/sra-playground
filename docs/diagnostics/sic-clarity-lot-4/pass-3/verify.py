@@ -129,3 +129,34 @@ for game,info in index['games'].items():
     changed+=delta
 assert prior==index['prior'] and changed==3571
 print(changed,'changed candidates. All legacy fields preserved.')
+
+changes=json.loads((here/'delta.json').read_text())
+assert changes['added']==[500,890,845] and changes['withdrawn']==[0,0,0]
+for code,review in changes['games'].items():
+    info=index['games'][code]
+    assert review['v382']==base['games'][code]['published']
+    assert review['before']==info['prior'] and review['proposed']==info['proposed']
+    for k in range(3):
+        assert len(review['added'][k])==info['proposed'][k]-info['prior'][k]
+        assert set(review['added'][k])<=set(info['candidates'][k])
+        assert review['orange'][k]==info['receipt']['actions']-info['proposed'][k]
+        assert not review['withdrawn'][k]
+assert [sum(x['v382'][k] for x in changes['games'].values()) for k in range(3)]==[2126,2578,23]
+protected=json.loads((here/'continuity.json').read_text())
+previous=json.loads((here.parent/'continuity-pass-2.json').read_text())
+assert protected['byGame']==previous['byGame']
+assert protected['success']==protected['checks']==30
+assert len(protected['byGame'])==27
+protectedRows=[r for rows in protected['byGame'].values() for r in rows]
+assert [len(protectedRows),sum(r[1] for r in protectedRows),sum(r[2] for r in protectedRows)]==[175,8551,4945]
+source=json.loads((here/'sync.json').read_text())['ref']
+assert source['behind']==0 and source['main']==changes['publishedRef']
+import os
+if os.environ.get('GITHUB_STEP_SUMMARY'):
+    import subprocess
+    def git(*args):
+        return subprocess.check_output(['git',*args],text=True).strip()
+    head=git('rev-parse','HEAD')
+    assert head==os.environ['GITHUB_SHA']
+    with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as report:
+        report.write('## Remise du lot 4\n\nCommit vérifié `'+head+'`\n\nMain inclus lors de la remise `'+source['main']+'`\n\n21 jeux, 136 niveaux, 3 882 commandes. 9 267 propositions et 2 379 champs orange.\n')
