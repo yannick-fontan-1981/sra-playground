@@ -65,6 +65,9 @@ function explainTurn({ before, cell }: Rotation, turn: number | null, connected:
     : `The measured ${direction} turn brings it through openings facing ${directions(expected)} on the way to that orientation.`;
   return {
     choice,
+    // The continuation can cite the preceding command as well. Give the
+    // separate turn measurement the primary link in the evidence viewer.
+    ...(rotationProofRef && evidence.includes(rotationProofRef) ? { primaryEvidence: [rotationProofRef] } : {}),
     why: last ? `The tile at ${position} still opens ${opens}. One measured ${direction} turn should bring its openings to ${target} and connect every tile.`
       : `The tile at ${position} opens ${opens}. It is the first tile in the scan that still needs to turn for the planned layout, which needs openings facing ${target} here. ${progress}`,
     expected: `Check for openings facing ${directions(expected)} on the tile that turns.`,
@@ -179,8 +182,18 @@ export function createSicRadialConnection(family = radialConnectionId): NativeFa
     after(proposal, index, before, after, _first, second) {
       if (after.levels_completed > before.levels_completed) return { matched: true, seal_prefix: true, reason: 'official_boundary',
         sic_need: { id: proposal.needId, status: 'satisfied' } };
-      const matched = returnedTurn(proposal.rotations[index]!, proposal.local.turn, second) !== null;
-      return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length, reason: matched ? 'tile_rotation_observed' : 'tile_rotation_unconfirmed' };
+      const rotation = proposal.rotations[index]!;
+      const matched = returnedTurn(rotation, proposal.local.turn, second) !== null;
+      const seal_prefix = !matched || index + 1 >= proposal.actions.length;
+      // In an open prefix record() has not run yet. Publish only this
+      // transition's own measurement, with no change to state or guards.
+      // A sealed prefix already delivers the record for its final command.
+      const resolutionObservation = seal_prefix ? undefined : radialExplanationReturn({
+        scene: rotation.before, cell: rotation.cell, connected: proposal.connected, knownTurn: proposal.local.turn,
+        beforeObservationRef: before.observation_ref, observationRef: after.observation_ref,
+      }, second);
+      return { matched, seal_prefix, reason: matched ? 'tile_rotation_observed' : 'tile_rotation_unconfirmed',
+        ...(resolutionObservation ? { resolutionObservation } : {}) };
     },
     record(before, after, _command, _first, second, proposal, index, frames) {
       const rotation = proposal.rotations[index]!;

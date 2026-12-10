@@ -1,8 +1,10 @@
 import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { measureRadialPorts, rotateRadialPorts } from '../logos-engine/v6-radial-port-observation.ts';
+import { radialOpenings } from './choice-radial-rationale.ts';
+import { radialExplanationReturn, type RadialExplanationScene } from './radial-explanation-return.ts';
+import { measureRadialPorts } from '../logos-engine/v6-radial-port-observation.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import { action, count, noun, reference, sentences, site, such, type Clause } from './reasoning-english.ts';
+import { action, count, noun, reference, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
 
 type Boards = { readonly before: NativeRows; readonly after: NativeRows; readonly frames?: readonly NativeRows[] };
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -54,32 +56,69 @@ export function catalogueFinding(r: DirectionalReturn, choice: CapturedChoiceRat
       object:noun('view',{modifier:'new'}),tense:'past'}),...pending]));
 }
 
-/** Never use the next level as evidence of a connected layout. */
+const openings = (v: unknown): v is number[] => Array.isArray(v) && v.length >= 1 && v.length <= 3
+  && v.every((d, i) => Number.isInteger(d) && d >= 0 && d < 4 && (!i || v[i - 1] < d));
+
+/** Check the actual tile, its neighbors and both reference identities. Never
+ * replace the final turn with the first board from the next level. */
 export function radialFinding(r: DirectionalReturn, choice: CapturedChoiceRationale, won: boolean, boards: Boards): Clause | undefined {
   const c = r.nativeCheck, f = c?.observationFacts, q = choice.facts;
-  if (!c || !f || !['ports.measure_rotation', 'ports.reuse_rotation'].includes(choice.criterion)
+  if (!c?.observationRef || c.matched === false || !f || !['ports.measure_rotation', 'ports.reuse_rotation'].includes(choice.criterion)
     || f.schema !== 'sic.radial-return.v1' || f.beforeObservationRef !== choice.capturedAt.observationRef
     || f.observationRef !== c.observationRef || f.kind !== (won ? 'completion_frame' : 'settled_turn')
-    || r.command !== 6 || !point(q.grid) || !same(r.clickPosition, q.point) || !same(q.before, f.before)
-    || !same(f.target, q.target) || f.selectedCell !== q.selectedCell || f.tileCount !== q.tileCount
-    || f.otherTilesUnchanged !== true || !Array.isArray(f.before) || !Array.isArray(f.after)) return;
-  const turns = [1, 3].filter(t => same(rotateRadialPorts(f.before as number[], t), f.after));
-  if (turns.length !== 1 || turns[0] !== f.uniqueQuarterTurn || !same(f.possibleQuarterTurns, turns)
-    || (q.turn !== null && turns[0] !== q.turn)) return;
-  const tile = noun('tile', { location: site(q.grid[0] + 1, q.grid[1] + 1) });
-  const result = [action('rotate', { subject: tile, object: count('turn', 1, undefined, 'quarter'),
-    destination: { preposition: 'in', term: noun('direction', { modifier: turns[0] === 1 ? 'clockwise' : 'counterclockwise' }) }, tense: 'past' }),
-    action('keep', { subject: noun('tile', { modifier: 'other', plural: true }),
-      object: noun('opening', { article: 'their', plural: true }), tense: 'past' })];
-  if (!won) return sentences(...result);
+    || r.command !== 6 || !point(q.grid) || !point(q.point) || !same(r.clickPosition, q.point)
+    || !openings(q.target) || !same(q.target, f.target) || !same(q.before, f.before)
+    || typeof q.selectedCell !== 'number' || f.selectedCell !== q.selectedCell || f.tileCount !== q.tileCount
+    || f.otherTilesUnchanged !== true || !Array.isArray(f.tiles) || f.tiles.length !== q.tileCount
+    || f.knownTurn !== q.turn || (q.turn !== null && q.turn !== 1 && q.turn !== 3)) return;
+
   const index = f.completionFrameIndex;
-  if (typeof index !== 'number' || !Number.isInteger(index) || !boards.frames?.[index] || f.everyOpeningPaired !== true
+  if (won ? typeof index !== 'number' || !Number.isSafeInteger(index) || index < 0 : index !== undefined) return;
+  const frame = typeof index === 'number' ? boards.frames?.[index] : boards.after;
+  const scene = measureRadialPorts(boards.before) as RadialExplanationScene | null;
+  const selected = scene?.cells[q.selectedCell];
+  if (!frame || !scene || !selected || scene.geometry_ref !== f.geometryRef || scene.cells.length !== q.tileCount
+    || !same(selected.point, q.point) || !same(selected.grid, q.grid) || !same(selected.ports, q.before)
+    || !f.tiles.every(t => openings(t?.target)) || !same(f.tiles[q.selectedCell]?.target, q.target)) return;
+  const measured = radialExplanationReturn({
+    scene, cell: q.selectedCell, connected: f.tiles.map(t => t.target), knownTurn: q.turn,
+    beforeObservationRef: choice.capturedAt.observationRef, observationRef: c.observationRef,
+    completionFrameIndex: typeof index === 'number' ? index : undefined,
+  }, frame);
+  if (!measured || !measured.otherTilesUnchanged || !same(measured.after, f.after)
+    || !same(measured.focus, f.focus) || !same(measured.tiles, f.tiles) || measured.matchesKnownTurn !== f.matchesKnownTurn
+    || !same(measured.possibleQuarterTurns, f.possibleQuarterTurns) || measured.uniqueQuarterTurn !== f.uniqueQuarterTurn
+    || !measured.possibleQuarterTurns.length || (q.turn !== null && !measured.matchesKnownTurn)
+    || (q.predicted !== undefined && !same(measured.after, q.predicted))) return;
+
+  const tile = noun('tile', { location: site(q.grid[0] + 1, q.grid[1] + 1) });
+  const turn = measured.uniqueQuarterTurn;
+  const ambiguous = action('produce', { subject: noun('direction', { modifier: 'both', plural: true }),
+    object: noun('opening', { article: 'these', plural: true }), tense: 'would' });
+  const result: Clause[] = turn === null ? [
+    action('have', { subject: tile, object: radialOpenings(measured.after) }),
+    q.turn !== null && typeof q.rotationProofRef === 'string' && choice.evidence.includes(q.rotationProofRef) && q.predicted
+      ? relate('but', action('predict', { subject: such('SIC'), tense: 'past',
+        object: noun('rotation', { article: 'a', modifier: q.turn === 1 ? 'clockwise' : 'counterclockwise' }) }),
+        ambiguous, 'comma') : ambiguous,
+  ] : [
+    action('rotate', { subject: tile, object: count('turn', 1, undefined, 'quarter'),
+      destination: { preposition: 'in', term: noun('direction', { modifier: turn === 1 ? 'clockwise' : 'counterclockwise' }) }, tense: 'past' }),
+    action('have', { subject: such('it'), object: radialOpenings(measured.after) }),
+  ];
+  if (!won) result.push(same(measured.after, q.target)
+    ? action('match', { subject: noun('opening', { article: 'its', plural: true }), object: noun('plan') })
+    : action('need', { subject: noun('layout', { modifier: 'planned' }), object: radialOpenings(q.target),
+      destination: { preposition: 'on', term: noun('tile', { article: 'this' }) } }));
+  result.push(action('keep', { subject: noun('tile', { modifier: 'other', plural: true }),
+    object: noun('opening', { article: 'their', plural: true }), tense: 'past' }));
+  if (!won) return sentences(...result);
+  if (typeof index !== 'number' || !measured.everyOpeningPaired || f.everyOpeningPaired !== true
+    || measured.tileCount !== measured.connectedTileCount || measured.tileCount !== measured.tilesMatchingPlan
     || f.tileCount !== f.connectedTileCount || f.tileCount !== f.tilesMatchingPlan || !same(f.unmatchedOpenings, [])) return;
-  const scene = measureRadialPorts(boards.frames[index]!);
-  const tiles = f.tiles as { after: number[]; target: number[] }[];
-  if (!scene || scene.geometry_ref !== f.geometryRef || scene.cells.length !== tiles.length || tiles.length !== f.tileCount
-    || !tiles.every((v, i) => same(v.after, v.target) && same(v.after, scene.cells[i].ports))) return;
   return sentences(...result, action('show', { subject: reference('frame', index + 1), tense: 'past',
-    object: count('tile', tiles.length, tiles.length, 'connected') }),
+    object: count('tile', measured.tileCount, measured.tileCount, 'connected') }),
+    action('match', { subject: noun('tile', { article: 'each' }), object: noun('orientation', { article: 'its', modifier: 'planned' }), tense: 'past' }),
+    action('match', { subject: noun('opening', { article: 'each' }), object: noun('opening', { article: 'a', modifier: 'neighboring' }), tense: 'past' }),
     action('complete', { subject: such('SIC'), object: reference('level', r.fromLevel), tense: 'past' }));
 }

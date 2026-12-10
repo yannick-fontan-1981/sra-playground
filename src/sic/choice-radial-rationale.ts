@@ -23,7 +23,7 @@ export interface RadialTurnChoiceFacts {
 
 const equalPorts = (left: readonly number[], right: readonly number[]) =>
   left.length === right.length && left.every((port, index) => port === right[index]);
-const ports = (values: readonly number[]): Term => termList(...values.map(value =>
+export const radialOpenings = (values: readonly number[]): Term => termList(...values.map(value =>
   noun('opening', { article: 'a', modifier: (['upward', 'rightward', 'downward', 'leftward'] as const)[value]! })));
 const thisTile = () => noun('tile', { article: 'this' });
 
@@ -41,12 +41,12 @@ function rotationCheck(facts: RadialTurnChoiceFacts): Clause {
   const unchanged = check(action('keep', { subject: noun('tile', { modifier: 'other', plural: true }),
     object: noun('opening', { article: 'their', plural: true }) }), 'that');
   if (facts.turn !== null && facts.predicted) {
-    return sentences(check(action('have', { subject: tile, object: ports(facts.predicted) }), 'that'), unchanged);
+    return sentences(check(action('have', { subject: tile, object: radialOpenings(facts.predicted) }), 'that'), unchanged);
   }
   const clockwise = rotateRadialPorts(facts.before, 1);
   const counterclockwise = rotateRadialPorts(facts.before, 3);
   const prediction = (direction: 'clockwise' | 'counterclockwise', expected: readonly number[]) =>
-    relate('if', action('have', { subject: tile, object: ports(expected), tense: 'would' }),
+    relate('if', action('have', { subject: tile, object: radialOpenings(expected), tense: 'would' }),
       action('rotate', { subject: such('it'), object: count('turn', 1, undefined, 'quarter'),
         destination: { preposition: 'in', term: noun('direction', { modifier: direction }) } }));
   return sentences(
@@ -66,7 +66,7 @@ export function radialTurnChoiceRationale(facts: RadialTurnChoiceFacts, evidence
   if (facts.turn !== null && (!facts.rotationProofRef || !evidence.includes(facts.rotationProofRef))) return;
   const tile = noun('tile', { location: site(facts.grid[0] + 1, facts.grid[1] + 1) });
   const command = input(6, facts.point);
-  const observed = action('have', { subject: thisTile(), object: ports(facts.before) });
+  const observed = action('have', { subject: thisTile(), object: radialOpenings(facts.before) });
   const clauses: Clause[] = [
     facts.turn === null
       ? action('test', { object: noun('turn', { article: 'a', modifier: 'quarter', of: tile }), instrument: command })
@@ -77,14 +77,14 @@ export function radialTurnChoiceRationale(facts: RadialTurnChoiceFacts, evidence
   ];
   if (facts.turn === null) {
     clauses.push(action('be', { subject: noun('direction', { of: noun('rotation') }), state: 'unknown' }));
-    clauses.push(action('need', { subject: noun('layout', { modifier: 'connected' }), object: ports(facts.target),
+    clauses.push(action('need', { subject: noun('layout', { modifier: 'connected' }), object: radialOpenings(facts.target),
       destination: { preposition: 'on', term: thisTile() } }));
   } else {
     clauses.push(relate('so', action('confirm', {
       subject: noun('return', { of: noun('action', { modifier: 'earlier', evidenceActionRef: facts.rotationProofRef }) }),
       object: noun('rotation', { article: 'a', modifier: facts.turn === 1 ? 'clockwise' : 'counterclockwise' }), tense: 'past',
     }), action('supply', { subject: noun('turn', { article: 'this' }),
-      object: ports(facts.predicted ?? []), destination: { preposition: 'to', term: thisTile() }, tense: 'should' }), 'comma'));
+      object: radialOpenings(facts.predicted ?? []), destination: { preposition: 'to', term: thisTile() }, tense: 'should' }), 'comma'));
     if (facts.completesLayout) {
       clauses.push(action('connect', { subject: noun('turn', { article: 'this' }),
         object: count('tile', facts.tileCount, facts.tileCount), tense: 'should' }));
@@ -92,7 +92,7 @@ export function radialTurnChoiceRationale(facts: RadialTurnChoiceFacts, evidence
       clauses.push(action('match', { subject: noun('orientation', { modifier: 'predicted' }),
         object: noun('orientation', { modifier: 'planned', of: thisTile() }) }));
     } else {
-      clauses.push(action('need', { subject: noun('layout', { modifier: 'planned' }), object: ports(facts.target),
+      clauses.push(action('need', { subject: noun('layout', { modifier: 'planned' }), object: radialOpenings(facts.target),
         destination: { preposition: 'on', term: thisTile() } }));
       const clicks = clicksToTarget(facts);
       if (clicks !== undefined) clauses.push(action('require', {

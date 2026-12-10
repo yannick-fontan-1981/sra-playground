@@ -1,7 +1,9 @@
 {
-  "series": "series-18-selector-and-exclusion",
+  "series": "series-18-20-selectors-transfers-and-openings",
   "games": [
-    "GRIL"
+    "GRIL",
+    "GARE",
+    "PIPE"
   ],
   "replay": true,
   "tests": [
@@ -9,7 +11,16 @@
     "tests/sic-joint-catalogue-views.test.ts",
     "tests/sic-catalogue-view-transfer.test.ts",
     "tests/sic-revealed-example-card.test.ts",
-    "tests/sic-selector-evidence.test.ts"
+    "tests/sic-selector-evidence.test.ts",
+    "tests/sic-framed-and-rail-return.test.ts",
+    "tests/sic-choice-rail-transfer-rationale.test.ts",
+    "tests/sic-rail-transfer-clarity.test.ts",
+    "tests/sic-observed-rail-transfers.test.ts",
+    "tests/sic-choice-radial-rationale.test.ts",
+    "tests/sic-radial-explanation-return.test.ts",
+    "tests/sic-radial-rotation-proof.test.ts",
+    "tests/sic-radial-opening-finding.test.ts",
+    "tests/sic-radial-primary-link.test.ts"
   ],
   "focus": {
     "GRIL": [
@@ -27,6 +38,49 @@
       64,
       65,
       72
+    ],
+    "GARE": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      39,
+      40,
+      41,
+      43,
+      44,
+      45,
+      46,
+      47,
+      52,
+      53,
+      54
+    ],
+    "PIPE": [
+      1,
+      9,
+      13,
+      14,
+      27,
+      41,
+      42,
+      49,
+      50,
+      51,
+      61,
+      84
     ]
   }
 }
