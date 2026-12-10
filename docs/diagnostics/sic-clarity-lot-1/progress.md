@@ -1,5 +1,11 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Comparaison avec la grammaire de main
+
+Dernier SHA poussé et vérifié `e72f7c37ea3e33a9ceca07539bf5150e460ad51a`. Sur les [4 485 champs de 07 et 08](../sic-clarity-integration/lot-1-observed/grammar-8ba33093.json), la grammaire de `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65` rend les mêmes 4 217 textes et laisse les 268 candidats absents. Les faits d’origine sont inchangés pour ce contrôle. [23 Why expérimentaux](../sic-clarity-integration/lot-1-observed/archived-choices.json) complètent les 156 propositions Observed sur archives. TypeScript strict et 44 tests locaux réussis. Aucun changement des admissions.
+
+Vérifier le nouveau run de reproduction des archives sur le SHA du présent commit puis la [continuité 48601308206](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601308206) et les tickets natifs. Les résultats du viewer appartiennent toujours à `f0ab69c0`.
+
 ## 10 décembre · Comparaisons expérimentales sur archives
 
 Dernier SHA vérifié `fe9502f671841e445fd9a81677bd69f93fb0e5b8`. Les [175 comparaisons Observed](../sic-clarity-integration/lot-1-observed/COMPARAISONS.md) réutilisent les reçus des runs 48573161532 et 48574670714. Les lecteurs restituent désormais les pièces immobiles démontrées sur SS03 et SS04, ainsi que le sol découvert à TU93 A194 sur trois observations consécutives. 156 propositions, 19 abstentions, aucun changement de couleur. 36 tests et typage strict local réussis.

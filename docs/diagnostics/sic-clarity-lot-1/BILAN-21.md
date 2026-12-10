@@ -61,13 +61,19 @@ Pour [SS04](../sic-clarity-integration/lot-1-observed/SS04.md), le retour distin
 
 Le [catalogue indépendant des Observed](../sic-clarity-integration/lot-1-observed/COMPARAISONS.md) confronte sur les mêmes commandes 156 propositions et 19 abstentions à l’hérité et au candidat natif. Les 36 tests sur archives et cas synthétiques vérifient ces lecteurs hors moteur. Leur raccordement à une nouvelle source demandera une capture native et une revue indépendante. Aucun de ces textes ultérieurs ne compte dans les blancs du tableau.
 
+## Deux corrections de Why et rapprochement avec main
+
+Les [23 raisons expérimentales](../sic-clarity-integration/lot-1-observed/COMPARAISONS.md#pourquoi-agir-maintenant) utilisent exclusivement les preuves disponibles au choix. À THER A47, une cinquième case dépasserait le compte demandé sur les deux axes. À TU93 A205, la cible devient accessible parce que les trois mobiles sont attendus ailleurs à la fin du geste. Les 8 tests de ces deux producteurs complètent les 36 tests des retours.
+
+Le [test de la grammaire de main](../sic-clarity-integration/lot-1-observed/grammar-8ba33093.json) sur les clauses de 07 et 08 retrouve 4 217 textes identiques, dont 774 blancs. Les 268 autres champs manquent de candidat sur les deux rendus. Ce résultat ne qualifie ni la capture d’une décision sur la source commune ni son admission.
+
 ## Reproduire les contrôles hors moteur
 
 Depuis la racine du dépôt avec Node 24 et Python 3, ces commandes lisent les archives sans lancer de jeu.
 
 ```sh
 D=docs/diagnostics/sic-clarity-lot-1
-node --test --test-concurrency=1 docs/diagnostics/sic-clarity-integration/lot-1-observed/*-return.test.mjs
+node --test --test-concurrency=1 docs/diagnostics/sic-clarity-integration/lot-1-observed/*.test.mjs
 python3 "$D/verify-lot.py" | diff - "$D/bilan-21.json"
 node scripts/audit-sic-lot1-editorial.mjs 9cd99f85 SP80 SS03 SS04 | diff - "$D/reviews-9cd99f85/audit.json"
 node scripts/audit-sic-lot1-editorial.mjs 7deb0a6a SWCH THER TU93 | diff - "$D/reviews-7deb0a6a/audit.json"

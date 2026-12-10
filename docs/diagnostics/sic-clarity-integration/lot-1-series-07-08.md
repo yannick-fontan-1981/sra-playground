@@ -30,3 +30,9 @@ Le [bilan des 21 jeux](../sic-clarity-lot-1/BILAN-21.md) et les [empreintes par 
 | [TU93](../sic-clarity-lot-1/reviews-7deb0a6a/TU93-review-7deb0a6a.md) | Garder la simultanéité et l’incertitude des positions masquées. L’ordre des points est ligne puis colonne en interne et colonne puis ligne dans le texte. [Lecture des 28 retours](lot-1-observed/TU93.md). |
 
 Les propositions de composition hors moteur ne sont pas les candidats natifs qui ont été lus. Elles exigent leurs propres preuves avant toute admission. Chaque test de mesure conserve les témoins négatifs. Si une correction est raccordée, exécuter la continuité sur le nouveau SHA et refaire les contrôles ciblés avec les budgets de référence.
+
+## Essai isolé avec la grammaire commune
+
+Le [relevé des deux rendus](lot-1-observed/grammar-8ba33093.json) compare le moteur de langue du lot, objet Git `7a1e737e05ef60f88c4d56e7d05a99256c8df53e`, à celui de `main` sur `8ba33093`, objet `af90d476cff6666b8bff6f1338cbbafe87acfa25`. Il conserve les clauses, la palette et les preuves des deux sources natives. Sur 4 485 champs, 4 217 textes restent identiques, dont les 774 blancs. Les 268 candidats absents le restent. Pour 1 474 résultats, la présentation originale élimine des phrases répétées avant de les réunir. Préserver cette étape.
+
+Les [156 retours et 23 raisons expérimentales](lot-1-observed/COMPARAISONS.md) restent séparés des verdicts directs. Les contrôles d’archives ne mesurent pas l’effet d’un changement des producteurs natifs. Le contrôle de la grammaire ne résout donc ni les écarts des quinze premiers jeux ni l’identification du reset dans le résumé commun.

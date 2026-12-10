@@ -22,3 +22,34 @@ P=docs/diagnostics/sic-clarity-integration/lot-1-observed
 node "$P/compare-returns.mjs" | diff - "$P/archived-comparisons.json"
 node --test --test-concurrency=1 "$P"/*-return.test.mjs
 ```
+
+## Pourquoi agir maintenant
+
+Le [second catalogue](archived-choices.json) compare les Why de 22 décisions sur les tubes et d’une arrivée avec plusieurs patrouilles. Le [script](compare-choices.mjs) ne transmet aux producteurs que la commande choisie, les faits et les références disponibles au moment du choix et, pour les tubes, la grille avant le clic. L’hérité et le candidat archivé ne sont lus pour la comparaison qu’une fois la proposition produite. Les autres décisions de TU93 restent hors de cette variante.
+
+### THER A47
+
+Le [calcul de la longueur](quota-choice.ts) compare les préfixes aux marques des deux axes. Il vérifie l’unicité, le premier écart et l’effet d’une éventuelle case supplémentaire avant toute observation du clic. Les [tests](quota-choice.test.mjs) incluent les 22 éditions et les contre-exemples. Le premier tube doit rester vide. Avant le clic de fin, il manque 0, 1, 1, 2, 0 cases par ligne et 0, 0, 0, 3, 1 par colonne.
+
+> The marks allow 1 arrangement. 6 of 7 tubes match their required lengths. A click at row 4, column 5 can fill all 4 missing cells in the empty tube at row 2, column 4. The next cell at row 3, column 5 would push its row and its column beyond their required counts.
+
+Le clic précis est expliqué par les déficits. L’hérité indique aussi que SIC connaît ce mode d’édition par un essai antérieur. Le nouveau producteur exige cette preuve, mais ne la rappelle pas encore au lecteur. Lors du raccordement, privilégier une référence à l’apprentissage sur le premier usage. L’énumération sert au contrôle hors moteur. Ne pas refaire la recherche pendant la présentation du résumé.
+
+### TU93 A205
+
+Le [calcul de l’arrivée](encounter-choice.ts) vérifie le déplacement connu, la cible, les mouvements prévus des deux patrouilles et la position prévue du poursuivant d’après la trace. Les [tests](encounter-choice.test.mjs) refusent les cas d’apprentissage, une collision, un changement de commande incohérent ou une preuve manquante.
+
+> Right can move the controlled piece from pixel (28, 41) onto the target at pixel (34, 41) because SIC predicts that both patrols and the following guard end this step elsewhere.
+
+Le Check déjà admis porte les positions prévues. L’image 12 qui les montre ensemble ne figure à aucun endroit du calcul de Why. Le lecteur doit retrouver ces détails dans Check. Une revue sur le résumé intégré devra confirmer que ces deux phrases y sont effectivement présentées ensemble.
+
+## Rendu de la grammaire commune
+
+Le [test comparatif](compare-grammar.mjs) charge la grammaire de `8ba33093` sans modifier le checkout. Le [relevé par jeu](grammar-8ba33093.json) porte sur les clauses archivées de 07 et 08. Le test reproduit la suppression des phrases répétées dans les retours lors de la capture et vérifie chaque fois le rendu original avant de comparer le rendu commun. Son témoin indépendant vérifie la différence d’article devant « unique ». Il exige que le commit de référence soit disponible dans Git.
+
+```sh
+P=docs/diagnostics/sic-clarity-integration/lot-1-observed
+node "$P/compare-choices.mjs" | diff - "$P/archived-choices.json"
+node "$P/compare-grammar.mjs" | diff - "$P/grammar-8ba33093.json"
+node --test --test-concurrency=1 "$P"/*-choice.test.mjs
+```
