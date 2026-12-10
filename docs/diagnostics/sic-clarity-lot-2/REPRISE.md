@@ -1,20 +1,21 @@
 # SIC — lot 2 : reprise vérifiable
 
-## Point de reprise
-- Branche : `codex/sic-clarity-lot-2`.
-- Base imposée et vérifiée sur GitHub : `966661d1a2537918c5bb9be20f980efafdabd2ef` (main, PR #318).
-- Stade : 16 jeux vérifiés, 101 niveaux et 2 087 actions conformes à F. Priorités corrigées sur 046ec049 ; AR25/BP35 sur 127b6c07 ; CATL sur dcbcd84b ; série 3 sur c410d7e4 ; série 4 sur b2094b93. Les notes restent liées aux seuls textes et preuves relus.
-- Sources évaluées : priorités initiales `5c4e65977e91c78c68fa8b3ecca7304e4fb63659`, complément natif `046ec049d8e29055889336e6fa86f8b0a376edd1` ; AR25/BP35/CATL `874aeb063c4f63bbbe7b9abf35fe207809b4cccb`. Les notes F restent liées à `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`.
-- Intégration main, campagne complète et publication : différées jusqu'au rapprochement des cinq lots, conformément à la demande.
+## Point de reprise actif
 
-## Prochaine action à cette tête
+- Branche : `codex/sic-clarity-lot-2`, base main/PR318 `966661d1a2537918c5bb9be20f980efafdabd2ef`.
+- Dernière source native vérifiée : `a988df137c8d010bb5db96f8a6dd5ba161234eb3`, run [48483478029](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48483478029), CGWL/MEMO/LOGI : 18 niveaux /257 actions, traces et préfixes F identiques. Artefact16371950911, SHA2563f45e5a651fa5d065512a0de8b34948c8149b4f8daa525b6bcdae6c77e8206d2.
+- Cumul distinct vérifié : **18 jeux /115 niveaux /2782 actions**. RE86 et RECR sont acquis par d693, même si son export HTML a échoué après la sauvegarde complète des reçus.
+- Série demandée par ce commit : **SEQN, SK48, SNAR, SS07**, depuis L1, en série, plafonds d'origine. Attendu F : 28 niveaux /1106 actions. SS07 natif inchangé ; son candidat commun isolé n'entre pas dans la note native.
+- Notes et avis de champs sont liés à leurs sources réellement relues. Registre commun inchangé ; aucun nombre d'avis favorables ne représente des admissions blanches.
+- Main, campagne complète 109 jeux et site attendent le rapprochement des cinq lots.
 
-1. Recueillir d’abord le run `48482544000` sur `d693e56307b373918d39644c2491a4cbe6c23afd` : COMB/RE86/RECR/CWSE. Typage complet et tests passés, rejeux en cours lors de cette sauvegarde. Il remplace la tentative 34d8d42b, arrêtée avant les jeux.
-2. Lire ensuite le rejeu demandé par ce commit pour CGWL/MEMO/LOGI, depuis L1, en série. CGWL élargit uniquement la preuve du carré protecteur ; MEMO précise la portée des essais et conserve la preuve des indicateurs sans nouveau constat ; LOGI explique les révisions réellement observées.
-3. Comparer chaque delta à sa revue complète : CGWL/MEMO sur98, LOGI surb209. Les trois sources ne partagent pas leurs notes par défaut.
-4. Terminer COLM/AR25/SELE, puis RE86/RECR quand le reçu précédent est acquis. Les derniers jeux à publier sont SEQN/SK48/SNAR/SS07 ; SS07 reste natif inchangé avec un candidat isolé pour l’intégration commune.
+## Prochaine action exacte
 
-Les sections ci-dessous conservent l'historique ; cette section et le dernier reçu priment pour la reprise.
+1. Lire le run déclenché par `replay-request.json` à cette tête ; ne relancer aucun jeu avant d'avoir exploité son reçu.
+2. Reconstruire la galerie d693 depuis son artefact16371366380, sans rejouer les980actions. Cet export récupérera aussi les images de revue à distance pendant la coupure du runtime.
+3. Terminer les deltas CGWL/MEMO/LOGI a988 et CWSE/COMB d693. Lire COLM c410, AR25 98, SELE98, RE86/RECR d693 ; les corrections propres COLM/RECR éventuellement justifiées auront leur petite série L1.
+4. Relire les quatre derniers jeux natifs quand le reçu est acquis. Consolider notes par source, avis séparés Why/Check/Observed, cas communs et actions exactes à ouvrir.
+5. Actualiser ici résultat, SHA et action suivante après chaque série. L'historique ci-dessous ne remplace pas ce point actif.
 
 ## Preuves réutilisées avant tout rejeu
 Les trois reçus de `docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/{R11L,UPST,CATR}.json` et les revues F existantes ont été relus.
@@ -278,3 +279,22 @@ Le run `48482189666` (job `148932237155`) a été arrêté avant les jeux par de
 [M0R0b209](m0r0-review.md) : revue complète210 actions/630 champs, douze couples d’images. Tous les champs restent orange ; note1,6/5 sur le natif, candidat isolé exclu. Les210 Check manquent. A3 échange deux pièces identiques ; A181–184/A210 attribuent l’immobilisation à la plaque au lieu de l’obstacle ; A198 masque une ouverture utile après dix commandes. Ces cas et tests proposés vont à l’intégration commune.
 
 Prochaine action exacte : récupérer le reçu d693, puis le run de ce commit ; comparer les trois deltas demandés avant d’actualiser leurs notes.
+
+
+## Série 5b — natif vérifié, export à reconstruire
+
+Source `d693e56307b373918d39644c2491a4cbe6c23afd`, run48482544000, job148933437044. Typage complet et tests réussis. COMB6/90, RE868/561, RECR6/134, CWSE6/195 : **26niveaux/980actions** conformes aux traces et préfixes F ; rapport natif sans erreur. L'échec arrive après `report.json`, `review-rows.json` et les journaux compressés ; il manque la galerie finale et son manifeste. Artefact16371366380, SHA2565f83de94492e63ba850b1bfab3ba5eb5ac9c24657862e070b8108e1681b9a9b0. Le succès natif n'est pas un succès de l'export. Reconstruction séparée demandée, sans nouveau jeu.
+
+## Série 5c — résultat vérifié
+
+Source `a988df137c8d010bb5db96f8a6dd5ba161234eb3`, run48483478029, job148936834074 : succès complet. CGWL6/167, MEMO6/60, LOGI6/30 ; 18niveaux/257actions. Traces et tous les préfixes F identiques, zéro erreur d'audit. Artefact16371950911 et manifeste disponibles. Les notes restent celles de98/b209 jusqu'à lecture du delta a988.
+
+## Dernière série préparée
+
+SK48 : A43 distingue la route complète de14commandes, les2commandes supplémentaires jusqu'au contact et les13commandes qui resteraient sans la commande actuelle ; gains et pertes sont séparés. Onze nouveaux tests et huit tests de continuité existants sont exigés en CI. Le producteur se limite à `sic_verify_contact_order`.
+
+SNAR : A163 distingue la route retenue encore marquée par un ancien inconnu et la prochaine case désormais reconnue comme sortie. Les Checks distinguent déplacement, impulsion, attente, marqueur et porte ; la preuve englobe la carte et les ressources. Douze tests locaux passés (9nouveaux+3existants), contrôle complet exigé en CI.
+
+SS07 : le candidat isolé précise A5 (Up actuel, retrait ultérieur) et A416 (sélection actuelle, déplacement futur de l'objet). A221 demeure bloqué faute de faits miroir/passage. Aucun raccord natif ; neuf tests à exécuter.
+
+L'export du lot écrit maintenant les sections au fil de l'eau et regroupe sans perte les pixels contigus d'une ligne SVG ; il conserve les tableaux, textes et faits source. Cela évite la concaténation géante, sans modifier le rendu du produit. Le runtime local est offline ; le travail continue sur GitHub.

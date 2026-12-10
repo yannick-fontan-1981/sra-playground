@@ -1,0 +1,1591 @@
+{
+  "repo": "yannick-fontan-1981/sra-playground",
+  "branch": "codex/sic-clarity-lot-2",
+  "head": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+  "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "priority": {
+    "source": "5c4e65977e91c78c68fa8b3ecca7304e4fb63659",
+    "run": 48465920834,
+    "job": 148877796639,
+    "artifact": 16364047274,
+    "status": "success",
+    "dir": "/tmp/sic-lot2-artifacts/priority"
+  },
+  "series2": {
+    "source": "874aeb063c4f63bbbe7b9abf35fe207809b4cccb",
+    "run": 48468246045,
+    "job": 148885648545,
+    "artifact": 16365410739,
+    "status": "success",
+    "dir": "/tmp/sic-lot2-artifacts/series2",
+    "games": [
+      "AR25",
+      "BP35",
+      "CATL"
+    ],
+    "actions": 700,
+    "levels": 23
+  },
+  "priorityCorrection": {
+    "source": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+    "run": 48470168870,
+    "job": 148892089965,
+    "status": "success",
+    "previous": {
+      "source": "69ece9b7f3bf0309eddf44dac12a13871a714ebb",
+      "run": 48469148801,
+      "job": 148888664541,
+      "status": "failed_before_replay",
+      "reason": "R11L A2 fixture test assert.ok(layout) returned null; typecheck and other tests passed; r11l agent fixing learned-layout reuse"
+    },
+    "artifact": 16365213889,
+    "dir": "/tmp/sic-lot2-artifacts/priority-046",
+    "digest": "sha256:b9bbbd6531efbaaeda8449283f4c4f64185340f293674cc0e4ff31c514e1bd54"
+  },
+  "reviewEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/upst-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee675d5cd3dde4d98e64d3a833ce6885048938e1"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/upst-actions-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3040aa302877648795d4f79363763824d4ca235d"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/catr-field-review-5c4e659.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e46c0b997d0a1c4452db49bb06bbd775378ced50"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/catr-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65922c1da5507f6204a3aa017e106f43ec9b2b74"
+    }
+  ],
+  "cgwlEntries": [
+    {
+      "path": "src/sic/choice-guarded-carry-clarity.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a98d2fdd126a74f2ee4573bd3f5fc215ca7bfaf3"
+    },
+    {
+      "path": "src/sic/carry-to-frame.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae467ab277abe46e9584de82bdff6117e36c2237"
+    },
+    {
+      "path": "tests/sic-guarded-carry-clarity.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f96f63484ba40354374a5cdb919f25f1827a52c"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/cgwl-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb3393e87718ca9f2988d67212b3f6900b15a738"
+    }
+  ],
+  "runtime": "/tmp/sic-lot2-runtime",
+  "cwseLocalWork": [
+    "src/sic/choice-reception-clarity.ts",
+    "src/sic/directional-reception.ts"
+  ],
+  "remainingGroups": [
+    [
+      "CGWL",
+      "COLM",
+      "COMB",
+      "CONN"
+    ],
+    [
+      "CWSE",
+      "DNOI",
+      "LOGI",
+      "M0R0"
+    ],
+    [
+      "MEMO",
+      "RE86",
+      "RECR",
+      "SELE"
+    ],
+    [
+      "SEQN",
+      "SK48",
+      "SNAR",
+      "SS07"
+    ]
+  ],
+  "r11lReviewEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/r11l-actions-5c4e6597.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba82e1b498a80652d5dd3b30d57d3e6ac735f058"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/r11l-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "986c07dd28773f07550407c62b32dee358a790a3"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/r11l-proof-crops-5c4e6597.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb319fe8b20d16c901ff2da9f91cbec205639305"
+    }
+  ],
+  "catlCorrectionEntries": [
+    {
+      "path": "src/sic/choice-labeled-rule-rationale.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b3b86f4e00cf42309332262f0f3e55dbacfbbf6"
+    },
+    {
+      "path": "tests/sic-labeled-rule-clarity.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e350db0dec3e13f6bdca9bfb198a1c8bae7826f"
+    }
+  ],
+  "cwseEntries": [
+    {
+      "path": "src/sic/choice-reception-clarity.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c72c809c553302761494945ed9f1d1fef5ff2527"
+    },
+    {
+      "path": "src/sic/directional-reception.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3aac83baa9185dc6a802ac1b3fa46d586d040157"
+    },
+    {
+      "path": "tests/sic-reception-clarity.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae656dbc2753b87aa7b5746840e724d44eba3a02"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/cwse-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72e36264fa2035ecc2d0cf51291c4720fb1ea808"
+    }
+  ],
+  "catlReviewEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/catl-field-review-874aeb06.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b07f04e5edeb5a77e37ebc2899b027574f6d8615"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/catl-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e9192c7c35872a2a8cbcb8730259868ac3f3119"
+    }
+  ],
+  "memoEntries": [
+    {
+      "path": "src/sic/choice-occurrence-clarity.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "376c2811934dc078fdcd09204dab9b6bbde6d3b7"
+    },
+    {
+      "path": "src/sic/occurrence-recall.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "509d1e2d6a1f8639c615af48baadfb281c60c22a"
+    },
+    {
+      "path": "tests/sic-occurrence-clarity.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65713a45b61d34b23883691f5069ba0bc1d37d87"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/memo-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac934dff3f3b4d8f6a683ce9449775816a8f04e9"
+    }
+  ],
+  "seqnEntries": [
+    {
+      "path": "src/sic/choice-prefix-clarity.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2e9b924912affbec8c2db79c7ce13084b00ed9e"
+    },
+    {
+      "path": "src/sic/parallel-symbol-prefixes.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46d80301b2f3046d6446e27c801c2fa6e716c7d0"
+    },
+    {
+      "path": "tests/sic-prefix-clarity.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51d01ad6b616d037af83a8a36ee3310c340d7757"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/seqn-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e52bf6540aed6e8f58366747fe62c1f941e68790"
+    }
+  ],
+  "preparedOn": "c410d7e48445083be6e8b3c3903ab8e19637667c",
+  "bp35CorrectionEntries": [
+    {
+      "path": "src/sic/choice-gravity-clarity.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "070886039a52c41d8cc7ab107408bb0bb598f3c8"
+    },
+    {
+      "path": "src/sic/protect-gravity-route.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "251ccdc33534f8d9977e133257d0eaec29dec4dc"
+    },
+    {
+      "path": "tests/sic-gravity-clarity.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac3d61edff1482c25cc9fee216dd0c54c3b23615"
+    }
+  ],
+  "ar25CorrectionEntries": [
+    {
+      "path": "src/sic/choice-reflected-placement-rationale.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "87c0e69a6ef6485cc86356c05e4c91c1bee82a9d"
+    },
+    {
+      "path": "src/sic/reflected-placement.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "803841fa35fbc3264d3a644509964cd0b2671f52"
+    },
+    {
+      "path": "tests/sic-reflection-clarity.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20e1412bc66bda235ba54b585bda4db603e33536"
+    },
+    {
+      "path": "tests/fixtures/sic-reflection-returns-874aeb06.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d29cf4dec1a8afd554f31b1bcf4ada0510d8b14"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ar25-corrections-874aeb06.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce67e31c3a3595273452fdb7df193a9ab9b0d3e4"
+    }
+  ],
+  "catrDeltaEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/catr-field-review-046ec049.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96387b1908bde160e38a5302a5c1a22104c7d054"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/catr-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2caa3c5889a45557e08bf7daf80f9ebb6088d35a"
+    }
+  ],
+  "cgwlExpandedEntries": [
+    {
+      "path": "src/sic/carry-to-frame.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5220cc248dd7bc47d7e016de75408122b86b5260"
+    },
+    {
+      "path": "src/sic/choice-guarded-carry-clarity.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe668b914587b67ffa587e12275c65d055fe0e8d"
+    },
+    {
+      "path": "src/sic/choice-sequential-carry-clarity.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b0a15dffcac548cb6f830eae5ede93ba55bdcbc"
+    },
+    {
+      "path": "tests/sic-guarded-carry-clarity.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0bbfc6289e81e95f90ec63f3cb15501bd95a328"
+    },
+    {
+      "path": "tests/sic-sequential-carry-clarity.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4050e0a711dcd8b92a7e759fe56ba0be8fb87992"
+    }
+  ],
+  "ar25ReviewEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ar25-actions-874aeb06.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ffa974eb3c3e504339ce388587af9bd07cd0946"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ar25-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79cb60aac37b0b850376b9829085e4a997e3990b"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ar25-proof-samples-874aeb06-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e699011baa843e6bf39744bdda8bad4c392ab9ca"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ar25-proof-samples-874aeb06-2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b04ce056c6d821ef616af6378e62ad81cba2f62c"
+    }
+  ],
+  "series2Correction": {
+    "source": "127b6c07d7823b3e7a0ab589dd573d70110dbf76",
+    "status": "verified",
+    "games": [
+      "AR25",
+      "BP35"
+    ],
+    "previous": {
+      "source": "dcbcd84b121e55a51857781de9980ca40c570c91",
+      "status": "needs_investigation",
+      "games": [
+        "AR25",
+        "BP35",
+        "CATL"
+      ],
+      "previous": {
+        "source": "ef17f7a67381dd6e271e963dfa2c1ed0a900016a",
+        "status": "failed_before_replay",
+        "games": [
+          "AR25",
+          "BP35",
+          "CATL"
+        ],
+        "run": 48474417311,
+        "job": 148906342719,
+        "artifact": 16367023712,
+        "reason": "Two plural fields used boolean instead of literal true or absence; full typecheck stopped before native replay."
+      },
+      "run": 48475070372,
+      "job": 148908514575,
+      "artifact": 16368360781,
+      "dir": "/tmp/sic-lot2-artifacts/series2-dcb",
+      "digest": "sha256:b63c8446f7408f587c6aa7fcb95867ac12d1d63ccd9170cbf660dc30d15f1bc2",
+      "results": {
+        "AR25": "stopped_after_91_actions_L5",
+        "BP35": "stopped_after_116_actions_L4",
+        "CATL": "verified_6_levels_48_actions"
+      }
+    },
+    "run": 48475960666,
+    "job": 148911473232,
+    "artifact": 16368601549,
+    "dir": "/tmp/sic-lot2-artifacts/series2-127",
+    "digest": "sha256:5fa1c67485fa2fc7f6dcb5d8505058b00613a37ad9794746148731f7db1f49c5",
+    "levels": 17,
+    "actions": 652
+  },
+  "r11lDeltaEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/r11l-proof-delta-046ec049.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "951eec35159aad42467075ba754686f49042b37d"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/r11l-proof-delta-046ec049.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "216dce71a62dc1338faaf7bfc94c3b4e319a1347"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/r11l-proof-delta-046ec049-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cdc0850b5d19e6eaee7c59503753bffbcac63af2"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/r11l-proof-delta-046ec049-2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9556eb0569233e0f210641e6bf8a34827372edb9"
+    }
+  ],
+  "combEntries": [
+    {
+      "path": "src/sic/choice-visible-configuration-rationale.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e957c7b2595168f50cd9204f3ea209673be71dff"
+    },
+    {
+      "path": "src/sic/visible-configuration-coverage.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50002517570a21d124cefae137250edfcc953d49"
+    },
+    {
+      "path": "tests/sic-visible-configuration-clarity.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ca9af080b70c5e478aa8c30a59596c5027b45e7"
+    },
+    {
+      "path": "tests/sic-visible-configuration-coverage.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f975e1aca05659b4c748a26b234cf8c33e95899f"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/comb-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7fca8663fc04bdabadc840aadbc7d0a2a2c413f8"
+    }
+  ],
+  "connEntries": [
+    {
+      "path": "src/sic/choice-column-clarity.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c2eac109e216453fb6eb120fb86cb34c332e88d"
+    },
+    {
+      "path": "src/sic/column-alignment.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a44c536b290fcd4f0b99af82b85089b23699e8e"
+    },
+    {
+      "path": "tests/sic-column-clarity.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4d0ac6c450de1d541b7f92c6c5ec370ba46195b"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/conn-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40ed1ec4d3db8c176ca4ab84dfe062d9ac8253ac"
+    }
+  ],
+  "bp35ReviewEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/bp35-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa7223d109741cff1b742ca43cd38df0f0d0edf8"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/bp35-actions-review.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "201e75573348d54afb1a84222627db05b44b2098"
+    }
+  ],
+  "catlCorrection": {
+    "source": "dcbcd84b121e55a51857781de9980ca40c570c91",
+    "run": 48475070372,
+    "artifact": 16368360781,
+    "status": "verified",
+    "dir": "/tmp/sic-lot2-artifacts/series2-dcb",
+    "levels": 6,
+    "actions": 48
+  },
+  "upstDeltaEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/upst-delta-046-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96c2eaf8f00866733c0278284fd417eb7331af77"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/upst-delta-046-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80871e0c72ce20be15892b9880e1c15ea1f45fa7"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/bp35-serialization-fix.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1233905f6bdc9f73cb0cb5f4ecad861fb77bd15"
+    }
+  ],
+  "cwseExpandedEntries": [
+    {
+      "path": "src/sic/choice-reception-clarity.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bb2547b5696bb0e0b08ad4a949df4ee4138739e"
+    },
+    {
+      "path": "src/sic/reception-clarity-focus.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a251f4e456facc2f45574dcae7df0e6d126e64f4"
+    },
+    {
+      "path": "src/sic/directional-reception.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4dba34c24f826efea6ffa8c7e7a05731176a9f9"
+    },
+    {
+      "path": "tests/sic-reception-clarity.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4279cf31aed9fff562721d47567b8739f995e1e0"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/cwse-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "152927ca4611cdb300b9d1d1675066d10cf55a92"
+    }
+  ],
+  "logiEntries": [
+    {
+      "path": "src/sic/choice-display-coupling-rationale.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67a39ba761ba25b5a63c1e77aa4baa0ba21e862b"
+    },
+    {
+      "path": "src/sic/display-coupling.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a78b72c57610247149ff9ccb7b07356182ee7c47"
+    },
+    {
+      "path": "tests/sic-display-coupling-clarity.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c86bbf4ba3243a8fba6c883ecd008b0455ab1036"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/logi-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f216dd97a97fbb789d90edf2e7e1eb8564c2c67"
+    }
+  ],
+  "colmEntries": [
+    {
+      "path": "src/sic/choice-queued-group-rationale.ts",
+      "sha": "143a237ffa63cece26f0de7dcbddf77aa8db2019",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/sic/queued-placement.ts",
+      "sha": "0c5213fb1519c4740095e0bd66c88f059ba57eeb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/sic-queued-clarity.test.ts",
+      "sha": "ee988e868a89cf0a90b98efda183a142af592498",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/colm-review.md",
+      "sha": "779a76d852af569f8f537d2822a768ffe4ac89a4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/colm-initial-example.json",
+      "sha": "49497eef16f1569ea4a3293f29db071579d6b111",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "series3": {
+    "source": "c410d7e48445083be6e8b3c3903ab8e19637667c",
+    "status": "verified",
+    "games": [
+      "CGWL",
+      "COLM",
+      "COMB",
+      "CONN"
+    ],
+    "run": 48476486819,
+    "job": 148914828376,
+    "artifact": 16368138820,
+    "dir": "/tmp/sic-lot2-artifacts/series3-c410",
+    "digest": "sha256:db2b74fef99bf113a16daa0f10798531e2b12518185709abf834b58ff644d969",
+    "levels": 24,
+    "actions": 426
+  },
+  "catlDeltaEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/catl-field-delta-dcbcd84b.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e89e7b24e3e06c9e8c1b9fbbac3ffad735cc126"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/catl-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7387d44acf2be6cc5f5d999452fad34a19300f0a"
+    }
+  ],
+  "series4": {
+    "source": "b2094b937aa7d163b4b596fdf704271511840e4f",
+    "status": "requested",
+    "games": [
+      "CWSE",
+      "DNOI",
+      "LOGI",
+      "M0R0"
+    ]
+  },
+  "connCorrectionEntries": [
+    {
+      "path": "src/sic/choice-column-clarity.ts",
+      "sha": "5fc8dcd6d32b344154d4c125b71cf78614a4a543",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/sic/column-alignment.ts",
+      "sha": "04332c17bc6b5401327898eb784e55e0c5b92a02",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/sic-column-clarity.test.ts",
+      "sha": "7c175f027ebbdc1f10040e5530a8dbfd5881e5d8",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/conn-review.md",
+      "sha": "023248560b59296c31e33fa63f83afa83ea777e2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/conn-field-review-c410d7e4.json",
+      "sha": "3f7d96b59d095156baebeec5ea45692eb72cac02",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "connCorrection": {
+    "source": "5eeb12dabd49817bff985fd83e68c9c0cc46605a",
+    "status": "verified",
+    "games": [
+      "CONN"
+    ],
+    "run": 48479635078,
+    "job": 148923720964,
+    "artifact": 16368974465,
+    "digest": "sha256:c96b409638d86e28b09d0432259849397b07f190d494c80e9fe98fe5ada15a6c",
+    "dir": "/tmp/sic-lot2-artifacts/conn-5eeb",
+    "levels": 6,
+    "actions": 66
+  },
+  "ar25SecondCorrectionEntries": [
+    {
+      "path": "src/sic/choice-reflected-placement-rationale.ts",
+      "sha": "5e5e1af170ded64425ee9378bd89af45ce5a02b7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/sic/reflected-placement.ts",
+      "sha": "4de3310c65fcd8a3578480a52cc129753a1cc25f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/sic-reflection-clarity.test.ts",
+      "sha": "d082e92fbe3a9c616f45c2f8783d63b51714dd1f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/fixtures/sic-reflection-delta-127b6c07.json.gz",
+      "sha": "ee025f9d02c4226e2ac015c3374e173fb118ec7c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ar25-corrections-127b6c07.md",
+      "sha": "140a9d0c8936c7fc522d70a75404759737b6567e",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "seleEntries": [
+    {
+      "path": "src/sic/choice-observed-relay-rationale.ts",
+      "sha": "b10ffa91c4ac4f2a3a4db82376beca8a126dc0d7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/sic/observed-relay-route.ts",
+      "sha": "c123379ec9736d80eda12361350cce58c8cfa638",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/sic-observed-relay-clarity.test.ts",
+      "sha": "366b299961144f0a0e4f720f4fe4d9ef191cc4d0",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sele-review.md",
+      "sha": "775e8b7fd3fb496f3094657d24339c50b601a64c",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "bp35DeltaEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/bp35-delta-127-review.md",
+      "sha": "675f5a76795e05c54f32ee527666be185819a29f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/bp35-delta-127-review.json.gz",
+      "sha": "41f12e5e1aa3f820e0e43ff566f925d97cbc1f5b",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "ar25DeltaEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ar25-delta-874aeb06-127b6c07.json",
+      "sha": "cc32fd2f0ed4c9f7e15af1b7e1b3742a330276bf",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ar25-delta-874aeb06-127b6c07.md",
+      "sha": "a737920cd239e3ab0fca9657f1bc702dbd4a1f6a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ar25-proof-delta-127b6c07-1.png",
+      "sha": "5313edd34641bd4d0cde23bee9d63ec5e62f570b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ar25-proof-delta-127b6c07-2.png",
+      "sha": "bdd1e66206f24eca1997969bcbae2f38b9c6f7d2",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "cgwlSecondCorrectionEntries": [
+    {
+      "path": "src/sic/choice-sequential-carry-clarity.ts",
+      "sha": "a90390d0454c2aa7e6dcf3c7db071db59fd6fef2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/sic/choice-guarded-carry-clarity.ts",
+      "sha": "110323bfa13fe1ce4c6bbb689e615f38a72c989d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/sic-sequential-carry-clarity.test.ts",
+      "sha": "15de1f0283faf7aae976c75f9a0194f2804eb703",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/sic-guarded-carry-clarity.test.ts",
+      "sha": "c4558401287a0d6328cf32535ea2433cf3708f00",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "series5a": {
+    "source": "98fad8daecf669d72878416491c0d373c90f23a1",
+    "status": "verified",
+    "games": [
+      "AR25",
+      "CGWL",
+      "MEMO",
+      "SELE"
+    ],
+    "run": 48480804182,
+    "job": 148927631974,
+    "artifact": 16370493982,
+    "artifactDigest": "09d97d9a889c6f90d428a34ef34b38fdea4cf91524c3439344d80b491a51e5b3",
+    "path": "/tmp/sic-lot2-artifacts/series5a-98",
+    "levels": 26,
+    "actions": 599
+  },
+  "combCorrectionEntries": [
+    {
+      "path": "src/sic/choice-visible-configuration-rationale.ts",
+      "sha": "22d9cc9b7b33d28e16ac485307c41db21e0da600",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/sic/visible-configuration-coverage.ts",
+      "sha": "ac3210cc3bec34e8d3015649c512e763ffe74c27",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/sic-visible-configuration-clarity.test.ts",
+      "sha": "d0186c4c060210302369dc74018bd9b0b04035a2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/sic-visible-configuration-coverage.test.ts",
+      "sha": "8d0439a925f235340093f8b1cacab9919e7a028b",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "combReviewEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/comb-field-review-c410d7e4.json",
+      "sha": "90533e1119c0757a2a6b11eca97e834e4d1bb59f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/comb-review.md",
+      "sha": "c30b09c857df36a03a0d04a0e2f98c3e17c0c82d",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "recrEntries": [
+    {
+      "path": "src/sic/choice-replenishment-clarity.ts",
+      "sha": "6136fa91a008b17ad2677acdbf5254c818cb1245",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/sic/ordered-replenishment.ts",
+      "sha": "03d35f6d8341f572b38a5b08cfab2d4cf0a3dd1c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/sic-replenishment-clarity.test.ts",
+      "sha": "8509a68ddab495a460b92a4243b06571bb6eb4d1",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/fixtures/sic-replenishment-clarity-f.json",
+      "sha": "d5ac9ec240fa3452f54db5472a846d7de8d6cdc2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-preparation.md",
+      "sha": "29c534646d2cd9a2087a466ae5306415bbe2ac57",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "re86Entries": [
+    {
+      "path": "src/sic/choice-marker-placement-rationale.ts",
+      "sha": "4898624aaabd4658b9830492d067e9d42813c332",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/sic/marker-coverage.ts",
+      "sha": "42c7983c9ca23e7dd0cebfc025c4344f110ad935",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/sic/marker-stop-planning.ts",
+      "sha": "2557ab2a09e9c271b0092caaa74892a872fa2e99",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/sic-marker-placement-clarity.test.ts",
+      "sha": "a868ff19d70f384d7b4778dc7ca31f1fcfea17da",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/fixtures/sic-marker-placement-f.json.gz",
+      "sha": "30785b384c310954caf8bd0b3cbf89c8be1ef8a7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-producer-review.md",
+      "sha": "e2f22b795ced6b8e3ef25e8a70afd2380712e6b2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-producer-examples.json",
+      "sha": "ebc0f877163445810691a6ebcc8c7576afc6f488",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "series5b": {
+    "source": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "status": "native_verified_html_export_failed",
+    "games": [
+      "COMB",
+      "RE86",
+      "RECR",
+      "CWSE"
+    ],
+    "run": 48482544000,
+    "job": 148933437044,
+    "artifact": {
+      "id": 16371366380,
+      "name": "sic-clarity-lot-2-d693e56307b373918d39644c2491a4cbe6c23afd-attempt-1",
+      "digest": "sha256:5f83de94492e63ba850b1bfab3ba5eb5ac9c24657862e070b8108e1681b9a9b0"
+    },
+    "verifiedGames": {
+      "COMB": {
+        "levels": 6,
+        "actions": 90
+      },
+      "RE86": {
+        "levels": 8,
+        "actions": 561
+      },
+      "RECR": {
+        "levels": 6,
+        "actions": 134
+      },
+      "CWSE": {
+        "levels": 6,
+        "actions": 195
+      }
+    },
+    "nativeErrors": []
+  },
+  "cwseCorrectionEntries": [
+    {
+      "path": "src/sic/choice-reception-clarity.ts",
+      "sha": "b5dd15a657d665f778f74e830732fe1d5cd589ef",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/sic-reception-clarity.test.ts",
+      "sha": "ea65b040c8b2053dd077f2a534816cf6103864ee",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/cwse-review.md",
+      "sha": "04bd833d818eeff6399a41a909553115ac4191ff",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/cwse-field-review-b2094b93.json.gz",
+      "sha": "9d08fabd8534eda8bbf0e0c2f5515abf95045bfe",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/series5a-98-report.json",
+      "sha": "335e6e4eb45af1790702e0e44af89c7c6a7df073",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "series5bFailed": {
+    "source": "34d8d42b9bde2754275a3bee7fe292e4da349b3f",
+    "status": "typecheck_failed_before_replay",
+    "games": [
+      "COMB",
+      "RE86",
+      "RECR",
+      "CWSE"
+    ],
+    "run": 48482189666,
+    "job": 148932237155
+  },
+  "logiCorrectionEntries": [
+    {
+      "path": "src/sic/choice-display-coupling-rationale.ts",
+      "sha": "9da82fe1d47564d7934c60601872a608e066872c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/sic/display-coupling.ts",
+      "sha": "1effbe288ac9046b78827d649e943de405c044df",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/sic-display-coupling-clarity.test.ts",
+      "sha": "5daae5c95b1aedf585be626ac4d15de3ad9cedca",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "logiReviewEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/logi-field-review-b2094b93.json",
+      "sha": "529a3b6ad994a7426de6c7c572d963cbfd1ad4ce",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/logi-review.md",
+      "sha": "b9d22e6af72124f3358d463dfca5c3910c3d8252",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "m0r0ReviewEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/m0r0-review.md",
+      "sha": "6c16cb595d60b8d72681c0f1f42e552ea68e7e6e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/m0r0-actions-review.json.gz",
+      "sha": "ab9de6f52ade143175f6589172b1ab12b7a5ffd0",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/m0r0-contact-1.png",
+      "sha": "25eae90d299e34cbfabaa513a021c67f4edf37e0",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/m0r0-contact-2.png",
+      "sha": "886ccda5f96b8d3cb493b8e02b12019d58ffed5e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/m0r0-contact-3.png",
+      "sha": "a9d0e6dd8607d8b3354eae2defffe587ef2643dc",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "series5c": {
+    "source": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+    "status": "verified",
+    "games": [
+      "CGWL",
+      "MEMO",
+      "LOGI"
+    ],
+    "run": 48483478029,
+    "job": 148936834074,
+    "artifact": {
+      "id": 16371950911,
+      "name": "sic-clarity-lot-2-a988df137c8d010bb5db96f8a6dd5ba161234eb3-attempt-1",
+      "size_in_bytes": 20625541,
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16371950911",
+      "archive_download_url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16371950911/zip",
+      "expired": false,
+      "created_at": "2026-12-10T06:01:45Z",
+      "expires_at": "2027-01-09T06:01:43Z",
+      "updated_at": "2026-12-10T06:01:45Z",
+      "digest": "sha256:3f45e5a651fa5d065512a0de8b34948c8149b4f8daa525b6bcdae6c77e8206d2",
+      "workflow_run": {
+        "id": 48483478029,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "codex/sic-clarity-lot-2",
+        "head_sha": "a988df137c8d010bb5db96f8a6dd5ba161234eb3"
+      }
+    },
+    "results": [
+      {
+        "code": "CGWL",
+        "sourceSha": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+        "status": "verified",
+        "problems": [],
+        "levels": 6,
+        "actions": 167,
+        "commandsByLevel": [
+          15,
+          16,
+          15,
+          18,
+          61,
+          42
+        ],
+        "trace": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+        "baselineTrace": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+        "sameFTrace": true,
+        "audit": {
+          "actions": 167,
+          "unavailable": 0,
+          "missingWhy": 0,
+          "restatedPlan": 0,
+          "missingChoice": 0,
+          "invalidChoice": 0,
+          "untraceableEvidence": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "unreviewed": 167,
+          "qualified": 0,
+          "gaps": 167,
+          "operations": 167,
+          "recoveryEvents": 0,
+          "recoveryGaps": 0,
+          "timelineActions": 167,
+          "coverageComplete": true,
+          "levelCoverage": [
+            {
+              "level": 1,
+              "actions": 15,
+              "timeline": 15,
+              "completedAt": 15
+            },
+            {
+              "level": 2,
+              "actions": 16,
+              "timeline": 16,
+              "completedAt": 31
+            },
+            {
+              "level": 3,
+              "actions": 15,
+              "timeline": 15,
+              "completedAt": 46
+            },
+            {
+              "level": 4,
+              "actions": 18,
+              "timeline": 18,
+              "completedAt": 64
+            },
+            {
+              "level": 5,
+              "actions": 61,
+              "timeline": 61,
+              "completedAt": 125
+            },
+            {
+              "level": 6,
+              "actions": 42,
+              "timeline": 42,
+              "completedAt": 167
+            }
+          ]
+        },
+        "wallMs": 55801,
+        "series": [
+          4,
+          2,
+          7,
+          6,
+          7,
+          2,
+          5,
+          2,
+          4,
+          3,
+          2,
+          3,
+          5,
+          2,
+          4,
+          3
+        ],
+        "baselineSeries": [
+          4,
+          2,
+          7,
+          6,
+          7,
+          2,
+          5,
+          2,
+          4,
+          3,
+          2,
+          3,
+          5,
+          2,
+          4,
+          3
+        ]
+      },
+      {
+        "code": "MEMO",
+        "sourceSha": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+        "status": "verified",
+        "problems": [],
+        "levels": 6,
+        "actions": 60,
+        "commandsByLevel": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "trace": "07bdf38a8695e76c7c529246c227239f9bd089dfe53b732945fe94f8823d4968",
+        "baselineTrace": "07bdf38a8695e76c7c529246c227239f9bd089dfe53b732945fe94f8823d4968",
+        "sameFTrace": true,
+        "audit": {
+          "actions": 60,
+          "unavailable": 0,
+          "missingWhy": 0,
+          "restatedPlan": 0,
+          "missingChoice": 0,
+          "invalidChoice": 0,
+          "untraceableEvidence": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "unreviewed": 60,
+          "qualified": 0,
+          "gaps": 60,
+          "operations": 60,
+          "recoveryEvents": 0,
+          "recoveryGaps": 0,
+          "timelineActions": 60,
+          "coverageComplete": true,
+          "levelCoverage": [
+            {
+              "level": 1,
+              "actions": 10,
+              "timeline": 10,
+              "completedAt": 10
+            },
+            {
+              "level": 2,
+              "actions": 10,
+              "timeline": 10,
+              "completedAt": 20
+            },
+            {
+              "level": 3,
+              "actions": 10,
+              "timeline": 10,
+              "completedAt": 30
+            },
+            {
+              "level": 4,
+              "actions": 10,
+              "timeline": 10,
+              "completedAt": 40
+            },
+            {
+              "level": 5,
+              "actions": 10,
+              "timeline": 10,
+              "completedAt": 50
+            },
+            {
+              "level": 6,
+              "actions": 10,
+              "timeline": 10,
+              "completedAt": 60
+            }
+          ]
+        },
+        "wallMs": 20874,
+        "series": [],
+        "baselineSeries": []
+      },
+      {
+        "code": "LOGI",
+        "sourceSha": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+        "status": "verified",
+        "problems": [],
+        "levels": 6,
+        "actions": 30,
+        "commandsByLevel": [
+          2,
+          2,
+          3,
+          9,
+          5,
+          9
+        ],
+        "trace": "b3c796ba0d1d3c7a9659ee41229cdc7ec884885648bbc94d30b63c228f4cda3d",
+        "baselineTrace": "b3c796ba0d1d3c7a9659ee41229cdc7ec884885648bbc94d30b63c228f4cda3d",
+        "sameFTrace": true,
+        "audit": {
+          "actions": 30,
+          "unavailable": 0,
+          "missingWhy": 0,
+          "restatedPlan": 0,
+          "missingChoice": 0,
+          "invalidChoice": 0,
+          "untraceableEvidence": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "unreviewed": 30,
+          "qualified": 0,
+          "gaps": 30,
+          "operations": 30,
+          "recoveryEvents": 0,
+          "recoveryGaps": 0,
+          "timelineActions": 30,
+          "coverageComplete": true,
+          "levelCoverage": [
+            {
+              "level": 1,
+              "actions": 2,
+              "timeline": 2,
+              "completedAt": 2
+            },
+            {
+              "level": 2,
+              "actions": 2,
+              "timeline": 2,
+              "completedAt": 4
+            },
+            {
+              "level": 3,
+              "actions": 3,
+              "timeline": 3,
+              "completedAt": 7
+            },
+            {
+              "level": 4,
+              "actions": 9,
+              "timeline": 9,
+              "completedAt": 16
+            },
+            {
+              "level": 5,
+              "actions": 5,
+              "timeline": 5,
+              "completedAt": 21
+            },
+            {
+              "level": 6,
+              "actions": 9,
+              "timeline": 9,
+              "completedAt": 30
+            }
+          ]
+        },
+        "wallMs": 20176,
+        "series": [],
+        "baselineSeries": []
+      }
+    ]
+  },
+  "cgwlProofMemoCorrectionEntries": [
+    {
+      "path": "src/sic/choice-guarded-carry-clarity.ts",
+      "sha": "d3ce40895cdab0f6fc3eec23566391b28ff2213e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/sic/carry-to-frame.ts",
+      "sha": "9c1956c3ddecb76c65b5b70dfd34e073520889c5",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/sic-guarded-carry-clarity.test.ts",
+      "sha": "f573a9cf544d2618dc902ccae7252d0f981f4e56",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/sic/choice-occurrence-clarity.ts",
+      "sha": "b3ab45a4c09a58d7fa819b82cdf32dc38f1ecaac",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/sic/occurrence-recall.ts",
+      "sha": "480dba29ce2594b223c404ff3fe407c715684960",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/sic-occurrence-clarity.test.ts",
+      "sha": "bb6981fce54784947390b314dfac5a81b4035d20",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/memo-review.md",
+      "sha": "82b881d21a6e25f68d2591a8e1f93bc8d31c3a08",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/memo-field-review-98fad8da.json.gz",
+      "sha": "393745c96d4beabb66338888cc40490ee18d8fb8",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/cgwl-delta-98fad8da.md",
+      "sha": "132aaae97af412c3890e7eff843526c489a9add6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/cgwl-delta-98fad8da.json.gz",
+      "sha": "377acf0d851b3145983da859d4f7f65c8ab74184",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "sk48Entries": [
+    {
+      "path": "src/sic/choice-ordered-contact-rationale.ts",
+      "sha": "aa3546e5f3f058b861f830c1a7598a6d1129ecc0",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "src/sic/ordered-contact.ts",
+      "sha": "04e26e55e96b3ed78a2497bda169e0e93dbe52bd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/sic-ordered-contact-clarity.test.ts",
+      "sha": "2d74e7919e9bd18ca37319d8090daae99b860903",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/fixtures/sic-ordered-contact-f.json.gz",
+      "sha": "43d45cd503a9785315bca4e83bbd6b543b159092",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-producer-review.md",
+      "sha": "96645ec0fcdc39d672828f78fb4bb196a1546747",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "snarEntries": [
+    {
+      "path": "src/sic/choice-revealed-grid-rationale.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad765c1f47a5914e75c98d6b3cad7267b1ca5a63"
+    },
+    {
+      "path": "src/sic/navigate-revealed-grid.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56bc0bbed825cc4e73ef52008059aa04ac4304ef"
+    },
+    {
+      "path": "tests/sic-revealed-grid-clarity.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f891dd837c330f7a66c46ac96a569f558f6a33e3"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/snar-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e516d0cacfb8abcb8757eda1aa48cbaf10b781d3"
+    }
+  ],
+  "ss07CandidateEntries": [
+    {
+      "path": "src/sic/actor-composition-clarity-candidate.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ffa81449ae46773dcd5c1915abcc81b35a46863"
+    },
+    {
+      "path": "tests/sic-actor-composition-clarity-candidate.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a44f37f5891e4bc7b9cb8eda8bdec81d892d27f1"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-common-candidate.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ce2a09a38d8ec3f96dab2a744cc5d192a0943e2"
+    }
+  ],
+  "series6": {
+    "status": "requested_by_next_commit",
+    "games": [
+      "SEQN",
+      "SK48",
+      "SNAR",
+      "SS07"
+    ],
+    "expected": {
+      "levels": 28,
+      "actions": 1106
+    }
+  },
+  "checkpointNote": "head identifies the verified parent at time of save; the commit containing this file may be newer. No credentials or private input."
+}

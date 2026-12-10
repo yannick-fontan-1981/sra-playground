@@ -18,7 +18,8 @@ import { measureReceivingGuides, type ReceivingGuideLayout } from './receiving-g
 import { maximumCommittedActions } from './plan-step.ts';
 import { observeSupportSelection, supportSelectionAt, type ObservedSupportSelection } from './observed-support-selection.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
-import { contactChoiceRationale } from './choice-delivery-rationales.ts';
+import { contactChoiceRationale, type ContactChoiceFacts } from './choice-delivery-rationales.ts';
+import { crossedContactDisplay, orderedContactChoice, rootedContactDisplay, type OrderedContactDisplay } from './choice-ordered-contact-rationale.ts';
 import { retainedRouteDependencies, type RetainedRouteDependency } from './retained-route-dependency.ts';
 import { measureStockedPiercing, planStockedPiercing, stockedPiercingGeometry, stockedPiercingMoves, stockedPlacementKey,
   type RefusedPiercingStep } from './stocked-piercing.ts';
@@ -309,6 +310,8 @@ function rootedCompletion(first: NonNullable<ReturnType<typeof measureRootedLine
 export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLineModel>[0], limits: RecoveryPack,
   family = verifyContactOrderId): NativeFamily<ContactProposal> {
   const learns = family === learnContactOrderId;
+  const explainChoice = (facts: ContactChoiceFacts, display: OrderedContactDisplay, evidence: readonly string[]) =>
+    family === verifyContactOrderId ? orderedContactChoice(facts, display, evidence) : contactChoiceRationale(facts, evidence);
   let memory: Memory = structuredClone(empty);
   let decide: NativeProgramHandle | undefined;
   function current(epoch: number): Memory {
@@ -387,7 +390,7 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
       route: actions.map(command => ({ command, prediction: null, configuration: null, distance: path.length || null })),
       crossed: { scene, active, path, markings }, steps: actions.map((action, i) => ({ action, expected_after: legs[i]?.pose ?? null,
         resolutionExplanation: { ...crossedReason(scene, path, i, proof, !!markings[i]),
-          choice: contactChoiceRationale({ phase, command: action.action_ref, index: i, remaining: path.length || null,
+          choice: explainChoice({ phase, command: action.action_ref, index: i, remaining: path.length || null,
             order: scene.layout.shafts.flatMap(shaft=>shaft.targets.map(String)), measured: effects.map(effect=>String(effect.action_ref)),
             prefixBefore:0,prefixAfter:0,predicted:!!path[i],moved:0,rootBefore:[],reachBefore:0,guides:0,receivers:false,
             counterexample:previous.counterexample,transferred:previous.transferableContact,probeOrder:directions.map(item=>item.action),rejectedPhases:[],
@@ -398,7 +401,12 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
               progressAfter:crossedReferenceProgress(scene.layout,path[i]?.pose??scene.pose),
               ...(() => { const next=path.findIndex((leg,n)=>n>i&&!leg.select&&crossedPieceSites(scene.layout,path[n-1]!.pose,leg.pose).length>0);
                 return next<0?{}:{nextContact:{after:next-i,moved:crossedPieceSites(scene.layout,path[next-1]!.pose,path[next]!.pose).length,
-                  axis:scene.layout.shafts[path[next]!.active]!.axis}}; })() } },proof) },
+                  axis:scene.layout.shafts[path[next]!.active]!.axis}}; })() } },
+          crossedContactDisplay(scene.layout, path[i - 1]?.pose ?? scene.pose, path[i]?.pose ?? null,
+            path[i - 1]?.active ?? active, path[i]?.active ?? null, path[i]?.select ?? null, path.length ? path.length - i : null,
+            probe ? scene.pose.heads.flatMap((_head, index) => predictCrossedPiercing(scene.layout, scene.pose, index, probe.vector) ? [index] : []) : [],
+            probe ? directions.filter(({ action, vector }) => !previous.tried.includes(action)
+              && scene.pose.heads.some((_head, index) => predictCrossedPiercing(scene.layout, scene.pose, index, vector))).map(move => move.action) : []), proof) },
         ...(loci[i] ? { point_binding: loci[i] } : {}) })),
       binding: { observation_ref: ref, level_epoch: observation.level_epoch },
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -578,7 +586,7 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
             lineUnit(initialProjection), proof, counterexample, index, !!receivers, visibleOrder),
             choice: (() => { const before=route[index-1]?.prediction??initialProjection;
               const next=route.findIndex((leg,n)=>n>index&&leg.prediction&&movedPieces(route[n-1]?.prediction??initialProjection,leg.prediction)>0);
-              return contactChoiceRationale({ phase,command:step.command.action_ref,index,remaining:step.distance,
+              return explainChoice({ phase,command:step.command.action_ref,index,remaining:step.distance,
                 order:visibleOrder,measured:Object.keys(currentEffects),prefixBefore:matchingRootedPrefix(before,visibleOrder),
                 prefixAfter:step.prediction?matchingRootedPrefix(step.prediction,visibleOrder):matchingRootedPrefix(before,visibleOrder),
                 predicted:!!step.prediction,moved:step.prediction?movedPieces(before,step.prediction):0,rootBefore:before.root,
@@ -587,7 +595,11 @@ export function createSicVerifyContactOrder(policy: Parameters<typeof rootedLine
                 probeOrder:policy.probe_order as string[],rejectedPhases,
                 ...(step.omission?{omission:step.omission}:{}),
                 ...(next<0?{}:{nextContact:{after:next-index,moved:movedPieces(route[next-1]?.prediction??initialProjection,route[next]!.prediction!),
-                  root:route[next]!.prediction!.root,reach:route[next]!.prediction!.tip}}) },proof); })() } })),
+                  root:route[next]!.prediction!.root,reach:route[next]!.prediction!.tip}}) },
+              rootedContactDisplay({ root: before.root as NativeBox, tip: before.tip, pieces: before.pieces },
+                step.prediction ? { root: step.prediction.root as NativeBox, tip: step.prediction.tip, pieces: step.prediction.pieces } : null,
+                Array.isArray(fixedScene?.reference_root) ? fixedScene.reference_root as unknown as NativeBox : null,
+                step.distance, (policy.probe_order as string[]).filter(action => available.has(action) && !tried.includes(action) && !Object.hasOwn(effects, action))), proof); })() } })),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         compositions: [{ id, observed: false, open_question: label, relations: [`contributes_to:${objective}`] }],
         question: { reason: label, hypothesis_refs: proof }, route_refs: proof,

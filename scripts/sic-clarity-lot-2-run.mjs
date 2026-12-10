@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { createReadStream, createWriteStream, existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, unlinkSync } from 'node:fs';
+import { createReadStream, createWriteStream, appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, unlinkSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { pipeline } from 'node:stream/promises';
 import { createGzip } from 'node:zlib';
@@ -31,17 +31,21 @@ const report = { schema: 'sic.clarity-lot-2.v1', sourceSha: sha, baseSha: reques
   startLevel: 1, parallelWorkers: 1, gamesInSerialOrder: request.games, startedAt,
   admissionChanged: false, results: [], errors: [] };
 const reviewedRows = [];
-const visualSections = [];
+const sectionsPath = join(output, 'review-sections.html.part');
+writeFileSync(sectionsPath, '');
 const escape = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 function svgBoard(board) {
   if (!Array.isArray(board?.frame)) return '<p>Image unavailable</p>';
   const frame = board.frame, palette = board.palette ?? [];
   const width = frame.reduce((max, row) => Math.max(max, row.length), 0), height = frame.length;
   let svg = '<svg role="img" aria-label="Public game observation" viewBox="0 0 ' + width + ' ' + height + '" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">';
-  for (let y = 0; y < height; y++) for (let x = 0; x < frame[y].length; x++) {
+  for (let y = 0; y < height; y++) for (let x = 0; x < frame[y].length;) {
+    let end = x + 1;
+    while (end < frame[y].length && frame[y][end] === frame[y][x]) end++;
     const raw = palette[frame[y][x]];
     const color = typeof raw === 'string' && /^(#[a-fA-F0-9]{3,8}|[a-zA-Z]+|rgba?\([\d., %]+\))$/.test(raw) ? raw : '#888';
-    svg += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + color + '"/>';
+    svg += '<rect x="' + x + '" y="' + y + '" width="' + (end - x) + '" height="1" fill="' + color + '"/>';
+    x = end;
   }
   return svg + '</svg>';
 }
@@ -119,7 +123,7 @@ for (const code of request.games) {
       const channels = ['why', 'check', 'observed'].map(field => '<tr><th>' + field + '</th><td class="legacy">'
         + escape(record.inherited[field]) + '</td><td>' + escape(Array.isArray(record.composed[field])
           ? record.composed[field].map((text, index) => 'Alternative ' + (index + 1) + ': ' + text).join('\n\n') : record.composed[field]) + '</td></tr>').join('');
-      visualSections.push('<section id="' + anchor + '"><h2>' + code + ' · level ' + row.level + ' · action ' + row.sequence
+      appendFileSync(sectionsPath, '<section id="' + anchor + '"><h2>' + code + ' · level ' + row.level + ' · action ' + row.sequence
         + '</h2><a href="#' + anchor + '">Exact action</a><div class="boards"><figure>' + svgBoard(row.publicBefore)
         + '<figcaption>Before the command</figcaption></figure><figure>' + svgBoard(row.publicAfter)
         + '<figcaption>Public return · level ' + escape(row.publicAfter?.level) + '</figcaption></figure></div>'
@@ -144,7 +148,10 @@ writeFileSync(join(output, 'review.html'), '<!doctype html><html lang="en"><meta
   + '<style>body{font:16px system-ui;margin:2rem;background:#111827;color:#e5e7eb}a{color:#7dd3fc}nav{line-height:2}section{margin:4rem 0;scroll-margin-top:1rem}table{width:100%;table-layout:fixed;border-collapse:collapse}td,th{padding:1rem;vertical-align:top;border:1px solid #475569;white-space:pre-wrap}th:first-child{width:5rem}.legacy{color:#fbbf24}.boards{display:flex;gap:2rem}figure{margin:1rem 0}svg{width:256px;height:256px;background:#000}pre{white-space:pre-wrap;overflow-wrap:anywhere}p{max-width:90ch}</style>'
   + '<h1>SIC lot 2 — chronological text and evidence review</h1><p>Source ' + escape(sha)
   + '. These candidates are not admitted by this report. Why, Check and Observed require independent human comparisons. Observed candidates are exclusive alternatives: the native viewer selects one admitted wording or keeps the inherited text. A public return may already show the next level; consult the retained animation and receipt before inferring a physical final contact.</p><nav>'
-  + nav + '</nav>' + visualSections.join('\n') + '</html>');
+  + nav + '</nav>');
+await pipeline(createReadStream(sectionsPath), createWriteStream(join(output, 'review.html'), { flags: 'a' }));
+appendFileSync(join(output, 'review.html'), '</html>');
+unlinkSync(sectionsPath);
 const files = [];
 async function collect(directory, prefix = '') {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {

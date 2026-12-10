@@ -1,12 +1,14 @@
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
-import { observedPatternArrival, observedTrackedRegions } from './completion-evidence.ts';
+import { observedPatternArrival, observedSettledRegions, observedTrackedRegions } from './completion-evidence.ts';
+import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
-import { gridChoiceRationale } from './choice-navigation-rationales.ts';
+import { gridChoiceRationale, type GridChoiceFacts } from './choice-navigation-rationales.ts';
+import { revealedGridChoiceRationale } from './choice-revealed-grid-rationale.ts';
 
 export const navigateRevealedGridId = 'sic_navigate_revealed_grid';
 
@@ -513,14 +515,14 @@ export function projectRecalledNavigation(transfer: NavigationAcquisition, previ
   const path = route(last, grid), choice = choose(local, path);
   if (!choice) return null;
   return { local, choice, box: tile(grid, choice.target), goal: tile(grid, grid.goal),
-    rationale: gridChoiceRationale({ branch: choice.selectedBy ?? 'weighted_route', command: choice.action.action_ref,
+    rationale: detailedNavigationChoice({ branch: choice.selectedBy ?? 'weighted_route', command: choice.action.action_ref,
       kind: choice.kind, from: coordinate(last.position, grid), target: coordinate(choice.target, grid), destination: coordinate(grid.goal, grid),
       uncertain: choice.uncertain, charges: last.charges, unknown: path?.filter(step => !last.memory[step.target]).length ?? Number(!last.memory[choice.target]),
       blocked: false, predictedDanger: !!last.nextHazards?.includes(choice.target), currentSafe: !last.nextHazards?.includes(last.position),
       waits: local.consecutiveWaits, ...(path ? { path: path.map(step => ({ target: coordinate(step.target, grid), cost: step.cost })) } : {}),
       ...(choice.avoided?{avoided:{...choice.avoided,target:coordinate(choice.avoided.target,grid)}}:{}),
       ...(local.openingSources?.[choice.target] ? { openingEvidence: local.openingSources[choice.target] } : {}),
-      riskCells: last.risk.length, patrolCells: last.sentryRisk?.length ?? 0, failedEntrances: last.failedEntrances?.length ?? 0 },
+      riskCells: last.risk.length, patrolCells: last.sentryRisk?.length ?? 0, failedEntrances: last.failedEntrances?.length ?? 0 }, local, path, 0,
       [observation.observation_ref, ...local.refs, ...(local.openingSources?.[choice.target] ? [local.openingSources[choice.target]!] : [])]),
     novelty: !previous && (!!grid.multipleSentries !== !!transfer.grid.multipleSentries || grid.size !== transfer.grid.size || grid.pitch !== transfer.grid.pitch) };
 }
@@ -752,6 +754,39 @@ function explainNavigationStep({ grid, last, openingSources }: State, choice: Ch
   };
 }
 
+function detailedNavigationChoice(facts: GridChoiceFacts, local: State, path: readonly Walk[] | null | undefined,
+  stepIndex: number, evidence: readonly string[]) {
+  const { grid, last, timing } = local;
+  const cell = ([x, y]: NativePoint) => y * grid.columns + x;
+  const from = cell(facts.from), target = cell(facts.target), entry = cell(facts.marker ?? facts.target);
+  const remaining = path?.slice(stepIndex) ?? null;
+  const remainingRoute = remaining?.map(leg => ({ target: coordinate(leg.target, grid), known: last.memory[leg.target] === 'free',
+    ...(leg.cost === undefined ? {} : { cost: leg.cost }) })) ?? null;
+  const direction = directions.find(([command]) => command === facts.command);
+  const adjacent = direction ? from + direction[1] + direction[2] * grid.columns : undefined;
+  const holdingWall = facts.kind === 'wait' && adjacent !== undefined && last.memory[adjacent] === 'wall'
+    ? coordinate(adjacent, grid) : null;
+  const clock = timing?.clock;
+  return revealedGridChoiceRationale({ ...facts, exit: coordinate(grid.goal, grid), entry: coordinate(entry, grid),
+    targetKnown: last.memory[target] === 'free', entryKnown: last.memory[entry] === 'free', stepIndex,
+    remainingRoute, remainingUnknown: remainingRoute?.filter(leg => !leg.known).length ?? Number(!last.memory[target]),
+    reserveSites: grid.charges, markerDirection: grid.mechanisms?.pads[entry] ?? null, holdingWall,
+    obstacles: last.obstacles.map(index => coordinate(index, grid)), nextHazards: (last.nextHazards ?? []).map(index => coordinate(index, grid)),
+    destinationClosed: !!last.closedDoors?.includes(cell(facts.destination)),
+    pulseContext: clock ? { crossed: clock.crossed.length, nearbyScans: clock.scans.filter(index => axisDistance(index, from, grid) <= 2).length,
+      unknownNextFive: path?.slice(0, 5).filter(leg => !last.memory[leg.target]).length ?? 0,
+      atRecordedRisk: last.risk.includes(from), currentThreatened: !!last.nextHazards?.includes(from) } : null,
+    remainingHold: facts.hold ? facts.hold.count - stepIndex : null }, evidence) ?? gridChoiceRationale(facts, evidence);
+}
+
+function navigationDetailFocus(grid: Grid, from: number, entry: number, destination: number) {
+  const reserve = grid.charges.map(([x, y]): NativeBox => [x, y, x, y]);
+  return [{ label: 'Controlled piece before the command', box: tile(grid, from) },
+    { label: 'Next entrance or crossing', box: tile(grid, entry) },
+    { label: destination === grid.goal ? 'Marked exit' : 'Current route destination', box: tile(grid, destination) },
+    { label: 'Map and pulse reserve', box: encloseReturnRegions(grid.box, reserve) }];
+}
+
 function nextNavigationHazards(local: State, rows: NativeRows): number[] {
   const timing = local.timing;
   return !timing ? [] : timing.clock
@@ -849,9 +884,11 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
         steps: actions.map((action, index) => ({ action, expected_after: choice.kind === 'move' ? tile(grid, walk[index]?.target ?? choice.target) : null,
           resolutionExplanation: { ...explainNavigationStep(local, choice, destination, walk[index - 1]?.target ?? last.position,
             index === 0 && conditionalExit ? undefined : walk[index], path),
+            boardFocus: navigationDetailFocus(grid, walk[index - 1]?.target ?? last.position,
+              walk[index]?.entry ?? choice.entry ?? walk[index]?.target ?? choice.target, destination),
             choice:(()=>{const leg=walk[index],target=leg?.target??choice.target,entry=leg?.entry??choice.entry??target;
               const pathForChoice=selectedPath??(path?.[0]?.target===choice.target&&path[0].action===choice.action.action_ref?path:null);
-              return gridChoiceRationale({branch:hold?'hold_observed_period':index>0?'continue_guarded_route':choice.selectedBy??'selected_route',
+              return detailedNavigationChoice({branch:hold?'hold_observed_period':index>0?'continue_guarded_route':choice.selectedBy??'selected_route',
                 command:action.action_ref,kind:leg?'move':choice.kind,from:coordinate(walk[index-1]?.target??last.position,grid),
                 target:coordinate(target,grid),destination:coordinate(destination,grid),uncertain:index===0&&choice.uncertain,
                 charges:last.charges,unknown:pathForChoice?.filter(item=>!last.memory[item.target]).length??Number(!last.memory[target]),
@@ -864,6 +901,7 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
                 ...(local.openingSources?.[target]?{openingEvidence:local.openingSources[target]}:{}),
                 ...(hold?{hold:{period:hold.period,count:hold.count,proof:hold.role.after}}:{}),
                 riskCells:last.risk.length,patrolCells:last.sentryRisk?.length??0,failedEntrances:last.failedEntrances?.length??0},
+                local, pathForChoice ?? (choice.kind !== 'move' ? path : null), index,
                 [...new Set([...evidence,...(local.openingSources?.[target]?[local.openingSources[target]!]:[])])]);})() } })),
         sicSituationCard: { strategy: selected.id, need: 'Find a passable route to the exit', situation, evidence, agenda: entries, mode,
           triggerCard: card, actor: tile(grid, last.position), target, exit: tile(grid, grid.goal),
@@ -1058,7 +1096,9 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
           : returned.position === choice.target ? 'The piece reached the projected tile.'
             : returned.position === local.last.position ? 'The piece stayed in place. The projected entry remains unverified.'
               : 'The piece landed on a different tile. The next route uses the observed position.');
-      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
+      const focus = navigationDetailFocus(local.grid, local.last.position, choice.entry ?? choice.target, navigationDestination(local));
+      const resolutionAnimation = observedTrackedRegions(frames, second, focus) ?? observedSettledRegions(first, second, focus);
+      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}), ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
     state: () => ({ state }),
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },

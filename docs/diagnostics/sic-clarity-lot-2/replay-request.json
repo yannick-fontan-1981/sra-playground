@@ -1,25 +1,21 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "series-5c-protection-memory-and-hypothesis-revisions",
+  "series": "series-6-sequence-contact-navigation-and-reserved-common-scope",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "CGWL",
-    "MEMO",
-    "LOGI"
+    "SEQN",
+    "SK48",
+    "SNAR",
+    "SS07"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
   "previousRun": {
-    "sourceSha": "98fad8daecf669d72878416491c0d373c90f23a1",
-    "runId": 48480804182,
-    "conclusion": "verified_26_levels_599_actions"
+    "sourceSha": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+    "runId": 48483478029,
+    "conclusion": "verified_18_levels_257_actions"
   },
-  "notes": "Family-specific proof and wording corrections after source-bound full reviews; all games from L1, commands and budgets unchanged.",
-  "revision": 1,
-  "inFlightPreviousRun": {
-    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
-    "runId": 48482544000,
-    "state": "typecheck_and_tests_passed_replay_in_progress"
-  }
+  "notes": "Four final games of lot 2, original budgets and commands; SS07 active producer unchanged, isolated common candidate excluded from native scores. HTML evidence streamed with lossless row runs; no admissions changed.",
+  "revision": 1
 }
