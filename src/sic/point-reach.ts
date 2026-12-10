@@ -1,3 +1,5 @@
+import { choiceRationale } from './choice-rationale.ts';
+import { action, check, count, noun, pair, relate, sentences, site, type Clause } from './reasoning-english.ts';
 import { pointReachChoice } from './choice-small-rationales.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -15,7 +17,8 @@ export const verifyPointAccessId = 'sic_verify_measured_point_access';
 
 type Part = ReturnType<typeof geometricComponents>[number];
 type Layout = { color: number; field: NativeBox; goal: NativeBox; inset: NativeBox; side: number; reserve: NativeBox; reserveColor: number };
-type Memory = { epoch: number; layout: Layout; radius: number; evidence: string[]; blocked: RouteRefusals; unitCost: number | null };
+type Memory = { epoch: number; layout: Layout; radius: number; evidence: string[]; blocked: RouteRefusals; unitCost: number | null;
+  measurement?: { ref: string; from: NativePoint; to: NativePoint; reserve: number } };
 type Proposal = NativeProposal & { local: Memory; actor: NativePoint; target: NativePoint; reserve: number; needId: string };
 
 const width = ([l, , r]: NativeBox) => r - l + 1;
@@ -76,6 +79,47 @@ export function pointReachStep(actor: NativePoint, local: Pick<Memory, 'layout' 
   return steps[0] ?? null;
 }
 
+/** A confirmed landing can justify the very next step. The previously
+ * measured maximum range need not equal the distance of the last move. */
+export function pointAccessStep(actor: NativePoint, to: NativePoint, reserve: number, local: Memory,
+  evidence: readonly string[]) {
+  const { layout, radius, unitCost: cost, blocked, measurement } = local;
+  const base = pointReachChoice({ actor, to, reserve, radius, cost, blocked, layout }, evidence);
+  const target = pointReachStep(actor, local);
+  if (!target || !same(to, target) || !evidence[0] || blocked.length || reserve < (cost ?? 1)
+    || !Number.isSafeInteger(reserve) || layout.reserve[1] !== layout.reserve[3]) return base;
+  const at = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
+  const receiver = noun('frame', { modifier: 'receiving', location: at(center(layout.goal)) });
+  const bar = noun('bar', { ink: layout.reserveColor, location: at([layout.reserve[0], layout.reserve[1]]) });
+  const square = noun('square', { ink: layout.color });
+  const contact = inside(layout.goal, to);
+  const why: Clause[] = [];
+  if (!radius && cost === null && !measurement && !contact) {
+    why.push(action('match', { subject: noun('square', { ink: layout.color, location: at(actor) }),
+      object: noun('mark', { modifier: 'top' }), destination: { preposition: 'in', term: pair(noun('size', { article: undefined }), noun('color', { article: undefined })) } }),
+    action('test', { object: noun('click', { article: 'a', location: at(to) }), destination: { preposition: 'toward', term: receiver },
+      purpose: action('measure', { object: pair(noun('range'), noun('cost')) }) }));
+  } else if (measurement && cost && measurement.ref === evidence[0] && measurement.ref === local.evidence.at(-1)
+    && same(actor, measurement.to) && measurement.reserve - reserve === cost
+    && Math.hypot(actor[0] - measurement.from[0], actor[1] - measurement.from[1]) === radius) {
+    const previous = noun('click', { modifier: 'earlier', evidenceActionRef: measurement.ref });
+    why.push(relate('and', action('move', { subject: previous, object: square, tense: 'past',
+      origin: at(measurement.from), destination: { preposition: 'to', term: at(actor) } }),
+    action('shorten', { object: noun('bar'), tense: 'past', destination: { preposition: 'by', term: count('pixel', cost) } })),
+    contact ? action('reach', { subject: square, tense: 'may', object: receiver, purpose: action('test', { object: noun('contact') }) })
+      : action('be', { subject: noun('point', { location: at(to) }), object: noun('step', { modifier: 'farthest' }),
+        destination: { preposition: 'toward', term: receiver }, instrument: noun('range', { modifier: 'measured' }) }));
+  } else return base;
+  const expected: Clause[] = [
+    check(action('reach', { subject: noun('center', { of: square }), object: at(to) })),
+    cost ? check(action('shorten', { subject: bar, destination: { preposition: 'by', term: count('pixel', cost) } }))
+      : action('measure', { object: noun('change'), destination: { preposition: 'in', term: bar } }),
+  ];
+  if (contact) expected.push(check(action('advance', { subject: noun('level') })));
+  return choiceRationale(base.criterion, sentences(...why), { ...base.facts, measurement }, base.evidence,
+    { goal: base.goal, expected: sentences(...expected) });
+}
+
 export function createSicVerifyPointAccess(): NativeFamily<Proposal> {
   let memory: Memory | null = null;
   let decide: NativeProgramHandle | undefined;
@@ -122,7 +166,7 @@ export function createSicVerifyPointAccess(): NativeFamily<Proposal> {
       return {
         status: 'proposed', kind: verifyPointAccessId, local, actor, target, reserve, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, expected_after: target, point_binding: witness, resolutionExplanation: { why, expected, choice: pointReachChoice({ actor, to: target, reserve, radius: local.radius, cost: local.unitCost, blocked: local.blocked, layout }, evidence) } }],
+        steps: [{ action, expected_after: target, point_binding: witness, resolutionExplanation: { why, expected, choice: pointAccessStep(actor, target, reserve, local, evidence) } }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },
@@ -184,8 +228,9 @@ export function createSicVerifyPointAccess(): NativeFamily<Proposal> {
       const actual = pointReachActor(geometricComponents(second), local.layout), arrived = !!actual && same(actual, target);
       const distance = Math.hypot(actor[0] - target[0], actor[1] - target[1]);
       const cost = reserve - pointReachReserve(second, local.layout);
-      memory = { ...local, radius: arrived ? Math.max(local.radius, distance) : local.radius,
+      memory = { epoch: local.epoch, layout: local.layout, radius: arrived ? Math.max(local.radius, distance) : local.radius,
         unitCost: cost > 0 ? cost : local.unitCost, evidence: [...local.evidence.slice(-4), after.observation_ref],
+        ...(arrived && cost > 0 ? { measurement: { ref: after.observation_ref, from: actor, to: target, reserve } } : {}),
         blocked: arrived ? local.blocked : rememberRouteRefusal(local.blocked, actor, target.join(','), after.observation_ref) };
       const movement = arrived ? `The square reached ${pointLabel(target)}.`
         : actual ? same(actual, actor) ? 'The square stayed at its previous position.'

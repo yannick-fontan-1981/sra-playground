@@ -12,7 +12,7 @@ import { chooseObservedProgram, chooseRespondentProgram, learnObservedProgram, l
   type ProgramChoice, type ProgramEdit, type ProgramWitness, type RetainedProgram } from './observed-program-continuation.ts';
 import type { ProgramBody, RespondentContext, ScheduledProgramStep } from './respondent-program-planner.ts';
 import { compileStrategyGraph, observedMechanicsGroup, resolveStrategyGraph } from './strategy-agenda.ts';
-import { collectionEditRationale } from './choice-program-rationales.ts';
+import { markedEditChoice, markedProgramChoice } from './choice-marked-collection-step.ts';
 
 export const markedCollectionId = 'sic_marked_collection';
 export const markedCollectionStrategies = {
@@ -300,7 +300,7 @@ async function programProposal(observation: NativeObservation, rows: NativeRows,
   return { status: 'proposed', kind: markedCollectionId, actions, strategy: choice.kind, expected: null, needId: need.id, followUp: choice,
     steps: [{ action: choice.action, expected_after: choice.respondents ?? choice.respondentProbe?.origin ?? null,
       resolutionExplanation: { why: choice.region ? editReason(choice, witness) : executeReason(choice), expected: programEffect(choice, false), evidence,
-        choice: choiceRationale,
+        choice: markedProgramChoice(choice, choiceRationale),
         ...(alternatives.length ? { alternatives } : {}) },
       ...(pointBinding ? { point_binding: pointBinding } : {}) }],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -378,10 +378,11 @@ export function createSicMarkedCollection(): NativeFamily<Proposal> {
         steps: [{ action: command, expected_after: null, ...(pointBinding ? { point_binding: pointBinding } : {}),
           resolutionExplanation: { why, expected: expected ? `Check that the edited sequence contains ${layerCount(expected.length)} in the predicted colors.`
             : 'Watch whether the edited elements act in sequence and whether the game confirms progress.', evidence,
-            choice: collectionEditRationale({ strategy, layers: scene.members.map(part => part.color),
+            choice: markedEditChoice({ strategy, layers: scene.members.map(part => part.color),
               markedMember: member?.color, markedContribution: contribution?.color,
               markedMembers: scene.marked_members.length, markedControls: scene.marked_controls.length,
-              command: command.action_ref, runControls: nonPoint.length, confirmedEdit: local.edit ?? undefined }, evidence) } }],
+              command: command.action_ref, runControls: nonPoint.length, confirmedEdit: local.edit ?? undefined }, evidence,
+            command, edited?.bbox, contribution?.bbox, expected) } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Find what changing the marked collection does', mode: 'exploration',
           situation: label, agenda: entries, evidence, members: scene.members.map(part => part.bbox), addressedRegion: edited?.bbox ?? null },

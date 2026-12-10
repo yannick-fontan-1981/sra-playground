@@ -1,0 +1,121 @@
+import type { NativeBox, NativeCommand } from '../logos-engine/v6-native-types.ts';
+import { collectionEditRationale, type CollectionEditFacts } from './choice-program-rationales.ts';
+import { choiceRationale, type ChoiceRationale } from './choice-rationale.ts';
+import { action, check, color, count, input, noun, pair, sentences, site, termList, type Clause } from './reasoning-english.ts';
+import type { ProgramChoice } from './observed-program-continuation.ts';
+
+const natural = (n: number) => Number.isSafeInteger(n) && n >= 0;
+const pixel = (p: readonly number[]) => site(p[0]! + 1, p[1]! + 1, 'pixel');
+const center = ([x, y, r, b]: NativeBox) => [Math.floor((x + r) / 2), Math.floor((y + b) / 2)];
+const selected = (box: NativeBox, command: NativeCommand) => command.action_ref === 'ACTION6' && box.every(natural)
+  && box[0] <= box[2] && box[1] <= box[3] && center(box).every((n, i) => n === (i ? command.data.y : command.data.x));
+const visible = noun('sequence', { modifier: 'displayed' });
+const actor = noun('stack', { modifier: 'controlled' });
+
+/** The collection experiment tests colors as a multiset, before any ordered
+ * instruction effect has been learned. Do not promise a particular order. */
+export function markedEditChoice(f: CollectionEditFacts, evidence: readonly string[], command: NativeCommand,
+  region: NativeBox | undefined, control: NativeBox | undefined, predicted: readonly number[] | null) {
+  const fallback = collectionEditRationale(f, evidence);
+  if (!evidence[0] || f.command !== command.action_ref || !f.layers.length || !f.layers.every(natural)) return fallback;
+  if (f.strategy === 'run_edited_collection') {
+    if (f.confirmedEdit !== evidence[0] || f.markedControls || f.markedMembers || f.runControls !== 1
+      || region || control || predicted || !/^ACTION[1-5]$/.test(f.command)) return fallback;
+    const why = sentences(action('match', { subject: noun('edit', { modifier: 'earlier', evidenceActionRef: f.confirmedEdit }),
+      object: noun('prediction'), tense: 'past' }),
+    action('disappear', { subject: noun('mark', { modifier: 'all', plural: true }), tense: 'past' }),
+    action('use', { object: input(Number(f.command.slice(6))), purpose: action('test', { object: noun('effect', { of: visible }) }) }));
+    return choiceRationale(fallback.criterion, why, { ...f }, evidence, { expected: sentences(
+      check(action('move', { subject: noun('stack', { article: 'a' }) })),
+      check(action('advance', { subject: noun('game') }))) });
+  }
+  const add = f.strategy === 'insert_marked_contribution', ink = f.markedContribution;
+  if (!region || !control || !selected(region, command) || f.markedControls !== 1 || ink === undefined || !natural(ink)
+    || !predicted?.length || !predicted.every(natural) || f.markedMembers !== (add ? 0 : 1)) return fallback;
+  const expected = [...f.layers], index = expected.indexOf(f.markedMember ?? -1);
+  if (add) {
+    if (f.markedMember !== undefined || !selected(control, command)) return fallback;
+    expected.push(ink);
+  } else {
+    if (index < 0 || selected(control, command)) return fallback;
+    expected.splice(index, 1);
+  }
+  if (expected.length !== predicted.length || expected.sort((a, b) => a - b).some((x, i) => x !== predicted[i])) return fallback;
+  const button = noun('control', { ink, location: pixel(center(control)) });
+  const layer = noun('layer', { ink: f.markedMember, location: pixel(center(region)) });
+  const why = add ? sentences(action('carry', { subject: noun('layer', { article: 'no' }), object: noun('mark', { article: 'a' }) }),
+    action('carry', { subject: button, object: noun('mark') }),
+    check(action('insert', { subject: noun('click'), object: noun('layer', { article: 'a', ink }),
+      destination: { preposition: 'into', term: noun('sequence', { of: count('layer', f.layers.length) }) } })))
+    : sentences(action('carry', { subject: pair(layer, button), object: noun('mark', { plural: true }) }),
+      action('insert', { subject: button, object: noun('layer', { article: 'a', ink }), tense: 'may' }),
+      action('test', { object: noun('layer', { modifier: 'marked' }), state: 'first',
+        purpose: check(action('remove', { subject: noun('click'), object: count('layer', 1, f.layers.length) })) }));
+  return choiceRationale(fallback.criterion, why, { ...f, region, control, predicted }, evidence, {
+    expected: check(action('show', { subject: visible, object: count('layer', predicted.length),
+      destination: { preposition: 'in', term: termList(...predicted.map(color)) } })) });
+}
+
+/** All values are bound before the edit or run. The editing site is a
+ * stationary check on an edit, a return forecast on a closed run. */
+export function markedProgramChoice(p: ProgramChoice, base: ChoiceRationale) {
+  const { evidence, facts } = base;
+  if (!evidence[0] || !evidence.some(r => r && r !== evidence[0]) || facts.kind !== p.kind
+    || facts.layersBefore !== p.sceneMembers.length || JSON.stringify(facts.word) !== JSON.stringify(p.word)) return base;
+  const round = p.closedRound;
+  if (!p.region && p.kind === 'run_verified_program' && round && p.roundBase?.length === 2 && p.roundBase.every(natural)
+    && p.word.length && p.word.length === p.sceneMembers.length && p.respondents?.length && p.affected.length
+    && natural(round.initialLayers) && natural(round.minimumReduction) && round.minimumReduction > 0
+    && round.minimumReduction <= round.initialLayers && !p.contactTrial && !p.respondentProbe) {
+    const siteOfEdit = pixel(p.roundBase);
+    const others = noun('stack', { modifier: 'other', plural: p.affected.length > 1 ? true : undefined });
+    const left = round.initialLayers - round.minimumReduction;
+    const remaining = left ? { ...count('layer', left), quantity: 'at most' as const } : noun('layer', { article: 'no', plural: true });
+    const forecasts = p.respondents.map(turn => turn.targets.reduce((sum, t) => sum + t.word.length, 0));
+    if (Math.max(...forecasts) !== left || p.respondents.some(turn => turn.base.join() !== p.roundBase!.join())) return base;
+    const why = sentences(action('match', { subject: visible, object: noun('program', { modifier: 'planned', of: count('instruction', p.word.length) }) }),
+      action('have', { subject: others, object: count('layer', round.initialLayers) }),
+      action('minimize', { subject: noun('sequence', { article: 'this' }), object: noun('count', { modifier: 'worst-case',
+        of: noun('layer', { plural: true, modifier: 'remaining' }) }), destination: { preposition: 'among',
+        term: noun('sequence', { modifier: 'tested', plural: true }) } }),
+      action('leave', { subject: noun('run', { article: 'this' }), object: remaining, tense: 'may',
+        destination: { preposition: 'on', term: others } }),
+      action('return', { subject: actor, tense: 'may', destination: { preposition: 'to', term: siteOfEdit } }));
+    return choiceRationale(base.criterion, why, { ...facts, forecasts }, evidence, { expected: sentences(
+      check(action('return', { subject: actor, destination: { preposition: 'to', term: siteOfEdit } })),
+      check(action('remain', { subject: remaining, destination: { preposition: 'on', term: others } }))) });
+  }
+  const region = p.region, insert = p.kind === 'compose_observed_program', remove = p.kind === 'remove_program_operator';
+  if (!region || !selected(region, p.action) || !p.word.every(natural)
+    || p.word.length !== p.sceneMembers.length + (remove ? -1 : 1)) return base;
+  const point = center(region);
+  const withSite = { ...facts, region, point, editingSite: p.next };
+  const instruction = noun('instruction', { location: pixel(point) });
+  const display = check(action('contain', { subject: visible, object: count('layer', p.word.length),
+    destination: { preposition: 'after', term: noun('edit') } }));
+  if (p.kind === 'bind_program_bearer' && p.word.length === 1 && facts.measuredMove) {
+    return choiceRationale(base.criterion, sentences(action('be', { subject: visible, state: 'empty' }),
+      action('produce', { subject: instruction, tense: 'past', object: noun('move', { article: 'a', modifier: 'measured' }) }),
+      action('insert', { object: noun('instruction', { article: 'this' }), purpose: action('identify', {
+        object: noun('stack', { with: noun('mark', { modifier: 'matching' }) }) }) })), withSite, evidence, { expected: display });
+  }
+  if ((!insert && !remove) || !p.next || p.next.length !== 2 || !p.next.every(natural) || !p.actor || p.contactTrial) return base;
+  const expected = sentences(display, check(action('stay', { subject: actor, location: pixel(p.next) })));
+  const cost = p.searchCost, vector = facts.measuredMove;
+  if (!insert || !cost || cost.deadlineReached || !natural(cost.edits) || !natural(cost.runs) || !cost.edits || !cost.runs
+    || !p.affected.length || !p.searchAlternatives?.length || p.searchAlternatives.some(o => !o.checked || o.cost && o.cost.edits + o.cost.runs <= cost.edits + cost.runs)
+    || !Array.isArray(vector) || vector.length !== 2 || !vector.every(Number.isSafeInteger) || !vector[0] || !vector[1]
+    || facts.interaction || p.prepareReturnProbe || p.roundBase || p.markedTerrain) return { ...base, facts: withSite, expected };
+  const why: Clause[] = [action('insert', { object: instruction, purpose: action('prepare', { object: noun('run', { modifier: 'next' }) }) }),
+    action('combine', { subject: noun('move', { modifier: 'measured' }),
+      object: noun('motion', { article: undefined, modifier: vector[1] < 0 ? 'upward' : 'downward' }),
+      instrument: noun('motion', { article: undefined, modifier: vector[0] < 0 ? 'leftward' : 'rightward' }),
+      purpose: action('move', { object: actor, destination: { preposition: 'toward', term: noun('stack', { article: 'a', modifier: 'neighboring' }) } }) }),
+    action('need', { subject: noun('sequence', { modifier: 'selected' }), object: pair(count('edit', cost.edits), count('run', cost.runs)) }),
+    action('use', { subject: noun('sequence', { article: 'this' }), object: noun('command', { modifier: 'fewest', plural: true }),
+      destination: { preposition: 'among', term: noun('sequence', { modifier: 'tested', plural: true }) } })];
+  const failed = p.searchAlternatives.filter(o => o.cost === null).length;
+  if (failed) why.push(action('find', { subject: noun('search'), object: noun('reduction', { article: 'no', modifier: 'complete' }),
+    destination: { preposition: 'for', term: count('option', failed, undefined, 'other') }, tense: 'past' }));
+  return choiceRationale(base.criterion, sentences(...why), withSite, evidence, { expected });
+}

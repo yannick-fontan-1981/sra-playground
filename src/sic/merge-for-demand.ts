@@ -1,3 +1,4 @@
+import { materialStepChoice } from './choice-material-step.ts';
 import { mergeDemandChoice } from './choice-motion-rationales.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBoardFocus, NativeBox, NativeEntity, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal,
@@ -1029,7 +1030,7 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, point_binding: witness, expected_after: prediction,
           resolutionExplanation: { ...explainMaterialClick(choice, memory, observation.palette ?? []),
-            choice: mergeDemandChoice({ variant: choice.intent === 'divert' ? 'protect' : scene.requirements ? 'split' : 'single',
+            choice: materialStepChoice({ variant: choice.intent === 'divert' ? 'protect' : scene.requirements ? 'split' : 'single',
               intent: choice.intent, criterion: String(choice.selection?.facts?.criterion ?? ''), recipeKnown: !!choice.expected,
               recipeInduced: false, matchingDemand: matches(choice.member, demand),
               compatibleInputs: !!choice.partner && matches(choice.member, choice.partner),
@@ -1042,7 +1043,7 @@ export function createSicMergeForDemand(): NativeFamily<Proposal | ContactPropos
               requested: scene.requirements?.length ?? 1, available: stock.filter(item => matches(item, demand)).length,
               affected: choice.partner ? 2 : 1, totalPieces: stock.length, completeIn: null, selectedCost: null, alternateCost: null,
               before: stock, projected: choice.projected ?? prediction, selection: choice.selection?.facts ?? null,
-              recipe: choice.expected, demand }, evidence) } }],
+              recipe: choice.expected, demand }, evidence, { point: choice.point, first: choice.member, second: choice.partner }) } }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
           edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
         sicSituationCard: { strategy, need: 'Make the displayed product and bring it to the receiver', situation, evidence, agenda: [],

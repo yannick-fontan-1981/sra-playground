@@ -1,0 +1,416 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "lot": 3,
+  "series": "06",
+  "game": "STCK",
+  "branch": "codex/sic-clarity-lot-3",
+  "readAtSha": "c15e93ea3915c0fa5de68956bdf2ff49d611ba7f",
+  "reviewDate": "2026-12-10",
+  "basis": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648,
+    "files": [
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/STCK.json",
+        "sha256": "8f3876da177c1a7a3230a77f35e6cd7d34b26d66f7dd0c87e67f8f028572e320"
+      },
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-corpus.json.gz",
+        "sha256": "9c4f8fcab5295608d511f1acb2233a584293095ef639f0c5f943b49c279468d2"
+      },
+      {
+        "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-legacy.json.gz",
+        "sha256": "066278e058e138fc6d30edb50d847480a5a423c63ebbf888e7e6c91133513b91"
+      },
+      {
+        "path": "docs/diagnostics/sic-clarity-lot-3/series-06-prereview.json",
+        "sha256": "0c8cee824f9b2bc9119b2d661709dea06080f02c1805016bb71582ba007103ef"
+      }
+    ],
+    "artifact": {
+      "sha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+      "bytes": 49924858,
+      "id": 16332696343,
+      "name": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1"
+    },
+    "counts": [
+      3,
+      7,
+      18,
+      5,
+      6,
+      13
+    ],
+    "matchingPairedComparisons": [
+      1,
+      5,
+      52
+    ],
+    "sampledDynamicOnly": [
+      2,
+      40
+    ],
+    "historicalSampleScore": 2.3
+  },
+  "scope": "Cinq échantillons dynamiques F dont trois avec les champs hérités. Les images et actions intermédiaires sont réservées au rejeu natif. Les tests sont des exemples synthétiques issus des faits retenus.",
+  "samples": [
+    {
+      "action": 1,
+      "id": "STCK:L1:action:1",
+      "criterion": "collection.remove_marked_member",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 4,
+          "y": 50
+        }
+      },
+      "facts": {
+        "strategy": "remove_marked_member",
+        "layers": [
+          14,
+          11,
+          9,
+          10
+        ],
+        "markedMember": 10,
+        "markedContribution": 8,
+        "markedMembers": 1,
+        "markedControls": 1,
+        "command": "ACTION6",
+        "runControls": 1
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0aff2f0878f2054d",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0aff2f0878f2054d"
+      ],
+      "detail": {
+        "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 245919430,
+        "bytes": 78934,
+        "sha256": "0aab87b08927281fd05555ff09b0cb529b97d798c0024de8ab8d7dbe9ace970b"
+      },
+      "composedF": {
+        "reason": "The cyan layer carries the mark. The red separate control carries the mark. The marked layer ranks first before the marked contribution so check whether the click removes 1 of 4 layers.",
+        "expectation": null,
+        "result": "211 pixels changed. The return supported the prediction after Click."
+      },
+      "legacy": {
+        "reason": "A layer in the collection is marked, and a separate marked control offers a possible addition. Test the layer first. If the mark identifies what can be removed, the collection should lose one of its 4 layers.",
+        "expectation": "Check that the edited sequence contains 3 layers in the predicted colors.",
+        "result": "The edited sequence has 3 layers in the predicted colors."
+      },
+      "reading": "La couche cyan en (5,51) et le contrôle rouge sont tous deux marqués. Tester d’abord le retrait et vérifier les trois couleurs attendues, sans attribuer un ordre à une comparaison de multiensembles."
+    },
+    {
+      "action": 2,
+      "id": "STCK:L1:action:2",
+      "criterion": "collection.insert_marked_contribution",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 46,
+          "y": 56
+        }
+      },
+      "facts": {
+        "strategy": "insert_marked_contribution",
+        "layers": [
+          14,
+          11,
+          9
+        ],
+        "markedContribution": 8,
+        "markedMembers": 0,
+        "markedControls": 1,
+        "command": "ACTION6",
+        "runControls": 1,
+        "confirmedEdit": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c13c243008345c25"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c13c243008345c25",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c13c243008345c25"
+      ],
+      "detail": {
+        "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 245998364,
+        "bytes": 84783,
+        "sha256": "625a877319816688328279b164f5770d75f7302f1516bbd18a253e61f643dae9"
+      },
+      "composedF": {
+        "reason": "0 layers carry a mark. The red separate control carries the mark. Check whether the marked control inserts 1 layer into the sequence of 3 layers.",
+        "expectation": null,
+        "result": "86 pixels changed. The return supported the prediction after Click."
+      },
+      "legacy": null,
+      "reading": "Il reste un contrôle marqué en (47,57). Le fait confirmedEdit cite le retour de A1. L’insertion est encore une hypothèse. Le contrôle doit distinguer la présence des quatre couleurs du résultat ultérieur de l’exécution."
+    },
+    {
+      "action": 5,
+      "id": "STCK:L2:action:5",
+      "criterion": "program.prepare_stack_reduction",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 16,
+          "y": 56
+        }
+      },
+      "facts": {
+        "kind": "compose_observed_program",
+        "edit": true,
+        "word": [
+          9,
+          9
+        ],
+        "layersBefore": 1,
+        "affectedStacks": 1,
+        "measuredMove": [
+          4,
+          -2
+        ],
+        "interaction": false,
+        "respondentProbe": false,
+        "cost": {
+          "edits": 4,
+          "runs": 2,
+          "deadlineReached": false
+        },
+        "alternatives": [
+          {
+            "region": null,
+            "checked": 1,
+            "cost": null
+          },
+          {
+            "region": [
+              42,
+              54,
+              50,
+              58
+            ],
+            "checked": 156,
+            "cost": null
+          },
+          {
+            "region": [
+              2,
+              54,
+              10,
+              58
+            ],
+            "checked": 156,
+            "cost": null
+          },
+          {
+            "region": [
+              32,
+              54,
+              40,
+              58
+            ],
+            "checked": 156,
+            "cost": null
+          },
+          {
+            "region": [
+              22,
+              54,
+              30,
+              58
+            ],
+            "checked": 156,
+            "cost": null
+          }
+        ]
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:8c0018c2dba659bf",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:5:frame:8c0018c2dba659bf",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0aff2f0878f2054d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c13c243008345c25",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:fd8a9f7309f0e2fd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:fed2f15409370124"
+      ],
+      "detail": {
+        "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 246608020,
+        "bytes": 119042,
+        "sha256": "a4752255695fbd84529bb6b45e335d64f90010a586c6edd4dbcec36c866797c9"
+      },
+      "composedF": {
+        "reason": "The measured instruction can move the controlled stack to approach the neighboring stack. The projected program can reduce 1 neighboring stack. The selected sequence needs 4 edits and 2 runs. The selected sequence ranks first among the tested sequences with the cost of the total commands. The search did not find the complete reduction for 5 other options.",
+        "expectation": null,
+        "result": "52 pixels changed. The return supported the prediction after Click."
+      },
+      "legacy": {
+        "reason": "Add the instruction at row 57, column 17 to move the controlled stack up and right toward a neighbouring stack during the run. It takes 4 edits and 2 runs in the model. This costs the fewest commands among the sequences SIC checked.",
+        "expectation": "Check that the instruction display has 2 layers after the edit. The controlled stack should stay at its editing position at row 24, column 33.",
+        "result": "The instruction display now has 2 layers. The controlled stack stayed at its editing position at row 24, column 33."
+      },
+      "reading": "Après la première insertion, le clic en (17,57) doit ajouter une instruction. Le mouvement mesuré (+4, −2) n’est attendu que pendant l’exécution. Vérifier séparément les deux couches affichées et la pile contrôlée qui reste en (33,24). Comparer le coût de quatre éditions et deux exécutions aux seules options évaluées."
+    },
+    {
+      "action": 40,
+      "id": "STCK:L6:action:40",
+      "criterion": "program.identify_bearer",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 16,
+          "y": 56
+        }
+      },
+      "facts": {
+        "kind": "bind_program_bearer",
+        "edit": true,
+        "word": [
+          9
+        ],
+        "layersBefore": 0,
+        "affectedStacks": 0,
+        "measuredMove": [
+          4,
+          -2
+        ],
+        "interaction": false,
+        "respondentProbe": false
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:99f2ab90ff0fc52a",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:99f2ab90ff0fc52a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0aff2f0878f2054d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c13c243008345c25",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:fd8a9f7309f0e2fd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:fed2f15409370124",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:aac5e17b9b1c4e5b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:11:frame:e880aa3b42a8e8c1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:14:frame:d39afa7ef3d6789d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:ad9c9c87900a696d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:29:frame:3b8d133341f69e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:33:frame:e14dcee53042574a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:832834cb21d500fe",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:7cf360b010cbc907"
+      ],
+      "detail": {
+        "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 260415227,
+        "bytes": 689865,
+        "sha256": "6d6287ff9e02d8d3e76e1325c45898abd040e46ebbd97a662b2b0eeed422e615"
+      },
+      "composedF": {
+        "reason": "The sequence stays empty. The selected control produced the measured movement. The mark of the known instruction can identify the stack of the program.",
+        "expectation": null,
+        "result": "64 pixels changed. The return supported the prediction after Click."
+      },
+      "legacy": null,
+      "reading": "Le programme est vide. Une instruction dont le mouvement a été mesuré doit aider à reconnaître la pile qui porte la séquence. Aucun site du porteur ne doit être déduit à ce stade."
+    },
+    {
+      "action": 52,
+      "id": "STCK:L6:action:52",
+      "criterion": "program.run_guaranteed_reduction",
+      "command": {
+        "id": 5
+      },
+      "facts": {
+        "kind": "run_verified_program",
+        "edit": false,
+        "word": [
+          14,
+          9,
+          8,
+          8,
+          8,
+          8,
+          11,
+          10
+        ],
+        "layersBefore": 8,
+        "affectedStacks": 1,
+        "measuredMove": [
+          4,
+          2
+        ],
+        "interaction": false,
+        "respondentProbe": false,
+        "markedTerrain": 2,
+        "round": {
+          "base": [
+            34,
+            26
+          ],
+          "initialLayers": 2,
+          "minimumReduction": 2,
+          "editCount": 0
+        },
+        "respondentForecasts": 1
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:710db49387c99417",
+      "priorEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:52:frame:710db49387c99417",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:0aff2f0878f2054d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c13c243008345c25",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:fd8a9f7309f0e2fd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:4:frame:fed2f15409370124",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:10:frame:aac5e17b9b1c4e5b",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:11:frame:e880aa3b42a8e8c1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:14:frame:d39afa7ef3d6789d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:ad9c9c87900a696d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:29:frame:3b8d133341f69e8e",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:33:frame:e14dcee53042574a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:34:frame:832834cb21d500fe",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:7cf360b010cbc907",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:99f2ab90ff0fc52a"
+      ],
+      "detail": {
+        "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+        "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+        "member": "candidate.jsonl.audit.jsonl",
+        "offset": 266685419,
+        "bytes": 1144745,
+        "sha256": "3a1e28768b8cc4395ff6573b2e872dda8fa2876c08736cd535ec42e76b6c908d"
+      },
+      "composedF": {
+        "reason": "The selected sequence minimizes the worst-case count of the remaining layers among the tested sequences. The worst-case forecast leaves 0 of 2 remaining layers. The controlled stack may return to the site of the edits at pixel (35, 27).",
+        "expectation": null,
+        "result": "SIC completed level 6."
+      },
+      "legacy": {
+        "reason": "Run the prepared sequence. The forecast uses 2 layers before editing. It predicts at most 0 remaining as the controlled stack returns to row 27, column 35.",
+        "expectation": "Check that the controlled stack returns to row 27, column 35 and at most 0 layers remain across the other stacks.",
+        "result": "The controlled stack returned to its editing site at row 27, column 35. The other stacks went from 2 layers to 0 layers in total. No other stack was visible in the measured field. The game recorded another completed level."
+      },
+      "reading": "Ne pas confondre les huit instructions et les deux couches des autres piles. Vérifier que toutes les hypothèses conservées ramènent le porteur en (35,27) et ne laissent aucune couche ailleurs. La projection reste à vérifier dans le retour."
+    }
+  ],
+  "sourceFiles": [
+    "src/sic/marked-collection.ts",
+    "src/sic/choice-marked-collection-step.ts",
+    "tests/sic-choice-marked-collection-step.test.ts"
+  ],
+  "constraints": "Le producteur de collection enrichit uniquement les certificats antérieurs au geste. Les autres appels aux composeurs communs, les gestes, les retours et les admissions ne changent pas.",
+  "checks": {
+    "typecheck": "TypeScript strict ciblé",
+    "targetedTests": 23,
+    "newTests": 4,
+    "guardCases": [
+      "mauvaises couleurs ou mauvais point",
+      "retour non lié",
+      "vecteurs ambigus ou inversés",
+      "recherche interrompue",
+      "destination de retour déplacée",
+      "prévision adverse incohérente"
+    ]
+  },
+  "nextAction": "Relire les 52 actions depuis L1. Au premier niveau contrôler les couleurs puis le résultat de Space. En L2 séparer insertion et mouvement. En L6 confronter les huit instructions aux deux couches restantes avant A52.",
+  "newAdmissions": 0
+}
