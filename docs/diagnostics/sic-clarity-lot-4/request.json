@@ -1,71 +1,31 @@
 {
-  "series": "series-26c-selection-and-feedback",
+  "series": "series-25c-prefix-and-new-board",
   "games": [
-    "CRAF",
-    "MIND",
-    "HANO"
+    "GABA",
+    "TICT"
   ],
   "replay": true,
   "tests": [
-    "tests/sic-symbol-contribution-phase.test.ts",
-    "tests/sic-symbol-contribution-clarity.test.ts",
-    "tests/sic-feedback-trial-clarity.test.ts",
-    "tests/sic-workshop-finding.test.ts",
-    "tests/sic-ordered-support-clarity.test.ts"
+    "tests/sic-pivot-cargo-return.test.ts",
+    "tests/sic-pivot-cargo-single-clarity.test.ts",
+    "tests/sic-observed-line-placement.test.ts",
+    "tests/sic-passage-and-grid-return.test.ts"
   ],
   "focus": {
-    "CRAF": [
+    "GABA": [
       1,
       2,
-      5,
-      9,
-      32,
-      48,
-      91,
-      94,
-      99,
-      104,
-      106
+      356,
+      357,
+      358
     ],
-    "MIND": [
-      1,
-      4,
-      5,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      32,
-      33,
+    "TICT": [
+      19,
       34,
-      35,
-      36,
-      37,
-      72,
-      75,
-      81,
-      87,
-      93
-    ],
-    "HANO": [
-      1,
-      2,
-      6,
-      8,
-      13,
-      14,
-      15,
-      16,
-      17,
-      37,
-      38,
-      39,
       40,
-      41,
-      42,
-      60
+      48,
+      49,
+      58
     ]
   }
 }

@@ -1,3 +1,4 @@
+import { createSicPivotCargo, learnPivotCargoId } from '../src/sic/pivot-cargo.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { measurePivotCargo, pivotCargoFinding } from '../src/sic/pivot-cargo-return.ts';
@@ -73,4 +74,19 @@ test('A guard match cannot replace the two images or an actual split result', ()
     edit(a);
     assert.equal(a.read(),undefined);
   }
+});
+
+test('A move inside a longer prefix reads the immediately preceding pose in after', () => {
+  const a = fixture('move',false);
+  const f = a.choice.facts.forecast;
+  const pose = x => ({ actor:[x,2], cargo:[[[x,3]],[[6,5]]], held:0, delivered:0 });
+  const step = x => ({ input:'ACTION3',intent:'move',subject:0,next:pose(x) });
+  const local = { layout:{ ...f.grid, actorColor:10, freeColors:[7,7] }, at:pose(3), steps:[step(2),step(1),step(0)] };
+  const run = family => family.after({local,actions:local.steps},1,
+    {observation_ref:reference,levels_completed:0}, {observation_ref:returned,levels_completed:0}, a.first,a.second);
+  const check = run(createSicPivotCargo());
+  assert.equal(check.matched,true);
+  assert.equal(check.seal_prefix,false);
+  assert.deepEqual(check.resolutionObservation,a.observed);
+  assert.equal(run(createSicPivotCargo(learnPivotCargoId)).resolutionObservation,undefined);
 });

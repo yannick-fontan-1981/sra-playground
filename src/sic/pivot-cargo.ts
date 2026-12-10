@@ -751,7 +751,12 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
         return { matched: true, seal_prefix: true, reason: 'attachment_distinguishes_touching_loads' };
       }
       const observed = matched ? describeCargoReturn(at, move) : undefined;
-      return { matched, ...(observed ? { observed } : {}), seal_prefix: !matched || index + 1 === proposal.actions.length,
+      // after sees each primitive inside a committed prefix. Only a split
+      // needs record's later, same-command search result.
+      return { matched, ...(observed ? { observed } : {}),
+        ...(matched && family === pivotCargoId ? { resolutionObservation:
+          measurePivotCargo(before.observation_ref, after.observation_ref, local.layout, at, move.next, first, second) } : {}),
+        seal_prefix: !matched || index + 1 === proposal.actions.length,
         reason: matched ? { move: 'cargo_translation_confirmed', attach: 'cargo_attachment_confirmed',
           turn: 'cargo_rotation_confirmed', drop: 'cargo_delivery_confirmed' }[move.intent] : 'cargo_projection_contradicted' };
     },
@@ -825,10 +830,7 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
         refs: matched ? [...local.refs.slice(-5), after.observation_ref] : local.refs };
       delete state.recentSplit;
       const cite = matched && (move.intent !== 'move' || !local.moves);
-      const observation = matched && family === pivotCargoId
-        ? { resolutionObservation: measurePivotCargo(before.observation_ref, after.observation_ref,
-          local.layout, local.at, move.next, first, second) } : {};
-      if (!cite) return { events: [], ...observation };
+      if (!cite) return { events: [] };
       const { layout } = local;
       const controlled = { label: 'Controlled piece', box: tileBox(layout, local.at.actor) };
       const focus = [controlled];
@@ -842,7 +844,7 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
       }
       const animation = observedCompletionFrame(frames, encloseReturnRegions(controlled.box, focus.slice(1).map(site => site.box)),
         frame => witnessed(frame, layout, local.at, move));
-      return { events: [], ...observation, ...(animation ? { resolutionAnimation: { ...animation, comparison: 'tracked_sites', focus } } : {}) };
+      return { events: [], ...(animation ? { resolutionAnimation: { ...animation, comparison: 'tracked_sites', focus } } : {}) };
     },
     state: () => ({ state, witness }),
     restore(value: NativeRecord) {
