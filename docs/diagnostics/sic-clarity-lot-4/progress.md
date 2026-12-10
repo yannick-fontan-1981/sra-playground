@@ -1,5 +1,14 @@
 # SIC clarté — lot 4
 
+## Checkpoint de lecture — priorité et préparation de la série 2
+
+- Dernier résultat natif vérifié : source `6148e78e`, run `48466933820`, checkpoint de preuve `472bf8e45647be2e3b0d292ae653ffc6dd09f850`.
+- GARE : revue ordonnée des 56 actions, 168 champs et 42 triptyques sauvegardée ; note 2,8/5 sur cette source. Les champs restent orange, notamment parce que les relais intermédiaires et certains effets simultanés manquent. La correction spécifique est en cours.
+- GRIL et PIPE : relecture complète effectuée, petites corrections propres aux producteurs préparées ; rejouer depuis L1 sur le prochain gel avant de leur attribuer un résultat.
+- AS66 : préparation de série 2 sur les reçus F déjà conservés, 25 actions / 75 champs relus, L9 intégral et images A147/A161 vérifiées. Note partielle F 1,4/5 ; 75 champs rejetés séparément. Producteurs partagés identiques entre F et le checkpoint, cas/tests remis à l'intégration commune. Aucun nouveau rejeu AS66.
+- Exemple AS66 L9 A147 : l'hérité donne le délai de quinze commandes ; le composé juxtapose l'immobilité actuelle et l'occupation de deux ouvertures «on the same return». Les faits prouvent `afterOccupied=0` et `distance=15`. A161 seul porte `afterOccupied=2` et `distance=1`.
+- Prochaine action exacte : geler ensemble les corrections finales GRIL/GARE/PIPE, lancer leur second rejeu ciblé depuis L1 ; terminer les jugements historiques et poursuivre CN04–CRAF sur les preuves existantes. L'intégration du registre commun reste séparée.
+
 ## Point de reprise — rejeu prioritaire vérifié
 
 - Source native propre : `6148e78ed7574c5b6a00d4ff17d9d289f8783249`.
