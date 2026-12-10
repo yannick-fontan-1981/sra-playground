@@ -189,6 +189,10 @@ function contactResult(receipt:DirectionalReturn, choice:CapturedChoiceRationale
       origin:color(prior),destination:{preposition:'to',term:color(now)},tense:'past'}));
     const adjacent=same(q.goal,forward(old));
     if (!adjacent) {
+      if (q.intent==='release' && now===r.resting && targets.some(p=>same(p,q.goal))) {
+        clauses.push(action('have',{subject:noun('piece',{location:at(q.goal)}),
+          object:noun('appearance',{modifier:'resting'}),tense:'past'}));
+      }
       clauses.push(action('remain',{subject:noun('contact',{with:controlled}),state:'unconfirmed',tense:'past'}));
     } else if (q.intent==='release' && now===r.resting && same(carried(old),q.goal) && !carried(actual)) {
       clauses.push(action('return',{subject:noun('piece'),destination:{preposition:'to',term:noun('appearance',{article:'its',modifier:'resting'})},tense:'past'}));

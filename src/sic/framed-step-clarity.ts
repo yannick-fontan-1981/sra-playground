@@ -59,8 +59,10 @@ export function framedStepChoice(f: FramedChoiceFacts) {
     const a = noun('pattern', { location: xy(sites[0]!) }), b = noun('pattern', { location: xy(sites[1]!) });
     return { why: sentences(action('remain', { subject: noun('control', { of: piece }), state: 'unclear' }),
       action('test', { object: control(f), purpose: action('identify', { object: noun('piece', { modifier: 'moving' }) }) })),
-      expected: sentences(action('compare', { object: pair(a,b) }), check(action('move', { subject: a })),
-        check(action('move', { subject: b }))) };
+      expected: sentences(action('compare', { object: pair(a,b) }),
+        check(relate('or', action('move', { subject: a }), action('move', { subject: b }))),
+        action('measure', { object: noun('displacement', { of: noun('pattern', { modifier: 'moving', article: 'each' }) }),
+          purpose: check(action('stay', { subject: noun('size', { of: noun('step') }), state:'unchanged' })) })) };
   }
   const l = leg(f);
   if (!l || f.band || f.tracking || l.step.wait) return;

@@ -274,7 +274,19 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
       }
       if(!f.held&&route.approach) {
         clauses.push(attachmentApproach(f,route.approach,route.part));
-      }else clauses.push(action('have',{subject:noun('route',{modifier:'selected'}),object:noun('clearance',{of:pair(noun('carrier'),held)})}));
+      } else if (f.held && f.intent==='motion' && f.prediction?.cargo
+        && !same(f.prediction.pose,f.prediction.cargo) && !same(f.pose,f.prediction.pose)
+        && f.held[0]-f.pose[0]===f.prediction.cargo[0]-f.prediction.pose[0]
+        && f.held[1]-f.pose[1]===f.prediction.cargo[1]-f.prediction.pose[1]) {
+        const landing=target('site',f.prediction.pose);
+        // The load can enter the square the carrier is about to vacate.
+        // Requiring both landing sites to be empty now would be incorrect.
+        const follows=same(f.prediction.cargo,f.pose);
+        const advance=action('move',{subject:noun('carrier'),destination:{preposition:'to',term:at(f.prediction.pose)},tense:'should'});
+        const load=action('move',{subject:noun('piece',{modifier:'held'}),destination:{preposition:'to',term:at(f.prediction.cargo)},tense:'can'});
+        clauses.push(follows ? relate('so',advance,load,'comma') : action('require',{subject:noun('move',{modifier:'next'}),
+          object:noun('clearance',{of:pair(landing,target('site',f.prediction.cargo))})}));
+      }
     }
   }else if(f.transfer){
     const route=f.transfer; criterion=route.handoff?'delivery.prepare_shared_handoff':'delivery.transfer_to_receiver';

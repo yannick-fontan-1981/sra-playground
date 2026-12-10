@@ -52,10 +52,12 @@ for(const game of games) {
   const prior=JSON.parse(gunzipSync(readFileSync(root+'/pass-3/'+game+'.json.gz')));
   const previous=JSON.parse(readFileSync(root+'/pass-3/merged/replays.json')).games[game];
   for(const [n,part,k,words] of previous.changes) prior[n-1][part][k][1]=words;
-  const edits=[];
+  const edits=[],addedEvidence=[];
   for(const [i,r] of compact.entries()){
     const prev=prior[i];
-    for(const k of [0,1,2,4,6]) assert.deepEqual(r[k],prev[k],game+' evidence or verdict changed A'+(i+1)+' col '+k);
+    for(const k of [0,1,2,6]) assert.deepEqual(r[k],prev[k],game+' evidence or verdict changed A'+(i+1)+' col '+k);
+    assert.deepEqual(r[4].slice(0,prev[4].length),prev[4],game+' lost or reordered evidence A'+(i+1));
+    if(r[4].length>prev[4].length) addedEvidence.push([i+1,r[4].slice(prev[4].length)]);
     for(const [k,pair] of r[3].entries()){
       assert.equal(pair[0],prev[3][k][0]);
       if(pair[1]!==prev[3][k][1]) edits.push([i+1,k,pair[1]]);
@@ -65,7 +67,7 @@ for(const game of games) {
   const packed=gzipSync(bytes,{level:9});
   writeFileSync(join(out,game+'-comparison.json.gz'),packed);
   console.log('SIC_DELTA '+JSON.stringify({game,levels,changes:differences.length,sha256:createHash('sha256').update(bytes).digest('hex')}));
-  const delta=gzipSync(JSON.stringify({edits,proofs:compact.map(r=>r[5]).join('')}),{level:9});
+  const delta=gzipSync(JSON.stringify({edits,addedEvidence,proofs:compact.map(r=>r[5]).join('')}),{level:9});
   for(const piece of delta.toString('base64').match(/.{1,10000}/g)) console.log('SIC_PATCH '+game+' '+piece);
   focused[game]=sample[game];
 }

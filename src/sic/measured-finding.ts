@@ -17,7 +17,7 @@ import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { NativeResolution } from './native-resolution.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import { isReasoningClause, type Clause } from './reasoning-english.ts';
-import { catalogueFinding, radialFinding } from './catalogue-and-rotation-return.ts';
+import { catalogueFinding, catalogueSubmission, radialFinding } from './catalogue-and-rotation-return.ts';
 import { locatedReturn } from './located-return.ts';
 import { readTurnPostReturn, composeTurnPostReturn } from './arrange-turn-posts-rationale.ts';
 import { readFieldIsolationReturn, composeFieldIsolationReturn } from './field-isolation-clarity.ts';
@@ -120,7 +120,8 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
       : check.family === 'sic_port_pairing' || (check.family === 'sic_connect_pieces_after_observed_motion' && choice.criterion === 'ports.test_local_shape_control') ? boards && portPairingFinding(receipt, choice, won, boards)
       : check.family === 'sic_route_by_measured_extensions' ? boards && extensionFinding(receipt, choice, won, boards)
       : check.family === 'sic_reproduce_cue' ? !won && boards && linkedCueFinding(receipt, choice, boards)
-      : check.family === 'sic_catalogue_comparison' ? !won && (catalogueFinding(receipt, choice)
+      : check.family === 'sic_catalogue_comparison' ? won ? boards && catalogueSubmission(receipt, choice, boards.before)
+        : (catalogueFinding(receipt, choice)
         ?? (boards && (markedCardFinding(receipt,choice,boards.before,boards.after)
           ?? selectorFinding(receipt,choice,boards.before,boards.after))))
       : check.family === 'sic_radial_connection' ? boards && radialFinding(receipt, choice, won, boards)

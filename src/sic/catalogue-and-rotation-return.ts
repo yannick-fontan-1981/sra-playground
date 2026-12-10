@@ -1,10 +1,11 @@
 import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { readSlottedCatalogue } from './catalogue-slots.ts';
 import { radialOpenings } from './choice-radial-rationale.ts';
 import { radialExplanationReturn, type RadialExplanationScene } from './radial-explanation-return.ts';
 import { measureRadialPorts } from '../logos-engine/v6-radial-port-observation.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import { action, count, noun, pair, reference, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
+import { action, count, noun, pair, reference, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
 
 type Boards = { readonly before: NativeRows; readonly after: NativeRows; readonly frames?: readonly NativeRows[] };
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -12,6 +13,29 @@ const point = (v: unknown): v is NativePoint => Array.isArray(v) && v.length ===
   && v.every(n => Number.isInteger(n) && n >= 0 && n < 64);
 const pixel = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
 type Subject = { palette: number; origin: NativePoint; options: { above: number; card: number }[] };
+
+/** An official level boundary records a click, not a mark on an unseen card.
+ * Read the last display from the submission board, never from the next level. */
+export function catalogueSubmission(r: DirectionalReturn, choice: CapturedChoiceRationale, before: NativeRows): Clause | undefined {
+  const c = r.nativeCheck, f = c?.observationFacts, pos = r.clickPosition;
+  if (!c || !f || c.matched !== true || c.reason !== 'official_boundary' || r.command !== 6 || !point(pos)
+    || choice.criterion !== 'catalogue.joint.submit_unique_card' || f.mode !== 'joint' || f.strategy !== 'submit'
+    || f.schema !== 'sic.catalogue-return.v1' || f.beforeRef !== choice.capturedAt.observationRef
+    || f.afterRef !== c.observationRef || f.officialProgress !== true || f.comparison !== 'official_boundary'
+    || f.physicalAcceptance !== 'not_inferred_from_progress' || f.afterCandidates !== null) return;
+  const q = choice.facts.choice as { action: unknown; card: number; palette: number; kind: string };
+  const scene = readSlottedCatalogue(before);
+  const prior = choice.facts.subjects as Subject[];
+  if (!q || q.kind !== 'submit' || !scene || scene.palette !== q.palette || scene.selectedCard !== null
+    || f.submittedCard !== q.card || f.palette !== q.palette || !same(pos,scene.cards[q.card]?.point)
+    || !same(q.action,f.command) || !same(f.command,{ action_ref:'ACTION6', data:{ x:pos[0], y:pos[1] } })
+    || !Array.isArray(prior) || !same(f.beforeCandidates,prior.map(({palette,origin,options})=>({palette,origin,options})))) return;
+  const options = prior.find(p=>p.palette === q.palette)?.options;
+  if (options?.length !== 1 || options[0]!.card !== q.card) return;
+  const card = noun('card', { rankFromLeft:q.card+1, ink:q.palette, contrast:true, location:pixel(pos) });
+  return sentences(action('select', { subject:such('SIC'), object:card, tense:'past' }),
+    action('complete', { subject:such('SIC'), object:reference('level', r.fromLevel), tense:'past' }));
+}
 
 /** Distinguish the first translation from any later gain in discrimination.
  * Use the retained candidates on each side, never the projected gain. */
@@ -33,9 +57,14 @@ export function catalogueFinding(r: DirectionalReturn, choice: CapturedChoiceRat
     const eliminated=a.length-b.length;
     const keep=b.length===1 ? noun('card',{rankFromLeft:b[0]+1,ink,contrast:true,location:pixel(display.cards[b[0]]!.point)})
       : {...count('card',b.length),ink,contrast:true as const};
+    const exposed=f.exposedBackgrounds;
+    const fresh=Array.isArray(exposed) && exposed.length===1 && Number.isSafeInteger(exposed[0])
+      && exposed[0]!==ink && f.backgroundsAfter.includes(exposed[0]);
+    const background=noun('background',{modifier:fresh?'exposed':'measured'});
     return sentences(
-      ...(eliminated?[action('exclude',{subject:pair(noun('shape',{ink,contrast:true,modifier:'visible'}),noun('background',{modifier:'exposed'})),
-        object:count('card',eliminated),tense:'past'})]:[]),
+      ...(fresh?[action('expose',{subject:noun('shift'),object:noun('background',{ink:exposed[0],contrast:true}),tense:'past'})]:[]),
+      action('exclude',{subject:pair(noun('shape',{ink,contrast:true,modifier:'visible'}),background),
+        object:eliminated?count('card',eliminated):noun('card',{article:'no',plural:true}),tense:'past'}),
       b.length===1?action('remain',{subject:keep,object:noun('match',{modifier:'unique'})}):action('fit',{subject:keep,object:noun('view',{modifier:'new'})}));
   }
   if (!c || !f || choice.criterion !== 'catalogue.joint.test_projected_shift'
@@ -51,7 +80,7 @@ export function catalogueFinding(r: DirectionalReturn, choice: CapturedChoiceRat
   const i = a.findIndex(y => y.palette === q.palette), from = a[i]?.origin, to = b[i]?.origin;
   if (!point(from) || !point(to) || same(from, to) || from[1] !== to[1] || Math.abs(to[0] - from[0]) !== f.measuredStepAfter) return;
   let removed = 0;
-  const affected: Clause[] = [];
+  const affected: Term[] = [];
   for (const [j, before] of a.entries()) {
     const after = b[j]!;
     if (before.palette !== after.palette || (i !== j && !same(before.origin, after.origin))
@@ -60,10 +89,9 @@ export function catalogueFinding(r: DirectionalReturn, choice: CapturedChoiceRat
         && (old.above | option.above) === option.above && old.card === option.card))) return;
     // The occlusion mask can gain bits when a new overlap becomes visible.
     const lost = before.options.length - after.options.length;
-    if (new Set(after.options.map(o=>o.card)).size !== after.options.length) return;
-    if (lost) affected.push(action('exclude',{subject:noun('view',{modifier:'new'}),
-      object:count('arrangement',lost,undefined,'possible'),
-      destination:{preposition:'for',term:noun('shape',{ink:before.palette,contrast:true})},tense:'past'}));
+    if (new Set(after.options.map(o=>o.card)).size !== after.options.length
+      || new Set(before.options.map(o=>o.card)).size !== before.options.length) return;
+    if (lost) affected.push({ ...count('card',lost), ink:before.palette, contrast:true });
     removed += lost;
   }
   const horizon = (choice.facts.projection as {shifts:number} | null)?.shifts;
@@ -76,7 +104,9 @@ export function catalogueFinding(r: DirectionalReturn, choice: CapturedChoiceRat
       object:count('pixel',Math.abs(shift)),destination:{preposition:'toward',term:noun('edge',{
         modifier:shift>0?'rightmost':'leftmost',of:noun('field')})},tense:'past'}),
     action('stay', { subject: noun('shape', { modifier: 'other', plural: true }), manner: 'in place', tense: 'past' }),
-    ...(removed ? affected : [action('fit',{subject:noun('arrangement',{modifier:'all',plural:true}),
+    ...(affected.length>1 ? [action('exclude',{subject:noun('shift'),object:count('arrangement',removed,undefined,'possible'),
+      destination:{preposition:'for',term:count('shape',affected.length)},tense:'past'})] : []),
+    ...(removed ? [action('exclude',{subject:noun('view',{modifier:'new'}),object:termList(...affected),tense:'past'})] : [action('fit',{subject:noun('arrangement',{modifier:'all',plural:true}),
       object:noun('view',{modifier:'new'}),tense:'past'}),...pending]));
 }
 
