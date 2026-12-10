@@ -99,7 +99,7 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
       if (facts.slots) {
         why.push(action('mark', { subject: n('border', 'paired'), object: c('opening', facts.slots, 'candidate') }));
         if (facts.openings?.length) why.push(action('include', { subject: noun('opening', { modifier: 'candidate', plural: true }),
-          object: termList(...facts.openings.slice(0, 3).map(box => noun('opening', { location: center(box) }))) }));
+          object: termList(...facts.openings.slice(0, 3).map(center)) }));
         why.push(action('remain', { subject: noun('role', { of: noun('opening', { article: 'these', plural: true }) }), state: 'unknown' }));
       } else why.push(action('change', { subject: n('obstacle'), object: noun('stop', { of: piece }), tense: 'may' }));
       if (control?.depth && probe) why.push(action('repeat', { subject: direction, object: n('transition', 'observed'),
@@ -112,10 +112,10 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
       if (facts.revised) why.push(action('repeat', { subject: n('return', 'earlier'), object: n('arrangement', 'known'), tense: 'past' }));
       expected = control?.depth
         ? check(action('repeat', { subject: direction, object: n('arrangement', 'known') }))
-        : facts.slots ? check(relate('or', relate('or',
+        : facts.slots ? action('use', { object: direction, purpose: check(relate('or', relate('or',
           action('cross', { subject: piece, destination: { preposition: 'through', term: opening } }),
           action('stop', { subject: piece, destination: { preposition: 'in', term: opening } })),
-          action('stay', { subject: piece, destination: { preposition: 'outside', term: opening } })))
+          action('stay', { subject: piece, destination: { preposition: 'outside', term: opening } }))) })
           : action('compare', { object: noun('stop', { of: piece }), destination: { preposition: 'with', term: noun('position', { of: n('obstacle') }) } });
     }
     return choiceRationale('cavity-access.measured-stop-or-contrasting-control.v1', sentences(...why),

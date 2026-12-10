@@ -81,6 +81,7 @@ const nouns = {
 } as const;
 
 const verbs = {
+  search: ['search', 'searches', 'searched'],
   flash: ['flash', 'flashes', 'flashed'], consume: ['consume','consumes','consumed'],
   convert: ['convert','converts','converted'], favor: ['favor', 'favors', 'favored'],
   roundDown: ['round down', 'rounds down', 'rounded down'],
@@ -174,7 +175,7 @@ const nounPlurals: Partial<Record<keyof typeof nouns, string>> = {
 const pluralNoun = (head: keyof typeof nouns) => nounPlurals[head] ?? nouns[head] + 's';
 
 type Noun = keyof typeof nouns;
-type Modifier = 'post-click' | 'same-sized' | 'ready' | 'cooling' | 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower right' | 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'marked' | 'matching' | 'movable'
+type Modifier = 'last untested' | 'post-click' | 'same-sized' | 'ready' | 'cooling' | 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower right' | 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'marked' | 'matching' | 'movable'
   | 'nearby' | 'open' | 'paired' | 'planned' | 'repeated' | 'reserved' | 'selected' | 'visible' | 'highlighted'
   | 'both' | 'all' | 'upper-right' | 'verified' | 'earlier' | 'lost' | 'preparatory' | 'new' | 'unmeasured' | 'first' | 'projected'
   | 'available' | 'compatible' | 'connected' | 'distinctive' | 'empty' | 'filled' | 'fitted' | 'intermediate'
@@ -309,6 +310,23 @@ export function renderClause(clause: Clause, palette: readonly string[] = [], de
     return `${renderTerm(clause.left, palette, describeInk)} ${relation} ${renderTerm(clause.right, palette, describeInk)}`;
   }
   if (clause.kind === 'test') return `check ${clause.certainty} ${renderClause(clause.prediction, palette, describeInk)}`;
+  // Coordinate three alternative paths of one subject relative to the
+  // same singular landmark. Never elide a different landmark or actor.
+  if (clause.kind === 'link' && clause.relation === 'or' && clause.lead.kind === 'link'
+      && clause.lead.relation === 'or' && !clause.punctuation && !clause.lead.punctuation) {
+    const parts = [clause.lead.lead, clause.lead.follow, clause.follow];
+    if (parts.every((c): c is Action => c.kind === 'action' && !!c.subject && !!c.destination
+        && Object.keys(c).every(k => ['kind', 'subject', 'verb', 'destination'].includes(k)))) {
+      const first = parts[0]!, place = first.destination!.term;
+      if (place.kind === 'noun' && !place.plural && !plural(place) && parts.every(c =>
+          JSON.stringify(c.subject) === JSON.stringify(first.subject)
+          && JSON.stringify(c.destination!.term) === JSON.stringify(place))) {
+        const tail = parts.slice(1).map(c => verbs[c.verb][plural(c.subject) ? 0 : 1]
+          + ' ' + c.destination!.preposition + ' it');
+        return [renderClause(first, palette, describeInk), tail[0], 'or ' + tail[1]].join(', ');
+      }
+    }
+  }
   if (clause.kind === 'link') return `${renderClause(clause.lead, palette, describeInk)}${clause.punctuation === 'comma' ? ',' : clause.punctuation === 'semicolon' ? ';' : ''} ${clause.relation} ${renderClause(clause.follow, palette, describeInk)}`;
   const { subject, object, origin, destination, tense, negative, state, manner, instrument, location, extent, along, purpose, content } = clause;
   const [base, singular, past] = verbs[clause.verb];

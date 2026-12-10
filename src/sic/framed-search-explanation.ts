@@ -19,7 +19,11 @@ const contains = (outer: NativeBox, inner: NativeBox) => inner[0] >= outer[0] &&
 
 export function framedSearchExplanation(facts: StableViewFacts & { point?: readonly [number, number] }, evidence: readonly string[]) {
   const selected = input(Number(facts.command.slice(6))), clauses: Clause[] = [];
-  clauses.push(action('match', { subject: count('window', facts.window ? 1 : 0, facts.examined), object: sample(facts) }));
+  const anchored = box(facts.reference) && facts.reference[2] - facts.reference[0] - 1 === facts.width
+    && facts.reference[3] - facts.reference[1] - 1 === facts.height;
+  const anchor = anchored ? pixel(inside(facts.reference)) : undefined;
+  clauses.push(action('match', { subject: count('window', facts.window ? 1 : 0, facts.examined), object: facts.window ? sample(facts) : noun('sample', { modifier: 'reference', location: anchor,
+    of: pair(count('pixel', facts.width, undefined, 'horizontal'), count('pixel', facts.height, undefined, 'vertical')) }) }));
   if (facts.window) {
     const p = facts.point;
     if (p && (facts.command !== 'ACTION6' || !integer(p[0]) || !integer(p[1])
@@ -30,10 +34,15 @@ export function framedSearchExplanation(facts: StableViewFacts & { point?: reado
   } else {
     if (facts.repeat) clauses.push(relate('while', action('change', { subject: selected, object: noun('view', { modifier: 'larger' }), tense: 'past' }),
       action('remain', { subject: sample(), state: 'unchanged', tense: 'past' })));
-    else clauses.push(action('rank', { subject: selected, state: 'first',
+    else if (facts.options.length > 1 && facts.options[0] === facts.command
+      && facts.options.every(c => /^ACTION[1-4]$/.test(c))) {
+      clauses.push(action('rank', { subject: noun('testOrder'), object: selected, state: 'first',
+        destination: { preposition: 'among', term: count('direction', facts.options.length, undefined, 'untried') } }));
+    } else clauses.push(action('rank', { subject: selected, state: 'first',
       destination: { preposition: 'among', term: count('direction', facts.options.length, undefined, 'untried') } }));
-    clauses.push(action('reveal', { subject: selected, object: noun('view', { modifier: 'new', article: 'a' }), tense: 'may',
-      purpose: action('find', { object: noun('match', { modifier: 'exact', article: 'a', of: sample() }) }) }));
+    clauses.push(action(facts.repeat ? 'repeat' : 'test', { object: selected, purpose: action('search', {
+      object: noun('view', { modifier: 'new', article: 'a' }),
+      destination: { preposition: 'for', term: noun('match', { modifier: 'exact', article: 'a' }) } }) }));
   }
   const misses = facts.checked.filter(view => view.matches === 0).length;
   if (misses > 1 && facts.checked.every(view => evidence.includes(view.ref)) && new Set(facts.checked.map(view => view.key)).size === facts.checked.length) clauses.push(action('contain', { subject: count('view', misses, undefined, 'searched'),
@@ -43,8 +52,10 @@ export function framedSearchExplanation(facts: StableViewFacts & { point?: reado
       destination: { preposition: 'after', term: noun('click', facts.point ? { location: site(facts.point[0] + 1, facts.point[1] + 1, 'pixel') } : {}) } }))
     : sentences(check(relate('while', action('change', { subject: noun('view', { modifier: 'larger' }) }),
       action('remain', { subject: sample(), state: 'unchanged' }))),
-    action('compare', { object: noun('view', { modifier: 'returned' }), destination: { preposition: 'with', term: sample() },
-      purpose: action('find', { object: noun('match', { modifier: 'exact' }) }) }));
+    relate('if', action('compare', { object: noun('window', { article: 'each' }),
+      destination: { preposition: 'with', term: noun('sample', { modifier: 'reference', location: anchor }) },
+      purpose: action('find', { object: noun('match', { article: 'a', modifier: 'exact' }) }) }),
+      action('change', { subject: noun('view') })));
   return choiceRationale(facts.window ? 'view.submit_only_exact_window' : facts.repeat ? 'view.repeat_sample_preserving_change'
     : 'view.test_first_untried_direction', sentences(...clauses), { ...facts }, evidence, { expected });
 }

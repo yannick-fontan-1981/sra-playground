@@ -131,14 +131,32 @@ export function coupledClarityRationale(f: CoupledClarityFacts, evidence: readon
   if (f.kind === 'probe') {
     criterion = 'measure_direction';
     if (s.matchingAppearance) clauses.push(action('share', { subject: both, object: noun('appearance', { modifier: 'same' }) }));
-    clauses.push(action('lack', { subject: input(Number(f.input.slice(6))), object: noun('comparison', { article: 'a', modifier: 'recorded' }) }));
-    clauses.push(action('rank', { subject: input(Number(f.input.slice(6))), state: 'first', destination: { preposition: 'in',
-      term: noun('order', { of: termList(...(f.untested ?? []).map(command => input(Number(command.slice(6))))) }) } }),
-    action('test', { object: input(Number(f.input.slice(6))), purpose: action('measure', { object: noun('displacement', { of: both }),
-      purpose: action('predict', { object: noun('meeting') }) }) }));
-    checks.push(check(action('move', { subject: piece(0) })), check(action('move', { subject: piece(1) })),
-      action('measure', { object: noun('displacement', { of: both }) }),
-      action('compare', { object: noun('direction', { of: piece(0) }), destination: { preposition: 'with', term: noun('direction', { of: piece(1) }) } }));
+    const selected = input(Number(f.input.slice(6)));
+    const last = f.untested?.length === 1 && f.untested[0] === f.input;
+    if (last) {
+      const prior = Array.isArray(f.samples) ? f.samples.at(-1) : undefined;
+      const still = (d: unknown) => Array.isArray(d) && d.length === 2 && d.every(v => v === 0);
+      if (prior && /^ACTION[1-4]$/.test(prior.input) && prior.input !== f.input
+        && still(prior.first) && still(prior.second) && evidence.length) {
+        clauses.push(action('stay', { subject: noun('piece', { modifier: 'both' }), manner: 'in place', tense: 'past',
+          destination: { preposition: 'after', term: input(Number(prior.input.slice(6))) } }));
+      }
+      clauses.push(action('be', { subject: selected, object: noun('direction', { modifier: 'last untested' }) }),
+        action('compare', { object: noun('movement', { of: noun('piece', { article: 'each' }) }), destination: { preposition: 'after', term: selected },
+          purpose: action('predict', { object: noun('meeting') }) }));
+      checks.push(check(action('move', { subject: piece(0) })), check(action('move', { subject: piece(1) })),
+        action('compare', { object: pair(noun('distance'), noun('direction')),
+          destination: { preposition: 'for', term: noun('piece', { article: 'each' }) } }));
+    } else {
+      clauses.push(action('lack', { subject: input(Number(f.input.slice(6))), object: noun('comparison', { article: 'a', modifier: 'recorded' }) }));
+      clauses.push(action('rank', { subject: input(Number(f.input.slice(6))), state: 'first', destination: { preposition: 'in',
+        term: noun('order', { of: termList(...(f.untested ?? []).map(command => input(Number(command.slice(6))))) }) } }),
+      action('test', { object: input(Number(f.input.slice(6))), purpose: action('measure', { object: noun('displacement', { of: both }),
+        purpose: action('predict', { object: noun('meeting') }) }) }));
+      checks.push(check(action('move', { subject: piece(0) })), check(action('move', { subject: piece(1) })),
+        action('measure', { object: noun('displacement', { of: both }) }),
+        action('compare', { object: noun('direction', { of: piece(0) }), destination: { preposition: 'with', term: noun('direction', { of: piece(1) }) } }));
+    }
     if (f.field) checks.push(check(action('change', { subject: noun('occupancy', { of: noun('plate', { modifier: 'marked' }) }),
       object: noun('passage', { modifier: 'matching' }) })));
   } else if (f.select === 'obstacle' && obstacle) {
