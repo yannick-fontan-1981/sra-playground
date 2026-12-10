@@ -17,3 +17,9 @@ Le rejeu précédent est la dernière série archivée du même jeu avant la sou
 | WEAV | [08](series-08-manifest.json) | 6 | 199 | 60,71 | 85,01 (e88dfd) | 65,89 | L6 · 63,09 % |
 
 Les issues, parcours, actions, récupérations et budgets correspondent à F sur ces sources. Les chronologies gardent les empreintes des états publics. Les 199 gestes de WEAV et les 235 images concordent avec la série 07. La durée à elle seule ne prouve aucune continuité. Les reçus de continuité ont leur propre [contrat](verify-continuity.py).
+
+## Coût isolé du contrôle de contact
+
+Sur SS01, le passage de 14 à 16 représente 0,26 s de plus sur deux rejeux, chacun sur son runner. Le [test de composition](measure-contact-checks.mjs) reprend les 284 décisions concernées et exige exactement les mêmes 34 096 caractères anglais que l’archive. En local sous Node 24.22.3, après échauffement, la médiane des 101 séries de 284 phrases est de 0,54 ms et le 95e centile de 0,78 ms. Les contrôles de faits et le rendu de la phrase sont chronométrés ensemble.
+
+Ce temps exclut la recherche d’un trajet, le jeu, l’enregistrement des preuves et l’affichage. Il ne mesure pas le surcoût total de SIC et ne permet pas d’attribuer la différence avec F à une cause précise. Pour refaire ce contrôle, lancer `node docs/diagnostics/sic-clarity-lot-3/measure-contact-checks.mjs` sur la source du lot contenant les reçus de 16.

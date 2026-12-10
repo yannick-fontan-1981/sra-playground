@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import hashlib, json, subprocess, sys, zipfile
 
 root = Path(__file__).resolve().parent
-evidence = root / ('continuity-' + (sys.argv[1] if len(sys.argv)>1 else '15'))
+evidence = root / ('continuity-' + (sys.argv[1] if len(sys.argv)>1 else '16'))
 manifest = json.loads((evidence/'index.json').read_bytes())
 sha, run = manifest['source'], str(manifest['run'])
 files, codes, actors = [], [], set()
@@ -47,3 +47,32 @@ with TemporaryDirectory() as tmp:
     assert actors=={'SS08','SS09'} and len(set(files))==26 and len(set(codes))==27
     subprocess.run(['npm','run','test:sic-continuity','--',*sorted(files)],cwd=root.parents[2],check=True)
 print(f'{len(codes)} games, {levels} levels, {actions} actions. Additional SS08 and SS09, 16 levels, {actor_actions} actions.')
+
+if evidence.name=='continuity-16':
+    # Validate both cohorts independently before comparing level-by-level execution.
+    def measures(base):
+        prior = json.loads((base/'index.json').read_bytes())
+        comparisons = []
+        for record in prior['artifacts']:
+            src = base/(str(record['id'])+'.zip')
+            assert h(src.read_bytes())==record['sha256']
+            with zipfile.ZipFile(src) as z:
+                if 'result.jsonl' in z.namelist():
+                    continue
+                path, = [f for f in z.namelist() if f.endswith('.jsonl')]
+                comparisons.extend(json.loads(line) for line in z.read(path).splitlines())
+        assert len(comparisons)==27
+        js = '''
+          import { checkRun } from './scripts/verify-sic-continuity.mjs';
+          import { readFileSync } from 'node:fs';
+          const list=JSON.parse(readFileSync(0,'utf8')).flatMap(checkRun);
+          console.log(JSON.stringify(list));
+        '''
+        return json.loads(subprocess.check_output(['node','--input-type=module','-e',js],
+            input=json.dumps(sorted(comparisons,key=lambda r:r['code'])).encode(),cwd=root.parents[2]))
+    old, current = measures(root/'continuity-15'), measures(evidence)
+    assert len(old)==len(current)==175
+    differences = [(x['game'],x['level']) for x,y in zip(old,current) if x!=y]
+    print('Changed continuity measures',differences)
+    print('Continued actions',sum(x['continued'] for x in current),'series',sum(x['series'] for x in current))
+    assert not differences

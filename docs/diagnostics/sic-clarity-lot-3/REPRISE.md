@@ -1,5 +1,44 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre 2026 · Point de reprise après la série 16
+
+**Dernière tête distante contrôlée** `63954bc6d1b0447848db3c8bd8ede6a60436bc95`. Branche `codex/sic-clarity-lot-3`. Le [gel de la série 16](https://github.com/yannick-fontan-1981/sra-playground/commit/a6e4699b0bd7ed13505ced1e79e56fa6dedc643a) est la dernière source exécutée. Les dossiers src, scripts et tests sont identiques entre ce gel et la tête de revue. Le déclencheur temporaire a été retiré. Les workflows sont inchangés par rapport à la tête de départ `d9e32a7a`. Main reste à `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65`. Aucune fusion ni publication du site par le lot.
+
+[Neuf enchaînements anglais comparés](LECTURE.md) · [Notes et périmètres des 21 jeux](SCORES.md) · [Temps et plafonds](PERFORMANCE.md) · [Propositions à périmètre constant](review-progress.json) · [Coordination des changements partagés](COMMON-INTEGRATION.md)
+
+| Périmètre | Gestes | Why | Check | Observed | Propositions | Hérités conservés |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 03–07 initial | 577 | 194 | 283 | 2 | 479 | 1 252 |
+| Mêmes gestes après 16 | 577 | 235 | 432 | 243 | 910 | 821 |
+| 03–16, une seule revue par jeu | 1 570 | 323 | 1 141 | 399 | 1 863 | 2 847 |
+
+Les 58 propositions initiales de LF52, AMZE et KA59 et les dix de CAVA 02b sont séparées. Aucun nouveau champ admis en blanc. Notes du dernier rejeu intégral de TN36, SS05 et SS01 respectivement 3,8, 3,0 et 3,1 sur 5. Autres notes des jeux repris, WEAV 4,4, SYME 4,6, POLA 3,7, SMLP 4,4, SU15 3,4 et STCK 3,5. Chacune reste liée à sa portée et à sa propre source.
+
+- [Lecture 48617406350](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48617406350), [artefact 16439995666](series-16-manifest.json). TypeScript, 130 tests et les contrôles de référence réussissent. Les 125 tests locaux passent. Les deux tentatives TypeScript locales de l’assemblage final ont été interrompues par la limite mémoire. Les 975 gestes et leurs 2 173 images sont vérifiés. Les 604 nouveaux Check donnent 580 propositions et 24 réserves.
+- [Continuité 48617406236](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48617406236), [28 artefacts et horodatages](continuity-16/index.json). Les 30 jobs ont réussi. Le contrat a aussi été exécuté localement sur ces mêmes pièces. Sur les 175 niveaux des 27 jeux protégés, les 8 551 gestes comprennent 4 945 gestes en continuation, avec 866 séries. Les mesures de chaque niveau, y compris les séquences physiques, sont identiques à celles de 15. SS08 et SS09 ajoutent 16 niveaux et 1 202 gestes hors de ces comptes.
+- Du premier début de job à la fin du dernier contrôle, 1 113,42 s. Les étapes de rejeu des 26 cohortes totalisent 2 778,94 s, avec un pic de huit. Avec les deux campagnes supplémentaires et leurs vérifications, 3 197,87 s et un pic de dix. Le maximum de temps actif par niveau des neuf jeux repris est de 63,09 % du plafond, sur WEAV L6. Les différences de vitesse restent à mesurer sur des machines comparables.
+
+### Première tâche de la prochaine série
+
+Partir des paquets `series-16-SS01-*.json.gz` avant tout rejeu. À A41 et A56, produire séparément le centre mesuré de la pièce contrôlée, le centre de la case prévue et la position de l’objet resté en place. Contrôler un centre hors case et une silhouette partielle à A376. À A434 distinguer le changement de sélection, puis suivre aux A438–440 les deux destinations et la troisième pièce fixe. Reprendre ensuite SS05 A90 puis A139–140. Les deux jeux réunissent 1 894 des 2 847 champs hérités, dont 814 Observed qui ont déjà un texte candidat. Le contraste essentiel est la différence entre les positions prévues et les positions constatées dans les images.
+
+Rapprocher avec les lots 4 et 5 les deux points d’appel du producteur de contact et le pluriel de switch avant l’admission commune. Le nouveau rejeu de CASC reste à faire par la coordination. La [variante TN36](tn36-plain-runs.md) a seulement été testée en isolation sur les reçus antérieurs. Les clics de nuancier WEAV A76 et A175 et les pauses SMLP A34 restent ouverts. Le site et le rendu navigateur du registre commun n’ont pas été qualifiés ici.
+
+### Refaire les contrôles sans relancer les jeux
+
+```bash
+d=docs/diagnostics/sic-clarity-lot-3
+node "$d/verify-series.mjs"
+node scripts/validate-sic-clarity-lot-3-admissions.mjs
+node "$d/review-progress.mjs" | diff -u "$d/review-progress.json" -
+python3 "$d/verify-repairs-10.py" 13
+python3 "$d/verify-checks-16.py"
+python3 "$d/verify-continuity.py" 16
+npm run typecheck
+```
+
+Le script de continuité reconstruit les fichiers vérifiés, exécute `npm run test:sic-continuity` et compare les mesures du contrat des séries 15 et 16.
+
 ## 10 décembre · Revue des 975 gestes de la série 16
 
 Dernière tête contrôlée `30b58b3f450bcba95b38da1e63cef1925c74672c`. La [série 16](series-16-manifest.json) a été jouée sur `a6e4699b0bd7ed13505ced1e79e56fa6dedc643a`, [run 48617406350](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48617406350), artefact 16439995666. Les 23 niveaux depuis L1, 975 commandes, 2 173 images de retour et le reset de SS01 correspondent à la référence. Durées murales des trois rejeux cumulées, 205,463 s avec un seul jeu à la fois. TypeScript global et les 130 tests du run passent, comme les 125 tests locaux. Les deux essais TypeScript locaux de l’assemblage complet ont été interrompus par manque de mémoire.
