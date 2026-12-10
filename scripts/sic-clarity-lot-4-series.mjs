@@ -80,6 +80,14 @@ if(request.replay&&typed&&tested) {
       beforeSha256:digest(JSON.stringify(row.publicBefore)),afterSha256:digest(JSON.stringify(row.publicAfter)),
       palette,publicBefore:row.publicBefore,publicAfter:row.publicAfter};
     if(!proofRows.has(game))proofRows.set(game,[]);proofRows.get(game).push(proof);
+    if(request.focus?.[game]?.includes(row.sequence)) {
+      const file=join(output,game+'-L'+row.level+'-A'+row.sequence+'.png');
+      const frames=[row.publicBefore.frame,...(row.publicAfter.frames?.length?[row.publicAfter.frames[0]]:[]),row.publicAfter.frame];
+      const data=execFileSync('python3',['scripts/sic-clarity-lot-4-images.py',file],
+        {input:JSON.stringify({palette,frames}),encoding:'utf8'}).trim();
+      console.log('SIC_IMAGE '+JSON.stringify({game,level:row.level,sequence:row.sequence,
+        panels:frames.length===3?['before','first returned frame','settled return']:['before','settled return'],mimeType:'image/png',data}));
+    }
     const c=counts[game]??={actions:0,reason:0,expectation:0,result:0};c.actions++;
     for(const field of ['reason','expectation','result'])c[field]+=Number(Boolean(composed[field]));
     console.log('SIC_REVIEW_ROW '+JSON.stringify({game,level:row.level,sequence:row.sequence,command:row.command,family:row.family,
