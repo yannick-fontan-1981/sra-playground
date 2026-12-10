@@ -24,3 +24,7 @@ Branche `codex/sic-clarity-lot-4`, issue du main de la PR #318 `966661d1a2537918
 [Série 12](series-12/README.md) sur `0cbd3acde3adbd5c27c9aea7407f348d7f6c3b32`, 521 actions et 20 niveaux, 26 tests et quatre contrôles F au vert. SC25 retrouve l'autre encoche en (5,45), S5I5 distingue un demi-tour d'un quart de tour et PORT sépare la paire mesurée de l'hypothèse inverse. Les décomptes de l'index restent ceux du palier 11 en attendant les matrices.
 
 **Prochaine action** — reprendre S5I5 L7 A214, où le Check propose (13,−5), puis WA30 A174 et A570, pour localiser le contrôle de repos sans inventer de changement de couleur. Vérifier en parallèle les quatre revues F communes sans rejeu.
+
+## Gel suivant
+
+Série 13 réservée à la revue sur reçus F, sans nouveau passage. La série 14 soumet les corrections S5I5 / WA30. Prochaine action exacte, lire le reçu L1 sur le SHA du push, vérifier en priorité A214 et A249 de S5I5 sur les pixels visibles puis A174, A327, A452 et A570 de WA30. Garder séparées la position de la pièce à la sélection et la future prise au point de relais.

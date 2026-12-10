@@ -3,6 +3,7 @@ import type { DeliveryChoiceFacts as BaseFacts } from './choice-delivery-rationa
 import { action, check, compareTerms, count, input, noun, pair, sentences, site, termList, type Clause, type Term } from './reasoning-english.ts';
 type Cell=readonly [number,number];
 export type DeliveryChoiceFacts=BaseFacts & { currentPartInk?:number; partExpectation?:'projected'|'unchanged'; withdrawnContact?:Cell;
+  revisionDetail?: { kind: 'rest_check'; site: Cell } | { kind: 'unconfirmed_carrier' | 'unexpected_border' };
   transfer?:NonNullable<BaseFacts['transfer']> & { receivingContact?:Cell } };
 const at=(cell:Cell)=>site(cell[0]+1,cell[1]+1);
 const cmd=(value:string)=>input(Number(value.replace('ACTION','')));
@@ -22,12 +23,43 @@ function partRevisions(value:unknown):readonly PartRevision[]|undefined {
   const cells=value.map(item=>item[0].join(','));
   return new Set(cells).size===cells.length?value as unknown as readonly PartRevision[]:undefined;
 }
+const locatedCell = (p: unknown): p is Cell => Array.isArray(p) && p.length === 2
+  && p.every(n => Number.isSafeInteger(n) && n >= 0);
 function revisionClauses(f:DeliveryChoiceFacts,evidence:readonly string[]):Clause[] {
   const revision=f.revision!;
   const fallback=action('contradict',{subject:noun('return',{modifier:'earlier'}),object:noun(
     revision.cause==='facing'?'orientation':revision.cause==='cargo'?'attachment':revision.cause==='parts'?'placement':'landing',
     {modifier:'projected'}),tense:'past'});
-  if(revision.cause!=='parts'||!evidence.includes(revision.observationRef))return [fallback];
+  if(!evidence.includes(revision.observationRef))return [fallback];
+  const returned=noun('return',{of:noun('action',{modifier:'earlier',evidenceActionRef:revision.observationRef})});
+  const detail=f.revisionDetail;
+  if(f.index===0 && evidence[0]===revision.observationRef) {
+    const { expected: from, actual: to }=revision;
+    // A failed contact check can retain two equal border inks. No colour
+    // change or causal attribution follows from those scalars alone.
+    if(revision.cause==='parts' && detail?.kind==='rest_check' && locatedCell(detail.site)
+      && typeof from==='number' && Number.isSafeInteger(from) && from>=0
+      && (to===null || typeof to==='number' && Number.isSafeInteger(to) && to>=0)) {
+      return [action('confirm',{subject:returned,negative:true,tense:'past',
+        content:action('return',{subject:target('piece',detail.site),tense:'past',
+          destination:{preposition:'to',term:noun('appearance',{article:'its',modifier:'resting'})}})})];
+    }
+    if(locatedCell(from) && locatedCell(to) && !same(from,to)) {
+      if(revision.cause==='carrier_position' && !detail) {
+        const other=(p:Cell)=>noun('carrier',{modifier:'other',location:at(p)});
+        return [action('expect',{subject:noun('route',{modifier:'earlier'}),object:other(from),tense:'past'}),
+          action('show',{subject:returned,object:other(to),tense:'past'})];
+      }
+      if(revision.cause==='parts' && detail?.kind==='unconfirmed_carrier') {
+        // Two observations do not prove that the same part was transported.
+        return [action('show',{subject:returned,tense:'past',
+          content:action('disappear',{subject:noun('piece',{article:'a'}),origin:at(from),tense:'past'})}),
+          action('appear',{subject:noun('piece',{article:'a'}),location:at(to),tense:'past'}),
+          action('remain',{subject:noun('role',{of:noun('carrier',{modifier:'other'})}),state:'unconfirmed'})];
+      }
+    }
+  }
+  if(revision.cause!=='parts')return [fallback];
   const expected=partRevisions(revision.expected),actual=partRevisions(revision.actual);
   // describeWalkDivergence retains [cell, border] pairs for the same changed
   // cells. A null border means no part at that cell, not an empty receiver.
@@ -35,7 +67,6 @@ function revisionClauses(f:DeliveryChoiceFacts,evidence:readonly string[]):Claus
   // shape; never reconstruct their missing cell or condition.
   if(!expected||!actual||expected.length!==actual.length
     ||expected.some(([cell,border],i)=>!same(cell,actual[i]![0])||border===actual[i]![1]))return [fallback];
-  const returned=noun('return',{of:noun('action',{modifier:'earlier',evidenceActionRef:revision.observationRef})});
   const observedPart=(cell:Cell,border:number|null):Term=>noun('piece',{
     article:border===null?'no':'a',location:at(cell),...(border===null?{}:{with:noun('border',{ink:border})})});
   return [action('contradict',{subject:returned,object:noun('placement',{modifier:'projected'}),tense:'past'}),
@@ -190,7 +221,9 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
     if(route.handoff) clauses.push(action('allow',{subject:noun('placement',{location:at(route.landing)}),object:noun('carrier',{modifier:'other'}),
       // This is the receiving contact selected by the sector route, not an
       // observed carrier position. Its use stays conditional on future pickup.
-      purpose:action('test',{object:noun('pickup',{of:part}),
+      // The border and position above describe the current piece, not
+      // where it will be when the other carrier can reach it.
+      purpose:action('test',{object:noun('pickup',{of:noun('piece',{modifier:'same'})}),
         ...(route.receivingContact?{origin:at(route.receivingContact)}:{})}),tense:'may'}));
     if(f.route) clauses.push(action('require',{subject:noun('leg',{modifier:'current'}),object:count('move',f.route.remaining,undefined,'remaining')}));
     if(route.count>1&&f.index===0) {
@@ -232,7 +265,8 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
     clauses.push(check(action('advance',{subject:noun('carrier',{modifier:'other'}),object:noun('delivery')})));
   }else if(f.intent==='attach'){
     criterion='delivery.measure_attachment';
-    clauses.push(action('occupy',{subject:target('piece',f.goal),object:noun('contact',{modifier:'facing'})}));
+    if(f.goal && same([f.pose[0]+f.face[0],f.pose[1]+f.face[1]],f.goal))
+      clauses.push(inFrontOf(target('piece',f.goal),controlled(f)));
     if(f.invitation)clauses.push(action('change',{subject:noun('border',{of:target('piece',f.goal)}),tense:'past'}));
     clauses.push(check(action('attach',{subject:chosen,object:target('piece',f.goal)})));
     clauses.push(action('require',{subject:noun('transport'),object:noun('attachment')}));

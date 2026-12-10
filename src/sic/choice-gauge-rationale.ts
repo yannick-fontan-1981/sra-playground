@@ -119,17 +119,45 @@ function comparedControls(facts: GaugeChoiceFacts): Clause[] {
   return clauses;
 }
 
+// The planner retains the whole bar, including a possible overhang. The
+// public check uses the same field intersection as turningObserved.
+function visibleBar(facts: GaugeChoiceFacts, box: NativeBox, i: number): NativeBox | null {
+  const model = record(facts.projectionModel), field = model?.field, segments = model?.segments;
+  if (facts.kind !== 'turning' || !numbers(field, 4) || !Array.isArray(segments)
+    || record(segments[i])?.mayClip !== true) return box;
+  const l = Math.max(box[0], field[0]), t = Math.max(box[1], field[1]);
+  const r = Math.min(box[2], field[2]), b = Math.min(box[3], field[3]);
+  return l <= r && t <= b ? [l, t, r, b] : null;
+}
+
 function projectedChanges(facts: GaugeChoiceFacts, before: Projection, after: Projection): Clause[] {
   const clauses: Clause[] = [];
   const targets = targetPoints(facts);
   for (const [i, previous] of before.boxes.entries()) {
     const next = after.boxes[i];
     if (!next || same(previous, next)) continue;
-    const priorSize = size(previous), nextSize = size(next), bar = barAt(facts, before, i);
-    if (!same(priorSize, nextSize)) clauses.push(check(action('have', { subject: bar,
-      object: pair(noun('width', { of: length(nextSize[0]) }), noun('height', { of: length(nextSize[1]) })),
-      location: at(topLeft(next)) })));
-    else clauses.push(check(action('move', { subject: bar, destination: { preposition: 'to', term: at(topLeft(next)) } })));
+    const start = visibleBar(facts, previous, i), end = visibleBar(facts, next, i);
+    if (!start || !end) continue;
+    const priorSize = size(previous), nextSize = size(next), visibleSize = size(end);
+    const clipped = !same(start, previous) || !same(end, next);
+    const axis = priorSize[0] === nextSize[0] ? 1 : priorSize[1] === nextSize[1] ? 0 : null;
+    const rotates = axis === null && selectedOperation(facts) === 'turn' && priorSize[0] !== priorSize[1]
+      && priorSize[0] === nextSize[1] && priorSize[1] === nextSize[0];
+    const bar = noun('bar', { ink: facts.colors[i], location: at(topLeft(start)),
+      ...(rotates ? { modifier: priorSize[0] > priorSize[1] ? 'horizontal' as const : 'vertical' as const } : {}) });
+    if (axis !== null && priorSize[axis] !== nextSize[axis]) {
+      const change = action('change', { subject: noun(axis === 0 ? 'width' : 'height', { of: bar,
+        ...(clipped ? { modifier: 'modeled' as const } : {}) }), origin: length(priorSize[axis]),
+        destination: { preposition: 'to', term: length(nextSize[axis]) },
+        ...(!clipped && !same(topLeft(start), topLeft(end)) ? { location: at(topLeft(end)) } : {}) });
+      if (!clipped) { clauses.push(check(change)); continue; }
+      clauses.push(change);
+    }
+    if (clipped || !same(priorSize, nextSize)) clauses.push(check(action('have', {
+      subject: clipped ? noun('region', { modifier: 'visible', of: bar }) : bar,
+      object: pair(noun('width', { of: length(visibleSize[0]) }), noun('height', { of: length(visibleSize[1]) })),
+      location: at(topLeft(end)) })));
+    else clauses.push(check(action('move', { subject: bar, destination: { preposition: 'to', term: at(topLeft(end)) } })));
   }
   before.markers.forEach((mark, i) => {
     const next = after.markers[i];
@@ -225,8 +253,16 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
       why.push(action('require', { subject: noun('alignment'), object: mark, purpose: action('reach', { object: targetAt(dependency.target) }) }));
       if (!same(dependency.before, dependency.after)) why.push(action('move', { subject: noun('press', { modifier: 'current' }), object: mark,
         destination: { preposition: 'to', term: at(dependency.after) }, tense: dependency.conditional ? 'may' : 'can' }));
-      if (dependency.operation === 'turn') why.push(action('change', { subject: knownTurn ? noun('turn', { modifier: span === 2 ? 'half' : 'quarter' }) : noun('rotation'),
-        object: noun('direction', { of: noun('extension', { modifier: 'later' }) }) }));
+      if (dependency.operation === 'turn') {
+        // A retained route can include a prefix that has already run. A turn
+        // can clear another assembly without ever extending this bar again.
+        const next = Array.isArray(facts.route) && facts.remaining > 1 && facts.remaining <= facts.route.length
+          ? record(facts.route[facts.route.length - facts.remaining + 1]) : undefined;
+        const extendsBar = next?.operation === 'extend' && (Array.isArray(next.receivers)
+          ? next.receivers.includes(facts.selectedBody) : next.body === facts.selectedBody);
+        why.push(action('change', { subject: knownTurn ? noun('turn', { modifier: span === 2 ? 'half' : 'quarter' }) : noun('rotation'),
+          object: extendsBar ? noun('direction', { of: noun('extension', { modifier: 'next' }) }) : noun('orientation', { of: bar }) }));
+      }
       const omitted = action('issue', { subject: such('SIC'), object: noun('press', { modifier: 'current' }), negative: true });
       if (dependency.omission === 'misaligned') why.push(relate('if', action('leave', { subject: noun('route', { modifier: 'retained' }), object: mark,
         location: at(dependency.without), tense: 'would' }), omitted));

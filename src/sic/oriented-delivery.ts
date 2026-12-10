@@ -22,6 +22,7 @@ type Geometry = { pitch: number; phase: NativePoint; core: number; background: n
 type Scene = { pose: NativePoint; face: NativePoint; face_value: number; boxes: Record<string, number> };
 type Relay = { axis: 0 | 1; line: number; direction: NativePoint; cells: NativePoint[]; carrier: string; evidence: string[] };
 type RouteRevision = { observationRef: string; explanation: string; contact?: { ink: number; expected: NativePoint };
+  detail?: DeliveryChoiceFacts['revisionDetail'];
   cause?:string;expected?:unknown;actual?:unknown };
 type State = { epoch: number; geometry: Geometry; color: number; held: NativePoint | null; invitation: NativePoint | null;
   free: Record<string, NativePoint>; loaded: Record<string, NativePoint>; tried: string[]; refs: string[]; count: number;
@@ -299,7 +300,7 @@ function describeWalkDivergence(local: State, walk: WalkStep, scene: Scene, peer
     const link = peerDifference.kind === 'unconfirmed_carrier' ? 'SIC has yet to confirm that carrier’s role in moving this part.'
       : 'The border on return differs from the appearance expected for that carrier’s transport.';
     return { explanation: `${arrival} A part disappeared at ${deliveryPosition(from)} and one appeared at ${deliveryPosition(to)}. ${link}`, focus,
-      cause:'parts',expected:from,actual:to };
+      cause:'parts',expected:from,actual:to,detail:{kind:peerDifference.kind} };
   }
   const expectedParts = peerDifference?.expected ?? expected.boxes;
   const sites = peerGuard && !peerDifference ? peerGuard.protectedCells
@@ -320,7 +321,8 @@ function describeWalkDivergence(local: State, walk: WalkStep, scene: Scene, peer
     const at = deliveryPosition(walk.withdrawnContact);
     focus.push({ label: 'Part after leaving contact', box: tileBox(local.geometry, walk.withdrawnContact) });
     return { explanation: `${arrival} The return did not verify the part at ${at} going back to its resting appearance after contact.`, focus,
-      cause:'parts',expected:local.geometry.rest_shell,actual:scene.boxes[key(walk.withdrawnContact)]??null };
+      cause:'parts',expected:local.geometry.rest_shell,actual:scene.boxes[key(walk.withdrawnContact)]??null,
+      detail:{kind:'rest_check' as const,site:walk.withdrawnContact} };
   }
   return undefined;
 }
@@ -1695,6 +1697,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
             ...(step.choiceRoute?{route:step.choiceRoute}:step.route?.length?{route:{remaining:step.route.length-index,
               end:step.route.at(-1)!.prediction.pose,cargo:step.route.at(-1)!.prediction.cargo}}:{}),
             ...(index===0&&revision?.cause?{revision:{observationRef:revision.observationRef,cause:revision.cause,expected:revision.expected,actual:revision.actual}}:{}),
+            ...(index===0&&revision?.detail?{revisionDetail:revision.detail}:{}),
           },evidence);
           return { action, expected_after, resolutionExplanation: { why, expected, evidence,choice,
             ...(transportRef || rendezvousRef ? { primaryEvidence: transportRef ?? rendezvousRef } : {}),
@@ -1905,7 +1908,8 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
       delete next.routeRevision;
       const divergence = rejectedWalk ? describeWalkDivergence(local, rejectedWalk, scene, proposal.peerGuard, rejected?.peerDifference) : undefined;
       if (divergence) next.routeRevision = { observationRef: after.observation_ref, explanation: divergence.explanation,
-        cause:divergence.cause,expected:divergence.expected,actual:divergence.actual };
+        cause:divergence.cause,expected:divergence.expected,actual:divergence.actual,
+        ...(divergence.detail ? { detail: divergence.detail } : {}) };
       const returnWithDivergence = (result: ReturnType<typeof reportContactForecast>) => {
         if (!divergence) {
           if ('resolutionAnimation' in result && result.resolutionAnimation) return result;

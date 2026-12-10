@@ -64,3 +64,40 @@ test('a future unmeasured turn keeps the obstruction conditional', () => {
   assert.match(press.why, /obstacle may block the modeled route after 1 press/);
   assert.doesNotMatch(press.why, /would block|counterclockwise/);
 });
+
+test('a clipped turn preserves the model and locates the visible region, not an off-board pixel', () => {
+  const f: GaugeChoiceFacts = { ...turn(), selectedBody: 0, selectedControl: [60,58], colors: [8],
+    move: { body: 0, operation: 'turn' }, markerDependency: undefined,
+    projectionModel: { field: [0,0,63,49], segments: [{ mayClip: true }] },
+    before: { parts: [{ box: [13,6,26,8], pivot: [13,7], turns: 1 }], markers: [[25,16],[28,7]] },
+    expected: { parts: [{ box: [12,-6,14,7], pivot: [13,7], turns: 2 }], markers: [[25,16],[28,7]] } };
+  const { check } = render(f);
+  assert.match(check, /visible region.*red horizontal bar at pixel \(14, 7\).*width of 3 pixels.*height of 8 pixels at pixel \(13, 1\)/);
+  assert.doesNotMatch(check, /-5|height of 14/);
+  assert.match(render({ ...f, projectionModel: { field: [0,2,63,49], segments: [{ mayClip: true }] } }).check,
+    /height of 6 pixels at pixel \(13, 3\)/);
+});
+
+test('distinguish modeled growth past the lower edge from a visible size change', () => {
+  const f: GaugeChoiceFacts = { ...turn(), operation: 'extend', selectedBody: 0, colors: [14],
+    move: { body: 0, operation: 'extend' }, markerDependency: undefined,
+    projectionModel: { field: [0,0,63,62], segments: [{ mayClip: true }] },
+    before: { parts: [{ box: [48,36,50,64] }], markers: [[19,31]] },
+    expected: { parts: [{ box: [48,36,50,67] }], markers: [[19,34]] } };
+  assert.match(render(f).check, /modeled height.*changes from 29 pixels to 32 pixels\. Check whether the visible region.*height of 27 pixels at pixel \(49, 37\)/);
+  const full = render({ ...f, projectionModel: { field: [0,0,63,72], segments: [{ mayClip: true }] } }).check;
+  assert.match(full, /Check whether the height.*changes from 29 pixels to 32 pixels/);
+  assert.doesNotMatch(full, /modeled|visible region/);
+});
+
+test('only a following extension of this bar proves the turn directs the next extension', () => {
+  const f = turn();
+  const extend = { body: 1, operation: 'extend' };
+  const at = (next: unknown) => render({ ...f, remaining: 2, route: [extend, f.move, next] }).why;
+  assert.match(at(extend), /half turn changes the direction of the next extension/);
+  for (const next of [{ body: 0, operation: 'extend' }, f.move, { ...extend, receivers: [0] }]) {
+    assert.match(at(next), /half turn changes the orientation of the blue bar/);
+    assert.doesNotMatch(at(next), /direction of the .*extension/);
+  }
+  assert.doesNotMatch(render(f).why, /direction of the .*extension/);
+});
