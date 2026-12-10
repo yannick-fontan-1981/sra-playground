@@ -76,3 +76,8 @@ GRAV599f4c67 :6 niveaux/80 actions exactsF, nouveaux faits et cadrages à relire
 - `33769703f14a066685ea052e31763f8829fb5f9b`, run `48480323188`, job `148926020036` : typage passé ; le contrôle d’existence arrête le job sur `tests/sic-chart-route-clarity.test.ts`, nom erroné du test `tests/sic-chart-route-explanation.test.ts`. Aucun rejeu KATA/CASC/GMAP effectué.
 - `2d8988713d4fcee5ed7ddcdd08f516218a7a9848`, run `48480673712`, job `148927194794` : typage arrêté dans TRCP. `reviewEvidence && observeChannelMixtureProof(...)` pouvait être typé comme chaîne vide ; une branche conditionnelle explicite conserve exactement la même preuve sans cette valeur. Aucun rejeu TEQU/TR87/TRCP effectué.
 - Prochaine action : vérifier le correctif TRCP et les 30 tests de la série 6, puis rejouer TEQU/TR87/TRCP depuis L1. Relancer ensuite KATA/CASC/GMAP avec le vrai nom de test. Aucun verdict de parcours n’est attribué à ces deux SHA.
+
+
+## Reprises ciblées après les deux arrêts de contrôle
+
+La source `8c289c99fb7b31258f3e5cf169e4ba15d622db12` corrige le typage TRCP ; les 30 tests locaux TEQU/TR87/TRCP/export passent, avec le typage ciblé TRCP. Le run `48481924547` doit établir les parcours natifs depuis L1. Le présent changement corrige ensuite le nom du test GMAP et programme KATA/CASC/GMAP. Prochaine action : récupérer les deux résultats, relire seulement les textes et preuves modifiés face aux revues intégrales déjà acquises, puis rattacher chaque note au SHA effectivement rejoué.
