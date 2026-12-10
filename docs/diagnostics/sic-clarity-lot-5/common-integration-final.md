@@ -1,5 +1,15 @@
 # Lot 5 — dossier final pour l’intégration commune SIC
 
+## Première activation · 4 345 blancs
+
+Le [contrôle Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48639459037) sur `92c56118` vérifie les 190 décisions du lot 5 et les 23 Check conservés pour SS07. Les 716 tests, le typage et la continuité sur archives passent. Les 11 667 champs du lot concordent avec le panneau. Les 142 actions relues donnent 420 images comparées pixel par pixel et 142 liens suivis. Le gain net est de 182 blancs, de 4 163 à 4 345, après renouvellement de huit Why de TR87. 
+
+Sur LS20, A345 à A347 et A392–393 citent directement A8 et A295. Sur REWI, A31 cite A27 et A30. SS09 A450 montre la pièce orange à l’image 3. La trace du préfixe n’enregistre ce retour qu’à A465. La preuve de l’Observed affiché vient du reçu immédiat. VOIS A181 et A185 sont inscrits dans la trace à A182 et A196. 
+
+La lecture des couleurs du panneau confirme une erreur de désignation des pigments à TRCP A54 et une ambiguïté de cible à ONDE A8–9. Recontrôler ces deux parcours et les consommateurs du rendu partagé.
+
+[Tableau des 21 jeux](lecture-21.md) · [Registre chiffré](lecture-21.json)
+
 ## Deuxième série · décisions et contrôles natifs
 
 Le [rejeu natif](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635255005) de `2f0d331c` retrouve les commandes, les images publiques et les préfixes des 21 jeux. Il produit 2 665 Check, soit 219 de plus. Les 142 actions relues couvrent les 21 jeux. Le détail des 57 Why, 61 Check et 72 Observed retenus figure dans [les décisions par champ](reader-admissions.json). Huit Why de TR87 conservent leur texte après ajout de la prédiction.

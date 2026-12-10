@@ -2656,6 +2656,90 @@
         "run": 48639459037,
         "action": "Verify before-and-after text, immediate receipts, retained signatures, links, canvases and actual panel colors."
       }
+    },
+    {
+      "phase": "first-activation",
+      "native": "2f0d331ce49965932b479a535c44eed9e647a24a",
+      "renderer": "92c561186b6dcd40a7f774b42b3909f979668ced",
+      "run": 48639459037,
+      "artifacts": [
+        {
+          "id": 16453751186,
+          "name": "verified-relay-1",
+          "digest": "sha256:040a226acab7ce4545e1f16bedf9d01ec7c282062c5b0df5cb4e57b28b43959c",
+          "expires_at": "2027-02-08T20:29:56Z"
+        },
+        {
+          "id": 16452682966,
+          "name": "verified-probes-1",
+          "digest": "sha256:f1e022a3225b550c0b494e2540c62d8c8abccb2c3bce5b9f72d41e594d3e0d31",
+          "expires_at": "2027-02-08T20:30:41Z"
+        },
+        {
+          "id": 16451638854,
+          "name": "verified-turns-1",
+          "digest": "sha256:b291b482b3f8823fc1625d57171fb03f47b6f3939703aac63ebff1e903543b99",
+          "expires_at": "2027-02-08T20:31:06Z"
+        },
+        {
+          "id": 16451553751,
+          "name": "verified-route-1",
+          "digest": "sha256:bf438e0d2794d9586041e7def1548f835e4d3a56cef21c3704a16cb28a3b4fcc",
+          "expires_at": "2027-02-08T20:29:46Z"
+        }
+      ],
+      "verified": {
+        "sampleActions": 142,
+        "sampleLevels": 56,
+        "levels": 134,
+        "actions": 3889,
+        "generated": [
+          3889,
+          2665,
+          3889
+        ],
+        "admitted": [
+          57,
+          61,
+          72
+        ],
+        "delta": [
+          49,
+          61,
+          72
+        ],
+        "reviewWhite": [
+          109,
+          112,
+          106
+        ],
+        "white": [
+          1615,
+          1631,
+          1099
+        ],
+        "orange": [
+          2274,
+          2258,
+          2790
+        ],
+        "absent": [
+          0,
+          0,
+          0
+        ],
+        "discrepancies": 0,
+        "canvases": 11790,
+        "links": 36015,
+        "pixelMatches": 420,
+        "linksFollowed": 142
+      },
+      "tests": 716,
+      "continuity": {
+        "archiveRun": 48585764293,
+        "groups": 26
+      },
+      "next": "Corriger les noms de pigments des mélanges et les lectures de jauge au-delà de la cible. Rejouer les parcours concernés."
     }
   ]
 }

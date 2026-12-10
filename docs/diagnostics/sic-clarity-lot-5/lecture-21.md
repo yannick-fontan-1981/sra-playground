@@ -29,3 +29,5 @@ Les triplets suivent Why, Check et Observed. La colonne « admis en revue » con
 | VOIS | 4.1 → 4.1 | intégrale historique, 196 | 6 / 196 | 196/196/196 | 196/196/0 | 196/196/66 | 130 | 0 | 77.9 | Sélection et publication pendant le préfixe |
 
 Les décisions de la seconde série sont détaillées dans [le registre des champs](reader-admissions.json). Ce tableau conserve encore la mesure de départ.
+
+Le [premier contrôle des admissions](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48639459037) confirme 4 345 blancs et 7 322 orange. Corriger encore les pigments et les hauteurs de jauge.
