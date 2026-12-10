@@ -31,7 +31,7 @@ jobs:
           npm ci > "$dir/install.log" 2>&1
           failed=0
           node node_modules/typescript/bin/tsc --noEmit > "$dir/tsc.log" 2>&1 || { head -45 "$dir/tsc.log"; failed=1; }
-          node --test --test-concurrency=1 tests/sic-physical-returns.test.mjs tests/sic-{tracked-returns,located-piece-return}.test.mjs tests/sic-choice-{lot1*,branch-alignment*,pull-circuit*,bound-exchange*}.test.ts tests/sic-material-route-patrol.test.ts > "$dir/tests.log" 2>&1 || { tail -100 "$dir/tests.log" | cut -c1-300; failed=1; }
+          node --test --test-concurrency=1 tests/sic-physical-returns.test.mjs tests/sic-{tracked-returns,located-piece-return,inventory-slot-return,verified-step-return}.test.mjs tests/sic-choice-{lot1*,branch-alignment*,pull-circuit*,bound-exchange*}.test.ts tests/sic-material-route-patrol.test.ts > "$dir/tests.log" 2>&1 || { tail -100 "$dir/tests.log" | cut -c1-300; failed=1; }
           tail -9 "$dir/tests.log"
           exit "$failed"
       - uses: actions/upload-artifact@v4

@@ -1,5 +1,11 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Campagne 2 · 43 niveaux conformes et extension
+
+[Run 48631980656](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48631980656) sur `5fc2bedb`, 170 tests par runner, 43 niveaux et 1 494 commandes avec leur trace, leurs préfixes, les événements et les budgets conformes à F. Un reset distinct. Sur les six jeux, 495 retours mesurés. Les trois champs du reset et cinq attentes de THER exigent une revue de preuve. Voir la [revue THER et TU93](campaign-2/THER-TU93.md).
+
+Le [contrôle 48632838824](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48632838824) sur `57003390` confirme 17 + 84 tests et le typage des premiers lecteurs de la suite. Les nouveaux contrôles distinguent sélection et pose, passage et perte de l’objet, mesure et animation, position contrôlée et variation du compteur. À vérifier sur les quinze autres parcours.
+
 ## 10 décembre · Campagne 2 · Prises, support et masques
 
 Le [rejeu de préparation et contact](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48631980656) est lancé sur `5fc2bedb`. Pour la série suivante, le choix de prise distingue les objets des cibles, la commande de déplacement localise le support, et les retours vérifient le masque et le nombre de cellules dans l’ouverture avant de décrire une insertion partielle. À contrôler sur FUIT, DC22, REGN et KLOT, depuis L1. Aucun blanc issu de ces changements avant comparaison.

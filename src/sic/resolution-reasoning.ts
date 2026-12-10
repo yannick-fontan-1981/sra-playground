@@ -349,7 +349,17 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
   const physical = plan?.family === receipt.nativeCheck?.family ? measureChoiceReturn(receipt, choice, won, boards) : undefined;
   const measured = physical?.clause ?? measuredFinding(receipt, plan, won, boards);
-  const finding = compartment ? composeCompartmentReturn(compartment) : prepared ? composePreparedReturn(prepared)
+  // A stationary preview is a statement about the settled board. Keep the
+  // intervening animation separate from the measured position of the piece.
+  const preview = prepared && prepared.schema === 'sic.preview-return.v1' && prepared.status === 'contradicted' &&
+    prepared.actual && prepared.actual.every((n,i)=>n===prepared.from[i]) && !won &&
+    receipt.publicResponse?.transient && boards?.frames?.length &&
+    JSON.stringify(boards.before)===JSON.stringify(boards.after)
+    ? receipt.publicResponse.transient : undefined;
+  const finding = compartment ? composeCompartmentReturn(compartment) : prepared && preview ? sentences(
+    action('show',{subject:reference('frame',preview.frame),object:noun('change',{article:'a',modifier:'temporary'}),tense:'past'}),
+    action('match',{subject:noun('board',{modifier:'settled'}),object:noun('board',{modifier:'initial'}),tense:'past'}),
+    composePreparedReturn(prepared)) : prepared ? composePreparedReturn(prepared)
     : physical?.clause ?? inputFinding ?? routeFinding ?? fieldFinding ?? measured ?? legacy?.finding ?? observedBoardClause(receipt, won);
   return {
     goal: choice.goal ?? legacy?.goal ?? choiceCommandGoal(receipt.command, receipt.clickPosition),

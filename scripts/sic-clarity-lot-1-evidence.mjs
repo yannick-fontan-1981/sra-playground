@@ -67,6 +67,8 @@ const sourcePaths = ['src/sic/move-masked-pieces.ts', 'src/sic/choice-masked-pie
   'src/sic/choice-pull-circuit-rationale.ts', 'src/sic/observed-exchange.ts',
   'src/sic/choice-bound-exchange-rationale.ts',
   'src/sic/choice-rationale.ts', 'src/sic/reasoning-english.ts', 'src/sic/resolution-language-en.ts',
+  'src/sic/choice-prepared-rationale.ts', 'src/sic/choice-panel-rationales.ts', 'src/sic/tracked-choice.ts',
+  'src/sic/tracked-return.ts', 'src/sic/located-piece-return.ts', 'src/sic/inventory-slot-return.ts', 'src/sic/verified-step-return.ts',
   'src/sic/choice-material-step.ts', 'src/sic/measure-choice-return.ts', 'src/sic/resolution-summary.ts', 'src/sic/directional-return.ts',
   ...['index','branch-return','pull-return','exchange-return','contact-return','quota-return','encounter-return']
     .map(name => 'src/sic/physical-returns/' + name + '.ts'),
