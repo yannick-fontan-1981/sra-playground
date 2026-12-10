@@ -2,7 +2,7 @@
   "schema": "sic.clarity-lot-2-common-integration-cases.v1",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "branch": "codex/sic-clarity-lot-2",
-  "preparedFromHead": "13df4fea8d86d11c1f330995c41a70b48159f66c",
+  "preparedFromHead": "613e24d6e7282022f69b0029a8352297a895907f",
   "status": "handoff_cases_unapplied",
   "boundarySource": "producer-boundary.json",
   "boundaryScope": "106 available F receipts; absence outside that sample is not a proof of general exclusivity.",
@@ -271,14 +271,17 @@
       "producer": "sic_observed_actor_composition",
       "issue": "Separate approach now, contact later, selection now and object movement later. A future effect must retain its own actor identity.",
       "evidenceFiles": [
-        "ss07-common-candidate.md"
+        "ss07-common-candidate.md",
+        "ss07-review.md",
+        "ss07-actions-review.json"
       ],
       "tests": [
         "A5 Up approaches; A6 reaches contact; A7 withdrawal has no retained to target. actor_outcome_observed accepts a changed frame, while all three native frames show the brown object stationary. That guard cannot confirm the withdrawal hypothesis.",
         "A416 selects green; only the next Right is the projected object-moving step.",
         "A41 must not attribute the future orange transfer A50 to selected green merely by default.",
         "A221 needs the mirror actually used and the projected passage transition captured separately."
-      ]
+      ],
+      "status": "native_full_review_complete_common_changes_not_active"
     },
     {
       "id": "common-ss07-reflection-subject",
@@ -306,15 +309,17 @@
       "producer": "sic_observed_actor_composition and common Check/Observed",
       "issue": "The selected piece can remain fixed while another piece or object is reflected. An old foothold witness is not current availability.",
       "evidenceFiles": [
-        "ss07-common-candidate.md"
+        "ss07-common-candidate.md",
+        "ss07-review.md",
+        "ss07-actions-review.json"
       ],
       "tests": [
         "A347: retain reflection landing[12,2] and object[15,5]→[12,2]; do not tell the reader to reach the stationary orange position.",
         "A55/A498: A25 proves a prior foothold effect, not that the foothold currently exists.",
-        "Export and inspect A347/A367/A368/A498 before finalizing exact field verdicts.",
+        "A347/A367/A368/A498 et leurs preuves ont été relus. Conserver la distinction acteur sélectionné / objet réfléchi et occupation / libération ; chaque champ garde son propre verdict.",
         "A320: current forecast already places orange on [14,15]. Recompute unoccupied goals for the current step instead of reusing the plan-entry count."
       ],
-      "status": "native_full_review_in_progress"
+      "status": "native_full_review_complete_common_changes_not_active"
     },
     {
       "id": "common-memo-progress-strip",
@@ -464,6 +469,243 @@
         "A cross name cannot replace independent horizontal/vertical endpoints.",
         "Agreement and difference use correct complements, with singular/plural counterexamples."
       ]
+    }
+  ],
+  "ss07DetailedCaseIndex": [
+    {
+      "id": "calibration_not_yet_measured",
+      "actions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "producer": "choice-actor-rationales.ts",
+      "proposedTest": "Une commande absente des mesures doit rester présentée comme inconnue ; A2 peut rattacher Down à l’aller Up, sans prétendre que Down est déjà mesuré.",
+      "evidenceManifest": "ss07-actions-review.json"
+    },
+    {
+      "id": "preparation_before_withdrawal",
+      "actions": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "producer": "observed-actor-composition.ts / choice-actor-rationales.ts",
+      "proposedTest": "Conserver A5→A6→A7 et A8→A9 ; refuser d’attribuer l’effet terminal à la commande d’approche. Vérifier l’identité de la commande future et le nombre de gestes avant le test.",
+      "evidenceManifest": "ss07-actions-review.json"
+    },
+    {
+      "id": "guard_scope_not_effect_confirmation",
+      "actions": [
+        7,
+        9,
+        26,
+        56,
+        181,
+        205,
+        273,
+        315,
+        332
+      ],
+      "producer": "observed-actor-composition.ts after() / result presentation common",
+      "proposedTest": "A7 : acteur déplacé, objet immobile ⇒ ne jamais émettre une confirmation du suivi de l’objet. Ajouter les contre-exemples de changement de marque seul et d’acteur arrivé avec objet inchangé ; une garde négative doit conserver la différence observée.",
+      "evidenceManifest": "ss07-actions-review.json"
+    },
+    {
+      "id": "retained_priority_requires_actual_selection_reason",
+      "actions": [
+        11,
+        29,
+        43,
+        416
+      ],
+      "producer": "choice-actor-rationales.ts",
+      "proposedTest": "Continuité après sélection confirmée, deux scores égaux, option conservée de score inférieur, cible différente : verbaliser seulement le critère réellement utilisé ; ne pas trier à nouveau les options pour inventer une raison.",
+      "evidenceManifest": "ss07-actions-review.json"
+    },
+    {
+      "id": "future_effect_actor_identity",
+      "actions": [
+        12,
+        41,
+        42,
+        56,
+        59,
+        233,
+        499,
+        509,
+        543
+      ],
+      "producer": "observed-actor-composition.ts actorChoiceFacts() / choice-actor-rationales.ts goalReason()",
+      "proposedTest": "Capturer l’acteur de l’événement futur depuis le vrai RelayStep avant le choix. Un événement après changement de pièce ne doit pas être attribué à la pièce actuellement sélectionnée. Ne jamais utiliser les observations futures pour composer le Why courant.",
+      "evidenceManifest": "ss07-actions-review.json"
+    },
+    {
+      "id": "backtrack_for_reflector_preparation",
+      "actions": [
+        64,
+        70,
+        71,
+        91,
+        92,
+        153,
+        154,
+        286
+      ],
+      "producer": "observed-actor-composition.ts / choice-actor-rationales.ts",
+      "proposedTest": "Quand l’acteur revient à sa case précédente mais le réflecteur se déplace, nommer ce déplacement préparatoire et son lien à la prochaine réflexion ; un simple aller-retour sans effet de réflecteur ne doit pas recevoir cette raison.",
+      "evidenceManifest": "ss07-actions-review.json"
+    },
+    {
+      "id": "reflection_subject_and_reciprocal_effects",
+      "actions": [
+        115,
+        162,
+        172,
+        174,
+        287,
+        293,
+        347,
+        371,
+        392
+      ],
+      "producer": "shared reflection expectation and choice producers",
+      "proposedTest": "Séparer sujet sélectionné, sujet réfléchi, objet et positions réciproques. A347 doit attendre l’objet en [12,2] et l’orange immobile [15,4]. A172/A371/A392 doivent conserver chaque arrivée appariée ou déclarer l’appariement inconnu.",
+      "evidenceManifest": "ss07-actions-review.json"
+    },
+    {
+      "id": "reflection_geometry_capture",
+      "actions": [
+        40,
+        72,
+        115,
+        122,
+        172,
+        221,
+        232,
+        283,
+        542,
+        548
+      ],
+      "producer": "observed-actor-composition.ts actorChoiceFacts()",
+      "proposedTest": "Capturer le miroir et la transition de passage réellement utilisés avant action. Absence de miroir : ne pas composer la géométrie. Absence de transition de passage : ne pas en annoncer la fermeture. Garder les deux blocages séparés.",
+      "evidenceManifest": "ss07-actions-review.json"
+    },
+    {
+      "id": "current_pose_vs_plan_start_goal_count",
+      "actions": [
+        208,
+        320,
+        390
+      ],
+      "producer": "observed-actor-composition.ts proposed()/actorChoiceFacts() / goalReason()",
+      "proposedTest": "Comparer le compteur à la pose courante retenue avant l’étape ou qualifier explicitement sa portée initiale. Contre-exemples : but occupé puis quitté, autre pièce sur un but, changement de niveau. Ne pas modifier le choix ni utiliser le retour de l’action actuelle.",
+      "evidenceManifest": "ss07-actions-review.json"
+    },
+    {
+      "id": "control_approach_vs_current_test",
+      "actions": [
+        329,
+        346,
+        347,
+        349,
+        366,
+        367,
+        368,
+        444
+      ],
+      "producer": "choice-actor-rationales.ts",
+      "proposedTest": "Approche, arrivée et libération doivent avoir des phrases distinctes. control.release=true doit produire libération ; le test d’occupation ne doit pas être annoncé comme réalisé avant l’arrivée.",
+      "evidenceManifest": "ss07-actions-review.json"
+    },
+    {
+      "id": "selection_is_not_future_motion",
+      "actions": [
+        10,
+        17,
+        29,
+        43,
+        142,
+        215,
+        284,
+        416,
+        431,
+        497
+      ],
+      "producer": "choice-actor-expectation.ts / shared selection producer",
+      "proposedTest": "Capturer les deux poses visibles pour la sélection ; vérifier la marque et l’immobilité. A416 : clic actuel sans déplacement, puis Right vert [3,3]→[4,3], objet [2,3]→[3,3]. Le zéro future.remaining n’annule pas ce décalage.",
+      "evidenceManifest": "ss07-actions-review.json"
+    },
+    {
+      "id": "load_before_release_and_prior_support_scope",
+      "actions": [
+        25,
+        55,
+        179,
+        180,
+        204,
+        249,
+        272,
+        314,
+        430,
+        445,
+        451,
+        496,
+        497,
+        498
+      ],
+      "producer": "choice-actor-rationales.ts / observed-actor-composition.ts",
+      "proposedTest": "A498 : contrôle tenu avant, relâché après, trois emplacements chargés [8,5],[9,5],[10,5] ; demander si les appuis persistent. A497 est seulement une sélection. Un témoin ancien doit être présenté comme tel, avec son niveau et sa portée, sans conclure à la présence actuelle.",
+      "evidenceManifest": "ss07-actions-review.json"
+    },
+    {
+      "id": "composed_check_coverage",
+      "actions": [
+        5,
+        7,
+        22,
+        25,
+        28,
+        216,
+        329,
+        367,
+        368,
+        416,
+        431,
+        445,
+        498
+      ],
+      "producer": "choice-actor-expectation.ts",
+      "proposedTest": "Étendre dans l’intégration commune avec des contrats propres aux essais inconnus et aux actions de sélection ; ne pas projeter automatiquement la garde de route sur une expérience inconnue. Tester chaque critère et chaque champ séparément.",
+      "evidenceManifest": "ss07-actions-review.json"
+    },
+    {
+      "id": "observed_identity_and_completion_geometry",
+      "actions": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        22,
+        54,
+        113,
+        141,
+        214,
+        283,
+        328,
+        347,
+        415,
+        417,
+        498,
+        549
+      ],
+      "producer": "shared result composition / presentation",
+      "proposedTest": "Composer chaque alternative indépendamment, sans concaténation. Préserver le retour au point de départ A2, la marque sans déplacement A3, l’objet immobile A7, les positions réciproques A417 et l’occupation conjointe dans un unique frame gagnant aux huit fins.",
+      "evidenceManifest": "ss07-actions-review.json"
     }
   ]
 }

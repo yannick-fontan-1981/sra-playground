@@ -1,7 +1,7 @@
 {
   "repo": "yannick-fontan-1981/sra-playground",
   "branch": "codex/sic-clarity-lot-2",
-  "head": "4c118a87ea70c860b4c4f9b0ca94f0d79eef5e3b",
+  "head": "613e24d6e7282022f69b0029a8352297a895907f",
   "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "priority": {
@@ -3837,7 +3837,7 @@
     }
   ],
   "series10": {
-    "status": "verified_pending_delta_review",
+    "status": "verified_and_fully_reviewed",
     "games": [
       "RE86"
     ],
@@ -4452,7 +4452,7 @@
     }
   ],
   "series11": {
-    "status": "requested",
+    "status": "verified_pending_reference_correction_and_delta",
     "games": [
       "SNAR"
     ],
@@ -4476,6 +4476,145 @@
       "levels": 0,
       "actions": 1,
       "credit": "No completed level, no F-equivalent trace; a738 review preserved."
+    },
+    "source": "613e24d6e7282022f69b0029a8352297a895907f",
+    "run": 48497681757,
+    "job": 148983920405,
+    "results": [
+      {
+        "code": "SNAR",
+        "sourceSha": "613e24d6e7282022f69b0029a8352297a895907f",
+        "status": "verified",
+        "problems": [],
+        "nativeStatus": "stopped",
+        "nativeMessage": null,
+        "levels": 6,
+        "actions": 163,
+        "commandsByLevel": [
+          16,
+          24,
+          23,
+          36,
+          35,
+          29
+        ],
+        "trace": "40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b",
+        "baselineTrace": "40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b",
+        "sameFTrace": true,
+        "audit": {
+          "actions": 163,
+          "unavailable": 0,
+          "missingWhy": 0,
+          "restatedPlan": 0,
+          "missingChoice": 0,
+          "invalidChoice": 0,
+          "untraceableEvidence": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "unreviewed": 163,
+          "qualified": 0,
+          "gaps": 163,
+          "operations": 163,
+          "recoveryEvents": 0,
+          "recoveryGaps": 0,
+          "timelineActions": 163,
+          "coverageComplete": true,
+          "levelCoverage": [
+            {
+              "level": 1,
+              "actions": 16,
+              "timeline": 16,
+              "completedAt": 16
+            },
+            {
+              "level": 2,
+              "actions": 24,
+              "timeline": 24,
+              "completedAt": 40
+            },
+            {
+              "level": 3,
+              "actions": 23,
+              "timeline": 23,
+              "completedAt": 63
+            },
+            {
+              "level": 4,
+              "actions": 36,
+              "timeline": 36,
+              "completedAt": 99
+            },
+            {
+              "level": 5,
+              "actions": 35,
+              "timeline": 35,
+              "completedAt": 134
+            },
+            {
+              "level": 6,
+              "actions": 29,
+              "timeline": 29,
+              "completedAt": 163
+            }
+          ]
+        },
+        "wallMs": 65110,
+        "series": [
+          5,
+          3,
+          4,
+          3,
+          2,
+          5,
+          4,
+          2,
+          6,
+          3,
+          2,
+          4,
+          3,
+          8,
+          2,
+          2
+        ],
+        "baselineSeries": [
+          5,
+          3,
+          4,
+          3,
+          2,
+          5,
+          4,
+          2,
+          6,
+          3,
+          2,
+          4,
+          3,
+          8,
+          2,
+          2
+        ]
+      }
+    ],
+    "artifact": {
+      "id": 16377702153,
+      "name": "sic-clarity-lot-2-613e24d6e7282022f69b0029a8352297a895907f-attempt-1",
+      "size_in_bytes": 10727753,
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16377702153",
+      "archive_download_url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16377702153/zip",
+      "expired": false,
+      "created_at": "2026-12-10T07:43:52Z",
+      "expires_at": "2027-01-09T07:43:50Z",
+      "updated_at": "2026-12-10T07:43:52Z",
+      "digest": "sha256:d006461328e56b30f83d86944bc30bf405789e9ac55c073d5940a7d54db3ac58",
+      "workflow_run": {
+        "id": 48497681757,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "codex/sic-clarity-lot-2",
+        "head_sha": "613e24d6e7282022f69b0029a8352297a895907f"
+      }
     }
   },
   "series11Failed": {
@@ -4495,10 +4634,30 @@
     "credit": "No completed level, no F-equivalent trace; a738 review preserved."
   },
   "evidenceExport7": {
-    "status": "requested",
+    "status": "success",
     "purpose": "Recover d693 verdicts only, no replay",
     "source": "4c118a87ea70c860b4c4f9b0ca94f0d79eef5e3b",
-    "run": 48497472527
+    "run": 48497472527,
+    "job": 148983225664,
+    "artifact": {
+      "id": 16377448552,
+      "name": "sic-lot2-prior-reviews-4c118a87ea70c860b4c4f9b0ca94f0d79eef5e3b",
+      "size_in_bytes": 448550,
+      "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16377448552",
+      "archive_download_url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16377448552/zip",
+      "expired": false,
+      "created_at": "2026-12-10T07:40:12Z",
+      "expires_at": "2027-01-09T07:40:11Z",
+      "updated_at": "2026-12-10T07:40:12Z",
+      "digest": "sha256:113649b11f3c8fe725b1c54367c6b7e9a19c7d875c04bc1b805e4c37d5292089",
+      "workflow_run": {
+        "id": 48497472527,
+        "repository_id": 1431480970,
+        "head_repository_id": 1431480970,
+        "head_branch": "codex/sic-clarity-lot-2",
+        "head_sha": "4c118a87ea70c860b4c4f9b0ca94f0d79eef5e3b"
+      }
+    }
   },
   "re86RootDeltaEntry": {
     "path": "docs/diagnostics/sic-clarity-lot-2/re86-root-delta-3c2eb27f-A1-186.json",
@@ -4640,6 +4799,202 @@
       "mode": "100644",
       "type": "blob",
       "sha": "f72e329e9f88cd182c19cc5484293493d16ffd2a"
+    }
+  ],
+  "sk48PartialReviewEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-checkpoint-a738-A001-A071.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42de41e46a7e168e0e4cbea7b649bc11f023e45b"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-checkpoint-a738-A072-A157.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e73be29d0977d9369a85001e32942f8840d8fd9e"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-checkpoint-a738-A158-A226.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b15b60fda6ef9cbf417dc0f7363d70453ecdf16"
+    }
+  ],
+  "re86R11lDeltaEntry": {
+    "path": "docs/diagnostics/sic-clarity-lot-2/re86-r11l-delta-3c2eb27f-A187-561.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "32dae77deecc8c5d6d9b249e09c4d5746c54fdec"
+  },
+  "re86FinalEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "157459bd99d9df5e36d7b8d4d7226d9e40de0816"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8bb2322c7d80f0b65d654b3dedbe49c23f1bb13"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L3.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3c653d034b71d240d4cb2f7e7d2813a9d602a28"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L4.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc8e12208a718ed77df48b31ebf49d34c02990c5"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L5.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7035e5b8607bb900eafc5a05a6b9b85c9f27092"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L6.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ed122d4538d621fdcd8ffc438d7aab9558356d8"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L7.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f48800501c713467d9bcc96a67bbfa0e85f683b1"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L8.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd62e2ee0110ff92e22e8a9729435ac4ccb2b08a"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a1-6.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8e5c05b708dd896df8f3f27a1f4ffe37ddc2317"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a7-25.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b4f88d75a44a7e3ef3b57ff48df4e9a7d996e74"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a26-74.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ba2940a5ea1167543dc9bd6f0110ea35b381295"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a134-143.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f511e2b803ff57a43768df8c4a7a85330b023e4c"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a164-266.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0f3906f6f315e7e3a55dcd0728837e9334eeb15"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a288-419.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a7939bf78120a2b9173aeeda7c65d91c4cdbdba"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a420-560.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b16a4bea8a17c81056de4a483ff190d70968d324"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a561-561.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e61e9d8439e3694a054c1354722c3da95fcc2f71"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a5-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0563c09893f764f99fd86064de19388e42988028"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a26-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa941ceb8fcbb72ad961c4e1a53a8b015a7b6ea1"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a419-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2fd1085319284c387a2395dfc385dbc9bef6473b"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a419-animation-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e8bfee4bad780ebe37f2c64a8d4bf0a40a966f9"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a419-animation-16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2db3ddf7d0aa9dc78dfb00285a65a5b14870b24"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a489-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b924b45b14df4f7bbdc8416db1216a5b651daa9a"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a489-animation-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c92577150e5caff913d4ef8e6c354f0dd8bbe45"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a489-animation-16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44cc476561357bb7af0f54e4414e79022564d997"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a561-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6deb573375dd1961e3e5117c26465b47e8b34954"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-r11l-delta-3c2eb27f-A187-561.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32dae77deecc8c5d6d9b249e09c4d5746c54fdec"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-d693e563-3c2eb27f.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88b66c117222a7dc94a6a693401e5a88ef8b8c06"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-d693e563-3c2eb27f.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79710c1a83012b1bf90c8954be356207fa901e78"
     }
   ]
 }

@@ -1,0 +1,1808 @@
+{
+  "schema": "sic-clarity-lot2-native-delta-review-v1",
+  "game": "RE86",
+  "branch": "codex/sic-clarity-lot-2",
+  "reviewDate": "2026-12-10",
+  "sourceSha": "3c2eb27fe0d14d11e3a36ac82033c3293d8f9257",
+  "baselineSourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+  "nativeRun": {
+    "runId": 48493618837,
+    "jobId": 148970349293,
+    "artifactId": 16375203485,
+    "artifactDigest": "sha256:e7b2d93fabe9f837baaf0fcbeef6413571c96fbaa2b9876248c0e9700f0ad982",
+    "receipt": {
+      "code": "RE86",
+      "sourceSha": "3c2eb27fe0d14d11e3a36ac82033c3293d8f9257",
+      "status": "verified",
+      "problems": [],
+      "levels": 8,
+      "actions": 561,
+      "commandsByLevel": [
+        26,
+        47,
+        61,
+        52,
+        76,
+        46,
+        98,
+        155
+      ],
+      "trace": "84051177248408ec33e9ec8107c0a602f3edc80c418aeed0548ea4849b080963",
+      "baselineTrace": "84051177248408ec33e9ec8107c0a602f3edc80c418aeed0548ea4849b080963",
+      "sameFTrace": true,
+      "audit": {
+        "actions": 561,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 561,
+        "qualified": 0,
+        "gaps": 561,
+        "operations": 561,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 561,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 26,
+            "timeline": 26,
+            "completedAt": 26
+          },
+          {
+            "level": 2,
+            "actions": 47,
+            "timeline": 47,
+            "completedAt": 73
+          },
+          {
+            "level": 3,
+            "actions": 61,
+            "timeline": 61,
+            "completedAt": 134
+          },
+          {
+            "level": 4,
+            "actions": 52,
+            "timeline": 52,
+            "completedAt": 186
+          },
+          {
+            "level": 5,
+            "actions": 76,
+            "timeline": 76,
+            "completedAt": 262
+          },
+          {
+            "level": 6,
+            "actions": 46,
+            "timeline": 46,
+            "completedAt": 308
+          },
+          {
+            "level": 7,
+            "actions": 98,
+            "timeline": 98,
+            "completedAt": 406
+          },
+          {
+            "level": 8,
+            "actions": 155,
+            "timeline": 155,
+            "completedAt": 561
+          }
+        ]
+      },
+      "wallMs": 173388,
+      "series": [
+        11,
+        4,
+        13,
+        12,
+        9,
+        16,
+        2,
+        15,
+        14,
+        3,
+        11,
+        3,
+        5,
+        3,
+        16,
+        7,
+        6,
+        2,
+        14,
+        12,
+        3,
+        10,
+        7,
+        15,
+        8,
+        3,
+        3,
+        8,
+        8,
+        14,
+        16,
+        16,
+        4,
+        2,
+        8,
+        6,
+        6,
+        16,
+        16,
+        16,
+        5
+      ],
+      "baselineSeries": [
+        11,
+        4,
+        13,
+        12,
+        9,
+        16,
+        2,
+        15,
+        14,
+        3,
+        11,
+        3,
+        5,
+        3,
+        16,
+        7,
+        6,
+        2,
+        14,
+        12,
+        3,
+        10,
+        7,
+        15,
+        8,
+        3,
+        3,
+        8,
+        8,
+        14,
+        16,
+        16,
+        4,
+        2,
+        8,
+        6,
+        6,
+        16,
+        16,
+        16,
+        5
+      ]
+    }
+  },
+  "proofExport": {
+    "runId": 48494800991,
+    "jobId": 148974313808,
+    "artifactId": 16375958522,
+    "artifactDigest": "sha256:82a12200427d0121a255ce6a11b2bc980bb472f5dacaebaec41a6b5e15b24f0b"
+  },
+  "baselineReview": {
+    "path": "docs/diagnostics/sic-clarity-lot-2/re86-actions-d693e563.json",
+    "blob": "7a7f2dda440d8def8c35f0c19f75cedd3fc94efa",
+    "score": 3.2,
+    "unchanged": true,
+    "projectionRecovery": {
+      "runId": 48497472527,
+      "jobId": 148983225664,
+      "reason": "Large original file exceeded connector transport; compact projection of stored verdicts recovered without replay or rereview."
+    }
+  },
+  "scope": {
+    "actions": 561,
+    "fields": 1683,
+    "allActionsReviewed": true,
+    "readers": [
+      {
+        "reader": "/root",
+        "actions": [
+          1,
+          186
+        ],
+        "slicePath": "docs/diagnostics/sic-clarity-lot-2/re86-root-delta-3c2eb27f-A1-186.json",
+        "sliceBlob": "1a42782562e44683b8bce5f07076b663ba895ca6"
+      },
+      {
+        "reader": "/root/r11l",
+        "actions": [
+          187,
+          561
+        ],
+        "slicePath": "docs/diagnostics/sic-clarity-lot-2/re86-r11l-delta-3c2eb27f-A187-561.json",
+        "sliceBlob": "32dae77deecc8c5d6d9b249e09c4d5746c54fdec"
+      }
+    ],
+    "readingOrder": "Each reader inspected the assigned contiguous chronological range. Changed fields were compared with d693 and the inherited wording on the same action. Exact normalized templates were reused only after first full reading, while every action’s bound facts was checked. Unchanged fields were transferred only after exact string identity and bound-fact validation.",
+    "changedFields": {
+      "why": 473,
+      "check": 255,
+      "observed": 0,
+      "total": 728
+    },
+    "unchangedFieldsReused": 955,
+    "changedFactsActions": 416,
+    "addedFactProperties": 734,
+    "changedExistingFactValues": 0,
+    "changedCommands": 0,
+    "changedPublicFrames": 0,
+    "changedProofCrops": 493,
+    "visualComparisons": [
+      1,
+      4,
+      5,
+      6,
+      7,
+      8,
+      20,
+      25,
+      26,
+      27,
+      73,
+      74,
+      134,
+      135,
+      140,
+      143,
+      164,
+      186,
+      263,
+      266,
+      288,
+      387,
+      407,
+      419,
+      420,
+      489,
+      490,
+      560,
+      561
+    ],
+    "visualAnimations": [
+      {
+        "sequence": 5,
+        "frames": 1,
+        "reviewer": "/root"
+      },
+      {
+        "sequence": 26,
+        "frames": 2,
+        "reviewer": "/root"
+      },
+      {
+        "sequence": 419,
+        "frames": 22,
+        "reviewer": "/root/r11l"
+      },
+      {
+        "sequence": 489,
+        "frames": 22,
+        "reviewer": "/root/r11l"
+      },
+      {
+        "sequence": 561,
+        "frames": 1,
+        "reviewer": "/root/r11l"
+      }
+    ],
+    "browserValidated": false,
+    "observedPolicy": "Exclusive alternatives; each candidate has its own verdict. Playground selects one admitted alternative or inherited text; never concatenate these alternatives.",
+    "supplementaryEditorialAnchors": [
+      411,
+      412,
+      448,
+      449,
+      451,
+      452,
+      494,
+      495,
+      496,
+      533
+    ],
+    "supplementaryScope": "All ten temporary-shape detours are included in the chronological561-action review. Eight are additional to canonical first-variant moments; canonical denominator71 is reported unchanged and separately.",
+    "unchangedObservedReviewReasonClarifications": [
+      {
+        "sequence": 419,
+        "verdictUnchanged": true,
+        "reason": "Clarified that inherited text identifies the source and invariant contour, while actual green is in acquired evidence; no claim that inherited wording explicitly names green."
+      }
+    ]
+  },
+  "verification": {
+    "factsHashes": true,
+    "metaFactsHashes": true,
+    "metadataSource": true,
+    "commandsUnchanged": true,
+    "publicFramesUnchanged": true,
+    "evidenceUnchanged": true,
+    "evidenceKnown": true,
+    "parentSliceIntegrity": true,
+    "observedCandidateStringsMatch": true
+  },
+  "fieldVerdictCounts": {
+    "why": {
+      "propose_white_for_reviewed_action": 511,
+      "keep_orange": 50
+    },
+    "check": {
+      "propose_white_for_reviewed_action": 561
+    },
+    "observed": {
+      "keep_orange": 561
+    }
+  },
+  "quality": {
+    "rubric": "docs/diagnostics/sic-choice-rationale-109/explainability-rubric.md",
+    "sourceSha": "3c2eb27fe0d14d11e3a36ac82033c3293d8f9257",
+    "score": 4.1,
+    "maxScore": 5,
+    "provisional": true,
+    "dimensions": {
+      "clarity": {
+        "score": 3.5,
+        "reason": "Les raisons nomment désormais l’effet à mesurer, la pièce, les marques, les transformations de forme et les étapes de contact. La longueur des phrases reste élevée ; A33 et49 autres Why conservent une question utile, et les résultats génériques perdent toujours du détail."
+      },
+      "fidelity": {
+        "score": 4.5,
+        "reason": "561 jeux de faits et leurs preuves ont été rapprochés, sans valeur ancienne modifiée. Les scores d’acquisition sont reliés aux contributions retenues ; le centre après contact est distinct du lieu touché, les positions hors champ restent des projections et l’effet reçu corrige la couleur prévue. Les limites causales restantes restent orange."
+      },
+      "continuity": {
+        "score": 3.5,
+        "reason": "Le passage entre mesures, sélection et placement est explicité ; A419→420 nomme vert reçu versus cyan attendu et la route révisée. Les déplacements matériels « prepares » et dix détours de dimensions demandent encore un lien ; tous les Observed restent moins informatifs que l’hérité."
+      },
+      "evidence": {
+        "score": 4,
+        "reason": "29 comparaisons et48 images d’animation ont été inspectées, avec561 ancrages/empreintes contrôlés. Les493 comparaisons de repli montrent désormais le plateau64×64, notamment le déplacement auparavant perdu à A560. Les crops de contact ne montrent pas toujours toutes les pièces ; aucun rendu navigateur n’a été validé."
+      },
+      "decisiveCoverage": {
+        "score": 5,
+        "numerator": 71,
+        "denominator": 71,
+        "reason": "59 variantes de clause plus entrées/fins et retour adverse donnent71moments canoniques, tous munis de candidats Why/Check/Observed, de faits retenus et de preuve préalable liée. Cette présence mécanique ne vaut pas admission."
+      }
+    },
+    "calculation": "(3.5+4.5+3.5+4+5)/5=4.1",
+    "historicalFScore": {
+      "score": 1.8,
+      "untouched": true
+    },
+    "activeRegistryChanged": false
+  },
+  "dynamicDecisiveCoverage": {
+    "game": "RE86",
+    "sourceSha": "3c2eb27fe0d14d11e3a36ac82033c3293d8f9257",
+    "nativeRunId": 48493618837,
+    "actions": 561,
+    "levels": 8,
+    "variants": 59,
+    "decisiveCoverage": {
+      "numerator": 71,
+      "denominator": 71,
+      "score": 5,
+      "scope": "Mechanical candidate presence only; not semantic admission."
+    },
+    "moments": [
+      {
+        "id": "RE86:L1:action:1",
+        "level": 1,
+        "sequence": 1,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L1:action:4",
+        "level": 1,
+        "sequence": 4,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L1:action:5",
+        "level": 1,
+        "sequence": 5,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L1:action:6",
+        "level": 1,
+        "sequence": 6,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L1:action:7",
+        "level": 1,
+        "sequence": 7,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L1:action:8",
+        "level": 1,
+        "sequence": 8,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L1:action:9",
+        "level": 1,
+        "sequence": 9,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L1:action:16",
+        "level": 1,
+        "sequence": 16,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L1:action:20",
+        "level": 1,
+        "sequence": 20,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L2:action:33",
+        "level": 2,
+        "sequence": 33,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L3:action:79",
+        "level": 3,
+        "sequence": 79,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L4:action:140",
+        "level": 4,
+        "sequence": 140,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L4:action:143",
+        "level": 4,
+        "sequence": 143,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L4:action:154",
+        "level": 4,
+        "sequence": 154,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L4:action:155",
+        "level": 4,
+        "sequence": 155,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L6:action:263",
+        "level": 6,
+        "sequence": 263,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L6:action:264",
+        "level": 6,
+        "sequence": 264,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L6:action:266",
+        "level": 6,
+        "sequence": 266,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L6:action:268",
+        "level": 6,
+        "sequence": 268,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L6:action:278",
+        "level": 6,
+        "sequence": 278,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L6:action:279",
+        "level": 6,
+        "sequence": 279,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L6:action:282",
+        "level": 6,
+        "sequence": 282,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L6:action:283",
+        "level": 6,
+        "sequence": 283,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L6:action:284",
+        "level": 6,
+        "sequence": 284,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L6:action:288",
+        "level": 6,
+        "sequence": 288,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L6:action:289",
+        "level": 6,
+        "sequence": 289,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L6:action:293",
+        "level": 6,
+        "sequence": 293,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L6:action:294",
+        "level": 6,
+        "sequence": 294,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:309",
+        "level": 7,
+        "sequence": 309,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:310",
+        "level": 7,
+        "sequence": 310,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:316",
+        "level": 7,
+        "sequence": 316,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:317",
+        "level": 7,
+        "sequence": 317,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:318",
+        "level": 7,
+        "sequence": 318,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:319",
+        "level": 7,
+        "sequence": 319,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:323",
+        "level": 7,
+        "sequence": 323,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:324",
+        "level": 7,
+        "sequence": 324,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:326",
+        "level": 7,
+        "sequence": 326,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:341",
+        "level": 7,
+        "sequence": 341,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:342",
+        "level": 7,
+        "sequence": 342,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:343",
+        "level": 7,
+        "sequence": 343,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:354",
+        "level": 7,
+        "sequence": 354,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:355",
+        "level": 7,
+        "sequence": 355,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:360",
+        "level": 7,
+        "sequence": 360,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:371",
+        "level": 7,
+        "sequence": 371,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:378",
+        "level": 7,
+        "sequence": 378,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:379",
+        "level": 7,
+        "sequence": 379,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:394",
+        "level": 7,
+        "sequence": 394,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:401",
+        "level": 7,
+        "sequence": 401,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:402",
+        "level": 7,
+        "sequence": 402,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L8:action:407",
+        "level": 8,
+        "sequence": 407,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L8:action:408",
+        "level": 8,
+        "sequence": 408,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L8:action:410",
+        "level": 8,
+        "sequence": 410,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L8:action:411",
+        "level": 8,
+        "sequence": 411,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L8:action:412",
+        "level": 8,
+        "sequence": 412,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L8:action:419",
+        "level": 8,
+        "sequence": 419,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "adverse_return"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L8:action:420",
+        "level": 8,
+        "sequence": 420,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L8:action:422",
+        "level": 8,
+        "sequence": 422,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L8:action:482",
+        "level": 8,
+        "sequence": 482,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L8:action:489",
+        "level": 8,
+        "sequence": 489,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L1:action:26",
+        "level": 1,
+        "sequence": 26,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L2:action:27",
+        "level": 2,
+        "sequence": 27,
+        "kind": "action",
+        "reasons": [
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L2:action:73",
+        "level": 2,
+        "sequence": 73,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L3:action:74",
+        "level": 3,
+        "sequence": 74,
+        "kind": "action",
+        "reasons": [
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L3:action:134",
+        "level": 3,
+        "sequence": 134,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L4:action:135",
+        "level": 4,
+        "sequence": 135,
+        "kind": "action",
+        "reasons": [
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L4:action:186",
+        "level": 4,
+        "sequence": 186,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L5:action:187",
+        "level": 5,
+        "sequence": 187,
+        "kind": "action",
+        "reasons": [
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L5:action:262",
+        "level": 5,
+        "sequence": 262,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L6:action:308",
+        "level": 6,
+        "sequence": 308,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L7:action:406",
+        "level": 7,
+        "sequence": 406,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "RE86:L8:action:561",
+        "level": 8,
+        "sequence": 561,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      }
+    ]
+  },
+  "remainingCases": [
+    {
+      "actions": [
+        33
+      ],
+      "field": "Why",
+      "owner": "marker-placement acquisition producer",
+      "question": "Why was Left excluded before Right was ranked?",
+      "next": "Capture the exclusions actually used before ranking; do not invent a geometric cause from the retained candidates."
+    },
+    {
+      "actions": [
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        235,
+        236,
+        237,
+        238,
+        258,
+        259,
+        260,
+        261,
+        262
+      ],
+      "field": "Why",
+      "owner": "marker-placement rationale producer",
+      "question": "How does the concrete step advance the assigned placement?",
+      "next": "Restore the acquired geometric relation to the placement. If a step is a detour, report the actual selected subgoal instead of a universal reduction claim."
+    },
+    {
+      "actions": [
+        411,
+        412,
+        448,
+        449,
+        451,
+        452,
+        494,
+        495,
+        496,
+        533
+      ],
+      "field": "Why",
+      "owner": "marker-stop shape producer",
+      "question": "Why change dimensions away from the final shape now?",
+      "next": "Trace the selected path and retain the earliest useful later subgoal or an actually compared alternative. Test A411/448/494/533 against an improving transformation such as A266; do not claim universal necessity."
+    },
+    {
+      "actions": [
+        1,
+        26,
+        164,
+        266,
+        419,
+        420,
+        489,
+        561
+      ],
+      "scope": "All561 Observed fields",
+      "field": "Observed",
+      "owner": "common result producer/integration",
+      "question": "What physically happened, and what does that change for the next action?",
+      "next": "Compose a single selected alternative from acquired highlights/poses/colors/shapes/completion facts, with the actual return ref. Preserve counterexample and revised route scope at A419→420."
+    },
+    {
+      "actions": [
+        266,
+        288
+      ],
+      "field": "Proof",
+      "owner": "common proof/render integration",
+      "question": "Can one verify the full changed shape and all invariant other pieces?",
+      "next": "Retain the useful contact crop and provide the full-board context or an explicit link to it; test crop bounds against selected and invariant objects without treating a crop as the whole board."
+    }
+  ],
+  "nextExactAction": "In Playground load RE86 on source3c2eb27f, start atL1; open A33(L2/7), A201(L5/15), A215(L5/29), A266(L6/4), A387(L7/79), A411(L8/5), A419–420(L8/13–14), A489(L8/83), A560–561(L8/154–155). Compare each Why/Check/Observed with inherited wording independently; keep50Why and561Observed orange pending the documented followups.",
+  "rowFiles": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "157459bd99d9df5e36d7b8d4d7226d9e40de0816",
+      "level": 1,
+      "actions": [
+        1,
+        26
+      ],
+      "rows": 26,
+      "contentSha256": "41b07208038dfadec22860b3297d8a60f1dcb3d8ee754485035c751c721dbea9"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8bb2322c7d80f0b65d654b3dedbe49c23f1bb13",
+      "level": 2,
+      "actions": [
+        27,
+        73
+      ],
+      "rows": 47,
+      "contentSha256": "1fe022889046e32668195400442fb4e7c666503f5d18cf9feccfd710bcde92d2"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L3.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3c653d034b71d240d4cb2f7e7d2813a9d602a28",
+      "level": 3,
+      "actions": [
+        74,
+        134
+      ],
+      "rows": 61,
+      "contentSha256": "220ef1a9a09db03b5aa24b33b66e1f0b8ec3d38d32427f1406444cbbc2e69f1b"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L4.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc8e12208a718ed77df48b31ebf49d34c02990c5",
+      "level": 4,
+      "actions": [
+        135,
+        186
+      ],
+      "rows": 52,
+      "contentSha256": "c7d4c79ce7366ec07c362bff316feb655c3d96a92eae426c1a8a97857ef84476"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L5.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7035e5b8607bb900eafc5a05a6b9b85c9f27092",
+      "level": 5,
+      "actions": [
+        187,
+        262
+      ],
+      "rows": 76,
+      "contentSha256": "2723ad3125561a7e5b5618db14bc5b0fc73522d80c4dbfebb4bad9d0081b7612"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L6.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ed122d4538d621fdcd8ffc438d7aab9558356d8",
+      "level": 6,
+      "actions": [
+        263,
+        308
+      ],
+      "rows": 46,
+      "contentSha256": "778704c02a9d0641e6d3cfe241b8ec055c5bc67ca6b19d3f52959e3309496727"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L7.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f48800501c713467d9bcc96a67bbfa0e85f683b1",
+      "level": 7,
+      "actions": [
+        309,
+        406
+      ],
+      "rows": 98,
+      "contentSha256": "42d4c5241bd3538be3c09afe13a6d855b5020501371deb33f27a15582318d510"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-delta-3c2eb27f-L8.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd62e2ee0110ff92e22e8a9729435ac4ccb2b08a",
+      "level": 8,
+      "actions": [
+        407,
+        561
+      ],
+      "rows": 155,
+      "contentSha256": "7ce6e30c855205b9f88ae9bc657532c10a879bb5168498077795c1d18468caf0"
+    }
+  ],
+  "visualFiles": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a1-6.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8e5c05b708dd896df8f3f27a1f4ffe37ddc2317",
+      "actions": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "frames": null,
+      "pngSha256": "93e21c8c4fcfbf6992eb71313d9e3ee4c57b27d094177d14e7f8a3d0747020ba"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a7-25.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b4f88d75a44a7e3ef3b57ff48df4e9a7d996e74",
+      "actions": [
+        7,
+        8,
+        20,
+        25
+      ],
+      "frames": null,
+      "pngSha256": "334c1308980a7c3f0c6af79ae6b07ac31647a351bf603aa4dd04f86f1125c15e"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a26-74.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ba2940a5ea1167543dc9bd6f0110ea35b381295",
+      "actions": [
+        26,
+        27,
+        73,
+        74
+      ],
+      "frames": null,
+      "pngSha256": "5e66b7783972aa1b855865c55de5946e32cd42d5789e21f1f26ed3e503176e12"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a134-143.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f511e2b803ff57a43768df8c4a7a85330b023e4c",
+      "actions": [
+        134,
+        135,
+        140,
+        143
+      ],
+      "frames": null,
+      "pngSha256": "e0a5f086bd68e82af0fd7c233077a951ab1af3043efe2a37a2d4c29e0eea2f14"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a164-266.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0f3906f6f315e7e3a55dcd0728837e9334eeb15",
+      "actions": [
+        164,
+        186,
+        263,
+        266
+      ],
+      "frames": null,
+      "pngSha256": "4cc89c8086e71487c3e210f7ec5b985468d77bf2176201d121e9404c4c6300ee"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a288-419.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a7939bf78120a2b9173aeeda7c65d91c4cdbdba",
+      "actions": [
+        288,
+        387,
+        407,
+        419
+      ],
+      "frames": null,
+      "pngSha256": "a1100adbd864b4cf105e0301d9b40c82ddc954224fbdeb0eff439c3d45a54fcd"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a420-560.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b16a4bea8a17c81056de4a483ff190d70968d324",
+      "actions": [
+        420,
+        489,
+        490,
+        560
+      ],
+      "frames": null,
+      "pngSha256": "b32bd95ffea647a29613e06c4f5d3de01a3c2852a5ee6a13d0ca20960e9e7e63"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a561-561.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e61e9d8439e3694a054c1354722c3da95fcc2f71",
+      "actions": [
+        561
+      ],
+      "frames": null,
+      "pngSha256": "6982ad66f3d79fdb0a818ad2bd44b6881f65437faa89704db2f8daa34e3ec959"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a5-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0563c09893f764f99fd86064de19388e42988028",
+      "actions": [
+        5
+      ],
+      "frames": [
+        0
+      ],
+      "pngSha256": "83be41d22dbf8e327e07017212151fbfd3670e2edd1b1770f86d951e80eee372"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a26-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa941ceb8fcbb72ad961c4e1a53a8b015a7b6ea1",
+      "actions": [
+        26
+      ],
+      "frames": [
+        0,
+        1
+      ],
+      "pngSha256": "b189a8a41af8767436afc0f85e33df72683831cb67c3fadb6e236377f5075588"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a419-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2fd1085319284c387a2395dfc385dbc9bef6473b",
+      "actions": [
+        419
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "pngSha256": "e5f345ff91599232dfafcf99316e41ff9f3056daa93a892605aa1c984c94bbd9"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a419-animation-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e8bfee4bad780ebe37f2c64a8d4bf0a40a966f9",
+      "actions": [
+        419
+      ],
+      "frames": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "pngSha256": "401542acb38a3fb7c0876e9ab973e34b33f414b1cdd363e25b808ed2e4b2a1cd"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a419-animation-16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2db3ddf7d0aa9dc78dfb00285a65a5b14870b24",
+      "actions": [
+        419
+      ],
+      "frames": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "pngSha256": "69dabfa31f29a7b77110867c5f1f371b61a88bbf7eaf4f21c23619177f621c4b"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a489-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b924b45b14df4f7bbdc8416db1216a5b651daa9a",
+      "actions": [
+        489
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "pngSha256": "2c18622d4832b1ec9bc16652b1f42964558bc6146c3242bcdf66679be756d11f"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a489-animation-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c92577150e5caff913d4ef8e6c354f0dd8bbe45",
+      "actions": [
+        489
+      ],
+      "frames": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "pngSha256": "99f8c14d635b1b16862c484e4f9f9033906fceb2f21ac8ffa81b0e951d8c50df"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a489-animation-16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44cc476561357bb7af0f54e4414e79022564d997",
+      "actions": [
+        489
+      ],
+      "frames": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "pngSha256": "ff2704e5a8f14e0b3a0d8038fea19963ec22ef65528c5c3d32a93f053070f80f"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/re86-3c-a561-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6deb573375dd1961e3e5117c26465b47e8b34954",
+      "actions": [
+        561
+      ],
+      "frames": [
+        0
+      ],
+      "pngSha256": "f601fa7c9337441b6054aa3872bf4e293f1a2169b2470c1fcd0724be7c1ab1a2"
+    }
+  ]
+}
