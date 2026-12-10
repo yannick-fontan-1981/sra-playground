@@ -1,0 +1,59 @@
+{
+  "sourceSha": "9cd99f85155c81c634eeffa58b0069ca8324604b",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "checks": [
+    {
+      "code": "SP80",
+      "levels": 6,
+      "actions": 110,
+      "verifiedNativeLocations": 330,
+      "baselineReceiptSha256": "326197a1531f5b08b0242be01eecf044a8dfe02720036bbc6f2b21d2d0ed673b",
+      "trace": "afe10293f9b166c9dcbfb7803e8418cbc55082c4ef99fdc5b37d7ae9384f9153",
+      "eventTrace": "de490b98f67fdedeaeb0b5943b1eaecf12f6b7a307d370f16329212f488246a2",
+      "prefixesAndBudgetsMatchF": true,
+      "resets": 0,
+      "undos": 0,
+      "pendingFields": 330
+    },
+    {
+      "code": "SS03",
+      "levels": 8,
+      "actions": 491,
+      "verifiedNativeLocations": 1473,
+      "baselineReceiptSha256": "21531ee2280899b1843fdc97fc4b9d9a50c5a7a6d7e2398d60fc4af14021b897",
+      "trace": "e06f94f8470254872b27af9d412318d13f21207938841c94e5976fed8cba791f",
+      "eventTrace": "b57eea3dd7bba1b9e5228f8bc78c8039c80a39c8a37131192547815ccb9f1cbb",
+      "prefixesAndBudgetsMatchF": true,
+      "resets": 0,
+      "undos": 0,
+      "pendingFields": 1473
+    },
+    {
+      "code": "SS04",
+      "levels": 8,
+      "actions": 443,
+      "verifiedNativeLocations": 1331,
+      "operations": 444,
+      "recoveryLocations": 2,
+      "recoveries": [
+        {
+          "sequence": 130,
+          "operation": "reset",
+          "occurrence": 1,
+          "operationIndex": 131,
+          "level": 4,
+          "targetAction": 120
+        }
+      ],
+      "baselineReceiptSha256": "4f3cbbd2623480d97a36f0e04a2cc6b7bcfcb3902d51a1dd014793f716694a8e",
+      "trace": "edd2a72881e8a3ceb9ef474839491ececb9198884912422803ec2adda1e33340",
+      "eventTrace": "55f51e7df55dce4896a75039f84812f689d427f77826e220fd3fc4ddd8ef81a9",
+      "prefixesAndBudgetsMatchF": true,
+      "resets": 1,
+      "undos": 0,
+      "pendingFields": 1332
+    }
+  ],
+  "verified": true,
+  "editorialApproval": false
+}

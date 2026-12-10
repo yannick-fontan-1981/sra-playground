@@ -1,5 +1,13 @@
 # SIC — clarté du lot 1
 
+## Séries 07 et 08 — contrôle natif du 10 décembre 2026
+
+Source 07 vérifiée `9cd99f85155c81c634eeffa58b0069ca8324604b`, [run 48573161532](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573161532), [empreintes et lien des journaux](native-9cd99f85/artifact-index.json). Le contrôle indépendant a relu les [3 134 emplacements natifs](native-9cd99f85/independent-verification.json). Les préfixes et budgets des 22 niveaux et les deux traces de chaque jeu correspondent à F. Les 100 tests ciblés passent. SP80 termine en 110 commandes, SS03 en 491 et SS04 en 443 avec un reset supplémentaire après A130. La preuve du reset contient deux événements. Son examen porte sur trois champs distincts comme pour les autres opérations.
+
+La [série 08](preflight-swch-ther-tu93.md) conserve les producteurs déjà présents à `1cbf184b`. Les trois empreintes des reçus F et 21 budgets ont été vérifiés avant cette demande. Les 107 tests ciblés passent en local. Le commit portant `series-08-seated-contact-prefix-counts-patrols` fige la nouvelle demande, sans rejeu des séries précédentes.
+
+**Prochaine action exacte** — Comparer séparément les 3 135 champs de la série 07, vérifier A82 et A110 de SP80, A343 de SS03, A130, le reset, A131 puis A443 de SS04. Récupérer l’artefact 08 à son propre SHA et contrôler ses reçus avant toute décision sur SWCH, THER et TU93.
+
 ## Série 07 — préparation du 10 décembre 2026
 
 Branche `codex/sic-clarity-lot-1`, point de départ vérifié `d81f95b78713a319b0a7c66c5e824867dd405361`. La vérification des trois empreintes de reçus et des échantillons de F confirme 22 niveaux, 1 044 commandes et un reset. SP80 A82 doit distinguer le déplacement actuel de la barre du lancement A110. À SS03 A343, le premier geste libère déjà un appui. À SS04 A443, le but immédiat est la sortie.
@@ -8,7 +16,7 @@ Le contrôle des reçus, l’audit des textes et le test du viewer distinguent d
 
 **Demande figée** après le contrôle du harnais `84f953935952fbc539fc580b2e6464c51205c277`. Les [trois corrections et leurs preuves F](series-07-preflight.md) sont documentées. TypeScript et les 100 tests locaux de la demande passent. Les 22 budgets correspondent à F. Le SHA à retenir est celui du commit portant [`series-07-flow-pull-and-exchange`](replay-request.json).
 
-**Prochaine action exacte** — Vérifier le run de ce commit, récupérer son artefact, comparer les 22 préfixes, budgets et deux traces de chaque jeu à F. Reprendre les 3 135 champs dans l’ordre, y compris les trois champs du reset. Aucun verdict déduit du passage des tests.
+**Étape exécutée** — Vérifier le run de ce commit, récupérer son artefact, comparer les 22 préfixes, budgets et deux traces de chaque jeu à F. Reprendre les 3 135 champs dans l’ordre, y compris les trois champs du reset. Aucun verdict déduit du passage des tests.
 
 ## Séries 03 à 06 — bilan du 10 décembre 2026
 

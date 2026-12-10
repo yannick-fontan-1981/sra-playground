@@ -1,36 +1,34 @@
 {
   "schema": "sic.clarity-lot-1-request.v1",
-  "requestId": "series-07-flow-pull-and-exchange",
+  "requestId": "series-08-seated-contact-prefix-counts-patrols",
   "branch": "codex/sic-clarity-lot-1",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "SP80",
-    "SS03",
-    "SS04"
+    "SWCH",
+    "THER",
+    "TU93"
   ],
   "references": {
     "path": "docs/architecture/sic-replay-reference-levels-20261126.json",
     "sha256": "6e5332322bd7d46e8f25babc72eafd086059f65984931e6b3c3277303f482f56"
   },
   "unitTests": [
-    "tests/sic-choice-branch-alignment-rationale.test.ts",
+    "tests/sic-choice-lot1-contact-quota-encounter.test.ts",
+    "tests/sic-choice-route-rationales.test.ts",
     "tests/sic-choice-motion-rationales.test.ts",
-    "tests/sic-directed-branch-layout.test.ts",
-    "tests/sic-choice-pull-circuit-rationale.test.ts",
-    "tests/sic-choice-bound-exchange-rationale.test.ts",
     "tests/sic-choice-transport-rationales.test.ts",
-    "tests/sic-observed-exchange.test.ts",
+    "tests/sic-material-route-patrol.test.ts",
     "tests/sic-clarity-lot-1-recovery.test.mjs",
     "tests/sic-lot1-viewer-admission.test.mjs"
   ],
-  "scope": "Check three targeted chronological sessions from L1 with the original F limits and one worker. Preserve each recovery as an independent operation. No automatic editorial admission.",
-  "nextAction": "Check 22 prefixes and both traces for each game. Read SP80 A82 and A110, SS03 A343 and the later crossing, SS04 A130, reset, A131 and A443. Compare Why, Check and Observed against their own evidence.",
+  "scope": "Verify the retained contact, tube and patrol explanations on the final three lot 1 routes, one worker in order from level 1 with the original F limits. Editorial decisions remain separate.",
+  "nextAction": "Compare 21 prefixes, budgets, traces and event traces against F. Read SWCH A160, THER A47 and TU93 A205 in chronological context. Separate each observed change from the projection before the command.",
   "printChronologicalReading": false,
   "previousRun": {
     "id": 48395000648,
     "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
     "nativeStarted": true,
-    "result": "F receipts verified for SP80 6/110, SS03 8/491 and SS04 8/443 plus one reset after command 130. No previous receipt for the three new family explanations."
+    "result": "F receipts verified for SWCH 6/198, THER 6/47 and TU93 9/205. No prior lot receipt for the three prepared explanations."
   }
 }
