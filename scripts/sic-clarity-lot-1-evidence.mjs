@@ -23,7 +23,9 @@ import { maskedPiecesChoice } from '../src/sic/choice-masked-pieces-rationale.ts
 import { animationContactChoiceRationale, regulatedContactRationaleFromFacts } from '../src/sic/choice-animation-contact-rationale.ts';
 import { surfaceCopyChoice } from '../src/sic/choice-surface-copy-rationale.ts';
 import { surfaceChoiceRationale } from '../src/sic/choice-route-rationales.ts';
-import { cavityAccessChoice } from '../src/sic/choice-motion-rationales.ts';
+import { pullCircuitChoiceFromFacts } from '../src/sic/choice-pull-circuit-rationale.ts';
+import { boundExchangeChoiceFromFacts } from '../src/sic/choice-bound-exchange-rationale.ts';
+import { branchAlignmentChoice, cavityAccessChoice } from '../src/sic/choice-motion-rationales.ts';
 import { lightRouteChoice } from '../src/sic/choice-spatial-rationales.ts';
 import { survivalChoiceRationale } from '../src/sic/choice-progress-rationales.ts';
 import { legendRecolorRegionChoice } from '../src/sic/choice-legend-recolor-rationale.ts';
@@ -59,12 +61,17 @@ const sourcePaths = ['src/sic/move-masked-pieces.ts', 'src/sic/choice-masked-pie
   'src/sic/seated-contact.ts', 'src/sic/choice-seated-contact-rationale.ts',
   'src/sic/observed-prefix-quotas.ts', 'src/sic/choice-prefix-quota-rationale.ts',
   'src/sic/material-route.ts', 'src/sic/choice-connected-material-rationale.ts',
+  'src/sic/branch-alignment.ts', 'src/sic/choice-branch-alignment-rationale.ts',
+  'src/sic/choice-transport-rationales.ts', 'src/sic/pull-circuit-explanation.ts',
+  'src/sic/choice-pull-circuit-rationale.ts', 'src/sic/observed-exchange.ts',
+  'src/sic/choice-bound-exchange-rationale.ts',
   'src/sic/choice-rationale.ts', 'src/sic/reasoning-english.ts', 'src/sic/resolution-language-en.ts',
   'src/sic/resolution-reasoning.ts', 'src/sic/native-resolution.ts', 'src/sic/recovery-return.ts',
   'scripts/sic-clarity-lot-1-recovery.mjs', 'scripts/sic-clarity-lot-1-evidence.mjs'];
 const initialAnimationCriteria = new Set(['animation_contact.observe_transient_motion',
   'animation_contact.refine_transient_path', 'animation_contact.test_transient_contact']);
 const exactFamilyComposers = new Map([
+  ['branch-alignment.flow-geometry-and-placement-access.v1', branchAlignmentChoice],
   ['masked-pieces.route-vacancy-and-control-test.v1', maskedPiecesChoice],
   ['surface-copy.stroke-fit-and-control-information.v1', surfaceCopyChoice],
   ['cavity-access.measured-stop-or-contrasting-control.v1', cavityAccessChoice],
@@ -75,7 +82,11 @@ const exactFamilyComposers = new Map([
   ['seated-contact.contact-return-and-access-prerequisites.v1', seatedAccessChoice],
   ['material-route.connected-floor-and-timed-clearance.v1', connectedMaterialChoice],
 ]);
-const familyComposer = criterion => exactFamilyComposers.get(criterion)
+// Exchange trials use the same prefix but do not carry a bound door model.
+function familyComposer(criterion, facts) {
+  if (criterion?.startsWith('circuit.')) return pullCircuitChoiceFromFacts;
+  if (criterion?.startsWith('exchange.') && facts?.doors && facts?.exit) return boundExchangeChoiceFromFacts;
+  return exactFamilyComposers.get(criterion)
   ?? (criterion?.startsWith('animation_contact.') ? initialAnimationCriteria.has(criterion)
     ? animationContactChoiceRationale : regulatedContactRationaleFromFacts
     : criterion?.startsWith('surfaces.') ? surfaceChoiceRationale
@@ -84,6 +95,7 @@ const familyComposer = criterion => exactFamilyComposers.get(criterion)
           : criterion?.startsWith('facets.') ? facetGrowthRationale
             : criterion?.startsWith('slots.') ? slotTransferRationale
               : criterion?.startsWith('quotas.') ? prefixQuotaRationale : undefined);
+}
 const canonical = value => value === null || typeof value !== 'object' ? value : Array.isArray(value)
   ? value.map(canonical) : Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
 const hash = value => createHash('sha256').update(typeof value === 'string' || Buffer.isBuffer(value)
@@ -260,7 +272,7 @@ async function extract(manifest, resultPath, output) {
       const cited = [...new Set([...(choice?.evidence ?? []), choice?.continuation?.observationRef].filter(Boolean))];
       assert.ok(cited.every(ref => event.knownEvidence.includes(ref)), 'Only evidence known before the action');
       let sourceFactsComposeText = false;
-      const compose = familyComposer(choice?.criterion);
+      const compose = familyComposer(choice?.criterion, choice?.facts);
       if (compose) {
         const draft = compose(choice.facts, choice.evidence);
         assert.ok(draft, 'The changed family must rebuild from its retained pre-command facts');

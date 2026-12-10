@@ -6,7 +6,9 @@ Branche `codex/sic-clarity-lot-1`, point de départ vérifié `d81f95b78713a319b
 
 Le contrôle des reçus, l’audit des textes et le test du viewer distinguent désormais les opérations attachées à une commande. Sur les preuves F de SS04, A130 reste la commande 130, le reset est l’opération 131 et A131 est l’opération 132. **10 tests de récupération et d’admission réussis**, dont le refus d’un reset manquant, déplacé ou remplacé par Undo. Le nouvel audit reproduit les quatre rapports des séries 03 à 06 et le contrôle indépendant reproduit le rapport natif 06 sans récupération.
 
-**Prochaine action exacte** — Tester les trois producteurs de la série 07, vérifier les budgets de F et geler la demande de rejeu. Garder la récupération distincte pour lire ses trois champs.
+**Demande figée** après le contrôle du harnais `84f953935952fbc539fc580b2e6464c51205c277`. Les [trois corrections et leurs preuves F](series-07-preflight.md) sont documentées. TypeScript et les 100 tests locaux de la demande passent. Les 22 budgets correspondent à F. Le SHA à retenir est celui du commit portant [`series-07-flow-pull-and-exchange`](replay-request.json).
+
+**Prochaine action exacte** — Vérifier le run de ce commit, récupérer son artefact, comparer les 22 préfixes, budgets et deux traces de chaque jeu à F. Reprendre les 3 135 champs dans l’ordre, y compris les trois champs du reset. Aucun verdict déduit du passage des tests.
 
 ## Séries 03 à 06 — bilan du 10 décembre 2026
 

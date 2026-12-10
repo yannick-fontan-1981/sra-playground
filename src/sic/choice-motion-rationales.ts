@@ -1,3 +1,4 @@
+import { branchStepExplanation, type BranchAlignmentFacts } from './choice-branch-alignment-rationale.ts';
 import { choiceRationale, type ChoiceRationale } from './choice-rationale.ts';
 import { action, check, compareTerms, count, noun, pair, relate, sentences, site, termList, type Clause } from './reasoning-english.ts';
 import { commandTerm, inputChoiceRationale } from './choice-input-rationale.ts';
@@ -147,12 +148,11 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
 
 export { connectedMaterialChoice } from './choice-connected-material-rationale.ts';
 
-export function branchAlignmentChoice(facts: {
-  variant: 'linear' | 'directed' | 'stacked'; phase: 'learn' | 'select' | 'move' | 'launch';
-  total: number; projected: number | null; final: number | null; remainingPieces: number; moves: number | null;
-  emitting: boolean; deflecting: boolean; measuredControls: number; untestedControls: number; carried: boolean;
-  model: unknown; positions: unknown; placements: unknown; projection: unknown; minimumCost: number | null;
-}, evidence: readonly string[]) {
+export function branchAlignmentChoice(facts: BranchAlignmentFacts, evidence: readonly string[]) {
+  const explained = branchStepExplanation(facts);
+  if (explained) return choiceRationale('branch-alignment.flow-geometry-and-placement-access.v1', explained.clause,
+    facts, evidence, { goal: explained.goal, expected: explained.expected });
+  // Earlier captures have no per-command spatial witness.
   const geometry = facts.emitting || facts.carried
     ? action('supply', { subject: n('bar', 'marked'), object: n('source', 'second'), tense: 'may' })
     : facts.deflecting ? action('redirect', { subject: n('piece', 'selected'), object: n('flow'), destination: { preposition: 'toward', term: n('opening', 'lateral') }, tense: 'may' })

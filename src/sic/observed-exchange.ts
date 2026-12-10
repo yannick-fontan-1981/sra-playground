@@ -607,7 +607,12 @@ export function explainBoundExchangeStep(plan: BoundExchangePlan, index: number,
   const goal = finishesAtExit ? `the exit at ${travelSquare(plan.roles.grid, point(field.exit))}` : 'the next planned interaction';
   return { why, expected: `${projectedExchange(previous, next)}${door}${support}`, evidence,
     choice: boundExchangeChoice(plan, index, { swap: Boolean(swap), threatSwap: Boolean(threatSwap), leavesWeight: Boolean(leavesWeight),
-      preservedControl: Boolean(preservedControl), openFloor, passageOpen: Boolean(passage && doorOpen(passage, previous)), clearance }, evidence),
+      preservedControl: Boolean(preservedControl), openFloor, passageOpen: Boolean(passage && doorOpen(passage, previous)), clearance,
+      pressureHeld: !!pressureTarget && held(previous, pressureTarget),
+      pressureHeldAfter: !!pressureTarget && held(next, pressureTarget),
+      openBefore: Object.keys(field.doors).filter(cell => doorOpen(field.doors[cell]!, previous)),
+      opening: Object.keys(field.doors).filter(cell => !doorOpen(field.doors[cell]!, previous) && doorOpen(field.doors[cell]!, next)),
+      closing: Object.keys(field.doors).filter(cell => doorOpen(field.doors[cell]!, previous) && !doorOpen(field.doors[cell]!, next)) }, evidence),
     ...exchangeProjection(previous.actor, plan.steps.slice(index).map(step => step.after), plan.roles.grid, goal) };
 }
 
