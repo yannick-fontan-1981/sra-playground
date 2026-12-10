@@ -2,7 +2,7 @@
 
 ## Série 18 · SS01 et SS05
 
-La [campagne](series-18.md) sur `4e150e33` retrouve les 16 niveaux, 837 gestes et 1 817 images. [Rejeu et archive](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48654841378). Les [notes](SCORES.md) passent à 3,5 pour SS01 et 3,6 pour SS05. Sur les preuves rejouées, la projection fournit 400 et 491 champs recevables, y compris les 31 acquis de main et le Why de SS01 A376. La [revue](series-18-review.json) sépare les trois champs. Étape suivante, synchroniser main vers le lot, vérifier les signatures installées, la continuité et Chromium. Aucune publication.
+La [campagne](series-18.md) sur `4e150e33` retrouve les 16 niveaux, 837 gestes et 1 817 images. [Rejeu et archive](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48654841378). Les [notes](SCORES.md) passent à 3,5 pour SS01 et 3,6 pour SS05. Sur les preuves rejouées, la projection fournit 400 et 491 champs recevables, y compris les 31 acquis de main et le Why de SS01 A376. La [revue](series-18-review.json) sépare les trois champs. Campagne sauvegardée sur `12383a06`. Synchronisation depuis `1e48ce6c`. Les deux apports au rendu de l’anglais et aux observations ont été conservés. Les anciennes décisions n’emploient les nuances de couleur que si elles les distinguaient déjà. Les empreintes des sources ont été actualisées avec vérification réversible des quatre catalogues historiques. À contrôler sur le commit synchronisé, les signatures installées, la continuité et Chromium. Aucune publication.
 
 ## Série 17 · SS01 et SS05
 

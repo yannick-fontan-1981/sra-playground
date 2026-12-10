@@ -1,4 +1,5 @@
 import { displayCouplingChoice, cascadeChoice } from './choice-visual-rationales.ts';
+import { displayCascadeDetailRationale, displaySpacingDetailRationale, type DisplayCascadePreviousChoice } from './choice-display-coupling-rationale.ts';
 import { displayRecallRationale } from './choice-recalled-rationales.ts';
 import { framedRows, value } from '../logos-engine/v6-coupled-displays.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -10,7 +11,7 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { navigationPrimitives } from './navigation-primitives.ts';
 import { chooseCascade, measureLogicCascade, readCascade, type Cascade, type CascadeChoice, type CascadeReading } from './logic-cascade.ts';
 import type { ReasoningMode } from './reasoning-mode.ts';
-import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { observedCompletionFrame, observedSettledRegions, observedTrackedRegions } from './completion-evidence.ts';
 import { boardPixelLocation } from './public-command-label.ts';
 import { colorName } from './contact-discoveries.ts';
 import { countChangesInside } from './workspace-click.ts';
@@ -37,7 +38,8 @@ type State = { epoch: number; controls: NativeBox[]; receivers: NativeBox[]; ini
   firstCoupled?: number; spacing?: ScoredSpacing | null; reversedSpacing?: true };
 type SpacingProposal = NativeProposal & { cascade?: undefined; local: State; index: number; controls: number[]; receivers: number[]; attempt: string; needId: string;
   sicSituationCard: Record<string, unknown> & { strategy: keyof typeof displayCouplingStrategies } };
-type CascadeState = { epoch: number; layout: Cascade; samples: CascadeReading[]; refs: string[]; blocked: string[]; inconsistent?: true };
+type CascadeState = { epoch: number; layout: Cascade; samples: CascadeReading[]; refs: string[]; blocked: string[]; inconsistent?: true;
+  previousChoice?: DisplayCascadePreviousChoice | null };
 type Proposal = SpacingProposal | (NativeProposal & { needId: string; cascade: { local: CascadeState; current: CascadeReading; choice: CascadeChoice } });
 
 function signalLocations(points: readonly NativePoint[]): string {
@@ -61,6 +63,13 @@ function describeCascadeReturn(layout: Cascade, current: CascadeReading, returne
   }
   const [x, y] = layout.lamp, indicator = boardPixelLocation(x, y);
   return `${intermediate} The final indicator at ${indicator} ${returned.lamp === current.lamp ? 'kept its color' : 'changed color'}.`;
+}
+
+function cascadeFocus(layout: Cascade) {
+  const signals = layout.gates.flatMap(gate => [gate.box, ...[gate.cell, gate.output, ...gate.ports].map(([x, y]): NativeBox => [x, y, x, y])]);
+  const indicators = layout.terminals?.map(terminal => terminal.lamp) ?? [layout.lamp];
+  return [{ label: 'Controls, intermediate signals and final indicators',
+    box: encloseReturnRegions(layout.controls[0]!, [...layout.controls, ...signals, ...indicators]) }];
 }
 
 const values = (rows: NativeRows, boxes: NativeBox[]) => {
@@ -246,12 +255,18 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
         : `This click visits a new intermediate setting on the ${choice.distance}-click route to it.`;
     const why = `${ranked} ${next}`;
     const expected = 'The selected control changes state. Compare the intermediate signals and the terminal indicators against their earlier states.';
+    const choiceFacts = { distance: choice.distance, predictedActivation: choice.predictedActivation,
+      settingsCompared: choice.settingsCompared, seen: choice.seen, hypotheses: choice.hypotheses,
+      setting: choice.setting, terminals: layout.terminals?.length ?? 1, ranking: choice.ranking };
+    const activeColor = local.samples.flatMap(sample => sample.controlInks).find(ink => ink !== layout.initial) ?? null;
+    const detailedChoice = displayCascadeDetailRationale({ ...choice, current, controls: layout.controls,
+      initial: layout.initial, activeColor, samples: local.samples, signals: layout.gates,
+      indicators: receivers.map((box, index) => ({ box, ink: current.lamps?.[index] ?? current.lamp })),
+      parallel: !!layout.terminals, previousChoice: prior?.previousChoice ?? null }, evidence);
     return { status: 'proposed', kind: displayCouplingId, actions, needId: need.id, cascade: { local, current, choice },
       steps: [{ action: command, expected_after: { setting: choice.setting }, point_binding: witness,
-        resolutionExplanation: { why, expected, evidence, choice: cascadeChoice({ distance: choice.distance,
-          predictedActivation: choice.predictedActivation, settingsCompared: choice.settingsCompared, seen: choice.seen,
-          hypotheses: choice.hypotheses, setting: choice.setting, terminals: layout.terminals?.length ?? 1,
-          ranking: choice.ranking }, evidence) } }],
+        resolutionExplanation: { why, expected, evidence, boardFocus: cascadeFocus(layout),
+          choice: detailedChoice ?? cascadeChoice(choiceFacts, evidence) } }],
       binding: { observation_ref: ref, level_epoch: observation.level_epoch },
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
         edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
@@ -322,11 +337,17 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
       const id = `display-coupling:${need.id}`, actions = [command];
       const binding = await ObservedInputDomain.makeLocusWitness(observation, rows, option.point, { reason: label, evidence });
+      const choiceFacts = { spacing: candidate && analogy ? { period: analogy.period, offset: analogy.offset,
+        fromRight: analogy.fromRight, wanted: !!wanted } : null, repeated: option.repeated, distance: option.distance / 2,
+        options: options.map(item => ({ index: item.index, repeated: item.repeated, distance: item.distance / 2 })), coupled: local.coupled };
+      const detailedChoice = displaySpacingDetailRationale({ ...choiceFacts, index: option.index,
+        controls: local.controls, controlInks: controls, receivers: local.receivers, receiverInks: receivers,
+        initial: local.initial }, evidence);
       return { status: 'proposed', kind: displayCouplingId, actions, local, index: option.index, controls, receivers, attempt: option.attempt, needId: need.id,
         steps: [{ action: command, expected_after: null, point_binding: binding, resolutionExplanation: { why, expected, evidence,
-          choice: displayCouplingChoice({ spacing: candidate && analogy ? { period: analogy.period, offset: analogy.offset,
-            fromRight: analogy.fromRight, wanted: !!wanted } : null, repeated: option.repeated, distance: option.distance / 2,
-            options: options.map(item => ({ index: item.index, repeated: item.repeated, distance: item.distance / 2 })), coupled: local.coupled }, evidence) } }],
+          boardFocus: [{ label: 'Selected control', box: local.controls[option.index]! },
+            { label: 'Separate indicator row', box: encloseReturnRegions(local.receivers[0]!, local.receivers.slice(1)) }],
+          choice: detailedChoice ?? displayCouplingChoice(choiceFacts, evidence) } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Understand how to change the indicators', mode: candidate ? 'assimilation' : 'exploration',
           situation: !candidate && local.coupled ? 'A previous click changed the switch and the remote row. The rule linking them is still uncertain.' : label,
@@ -378,9 +399,15 @@ export function createSicDisplayCoupling(): NativeFamily<Proposal> {
         const matched = returned?.setting === choice.setting;
         cascade = { ...local, samples: returned && !prior ? [...local.samples, returned] : local.samples,
           refs: [...local.refs.slice(-5), ref], blocked: matched ? local.blocked : [...local.blocked, `${current.setting}:${choice.index}`],
+          previousChoice: matched && !inconsistent ? { goalSetting: choice.ranking.goalSetting, nextSetting: choice.setting,
+            distance: choice.distance, hypotheses: choice.hypotheses, sampleCount: local.samples.length,
+            decisionRef: before.observation_ref, returnRef: ref } : null,
           ...(inconsistent ? { inconsistent: true as const } : {}) };
         if (!returned || !matched || inconsistent) return { events: [] };
-        return { events: [], reviewEvidence: describeCascadeReturn(local.layout, current, returned) };
+        const focus = cascadeFocus(local.layout);
+        const resolutionAnimation = observedTrackedRegions(frames, second, focus) ?? observedSettledRegions(first, second, focus);
+        return { events: [], reviewEvidence: describeCascadeReturn(local.layout, current, returned),
+          ...(resolutionAnimation ? { resolutionAnimation } : {}) };
       }
       if (after.levels_completed > before.levels_completed) {
         scored = scoreSpacing(proposal, after, frames);

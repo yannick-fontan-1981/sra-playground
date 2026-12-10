@@ -1,4 +1,4 @@
-import { gravityChoiceRationale } from './choice-route-rationales.ts';
+import { gravityClarityRationale, gravityChoiceSites } from './choice-gravity-clarity.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
@@ -20,12 +20,14 @@ type Part = ReturnType<typeof geometricComponents>[number];
 type Tile = 'air' | 'wall' | 'danger' | 'off' | 'on' | 'removable' | 'exit';
 type Layout = { pitch: number; phase: NativePoint; actor: number; air: number; toggle: number; removable: number };
 type Scene = { layout: Layout; actor: NativeBox; columns: number; tiles: Tile[]; at: number; exit: number | null };
-type Step = { input: string; at: number; landing: number; edit?: 'on' | 'off' | 'air'; frontier?: true; choiceBasis?: { kind: 'exit' | 'higher_outlet'; moves: number; rows: number } };
+type Step = { input: string; at: number; landing: number; edit?: 'on' | 'off' | 'air'; frontier?: true; choiceBasis?: { kind: 'exit' | 'higher_outlet'; moves: number; rows: number; target: number } };
 type State = { epoch: number; layout: Layout; refs: string[]; rejected: string[]; solidVerified: boolean };
 type ProtectiveProposal = NativeProposal & { local: State; scene: Scene; step: Step; attempt: string; needId: string };
 type ReversibleState = { epoch: number; geometry: Layout; memory: GravityHistory; refs: string[]; stopped: boolean;
-  carriesProtection?: true; spreadingInk?: number; surveyDirection?: GravityHistory['direction'] };
-type ReversalWitness = { epoch: number; geometry: Layout; direction: GravityHistory['direction']; refs: string[]; spreadingInk?: number };
+  carriesProtection?: true; spreadingInk?: number; surveyDirection?: GravityHistory['direction'];
+  inversionRef?: string; spreadingRef?: string };
+type ReversalWitness = { epoch: number; geometry: Layout; direction: GravityHistory['direction']; refs: string[];
+  spreadingInk?: number; inversionRef?: string; spreadingRef?: string };
 type ReversibleProposal = NativeProposal & { reversal: ReversibleState; view: GravityView; advance: GravityStep; needId: string };
 type Proposal = ProtectiveProposal | ReversibleProposal;
 
@@ -291,14 +293,14 @@ function choose(scene: Scene, rejected: readonly string[], remaining: number): S
   let highest = Math.floor(start / columns), best: Step | null = null;
   for (let i = 0; i < queue.length && i < 18000; i++) {
     const { at, mask, first, depth, frontier } = queue[i]!;
-    if (at === exit && first) return { ...first, choiceBasis: { kind: 'exit', moves: depth, rows: Math.floor(start / columns) - Math.floor(at / columns) } };
+    if (at === exit && first) return { ...first, choiceBasis: { kind: 'exit', moves: depth, rows: Math.floor(start / columns) - Math.floor(at / columns), target: at } };
     const row = Math.floor(at / columns);
     const hasOutlet = [-1, 1].some(offset => {
       const x = at % columns + offset;
       const side = x >= 0 && x < columns ? cell(at + offset, mask) : null;
       return side === 'air' || side === 'exit' || side === 'off' || side === 'on' || side === 'removable';
     });
-    if (first && hasOutlet && row < highest) { highest = row; best = { ...first, choiceBasis: { kind: 'higher_outlet', moves: depth, rows: Math.floor(start / columns) - row } }; }
+    if (first && hasOutlet && row < highest) { highest = row; best = { ...first, choiceBasis: { kind: 'higher_outlet', moves: depth, rows: Math.floor(start / columns) - row, target: at } }; }
     if (depth >= remaining || frontier) continue;
     const offer = (input: string, target: number, newMask: number, edit?: Step['edit']) => {
       const arrival = settle(edit ? at : target, newMask);
@@ -321,6 +323,8 @@ function choose(scene: Scene, rejected: readonly string[], remaining: number): S
   }
   return best;
 }
+
+export { choose as chooseProtectedGravityStep };
 
 function outcome(proposal: ProtectiveProposal, rows: NativeRows): string | null {
   const { scene, step } = proposal, next = readScene(rows, geometricComponents(rows), scene.layout);
@@ -364,6 +368,8 @@ export function createSicProtectGravityRoute(): NativeFamily<Proposal> {
     if (!geometry || prior?.stopped) return null;
     const carriesProtection = prior?.carriesProtection || !!witnessed;
     const spreadingInk = prior?.spreadingInk ?? witnessed?.spreadingInk;
+    const inversionRef = prior?.inversionRef ?? witnessed?.inversionRef;
+    const spreadingRef = prior?.spreadingRef ?? witnessed?.spreadingRef;
     const view = readReversibleGravity(rows, geometry, carriesProtection, spreadingInk);
     if (!view) return null;
     const worldRow = Math.floor(view.at / view.width);
@@ -371,6 +377,7 @@ export function createSicProtectGravityRoute(): NativeFamily<Proposal> {
     const base: ReversibleState = prior ?? { epoch, geometry, refs: (witnessed?.refs ?? previous!.refs).slice(-3), stopped: false,
       ...(carriesProtection ? { carriesProtection: true } : {}),
       ...(spreadingInk === undefined ? {} : { spreadingInk }),
+      ...(inversionRef ? { inversionRef } : {}), ...(spreadingRef ? { spreadingRef } : {}),
       ...(witnessed?.spreadingInk === undefined ? {} : { surveyDirection: direction }),
       memory: { rowOrigin: 0, direction, highest: worldRow, lowest: worldRow, inverted: !!witnessed, denied: [],
         seen: [gravityStateKey(view, 0, direction)], terrain: gravityTerrain(view, 0) } };
@@ -382,7 +389,9 @@ export function createSicProtectGravityRoute(): NativeFamily<Proposal> {
         : planSupportChain(view, local.memory, remaining, heading);
     if (!step) return null;
     const mode = execution?.reasoningMode ?? 'exploration';
-    const evidence: [string, ...string[]] = [ref, ...local.refs.filter(value => value !== ref)];
+    const evidence: [string, ...string[]] = [ref, ...new Set([
+      ...local.refs.filter(value => value !== ref), ...[local.inversionRef, local.spreadingRef].filter((value): value is string => !!value && value !== ref),
+    ])];
     const landing = Math.min(Math.max(0, Math.floor(step.landing / view.width)), view.tiles.length / view.width - 1) * view.width
       + (step.landing % view.width + view.width) % view.width;
     const front = step.frontier || landing !== step.landing, offer = { input: step.command.action_ref, expected: gravityTile(view, landing), evidence };
@@ -411,9 +420,16 @@ export function createSicProtectGravityRoute(): NativeFamily<Proposal> {
     return { status: 'proposed', kind: protectGravityRouteId, reversal: local, view, advance: step, needId: need.id, actions,
       binding: { observation_ref: ref, level_epoch: epoch },
       steps: [{ action: step.command, expected_after: gravityTileBox(view, landing), ...(witness ? { point_binding: witness } : {}),
-        resolutionExplanation: { ...explanation, choice: gravityChoiceRationale({ edit: step.edit ?? undefined, frontier: !!front, unknownEdit, direction: step.direction,
+        resolutionExplanation: { ...explanation, choice: gravityClarityRationale({ edit: step.edit ?? undefined, frontier: !!front, unknownEdit, direction: step.direction,
           at: view.at, landing: step.landing, exit: view.exit, scene: view, memory: local.memory, denied: local.memory.denied,
-          routeBasis: step.routeBasis, spreading: local.spreadingInk !== undefined }, evidence), why: [explanation.why, routeBasis].filter(Boolean).join(' ') } }],
+          routeBasis: step.routeBasis, spreading: local.spreadingInk !== undefined,
+          ...(local.inversionRef ? { inversionEvidence: [local.inversionRef] } : {}),
+          ...(local.spreadingRef ? { spreadingEvidence: [local.spreadingRef] } : {}),
+          sites: gravityChoiceSites({ width: view.width, tiles: view.tiles, target: step.index, landing: step.landing,
+            direction: step.direction, edit: step.edit ?? undefined, changes: step.changes, frontier: !!front,
+            visibleExit: view.exit, previousDirection: local.memory.direction,
+            knownExit: view.exit !== null || Object.values(local.memory.terrain).includes('exit'),
+            terrain: local.memory.terrain, rowOrigin: local.memory.rowOrigin }) }, evidence), why: [explanation.why, routeBasis].filter(Boolean).join(' ') } }],
       sicSituationCard: { strategy: selected.id, need: 'Find a safe path to the exit by changing the direction of the fall', situation, evidence,
         agenda: entries, mode, triggerCard: card, actor: view.actor, focus: gravityTileBox(view, step.index), landing: gravityTileBox(view, landing),
         exit: view.exit === null ? null : gravityTileBox(view, view.exit), direction: local.memory.direction },
@@ -480,9 +496,13 @@ export function createSicProtectGravityRoute(): NativeFamily<Proposal> {
         status: 'proposed', kind: protectGravityRouteId, local, scene, step, attempt: signature(scene, step), needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, expected_after: tileBox(scene, step.landing), ...(witness ? { point_binding: witness } : {}),
-          resolutionExplanation: { why, expected, evidence, choice: gravityChoiceRationale({ edit: step.edit, frontier: !!step.frontier,
+          resolutionExplanation: { why, expected, evidence, choice: gravityClarityRationale({ edit: step.edit, frontier: !!step.frontier,
             unknownEdit: !!step.edit && !knownEdit, direction: -1, at: scene.at, landing: step.landing, exit: scene.exit,
-            protective, danger, solidVerified: local.solidVerified, scene, denied: local.rejected, routeBasis: step.choiceBasis }, evidence) } }],
+            protective, danger, solidVerified: local.solidVerified, scene, denied: local.rejected, routeBasis: step.choiceBasis,
+            sites: gravityChoiceSites({ width: scene.columns, tiles: scene.tiles, target: step.at, landing: step.landing,
+              direction: -1, edit: step.edit, frontier: !!step.frontier, visibleExit: scene.exit, danger,
+              higherOpening: step.choiceBasis?.kind === 'higher_outlet' ? step.choiceBasis.target : undefined,
+              previousDirection: -1, knownExit: scene.exit !== null }) }, evidence) } }],
         sicSituationCard: { strategy: selected.id, need: 'Reach the exit without rising into the visible hazards', situation, evidence,
           agenda: entries, mode, triggerCard: card, actor: scene.actor, focus: tileBox(scene, step.at),
           landing: tileBox(scene, step.landing), exit: scene.exit === null ? null : tileBox(scene, scene.exit),
@@ -529,7 +549,9 @@ export function createSicProtectGravityRoute(): NativeFamily<Proposal> {
       if (isReversible(proposal) && after.levels_completed > before.levels_completed && proposal.reversal.memory.inverted) {
         reversalWitness = { epoch: after.level_epoch, geometry: proposal.reversal.geometry, direction: proposal.advance.direction,
           refs: [...proposal.reversal.refs.slice(-3), after.observation_ref],
-          ...(proposal.reversal.spreadingInk === undefined ? {} : { spreadingInk: proposal.reversal.spreadingInk }) };
+          ...(proposal.reversal.spreadingInk === undefined ? {} : { spreadingInk: proposal.reversal.spreadingInk }),
+          ...(proposal.reversal.inversionRef ? { inversionRef: proposal.reversal.inversionRef } : {}),
+          ...(proposal.reversal.spreadingRef ? { spreadingRef: proposal.reversal.spreadingRef } : {}) };
       }
       const proof = after.levels_completed > before.levels_completed
         ? isReversible(proposal)
@@ -563,7 +585,9 @@ export function createSicProtectGravityRoute(): NativeFamily<Proposal> {
         if (result.opened) {
           terrain[[advance.index % view.width, memory.rowOrigin + Math.floor(advance.index / view.width)].join(',')] = 'ceiling_open';
         }
-        reversal = { ...local, ...(checked.spreadingInk !== undefined ? { spreadingInk: checked.spreadingInk } : {}),
+        reversal = { ...local,
+          ...(checked.spreadingInk !== undefined ? { spreadingInk: checked.spreadingInk, spreadingRef: after.observation_ref } : {}),
+          ...(result.matched && result.inverted ? { inversionRef: after.observation_ref } : {}),
           refs: [...local.refs.slice(-5), after.observation_ref], memory: { ...memory, rowOrigin: origin, direction,
           terrain: gravityTerrain(next, origin, terrain), inverted: memory.inverted || result.inverted,
           ...(advance.edit === 'invert' && result.matched ? { reversedHere: true } : {}),
@@ -594,6 +618,13 @@ export function createSicProtectGravityRoute(): NativeFamily<Proposal> {
         && reversal?.epoch === reversalWitness.epoch - 1 && reversal.spreadingInk !== undefined) {
         reversalWitness.spreadingInk = reversal.spreadingInk;
       }
+      // Explanation witnesses survive the rolling navigation refs, including a
+      // restored level boundary. They never select a route or an edit.
+      if (reversalWitness && reversal?.epoch === reversalWitness.epoch - 1) {
+        if (reversal.inversionRef !== undefined) reversalWitness.inversionRef ??= reversal.inversionRef;
+        if (reversal.spreadingRef !== undefined) reversalWitness.spreadingRef ??= reversal.spreadingRef;
+      }
     },
   };
 }
+

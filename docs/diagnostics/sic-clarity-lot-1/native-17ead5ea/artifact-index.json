@@ -1,0 +1,142 @@
+{
+  "schema": "sic.clarity-lot-1-artifact.v1",
+  "sourceSha": "17ead5ea26d49f15c37a1e45d2ae9bf143feacda",
+  "runId": 48473060324,
+  "artifactId": 16365858544,
+  "archiveSha256": "91500369d51b4ff5cf435bb19951b25826467ea51a1490d567f0f7839ab588e0",
+  "nativeVerified": true,
+  "levels": 18,
+  "actions": 340,
+  "eventTracesMatchF": true,
+  "resets": 0,
+  "undos": 0,
+  "editorialApproval": false,
+  "rawLogs": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48473060324/artifacts/16365858544",
+  "files": [
+    {
+      "path": "EVAS-comparisons.pending.json.gz",
+      "sha256": "0c8262232e0faca7d6900e2a0e5d8c77d5c1c62ef7c8fc354cb5a78e5485c8c7",
+      "bytes": 41927
+    },
+    {
+      "path": "EVAS-reading.json.gz",
+      "sha256": "5c349f04658827c6c4c758352cbc4846225e9911b3d1eff63d109ce65c9eabb3",
+      "bytes": 68399
+    },
+    {
+      "path": "EVAS-receipt.json",
+      "sha256": "2d8067660cb74000faaa72bf6e8ce5524303ec33292a308c9e42c2bfc1bf6cbd",
+      "bytes": 28672
+    },
+    {
+      "path": "EVAS-route-comparison.json",
+      "sha256": "fc40c983b0e6ce4fb3ed97d078933b9f36aeab6dae005f5d1028a021d867520a",
+      "bytes": 3514
+    },
+    {
+      "path": "EVAS-source-proof.json.gz",
+      "sha256": "ce3c76c161cbc4a81fa19d895bb131d2eb885197a5504f8d612c9cd4de629d65",
+      "bytes": 1229015
+    },
+    {
+      "path": "FITE-comparisons.pending.json.gz",
+      "sha256": "59550f41e90bb1eae3f1543fc37e15490f07ed9a73064c1340d138c64516690d",
+      "bytes": 34607
+    },
+    {
+      "path": "FITE-reading.json.gz",
+      "sha256": "b7090c1790ff4f294b52449223023eb6ad683b5ef09d0f09913cc1e62f2c5530",
+      "bytes": 24310
+    },
+    {
+      "path": "FITE-receipt.json",
+      "sha256": "d6afc72c032064333a09f15725df3b4e5a63f8e9d82840a6a33073631bd90bfb",
+      "bytes": 23556
+    },
+    {
+      "path": "FITE-route-comparison.json",
+      "sha256": "6f6f6251d5e31b00ae727242fa05bc7f396f541e923be4d1c513a0e422a9553f",
+      "bytes": 3513
+    },
+    {
+      "path": "FITE-source-proof.json.gz",
+      "sha256": "112a23f2cdd93028b114f6229ffb4b14662dcd57a356216543645e07b82ab30f",
+      "bytes": 637216
+    },
+    {
+      "path": "FUIT-comparisons.pending.json.gz",
+      "sha256": "402a8fc69d5f9f28f0e03eb18c25de3bae2b7c68f97abe5d3cb7b181b081b497",
+      "bytes": 71511
+    },
+    {
+      "path": "FUIT-reading.json.gz",
+      "sha256": "9974397af242937c1962778841a66852de1a4c3a94fadd0e6e656cc4894173ed",
+      "bytes": 40794
+    },
+    {
+      "path": "FUIT-receipt.json",
+      "sha256": "4621840916ee9457f9433d834878fd40d3ad8c8caa2be9149961d29ad41229c6",
+      "bytes": 57529
+    },
+    {
+      "path": "FUIT-route-comparison.json",
+      "sha256": "4e85cc94e9cdf1277897dc88b14a950ff2558b9a520e6341a7a192d9e9771107",
+      "bytes": 4398
+    },
+    {
+      "path": "FUIT-source-proof.json.gz",
+      "sha256": "0673b96d8c03f5578ac28bbeaff472070ec56811b0fcc09f7ed8776fcb2f9f60",
+      "bytes": 584112
+    },
+    {
+      "path": "code-validation.json",
+      "sha256": "7a8a6f3a7981950f6875e043dd58ae1c9277a0335a366f50e6ee4a3585f31706",
+      "bytes": 292
+    },
+    {
+      "path": "execution.json",
+      "sha256": "754c965cb66b8cc5183a63eb9ac777a3c8adae5d97b92aa81e32452f1fd8a01f",
+      "bytes": 307
+    },
+    {
+      "path": "independent-verification.json",
+      "sha256": "f07bd7f0e7ae645dd5f03a1223fefc16abe6a91f784ccb7e837bff7dd22d3805",
+      "bytes": 1653
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "4f34d0b2431f781289cf5eed09cb23fcee6c4e6fd3fde2ae04d76f85f01bcf97",
+      "bytes": 9954
+    },
+    {
+      "path": "route-comparison.json",
+      "sha256": "5c6b7cc9bc76288205a285e1b7c2d470d8bac2e6e53111687762ed779dc34708",
+      "bytes": 12986
+    },
+    {
+      "path": "source-sha.txt",
+      "sha256": "8b258270bea7c485f57faee06bf2e8bf12b7eaa781d9163e0754d68437c03e7a",
+      "bytes": 41
+    },
+    {
+      "path": "viewer/evas.json.gz",
+      "sha256": "0eb52beb8fab434c762d7fc5b84efae03176c3fdac96dd4a4e3a17b5225df84d",
+      "bytes": 1239825
+    },
+    {
+      "path": "viewer/fite.json.gz",
+      "sha256": "b38514caf2ac191f34528533c1b9edc8ad2c95e020365376d0fd37e5a93e607c",
+      "bytes": 121773
+    },
+    {
+      "path": "viewer/fuit.json.gz",
+      "sha256": "e4bfd4613f0862b7c83c0467ecac30578571744ff5d7fd26e88464190c131f5c",
+      "bytes": 252074
+    },
+    {
+      "path": "viewer/manifest.json",
+      "sha256": "914c1058f2d9f6bfa540b8974171269a315c1bfda7905b5f1ce3e28fb9118594",
+      "bytes": 634
+    }
+  ]
+}

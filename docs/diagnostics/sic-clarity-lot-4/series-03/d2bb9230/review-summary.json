@@ -1,0 +1,106 @@
+{
+  "sourceSha": "d2bb9230ca263f06a019e71bf52acae5dee4c097",
+  "scope": {
+    "game": "FOGW",
+    "ranges": [
+      [
+        1,
+        18
+      ],
+      [
+        44,
+        72
+      ]
+    ],
+    "sequences": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72
+    ],
+    "count": 47,
+    "nativeTotal": 173,
+    "fullLevels": [
+      1,
+      4
+    ],
+    "fullGameReview": false,
+    "playgroundUIInspected": false
+  },
+  "score": {
+    "value": 3.6,
+    "outOf": 5,
+    "sourceSha": "d2bb9230ca263f06a019e71bf52acae5dee4c097",
+    "onlyScopeBelow": true,
+    "axes": {
+      "clarity": 3,
+      "fidelity": 4,
+      "continuity": 4,
+      "traceability": 4.5,
+      "decisiveEditorialCoverage": 2.5
+    },
+    "reason": "Les comparaisons, la direction géométrique, le support bleu et la couleur courante sont corrigés. Les liens de reprise et d’attente sont prouvés. Le motif des coins, plusieurs formulations de contact et les retours restent moins explicites que l’héritage.",
+    "notMechanicalPresence": true,
+    "previousSameScope": {
+      "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+      "value": 3.0
+    }
+  },
+  "counts": {
+    "Why": {
+      "white": 33,
+      "orange": 14
+    },
+    "Check": {
+      "white": 41,
+      "orange": 6
+    },
+    "Observed": {
+      "white": 0,
+      "orange": 47
+    }
+  }
+}

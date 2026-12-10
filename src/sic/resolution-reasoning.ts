@@ -1,3 +1,4 @@
+import { measuredFinding } from './measured-finding.ts';
 import { observedCarryContact } from './carry-contact-return.ts';
 import { observedSharedArrivalReturn } from './shared-arrival-return.ts';
 import { observedInputPatternReturn } from './input-pattern-return.ts';
@@ -21,7 +22,7 @@ import { composeCompartmentReturn, readCompartmentReturn } from './compartment-r
 import { preparedPhysicalReturn } from './prepared-physical-return.ts';
 import { composePreparedReturn, readPreparedReturn } from './prepared-return.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
-import { composeInputReturn, readInputReturn } from './input-return.ts';
+import { composeInputReturn, distinguishesTint, readInputReturn } from './input-return.ts';
 
 type Evidence = NonNullable<NativeResolution['resolutionEvidence']>;
 type NativeOutcome = NonNullable<NativeResolution['outcome']>;
@@ -354,7 +355,7 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const inputReturn = choice.criterion.startsWith('input.') && readInputReturn(receipt.nativeCheck?.observationFacts,
     choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
   const inputFinding = inputReturn ? observedInputPatternReturn(inputReturn, choice, receipt, won, boards)
-    ?? composeInputReturn(inputReturn) : undefined;
+    ?? composeInputReturn(inputReturn, distinguishesTint(choice.clause)) : undefined;
   const markedFinding = observedMarkedReturn(choice, receipt, won);
   const carryFinding = observedCarryContact(choice, receipt, won, boards);
   const arrivalFinding = receipt.nativeCheck?.family === plan?.family
@@ -378,7 +379,8 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
     ? pole.completion?.level === receipt.fromLevel : !pole.completion) ? composePoleTurnReturn(pole) : undefined);
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards) ?? fieldRepairReturn(receipt, choice, won, boards);
   const measured = compartment ? composeCompartmentReturn(compartment)
-    : preparedFinding ?? inputFinding ?? routeFinding ?? markedFinding ?? carryFinding ?? materialFinding ?? codeFinding ?? arrivalFinding ?? crossingFinding ?? poleFinding ?? fieldFinding;
+    : preparedFinding ?? inputFinding ?? routeFinding ?? markedFinding ?? carryFinding ?? materialFinding ?? codeFinding ?? arrivalFinding ?? crossingFinding ?? poleFinding ?? fieldFinding
+      ?? measuredFinding(receipt, plan, won, boards);
   const finding = measured ?? legacy?.finding ?? observedBoardClause(receipt, won);
   return {
     goal: choice.goal ?? legacy?.goal ?? choiceCommandGoal(receipt.command, receipt.clickPosition),

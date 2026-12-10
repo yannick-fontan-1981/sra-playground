@@ -1,0 +1,44 @@
+name: SIC clarity lot 1 targeted evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/sic-clarity-lot-1]
+    paths:
+      - docs/diagnostics/sic-clarity-lot-1/replay-request.json
+permissions:
+  contents: read
+concurrency:
+  group: sic-clarity-lot-1-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  targeted:
+    name: Lot 1 serial native receipts and wording
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Prepare pinned runtime
+        run: |
+          mkdir -p "$RUNNER_TEMP/sic-clarity-lot-1"
+          git rev-parse HEAD > "$RUNNER_TEMP/sic-clarity-lot-1/source-sha.txt"
+          npm ci > "$RUNNER_TEMP/sic-clarity-lot-1/npm-ci.log" 2>&1
+          node scripts/prepare-python.mjs > "$RUNNER_TEMP/sic-clarity-lot-1/runtime.log" 2>&1
+      - name: Freeze request, source and unchanged F budgets
+        run: node scripts/sic-clarity-lot-1-evidence.mjs prepare "$RUNNER_TEMP/sic-clarity-lot-1/manifest.json"
+      - name: Verify the requested producers
+        run: node scripts/sic-clarity-lot-1-evidence.mjs verify-code "$RUNNER_TEMP/sic-clarity-lot-1/manifest.json" "$RUNNER_TEMP/sic-clarity-lot-1/validation"
+      - name: Replay requested games serially from L1 and extract evidence
+        run: node scripts/sic-clarity-lot-1-evidence.mjs replay "$RUNNER_TEMP/sic-clarity-lot-1/manifest.json" "$RUNNER_TEMP/sic-clarity-lot-1/native"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sic-clarity-lot-1-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sic-clarity-lot-1/
+          if-no-files-found: error
+          retention-days: 30

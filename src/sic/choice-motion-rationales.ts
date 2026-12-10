@@ -1,5 +1,8 @@
 import { choiceRationale, type ChoiceRationale } from './choice-rationale.ts';
-import { action, check, compareTerms, count, noun, pair, relate, sentences, type Clause } from './reasoning-english.ts';
+import { action, check, compareTerms, count, noun, pair, relate, sentences, site, termList, type Clause } from './reasoning-english.ts';
+import { commandTerm, inputChoiceRationale } from './choice-input-rationale.ts';
+import type { ObservedCommandChoice } from './observed-command-frontier.ts';
+import type { NativeBox } from '../logos-engine/v6-native-types.ts';
 
 const n = (head: Parameters<typeof noun>[0], modifier?: NonNullable<Parameters<typeof noun>[1]>['modifier']) => noun(head, modifier ? { modifier } : {});
 const c = (head: Parameters<typeof count>[0], value: number, modifier?: Parameters<typeof count>[3]) => count(head, value, undefined, modifier);
@@ -36,11 +39,88 @@ export function jointSlideChoice(facts: {
     [...evidence, ...(facts.seamEvidence ? [facts.seamEvidence] : []), ...(facts.rejectedContact ? [facts.rejectedContact] : [])]);
 }
 
-export function cavityAccessChoice(facts: {
+export interface CavityAccessChoiceFacts {
   strategy: string; distance: number | null; priorTests: number; firstTests: number; unmeasured: number;
   slots: number; revised: boolean; openingEvidence: string | null; stoppingEvidence: string | null;
   candidates: unknown; temporal: unknown; geometry: unknown;
-}, evidence: readonly string[], frontier?: ChoiceRationale) {
+  command?: string; tracked?: { box: NativeBox; ink: number } | null; openings?: readonly NativeBox[];
+  replayFrame?: string | null;
+  frontier?: { comparison: ObservedCommandChoice; depth: number; previousChange?: { action: string; evidence: string } | null };
+}
+export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: readonly string[], sourceFrontier?: ChoiceRationale) {
+  // The family uses no target/peer classifier for this frontier. Recompose its
+  // captured comparison rather than keeping an opaque, prewritten clause.
+  const frontier = sourceFrontier ?? (facts.frontier && inputChoiceRationale(facts.frontier.comparison,
+    facts.frontier.depth, facts.frontier.previousChange, undefined, evidence));
+  const direction = facts.command && commandTerm(facts.command);
+  if (direction) {
+    const center = ([left, top, right, bottom]: NativeBox) => site(Math.floor((left + right) / 2) + 1, Math.floor((top + bottom) / 2) + 1, 'pixel');
+    const piece = facts.tracked
+      ? noun('piece', { modifier: 'tracked', ink: facts.tracked.ink, location: center(facts.tracked.box) })
+      : noun('piece', { article: 'a', modifier: 'matching' });
+    const opening = facts.openings?.length === 1
+      ? noun('opening', { modifier: facts.slots ? 'candidate' : 'matching', location: center(facts.openings[0]!) })
+      : noun('opening', { article: 'a', modifier: 'candidate' });
+    const control = frontier?.facts as CavityAccessChoiceFacts['frontier'];
+    const probe = control && commandTerm(control.comparison.probe);
+    const why: Clause[] = [];
+    let expected: Clause;
+    if (facts.strategy === 'follow_timed_slide' || facts.strategy === 'follow_measured_slide') {
+      const timed = facts.strategy === 'follow_timed_slide';
+      const temporal = facts.temporal as { stop?: readonly number[] } | null;
+      const geometry = facts.geometry as { open_cavity_predicted_first_stop?: readonly number[] } | null;
+      // Temporal stops are [x,y]; the geometry measurement stores [row,column].
+      const stop = timed ? temporal?.stop : geometry?.open_cavity_predicted_first_stop?.slice().reverse();
+      // Both are bounding-box origins. Name the same center used to locate the
+      // tracked piece, without mixing its center with a top-left stop coordinate.
+      const trackedBox = facts.tracked?.box;
+      const stopSite = trackedBox && stop?.length === 2 && stop.every(Number.isFinite)
+        ? site(stop[0]! + Math.floor((trackedBox[2] - trackedBox[0]) / 2) + 1,
+          stop[1]! + Math.floor((trackedBox[3] - trackedBox[1]) / 2) + 1, 'pixel') : undefined;
+      why.push(timed
+        ? action('agree', { subject: c('hypothesis', 2, 'compatible'), destination: { preposition: 'on', term: noun('stop', { modifier: 'projected', ...(stopSite ? { location: stopSite } : {}) }) } })
+        : action('support', { subject: pair(n('direction', 'measured'), n('surface', 'observed')), object: n('route', 'projected') }),
+      action('have', { subject: n('route', 'projected'), object: c('command', facts.distance!, 'remaining') }),
+      action('follow', { subject: direction, object: n('route', 'projected'), purpose: action('reach', { object: opening }) }));
+      expected = list(check(action('stop', { subject: piece, destination: { preposition: 'at', term: stopSite ?? noun('stop', { modifier: 'projected' }) } })),
+        timed && action('compare', { object: noun('position', { modifier: 'next', of: n('obstacle') }), destination: { preposition: 'with', term: n('forecast') } }),
+        action('compare', { object: noun('stop', { of: piece }), destination: { preposition: 'with', term: opening } }));
+    } else if (facts.strategy === 'learn_slide_control') {
+      why.push(facts.priorTests
+        ? action('establish', { subject: c('test', facts.priorTests, 'earlier'), object: noun('slide', { of: direction }), tense: 'past', negative: true })
+        : action('have', { subject: direction, object: noun('test', { article: 'no', modifier: 'recorded' }) }),
+      action('rank', { subject: direction, state: 'first', destination: { preposition: 'among', term: c('direction', facts.firstTests || facts.unmeasured, 'unmeasured') },
+        instrument: noun('order', { of: n(facts.firstTests ? 'inputValue' : 'test') }) }),
+      action('test', { subject: direction, object: noun('movement', { of: piece }), purpose: action('identify', { object: pair(n('piece', 'controlled'), n('stop')) }) }));
+      if (facts.priorTests) why.push(action('change', { subject: n('arrangement'), tense: 'past' }));
+      expected = action('compare', { object: pair(noun('piece', { modifier: 'matching', plural: true }), noun('position', { modifier: 'resting', plural: true })),
+        destination: { preposition: 'between', term: pair(n('board', 'current'), n('return', 'next')) } });
+    } else {
+      if (facts.slots) {
+        why.push(action('mark', { subject: n('border', 'paired'), object: c('opening', facts.slots, 'candidate') }));
+        if (facts.openings?.length) why.push(action('include', { subject: noun('opening', { modifier: 'candidate', plural: true }),
+          object: termList(...facts.openings.slice(0, 3).map(box => noun('opening', { location: center(box) }))) }));
+        why.push(action('remain', { subject: noun('role', { of: noun('opening', { article: 'these', plural: true }) }), state: 'unknown' }));
+      } else why.push(action('change', { subject: n('obstacle'), object: noun('stop', { of: piece }), tense: 'may' }));
+      if (control?.depth && probe) why.push(action('repeat', { subject: direction, object: n('transition', 'observed'),
+        purpose: action('prepare', { object: noun('test', { of: probe }) }) }));
+      else why.push(facts.slots
+        ? action('test', { subject: direction, object: noun('entry', { of: piece }), destination: { preposition: 'into', term: opening } })
+        : action('measure', { subject: direction, object: noun('stop', { of: piece }), destination: { preposition: 'after', term: noun('movement', { of: n('obstacle') }) } }));
+      if (!control?.depth && !facts.tracked) why.push(action('identify', { subject: direction, object: n('piece', 'controlled'), tense: 'may' }));
+      if (frontier) why.push(frontier.clause);
+      if (facts.revised) why.push(action('repeat', { subject: n('return', 'earlier'), object: n('arrangement', 'known'), tense: 'past' }));
+      expected = control?.depth
+        ? check(action('repeat', { subject: direction, object: n('arrangement', 'known') }))
+        : facts.slots ? check(relate('or', relate('or',
+          action('cross', { subject: piece, destination: { preposition: 'through', term: opening } }),
+          action('stop', { subject: piece, destination: { preposition: 'in', term: opening } })),
+          action('stay', { subject: piece, destination: { preposition: 'outside', term: opening } })))
+          : action('compare', { object: noun('stop', { of: piece }), destination: { preposition: 'with', term: noun('position', { of: n('obstacle') }) } });
+    }
+    return choiceRationale('cavity-access.measured-stop-or-contrasting-control.v1', sentences(...why),
+      { ...facts, ...(frontier ? { frontier: frontier.facts } : {}) }, [...evidence, ...(frontier?.evidence ?? [])], { expected });
+  }
   let clause: Clause;
   if (facts.strategy === 'follow_timed_slide') clause = list(
     action('agree', { subject: c('hypothesis', 2, 'compatible'), destination: { preposition: 'on', term: n('landing', 'projected') } }),
@@ -65,47 +145,7 @@ export function cavityAccessChoice(facts: {
     { ...facts, ...(frontier ? { frontier: frontier.facts } : {}) }, [...evidence, ...(frontier?.evidence ?? [])]);
 }
 
-export function connectedMaterialChoice(facts: {
-  mechanism: 'frontier' | 'repeat' | 'probe' | 'encounter_measure' | 'encounter_contact' | 'encounter_route' | 'contact'
-    | 'watch' | 'diversion_awake' | 'diversion_follow' | 'diversion_prepare' | 'patrol_measure' | 'patrol_route' | 'guarded' | 'route';
-  shortest: number | null; alternatives: number; obstacles: number; clearLanding: boolean; ordinary: boolean;
-  guardState: unknown; current: unknown; projected: unknown; controls: unknown; measuredEdges: unknown; removals: unknown;
-}, evidence: readonly string[]) {
-  const clear = action('avoid', { subject: n('landing', 'selected'), object: noun('position', { modifier: 'projected', of: n('guard') }) });
-  const contact = relate('so', action('reveal', { subject: n('contact', 'earlier'), object: n('tile', 'open'),
-    destination: { preposition: 'after', term: n('move', 'next') }, tense: 'past' }),
-    check(action('clear', { subject: n('contact', 'lateral'), object: n('tile', 'next') })));
-  const clause: Clause = {
-    frontier: relate('because', action('return', { subject: n('move', 'measured'), destination: { preposition: 'to', term: n('tile', 'known') } }),
-      action('have', { subject: n('tile', 'known'), object: n('inputValue', 'untested') })),
-    repeat: relate('so', action('move', { subject: n('inputValue', 'selected'), object: n('piece'), location: n('tile', 'other'), tense: 'past' }),
-      check(action('have', { subject: n('tile', 'current'), object: n('connection', 'same') }))),
-    probe: relate('so', action('require', { subject: noun('effect', { of: n('inputValue', 'selected') }), object: n('measurement'), location: n('tile', 'current') }),
-      check(action('connect', { subject: n('tile', 'current'), object: n('tile', 'adjacent') }))),
-    encounter_measure: relate('so', action('avoid', { subject: n('landing', 'selected'), object: pair(n('position', 'occupied'), n('tile', 'facing')) }),
-      check(action('reach', { subject: n('piece', 'controlled'), object: n('landing'), destination: { preposition: 'before', term: noun('movement', { of: n('patrol') }) } }))),
-    encounter_contact: list(action('avoid', { subject: n('approach', 'lateral'), object: n('tile', 'facing') }),
-      check(action('remain', { subject: n('patrol', 'selected'), state: 'visible' })), clear),
-    encounter_route: clear,
-    contact,
-    watch: relate('because', action('preserve', { subject: n('landing', 'selected'), object: n('clearance') }),
-      action('avoid', { subject: n('landing', 'selected'), object: c('position', facts.alternatives, 'projected') })),
-    diversion_awake: relate('because', action('leave', { subject: n('guard'), object: n('passage', 'required'), tense: 'may' }),
-      action('find', { subject: n('search'), object: n('route', 'complete'), purpose: action('avoid', { object: n('guard') }), tense: 'past' })),
-    diversion_follow: relate('while', action('follow', { subject: n('guard', 'modeled'), object: n('position', 'earlier') }),
-      action('remain', { subject: n('landing', 'selected'), state: 'open' })),
-    diversion_prepare: relate('because', action('prepare', { subject: n('route', 'selected'), object: n('escape') }),
-      action('occupy', { subject: n('guard'), object: n('passage', 'required') })),
-    patrol_measure: relate('so', action('avoid', { subject: n('landing', 'selected'), object: pair(n('position', 'observed'), n('position', 'adjacent')) }),
-      check(action('advance', { subject: c('patrol', facts.obstacles) }))),
-    patrol_route: list(action('predict', { subject: n('model'), object: c('position', facts.alternatives, 'compatible') }), clear),
-    guarded: relate('because', action('use', { subject: n('route'), object: n('connection', 'observed') }),
-      action('avoid', { subject: n('landing', 'selected'), object: n('tile', 'facing') })),
-    route: action('reach', { subject: n('route', 'shortest'), object: n('piece', 'distinctive'),
-      extent: c('command', facts.shortest!), destination: { preposition: 'through', term: n('connection', 'measured') }, tense: 'may' }),
-  }[facts.mechanism];
-  return choiceRationale('material-route.connected-floor-and-timed-clearance.v1', clause, facts, evidence);
-}
+export { connectedMaterialChoice } from './choice-connected-material-rationale.ts';
 
 export function branchAlignmentChoice(facts: {
   variant: 'linear' | 'directed' | 'stacked'; phase: 'learn' | 'select' | 'move' | 'launch';

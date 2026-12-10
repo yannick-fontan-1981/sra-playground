@@ -1,0 +1,58 @@
+--- a/src/sic/coupled-motion.ts
++++ b/src/sic/coupled-motion.ts
+@@ -1,3 +1,4 @@
++import { coupledClarityRationale, coupledPairClaritySites, coupledPressureClaritySites, coupledAuxiliaryClaritySites } from './choice-coupled-clarity.ts';
+ import { coupledChoiceRationale, type CoupledChoiceFacts } from './choice-route-rationales.ts';
+ import { matchCoupledPair, measureCoupledPairs, type CoupledPair, type CoupledPairBox, type CoupledPairDelta } from '../logos-engine/v6-coupled-pair-observation.ts';
+ import { jointCoupledPairRoute, type CoupledPairOpening, type CoupledPairRoute } from '../logos-engine/v6-coupled-pair-route.ts';
+@@ -440,7 +441,7 @@
+         ...(witness ? { locus_witness: witness } : {}), resolutionExplanation: { ...explainPressure(i), choice: (() => {
+           const step = steps[i], previous = steps[i - 1]?.positions ?? positions;
+           const holder = step ? previous.find((site, member) => step.positions[member] === site && field.relations.some(relation => relation.plates.includes(site))) : undefined;
+-          return coupledChoiceRationale({ kind: probe ? 'probe' : 'pressure', input: action.action_ref, untested, samples: local.controls,
++          return coupledClarityRationale({ kind: probe ? 'probe' : 'pressure', input: action.action_ref, untested, samples: local.controls,
+             previous, projected: step?.positions, route: stop?.remaining ?? path, remaining: stop?.remaining.length ?? path.length - i,
+             ...(stopStep?.command === 'ACTION6' ? { select: stopStep.pose.selected ? 'obstacle' as const : 'pair' as const } : {}),
+             selectedObstacle: !!stopStep?.pose.selected && stopStep.command !== 'ACTION6', knownSelection: !!stop?.focus, held: stopStep?.heldMember,
+@@ -448,7 +449,8 @@
+             intendedOpen: step?.changes[0] === undefined ? undefined : pressureOpen(field, step.positions)[step.changes[0]],
+             knownGate: step?.changes[0] === undefined ? undefined : relationEffectsKnown(step.changes[0]),
+             passageDependency: pressureChoiceDependency(field, positions, stop?.remaining ?? path, i),
+-            field, alternatives: stop ? stopOpenings : pressureOpenings }, evidence);
++            field, alternatives: stop ? stopOpenings : pressureOpenings,
++            sites: coupledPressureClaritySites(local, stop?.remaining ?? path, i, stop ?? undefined) }, evidence);
+         })() } })),
+       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
+         instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
+@@ -525,11 +527,12 @@
+         satisfactionContract: 'official_progress_after_the_joint_meeting_test' };
+       const need = { ...objective, id: sicNeedId(objective), status: 'assigned', evidence };
+       const id = 'coupled-motion:' + need.id, subjects = auxiliarySubjects(local);
+-      const resolutionExplanation = { ...explainAuxiliaryStep(local), choice: coupledChoiceRationale({ kind: 'auxiliary', input: action.action_ref,
++      const resolutionExplanation = { ...explainAuxiliaryStep(local), choice: coupledClarityRationale({ kind: 'auxiliary', input: action.action_ref,
+         previous: local.position, projected: step.position, route: local.steps, remaining: local.steps.length,
+         ...(step.click ? { select: step.auxiliary === undefined ? 'pair' as const : 'obstacle' as const } : {}),
+         selectedObstacle: !step.click && step.auxiliary !== undefined, knownSelection: !!local.focusPaint, parking: step.parking,
+-        stoppedMember: step.stoppedMember, field: local.field, alternatives: local.startingChoices },
++        stoppedMember: step.stoppedMember, field: local.field, alternatives: local.startingChoices,
++        sites: coupledAuxiliaryClaritySites(local) },
+         [...new Set([...evidence, ...(local.clearances?.map(clearance => clearance.evidence) ?? [])])]) };
+       return { status: 'proposed', kind: verifyCoupledRouteId, auxiliary: local, actions, needId: need.id,
+         binding: { observation_ref: ref, level_epoch: epoch },
+@@ -605,13 +608,14 @@
+               const previous = candidate.route?.expected[index - 1] ?? local.pair.boxes;
+               const projected = candidate.route?.expected[index];
+               const gap = (boxes: readonly CoupledPairBox[]) => Math.abs(boxes[0]![0] - boxes[1]![0]) + Math.abs(boxes[0]![1] - boxes[1]![1]);
+-              return coupledChoiceRationale({ kind: candidate.route ? 'pair' : 'probe', input: action.action_ref,
++              return coupledClarityRationale({ kind: candidate.route ? 'pair' : 'probe', input: action.action_ref,
+                 untested: available.filter(input => !local.samples.some(sample => sample.input === input)), samples: local.samples,
+                 previous, projected, route: candidate.route, remaining: (candidate.route?.actions.length ?? 1) - index,
+                 retained: route === local.remainingRoute, gapBefore: gap(previous), gapAfter: projected ? gap(projected) : undefined,
+                 approachAfter: candidate.route && projected && gap(projected) >= gap(previous)
+                   ? (() => { const later = candidate.route!.expected.findIndex((positions, step) => step > index && gap(positions) < gap(previous)); return later >= 0 ? later - index + 1 : undefined; })() : undefined,
+-                held: projected?.findIndex((box, member) => same(box, previous[member])), alternatives: openings }, evidence);
++                held: projected?.findIndex((box, member) => same(box, previous[member])), alternatives: openings,
++                sites: coupledPairClaritySites(local.pair, previous, projected, candidate.route, index) }, evidence);
+             })() } })),
+         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
+           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,

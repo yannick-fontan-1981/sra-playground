@@ -1,0 +1,105 @@
+{
+  "schema": "sic.kata-final-proof-identity-supplement.v1",
+  "date": "2026-12-10",
+  "game": "KATA",
+  "nativeSourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+  "baselineSourceSha": "efef857a2c3e5262a097c8e59e67a1f1099460f9",
+  "originalReview": {
+    "path": "docs/diagnostics/sic-clarity-lot-5/kata-2d56bdb4-field-review.json",
+    "blobSha": "95739725032f41f1c65a2cc42b64b9fa87cfdb2c",
+    "qualityBlobSha": "38637bd23f00dde3c23046ba27514fa761b67dbc"
+  },
+  "gate": {
+    "sourceSha": "db10012306fd4073935c873605ff823b8c02942f",
+    "runId": 48486866050,
+    "jobId": 148947813644,
+    "jobUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48486866050/job/148947813644",
+    "artifactId": 16373074394,
+    "artifactSha256": "936bad451f31f2fdb9b8d1d8149b09171d2c0144b5ea33ec11699de5f9e77edb",
+    "comparison": {
+      "game": "KATA",
+      "oldSource": "efef857a2c3e5262a097c8e59e67a1f1099460f9",
+      "newSource": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+      "actions": 144,
+      "rawHashesVerified": 288,
+      "changes": {
+        "proofBeforeAfter": [],
+        "publicFramesPalette": [],
+        "command": [],
+        "proofMetadata": []
+      }
+    },
+    "crops": {
+      "game": "KATA",
+      "sourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+      "actions": 144,
+      "unlocated": []
+    },
+    "images": [
+      {
+        "path": "lot5-artifacts/review-images/kata-final-part1-2d56bdb4.png",
+        "filename": "kata-final-part1-2d56bdb4.png",
+        "sourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+        "game": "KATA",
+        "actions": [
+          3,
+          15,
+          20,
+          45,
+          46,
+          68
+        ],
+        "sha256": "2653ae0663ff76cbc3a9039ab0fa4788ec6e8a0ca8a4f504ff0f52a06239e26b",
+        "bytes": 39503,
+        "parts": 3
+      },
+      {
+        "path": "lot5-artifacts/review-images/kata-final-part2-2d56bdb4.png",
+        "filename": "kata-final-part2-2d56bdb4.png",
+        "sourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+        "game": "KATA",
+        "actions": [
+          69,
+          75,
+          80,
+          103,
+          106,
+          144
+        ],
+        "sha256": "721d80065993fdee9c7984708a38ee8710073ec0e60c177e80850da36b87953f",
+        "bytes": 39107,
+        "parts": 3
+      }
+    ]
+  },
+  "decision": {
+    "previousReservation": "Final pixel-by-pixel equality check interrupted by executor outage; twelve baseline crops were inspected, final proof metadata was identical.",
+    "closedReservation": "All 144 before/after proof arrays, public animation frames, palettes, commands and proof metadata are identical. Reuse the twelve documented efef visual inspections explicitly for the identical final witnesses.",
+    "reusedVisualInspections": [
+      3,
+      15,
+      20,
+      45,
+      46,
+      68,
+      69,
+      75,
+      80,
+      103,
+      106,
+      144
+    ],
+    "newRasterInspectionByThisReviewer": false,
+    "newNativeReplayByThisReviewer": false,
+    "scope": "Identity verification closes the pending final-proof equivalence check, not a new visual inspection of all 144 actions.",
+    "ratingUnchanged": 3.8,
+    "whyAccepted": 144,
+    "checkAccepted": 144,
+    "observedUiAccepted": 0,
+    "proposedObservedAccepted": 144,
+    "immediate": 52,
+    "deferred": 92,
+    "newUiAdmissions": 0
+  },
+  "nextExactAction": "Common integration must route sic.preview-placement-return.v1 using exact beforeRef/afterRef and preserve the later acquiredState.trace publication of 92 returns. Review the three fields independently before any UI admission."
+}

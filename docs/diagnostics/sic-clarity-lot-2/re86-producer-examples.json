@@ -1,0 +1,2413 @@
+{
+  "schema": "sic.lot2.re86.producer-review.v1",
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "rows": [
+    {
+      "id": "RE86:L1:action:1",
+      "game": "RE86",
+      "level": 1,
+      "sequence": 1,
+      "kind": "action",
+      "operation": null,
+      "command": {
+        "id": 1
+      },
+      "criterion": "markers.identify_highlight_support",
+      "variant": "markers.identify_highlight_support:4fd1e84a89d16234242a0d817bda7eb11be795757a9deb10026fe272f8c8a57b",
+      "selection": [
+        "first_action"
+      ],
+      "texts": {
+        "reason": "The highlighted pixel may mark the controlled piece and Up ranks first among 5 unmeasured commands.",
+        "expectation": null,
+        "result": "61 pixels changed."
+      },
+      "displayCategories": {
+        "reason": "prewritten",
+        "expectation": "prewritten",
+        "result": "prewritten"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:86e77cb5586f7c72",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:86e77cb5586f7c72"
+      ],
+      "facts": {
+        "mode": "acquire",
+        "command": "ACTION1",
+        "active": null,
+        "cursor": [
+          36,
+          45
+        ],
+        "knownSelector": false,
+        "complete": false,
+        "oppositeUnmeasured": false,
+        "acquiredControls": [],
+        "unmeasured": [
+          "ACTION1",
+          "ACTION2",
+          "ACTION3",
+          "ACTION4",
+          "ACTION5"
+        ]
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "Check whether the controlled piece can cover the compatible marks.",
+        "why": "The highlighted pixel may mark the controlled piece and Up ranks first among 5 unmeasured commands.",
+        "criterion": "markers.identify_highlight_support",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 0,
+          "bytes": 72861,
+          "sha256": "88cb01736f4fb1de1b45b97af1a09d4ba31cec39101b90787caac263775ac0cb"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 0,
+          "bytes": 52913,
+          "sha256": "226e91d64daaeb1d32d5fdc3bd85f9389815457ea244e15a347fd223dfa13c0c"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:86e77cb5586f7c72",
+        "sourceChoiceSha256": "490ca7ddcc778d3fc2bac4ce98ea8d5d96b8c019a49df7c6f7e58396ec3690e2",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:86e77cb5586f7c72"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:86e77cb5586f7c72"
+        ],
+        "beforeSha256": "aad130dd3bb8749058dd31fd95ee952d76589c34da7fb866f35d1f0fa81c1e77",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 52913,
+          "bytes": 7795,
+          "sha256": "9f2836c5b0dd756d4fb9e1cec5502d1a34cf2ea4b4715476ff6fd2eb8c4c72f8"
+        }
+      },
+      "legacyExcludedFromQualityScore": true,
+      "candidate": {
+        "why": "The white highlighted pixel at pixel (37, 46) may mark the controlled piece. Up ranks first among 5 unmeasured commands.",
+        "check": "Compare the position of the white highlighted pixel at pixel (37, 46) and the positions of the adjacent pieces after Up. Identify the following pixels of the highlight.",
+        "criterion": "marker_placement.identify_highlight_support",
+        "facts": {
+          "mode": "acquire",
+          "command": "ACTION1",
+          "active": null,
+          "cursor": [
+            36,
+            45
+          ],
+          "knownSelector": false,
+          "complete": false,
+          "oppositeUnmeasured": false,
+          "acquiredControls": [],
+          "unmeasured": [
+            "ACTION1",
+            "ACTION2",
+            "ACTION3",
+            "ACTION4",
+            "ACTION5"
+          ],
+          "display": {
+            "highlightInk": 15,
+            "pieceInk": null
+          }
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:86e77cb5586f7c72"
+        ]
+      },
+      "status": "producer counterexample; not a native replay",
+      "paletteStatus": "supplied test palette; actual native palette remains authoritative",
+      "displayStatus": "highlightInk=15 test parameter; factory obtains it from the acquired model"
+    },
+    {
+      "id": "RE86:L8:action:407",
+      "game": "RE86",
+      "level": 8,
+      "sequence": 407,
+      "kind": "action",
+      "operation": null,
+      "command": {
+        "id": 3
+      },
+      "criterion": "markers.prepare_shape_contact",
+      "variant": "markers.prepare_shape_contact:ab6e1a8b0d15ef1d8aeff7e8178d5b7f70a8af17297d9caeb0724447f0197744",
+      "selection": [
+        "last_reached_level_entry"
+      ],
+      "texts": {
+        "reason": "The assigned placement requires the different shape so the planned approach can reach the required contact over 4 moves and the selected assignment minimizes the cost of 154 moves among 2 compared assignments and the selected route ranks first among 4 compared routes with the length.",
+        "expectation": null,
+        "result": "58 pixels changed. The return supported the prediction after Left."
+      },
+      "displayCategories": {
+        "reason": "prewritten",
+        "expectation": "prewritten",
+        "result": "prewritten"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:407:frame:bdf6db49f8bf3ec1",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:407:frame:bdf6db49f8bf3ec1",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:401:frame:e6655fca3d8135cd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:402:frame:8263b686754304eb",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:403:frame:776e6816688c76d4",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:404:frame:29cc27315d3e7850",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:405:frame:8c49a9518439d21c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:406:frame:d4a9f651a643347b"
+      ],
+      "facts": {
+        "selecting": false,
+        "beforeCovered": false,
+        "beforeMarkers": 4,
+        "incomingCovered": false,
+        "effect": null,
+        "knownEffect": false,
+        "color": 12,
+        "nextColor": 12,
+        "finalColor": 6,
+        "markers": 4,
+        "remainingMoves": 75,
+        "contactIn": 4,
+        "nextContact": "shape",
+        "requiredColorContactIn": 24,
+        "finalCovered": true,
+        "retained": false,
+        "routeStarts": [
+          "ACTION1",
+          "ACTION2",
+          "ACTION3",
+          "ACTION4"
+        ],
+        "assignment": {
+          "cost": 154,
+          "routeStarts": [
+            "ACTION1",
+            "ACTION2",
+            "ACTION3",
+            "ACTION4"
+          ],
+          "alternatives": [
+            {
+              "colors": [
+                6,
+                11
+              ],
+              "cost": 157
+            }
+          ]
+        },
+        "before": {
+          "pieces": [
+            {
+              "color": 10,
+              "shape": {
+                "kind": "frame",
+                "box": [
+                  48,
+                  39,
+                  60,
+                  51
+                ]
+              },
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "targetColor": 11
+            },
+            {
+              "color": 12,
+              "shape": {
+                "kind": "frame",
+                "box": [
+                  45,
+                  42,
+                  57,
+                  54
+                ]
+              },
+              "markers": [
+                [
+                  21,
+                  54
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  21,
+                  45
+                ],
+                [
+                  6,
+                  45
+                ]
+              ],
+              "targetColor": 6
+            }
+          ],
+          "active": 1
+        },
+        "expected": {
+          "pieces": [
+            {
+              "color": 10,
+              "shape": {
+                "kind": "frame",
+                "box": [
+                  48,
+                  39,
+                  60,
+                  51
+                ]
+              },
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "targetColor": 11
+            },
+            {
+              "color": 12,
+              "shape": {
+                "kind": "frame",
+                "box": [
+                  42,
+                  42,
+                  54,
+                  54
+                ]
+              },
+              "markers": [
+                [
+                  21,
+                  54
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  21,
+                  45
+                ],
+                [
+                  6,
+                  45
+                ]
+              ],
+              "targetColor": 6
+            }
+          ],
+          "active": 1
+        },
+        "final": {
+          "color": 6,
+          "shape": {
+            "kind": "frame",
+            "box": [
+              6,
+              45,
+              21,
+              54
+            ]
+          },
+          "markers": [
+            [
+              21,
+              54
+            ],
+            [
+              6,
+              54
+            ],
+            [
+              21,
+              45
+            ],
+            [
+              6,
+              45
+            ]
+          ],
+          "targetColor": 6
+        }
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "Cover the assigned marks.",
+        "why": "The assigned placement requires the different shape so the planned approach can reach the required contact over 4 moves and the selected assignment minimizes the cost of 154 moves among 2 compared assignments and the selected route ranks first among 4 compared routes with the length.",
+        "criterion": "markers.prepare_shape_contact",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 109945167,
+          "bytes": 264295,
+          "sha256": "1517e0cf8a79f9823ffc3f69cea0375d19d5dc83125b67509698b4c3313bbc99"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 110820908,
+          "bytes": 210138,
+          "sha256": "b9ed472d68bf4b2ab3d2a11278be58ff6df6ef12cae59b77cbf4cdf0bcd653e5"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:407:frame:bdf6db49f8bf3ec1",
+        "sourceChoiceSha256": "4e2e8d78a95fa23e652f83ad4404e217e7681fddca5807a31780449cb429a139",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:407:frame:bdf6db49f8bf3ec1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:401:frame:e6655fca3d8135cd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:402:frame:8263b686754304eb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:403:frame:776e6816688c76d4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:404:frame:29cc27315d3e7850",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:405:frame:8c49a9518439d21c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:406:frame:d4a9f651a643347b"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:407:frame:bdf6db49f8bf3ec1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:401:frame:e6655fca3d8135cd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:402:frame:8263b686754304eb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:403:frame:776e6816688c76d4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:404:frame:29cc27315d3e7850",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:405:frame:8c49a9518439d21c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:406:frame:d4a9f651a643347b"
+        ],
+        "beforeSha256": "6cff576217adb71dbc96c71659822e7e321ab51e794d45421aaaab99dcc30da8",
+        "publicCommandSha256": "a22883e93273fa52419f3f34bb7e1125f2cd14a1f32561e419adc15324916c4b",
+        "acquired": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 111031046,
+          "bytes": 73048,
+          "sha256": "6834076ca2903167ab8520ec2da18563028954cb65d1be8822d82d8ff6600fdf"
+        }
+      },
+      "legacyExcludedFromQualityScore": true,
+      "candidate": {
+        "why": "The selected route prepares the projected placement of the magenta outline at pixel (15, 51) to cover 4 magenta assigned marks. Left should move the orange outline at pixel (52, 49) to pixel (49, 49). The projected route can reach a contact over 4 moves to change the shape of the selected piece. The projected route can reach a contact over 24 moves to change the color of the selected piece to magenta. The remaining route requires 75 moves. The remaining route begins with Left. The selected assignment of all pieces requires 154 modeled moves. The lowest cost of the competing assignments is 157 modeled moves. The search compared 4 initial commands. The search found the selected route first.",
+        "check": "Check whether the center of the selected outline is at pixel (49, 49). Check whether the color of the selected outline is orange. Check whether the selected outline has the width of 13 pixels and the selected outline has the height of 13 pixels. Check whether the other pieces stay in place.",
+        "criterion": "marker_stop.approach_next_contact",
+        "facts": {
+          "selecting": false,
+          "beforeCovered": false,
+          "beforeMarkers": 4,
+          "incomingCovered": false,
+          "effect": null,
+          "knownEffect": false,
+          "color": 12,
+          "nextColor": 12,
+          "finalColor": 6,
+          "markers": 4,
+          "remainingMoves": 75,
+          "contactIn": 4,
+          "nextContact": "shape",
+          "requiredColorContactIn": 24,
+          "finalCovered": true,
+          "retained": false,
+          "routeStarts": [
+            "ACTION1",
+            "ACTION2",
+            "ACTION3",
+            "ACTION4"
+          ],
+          "assignment": {
+            "cost": 154,
+            "routeStarts": [
+              "ACTION1",
+              "ACTION2",
+              "ACTION3",
+              "ACTION4"
+            ],
+            "alternatives": [
+              {
+                "colors": [
+                  6,
+                  11
+                ],
+                "cost": 157
+              }
+            ]
+          },
+          "before": {
+            "pieces": [
+              {
+                "color": 10,
+                "shape": {
+                  "kind": "frame",
+                  "box": [
+                    48,
+                    39,
+                    60,
+                    51
+                  ]
+                },
+                "markers": [
+                  [
+                    9,
+                    39
+                  ],
+                  [
+                    15,
+                    39
+                  ],
+                  [
+                    9,
+                    57
+                  ],
+                  [
+                    15,
+                    57
+                  ]
+                ],
+                "targetColor": 11
+              },
+              {
+                "color": 12,
+                "shape": {
+                  "kind": "frame",
+                  "box": [
+                    45,
+                    42,
+                    57,
+                    54
+                  ]
+                },
+                "markers": [
+                  [
+                    21,
+                    54
+                  ],
+                  [
+                    6,
+                    54
+                  ],
+                  [
+                    21,
+                    45
+                  ],
+                  [
+                    6,
+                    45
+                  ]
+                ],
+                "targetColor": 6
+              }
+            ],
+            "active": 1
+          },
+          "expected": {
+            "pieces": [
+              {
+                "color": 10,
+                "shape": {
+                  "kind": "frame",
+                  "box": [
+                    48,
+                    39,
+                    60,
+                    51
+                  ]
+                },
+                "markers": [
+                  [
+                    9,
+                    39
+                  ],
+                  [
+                    15,
+                    39
+                  ],
+                  [
+                    9,
+                    57
+                  ],
+                  [
+                    15,
+                    57
+                  ]
+                ],
+                "targetColor": 11
+              },
+              {
+                "color": 12,
+                "shape": {
+                  "kind": "frame",
+                  "box": [
+                    42,
+                    42,
+                    54,
+                    54
+                  ]
+                },
+                "markers": [
+                  [
+                    21,
+                    54
+                  ],
+                  [
+                    6,
+                    54
+                  ],
+                  [
+                    21,
+                    45
+                  ],
+                  [
+                    6,
+                    45
+                  ]
+                ],
+                "targetColor": 6
+              }
+            ],
+            "active": 1
+          },
+          "final": {
+            "color": 6,
+            "shape": {
+              "kind": "frame",
+              "box": [
+                6,
+                45,
+                21,
+                54
+              ]
+            },
+            "markers": [
+              [
+                21,
+                54
+              ],
+              [
+                6,
+                54
+              ],
+              [
+                21,
+                45
+              ],
+              [
+                6,
+                45
+              ]
+            ],
+            "targetColor": 6
+          },
+          "display": {
+            "command": "ACTION3",
+            "before": {
+              "pieces": [
+                {
+                  "color": 10,
+                  "shape": {
+                    "kind": "frame",
+                    "box": [
+                      48,
+                      39,
+                      60,
+                      51
+                    ]
+                  },
+                  "markers": [
+                    [
+                      9,
+                      39
+                    ],
+                    [
+                      15,
+                      39
+                    ],
+                    [
+                      9,
+                      57
+                    ],
+                    [
+                      15,
+                      57
+                    ]
+                  ],
+                  "targetColor": 11
+                },
+                {
+                  "color": 12,
+                  "shape": {
+                    "kind": "frame",
+                    "box": [
+                      45,
+                      42,
+                      57,
+                      54
+                    ]
+                  },
+                  "markers": [
+                    [
+                      21,
+                      54
+                    ],
+                    [
+                      6,
+                      54
+                    ],
+                    [
+                      21,
+                      45
+                    ],
+                    [
+                      6,
+                      45
+                    ]
+                  ],
+                  "targetColor": 6
+                }
+              ],
+              "active": 1
+            },
+            "expected": {
+              "pieces": [
+                {
+                  "color": 10,
+                  "shape": {
+                    "kind": "frame",
+                    "box": [
+                      48,
+                      39,
+                      60,
+                      51
+                    ]
+                  },
+                  "markers": [
+                    [
+                      9,
+                      39
+                    ],
+                    [
+                      15,
+                      39
+                    ],
+                    [
+                      9,
+                      57
+                    ],
+                    [
+                      15,
+                      57
+                    ]
+                  ],
+                  "targetColor": 11
+                },
+                {
+                  "color": 12,
+                  "shape": {
+                    "kind": "frame",
+                    "box": [
+                      42,
+                      42,
+                      54,
+                      54
+                    ]
+                  },
+                  "markers": [
+                    [
+                      21,
+                      54
+                    ],
+                    [
+                      6,
+                      54
+                    ],
+                    [
+                      21,
+                      45
+                    ],
+                    [
+                      6,
+                      45
+                    ]
+                  ],
+                  "targetColor": 6
+                }
+              ],
+              "active": 1
+            },
+            "final": {
+              "color": 6,
+              "shape": {
+                "kind": "frame",
+                "box": [
+                  6,
+                  45,
+                  21,
+                  54
+                ]
+              },
+              "markers": [
+                [
+                  21,
+                  54
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  21,
+                  45
+                ],
+                [
+                  6,
+                  45
+                ]
+              ],
+              "targetColor": 6
+            },
+            "nextContactPiece": null
+          }
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:407:frame:bdf6db49f8bf3ec1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:401:frame:e6655fca3d8135cd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:402:frame:8263b686754304eb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:403:frame:776e6816688c76d4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:404:frame:29cc27315d3e7850",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:405:frame:8c49a9518439d21c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:406:frame:d4a9f651a643347b"
+        ]
+      },
+      "status": "producer counterexample; not a native replay",
+      "paletteStatus": "supplied test palette; actual native palette remains authoritative",
+      "displayStatus": "scenes from F, later contact position intentionally omitted from sample"
+    },
+    {
+      "id": "RE86:L8:action:561",
+      "game": "RE86",
+      "level": 8,
+      "sequence": 561,
+      "kind": "action",
+      "operation": null,
+      "command": {
+        "id": 3
+      },
+      "criterion": "markers.follow_route_to_assigned_fit",
+      "variant": "markers.follow_route_to_assigned_fit:ea9fd53e61e7c51692894c3a1043bb92aaf943d1e74778c39919b1276424c9a7",
+      "selection": [
+        "last_action"
+      ],
+      "texts": {
+        "reason": "The return of action 560 supported the prediction. The visible arrangement matches the earlier prediction and the yellow projected shape can cover 4 marks and the planned route requires 1 move.",
+        "expectation": null,
+        "result": "SIC completed level 8."
+      },
+      "displayCategories": {
+        "reason": "prewritten",
+        "expectation": "prewritten",
+        "result": "prewritten"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:561:frame:da55f836d90f97c1",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:557:frame:6cb088a83054978f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:552:frame:70322ac45f48f4b0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:553:frame:bf982b50e9b901fd",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:554:frame:0b2e38b1755e4465",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:555:frame:f27438031f91f015",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:556:frame:6abf30e2b968f6ca",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:534:frame:bd795b78d4ab4bc0",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:497:frame:77df74115f46c556",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:490:frame:4aa146f270fd6e4f",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:509:frame:cf3781ff3f2de1c7",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:422:frame:5a15efa4a1dcac29",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:486:frame:75c7e6c8eb846c3a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:431:frame:b15ca91d1181a185",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:502:frame:5e8f1ca0e33b5a93",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:561:frame:da55f836d90f97c1"
+      ],
+      "facts": {
+        "selecting": false,
+        "beforeCovered": false,
+        "beforeMarkers": 4,
+        "incomingCovered": true,
+        "effect": null,
+        "knownEffect": false,
+        "color": 11,
+        "nextColor": 11,
+        "finalColor": 11,
+        "markers": 4,
+        "remainingMoves": 1,
+        "finalCovered": true,
+        "retained": true,
+        "routeStarts": [],
+        "before": {
+          "active": 0,
+          "pieces": [
+            {
+              "color": 11,
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  12,
+                  39,
+                  18,
+                  57
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 11
+            },
+            {
+              "color": 6,
+              "markers": [
+                [
+                  21,
+                  54
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  21,
+                  45
+                ],
+                [
+                  6,
+                  45
+                ]
+              ],
+              "shape": {
+                "box": [
+                  6,
+                  45,
+                  21,
+                  54
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 6
+            }
+          ]
+        },
+        "expected": {
+          "active": 0,
+          "pieces": [
+            {
+              "color": 11,
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  9,
+                  39,
+                  15,
+                  57
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 11
+            },
+            {
+              "color": 6,
+              "markers": [
+                [
+                  21,
+                  54
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  21,
+                  45
+                ],
+                [
+                  6,
+                  45
+                ]
+              ],
+              "shape": {
+                "box": [
+                  6,
+                  45,
+                  21,
+                  54
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 6
+            }
+          ]
+        },
+        "final": {
+          "color": 11,
+          "markers": [
+            [
+              9,
+              39
+            ],
+            [
+              15,
+              39
+            ],
+            [
+              9,
+              57
+            ],
+            [
+              15,
+              57
+            ]
+          ],
+          "shape": {
+            "box": [
+              9,
+              39,
+              15,
+              57
+            ],
+            "kind": "frame"
+          },
+          "targetColor": 11
+        }
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "Cover the assigned marks.",
+        "why": "The return of action 560 supported the prediction. The visible arrangement matches the earlier prediction and the yellow projected shape can cover 4 marks and the planned route requires 1 move.",
+        "criterion": "markers.follow_route_to_assigned_fit",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 157272082,
+          "bytes": 246513,
+          "sha256": "b573a8b15fca8064b5d6e0a6438f03f7e43b0b8c69c75b98c44643db6c5f4957"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 162098340,
+          "bytes": 199709,
+          "sha256": "ebb022fa64635a25626a30330e4bbabcd87b735f88cf08d40a3dae7030a5a4f3"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:561:frame:da55f836d90f97c1",
+        "sourceChoiceSha256": "92825de01a95069b63fe403ae61056c52ceae2bf653ff8cba451466bfca018b7",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:557:frame:6cb088a83054978f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:552:frame:70322ac45f48f4b0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:553:frame:bf982b50e9b901fd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:554:frame:0b2e38b1755e4465",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:555:frame:f27438031f91f015",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:556:frame:6abf30e2b968f6ca",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:534:frame:bd795b78d4ab4bc0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:497:frame:77df74115f46c556",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:490:frame:4aa146f270fd6e4f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:509:frame:cf3781ff3f2de1c7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:422:frame:5a15efa4a1dcac29",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:486:frame:75c7e6c8eb846c3a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:431:frame:b15ca91d1181a185",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:502:frame:5e8f1ca0e33b5a93",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:561:frame:da55f836d90f97c1"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:557:frame:6cb088a83054978f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:552:frame:70322ac45f48f4b0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:553:frame:bf982b50e9b901fd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:554:frame:0b2e38b1755e4465",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:555:frame:f27438031f91f015",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:556:frame:6abf30e2b968f6ca",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:534:frame:bd795b78d4ab4bc0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:497:frame:77df74115f46c556",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:490:frame:4aa146f270fd6e4f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:509:frame:cf3781ff3f2de1c7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:422:frame:5a15efa4a1dcac29",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:486:frame:75c7e6c8eb846c3a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:431:frame:b15ca91d1181a185",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:502:frame:5e8f1ca0e33b5a93",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:561:frame:da55f836d90f97c1"
+        ],
+        "beforeSha256": "4c7855981038d24c76b0742663f07fd1fab1623626c69f4d24ee25ac0c86bdd0",
+        "publicCommandSha256": "a22883e93273fa52419f3f34bb7e1125f2cd14a1f32561e419adc15324916c4b",
+        "acquired": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 162298049,
+          "bytes": 66990,
+          "sha256": "7337d4bc8976afc4bb9354175a63833cb002811daba160eb8169da92c082a52d"
+        }
+      },
+      "legacyExcludedFromQualityScore": true,
+      "candidate": {
+        "why": "The selected route prepares the projected placement of the yellow outline at pixel (13, 49) to cover 4 yellow assigned marks. Left should move the yellow outline at pixel (16, 49) to pixel (13, 49). The remaining route requires 1 move. The remaining route begins with Left.",
+        "check": "Check whether the center of the selected outline is at pixel (13, 49). Check whether the color of the selected outline is yellow. Check whether the selected outline has the width of 7 pixels and the selected outline has the height of 19 pixels. Check whether the other pieces stay in place. Check whether the yellow outline at pixel (13, 49) covers the yellow mark at pixel (10, 40), the yellow mark at pixel (16, 40), the yellow mark at pixel (10, 58), and the yellow mark at pixel (16, 58).",
+        "criterion": "marker_stop.follow_route_to_assigned_fit",
+        "facts": {
+          "selecting": false,
+          "beforeCovered": false,
+          "beforeMarkers": 4,
+          "incomingCovered": true,
+          "effect": null,
+          "knownEffect": false,
+          "color": 11,
+          "nextColor": 11,
+          "finalColor": 11,
+          "markers": 4,
+          "remainingMoves": 1,
+          "finalCovered": true,
+          "retained": true,
+          "routeStarts": [],
+          "before": {
+            "active": 0,
+            "pieces": [
+              {
+                "color": 11,
+                "markers": [
+                  [
+                    9,
+                    39
+                  ],
+                  [
+                    15,
+                    39
+                  ],
+                  [
+                    9,
+                    57
+                  ],
+                  [
+                    15,
+                    57
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    12,
+                    39,
+                    18,
+                    57
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 11
+              },
+              {
+                "color": 6,
+                "markers": [
+                  [
+                    21,
+                    54
+                  ],
+                  [
+                    6,
+                    54
+                  ],
+                  [
+                    21,
+                    45
+                  ],
+                  [
+                    6,
+                    45
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    6,
+                    45,
+                    21,
+                    54
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 6
+              }
+            ]
+          },
+          "expected": {
+            "active": 0,
+            "pieces": [
+              {
+                "color": 11,
+                "markers": [
+                  [
+                    9,
+                    39
+                  ],
+                  [
+                    15,
+                    39
+                  ],
+                  [
+                    9,
+                    57
+                  ],
+                  [
+                    15,
+                    57
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    9,
+                    39,
+                    15,
+                    57
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 11
+              },
+              {
+                "color": 6,
+                "markers": [
+                  [
+                    21,
+                    54
+                  ],
+                  [
+                    6,
+                    54
+                  ],
+                  [
+                    21,
+                    45
+                  ],
+                  [
+                    6,
+                    45
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    6,
+                    45,
+                    21,
+                    54
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 6
+              }
+            ]
+          },
+          "final": {
+            "color": 11,
+            "markers": [
+              [
+                9,
+                39
+              ],
+              [
+                15,
+                39
+              ],
+              [
+                9,
+                57
+              ],
+              [
+                15,
+                57
+              ]
+            ],
+            "shape": {
+              "box": [
+                9,
+                39,
+                15,
+                57
+              ],
+              "kind": "frame"
+            },
+            "targetColor": 11
+          },
+          "display": {
+            "command": "ACTION3",
+            "before": {
+              "active": 0,
+              "pieces": [
+                {
+                  "color": 11,
+                  "markers": [
+                    [
+                      9,
+                      39
+                    ],
+                    [
+                      15,
+                      39
+                    ],
+                    [
+                      9,
+                      57
+                    ],
+                    [
+                      15,
+                      57
+                    ]
+                  ],
+                  "shape": {
+                    "box": [
+                      12,
+                      39,
+                      18,
+                      57
+                    ],
+                    "kind": "frame"
+                  },
+                  "targetColor": 11
+                },
+                {
+                  "color": 6,
+                  "markers": [
+                    [
+                      21,
+                      54
+                    ],
+                    [
+                      6,
+                      54
+                    ],
+                    [
+                      21,
+                      45
+                    ],
+                    [
+                      6,
+                      45
+                    ]
+                  ],
+                  "shape": {
+                    "box": [
+                      6,
+                      45,
+                      21,
+                      54
+                    ],
+                    "kind": "frame"
+                  },
+                  "targetColor": 6
+                }
+              ]
+            },
+            "expected": {
+              "active": 0,
+              "pieces": [
+                {
+                  "color": 11,
+                  "markers": [
+                    [
+                      9,
+                      39
+                    ],
+                    [
+                      15,
+                      39
+                    ],
+                    [
+                      9,
+                      57
+                    ],
+                    [
+                      15,
+                      57
+                    ]
+                  ],
+                  "shape": {
+                    "box": [
+                      9,
+                      39,
+                      15,
+                      57
+                    ],
+                    "kind": "frame"
+                  },
+                  "targetColor": 11
+                },
+                {
+                  "color": 6,
+                  "markers": [
+                    [
+                      21,
+                      54
+                    ],
+                    [
+                      6,
+                      54
+                    ],
+                    [
+                      21,
+                      45
+                    ],
+                    [
+                      6,
+                      45
+                    ]
+                  ],
+                  "shape": {
+                    "box": [
+                      6,
+                      45,
+                      21,
+                      54
+                    ],
+                    "kind": "frame"
+                  },
+                  "targetColor": 6
+                }
+              ]
+            },
+            "final": {
+              "color": 11,
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  9,
+                  39,
+                  15,
+                  57
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 11
+            },
+            "nextContactPiece": null
+          }
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:557:frame:6cb088a83054978f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:552:frame:70322ac45f48f4b0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:553:frame:bf982b50e9b901fd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:554:frame:0b2e38b1755e4465",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:555:frame:f27438031f91f015",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:556:frame:6abf30e2b968f6ca",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:534:frame:bd795b78d4ab4bc0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:497:frame:77df74115f46c556",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:490:frame:4aa146f270fd6e4f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:509:frame:cf3781ff3f2de1c7",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:422:frame:5a15efa4a1dcac29",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:486:frame:75c7e6c8eb846c3a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:431:frame:b15ca91d1181a185",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:502:frame:5e8f1ca0e33b5a93",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:561:frame:da55f836d90f97c1"
+        ]
+      },
+      "status": "producer counterexample; not a native replay",
+      "paletteStatus": "supplied test palette; actual native palette remains authoritative",
+      "displayStatus": "scenes from F, later contact position intentionally omitted from sample"
+    },
+    {
+      "id": "RE86:L1:action:4",
+      "game": "RE86",
+      "level": 1,
+      "sequence": 4,
+      "kind": "action",
+      "operation": null,
+      "command": {
+        "id": 4
+      },
+      "criterion": "markers.measure_remaining_control",
+      "variant": "markers.measure_remaining_control:5c760cfff8bb9a98772af026e0560eaeab1d22ea0536d26418d086c031ba2236",
+      "selection": [
+        "first_different_criterion"
+      ],
+      "texts": {
+        "reason": "The selected piece requires the measurement of the remaining controls and Right ranks first among 2 unmeasured commands.",
+        "expectation": null,
+        "result": "61 pixels changed."
+      },
+      "displayCategories": {
+        "reason": "prewritten",
+        "expectation": "prewritten",
+        "result": "prewritten"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:f1a140180b091241",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:f1a140180b091241",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:963cbb4b93ed4e85",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:4f601efbd51a3b6c"
+      ],
+      "facts": {
+        "mode": "calibrate",
+        "command": "ACTION4",
+        "active": 0,
+        "cursor": [
+          33,
+          45
+        ],
+        "knownSelector": false,
+        "complete": false,
+        "oppositeUnmeasured": false,
+        "from": [
+          33,
+          45
+        ],
+        "acquiredControls": [
+          [
+            "ACTION1",
+            [
+              0,
+              -3
+            ]
+          ],
+          [
+            "ACTION2",
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            "ACTION3",
+            [
+              -3,
+              0
+            ]
+          ]
+        ],
+        "unmeasured": [
+          "ACTION4",
+          "ACTION5"
+        ]
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "Check whether the controlled piece can cover the compatible marks.",
+        "why": "The selected piece requires the measurement of the remaining controls and Right ranks first among 2 unmeasured commands.",
+        "criterion": "markers.measure_remaining_control",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 243604,
+          "bytes": 102262,
+          "sha256": "c5243759fe74ef4eae1f12c621197db9be2a64c616083b37a41b2a4b94826d96"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 207203,
+          "bytes": 70973,
+          "sha256": "1a3ecf00a1b4c0d82378ed0f5d47eb20c8a0a41708ac1009257ee9b3561acb57"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:f1a140180b091241",
+        "sourceChoiceSha256": "52e2030a8050505651f47f40990d237dd584b27d7190ae92a35580069ddc89c6",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:f1a140180b091241",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:963cbb4b93ed4e85",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:4f601efbd51a3b6c"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:f1a140180b091241",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:963cbb4b93ed4e85",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:4f601efbd51a3b6c"
+        ],
+        "beforeSha256": "3fc9616813fc6b1215964ff94ae4dc39320b4298a4948ad2f0be650e554a7785",
+        "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+        "acquired": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 278176,
+          "bytes": 17976,
+          "sha256": "c32393e10cde944f2062747449b2d0cf9eccfa64c4a8706d0f96ae400b9cf5ac"
+        }
+      },
+      "legacyExcludedFromQualityScore": true,
+      "candidate": {
+        "why": "The selected piece at pixel (34, 46) requires the measurement of the remaining controls. Right ranks first among 2 unmeasured commands.",
+        "check": "Compare the position of the white highlighted pixel at pixel (34, 46) and the positions of the adjacent pieces after Right. Identify the following pixels of the highlight.",
+        "criterion": "marker_placement.measure_remaining_control",
+        "facts": {
+          "mode": "calibrate",
+          "command": "ACTION4",
+          "active": 0,
+          "cursor": [
+            33,
+            45
+          ],
+          "knownSelector": false,
+          "complete": false,
+          "oppositeUnmeasured": false,
+          "from": [
+            33,
+            45
+          ],
+          "acquiredControls": [
+            [
+              "ACTION1",
+              [
+                0,
+                -3
+              ]
+            ],
+            [
+              "ACTION2",
+              [
+                0,
+                3
+              ]
+            ],
+            [
+              "ACTION3",
+              [
+                -3,
+                0
+              ]
+            ]
+          ],
+          "unmeasured": [
+            "ACTION4",
+            "ACTION5"
+          ],
+          "display": {
+            "highlightInk": 15,
+            "pieceInk": null
+          }
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:f1a140180b091241",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:963cbb4b93ed4e85",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:4f601efbd51a3b6c"
+        ]
+      },
+      "status": "producer counterexample; not a native replay",
+      "paletteStatus": "supplied test palette; actual native palette remains authoritative",
+      "displayStatus": "highlightInk=15 test parameter; factory obtains it from the acquired model"
+    },
+    {
+      "id": "RE86:L8:action:489",
+      "game": "RE86",
+      "level": 8,
+      "sequence": 489,
+      "kind": "action",
+      "operation": null,
+      "command": {
+        "id": 1
+      },
+      "criterion": "markers.contact_required_color",
+      "variant": "markers.contact_required_color:ff9c1f54127a8e8acaaff1a7e442b8f0cf719eac05adb0d3aac2865ab2b647c8",
+      "selection": [
+        "longest_reason"
+      ],
+      "texts": {
+        "reason": "The return of action 488 supported the prediction. The visible arrangement matches the earlier prediction and the fit of 4 marks requires the yellow color and the measured contact can change the green color to the cyan color and the projected route can reach the contact of the yellow color over 20 moves.",
+        "expectation": null,
+        "result": "74 pixels changed. The return supported the prediction after Up."
+      },
+      "displayCategories": {
+        "reason": "prewritten",
+        "expectation": "prewritten",
+        "result": "prewritten"
+      },
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:489:frame:752349385be818df",
+      "knownCitedEvidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:486:frame:75c7e6c8eb846c3a",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:481:frame:544fef7af5c37842",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:482:frame:dad43c490baa9b46",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:483:frame:eb3b571bb5a1912d",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:484:frame:94f5adf2e6a2b1ce",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:485:frame:36aa3bf4c5ae9642",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:453:frame:cf2514ca34e09011",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:474:frame:409509780f73312c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:421:frame:b2b4f5a7598fdf1c",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:422:frame:5a15efa4a1dcac29",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:431:frame:b15ca91d1181a185",
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:489:frame:752349385be818df"
+      ],
+      "facts": {
+        "selecting": false,
+        "beforeCovered": false,
+        "beforeMarkers": 4,
+        "incomingCovered": false,
+        "effect": "material",
+        "knownEffect": true,
+        "color": 14,
+        "nextColor": 10,
+        "finalColor": 11,
+        "markers": 4,
+        "remainingMoves": 73,
+        "contactIn": 6,
+        "nextContact": "shape",
+        "requiredColorContactIn": 20,
+        "finalCovered": true,
+        "retained": true,
+        "routeStarts": [],
+        "before": {
+          "active": 0,
+          "pieces": [
+            {
+              "color": 14,
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  48,
+                  21,
+                  60,
+                  33
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 11
+            },
+            {
+              "color": 6,
+              "markers": [
+                [
+                  21,
+                  54
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  21,
+                  45
+                ],
+                [
+                  6,
+                  45
+                ]
+              ],
+              "shape": {
+                "box": [
+                  6,
+                  45,
+                  21,
+                  54
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 6
+            }
+          ]
+        },
+        "expected": {
+          "active": 0,
+          "pieces": [
+            {
+              "color": 10,
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  48,
+                  18,
+                  60,
+                  30
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 11
+            },
+            {
+              "color": 6,
+              "markers": [
+                [
+                  21,
+                  54
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  21,
+                  45
+                ],
+                [
+                  6,
+                  45
+                ]
+              ],
+              "shape": {
+                "box": [
+                  6,
+                  45,
+                  21,
+                  54
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 6
+            }
+          ]
+        },
+        "final": {
+          "color": 11,
+          "markers": [
+            [
+              9,
+              39
+            ],
+            [
+              15,
+              39
+            ],
+            [
+              9,
+              57
+            ],
+            [
+              15,
+              57
+            ]
+          ],
+          "shape": {
+            "box": [
+              9,
+              39,
+              15,
+              57
+            ],
+            "kind": "frame"
+          },
+          "targetColor": 11
+        }
+      },
+      "audit": {
+        "status": "gap",
+        "qualified": false,
+        "reasons": [
+          "criterion_semantics_not_reviewed"
+        ],
+        "plan": "Cover the assigned marks.",
+        "why": "The return of action 488 supported the prediction. The visible arrangement matches the earlier prediction and the fit of 4 marks requires the yellow color and the measured contact can change the green color to the cyan color and the projected route can reach the contact of the yellow color over 20 moves.",
+        "criterion": "markers.contact_required_color",
+        "review": null,
+        "unavailable": false,
+        "missingWhy": false,
+        "restatedPlan": false,
+        "missingChoice": false,
+        "invalidChoice": false,
+        "untraceableEvidence": false,
+        "futureEvidence": false,
+        "foreignEvidence": false,
+        "unreviewed": true
+      },
+      "locations": {
+        "detail": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 134924071,
+          "bytes": 471067,
+          "sha256": "af2de4fd4ddfe28497bbb11d98624e20239c5b42d5494bc664f6e31513beb894"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 137686323,
+          "bytes": 413400,
+          "sha256": "0c698d4beb62063c06c646857fd4071fd2a4e6b77b53a32c3cebfd470f21ed30"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:489:frame:752349385be818df",
+        "sourceChoiceSha256": "fc0aecb6c3b1cdbe9c47b7021b812f84df7d936c5438e968995a6da6f87a2b1d",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:486:frame:75c7e6c8eb846c3a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:481:frame:544fef7af5c37842",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:482:frame:dad43c490baa9b46",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:483:frame:eb3b571bb5a1912d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:484:frame:94f5adf2e6a2b1ce",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:485:frame:36aa3bf4c5ae9642",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:453:frame:cf2514ca34e09011",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:474:frame:409509780f73312c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:421:frame:b2b4f5a7598fdf1c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:422:frame:5a15efa4a1dcac29",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:431:frame:b15ca91d1181a185",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:489:frame:752349385be818df"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:486:frame:75c7e6c8eb846c3a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:481:frame:544fef7af5c37842",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:482:frame:dad43c490baa9b46",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:483:frame:eb3b571bb5a1912d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:484:frame:94f5adf2e6a2b1ce",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:485:frame:36aa3bf4c5ae9642",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:453:frame:cf2514ca34e09011",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:474:frame:409509780f73312c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:421:frame:b2b4f5a7598fdf1c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:422:frame:5a15efa4a1dcac29",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:431:frame:b15ca91d1181a185",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:489:frame:752349385be818df"
+        ],
+        "beforeSha256": "7654f7c18957e7d26cad4eb6f347b9ff8c9cd5b5089badeb09a6eb180d9d93ad",
+        "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+        "acquired": {
+          "artifact": "choice-rationale-lot-09-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "cd092811b70a843d8eb593c74f54545f4abd5b36510c14cd2c66f5525217c0d5",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 138099723,
+          "bytes": 83716,
+          "sha256": "38fa0e3276e1e71db7c9b106d712297b80a7466d8d325b6cc3148c82cc573262"
+        }
+      },
+      "legacyExcludedFromQualityScore": true,
+      "candidate": {
+        "why": "The selected route prepares the projected placement of the yellow outline at pixel (13, 49) to cover 4 yellow assigned marks. The measured contact can change the color of the green outline at pixel (55, 28) from green to cyan. The projected route can reach a contact over 6 moves to change the shape of the selected piece. The projected route can reach a contact over 20 moves to change the color of the selected piece to yellow. The remaining route requires 73 moves. The remaining route begins with Up.",
+        "check": "Check whether the center of the selected outline is at pixel (55, 25). Check whether the color of the selected outline is cyan. Check whether the selected outline has the width of 13 pixels and the selected outline has the height of 13 pixels. Check whether the other pieces stay in place.",
+        "criterion": "marker_stop.contact_color_on_selected_route",
+        "facts": {
+          "selecting": false,
+          "beforeCovered": false,
+          "beforeMarkers": 4,
+          "incomingCovered": false,
+          "effect": "material",
+          "knownEffect": true,
+          "color": 14,
+          "nextColor": 10,
+          "finalColor": 11,
+          "markers": 4,
+          "remainingMoves": 73,
+          "contactIn": 6,
+          "nextContact": "shape",
+          "requiredColorContactIn": 20,
+          "finalCovered": true,
+          "retained": true,
+          "routeStarts": [],
+          "before": {
+            "active": 0,
+            "pieces": [
+              {
+                "color": 14,
+                "markers": [
+                  [
+                    9,
+                    39
+                  ],
+                  [
+                    15,
+                    39
+                  ],
+                  [
+                    9,
+                    57
+                  ],
+                  [
+                    15,
+                    57
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    48,
+                    21,
+                    60,
+                    33
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 11
+              },
+              {
+                "color": 6,
+                "markers": [
+                  [
+                    21,
+                    54
+                  ],
+                  [
+                    6,
+                    54
+                  ],
+                  [
+                    21,
+                    45
+                  ],
+                  [
+                    6,
+                    45
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    6,
+                    45,
+                    21,
+                    54
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 6
+              }
+            ]
+          },
+          "expected": {
+            "active": 0,
+            "pieces": [
+              {
+                "color": 10,
+                "markers": [
+                  [
+                    9,
+                    39
+                  ],
+                  [
+                    15,
+                    39
+                  ],
+                  [
+                    9,
+                    57
+                  ],
+                  [
+                    15,
+                    57
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    48,
+                    18,
+                    60,
+                    30
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 11
+              },
+              {
+                "color": 6,
+                "markers": [
+                  [
+                    21,
+                    54
+                  ],
+                  [
+                    6,
+                    54
+                  ],
+                  [
+                    21,
+                    45
+                  ],
+                  [
+                    6,
+                    45
+                  ]
+                ],
+                "shape": {
+                  "box": [
+                    6,
+                    45,
+                    21,
+                    54
+                  ],
+                  "kind": "frame"
+                },
+                "targetColor": 6
+              }
+            ]
+          },
+          "final": {
+            "color": 11,
+            "markers": [
+              [
+                9,
+                39
+              ],
+              [
+                15,
+                39
+              ],
+              [
+                9,
+                57
+              ],
+              [
+                15,
+                57
+              ]
+            ],
+            "shape": {
+              "box": [
+                9,
+                39,
+                15,
+                57
+              ],
+              "kind": "frame"
+            },
+            "targetColor": 11
+          },
+          "display": {
+            "command": "ACTION1",
+            "before": {
+              "active": 0,
+              "pieces": [
+                {
+                  "color": 14,
+                  "markers": [
+                    [
+                      9,
+                      39
+                    ],
+                    [
+                      15,
+                      39
+                    ],
+                    [
+                      9,
+                      57
+                    ],
+                    [
+                      15,
+                      57
+                    ]
+                  ],
+                  "shape": {
+                    "box": [
+                      48,
+                      21,
+                      60,
+                      33
+                    ],
+                    "kind": "frame"
+                  },
+                  "targetColor": 11
+                },
+                {
+                  "color": 6,
+                  "markers": [
+                    [
+                      21,
+                      54
+                    ],
+                    [
+                      6,
+                      54
+                    ],
+                    [
+                      21,
+                      45
+                    ],
+                    [
+                      6,
+                      45
+                    ]
+                  ],
+                  "shape": {
+                    "box": [
+                      6,
+                      45,
+                      21,
+                      54
+                    ],
+                    "kind": "frame"
+                  },
+                  "targetColor": 6
+                }
+              ]
+            },
+            "expected": {
+              "active": 0,
+              "pieces": [
+                {
+                  "color": 10,
+                  "markers": [
+                    [
+                      9,
+                      39
+                    ],
+                    [
+                      15,
+                      39
+                    ],
+                    [
+                      9,
+                      57
+                    ],
+                    [
+                      15,
+                      57
+                    ]
+                  ],
+                  "shape": {
+                    "box": [
+                      48,
+                      18,
+                      60,
+                      30
+                    ],
+                    "kind": "frame"
+                  },
+                  "targetColor": 11
+                },
+                {
+                  "color": 6,
+                  "markers": [
+                    [
+                      21,
+                      54
+                    ],
+                    [
+                      6,
+                      54
+                    ],
+                    [
+                      21,
+                      45
+                    ],
+                    [
+                      6,
+                      45
+                    ]
+                  ],
+                  "shape": {
+                    "box": [
+                      6,
+                      45,
+                      21,
+                      54
+                    ],
+                    "kind": "frame"
+                  },
+                  "targetColor": 6
+                }
+              ]
+            },
+            "final": {
+              "color": 11,
+              "markers": [
+                [
+                  9,
+                  39
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  9,
+                  57
+                ],
+                [
+                  15,
+                  57
+                ]
+              ],
+              "shape": {
+                "box": [
+                  9,
+                  39,
+                  15,
+                  57
+                ],
+                "kind": "frame"
+              },
+              "targetColor": 11
+            },
+            "nextContactPiece": null
+          }
+        },
+        "evidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:486:frame:75c7e6c8eb846c3a",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:481:frame:544fef7af5c37842",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:482:frame:dad43c490baa9b46",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:483:frame:eb3b571bb5a1912d",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:484:frame:94f5adf2e6a2b1ce",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:485:frame:36aa3bf4c5ae9642",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:453:frame:cf2514ca34e09011",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:474:frame:409509780f73312c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:421:frame:b2b4f5a7598fdf1c",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:422:frame:5a15efa4a1dcac29",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:431:frame:b15ca91d1181a185",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:489:frame:752349385be818df"
+        ]
+      },
+      "status": "producer counterexample; not a native replay",
+      "paletteStatus": "supplied test palette; actual native palette remains authoritative",
+      "displayStatus": "scenes from F, later contact position intentionally omitted from sample"
+    }
+  ]
+}

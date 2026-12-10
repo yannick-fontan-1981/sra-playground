@@ -1,0 +1,39 @@
+{
+  "game": "TR87",
+  "sourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+  "runId": 48481924547,
+  "scope": "All native actions in chronological order. Current composed Why, Check and Observed scored; proposed typed Observed reviewed separately and excluded from active score.",
+  "score": 4,
+  "axes": {
+    "clarity": {
+      "score": 4,
+      "reason": "Named source, rule and target positions explain derivation, cycle learning and preparation. Four shared coupled-control Why fields lose the object-level question."
+    },
+    "fidelity": {
+      "score": 3,
+      "reason": "195 Why and187 Check pass. All199 active Observed remain too generic;187 typed candidates require common integration."
+    },
+    "continuity": {
+      "score": 3.5,
+      "reason": "Testing an already correct symbol and preparing a later unknown command are explicit. Generic active results still hide the measured change supporting the next step."
+    },
+    "evidence": {
+      "score": 4.5,
+      "reason": "All199 raw line hashes and95 deferred pointers checked. Eighteen decisive public pairs inspected, including all six winning animation frames."
+    },
+    "decisiveCoverage": {
+      "score": 4.8,
+      "numerator": 57,
+      "denominator": 59,
+      "variants": 55,
+      "method": "Existing selectDecisiveMoments; structural presence is not human admission."
+    }
+  },
+  "historical": {
+    "F": {
+      "score": 2.1,
+      "scope": "Historical sample-based rating retained; not reattributed to this native source."
+    }
+  },
+  "admission": "No automatic white display. Only per-field candidates for common integration; inherited orange remains where the proposed wording loses useful facts."
+}

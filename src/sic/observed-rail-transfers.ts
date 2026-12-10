@@ -3,6 +3,7 @@ import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.t
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
+import { railTransferChoice, type RailChoiceFacts } from './choice-rail-transfer-rationale.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProposal, NativeRows } from '../logos-engine/v6-native-types.ts';
 
 export const observedRailTransfersId = 'sic_follow_visible_rail_transfers';
@@ -319,6 +320,69 @@ function railPreference(selected: Choice, alternative?: Choice) {
   return 'The projected effects and travel are tied. The search uses the earlier rail in its order.';
 }
 
+function retainedRailChoiceFacts(choice: Choice, board: Board, selection: RailSelection,
+  options: readonly Choice[], effect: TransferEvidence | undefined, retainedReturn: string | null): RailChoiceFacts {
+  const { move, prediction, continuation } = choice;
+  const transferTrace: TransferEvidence[] = [];
+  project(board, move, transferTrace);
+  let rest: RailChoiceFacts['continuation'] = null;
+  if (continuation?.moves[0]) {
+    const next = continuation.moves[0];
+    const nextBefore = prediction.trains[next.train]!;
+    let projected: Board = { ...board, trains: prediction.trains, stock: prediction.stock };
+    const nextTransfers: TransferEvidence[] = [];
+    const nextPrediction = project(projected, next, nextTransfers);
+    let terminalEffect: TransferEvidence | null = null;
+    let firstRetainedReception: NonNullable<RailChoiceFacts['continuation']>['firstRetainedReception'] = null;
+    let currentPlacementRetained = true;
+    for (const [index, following] of continuation.moves.entries()) {
+      if (following.train === move.train) currentPlacementRetained = false;
+      const transfers: TransferEvidence[] = [];
+      const forecast = project(projected, following, transfers);
+      if (!forecast) break;
+      if (currentPlacementRetained && !firstRetainedReception) {
+        const carrier = forecast.trains[move.train]!;
+        const reception = transfers.find((transfer, order) =>
+          projectedBay([carrier], transfer.destination)?.box === transfer.load
+          && !transfers.slice(order + 1).some(later => key(later.source) === key(transfer.destination)));
+        // This is a reception retained at the end of the projected command on
+        // the carrier positioned now, not an intermediate wave or a later pose.
+        if (reception) firstRetainedReception = { afterMoves: index + 1, effect: reception };
+      }
+      terminalEffect = railTransferEvidence(projected, { move: following, prediction: forecast }) ?? terminalEffect;
+      projected = { ...projected, trains: forecast.trains, stock: forecast.stock };
+    }
+    if (nextPrediction) rest = { ...continuation, nextBefore, nextAfter: nextPrediction.trains[next.train]!, nextTransfers, firstRetainedReception, terminalEffect };
+  }
+  return {
+    grid: board.grid, sourceBoard: { trains: board.trains, arms: board.arms, rails: board.rails, stock: board.stock },
+    before: board.trains[move.train]!, after: prediction.trains[move.train]!, move, selection,
+    prediction: { filled: prediction.filled, exposed: prediction.exposed, disturbed: prediction.disturbed,
+      transfers: prediction.transfers, arms: prediction.arms },
+    effect: effect ?? null, transferTrace,
+    exposedSites: transferTrace.filter(item => item.exposes && !projectedBay(prediction.trains, item.source)?.box).map(item => item.source),
+    alternatives: options.filter(option => key(option.move.rail) !== key(move.rail)).sort(compareRailEffects).map(option => ({
+      move: option.move, filled: option.prediction.filled, exposed: option.prediction.exposed,
+      disturbed: option.prediction.disturbed, transfers: option.prediction.transfers,
+    })),
+    continuation: rest,
+    // A retained route is assigned only after record() matches the preceding return.
+    retainedReturn: selection === 'retained' ? retainedReturn : null,
+  };
+}
+
+function railReturnFacts(proposal: Proposal, before: NativeObservation, after: NativeObservation,
+  observed: Board | null, frameIndex: number | null = null) {
+  const confirmed = !!observed && matches(observed, proposal.projection);
+  return {
+    schema: 'sic.rail-transfer-return.v1', kind: 'rail_transfer_return',
+    beforeObservationRef: before.observation_ref, afterObservationRef: after.observation_ref,
+    grid: proposal.grid, move: proposal.move, expected: proposal.projection,
+    observed, confirmed, effect: proposal.effect ?? null,
+    officialCompleted: after.levels_completed > before.levels_completed, frameIndex,
+  };
+}
+
 function explainRailMove(choice: Choice, board: Board, selection: RailSelection, options: readonly Choice[], effect?: TransferEvidence) {
   const { move, prediction, continuation } = choice;
   const direction = move.col < board.trains[move.train]!.col ? 'left' : 'right';
@@ -345,7 +409,11 @@ function explainRailMove(choice: Choice, board: Board, selection: RailSelection,
       reason: forecast + preserving + distance };
   });
   return { why: `${effects} ${priority}`, expected, ...(alternatives.length ? { alternatives } : {}),
-    ...(effect ? { boardFocus: transferFocus(board.grid, effect) } : {}) };
+    boardFocus: [
+      { label: 'Train before the click', box: box(board.grid, board.trains[move.train]!, board.trains[move.train]!.length) },
+      { label: 'Rail clicked', box: box(board.grid, move.rail) },
+      ...(effect ? transferFocus(board.grid, effect) : prediction.arms.map(arm => ({ label: 'Transfer arm to watch', box: box(board.grid, arm) }))),
+    ] };
 }
 
 function observeCompletedTransfer({ grid, projection }: Proposal, first: NativeRows, frames: readonly NativeRows[]) {
@@ -365,6 +433,8 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
   let witness: Witness | null = null;
   let stopped: number | null = null;
   let continuation: Route | null = null;
+  // Proof metadata only: it never decides which route is retained or executed.
+  let continuationEvidence: string | null = null;
   function learn(before: NativeObservation, after: NativeObservation, command: NativeCommand, rows: NativeRows) {
     if (after.levels_completed <= before.levels_completed || command.action_ref !== 'ACTION6') return;
     const board = findBoard(rows, witness?.grid);
@@ -380,6 +450,7 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
     id: observedRailTransfersId,
     observePublicOutcome(before, after, command, rows) {
       continuation = null;
+      continuationEvidence = null;
       learn(before, after, command, rows);
     },
     async propose(observation, rows, _inputs, remaining, execution) {
@@ -400,7 +471,8 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
       const { move, prediction, continuation: next } = choice, { grid } = board, point = at(grid, move.rail), [x, y] = point;
       const action = { action_ref: 'ACTION6', data: { x, y } }, actions = [action];
       const ref = observation.observation_ref, parent = 'G_official_completion';
-      const evidence: [string, ...string[]] = [ref, ...witness.evidence];
+      const evidence: [string, ...string[]] = [ref, ...witness.evidence,
+        ...(selection === 'retained' && continuationEvidence ? [continuationEvidence] : [])];
       const offer = { input: 'ACTION6', expected: point, evidence };
       const mode = execution?.reasoningMode ?? 'solving';
       const nav = resolveNavigationPrimitives({ mode, evidence, probe: prediction.exposed ? offer : null,
@@ -418,11 +490,13 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
         satisfactionContract: 'predicted_train_and_load_placement_confirmed' };
       const need = { ...goal, id: sicNeedId(goal), status: 'assigned', evidence }, id = observedRailTransfersId + ':' + need.id;
       const effect = railTransferEvidence(board, choice);
+      const sourceFacts = retainedRailChoiceFacts(choice, board, selection, options, effect, continuationEvidence);
+      const sourceChoice = railTransferChoice(sourceFacts, evidence);
       return { status: 'proposed', kind: observedRailTransfersId, actions, move, grid, projection: prediction, needId: need.id,
         ...(effect ? { effect } : {}),
         ...(next ? { continuation: next } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
-        steps: [{ action, expected_after: null, point_binding: pointBinding, resolutionExplanation: explainRailMove(choice, board, selection, options, effect) }],
+        steps: [{ action, expected_after: null, point_binding: pointBinding, resolutionExplanation: { ...explainRailMove(choice, board, selection, options, effect), choice: sourceChoice, evidence } }],
         sicSituationCard: { strategy, need: 'Move loads into compatible receiving slots', mode, situation, evidence, agenda: nav.entries,
           triggerCard: nav.card, target: box(grid, move.rail), train: box(grid, board.trains[move.train]!, board.trains[move.train]!.length),
           transfers: prediction.transfers, arms: prediction.arms.map(arm => box(grid, arm)) },
@@ -444,20 +518,27 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
     },
     record(before, after, command, first, second, proposal, _index, frames) {
       continuation = null;
+      continuationEvidence = null;
       const { transfers, filled, exposed } = proposal.projection;
       if (after.levels_completed > before.levels_completed) {
         learn(before, after, command, first);
         const proof = observeCompletedTransfer(proposal, first, frames ?? []);
-        return proof ? { events: [], resolutionCompletion: proof,
-          reviewEvidence: `The winning animation shows the projected train positions and ${countOf(filled, 'newly filled slot')}.` } : { events: [] };
+        const visibleFrame = proof?.frameIndex == null ? null : frames?.[proof.frameIndex];
+        const observed = visibleFrame ? findBoard(visibleFrame, proposal.grid) : null;
+        const resolutionObservation = railReturnFacts(proposal, before, after, observed, proof?.frameIndex ?? null);
+        return proof ? { events: [], resolutionCompletion: proof, resolutionObservation,
+          reviewEvidence: `The winning animation shows the projected train positions and ${countOf(filled, 'newly filled slot')}.` }
+          : { events: [], resolutionObservation };
       }
       const board = findBoard(second, proposal.grid);
+      const resolutionObservation = railReturnFacts(proposal, before, after, board);
       if (!board || !matches(board, proposal.projection)) {
         stopped = before.level_epoch;
-        return { events: [], reviewEvidence: 'The settled board did not match the projected train and load positions.' };
+        return { events: [], resolutionObservation, reviewEvidence: 'The settled board did not match the projected train and load positions.' };
       }
       if (witness?.epoch === after.level_epoch) {
         continuation = proposal.continuation ?? null;
+        continuationEvidence = continuation ? after.observation_ref : null;
         witness = { ...witness, evidence: [...witness.evidence.slice(-4), after.observation_ref] };
       }
       const slotEffects = [filled && `${countOf(filled, 'slot')} filled`, exposed && `${countOf(exposed, 'slot')} uncovered`].filter(Boolean);
@@ -467,19 +548,21 @@ export function createSicObservedRailTransfers(): NativeFamily<Proposal> {
         const observed = effect.fills ? `A load with the expected shape occupies its matching slot at ${destination}.`
           : `The slot at ${source} is exposed, and a matching load is in the receiving position at ${destination}.`;
         const proof = observedTrackedRegions(frames, second, transferFocus(proposal.grid, effect));
-        return { events: [], reviewEvidence: `The train reached its projected position. ${observed}`,
+        return { events: [], resolutionObservation, reviewEvidence: `The train reached its projected position. ${observed}`,
           ...(proof ? { resolutionAnimation: proof } : {}) };
       }
-      return { events: [], reviewEvidence: slotEffects.length
+      return { events: [], resolutionObservation, reviewEvidence: slotEffects.length
         ? `The train and load positions match the projection, with ${slotEffects.join(' and ')}.`
         : transfers ? 'The train and transferred loads reached their projected positions.'
           : 'The train reached its projected position and each load stayed in the same place on its train.' };
     },
-    state: () => ({ witness, stopped, continuation }),
+    state: () => ({ witness, stopped, continuation, continuationEvidence }),
     restore(value) {
       witness = structuredClone((value.witness as Witness | undefined) ?? null);
       stopped = (value.stopped as number | undefined) ?? null;
       continuation = structuredClone((value.continuation as Route | undefined) ?? null);
+      continuationEvidence = typeof value.continuationEvidence === 'string' ? value.continuationEvidence : null;
     },
   };
 }
+

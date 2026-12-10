@@ -1,0 +1,1914 @@
+{
+  "schema": "sic-clarity-lot5-gmap-a66-proposal-v1",
+  "scope": {
+    "repository": "yannick-fontan-1981/sra-playground",
+    "branch": "codex/sic-clarity-lot-5",
+    "reviewedSourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+    "sourceBaseSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+    "game": "GMAP",
+    "level": 6,
+    "action": 66,
+    "field": "proposedObserved"
+  },
+  "finding": "The returned-map sentence counts nine possible compact-chart links as visible added connections. The later unconfirmed-route sentence only qualifies the route used next and cannot qualify the earlier count.",
+  "retainedFacts": {
+    "addedRooms": [
+      [
+        42,
+        15
+      ],
+      [
+        47,
+        15
+      ],
+      [
+        52,
+        15
+      ],
+      [
+        52,
+        20
+      ],
+      [
+        37,
+        25
+      ],
+      [
+        47,
+        25
+      ]
+    ],
+    "addedConnections": [
+      {
+        "from": [
+          42,
+          15
+        ],
+        "to": [
+          37,
+          15
+        ]
+      },
+      {
+        "from": [
+          47,
+          15
+        ],
+        "to": [
+          42,
+          15
+        ]
+      },
+      {
+        "from": [
+          42,
+          20
+        ],
+        "to": [
+          42,
+          15
+        ]
+      },
+      {
+        "from": [
+          52,
+          15
+        ],
+        "to": [
+          47,
+          15
+        ]
+      },
+      {
+        "from": [
+          47,
+          20
+        ],
+        "to": [
+          47,
+          15
+        ]
+      },
+      {
+        "from": [
+          52,
+          20
+        ],
+        "to": [
+          52,
+          15
+        ]
+      },
+      {
+        "from": [
+          37,
+          25
+        ],
+        "to": [
+          37,
+          20
+        ]
+      },
+      {
+        "from": [
+          52,
+          20
+        ],
+        "to": [
+          47,
+          20
+        ]
+      },
+      {
+        "from": [
+          47,
+          25
+        ],
+        "to": [
+          47,
+          20
+        ]
+      },
+      {
+        "from": [
+          37,
+          25
+        ],
+        "to": [
+          32,
+          25
+        ]
+      }
+    ],
+    "unconfirmedDirectedKeys": [
+      "[37, 15]>[42, 15]",
+      "[42, 15]>[47, 15]",
+      "[42, 15]>[37, 15]",
+      "[42, 15]>[42, 20]",
+      "[47, 15]>[52, 15]",
+      "[47, 15]>[42, 15]",
+      "[47, 15]>[47, 20]",
+      "[52, 15]>[47, 15]",
+      "[52, 15]>[52, 20]",
+      "[37, 20]>[37, 25]",
+      "[42, 20]>[42, 15]",
+      "[47, 20]>[47, 25]",
+      "[47, 20]>[47, 15]",
+      "[52, 20]>[52, 15]",
+      "[32, 25]>[37, 25]",
+      "[37, 25]>[32, 25]",
+      "[37, 25]>[37, 20]",
+      "[47, 25]>[47, 20]"
+    ],
+    "measuredAddedConnections": [
+      {
+        "from": [
+          52,
+          20
+        ],
+        "to": [
+          47,
+          20
+        ]
+      }
+    ],
+    "possibleAddedConnections": [
+      {
+        "from": [
+          42,
+          15
+        ],
+        "to": [
+          37,
+          15
+        ]
+      },
+      {
+        "from": [
+          47,
+          15
+        ],
+        "to": [
+          42,
+          15
+        ]
+      },
+      {
+        "from": [
+          42,
+          20
+        ],
+        "to": [
+          42,
+          15
+        ]
+      },
+      {
+        "from": [
+          52,
+          15
+        ],
+        "to": [
+          47,
+          15
+        ]
+      },
+      {
+        "from": [
+          47,
+          20
+        ],
+        "to": [
+          47,
+          15
+        ]
+      },
+      {
+        "from": [
+          52,
+          20
+        ],
+        "to": [
+          52,
+          15
+        ]
+      },
+      {
+        "from": [
+          37,
+          25
+        ],
+        "to": [
+          37,
+          20
+        ]
+      },
+      {
+        "from": [
+          47,
+          25
+        ],
+        "to": [
+          47,
+          20
+        ]
+      },
+      {
+        "from": [
+          37,
+          25
+        ],
+        "to": [
+          32,
+          25
+        ]
+      }
+    ],
+    "probe": {
+      "mark": [
+        47,
+        15
+      ],
+      "ink": 12,
+      "route": [
+        {
+          "from": [
+            47,
+            20
+          ],
+          "to": [
+            47,
+            15
+          ],
+          "delta": [
+            0,
+            -1
+          ],
+          "annotation": -1
+        }
+      ],
+      "input": "ACTION1",
+      "provisional": true
+    },
+    "completedBefore": 5,
+    "completedAfter": 5,
+    "retainedOpen": [
+      {
+        "from": [
+          42,
+          20
+        ],
+        "to": [
+          47,
+          20
+        ]
+      },
+      {
+        "from": [
+          27,
+          25
+        ],
+        "to": [
+          32,
+          25
+        ]
+      }
+    ],
+    "retainedVisits": [
+      [
+        37,
+        15
+      ],
+      [
+        22,
+        20
+      ]
+    ]
+  },
+  "example": {
+    "legacy": {
+      "why": "Right leads to the yellow marker matching the start on the chart from the room inferred at row 20, column 48 on the chart.",
+      "check": "Check whether this last connection advances the game, and look for a position mark that confirms the landing.",
+      "observed": "Aligning the charts on the starting mark at row 36, column 13 matches 18 visible connections. The position mark confirms the room at row 21, column 48 on the returned chart. This is the room previously projected at row 20, column 54 on the earlier chart."
+    },
+    "currentlyComposed": {
+      "why": "The map predicts that Right would reach the yellow mark at pixel (54, 20) from the inferred room at pixel (48, 20). The yellow mark at pixel (54, 20) matches the initial mark.",
+      "check": "Check whether the game records level completion. Check whether a visible position cue confirms the landing at the yellow mark at pixel (54, 20).",
+      "observed": "1048 pixels changed."
+    },
+    "proposedBefore": "The game did not record the completion of level 6. The returned map showed 6 additional rooms and 10 additional connections. The alignment of the maps at the initial mark at pixel (13, 36) matches 18 visible connections. The returned position cue confirms the room at pixel (48, 21). The room at pixel (48, 21) matches the projected room at pixel (54, 20) on the earlier map. SIC keeps 2 open connections and 2 recorded visits for the next route. The color of the orange mark at pixel (48, 16) matches the color of the unverified connection. The visible slots do not contain orange. Up can begin the route of 1 move from the room at pixel (48, 21) to test the orange mark at pixel (48, 16). The route includes an unconfirmed connection.",
+    "proposedAfterExpected": "The game did not record the completion of level 6. The returned map showed 6 additional rooms and 1 additional connection. 9 possible connections remain unconfirmed. The alignment of the maps at the initial mark at pixel (13, 36) matches 18 visible connections. The returned position cue confirms the room at pixel (48, 21). The room at pixel (48, 21) matches the projected room at pixel (54, 20) on the earlier map. SIC keeps 2 open connections and 2 recorded visits for the next route. The color of the orange mark at pixel (48, 16) matches the color of the unverified connection. The visible slots do not contain orange. Up can begin the route of 1 move from the room at pixel (48, 21) to test the orange mark at pixel (48, 16). The route includes an unconfirmed connection.",
+    "afterStatus": "Expected text from the typed composition; native execution and editorial qualification pending on the next source."
+  },
+  "evidence": {
+    "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:5c0c6ea84d9f4d7b",
+    "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:2d9bf7c54a09cfdf",
+    "cited": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:5c0c6ea84d9f4d7b",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:e407a593b514e466",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:1d822d67d5c26501",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:82bd384b83b7a0b6",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:65:frame:94cba11edcbb0011",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:54:frame:15be9cd8e9e08192"
+    ],
+    "file": "lot5-artifacts/series-235-final.jsonl.audit.jsonl",
+    "offset": 136044129,
+    "bytes": 485954,
+    "sha256": "6db952dea5044cba89be1c64163b34b241b2f0ba8db666b92dad0f0358c7a800"
+  },
+  "choiceFacts": {
+    "prerequisite": false,
+    "provisional": false,
+    "input": "ACTION4",
+    "positionKnowledge": "inferred",
+    "positions": [
+      [
+        47,
+        19
+      ]
+    ],
+    "target": [
+      53,
+      19
+    ],
+    "targetInk": 11,
+    "held": [],
+    "blocked": [
+      "[53, 19]>[47, 19]",
+      "[35, 25]>[29, 25]"
+    ],
+    "open": [
+      "[29, 25]>[35, 25]",
+      "[47, 19]>[53, 19]"
+    ],
+    "visited": [
+      "[23, 19]",
+      "[41, 13]"
+    ],
+    "routes": [
+      [
+        {
+          "annotation": 6,
+          "delta": [
+            1,
+            0
+          ],
+          "from": [
+            47,
+            19
+          ],
+          "to": [
+            53,
+            19
+          ]
+        }
+      ]
+    ],
+    "distance": 1,
+    "landingOptions": 1,
+    "offers": [
+      {
+        "prerequisite": false,
+        "target": [
+          53,
+          19
+        ],
+        "ink": 11,
+        "distance": 1
+      }
+    ],
+    "excluded": [],
+    "unlocated": false,
+    "chart": {
+      "current": [
+        23,
+        25
+      ],
+      "epoch": 6,
+      "evidence": [
+        "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:53:frame:e407a593b514e466"
+      ],
+      "field_bottom": 53,
+      "goal_annotation_hypothesis": 11,
+      "links": [
+        {
+          "annotation": 13,
+          "delta": [
+            0,
+            1
+          ],
+          "from": [
+            41,
+            13
+          ],
+          "to": [
+            41,
+            19
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            1,
+            0
+          ],
+          "from": [
+            23,
+            19
+          ],
+          "to": [
+            29,
+            19
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            0,
+            1
+          ],
+          "from": [
+            23,
+            19
+          ],
+          "to": [
+            23,
+            25
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            -1,
+            0
+          ],
+          "from": [
+            29,
+            19
+          ],
+          "to": [
+            23,
+            19
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            1,
+            0
+          ],
+          "from": [
+            29,
+            19
+          ],
+          "to": [
+            35,
+            19
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            0,
+            1
+          ],
+          "from": [
+            29,
+            19
+          ],
+          "to": [
+            29,
+            25
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            -1,
+            0
+          ],
+          "from": [
+            35,
+            19
+          ],
+          "to": [
+            29,
+            19
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            1,
+            0
+          ],
+          "from": [
+            35,
+            19
+          ],
+          "to": [
+            41,
+            19
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            0,
+            1
+          ],
+          "from": [
+            35,
+            19
+          ],
+          "to": [
+            35,
+            25
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            0,
+            -1
+          ],
+          "from": [
+            41,
+            19
+          ],
+          "to": [
+            41,
+            13
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            -1,
+            0
+          ],
+          "from": [
+            41,
+            19
+          ],
+          "to": [
+            35,
+            19
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            1,
+            0
+          ],
+          "from": [
+            41,
+            19
+          ],
+          "to": [
+            47,
+            19
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            -1,
+            0
+          ],
+          "from": [
+            47,
+            19
+          ],
+          "to": [
+            41,
+            19
+          ]
+        },
+        {
+          "annotation": 6,
+          "delta": [
+            1,
+            0
+          ],
+          "from": [
+            47,
+            19
+          ],
+          "to": [
+            53,
+            19
+          ]
+        },
+        {
+          "annotation": 6,
+          "delta": [
+            -1,
+            0
+          ],
+          "from": [
+            53,
+            19
+          ],
+          "to": [
+            47,
+            19
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            0,
+            -1
+          ],
+          "from": [
+            23,
+            25
+          ],
+          "to": [
+            23,
+            19
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            1,
+            0
+          ],
+          "from": [
+            23,
+            25
+          ],
+          "to": [
+            29,
+            25
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            0,
+            1
+          ],
+          "from": [
+            23,
+            25
+          ],
+          "to": [
+            23,
+            31
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            0,
+            -1
+          ],
+          "from": [
+            29,
+            25
+          ],
+          "to": [
+            29,
+            19
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            -1,
+            0
+          ],
+          "from": [
+            29,
+            25
+          ],
+          "to": [
+            23,
+            25
+          ]
+        },
+        {
+          "annotation": 10,
+          "delta": [
+            1,
+            0
+          ],
+          "from": [
+            29,
+            25
+          ],
+          "to": [
+            35,
+            25
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            0,
+            -1
+          ],
+          "from": [
+            35,
+            25
+          ],
+          "to": [
+            35,
+            19
+          ]
+        },
+        {
+          "annotation": 10,
+          "delta": [
+            -1,
+            0
+          ],
+          "from": [
+            35,
+            25
+          ],
+          "to": [
+            29,
+            25
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            0,
+            1
+          ],
+          "from": [
+            35,
+            25
+          ],
+          "to": [
+            35,
+            31
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            1,
+            0
+          ],
+          "from": [
+            17,
+            31
+          ],
+          "to": [
+            23,
+            31
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            0,
+            1
+          ],
+          "from": [
+            17,
+            31
+          ],
+          "to": [
+            17,
+            37
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            0,
+            -1
+          ],
+          "from": [
+            23,
+            31
+          ],
+          "to": [
+            23,
+            25
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            -1,
+            0
+          ],
+          "from": [
+            23,
+            31
+          ],
+          "to": [
+            17,
+            31
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            0,
+            1
+          ],
+          "from": [
+            23,
+            31
+          ],
+          "to": [
+            23,
+            37
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            0,
+            -1
+          ],
+          "from": [
+            35,
+            31
+          ],
+          "to": [
+            35,
+            25
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            1,
+            0
+          ],
+          "from": [
+            11,
+            37
+          ],
+          "to": [
+            17,
+            37
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            0,
+            -1
+          ],
+          "from": [
+            17,
+            37
+          ],
+          "to": [
+            17,
+            31
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            -1,
+            0
+          ],
+          "from": [
+            17,
+            37
+          ],
+          "to": [
+            11,
+            37
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            1,
+            0
+          ],
+          "from": [
+            17,
+            37
+          ],
+          "to": [
+            23,
+            37
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            0,
+            -1
+          ],
+          "from": [
+            23,
+            37
+          ],
+          "to": [
+            23,
+            31
+          ]
+        },
+        {
+          "annotation": 13,
+          "delta": [
+            -1,
+            0
+          ],
+          "from": [
+            23,
+            37
+          ],
+          "to": [
+            17,
+            37
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "bbox": [
+            39,
+            11,
+            43,
+            15
+          ],
+          "center": [
+            41,
+            13
+          ],
+          "center_value": 6,
+          "corner": 3,
+          "edge": 3,
+          "inside": 6,
+          "size": 5
+        },
+        {
+          "bbox": [
+            21,
+            17,
+            25,
+            21
+          ],
+          "center": [
+            23,
+            19
+          ],
+          "center_value": 10,
+          "corner": 3,
+          "edge": 3,
+          "inside": 10,
+          "size": 5
+        },
+        {
+          "bbox": [
+            27,
+            17,
+            31,
+            21
+          ],
+          "center": [
+            29,
+            19
+          ],
+          "center_value": 8,
+          "corner": 3,
+          "edge": 3,
+          "inside": 8,
+          "size": 5
+        },
+        {
+          "bbox": [
+            33,
+            17,
+            37,
+            21
+          ],
+          "center": [
+            35,
+            19
+          ],
+          "center_value": 13,
+          "corner": 3,
+          "edge": 3,
+          "inside": null,
+          "size": 5
+        },
+        {
+          "bbox": [
+            39,
+            17,
+            43,
+            21
+          ],
+          "center": [
+            41,
+            19
+          ],
+          "center_value": 13,
+          "corner": 3,
+          "edge": 3,
+          "inside": null,
+          "size": 5
+        },
+        {
+          "bbox": [
+            45,
+            17,
+            49,
+            21
+          ],
+          "center": [
+            47,
+            19
+          ],
+          "center_value": 13,
+          "corner": 3,
+          "edge": 3,
+          "inside": null,
+          "size": 5
+        },
+        {
+          "bbox": [
+            51,
+            17,
+            55,
+            21
+          ],
+          "center": [
+            53,
+            19
+          ],
+          "center_value": 11,
+          "corner": 3,
+          "edge": 3,
+          "inside": 11,
+          "size": 5
+        },
+        {
+          "bbox": [
+            21,
+            23,
+            25,
+            27
+          ],
+          "center": [
+            23,
+            25
+          ],
+          "center_value": 11,
+          "corner": 0,
+          "edge": 3,
+          "inside": 11,
+          "size": 5
+        },
+        {
+          "bbox": [
+            27,
+            23,
+            31,
+            27
+          ],
+          "center": [
+            29,
+            25
+          ],
+          "center_value": 13,
+          "corner": 3,
+          "edge": 3,
+          "inside": null,
+          "size": 5
+        },
+        {
+          "bbox": [
+            33,
+            23,
+            37,
+            27
+          ],
+          "center": [
+            35,
+            25
+          ],
+          "center_value": 13,
+          "corner": 3,
+          "edge": 3,
+          "inside": null,
+          "size": 5
+        },
+        {
+          "bbox": [
+            15,
+            29,
+            19,
+            33
+          ],
+          "center": [
+            17,
+            31
+          ],
+          "center_value": 8,
+          "corner": 3,
+          "edge": 3,
+          "inside": 8,
+          "size": 5
+        },
+        {
+          "bbox": [
+            21,
+            29,
+            25,
+            33
+          ],
+          "center": [
+            23,
+            31
+          ],
+          "center_value": 13,
+          "corner": 3,
+          "edge": 3,
+          "inside": null,
+          "size": 5
+        },
+        {
+          "bbox": [
+            33,
+            29,
+            37,
+            33
+          ],
+          "center": [
+            35,
+            31
+          ],
+          "center_value": 8,
+          "corner": 3,
+          "edge": 3,
+          "inside": 8,
+          "size": 5
+        },
+        {
+          "bbox": [
+            9,
+            35,
+            13,
+            39
+          ],
+          "center": [
+            11,
+            37
+          ],
+          "center_value": 0,
+          "corner": 3,
+          "edge": 3,
+          "inside": 11,
+          "size": 5
+        },
+        {
+          "bbox": [
+            15,
+            35,
+            19,
+            39
+          ],
+          "center": [
+            17,
+            37
+          ],
+          "center_value": 13,
+          "corner": 3,
+          "edge": 3,
+          "inside": null,
+          "size": 5
+        },
+        {
+          "bbox": [
+            21,
+            35,
+            25,
+            39
+          ],
+          "center": [
+            23,
+            37
+          ],
+          "center_value": 13,
+          "corner": 3,
+          "edge": 3,
+          "inside": null,
+          "size": 5
+        }
+      ],
+      "origin": [
+        11,
+        37
+      ],
+      "pitch": 6,
+      "slot_background": 4,
+      "slots": [
+        {
+          "bbox": [
+            18,
+            53,
+            24,
+            59
+          ],
+          "center": [
+            21,
+            56
+          ],
+          "center_value": 4,
+          "corner": 3,
+          "edge": 3,
+          "inside": 4,
+          "size": 7
+        },
+        {
+          "bbox": [
+            26,
+            53,
+            32,
+            59
+          ],
+          "center": [
+            29,
+            56
+          ],
+          "center_value": 4,
+          "corner": 3,
+          "edge": 3,
+          "inside": 4,
+          "size": 7
+        },
+        {
+          "bbox": [
+            34,
+            53,
+            40,
+            59
+          ],
+          "center": [
+            37,
+            56
+          ],
+          "center_value": 4,
+          "corner": 3,
+          "edge": 3,
+          "inside": 4,
+          "size": 7
+        }
+      ]
+    }
+  },
+  "proof": {
+    "label": "Observed comparison",
+    "caption": "Compare the tracked sites",
+    "beforeLabel": "Before the tested action",
+    "afterLabel": "Animation frame 1 from the tested action",
+    "focus": [
+      {
+        "label": "Starting mark used to align the charts",
+        "box": [
+          0,
+          20,
+          4,
+          24
+        ]
+      },
+      {
+        "label": "Current room mark",
+        "box": [
+          35,
+          5,
+          39,
+          9
+        ]
+      },
+      {
+        "label": "End of a shared chart connection",
+        "box": [
+          25,
+          0,
+          29,
+          4
+        ]
+      },
+      {
+        "label": "End of a shared chart connection",
+        "box": [
+          25,
+          5,
+          29,
+          9
+        ]
+      }
+    ]
+  },
+  "change": {
+    "activeFiles": [
+      "src/sic/chart-route-continuation-explanation.ts",
+      "tests/sic-chart-route-continuation-explanation.test.ts"
+    ],
+    "method": "Map each directed unconfirmed link to the same undirected identity used by addedConnections; count each added connection once as possible or measured. Emit the measured additions and the remaining unconfirmed possibilities separately.",
+    "producerStateChanged": false,
+    "choiceChanged": false,
+    "measurementChanged": false,
+    "grammarChanged": false,
+    "rendererChanged": false,
+    "newFacts": false
+  },
+  "validation": {
+    "oldSourceNative": {
+      "sourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+      "runId": 48482008654,
+      "jobId": 148933783795,
+      "levels": 6,
+      "actions": 69,
+      "exactF": true,
+      "tests": 51
+    },
+    "source72Matches2d": true,
+    "independentRecalculation": [
+      {
+        "action": 33,
+        "rooms": 6,
+        "measured": 8,
+        "possible": 0,
+        "measuredLinks": [
+          {
+            "from": [
+              41,
+              16
+            ],
+            "to": [
+              35,
+              16
+            ]
+          },
+          {
+            "from": [
+              35,
+              22
+            ],
+            "to": [
+              35,
+              16
+            ]
+          },
+          {
+            "from": [
+              41,
+              22
+            ],
+            "to": [
+              41,
+              16
+            ]
+          },
+          {
+            "from": [
+              35,
+              22
+            ],
+            "to": [
+              29,
+              22
+            ]
+          },
+          {
+            "from": [
+              41,
+              22
+            ],
+            "to": [
+              35,
+              22
+            ]
+          },
+          {
+            "from": [
+              35,
+              28
+            ],
+            "to": [
+              35,
+              22
+            ]
+          },
+          {
+            "from": [
+              47,
+              22
+            ],
+            "to": [
+              41,
+              22
+            ]
+          },
+          {
+            "from": [
+              35,
+              28
+            ],
+            "to": [
+              29,
+              28
+            ]
+          }
+        ],
+        "possibleLinks": []
+      },
+      {
+        "action": 42,
+        "rooms": 5,
+        "measured": 6,
+        "possible": 0,
+        "measuredLinks": [
+          {
+            "from": [
+              32,
+              22
+            ],
+            "to": [
+              32,
+              16
+            ]
+          },
+          {
+            "from": [
+              44,
+              22
+            ],
+            "to": [
+              44,
+              16
+            ]
+          },
+          {
+            "from": [
+              38,
+              22
+            ],
+            "to": [
+              32,
+              22
+            ]
+          },
+          {
+            "from": [
+              44,
+              22
+            ],
+            "to": [
+              38,
+              22
+            ]
+          },
+          {
+            "from": [
+              38,
+              28
+            ],
+            "to": [
+              38,
+              22
+            ]
+          },
+          {
+            "from": [
+              38,
+              28
+            ],
+            "to": [
+              32,
+              28
+            ]
+          }
+        ],
+        "possibleLinks": []
+      },
+      {
+        "action": 44,
+        "rooms": 0,
+        "measured": 0,
+        "possible": 0,
+        "measuredLinks": [],
+        "possibleLinks": []
+      },
+      {
+        "action": 47,
+        "rooms": 6,
+        "measured": 8,
+        "possible": 0,
+        "measuredLinks": [
+          {
+            "from": [
+              38,
+              19
+            ],
+            "to": [
+              38,
+              13
+            ]
+          },
+          {
+            "from": [
+              50,
+              19
+            ],
+            "to": [
+              50,
+              13
+            ]
+          },
+          {
+            "from": [
+              44,
+              19
+            ],
+            "to": [
+              38,
+              19
+            ]
+          },
+          {
+            "from": [
+              50,
+              19
+            ],
+            "to": [
+              44,
+              19
+            ]
+          },
+          {
+            "from": [
+              44,
+              25
+            ],
+            "to": [
+              44,
+              19
+            ]
+          },
+          {
+            "from": [
+              50,
+              25
+            ],
+            "to": [
+              50,
+              19
+            ]
+          },
+          {
+            "from": [
+              44,
+              25
+            ],
+            "to": [
+              38,
+              25
+            ]
+          },
+          {
+            "from": [
+              50,
+              25
+            ],
+            "to": [
+              44,
+              25
+            ]
+          }
+        ],
+        "possibleLinks": []
+      },
+      {
+        "action": 49,
+        "rooms": 0,
+        "measured": 0,
+        "possible": 0,
+        "measuredLinks": [],
+        "possibleLinks": []
+      },
+      {
+        "action": 56,
+        "rooms": 10,
+        "measured": 12,
+        "possible": 0,
+        "measuredLinks": [
+          {
+            "from": [
+              41,
+              19
+            ],
+            "to": [
+              41,
+              13
+            ]
+          },
+          {
+            "from": [
+              29,
+              19
+            ],
+            "to": [
+              23,
+              19
+            ]
+          },
+          {
+            "from": [
+              23,
+              25
+            ],
+            "to": [
+              23,
+              19
+            ]
+          },
+          {
+            "from": [
+              35,
+              19
+            ],
+            "to": [
+              29,
+              19
+            ]
+          },
+          {
+            "from": [
+              29,
+              25
+            ],
+            "to": [
+              29,
+              19
+            ]
+          },
+          {
+            "from": [
+              41,
+              19
+            ],
+            "to": [
+              35,
+              19
+            ]
+          },
+          {
+            "from": [
+              35,
+              25
+            ],
+            "to": [
+              35,
+              19
+            ]
+          },
+          {
+            "from": [
+              47,
+              19
+            ],
+            "to": [
+              41,
+              19
+            ]
+          },
+          {
+            "from": [
+              53,
+              19
+            ],
+            "to": [
+              47,
+              19
+            ]
+          },
+          {
+            "from": [
+              29,
+              25
+            ],
+            "to": [
+              23,
+              25
+            ]
+          },
+          {
+            "from": [
+              35,
+              25
+            ],
+            "to": [
+              29,
+              25
+            ]
+          },
+          {
+            "from": [
+              35,
+              31
+            ],
+            "to": [
+              35,
+              25
+            ]
+          }
+        ],
+        "possibleLinks": []
+      },
+      {
+        "action": 58,
+        "rooms": 0,
+        "measured": 0,
+        "possible": 0,
+        "measuredLinks": [],
+        "possibleLinks": []
+      },
+      {
+        "action": 66,
+        "rooms": 6,
+        "measured": 1,
+        "possible": 9,
+        "measuredLinks": [
+          {
+            "from": [
+              52,
+              20
+            ],
+            "to": [
+              47,
+              20
+            ]
+          }
+        ],
+        "possibleLinks": [
+          {
+            "from": [
+              42,
+              15
+            ],
+            "to": [
+              37,
+              15
+            ]
+          },
+          {
+            "from": [
+              47,
+              15
+            ],
+            "to": [
+              42,
+              15
+            ]
+          },
+          {
+            "from": [
+              42,
+              20
+            ],
+            "to": [
+              42,
+              15
+            ]
+          },
+          {
+            "from": [
+              52,
+              15
+            ],
+            "to": [
+              47,
+              15
+            ]
+          },
+          {
+            "from": [
+              47,
+              20
+            ],
+            "to": [
+              47,
+              15
+            ]
+          },
+          {
+            "from": [
+              52,
+              20
+            ],
+            "to": [
+              52,
+              15
+            ]
+          },
+          {
+            "from": [
+              37,
+              25
+            ],
+            "to": [
+              37,
+              20
+            ]
+          },
+          {
+            "from": [
+              47,
+              25
+            ],
+            "to": [
+              47,
+              20
+            ]
+          },
+          {
+            "from": [
+              37,
+              25
+            ],
+            "to": [
+              32,
+              25
+            ]
+          }
+        ]
+      }
+    ],
+    "proposedUnitTestCount": 18,
+    "command": "node --test tests/sic-chart-route-explanation.test.ts tests/sic-chart-route-continuation-explanation.test.ts",
+    "candidateTestsRun": false,
+    "candidateTypecheckRun": false,
+    "limitation": "Execution environment offline. Only retained-fact calculations and source inspection were performed for this patch. Root must run targeted tests, typecheck and native GMAP from L1.",
+    "specificAssertions": [
+      "A66 has 10 undirected additions but only 1 measured addition and 9 possibilities; 18 directed keys are not 18 connections.",
+      "Reversing added-edge orientation and duplicating directed uncertainty preserves the rendered statement.",
+      "Removing unconfirmed markers while compact -1 link annotations remain invalidates the facts.",
+      "The retained facts, producer state, next ACTION1 and orange target at [47,15] remain unchanged.",
+      "A33/A42/A47/A56 continue to name their original measured additions."
+    ],
+    "proposedContinuationUnitTestCount": 12
+  },
+  "editorial": {
+    "why": "unchanged",
+    "check": "unchanged",
+    "observedCurrent": "orange unchanged",
+    "observedProposed": "A66 remains orange in the immutable 2d ledger until this candidate is replayed and independently re-read.",
+    "whiteChanges": 0,
+    "ratingChange": null,
+    "immutableLedger": "docs/diagnostics/sic-clarity-lot-5/gmap-2d56bdb4-field-review.json"
+  },
+  "nextAction": "Root freezes the helper/test on a new SHA with the VC33/VOIS series, executes the targeted test and global typecheck, replays GMAP from L1, verifies 6 levels/69 actions and all F comparisons, then reads A66 → A67 on that new source before qualifying the new Observed."
+}

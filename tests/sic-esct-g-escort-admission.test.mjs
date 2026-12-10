@@ -16,9 +16,15 @@ const directory = 'docs/diagnostics/sic-choice-rationale-109';
 const read = name => readFileSync(join(root, directory, name));
 const proof = JSON.parse(gunzipSync(read('esct-g-editorial-source-proof.json.gz')));
 const comparisons = JSON.parse(read('esct-g-editorial-comparisons.json'));
-const catalogue = JSON.parse(read('review-esct-candidate-g.json'));
+const frozen = JSON.parse(read('review-esct-candidate-g.json'));
+const catalogue = JSON.parse(read('review-esct.json'));
 
 test('each reviewed G escort identifies its actual mark and a changed or missing mark does not inherit admission', () => {
+  // The shared grammar and return projector were revalidated on the retained traces.
+  // Only their module digests may change. Every exact refusal and fact guard remains G.
+  const shared = ['src/sic/reasoning-english.ts', 'src/sic/resolution-reasoning.ts'];
+  const retained = data => ({ ...data, sourceFingerprints: data.sourceFingerprints.filter(row => !shared.includes(row.path)) });
+  assert.deepEqual(retained(catalogue), retained(frozen));
   const isolated = mkdtempSync(join(tmpdir(), 'sic-esct-g-review-'));
   try {
     mkdirSync(join(isolated, directory), { recursive: true });

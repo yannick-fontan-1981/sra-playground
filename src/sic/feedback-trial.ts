@@ -7,7 +7,7 @@ import { chooseFromFeedback, feedbackChoiceFacts, feedbackChoiceModule } from '.
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { observedPressureRecoveryGroup } from './public-input-exploration.ts';
-import { feedbackChoiceRationale } from './choice-family-rationales.ts';
+import { feedbackChoiceRationale, type FeedbackSubmissionEvidence } from './choice-feedback-trial-rationale.ts';
 
 export const feedbackTrialId = 'sic_feedback_trial';
 export const verifyOrderedFeedbackId = 'sic_verify_ordered_feedback';
@@ -22,11 +22,12 @@ const configuration: FeedbackConfiguration = { stages: [], allocation_orders: ['
   group_equivalent_trials: true, prune_dominated_trials: true, question: 'Separate the possible ordered answers' };
 type TrialPlan = { values: number[]; candidates: number; revealed: (number | null)[]; worstResidual?: number };
 type State = { layout: FeedbackLayout; active: FeedbackSlotRow | null; repeatable: boolean | null; submission: string | null;
-  history: FeedbackHistoryRow[]; blocked: string[]; evidence: string[]; stopped: boolean; plan?: TrialPlan };
+  history: FeedbackHistoryRow[]; blocked: string[]; evidence: string[]; stopped: boolean; plan?: TrialPlan;
+  submissionEvidence?: FeedbackSubmissionEvidence };
 type EntryEvidence = { completed: number; size: FeedbackLayout['size']; pitch: number; rowOffsets: number[];
-  activeOffset: number; submit: string; proof: string[] };
+  activeOffset: number; submit: string; proof: string[]; submissionEvidence?: FeedbackSubmissionEvidence };
 type Choice = { action: NativeCommand; value: number | null; prefix: number[]; candidates: number | null; trial: number[] | null;
-  evaluatedTrials?: number; plan?: TrialPlan; continuedPlan?: true };
+  evaluatedTrials?: number; plan?: TrialPlan; continuedPlan?: true; feedbackRuleCount?: number; submissionControls?: string[] };
 type Proposal = NativeProposal & { local: State; choice: Choice; palette: [number, number][]; needId: string };
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -74,7 +75,8 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
       const restoredRow = !prior ? recalledEntry(layout, retained, observation.levels_completed) : null;
       const submission = restoredRow && retained && observation.available_action_refs.includes(retained.submit) ? retained.submit : null;
       const local: State = prior ?? { layout, active: restoredRow, repeatable: null, submission, history: [], blocked: [],
-        evidence: restoredRow ? retained!.proof : [], stopped: false };
+        evidence: restoredRow ? retained!.proof : [], stopped: false,
+        ...(restoredRow && retained?.submissionEvidence?.command === submission ? { submissionEvidence: retained.submissionEvidence } : {}) };
       const prefix = local.active ? activePrefix(rows, layout, local.active) : [];
       if (!prefix) return null;
       const [w, h] = layout.size;
@@ -92,7 +94,8 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
       } else if (prefix.length === layout.count) {
         const plain = observation.available_action_refs.filter(action => /^ACTION[1-5]$/.test(action));
         const submit = local.submission && plain.includes(local.submission) ? local.submission : plain.length === 1 ? plain[0] : null;
-        if (submit) choice = { action: { action_ref: submit, data: {} }, value: null, prefix, candidates: null, trial: prefix };
+        if (submit) choice = { action: { action_ref: submit, data: {} }, value: null, prefix, candidates: null, trial: prefix,
+          ...(submit !== local.submission ? { submissionControls: ['ACTION6', ...plain] } : {}) };
       } else {
         const other = layout.slot_rows.find(row => row.y !== local.active!.y)!;
         const raw = feedbackValues(rows, layout, other.y, layout.count);
@@ -120,6 +123,9 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
               choice.plan = { values: trial, candidates: Number(result.candidate_count), revealed,
                 ...(typeof worstResidual === 'number' ? { worstResidual } : {}) };
               if (typeof result.evaluated_trial_count === 'number') choice.evaluatedTrials = result.evaluated_trial_count;
+              // This count concerns the feedback rules consistent with the
+              // current observation, not the number of trials or answers.
+              if (!prefix.length && typeof result.law_alternatives === 'number') choice.feedbackRuleCount = result.law_alternatives;
             }
           }
         }
@@ -155,16 +161,36 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
       const expected = submitting ? 'The game accepts the submitted sequence or returns positional marks for the next comparison.'
         : local.active ? `The tile appears in slot ${choice.prefix.length + 1}, with previously entered tiles preserved.`
           : 'Look for a tile appearing in one of the visible entry rows.';
+      // This ledger is evidence only. The selected control still depends on
+      // local.submission; losing a wording witness must not change the action.
+      const submissionEvidence = knownSubmission && local.submissionEvidence?.command === choice.action.action_ref
+        ? local.submissionEvidence : undefined;
+      const rationaleEvidence = [...new Set([...evidence,
+        ...(submissionEvidence ? [submissionEvidence.beforeRef, submissionEvidence.afterRef] : [])])];
+      const slotPoints: NativePoint[] | undefined = local.active ? layout.xs.slice(0, layout.count)
+        .map(x => [x + Math.floor(w / 2), local.active!.y + Math.floor(h / 2)] as NativePoint) : undefined;
       const rationale = feedbackChoiceRationale({
         command: choice.action.action_ref, value: choice.value, slots: layout.count, prefix: choice.prefix,
         candidates: choice.candidates, active: !!local.active, knownSubmission,
         worstResidual: choice.plan?.worstResidual, evaluatedTrials: choice.evaluatedTrials,
         continuedPlan: choice.continuedPlan, trial: choice.trial, revealed: choice.plan?.revealed,
-        feedbackRows: local.history,
-      }, evidence);
+        ...(choice.submissionControls ? { submissionControls: choice.submissionControls } : {}),
+        ...(choice.feedbackRuleCount !== undefined ? { feedbackRuleCount: choice.feedbackRuleCount } : {}),
+        feedbackRows: local.history, ...(point ? { palettePoint: point } : {}),
+        ...(slotPoints ? { slotPoints } : {}),
+        entryRows: layout.slot_rows.map(row => [layout.xs[0]! + Math.floor(w / 2), row.y + Math.floor(h / 2)] as NativePoint),
+        ...(submissionEvidence ? { submissionEvidence } : {}),
+      }, rationaleEvidence);
       return { status: 'proposed', kind: verifyOrderedFeedbackId, actions, local, choice, palette, needId: need.id,
         steps: [{ action: choice.action, expected_after: null, ...(binding ? { point_binding: binding } : {}),
-          resolutionExplanation: { why, expected, evidence, ...(rationale ? { choice: rationale } : {}) } }],
+          resolutionExplanation: { why, expected, evidence, ...(rationale ? { choice: rationale } : {}),
+            boardFocus: [
+              ...(point ? [{ label: 'Palette tile to enter', box: [point[0] - Math.floor(w / 2), layout.palette_y,
+                point[0] - Math.floor(w / 2) + w - 1, layout.palette_y + h - 1] as NativeBox }] : []),
+              ...(local.active ? [{ label: submitting ? 'Complete trial to submit' : `Entry slot ${choice.prefix.length + 1}`,
+                box: submitting ? box(local.active.y, layout.count) : [layout.xs[choice.prefix.length]!, local.active.y,
+                  layout.xs[choice.prefix.length]! + w - 1, local.active.y + h - 1] as NativeBox }] : []),
+            ] } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -195,11 +221,16 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
     },
     async record(before, after, issued, first, second, proposal) {
       const { local, choice, palette } = proposal, { layout } = local;
+      const completeSubmission = choice.value === null && local.active && issued.action_ref === choice.action.action_ref
+        && choice.prefix.length === layout.count && equal(activePrefix(first, layout, local.active), choice.prefix);
       if (after.levels_completed > before.levels_completed && choice.value === null && local.active) {
         retained = { completed: after.levels_completed, size: layout.size, pitch: layout.pitch,
           rowOffsets: layout.slot_rows.map(row => row.y - layout.palette_y).sort((a, b) => a - b),
           activeOffset: local.active.y - layout.palette_y, submit: issued.action_ref,
-          proof: [...local.evidence.slice(-4), after.observation_ref] };
+          proof: [...local.evidence.slice(-4), after.observation_ref],
+          ...(local.submissionEvidence ? { submissionEvidence: local.submissionEvidence } : {}),
+          ...(completeSubmission ? { submissionEvidence: { command: issued.action_ref, beforeRef: before.observation_ref,
+            afterRef: after.observation_ref, values: [...choice.prefix], outcome: 'accepted' as const } } : {}) };
         if (choice.prefix.length === layout.count && equal(activePrefix(first, layout, local.active), choice.prefix)) {
           const [w, h] = layout.size, y = local.active.y;
           return { events: [], reviewEvidence: `All ${layout.count} slots contained the submitted sequence when the game accepted it.`,
@@ -217,6 +248,8 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
         if (cleared && matches.length === 1) {
           next.history = [...local.history, { ...matches[0]!, ref: after.observation_ref, before: before.observation_ref }];
           next.submission = issued.action_ref;
+          if (completeSubmission) next.submissionEvidence = { command: issued.action_ref, beforeRef: before.observation_ref,
+            afterRef: after.observation_ref, values: [...choice.prefix], outcome: 'feedback' };
           reviewEvidence = `The submitted trial appeared in a feedback row with ${matches[0]!.marks.length} marks. The entry row cleared for the next trial.`;
         } else next.stopped = true;
       } else {

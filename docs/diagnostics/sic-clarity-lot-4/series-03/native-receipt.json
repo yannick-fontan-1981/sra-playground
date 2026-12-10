@@ -1,0 +1,715 @@
+{
+  "schema": "sic.clarity-lot-4.series.v1",
+  "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+  "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "runId": "48475744479",
+  "series": "series03-private-producers",
+  "games": [
+    "FOGW",
+    "GABA",
+    "HANO"
+  ],
+  "request": {
+    "series": "series03-private-producers",
+    "games": [
+      "FOGW",
+      "GABA",
+      "HANO"
+    ],
+    "replay": true,
+    "tests": [
+      "tests/sic-ordered-support-clarity.test.ts",
+      "tests/sic-reception-access-clarity.test.ts",
+      "tests/sic-cargo-expectation.test.ts",
+      "tests/sic-choice-progress-rationales.test.ts",
+      "tests/sic-choice-navigation-rationales.test.ts",
+      "tests/sic-choice-route-rationales.test.ts"
+    ],
+    "focus": {
+      "FOGW": [
+        1,
+        2,
+        3,
+        4,
+        18,
+        44,
+        45,
+        46,
+        47,
+        48,
+        52,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        69,
+        70,
+        71,
+        72,
+        173
+      ],
+      "GABA": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        10,
+        13,
+        14,
+        447
+      ],
+      "HANO": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        31,
+        32,
+        39,
+        40,
+        43,
+        44,
+        45,
+        46,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ]
+    }
+  },
+  "baseline": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648
+  },
+  "startedAt": "2026-12-10T05:02:41.122Z",
+  "validation": {
+    "typecheck": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "targeted-tests": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "native-replay": {
+      "exitCode": 0,
+      "signal": null
+    }
+  },
+  "results": [
+    {
+      "game": "FOGW",
+      "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+      "sourceDirty": false,
+      "startLevel": 1,
+      "workers": 1,
+      "actions": 173,
+      "levels": 6,
+      "target": 6,
+      "reason": "target_levels_completed",
+      "trace": "3cf90da4101acf07b405e5550bbbb21497aac5aff132425eb53e75212c23c7dd",
+      "sameTrace": true,
+      "sameEffects": true,
+      "sameLevelPrefixes": true,
+      "sameBudgets": true,
+      "nativeCounts": {
+        "actions": 173,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 173,
+        "qualified": 0,
+        "gaps": 173,
+        "operations": 173,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 173,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 18,
+            "timeline": 18,
+            "completedAt": 18
+          },
+          {
+            "level": 2,
+            "actions": 7,
+            "timeline": 7,
+            "completedAt": 25
+          },
+          {
+            "level": 3,
+            "actions": 18,
+            "timeline": 18,
+            "completedAt": 43
+          },
+          {
+            "level": 4,
+            "actions": 29,
+            "timeline": 29,
+            "completedAt": 72
+          },
+          {
+            "level": 5,
+            "actions": 38,
+            "timeline": 38,
+            "completedAt": 110
+          },
+          {
+            "level": 6,
+            "actions": 63,
+            "timeline": 63,
+            "completedAt": 173
+          }
+        ]
+      },
+      "perLevel": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 18,
+          "activeMs": 3963,
+          "prefixHash": "4711a8652d6ce194b1d75befd4d2a1bd814000e0ffabe9a2540c9452257e9e8e"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 7,
+          "activeMs": 717,
+          "prefixHash": "0b4cd3d841df73d9d44fac47c9e7a51311a20b97ec899ab7e6e33429b93cb252"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 18,
+          "activeMs": 3443,
+          "prefixHash": "7581127c309cd03620edeaf6004f0106fd68ea319398957629fb85ae500e8bca"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 29,
+          "activeMs": 8656,
+          "prefixHash": "7dce5e06da4c83c4a1bc6e42e68510366ab5865c1999f8fdd69baf4caded36b8"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 38,
+          "activeMs": 15428,
+          "prefixHash": "ec9177c0506dbd824d256cceb693a145f8eba292b4684efe704009839c0d0c11"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 63,
+          "activeMs": 25978,
+          "prefixHash": "3cf90da4101acf07b405e5550bbbb21497aac5aff132425eb53e75212c23c7dd"
+        }
+      ]
+    },
+    {
+      "game": "GABA",
+      "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+      "sourceDirty": false,
+      "startLevel": 1,
+      "workers": 1,
+      "actions": 447,
+      "levels": 6,
+      "target": 6,
+      "reason": "target_levels_completed",
+      "trace": "6e150708fd23daf07480d4e310a4fe9855659861132d179b26a9a9822cc412cc",
+      "sameTrace": true,
+      "sameEffects": true,
+      "sameLevelPrefixes": true,
+      "sameBudgets": true,
+      "nativeCounts": {
+        "actions": 447,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 447,
+        "qualified": 0,
+        "gaps": 447,
+        "operations": 447,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 447,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 47,
+            "timeline": 47,
+            "completedAt": 47
+          },
+          {
+            "level": 2,
+            "actions": 37,
+            "timeline": 37,
+            "completedAt": 84
+          },
+          {
+            "level": 3,
+            "actions": 67,
+            "timeline": 67,
+            "completedAt": 151
+          },
+          {
+            "level": 4,
+            "actions": 88,
+            "timeline": 88,
+            "completedAt": 239
+          },
+          {
+            "level": 5,
+            "actions": 106,
+            "timeline": 106,
+            "completedAt": 345
+          },
+          {
+            "level": 6,
+            "actions": 102,
+            "timeline": 102,
+            "completedAt": 447
+          }
+        ]
+      },
+      "perLevel": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 47,
+          "activeMs": 6090,
+          "prefixHash": "0d8e377ccf65a5dba2b576f1d917a66478ccc0d59a03c6be1ae81550d1ea9a7d"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 37,
+          "activeMs": 4530,
+          "prefixHash": "d8e84441f18b906b07106f0e72ad42f49a461e36cdb53e6e462dc31bbec2baa6"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 67,
+          "activeMs": 8740,
+          "prefixHash": "a0627f59c092de0e16b6e6e10bb8de142ed57cf265c8da6d49bfc4375225e16c"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 88,
+          "activeMs": 13106,
+          "prefixHash": "7caac7d46109ffbf5b01b2c8379443abafeb7a7133588dee28aba778cac70377"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 106,
+          "activeMs": 18665,
+          "prefixHash": "865b551d1c70fe9086b7762930e160f85039918bd397876d352d576127adaba2"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 102,
+          "activeMs": 22412,
+          "prefixHash": "6e150708fd23daf07480d4e310a4fe9855659861132d179b26a9a9822cc412cc"
+        }
+      ]
+    },
+    {
+      "game": "HANO",
+      "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+      "sourceDirty": false,
+      "startLevel": 1,
+      "workers": 1,
+      "actions": 60,
+      "levels": 4,
+      "target": 4,
+      "reason": "target_levels_completed",
+      "trace": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb",
+      "sameTrace": true,
+      "sameEffects": true,
+      "sameLevelPrefixes": true,
+      "sameBudgets": true,
+      "nativeCounts": {
+        "actions": 60,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 60,
+        "qualified": 0,
+        "gaps": 60,
+        "operations": 60,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 60,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 6,
+            "timeline": 6,
+            "completedAt": 6
+          },
+          {
+            "level": 2,
+            "actions": 10,
+            "timeline": 10,
+            "completedAt": 16
+          },
+          {
+            "level": 3,
+            "actions": 14,
+            "timeline": 14,
+            "completedAt": 30
+          },
+          {
+            "level": 4,
+            "actions": 30,
+            "timeline": 30,
+            "completedAt": 60
+          }
+        ]
+      },
+      "perLevel": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 6,
+          "activeMs": 1541,
+          "prefixHash": "408b29ae198b9fb6c4cd85cff5958c67637634e7ace5c7207b1e5c7f7aac367e"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 10,
+          "activeMs": 1766,
+          "prefixHash": "14e4dc41fe2cad4a38b0ee5d0f32c36949dd63a15e0cf28ef0ddf670d849d904"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 14,
+          "activeMs": 2698,
+          "prefixHash": "7b9c9242417542ccf31f0b2b634d568c73ea216890bf7958f7cdbaa184f20368"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 30,
+          "activeMs": 6504,
+          "prefixHash": "3a543fb12eab86430572d635d4ae17daa7d702b6137b58dfaea981b5946707fb"
+        }
+      ]
+    }
+  ],
+  "qualification": "No automatic editorial admission or rating.",
+  "source": {
+    "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+    "sourceTreeFingerprint": "6ddd47f921e7c81013fa4aa375f0826d7cbdd1dc8b0fb641f5102302aed7c3e2",
+    "files": 1780,
+    "paths": [
+      "src",
+      "scripts",
+      "package.json",
+      "package-lock.json"
+    ]
+  },
+  "compositionCounts": {
+    "FOGW": {
+      "actions": 173,
+      "reason": 173,
+      "expectation": 173,
+      "result": 173,
+      "decisiveCoverage": {
+        "moments": [
+          1,
+          2,
+          4,
+          12,
+          16,
+          18,
+          19,
+          25,
+          26,
+          43,
+          44,
+          45,
+          47,
+          48,
+          49,
+          50,
+          52,
+          54,
+          58,
+          59,
+          70,
+          72,
+          73,
+          74,
+          75,
+          86,
+          93,
+          109,
+          110,
+          111,
+          117,
+          137,
+          173
+        ],
+        "complete": [
+          1,
+          2,
+          4,
+          12,
+          16,
+          18,
+          19,
+          25,
+          26,
+          43,
+          44,
+          45,
+          47,
+          48,
+          49,
+          50,
+          52,
+          54,
+          58,
+          59,
+          70,
+          72,
+          73,
+          74,
+          75,
+          86,
+          93,
+          109,
+          110,
+          111,
+          117,
+          137,
+          173
+        ],
+        "score": 5,
+        "qualification": "Mechanical content coverage only; no channel admission or human quality inferred."
+      }
+    },
+    "GABA": {
+      "actions": 447,
+      "reason": 447,
+      "expectation": 447,
+      "result": 447,
+      "decisiveCoverage": {
+        "moments": [
+          1,
+          2,
+          3,
+          4,
+          9,
+          10,
+          11,
+          14,
+          15,
+          16,
+          23,
+          24,
+          30,
+          31,
+          32,
+          39,
+          47,
+          48,
+          65,
+          76,
+          78,
+          84,
+          85,
+          89,
+          101,
+          133,
+          151,
+          152,
+          166,
+          168,
+          184,
+          200,
+          239,
+          240,
+          256,
+          281,
+          336,
+          345,
+          346,
+          348,
+          349,
+          356,
+          357,
+          389,
+          447
+        ],
+        "complete": [
+          1,
+          2,
+          3,
+          4,
+          9,
+          10,
+          11,
+          14,
+          15,
+          16,
+          23,
+          24,
+          30,
+          31,
+          32,
+          39,
+          47,
+          48,
+          65,
+          76,
+          78,
+          84,
+          85,
+          89,
+          101,
+          133,
+          151,
+          152,
+          166,
+          168,
+          184,
+          200,
+          239,
+          240,
+          256,
+          281,
+          336,
+          345,
+          346,
+          348,
+          349,
+          356,
+          357,
+          389,
+          447
+        ],
+        "score": 5,
+        "qualification": "Mechanical content coverage only; no channel admission or human quality inferred."
+      }
+    },
+    "HANO": {
+      "actions": 60,
+      "reason": 60,
+      "expectation": 60,
+      "result": 60,
+      "decisiveCoverage": {
+        "moments": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          25,
+          26,
+          29,
+          30,
+          31,
+          39,
+          40,
+          43,
+          44,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          60
+        ],
+        "complete": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          25,
+          26,
+          29,
+          30,
+          31,
+          39,
+          40,
+          43,
+          44,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          60
+        ],
+        "score": 5,
+        "qualification": "Mechanical content coverage only; no channel admission or human quality inferred."
+      }
+    }
+  },
+  "finishedAt": "2026-12-10T05:06:14.407Z",
+  "validationPassed": true
+}

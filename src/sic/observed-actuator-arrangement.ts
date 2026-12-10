@@ -1,4 +1,4 @@
-import { actuatorChoiceRationale } from './choice-structure-rationales.ts';
+import { measureObservedActuatorReturn, observedActuatorExplanation, type ActuatorArrangementComparison } from './observed-actuator-explanation.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -16,10 +16,11 @@ type Axis = 0 | 1;
 type Gains = [number | null, number | null];
 type GainRefs = [string | null, string | null];
 type SelectedPad = RelativeArrangementPad & { selected: RelativeArrangementCell };
-type Select = { kind: 'select'; point: Point; piece: Point; goal?: Point; measuredRoute?: true; routeClicks?: number; arrangementClicks?: number; arrangementTie?: true };
+type Select = { kind: 'select'; point: Point; piece: Point; goal?: Point; measuredRoute?: true; routeClicks?: number; arrangementClicks?: number;
+  arrangementTie?: true; arrangementComparison?: ActuatorArrangementComparison };
 type Learn = { kind: 'learn'; point: Point; axis: Axis; pad: string; marker: Point; goal?: Point };
 type Place = { kind: 'place'; point: Point; pad: string; marker: Point; expected: Point; goal: Point;
-  routeClicks: number; arrangementClicks?: number; arrangementTie?: true };
+  routeClicks: number; arrangementClicks?: number; arrangementTie?: true; arrangementComparison?: ActuatorArrangementComparison };
 type Choice = Select | Learn | Place;
 type Memory = { epoch: number; scope: string; gains: Record<string, Gains>; pieces: Record<string, SelectedPad[]>;
   rejected: string[]; refs: string[]; blocked: boolean; destination?: ReturnType<typeof translatedRelativeArrangementTargets>[number];
@@ -153,6 +154,7 @@ function choose(layout: RelativeArrangementLayout, memory: Memory): Choice | nul
   function chooseReachable(targets: ReturnType<typeof translatedRelativeArrangementTargets>): Choice | null {
     let chosen: Choice | null = null, bestCost = Infinity, bestPairs: RelativeArrangementPair[] = [];
     let arrangementTie = false;
+    let arrangementComparison: ActuatorArrangementComparison | null = null;
     for (const { pairs } of relativeArrangementAssignments(layout, targets, 720)) {
       const ordered = [...pairs].sort(byPlacement);
       const trips = ordered.map(pair => ({ pair, route: paths.get(pointKey(pair.from))?.get(pointKey(pair.to)) }));
@@ -161,13 +163,21 @@ function choose(layout: RelativeArrangementLayout, memory: Memory): Choice | nul
       if (cost > bestCost || cost === 0) continue;
       if (cost === bestCost) {
         const firstDifference = ordered.map((pair, i) => byPlacement(pair, bestPairs[i]!)).find(order => order !== 0);
-        if (firstDifference !== undefined) arrangementTie = true;
+        if (firstDifference !== undefined) {
+          arrangementTie = true;
+          const index = ordered.findIndex((pair, i) => byPlacement(pair, bestPairs[i]!) !== 0);
+          const preferred = firstDifference < 0 ? ordered : bestPairs, alternative = firstDifference < 0 ? bestPairs : ordered;
+          arrangementComparison = { cost, firstDifference: index, preferred: preferred[index]!, alternative: alternative[index]!,
+            selectedFrom: layout.selected?.xy ?? null,
+            selectedPreferredDestination: layout.selected ? preferred.find(pair => equal(pair.from, layout.selected!.xy))?.to ?? null : null,
+            selectedAlternativeDestination: layout.selected ? alternative.find(pair => equal(pair.from, layout.selected!.xy))?.to ?? null : null };
+        }
         if (firstDifference === undefined || firstDifference > 0) continue;
       }
       const moving = trips.find(trip => trip.route!.first && layout.selected && equal(layout.selected.xy, trip.pair.from))
         ?? trips.find(trip => trip.route!.first);
       if (!moving) continue;
-      if (cost < bestCost) arrangementTie = false;
+      if (cost < bestCost) { arrangementTie = false; arrangementComparison = null; }
       bestCost = cost;
       bestPairs = ordered;
       chosen = layout.selected && equal(layout.selected.xy, moving.pair.from)
@@ -175,7 +185,7 @@ function choose(layout: RelativeArrangementLayout, memory: Memory): Choice | nul
         : { kind: 'select', point: objects.get(pointKey(moving.pair.from))!.point, piece: moving.pair.from,
           goal: moving.pair.to, measuredRoute: true, routeClicks: moving.route!.depth, arrangementClicks: cost };
     }
-    return chosen && arrangementTie ? { ...chosen, arrangementTie: true } : chosen;
+    return chosen && arrangementTie ? { ...chosen, arrangementTie: true, ...(arrangementComparison ? { arrangementComparison } : {}) } : chosen;
   }
   const anchored = chooseReachable(translatedRelativeArrangementTargets(layout));
   if (anchored) return anchored;
@@ -271,7 +281,7 @@ export function createSicObservedActuatorArrangement(): NativeFamily<Proposal> {
       const choice = choose(layout, memory);
       if (!choice) return null;
       const [x, y] = choice.point, ref = observation.observation_ref, parent = 'G_official_completion';
-      const marker = choice.kind === 'place' ? activePads(layout).find(pad => pad.ref === choice.pad)?.selected.xy : undefined;
+      const marker = choice.kind !== 'select' ? activePads(layout).find(pad => pad.ref === choice.pad)?.selected.xy : undefined;
       const gainRefs = choice.kind === 'place' && marker && layout.selected
         ? memory.gainRefs?.[gainKey(layout.selected.value, choice.pad)]?.filter(
           (value, axis): value is string => value !== null && marker[axis] !== choice.marker[axis]) ?? []
@@ -305,14 +315,17 @@ export function createSicObservedActuatorArrangement(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: observedActuatorArrangementId, actions, layout, memory, choice, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, point_binding: binding, expected_after: choice.kind === 'place' ? choice.expected : null,
-          resolutionExplanation: { why, expected, evidence, choice: actuatorChoiceRationale({ kind: choice.kind,
+          resolutionExplanation: { why, expected, evidence, choice: observedActuatorExplanation({ kind: choice.kind,
             ...(choice.kind === 'select' ? { piece: choice.piece, measuredRoute: choice.measuredRoute, routeClicks: choice.routeClicks,
               arrangementClicks: choice.arrangementClicks, arrangementTie: choice.arrangementTie } : { pad: choice.pad, nextMarker: choice.marker,
               gains: layout.selected ? gainsFor(memory, layout.selected.value, choice.pad) : undefined }),
             ...(choice.kind === 'learn' ? { axis: choice.axis } : choice.kind === 'place' ? { expected: choice.expected, routeClicks: choice.routeClicks,
               arrangementClicks: choice.arrangementClicks, arrangementTie: choice.arrangementTie } : {}),
             selected: layout.selected?.xy, goal: choice.goal, marker, unknownPieces: layout.objects.filter(object => needsCalibration(memory, object)).length,
-            controls: memory.gains, destination: memory.destination }, evidence) } }],
+            controls: memory.gains, destination: memory.destination, point: choice.point, pieceCount: layout.objects.length,
+            ...(choice.kind !== 'learn' && choice.arrangementComparison ? { arrangementComparison: choice.arrangementComparison } : {}),
+            pieceInk: choice.kind === 'select' ? layout.objects.find(piece => equal(piece.xy, choice.piece))?.value : layout.selected?.value,
+            ...(choice.goal ? { goalFree: !layout.objects.some(piece => equal(piece.xy, choice.goal!)) } : {}) }, evidence) } }],
         sicSituationCard: { strategy, mode: choice.kind === 'place' ? 'solving' : 'exploration',
           need: 'Match the relative positions shown by the example', situation: reason, evidence, agenda: [],
           focus: layoutBox(layout, focus), reference: layout.legend.box, control: [x - 1, y - 1, x + 1, y + 1],
@@ -335,13 +348,15 @@ export function createSicObservedActuatorArrangement(): NativeFamily<Proposal> {
     },
     record(before, after, _action, first, second, proposal, _index, frames) {
       const { layout, choice, memory } = proposal;
+      const resolutionObservation = measureObservedActuatorReturn({ before, after, first, second, frames, layout, choice });
       if (after.levels_completed > before.levels_completed) {
         witness = { epoch: after.level_epoch, score: after.levels_completed, refs: [...memory.refs.slice(-5), after.observation_ref],
           shape: layout.shape, gains: memory.gains, ...(memory.gainRefs ? { gainRefs: memory.gainRefs } : {}) };
         const completion = !reachesLegend(layout, first) ? observedCompletionFrame(frames,
           encloseReturnRegions(layout.board, [layout.legend.box]), frame => reachesLegend(layout, frame)) : undefined;
         return { events: [], ...(completion ? { resolutionCompletion: completion,
-          reviewEvidence: 'The winning animation shows the pieces in the relative positions displayed by the example.' } : {}) };
+          reviewEvidence: 'The winning animation shows the pieces in the relative positions displayed by the example.' } : {}),
+          ...(resolutionObservation ? { resolutionObservation } : {}) };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const next = readArrangement(after, second, layout), matched = verifyChoice(layout, next, choice);
@@ -378,7 +393,7 @@ export function createSicObservedActuatorArrangement(): NativeFamily<Proposal> {
         : choice.kind === 'learn'
           ? `The control marker moved and the piece changed from ${cellName(layout.selected!.xy)} to ${cellName(selected.xy)}.`
           : `The selected piece reached ${cellName(selected.xy)} while the other pieces kept their positions.`) : undefined;
-      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
+      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}), ...(resolutionObservation ? { resolutionObservation } : {}) };
     },
     state: () => ({ training, witness, state }),
     restore(value: NativeRecord) {

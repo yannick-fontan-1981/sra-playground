@@ -13,6 +13,8 @@ import { assessDelivery, deliveryPigment, nextDeliveryStep, startRecoveredDelive
   type DeliveryState, type DeliveryStep } from './sequential-ferry.ts';
 import { explainGuardedFerryLeg, measureGuardedFerry, observeGuardedFerry, planGuardedFerry, type GuardedFerry } from './guarded-ferry.ts';
 import { carryChoiceRationale } from './choice-navigation-rationales.ts';
+import { guardedCarryChoice, guardedCarryProtectionFocus } from './choice-guarded-carry-clarity.ts';
+import { sequentialCarryChoice } from './choice-sequential-carry-clarity.ts';
 
 export const carryToFrameId = 'sic_carry_to_frame';
 export const learnCarryToFrameId = 'sic_learn_transport_from_motion';
@@ -213,7 +215,7 @@ function multipleProposal(family: string, observation: NativeObservation, delive
   const action = { action_ref: transfer.command, data: {} };
   return { status: 'proposed', kind: family, deliveries, actor, transfer, needId: need.id, actions: [action],
     steps: [{ action, expected_after: transfer.expect, resolutionExplanation: { ...explanation, evidence,
-      choice: carryChoiceRationale({ phase: transfer.phase, command: transfer.command, actor,
+      choice: sequentialCarryChoice({ phase: transfer.phase, command: transfer.command, actor,
         object: active.object.bbox, frame: active.frame.bbox, held: deliveries.held,
         movedTogether: !!deliveries.held, interaction: deliveries.model.interaction,
         delivered: deliveries.delivered, crossing: deliveries.model.crossing,
@@ -221,6 +223,9 @@ function multipleProposal(family: string, observation: NativeObservation, delive
         ...(nextPickup && next ? { nextPickup: next.object.bbox } : {}),
         ...(deliveries.pickupOrder ? { pickupOrder: { ...deliveries.pickupOrder, selected: deliveries.delivered,
           distance: deliveries.pickupOrder.options[deliveries.delivered]!.distance } } : {}) },
+      { ink:active.object.palette_value,expectedActor:transfer.expect,total:deliveries.cargo.length,
+        finalDelivery:transfer.phase==='release'&&deliveries.delivered+1===deliveries.cargo.length,
+        ...(next?{nextPickup:{ink:next.object.palette_value,box:next.object.bbox}}:{}) },
       [...new Set([...evidence, ...(deliveries.pickupOrder ? [deliveries.pickupOrder.evidence] : [])])]),
       ...(deliveries.held && deliveries.refs.length ? { primaryEvidence: deliveries.refs.at(-1) } : {}) } }],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
@@ -295,7 +300,7 @@ function guardedProposal(family: string, observation: NativeObservation, run: Gu
       const choiceEvidence = [...new Set([...evidence, ...(explanation.evidence ?? []), ...(run.hazardRefs ?? [])])];
       return { action: actions[index]!, expected_after: step.expect,
         resolutionExplanation: { ...explanation, why, evidence: [...new Set([...(explanation.evidence ?? []), ...evidence])],
-          choice: carryChoiceRationale({ phase: step.role, command: step.input,
+          choice: guardedCarryChoice({ phase: step.role, command: step.input,
             actor: index === 0 ? actor.bbox : null,
             ...(currentCargo ? { object: currentCargo.berths[before.bank], frame: currentCargo.berths[1] } : {}),
             held: run.heldBox ?? null, movedTogether: !!run.transportEvidence?.movement,
@@ -304,7 +309,7 @@ function guardedProposal(family: string, observation: NativeObservation, run: Gu
               radius: run.radius, remaining: plan.length - index, revised: !!revision, rejected: run.rejected.length,
               ...(next ? { next: { role: next.role, after: nextIndex - index, at: plan[nextIndex - 1]!.expect.actor } } : {}),
               ...(run.transportEvidence?.movement ? { transportEvidence: run.transportEvidence.movement } : {}),
-              ...(pickupDistances ? { pickupDistances } : {}) } }, choiceEvidence),
+              ...(pickupDistances ? { pickupDistances } : {}) } }, run, plan, index, choiceEvidence, newPlan),
           ...(contactFocus.length ? { boardFocus: contactFocus, retainDecisionBoard: true } : {}),
           ...(revision ? { revision } : {}) } };
     }),
@@ -565,9 +570,15 @@ export function createSicCarryToFrame(family = carryToFrameId): NativeFamily<Pro
           previousDelivery = { ...run.ferry.model, completed: after.levels_completed,
             evidence: [...new Set([...run.refs, before.observation_ref, after.observation_ref])] };
           const leg = run.plan[0];
-          return leg?.role === 'release' && run.at.held !== null && leg.expect.banks.every(bank => bank === 1)
-            ? deliveryCompletion(run.ferry.cargo.map(({ berths, ink, area }) => ({ box: berths[1], ink, area })), run.at.held, first, frames)
-            : { events: [] };
+          if (leg?.role !== 'release' || run.at.held === null || !leg.expect.banks.every(bank => bank === 1)) return { events: [] };
+          const delivered = deliveryCompletion(run.ferry.cargo.map(({ berths, ink, area }) => ({ box: berths[1], ink, area })), run.at.held, first, frames);
+          const protection = guardedCarryProtectionFocus(run, leg.expect, first);
+          // Keep the already verified completion frame; enlarge only its crop
+          // so the carrier and the protected waiting objects remain visible.
+          return delivered.resolutionCompletion && protection.length ? { ...delivered,
+            resolutionCompletion: { ...delivered.resolutionCompletion,
+              bounds: encloseReturnRegions(delivered.resolutionCompletion.bounds, protection.map(({ box }) => box)),
+              focus: protection } } : delivered;
         }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
         const proof = observeGuardedFerry(run, run.plan[0]!, after, second, frames ?? []);
@@ -598,6 +609,7 @@ export function createSicCarryToFrame(family = carryToFrameId): NativeFamily<Pro
             const start = find_body(before, run.ferry.model.actor) as NativeEntity | null;
             if (start && !equal(start.bbox, actor.bbox)) focus.push({ label: 'Controlled piece before the command', box: start.bbox });
             const leg = run.plan[0]!;
+            focus.push(...guardedCarryProtectionFocus(run, leg.expect, second));
             if (run.heldBox) focus.push({ label: 'Held passenger before the command', box: run.heldBox });
             if (proof.run.heldBox) focus.push({ label: 'Held passenger at return', box: proof.run.heldBox });
             if (leg.role === 'take' && leg.expect.held !== null) {

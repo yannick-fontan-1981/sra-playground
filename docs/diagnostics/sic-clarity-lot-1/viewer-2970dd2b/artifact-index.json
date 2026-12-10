@@ -1,0 +1,321 @@
+{
+  "viewerSha": "2970dd2b71ed13e90cc41b329c9404150cc1e11f",
+  "runId": 48552100556,
+  "artifactId": 16408657442,
+  "archiveSha256": "8addbe8d21f54ec5402c7813f3917b5b4a611a5c41b45ce1a0d9d8b2a8ee9c59",
+  "rawLogs": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48552100556/artifacts/16408657442",
+  "verified": true,
+  "nativeReplay": false,
+  "actions": 17,
+  "fields": 51,
+  "images": 34,
+  "links": 12,
+  "summaryOpened": 17,
+  "files": [
+    {
+      "path": "viewer-check.json",
+      "sha256": "bc26fa49949eb80da385a88d8f13df8af3f9c38c4a79a928dbc72e885574b796",
+      "bytes": 9707
+    },
+    {
+      "path": "G50T-A1.png",
+      "sha256": "9cea2f033af9687507887e16f381a3fbd56a756f0d4a14c13bfe5113dcafd809",
+      "bytes": 186012
+    },
+    {
+      "path": "G50T-A12.png",
+      "sha256": "becb4531b3de5f8d4f316dc94647a4309f5bffb66a63299ae7367f991e188fc9",
+      "bytes": 175898
+    },
+    {
+      "path": "G50T-A27.png",
+      "sha256": "ee61a555d274a457e21b419486fc8bf61ada5d9ec0f0e639013f761aee56670c",
+      "bytes": 199765
+    },
+    {
+      "path": "G50T-A143.png",
+      "sha256": "addaf7819fb50b8f60d42f015438bfbd15fe1ec5b6b32d2652a8c0c74637b690",
+      "bytes": 240287
+    },
+    {
+      "path": "G50T-A262.png",
+      "sha256": "5ccacc9889f994fc911f18ec05e9ac0dc4abb8ef2f8485b8c5bbbedc3c9dd50f",
+      "bytes": 219365
+    },
+    {
+      "path": "G50T-A298.png",
+      "sha256": "7e0da35e221a853f26286f6d2cdcafd7e0c8538afa1eac8674dd528889ef23d9",
+      "bytes": 222308
+    },
+    {
+      "path": "G50T-A301.png",
+      "sha256": "84135b7866edb35922904db5786b21f850c6f820d675ccadad07f06ac75d75f2",
+      "bytes": 241937
+    },
+    {
+      "path": "GIGO-A1.png",
+      "sha256": "3579ddadedd1645caef25a534224e0278547f0226b51f7e76d491b4b14f01c47",
+      "bytes": 275571
+    },
+    {
+      "path": "GIGO-A14.png",
+      "sha256": "1eb02b798eb7a618f427521c10bdf07ff5f5fc75055025682caacb533c38490c",
+      "bytes": 216670
+    },
+    {
+      "path": "GIGO-A25.png",
+      "sha256": "8bfb64eaa893b86b3899d8ca6cabc91946c835cb4d5001c9aaa527448eda1f9b",
+      "bytes": 211877
+    },
+    {
+      "path": "GIGO-A27.png",
+      "sha256": "be1decef110632e05c33df5910632c359c486f834c4ee51898660ee6dd463792",
+      "bytes": 270815
+    },
+    {
+      "path": "GIGO-A70.png",
+      "sha256": "a45fc001817ecbeccc2fc35b95216bed5ec19ebfc7841d99ee72efb3cf83df54",
+      "bytes": 236297
+    },
+    {
+      "path": "HOLE-A1.png",
+      "sha256": "4080702d5bd8d3f5eeaf505f720def865fd377ef41385c4d876444873c578f24",
+      "bytes": 224247
+    },
+    {
+      "path": "HOLE-A31.png",
+      "sha256": "55b663dddaeb48efe28b18816e3b81499b9ccd89cfdd3fa99ebfce6d00be8417",
+      "bytes": 202325
+    },
+    {
+      "path": "HOLE-A43.png",
+      "sha256": "04f4333a63b3ad22f5568bddf1909d819ce8af33b7849a988fc4e15f7b6cd6e9",
+      "bytes": 254707
+    },
+    {
+      "path": "HOLE-A67.png",
+      "sha256": "0c8dbf6f5c4fff45e2cd32d5f4ebaebc9f3a52d16d93ec63bcd3c2ad53c50777",
+      "bytes": 224594
+    },
+    {
+      "path": "HOLE-A78.png",
+      "sha256": "3c3c343e5b8565e6020e132c5ce6631d6f7e0f993788087eced07100a43d8fa6",
+      "bytes": 230063
+    }
+  ],
+  "screenshotVerification": {
+    "method": "The entire 384 × 384 RGB crop equals the retained palette applied to the native 64 × 64 frame at 6× integer scale. Coordinates give the upper left corner in the PNG, counting from zero.",
+    "columns": [
+      "file",
+      "frame",
+      "x",
+      "y"
+    ],
+    "regions": [
+      [
+        "G50T-A1.png",
+        "before",
+        205,
+        1216
+      ],
+      [
+        "G50T-A1.png",
+        "after",
+        205,
+        1689
+      ],
+      [
+        "G50T-A12.png",
+        "before",
+        205,
+        1189
+      ],
+      [
+        "G50T-A12.png",
+        "after",
+        205,
+        1662
+      ],
+      [
+        "G50T-A27.png",
+        "before",
+        205,
+        1324
+      ],
+      [
+        "G50T-A27.png",
+        "after",
+        205,
+        1797
+      ],
+      [
+        "G50T-A143.png",
+        "before",
+        205,
+        1378
+      ],
+      [
+        "G50T-A143.png",
+        "after",
+        205,
+        1851
+      ],
+      [
+        "G50T-A262.png",
+        "before",
+        205,
+        1270
+      ],
+      [
+        "G50T-A262.png",
+        "after",
+        205,
+        1743
+      ],
+      [
+        "G50T-A298.png",
+        "before",
+        205,
+        1297
+      ],
+      [
+        "G50T-A298.png",
+        "after",
+        205,
+        1770
+      ],
+      [
+        "G50T-A301.png",
+        "before",
+        205,
+        1405
+      ],
+      [
+        "G50T-A301.png",
+        "after",
+        205,
+        1878
+      ],
+      [
+        "GIGO-A1.png",
+        "before",
+        205,
+        1459
+      ],
+      [
+        "GIGO-A1.png",
+        "after",
+        205,
+        1932
+      ],
+      [
+        "GIGO-A14.png",
+        "before",
+        205,
+        1324
+      ],
+      [
+        "GIGO-A14.png",
+        "after",
+        205,
+        1797
+      ],
+      [
+        "GIGO-A25.png",
+        "before",
+        205,
+        1324
+      ],
+      [
+        "GIGO-A25.png",
+        "after",
+        205,
+        1797
+      ],
+      [
+        "GIGO-A27.png",
+        "before",
+        205,
+        1486
+      ],
+      [
+        "GIGO-A27.png",
+        "after",
+        205,
+        1959
+      ],
+      [
+        "GIGO-A70.png",
+        "before",
+        205,
+        1378
+      ],
+      [
+        "GIGO-A70.png",
+        "after",
+        205,
+        1851
+      ],
+      [
+        "HOLE-A1.png",
+        "before",
+        205,
+        1351
+      ],
+      [
+        "HOLE-A1.png",
+        "after",
+        205,
+        1824
+      ],
+      [
+        "HOLE-A31.png",
+        "before",
+        205,
+        1297
+      ],
+      [
+        "HOLE-A31.png",
+        "after",
+        205,
+        1770
+      ],
+      [
+        "HOLE-A43.png",
+        "before",
+        205,
+        1405
+      ],
+      [
+        "HOLE-A43.png",
+        "after",
+        205,
+        1878
+      ],
+      [
+        "HOLE-A67.png",
+        "before",
+        205,
+        1297
+      ],
+      [
+        "HOLE-A67.png",
+        "after",
+        205,
+        1770
+      ],
+      [
+        "HOLE-A78.png",
+        "before",
+        205,
+        1351
+      ],
+      [
+        "HOLE-A78.png",
+        "after",
+        205,
+        1824
+      ]
+    ]
+  }
+}

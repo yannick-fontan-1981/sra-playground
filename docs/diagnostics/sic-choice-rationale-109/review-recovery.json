@@ -33,7 +33,7 @@
     },
     {
       "path": "src/sic/test-prepared-effects.ts",
-      "sha256": "47916289047d55f711db61230981d331c2746f053b2e38a6164a1e8024f15e4d"
+      "sha256": "56e25cb1208cc2f146351117ebcbaed804a912b79567271f04abd11dcff901f2"
     },
     {
       "path": "src/sic/choice-rationale.ts",
@@ -41,7 +41,7 @@
     },
     {
       "path": "src/sic/reasoning-english.ts",
-      "sha256": "d1ae779ed704c324268a309e13a117192d8f587323f2a1ced5c785c56c26f2e7"
+      "sha256": "4d221b39a8ef123d0fcce3113e8990287c5c5dbe73b7ef3369c73b4b93767a41"
     },
     {
       "path": "src/sic/resolution-language-en.ts",

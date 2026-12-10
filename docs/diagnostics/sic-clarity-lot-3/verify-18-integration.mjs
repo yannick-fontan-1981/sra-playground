@@ -1,0 +1,152 @@
+// Rebuild both trajectories from their native audit and check the installed catalogue.
+// Only the selected actions are sent to Chromium. No additional game is started.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { createProjection } from '../../../scripts/build-sic-exact-field-reviews.mjs';
+import { readAuditJournal } from '../../../scripts/sic-choice-rationale-audit.mjs';
+
+const out = resolve(process.argv[2]), projection = join(out, 'projection');
+const file = name => join(projection, name);
+const read = path => JSON.parse(readFileSync(path, 'utf8'));
+const local = name => read(new URL(name, import.meta.url));
+const hash = value => createHash('sha256').update(value).digest('hex');
+const registry = 'src/sic/exact-field-reviews.json';
+const source = read(join(out, 'report.json'));
+const request = local('replay-request.json');
+const games = ['SS01', 'SS05'];
+const fields = { Why: 'reason', Check: 'expectation', Observed: 'result' };
+const counts = { SS01: [36,32,42,79,61,116,37,41], SS05: [36,65,51,87,31,26,59,38] };
+const previous = local('series-17-review.json');
+const current = local('series-18-review.json');
+const address = (game, sequence) => game + '-' + sequence;
+const sampleId = sample => address(sample.game, sample.sequence);
+const targets = { SS01: [37,41,56,376,434,438,439,440], SS05: [90,139,140] };
+const reviewed = new Map();
+assert.equal(request.series, 'series-18');
+assert.equal(source.series, request.series);
+assert.equal(source.verified, true);
+assert.equal(source.sourceSha, execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim());
+assert.deepEqual(source.games.map(g => g.code), games);
+assert.deepEqual(source.witnessGames, []);
+for (const game of games) {
+  assert.ok(request.priorityActions[game].length);
+  targets[game] = [...new Set([...targets[game], ...request.priorityActions[game]])].sort((a,b) => a-b);
+}
+for (const rows of [[...previous.decisions, { ...previous.witness, approved: ['Check', 'Observed'] }], current.decisions]) {
+  const seen = new Set();
+  for (const row of rows) {
+    const key = address(row.game, row.action);
+    assert.ok(games.includes(row.game) && Number.isInteger(row.action) && !seen.has(key), key);
+    seen.add(key);
+    assert.deepEqual([...new Set(row.approved)], row.approved);
+    assert.ok(row.approved.every(label => Object.hasOwn(fields, label)), key);
+    for (const label of reviewed.get(key)?.approved ?? [])
+      assert.ok(row.approved.includes(label), key + ' dropped an earlier ' + label);
+    reviewed.set(key, row);
+  }
+}
+assert.ok(reviewed.get('SS01-376').approved.includes('Why'), 'missing reviewed Why at SS01 A376');
+const ids = games.flatMap(game => targets[game].map(n => address(game,n)));
+const samplesFile = file('field-review-viewer.json');
+if (process.argv[3] === '--check-browser') checkBrowser();
+else project();
+
+function project() {
+  mkdirSync(projection, { recursive: true });
+  // Keep a negative colour control even if every selected field has passed review.
+  const controls = [38,39,40,42,375,377,378];
+  const data = createProjection(source.sourceSha, projection, {
+    ...targets, SS01: [...new Set([...targets.SS01, ...controls])],
+  });
+  for (const game of source.games) {
+    const code = game.code;
+    assert.equal(game.verified, true);
+    assert.deepEqual(game.counts, counts[code]);
+    let sequence = 0;
+    for (const { event: row, error } of readAuditJournal(join(out, code, 'native.jsonl.audit.jsonl'))) {
+      assert.ok(!error);
+      if (row.kind !== 'action') continue;
+      assert.equal(row.code, code);
+      assert.equal(row.sequence, ++sequence);
+      data.ingest(row);
+    }
+    assert.equal(sequence, game.actions);
+    data.flush(code);
+  }
+  const result = data.finish();
+  assert.equal(result.totals.actions, 837);
+  assert.deepEqual(result.totals.unavailable, { reason: 0, expectation: 0, result: 0 });
+  const generated = read(file('field-reviews.json')), installed = read(registry);
+  for (const code of games) assert.deepEqual(generated[code], installed[code], code + ' registry');
+  // Check every approval against the live signature, including decisions outside the browser sample.
+  const proofs = new Map(result.proof.map(p => [sampleId(p) + '/' + p.field, p]));
+  assert.equal(proofs.size, result.proof.length);
+  let approved = 0;
+  for (const [key, row] of reviewed) {
+    for (const [label, field] of Object.entries(fields)) {
+      const id = key + '/' + field;
+      const proof = proofs.get(id);
+      if (!row.approved.includes(label)) {
+        assert.ok(!proof, id + ' should remain reserved');
+        continue;
+      }
+      assert.ok(proof, id + ' missing native proof');
+      assert.equal(proof.level, row.level, id);
+      assert.equal(proof.signature, row.signatures[label], id + ' signature');
+      assert.equal(proof.composedSha256, hash(row.text[label]), id + ' text');
+      if (row.sha256) assert.equal(proof.composedSha256, row.sha256[label], id + ' editorial digest');
+      if (row.legacy) assert.equal(proof.legacySha256, hash(row.legacy[label] ?? ''), id + ' inherited text');
+      approved++;
+    }
+  }
+  assert.equal(approved, proofs.size, 'unexpected exact approvals');
+  const projected = read(samplesFile), all = projected.cases;
+  const selected = all.filter(sample => ids.includes(sampleId(sample)));
+  assert.deepEqual(selected.map(sampleId), ids);
+  const hasOrange = sample => Object.values(sample.expected).some(p => p.status === 'prewritten');
+  if (!selected.some(hasOrange)) {
+    const control = all.find(hasOrange);
+    assert.ok(control, 'no orange control available');
+    selected.push(control);
+  }
+  for (const sample of selected) {
+    const key = sampleId(sample), row = reviewed.get(key);
+    assert.ok(sample.step.decisionBoard?.rows && sample.step.proof?.before && sample.step.proof?.after, key);
+    if (!row) continue;
+    for (const [label, field] of Object.entries(fields)) {
+      const expected = sample.expected[field], admitted = row.approved.includes(label);
+      assert.equal(expected.status, admitted ? 'composed_qualified' : 'prewritten', key + '/' + field);
+      if (admitted) assert.equal(expected.text, row.text[label], key + '/' + field);
+      else if (row.legacy) assert.equal(expected.text, row.legacy[label], key + '/' + field);
+    }
+  }
+  writeFileSync(samplesFile, JSON.stringify({ ...projected, cases: selected }) + '\n');
+  // The browser compares against the full catalogue installed for all games.
+  copyFileSync(file('field-reviews.json'), file('partial-field-reviews.json'));
+  copyFileSync(registry, file('field-reviews.json'));
+  console.log('S18_MATCHES', JSON.stringify({ approved, targets: selected.length, summaries: result.summaries }));
+}
+
+function checkBrowser() {
+  const viewer = read(join(out, 'viewer', 'viewer.json'));
+  const selected = read(samplesFile).cases;
+  assert.equal(viewer.verified, true);
+  assert.deepEqual(viewer.errors, []);
+  assert.equal(viewer.git, source.sourceSha);
+  assert.equal(viewer.sourceSha, source.sourceSha);
+  assert.equal(viewer.registry, hash(readFileSync(registry)));
+  assert.equal(viewer.fields, selected.length * 3);
+  assert.equal(viewer.images, selected.length * 3);
+  assert.deepEqual(viewer.cases.map(c => address(c.game,c.action)), selected.map(sampleId));
+  for (const id of ids) assert.ok(selected.some(c => sampleId(c) === id), id);
+  for (const entry of viewer.cases) {
+    assert.equal(entry.images, 3);
+    assert.deepEqual(Object.keys(entry.fields), Object.values(fields));
+    assert.ok(entry.links.length && entry.links.every(l => l.target > 0 && l.targetLevel > 0));
+  }
+  console.log('S18_VIEWER', JSON.stringify({ source: viewer.git, actions: viewer.cases.length,
+    fields: viewer.fields, colors: viewer.colors, images: viewer.images, links: viewer.links }));
+}

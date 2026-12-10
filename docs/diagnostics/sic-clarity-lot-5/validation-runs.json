@@ -1,0 +1,1899 @@
+{
+  "schema": "sic.lot5-validation-runs.v1",
+  "runs": [
+    {
+      "runId": 48465926307,
+      "jobId": 148877815332,
+      "sourceSha": "de1ed37ad7df3203f17e0b647101cfd632f94eaf",
+      "conclusion": "failure",
+      "phase": "TypeScript before native replay",
+      "errors": [
+        "2026-12-10T03:40:20.3838621Z ##[error]src/sic/field-isolation-clarity.ts(243,105): error TS2532: Object is possibly 'undefined'.",
+        "2026-12-10T03:40:20.3845385Z ##[error]src/sic/field-isolation-clarity.ts(243,113): error TS2532: Object is possibly 'undefined'.",
+        "2026-12-10T03:40:20.3846686Z ##[error]src/sic/field-isolation-clarity.ts(243,121): error TS2532: Object is possibly 'undefined'.",
+        "2026-12-10T03:40:20.3848292Z ##[error]src/sic/field-isolation-clarity.ts(243,129): error TS2532: Object is possibly 'undefined'.",
+        "2026-12-10T03:40:20.3849437Z ##[error]src/sic/field-isolation-clarity.ts(244,108): error TS2532: Object is possibly 'undefined'.",
+        "2026-12-10T03:40:20.3850458Z ##[error]src/sic/field-isolation-clarity.ts(244,116): error TS2532: Object is possibly 'undefined'.",
+        "2026-12-10T03:40:20.3852520Z ##[error]src/sic/program-origin-explanation.ts(138,27): error TS2550: Property 'findLast' does not exist on type '{ instruction: number; node: number; frame: number; }[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2023' or later.",
+        "2026-12-10T03:40:20.3854043Z ##[error]src/sic/program-origin-explanation.ts(138,36): error TS7006: Parameter 'entry' implicitly has an 'any' type.",
+        "2026-12-10T03:40:20.3857896Z ##[error]src/sic/program-origin.ts(378,5): error TS2322: Type '(before: NativeObservation, after: NativeObservation, _command: NativeCommand, first: NativeRows, second: NativeRows, proposal: Proposal, _index: number, frames: readonly NativeRows[]) => { ...; } | ... 2 more ... | { ...; }' is not assignable to type '(before: NativeObservation, after: NativeObservation, command: NativeCommand, firstRows: NativeRows, secondRows: NativeRows, proposal: Proposal, index: number, frames: readonly NativeRows[], execution?: NativeExecution | undefined) => NativeMaybePromise<...>'."
+      ],
+      "artifact": [
+        {
+          "id": 16364245409,
+          "name": "sic-clarity-lot-5-de1ed37ad7df3203f17e0b647101cfd632f94eaf-attempt-1",
+          "size_in_bytes": 175,
+          "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16364245409",
+          "archive_download_url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16364245409/zip",
+          "expired": false,
+          "created_at": "2026-12-10T03:40:21Z",
+          "expires_at": "2027-03-10T03:38:41Z",
+          "updated_at": "2026-12-10T03:40:21Z",
+          "digest": "sha256:acd965b077c6a9c32303d1dadd690445106fb2f0212e336b574df14770c7a16f",
+          "workflow_run": {
+            "id": 48465926307,
+            "repository_id": 1431480970,
+            "head_repository_id": 1431480970,
+            "head_branch": "codex/sic-clarity-lot-5",
+            "head_sha": "de1ed37ad7df3203f17e0b647101cfd632f94eaf"
+          }
+        }
+      ]
+    }
+  ],
+  "secondRun": {
+    "sourceSha": "aaba4cd8c5c9c4702faa8ff8f590f45b7850e6e5",
+    "run": 48466501535,
+    "nativeVerified": true,
+    "tests": {
+      "pass": 19,
+      "fail": 1,
+      "maskedByPipeline": true
+    },
+    "artifact": 16362459401,
+    "sha256": "31e4a5cebc9115c13761dde60a4a146ceda761a365a52076f746ba0277ef9343"
+  },
+  "thirdRun": {
+    "sourceSha": "b458cf9af5346b6952867536f338bfaabe653128",
+    "run": 48468839997,
+    "job": 148887624283,
+    "nativeVerified": true,
+    "tests": {
+      "pass": 27,
+      "fail": 0,
+      "maskedByPipeline": false
+    },
+    "typecheck": true,
+    "artifact": 16365575707,
+    "sha256": "e15fc0328b42789d61f260159ebe99d2574a67686a4735ec40fab02a74a72754"
+  },
+  "fourthRun": {
+    "sourceSha": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
+    "run": 48471166084,
+    "nativeVerified": true,
+    "status": "completed",
+    "localTests": {
+      "pass": 32,
+      "fail": 0
+    },
+    "localTypecheck": true,
+    "conclusion": "success",
+    "tests": {
+      "pass": 32,
+      "fail": 0
+    },
+    "typecheck": true,
+    "artifact": 16364979992,
+    "sha256": "978239c9d87ad20e0a730df00e902a9d9007302f9e37a5bd41a4c3747f5355f6"
+  },
+  "series2": {
+    "sourceSha": "899b8ac5ebb04846ad000d3fe9f085180d71cbe1",
+    "run": 48471697282,
+    "job": 148897250940,
+    "nativeVerified": true,
+    "artifact": 16365923723,
+    "sha256": "11169b8f37da7c1638ebdee25ae3b8e82dd6731245839dff238e3f76c9a49446"
+  },
+  "series3": {
+    "sourceSha": "9b27c536429fcab5c009e4978967ba2e03a995c0",
+    "run": 48473338103,
+    "status": "completed",
+    "nativeVerified": true,
+    "localTests": {
+      "pass": 11,
+      "fail": 0
+    },
+    "conclusion": "success",
+    "returnTransportVerified": false
+  },
+  "verifiedRunLedger": [
+    {
+      "sourceSha": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
+      "runId": 48471166084,
+      "artifactId": 16364979992,
+      "archiveSha256": "978239c9d87ad20e0a730df00e902a9d9007302f9e37a5bd41a4c3747f5355f6",
+      "tests": {
+        "tests": 32,
+        "pass": 32,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "MOTO",
+          "sourceSha": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 57,
+          "levelActions": [
+            6,
+            7,
+            9,
+            11,
+            11,
+            13
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "595b222c76c95c33298825532375f0f2ecb2f739975dc2264464cee26487c4d5",
+          "trace": "2088630b2dbb2bf2d98549f296398d2054914f72066a87380313db3f30e7bf77",
+          "verified": true
+        },
+        {
+          "code": "VALV",
+          "sourceSha": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 57,
+          "levelActions": [
+            10,
+            8,
+            8,
+            3,
+            13,
+            15
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "595b222c76c95c33298825532375f0f2ecb2f739975dc2264464cee26487c4d5",
+          "trace": "3679e26e7b98a7acd4abd3f322750cad1dc5acec61550673ee1fc829ae1da50a",
+          "verified": true
+        },
+        {
+          "code": "GLOB",
+          "sourceSha": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 79,
+          "levelActions": [
+            4,
+            2,
+            4,
+            2,
+            19,
+            48
+          ],
+          "missingWhy": 2,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "595b222c76c95c33298825532375f0f2ecb2f739975dc2264464cee26487c4d5",
+          "trace": "6fb3f6be470fc772e2ab9adb751ef63530045c3a49b67df2889a7b82ef2ae382",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "sourceSha": "899b8ac5ebb04846ad000d3fe9f085180d71cbe1",
+      "runId": 48471697282,
+      "artifactId": 16365923723,
+      "archiveSha256": "11169b8f37da7c1638ebdee25ae3b8e82dd6731245839dff238e3f76c9a49446",
+      "tests": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "CASC",
+          "sourceSha": "899b8ac5ebb04846ad000d3fe9f085180d71cbe1",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 95,
+          "levelActions": [
+            6,
+            14,
+            22,
+            20,
+            11,
+            22
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "c0d5f1c8a436474ab663fdc89f7a88ebd143894901bc8867c00375ee9ec58fef",
+          "trace": "d760eeb17cd88c742dcb734046aa5be55463a407446f777ad0d33f4e61c03814",
+          "verified": true
+        },
+        {
+          "code": "GMAP",
+          "sourceSha": "899b8ac5ebb04846ad000d3fe9f085180d71cbe1",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 69,
+          "levelActions": [
+            5,
+            7,
+            17,
+            9,
+            14,
+            17
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "c0d5f1c8a436474ab663fdc89f7a88ebd143894901bc8867c00375ee9ec58fef",
+          "trace": "cea526e2d85a7b93147a0de7ade55c55814344b4a069ca0921edb143ee4683f2",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "sourceSha": "9b27c536429fcab5c009e4978967ba2e03a995c0",
+      "runId": 48473338103,
+      "artifactId": 16367501435,
+      "archiveSha256": "58db20fa152ee24be2f53f9f5acdbb7992b41ebf0de061ec9cfaed842230fea2",
+      "tests": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "GRAV",
+          "sourceSha": "9b27c536429fcab5c009e4978967ba2e03a995c0",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 80,
+          "levelActions": [
+            11,
+            32,
+            6,
+            8,
+            13,
+            10
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "bd097d07727834b97b6e88c084457e2e2a34e7ac75ca3fa353742e18eb029117",
+          "trace": "7c68292ee088c2255825aed1532df38862bce5d42b83ec83c50ae4001d27226e",
+          "verified": true
+        },
+        {
+          "code": "KATA",
+          "sourceSha": "9b27c536429fcab5c009e4978967ba2e03a995c0",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 144,
+          "levelActions": [
+            8,
+            11,
+            17,
+            33,
+            34,
+            41
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "bd097d07727834b97b6e88c084457e2e2a34e7ac75ca3fa353742e18eb029117",
+          "trace": "3051eefe0e4d0e49933a6b78fa99a43d3872fb20b931fedb3e4652db6c2cc101",
+          "verified": true
+        }
+      ],
+      "limitation": "Own typed returns did not reach the native transport; superseded by efef."
+    },
+    {
+      "sourceSha": "02450a0b3317f906996c48ea1f7df912b9d814ac",
+      "runId": 48474123801,
+      "artifactId": 16368011069,
+      "archiveSha256": "11f1ebefad35b89da1dee397b5c56e4287db2cfc3fbc33af425b4f0f11cc8613",
+      "tests": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "ONDE",
+          "sourceSha": "02450a0b3317f906996c48ea1f7df912b9d814ac",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 44,
+          "levelActions": [
+            7,
+            16,
+            3,
+            6,
+            6,
+            6
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "fe5e23e039fb0f6341c5e4e137cbc2dca0aa01c1831284e7ef630557b6446660",
+          "trace": "4726ae331e4ae3dfb7a0e084d8b4577e2754384724a1f191fa507b56b79afc59",
+          "verified": true
+        }
+      ],
+      "limitation": "Layout key order and empty gauges suppress typed measurements; corrected in599."
+    },
+    {
+      "sourceSha": "efef857a2c3e5262a097c8e59e67a1f1099460f9",
+      "runId": 48474888179,
+      "artifactId": 16367292151,
+      "archiveSha256": "6d426ac2604d7acf8c587b4576c63482ef0b38bfcd6226c5fd99dfd1747832a2",
+      "tests": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "GRAV",
+          "sourceSha": "efef857a2c3e5262a097c8e59e67a1f1099460f9",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 80,
+          "levelActions": [
+            11,
+            32,
+            6,
+            8,
+            13,
+            10
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "1fff7256355e0c4e74ddabf612b86ea31bdaf801fd92dbaddbf9b091197e054a",
+          "trace": "7c68292ee088c2255825aed1532df38862bce5d42b83ec83c50ae4001d27226e",
+          "verified": true
+        },
+        {
+          "code": "KATA",
+          "sourceSha": "efef857a2c3e5262a097c8e59e67a1f1099460f9",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 144,
+          "levelActions": [
+            8,
+            11,
+            17,
+            33,
+            34,
+            41
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "1fff7256355e0c4e74ddabf612b86ea31bdaf801fd92dbaddbf9b091197e054a",
+          "trace": "3051eefe0e4d0e49933a6b78fa99a43d3872fb20b931fedb3e4652db6c2cc101",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "sourceSha": "5816893f05203f89f96ed6cbf6d56ae3f9e5a780",
+      "runId": 48475743095,
+      "artifactId": 16367258372,
+      "archiveSha256": "077873a2b883d6cfcda57e4554bc8917e9cd9a435901bcd9740ecde62b8d5bce",
+      "tests": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "TEQU",
+          "sourceSha": "5816893f05203f89f96ed6cbf6d56ae3f9e5a780",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 106,
+          "levelActions": [
+            8,
+            18,
+            23,
+            22,
+            15,
+            20
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "e1d0515f9bd104b2ff429409bda234f1b3d275d91a7ba0c0356b3fdf1fec246c",
+          "trace": "de2b362c8144006f6f8b20bd60621e8280933e58c594c573ff6e5ebbbd7139b9",
+          "verified": true
+        },
+        {
+          "code": "TR87",
+          "sourceSha": "5816893f05203f89f96ed6cbf6d56ae3f9e5a780",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 199,
+          "levelActions": [
+            26,
+            37,
+            28,
+            30,
+            29,
+            49
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "e1d0515f9bd104b2ff429409bda234f1b3d275d91a7ba0c0356b3fdf1fec246c",
+          "trace": "da1a1431f1d20b498106ee42a92a3aaef12ac2d2b10c1b90a8475209f4e27628",
+          "verified": true
+        },
+        {
+          "code": "TRCP",
+          "sourceSha": "5816893f05203f89f96ed6cbf6d56ae3f9e5a780",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 240,
+          "levelActions": [
+            24,
+            30,
+            37,
+            46,
+            54,
+            49
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "e1d0515f9bd104b2ff429409bda234f1b3d275d91a7ba0c0356b3fdf1fec246c",
+          "trace": "b5a80210ff4c118daa17bc9c3135b033d3ffecd28aae393f4cbf982d01f41bac",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "sourceSha": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
+      "runId": 48476838310,
+      "artifactId": 16368867565,
+      "archiveSha256": "271f38d18ab88c3d77ae0eba30b33d19622369cb83a34b61e3b54bc249957e90",
+      "tests": {
+        "tests": 35,
+        "pass": 35,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "CASC",
+          "sourceSha": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 95,
+          "levelActions": [
+            6,
+            14,
+            22,
+            20,
+            11,
+            22
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "3e59111bf6aa5105f83479c05301eb15ee4ec3cbbe30b728405d70f4b933fafd",
+          "trace": "d760eeb17cd88c742dcb734046aa5be55463a407446f777ad0d33f4e61c03814",
+          "verified": true
+        },
+        {
+          "code": "GMAP",
+          "sourceSha": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 69,
+          "levelActions": [
+            5,
+            7,
+            17,
+            9,
+            14,
+            17
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "3e59111bf6aa5105f83479c05301eb15ee4ec3cbbe30b728405d70f4b933fafd",
+          "trace": "cea526e2d85a7b93147a0de7ade55c55814344b4a069ca0921edb143ee4683f2",
+          "verified": true
+        },
+        {
+          "code": "GLOB",
+          "sourceSha": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 79,
+          "levelActions": [
+            4,
+            2,
+            4,
+            2,
+            19,
+            48
+          ],
+          "missingWhy": 2,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "3e59111bf6aa5105f83479c05301eb15ee4ec3cbbe30b728405d70f4b933fafd",
+          "trace": "6fb3f6be470fc772e2ab9adb751ef63530045c3a49b67df2889a7b82ef2ae382",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "sourceSha": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
+      "runId": 48478941113,
+      "artifactId": 16369795728,
+      "archiveSha256": "21c5e91e0d9cfe4d4e31806406d6a34e75b8132518c683516d2528481070104f",
+      "tests": {
+        "tests": 31,
+        "pass": 31,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "GRAV",
+          "sourceSha": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 80,
+          "levelActions": [
+            11,
+            32,
+            6,
+            8,
+            13,
+            10
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "9f7a75d62bd22ab6ab19dac3cc1329a4b105fec4d403b9e34c8318008b5709f1",
+          "trace": "7c68292ee088c2255825aed1532df38862bce5d42b83ec83c50ae4001d27226e",
+          "verified": true
+        },
+        {
+          "code": "KATA",
+          "sourceSha": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": false,
+            "actions": false,
+            "publicEffects": false,
+            "levelPrefixes": false,
+            "budgets": false,
+            "auditComplete": true
+          },
+          "levels": 0,
+          "actions": 2,
+          "levelActions": [
+            2
+          ],
+          "missingWhy": 1,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "9f7a75d62bd22ab6ab19dac3cc1329a4b105fec4d403b9e34c8318008b5709f1",
+          "trace": "d3ce413e24882208bb808cbc69776b55f959d843fc93d20ad6e8b2a72a62b30d",
+          "verified": false
+        },
+        {
+          "code": "ONDE",
+          "sourceSha": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 44,
+          "levelActions": [
+            7,
+            16,
+            3,
+            6,
+            6,
+            6
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "9f7a75d62bd22ab6ab19dac3cc1329a4b105fec4d403b9e34c8318008b5709f1",
+          "trace": "4726ae331e4ae3dfb7a0e084d8b4577e2754384724a1f191fa507b56b79afc59",
+          "verified": true
+        }
+      ],
+      "limitation": "KATA stops after2 actions: explicit undefined in new metadata; correction awaiting native replay. GRAV and ONDE independently verified."
+    },
+    {
+      "sourceSha": "9b66471fdae9020a0db9c597f8833c41bc6ca8e6",
+      "runId": 48479033426,
+      "artifactId": 16369442671,
+      "archiveSha256": "37731270549f177cdfea98b1f4f96978a0de98f342e8af5e50de3289e88593e6",
+      "tests": {
+        "tests": 23,
+        "pass": 23,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "TRIA",
+          "sourceSha": "9b66471fdae9020a0db9c597f8833c41bc6ca8e6",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 119,
+          "levelActions": [
+            15,
+            14,
+            4,
+            31,
+            23,
+            32
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "9f7a75d62bd22ab6ab19dac3cc1329a4b105fec4d403b9e34c8318008b5709f1",
+          "trace": "a9caf95fb7ff83ca12b79cd6cec12221b434193de9fbbe1c3106a6c144f145b6",
+          "verified": true
+        },
+        {
+          "code": "VC33",
+          "sourceSha": "9b66471fdae9020a0db9c597f8833c41bc6ca8e6",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 7,
+          "actions": 192,
+          "levelActions": [
+            5,
+            9,
+            23,
+            21,
+            65,
+            20,
+            49
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "9f7a75d62bd22ab6ab19dac3cc1329a4b105fec4d403b9e34c8318008b5709f1",
+          "trace": "e12ebb632fd8ac8edf61338c721aa5cf37f52f4b9fdbbf0cd4ec7f82d90518e9",
+          "verified": true
+        },
+        {
+          "code": "VOIS",
+          "sourceSha": "9b66471fdae9020a0db9c597f8833c41bc6ca8e6",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 196,
+          "levelActions": [
+            14,
+            18,
+            34,
+            23,
+            36,
+            71
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "9f7a75d62bd22ab6ab19dac3cc1329a4b105fec4d403b9e34c8318008b5709f1",
+          "trace": "8324e6a9e34907ce62fe0b49a7ec8453fddd36705ad9309f756dedd3f3aff4bd",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "sourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+      "runId": 48481924547,
+      "jobId": 148931358692,
+      "artifactId": 16369628862,
+      "archiveSha256": "727b9bc35dd96a7cb2488bebfa83f708d0280e37b6a2d8bf55ce4848b1e531b9",
+      "tests": {
+        "tests": 30,
+        "pass": 30,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "TEQU",
+          "sourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 106,
+          "levelActions": [
+            8,
+            18,
+            23,
+            22,
+            15,
+            20
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "627540a0a85b563e7c55542c8d04c48ed47a03859bddfb425131d082a469d148",
+          "trace": "de2b362c8144006f6f8b20bd60621e8280933e58c594c573ff6e5ebbbd7139b9",
+          "verified": true
+        },
+        {
+          "code": "TR87",
+          "sourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 199,
+          "levelActions": [
+            26,
+            37,
+            28,
+            30,
+            29,
+            49
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "627540a0a85b563e7c55542c8d04c48ed47a03859bddfb425131d082a469d148",
+          "trace": "da1a1431f1d20b498106ee42a92a3aaef12ac2d2b10c1b90a8475209f4e27628",
+          "verified": true
+        },
+        {
+          "code": "TRCP",
+          "sourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 240,
+          "levelActions": [
+            24,
+            30,
+            37,
+            46,
+            54,
+            49
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "627540a0a85b563e7c55542c8d04c48ed47a03859bddfb425131d082a469d148",
+          "trace": "b5a80210ff4c118daa17bc9c3135b033d3ffecd28aae393f4cbf982d01f41bac",
+          "verified": true
+        }
+      ],
+      "note": "Actual native source; later documentation does not reattribute these results."
+    },
+    {
+      "sourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+      "runId": 48482008654,
+      "jobId": 148933783795,
+      "artifactId": 16371312545,
+      "archiveSha256": "64f8d357fedad5b656ce0229ff1d500877df8b42ddf2850fe3c500171f6b5639",
+      "tests": {
+        "tests": 51,
+        "pass": 51,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "KATA",
+          "sourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 144,
+          "levelActions": [
+            8,
+            11,
+            17,
+            33,
+            34,
+            41
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "627540a0a85b563e7c55542c8d04c48ed47a03859bddfb425131d082a469d148",
+          "trace": "3051eefe0e4d0e49933a6b78fa99a43d3872fb20b931fedb3e4652db6c2cc101",
+          "verified": true
+        },
+        {
+          "code": "CASC",
+          "sourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 95,
+          "levelActions": [
+            6,
+            14,
+            22,
+            20,
+            11,
+            22
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "627540a0a85b563e7c55542c8d04c48ed47a03859bddfb425131d082a469d148",
+          "trace": "d760eeb17cd88c742dcb734046aa5be55463a407446f777ad0d33f4e61c03814",
+          "verified": true
+        },
+        {
+          "code": "GMAP",
+          "sourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 69,
+          "levelActions": [
+            5,
+            7,
+            17,
+            9,
+            14,
+            17
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "627540a0a85b563e7c55542c8d04c48ed47a03859bddfb425131d082a469d148",
+          "trace": "cea526e2d85a7b93147a0de7ade55c55814344b4a069ca0921edb143ee4683f2",
+          "verified": true
+        }
+      ],
+      "note": "Actual native source; later documentation does not reattribute these results."
+    },
+    {
+      "sourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+      "runId": 48485082391,
+      "jobId": 148941852540,
+      "artifactId": 16372366772,
+      "archiveSha256": "cfdcfe1a01c2b5d4d08c85507d1092e47113e0b614dc90f55b9baf5670e8c067",
+      "tests": {
+        "tests": 29,
+        "pass": 29,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "ONDE",
+          "sourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 44,
+          "levelActions": [
+            7,
+            16,
+            3,
+            6,
+            6,
+            6
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "d216feb8769f4d45902d5519ae3bc88343c857e54c7aa3fdd1a60f9bac824282",
+          "trace": "4726ae331e4ae3dfb7a0e084d8b4577e2754384724a1f191fa507b56b79afc59",
+          "verified": true
+        },
+        {
+          "code": "TRIA",
+          "sourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 119,
+          "levelActions": [
+            15,
+            14,
+            4,
+            31,
+            23,
+            32
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "d216feb8769f4d45902d5519ae3bc88343c857e54c7aa3fdd1a60f9bac824282",
+          "trace": "a9caf95fb7ff83ca12b79cd6cec12221b434193de9fbbe1c3106a6c144f145b6",
+          "verified": true
+        }
+      ],
+      "note": "Actual native source; later documentation does not reattribute these results."
+    },
+    {
+      "sourceSha": "db10012306fd4073935c873605ff823b8c02942f",
+      "runId": 48486866050,
+      "jobId": 148947813644,
+      "artifactId": 16373074394,
+      "archiveSha256": "936bad451f31f2fdb9b8d1d8149b09171d2c0144b5ea33ec11699de5f9e77edb",
+      "tests": {
+        "tests": 41,
+        "pass": 41,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "VC33",
+          "sourceSha": "db10012306fd4073935c873605ff823b8c02942f",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 7,
+          "actions": 192,
+          "levelActions": [
+            5,
+            9,
+            23,
+            21,
+            65,
+            20,
+            49
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "f6df1658c615e4f3f08efd9bebdf01871a9b923112b216adee91723fdaa49536",
+          "trace": "e12ebb632fd8ac8edf61338c721aa5cf37f52f4b9fdbbf0cd4ec7f82d90518e9",
+          "verified": true
+        },
+        {
+          "code": "VOIS",
+          "sourceSha": "db10012306fd4073935c873605ff823b8c02942f",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 196,
+          "levelActions": [
+            14,
+            18,
+            34,
+            23,
+            36,
+            71
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "f6df1658c615e4f3f08efd9bebdf01871a9b923112b216adee91723fdaa49536",
+          "trace": "8324e6a9e34907ce62fe0b49a7ec8453fddd36705ad9309f756dedd3f3aff4bd",
+          "verified": true
+        },
+        {
+          "code": "GMAP",
+          "sourceSha": "db10012306fd4073935c873605ff823b8c02942f",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 69,
+          "levelActions": [
+            5,
+            7,
+            17,
+            9,
+            14,
+            17
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "f6df1658c615e4f3f08efd9bebdf01871a9b923112b216adee91723fdaa49536",
+          "trace": "cea526e2d85a7b93147a0de7ade55c55814344b4a069ca0921edb143ee4683f2",
+          "verified": true
+        }
+      ],
+      "proofRecovery": {
+        "rawAnchorsVerified": 1750,
+        "comparedActions": 859,
+        "locatedCrops": 651,
+        "images": 15,
+        "manifest": "proof-recovery-manifest.json"
+      }
+    },
+    {
+      "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+      "runId": 48494141710,
+      "jobId": 148972083739,
+      "artifactId": 16377020557,
+      "archiveSha256": "4fedd78cd9066913f5fcf175ce9c64c0f69ddc43fa4cf38782f1e6799f5ee4a7",
+      "tests": {
+        "tests": 31,
+        "pass": 31,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "VC33",
+          "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 7,
+          "actions": 192,
+          "levelActions": [
+            5,
+            9,
+            23,
+            21,
+            65,
+            20,
+            49
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "03ee7785433e1cba570f64c8e05a2eeb2caeeaefc4549c870a590a82eea1900d",
+          "trace": "e12ebb632fd8ac8edf61338c721aa5cf37f52f4b9fdbbf0cd4ec7f82d90518e9",
+          "verified": true
+        },
+        {
+          "code": "VALV",
+          "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 57,
+          "levelActions": [
+            10,
+            8,
+            8,
+            3,
+            13,
+            15
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "03ee7785433e1cba570f64c8e05a2eeb2caeeaefc4549c870a590a82eea1900d",
+          "trace": "3679e26e7b98a7acd4abd3f322750cad1dc5acec61550673ee1fc829ae1da50a",
+          "verified": true
+        }
+      ],
+      "proofRecovery": {
+        "rawAnchorsVerified": 498,
+        "comparedActions": 249,
+        "locatedCrops": 249,
+        "images": 5,
+        "manifest": "proof-recovery-final-followup-8c8add9f.json"
+      }
+    },
+    {
+      "sourceSha": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+      "runId": 48551127381,
+      "jobId": 149168119081,
+      "artifactId": 16406548846,
+      "archiveSha256": "13dc55a5829b2e7a5117e6f3714c55481f9e8b49db47ed4ec20d87f9329c8611",
+      "tests": {
+        "tests": 42,
+        "pass": 42,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "VALV",
+          "sourceSha": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 57,
+          "levelActions": [
+            10,
+            8,
+            8,
+            3,
+            13,
+            15
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "f6c404cc5e8ce67d651ad3e3bad138c0343cb39ea32d54d2eee0891aec21a075",
+          "trace": "3679e26e7b98a7acd4abd3f322750cad1dc5acec61550673ee1fc829ae1da50a",
+          "verified": true
+        },
+        {
+          "code": "VOIS",
+          "sourceSha": "d323f0ff0994394f952bd898262b1dfb336c31d5",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 196,
+          "levelActions": [
+            14,
+            18,
+            34,
+            23,
+            36,
+            71
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "f6c404cc5e8ce67d651ad3e3bad138c0343cb39ea32d54d2eee0891aec21a075",
+          "trace": "8324e6a9e34907ce62fe0b49a7ec8453fddd36705ad9309f756dedd3f3aff4bd",
+          "verified": true
+        }
+      ],
+      "proofRecovery": {
+        "rawAnchorsVerified": 506,
+        "comparedActions": 253,
+        "locatedCrops": 253,
+        "images": 5,
+        "manifest": "proof-recovery-concise-d323f0ff.json"
+      }
+    },
+    {
+      "sourceSha": "72f7960ac2127f86618bf490b428fe3197739a7a",
+      "runId": 48552560803,
+      "jobId": 149173129355,
+      "artifactId": 16408966049,
+      "archiveSha256": "7dfdec2171c3fd58c25e03bd5243fb1f3fe9e1f6455938998e56849b6fbf5dbd",
+      "tests": {
+        "tests": 48,
+        "pass": 48,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "VALV",
+          "sourceSha": "72f7960ac2127f86618bf490b428fe3197739a7a",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 57,
+          "levelActions": [
+            10,
+            8,
+            8,
+            3,
+            13,
+            15
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "8a446c64eead78c0d2a9b3b41f69eb37de0c27ac6c98aad4c47a2fab3955a28c",
+          "trace": "3679e26e7b98a7acd4abd3f322750cad1dc5acec61550673ee1fc829ae1da50a",
+          "verified": true
+        },
+        {
+          "code": "VOIS",
+          "sourceSha": "72f7960ac2127f86618bf490b428fe3197739a7a",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 196,
+          "levelActions": [
+            14,
+            18,
+            34,
+            23,
+            36,
+            71
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "8a446c64eead78c0d2a9b3b41f69eb37de0c27ac6c98aad4c47a2fab3955a28c",
+          "trace": "8324e6a9e34907ce62fe0b49a7ec8453fddd36705ad9309f756dedd3f3aff4bd",
+          "verified": true
+        }
+      ],
+      "proofRecovery": {
+        "rawAnchorsVerified": 506,
+        "comparedActions": 253,
+        "locatedCrops": 253,
+        "images": 7,
+        "manifest": "proof-recovery-concise-72f7960a.json"
+      }
+    },
+    {
+      "sourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+      "runId": 48553580133,
+      "jobId": 149176709035,
+      "artifactId": 16409736150,
+      "archiveSha256": "7b15f92e3959bea38263e49da5d0c5ba28c8b37c87845803b8e5c9d7c1d8f6bd",
+      "tests": {
+        "tests": 48,
+        "pass": 48,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "VALV",
+          "sourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 57,
+          "levelActions": [
+            10,
+            8,
+            8,
+            3,
+            13,
+            15
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "c7e776a8ceb563840cb58f61a42e7cf5b6b8c967653e3cf2ab4defd9863f9015",
+          "trace": "3679e26e7b98a7acd4abd3f322750cad1dc5acec61550673ee1fc829ae1da50a",
+          "verified": true
+        },
+        {
+          "code": "VOIS",
+          "sourceSha": "a59347e0cfd97cff345e0896a72583728bb5d618",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 196,
+          "levelActions": [
+            14,
+            18,
+            34,
+            23,
+            36,
+            71
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "c7e776a8ceb563840cb58f61a42e7cf5b6b8c967653e3cf2ab4defd9863f9015",
+          "trace": "8324e6a9e34907ce62fe0b49a7ec8453fddd36705ad9309f756dedd3f3aff4bd",
+          "verified": true
+        }
+      ],
+      "proofRecovery": {
+        "rawAnchorsVerified": 506,
+        "comparedActions": 253,
+        "locatedCrops": 253,
+        "images": 7,
+        "manifest": "proof-recovery-concise-a59347e0.json"
+      },
+      "placementLinks": "placement-links-a59347e0.json"
+    }
+  ],
+  "typeFailuresBeforeReplay": [
+    {
+      "sha": "92e8666d61b3bb419c5ba9a0b2015c6d02c52b3a",
+      "run": 48476102995,
+      "cause": "Two GMAP callback parameters lacked number annotation."
+    },
+    {
+      "sha": "f4e5ec7c7ba79010d62a88ad2928b436e0abfe21",
+      "run": 48478380765,
+      "cause": "Two GRAV array indices needed narrowing after length validation."
+    },
+    {
+      "sha": "2ab03fcaa225ba44df3294f9805445248602b683",
+      "run": 48478551000,
+      "cause": "Inherited the same GRAV type failure."
+    },
+    {
+      "sha": "33769703f14a066685ea052e31763f8829fb5f9b",
+      "run": 48480323188,
+      "job": 148926020036,
+      "phase": "test-path guard after successful typecheck",
+      "cause": "Wrong test filename sic-chart-route-clarity.test.ts; no native replay."
+    },
+    {
+      "sha": "2d8988713d4fcee5ed7ddcdd08f516218a7a9848",
+      "run": 48480673712,
+      "job": 148927194794,
+      "phase": "typecheck before native",
+      "cause": "TRCP proof expression could return an empty string; no native replay."
+    },
+    {
+      "sha": "4c297f143e61450679a958ea6acd9699bbec8849",
+      "run": 48493219026,
+      "job": 148969005016,
+      "phase": "typecheck before tests and native replay",
+      "cause": "Seven TS18048 diagnostics on optional previousServe / previousReturn accesses; fixed by local retained aliases and explicit guards. No phrase, policy or choice changed.",
+      "artifact": 16375856739,
+      "archiveSha256": "afc21e4cd2fc5dedbcbb76d753086b0c49a8bf487b8b37aaea26e219cc1b2d8c",
+      "testsRun": 0,
+      "nativeActions": 0
+    },
+    {
+      "sha": "81536ff92d68e61736c8c5218d03ea2e95525dce",
+      "run": 48550680012,
+      "job": 149166531644,
+      "phase": "typecheck before tests and native replay",
+      "cause": "Two TS2345 diagnostics in VOIS. The projection only reads a target cell, so its generic bound now accepts a readonly tuple. No runtime change.",
+      "artifact": 16406143786,
+      "archiveSha256": "22299d80ad9bc2e7dde5a46c298135f08beb89ad04f17d3d9fcc15e3f4764392",
+      "testsRun": 0,
+      "nativeActions": 0
+    }
+  ],
+  "testFailuresBeforeReplay": [
+    {
+      "sha": "447ef93cf42dd33a4373c5c26a45170f744a35e4",
+      "run": 48493607838,
+      "job": 148970313031,
+      "phase": "unit tests after successful typecheck; before native replay",
+      "typecheck": true,
+      "tests": {
+        "tests": 31,
+        "pass": 29,
+        "fail": 2
+      },
+      "nativeActions": 0,
+      "cause": "Two test fixture errors: calibration witness revision8 was future to observation revision1 and correctly rejected; inlet regex crossed into a later source-change sentence. Tests corrected; production code unchanged.",
+      "artifact": 16376475587,
+      "archiveSha256": "5de949e04ff457967f4e3c1f7cf34b8aeb8396355cea1fe528b1053475a95707"
+    }
+  ],
+  "proofOnlyRecoveries": [
+    {
+      "nativeSourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+      "extractionSourceSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+      "runId": 48495290447,
+      "jobId": 148975946218,
+      "artifactId": 16377345176,
+      "archiveSha256": "5d817351b6ed9679f9a28247462c8a7df85584f23f8a570a373c50a189ab517a",
+      "rawRowsVerified": 3,
+      "imageSha256": "6c849e7893601a3f7f6581d6df0841fd0fe4d53e9e8467a479e096dac5144e76",
+      "actions": [
+        44,
+        46,
+        48
+      ],
+      "game": "VALV",
+      "nativeReplayed": false,
+      "sourceArtifactId": 16377020557,
+      "manifest": "valv-relay-proof-supplement-8c8add9f.json"
+    }
+  ],
+  "archiveChecks": [
+    {
+      "sourceSha": "68a64ab573207edd0e4016ad9f6c90d37caa9c70",
+      "runId": 48551562829,
+      "jobId": 149170092166,
+      "tests": {
+        "tests": 44,
+        "pass": 44,
+        "fail": 0
+      },
+      "typecheck": true,
+      "nativeActions": 0,
+      "localArchiveAudit": "archive-return-audit-d323f0ff.json",
+      "archiveSourceSha": "d323f0ff0994394f952bd898262b1dfb336c31d5"
+    }
+  ]
+}

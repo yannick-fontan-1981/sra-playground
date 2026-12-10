@@ -1,4 +1,4 @@
-import { facetGrowthRationale } from './choice-structure-rationales.ts';
+import { facetGrowthRationale } from './choice-facet-growth-rationale.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { facetBox, facetInside, facetProject, facetShape, type FacetProjection } from '../logos-engine/v6-facet-examples-geometry.ts';
 import { acquireFacetSeed, facetCompoundPlan, type FacetCompoundCache, type FacetCompoundConfiguration,
@@ -201,7 +201,11 @@ export function createSicFacetGrowth(family = facetGrowthId, transferObservedFac
         steps: [{ action: command, expected_after: null, point_binding: binding,
           resolutionExplanation: { ...explanation, choice: facetGrowthRationale({ strategy, compound: !!compound, empty, side, knownSide, covered: !!covered,
             rise, remainingUnits, prefix: current, destination, placements: destinations, reference: projection.reference_parts,
-            example: projection.example_box, support: projection.offer.support }, [...new Set([...evidence, ...(local.portRefs?.[port] ? [local.portRefs[port]!] : [])])]) } }],
+            example: projection.example_box, support: projection.offer.support,
+            click: projection.offer.point, faceBox: projection.offer.support.bbox, faceColor: port,
+            exampleBox: projection.example_box, referenceBox: compound?.reference.box ?? facetBox(projection.reference_parts),
+            seedBox: seed?.seed, worldBox: projection.world, expectedColoredPixels: compound?.expected_colored_pixels,
+            priorFaceRef: local.portRefs?.[port] }, [...new Set([...evidence, ...(local.portRefs?.[port] ? [local.portRefs[port]!] : [])])]) } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSituationCard: { strategy, need: 'Match the proportions of the separate reference', mode: repeat || knownSide ? 'solving' : 'exploration',
           situation: repeat && local.rise !== null ? `The previous click raised the top by ${local.rise} pixels, with both sides extending upward.` : label,

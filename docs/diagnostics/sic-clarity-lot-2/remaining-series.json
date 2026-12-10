@@ -1,0 +1,586 @@
+{
+  "schema": "sic.clarity-lot-2-remaining.v1",
+  "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "historicalSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "historicalRunId": 48395000648,
+  "scope": "Relecture des reçus F et des revues échantillonnées existantes. Pas une nouvelle relecture complète des 19 parcours, pas de nouveaux scores ou blancs.",
+  "series": [
+    [
+      "AR25",
+      "BP35",
+      "CATL"
+    ],
+    [
+      "CGWL",
+      "COLM",
+      "COMB",
+      "CONN"
+    ],
+    [
+      "CWSE",
+      "DNOI",
+      "LOGI",
+      "M0R0"
+    ],
+    [
+      "MEMO",
+      "RE86",
+      "RECR",
+      "SELE"
+    ],
+    [
+      "SEQN",
+      "SK48",
+      "SNAR",
+      "SS07"
+    ]
+  ],
+  "games": [
+    {
+      "code": "AR25",
+      "blobSha": "6698cae44a0f325f2c231cfcc02b2c7120c67f7a",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 255,
+      "levels": 8,
+      "reason": "target_levels_completed",
+      "counts": [
+        17,
+        11,
+        40,
+        22,
+        28,
+        53,
+        37,
+        47
+      ],
+      "trace": "943997fc739b7cbe9c9361daacf563489df89aebd5ac2ed638de23a1d57a7a90",
+      "missingWhy": 0,
+      "noteF": "1.8 P",
+      "reviewedScopeF": "5/255",
+      "defect": "Le nom de la pièce ou de la ligne de réflexion et la cible requise disparaissent.",
+      "next": "Suivre le rôle effectivement sélectionné à A32/A209 ; produire Why et Check avec ce rôle, son placement et les cellules couvertes.",
+      "status": "historical_receipts_and_notes_read_new_source_review_pending",
+      "priorityActions": [
+        1,
+        4,
+        32,
+        209,
+        255
+      ]
+    },
+    {
+      "code": "BP35",
+      "blobSha": "b3c8bcc5cd41d8bb49f69daa8324e68088f82711",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 397,
+      "levels": 9,
+      "reason": "target_levels_completed",
+      "counts": [
+        16,
+        47,
+        34,
+        19,
+        32,
+        42,
+        46,
+        51,
+        110
+      ],
+      "trace": "2bb8a8821410f494a366540b02717f15aa4324f6038e8440742ed5a748419735",
+      "missingWhy": 0,
+      "noteF": "1.7 P",
+      "reviewedScopeF": "5/397",
+      "defect": "A65 parle de distance de la sortie alors que seule une ouverture plus haute est connue ; scores opaques.",
+      "next": "Retrouver routeBasis et exit dans le producteur de gravité ; distinguer ouverture exploratoire et sortie visible avant toute admission.",
+      "status": "historical_receipts_and_notes_read_new_source_review_pending",
+      "priorityActions": [
+        1,
+        5,
+        65,
+        288,
+        397
+      ]
+    },
+    {
+      "code": "CATL",
+      "blobSha": "389adf5890bd85286c0e1ca0ec2cb5f9738f80b8",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 48,
+      "levels": 6,
+      "reason": "target_levels_completed",
+      "counts": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "trace": "af1f95da9d4c8f1b78b2fd1124321b7dddf89c7e5296a10ccb11a94e49f17bd4",
+      "missingWhy": 0,
+      "noteF": "1.4 P",
+      "reviewedScopeF": "4/48",
+      "defect": "Le consensus des règles remplace le prédicat et les propriétés actuelles qui justifient la couleur.",
+      "next": "Capturer la règle réellement évaluée, ses opérandes et sa valeur sur la séquence ; expliquer la propriété décisive et le compteur attendu.",
+      "status": "historical_receipts_and_notes_read_new_source_review_pending",
+      "priorityActions": [
+        1,
+        2,
+        41,
+        48
+      ]
+    },
+    {
+      "code": "CGWL",
+      "blobSha": "501c6b3c88b30d971136f3e1fbbbc12bdae20489",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 167,
+      "levels": 6,
+      "reason": "target_levels_completed",
+      "counts": [
+        15,
+        16,
+        15,
+        18,
+        61,
+        42
+      ],
+      "trace": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+      "missingWhy": 0,
+      "noteF": "1.9 P",
+      "reviewedScopeF": "3/167",
+      "defect": "La libération finale prépare encore un prochain passage inexistant ; passagers et récepteurs non nommés.",
+      "next": "Séparer dernier dépôt et libération pour une nouvelle prise ; relier couleur, récepteur, porteur vide et garde des paires.",
+      "status": "historical_receipts_and_notes_read_new_source_review_pending",
+      "priorityActions": [
+        1,
+        105,
+        167
+      ]
+    },
+    {
+      "code": "COLM",
+      "blobSha": "12a84a3f120d23e2dc77319fe086755b87d2c3ab",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 103,
+      "levels": 6,
+      "reason": "target_levels_completed",
+      "counts": [
+        17,
+        17,
+        20,
+        23,
+        10,
+        16
+      ],
+      "trace": "96fa4f9de4fa3bdd962b528ee2cd5b87cb45f32b373cc4545c3aa208986102db",
+      "missingWhy": 0,
+      "noteF": "1.6 P",
+      "reviewedScopeF": "3/103",
+      "defect": "Décimales de recherche opaques ; pièce réellement déplacée pendant la préparation non expliquée.",
+      "next": "Nommer colonne/groupe et le premier retour incompatible A42 ; relier cette différence à la révision suivante.",
+      "status": "historical_receipts_and_notes_read_new_source_review_pending",
+      "priorityActions": [
+        1,
+        42,
+        103
+      ]
+    },
+    {
+      "code": "COMB",
+      "blobSha": "49536d23c48f77d750cbe61874f36886ede6c7f6",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 90,
+      "levels": 6,
+      "reason": "target_levels_completed",
+      "counts": [
+        8,
+        7,
+        11,
+        15,
+        23,
+        26
+      ],
+      "trace": "80c6811d4aa24dc191d81b44e45949e23dea345b57f40eb5d3ff846703cad585",
+      "missingWhy": 0,
+      "noteF": "2.5 P",
+      "reviewedScopeF": "3/90",
+      "defect": "A90 confond 27 cartes totales et cartes non visitées ; ne nomme plus commande ni valeurs 3→1.",
+      "next": "Exprimer 26/27 visitées et une restante, puis le contrôle et le changement de valeur nécessaires ; conserver autres réglages dans Check.",
+      "status": "historical_receipts_and_notes_read_new_source_review_pending",
+      "priorityActions": [
+        1,
+        5,
+        90
+      ]
+    },
+    {
+      "code": "CONN",
+      "blobSha": "3ba16171bf55f953af9a72313ce9e3ca8ec460b8",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 66,
+      "levels": 6,
+      "reason": "target_levels_completed",
+      "counts": [
+        29,
+        5,
+        10,
+        4,
+        9,
+        9
+      ],
+      "trace": "8e8cf2b2c5d6f9dc7036537baaadefd931ba012d7f41d0fd069bf3ac2f17252e",
+      "missingWhy": 0,
+      "noteF": "2.9 P",
+      "reviewedScopeF": "3/66",
+      "defect": "La raison finale perd couleur et mécanisme de chute en colonne 6.",
+      "next": "Rattacher la pièce qui tombe à la cellule libre de la ligne de quatre ; contrôler la ligne dans l'animation avant changement de niveau.",
+      "status": "historical_receipts_and_notes_read_new_source_review_pending",
+      "priorityActions": [
+        1,
+        30,
+        66
+      ]
+    },
+    {
+      "code": "CWSE",
+      "blobSha": "54006e567a3b28d562031d45b35ac1058e6497f8",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 195,
+      "levels": 6,
+      "reason": "target_levels_completed",
+      "counts": [
+        4,
+        5,
+        40,
+        31,
+        36,
+        79
+      ],
+      "trace": "6c91655b9494547ad9303fcb7e0199842229e8d173816885f4ad25bef53f4682",
+      "missingWhy": 0,
+      "noteF": "1.7 P",
+      "reviewedScopeF": "3/195",
+      "defect": "Couleurs omises ; contrefactuel de huit récepteurs ambigu alors qu'un seul reste à corriger.",
+      "next": "Distinguer total des récepteurs et désaccord local, orientation du faisceau et maintien de la case.",
+      "status": "historical_receipts_and_notes_read_new_source_review_pending",
+      "priorityActions": [
+        1,
+        4,
+        195
+      ]
+    },
+    {
+      "code": "DNOI",
+      "blobSha": "1ffe09cebc0feb9b7ee479db5403953e1082cc2f",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 59,
+      "levels": 6,
+      "reason": "target_levels_completed",
+      "counts": [
+        3,
+        6,
+        8,
+        12,
+        18,
+        12
+      ],
+      "trace": "2dfa31a94e2f96e98a18a2c7434ce9c5eb308fd3cf0ff4174bf5f5365d1b0393",
+      "missingWhy": 0,
+      "noteF": "1.6 P",
+      "reviewedScopeF": "3/59",
+      "defect": "Positions source/cible omises ; grammaire agree/differ incorrecte.",
+      "next": "Capturer les cellules correspondantes visibles ; proposer correction grammaticale commune avec tests agree on/differ from ; Check couleur/restant inchangé.",
+      "status": "historical_receipts_and_notes_read_new_source_review_pending",
+      "priorityActions": [
+        1,
+        12,
+        59
+      ]
+    },
+    {
+      "code": "LOGI",
+      "blobSha": "8ca035fad8cc6c9dc5e45474d4305ef125ffd2a6",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 30,
+      "levels": 6,
+      "reason": "target_levels_completed",
+      "counts": [
+        2,
+        2,
+        3,
+        9,
+        5,
+        9
+      ],
+      "trace": "b3c796ba0d1d3c7a9659ee41229cdc7ec884885648bbc94d30b63c228f4cda3d",
+      "missingWhy": 0,
+      "noteF": "2.0 P",
+      "reviewedScopeF": "3/30",
+      "defect": "Contrôle et signaux non repérés ; réglage intermédiaire confondu avec réglage visé.",
+      "next": "Exposer le clic courant, les trois clics restants à A14 et la comparaison ajustée sans ambiguïté sur le candidat de meilleur score.",
+      "status": "historical_receipts_and_notes_read_new_source_review_pending",
+      "priorityActions": [
+        1,
+        14,
+        30
+      ]
+    },
+    {
+      "code": "M0R0",
+      "blobSha": "b8ac9006b5284d182c548f978e7f4343f5a7b0df",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 210,
+      "levels": 6,
+      "reason": "target_levels_completed",
+      "counts": [
+        19,
+        27,
+        57,
+        11,
+        49,
+        47
+      ],
+      "trace": "d52f4f1d457c15cef26f2e207f68d5aa33b6df93ca2d756f9a095580200dfa53",
+      "missingWhy": 0,
+      "noteF": "1.8 P",
+      "reviewedScopeF": "3/210",
+      "defect": "A210 décrit une plaque et un passage alors que l'héritage décrit un obstacle stationnaire.",
+      "next": "Retrouver la cause de maintien réellement consommée ; séparer obstacle, plaque et fermeture évitable avec contre-exemple.",
+      "status": "historical_receipts_and_notes_read_new_source_review_pending",
+      "priorityActions": [
+        1,
+        125,
+        210
+      ]
+    },
+    {
+      "code": "MEMO",
+      "blobSha": "04a3401a580cfcf1a6cb661ca18a295ea2a03dce",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 60,
+      "levels": 6,
+      "reason": "target_levels_completed",
+      "counts": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "trace": "07bdf38a8695e76c7c529246c227239f9bd089dfe53b732945fe94f8823d4968",
+      "missingWhy": 0,
+      "noteF": "1.7 P",
+      "reviewedScopeF": "3/60",
+      "defect": "La figure laissée non cliquée au tableau précédent devient seulement «other piece».",
+      "next": "Conserver relation unchosen/previous board, transformations autorisées et segment de progrès attendu.",
+      "status": "historical_receipts_and_notes_read_new_source_review_pending",
+      "priorityActions": [
+        1,
+        44,
+        60
+      ]
+    },
+    {
+      "code": "RE86",
+      "blobSha": "ec349b35e5ea80dec409e5381c29a9d22284297d",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 561,
+      "levels": 8,
+      "reason": "target_levels_completed",
+      "counts": [
+        26,
+        47,
+        61,
+        52,
+        76,
+        46,
+        98,
+        155
+      ],
+      "trace": "84051177248408ec33e9ec8107c0a602f3edc80c418aeed0548ea4849b080963",
+      "missingWhy": 0,
+      "noteF": "1.8 P",
+      "reviewedScopeF": "3/561",
+      "defect": "Contact intermédiaire vert→cyan et marqueurs finaux insuffisamment repérés.",
+      "next": "Montrer la source de cyan avant jaune et le maintien des autres pièces, avec positions/contour dans Check.",
+      "status": "historical_receipts_and_notes_read_new_source_review_pending",
+      "priorityActions": [
+        1,
+        489,
+        561
+      ]
+    },
+    {
+      "code": "RECR",
+      "blobSha": "2f2d3e2857c348005177fff60f02ccdf58cd0107",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 134,
+      "levels": 6,
+      "reason": "target_levels_completed",
+      "counts": [
+        3,
+        29,
+        31,
+        11,
+        15,
+        45
+      ],
+      "trace": "4be4de76c6c24bedf078832d5615149b4a0558ee6783abaa817c8b349eaf6b04",
+      "missingWhy": 0,
+      "noteF": "2.4 P",
+      "reviewedScopeF": "3/134",
+      "defect": "Survivants de l'étape suivante confondus avec survivants finaux ; ordre et couleurs perdus.",
+      "next": "Nommer les deux fronts, la relation de légende utilisée, puis ordre attendu et renfort à la bonne étape.",
+      "status": "historical_receipts_and_notes_read_new_source_review_pending",
+      "priorityActions": [
+        1,
+        56,
+        134
+      ]
+    },
+    {
+      "code": "SELE",
+      "blobSha": "860b2bcb261e631408ced5745802c5bdda36a37b",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 117,
+      "levels": 6,
+      "reason": "target_levels_completed",
+      "counts": [
+        36,
+        11,
+        23,
+        12,
+        14,
+        21
+      ],
+      "trace": "6aff4e85b7cebed8180d46dd14bdb1ce481d4afc3887f83b37e8435787f69022",
+      "missingWhy": 0,
+      "noteF": "2.5 P",
+      "reviewedScopeF": "2/117",
+      "defect": "Les cinq relais préparés et le trajet du signal disparaissent du retour final.",
+      "next": "Relier chaque orientation au trajet retenu et vérifier le récepteur dans la même animation.",
+      "status": "historical_receipts_and_notes_read_new_source_review_pending",
+      "priorityActions": [
+        12,
+        117
+      ]
+    },
+    {
+      "code": "SEQN",
+      "blobSha": "125e228f5c99bb9c14cd8bf81b45252db152a683",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 46,
+      "levels": 6,
+      "reason": "target_levels_completed",
+      "counts": [
+        4,
+        7,
+        7,
+        9,
+        10,
+        9
+      ],
+      "trace": "01c45fc26789501146653109c428564964299ce525dbf0e0e36c9f68eedf838e",
+      "missingWhy": 0,
+      "noteF": "2.2 P",
+      "reviewedScopeF": "2/46",
+      "defect": "Le symbole et les lignes qui avancent ou redémarrent ne sont plus identifiés.",
+      "next": "Nommer la commande mesurée, les rangées en accord et celle dont le préfixe peut être perdu ; vérifier les compteurs séparément.",
+      "status": "historical_receipts_and_notes_read_new_source_review_pending",
+      "priorityActions": [
+        22,
+        46
+      ]
+    },
+    {
+      "code": "SK48",
+      "blobSha": "fe0902662c95b7f790195463dd3bcccd08b83c16",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 348,
+      "levels": 8,
+      "reason": "target_levels_completed",
+      "counts": [
+        19,
+        39,
+        33,
+        33,
+        33,
+        69,
+        80,
+        42
+      ],
+      "trace": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
+      "missingWhy": 0,
+      "noteF": "1.8 P",
+      "reviewedScopeF": "3/348",
+      "defect": "Longueur du suffixe réel et simulation sans le geste sont confondues.",
+      "next": "Séparer extension immédiate, prochain contact et contrefactuel ; identifier base/pointe/support et ordre simultané.",
+      "status": "historical_receipts_and_notes_read_new_source_review_pending",
+      "priorityActions": [
+        1,
+        43,
+        348
+      ]
+    },
+    {
+      "code": "SNAR",
+      "blobSha": "41e6b389b618cc13de8fa06e1b320e3613b04258",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 163,
+      "levels": 6,
+      "reason": "target_levels_completed",
+      "counts": [
+        16,
+        24,
+        23,
+        36,
+        35,
+        29
+      ],
+      "trace": "40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b",
+      "missingWhy": 0,
+      "noteF": "2.0 P",
+      "reviewedScopeF": "3/163",
+      "defect": "Le dernier pas cache l'arrivée immédiate à la sortie connue sous le coût du trajet.",
+      "next": "Mener A163 avec la case d'arrivée connue, puis borner l'incertitude aux autres cases ; contrôler pulsation et carte révélée.",
+      "status": "historical_receipts_and_notes_read_new_source_review_pending",
+      "priorityActions": [
+        1,
+        159,
+        163
+      ]
+    },
+    {
+      "code": "SS07",
+      "blobSha": "4eeed9dcce4ca9b695e72216395308b558bffd8f",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "actions": 549,
+      "levels": 8,
+      "reason": "target_levels_completed",
+      "counts": [
+        54,
+        59,
+        28,
+        73,
+        69,
+        45,
+        87,
+        134
+      ],
+      "trace": "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69",
+      "missingWhy": 0,
+      "noteF": "3.0 P",
+      "reviewedScopeF": "3/549",
+      "defect": "A221 répète le but global mais masque la pièce diagonale et la réflexion immédiate.",
+      "next": "Nommer le repère diagonal, pièce verte et effet sur passage ; confirmer deux destinations dans une même image finale.",
+      "status": "historical_receipts_and_notes_read_new_source_review_pending",
+      "priorityActions": [
+        1,
+        221,
+        549
+      ]
+    }
+  ]
+}

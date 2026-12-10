@@ -1,0 +1,2449 @@
+{
+  "schema": "sic.clarity-lot-2.action-field-review.v1",
+  "game": "SK48",
+  "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+  "sourceBranch": "codex/sic-clarity-lot-2",
+  "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "native": {
+    "runId": 48487009279,
+    "jobId": 148948287316,
+    "artifactId": 16374130584,
+    "artifactDigest": "1e96b406a0e73f671c03045e3f517ca878cbd78105c714409e3e25e29709e954",
+    "receipt": {
+      "code": "SK48",
+      "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+      "status": "verified",
+      "problems": [],
+      "levels": 8,
+      "actions": 348,
+      "commandsByLevel": [
+        19,
+        39,
+        33,
+        33,
+        33,
+        69,
+        80,
+        42
+      ],
+      "trace": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
+      "baselineTrace": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
+      "sameFTrace": true,
+      "audit": {
+        "actions": 348,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 348,
+        "qualified": 0,
+        "gaps": 348,
+        "operations": 348,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 348,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 19,
+            "timeline": 19,
+            "completedAt": 19
+          },
+          {
+            "level": 2,
+            "actions": 39,
+            "timeline": 39,
+            "completedAt": 58
+          },
+          {
+            "level": 3,
+            "actions": 33,
+            "timeline": 33,
+            "completedAt": 91
+          },
+          {
+            "level": 4,
+            "actions": 33,
+            "timeline": 33,
+            "completedAt": 124
+          },
+          {
+            "level": 5,
+            "actions": 33,
+            "timeline": 33,
+            "completedAt": 157
+          },
+          {
+            "level": 6,
+            "actions": 69,
+            "timeline": 69,
+            "completedAt": 226
+          },
+          {
+            "level": 7,
+            "actions": 80,
+            "timeline": 80,
+            "completedAt": 306
+          },
+          {
+            "level": 8,
+            "actions": 42,
+            "timeline": 42,
+            "completedAt": 348
+          }
+        ]
+      },
+      "wallMs": 73059,
+      "series": [
+        8,
+        7,
+        16,
+        16,
+        6,
+        16,
+        16,
+        16,
+        11,
+        16,
+        16,
+        2,
+        4,
+        16,
+        16,
+        16,
+        12,
+        2,
+        5,
+        16,
+        9,
+        16,
+        16,
+        13,
+        5,
+        16,
+        16
+      ],
+      "baselineSeries": [
+        8,
+        7,
+        16,
+        16,
+        6,
+        16,
+        16,
+        16,
+        11,
+        16,
+        16,
+        2,
+        4,
+        16,
+        16,
+        16,
+        12,
+        2,
+        5,
+        16,
+        9,
+        16,
+        16,
+        13,
+        5,
+        16,
+        16
+      ]
+    },
+    "fullyRerunFromLevelOneByRoot": true,
+    "reviewOnlyNoReplay": true
+  },
+  "sourcesRead": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-producer-review.md",
+      "ref": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+      "blob": "96645ec0fcdc39d672828f78fb4bb196a1546747",
+      "note": "F notes/receipt anchors summarized here: source4f9d, A1/A5/A43/A307/A348. Historical1.8 unchanged."
+    },
+    {
+      "path": "src/sic/choice-ordered-contact-rationale.ts",
+      "ref": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+      "blob": "aa3546e5f3f058b861f830c1a7598a6d1129ecc0"
+    },
+    {
+      "path": "src/sic/ordered-contact.ts",
+      "ref": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+      "blob": "6ed4d1b38fc348cf72acb9832b36fb7bab18f0cd",
+      "note": "Base source reviewed by producer author; current focused follow-up assigned to r11l."
+    },
+    {
+      "path": "src/sic/ordered-contact.ts",
+      "ref": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+      "blob": "04e26e55e96b3ed78a2497bda169e0e93dbe52bd",
+      "scope": "Targeted display, prefix, guide, crossedOutcome, after and acquisition branches."
+    },
+    {
+      "path": "src/sic/test-prepared-effects.ts",
+      "ref": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+      "blob": "f0e9da9f4490e1a4760d3ddbbf96918076e35201",
+      "scope": "A92–97 shared producer; preview witness, peers, terminal and return text."
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/explainability-rubric.md",
+      "blob": "66cab3708f9a0d1b17eeb8a39517089c6029d61b"
+    }
+  ],
+  "fieldReview": {
+    "scope": "Every same-action native vs inherited Why, Check and Observed in chronological order. Textual alternatives are exclusive, not concatenated. Repeated exact clause forms normalized only to reuse the wording comparison; changing values and facts reviewed on every action.",
+    "levels": 8,
+    "actions": 348,
+    "fields": 1044,
+    "observedAlternatives": 1025,
+    "reviewerSegments": [
+      {
+        "reviewer": "catr",
+        "actions": [
+          1,
+          71
+        ],
+        "fields": 213,
+        "checkpoint": "42de41e46a7e168e0e4cbea7b649bc11f023e45b",
+        "amendedBy": "upst",
+        "amendedCheckAfterNewVisualInspection": [
+          12,
+          13,
+          43,
+          53
+        ]
+      },
+      {
+        "reviewer": "upst",
+        "actions": [
+          72,
+          348
+        ],
+        "fields": 831,
+        "wordingPatterns": 358,
+        "normalization": "Numeric literals only. Distinct field and inherited/composed retained.",
+        "checkHeldAfterAdditionalInspection": [
+          261,
+          311
+        ]
+      }
+    ],
+    "validatedSourceFactsAndProofRows": 348,
+    "knownEvidenceMismatch": 0,
+    "allQualifiedTriplets": 0,
+    "allTextPassTriplets": 0,
+    "fieldCounts": {
+      "Why": {
+        "retain_prewritten": 293,
+        "text_pass_pending_visual_and_common_admission": 55
+      },
+      "Check": {
+        "retain_prewritten": 45,
+        "text_pass_pending_visual_and_common_admission": 303
+      },
+      "Observed": {
+        "retain_prewritten": 347,
+        "text_pass_pending_visual_and_common_admission": 1
+      }
+    },
+    "entriesByLevel": [
+      {
+        "level": 1,
+        "range": [
+          1,
+          19
+        ],
+        "actions": 19,
+        "fields": 57,
+        "review": "sk48-field-review-a738-L1.json",
+        "counts": {
+          "Why": 7,
+          "Check": 11,
+          "Observed": 0
+        }
+      },
+      {
+        "level": 2,
+        "range": [
+          20,
+          58
+        ],
+        "actions": 39,
+        "fields": 117,
+        "review": "sk48-field-review-a738-L2.json",
+        "counts": {
+          "Why": 15,
+          "Check": 36,
+          "Observed": 0
+        }
+      },
+      {
+        "level": 3,
+        "range": [
+          59,
+          91
+        ],
+        "actions": 33,
+        "fields": 99,
+        "review": "sk48-field-review-a738-L3.json",
+        "counts": {
+          "Why": 0,
+          "Check": 33,
+          "Observed": 0
+        }
+      },
+      {
+        "level": 4,
+        "range": [
+          92,
+          124
+        ],
+        "actions": 33,
+        "fields": 99,
+        "review": "sk48-field-review-a738-L4.json",
+        "counts": {
+          "Why": 0,
+          "Check": 1,
+          "Observed": 1
+        }
+      },
+      {
+        "level": 5,
+        "range": [
+          125,
+          157
+        ],
+        "actions": 33,
+        "fields": 99,
+        "review": "sk48-field-review-a738-L5.json",
+        "counts": {
+          "Why": 0,
+          "Check": 33,
+          "Observed": 0
+        }
+      },
+      {
+        "level": 6,
+        "range": [
+          158,
+          226
+        ],
+        "actions": 69,
+        "fields": 207,
+        "review": "sk48-field-review-a738-L6.json",
+        "counts": {
+          "Why": 15,
+          "Check": 69,
+          "Observed": 0
+        }
+      },
+      {
+        "level": 7,
+        "range": [
+          227,
+          306
+        ],
+        "actions": 80,
+        "fields": 240,
+        "review": "sk48-field-review-a738-L7.json",
+        "counts": {
+          "Why": 13,
+          "Check": 79,
+          "Observed": 0
+        }
+      },
+      {
+        "level": 8,
+        "range": [
+          307,
+          348
+        ],
+        "actions": 42,
+        "fields": 126,
+        "review": "sk48-field-review-a738-L8.json",
+        "counts": {
+          "Why": 5,
+          "Check": 41,
+          "Observed": 0
+        }
+      }
+    ],
+    "policy": {
+      "nativeSourceOnly": true,
+      "sharedProducersUnchanged": true,
+      "noGameRoutingAdded": true,
+      "noStrategyChange": true,
+      "noRegistryChange": true,
+      "noReplayDuringReview": true,
+      "whiteMeaning": "Proposition de champ plus clair, fidèle et traçable dans ce périmètre ; l’admission commune et la présentation restent à intégrer. Aucun statut natif qualifié n’est modifié.",
+      "orangeMeaning": "Conserver le texte hérité ; une erreur ou ambiguïté de l’hérité reste explicitement signalée et ne devient pas une preuve.",
+      "ObservedAlternatives": "Examined individually as exclusive alternatives; never concatenated as native Playground text.",
+      "checkPrediction": "A faithful Check remains an expectation to test; an eventual contradiction does not retroactively invalidate its prior wording.",
+      "sourceF": "Trace and committed prefixes equal F exactly. Inherited/composed comparison is on the same a738 action; no historic F grade is recomputed."
+    }
+  },
+  "reviewCoverage": {
+    "mechanical": {
+      "numerator": 71,
+      "denominator": 73,
+      "score": 4.9,
+      "scope": "Mechanical candidate presence only; not semantic admission."
+    },
+    "mechanicalMoments": [
+      {
+        "id": "SK48:L1:action:1",
+        "level": 1,
+        "sequence": 1,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L1:action:5",
+        "level": 1,
+        "sequence": 5,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L1:action:8",
+        "level": 1,
+        "sequence": 8,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L1:action:11",
+        "level": 1,
+        "sequence": 11,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L1:action:12",
+        "level": 1,
+        "sequence": 12,
+        "kind": "action",
+        "reasons": [
+          "adverse_return"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L1:action:13",
+        "level": 1,
+        "sequence": 13,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L1:action:14",
+        "level": 1,
+        "sequence": 14,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L1:action:16",
+        "level": 1,
+        "sequence": 16,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L1:action:18",
+        "level": 1,
+        "sequence": 18,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L2:action:20",
+        "level": 2,
+        "sequence": 20,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L2:action:22",
+        "level": 2,
+        "sequence": 22,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L2:action:32",
+        "level": 2,
+        "sequence": 32,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L2:action:33",
+        "level": 2,
+        "sequence": 33,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L2:action:35",
+        "level": 2,
+        "sequence": 35,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L2:action:51",
+        "level": 2,
+        "sequence": 51,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L2:action:52",
+        "level": 2,
+        "sequence": 52,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "adverse_return"
+        ],
+        "hasDynamicTriplet": false,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L2:action:57",
+        "level": 2,
+        "sequence": 57,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L3:action:59",
+        "level": 3,
+        "sequence": 59,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L3:action:63",
+        "level": 3,
+        "sequence": 63,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L3:action:65",
+        "level": 3,
+        "sequence": 65,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L3:action:66",
+        "level": 3,
+        "sequence": 66,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L3:action:68",
+        "level": 3,
+        "sequence": 68,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L3:action:74",
+        "level": 3,
+        "sequence": 74,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L4:action:92",
+        "level": 4,
+        "sequence": 92,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L4:action:93",
+        "level": 4,
+        "sequence": 93,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": false,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L4:action:98",
+        "level": 4,
+        "sequence": 98,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L4:action:99",
+        "level": 4,
+        "sequence": 99,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L4:action:108",
+        "level": 4,
+        "sequence": 108,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L4:action:112",
+        "level": 4,
+        "sequence": 112,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L4:action:113",
+        "level": 4,
+        "sequence": 113,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L4:action:121",
+        "level": 4,
+        "sequence": 121,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L4:action:122",
+        "level": 4,
+        "sequence": 122,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L5:action:125",
+        "level": 5,
+        "sequence": 125,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L5:action:126",
+        "level": 5,
+        "sequence": 126,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L5:action:129",
+        "level": 5,
+        "sequence": 129,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L5:action:134",
+        "level": 5,
+        "sequence": 134,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L5:action:136",
+        "level": 5,
+        "sequence": 136,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L5:action:137",
+        "level": 5,
+        "sequence": 137,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L5:action:146",
+        "level": 5,
+        "sequence": 146,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L5:action:151",
+        "level": 5,
+        "sequence": 151,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L5:action:156",
+        "level": 5,
+        "sequence": 156,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L6:action:158",
+        "level": 6,
+        "sequence": 158,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L6:action:159",
+        "level": 6,
+        "sequence": 159,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L6:action:161",
+        "level": 6,
+        "sequence": 161,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L6:action:162",
+        "level": 6,
+        "sequence": 162,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L6:action:163",
+        "level": 6,
+        "sequence": 163,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L6:action:166",
+        "level": 6,
+        "sequence": 166,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L6:action:167",
+        "level": 6,
+        "sequence": 167,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L6:action:170",
+        "level": 6,
+        "sequence": 170,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L6:action:173",
+        "level": 6,
+        "sequence": 173,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L6:action:174",
+        "level": 6,
+        "sequence": 174,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L6:action:177",
+        "level": 6,
+        "sequence": 177,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L6:action:180",
+        "level": 6,
+        "sequence": 180,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L6:action:187",
+        "level": 6,
+        "sequence": 187,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L6:action:212",
+        "level": 6,
+        "sequence": 212,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L6:action:220",
+        "level": 6,
+        "sequence": 220,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L6:action:225",
+        "level": 6,
+        "sequence": 225,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L7:action:252",
+        "level": 7,
+        "sequence": 252,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L7:action:255",
+        "level": 7,
+        "sequence": 255,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L7:action:261",
+        "level": 7,
+        "sequence": 261,
+        "kind": "action",
+        "reasons": [
+          "adverse_return"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L7:action:285",
+        "level": 7,
+        "sequence": 285,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L8:action:314",
+        "level": 8,
+        "sequence": 314,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L8:action:345",
+        "level": 8,
+        "sequence": 345,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L8:action:348",
+        "level": 8,
+        "sequence": 348,
+        "kind": "action",
+        "reasons": [
+          "first_observed_decision_variant",
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L1:action:19",
+        "level": 1,
+        "sequence": 19,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L2:action:58",
+        "level": 2,
+        "sequence": 58,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L3:action:91",
+        "level": 3,
+        "sequence": 91,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L4:action:124",
+        "level": 4,
+        "sequence": 124,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L5:action:157",
+        "level": 5,
+        "sequence": 157,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L6:action:226",
+        "level": 6,
+        "sequence": 226,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L7:action:227",
+        "level": 7,
+        "sequence": 227,
+        "kind": "action",
+        "reasons": [
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L7:action:306",
+        "level": 7,
+        "sequence": 306,
+        "kind": "action",
+        "reasons": [
+          "level_completion"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      },
+      {
+        "id": "SK48:L8:action:307",
+        "level": 8,
+        "sequence": 307,
+        "kind": "action",
+        "reasons": [
+          "level_entry"
+        ],
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true,
+        "allChannelsQualified": false
+      }
+    ],
+    "reviewerAdded": [
+      {
+        "sequence": 4,
+        "level": 1,
+        "reason": "Le dernier essai non mesuré prépare le passage au modèle de déplacement.",
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true
+      },
+      {
+        "sequence": 43,
+        "level": 2,
+        "reason": "Le même geste déplace trois pièces maintenant, prépare un contact dans deux commandes, appartient à une route de 14 commandes et possède un témoin d’omission de 13 commandes.",
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true
+      },
+      {
+        "sequence": 53,
+        "level": 2,
+        "reason": "Retour au contact après le rejet de la route de transport à A52 ; le changement de famille seul ne donne pas la cause.",
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true
+      },
+      {
+        "sequence": 96,
+        "level": 4,
+        "reason": "Le premier retour stabilisé sans changement pour une hypothèse de contact terminal doit rester un résultat d’essai borné.",
+        "hasDynamicTriplet": false,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true
+      },
+      {
+        "sequence": 97,
+        "level": 4,
+        "reason": "Nouvel acteur/marqueur testé sur le même plateau inchangé ; la répétition textuelle cache le changement de candidat.",
+        "hasDynamicTriplet": false,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true
+      },
+      {
+        "sequence": 262,
+        "level": 7,
+        "reason": "Premier plan après la limite des cubes restés dans les rails, acquise à A261.",
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true
+      },
+      {
+        "sequence": 269,
+        "level": 7,
+        "reason": "Le support horizontal déplace aussi une pièce rouge associée à l’autre ordre ; distinguer le déplacement courant du contact futur.",
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true
+      },
+      {
+        "sequence": 309,
+        "level": 8,
+        "reason": "La sélection du support vertical du nouveau niveau reste à éprouver malgré l’expérience d’un niveau précédent.",
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true
+      },
+      {
+        "sequence": 311,
+        "level": 8,
+        "reason": "Premier retour marqué railsChanged, avec projection de position néanmoins confirmée.",
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true
+      },
+      {
+        "sequence": 312,
+        "level": 8,
+        "reason": "Prochain segment contrôlé contre les connexions acquises ; distinguer l’origine du préfixe du plateau immédiatement précédent.",
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true
+      },
+      {
+        "sequence": 322,
+        "level": 8,
+        "reason": "Une sélection seule reçoit encore railsChanged : borner le signal au modèle d’origine du préfixe, sans inventer un nouveau mouvement de rails.",
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true
+      },
+      {
+        "sequence": 337,
+        "level": 8,
+        "reason": "Le déplacement du vertical achève l’ordre horizontal tandis que l’ordre vertical n’a encore qu’une correspondance sur deux.",
+        "hasDynamicTriplet": true,
+        "sourceChoiceRetained": true,
+        "priorEvidenceLinked": true
+      }
+    ],
+    "denominator": 85,
+    "numerator": 81,
+    "score": 4.8,
+    "variants": 62,
+    "missingTripletAmongDecisiveMoments": [
+      52,
+      93,
+      96,
+      97
+    ],
+    "missingCheckAllActions": [
+      52,
+      93,
+      94,
+      95,
+      96,
+      97
+    ],
+    "semanticAdmissionChanged": false
+  },
+  "visualCoverage": {
+    "actions": [
+      1,
+      4,
+      5,
+      11,
+      12,
+      13,
+      19,
+      43,
+      52,
+      53,
+      58,
+      91,
+      92,
+      97,
+      98,
+      124,
+      157,
+      158,
+      161,
+      226,
+      255,
+      261,
+      262,
+      306,
+      307,
+      311,
+      312,
+      322,
+      348
+    ],
+    "fullBoardsAndRetainedProofPairs": 29,
+    "framesInspected": 86,
+    "animations": {
+      "12": 2,
+      "19": 39,
+      "261": 2,
+      "307": 2,
+      "311": 2,
+      "322": 1,
+      "348": 38
+    },
+    "export": {
+      "runId": 48489912881,
+      "jobId": 148957994007,
+      "contactActions": 20,
+      "animations": 79,
+      "noReplay": true
+    },
+    "localSupplement": {
+      "nativeReplayPerformed": false,
+      "recompose": false,
+      "validatedActionFramePairs": 348,
+      "script": "scripts/sic-clarity-lot-2-export-evidence.py",
+      "scriptSha256": "de9b2e2e0aabd71131b5ab8bfee64d53da89fc76ba1c7b563d1bf9abf589b0d4",
+      "actionAnchors": [
+        12,
+        13,
+        53,
+        98,
+        261,
+        262,
+        311,
+        312,
+        322
+      ],
+      "frames": [
+        12,
+        261,
+        311,
+        322
+      ],
+      "artifactId": 16374130584
+    },
+    "observations": {
+      "1": "Catr : déplacement visible sur plateau complet ; crop 6×6 resté à la base ancienne.",
+      "4": "Catr : mouvement visible sur plateau complet ; le crop étroit n’englobe pas la nouvelle base/pointe.",
+      "5": "Catr : projection identifiable sur plateau complet, mais le crop reste centré sur l’origine du préfixe.",
+      "11": "Catr : les deux crops ne montrent que le guide gris ; le plateau complet montre le support déplacé.",
+      "12": "Down déplace le support et la chaîne rouge/bleue/verte ensemble ; les deux frames le montrent. Le crop est gris et ne montre pas la contradiction de la projection.",
+      "13": "Le nouveau Left raccourcit le support et déplace la pièce rouge, tandis que bleu/vert restent dans la colonne antérieure ; crop de base inchangé, insuffisant pour le contact.",
+      "19": "Frames 0–2 : la pièce bleue rejoint la ligne rouge/verte, dans l’ordre de référence. Flash blanc à partir de F3. F38 est le nouveau niveau, pas la preuve de l’ordre ancien.",
+      "43": "Le plateau complet montre la pointe et les trois pièces déplacées ; le crop gris reste à une ancienne base et n’aide pas à distinguer l’effet actuel du contact ultérieur.",
+      "52": "La route de transport contredite est observable sur les plateaux complets ; le crop de la pièce ancienne ne montre pas la destination attendue après le geste.",
+      "53": "Up déplace le support et les pièces retenues vers le haut ; le crop magenta avant devient un guide gris après, sans montrer la nouvelle pointe. Le motif du retour au modèle de contact reste absent.",
+      "58": "La preuve de fin conserve l’arrangement du niveau 2 ; le retour public affiche ensuite le niveau 3.",
+      "91": "La preuve de fin conserve l’arrangement du niveau 3 avec son guide ; le retour public passe au niveau 4.",
+      "92": "Le support et les pièces attachées montent. La pièce suivie couvre la position indiquée. Le fait preview.peers=[] interdit de restaurer l’immobilité de pairs non capturés depuis l’hérité.",
+      "97": "Le plateau final reste identique ; il ne prouve pas la réussite de l’hypothèse terminale. Le nouveau candidat acteur/marqueur est distinct d’A96.",
+      "98": "Left déplace le groupe de pièces avec le support horizontal après les essais communs infructueux. Le crop de base ne situe pas les deux guides récepteurs.",
+      "124": "La pièce orange rejoint le guide droit sous la rouge ; le guide gauche porte bleu puis vert. Les deux ordres récepteurs sont atteints malgré le compteur mobile 0/4 du texte.",
+      "157": "La preuve de fin conserve l’ordre de copies interchangeables ; le retour public affiche le niveau à deux supports. Ne pas confondre la nouvelle scène et le résultat ancien.",
+      "158": "Seul le support horizontal répond à Up ; le support vertical reste fixe. Le crop élargi et les plateaux complets montrent les deux géométries.",
+      "161": "Le clic inverse les marques des deux supports ; les pièces restent fixes. Le crop de clic montre le changement local et les plateaux complets montrent les deux sélections.",
+      "226": "Les ordres bleu/bleu/bleu et rouge/rouge/rouge sont visibles simultanément dans la preuve de fin ; le retour public montre le niveau suivant.",
+      "255": "La pointe horizontale recule et laisse la pièce bleue en place au-delà de sa portée. La correspondance passe de 1 à 0 sans déplacement de cette pièce ; l’ordre vertical reste complet.",
+      "261": "La pointe verticale se rétracte, mais les trois cubes restent dans leurs positions à l’intérieur des rails. Les deux frames confirment la limite ; le crop isolé blanc→rouge n’explique pas l’échec.",
+      "262": "Le clic sélectionne le support horizontal ; pièces et supports restent en place. L’image ne suffit pas à expliquer que le plan respecte maintenant innerStockOnly.",
+      "306": "La dernière extension inclut la dernière pièce bleue ; les ordres bleu/vert/bleu et rouge/vert/rouge sont simultanément visibles. Le retour public est ensuite le niveau 8.",
+      "307": "Les deux frames montrent Up déplacer seulement le support horizontal ; la base/pointe verticale et les pièces restent fixes. L’identité active est désormais acquise.",
+      "311": "Le support vertical se translate à droite ; les pièces restent fixes. Les deux frames montrent le mouvement. Le crop est gris et ne situe pas la nouvelle base.",
+      "312": "La pointe verticale s’allonge vers le bas. Le crop montre le nouveau segment, mais le signal railsChanged garde la comparaison au début du préfixe.",
+      "322": "Le seul clic échange les deux marques de sélection ; aucune pièce ni géométrie de rail ne bouge dans le retour. railsChanged n’est donc pas une nouvelle modification matérielle de ce geste.",
+      "348": "Frames 0–2 : Up transporte bleu/vert/orange vers la ligne horizontale ; orange rejoint l’extrémité verticale sous rouge. Les deux ordres sont présents dans F2. Les flashes blancs suivent. Le retour officiel WIN/8 niveaux est une preuve distincte de cette configuration physique."
+    },
+    "figures": [
+      {
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "file": "SK48-A1-11.png",
+        "columns": [
+          "B:publicBefore",
+          "R:publicAfter",
+          "P:proofBefore",
+          "Q:proofAfter"
+        ],
+        "actions": [
+          {
+            "sequence": 1,
+            "level": 1,
+            "afterLevel": 1,
+            "proofLabel": "Controlled root",
+            "proofPresent": true,
+            "animationFrames": 2
+          },
+          {
+            "sequence": 4,
+            "level": 1,
+            "afterLevel": 1,
+            "proofLabel": "Controlled root",
+            "proofPresent": true,
+            "animationFrames": 2
+          },
+          {
+            "sequence": 5,
+            "level": 1,
+            "afterLevel": 1,
+            "proofLabel": "Controlled root",
+            "proofPresent": true,
+            "animationFrames": 2
+          },
+          {
+            "sequence": 11,
+            "level": 1,
+            "afterLevel": 1,
+            "proofLabel": "Controlled root",
+            "proofPresent": true,
+            "animationFrames": 3
+          }
+        ],
+        "pngSha256": "fafaf6a96fa455a11e64b8c105e9aee174fb7d3f432dbc5a2f73a54251c3d928"
+      },
+      {
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "file": "SK48-A19-58.png",
+        "columns": [
+          "B:publicBefore",
+          "R:publicAfter",
+          "P:proofBefore",
+          "Q:proofAfter"
+        ],
+        "actions": [
+          {
+            "sequence": 19,
+            "level": 1,
+            "afterLevel": 2,
+            "proofLabel": "Completion animation",
+            "proofPresent": true,
+            "animationFrames": 39
+          },
+          {
+            "sequence": 43,
+            "level": 2,
+            "afterLevel": 2,
+            "proofLabel": "Controlled root",
+            "proofPresent": true,
+            "animationFrames": 2
+          },
+          {
+            "sequence": 52,
+            "level": 2,
+            "afterLevel": 2,
+            "proofLabel": "Controlled piece",
+            "proofPresent": true,
+            "animationFrames": 2
+          },
+          {
+            "sequence": 58,
+            "level": 2,
+            "afterLevel": 3,
+            "proofLabel": "Completion animation",
+            "proofPresent": true,
+            "animationFrames": 39
+          }
+        ],
+        "pngSha256": "7fdc1a444d28a3d86858430f469c0fdd3ea1ee6c300150cf679f0b86100dd56a"
+      },
+      {
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "file": "SK48-A91-124.png",
+        "columns": [
+          "B:publicBefore",
+          "R:publicAfter",
+          "P:proofBefore",
+          "Q:proofAfter"
+        ],
+        "actions": [
+          {
+            "sequence": 91,
+            "level": 3,
+            "afterLevel": 4,
+            "proofLabel": "Completion animation",
+            "proofPresent": true,
+            "animationFrames": 39
+          },
+          {
+            "sequence": 92,
+            "level": 4,
+            "afterLevel": 4,
+            "proofLabel": "Changed area",
+            "proofPresent": true,
+            "animationFrames": 2
+          },
+          {
+            "sequence": 97,
+            "level": 4,
+            "afterLevel": 4,
+            "proofLabel": null,
+            "proofPresent": false,
+            "animationFrames": 1
+          },
+          {
+            "sequence": 124,
+            "level": 4,
+            "afterLevel": 5,
+            "proofLabel": "Completion animation",
+            "proofPresent": true,
+            "animationFrames": 39
+          }
+        ],
+        "pngSha256": "6afb097b567883d8361923255ba41edb04498a3ee5660eaad15176549e64b36e"
+      },
+      {
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "file": "SK48-A157-226.png",
+        "columns": [
+          "B:publicBefore",
+          "R:publicAfter",
+          "P:proofBefore",
+          "Q:proofAfter"
+        ],
+        "actions": [
+          {
+            "sequence": 157,
+            "level": 5,
+            "afterLevel": 6,
+            "proofLabel": "Completion animation",
+            "proofPresent": true,
+            "animationFrames": 39
+          },
+          {
+            "sequence": 158,
+            "level": 6,
+            "afterLevel": 6,
+            "proofLabel": "Observed comparison",
+            "proofPresent": true,
+            "animationFrames": 2
+          },
+          {
+            "sequence": 161,
+            "level": 6,
+            "afterLevel": 6,
+            "proofLabel": "Clicked area",
+            "proofPresent": true,
+            "animationFrames": 1
+          },
+          {
+            "sequence": 226,
+            "level": 6,
+            "afterLevel": 7,
+            "proofLabel": "Completion animation",
+            "proofPresent": true,
+            "animationFrames": 39
+          }
+        ],
+        "pngSha256": "72f55192330ca18c9c7443a79aabff6f4dd8812e0cc51d49a28315d4231b79b3"
+      },
+      {
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "file": "SK48-A255-348.png",
+        "columns": [
+          "B:publicBefore",
+          "R:publicAfter",
+          "P:proofBefore",
+          "Q:proofAfter"
+        ],
+        "actions": [
+          {
+            "sequence": 255,
+            "level": 7,
+            "afterLevel": 7,
+            "proofLabel": "Observed comparison",
+            "proofPresent": true,
+            "animationFrames": 2
+          },
+          {
+            "sequence": 306,
+            "level": 7,
+            "afterLevel": 8,
+            "proofLabel": "Completion animation",
+            "proofPresent": true,
+            "animationFrames": 39
+          },
+          {
+            "sequence": 307,
+            "level": 8,
+            "afterLevel": 8,
+            "proofLabel": "Observed comparison",
+            "proofPresent": true,
+            "animationFrames": 2
+          },
+          {
+            "sequence": 348,
+            "level": 8,
+            "afterLevel": 8,
+            "proofLabel": "Completion animation",
+            "proofPresent": true,
+            "animationFrames": 38
+          }
+        ],
+        "pngSha256": "abb75cdb4ef5947fa46427dc80fa7a8dc996cf01251781ba180570ce77cdf98c"
+      },
+      {
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "sequence": 19,
+        "level": 1,
+        "file": "SK48-A19-animation-0.png",
+        "frameIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "totalFrames": 39,
+        "pngSha256": "953f28d623f918818c784973014b18ca8e7aba800098c20787289a719cd9511f"
+      },
+      {
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "sequence": 19,
+        "level": 1,
+        "file": "SK48-A19-animation-8.png",
+        "frameIndexes": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "totalFrames": 39,
+        "pngSha256": "19ab506d9f588cc0bfb1068602ed8c5f0096f17ee38b684bb3a0b00f340b74c2"
+      },
+      {
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "sequence": 19,
+        "level": 1,
+        "file": "SK48-A19-animation-16.png",
+        "frameIndexes": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "totalFrames": 39,
+        "pngSha256": "cf1c5ec48d9a0fd4c989169a28e924d6e1ab3635b09018e6e70a82bdb4d3b989"
+      },
+      {
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "sequence": 19,
+        "level": 1,
+        "file": "SK48-A19-animation-24.png",
+        "frameIndexes": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "totalFrames": 39,
+        "pngSha256": "bd49207198d25ba2767f62ca40e7444e9c5cd29d50e721dd3ed4096b3163a33e"
+      },
+      {
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "sequence": 19,
+        "level": 1,
+        "file": "SK48-A19-animation-32.png",
+        "frameIndexes": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "totalFrames": 39,
+        "pngSha256": "565878958b39ef0dc47d14bb06574a8f8a69c474845ba8d3259c1448d5ec6b62"
+      },
+      {
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "sequence": 307,
+        "level": 8,
+        "file": "SK48-A307-animation-0.png",
+        "frameIndexes": [
+          0,
+          1
+        ],
+        "totalFrames": 2,
+        "pngSha256": "f15098d4e4fbf1ea059457f971502d12fafd33ccbd6fea1d68083e1fd4085215"
+      },
+      {
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "sequence": 348,
+        "level": 8,
+        "file": "SK48-A348-animation-0.png",
+        "frameIndexes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "totalFrames": 38,
+        "pngSha256": "c16dfafbce931d960157615a2fdb6a22d45214e38d8be9b755268d9b09c3217c"
+      },
+      {
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "sequence": 348,
+        "level": 8,
+        "file": "SK48-A348-animation-8.png",
+        "frameIndexes": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "totalFrames": 38,
+        "pngSha256": "0ee6bfa8b9e36a156bc6ddc7305808534b90ebae4fabd5077d68485812c7d412"
+      },
+      {
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "sequence": 348,
+        "level": 8,
+        "file": "SK48-A348-animation-16.png",
+        "frameIndexes": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "totalFrames": 38,
+        "pngSha256": "97f0a1957cba9c183937656bf26bb25c50e8bb378842e05365669ebfc448040a"
+      },
+      {
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "sequence": 348,
+        "level": 8,
+        "file": "SK48-A348-animation-24.png",
+        "frameIndexes": [
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "totalFrames": 38,
+        "pngSha256": "517ca7163942970dbb17546cfaa278317396ed140b1c607b14c14b5771944afa"
+      },
+      {
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "sequence": 348,
+        "level": 8,
+        "file": "SK48-A348-animation-32.png",
+        "frameIndexes": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ],
+        "totalFrames": 38,
+        "pngSha256": "c3d67094072d225ef473e115f9e9fcfd998778008e604b79d554e5267b5ebfd5"
+      },
+      {
+        "tag": "SIC_LOT2_ANIMATION_PNG",
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "sequence": 12,
+        "level": 1,
+        "file": "SK48-A12-animation-0.png",
+        "frameIndexes": [
+          0,
+          1
+        ],
+        "totalFrames": 2,
+        "pngSha256": "191da88486e293e450f2674bc2c1015e11feee5a9db36d574bf922a07c0fb299"
+      },
+      {
+        "tag": "SIC_LOT2_PNG",
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "file": "SK48-A12-98.png",
+        "columns": [
+          "B:publicBefore",
+          "R:publicAfter",
+          "P:proofBefore",
+          "Q:proofAfter"
+        ],
+        "actions": [
+          {
+            "sequence": 12,
+            "level": 1,
+            "afterLevel": 1,
+            "proofLabel": "Controlled root",
+            "proofPresent": true,
+            "animationFrames": 2
+          },
+          {
+            "sequence": 13,
+            "level": 1,
+            "afterLevel": 1,
+            "proofLabel": "Controlled root",
+            "proofPresent": true,
+            "animationFrames": 2
+          },
+          {
+            "sequence": 53,
+            "level": 2,
+            "afterLevel": 2,
+            "proofLabel": "Controlled root",
+            "proofPresent": true,
+            "animationFrames": 2
+          },
+          {
+            "sequence": 98,
+            "level": 4,
+            "afterLevel": 4,
+            "proofLabel": "Controlled root",
+            "proofPresent": true,
+            "animationFrames": 2
+          }
+        ],
+        "pngSha256": "a90d188c25e26a11dffd291c053f41ce875e1088d8cf3560fd965aebf66495c4"
+      },
+      {
+        "tag": "SIC_LOT2_ANIMATION_PNG",
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "sequence": 261,
+        "level": 7,
+        "file": "SK48-A261-animation-0.png",
+        "frameIndexes": [
+          0,
+          1
+        ],
+        "totalFrames": 2,
+        "pngSha256": "10b2e3f75bdc311015613938969ad8702d642df901a76f53b63e50ac80bc4c93"
+      },
+      {
+        "tag": "SIC_LOT2_ANIMATION_PNG",
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "sequence": 311,
+        "level": 8,
+        "file": "SK48-A311-animation-0.png",
+        "frameIndexes": [
+          0,
+          1
+        ],
+        "totalFrames": 2,
+        "pngSha256": "d056e5cc947e8a84674cd37b22593599a7f61077c0e04e8affefd782a7351f8f"
+      },
+      {
+        "tag": "SIC_LOT2_PNG",
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "file": "SK48-A261-312.png",
+        "columns": [
+          "B:publicBefore",
+          "R:publicAfter",
+          "P:proofBefore",
+          "Q:proofAfter"
+        ],
+        "actions": [
+          {
+            "sequence": 261,
+            "level": 7,
+            "afterLevel": 7,
+            "proofLabel": "Changed area",
+            "proofPresent": true,
+            "animationFrames": 2
+          },
+          {
+            "sequence": 262,
+            "level": 7,
+            "afterLevel": 7,
+            "proofLabel": "Clicked area",
+            "proofPresent": true,
+            "animationFrames": 1
+          },
+          {
+            "sequence": 311,
+            "level": 8,
+            "afterLevel": 8,
+            "proofLabel": "Changed area",
+            "proofPresent": true,
+            "animationFrames": 2
+          },
+          {
+            "sequence": 312,
+            "level": 8,
+            "afterLevel": 8,
+            "proofLabel": "Changed area",
+            "proofPresent": true,
+            "animationFrames": 2
+          }
+        ],
+        "pngSha256": "a1e6ef1de2f3a7815a0dd5e79233c50942126283235a89559f59470c8f6c2588"
+      },
+      {
+        "tag": "SIC_LOT2_ANIMATION_PNG",
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "sequence": 322,
+        "level": 8,
+        "file": "SK48-A322-animation-0.png",
+        "frameIndexes": [
+          0
+        ],
+        "totalFrames": 1,
+        "pngSha256": "2544ad5f928b79492f2cee6afd0245f1162c64a400aa49bdc99e08ebafbf9f86"
+      },
+      {
+        "tag": "SIC_LOT2_PNG",
+        "game": "SK48",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "file": "SK48-A322-322.png",
+        "columns": [
+          "B:publicBefore",
+          "R:publicAfter",
+          "P:proofBefore",
+          "Q:proofAfter"
+        ],
+        "actions": [
+          {
+            "sequence": 322,
+            "level": 8,
+            "afterLevel": 8,
+            "proofLabel": "Clicked area",
+            "proofPresent": true,
+            "animationFrames": 1
+          }
+        ],
+        "pngSha256": "0d57867889494c3a68334b0e8c6ff2295369fb456f7689d79bbb207315b59020"
+      }
+    ],
+    "visualDirectory": "sk48-a738-visuals/"
+  },
+  "machineScope": {
+    "families": {
+      "sic_verify_contact_order": 341,
+      "sic_learn_transport_access": 1,
+      "sic_test_prepared_effects": 6
+    },
+    "railsChangedVersusInitialScene": [
+      311,
+      312,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      334,
+      335,
+      336,
+      339,
+      340,
+      341,
+      342,
+      343,
+      344,
+      345,
+      346,
+      347
+    ],
+    "claimBoundary": "Comparisons against the original prefix model do not imply an immediate physical change. A322 inspected as the counterexample."
+  },
+  "rating": {
+    "clarity": {
+      "value": 2.5,
+      "reason": "Les projections et sélections sont situées, mais l’accumulation de références et d’horizons masque le lien du contact. A1 confond encore l’effet non mesuré et une absence d’effet ; A159 perd le point du prochain contact, A348 finit par « over 0 later commands »."
+    },
+    "fidelity": {
+      "value": 3,
+      "reason": "Les deux ordres simultanés, la reconstruction A255, les compteurs de commandes et les positions de Check sont repris des faits. A98–124 appliquent pourtant la mesure d’un support mobile au but des guides récepteurs. Les copies équivalentes A125 et le couplage acquis A13 disparaissent."
+    },
+    "continuity": {
+      "value": 2,
+      "reason": "Les sélections et l’effet temporaire A255 ont une logique compréhensible. La cause décisive se perd à A12→13, A52→53, A96→98, A261→262 et dans le résultat des essais A307. Le nombre de pixels ou le simple appui d’une prédiction ne remplace pas ces découvertes."
+    },
+    "proofUsefulness": {
+      "value": 2.5,
+      "reason": "Les références, les coordonnées des pièces et la preuve de fin vidéo permettent des vérifications ciblées. Les crops de racine A11–13/A43, le faible signal A261/A311 et la portée du signal de rails A322 empêchent de vérifier certains liens directement dans la preuve retenue."
+    },
+    "decisiveCoverage": {
+      "value": 4.8,
+      "numerator": 81,
+      "denominator": 85,
+      "reason": "71/73 moments mécaniques, plus 10/12 moments humains distincts. A52, A93, A96 et A97 sans Check composé. Présence de contenu et d’une preuve préalable, pas qualification sémantique."
+    },
+    "grade": 3,
+    "historicalF": 1.8,
+    "historicalChanged": false,
+    "provisional": true
+  },
+  "reviewNote": "sk48-review-a738.md",
+  "nextExactAction": "After own-producer fix, replay SK48 from L1; verify same 348 actions and 27 committed prefix lengths as F. Review modified Why/Check/Observed and crops independently, reopening A1/A11–13/A43/A98/A124/A125/A159/A255/A261–262/A307/A311–312/A322/A348. Shared cases remain for integration.",
+  "gitTreeEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A1-11.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab2005e51d43faa85dc0514deaa79b40f9e2c045"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A19-58.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0729c5cb4763be448176da870806c3646b61a705"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A91-124.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b29da2734d3e8e5ae426261c5c88192e8b1fa980"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A157-226.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e80c784bd0be3becc297a2391cf0e5a917da3271"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A255-348.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a7143d7e12193d84f6d9d8524df01d0ace97637"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A19-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1803ebfa52f0e33c245f68217d4176f51a9f6c76"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A19-animation-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8b470db31d543c4b0bb5551fa0e52daa601be41"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A19-animation-16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2f66002d90d12fe5565a6d71efe7ebd95bbfc58"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A19-animation-24.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce3759a29226ba753e683d0b5aa208db79bfad1f"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A19-animation-32.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "993b331928a3c20ce83b6be1ccdf7fa26ae3f433"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A307-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3e0426e4934164b55af9f179ecada4807ed9919"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A348-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b0565d8dbf4edf35989c807d97ff6570bbb02d7"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A348-animation-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff33ddcd4c13052a1f785f56c850befa8cdb452d"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A348-animation-16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c51ebc0606e82bf4123e81c2a5f8b477688ed74"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A348-animation-24.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9acca681881639433b1ff3b9001af0f30aff5478"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A348-animation-32.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51cd11f6f8c2f8b85cf2b56ebbb07a99e6fe12fe"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A12-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb5a27e1cf439a12cf0e6033c9a352ff1ae68a1f"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A12-98.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7fdde159600df1a188be138830a293f16a7e2f35"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A261-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82249073f13edf74662f2b6a9648f9497e59371d"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A311-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4add9023fbebe9349ffc324896ad51e5aab7693f"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A261-312.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58013b14a2cd537e6edb47ab58d1dce4603ca75c"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A322-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9349c4c5720bd34a3be40f7a400fcef793d0c798"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-a738-visuals/SK48-A322-322.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b9398ad9553374f3a363649e91218251fb57d54"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-field-review-a738-L1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8648f64dc18a7cf7efe1fc0e4673be481eb13b69"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-field-review-a738-L2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69d4daaa56e90d5c28421aad17682c97a5ccee89"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-field-review-a738-L3.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95ce446f9e393eb4a4aab9cbfbd2c4ea9cfb833a"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-field-review-a738-L4.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e476c859e8efb9f4d4e2ce9fa645a887a1563cf"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-field-review-a738-L5.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6f719586b8b646d779db56897cbb2386a7dc5e5"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-field-review-a738-L6.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "383e7896a5b7db404190f804a6a054c17f27f2e6"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-field-review-a738-L7.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2f67c202d72fdacadf69bc68688ffec81e2e1ac"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-field-review-a738-L8.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aba152fe407c4898e6c05e0086a0d76633f4c2d1"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/sk48-review-a738.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b71c648bf79a5ab73b97b41267c09398a66d738b"
+    }
+  ]
+}

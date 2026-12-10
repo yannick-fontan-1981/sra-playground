@@ -12,6 +12,7 @@ import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts
 import { explainLabeledRule, measureLabeledSequenceProgress } from './labeled-sequence-explanation.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { labeledChoiceRationale } from './choice-family-rationales.ts';
+import { labeledRuleChoiceRationale } from './choice-labeled-rule-rationale.ts';
 
 export const labeledSequenceId = 'sic_labeled_sequence';
 export const learnLabeledSequenceId = 'sic_apply_consensus_after_observed_submission';
@@ -123,7 +124,14 @@ export function createSicLabeledSequence(config: NativeRecord, now: () => number
       return { status: 'proposed', kind: family, actions, attempt, cache: result.training_cache, needId: need.id, submitted,
         ...(query ? { query } : {}),
         steps: [{ action: command, expected_after: null, point_binding: pointBinding, resolutionExplanation: {
-          choice: labeledChoiceRationale({ models, examples, label: control.label, reused: result.training_reused,
+          choice: labeledRuleChoiceRationale({ models, examples, label: control.label, reused: result.training_reused,
+            domainComplete: induction.domain_complete, robustAgreement: values.robust_answer_and_submission_agreement,
+            compatible: values.observation_compatible_version_space, predictions: values.label_predictions,
+            grammar: result.grammar, features: result.query_features.values.model_feature_rows[0]?.features ?? [],
+            positiveLabel: panels[0]!.label, negativeLabel: panels[1]!.label,
+            controlPoint: control.point, queryValues: sequence.words[0]?.values ?? [], queryBounds: sequence.bbox,
+            ...(progress ? { progress } : {}),
+          }, evidence) ?? labeledChoiceRationale({ models, examples, label: control.label, reused: result.training_reused,
             agreeingLabels: [...labels], domainComplete: induction.domain_complete,
             robustAgreement: values.robust_answer_and_submission_agreement,
           }, evidence),

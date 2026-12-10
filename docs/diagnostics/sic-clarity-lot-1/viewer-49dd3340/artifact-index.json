@@ -1,0 +1,321 @@
+{
+  "viewerSha": "49dd3340dac1a24565da13f7fb03a1ed76d7a9c4",
+  "runId": 48551957075,
+  "artifactId": 16408616613,
+  "archiveSha256": "0311daf39199e280058bbbc3e321892c81845ef454e2209a332b9170a65bab3e",
+  "rawLogs": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48551957075/artifacts/16408616613",
+  "verified": true,
+  "nativeReplay": false,
+  "actions": 17,
+  "fields": 51,
+  "images": 34,
+  "links": 12,
+  "summaryOpened": 17,
+  "files": [
+    {
+      "path": "viewer-check.json",
+      "sha256": "9e3a8a28e284ca71233ffe7de40f1de6ef6fbe7fbc2482e4142bd9f3a31f07d6",
+      "bytes": 9709
+    },
+    {
+      "path": "EVAS-A1.png",
+      "sha256": "f4714a4c4a8b29271108cbb05bf61ea8c3d04cf7c1ec78d033442723bcbefdea",
+      "bytes": 202887
+    },
+    {
+      "path": "EVAS-A23.png",
+      "sha256": "ae3d50e50ae9787190294ae1fbca6f023fc8cebde086dc0de57b91e69c786f42",
+      "bytes": 205996
+    },
+    {
+      "path": "EVAS-A24.png",
+      "sha256": "dfa6f2623ecae68481f98e985b5aee63dd12bb391189583c5362dd57339ba426",
+      "bytes": 199646
+    },
+    {
+      "path": "EVAS-A49.png",
+      "sha256": "df8ab938d6a2a7b7fc3acb433ffa88846dd53c5e3acd60f978513e0efef986e6",
+      "bytes": 210669
+    },
+    {
+      "path": "EVAS-A50.png",
+      "sha256": "3b4dc91ca764c8ea7322cadf7eb5e5ce5db67be72709d97859a35254c86ae696",
+      "bytes": 204261
+    },
+    {
+      "path": "EVAS-A86.png",
+      "sha256": "d903f6e16e40f476a7d719b6bb9f7806ac0021348d794b3fae8a5e6e88e59bc6",
+      "bytes": 217360
+    },
+    {
+      "path": "FITE-A1.png",
+      "sha256": "8d00289819b6d076d9dea6b3bdf059a8ad41da4e7ffee27d0b2364be6b130f2c",
+      "bytes": 211530
+    },
+    {
+      "path": "FITE-A15.png",
+      "sha256": "63a3a8d07e85ae10a7c56761323a95f32089c6e5d036aa572289d2a543f3dad9",
+      "bytes": 257320
+    },
+    {
+      "path": "FITE-A44.png",
+      "sha256": "c267e2000e91350d608fa0c2011ad2c49c5888640fd84d1396466b35050d2316",
+      "bytes": 188624
+    },
+    {
+      "path": "FITE-A47.png",
+      "sha256": "5c0f9965ba7effa98b119a774072173ebaf13443ff63ee6437a1c68172c2f0b9",
+      "bytes": 220527
+    },
+    {
+      "path": "FITE-A64.png",
+      "sha256": "6fe2f60a920f448dc3a09f4fcb8ac325a3a6ffc551284a11f18d4687d4a722e4",
+      "bytes": 217326
+    },
+    {
+      "path": "FUIT-A1.png",
+      "sha256": "53023657e4f043054a91da3986444e4eb12fdde65e014bf33e33a8e1d00b981a",
+      "bytes": 214018
+    },
+    {
+      "path": "FUIT-A159.png",
+      "sha256": "a57289d78976356a3b3c11c1435bc0a5fcf2d7c615a4fa4ab1b90e1f191d4a65",
+      "bytes": 194205
+    },
+    {
+      "path": "FUIT-A174.png",
+      "sha256": "6cee0921f4f2e3978757682076f30f27624597c4a85ec33be3f83879387472cf",
+      "bytes": 215857
+    },
+    {
+      "path": "FUIT-A188.png",
+      "sha256": "531dd75f4574b53351356de47212b5aac7df872a5a5fe0ee844cae6673a102d4",
+      "bytes": 188094
+    },
+    {
+      "path": "FUIT-A189.png",
+      "sha256": "8924864de1df365d1df22e6eed43faa1838cb2d2c1239cabd297f4d847073e38",
+      "bytes": 219414
+    },
+    {
+      "path": "FUIT-A190.png",
+      "sha256": "f4dd4407b3a29d8f9528895aafe22cd75fa3ff8f5e1c17df5a5b604e6e41b619",
+      "bytes": 198732
+    }
+  ],
+  "screenshotVerification": {
+    "method": "The entire 384 × 384 RGB crop equals the retained palette applied to the native 64 × 64 frame at 6× integer scale. Coordinates give the upper left corner in the PNG, counting from zero.",
+    "columns": [
+      "file",
+      "frame",
+      "x",
+      "y"
+    ],
+    "regions": [
+      [
+        "EVAS-A1.png",
+        "before",
+        205,
+        1297
+      ],
+      [
+        "EVAS-A1.png",
+        "after",
+        205,
+        1770
+      ],
+      [
+        "EVAS-A23.png",
+        "before",
+        205,
+        1270
+      ],
+      [
+        "EVAS-A23.png",
+        "after",
+        205,
+        1743
+      ],
+      [
+        "EVAS-A24.png",
+        "before",
+        205,
+        1243
+      ],
+      [
+        "EVAS-A24.png",
+        "after",
+        205,
+        1716
+      ],
+      [
+        "EVAS-A49.png",
+        "before",
+        205,
+        1270
+      ],
+      [
+        "EVAS-A49.png",
+        "after",
+        205,
+        1743
+      ],
+      [
+        "EVAS-A50.png",
+        "before",
+        205,
+        1270
+      ],
+      [
+        "EVAS-A50.png",
+        "after",
+        205,
+        1743
+      ],
+      [
+        "EVAS-A86.png",
+        "before",
+        205,
+        1297
+      ],
+      [
+        "EVAS-A86.png",
+        "after",
+        205,
+        1770
+      ],
+      [
+        "FITE-A1.png",
+        "before",
+        205,
+        1351
+      ],
+      [
+        "FITE-A1.png",
+        "after",
+        205,
+        1824
+      ],
+      [
+        "FITE-A15.png",
+        "before",
+        205,
+        1432
+      ],
+      [
+        "FITE-A15.png",
+        "after",
+        205,
+        1905
+      ],
+      [
+        "FITE-A44.png",
+        "before",
+        205,
+        1216
+      ],
+      [
+        "FITE-A44.png",
+        "after",
+        205,
+        1689
+      ],
+      [
+        "FITE-A47.png",
+        "before",
+        205,
+        1351
+      ],
+      [
+        "FITE-A47.png",
+        "after",
+        205,
+        1824
+      ],
+      [
+        "FITE-A64.png",
+        "before",
+        205,
+        1324
+      ],
+      [
+        "FITE-A64.png",
+        "after",
+        205,
+        1797
+      ],
+      [
+        "FUIT-A1.png",
+        "before",
+        205,
+        1297
+      ],
+      [
+        "FUIT-A1.png",
+        "after",
+        205,
+        1770
+      ],
+      [
+        "FUIT-A159.png",
+        "before",
+        205,
+        1243
+      ],
+      [
+        "FUIT-A159.png",
+        "after",
+        205,
+        1716
+      ],
+      [
+        "FUIT-A174.png",
+        "before",
+        205,
+        1324
+      ],
+      [
+        "FUIT-A174.png",
+        "after",
+        205,
+        1797
+      ],
+      [
+        "FUIT-A188.png",
+        "before",
+        205,
+        1189
+      ],
+      [
+        "FUIT-A188.png",
+        "after",
+        205,
+        1662
+      ],
+      [
+        "FUIT-A189.png",
+        "before",
+        205,
+        1324
+      ],
+      [
+        "FUIT-A189.png",
+        "after",
+        205,
+        1797
+      ],
+      [
+        "FUIT-A190.png",
+        "before",
+        205,
+        1270
+      ],
+      [
+        "FUIT-A190.png",
+        "after",
+        205,
+        1743
+      ]
+    ]
+  }
+}

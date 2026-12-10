@@ -1,0 +1,1881 @@
+{
+  "schema": "sic.lot5.ss-common-cases.v1",
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "sourceInspectionSha": "b458cf9af5346b6952867536f338bfaabe653128",
+  "status": "Common integration proposal only; no producer changed or replay launched",
+  "owner": "shared observed actor composition",
+  "consumers": [
+    "SS06",
+    "SS07",
+    "SS08",
+    "SS09"
+  ],
+  "outsideLot5": [
+    "SS07"
+  ],
+  "games": [
+    {
+      "code": "SS06",
+      "ownership": {
+        "sic_observed_actor_composition": {
+          "actions": 405,
+          "consumers": [
+            "SS09",
+            "SS08",
+            "SS07",
+            "SS06"
+          ],
+          "outsideLot5": [
+            "SS07"
+          ]
+        }
+      },
+      "receipt": {
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "startLevel": 1,
+        "target": 8,
+        "actions": 405,
+        "levels": 8,
+        "recoveries": {
+          "reset": 0,
+          "undo": 0
+        },
+        "levelStats": [
+          {
+            "level": 1,
+            "won": true,
+            "activeMs": 6209,
+            "budget": {
+              "actions": 42,
+              "activeTimeMs": 71000,
+              "source": "author_oracle :: experiments/sinking-star-ss06/validation/levels-report.json; level=1; solved=true; witnessSha256=8bd7acdda6591832aec24f1e7ccb27164f1e53b52d558fe3f355f5f89f05c6ed; not a SIC timing measurement",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 36,
+            "ms": 6902,
+            "gameMs": 30,
+            "costs": {
+              "init": {
+                "ms": 528,
+                "count": 1
+              },
+              "advance": {
+                "ms": 5020,
+                "count": 36
+              },
+              "resume": {
+                "ms": 833,
+                "count": 15
+              }
+            },
+            "graph": "c3bb97e15b7eaeaa62633de458b0c5692f69ba9c1ff975d128f60c7908f06fc8",
+            "deltas": 4072,
+            "acquiredRecords": 36,
+            "nodes": 675,
+            "traceEvents": 128,
+            "prefixHash": "4506778bbf1f45803b15e6d90083a2b3c6209eea76e0b7a4caf29de0210d29a0",
+            "scoredMs": 6557,
+            "settlementMs": 344
+          },
+          {
+            "level": 2,
+            "won": true,
+            "activeMs": 5462,
+            "budget": {
+              "actions": 42,
+              "activeTimeMs": 71000,
+              "source": "author_oracle :: experiments/sinking-star-ss06/validation/levels-report.json; level=2; solved=true; witnessSha256=7072d9944f5330ec7f03b62f89006fc85570870537329f493e8f520684f2ea6f; not a SIC timing measurement",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 41,
+            "ms": 6203,
+            "gameMs": 27,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 5097,
+                "count": 41
+              },
+              "resume": {
+                "ms": 545,
+                "count": 12
+              }
+            },
+            "graph": "1b83fb027d082bc70807f1732961f8aeceb8c55656e564f9aa6d288c8a0170b9",
+            "deltas": 6900,
+            "acquiredRecords": 77,
+            "nodes": 943,
+            "traceEvents": 128,
+            "prefixHash": "f35a0d7f2d25fb19b129bb400408554a8db3332e816a537a14accaff5ad4e259",
+            "scoredMs": 6053,
+            "settlementMs": 150
+          },
+          {
+            "level": 3,
+            "won": true,
+            "activeMs": 28122,
+            "budget": {
+              "actions": 143,
+              "activeTimeMs": 241000,
+              "source": "author_oracle :: experiments/sinking-star-ss06/validation/levels-report.json; level=3; solved=true; witnessSha256=bee6ef2dac0eed0c67e616a53c3558d1cd7cf779d5454a03d82b0e5f2fc0a1af; not a SIC timing measurement",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 89,
+            "ms": 29999,
+            "gameMs": 39,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 14283,
+                "count": 89
+              },
+              "resume": {
+                "ms": 14211,
+                "count": 27
+              }
+            },
+            "graph": "d9553e292ed71c04b8802c9c27123a5859e6869bceca5c4a455e2c646f4ea71b",
+            "deltas": 13347,
+            "acquiredRecords": 166,
+            "nodes": 1624,
+            "traceEvents": 128,
+            "prefixHash": "82cff5c5dff1a4c7df7dcdd60b8f1495753430ceea68679fbfd3300d6e72e114",
+            "scoredMs": 28838,
+            "settlementMs": 1161
+          },
+          {
+            "level": 4,
+            "won": true,
+            "activeMs": 12455,
+            "budget": {
+              "actions": 42,
+              "activeTimeMs": 71000,
+              "source": "author_oracle :: experiments/sinking-star-ss06/validation/levels-report.json; level=4; solved=true; witnessSha256=544f36e5065f3c460717b0b3371365c1a75943cc1235720d1f6e17ee34cdc8d4; not a SIC timing measurement",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 37,
+            "ms": 13212,
+            "gameMs": 17,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 7934,
+                "count": 37
+              },
+              "resume": {
+                "ms": 4698,
+                "count": 19
+              }
+            },
+            "graph": "5e349b7fc35b6c0f6987d30408a135db195f7b601a9f82aebeb46e6f31d003a7",
+            "deltas": 17766,
+            "acquiredRecords": 203,
+            "nodes": 1990,
+            "traceEvents": 128,
+            "prefixHash": "673ecd8d37a3c554feea3eec98f91c1b3fccb76fc04ad9046df58b74f708eeb6",
+            "scoredMs": 12824,
+            "settlementMs": 388
+          },
+          {
+            "level": 5,
+            "won": true,
+            "activeMs": 9900,
+            "budget": {
+              "actions": 52,
+              "activeTimeMs": 88000,
+              "source": "author_oracle :: experiments/sinking-star-ss06/validation/levels-report.json; level=5; solved=true; witnessSha256=9df65ae9490c14deb3d98780d65cf595dfc6948a238adad9e3732497fac9a6a5; not a SIC timing measurement",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 45,
+            "ms": 10823,
+            "gameMs": 26,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 8835,
+                "count": 45
+              },
+              "resume": {
+                "ms": 1282,
+                "count": 15
+              }
+            },
+            "graph": "cff6a6708232004af6f8ed59d2267e228d75e5a7aeeab69db6fd0df1f12a1595",
+            "deltas": 21332,
+            "acquiredRecords": 248,
+            "nodes": 2352,
+            "traceEvents": 128,
+            "prefixHash": "44c3be7e41c42a6b6163acadf25a0027f5e3d62663bc2791d65bc8c691d705ed",
+            "scoredMs": 9649,
+            "settlementMs": 1175
+          },
+          {
+            "level": 6,
+            "won": true,
+            "activeMs": 7256,
+            "budget": {
+              "actions": 45,
+              "activeTimeMs": 75000,
+              "source": "author_oracle :: experiments/sinking-star-ss06/validation/levels-report.json; level=6; solved=true; witnessSha256=af64f844730d3f0dbcc21e8a7f68a7a4e390b209da1185a231e80dd015ac2e6c; not a SIC timing measurement",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 33,
+            "ms": 7927,
+            "gameMs": 15,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 6610,
+                "count": 33
+              },
+              "resume": {
+                "ms": 829,
+                "count": 10
+              }
+            },
+            "graph": "14d399537dd9588e43e79b59e73648a16c1cde92de3ac4726b6aecce02230589",
+            "deltas": 23711,
+            "acquiredRecords": 281,
+            "nodes": 2601,
+            "traceEvents": 128,
+            "prefixHash": "b95bac29a49b04399db122eb3362677870f8516ec62d95dc8c3b511908c38426",
+            "scoredMs": 6458,
+            "settlementMs": 1469
+          },
+          {
+            "level": 7,
+            "won": true,
+            "activeMs": 13930,
+            "budget": {
+              "actions": 82,
+              "activeTimeMs": 138000,
+              "source": "author_oracle :: experiments/sinking-star-ss06/validation/levels-report.json; level=7; solved=true; witnessSha256=b0593e19fe65cbde30ca8557070310d8352f5ea14a57059aa0f66148f623fbad; not a SIC timing measurement",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 63,
+            "ms": 15225,
+            "gameMs": 28,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 12767,
+                "count": 63
+              },
+              "resume": {
+                "ms": 1468,
+                "count": 12
+              }
+            },
+            "graph": "e1fbfcba1bf778e540ce3ad3888e53eb0132119808b053b3eb579dc7a1d1a5a0",
+            "deltas": 26683,
+            "acquiredRecords": 344,
+            "nodes": 3015,
+            "traceEvents": 128,
+            "prefixHash": "3b834557e25a8e093bda1bf10fedabf85a17682873e2d12d247124bcf72131d0",
+            "scoredMs": 13816,
+            "settlementMs": 1410
+          },
+          {
+            "level": 8,
+            "won": true,
+            "activeMs": 12104,
+            "budget": {
+              "actions": 74,
+              "activeTimeMs": 124000,
+              "source": "author_oracle :: experiments/sinking-star-ss06/validation/levels-report.json; level=8; solved=true; witnessSha256=72d236c3857602301efd70836cc6cdcea8c825b096de47292cb76998fa8c4cf9; not a SIC timing measurement",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 61,
+            "ms": 13346,
+            "gameMs": 33,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 11430,
+                "count": 61
+              },
+              "resume": {
+                "ms": 988,
+                "count": 7
+              }
+            },
+            "graph": "3c9bfc4153a773d34bba1d845e5b26c2f1796de69812531d82530469908bd909",
+            "deltas": 28486,
+            "acquiredRecords": 405,
+            "nodes": 3327,
+            "traceEvents": 128,
+            "prefixHash": "e7b6540731de85c2552ca5b3a3f37f19f8106ea8dd68bf49572a11a245cf9760",
+            "scoredMs": 12080,
+            "settlementMs": 1266
+          }
+        ]
+      },
+      "historicalRating": {
+        "score": 2.2,
+        "maxScore": 5,
+        "provisional": true,
+        "scope": {
+          "reviewedSamples": 3,
+          "totalOperations": 405,
+          "sampledVariants": 3,
+          "observedVariants": 71,
+          "completedLevels": 8,
+          "targetLevels": 8
+        },
+        "reviewedSamples": [
+          "SS06:L1:action:1",
+          "SS06:L8:action:405",
+          "SS06:L3:action:104"
+        ]
+      },
+      "ratingChanged": false,
+      "reviewScope": "Only retained F paired samples and native chronological receipt; no full field review or new native candidate",
+      "pairedSamples": [
+        {
+          "id": "SS06:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The black mark may mark the selected orange piece for the controls. Up needs the measured movement for the selected orange piece. Up ranks first among the eligible commands with the order of the inputs. The selected plan ranks first among 2 eligible options with the retained priority.",
+            "expectation": null,
+            "result": "2 pixels changed. The return supported the prediction after Up."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 0,
+              "bytes": 59646,
+              "sha256": "9272237bc2cf140cb78c6e5de6653e37068651582465a7ac9a4247a7cb81dc2e"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 0,
+              "bytes": 48940,
+              "sha256": "5b82955163b0c9d44a9e847dfaf587158c1d6e7d73c2e1bc40765fdc876dcf2e"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:4414bbe75f878963",
+            "sourceChoiceSha256": "c3aa964dcef7216c14448d39465d6d8dd119557e133489e8cb6398759891dc4f",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:4414bbe75f878963"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:4414bbe75f878963"
+            ],
+            "beforeSha256": "1f9dcf6bcc3dc274a0437d4788a69dba8d6d1b379c7f69015f15e1a0bfe36c48",
+            "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+            "acquired": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 48940,
+              "bytes": 4733,
+              "sha256": "b77e49b24c911d6f22ce3bf0ed16748e85baadc564b5f294e7759e741d8de46e"
+            }
+          }
+        },
+        {
+          "id": "SS06:L8:action:405",
+          "level": 8,
+          "sequence": 405,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 404 supported the prediction. The marked control at row 5, column 5 can keep the crossing open while the marked control at row 5, column 5 stays occupied. The selected model requires the required occupancy of 1 matching destination. 1 matching destination stays empty. The model of the composed movements predicts the simultaneous occupancy of 1 of 1 matching destinations. The selected plan ranks first among 3 eligible options with the retained priority.",
+            "expectation": null,
+            "result": "SIC completed level 8."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 145961839,
+              "bytes": 311649,
+              "sha256": "6cfd2ce8879459de572f240ac0d44c7f624d03a92f098c344ab9839a43438c85"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 145155680,
+              "bytes": 239925,
+              "sha256": "403871bc342cffdf565e018565a0be3c48035132a76bddbcb6840978f7840f7b"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:405:frame:d6b702cdc8e4079d",
+            "sourceChoiceSha256": "859a21b6c787e193bff67cf832d530711567be8c91ac1debb07e4e92e1289ca3",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:401:frame:dfdac7aaaa2b6cd5",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:a3370169b68c073e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c6913a0085e227d7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:d07ea35fa7b2a628",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:981c6a277ad3abd3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:66:frame:199c29fc6fc7b03d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:206:frame:a512acff6d305f25",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:230:frame:28cd17a2fb13d95b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:20:frame:1befb84ff7524e1e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:76:frame:781c08964efc9a82",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:86826fad784b7a20",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:405:frame:d6b702cdc8e4079d"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:401:frame:dfdac7aaaa2b6cd5",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:a3370169b68c073e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c6913a0085e227d7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:d07ea35fa7b2a628",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:981c6a277ad3abd3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:66:frame:199c29fc6fc7b03d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:206:frame:a512acff6d305f25",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:230:frame:28cd17a2fb13d95b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:20:frame:1befb84ff7524e1e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:76:frame:781c08964efc9a82",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:86826fad784b7a20",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:405:frame:d6b702cdc8e4079d"
+            ],
+            "beforeSha256": "2b489a3cfcc64bece6705f8e76bd46ff1efa473984a7cbeabbaf3cc1089801b7",
+            "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+            "acquired": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 145395605,
+              "bytes": 97483,
+              "sha256": "4d4f46b2341bb458bbdba1f4455e2f0fdd86b96d8b6b9b9c8016d267b2d2cf36"
+            }
+          }
+        },
+        {
+          "id": "SS06:L3:action:104",
+          "level": 3,
+          "sequence": 104,
+          "kind": "action",
+          "texts": {
+            "reason": "The visible outline matches the projected landing at row 8, column 5. Space produced the transfer. The visible arrangement predicts the projected landing at row 8, column 5. The selected model requires the simultaneous occupancy of 2 matching destinations. The measured transfer requires the alignment of the selected red piece at row 6, column 4. Space can project the landing at row 6, column 4 from row 6, column 4. 2 matching destinations stay empty. The model of the composed movements predicts the simultaneous occupancy of both matching destinations. The next effect requires the control of the selected red piece. The selected plan ranks first among 4 eligible options with the retained priority.",
+            "expectation": null,
+            "result": "2 pixels changed. The return supported the prediction after Click."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 31428903,
+              "bytes": 310838,
+              "sha256": "d54df5706af76d30fae79f6cbab793ef13b9db7133e0daac030ea18a87032331"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 30007122,
+              "bytes": 195068,
+              "sha256": "bed5a301a44bf26727f92077f22a182da08c3c8c91a9985e6d111759875ddfdf"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:104:frame:db2640889260c25f",
+            "sourceChoiceSha256": "99c21425643a8ea3d1872a4f48cf47a73a640bb5ae0e006aca05b9a0d6ed8de5",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:104:frame:db2640889260c25f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:a3370169b68c073e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c6913a0085e227d7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:d07ea35fa7b2a628",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:981c6a277ad3abd3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:85:frame:b7966bcd048b0d25",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:87:frame:a616dcabc729792d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:66:frame:199c29fc6fc7b03d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:80:frame:fba47f46fb2c544b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:20:frame:1befb84ff7524e1e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:76:frame:781c08964efc9a82",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:86826fad784b7a20"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:104:frame:db2640889260c25f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:a3370169b68c073e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:c6913a0085e227d7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:d07ea35fa7b2a628",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:981c6a277ad3abd3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:85:frame:b7966bcd048b0d25",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:87:frame:a616dcabc729792d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:66:frame:199c29fc6fc7b03d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:80:frame:fba47f46fb2c544b",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:20:frame:1befb84ff7524e1e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:76:frame:781c08964efc9a82",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:86826fad784b7a20"
+            ],
+            "beforeSha256": "826b7e71dc4c3462ffebbcf8cebe72882bf9dd8d9d4e88fac86f11f001199ddf",
+            "publicCommandSha256": "7560dc924d102a3fe70ff2a75a68fe2e9f7739254c010b8988da8b4e2cc546e4",
+            "acquired": {
+              "artifact": "choice-rationale-lot-13-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "c1f59bc758387c0475aecda57cde9d2449b9045ebfb30cd1a7a026aa617c195c",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 30202190,
+              "bytes": 103619,
+              "sha256": "ce459015e0010a825c5c900d65465ff213f157cdde6b58a75eaad22201583b67"
+            }
+          }
+        }
+      ],
+      "finding": "A104 raconte un transfert Space alors que le geste est un clic de sélection. Le retour de deux pixels ne dit pas que le contrôle a passé d’orange à rouge sans mouvement.",
+      "nextExactAction": "À proposer à l’intégration commune : lire SS06 L3 actions 103–105 et relier explicitement sélection puis Space."
+    },
+    {
+      "code": "SS08",
+      "ownership": {
+        "sic_observed_actor_composition": {
+          "actions": 463,
+          "consumers": [
+            "SS09",
+            "SS08",
+            "SS07",
+            "SS06"
+          ],
+          "outsideLot5": [
+            "SS07"
+          ]
+        }
+      },
+      "receipt": {
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "startLevel": 1,
+        "target": 8,
+        "actions": 463,
+        "levels": 8,
+        "recoveries": {
+          "reset": 1,
+          "undo": 0
+        },
+        "levelStats": [
+          {
+            "level": 1,
+            "won": true,
+            "activeMs": 7151,
+            "budget": {
+              "actions": 51,
+              "activeTimeMs": 86000,
+              "source": "browser_win_7e4217be",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 42,
+            "ms": 7831,
+            "gameMs": 30,
+            "costs": {
+              "init": {
+                "ms": 534,
+                "count": 1
+              },
+              "advance": {
+                "ms": 5715,
+                "count": 42
+              },
+              "resume": {
+                "ms": 1058,
+                "count": 25
+              }
+            },
+            "graph": "f1ce52ddfc44e2b002eb09d31e4d7e0f052fec57d6fabe04e4a5aca8066fe256",
+            "deltas": 6282,
+            "acquiredRecords": 42,
+            "nodes": 756,
+            "traceEvents": 128,
+            "prefixHash": "b861da554924c9c77fbe3fbd8b6651f6987604657ced8f6b8090138c14a399af",
+            "scoredMs": 7386,
+            "settlementMs": 444
+          },
+          {
+            "level": 2,
+            "won": true,
+            "activeMs": 7722,
+            "budget": {
+              "actions": 62,
+              "activeTimeMs": 104000,
+              "source": "browser_win_7e4217be",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 51,
+            "ms": 8536,
+            "gameMs": 24,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 6739,
+                "count": 51
+              },
+              "resume": {
+                "ms": 1149,
+                "count": 22
+              }
+            },
+            "graph": "b291b94f4b07286cf292ff18052b310d908442ff56a6d39ba4931587de13ca6c",
+            "deltas": 11341,
+            "acquiredRecords": 93,
+            "nodes": 1122,
+            "traceEvents": 128,
+            "prefixHash": "6ae7e9a77d54cd6ea8eece38355270701b156ce90758ce0fd67b7a2971516d7c",
+            "scoredMs": 7519,
+            "settlementMs": 1017
+          },
+          {
+            "level": 3,
+            "won": true,
+            "activeMs": 13815,
+            "budget": {
+              "actions": 71,
+              "activeTimeMs": 120000,
+              "source": "browser_win_7e4217be",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 59,
+            "ms": 14872,
+            "gameMs": 27,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 11406,
+                "count": 59
+              },
+              "resume": {
+                "ms": 2682,
+                "count": 35
+              }
+            },
+            "graph": "21233501ef177fcc445026774ba51c7b907237ffd88afc03088eb00a6cbd3b1c",
+            "deltas": 19440,
+            "acquiredRecords": 152,
+            "nodes": 1749,
+            "traceEvents": 128,
+            "prefixHash": "665dc397b0c9746d763e6748300f0183686003e2b9bee8660c92ad916e0b8bb4",
+            "scoredMs": 14418,
+            "settlementMs": 454
+          },
+          {
+            "level": 4,
+            "won": true,
+            "activeMs": 14230,
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 134000,
+              "source": "browser_win_7e4217be",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 66,
+            "ms": 15634,
+            "gameMs": 36,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 12379,
+                "count": 66
+              },
+              "resume": {
+                "ms": 2148,
+                "count": 19
+              }
+            },
+            "graph": "9b12caa9a32dfda432641e3e2cec46ae2f13bae1a5ed65c5e73ae54f1ec3e0ba",
+            "deltas": 23965,
+            "acquiredRecords": 218,
+            "nodes": 2224,
+            "traceEvents": 128,
+            "prefixHash": "3f4c7cf95ef8089bd109f9722bf99bb1b5970a5febffbcf7c6eca953626e8d12",
+            "scoredMs": 15326,
+            "settlementMs": 309
+          },
+          {
+            "level": 5,
+            "won": true,
+            "activeMs": 19445,
+            "budget": {
+              "actions": 114,
+              "activeTimeMs": 193000,
+              "source": "browser_win_7e4217be",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 95,
+            "ms": 21428,
+            "gameMs": 44,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 17423,
+                "count": 95
+              },
+              "resume": {
+                "ms": 2481,
+                "count": 19
+              }
+            },
+            "graph": "307c3267a4eb8a9c38e5370d3d57ab108b73b05c1add1df6aeee6f439ac43340",
+            "deltas": 28653,
+            "acquiredRecords": 313,
+            "nodes": 2857,
+            "traceEvents": 128,
+            "prefixHash": "e8e3f8e4593c76b207f804166aac086db4816da7159915c0b7c2f3d043fee503",
+            "scoredMs": 20680,
+            "settlementMs": 748
+          },
+          {
+            "level": 6,
+            "won": true,
+            "activeMs": 13427,
+            "budget": {
+              "actions": 56,
+              "activeTimeMs": 94000,
+              "source": "browser_win_7e4217be",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 46,
+            "ms": 14452,
+            "gameMs": 19,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 9687,
+                "count": 46
+              },
+              "resume": {
+                "ms": 3970,
+                "count": 14
+              }
+            },
+            "graph": "ef4f32ea49778a3b96b9d1fd29af0e9a1b81371b870b6144ac6c154a99d96fe9",
+            "deltas": 31991,
+            "acquiredRecords": 359,
+            "nodes": 3213,
+            "traceEvents": 128,
+            "prefixHash": "3af73a5b00db24499d94fb72004929ba21771236f21a2ba6d5e2540fdc29b23c",
+            "scoredMs": 14052,
+            "settlementMs": 400
+          },
+          {
+            "level": 7,
+            "won": true,
+            "activeMs": 36964,
+            "budget": {
+              "actions": 80,
+              "activeTimeMs": 134000,
+              "source": "browser_win_7e4217be",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 66,
+            "ms": 38793,
+            "gameMs": 36,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 15632,
+                "count": 66
+              },
+              "resume": {
+                "ms": 21687,
+                "count": 31
+              },
+              "reset_level": {
+                "ms": 339,
+                "count": 1
+              }
+            },
+            "graph": "31950214a2dc56fce6b5f4b45cce4172f5b2ccba141b28334a027b5a18400c3b",
+            "deltas": 39248,
+            "acquiredRecords": 425,
+            "nodes": 3853,
+            "traceEvents": 128,
+            "prefixHash": "05b6de2450c79dfdfe60fcd1f7a236403ef83a5a65a1f2e05fcb60d16ab1b13d",
+            "scoredMs": 37803,
+            "settlementMs": 990
+          },
+          {
+            "level": 8,
+            "won": true,
+            "activeMs": 12754,
+            "budget": {
+              "actions": 46,
+              "activeTimeMs": 77000,
+              "source": "browser_win_7e4217be",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 38,
+            "ms": 13573,
+            "gameMs": 22,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 10787,
+                "count": 38
+              },
+              "resume": {
+                "ms": 2167,
+                "count": 12
+              },
+              "reset_level": {
+                "ms": 0,
+                "count": 0
+              }
+            },
+            "graph": "18a8bc2cf7df348635e2599bd3f875c5cdc86f38e1ef6dbbcb45a8a13f9ddbe9",
+            "deltas": 42159,
+            "acquiredRecords": 463,
+            "nodes": 4202,
+            "traceEvents": 128,
+            "prefixHash": "78bba79ca683fe26b117822ad63735f36ca79a9bb037578fefec0a39dcb8b8fb",
+            "scoredMs": 12888,
+            "settlementMs": 685
+          }
+        ]
+      },
+      "historicalRating": {
+        "score": 2.7,
+        "maxScore": 5,
+        "provisional": true,
+        "scope": {
+          "reviewedSamples": 4,
+          "totalOperations": 464,
+          "sampledVariants": 4,
+          "observedVariants": 100,
+          "completedLevels": 8,
+          "targetLevels": 8
+        },
+        "reviewedSamples": [
+          "SS08:L1:action:1",
+          "SS08:L8:action:463",
+          "SS08:L6:action:335",
+          "SS08:L7:reset:379"
+        ]
+      },
+      "ratingChanged": false,
+      "reviewScope": "Only retained F paired samples and native chronological receipt; no full field review or new native candidate",
+      "pairedSamples": [
+        {
+          "id": "SS08:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The light gray mark may mark the selected orange piece for the controls. Up needs the measured movement for the selected orange piece. Up ranks first among the eligible commands with the order of the inputs. The selected plan ranks first among 2 eligible options with the retained priority.",
+            "expectation": null,
+            "result": "The orange actor moved from row 11, column 7 to row 10, column 7. The return supported the prediction after Up."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-05-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "bb142adbe30b741c015b3affb1e803cc4689a0d19368f44f2e01ba9a428bb283",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 0,
+              "bytes": 83286,
+              "sha256": "78faed6a4c10a47db17557b4d42c72c9eb1ca64b954aac08d5273fd06ddf8dd9"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-05-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "bb142adbe30b741c015b3affb1e803cc4689a0d19368f44f2e01ba9a428bb283",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 0,
+              "bytes": 65592,
+              "sha256": "3e9d7cd3869c42155edb949327c22d467b68191d8ff0124633f220bfa63a1aed"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:7fc96b754c7aeda0",
+            "sourceChoiceSha256": "3d5ff584e807955ef7439814505f30fd0186fe13faea77d4c7e93744e30f1dca",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:7fc96b754c7aeda0"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:7fc96b754c7aeda0"
+            ],
+            "beforeSha256": "051d9b7b248608a25e56f3f513dd5a489999a3df4bbf96391b12e997cc1155a1",
+            "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+            "acquired": {
+              "artifact": "choice-rationale-lot-05-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "bb142adbe30b741c015b3affb1e803cc4689a0d19368f44f2e01ba9a428bb283",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 65592,
+              "bytes": 11291,
+              "sha256": "3c076b6279804fff2dd7dc119abc93a1dffbaa0e77a6e6009a89d53ffe2e09ae"
+            }
+          }
+        },
+        {
+          "id": "SS08:L8:action:463",
+          "level": 8,
+          "sequence": 463,
+          "kind": "action",
+          "texts": {
+            "reason": "The return of action 462 supported the prediction. The selected model requires the simultaneous occupancy of 2 matching destinations. 1 matching destination stays empty. The model of the composed movements predicts the simultaneous occupancy of both matching destinations.",
+            "expectation": "Check whether the orange piece stays at row 2, column 9. Check whether the purple piece moves from row 3, column 10 to row 3, column 11.",
+            "result": "SIC completed level 8."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-05-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "bb142adbe30b741c015b3affb1e803cc4689a0d19368f44f2e01ba9a428bb283",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 167820644,
+              "bytes": 370048,
+              "sha256": "13313d27e7139edc384b54fa3b7069a48ccf3c94754d43b2a3f6454d6e4afcc1"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-05-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "bb142adbe30b741c015b3affb1e803cc4689a0d19368f44f2e01ba9a428bb283",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 168050127,
+              "bytes": 283039,
+              "sha256": "568ef9a7346448bac34966a7d0c3ce9c6836d0ef3ac1f7a423d728fbb7311241"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:464:frame:268c9f13ae07c645",
+            "sourceChoiceSha256": "eafc1fac67a46e631052463fae198647153846cb6024d0ef259794340850c18d",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:463:frame:4538cd47ab4fb6f1",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:431:frame:54ded03d2bdc0061",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:432:frame:6bb23ae8546c87df",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c53dab260b1a644d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:ff079818b83ac75f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:a81fec2e2878a526",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:64bcf084a7dc11c7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:451:frame:0967241f2ebd91dd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:33:frame:9722d341b958e841",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:317:frame:a6c41976c7abe194",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:61:frame:fa9a2de495e380d4",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:103:frame:c28568d9c76116f9",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:58:frame:3d6fff3b8308f5fb",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:fd1a4a63e78f4c31",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:250:frame:741d059f9ff4a616",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:69:frame:ce8a6d74c82e6868",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:450:frame:e6be5e6740be83f1",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:464:frame:268c9f13ae07c645"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:463:frame:4538cd47ab4fb6f1",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:431:frame:54ded03d2bdc0061",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:432:frame:6bb23ae8546c87df",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c53dab260b1a644d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:ff079818b83ac75f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:a81fec2e2878a526",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:64bcf084a7dc11c7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:451:frame:0967241f2ebd91dd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:33:frame:9722d341b958e841",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:317:frame:a6c41976c7abe194",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:61:frame:fa9a2de495e380d4",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:103:frame:c28568d9c76116f9",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:58:frame:3d6fff3b8308f5fb",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:fd1a4a63e78f4c31",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:250:frame:741d059f9ff4a616",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:69:frame:ce8a6d74c82e6868",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:450:frame:e6be5e6740be83f1",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:464:frame:268c9f13ae07c645"
+            ],
+            "beforeSha256": "e5aec1e7b7898eab865048591ba3a4955e645e06208619bec7d85daec9562c82",
+            "publicCommandSha256": "fe94ccbd074bb18b213f513152e3e3d0503e3746292df1d92bdd30aa4aaaee76",
+            "acquired": {
+              "artifact": "choice-rationale-lot-05-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "bb142adbe30b741c015b3affb1e803cc4689a0d19368f44f2e01ba9a428bb283",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 168333166,
+              "bytes": 116483,
+              "sha256": "80a136c6ef5791d43d5275389db8b26b188d784318d70621714a2d42541f2174"
+            }
+          }
+        },
+        {
+          "id": "SS08:L6:action:335",
+          "level": 6,
+          "sequence": 335,
+          "kind": "action",
+          "texts": {
+            "reason": "The marked control at row 14, column 14 can keep the crossing open while the marked control at row 14, column 14 stays occupied. Check whether the release of the marked control at row 14, column 14 preserves the loaded footholds. The selected model requires the simultaneous occupancy of 2 matching destinations. The displacement of 1 movable object requires the contact of the selected purple piece at row 13, column 8. The projected contact may prepare the clearance of the crossing. 2 matching destinations stay empty. The model of the composed movements predicts the simultaneous occupancy of both matching destinations. The next effect requires the control of the selected purple piece. The selected plan ranks first among 7 eligible options with the retained priority.",
+            "expectation": null,
+            "result": "2 pixels changed. The return supported the prediction after Click."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-05-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "bb142adbe30b741c015b3affb1e803cc4689a0d19368f44f2e01ba9a428bb283",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 118116855,
+              "bytes": 327318,
+              "sha256": "d3da4543a8faeabc4954a7809f189247fd4ee346b3fd759a40d41de208baff34"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-05-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "bb142adbe30b741c015b3affb1e803cc4689a0d19368f44f2e01ba9a428bb283",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 116318806,
+              "bytes": 225888,
+              "sha256": "0bc37c5aaea69f0104fb17c2aede2546f9ca3ef6b7de1cf0b91482627dd3c723"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:335:frame:d4b9a72efacbd426",
+            "sourceChoiceSha256": "55f1355f4da7b16ad7c91fdb9671a0ada31bbd60fd9693fa3c5bbce2e12f53c3",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:335:frame:d4b9a72efacbd426",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c53dab260b1a644d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:ff079818b83ac75f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:a81fec2e2878a526",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:64bcf084a7dc11c7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:322:frame:e868f81dcaf4e912",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:315:frame:23bf8f0956893a97",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:33:frame:9722d341b958e841",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:317:frame:a6c41976c7abe194",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:61:frame:fa9a2de495e380d4",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:103:frame:c28568d9c76116f9",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:58:frame:3d6fff3b8308f5fb",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:321:frame:a6c41976c7abe194",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:fd1a4a63e78f4c31",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:250:frame:741d059f9ff4a616",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:69:frame:ce8a6d74c82e6868"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:335:frame:d4b9a72efacbd426",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:c53dab260b1a644d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:ff079818b83ac75f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:6:frame:a81fec2e2878a526",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:7:frame:64bcf084a7dc11c7",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:322:frame:e868f81dcaf4e912",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:315:frame:23bf8f0956893a97",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:33:frame:9722d341b958e841",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:317:frame:a6c41976c7abe194",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:61:frame:fa9a2de495e380d4",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:103:frame:c28568d9c76116f9",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:58:frame:3d6fff3b8308f5fb",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:321:frame:a6c41976c7abe194",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:fd1a4a63e78f4c31",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:250:frame:741d059f9ff4a616",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:69:frame:ce8a6d74c82e6868"
+            ],
+            "beforeSha256": "a6b66d9e7232756e5a46e400c1c545e00ab19f0c32e13cd1fc3e5cb9759e86e6",
+            "publicCommandSha256": "e3ae6978d703faf1ed9cad6a141fec5a8a3ca23e6ffb02826ba21fbc928f14ef",
+            "acquired": {
+              "artifact": "choice-rationale-lot-05-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "bb142adbe30b741c015b3affb1e803cc4689a0d19368f44f2e01ba9a428bb283",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 116544694,
+              "bytes": 108412,
+              "sha256": "44e9662741d3b13961a30160f73d82c27ddbc81137ae51f1c33913c1cf8c9d56"
+            }
+          }
+        },
+        {
+          "id": "SS08:L7:reset:379",
+          "level": 7,
+          "sequence": 379,
+          "kind": "recovery",
+          "texts": {
+            "reason": "The reflector moved from row 14, column 4 to row 14, column 3. SIC did not find a route among 2 tested arrangements with the measured rules. 4 searches reached the search limit. The passage at row 13, column 12 stays open while the mark at row 10, column 5 stays occupied. The passage at row 15, column 17 stays open while the mark at row 10, column 5 stays empty. SIC keeps these rules for the next search. SIC resets level 7 to restore the initial arrangement because it cannot undo the last command.",
+            "expectation": "Check that the board matches the initial arrangement of level 7.",
+            "result": "The reset restored the initial arrangement of level 7."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-05-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "bb142adbe30b741c015b3affb1e803cc4689a0d19368f44f2e01ba9a428bb283",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 168190692,
+              "bytes": 218636,
+              "sha256": "655e980a26a7ed082004628114cc7bf6992d250d66f490e86ea5c4aa3d281a0b"
+            },
+            "recovery": {
+              "artifact": "choice-rationale-lot-05-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "bb142adbe30b741c015b3affb1e803cc4689a0d19368f44f2e01ba9a428bb283",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 133922649,
+              "bytes": 218636,
+              "sha256": "655e980a26a7ed082004628114cc7bf6992d250d66f490e86ea5c4aa3d281a0b"
+            },
+            "beforeSha256": "4c2cefa8716ae470ceb77f37383b15b3a744071a3c5409a4078e1c638b7b8521",
+            "afterSha256": "d31c504fdf5d17fbc51a19ef933c3de4c7439680bc991503eca2d3313aab0753",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:380:frame:12c4f03858faf780",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:377:frame:89bed605da6dc8c4",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:378:frame:daa772f99d3c2e4a",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:360:frame:1a63b638308a587d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:379:frame:4593ffc1272fdbea"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:380:frame:12c4f03858faf780",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:377:frame:89bed605da6dc8c4",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:378:frame:daa772f99d3c2e4a",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:360:frame:1a63b638308a587d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:379:frame:4593ffc1272fdbea"
+            ]
+          }
+        }
+      ],
+      "finding": "La sélection de violet à A335 est racontée par ses conséquences futures sur l’appui et l’objet. Le lecteur ne sait pas si le clic libère déjà l’appui. La reprise après reset doit conserver les règles mesurées.",
+      "nextExactAction": "Intégration commune : SS08 L6 334–336, reset L7 379 et première décision reprise, puis L8 462–463."
+    },
+    {
+      "code": "SS09",
+      "ownership": {
+        "sic_observed_actor_composition": {
+          "actions": 739,
+          "consumers": [
+            "SS09",
+            "SS08",
+            "SS07",
+            "SS06"
+          ],
+          "outsideLot5": [
+            "SS07"
+          ]
+        }
+      },
+      "receipt": {
+        "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "startLevel": 1,
+        "target": 8,
+        "actions": 739,
+        "levels": 8,
+        "recoveries": {
+          "reset": 2,
+          "undo": 0
+        },
+        "levelStats": [
+          {
+            "level": 1,
+            "won": true,
+            "activeMs": 50192,
+            "budget": {
+              "actions": 184,
+              "activeTimeMs": 312000,
+              "source": "v503_browser_and_chronological_ss09_level_1",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 133,
+            "ms": 53677,
+            "gameMs": 91,
+            "costs": {
+              "init": {
+                "ms": 847,
+                "count": 1
+              },
+              "advance": {
+                "ms": 34836,
+                "count": 133
+              },
+              "resume": {
+                "ms": 15318,
+                "count": 100
+              }
+            },
+            "graph": "b3ea5ae22bb15fd8119d793165d0bd58b4e29f2a2de77d5237aea9037b74b578",
+            "deltas": 23548,
+            "acquiredRecords": 133,
+            "nodes": 2023,
+            "traceEvents": 128,
+            "prefixHash": "408aad38593337ff7a9d364fa608020173e0f6e8dfd6cdc2c8099679e9926abc",
+            "scoredMs": 52582,
+            "settlementMs": 1093
+          },
+          {
+            "level": 2,
+            "won": true,
+            "activeMs": 14162,
+            "budget": {
+              "actions": 42,
+              "activeTimeMs": 71000,
+              "source": "browser_win_7e4217be",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 35,
+            "ms": 15284,
+            "gameMs": 24,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 10299,
+                "count": 35
+              },
+              "resume": {
+                "ms": 4158,
+                "count": 34
+              }
+            },
+            "graph": "a5d160351c5278347235feac98cef1ec67f1a08378e5656770573827320ad1c9",
+            "deltas": 31291,
+            "acquiredRecords": 168,
+            "nodes": 2521,
+            "traceEvents": 128,
+            "prefixHash": "bd57d5907f24b2cb064bc92dd4c31752e055b98dd703175564c7663863110d1c",
+            "scoredMs": 14995,
+            "settlementMs": 289
+          },
+          {
+            "level": 3,
+            "won": true,
+            "activeMs": 12059,
+            "budget": {
+              "actions": 59,
+              "activeTimeMs": 100000,
+              "source": "browser_win_7e4217be",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 49,
+            "ms": 13595,
+            "gameMs": 38,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 9911,
+                "count": 49
+              },
+              "resume": {
+                "ms": 2485,
+                "count": 12
+              }
+            },
+            "graph": "68beaee87c9f8ad3adfec68d33b54136181a94244a9b8d828090bad9e54f4624",
+            "deltas": 34212,
+            "acquiredRecords": 217,
+            "nodes": 2881,
+            "traceEvents": 128,
+            "prefixHash": "a2a8ea47909e616dbbc95f4399dac46048dd1d69dc0f886778138fb47c4907b0",
+            "scoredMs": 12812,
+            "settlementMs": 784
+          },
+          {
+            "level": 4,
+            "won": true,
+            "activeMs": 41933,
+            "budget": {
+              "actions": 141,
+              "activeTimeMs": 237000,
+              "source": "browser_win_7e4217be",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 117,
+            "ms": 45460,
+            "gameMs": 72,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 33897,
+                "count": 117
+              },
+              "resume": {
+                "ms": 9014,
+                "count": 52
+              }
+            },
+            "graph": "8c61fb37f157c59707022a17f3300f8b471089025be1a0ad98e9257fbc779d47",
+            "deltas": 46446,
+            "acquiredRecords": 334,
+            "nodes": 4008,
+            "traceEvents": 128,
+            "prefixHash": "271d388e524b37d0adbd4067eaca3789fa8f5a7b25d68f60d74636d7ce65a65f",
+            "scoredMs": 44148,
+            "settlementMs": 1312
+          },
+          {
+            "level": 5,
+            "won": true,
+            "activeMs": 10677,
+            "budget": {
+              "actions": 27,
+              "activeTimeMs": 45000,
+              "source": "browser_win_7e4217be",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 22,
+            "ms": 11367,
+            "gameMs": 15,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 6121,
+                "count": 22
+              },
+              "resume": {
+                "ms": 4751,
+                "count": 6
+              }
+            },
+            "graph": "0c3dad1396dceac103aac431a6485cc215f1305e9b18b3f6c91107cbfb7d339a",
+            "deltas": 47905,
+            "acquiredRecords": 356,
+            "nodes": 4187,
+            "traceEvents": 128,
+            "prefixHash": "32189f5ccb2e8b2ae3ad3841bdd9fc598cdbe8f841f54751c740ed2b00b8b57c",
+            "scoredMs": 10562,
+            "settlementMs": 805
+          },
+          {
+            "level": 6,
+            "won": true,
+            "activeMs": 47704,
+            "budget": {
+              "actions": 144,
+              "activeTimeMs": 243000,
+              "source": "browser_win_7e4217be",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 120,
+            "ms": 52031,
+            "gameMs": 77,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 35274,
+                "count": 120
+              },
+              "resume": {
+                "ms": 13411,
+                "count": 39
+              },
+              "reset_level": {
+                "ms": 335,
+                "count": 1
+              }
+            },
+            "graph": "e2c84216e00625fd7e7f4f8a272e0bbee0586f54745ccb0ca1f01b1406c38d6f",
+            "deltas": 56974,
+            "acquiredRecords": 476,
+            "nodes": 5142,
+            "traceEvents": 128,
+            "prefixHash": "911b6fccf4b9550280f5baad82277734bc9c2ae1e8ac3b3c6d38516f1facc288",
+            "scoredMs": 48490,
+            "settlementMs": 3541
+          },
+          {
+            "level": 7,
+            "won": true,
+            "activeMs": 86234,
+            "budget": {
+              "actions": 154,
+              "activeTimeMs": 260000,
+              "source": "browser_win_7e4217be",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 128,
+            "ms": 90690,
+            "gameMs": 59,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 62414,
+                "count": 128
+              },
+              "resume": {
+                "ms": 25194,
+                "count": 94
+              },
+              "reset_level": {
+                "ms": 0,
+                "count": 0
+              }
+            },
+            "graph": "0a3a09158683dade1ec170ea7e062bb70857fcf604fb1f3a80a84013540a0693",
+            "deltas": 79013,
+            "acquiredRecords": 604,
+            "nodes": 7154,
+            "traceEvents": 128,
+            "prefixHash": "97c0775c8010170926c20fa9415808947705064846cb04e62931b59ffccb3880",
+            "scoredMs": 90040,
+            "settlementMs": 651
+          },
+          {
+            "level": 8,
+            "won": true,
+            "activeMs": 64081,
+            "budget": {
+              "actions": 162,
+              "activeTimeMs": 274000,
+              "source": "browser_win_7e4217be",
+              "timeBasis": "estimated_from_actions"
+            },
+            "actions": 135,
+            "ms": 69576,
+            "gameMs": 57,
+            "costs": {
+              "init": {
+                "ms": 0,
+                "count": 0
+              },
+              "advance": {
+                "ms": 52070,
+                "count": 135
+              },
+              "resume": {
+                "ms": 13645,
+                "count": 52
+              },
+              "reset_level": {
+                "ms": 694,
+                "count": 1
+              }
+            },
+            "graph": "aada3e882415f38ea3911eb5f9d160db8b1f377fa6f94a1bc05d469b2388c8a3",
+            "deltas": 91441,
+            "acquiredRecords": 739,
+            "nodes": 8488,
+            "traceEvents": 128,
+            "prefixHash": "aef28ecd11837bac3bbf7fffb606906de16e0b9f2f80908e4379f9007f178eb9",
+            "scoredMs": 68932,
+            "settlementMs": 645
+          }
+        ]
+      },
+      "historicalRating": {
+        "score": 2.4,
+        "maxScore": 5,
+        "provisional": true,
+        "scope": {
+          "reviewedSamples": 5,
+          "totalOperations": 741,
+          "sampledVariants": 5,
+          "observedVariants": 83,
+          "completedLevels": 8,
+          "targetLevels": 8
+        },
+        "reviewedSamples": [
+          "SS09:L1:action:1",
+          "SS09:L8:action:739",
+          "SS09:L6:action:449",
+          "SS09:L6:reset:398",
+          "SS09:L8:reset:648"
+        ]
+      },
+      "ratingChanged": false,
+      "reviewScope": "Only retained F paired samples and native chronological receipt; no full field review or new native candidate",
+      "pairedSamples": [
+        {
+          "id": "SS09:L1:action:1",
+          "level": 1,
+          "sequence": 1,
+          "kind": "action",
+          "texts": {
+            "reason": "The light gray mark may mark the selected orange piece for the controls. Up needs the measured movement for the selected orange piece. Up ranks first among the eligible commands with the order of the inputs. The selected plan ranks first among 2 eligible options with the retained priority.",
+            "expectation": null,
+            "result": "The orange actor moved from row 12, column 3 to row 11, column 3. The return supported the prediction after Up."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-06-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "44f4fb3d58d85bd5e3dfcdc22de6e85b34d1b3743ad4a2129f532714f80a944a",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 0,
+              "bytes": 83376,
+              "sha256": "d839a8d70eb5fdff12c9bbf1855743233be65e72797788cd8678fb8ba20f9106"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-06-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "44f4fb3d58d85bd5e3dfcdc22de6e85b34d1b3743ad4a2129f532714f80a944a",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 0,
+              "bytes": 65677,
+              "sha256": "9360fd24d57aafe464d19c5fec8549c42db4cc38ba97ac002c30e6db3fceae9d"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:fd4ab1bdeb7f3700",
+            "sourceChoiceSha256": "769ed1f670efe463f6f7d8a2548e10c55c01878d04c2316ec5c9addd2ce4160d",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:fd4ab1bdeb7f3700"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:fd4ab1bdeb7f3700"
+            ],
+            "beforeSha256": "e88a3f082af77dd47c0563adb673d1f7243100b0c7507a6b38e230ebed249176",
+            "publicCommandSha256": "037c9214eef74cc3887f3a4f085b4e17d76280dafd273b0ee160c09c4ba1cfd4",
+            "acquired": {
+              "artifact": "choice-rationale-lot-06-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "44f4fb3d58d85bd5e3dfcdc22de6e85b34d1b3743ad4a2129f532714f80a944a",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 65677,
+              "bytes": 11274,
+              "sha256": "f4bfb896ba6c414c97e5ea72c5f0fb897ae2b6b2c43888275b46c654dac38cf9"
+            }
+          }
+        },
+        {
+          "id": "SS09:L8:action:739",
+          "level": 8,
+          "sequence": 739,
+          "kind": "action",
+          "texts": {
+            "reason": "The earlier click confirmed the control of the selected orange piece. The visible outline matches the projected landing at row 5, column 18. The transfer of the projected landing at row 5, column 18 requires the alignment of the selected orange piece and the reflector at row 5, column 12 at row 11, column 12. The projected landing reduces the distance of the marked destination by 12 cells. Space produced the transfer. The selected plan ranks first among 6 eligible options with the retained priority.",
+            "expectation": "Reach row 5, column 18.",
+            "result": "SIC completed level 8."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-06-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "44f4fb3d58d85bd5e3dfcdc22de6e85b34d1b3743ad4a2129f532714f80a944a",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 263646769,
+              "bytes": 328659,
+              "sha256": "95e3b7233f5dcdec1042556c5c3209e1c5a7dab916d81ddd4d99157f852d921f"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-06-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "44f4fb3d58d85bd5e3dfcdc22de6e85b34d1b3743ad4a2129f532714f80a944a",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 274125633,
+              "bytes": 262550,
+              "sha256": "37bd59e421cdd26e9e65cc93a0912ccdc64f9b8b56c3a6fce96fa7d6576c8449"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:741:frame:d14569ee3c66facd",
+            "sourceChoiceSha256": "2e3e1aace60d424ddbeacaf19d2c0e225449c27536be1d0f2f89893b417e18dc",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:741:frame:d14569ee3c66facd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:735:frame:ef9dac280f1eabf4",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:737:frame:ef9dac280f1eabf4",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:739:frame:ef9dac280f1eabf4",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:e2ed4bb022fd9dcf",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:1f6be1ad37237da3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:567c65fa944854de",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:d14dc8740b692bdc",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:711:frame:404d72700a5ea228",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:406:frame:9ad2aad41401c56c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:382:frame:b80af97253062226",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:696:frame:6bac950b05a47962",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:129:frame:1eb8e3ad9f560862",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:652:frame:f0165055596e3bef",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:224:frame:d89bec0f1037fec2"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:741:frame:d14569ee3c66facd",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:735:frame:ef9dac280f1eabf4",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:737:frame:ef9dac280f1eabf4",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:739:frame:ef9dac280f1eabf4",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:e2ed4bb022fd9dcf",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:1f6be1ad37237da3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:567c65fa944854de",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:d14dc8740b692bdc",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:711:frame:404d72700a5ea228",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:406:frame:9ad2aad41401c56c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:382:frame:b80af97253062226",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:696:frame:6bac950b05a47962",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:129:frame:1eb8e3ad9f560862",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:652:frame:f0165055596e3bef",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:224:frame:d89bec0f1037fec2"
+            ],
+            "beforeSha256": "f990424db200198ac9b10e750bd58b03133b4eb8e244a9bb97660f23e7ddff23",
+            "publicCommandSha256": "e8e98768123683faf07ea4586bb803ae43def7f89bf7887be08af614bd910827",
+            "acquired": {
+              "artifact": "choice-rationale-lot-06-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "44f4fb3d58d85bd5e3dfcdc22de6e85b34d1b3743ad4a2129f532714f80a944a",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 274388183,
+              "bytes": 116629,
+              "sha256": "e9fc05e0ae7556af5af416bcdb1efacab83234d02c5256a3821eaced130921be"
+            }
+          }
+        },
+        {
+          "id": "SS09:L6:action:449",
+          "level": 6,
+          "sequence": 449,
+          "kind": "action",
+          "texts": {
+            "reason": "The marked control at row 12, column 7 can keep the crossing open while the marked control at row 12, column 7 stays occupied. Check whether the release of the marked control at row 12, column 7 preserves the loaded footholds. The selected model requires the simultaneous occupancy of 2 matching destinations. The displacement of 1 movable object requires the contact of the selected orange piece at row 14, column 7. The projected contact may prepare the clearance of the crossing. 1 matching destination stays empty. The model of the composed movements predicts the simultaneous occupancy of both matching destinations. The next effect requires the control of the selected orange piece. The selected plan ranks first among 6 eligible options with the retained priority.",
+            "expectation": null,
+            "result": "30 pixels changed. The return supported the prediction after Click."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-06-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "44f4fb3d58d85bd5e3dfcdc22de6e85b34d1b3743ad4a2129f532714f80a944a",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 154348156,
+              "bytes": 343402,
+              "sha256": "f0627a9874572fe744105b5e33fe3a5117bb09744d52c9439e16c526db1e0116"
+            },
+            "executed": {
+              "artifact": "choice-rationale-lot-06-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "44f4fb3d58d85bd5e3dfcdc22de6e85b34d1b3743ad4a2129f532714f80a944a",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 155029308,
+              "bytes": 242886,
+              "sha256": "fba6eff68cc2f1100a3494c338242db95625bae8e3d53219355cdfd29a677229"
+            },
+            "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:450:frame:1a0e687f0957100d",
+            "sourceChoiceSha256": "b296121ae0c5aa052720dd52c24a3c9f569e3cabc196b38c0f29116e3370bcf3",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:450:frame:1a0e687f0957100d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:399:frame:7a9f726661ec9948",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:137:frame:c188d5faa583ec67",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:e2ed4bb022fd9dcf",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:1f6be1ad37237da3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:567c65fa944854de",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:d14dc8740b692bdc",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:434:frame:ff0e480eecb6e5a6",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:429:frame:03fc6ae04f10ce0d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:406:frame:9ad2aad41401c56c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:382:frame:b80af97253062226",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:385:frame:f5e548383dbbcd2f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:129:frame:1eb8e3ad9f560862",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:313:frame:c2f5528491254dbc",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:224:frame:d89bec0f1037fec2",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:360:frame:7013144aa992d021"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:450:frame:1a0e687f0957100d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:399:frame:7a9f726661ec9948",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:137:frame:c188d5faa583ec67",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:2:frame:e2ed4bb022fd9dcf",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:3:frame:1f6be1ad37237da3",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:4:frame:567c65fa944854de",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:5:frame:d14dc8740b692bdc",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:434:frame:ff0e480eecb6e5a6",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:429:frame:03fc6ae04f10ce0d",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:406:frame:9ad2aad41401c56c",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:382:frame:b80af97253062226",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:385:frame:f5e548383dbbcd2f",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:129:frame:1eb8e3ad9f560862",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:0236ad65fc046272",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:313:frame:c2f5528491254dbc",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:224:frame:d89bec0f1037fec2",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:360:frame:7013144aa992d021"
+            ],
+            "beforeSha256": "57a7712a2c38d056900c7671ae003d53a3fbc0df84f11aa9cf3274a5a1b27a9d",
+            "publicCommandSha256": "700bb66186c2faa89158db5e4dc61ac184fb98bf797f49e7c487fbba0809f850",
+            "acquired": {
+              "artifact": "choice-rationale-lot-06-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "44f4fb3d58d85bd5e3dfcdc22de6e85b34d1b3743ad4a2129f532714f80a944a",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 155272194,
+              "bytes": 114440,
+              "sha256": "a19757bc8fea81cd791c9decb9b4a153b7406afe0c8421e64b536164e204e075"
+            }
+          }
+        },
+        {
+          "id": "SS09:L6:reset:398",
+          "level": 6,
+          "sequence": 398,
+          "kind": "recovery",
+          "texts": {
+            "reason": "SIC cannot reach the required destinations from the current arrangement with the measured rules. SIC has a predicted route from the initial arrangement. The predicted route requires 70 moves and 8 selection clicks. SIC has 102 remaining commands. SIC resets level 6 to restore the initial arrangement because it cannot undo the last command.",
+            "expectation": "Check that the board matches the initial arrangement of level 6.",
+            "result": "The reset restored the initial arrangement of level 6."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-06-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "44f4fb3d58d85bd5e3dfcdc22de6e85b34d1b3743ad4a2129f532714f80a944a",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 263975428,
+              "bytes": 200922,
+              "sha256": "eb83b72de4fc73a05e8fcd600f4f02efa3117bb68bd0cca6bd65b518a6dc27b8"
+            },
+            "recovery": {
+              "artifact": "choice-rationale-lot-06-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "44f4fb3d58d85bd5e3dfcdc22de6e85b34d1b3743ad4a2129f532714f80a944a",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 134647892,
+              "bytes": 200922,
+              "sha256": "eb83b72de4fc73a05e8fcd600f4f02efa3117bb68bd0cca6bd65b518a6dc27b8"
+            },
+            "beforeSha256": "b450e3b4fd46b6644419cd9a289aeebaadec5952e144d5cb1aae203f269b3b63",
+            "afterSha256": "b1b113297f4c9a27e64e0f09794940633423ef313de2af174b445eb1c217f181",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:399:frame:7a9f726661ec9948",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:c5984c68c2fb5e8e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:360:frame:7013144aa992d021"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:399:frame:7a9f726661ec9948",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:357:frame:c5984c68c2fb5e8e",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:360:frame:7013144aa992d021"
+            ]
+          }
+        },
+        {
+          "id": "SS09:L8:reset:648",
+          "level": 8,
+          "sequence": 648,
+          "kind": "recovery",
+          "texts": {
+            "reason": "The reflectors were at row 5, column 10 and row 8, column 5. The reflectors are at row 5, column 11 and row 8, column 6. SIC tested 2 arrangements. SIC has no remaining plan. The passage at row 8, column 7 stays open while the mark at row 14, column 5 stays occupied. SIC keeps this rule for the next search. SIC resets level 8 to restore the initial arrangement because it cannot undo the last command.",
+            "expectation": "Check that the board matches the initial arrangement of level 8.",
+            "result": "The reset restored the initial arrangement of level 8."
+          },
+          "locations": {
+            "detail": {
+              "artifact": "choice-rationale-lot-06-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "44f4fb3d58d85bd5e3dfcdc22de6e85b34d1b3743ad4a2129f532714f80a944a",
+              "member": "candidate.jsonl.audit.jsonl",
+              "offset": 264176350,
+              "bytes": 231806,
+              "sha256": "f070a02186a9b52baa407f23a715b5383a9bc90eec701c1cc8244055d344f0d9"
+            },
+            "recovery": {
+              "artifact": "choice-rationale-lot-06-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+              "artifactSha256": "44f4fb3d58d85bd5e3dfcdc22de6e85b34d1b3743ad4a2129f532714f80a944a",
+              "member": "candidate.jsonl.audit-events.jsonl",
+              "offset": 235234074,
+              "bytes": 231806,
+              "sha256": "f070a02186a9b52baa407f23a715b5383a9bc90eec701c1cc8244055d344f0d9"
+            },
+            "beforeSha256": "6f15a7bcf7140f08c699dc3b23d21910d4a1f6d09c469dee03c1c11b3ddf1196",
+            "afterSha256": "14935a89f8af2886bbe72f71beaec2103d2bc0f17e7462234f6ecabc0c3860fa",
+            "knownCitedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:650:frame:03001a8e5ed01551",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:606:frame:64ca9f04623544c6",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:607:frame:f0165055596e3bef",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:608:frame:550855dc36259134",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:648:frame:e765873f3706396b"
+            ],
+            "citedEvidence": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:650:frame:03001a8e5ed01551",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:606:frame:64ca9f04623544c6",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:607:frame:f0165055596e3bef",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:608:frame:550855dc36259134",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:648:frame:e765873f3706396b"
+            ]
+          }
+        }
+      ],
+      "finding": "A449 ne sépare pas sélectionner orange, quitter l’appui et pousser l’objet plus tard. Les resets conservent des preuves propres mais leurs liens vers le plan repris restent à relire.",
+      "nextExactAction": "Intégration commune : SS09 L6 448–450 ; relire séparément reset398 et reset648 avec leurs décisions immédiatement suivantes."
+    }
+  ],
+  "tests": [
+    {
+      "id": "selection_before_space",
+      "anchors": [
+        "SS06:L3:action:104"
+      ],
+      "before": {
+        "actor": 12,
+        "select": 8,
+        "kind": "select_actor_for_relay_plan",
+        "nextCommand": "ACTION5"
+      },
+      "expectedChoice": "Explain why target actor needs control now. Future Space transfer remains conditional. No landing/transfer is credited to this Click.",
+      "expectedCheck": "Selected marker moves to target actor; both actor positions unchanged.",
+      "positiveReturn": "Only recipient/marker changed; then next action may test Space.",
+      "negativeReturns": [
+        "Marker unchanged",
+        "Marker on a different actor",
+        "Actor moved while marker changed",
+        "Only pixel-count summary available"
+      ],
+      "sourceFacts": [
+        "facts.actor",
+        "facts.select",
+        "facts.actors",
+        "facts.next",
+        "facts.knownSelection",
+        "actorRouteForecast selection guard"
+      ]
+    },
+    {
+      "id": "selection_before_support_release",
+      "anchors": [
+        "SS08:L6:action:335",
+        "SS09:L6:action:449"
+      ],
+      "before": [
+        {
+          "actor": 12,
+          "select": 15,
+          "control": {
+            "row": 14,
+            "column": 14
+          }
+        },
+        {
+          "actor": 6,
+          "select": 12,
+          "control": {
+            "row": 12,
+            "column": 7
+          }
+        }
+      ],
+      "expectedChoice": "Acquire the needed actor before its later movement/contact; the click alone releases no support.",
+      "expectedCheck": "Selection and positions only for Click; loaded footholds separately for the following movement.",
+      "negativeReturns": [
+        "Support changes during selection: mention unexpected effect, no selection-only assertion",
+        "Wrong active actor",
+        "Future hypothetical supports counted as observed"
+      ]
+    },
+    {
+      "id": "reset_preserves_rules_but_restores_pose",
+      "anchors": [
+        "SS08:L7:reset:379",
+        "SS09:L6:reset:398",
+        "SS09:L8:reset:648"
+      ],
+      "expectedCheck": "Initial arrangement matches after reset; measured role/rule evidence remains scoped to its learning return.",
+      "expectedContinuation": "First subsequent decision cites preserved rules and the actual start state; new search outcome is not invented.",
+      "budgetCase": "SS09 reset398: 70 moves+8 clicks=78 <=102 remaining commands. Preserve both quantities.",
+      "noPlanCase": "SS09 reset648: state which changed reflector arrangement invalidated plans; no remaining plan and retained gate law remain distinct."
+    },
+    {
+      "id": "final_simultaneous_occupancy",
+      "anchors": [
+        "SS06:L8:action:405",
+        "SS08:L8:action:463",
+        "SS09:L8:action:739"
+      ],
+      "expectedReturn": "Name moved actor/landing and each required destination in one old-level frame, retaining prior actor occupancy.",
+      "negativeReturns": [
+        "Targets reached in separate frames only",
+        "Score increases but no old-level witness",
+        "One actor moves and other leaves its destination",
+        "Foreign evidence frame or prior level"
+      ]
+    }
+  ]
+}

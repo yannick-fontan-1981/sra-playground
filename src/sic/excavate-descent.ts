@@ -5,7 +5,8 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { observeExcavatedArrival } from './gravity-completion.ts';
-import { descentChoiceRationale, type DescentChoiceFacts } from './choice-progress-rationales.ts';
+import type { DescentChoiceFacts } from './choice-progress-rationales.ts';
+import { descentClarityRationale, type DescentClarityFacts } from './choice-gravity-clarity.ts';
 
 export const excavateDescentId = 'sic_excavate_descent';
 export const verifyRemovableSupportId = 'sic_verify_removable_support';
@@ -17,7 +18,7 @@ type Tile = 'block' | 'wall' | 'air' | 'target' | 'unverified';
 type Scene = { actor: Part; at: NativePoint; goal: Part | null; tiles: Record<string, Tile> };
 type Step = { action: NativeCommand; at: NativePoint };
 type Plan = { score: number; steps: Step[]; drop: boolean; basis: DescentChoiceFacts['scoreBasis'];
-  ranking?: DescentChoiceFacts['candidates'] };
+  ranking?: DescentClarityFacts['candidates'] };
 type State = { epoch: number; layout: Layout; rejected: string[]; refs: string[]; removalRef: string | null; movementRef?: string };
 type Proposal = NativeProposal & { local: State; scene: Scene; step: Step; drop: boolean; needId: string; burst?: Step[] };
 
@@ -157,7 +158,7 @@ function route(scene: Scene, local: State): Plan | null {
   options.sort((a, b) => b.score - a.score || a.steps.length - b.steps.length);
   const chosen = options.find(p => !local.rejected.includes(signature(p.steps[0]!)));
   return chosen ? { ...chosen, ranking: options.map(option => ({ score: option.score, commands: option.steps.length,
-    rejected: local.rejected.includes(signature(option.steps[0]!)) })) } : null;
+    rejected: local.rejected.includes(signature(option.steps[0]!)), basis: option.basis, endpoint: option.steps.at(-1)!.at })) } : null;
 }
 
 function resultOf(first: NativeRows, second: NativeRows, proposal: Pick<Proposal, 'local' | 'step' | 'scene' | 'drop'>) {
@@ -248,7 +249,7 @@ export function createSicVerifyRemovableSupport(family = verifyRemovableSupportI
         : scene.goal ? 'Move through the current corridor toward access to the visible marker'
           : 'Follow the measured lateral control toward a visible opening';
       const burst = [step], actions = [step.action];
-      const rationale = (selected: Step, index: number) => descentChoiceRationale({
+      const rationale = (selected: Step, index: number) => descentClarityRationale({
         input: selected.action.action_ref, origin: scene.at, target: selected.at, endpoint: plan.steps.at(-1)!.at,
         endpointTile: scene.tiles[key(plan.steps.at(-1)!.at)]!, drop: plan.drop, removalKnown: !!local.removalRef,
         movementKnown: !!local.movementRef, index, score: plan.score, commands: plan.steps.length,

@@ -1,0 +1,254 @@
+{
+  "case": "C20",
+  "game": "TRIA",
+  "level": 1,
+  "action": 14,
+  "sourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+  "runId": 48485082391,
+  "artifactId": 16372366772,
+  "archiveSha256": "cfdcfe1a01c2b5d4d08c85507d1092e47113e0b614dc90f55b9baf5670e8c067",
+  "locators": {
+    "12-executed": {
+      "file": "series-47-final.jsonl.audit-events.jsonl",
+      "line": 157,
+      "offset": 25925070,
+      "bytes": 111020,
+      "sha256": "1e80e5db93da8ff156337d8fb7d8c04ff2f6909285296f737c968c7b24c3e8e7"
+    },
+    "12-acquired": {
+      "file": "series-47-final.jsonl.audit-events.jsonl",
+      "line": 158,
+      "offset": 26036090,
+      "bytes": 47337,
+      "sha256": "aaadf93796cc30d5ec47fb74ccd624aecba4baa324652a4be06da075f1b549db"
+    },
+    "13-executed": {
+      "file": "series-47-final.jsonl.audit-events.jsonl",
+      "line": 159,
+      "offset": 26083427,
+      "bytes": 115484,
+      "sha256": "cb544f0ba4d4fa77101478ed7368e216775ad827c592b1bc464b1df7595014c6"
+    },
+    "13-acquired": {
+      "file": "series-47-final.jsonl.audit-events.jsonl",
+      "line": 160,
+      "offset": 26198911,
+      "bytes": 51252,
+      "sha256": "99acfe25c75d33d2c123205dc9e496fc2fa33aca2ec5cb772eb809988931c81d"
+    },
+    "14-executed": {
+      "file": "series-47-final.jsonl.audit-events.jsonl",
+      "line": 161,
+      "offset": 26250163,
+      "bytes": 95525,
+      "sha256": "8cd2b33dbb0c0b3b9f2855486100d514a832af95f1260832a01f93cef6979a1c"
+    },
+    "14-acquired": {
+      "file": "series-47-final.jsonl.audit-events.jsonl",
+      "line": 162,
+      "offset": 26345688,
+      "bytes": 52008,
+      "sha256": "04193648db67d9cc172052aa13b9be8b07428161944ff84d8e46f22dccef4b64"
+    },
+    "15-executed": {
+      "file": "series-47-final.jsonl.audit-events.jsonl",
+      "line": 163,
+      "offset": 26397696,
+      "bytes": 191458,
+      "sha256": "d4c63a92cfd043dcefd22e0556eb32346e79c89ccf2939865c59cdae4e5beaee"
+    },
+    "15-acquired": {
+      "file": "series-47-final.jsonl.audit-events.jsonl",
+      "line": 164,
+      "offset": 26589154,
+      "bytes": 63714,
+      "sha256": "95a7d0a7a487297887f7422d9c0e3927368d01c67f4c75dcfecf3639317f036b"
+    },
+    "12-action": {
+      "file": "series-47-final.jsonl.audit.jsonl",
+      "line": 58,
+      "offset": 14362523,
+      "bytes": 175759,
+      "sha256": "a516d61d8618af6dbfe2e2405b6cb0d5c10d9cef9c915933f9ec79ff77dde4d2"
+    },
+    "13-action": {
+      "file": "series-47-final.jsonl.audit.jsonl",
+      "line": 59,
+      "offset": 14538282,
+      "bytes": 184403,
+      "sha256": "adb9a6f078a54ed9be2fd91fd0d71318c24f8a7d8f623f6fa68d7e65aa040201"
+    },
+    "14-action": {
+      "file": "series-47-final.jsonl.audit.jsonl",
+      "line": 60,
+      "offset": 14722685,
+      "bytes": 157992,
+      "sha256": "591f1f34bf336338d8cf2c4c1dc7a33c963cff0ef0f8e12228a76bcfc49d3a88"
+    },
+    "15-action": {
+      "file": "series-47-final.jsonl.audit.jsonl",
+      "line": 61,
+      "offset": 14880677,
+      "bytes": 270908,
+      "sha256": "e74fe59bae499615aca88a2e5e7074ce72507b63aaefaf2ec3855c22112ae405"
+    }
+  },
+  "trials": [
+    {
+      "action": 12,
+      "command": 3,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:12:frame:f3f1f539d9c0c82c",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:91775d4a471b5f91",
+      "row24Columns": [
+        29,
+        26
+      ],
+      "sampleBoxes": [
+        [
+          24,
+          22,
+          29,
+          24
+        ],
+        [
+          2,
+          56,
+          4,
+          58
+        ],
+        [
+          6,
+          56,
+          8,
+          58
+        ]
+      ]
+    },
+    {
+      "action": 13,
+      "command": 4,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:91775d4a471b5f91",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:f3f1f539d9c0c82c",
+      "row24Columns": [
+        26,
+        29
+      ],
+      "sampleBoxes": [
+        [
+          24,
+          22,
+          29,
+          24
+        ],
+        [
+          2,
+          56,
+          4,
+          58
+        ],
+        [
+          6,
+          56,
+          8,
+          58
+        ]
+      ]
+    },
+    {
+      "action": 14,
+      "command": 4,
+      "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:f3f1f539d9c0c82c",
+      "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:9a865fc670f2fd3d",
+      "row24Columns": [
+        29,
+        32
+      ],
+      "sampleBoxes": [
+        [
+          27,
+          22,
+          32,
+          24
+        ],
+        [
+          6,
+          56,
+          8,
+          58
+        ],
+        [
+          10,
+          56,
+          12,
+          58
+        ]
+      ]
+    }
+  ],
+  "units": "Columns and rows are one-based pixel coordinates. Sample boxes are inclusive zero-based [x0,y0,x1,y1].",
+  "preChoice": {
+    "event": "14-executed",
+    "choice": "/rawChoice",
+    "experiment": "/availableDecision/proposal/experiment",
+    "cited": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:f3f1f539d9c0c82c",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:13:frame:91775d4a471b5f91"
+    ],
+    "preparation": "12-acquired",
+    "preparedRight": "13-acquired"
+  },
+  "firstPublication": {
+    "event": "14-acquired",
+    "phase": "sealed_prefix",
+    "nativeVerdict": "/receipt/nativeCheck/experimentVerdict",
+    "nativeText": "/receipt/nativeCheck/observed",
+    "actual": "/acquiredState/trace/95",
+    "comparison": "/acquiredState/trace/96",
+    "finding": "/acquiredState/trace/97",
+    "result": {
+      "kind": "sic_preparation_outcome",
+      "epoch": 1,
+      "predictedGap": false,
+      "phase": "control",
+      "hypothesis": "5|ACTION3|ACTION4",
+      "result": "differential",
+      "longer": false,
+      "actor": null,
+      "from": null,
+      "to": null,
+      "localPath": null,
+      "revision": 15,
+      "refs": [
+        13,
+        14
+      ]
+    },
+    "measuredSamples": "/receipt/changes/samples",
+    "availableToNextChoice": "15-executed /knownEvidence",
+    "observationFacts": null,
+    "deferredObserved": null
+  },
+  "controlsPassed": [
+    "No publication before A14 acquisition",
+    "Reject any missing measurement",
+    "Reject reversed refs",
+    "Reject another Right trial from A5"
+  ],
+  "inherited": {
+    "why": "SIC needs to see the effect of Right on its own before testing whether Left changes that effect.",
+    "check": "Watch which pieces or marks change when Right is used on its own.",
+    "observed": "The two recorded trials showed different effects for the same command after changing the preparation."
+  },
+  "active": {
+    "why": "The comparison of the effect of Right requires the initial measurement without Left.",
+    "check": null,
+    "observed": "36 pixels changed."
+  },
+  "proposedForCommonReview": {
+    "why": "Left followed by Right restored the board. SIC can now try Right from that same starting position without first going left.",
+    "check": "Watch the blue mark with the white center on row 24, column 29. Where does it end up after Right alone?",
+    "observed": "After Left, Right brought the mark back from column 26 to 29. From the restored board, Right took it from 29 to 32. Both moves went three columns right. The landing positions differed."
+  },
+  "limits": "Only the public pattern is located. The native result has no tracked actor or coordinates. Different endpoints do not establish a changed movement rule. Use both trials and the restored starting board. A14 alone cannot show the comparison. No winning cause or choice of Up follows from this finding.",
+  "decision": "Keep all three inherited fields pending shared producer, paired proof and editorial review. No rating change."
+}

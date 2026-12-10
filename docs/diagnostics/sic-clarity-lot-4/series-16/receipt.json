@@ -1,0 +1,282 @@
+{
+  "schema": "sic.clarity-lot-4.series.v1",
+  "sourceSha": "ff6c10c2c608c22e34ee54207ff3cfa46998e1a8",
+  "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "runId": "48559430935",
+  "series": "series-16-distinguish-pair-anchors",
+  "games": [
+    "CN04"
+  ],
+  "request": {
+    "series": "series-16-distinguish-pair-anchors",
+    "games": [
+      "CN04"
+    ],
+    "replay": true,
+    "tests": [
+      "tests/sic-port-pairing-clarity.test.ts",
+      "tests/sic-paired-passage-clarity.test.ts"
+    ],
+    "focus": {
+      "CN04": [
+        1,
+        7,
+        39,
+        80,
+        83,
+        93,
+        120,
+        155,
+        168,
+        202,
+        203,
+        212,
+        240
+      ]
+    }
+  },
+  "baseline": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648
+  },
+  "startedAt": "2026-12-10T13:51:12.982Z",
+  "validation": {
+    "typecheck": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "targeted-tests": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "native-replay": {
+      "exitCode": 0,
+      "signal": null
+    }
+  },
+  "results": [
+    {
+      "game": "CN04",
+      "sourceSha": "ff6c10c2c608c22e34ee54207ff3cfa46998e1a8",
+      "sourceDirty": false,
+      "startLevel": 1,
+      "workers": 1,
+      "actions": 240,
+      "levels": 6,
+      "target": 6,
+      "reason": "target_levels_completed",
+      "trace": "9e71d73eb2dbe22346cc0c9e2837c16d83a75ffabffff44046682f5f2bac8965",
+      "sameTrace": true,
+      "sameEffects": true,
+      "sameLevelPrefixes": true,
+      "sameBudgets": true,
+      "nativeCounts": {
+        "actions": 240,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 240,
+        "qualified": 0,
+        "gaps": 240,
+        "operations": 240,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 240,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 18,
+            "timeline": 18,
+            "completedAt": 18
+          },
+          {
+            "level": 2,
+            "actions": 43,
+            "timeline": 43,
+            "completedAt": 61
+          },
+          {
+            "level": 3,
+            "actions": 32,
+            "timeline": 32,
+            "completedAt": 93
+          },
+          {
+            "level": 4,
+            "actions": 43,
+            "timeline": 43,
+            "completedAt": 136
+          },
+          {
+            "level": 5,
+            "actions": 55,
+            "timeline": 55,
+            "completedAt": 191
+          },
+          {
+            "level": 6,
+            "actions": 49,
+            "timeline": 49,
+            "completedAt": 240
+          }
+        ]
+      },
+      "perLevel": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 18,
+          "activeMs": 5397,
+          "prefixHash": "2ca5cca4d493d40e38003380887a1cb178c887d645fdde548434b2a37b708205"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 43,
+          "activeMs": 13867,
+          "prefixHash": "519ef9d4bfa5b6a4ed35dc1da90987543cb80315601f53e70a1f862e78240dcd"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 32,
+          "activeMs": 11994,
+          "prefixHash": "75544b9500b73025160cbae35e1fa42e4be301d4aa6b94b165e233bc86e360bc"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 43,
+          "activeMs": 11692,
+          "prefixHash": "53d3e9a4b008c1b7b4bf58818d07046a7868316f08e8cc84e8d5d18d74e0d801"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 55,
+          "activeMs": 16971,
+          "prefixHash": "5b825d9793a7d32646aee38390b3da8628ea3bae4122c0481c2092e1aa4cbab7"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 49,
+          "activeMs": 26629,
+          "prefixHash": "9e71d73eb2dbe22346cc0c9e2837c16d83a75ffabffff44046682f5f2bac8965"
+        }
+      ]
+    }
+  ],
+  "qualification": "No automatic editorial admission or rating.",
+  "source": {
+    "sourceSha": "ff6c10c2c608c22e34ee54207ff3cfa46998e1a8",
+    "sourceTreeFingerprint": "587f98311c986f9351ae8e8e6c6ec6a402d99d998b5e440880493efffaed2b87",
+    "files": 1785,
+    "paths": [
+      "src",
+      "scripts",
+      "package.json",
+      "package-lock.json"
+    ]
+  },
+  "compositionCounts": {
+    "CN04": {
+      "actions": 240,
+      "reason": 240,
+      "expectation": 222,
+      "result": 240,
+      "decisiveCoverage": {
+        "moments": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          18,
+          19,
+          23,
+          28,
+          29,
+          31,
+          39,
+          40,
+          51,
+          52,
+          61,
+          62,
+          70,
+          80,
+          83,
+          93,
+          94,
+          117,
+          118,
+          119,
+          120,
+          136,
+          137,
+          180,
+          181,
+          191,
+          192,
+          202,
+          212,
+          218,
+          219,
+          240
+        ],
+        "complete": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          18,
+          19,
+          23,
+          28,
+          39,
+          40,
+          51,
+          52,
+          61,
+          70,
+          80,
+          83,
+          93,
+          117,
+          118,
+          119,
+          120,
+          136,
+          137,
+          180,
+          181,
+          191,
+          192,
+          202,
+          212,
+          218,
+          219,
+          240
+        ],
+        "score": 4.5,
+        "qualification": "Mechanical content coverage only; no channel admission or human quality inferred."
+      }
+    }
+  },
+  "finishedAt": "2026-12-10T13:53:35.335Z",
+  "validationPassed": true
+}

@@ -10,6 +10,7 @@ import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts
 import { readSlottedCatalogue, type SlottedCatalogue } from './catalogue-slots.ts';
 import { chooseJointCatalogue, observeCatalogueSubject, recordJointCatalogue, type JointCatalogue, type JointCatalogueAction } from './joint-catalogue-views.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
+import { singleCatalogueRationale, jointCatalogueRationale } from './choice-catalogue-rationale.ts';
 
 export const catalogueComparisonId = 'sic_catalogue_comparison';
 export const continueCatalogueViewsGroup = 'continue_observed_catalogue_views';
@@ -37,7 +38,7 @@ type ViewControl = readonly [number, number, number];
 type LearnedViews = { scope: string; epoch: number; completed: number; commands: Record<string, string[]>; evidence: string[];
   controls?: ViewControl[] };
 type Strategy = keyof typeof catalogueComparisonStrategies;
-type SingleCatalogueProposal = NativeProposal & { local: State; scene: Scene; asked: Choice; attempt: string; strategy: Strategy; needId: string; candidateCount: number };
+type SingleCatalogueProposal = NativeProposal & { local: State; scene: Scene; asked: Choice; attempt: string; strategy: Strategy; needId: string; candidateCount: number; candidateIds: number[] };
 type JointProposal = NativeProposal & { joint: JointCatalogue; slotted: SlottedCatalogue; choice: JointCatalogueAction; attempt: string; needId: string };
 type Proposal = SingleCatalogueProposal | JointProposal;
 const isJoint = (proposal: Proposal): proposal is JointProposal => 'joint' in proposal;
@@ -186,7 +187,8 @@ export function createSicCatalogueComparison(family = catalogueComparisonId): Na
     return { status: 'proposed', kind: family, joint: local, slotted, choice, needId: need.id, actions,
       attempt: key([frameHash, action]), binding: { observation_ref: ref, level_epoch: epoch },
       steps: [{ action, expected_after: null, ...(binding ? { point_binding: binding } : {}),
-        resolutionExplanation: jointCatalogueExplanation(local, choice, evidence) }],
+        resolutionExplanation: { ...jointCatalogueExplanation(local, choice, evidence),
+          choice: jointCatalogueRationale(local, slotted, choice, rows, { available, remaining }, evidence) } }],
       sicSituationCard: { strategy, need: 'Identify each shape from the available catalogue views',
         mode: choice.kind === 'submit' ? 'solving' : 'exploration', situation: reason, agenda: [], evidence,
         field: slotted.field, choice: choice.box, cards: active.options.map(option => slotted.cards[option.card]!.bbox),
@@ -271,9 +273,16 @@ export function createSicCatalogueComparison(family = catalogueComparisonId): Na
       const binding = asked.target !== null && await ObservedInputDomain.makeLocusWitness(observation, rows,
         [asked.action.data.x!, asked.action.data.y!], { reason: label, evidence });
       return { status: 'proposed', kind: family, actions, local, scene, asked, attempt: context(asked.action), strategy,
-        needId: need.id, candidateCount: ids.length,
+        needId: need.id, candidateCount: ids.length, candidateIds: ids,
         steps: [{ action: asked.action, expected_after: null, ...(binding ? { point_binding: binding } : {}),
-          resolutionExplanation: singleCatalogueExplanation(scene, local, asked, strategy, ids, evidence) }],
+          resolutionExplanation: { ...singleCatalogueExplanation(scene, local, asked, strategy, ids, evidence),
+            choice: singleCatalogueRationale(scene, rows, { strategy, command: asked.action, target: asked.target, candidates: ids,
+              backgrounds: local.backgrounds, submitted: local.submitted, knownViews: local.views,
+              directionOrder: [...new Set([...local.views, ...directions])].filter(action_ref =>
+                observation.available_action_refs.includes(action_ref) && !seen({ action_ref, data: {} })),
+              selectorOrder: scene.controls.filter(control => !local.submitted.includes(control.palette) && !seen(point(control.point)))
+                .map(control => control.palette),
+              retainedCandidates: local.candidates[catalogueKey(scene)] ?? null }, evidence) } }],
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         ...(decision ? { sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation } } : {}),
@@ -322,14 +331,36 @@ export function createSicCatalogueComparison(family = catalogueComparisonId): Na
       return { matched: null, seal_prefix: true, reason: 'compare_partial_view_and_catalogue' };
     },
     record(before, after, issued, first, second, proposal, _index, frames) {
+      // These are public return measurements, retained for a later independent
+      // Observed producer. They do not change the native verdict or admission.
+      const returnFacts = { schema: 'sic.catalogue-return.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+        mode: isJoint(proposal) ? 'joint' : 'single', command: issued,
+        strategy: isJoint(proposal) ? proposal.choice.kind : proposal.strategy,
+        palette: isJoint(proposal) ? proposal.choice.palette : proposal.scene.palette,
+        officialProgress: after.levels_completed > before.levels_completed };
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) {
         this.observePublicOutcome?.(before, after, issued, first, second);
-        return { events: [], ...(after.levels_completed > before.levels_completed ? catalogueCompletion(proposal, frames) : undefined) };
+        return { events: [], resolutionObservation: { ...returnFacts, comparison: 'official_boundary',
+          beforeCandidates: isJoint(proposal) ? proposal.joint.subjects.map(subject => ({ palette: subject.palette,
+            origin: subject.origin, options: subject.options })) : proposal.candidateIds,
+          submittedCard: isJoint(proposal) ? proposal.choice.card ?? null
+            : proposal.strategy === 'test_unique_catalogue_match' ? proposal.candidateIds[0] ?? null : null,
+          afterCandidates: null, physicalAcceptance: 'not_inferred_from_progress' },
+          ...(after.levels_completed > before.levels_completed ? catalogueCompletion(proposal, frames) : undefined) };
       }
       if (isJoint(proposal)) {
-        const result = recordJointCatalogue(proposal.joint, proposal.slotted, readSlottedCatalogue(second), first, second,
+        const returned = readSlottedCatalogue(second);
+        const result = recordJointCatalogue(proposal.joint, proposal.slotted, returned, first, second,
           proposal.choice, after.observation_ref, proposal.attempt);
         joint = result.local;
+        const resolutionObservation = { ...returnFacts, comparison: result.reason, comparable: result.matched,
+          fieldBefore: proposal.slotted.field, fieldAfter: returned?.field ?? null,
+          activeBefore: proposal.slotted.palette, activeAfter: returned?.palette ?? null,
+          selectedCardBefore: proposal.slotted.selectedCard, selectedCardAfter: returned?.selectedCard ?? null,
+          submittedCard: proposal.choice.card ?? null,
+          beforeCandidates: proposal.joint.subjects.map(subject => ({ palette: subject.palette, origin: subject.origin, options: subject.options })),
+          afterCandidates: result.matched ? result.local.subjects.map(subject => ({ palette: subject.palette, origin: subject.origin, options: subject.options })) : null,
+          predicted: proposal.choice.preview ?? null, measuredStepBefore: proposal.joint.step, measuredStepAfter: result.matched ? result.local.step : null };
         const reduced = result.matched && proposal.choice.kind === 'move'
           ? proposal.joint.subjects.flatMap(subject => {
             const current = result.local.subjects.find(item => item.palette === subject.palette);
@@ -344,7 +375,7 @@ export function createSicCatalogueComparison(family = catalogueComparisonId): Na
           : proposal.choice.preview?.shifts === 1 ? 'The shift was confirmed. Every previous arrangement still fits, so the predicted reduction is unsupported by this view.'
           : 'The immediate shift was confirmed. All previous arrangements still fit. The projected distinction remains open.';
         const stillAmbiguous = result.matched && proposal.choice.kind === 'move' && count === 0;
-        return { events: [], ...(after.levels_completed > before.levels_completed ? catalogueCompletion(proposal, frames) : {
+        return { events: [], resolutionObservation, ...(after.levels_completed > before.levels_completed ? catalogueCompletion(proposal, frames) : {
           reviewEvidence: message,
           ...(stillAmbiguous ? { resolutionFinding: { verdict: 'undecided' as const, observed: message } } : {}),
         }) };
@@ -362,22 +393,29 @@ export function createSicCatalogueComparison(family = catalogueComparisonId): Na
       } else if (strategy === 'test_unique_catalogue_match') next.submitted = [...local.submitted, scene.palette];
       else if (strategy === 'change_catalogue_subject' && current.palette !== proposal.asked.target) next.stopped = true;
       state = next;
+      const resolutionObservation = { ...returnFacts, comparable: !next.stopped,
+        fieldBefore: scene.field, fieldAfter: current?.field ?? null, activeBefore: scene.palette, activeAfter: current?.palette ?? null,
+        beforeCandidates: proposal.candidateIds, afterCandidates: !next.stopped && current ? next.candidates[catalogueKey(current)] ?? null : null,
+        backgroundsBefore: local.backgrounds, backgroundsAfter: next.backgrounds,
+        exposedBackgrounds: strategy === 'seek_distinguishing_view' && !next.stopped ? exposedCatalogueValues(first, second, scene) : [],
+        submittedBefore: local.submitted, submittedAfter: next.submitted, selectorTarget: proposal.asked.target,
+        submittedCard: strategy === 'test_unique_catalogue_match' ? proposal.candidateIds[0] ?? null : null };
       this.observePublicOutcome?.(before, after, issued, first, second);
-      if (after.levels_completed > before.levels_completed) return { events: [], ...catalogueCompletion(proposal, frames) };
-      if (next.stopped) return { events: [], reviewEvidence: 'The return could not be matched to the current field and catalogue. SIC stops this comparison.' };
-      if (strategy === 'test_unique_catalogue_match') return { events: [],
+      if (after.levels_completed > before.levels_completed) return { events: [], resolutionObservation, ...catalogueCompletion(proposal, frames) };
+      if (next.stopped) return { events: [], resolutionObservation, reviewEvidence: 'The return could not be matched to the current field and catalogue. SIC stops this comparison.' };
+      if (strategy === 'test_unique_catalogue_match') return { events: [], resolutionObservation,
         reviewEvidence: 'SIC submitted the matching card. The game has yet to record level completion.' };
-      if (strategy === 'change_catalogue_subject') return { events: [],
+      if (strategy === 'change_catalogue_subject') return { events: [], resolutionObservation,
         reviewEvidence: 'The intended shape’s catalogue is now visible and can be compared with that shape.' };
       const candidates = current && next.candidates[catalogueKey(current)];
-      if (!candidates) return { events: [],
+      if (!candidates) return { events: [], resolutionObservation,
         reviewEvidence: 'The view did not establish an empty background to use when ruling out cards.' };
       const removed = proposal.candidateCount - candidates.length;
-      if (!candidates.length) return { events: [],
+      if (!candidates.length) return { events: [], resolutionObservation,
         reviewEvidence: 'The new evidence rules out every remaining card for this subject. The current comparison has no supported answer.' };
       const remaining = candidates.length === 1 ? `Only ${catalogueChoiceName(candidates[0]!)} still fits.`
         : `${candidates.length} cards still fit.`;
-      return { events: [], reviewEvidence: removed > 0
+      return { events: [], resolutionObservation, reviewEvidence: removed > 0
         ? `The visible shape and exposed background ruled out ${removed} ${removed === 1 ? 'card' : 'cards'}. ${remaining}`
         : `The view was compared with the measured background. ${remaining}` };
     },

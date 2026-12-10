@@ -1,0 +1,86 @@
+{
+  "source": "dcbcd84b121e55a51857781de9980ca40c570c91",
+  "run": 48475070372,
+  "artifactId": 16368360781,
+  "archiveDigest": "sha256:b63c8446f7408f587c6aa7fcb95867ac12d1d63ccd9170cbf660dc30d15f1bc2",
+  "origin": "report.json / results[code=CATL], extracted unchanged. Only CATL validated in this attempt.",
+  "result": {
+    "code": "CATL",
+    "sourceSha": "dcbcd84b121e55a51857781de9980ca40c570c91",
+    "status": "verified",
+    "problems": [],
+    "levels": 6,
+    "actions": 48,
+    "commandsByLevel": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "trace": "af1f95da9d4c8f1b78b2fd1124321b7dddf89c7e5296a10ccb11a94e49f17bd4",
+    "baselineTrace": "af1f95da9d4c8f1b78b2fd1124321b7dddf89c7e5296a10ccb11a94e49f17bd4",
+    "sameFTrace": true,
+    "audit": {
+      "actions": 48,
+      "unavailable": 0,
+      "missingWhy": 0,
+      "restatedPlan": 0,
+      "missingChoice": 0,
+      "invalidChoice": 0,
+      "untraceableEvidence": 0,
+      "futureEvidence": 0,
+      "foreignEvidence": 0,
+      "unreviewed": 48,
+      "qualified": 0,
+      "gaps": 48,
+      "operations": 48,
+      "recoveryEvents": 0,
+      "recoveryGaps": 0,
+      "timelineActions": 48,
+      "coverageComplete": true,
+      "levelCoverage": [
+        {
+          "level": 1,
+          "actions": 8,
+          "timeline": 8,
+          "completedAt": 8
+        },
+        {
+          "level": 2,
+          "actions": 8,
+          "timeline": 8,
+          "completedAt": 16
+        },
+        {
+          "level": 3,
+          "actions": 8,
+          "timeline": 8,
+          "completedAt": 24
+        },
+        {
+          "level": 4,
+          "actions": 8,
+          "timeline": 8,
+          "completedAt": 32
+        },
+        {
+          "level": 5,
+          "actions": 8,
+          "timeline": 8,
+          "completedAt": 40
+        },
+        {
+          "level": 6,
+          "actions": 8,
+          "timeline": 8,
+          "completedAt": 48
+        }
+      ]
+    },
+    "wallMs": 14578,
+    "series": [],
+    "baselineSeries": []
+  }
+}

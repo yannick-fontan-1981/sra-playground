@@ -1,0 +1,20 @@
+[
+  {
+    "path": "src/sic/choice-reception-access-rationale.ts",
+    "sha": "fb23246b1c0f9daeb7d1bdb3df019cfa16a3d478",
+    "ref": "d2bb9230ca263f06a019e71bf52acae5dee4c097",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/d2bb9230ca263f06a019e71bf52acae5dee4c097/src/sic/choice-reception-access-rationale.ts"
+  },
+  {
+    "path": "src/sic/reception-access.ts",
+    "sha": "eba951f54ffeb901bf40a9c48fc1bc08b37e5aa9",
+    "ref": "d2bb9230ca263f06a019e71bf52acae5dee4c097",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/d2bb9230ca263f06a019e71bf52acae5dee4c097/src/sic/reception-access.ts"
+  },
+  {
+    "path": "src/logos-engine/v6-reception-service-observation.ts",
+    "sha": "6e796dec5c93cb5ca87bc3b7326aa059a3a229a8",
+    "ref": "d2bb9230ca263f06a019e71bf52acae5dee4c097",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/blob/d2bb9230ca263f06a019e71bf52acae5dee4c097/src/logos-engine/v6-reception-service-observation.ts"
+  }
+]

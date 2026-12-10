@@ -1,0 +1,211 @@
+{
+  "game": "RECR",
+  "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+  "summary": {
+    "actions": 134,
+    "fields": 402,
+    "why": {
+      "white": 86,
+      "orange": 48
+    },
+    "check": {
+      "white": 121,
+      "orange": 13
+    },
+    "observed": {
+      "white": 61,
+      "orange": 73
+    },
+    "allThreeWhite": 56
+  },
+  "rating": {
+    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+    "scope": "134 executed actions; all three candidate fields compared to inherited same-action text and retained facts; source-bound return evidence on all actions, 16 selected before/after pairs and all 71 public animation frames at A3/A5/A74/A134 visually inspected. Candidate follow-up eac52f excluded.",
+    "axes": {
+      "clarity": {
+        "score": 3,
+        "reason": "Les renforts, boutons, files et salles sont identifiables ; beaucoup de sondages sont concrets. Les engagements à plusieurs duels ne raccordent pas le premier résultat à la file attendue et 73 Observed perdent un détail utile de l’hérité.",
+        "anchors": [
+          1,
+          2,
+          3,
+          10,
+          24,
+          34,
+          74,
+          116,
+          134
+        ]
+      },
+      "fidelity": {
+        "score": 3.5,
+        "reason": "Les faits réellement capturés, coûts, survivants, ordres et quotas concordent ; les renforts restent conditionnels. La portée de la recherche combinatoire s’affaiblit dans le Why commun (« can reach »), certains acquis Space sont moins explicitement rattachés et les options suivantes peuvent sembler conjointes.",
+        "anchors": [
+          34,
+          73,
+          75,
+          86,
+          93,
+          116
+        ]
+      },
+      "continuity": {
+        "score": 2,
+        "reason": "Le plan de renfort est compréhensible localement, mais A3 ne montre pas le relais cyan→violet ; A4→A5 et trois autres replis ne disent pas pourquoi la projection cède l’initiative à l’exploration. Les flashes, échecs et fins officielles sont souvent séparés de l’attente qui les motivait.",
+        "anchors": [
+          2,
+          3,
+          4,
+          5,
+          38,
+          39,
+          70,
+          71,
+          81,
+          82,
+          90,
+          91,
+          134
+        ]
+      },
+      "evidence": {
+        "score": 3,
+        "reason": "Toutes les références de décision, hashes de faits, observations acquises, offsets et retours sont conservés ; les salles et sites aident à regarder. Les gardes abstraits, comptes de pixels et conclusions de niveau ne suffisent toutefois pas à expliquer les résultats ; les témoins de commandes antérieures disparaissent de plusieurs phrases.",
+        "anchors": [
+          1,
+          2,
+          5,
+          72,
+          74,
+          75,
+          86,
+          90,
+          93,
+          134
+        ]
+      },
+      "decisiveCoverage": {
+        "score": 4.8,
+        "numerator": 30,
+        "denominator": 31,
+        "mechanicalNumerator": 27,
+        "mechanicalDenominator": 28,
+        "editorialAdded": [
+          24,
+          91,
+          133
+        ],
+        "reason": "Présence candidate de Why/Check/Observed + faits source + preuve préalable liée. A93 est sans Check composé. Ce taux ne vaut pas admission sémantique : tous les moments gardent le registre commun inchangé."
+      }
+    },
+    "formula": "(3 + 3.5 + 2 + 3 + 4.8) / 5 = 3.26, rounded to one decimal",
+    "score": 3.3,
+    "rubricPath": "docs/diagnostics/sic-choice-rationale-109/explainability-rubric.md",
+    "rubricBlob": "66cab3708f9a0d1b17eeb8a39517089c6029d61b",
+    "activeRegistryChanged": false
+  },
+  "gitTreeEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-actions-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b63653fc89f912fbeff602b4dfca9c5fb169bd18"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f157eb8c3fb037ad888d9d3b75a4ec2f8cd6914"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A1-4.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6d4a3838b9159ed0b49a305eb8bad753ce58008"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A5-34.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1bfe481c2ed7ca82e206df0166a9e750d01a384"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A56-74.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a2abae8d4510be79e9b179d6fb0a96e2d35e56e"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A75-134.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4be774b7fd0efbcbe6354cb57c34adcdb3524a60"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A3-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23269e569a2fa00ca4f9ab27bbf72f6ac4ab2b3b"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A3-animation-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "270b344dab513b4984a9b98a7a4c8ba3183d8112"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A3-animation-16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08e109980fb5b3233afa2b2dcf0a62303b4d8aa3"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A5-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac3d9ef3a806e72f25f68bdbbd9372a1dfb10c60"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A74-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5de45287621123fbd70232ff56e0faa4a3b4537e"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A74-animation-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fca8d4415501ed0d42e05c8995cc2d225f052d1d"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A74-animation-16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25be7392ba593bb032b9114810446d1831f2d843"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A74-animation-24.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1f330676cb405c87ead5c0c70c9c77c779596bf"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A134-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6c2a1ffdd2a094cae48628dd578766f91f326ae"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A134-animation-8.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15c409d069ba1dcc4d3ce7518d3a9467609f41c9"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/recr-visuals/RECR-A134-animation-16.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab350178bf8edd1aad946d03cacd011b1d2a6c68"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "sic.fogw.current-carrier-public.v1",
+  "sourceSha": "745d9eb4618e91b1188c01d86f503f8eb59ace42",
+  "runId": 48475744479,
+  "artifactId": 16369221071,
+  "artifactSha256": "a8886c7e86fd247bc8ce8d7e90f89055862a6f7effb89a18f0791d4a6efa7894",
+  "evidence": [
+    {
+      "sequence": 4,
+      "source": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 371997,
+        "bytes": 133060,
+        "sha256": "8eb029331615a4eb1f1a21073baad96b3cc7e611a68099c5f1b4164d5da6a819"
+      }
+    },
+    {
+      "sequence": 9,
+      "source": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 1055762,
+        "bytes": 175935,
+        "sha256": "ccf563e891fc14d1eb955b925e5e5f15e8f0797dd33648950e152a3cbdb71108"
+      }
+    },
+    {
+      "sequence": 11,
+      "source": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 1439040,
+        "bytes": 186563,
+        "sha256": "d9d09a5feed32f1107bf2c5527a84d023dc9e3256829411198642441b7a995e5"
+      }
+    },
+    {
+      "sequence": 47,
+      "source": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 10240038,
+        "bytes": 240334,
+        "sha256": "ebd44aebcf38f7486122572bbaf7e5ea4884f0f6bff00bab456875c85d7d2d82"
+      }
+    },
+    {
+      "sequence": 58,
+      "source": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 13373919,
+        "bytes": 266102,
+        "sha256": "1efaad152529b8f4131b0b353f20483310348f77938d5ff49dc0b73bf5ef0588"
+      }
+    },
+    {
+      "sequence": 69,
+      "source": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 16384961,
+        "bytes": 256243,
+        "sha256": "950c9ab0c1aba23b1d1b24a9514ae6eca14a65b4b563dd87439a50c00ab0f399"
+      }
+    },
+    {
+      "sequence": 70,
+      "source": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 16641204,
+        "bytes": 260869,
+        "sha256": "35a3f38f2b129b7a368988ffe379713880ac6d6cbef72b5807d4204ca396506a"
+      }
+    },
+    {
+      "sequence": 71,
+      "source": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 16902073,
+        "bytes": 262205,
+        "sha256": "f75b8459063914c25532ee1c8a734a0b79b603f105b986420e0e220871bc64f8"
+      }
+    },
+    {
+      "sequence": 72,
+      "source": {
+        "file": "candidate.jsonl.audit.jsonl",
+        "offset": 17164278,
+        "bytes": 341259,
+        "sha256": "fd06f9efd9076ad457fe97952b2cd85f357293788b994302cc08550fa9e5762b"
+      }
+    }
+  ],
+  "fixtureBytes": 39529,
+  "fixtureSha256": "83dd19a0b4e34e1d83abb882abd026c4d33a47de3dda8ce3b88e92f76db46fc1"
+}

@@ -1,0 +1,43 @@
+{
+  "game": "KATA",
+  "sourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+  "scope": "All 144 final native actions, 432 inherited/composed fields and 144 separate own-return candidates. Full efef chronological review plus all 16 changed Why, 10 changed Check and 125 changed candidate returns at 2d56. All final raw-line anchors and 92 deferred pointers verified before executor loss; final proof metadata unchanged. The evidence axis retains its previous 3.5 because the final fine raster comparison and fresh image inspection did not run. Only the active composed triplet is scored.",
+  "score": 3.8,
+  "axes": {
+    "clarity": {
+      "score": 4,
+      "reason": "Fixed-anchor turns, retained controls and the previous Up probe are explicit and located. Ten rotation checks name a newly covered cell and distinguish the anchor from the full outline."
+    },
+    "fidelity": {
+      "score": 3.5,
+      "reason": "All 144 Why and Check fields preserve or improve the useful inherited facts. Active Observed remains generic on every action; the separately qualified family returns do not count as active display."
+    },
+    "continuity": {
+      "score": 3,
+      "reason": "The reason for changing probe and the reuse of controls at four level entries are explicit. Active Observed still omits the shape/placement result and what it permits next; those details are currently candidates only."
+    },
+    "evidence": {
+      "score": 3.5,
+      "reason": "All 144 final raw-line SHA256 anchors and 92 deferred JSON pointers were verified. All 272 retained/measured control references resolve to earlier native evidence. The previous twelve decisive image pairs were inspected at efef; final proof metadata is unchanged. Final raster-by-raster equality and fresh final image inspection remain unperformed because the executor disconnected before that process could start."
+    },
+    "decisiveCoverage": {
+      "score": 5,
+      "numerator": 20,
+      "denominator": 20,
+      "variants": 12,
+      "method": "Existing selectDecisiveMoments, parent-generated /tmp/sic-lot5-evidence/2d56bdb4/decisive-coverage.json. Presence of structured fields and references is distinct from semantic qualification."
+    }
+  },
+  "historical": {
+    "F": {
+      "score": 1.7,
+      "scope": "Historical limited F review retained unchanged."
+    },
+    "efef857a": {
+      "score": 3.5,
+      "scope": "Full 144-action chronological review before the final editorial correction."
+    }
+  },
+  "admission": "No automatic white admission. The active Observed remains orange on 144 actions. Candidate returns are separately reviewed and need the common dispatcher and deferred-prefix availability integration.",
+  "imageLimit": "Fine pixel-by-pixel comparison and a fresh final-source raster inspection did not run: executor disconnected before the process could start. All 144 raw-line SHA256 anchors, 92 deferred pointers and unchanged proof metadata were verified locally before that interruption. Previous efef images were directly inspected on the cited actions; no new raster inspection is claimed."
+}

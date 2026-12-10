@@ -1,0 +1,50 @@
+{
+  "schema": "sic.lot4.series-checkpoint.v1",
+  "series": 4,
+  "precedingHead": "2c1678a3163b142d6ca0745f90e015c555adef61",
+  "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "run": 48395000648,
+  "games": [
+    {
+      "game": "HPDL",
+      "actionsRead": 18,
+      "totalActions": 54,
+      "fields": 54,
+      "rating": 1.6
+    },
+    {
+      "game": "LS19",
+      "actionsRead": 59,
+      "totalActions": 332,
+      "fields": 177,
+      "rating": 1.9
+    },
+    {
+      "game": "MIND",
+      "actionsRead": 32,
+      "totalActions": 93,
+      "fields": 96,
+      "rating": 2.1
+    }
+  ],
+  "actionsRead": 109,
+  "fieldsRead": 327,
+  "approved": 0,
+  "noReplay": true,
+  "noCommonProducerChanged": true,
+  "imagesInspected": {
+    "HPDL": [
+      32
+    ],
+    "LS19": [
+      315,
+      317,
+      324,
+      332
+    ],
+    "MIND": [
+      72
+    ]
+  },
+  "nextAction": "Merge the common-producer case reports with their owners; keep F notes scoped, then review PORT S5I5 SC25 and exact GRIL final Check replay before delivery."
+}

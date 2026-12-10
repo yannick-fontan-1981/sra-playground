@@ -1,0 +1,35 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-manifest.v1",
+  "games": [
+    {
+      "code": "ISOS",
+      "sourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "routeVerified": true,
+      "levels": 6,
+      "actions": 33,
+      "operations": 33,
+      "recoveries": 0,
+      "fields": 99
+    },
+    {
+      "code": "KEYD",
+      "sourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "routeVerified": true,
+      "levels": 6,
+      "actions": 153,
+      "operations": 153,
+      "recoveries": 0,
+      "fields": 459
+    },
+    {
+      "code": "SB26",
+      "sourceSha": "73aa8ed06f3bfdcf2d64e071d6ae750c8faf2817",
+      "routeVerified": true,
+      "levels": 8,
+      "actions": 124,
+      "operations": 124,
+      "recoveries": 0,
+      "fields": 372
+    }
+  ]
+}

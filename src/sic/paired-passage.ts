@@ -8,7 +8,7 @@ import { sicNeedId } from './need-identity.ts';
 import { searchCoverageRoute } from './coverage-route.ts';
 import { maximumCommittedActions, nextPlanMilestone } from './plan-step.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
-import { pairedPassageChoice } from './choice-spatial-rationales.ts';
+import { pairedPassageChoice, type PassageReturnFacts } from './choice-paired-passage-rationale.ts';
 
 export const pairedPassageId = 'sic_paired_passage';
 export const learnPairedPassageId = 'sic_follow_paired_passages_after_motion';
@@ -546,6 +546,7 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
           const leg = path[index]!, pair = leg.crossing?.pair;
           // Visiting both endpoints under older pairings does not verify this new transfer.
           const verifiedPair = !!pair && (!!memory.pairEvidence?.[pair.key]?.length || !memory.rewrite && memory.traversed.includes(pair.key));
+          const pairProof = pair && memory.pairEvidence?.[pair.key];
           const pending = memory.rewrite ? [...scene.pairs.flatMap(pair => pair.frames), ...(scene.unpaired ?? [])]
             .filter(frame => !memory.rewrite!.visited.includes(key(frame.point))).length
             : scene.pairs.filter(pair => !memory.traversed.includes(pair.key)).length;
@@ -555,6 +556,12 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
               confirmedPair: verifiedPair, neutral: !!scene.neutral, completeCoverage: !!scene.neutral || !!switches,
               switching: !!route.switchTest, remainingVisits: pending, routeLength: route.steps.length - index,
               switchDistances: route.switchDistances ?? [], rejected: memory.rejected, route: route.steps.slice(index),
+              actor: { point: route.steps[index - 1]?.point ?? origin(scene.actor.bbox), color: scene.actor.color, side: width(scene.actor.bbox) },
+              ...(pair && pairProof?.length === 2 ? { pairProof: { key: pair.key,
+                beforeRef: pairProof[0]!, afterRef: pairProof[1]! } } : {}),
+              goal: scene.goal, ...(route.switchTest && scene.switches ? { switch: { point: route.switchTest,
+                badge: scene.switches.badge, color: scene.switches.statusInk, start: origin(scene.actor.bbox),
+                unpaired: scene.unpaired?.map(frame => frame.point) ?? [] } } : {}),
               pairs: scene.pairs, markings: { traversed: memory.traversed, rewrite: memory.rewrite ?? null,
                 flags: scene.flags.map(flag => ({ box: flag.bbox, color: flag.color, mask: flag.mask })), outlets: scene.outlets ?? null } }, evidence),
           } };
@@ -622,9 +629,21 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
           completed: after.levels_completed, ref: after.observation_ref, ...(outlet ? { outlet } : {}),
           ...(scene.neutral && visitedInks.size === 1 ? { visitedInk: scene.flags[0]!.color } : {}) };
       }
-      const completion = after.levels_completed > before.levels_completed ? passageArrival(proposal, index, first, frames) : undefined;
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
       const step = route.steps[index]!;
+      const completion = after.levels_completed > before.levels_completed ? passageArrival(proposal, index, first, frames) : undefined;
+      const stableBoard = before.level_epoch === after.level_epoch && before.state === after.state;
+      const returnFacts = (observed?: ReturnType<typeof observedStep>): PassageReturnFacts => ({
+        schema: 'sic.paired-passage-return.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+        start: route.steps[index - 1]?.point ?? origin(scene.actor.bbox), landing: step.point,
+        actorInk: scene.actor.color, exit: scene.goal.point,
+        crossing: step.crossing ? { from: step.crossing.from.point, to: step.crossing.to.point } : null,
+        stableBoard, landed: observed?.landed ?? null,
+        indicatorsConfirmed: observed && step.crossing ? observed.moved : null,
+        indicatorsChanged: observed?.markers ?? null, pairingChanged: observed?.rewired ?? null, newPair: observed?.newPair ?? null,
+        completedLevel: after.levels_completed > before.levels_completed ? after.levels_completed : null,
+        animationArrivalFrame: completion?.resolutionCompletion.frameIndex ?? null,
+      });
+      if (!stableBoard) return { ...(completion ?? { events: [] }), resolutionObservation: returnFacts() };
       const observed = observedStep(proposal, index, first, second);
       const { moved, altered } = observed;
       const crossing = moved ? step.crossing : undefined;
@@ -663,8 +682,8 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
         }
         animation = observedTrackedRegions(frames ?? [], second, focus);
       }
-      return completion ?? { events: [], reviewEvidence: explainPairedReturn(step, start, observed),
-        ...(animation ? { resolutionAnimation: animation } : {}) };
+      return { ...(completion ?? { events: [], reviewEvidence: explainPairedReturn(step, start, observed),
+        ...(animation ? { resolutionAnimation: animation } : {}) }), resolutionObservation: returnFacts(observed) };
     },
     state: () => ({ local, previous }),
     restore(value: NativeRecord) {
@@ -673,3 +692,4 @@ export function createSicPairedPassage(family = pairedPassageId, transferObserve
     },
   };
 }
+

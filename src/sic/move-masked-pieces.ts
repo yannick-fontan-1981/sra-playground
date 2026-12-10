@@ -1,3 +1,4 @@
+import { maskedPiecesChoice } from './choice-masked-pieces-rationale.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeExecution, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -249,7 +250,12 @@ export function createSicMoveMaskedPieces(id = moveMaskedPiecesId): NativeFamily
         ...(walk.length > 1 ? { walk } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions,
         steps: actions.map((action, index) => ({ action, expected_after: choice.kind === 'move' ? walk[index]?.prediction ?? next[2] : null,
-          ...(witness ? { point_binding: witness } : {}), resolutionExplanation: explainRigidStep(scene, choice, index) })),
+          ...(witness ? { point_binding: witness } : {}), resolutionExplanation: {
+            ...explainRigidStep(scene, choice, index),
+            choice: maskedPiecesChoice({ kind: choice.kind, scene, route: choice.route, stepIndex: index,
+              command: action.action_ref, models: local.models.length,
+              variants: choice.kind === 'move' ? [walk[index]?.prediction ?? next[2]] : choice.variants.map(variant => variant.poses) }, evidence),
+          } })),
         sicSituationCard: { strategy: selected.id, need: 'Clear a route for the piece that fits the opening', situation, evidence, agenda: entries, mode,
           triggerCard: card, focus: boxFor(scene, focus.position, focus.mask), target: boxFor(scene, goal.position, goal.mask),
           destination: boxFor(scene, next[2][choice.index]!, focus.mask), compatibleControls: local.models.length },
