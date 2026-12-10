@@ -164,6 +164,8 @@ export function createSicVerifyLinkedMotion(): NativeFamily<Proposal> {
           choice: linkedMarkerChoice({ intent, actor: scene.actor.point, active: scene.active.point, passive: scene.passive.point,
             target, prediction, goal: layout.goal, coupling: local.coupling,
             ...(intent === 'measure' ? { clearCorners: true } : {}),
+            // findLinkedGoal admitted a unique symmetric pattern of isolated pixels.
+            ...(intent === 'align' && same(prediction, layout.goal) ? { dotted: true } : {}),
             ...(intent === 'select' ? { reflectionOutside: layout.goal.some((v,i) => {
               const required = 2 * v - scene.passive.point[i]!;
               return required < 0 || required >= (i === 0 ? rows[0]!.length : rows.length);
@@ -212,6 +214,9 @@ export function createSicVerifyLinkedMotion(): NativeFamily<Proposal> {
             && same(next.passive.point, scene.passive.point);
         });
         if (witness) return { events: [], resolutionCompletion: witness,
+          resolutionObservation: { schema: 'sic.linked-finish.v1', kind: 'midpoint', frame: witness.frameIndex,
+            beforeRef: before.observation_ref, afterRef: after.observation_ref, goal: local.layout.goal,
+            active: target, passive: scene.passive.point },
           reviewEvidence: 'The winning animation shows the central piece on the dotted destination, halfway between the two markers.' };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };

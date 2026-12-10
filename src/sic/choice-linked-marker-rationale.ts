@@ -17,6 +17,7 @@ export interface LinkedMarkerFacts {
   readonly coupling: string | null;
   readonly reflectionOutside?: boolean;
   readonly clearCorners?: boolean;
+  readonly dotted?: boolean;
 }
 
 /** Explain the same component-wise floor mean used for placement. This
@@ -39,7 +40,7 @@ export function linkedMarkerChoice(f: LinkedMarkerFacts, evidence: readonly stri
   const piece = noun('piece', { modifier: 'central', location: at(f.actor) });
   const active = noun('marker', { modifier: 'active', location: at(f.active) });
   const passive = noun('marker', { modifier: 'other', location: at(f.passive) });
-  const destination = noun('destination', { modifier: 'marked', location: at(f.goal) });
+  const destination = noun('destination', { modifier: f.dotted ? 'dotted' : 'marked', location: at(f.goal) });
   const selected = noun('marker', { location: at(f.target) });
   const center = projectedCenter([f.passive, f.target], f.prediction);
   const basis: Clause[] = f.coupling ? [action('confirm', {
@@ -195,9 +196,24 @@ export function linkedGroupRouteChoice(f: LinkedGroupFacts, evidence: readonly s
     }) }) }))] : []),
     ...preserve.map(clause => check(clause)),
   );
+  // Keep the calculation visible but avoid describing the route three times.
+  // A selection has no displacement of its own. The projection belongs to the next move.
+  const compact = f.patterned && !pickup && !f.confirmedAt && f.anchors.length === 2
+    && f.anchors.filter(p => same(p, f.anchor)).length === 1 && center.matches
+    && projectedCenter(f.anchors, f.center).matches && f.remaining > 0 && !contact && f.otherGroups > 0;
+  const shortReason = compact && sentences(...revision,
+    ...(f.selecting ? selection : mechanism),
+    projection, ...center.rounding,
+    ...(f.selecting ? [] : [check(action('follow', {
+      subject: noun('piece'), object: noun('center', { modifier: 'new' }),
+    }))]),
+    action('need', { subject: noun('route'), object: count('move', f.remaining, undefined, 'additional'),
+      purpose: action('reach', { object: next }) }),
+    relate('and', action('fit', { subject: noun('piece', { modifier: 'complete' }), along: noun('route') }),
+      action('stay', { subject: count('group', f.otherGroups, undefined, 'other'), manner: 'in place', tense: 'should' })));
   return choiceRationale('linked_group.' + (f.selecting ? 'select_for_next_move'
     : pickup ? 'prepare_required_colors' : f.confirmedAt ? 'reuse_measured_route' : 'test_projected_route'),
-    sentences(...revision, ...selection, ...mechanism, projection, ...(linked ? center.rounding : []),
+    shortReason || sentences(...revision, ...selection, ...mechanism, projection, ...(linked ? center.rounding : []),
       ...(linked && !f.confirmedAt ? [check(action('follow', {
         subject: noun('piece'), object: noun('center', { modifier: 'new' }),
       }))] : []), progress, ...colorGoal,

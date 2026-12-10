@@ -1,3 +1,4 @@
+import { linkedFinish } from './linked-finish.ts';
 import { symbolRowFinding } from './symbol-row-return.ts';
 import { measureLineReturn, composeLineReturn } from './repeated-line-return.ts';
 import type { RepeatedLinearChoiceFacts } from './choice-repeated-linear-rationale.ts';
@@ -88,6 +89,9 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
   if (!previous || !next || Number(previous[1]) + 1 !== Number(next[1])
     || (check.boardFingerprint && check.boardFingerprint !== next[2])) return;
   try {
+    if (won && boards && facts.schema === 'sic.linked-finish.v1'
+      && (check.family === 'sic_verify_linked_motion' || check.family === 'sic_route_by_linked_groups'))
+      return linkedFinish(facts, choice, after, boards.before, boards.frames ?? []);
     if (check.family === 'sic_trial_repeated_linear_controls' && !won && check.reason === 'click_changed_interface'
       && check.matched === null && receipt.command === 6 && boards && choice.criterion.startsWith('repeated_linear.input.')
       && choice.facts.depth === 0 && facts.schema === 'sic.repeated-line-return.v1') {

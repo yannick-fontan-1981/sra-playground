@@ -1,14 +1,14 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "campaign-3-exact-count",
+  "series": "campaign-3-linked-finish",
   "baseSha": "b185feeaf07d492c7539d72925ad7ee4cadd7402",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "CATL"
+    "R11L"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
   "revision": 1,
   "previousRuns": [],
-  "notes": "Verify exact symbol counts against the visible query before selecting the label. Preserve the 48 checks."
+  "notes": "Check the observed pose, measured target reaction and official transition separately."
 }
