@@ -4,7 +4,7 @@
 
 Source rejouée [`ccbfd53b4b0bb89a143d19b712c9a47145eea5d0`](https://github.com/yannick-fontan-1981/sra-playground/commit/ccbfd53b4b0bb89a143d19b712c9a47145eea5d0), [exécution 48633893947](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48633893947), [artefact 16450288775](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48633893947/artifacts/16450288775). Les [comparaisons](series-17-review.json) lient les phrases et les positions aux [dix décisions de la série 16](series-17-before.json).
 
-Les 837 gestes et les 1 817 images correspondent aux observations de la série 16. Les deux parcours retrouvent les commandes, plafonds, traces et récupérations de F. Les deux jeux ont chacun huit niveaux. Les 29 champs retenus sur les 30 relus attendent le contrôle du registre et du rendu combinés. Les autres propositions de la série 16 restent séparées. [Lecture action par action](series-17.md).
+Les 837 gestes et les 1 817 images correspondent aux observations de la série 16. Les deux parcours retrouvent les commandes, plafonds, traces et récupérations de F. Les deux jeux ont chacun huit niveaux. Le contrôle du rendu combiné valide 29 champs sur les 30 relus. Les autres propositions de la série 16 restent séparées. [Lecture action par action](series-17.md).
 
 ## Parcours depuis le niveau 1
 
@@ -19,7 +19,7 @@ TypeScript et les 40 tests de position, de transfert et de contact passent, ains
 
 ## Lecture sur les mêmes actions
 
-La série 16 proposait 13 de ces 30 champs. La colonne de décision donne la sélection éditoriale pour le registre. Le statut blanc nécessite encore une signature exacte sur le code combiné. Les gestes voisins sont donnés comme contexte et restent hors sélection.
+La série 16 proposait 13 de ces 30 champs. La colonne de décision donne la sélection éditoriale pour le registre. Le statut blanc requiert une signature exacte sur le code combiné. Les gestes voisins sont donnés comme contexte et restent hors sélection.
 
 ### SS01 · L2 · A41
 
@@ -146,3 +146,11 @@ La série 16 proposait 13 de ces 30 champs. La colonne de décision donne la sé
 Les explications sont construites à partir des faits antérieurs et des observations publiques. Les identifiants des jeux et des actions appartiennent aux preuves, aux tests et au registre. Les producteurs ne les utilisent pas pour choisir une action ou rédiger la phrase. Le contrôle du retour ne transforme pas la prévision suivante en fait acquis. Les empreintes du journal natif et les temps par niveau figurent dans le JSON. Les notes globales des deux jeux ne sont pas réévaluées sur ces dix exemples.
 
 Les 29 signatures sont installées dans cette branche. [Contrôle de la projection et du rendu](verify-17-integration.mjs). Le bilan du code combiné figure dans les contrôles de la PR. [Archives intermédiaires du lot](https://github.com/yannick-fontan-1981/sra-playground/tree/ccbfd53b4b0bb89a143d19b712c9a47145eea5d0/docs/diagnostics/sic-clarity-lot-3).
+
+### Résultat du premier assemblage de la PR 320
+
+Les [rejeux du code combiné](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48636663300) retrouvent les 1 085 commandes des quatre jeux sur 28 niveaux. L’étape suivante a détecté 834 empreintes à actualiser dans le registre généré. La [reprojection suivie du contrôle Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48638737446) réutilise ces reçus après génération du registre. Les 33 champs, 33 images et 73 liens des onze actions sont vérifiés. [Détail du contrôle](series-17-combined.json).
+
+Sur les dix actions de la campagne, 9 Why, 10 Check et 10 Observed sont blancs. Le Why de SS01 A376 reste orange. Le témoin SS01 A37 conserve ses deux champs blancs et son Why orange. Les essais sans contact établi de CASC A67–68 et SC25 A152 restent en dehors de la nouvelle règle. SC25 A153 conserve son producteur de contact terminal.
+
+Les contrôles relancés par la correction du registre font foi pour la fusion. Le contrôle obligatoire de continuité reste distinct du rendu du panneau.
