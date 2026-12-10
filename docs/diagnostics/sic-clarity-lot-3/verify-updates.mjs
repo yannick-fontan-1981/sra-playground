@@ -17,6 +17,28 @@ function validatePacket(p, row, verdict) {
   const { before, after, summary } = p, { proof } = row;
   for (const key of ['summary','before','after']) assert.equal(digest(p[key]), proof[key+'Sha256']);
   assert.equal(row.action, p.action);
+  const { receipt } = p, at = row.capturedAt;
+  assert.equal(receipt.sequence,row.action);
+  assert.equal(receipt.command,row.command.id);
+  assert.equal(receipt.fromLevel,before.level);
+  assert.equal(receipt.frameCount,after.frames.length);
+  assert.equal(row.completed,after.levelsCompleted > before.levelsCompleted);
+  assert.equal(row.decisionRef,at.observationRef);
+  assert.equal(at.level,row.level);
+  assert.equal(at.sequence+1,row.action);
+  // Previously learned evidence may predate the current level. The revision
+  // number spans the session, including the reset. Compare every cited fact.
+  const revision = ref => {
+    assert.ok(ref.startsWith(receipt.sessionId+':'));
+    const token = /:revision:(\d+):frame:/.exec(ref);
+    assert.ok(token,ref);
+    return Number(token[1]);
+  };
+  const decision = revision(row.decisionRef);
+  assert.ok(revision(receipt.nativeCheck.observationRef) > decision);
+  for (const ref of [...row.evidence,summary.choice?.continuation?.observationRef].filter(Boolean)) {
+    assert.ok(revision(ref) <= decision,row.game+' A'+row.action+' uses a later observation');
+  }
   assert.deepEqual(row.evidence, summary.choice?.evidence ?? []);
   assert.deepEqual(row.capturedAt, summary.choice?.capturedAt ?? null);
   assert.equal(row.criterion, summary.choice?.criterion ?? null);
@@ -156,7 +178,8 @@ export function verifyUpdates(active) {
         assert.equal(review.rating.coverage.total,c.total);
         assert.equal(review.rating.overall,Math.round(sum(dims)*2)/10);
       } else {
-        assert.equal(review.rating.overall,Number((sum(dims)/5).toFixed(2)));
+        assert.equal(review.rating.overall,review.rating.coverage
+          ? Math.round(sum(dims)*2)/10 : Number((sum(dims)/5).toFixed(2)));
       }
       active.set(game,{actions,fields,proposed,totalProposed,keepPrewritten});
       console.log(entry.series,game,actions,proposed,keepPrewritten);

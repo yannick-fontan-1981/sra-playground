@@ -1,5 +1,15 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre · Gel de 16 et comparaison à gestes constants
+
+Dernière source vérifiée `a6e4699b0bd7ed13505ced1e79e56fa6dedc643a`. Les 125 tests ciblés locaux ont réussi. Le [run de lecture 48617406350](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48617406350) a passé TypeScript et les tests préalables sur ce SHA. Le [run de continuité 48617406236](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48617406236) porte sur le même SHA. Attendre le rapprochement de chaque run avant d’en tirer des conclusions.
+
+Le [vérificateur des séries reprises](verify-updates.mjs) a contrôlé les 1 068 dossiers de 08–15, versions remplacées et témoins compris. Il vérifie désormais la commande, la séquence, le niveau, le nombre d’images, le passage éventuel de niveau et l’ordre des références du choix et du retour dans la session. Aucune référence ultérieure au choix n’est utilisée par ces décisions. Ce contrôle ne juge pas la pertinence de la preuve.
+
+À gestes constants, les 577 actions de 03–07 passent de 479 à 863 propositions en appliquant les remplacements de 08–15. Parmi elles, 243 Observed au lieu de deux. Les 171 gestes supplémentaires apportent 291 propositions. Le bilan de 03–15 reste donc 1 154 propositions et 1 090 hérités. [Neuf exemples](LECTURE.md) présentent les deux formulations anglaises avec leurs décisions séparées.
+
+**Suite immédiate** — contrôler les retours des 975 actions depuis L1, relire les trois champs et vérifier les nouvelles attentes sur les positions et les images. Garder la [variante des cinq lancements TN36](tn36-plain-runs.md) hors de la source de 16 et des propositions.
+
 ## 10 décembre · Préparation de 16
 
 Tête contrôlée `809e5aad5b37dc0377da50eb9da756d7727a9401`. Le bilan vérifié de 03–15 reste 1 154 propositions et 1 090 hérités. La continuité de 15 est réconciliée. Les 21 notes et les limites de leur couverture sont dans [SCORES.md](SCORES.md).
