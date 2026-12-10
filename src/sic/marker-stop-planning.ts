@@ -1,4 +1,5 @@
 import { markerStopChoice, type MarkerStopDisplay } from './choice-marker-placement-rationale.ts';
+import { temporaryShapePurpose } from './marker-stop-shape-purpose.ts';
 import { markerBoardFocus, markerVisibleBox } from './marker-proof-focus.ts';
 import type { NativeBox, NativeExecution, NativeObservation, NativeProgramHandle, NativeProposal, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -216,6 +217,7 @@ export async function proposeStopPlacement(observation: NativeObservation, rows:
       const contact = nextPlanMilestone(route, i + 1, future => future.effect !== null);
       const requiredColorContact = next.color !== final.color ? nextPlanMilestone(route, i + 1,
         future => !!future.effect?.startsWith('material:') && future.expected.pieces[before.active]?.color === final.color) : null;
+      const temporaryFit = temporaryShapePurpose(layout, before, route, i);
       const explanation = { ...explainStopStep(before, step, route, i, observation.palette ?? [], evidence),
         boardFocus: markerBoardFocus(rows),
         choice: markerStopChoice({ selecting: before.active !== step.expected.active, beforeCovered: coversStopMarkers(from), beforeMarkers: from.markers.length,
@@ -228,6 +230,7 @@ export async function proposeStopPlacement(observation: NativeObservation, rows:
           assignment: i === 0 ? assignmentComparison : undefined, before, expected: step.expected, final },
         { command: step.action, before, expected: step.expected, final,
           nextContactPiece: contact?.step.expected.pieces[before.active] ?? null,
+          ...(temporaryFit ? { temporaryFit } : {}),
           ...(markerVisibleBox(rows) ? { visibleBox: markerVisibleBox(rows)! } : {}),
           materialRevision: i === 0 ? local!.lastMaterialRevision ?? null : null },
         [...new Set([...evidence, ...Object.values(local!.confirmedRefs ?? {})])]) };

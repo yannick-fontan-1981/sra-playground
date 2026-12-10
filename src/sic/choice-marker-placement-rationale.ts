@@ -1,4 +1,5 @@
 import type { NativeBox, NativePoint } from '../logos-engine/v6-native-types.ts';
+import type { ShapePurpose } from './marker-stop-shape-purpose.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import type { MarkerChoiceFacts, StopMarkerFacts } from './choice-structure-rationales.ts';
 import { stopShapeBox, type StopScene } from './marker-stop-placement.ts';
@@ -190,6 +191,7 @@ export interface MarkerStopDisplay {
   readonly expected: StopScene;
   readonly final: Piece;
   readonly nextContactPiece: Piece | null;
+  readonly temporaryFit?: ShapePurpose;
   readonly visibleBox?: NativeBox;
   readonly materialRevision?: { readonly expected: number; readonly actual: number; readonly ref: string } | null;
 }
@@ -267,6 +269,27 @@ function explainShapeChange(before: Piece, next: Piece, final: Piece, known: boo
   });
 }
 
+function explainTemporaryFit(proof: ShapePurpose, final: Piece): Clause[] {
+  const length = proof.projected[proof.axis + 2]! - proof.projected[proof.axis] + 1;
+  const temporary = noun(proof.axis === 0 ? 'width' : 'height',
+    { modifier: 'temporary', article: 'a', of: count('pixel', length) });
+  const route = noun('route', { modifier: 'selected' });
+  const outline = noun('outline', { modifier: 'selected' });
+  const result: Clause[] = [];
+  if (proof.kind === 'acquire') {
+    result.push(action('use', { subject: route, object: temporary,
+      purpose: action('touch', { object: noun('source', { ink: proof.source.color }), location: pixel(proof.edge) }) }));
+  } else {
+    const [first, second] = proof.sources.map(s => noun('source', { ink: s.color, location: pixel(center(s.box)) }));
+    result.push(action('use', { subject: route, object: temporary, purpose: action('move', {
+      object: outline, destination: { preposition: 'between', term: pair(first!, second!) } }) }),
+      action('keep', { subject: outline, object: noun('color', { article: 'its', ink: final.color }), tense: 'can' }));
+  }
+  result.push(action('restore', { subject: noun('contact', { article: 'a', modifier: 'later' }),
+    object: noun('dimension', { modifier: 'final', plural: true }), tense: 'can' }));
+  return result;
+}
+
 /** Distinguish this return, the next contact and the final marker fit. The
  * display consists only of the same scenes already selected by the planner. */
 export function markerStopChoice(f: StopMarkerFacts, d: MarkerStopDisplay, evidence: readonly string[]) {
@@ -296,7 +319,10 @@ export function markerStopChoice(f: StopMarkerFacts, d: MarkerStopDisplay, evide
       object: noun('placement', { modifier: 'projected', of: shape(d.final) }), purpose: action('cover', { object: marks(d.final) }) }));
     if (f.effect === 'material') why.push(action('change', { subject: noun('contact', { modifier: f.knownEffect ? 'measured' : 'untested' }),
       object: noun('color', { of: shape(before) }), origin: color(f.color), destination: { preposition: 'to', term: color(f.nextColor) }, tense: f.knownEffect ? 'can' : 'may' }));
-    else if (f.effect === 'shape') why.push(...explainShapeChange(before, next, d.final, f.knownEffect));
+    else if (f.effect === 'shape') {
+      why.push(...explainShapeChange(before, next, d.final, f.knownEffect));
+      if (d.temporaryFit) why.push(...explainTemporaryFit(d.temporaryFit, d.final));
+    }
     else why.push(action('move', { subject: button, object: shape(before), destination: { preposition: 'to', term: pixel(center(stopShapeBox(next.shape))) }, tense: 'should' }));
     if (f.contactIn !== undefined) {
       why.push(action('reach', { subject: noun('route', { modifier: 'projected' }), object: noun('contact', { article: 'a' }),

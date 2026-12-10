@@ -1,5 +1,12 @@
 # SIC — lot 2 | Point de reprise
 
+## Série 16 en vérification
+
+Parent publié `8216c070312c77c6eb4ed8a8881638178767f7b7`. RE86 sur 6e0047b4 conservait dix Why en orange. Le changement de dimensions à A411 paraissait éloigner le cadre de son objectif. Le trajet choisi réutilise une largeur de 22 pour toucher la source magenta. À A448 la largeur 4 permet un passage entre deux sources en gardant la couleur. Les tests locaux distinguent ces usages et le cas A266. Contrôler les dix textes natifs et vérifier la reprise de taille. SNAR est suivi séparément sur 8216c070, run 48548855768.
+
+**Prochaine action**  Relever le run du dernier changement de replay-request.json. Vérifier les tests et les préfixes F depuis L1 pour RE86. Comparer chaque texte modifié au dernier reçu et à l’hérité avec les preuves avant et après. Les avis et les notes du bilan restent liés aux sources précédentes en attendant le contrôle.
+
+
 ## Série 15 en vérification
 
 Parent publié `170e1c1844b428b1ef33c0727fc898b3ef061dea`. À SNAR L5 A105, le texte de 65c45cd3 ne donnait pas le lien entre l’attente et le nouveau passage. L’ancienne cible est toujours occupée. La case [6, 7], fermée à A104, est ouverte au retour d’Espace. Le nouveau texte doit nommer ce changement sans prétendre que SIC a essayé la commande du haut. À A114→115 la cible demeure la même. Comparer aussi A123 et A149. Le reçu de départ du run 48503388745 a été téléchargé et contrôlé.

@@ -7,6 +7,7 @@ import type { MarkerChoiceFacts } from '../src/sic/choice-structure-rationales.t
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
 import { createSicVerifyMarkerPlacement } from '../src/sic/marker-coverage.ts';
+import { temporaryShapePurpose } from '../src/sic/marker-stop-shape-purpose.ts';
 import { planStopPlacement, type StopScene } from '../src/sic/marker-stop-placement.ts';
 import type { StopMemory } from '../src/sic/marker-stop-planning.ts';
 import { NativeKnowledgeStore } from '../src/logos-engine/v6-knowledge-store.ts';
@@ -331,4 +332,52 @@ test('acquisition explains an actual opposite exclusion without inferring it fro
   // If the opposite survives, the actual tie takes priority over a stale exclusion.
   f.acquisitionCandidates = structuredClone(sample.facts.acquisitionCandidates);
   assert.doesNotMatch(render('occupied'), /excluded Right/);
+});
+
+// Two material-contact routes in the measured scene. Replan from the public
+// geometry and the current assignment, never use an action after the decision.
+function detourScene(box: readonly [number, number, number, number], color: number, targetColor: number) {
+  const scene: StopScene = { active: 0, pieces: [{ color, targetColor, shape: { kind: 'frame', box },
+    markers: targetColor === 6 ? [[21, 54], [6, 54], [21, 45], [6, 45]] : [[9, 39], [15, 39], [9, 57], [15, 57]] }] };
+  const regions: [number, number, number][] = [[28, 1, 8], [5, 5, 11], [28, 8, 9], [5, 20, 6], [28, 21, 12],
+    [4, 28, 8], [11, 28, 14], [18, 28, 12], [25, 28, 9], [32, 28, 14], [39, 28, 8], [50, 28, 10], [57, 28, 14]];
+  const materials: NonNullable<StopMemory['layout']['materials']>[number][] = regions.map(([x, y, ink]) =>
+    ({ color: ink, box: [x, y, x + 4, y + 4] as const, interior: [x + 1, y + 1, x + 3, y + 3] as const }));
+  materials.push({ color: 10, box: [0, 28, 1, 32], interior: [0, 29, 0, 31] });
+  const layout: StopMemory['layout'] = { width: 64, height: 64, materials, stopColor: 1, cursorColor: 0, markerPixels: [],
+    stop: [58, 1, 62, 5], obstacles: [{ box: [58, 1, 62, 5], color: 1, mask: [] }, { box: [34, 55, 38, 59], color: 1, mask: [] }] };
+  const motion: StopMemory['motion'] = [['ACTION1', [0, -3]], ['ACTION2', [0, 3]], ['ACTION3', [-3, 0]], ['ACTION4', [3, 0]]];
+  const route = planStopPlacement(layout, scene, motion, [])!;
+  const proof = temporaryShapePurpose(layout, scene, route, 0);
+  assert.ok(proof);
+  const expected = route[0]!.expected, final = route.at(-1)!.expected.pieces[0]!;
+  const choice = markerStopChoice({ selecting: false, beforeCovered: false, incomingCovered: false,
+    beforeMarkers: 4, effect: 'shape', knownEffect: true, color, nextColor: color, finalColor: targetColor,
+    markers: 4, remainingMoves: route.length, finalCovered: true, retained: true, routeStarts: [], before: scene, expected, final },
+  { command: route[0]!.action, before: scene, expected, final, nextContactPiece: null, temporaryFit: proof }, ['frame:before']);
+  return { layout, scene, route, proof, why: renderSentence(choice.clause, palette) };
+}
+
+test('A411 and A494 link a temporary expansion to the target source actually touched by the selected path', () => {
+  const { layout, scene, route, proof, why } = detourScene([33, 45, 48, 54], 12, 6);
+  assert.equal(proof.kind, 'acquire');
+  assert.equal(proof.moves, 20);
+  assert.match(why, /temporary width of 22 pixels to touch the .* source at pixel \(10, 21\)/);
+  assert.match(why, /later contact can restore the final dimensions/);
+  assert.match(detourScene([48, 6, 60, 18], 10, 11).why, /source at pixel \(10, 10\)/);
+  const target = layout.materials!.find(s => s.color === 6)!;
+  assert.equal(temporaryShapePurpose({ ...layout, materials: [...layout.materials!, target] }, scene, route, 0), null);
+  assert.equal(temporaryShapePurpose(layout, scene, route.slice(0, 18), 0), null);
+});
+
+test('A448 and A533 cross the actual gap and keep different colors; loss of a crossing or color cannot support the claim', () => {
+  const { layout, scene, route, proof, why } = detourScene([42, 3, 57, 12], 6, 6);
+  assert.equal(proof.kind, 'preserve');
+  assert.match(why, /temporary width of 4 pixels to move .*between .*pixel \(42, 31\) and .*pixel \(53, 31\)/);
+  assert.match(why, /can keep its magenta color/);
+  assert.match(detourScene([51, 3, 57, 21], 11, 11).why, /can keep its yellow color/);
+  const interrupted = structuredClone(route);
+  interrupted[proof.moves - 1]!.expected.pieces[0]!.color = 8;
+  assert.equal(temporaryShapePurpose(layout, scene, interrupted, 0), null);
+  assert.equal(temporaryShapePurpose({ ...layout, materials: layout.materials!.filter(s => s.box[0] < 50) }, scene, route, 0), null);
 });
