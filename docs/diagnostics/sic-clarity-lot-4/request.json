@@ -1,66 +1,39 @@
 {
-  "series": "series-26-workshop",
+  "series": "series-25b-cards-and-pivots",
   "games": [
-    "CRAF",
-    "MIND",
-    "HANO"
+    "GRIL",
+    "GABA"
   ],
   "replay": true,
   "tests": [
-    "tests/sic-workshop-finding.test.ts"
+    "tests/sic-choice-catalogue-rationale.test.ts",
+    "tests/sic-joint-catalogue-views.test.ts",
+    "tests/sic-catalogue-view-transfer.test.ts",
+    "tests/sic-revealed-example-card.test.ts",
+    "tests/sic-selector-evidence.test.ts",
+    "tests/sic-pivot-cargo-return.test.ts"
   ],
   "focus": {
-    "CRAF": [
-      1,
-      2,
-      5,
-      9,
+    "GRIL": [
+      29,
       32,
-      48,
-      91,
-      94,
-      99,
-      104,
-      106
-    ],
-    "MIND": [
-      1,
-      4,
-      5,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      32,
-      33,
-      34,
       35,
-      36,
-      37,
-      75,
-      81,
-      87,
-      93
-    ],
-    "HANO": [
-      1,
-      2,
-      6,
-      8,
-      13,
-      14,
-      15,
-      16,
-      17,
-      37,
-      38,
-      39,
       40,
       41,
       42,
-      60
+      43,
+      57,
+      60,
+      61,
+      63,
+      64,
+      65,
+      72
+    ],
+    "GABA": [
+      356,
+      357,
+      358
     ]
   }
 }

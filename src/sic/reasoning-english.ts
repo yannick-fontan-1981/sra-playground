@@ -37,7 +37,7 @@ const nouns = {
   feedback: 'feedback', group: 'group', inputValue: 'input', label: 'label', layout: 'layout', line: 'line',
   model: 'model', opening: 'opening', operand: 'operand', opponent: 'opponent', orientation: 'orientation',
   outline: 'outline', piece: 'piece', placement: 'placement', point: 'point', recipe: 'recipe', reply: 'reply',
-  request: 'request', rotation: 'rotation', rule: 'rule', scan: 'scan', score: 'score', search: 'search',
+  badge: 'badge', request: 'request', rotation: 'rotation', rule: 'rule', scan: 'scan', score: 'score', search: 'search',
   shape: 'shape', slot: 'slot', stock: 'stock', submission: 'submission', symbol: 'symbol', tile: 'tile',
   turn: 'turn', width: 'width', height: 'height', center: 'center', count: 'count', spacing: 'spacing',
   completion: 'completion', comparison: 'comparison', order: 'order', prefix: 'prefix', fill: 'fill',
@@ -219,7 +219,7 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 
     rankFromLeft?: number; contrast?: true; relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' }; evidenceActionRef?: string }
   | { kind: 'color'; ink: number; contrast?: true }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
-  | { kind: 'reference'; unit: 'level' | 'frame' | 'action' | 'step'; index: number }
+  | { kind: 'reference'; unit: 'turn' | 'receiver' | 'level' | 'frame' | 'action' | 'step'; index: number }
   | { kind: 'site'; column: number; row: number; unit: 'cell' | 'pixel' }
   | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; contrast?: true; ink?: number; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' }
   | { kind: 'such'; value: 'SIC' | 'it' | 'them' | 'its place' | 'the same color' | 'level completion' }
@@ -229,7 +229,7 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 
 type Action = {
   kind: 'action'; subject?: Term; verb: keyof typeof verbs; object?: Term;
   manner?: 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily';
-  state?: 'held' | 'together' | 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied' | 'unknown' | 'known' | 'unmatched' | 'farther' | 'unconfirmed';
+  state?: 'held' | 'together' | 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied' | 'unknown' | 'known' | 'unmatched' | 'farther' | 'unconfirmed' | 'vertical' | 'horizontal';
   origin?: Term;
   instrument?: Term;
   location?: Term;
@@ -252,7 +252,7 @@ export const noun = (head: Noun, fields: Omit<Extract<Term, { kind: 'noun' }>, '
   ({ kind: 'noun', head, article: 'the', ...fields });
 export const input = (command: number, point?: readonly [number, number]): Term => ({ kind: 'input', command, point });
 export const color = (ink: number): Term => ({ kind: 'color', ink });
-export const reference = (unit: 'level' | 'frame' | 'action' | 'step', index: number): Term => ({ kind: 'reference', unit, index });
+export const reference = (unit: 'turn' | 'receiver' | 'level' | 'frame' | 'action' | 'step', index: number): Term => ({ kind: 'reference', unit, index });
 export const site = (column: number, row: number, unit: 'cell' | 'pixel' = 'cell'): Term => ({ kind: 'site', column, row, unit });
 export const count = (head: Noun, count: number, total?: number, modifier?: Modifier, state?: 'active'): Extract<Term, { kind: 'count' }> =>
   ({ kind: 'count', head, count, total, modifier, state });
@@ -283,7 +283,8 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
       const quantity = value.count === value.total && value.count > 1 ? (value.count === 2 ? 'both' : `all ${value.count}`)
         : value.total === undefined ? String(value.count) : `${value.count} of ${value.total}`;
       const ink = value.ink !== undefined && palette[value.ink] ? distinctInk(value.ink, palette, value.contrast) : undefined;
-      return [value.quantity === 'no' ? 'no' : [value.quantity, quantity].filter(Boolean).join(' '), ink, value.modifier, value.total !== undefined || value.count !== 1 ? pluralNoun(value.head) : nouns[value.head], value.state].filter(Boolean).join(' ');
+      const early = value.contrast && value.modifier === 'visible';
+      return [value.quantity === 'no' ? 'no' : [value.quantity, quantity].filter(Boolean).join(' '), early ? value.modifier : undefined, ink, early ? undefined : value.modifier, value.total !== undefined || value.count !== 1 ? pluralNoun(value.head) : nouns[value.head], value.state].filter(Boolean).join(' ');
     }
     case 'noun': {
       const ink = value.ink !== undefined && palette[value.ink] ? distinctInk(value.ink, palette, value.contrast) : undefined;
@@ -405,7 +406,7 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
             && ['cell', 'square'].includes(String(r.unit));
         })());
       case 'input': return finite(t.command) && (t.point === undefined || Array.isArray(t.point) && t.point.length === 2 && t.point.every(finite));
-      case 'reference': return ['level', 'frame', 'action', 'step'].includes(String(t.unit)) && finite(t.index);
+      case 'reference': return ['turn', 'receiver', 'level', 'frame', 'action', 'step'].includes(String(t.unit)) && finite(t.index);
       case 'site': return ['cell', 'pixel'].includes(String(t.unit)) && finite(t.column) && finite(t.row);
       case 'count': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head) && finite(t.count)
         && (t.ink === undefined || finite(t.ink))

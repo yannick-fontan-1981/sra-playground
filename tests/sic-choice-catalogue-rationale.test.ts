@@ -45,8 +45,8 @@ test('catalogue discovery distinguishes an unknown background from a reused view
 test('unique-card submission preserves its location, positive fit and measured empty space', () => {
   const chosen = single({ strategy: 'test_unique_catalogue_match', command: { action_ref: 'ACTION6', data: { x: 20, y: 26 } },
     target: 2, candidates: [2], backgrounds: [1] });
-  assert.match(explain(chosen).why, /red rightmost card at pixel \(21, 27\).*unique match/);
-  assert.match(explain(chosen).why, /covers both red visible pixels/);
+  assert.match(explain(chosen).why, /rightmost red card at pixel \(21, 27\).*unique match/);
+  assert.match(explain(chosen).why, /covers both visible red pixels/);
   assert.match(explain(chosen).why, /does not cover the empty pixels/);
   assert.match(explain(chosen).why, /No other card fits the retained views/);
   assert.match(explain(chosen).check, /game marks.*card.*or SIC completes the level/);
@@ -167,7 +167,7 @@ test('visible anchors, selector identity and card masks are retained from the so
   changed.cards[2]!.point = [23, 27];
   const value = singleCatalogueRationale(changed, rows, { ...selected, strategy: 'test_unique_catalogue_match', candidates: [2], backgrounds: [1],
     target: 3, command: { action_ref: 'ACTION6', data: { x: 23, y: 27 } } }, [ref(2)])!;
-  assert.match(explain(value).why, /green rightmost card at pixel \(24, 28\)/);
+  assert.match(explain(value).why, /rightmost green card at pixel \(24, 28\)/);
   assert.equal((value.facts.display as any).palette, 3);
   assert.deepEqual((value.facts.selected as any).candidates, [2]);
   assert.equal(captureChoiceRationale({ ...value, evidence: [ref(3)] },
