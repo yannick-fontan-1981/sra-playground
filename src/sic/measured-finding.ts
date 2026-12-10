@@ -1,3 +1,4 @@
+import { workshopFinding } from './workshop-finding.ts';
 import { pivotCargoFinding } from './pivot-cargo-return.ts';
 import { passageFinding, filledCard, lineFinding } from './passage-and-grid-return.ts';
 import { deliveryWalkFinding } from './delivery-walk-return.ts';
@@ -104,6 +105,7 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
       : check.family === 'sic_verify_pattern_choice' ? boards && filledCard(receipt,choice,won,boards)
       : check.family === 'sic_prepare_line_from_observed_responses' ? boards && lineFinding(receipt,choice,won,boards)
       : check.family === 'sic_pivot_cargo' ? !won && boards && pivotCargoFinding(receipt,choice,boards.before,boards.after)
+      : ['sic_ordered_support_transfer','sic_follow_and_verify_visible_instruction','sic_verify_ordered_feedback'].includes(check.family) ? boards && workshopFinding(receipt, choice, won, boards)
       : check.family === 'sic_catalogue_comparison' ? !won && (catalogueFinding(receipt, choice)
         ?? (boards && (markedCardFinding(receipt,choice,boards.before,boards.after)
           ?? selectorFinding(receipt,choice,boards.before,boards.after))))

@@ -10,7 +10,7 @@ export interface SupportChoiceFacts {
 }
 
 // The visual order comes from distinct aligned points, not the planner's indices.
-function support(facts: SupportChoiceFacts, index: number, coordinates = true): Term {
+export function support(facts: SupportChoiceFacts, index: number, coordinates = true): Term {
   const points = facts.supportPoints, point = points?.[index];
   const at = point && coordinates ? { location: site(point[0], point[1], 'pixel') } : {};
   if (points && point && points.length > 1 && points.every(p => p[1] === point[1])

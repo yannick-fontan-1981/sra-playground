@@ -4,6 +4,12 @@ Branche `codex/sic-clarity-lot-4`, issue de main après la PR #318 `966661d1a253
 
 [Remise et notes par jeu](delivery.md) · [Actions dans Playground](playground-actions.md) · [Index](review-index.json) · [Cas communs](common-integration.md) · [Vérification](checked.json)
 
+## Deuxième passe · contrôles en cours
+
+Le [rejeu a2a65831](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48612507907) confirme les 228 gestes de PORT, SERI et TICT. PORT A104 nomme l’entrée, la sortie et la paire active après le passage. SERI A29 situe les deux cartes. À TICT A48, revoir l’article et distinguer le rôle des deux marques avant de proposer la phrase. Sur WA30, 282 retours supplémentaires sont proposés après mesure, dont sept contradictions. Le registre de production reste intact.
+
+Prochain contrôle sur [6e655d6f](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48613229451) avec GRIL A72 puis GABA A356–358. Dans la série suivante, contrôler CRAF A5, MIND A32 et HANO A42.
+
 ## Deuxième passe · vérifications du 10 décembre
 
 | Source vérifiée | Portée | Résultat |

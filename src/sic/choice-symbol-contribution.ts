@@ -79,7 +79,7 @@ export function transferredSymbolChoiceFacts(step: SymbolStep, transaction: Symb
 }
 
 const pixel = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
-const quantities = (values: readonly number[]): Term => {
+export const quantities = (values: readonly number[]): Term => {
   const totals = new Map<number, number>();
   for (const value of values) totals.set(value, (totals.get(value) ?? 0) + 1);
   const items = [...totals].map(([ink, amount]) => ({ ...count('symbol', amount), ink }));

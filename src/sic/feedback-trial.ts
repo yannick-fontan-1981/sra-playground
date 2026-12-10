@@ -221,6 +221,9 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
     },
     async record(before, after, issued, first, second, proposal) {
       const { local, choice, palette } = proposal, { layout } = local;
+      const binding = { schema: 'sic.feedback-return.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+        command: issued.action_ref, xs: layout.xs.slice(0, layout.count), size: layout.size, paletteY: layout.palette_y };
+      let resolutionObservation: NativeRecord | undefined;
       const completeSubmission = choice.value === null && local.active && issued.action_ref === choice.action.action_ref
         && choice.prefix.length === layout.count && equal(activePrefix(first, layout, local.active), choice.prefix);
       if (after.levels_completed > before.levels_completed && choice.value === null && local.active) {
@@ -234,6 +237,7 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
         if (choice.prefix.length === layout.count && equal(activePrefix(first, layout, local.active), choice.prefix)) {
           const [w, h] = layout.size, y = local.active.y;
           return { events: [], reviewEvidence: `All ${layout.count} slots contained the submitted sequence when the game accepted it.`,
+            ...(completeSubmission ? { resolutionObservation: { ...binding, kind: 'accepted', y, values: choice.prefix } } : {}),
             resolutionCompletion: { frameIndex: null, bounds: [layout.xs[0]!, y, layout.xs[layout.count - 1]! + w - 1, y + h - 1] } };
         }
         return { events: [] };
@@ -246,6 +250,8 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
         const matches = await feedbackMatches(second, after, layout, choice.prefix);
         const cleared = local.active && activePrefix(second, layout, local.active)?.length === 0;
         if (cleared && matches.length === 1) {
+          if (completeSubmission && local.active) resolutionObservation = { ...binding, kind: 'feedback', ...matches[0]!,
+            entryY: local.active.y, empty: local.active.empty };
           next.history = [...local.history, { ...matches[0]!, ref: after.observation_ref, before: before.observation_ref }];
           next.submission = issued.action_ref;
           if (completeSubmission) next.submissionEvidence = { command: issued.action_ref, beforeRef: before.observation_ref,
@@ -259,6 +265,9 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
         const mode = equal(afterPalette, beforePalette) ? true : equal(afterPalette, beforePalette.filter(color => color !== choice.value)) ? false : null;
         if (active.length === 1 && mode !== null && (local.repeatable === null || local.repeatable === mode)) {
           next.active = active[0]!;
+          if (afterPalette && issued.action_ref === choice.action.action_ref) resolutionObservation = {
+            ...binding, kind: 'entry', y: next.active.y, empty: next.active.empty, beforePalette, afterPalette,
+            values: activePrefix(second, layout, next.active) };
           next.repeatable = mode;
           if (mode && choice.plan) next.plan = choice.plan;
           reviewEvidence = `The tile appeared in slot ${choice.prefix.length + 1}, with earlier entries preserved.`
@@ -266,7 +275,7 @@ export function createSicVerifyOrderedFeedback(): NativeFamily<Proposal> {
         } else next.blocked = [...local.blocked, JSON.stringify([before.frame_hash, choice.action])];
       }
       state = next;
-      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
+      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}), ...(resolutionObservation ? { resolutionObservation } : {}) };
     },
     state: () => ({ state, retained }),
     restore(value: NativeRecord) {

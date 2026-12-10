@@ -259,25 +259,42 @@ export function createSicSymbolContribution(): NativeFamily<Proposal> {
       const won = after.levels_completed > before.levels_completed;
       if (!won && (before.level_epoch !== after.level_epoch || before.state !== after.state)) return { events: [] };
       const local = state.epoch === before.level_epoch ? state : freshLevel(before.level_epoch, state.learned);
-      const confirmation = won ? 'official_boundary' : confirmedEffect(proposal, first, second);
+      let stock: NativeRecord | undefined;
+      let diagramMatches: number | undefined;
+      const confirmation = won ? 'official_boundary' : confirmedEffect(proposal, first, second,
+        value => { stock = value; }, count => { diagramMatches = count; });
       const matched = confirmation !== null;
+      const returned = () => {
+        const completion = won ? observeWinningRequest(proposal, first, frames ?? []) : null;
+        const result = completion ?? symbolReturn(proposal, confirmation, second, after.palette);
+        const { x, y } = proposal.actions[0]!.data;
+        if (!matched || x === undefined || y === undefined) return result;
+        if (won && !completion?.resolutionCompletion) return result;
+        const frameIndex = completion?.resolutionCompletion?.frameIndex ?? null;
+        const board = won ? (frameIndex === null ? undefined : frames?.[frameIndex]) : second;
+        return { ...result, resolutionObservation: {
+          schema: 'sic.symbol-return.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref,
+          instruction: proposal.strategy, target: [x, y], outline: proposal.appearance, confirmation, frameIndex,
+          before: first[y]?.[x] ?? null, after: board?.[y]?.[x] ?? null, ...(stock ? { stock } : {}),
+          ...(diagramMatches === undefined ? {} : { diagramMatches }) } };
+      };
       if (proposal.transfer) {
         if (won) state = freshLevel(after.level_epoch, local.learned);
         else state = { ...local, count: local.count + 1, stopped: !matched, evidence: [...local.evidence.slice(-4), after.observation_ref],
           ...(matched ? { transaction: advanceSymbolTransaction(proposal.transfer.transaction, proposal.transfer.step) } : {}) };
-        return won ? observeWinningRequest(proposal, first, frames ?? []) : symbolReturn(proposal, confirmation, second, after.palette);
+        return returned();
       }
       const { x, y } = proposal.actions[0]!.data;
       const examples = matched ? rememberSymbolExample(local.examples ?? {}, proposal.strategy, [x!, y!], first, after.observation_ref) : local.examples;
       if (won) {
         const learned = consolidateSymbolWorkspace(examples ?? {}, proposal.appearance);
         state = freshLevel(after.level_epoch, learned ?? local.learned);
-        return observeWinningRequest(proposal, first, frames ?? []);
+        return returned();
       }
       const confirmed = matched ? [...new Set([...(local.confirmed ?? []), proposal.strategy])] : local.confirmed;
       state = { ...local, count: local.count + 1, stopped: !matched, ...(confirmed ? { confirmed } : {}),
         appearance: proposal.appearance, evidence: [...local.evidence.slice(-4), after.observation_ref], ...(examples ? { examples } : {}) };
-      return symbolReturn(proposal, confirmation, second, after.palette);
+      return returned();
     },
     state: () => ({ ...state }),
     restore(value: NativeRecord) { state = structuredClone(value as State); },
@@ -301,19 +318,25 @@ function symbolReturn(proposal: Proposal, confirmation: string | null, rows: Nat
   return { events: [], reviewEvidence };
 }
 
-function confirmedEffect(proposal: Proposal, first: NativeRows, second: NativeRows): string | null {
+function confirmedEffect(proposal: Proposal, first: NativeRows, second: NativeRows,
+  read?: Parameters<typeof verifySymbolStep>[5], transition?: (matches: number) => void): string | null {
   const { transfer } = proposal;
-  if (transfer) return verifySymbolStep(transfer.step, transfer.transaction.workspace, first, second, transfer.learned.selectionOutline);
-  return optionalDiagram(() => observed(proposal, first, second)) ? 'symbol_contribution_observed' : null;
+  if (transfer) return verifySymbolStep(transfer.step, transfer.transaction.workspace, first, second, transfer.learned.selectionOutline, read);
+  return optionalDiagram(() => observed(proposal, first, second, transition)) ? 'symbol_contribution_observed' : null;
 }
 
-function observed({ strategy, actions, appearance, guide }: Pick<Proposal, 'strategy' | 'actions' | 'appearance' | 'guide'>, first: NativeRows, second: NativeRows): boolean {
+function observed({ strategy, actions, appearance, guide }: Pick<Proposal, 'strategy' | 'actions' | 'appearance' | 'guide'>, first: NativeRows, second: NativeRows,
+  transition?: (matches: number) => void): boolean {
   const after = new FrameGrid(second);
   const { x, y } = actions[0]!.data;
   const frames = measureConcentricFrames(after);
   const tight = frames.filter(frame => frame.outer_value === appearance && frame.maximum_equal_padding === 1);
   if (strategy === 'select_indicated_symbol') return tight.length === 1 && atCenter(tight[0]!, x!, y!);
-  if (strategy === 'apply_indicated_transformation') return measureDiagramTransition(new FrameGrid(first), after) > 0;
+  if (strategy === 'apply_indicated_transformation') {
+    const matches = measureDiagramTransition(new FrameGrid(first), after);
+    transition?.(matches);
+    return matches > 0;
+  }
   const value = second[y!]![x!]!;
   return tight.length === 0 && value !== first[y!]![x!] && !frames.some(frame =>
     frame.outer_value === appearance && frameBox(frame).every((coordinate, i) => coordinate === guide[i]));
