@@ -70,12 +70,38 @@
   "fourthRun": {
     "sourceSha": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
     "run": 48471166084,
-    "nativeVerified": false,
-    "status": "in_progress",
+    "nativeVerified": true,
+    "status": "completed",
     "localTests": {
       "pass": 32,
       "fail": 0
     },
-    "localTypecheck": true
+    "localTypecheck": true,
+    "conclusion": "success",
+    "tests": {
+      "pass": 32,
+      "fail": 0
+    },
+    "typecheck": true,
+    "artifact": 16364979992,
+    "sha256": "978239c9d87ad20e0a730df00e902a9d9007302f9e37a5bd41a4c3747f5355f6"
+  },
+  "series2": {
+    "sourceSha": "899b8ac5ebb04846ad000d3fe9f085180d71cbe1",
+    "run": 48471697282,
+    "job": 148897250940,
+    "nativeVerified": true,
+    "artifact": 16365923723,
+    "sha256": "11169b8f37da7c1638ebdee25ae3b8e82dd6731245839dff238e3f76c9a49446"
+  },
+  "series3": {
+    "sourceSha": "9b27c536429fcab5c009e4978967ba2e03a995c0",
+    "run": 48473338103,
+    "status": "in_progress",
+    "nativeVerified": false,
+    "localTests": {
+      "pass": 11,
+      "fail": 0
+    }
   }
 }
