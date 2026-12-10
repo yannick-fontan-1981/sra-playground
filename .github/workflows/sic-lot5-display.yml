@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 7674863dd105f5b281389df3561dfa579904c443
+          ref: ${{ github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -34,15 +34,22 @@ jobs:
         run: |
           npm ci
           gh run download 48631086560 --name "reader-$GAMES-1" -D reader
-          test "$(cat reader/source.sha)" = "$(git rev-parse HEAD)"
-          gh api -H "Accept: application/vnd.github.raw+json" "repos/$GITHUB_REPOSITORY/contents/scripts/sic-lot5-inspect.mjs?ref=$GITHUB_SHA" > scripts/sic-lot5-inspect.mjs
+          test "$(cat reader/source.sha)" = "7674863dd105f5b281389df3561dfa579904c443"
       - name: Compare decisions and the rendered fields in Chromium
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser/node_modules/playwright/index.mjs
         run: |
           npm install --prefix "$RUNNER_TEMP/browser" --no-save --package-lock=false playwright@1.56.1
           "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install chromium > reader/browser-setup.log
-          GITHUB_SHA="$(git rev-parse HEAD)" node --max-old-space-size=6000 scripts/sic-lot5-inspect.mjs reader | tee reader/review.log
+          GITHUB_SHA="$(cat reader/source.sha)" node --max-old-space-size=6000 scripts/sic-lot5-reviewed-pages.mjs reader | tee reader/review.log
+      - name: Gather separate first-series witnesses
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48632506603 --name "reader-$GAMES-1" -D revised
+          test "$(cat revised/source.sha)" = "dfc77e8b8b95ae2b4e35d45f8c05b350ba16bd10"
+          node scripts/sic-lot5-witness.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
