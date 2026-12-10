@@ -1,3 +1,4 @@
+import { measurePivotCargo } from './pivot-cargo-return.ts';
 import { cargoChoiceRationale, type CargoChoiceFacts } from './choice-pivot-cargo-rationale.ts';
 import { withCargoExpectation } from './choice-cargo-expectation.ts';
 import { cargoOperationReceipt, linkedCargoOperation, retainCargoOperation, type CargoOperationEvidence, type CargoOperationReceipt } from './cargo-operation-evidence.ts';
@@ -808,7 +809,13 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
           { label: 'Tiles that attached', box: tileGroupBox(local.layout, split.changed) },
           { label: 'Tiles that stayed separate', box: tileGroupBox(local.layout, split.resting) },
         ]);
-        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'refuted', observed }, resolutionAnimation };
+        const resolutionObservation = family === pivotCargoId && steps?.length
+          ? measurePivotCargo(before.observation_ref, after.observation_ref, local.layout, local.at, move.next,
+            first, second, { changed: split.changed, resting: split.resting, commands: steps.length,
+              groups: 1 + split.next.cargo.length - local.at.cargo.length })
+          : undefined;
+        return { events: [], reviewEvidence: observed, resolutionFinding: { verdict: 'refuted', observed }, resolutionAnimation,
+          ...(resolutionObservation ? { resolutionObservation } : {}) };
       }
       state = { ...local, failed: !matched, at: matched ? move.next : local.at, steps: matched ? local.steps.slice(1) : local.steps,
         ...(matched ? { operationEvidence: local.operationEvidence?.[move.intent] ? local.operationEvidence : retainCargoOperation(local.operationEvidence,
@@ -818,7 +825,10 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
         refs: matched ? [...local.refs.slice(-5), after.observation_ref] : local.refs };
       delete state.recentSplit;
       const cite = matched && (move.intent !== 'move' || !local.moves);
-      if (!cite) return { events: [] };
+      const observation = matched && family === pivotCargoId
+        ? { resolutionObservation: measurePivotCargo(before.observation_ref, after.observation_ref,
+          local.layout, local.at, move.next, first, second) } : {};
+      if (!cite) return { events: [], ...observation };
       const { layout } = local;
       const controlled = { label: 'Controlled piece', box: tileBox(layout, local.at.actor) };
       const focus = [controlled];
@@ -832,7 +842,7 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
       }
       const animation = observedCompletionFrame(frames, encloseReturnRegions(controlled.box, focus.slice(1).map(site => site.box)),
         frame => witnessed(frame, layout, local.at, move));
-      return { events: [], ...(animation ? { resolutionAnimation: { ...animation, comparison: 'tracked_sites', focus } } : {}) };
+      return { events: [], ...observation, ...(animation ? { resolutionAnimation: { ...animation, comparison: 'tracked_sites', focus } } : {}) };
     },
     state: () => ({ state, witness }),
     restore(value: NativeRecord) {

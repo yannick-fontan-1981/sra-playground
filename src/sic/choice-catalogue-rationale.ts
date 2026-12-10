@@ -44,12 +44,7 @@ const cards = (palette: number) => noun('card', { ink: palette, contrast:true, p
 function card(scene: CatalogueDisplay, index: number): Term {
   return noun('card', { ink: scene.palette, contrast:true, location: pixel(scene.cards[index]!.point),
     ...(index === 0 ? { modifier: 'leftmost' as const }
-      : index === scene.cards.length - 1 ? { modifier: 'rightmost' as const } : {}) });
-}
-function cardOrder(scene: CatalogueDisplay, index: number): Clause[] {
-  // The lower bank is sorted left to right by both public catalogue readers.
-  return index > 0 && index < scene.cards.length - 1
-    ? [action('precede', { subject: count('card', index), object: card(scene, index) })] : [];
+      : index === scene.cards.length - 1 ? { modifier: 'rightmost' as const } : {rankFromLeft:index+1}) });
 }
 function fitReason(scene: CatalogueDisplay, display: DisplayWitness, index: number): Clause[] {
   const selected = card(scene, index), visible = display.visible.find(item => item.palette === scene.palette)!;
@@ -57,7 +52,6 @@ function fitReason(scene: CatalogueDisplay, display: DisplayWitness, index: numb
   return [
     action('be', { subject: selected, object: noun('match', { modifier: 'unique' }),
       destination: { preposition: 'for', term: shape(display, scene.palette) } }),
-    ...cardOrder(scene, index),
     action('cover', { subject: noun('placement', { modifier: 'compatible', of: selected }), object: pixels }),
     action('cover', { subject: noun('placement', { article: 'this' }), object: noun('pixel', { modifier: 'empty', plural: true }), negative: true }),
     action('fit', { subject: noun('card', { article: 'no', modifier: 'other' }), object: noun('view', { modifier: 'retained', plural: true }) }),
@@ -90,7 +84,7 @@ export function singleCatalogueRationale(scene: CatalogueDisplay, rows: NativeRo
       action('rank', { subject: noun('order', { of: noun('control', { plural: true }) }), object: selector(control), state: 'first',
         destination: { preposition: 'among', term: count('control', selected.selectorOrder.length, undefined, 'remaining') } }),
       action('open', { subject: gesture, object: cards(control.palette), tense: 'can' }));
-    expected = check(relate('while', action('show', { subject: gesture, object: cards(control.palette) }), fixedField()));
+    expected = check(relate('while', action('show', { subject: noun('button',{ink:control.palette,contrast:true,location:pixel(control.point)}), object: cards(control.palette) }), fixedField()));
     goal = action('open', { object: cards(control.palette), instrument: gesture });
   } else {
     if (selected.candidates.length < 2 || !selected.directionOrder.includes(selected.command.action_ref)) return;
@@ -195,7 +189,7 @@ export function jointCatalogueRationale(local: JointCatalogue, scene: SlottedCat
           purpose: action('compare', { object: noun('arrangement', { modifier: 'possible', plural: true,
             of: noun('shape', { modifier: 'visible', plural: true }) }) }) }));
     }
-    expected = check(relate('while', action('show', { subject: gesture, object: cards(choice.palette) }), fixedField()));
+    expected = check(relate('while', action('show', { subject: noun('button',{ink:control.palette,contrast:true,location:pixel(control.point)}), object: cards(choice.palette) }), fixedField()));
     goal = action('open', { object: cards(choice.palette), instrument: gesture });
   } else {
     if (!projection) return;

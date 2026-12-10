@@ -1,46 +1,39 @@
 {
-  "series": "series-23b-crossings-cards-and-replies",
+  "series": "series-25-cards-and-pivots",
   "games": [
-    "PORT",
-    "SERI",
-    "TICT"
+    "GRIL",
+    "GABA"
   ],
   "replay": true,
   "tests": [
-    "tests/sic-port-pairing-clarity.test.ts",
-    "tests/sic-visual-pattern-clarity.test.ts",
-    "tests/sic-observed-line-placement.test.ts",
-    "tests/sic-lot4-series07-clarity.test.ts",
-    "tests/sic-passage-and-grid-return.test.ts"
+    "tests/sic-choice-catalogue-rationale.test.ts",
+    "tests/sic-joint-catalogue-views.test.ts",
+    "tests/sic-catalogue-view-transfer.test.ts",
+    "tests/sic-revealed-example-card.test.ts",
+    "tests/sic-selector-evidence.test.ts",
+    "tests/sic-pivot-cargo-return.test.ts"
   ],
   "focus": {
-    "PORT": [
-      26,
-      27,
-      67,
-      68,
-      71,
-      101,
-      102,
-      103,
-      104,
-      105,
-      107,
-      110,
-      111,
-      116
-    ],
-    "SERI": [
-      18,
+    "GRIL": [
       29,
-      54
-    ],
-    "TICT": [
-      34,
+      32,
+      35,
       40,
-      48,
-      49,
-      58
+      41,
+      42,
+      43,
+      57,
+      60,
+      61,
+      63,
+      64,
+      65,
+      72
+    ],
+    "GABA": [
+      356,
+      357,
+      358
     ]
   }
 }
