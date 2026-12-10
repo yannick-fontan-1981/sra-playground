@@ -1,5 +1,8 @@
 {
-  "series": "pass-3-main-320",
+  "series": "pass-4-all",
   "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
-  "lot": "dfe180317f5005bf891e5ac0a1ce306610aceac9"
+  "lot": "7e0fca764d1986a612be6ae0fc290d26d1c8a337",
+  "ahead": 58,
+  "behind": 0,
+  "at": "2026-12-10 21:40:58 UTC"
 }

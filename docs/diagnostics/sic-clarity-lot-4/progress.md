@@ -2,7 +2,7 @@
 
 [Suivi](pass-4/README.md) · [Point de départ](pass-3/merged/README.md)
 
-Référence de 9 267 propositions, 4 727 admissions. [AS66 et LS19, témoin LS20](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48652801121) sur `545cb239d9068d1d1150166acdb54aedb7213afe`. Les tests locaux de séparation, couverture et poussée réussissent (43). Pour SS02, contrôler que les 35 attentes existent et que la réfutation de A8 identifie la case libérée. Conserver les statuts jusqu’au rejeu combiné. Le registre reste inchangé.
+Référence de 9 267 propositions, 4 727 admissions. [AS66 et LS19, témoin LS20](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48652801121) sur `545cb239d9068d1d1150166acdb54aedb7213afe`. Les tests locaux de séparation, couverture et poussée réussissent (43). Pour SS02, contrôler que les 35 attentes existent et que la réfutation de A8 identifie la case libérée. [SS02 et SKBN](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48653781595) sur `0ed0a93248238c8223bf488c9e68c9f3813ee4ed`. Le lot de 21 jeux et la continuité sont demandés sur la source commune après `7e0fca764d1986a612be6ae0fc290d26d1c8a337`. À LS19 A315, le rejeu initial a signalé un renvoi supplémentaire à A272. Les comparaisons conservent tous les anciens renvois dans l’ordre et inventorient les preuves supplémentaires. Le registre reste inchangé.
 
 # SIC · lot 4 · troisième campagne et synchronisation
 
