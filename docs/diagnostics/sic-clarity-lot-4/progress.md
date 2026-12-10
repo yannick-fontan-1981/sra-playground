@@ -4,6 +4,21 @@ Branche `codex/sic-clarity-lot-4`, issue de main après la PR #318 `966661d1a253
 
 [Remise et notes par jeu](delivery.md) · [Actions dans Playground](playground-actions.md) · [Index](review-index.json) · [Cas communs](common-integration.md) · [Vérification](checked.json)
 
+## Deuxième passe · vérifications du 10 décembre
+
+| Source vérifiée | Portée | Résultat |
+|---|---|---|
+| [a6c98319](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48609286466) | GRIL, [GARE](series-19/GARE.md), [PIPE](series-20/README.md) | 214 commandes, 18 niveaux, 72 tests. Les 16 raisons manquantes sont produites. |
+| [73390649](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48610737817) | Navigateur sur a6c98319 | [Huit liens](series-18/links.json), 48 champs et 48 images. GRIL A40→29, A41→32, A42→35, A72→61. PIPE A49–51→42, A84→61. Registre conservé. |
+| [4eb95e1c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48609588446) | [SKBN](series-21/SKBN.md) et contrôle SK48 | 109 et 348 gestes, 14 niveaux, 3 tests. [Trois autres familles](series-21/README.md) examinées sur les preuves intégrées. |
+| [254fc266](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48610143593) | [WA30](series-22/WA30.md) | 613 gestes, neuf niveaux. A558 mesure deux cases, dont une contredit le plan. |
+| [0c2e214e](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48611288458) | PORT, SERI et TICT | 228 gestes. Répétition de deux positions après « at » sur PORT, retours TICT identiques à l’héritage. À réviser. |
+| [9ea32ec6](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48611304467) | GRIL | L’ancre visible de A57 est conservée. Ordre des mots à revoir pour les rangs des cartes. |
+
+Le typage et la comparaison native passent à chaque gel ci-dessus. Les matrices nouvelles contiennent des propositions et aucune admission. Les 25 écarts de GARE et les 43 de PIPE face à F portent sur la taille des listes de preuves. Les effets des 214 commandes, tous les préfixes et budgets concordent. Le [reconstructeur](matrix.py) vérifie chaque ligne, ses preuves, son texte hérité et ses deux observations. Paramètres dans l’ordre, ZIP du contrôle publié, ZIP du rejeu et fichier de décisions du jeu.
+
+Prochaine action exacte — vérifier la nouvelle formulation de PORT L6 A104, SERI L6 A29 et TICT L6 A48–49 puis les cinq et six premières positions de la banque jaune à GRIL A72.
+
 ## Deuxième passe · référence intégrée
 
 Le 10 décembre, branche avancée de `38018880` à `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65` par avance rapide après vérification de l’ascendance. La PR #319 inclut les cinq sources et la version privée 382. Le registre et la projection publiés sont désormais la référence de comparaison. Les chiffres ci-dessous restent les décisions historiques du premier lot. Les travaux ci-dessous ne republient rien.
