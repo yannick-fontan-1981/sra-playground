@@ -84,11 +84,11 @@ export function supportChoiceRationale(facts: SupportChoiceFacts, evidence: read
       origin: facts.source === facts.target ? from : source,
       destination: { preposition: 'to', term: facts.destination === facts.target ? to : destination } });
   const clauses: Clause[] = [
+    compatible, transfer,
     action('mark', { subject: noun('reference', { modifier: 'visible' }), object: support(facts, facts.target) }),
     action('have', { subject: noun('plan'), object: count('transfer', facts.route.length, undefined, 'remaining'),
       purpose: action('form', { object: noun('stack', { article: 'a' }),
         destination: { preposition: 'on', term: noun('support', { modifier: 'marked' }) } }) }),
-    compatible, transfer,
   ];
 
   const temporary = temporaryUse(facts);

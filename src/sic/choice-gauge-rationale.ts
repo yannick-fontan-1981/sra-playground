@@ -279,7 +279,7 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
       why.push(action('produce', { subject: button, object: rotation, tense: 'can',
         ...(pivot ? { destination: { preposition: 'around', term: arm?.center ?? at(pivot) } } : {}) }));
       const parent = span === 2 ? foldedParent(facts, before) : undefined;
-      if (parent) why.push(action('point', { subject: noun('turn', { article: 'a', modifier: 'quarter' }), object: bar,
+      if (parent) why.push(action('point', { subject: noun('turn', { article: 'a', modifier: 'quarter' }), object: noun('bar',{ink:facts.colors[facts.selectedBody]}),
         destination: { preposition: 'toward', term: parent }, tense: 'would' }));
     } else if (operation) why.push(action(operation === 'turn' ? 'rotate' : operation === 'extend' ? 'extend' : 'shorten', {
       subject: button, object: bars.length === 1 ? bars[0]! : termList(...bars), tense: 'can',
@@ -309,7 +309,9 @@ export function gaugeChoiceRationale(facts: GaugeChoiceFacts, evidence: readonly
         why.push(arm ? action('move', { subject, object: arm.bar, destination: { preposition: 'to', term: at(arm.next) }, tense: 'can' })
           : action('change', { subject, object: extendsBar ? noun('direction', { of: noun('extension', { modifier: 'next' }) }) : noun('orientation', { of: bar }) }));
       }
-      const omitted = action('issue', { subject: such('SIC'), object: noun('press', { modifier: 'current' }), negative: true });
+      const omitted = dependency.operation === 'turn'
+        ? action('skip', { subject: such('SIC'), object: noun('press', { article: 'this' }) })
+        : action('issue', { subject: such('SIC'), object: noun('press', { modifier: 'current' }), negative: true });
       // The alignment clause identifies this mark by its measured position.
       // The counterfactual has only one location, the projected end of the route.
       if (dependency.omission === 'misaligned') why.push(relate('if', action('leave', { subject: noun('route', { modifier: 'retained' }),

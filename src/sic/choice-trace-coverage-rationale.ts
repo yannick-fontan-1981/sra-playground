@@ -61,11 +61,10 @@ function exclusionWitness(f: TraceCoverageFacts, neighbor: Point, evidence: read
 export function traceCoverageChoice(f:TraceCoverageFacts,evidence:readonly string[]) {
   const remaining=f.total-f.covered, endpoint=noun('endpoint',{modifier:'modeled',location:at(f.endpoint)});
   const clauses:Clause[]=[action('cover',{subject:noun('trace'),object:count('cell',f.covered,f.total)}),
-    action('extend',{object:noun('trace'),origin:cell(f.path[f.covered-1]!),destination:{preposition:'to',term:cell(f.chosen,'selected')},
-    purpose:action('preserve',{object:noun('route',{modifier:'complete'})})})];
+    action('extend',{object:noun('trace'),origin:cell(f.path[f.covered-1]!),destination:{preposition:'to',term:at(f.chosen)}})];
   if(remaining===1) clauses.push(action('remain',{subject:endpoint,destination:{preposition:'after',term:count('cell',f.covered,undefined,'covered')}}));
-  else clauses.push(action('cover',{subject:noun('route',{modifier:'selected'}),object:count('cell',remaining-1,undefined,'unvisited'),
-    destination:{preposition:'before',term:noun('arrival',{location:at(f.endpoint)})},tense:'should'}));
+  else clauses.push(action('cover',{object:count('cell',remaining-1,undefined,'unvisited'),
+    destination:{preposition:'before',term:endpoint}}));
 
   const grouped=new Map<string,TraceConstraint[]>();
   for(const alternative of f.alternatives) {
@@ -80,12 +79,12 @@ export function traceCoverageChoice(f:TraceCoverageFacts,evidence:readonly strin
       clauses.push(relate('while',
       action('leave',{subject:noun('step',{of:options}),object:cell(first.stranded!,'remaining'),
         destination:{preposition:'with',term:count('connection',first.links!,undefined,'remaining')},tense:'would'}),
-      action('need',{subject:cell(first.stranded!,'remaining'),object:count('connection',first.required!)})));
-      if(first.required===2) clauses.push(action('require',{subject:noun('visit',{of:cell(first.stranded!)}),object:termList(noun('entry',{article:'a'}),noun('exit',{article:'a'}))}));
+      action('need',{subject:noun('cell',{article:'this'}),object:count('connection',first.required!)})));
+      if(first.required===2) clauses.push(action('require',{subject:noun('visit',{article:'a'}),object:termList(noun('entry',{article:'a'}),noun('exit',{article:'a'}))}));
     }
     else if(first.reason==='endpoint') clauses.push(action('reach',{subject:noun('step',{of:options}),object:endpoint,
       destination:{preposition:'with',term:count('cell',first.remaining??remaining-1,undefined,'unvisited')},tense:'would'}));
-    else if(first.reason==='visited') clauses.push(action('repeat',{subject:noun('step',{of:options}),object:noun('visit',{modifier:'earlier'}),tense:'would'}));
+    else if(first.reason==='visited') clauses.push(action('cover',{subject:noun('trace'), object:options, tense:'past'}));
     else if(first.reason==='closed') clauses.push(action('exclude',{subject:noun('model',{modifier:'current'}),object:options,instrument:noun('separator',{modifier:'wider'})}));
     else if (first.reason === 'forced') {
       for (const other of alternatives) {
@@ -114,7 +113,7 @@ export function traceCoverageChoice(f:TraceCoverageFacts,evidence:readonly strin
   // condition and the required final visit as one constraint.
   clauses.push(action('require',{subject:noun('test',{modifier:'planned'}),object:count('visit',1),
     location:noun('cell',{article:'each'}),
-    instrument:noun('visit',{modifier:'last',location:at(f.endpoint)})}));
+    instrument:noun('visit',{modifier:'last',location:noun('endpoint',{modifier:'modeled'})})}));
   if(f.measuredExtensions<2&&!f.transferredEffect) clauses.push(action('remain',{subject:noun('role',{of:endpoint}),state:'unconfirmed'}));
   clauses.push(f.transferredEffect?action('support',{subject:noun('return',{modifier:'earlier'}),object:noun('extension',{modifier:'compatible'}),tense:'past'})
     :f.measuredExtensions>=2?action('support',{subject:count('return',f.measuredExtensions,undefined,'earlier'),object:noun('extension',{modifier:'local'}),tense:'past'})

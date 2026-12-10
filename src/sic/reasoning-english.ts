@@ -115,6 +115,7 @@ const verbs = {
   anchor: ['anchor', 'anchors', 'anchored'],
   increase: ['increase', 'increases', 'increased'], tie: ['tie', 'ties', 'tied'],
   limit: ['limit', 'limits', 'limited'],
+  skip: ['skip', 'skips', 'skipped'],
   include: ['include', 'includes', 'included'],
   depend: ['depend on', 'depends on', 'depended on'], indicate: ['indicate', 'indicates', 'indicated'],
   appear: ['appear', 'appears', 'appeared'], approach: ['approach', 'approaches', 'approached'],

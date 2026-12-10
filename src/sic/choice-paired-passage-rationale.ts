@@ -24,7 +24,7 @@ function pairing(facts: PairedPassageChoiceFacts, crossing: Crossing): Clause {
   const openings = pair(opening(crossing.from), opening(crossing.to));
   return facts.neutral
     ? sentences(action('share', { subject: openings, object: noun('pattern', { modifier: 'internal' }) }),
-      action('appear', { subject: noun('pattern', { modifier: 'shared' }),
+      action('appear', { subject: noun('pattern', { article:'this' }),
         destination: { preposition: 'on', term: noun('indicator', { of: noun('passage'), plural: true }) } }))
     : sentences(action('share', { subject: openings, object: pair(noun('border', { ink: crossing.from.color }), noun('size', { modifier: 'same' })) }),
       action('match', { subject: noun('color', { of: noun('mark', { modifier: 'internal', plural: true }) }),
@@ -108,9 +108,10 @@ export function pairedPassageChoice(facts: PairedPassageChoiceFacts, evidence: r
         destination: { preposition: 'beyond', term: opening(link.to) } })));
     }
   } else if (crossing && !switchLanding) {
-    why.push(action('allow', { subject: noun('floor', { modifier: 'visible' }), object: square,
-      purpose: action('reach', { object: opening(crossing.from) }) }),
-      action('require', { subject: noun('crossing', { modifier: 'next', location: at(crossing.from.point) }), object: count('move', nextCrossing + 1) }),
+    why.push(action('reach', { subject: square, tense: 'can',
+      object: noun('crossing', { modifier: 'next', location: at(crossing.from.point) }),
+      along: noun('floor', { modifier: 'visible' }),
+      destination: { preposition: 'in', term: count('move', nextCrossing + 1) } }),
       pairing(facts, crossing), action('suggest', { subject: noun('appearance', { modifier: 'matching' }),
         object: noun('connection', { article: 'a' }), destination: { preposition: 'between', term: noun('opening', { plural: true }) } }));
   }

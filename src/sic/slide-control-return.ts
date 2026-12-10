@@ -1,3 +1,4 @@
+import { commandTerm } from './choice-input-rationale.ts';
 import type { NativeBox, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
@@ -34,5 +35,5 @@ export function controlFinding(receipt: DirectionalReturn, choice: CapturedChoic
   return sentences(...sample.pairs.map(({ink,start,end})=>action('have', {
     subject: noun('shape',{ink,location:center(start)}),
     object: noun('match',{article:'a',location:center(end)}) })),
-    action('remain',{subject:noun('control',{modifier:'direct'}),state:'unconfirmed'}));
+    action('remain',{subject:noun('effect',{modifier:'direct',of:commandTerm(sample.input)!}),state:'unconfirmed'}));
 }

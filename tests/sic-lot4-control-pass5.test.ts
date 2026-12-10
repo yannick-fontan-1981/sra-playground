@@ -11,7 +11,7 @@ test('a match is located, without inferring control or intermediate motion',()=>
     evidence:['a'],facts:{command:'ACTION4',strategy:'learn_slide_control'}};
   const finding=controlFinding(receipt,choice,boards);
   assert.ok(finding);
-  assert.match(renderSentence(finding,['#000000','#ffffff','#ff0000']),/pixel \(2, 4\).*match at pixel \(7, 4\).*control remains unconfirmed/);
+  assert.match(renderSentence(finding,['#000000','#ffffff','#ff0000']),/pixel \(2, 4\).*match at pixel \(7, 4\).*direct effect of Right remains unconfirmed/);
   assert.equal(controlFinding(receipt,choice,{...boards,after:board(5)}),undefined);
   assert.equal(controlFinding({...receipt,command:2},choice,boards),undefined);
   assert.equal(controlFinding(receipt,{...choice,evidence:[]},boards),undefined);

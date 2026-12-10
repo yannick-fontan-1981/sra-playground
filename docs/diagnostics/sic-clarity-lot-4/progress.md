@@ -13,3 +13,5 @@ SS02, SKBN et SC25, puis GABA et TICT. Comparer les approches, les retours et le
 WA30, GARE puis GRIL et SERI. Test local des quatre variantes. À confirmer sur les retours natifs, y compris les fragments visibles de GRIL.
 
 LS19, CN04, HPDL et PIPE. Revoir la sortie à A324 et le témoin LS20 au gel. Le prochain groupe porte sur la concision des parcours.
+
+Les séries contacts, transferts et transformations sont documentées dans pass-5. ZIPP distingue la cellule à préserver et les voisins refusés. PORT sépare le coût du passage et celui du trajet complet. HANO présente le transfert au lecteur avant de rappeler la pile visée. S5I5 identifie la barre et le contrefactuel. Le journal de développement AS66 confirme 161 gestes. L’incertitude est rattachée à la commande plutôt qu’à la forme visible.
