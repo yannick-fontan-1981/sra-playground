@@ -11,6 +11,7 @@ import { bindExamples, codeInstructionEffect, readDemonstration, type CodeExampl
 import { observeProgramHazard, type ProgramHazard } from './program-timing.ts';
 import { boardPixelLocation } from './public-command-label.ts';
 import { codeProgramRationale, type CodeProgramFacts } from './choice-program-rationales.ts';
+import { codeRouteStepChoice } from './choice-code-route-step.ts';
 
 export const codeRouteId = 'sic_code_route';
 export const verifyProgramConfigurationId = 'sic_verify_program_configuration';
@@ -173,9 +174,10 @@ function programMeasurement(local: State, program: CodeWord[], evidence: string[
 }
 
 function programExplanation(local: State, wanted: CodeWord[] | null, restart: NativePoint | undefined,
-  column: number, bit: number, program: CodeWord[], evidence: string[],
+  column: number, bit: number, program: CodeWord[], evidence: string[], command: NativeCommand, start: Pose,
   demonstration?: DemonstratorTest, projected = false, routeSelection?: CodeProgramFacts['routeSelection']) {
   if (demonstration || !wanted) return programMeasurement(local, program, evidence, demonstration);
+  const context = { scene: local.scene, start, command, wait: local.wait };
   const destination = restart ? 'the marked continuation tile' : local.scene.goalPose ? 'the receptacle with matching size, orientation and color' : 'the visible target';
   const timing = local.hazard ? ' The route also avoids the cells blocked at the measured stages.' : '';
   const common: Omit<CodeProgramFacts, 'phase'> = { columns: local.scene.columns.length,
@@ -206,8 +208,8 @@ function programExplanation(local: State, wanted: CodeWord[] | null, restart: Na
         + `The first difference is at ${boardPixelLocation(...center(selected))}. This setting is ${next === 'on' ? 'off' : 'on'}.${timing}`,
       expected: `Setting ${bit + 1} from the top turns ${next} in instruction ${column + 1}. The other settings and the piece stay in place.`,
       evidence, ...(effect?.ref || local.wait?.word === word ? { primaryEvidence: effect?.ref ?? local.wait?.ref } : {}),
-      choice: codeProgramRationale({ ...common, phase: 'edit', column, bit, remainingEdits: count,
-        nextOn: next === 'on', selected: center(selected), effect, waiting: local.wait?.word === word }, evidence),
+      choice: codeRouteStepChoice({ ...common, phase: 'edit', column, bit, remainingEdits: count,
+        nextOn: next === 'on', selected: center(selected), effect, waiting: local.wait?.word === word }, evidence, context),
       boardFocus: [{ label: 'Setting to change', box: selected }],
       retainDecisionBoard: true,
       alternatives: [...otherEdits.slice(0, 3), { id: 'Run the current main program', applicability: 'inapplicable', result: 'skipped',
@@ -222,7 +224,7 @@ function programExplanation(local: State, wanted: CodeWord[] | null, restart: Na
     purpose: restart ? 'Run the program to the marked continuation tile' : 'Run the prepared route',
     why: `The switches now match the selected route. SIC runs it because the measured instructions predict a path to ${destination}.${timing}`,
     expected: forecast + check, evidence,
-    choice: codeProgramRationale({ ...common, phase: 'run' }, evidence),
+    choice: codeRouteStepChoice({ ...common, phase: 'run' }, evidence, context),
   };
 }
 
@@ -425,7 +427,7 @@ export function createSicVerifyProgramConfiguration(family = verifyProgramConfig
       const addressed = editable ? scene.columns[column]![bit]! : example?.box ?? scene.button_box;
       const pointBinding = await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence });
       const steps = [{ action: command, expected_after: edit, point_binding: pointBinding,
-        resolutionExplanation: programExplanation(local, wanted, restart, column, bit, program, evidence,
+        resolutionExplanation: programExplanation(local, wanted, restart, column, bit, program, evidence, command, start,
           example ? { example, index: exampleIndex, rows, mainUntried: untried } : undefined, false, routeSelection) }];
       const edits: ProgramLeg[] = [{ program, edit, run, ...(restart && !edit ? { restart } : {}) }];
       if (reuseEdit && edit && wanted) {
@@ -442,7 +444,7 @@ export function createSicVerifyProgramConfiguration(family = verifyProgramConfig
           const witness = await ObservedInputDomain.makeLocusWitness(observation, rows, [command.data.x!, command.data.y!], { reason: label, evidence });
           edits.push({ program: current, edit: next, run, ...(restart && !next ? { restart } : {}) });
           steps.push({ action: command, expected_after: next, point_binding: witness,
-            resolutionExplanation: programExplanation(local, wanted, restart, column, bit, current, evidence, undefined, true, routeSelection) });
+            resolutionExplanation: programExplanation(local, wanted, restart, column, bit, current, evidence, command, start, undefined, true, routeSelection) });
           actions.push(command);
           if (!next) break;
           current = next;

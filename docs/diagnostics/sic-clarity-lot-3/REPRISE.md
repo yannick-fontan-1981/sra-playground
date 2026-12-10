@@ -1,5 +1,13 @@
 # Reprise — SIC explicabilité, lot 3
 
+## Gel de la série 07
+
+Le [run STCK 06c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48582323733) sur `7aa72b19485d20989cfa1f010386c046dafa8acd` retrouve les 52 décisions, les observations, les événements et les six niveaux de F pour la trace, et de 06b pour les images. Seuls les Why A7–10 et A50 et les Check A9–10 ont changé. Sur 05d, les 20 Why de réglage de SMLP ont chacun un seul objectif. Les 118 Check et Observed restent identiques à 05c.
+
+Les reçus F des trois derniers jeux du lot couvrent 415 actions et 19 niveaux. Les contrôles locaux de TypeScript ciblé et les 104 tests passent. Les changements portent sur les producteurs dédiés de TN36 et WEAV. Le producteur de SYME, également utilisé par DNOI, reste inchangé dans cette série. La sélection des gestes est fixée dans [la demande](replay-request.json).
+
+**Prochaine action exacte.** Retrouver le run associé au SHA de ce gel et vérifier les reçus, les commandes et les neuf contrôles par jeu avant la lecture. Contrôler la référence de couleur de SYME A26–27 et A78, la distinction entre réglage et exécution dans TN36 A65–70 et la pause de A138. Sur WEAV, relier A5 et A45 aux choix ultérieurs et suivre le changement de rôle des couleurs jusqu’à A199.
+
 ## Rejeu demandé pour STCK seul, série 06c
 
 Les paquets de 06b et 05d sont conservés au commit [dd04553a](https://github.com/yannick-fontan-1981/sra-playground/commit/dd04553a806d4fb9fe44235e9bf56bf550b122ae). Sur 06b, A7–8 ne situaient pas l’insertion de l’instruction de contact. A9–10 ne localisaient ni l’arrêt prévu de la pile contrôlée ni le pied de la pile voisine. A50 présentait les 20 couches du début comme une observation au lancement. Le producteur de la collection exploite désormais le nombre d’éditions du plan, le point, les autres options examinées et la projection de l’exécution disponibles avant le geste. Commandes, sélection du plan et registre inchangés.
