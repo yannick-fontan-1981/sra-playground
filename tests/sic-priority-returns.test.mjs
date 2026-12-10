@@ -79,3 +79,15 @@ test('the measured panel samples move apart without reversing the order of the c
   assert.deepEqual([x.moved, x.seated, x.targets], [2, 5, 7]);
   assert.equal(await measure(createSicObservedSharedRelations, 'CATR111', true), undefined);
 });
+
+test('newly visible targets cannot retroactively enter the comparison set', async () => {
+  for (const [key, seated, targets] of [['CATR44',1,5], ['CATR45',2,6], ['CATR49',2,4]]) {
+    const x = await measure(createSicObservedSharedRelations, key);
+    assert.deepEqual(x.positions.map(p => p.targetBefore),
+      cases[key].proposal.scene.rooms.map(room => room.destination));
+    const prior = x.positions.filter(p => p.targetBefore);
+    assert.equal(prior.length, targets);
+    assert.equal(prior.filter(p => String(p.to) === String(p.targetBefore)).length, seated);
+    assert.deepEqual([x.seated, x.targets], [seated, targets]);
+  }
+});

@@ -1,0 +1,265 @@
+{
+  "schema": "sic.clarity-lot-2.v1",
+  "sourceSha": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
+  "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "runId": "48550034475",
+  "attempt": 1,
+  "series": "series-17-retain-physical-results-for-linked-groups-gates-and-panel-changes",
+  "startLevel": 1,
+  "parallelWorkers": 1,
+  "gamesInSerialOrder": [
+    "R11L",
+    "UPST",
+    "CATR"
+  ],
+  "startedAt": "2026-12-10T12:56:46.250Z",
+  "admissionChanged": false,
+  "results": [
+    {
+      "code": "R11L",
+      "sourceSha": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
+      "status": "verified",
+      "problems": [],
+      "nativeStatus": "stopped",
+      "nativeMessage": null,
+      "levels": 6,
+      "actions": 97,
+      "commandsByLevel": [
+        3,
+        12,
+        20,
+        17,
+        19,
+        26
+      ],
+      "trace": "9d722ffd662f7dafcbf0182fcc14344246915ade70812874646a1385c02a9092",
+      "baselineTrace": "9d722ffd662f7dafcbf0182fcc14344246915ade70812874646a1385c02a9092",
+      "sameFTrace": true,
+      "audit": {
+        "actions": 97,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 97,
+        "qualified": 0,
+        "gaps": 97,
+        "operations": 97,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 97,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 3,
+            "timeline": 3,
+            "completedAt": 3
+          },
+          {
+            "level": 2,
+            "actions": 12,
+            "timeline": 12,
+            "completedAt": 15
+          },
+          {
+            "level": 3,
+            "actions": 20,
+            "timeline": 20,
+            "completedAt": 35
+          },
+          {
+            "level": 4,
+            "actions": 17,
+            "timeline": 17,
+            "completedAt": 52
+          },
+          {
+            "level": 5,
+            "actions": 19,
+            "timeline": 19,
+            "completedAt": 71
+          },
+          {
+            "level": 6,
+            "actions": 26,
+            "timeline": 26,
+            "completedAt": 97
+          }
+        ]
+      },
+      "wallMs": 33114,
+      "series": [],
+      "baselineSeries": []
+    },
+    {
+      "code": "UPST",
+      "sourceSha": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
+      "status": "verified",
+      "problems": [],
+      "nativeStatus": "stopped",
+      "nativeMessage": null,
+      "levels": 6,
+      "actions": 72,
+      "commandsByLevel": [
+        19,
+        4,
+        11,
+        7,
+        14,
+        17
+      ],
+      "trace": "eb53670dec4cedd4802ed4e627590c9d9c71e197d82179fa03bfc0a6acd5f091",
+      "baselineTrace": "eb53670dec4cedd4802ed4e627590c9d9c71e197d82179fa03bfc0a6acd5f091",
+      "sameFTrace": true,
+      "audit": {
+        "actions": 72,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 72,
+        "qualified": 0,
+        "gaps": 72,
+        "operations": 72,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 72,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 19,
+            "timeline": 19,
+            "completedAt": 19
+          },
+          {
+            "level": 2,
+            "actions": 4,
+            "timeline": 4,
+            "completedAt": 23
+          },
+          {
+            "level": 3,
+            "actions": 11,
+            "timeline": 11,
+            "completedAt": 34
+          },
+          {
+            "level": 4,
+            "actions": 7,
+            "timeline": 7,
+            "completedAt": 41
+          },
+          {
+            "level": 5,
+            "actions": 14,
+            "timeline": 14,
+            "completedAt": 55
+          },
+          {
+            "level": 6,
+            "actions": 17,
+            "timeline": 17,
+            "completedAt": 72
+          }
+        ]
+      },
+      "wallMs": 30294,
+      "series": [],
+      "baselineSeries": []
+    },
+    {
+      "code": "CATR",
+      "sourceSha": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
+      "status": "verified",
+      "problems": [],
+      "nativeStatus": "stopped",
+      "nativeMessage": null,
+      "levels": 6,
+      "actions": 121,
+      "commandsByLevel": [
+        32,
+        4,
+        5,
+        6,
+        66,
+        8
+      ],
+      "trace": "d7b968a945b368ea28bea4308057298bed82344fb99ce17952e14b41267e4d93",
+      "baselineTrace": "d7b968a945b368ea28bea4308057298bed82344fb99ce17952e14b41267e4d93",
+      "sameFTrace": true,
+      "audit": {
+        "actions": 121,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 121,
+        "qualified": 0,
+        "gaps": 121,
+        "operations": 121,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 121,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 32,
+            "timeline": 32,
+            "completedAt": 32
+          },
+          {
+            "level": 2,
+            "actions": 4,
+            "timeline": 4,
+            "completedAt": 36
+          },
+          {
+            "level": 3,
+            "actions": 5,
+            "timeline": 5,
+            "completedAt": 41
+          },
+          {
+            "level": 4,
+            "actions": 6,
+            "timeline": 6,
+            "completedAt": 47
+          },
+          {
+            "level": 5,
+            "actions": 66,
+            "timeline": 66,
+            "completedAt": 113
+          },
+          {
+            "level": 6,
+            "actions": 8,
+            "timeline": 8,
+            "completedAt": 121
+          }
+        ]
+      },
+      "wallMs": 59979,
+      "series": [],
+      "baselineSeries": []
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-10T12:59:13.968Z"
+}

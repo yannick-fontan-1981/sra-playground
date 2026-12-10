@@ -455,8 +455,10 @@ export function createSicObservedSharedRelations(): NativeFamily<Proposal> {
         beforeObservationRef: before.observation_ref, afterObservationRef: after.observation_ref,
         control: prior.point, previousSign: prior.sign, currentSign: returned.sign,
         samplesBefore: samples(prior, first), samplesAfter: samples(returned, second),
+        // A move can reveal another frame. Score the returned positions against
+        // the same targets that the choice and its check could already name.
         positions: result.rooms.map((room, i) => ({ ink: room.pigment,
-          from: proposal.scene.rooms[i]!.position, to: room.position, target: room.destination })),
+          from: proposal.scene.rooms[i]!.position, to: room.position, targetBefore: proposal.scene.rooms[i]!.destination })),
         ...countRoomPositions(proposal.scene, result.rooms.map(room => room.position)),
       } : undefined;
       return { events: [], ...(resolutionObservation ? { resolutionObservation } : {}),
