@@ -6,6 +6,7 @@ Les [quatre liens GRIL](series-18/links-final.json) ont été revérifiés sur l
 |---|---|---|
 | [23](series-23/README.md) | a2a65831 et c0b8c90f | 228 commandes. PORT 110 retours proposés, SERI 33, TICT 49. |
 | [25](series-25/GABA.md) | [c0b8c90f](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48615755273) | GABA A1–447. Les 439 mouvements intermédiaires ont leur constat. 310 retours proposés. |
+| [26](series-26/CRAF.md) | [911c85c9](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48615840036) | 259 gestes, 34 tests. 93 retours CRAF, 93 [MIND](series-26/MIND.md), 60 [HANO](series-26/HANO.md). |
 
 Les admissions de production ne changent pas. Prochaine vérification sur HPDL L6 A44–45, après la séparation des deux teintes sous la palette de ce reçu.
 
