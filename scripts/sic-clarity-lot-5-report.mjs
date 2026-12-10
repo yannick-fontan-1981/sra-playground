@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createReadStream, readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { createHash } from 'node:crypto';
+import { indexAcquiredReturns, acquiredReturnFor } from './sic-clarity-lot-5-returns.mjs';
 import { resolutionSentence, resultClauses } from '../src/sic/resolution-language-en.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
 import { readTurnPostReturn, composeTurnPostReturn } from '../src/sic/arrange-turn-posts-rationale.ts';
@@ -40,6 +41,14 @@ const comparisons = runs.map(run => {
   return item;
 });
 writeFileSync(path + '.comparison.json', JSON.stringify({ schema: 'sic.lot5-comparison.v1', comparisons }, null, 2) + '\n');
+const retainedReturns = new Map();
+let acquisitionOffset = 0;
+for await (const line of createInterface({ input: createReadStream(path + '.audit.jsonl'), crlfDelay: Infinity })) {
+  const bytes = Buffer.byteLength(line + '\n'), row = JSON.parse(line);
+  indexAcquiredReturns(retainedReturns, row, { file: path + '.audit.jsonl', offset: acquisitionOffset, bytes,
+    sha256: createHash('sha256').update(line + '\n').digest('hex') });
+  acquisitionOffset += bytes;
+}
 const pairs = [];
 let offset = 0;
 for await (const line of createInterface({ input: createReadStream(path + '.audit.jsonl'), crlfDelay: Infinity })) {
@@ -56,14 +65,22 @@ for await (const line of createInterface({ input: createReadStream(path + '.audi
   // one qualified presentation (or retains the inherited text). Keep each
   // candidate separately so this export cannot manufacture duplicated prose.
   const observedCandidates = [...new Set(resultClauses(step).map(render).filter(Boolean))];
-  let candidateReturn = null, candidateSchema = null;
-  for (const [read, compose] of [[readTurnPostReturn, composeTurnPostReturn],
+  const retained = acquiredReturnFor(retainedReturns, row.code ?? row.game, row.family, beforeRef, afterRef);
+  let candidateReturn = null, candidateSchema = null, deferredReturn = null;
+  const returnReaders = [[readTurnPostReturn, composeTurnPostReturn],
     [readFieldIsolationReturn, composeFieldIsolationReturn], [readProgramOriginReturn, composeProgramOriginReturn],
     [readCascadeReturn, composeCascadeReturn], [readChartRouteReturn, composeChartRouteReturn],
     [readMatchingEdgesReturn, composeMatchingEdgesReturn], [readPreviewPlacementReturn, composePreviewPlacementReturn],
-    [readPeriodicProfileReturn, composePeriodicProfileReturn]]) {
+    [readPeriodicProfileReturn, composePeriodicProfileReturn]];
+  for (const [read, compose] of returnReaders) {
     const data = read(returned, beforeRef, afterRef);
     if (data) { candidateReturn = renderSentence(compose(data), palette); candidateSchema = data.schema; break; }
+  }
+  if (!candidateReturn && retained) for (const [read, compose] of returnReaders) {
+    const data = read(retained.facts, beforeRef, afterRef);
+    if (data) { deferredReturn = { text: renderSentence(compose(data), palette), schema: data.schema,
+      facts: data, factsSha256: retained.factsSha256, evidence: retained.evidence,
+      status: 'Retained after prefix closure; review candidate only, not present in the original action receipt or UI.' }; break; }
   }
   const entry = {
     game: row.code ?? row.game, level: row.level, action: row.sequence, command: row.command, family: row.family,
@@ -72,7 +89,7 @@ for await (const line of createInterface({ input: createReadStream(path + '.audi
     composed: { why: render(step.reasoning?.why), check: render(step.reasoning?.expected),
       observed: observedCandidates[0] ?? null },
     observedCandidates,
-    proposedObserved: candidateReturn, proposedSchema: candidateSchema,
+    proposedObserved: candidateReturn, proposedSchema: candidateSchema, deferredObserved: deferredReturn,
     evidence: { beforeRef, afterRef, cited: choice?.evidence ?? [], file: path + '.audit.jsonl', offset, bytes: lineBytes,
       sha256: createHash('sha256').update(line + '\n').digest('hex') },
     choiceFacts: choice?.facts ?? null, observationFacts: returned ?? null,
@@ -86,4 +103,15 @@ for await (const line of createInterface({ input: createReadStream(path + '.audi
 }
 writeFileSync(path + '.pairs.json', JSON.stringify({ schema: 'sic.lot5-pairs.v1', sourceSha: process.env.GITHUB_SHA,
   policy: 'Independent per-field review required. No automatic admission or rating.', pairs }, null, 2) + '\n');
+const returnCoverage = {};
+for (const row of pairs) {
+  const key = row.game + ':' + row.family;
+  const count = returnCoverage[key] ??= { actions: 0, immediate: 0, deferred: 0 };
+  count.actions++; count.immediate += Number(!!row.proposedObserved); count.deferred += Number(!!row.deferredObserved);
+}
+writeFileSync(path + '.return-coverage.json', JSON.stringify({ sourceSha: process.env.GITHUB_SHA, families: returnCoverage }, null, 2) + '\n');
 assert.ok(comparisons.every(row => row.verified), 'Native trajectory or source verification failed; preserve artifacts before further editing');
+for (const game of ['MOTO', 'VALV', 'GLOB', 'CASC', 'GMAP', 'GRAV', 'KATA', 'ONDE']) {
+  if (runs.some(run => run.code === game)) assert.ok(pairs.some(row => row.game === game && (row.proposedObserved || row.deferredObserved)),
+    game + ': no typed family return reached the native audit; do not qualify the new Observed');
+}

@@ -503,9 +503,9 @@ export function createSicSettleMatchingEdges(): NativeFamily<Proposal> {
       const returnedFacts = (frame: NativeRows | null, confirmed: boolean, frameIndex: number | null) => {
         if (!facts) return {};
         const measured = frame && readBoard(frame, proposal.grid, !!proposal.slidePath?.[index]?.expectedMode);
-        return { observationFacts: matchingEdgesReturnFacts(facts, before.observation_ref, after.observation_ref,
+        return { resolutionObservation: { ...matchingEdgesReturnFacts(facts, before.observation_ref, after.observation_ref,
           measured ? { pieces: measured.pieces, attached: measured.panel?.attached ?? true } : null,
-          confirmed, frameIndex, won ? after.levels_completed : null) };
+          confirmed, frameIndex, won ? after.levels_completed : null) } };
       };
       if (matched) {
         learn(before, after, command, first, second, frames);

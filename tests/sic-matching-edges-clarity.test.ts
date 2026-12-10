@@ -4,10 +4,52 @@ import { matchingEdgesChoiceRationale, matchingEdgesReturnFacts, composeMatching
   type MatchingEdgesChoiceFacts } from '../src/sic/settle-matching-edges-clarity.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
+import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
+import { createSicSettleMatchingEdges } from '../src/sic/settle-matching-edges.ts';
 
 const beforeRef = 'edge-test:epoch:6:revision:80:frame:abcd1234';
 const afterRef = 'edge-test:epoch:6:revision:81:frame:1234abcd';
 const colors = ['#FFFFFF','#CCCCCC','#999999','#666666','#333333','#000000','#E53AA3','#FF7BCC','#F93C31','#1E93FF','#88D8F1','#FFDC00','#FF851B','#921231','#4FCC30','#A356D6'];
+
+test('the native propose-to-record path publishes measured facts under the runtime observation contract',async()=>{
+  const hues=[8,11,14,9] as const;
+  const render=(attached:boolean)=>{
+    const rows=Array.from({length:32},()=>Array<number>(32).fill(5));
+    for(let p=8;p<24;p++){
+      rows[6]![p]=rows[7]![p]=hues[0];rows[24]![p]=rows[25]![p]=hues[1];
+      rows[p]![6]=rows[p]![7]=hues[2];rows[p]![24]=rows[p]![25]=hues[3];
+    }
+    for(const [x,y,ink] of [[12,8,hues[0]],[16,20,hues[1]]] as const){
+      for(let dy=0;dy<4;dy++)rows[y+dy]!.fill(ink,x,x+4);
+      rows[y+1]![x+1]=attached?0:5;
+    }
+    for(const [i,[cx,cy]] of [[15,2],[15,29],[2,15],[29,15]].entries())
+      for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)
+        if(Number(Math.abs(x)===2)+Number(Math.abs(y)===2)===1)rows[cy!+y]![cx!+x]=hues[i]!;
+    for(let y=27;y<=30;y++)for(let x=27;x<=31;x++)
+      if(x===27||x===31||y===30)rows[y]![x]=attached?0:2;
+    if(attached)rows[28]![29]=14;
+    return rows;
+  };
+  const directions=['ACTION1','ACTION2','ACTION3','ACTION4'];
+  const inputs=[...directions,'ACTION5'].map(action_ref=>({action_ref,data:{}}));
+  const observe=(rows:number[][],revision:number)=>measureNativeObservation({frame_rows:rows,frame_hash:String(revision),
+    level:1,levels_completed:0,available_action_refs:inputs.map(x=>x.action_ref),state:'NOT_FINISHED'},revision);
+  const first=render(false),second=render(true),before=await observe(first,1),after=await observe(second,2);
+  const prior=before.observation_ref.replace(':revision:1:',':revision:0:');
+  const family=createSicSettleMatchingEdges();
+  family.restore!({memory:{wins:2,fit:hues.join(','),blockedEpoch:null,switchVerifiedAt:1,
+    switchRefs:{attach:{input:'ACTION5',refs:[prior,prior]},release:{input:'ACTION5',refs:[prior,prior]}},
+    controls:Object.fromEntries(directions.map((input,direction)=>[input,{direction,refs:[prior,prior]}]))}});
+  const proposal=await family.propose(before,first,inputs,12);
+  assert.ok(proposal);assert.equal(proposal.actions[0]!.action_ref,'ACTION5');
+  assert.equal((await family.after(proposal,0,before,after,first,second)).matched,true);
+  const result=await family.record(before,after,proposal.actions[0]!,first,second,proposal,0,[second]);
+  assert.ok(result.resolutionObservation,'the native runtime only carries resolutionObservation');
+  const facts=readMatchingEdgesReturn(result.resolutionObservation,before.observation_ref,after.observation_ref);
+  assert.ok(facts);assert.equal(facts.attachmentEnabled,true);assert.equal(facts.contacts,2);
+  assert.equal(readMatchingEdgesReturn(result.resolutionObservation,before.observation_ref,before.observation_ref),undefined);
+});
 function facts(shift = 0, remap = false): MatchingEdgesChoiceFacts {
   const ink = (n: number) => remap ? ({8:11,11:9,14:8,9:14} as Record<number,number>)[n]! : n;
   const before = [[10,11,9],[8,0,8],[0,0,14],[9,11,11],[1,11,11],[11,0,8],[0,1,14],[11,2,9]]

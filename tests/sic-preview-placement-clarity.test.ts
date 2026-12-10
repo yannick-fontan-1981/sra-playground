@@ -5,6 +5,46 @@ import { previewPlacementClarityChoice, previewPlacementReturnFacts, composePrev
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
 import { previewPackingTransform } from '../src/logos-engine/v6-preview-packing-calculus.ts';
+import { readFileSync } from 'node:fs';
+import { measureNativeObservation } from '../src/logos-engine/v6-native-observer.ts';
+import { executeWorkflow } from '../src/logos-engine/interpreter.ts';
+import { createSicVerifyPreviewPlacement } from '../src/sic/preview-placement.ts';
+
+test('native propose and both recorded prefix steps retain their own measured facts and anchors',async()=>{
+  const fixture=JSON.parse(readFileSync(new URL('./fixtures/sic-preview-placement-public-return.json',import.meta.url),'utf8'));
+  const family=createSicVerifyPreviewPlacement();
+  family.restore!({state:fixture.state,transfer:null});
+  await family.attachPrograms!({async registerProgram(workflowId,callbacks,module){
+    assert.ok(module);
+    return {workflowId,async run(inputs){
+      const result=await executeWorkflow(module,workflowId,inputs,callbacks);
+      const statements=result.trace.map(x=>x.statementId);
+      return {result:result.value,receipt:{workflow:workflowId,src_hash:module.source_hash,src_status:'completed' as const,
+        executed_statements:statements,all_executed_statements:statements,instruction_quantum:128 as const,
+        instructions:result.instructions,trace:result.trace,execution_engine:'logos-engine.typescript' as const,
+        reference_commit:fixture.sourceSha,reference_semantic_hash:module.semantic_hash}};
+    }};
+  }});
+  const observe=(packet:any,ref:string)=>measureNativeObservation({frame_rows:packet.frame,
+    frame_hash:ref.split(':frame:')[1]!,level:packet.level,levels_completed:packet.levelsCompleted,
+    available_action_refs:packet.availableActionIds.map((id:number)=>'ACTION'+id),state:packet.state,palette:packet.palette},
+    Number(ref.split(':revision:')[1]!.split(':')[0]),fixture.sessionId);
+  const first=fixture.rows[0],before=await observe(first.before,first.evidence.beforeRef);
+  const inputs=first.before.availableActionIds.map((id:number)=>({action_ref:'ACTION'+id,data:{}}));
+  const proposal=await family.propose(before,first.before.frame,inputs,100);
+  assert.ok(proposal);assert.equal(proposal.strategy,'move_preview_into_partition');assert.equal(proposal.actions.length,2);
+  for(const [index,row] of fixture.rows.entries()){
+    const from=await observe(row.before,row.evidence.beforeRef),to=await observe(row.after,row.evidence.afterRef);
+    const command=proposal.actions[index]!;
+    assert.equal((await family.after(proposal,index,from,to,row.before.frame,row.after.frame)).matched,true);
+    const result=await family.record(from,to,command,row.before.frame,row.after.frame,proposal,index,row.after.frames??[row.after.frame]);
+    assert.ok(result.resolutionObservation,'the native runtime only carries resolutionObservation');
+    const facts=readPreviewPlacementReturn(result.resolutionObservation,from.observation_ref,to.observation_ref);
+    assert.ok(facts);assert.equal(facts.fitted,index===1);assert.equal(facts.choice.stepsLeft,1-index);
+    assert.deepEqual(facts.pose?.anchor,index===0?[5,0]:[4,0]);
+    assert.equal(readPreviewPlacementReturn(result.resolutionObservation,first.evidence.beforeRef,first.evidence.afterRef),index===0?facts:undefined);
+  }
+});
 
 const beforeRef='preview-test:epoch:6:revision:106:frame:abc123';
 const afterRef='preview-test:epoch:6:revision:107:frame:123abc';

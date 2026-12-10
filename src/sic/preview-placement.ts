@@ -363,9 +363,9 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
       const local = index > 0 ? state ?? proposal.local : proposal.local;
       const facts = proposal.clarityFacts?.[index];
       const returnedFacts = (measured: Parameters<typeof previewPlacementReturnFacts>[3], confirmed: boolean,
-        frameIndex: number | null = null) => facts ? { observationFacts: previewPlacementReturnFacts(facts,
+        frameIndex: number | null = null) => facts ? { resolutionObservation: { ...previewPlacementReturnFacts(facts,
           before.observation_ref, after.observation_ref, measured, confirmed, frameIndex,
-          after.levels_completed > before.levels_completed ? after.levels_completed : null) } : {};
+          after.levels_completed > before.levels_completed ? after.levels_completed : null) } } : {};
       if (after.levels_completed > before.levels_completed) {
         transfer = { completed: after.levels_completed, controls: local.controls,
           evidence: [...local.evidence.slice(-4), after.observation_ref] };
