@@ -155,7 +155,7 @@ const replacements = {
   'src/sic/choice-prepared-rationale.ts': ['c8260c8c86a1ac81aa9be94d51a45bbcf48f93bdfa46a5a05a9847dd0c4a6890',
     '6a641d3cf9197d6e250a4ad3d7ee381873fd0438c4a08e1dccf43297287244ec'],
   'src/sic/reasoning-english.ts': ['d1ae779ed704c324268a309e13a117192d8f587323f2a1ced5c785c56c26f2e7',
-    'c05c6bd7c687ee537e979a9d7802d045890a809f38f5c6edf537c6add9174e1d'],
+    '368181f8d65bdc88e033b7a8d85dcddd3677eab0d3712fb5812d35693643e8b0'],
   'src/sic/resolution-reasoning.ts': ['759ee451145058fb23f7caedbce43ecedd0cdcc6fcfa6d80b41b1c8fb86f1b6f',
     '380b1767a13433d6390527d2aaeea6203e2a38f4077198c36ca547d46b5772de'],
 };
