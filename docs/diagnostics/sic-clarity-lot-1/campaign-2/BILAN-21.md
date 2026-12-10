@@ -1,10 +1,10 @@
 # Explicabilité SIC · Lot 1 · Deuxième campagne
 
-Le lecteur dispose désormais de **3 939 champs blancs sur 11 661** (33,8 %). Le gain net est de **1 969 champs**. La majorité vient des observations, qui passent de 17 à 1 316. La note moyenne provisoire passe de 2,85 à **3,47/5**. 3 jeux atteignent 4/5 (KLOT, ETAG, SP80). Il reste 7 722 formulations héritées.
+Le lecteur dispose désormais de **3 939 champs blancs sur 11 661** (33,8 %). Le gain net est de **1 969 champs**. La majorité vient des observations, qui passent de 17 à 1 316. La note moyenne provisoire passe de 2,85 à **3,47/5**. Trois jeux atteignent 4/5 (KLOT, ETAG, SP80). Il reste 7 722 formulations héritées.
 
 Les 21 parcours conservent 136 niveaux, 3 886 commandes et une récupération. La comparaison inclut les trois champs du reset après SS04 A130. Le lecteur retrouve A131 sous son numéro habituel.
 
-[29 comparaisons avant et après](EXEMPLES.md) · [Données structurées](bilan-21.json) · [Première campagne](../BILAN-21.md) · [Barème](../../sic-choice-rationale-109/explainability-rubric.md) · [Vérification et synchronisation](../progress.md) · [Intégration commune](../../sic-clarity-integration/lot-1-campaign-2.md)
+[Contrôles et durées](CONTROLES.md) · [29 comparaisons avant et après](EXEMPLES.md) · [Données structurées](bilan-21.json) · [Première campagne](../BILAN-21.md) · [Barème](../../sic-choice-rationale-109/explainability-rubric.md) · [Vérification et synchronisation](../progress.md) · [Intégration commune](../../sic-clarity-integration/lot-1-campaign-2.md)
 
 ## Bilan des champs affichés
 
@@ -113,7 +113,7 @@ Le calcul trouve 1 133 moments documentés sur 1 305. KLOT inclut les contin
 1. Les [156 retours et 23 raisons expérimentales](../../sic-clarity-integration/lot-1-observed/COMPARAISONS.md) ont servi à construire des contrôles et des producteurs. Aucun de ces nombres ne s’ajoute aux résultats.
 2. Le dernier reçu retenu pour chaque jeu porte sur sa source native propre. 1 498 commandes possèdent une mesure physique dédiée, y compris des descriptions que la revue a refusées. Un effet transitoire, une récupération et une observation issue d’une autre famille peuvent avoir d’autres preuves.
 3. Les 3 939 blancs du tableau sont les décisions du viewer du lot. Le remplacement exige la conservation des détails utiles. Une forme inchangée dont la preuve a changé exige une nouvelle décision.
-4. Le registre partagé reste celui de main. Le bilan commun historique pour ces jeux est de 1 143 champs admis sur les quinze premiers parcours et aucun sur les commandes des six derniers. Le reset a un traitement séparé. Le rapprochement sur les nouveaux reçus est consigné dans le dossier d’intégration. Aucune publication du site depuis cette branche.
+4. Le registre partagé reste celui de main. Le bilan commun historique pour ces jeux est de 1 143 champs admis sur les quinze premiers parcours et aucun sur les commandes des six derniers. Le reset a un traitement séparé. La branche reproduit les 1 143 correspondances sur les nouveaux reçus, dont 217 grâce à une seconde empreinte contrôlée. Les registres communs conservent le contenu de main. Aucune publication du site depuis cette branche.
 
 ## Rejeux et navigateur
 

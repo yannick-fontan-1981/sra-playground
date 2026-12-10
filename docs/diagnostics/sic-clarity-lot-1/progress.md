@@ -1,5 +1,17 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Fin de la deuxième campagne · Lot 1 synchronisé
+
+[Résultats des 21 jeux](campaign-2/BILAN-21.md) · [Exemples anglais](campaign-2/EXEMPLES.md) · [Mesures et limites](campaign-2/CONTROLES.md) · [Passage à l’intégration commune](../sic-clarity-integration/lot-1-campaign-2.md)
+
+Branche `codex/sic-clarity-lot-1`. Fusion de main `1e48ce6c03513fe87ef14be3f751fe5031a7fd01` dans le lot par `80644ee0341241730cc8dc10547b9ae8d7b54271`. Vérification finale du code sur `cdd56f96ae19d5d1e7ae908a4567e6de90803119` avec le [run 48646382558](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48646382558). Les deux conflits du lecteur de retours ont été résolus en conservant les mesures du lot 1, les lecteurs du lot 3 et la distinction entre image transitoire et état final. GitHub confirme que main est un ancêtre. Le contrôle porte sur le dernier changement de code, suivi de cette seule mise à jour documentaire. Code et reçus poussés, aucun commit du lot envoyé dans main et aucune publication du site.
+
+Les quatre sources natives sont `5fc2bedb`, `195f23c1`, `a20d0eae` et `1ab0eafe`. Les 21 parcours de 136 niveaux ont conservé 3 886 commandes et un reset indépendant. Les 3 939 champs blancs comprennent 914 Why, 1 709 Check et 1 316 Observed. Le total passe de 16,9 % à 33,8 %, les triplets de 1 à 476 et la note provisoire de 2,85 à 3,47. Trois jeux atteignent 4/5. Les 7 722 champs hérités restent orange.
+
+Le contrôle final comprend le typage, 288 tests, la reproduction de la campagne 1, des deux registres, des 21 catalogues, des 2 999 choix couverts par les producteurs et des 1 498 mesures. Les 217 paires reconfirmées rétablissent les 1 143 correspondances existantes, sans nouvelles admissions dans main. Les tickets protégés sont validés sur la branche synchronisée et rapprochés de SS03, SS04, DC22 et ETAG. Les contrôles en navigateur conservent leur SHA propre. Le résumé ordinaire de SS04 reste indisponible dans les quatre sélections A129 à A132 du viewer. Les modes de comparaison et de lecture y fonctionnent.
+
+Prochaine étape sur le lot, reprendre DC22 A42 puis A349 et REGN A92. Capturer le critère qui départage les points de commande avant le clic et distinguer une disparition d’une perte de suivi après le geste. Pour les travaux communs, relire le document d’intégration et comparer chaque nouvelle proposition aux preuves de la prochaine source commune. La publication reste distincte.
+
 ## 10 décembre · Synchronisation effective avec main à la tête de la PR #320
 
 Fusion poussée `80644ee0341241730cc8dc10547b9ae8d7b54271`, zéro commit de retard sur `1e48ce6c03513fe87ef14be3f751fe5031a7fd01`. Le [contrôle 48645699240](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645699240) a réussi la comparaison des 21 catalogues et les 217 revalidations exactes. FT09, SPOR, ESCT et les cinq resets communs sont également vérifiés. L’étape de reconstruction a échoué sur l’option ajoutée `--require-all`. Le manifeste de main déclare déjà deux catalogues G manquants, `review-root.json` et `review-architecture-b.json`. Conserver cette liste exacte et vérifier la reproduction des deux registres générés octet par octet. Relancer le typage, les tests des deux lots, le rapprochement des preuves et les tickets scellés sans relancer le solveur.
