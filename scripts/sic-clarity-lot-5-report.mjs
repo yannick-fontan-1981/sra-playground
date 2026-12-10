@@ -10,6 +10,8 @@ import { readFieldIsolationReturn, composeFieldIsolationReturn } from '../src/si
 import { readProgramOriginReturn, composeProgramOriginReturn } from '../src/sic/program-origin-explanation.ts';
 import { readCascadeReturn, composeCascadeReturn } from '../src/sic/gated-cascade-clarity.ts';
 import { readChartRouteReturn, composeChartRouteReturn } from '../src/sic/chart-route-explanation.ts';
+import { readMatchingEdgesReturn, composeMatchingEdgesReturn } from '../src/sic/settle-matching-edges-clarity.ts';
+import { readPreviewPlacementReturn, composePreviewPlacementReturn } from '../src/sic/preview-placement-clarity.ts';
 
 const path = process.argv[2];
 assert.ok(path, 'Expected chronological result JSONL');
@@ -56,7 +58,8 @@ for await (const line of createInterface({ input: createReadStream(path + '.audi
   let candidateReturn = null, candidateSchema = null;
   for (const [read, compose] of [[readTurnPostReturn, composeTurnPostReturn],
     [readFieldIsolationReturn, composeFieldIsolationReturn], [readProgramOriginReturn, composeProgramOriginReturn],
-    [readCascadeReturn, composeCascadeReturn], [readChartRouteReturn, composeChartRouteReturn]]) {
+    [readCascadeReturn, composeCascadeReturn], [readChartRouteReturn, composeChartRouteReturn],
+    [readMatchingEdgesReturn, composeMatchingEdgesReturn], [readPreviewPlacementReturn, composePreviewPlacementReturn]]) {
     const data = read(returned, beforeRef, afterRef);
     if (data) { candidateReturn = renderSentence(compose(data), palette); candidateSchema = data.schema; break; }
   }

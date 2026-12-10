@@ -1,4 +1,4 @@
-import { previewPlacementChoice } from './choice-visual-rationales.ts';
+import { previewPlacementClarityChoice, previewPlacementReturnFacts, type PreviewPlacementClarityFacts } from './preview-placement-clarity.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { PreviewPackingIncomplete, previewPackingAssignments, previewPackingTransform } from '../logos-engine/v6-preview-packing-calculus.ts';
@@ -30,7 +30,7 @@ type State = { epoch: number; scene: Scene; piece: Piece; goal: Pose; controls: 
   evidence: string[]; count: number; stopped: boolean; pending?: Contribution[];
   packingChoice?: { partitions: number; costs: number[]; selectedCost: number | null; unique: boolean } };
 type Proposal = NativeProposal & { local: State; strategy: Strategy; current: Pose; predicted: Pose | null;
-  needId: string; nextPiece?: Contribution; route?: PreviewStep[] };
+  needId: string; nextPiece?: Contribution; route?: PreviewStep[]; clarityFacts?: readonly PreviewPlacementClarityFacts[] };
 type PreviewStep = { command: NativeCommand; pose: Pose };
 const key = (value: unknown) => JSON.stringify(value);
 const poseKey = ({ anchor, mask }: Pose) => key([anchor, mask]);
@@ -116,6 +116,15 @@ function observeFittedPartition(local: State, first: NativeRows, frames: readonl
     return !!outline && poseKey(outline) === poseKey(goal) && placed.every(other => previewCells(other).every(cell =>
       previewPackingSample(rows, scene, cell)[0] === other.color));
   });
+}
+
+function preservedPlacedPieces(local: State, rows: NativeRows): boolean | null {
+  const pending = new Set(local.pending?.map(({ piece }) => piece.id) ?? []);
+  const placed = local.scene.pieces.filter(piece => piece.id !== local.piece.id && !pending.has(piece.id));
+  const outline = previewPackingPose(rows, local.scene);
+  const covered = new Set(outline ? previewCells(outline).map(key) : []);
+  if (placed.some(piece => previewCells(piece).some(cell => covered.has(key(cell))))) return null;
+  return placed.every(piece => previewCells(piece).every(cell => previewPackingSample(rows, local.scene, cell)[0] === piece.color));
 }
 
 function previewRoute(scene: Scene, goal: Pose, controls: State['controls'], current: Pose,
@@ -283,21 +292,36 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
       const actions = series?.map(step => step.command) ?? [command];
       const binding = command === click ? await ObservedInputDomain.makeLocusWitness(observation, rows,
         [point.x, point.y], { reason: label, evidence }) : null;
+      const clarityFacts: PreviewPlacementClarityFacts[] = [];
       return { status: 'proposed', kind: family, actions, local, strategy: phase, current, predicted: selectedRoute?.pose ?? null,
+        clarityFacts,
         ...(series ? { route: series } : {}),
         ...(nextPiece ? { nextPiece } : {}),
         needId: need.id,
-        steps: actions.map((action, index) => ({ action, expected_after: series?.[index]?.pose ?? null,
+        steps: actions.map((action, index) => {
+          const previous = index ? series![index - 1]!.pose : current;
+          const predicted = series?.[index]?.pose ?? selectedRoute?.pose ?? null;
+          const addressed = nextPiece?.piece ?? local.piece;
+          const facts: PreviewPlacementClarityFacts = { phase, cells: local.piece.mask.length, remainingPieces: local.pending?.length ?? 0,
+            selectedFits: ready, predictedFits: !!predicted && poseKey(predicted) === poseKey(local.goal),
+            stepsLeft: (path?.length ?? 1) - index - 1, controls: Object.keys(local.controls).length,
+            eligibleProbes: commands.filter(({ action_ref }) => !measured(action_ref) && !triedHere(action_ref)).length,
+            packing: local.packingChoice ?? null, assignedCells: previewCells(local.goal), selectedCells: previewCells(previous),
+            input: action.action_ref, currentPose: previous,
+            addressedPose: { anchor: addressed.anchor, mask: addressed.mask }, assignedPose: nextPiece?.goal ?? local.goal,
+            predictedPose: predicted, addressedColor: addressed.color, offset: scene.offset, pitch: scene.q,
+            originalPieces: scene.pieces.filter(piece => piece.movable).length,
+            placedPieces: scene.pieces.length - (local.pending?.length ?? 0) - 1,
+            probeOptions: commands.filter(({ action_ref }) => !measured(action_ref) && !triedHere(action_ref)).map(command => command.action_ref),
+            repeatedControl: local.tried.some(attempt => JSON.parse(attempt)[1] === action.action_ref),
+            measuredControl: local.controls[action.action_ref] ?? null };
+          clarityFacts[index] = facts;
+          return { action, expected_after: series?.[index]?.pose ?? null,
           ...(binding ? { point_binding: binding } : {}),
           resolutionExplanation: { ...explainPreviewStep(phase, local, series?.[index]?.pose ?? selectedRoute?.pose ?? null,
             (path?.length ?? 1) - index - 1, probeExplanation),
-            choice: previewPlacementChoice({ phase, cells: local.piece.mask.length, remainingPieces: local.pending?.length ?? 0,
-              selectedFits: ready, predictedFits: !!(series?.[index]?.pose ?? selectedRoute?.pose)
-                && poseKey((series?.[index]?.pose ?? selectedRoute?.pose)!) === poseKey(local.goal),
-              stepsLeft: (path?.length ?? 1) - index - 1, controls: Object.keys(local.controls).length,
-              eligibleProbes: commands.filter(({ action_ref }) => !measured(action_ref) && !triedHere(action_ref)).length,
-              packing: local.packingChoice ?? null,
-              assignedCells: previewCells(local.goal), selectedCells: previewCells(index ? series![index - 1]!.pose : current) }, evidence) } })),
+            choice: previewPlacementClarityChoice(facts, evidence) } };
+        }),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
@@ -337,13 +361,19 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
     },
     record(before, after, command, first, second, proposal, index, animation) {
       const local = index > 0 ? state ?? proposal.local : proposal.local;
+      const facts = proposal.clarityFacts?.[index];
+      const returnedFacts = (measured: Parameters<typeof previewPlacementReturnFacts>[3], confirmed: boolean,
+        frameIndex: number | null = null) => facts ? { observationFacts: previewPlacementReturnFacts(facts,
+          before.observation_ref, after.observation_ref, measured, confirmed, frameIndex,
+          after.levels_completed > before.levels_completed ? after.levels_completed : null) } : {};
       if (after.levels_completed > before.levels_completed) {
         transfer = { completed: after.levels_completed, controls: local.controls,
           evidence: [...local.evidence.slice(-4), after.observation_ref] };
         const proof = observeFittedPartition(local, first, animation ?? []);
         return proof ? { events: [], resolutionCompletion: proof,
+          ...returnedFacts({ pose: previewPackingPose(animation[proof.frameIndex]!, local.scene), otherPiecesPreserved: true }, true, proof.frameIndex),
           reviewEvidence: 'The winning animation shows the selected outline filling the last open part of the frame. The other pieces are visible in their planned positions.' }
-          : { events: [] };
+          : { events: [], ...returnedFacts({ pose: null }, false) };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const { strategy } = proposal;
@@ -355,18 +385,22 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
         const scene = switchedPiece(second, local, proposal.nextPiece);
         state = scene ? { ...next, ...proposal.nextPiece, scene, pending: local.pending!.slice(1), tried: [] }
           : { ...next, stopped: true };
-        return { events: [], ...(scene ? { reviewEvidence: 'The fitted piece stayed where it was and the complementary piece became selected.' } : {}) };
+        return { events: [], ...returnedFacts({ pose: scene ? previewPackingPose(second, scene) : null,
+          selectionColor: scene?.preview_color ?? null, otherPiecesPreserved: !!scene }, !!scene),
+          ...(scene ? { reviewEvidence: 'The fitted piece stayed where it was and the complementary piece became selected.' } : {}) };
       }
       if (strategy === 'select_piece_for_partition') {
         const color = selection(second, local.scene, local.piece);
         state = color === null ? { ...next, stopped: true }
           : { ...next, scene: { ...local.scene, selected: local.piece.id, preview_color: color } };
-        return { events: [], ...(color === null ? {} : { reviewEvidence: 'The piece took on a selection color across its outline.' }) };
+        const selected = color === null ? null : { ...local.scene, selected: local.piece.id, preview_color: color };
+        return { events: [], ...returnedFacts({ pose: selected ? previewPackingPose(second, selected) : null, selectionColor: color }, color !== null),
+          ...(color === null ? {} : { reviewEvidence: 'The piece took on a selection color across its outline.' }) };
       }
       const observed = previewPackingPose(second, local.scene);
       if (!observed || predicted && poseKey(predicted) !== poseKey(observed)) {
         state = { ...next, stopped: true };
-        return { events: [], reviewEvidence: observed
+        return { events: [], ...returnedFacts({ pose: observed }, false), reviewEvidence: observed
           ? 'The returned outline or its position differs from the projection. SIC stops this placement route.'
           : 'The selected outline could not be tracked in the return. SIC stops this placement route.' };
       }
@@ -385,7 +419,8 @@ export function createSicVerifyPreviewPlacement(family = verifyPreviewPlacementI
         { label: 'Outline before the input', box: bounds(local.scene, current) },
         { label: 'Outline returned by the game', box: bounds(local.scene, observed) },
       ]) : undefined;
-      return { events: [], reviewEvidence,
+      return { events: [], ...returnedFacts({ pose: observed, learnedEffect: effect,
+        otherPiecesPreserved: preservedPlacedPieces(local, second) }, true, resolutionAnimation?.frameIndex ?? null), reviewEvidence,
         ...(resolutionAnimation ? { resolutionAnimation } : {}),
         ...(strategy === 'test_preview_control' && effect ? { resolutionFinding: { verdict: 'supported', observed: reviewEvidence } } : {}),
       };

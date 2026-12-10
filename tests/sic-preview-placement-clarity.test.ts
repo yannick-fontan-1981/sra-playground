@@ -1,0 +1,106 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { previewPlacementClarityChoice, previewPlacementReturnFacts, composePreviewPlacementReturn, readPreviewPlacementReturn,
+  type PreviewPlacementClarityFacts } from '../src/sic/preview-placement-clarity.ts';
+import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
+import { renderSentence } from '../src/sic/reasoning-english.ts';
+import { previewPackingTransform } from '../src/logos-engine/v6-preview-packing-calculus.ts';
+
+const beforeRef='preview-test:epoch:6:revision:106:frame:abc123';
+const afterRef='preview-test:epoch:6:revision:107:frame:123abc';
+function facts(remaining=4):PreviewPlacementClarityFacts{
+  const mask:[number,number][]=[[0,0],[0,1],[0,2],[0,3],[0,4]];
+  const currentPose={anchor:[5,0] as [number,number],mask}, assignedPose={anchor:[4,0] as [number,number],mask};
+  return {phase:'move_preview_into_partition',cells:5,remainingPieces:remaining,selectedFits:false,predictedFits:true,
+    stepsLeft:0,controls:5,eligibleProbes:0,assignedCells:[[4,0],[4,1],[4,2],[4,3],[4,4]],selectedCells:[[5,0],[5,1],[5,2],[5,3],[5,4]],
+    packing:{partitions:8,costs:[45,41,49,50,50],selectedCost:41,unique:false},
+    input:'ACTION1',currentPose,addressedPose:currentPose,assignedPose,predictedPose:assignedPose,
+    addressedColor:9,offset:[2,2],pitch:5,originalPieces:5,placedPieces:4-remaining,probeOptions:[],repeatedControl:false,
+    measuredControl:{kind:'translation',delta:[-1,0],evidence:[beforeRef]}};
+}
+
+test('a local fit and final frame fill have different reasons without repeating the original 41-command cost',()=>{
+  const local=facts(), final=facts(0);
+  const a=previewPlacementClarityChoice(local,[beforeRef]), b=previewPlacementClarityChoice(final,[beforeRef]);
+  assert.ok(captureChoiceRationale(a,{observationRef:beforeRef,sequence:105,level:6,stepIndex:0}));
+  assert.match(renderSentence(a.clause),/4 remaining placements/);
+  assert.doesNotMatch(renderSentence(a.clause),/41 commands|last region/);
+  assert.match(renderSentence(b.clause),/last region of the frame/);
+  assert.match(renderSentence(a.expected!),/fills the assigned space/);
+  assert.match(renderSentence(b.expected!),/placed pieces stay in place/);
+});
+
+test('selection tests and reports its color while keeping outline movement separate',()=>{
+  const f={...facts(),phase:'select_piece_for_partition' as const,input:'ACTION6',predictedPose:null,predictedFits:false};
+  const c=previewPlacementClarityChoice(f,[beforeRef]);
+  assert.match(renderSentence(c.clause),/initial plan of 5 pieces.*41 commands/);
+  assert.match(renderSentence(c.expected!),/selection color/);
+  const result=previewPlacementReturnFacts(f,beforeRef,afterRef,{pose:f.addressedPose,selectionColor:14},true,null,null);
+  assert.equal(readPreviewPlacementReturn(result,beforeRef,afterRef),result);
+  const text=renderSentence(composePreviewPlacementReturn(result));
+  assert.match(text,/selection color/);assert.match(text,/selected piece stayed in place/);
+  assert.doesNotMatch(text,/moved|fills the assigned space/);
+  const partial=previewPlacementReturnFacts(f,beforeRef,afterRef,{pose:null,selectionColor:14},true,null,null);
+  assert.match(renderSentence(composePreviewPlacementReturn(partial)),/shape of the outline remains unconfirmed/);
+  assert.doesNotMatch(renderSentence(composePreviewPlacementReturn(partial)),/stayed in place/);
+});
+
+test('the returned fit enables the next piece; property order does not change physical pose equality',()=>{
+  const f=facts();
+  const observed={mask:f.assignedPose.mask,anchor:f.assignedPose.anchor};
+  const r=previewPlacementReturnFacts(f,beforeRef,afterRef,{pose:observed,learnedEffect:f.measuredControl},true,1,null);
+  assert.equal(r.fitted,true);assert.equal(readPreviewPlacementReturn(r,beforeRef,afterRef),r);
+  const text=renderSentence(composePreviewPlacementReturn(r));
+  assert.match(text,/from pixel \(3, 28\) to pixel \(3, 23\)/);
+  assert.match(text,/shape of the outline remained unchanged/);
+  assert.match(text,/4 remaining placements/);assert.match(text,/SIC can select the next piece/);
+  const movedFacts={...f,offset:[7,12] as const};
+  const shifted=previewPlacementReturnFacts(movedFacts,beforeRef,afterRef,{pose:observed},true,null,null);
+  assert.match(renderSentence(composePreviewPlacementReturn(shifted)),/from pixel \(13, 33\) to pixel \(13, 28\)/);
+});
+
+test('completion requires the final outline and preserved other pieces on a real frame',()=>{
+  const f=facts(0);
+  const missing=previewPlacementReturnFacts(f,beforeRef,afterRef,{pose:null},false,null,6);
+  assert.match(renderSentence(composePreviewPlacementReturn(missing)),/fit of the frame remains unconfirmed/);
+  assert.doesNotMatch(renderSentence(composePreviewPlacementReturn(missing)),/last region|placed pieces stayed/);
+  const r=previewPlacementReturnFacts(f,beforeRef,afterRef,{pose:f.assignedPose,otherPiecesPreserved:true},true,4,6);
+  assert.equal(readPreviewPlacementReturn(r,beforeRef,afterRef),r);
+  assert.match(renderSentence(composePreviewPlacementReturn(r)),/last region of the frame at frame 5/);
+  assert.match(renderSentence(composePreviewPlacementReturn(r)),/placed pieces stayed in place/);
+  assert.equal(readPreviewPlacementReturn({...r,otherPiecesPreserved:false},beforeRef,afterRef),undefined);
+  assert.equal(readPreviewPlacementReturn({...r,frameIndex:null},beforeRef,afterRef),undefined);
+});
+
+test('incomplete or mismatched proofs cannot become a fit or a selected outline',()=>{
+  const f=facts(),r=previewPlacementReturnFacts(f,beforeRef,afterRef,{pose:f.assignedPose},true,null,null);
+  assert.equal(readPreviewPlacementReturn({...r,choice:{...f,pitch:0}},beforeRef,afterRef),undefined);
+  assert.equal(readPreviewPlacementReturn({...r,pose:{anchor:[NaN,0],mask:[[0,0]]}},beforeRef,afterRef),undefined);
+  assert.equal(readPreviewPlacementReturn({...r,fitted:false},beforeRef,afterRef),undefined);
+  assert.equal(readPreviewPlacementReturn(r,beforeRef,'other:epoch:6:revision:107:frame:123abc'),undefined);
+  assert.equal(readPreviewPlacementReturn({...r,learnedEffect:{kind:'translation',delta:[1,0],evidence:[beforeRef,afterRef]}},beforeRef,afterRef),undefined);
+  assert.equal(readPreviewPlacementReturn({...r,observed:'selection',selectionColor:14},beforeRef,afterRef),undefined);
+  assert.equal(readPreviewPlacementReturn({...r,observed:'completion',frameIndex:2,completedLevel:6,otherPiecesPreserved:true},beforeRef,afterRef),undefined);
+});
+
+test('switching pieces requires preservation of the fitted piece and does not claim a new fit',()=>{
+  const f={...facts(),phase:'switch_to_complementary_piece' as const,input:'ACTION6',selectedFits:true,predictedFits:false,predictedPose:null};
+  const r=previewPlacementReturnFacts(f,beforeRef,afterRef,{pose:f.addressedPose,selectionColor:14,otherPiecesPreserved:true},true,null,null);
+  assert.equal(readPreviewPlacementReturn(r,beforeRef,afterRef),r);
+  const text=renderSentence(composePreviewPlacementReturn(r));
+  assert.match(text,/fitted piece stayed in place/);
+  assert.doesNotMatch(text,/fills the assigned space|completed level/);
+  assert.equal(readPreviewPlacementReturn({...r,otherPiecesPreserved:false},beforeRef,afterRef),undefined);
+});
+
+test('a measured rotation retains its direction and stable anchor, while a repeated probe remains contextual',()=>{
+  const f={...facts(),phase:'test_preview_control' as const,input:'ACTION5',predictedPose:null,predictedFits:false,
+    repeatedControl:true,probeOptions:['ACTION5'],measuredControl:null};
+  const observed={anchor:f.currentPose.anchor,mask:previewPackingTransform(f.currentPose.mask,'rotate_cw')};
+  const r=previewPlacementReturnFacts(f,beforeRef,afterRef,{pose:observed,
+    learnedEffect:{kind:'transform',transform:'rotate_cw',evidence:[beforeRef,afterRef]}},true,null,null);
+  assert.equal(readPreviewPlacementReturn(r,beforeRef,afterRef),r);
+  assert.match(renderSentence(composePreviewPlacementReturn(r)),/rotated by 1 quarter turn with the clockwise direction/);
+  assert.match(renderSentence(composePreviewPlacementReturn(r)),/anchor of the outline stayed in place/);
+  assert.match(renderSentence(previewPlacementClarityChoice(f,[beforeRef]).clause),/tested Space with the different arrangement/);
+});
