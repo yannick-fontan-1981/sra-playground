@@ -1,4 +1,4 @@
-import { populationClarityChoice, measurePopulationPlacementReturn, type PopulationPlacementIntent } from './population-placement-clarity.ts';
+import { populationClarityChoice, populationUnconfirmedColors, populationPlacementReturnFocus, measurePopulationPlacementReturn, type PopulationPlacementIntent } from './population-placement-clarity.ts';
 import { maximumInjectiveMatching } from '../logos-engine/v5-reference-population-calculus.ts';
 import { composeVacancyMoves } from './vacancy-composition.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -8,7 +8,7 @@ import { measureReferencePopulation, referencePopulationCellKey, referencePopula
   referencePopulationPaths, referencePopulationPoint,
   type ReferencePopulationCell } from '../logos-engine/v6-reference-population-observation.ts';
 import { sicNeedId } from './need-identity.ts';
-import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
+import { firstSceneChange, observedCompletionFrame, observedTrackedRegions, observedSettledRegions } from './completion-evidence.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
@@ -609,6 +609,7 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
             constrained: entrances.length > 0 && entrances.every(cell => targets.some(target => key(target) === key(cell))),
             changedNeighbors: local.changedNeighbors ?? [], neighborEffectRef: local.neighborEffectRef ?? null,
             unknownMasks: local.support?.unknownMasks ?? [], stepsToSlot: nextArrival >= 0 ? nextArrival + 1 : null,
+            unconfirmedColors: populationUnconfirmedColors(scene.target, local.support?.cells ?? [], local.support?.unknownMasks ?? []),
             nextCommand: at >= 0 && stepOrder?.[at + 1] ? Number(stepOrder[at + 1]!.command.action_ref.slice(6)) : null,
           };
           return { action: step.command, expected_after: (step.ordered || planned.length > 1) && step.expected
@@ -710,8 +711,13 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
         const boundary = firstSceneChange(first, animation ?? []);
         const frame = proof && (boundary < 0 || proof.frameIndex < boundary) ? animation?.[proof.frameIndex] : undefined;
         const completion = { level: before.levels_completed + 1, ...(frame && proof ? { animationFrame: proof.frameIndex + 1 } : {}) };
-        if (proof) return { events: [], ...observed(local.scene, frame ?? null, null, completion), resolutionCompletion: proof,
-          reviewEvidence: `The winning animation shows all ${local.scene.target.length} reference positions occupied by pieces of the matching colors.` };
+        if (proof) {
+          const result = observed(local.scene, frame ?? null, null, completion);
+          const focus = result.resolutionObservation ? populationPlacementReturnFocus(result.resolutionObservation) : [];
+          return { events: [], ...result, resolutionCompletion: { ...proof,
+            bounds: encloseReturnRegions(proof.bounds, focus.map(({ box }) => box)), ...(focus.length ? { focus } : {}) },
+            reviewEvidence: `The winning animation shows all ${local.scene.target.length} reference positions occupied by pieces of the matching colors.` };
+        }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...observed(local.scene, null, null, completion) };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [], ...observed(local.scene, null) };
@@ -729,9 +735,11 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
           const observed = selected && key(selected) === key(choice.cell)
             ? `A selection mark appeared on the piece at ${referenceSquare(choice.cell)}. The pieces stayed in the same cells.`
             : `A mark appeared on the clicked piece at ${referenceSquare(choice.cell)} while the pieces stayed in the same cells. SIC uses that mark as a selection cue.`;
-          const visual = observedTrackedRegions(animation ?? [], second, [{ label: 'Selected piece', box: cellBox(local.scene, choice.cell) }]);
           const resolutionObservation = intent && measurePopulationPlacementReturn(intent, measured!, first, second,
             before.observation_ref, after.observation_ref, selected);
+          const focus = resolutionObservation ? populationPlacementReturnFocus(resolutionObservation)
+            : [{ label: 'Selected piece', box: cellBox(local.scene, choice.cell) }];
+          const visual = observedTrackedRegions(animation ?? [], second, focus) ?? observedSettledRegions(first, second, focus);
           return { events: [], ...(resolutionObservation ? { resolutionObservation } : {}), reviewEvidence: observed, resolutionFinding: { verdict: 'supported', observed },
             ...(visual ? { resolutionAnimation: visual } : {}) };
         }
@@ -762,11 +770,12 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
       const changes = neighbors.slice(0, 2).map(cell => `The piece at ${referenceSquare(cell)} stayed there and changed from ${color(appearance(local.scene, cell))} to ${color(appearance(measured.next, cell))}.`);
       const further = neighbors.length > 2 ? ` ${neighbors.length - 2} other stationary neighbors also changed color.` : '';
       const reviewEvidence = [movement, ...changes].join(' ') + further;
-      const focus = [{ label: 'Piece before the move', box: cellBox(local.scene, choice.cell) },
-        { label: 'Piece after the move', box: cellBox(local.scene, destination) },
-        ...neighbors.slice(0, 2).map(cell => ({ label: `Neighbor at ${referenceSquare(cell)}`, box: cellBox(local.scene, cell) }))];
-      const resolutionAnimation = observedTrackedRegions(animation ?? [], second, focus);
-      return { events: [], ...observed(local.scene, second), reviewEvidence, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+      const result = observed(local.scene, second);
+      const focus = result.resolutionObservation ? populationPlacementReturnFocus(result.resolutionObservation)
+        : [{ label: 'Piece before the move', box: cellBox(local.scene, choice.cell) }, { label: 'Piece after the move', box: cellBox(local.scene, destination) },
+          ...neighbors.map(cell => ({ label: `Neighbor at ${referenceSquare(cell)}`, box: cellBox(local.scene, cell) }))];
+      const resolutionAnimation = observedTrackedRegions(animation ?? [], second, focus) ?? observedSettledRegions(first, second, focus);
+      return { events: [], ...result, reviewEvidence, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
     },
     state: () => ({ state, witness }),
     restore(value: NativeRecord) {

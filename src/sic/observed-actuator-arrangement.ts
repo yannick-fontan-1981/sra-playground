@@ -1,4 +1,4 @@
-import { measureObservedActuatorReturn, observedActuatorExplanation } from './observed-actuator-explanation.ts';
+import { measureObservedActuatorReturn, observedActuatorExplanation, type ActuatorArrangementComparison } from './observed-actuator-explanation.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -16,10 +16,11 @@ type Axis = 0 | 1;
 type Gains = [number | null, number | null];
 type GainRefs = [string | null, string | null];
 type SelectedPad = RelativeArrangementPad & { selected: RelativeArrangementCell };
-type Select = { kind: 'select'; point: Point; piece: Point; goal?: Point; measuredRoute?: true; routeClicks?: number; arrangementClicks?: number; arrangementTie?: true };
+type Select = { kind: 'select'; point: Point; piece: Point; goal?: Point; measuredRoute?: true; routeClicks?: number; arrangementClicks?: number;
+  arrangementTie?: true; arrangementComparison?: ActuatorArrangementComparison };
 type Learn = { kind: 'learn'; point: Point; axis: Axis; pad: string; marker: Point; goal?: Point };
 type Place = { kind: 'place'; point: Point; pad: string; marker: Point; expected: Point; goal: Point;
-  routeClicks: number; arrangementClicks?: number; arrangementTie?: true };
+  routeClicks: number; arrangementClicks?: number; arrangementTie?: true; arrangementComparison?: ActuatorArrangementComparison };
 type Choice = Select | Learn | Place;
 type Memory = { epoch: number; scope: string; gains: Record<string, Gains>; pieces: Record<string, SelectedPad[]>;
   rejected: string[]; refs: string[]; blocked: boolean; destination?: ReturnType<typeof translatedRelativeArrangementTargets>[number];
@@ -153,6 +154,7 @@ function choose(layout: RelativeArrangementLayout, memory: Memory): Choice | nul
   function chooseReachable(targets: ReturnType<typeof translatedRelativeArrangementTargets>): Choice | null {
     let chosen: Choice | null = null, bestCost = Infinity, bestPairs: RelativeArrangementPair[] = [];
     let arrangementTie = false;
+    let arrangementComparison: ActuatorArrangementComparison | null = null;
     for (const { pairs } of relativeArrangementAssignments(layout, targets, 720)) {
       const ordered = [...pairs].sort(byPlacement);
       const trips = ordered.map(pair => ({ pair, route: paths.get(pointKey(pair.from))?.get(pointKey(pair.to)) }));
@@ -161,13 +163,21 @@ function choose(layout: RelativeArrangementLayout, memory: Memory): Choice | nul
       if (cost > bestCost || cost === 0) continue;
       if (cost === bestCost) {
         const firstDifference = ordered.map((pair, i) => byPlacement(pair, bestPairs[i]!)).find(order => order !== 0);
-        if (firstDifference !== undefined) arrangementTie = true;
+        if (firstDifference !== undefined) {
+          arrangementTie = true;
+          const index = ordered.findIndex((pair, i) => byPlacement(pair, bestPairs[i]!) !== 0);
+          const preferred = firstDifference < 0 ? ordered : bestPairs, alternative = firstDifference < 0 ? bestPairs : ordered;
+          arrangementComparison = { cost, firstDifference: index, preferred: preferred[index]!, alternative: alternative[index]!,
+            selectedFrom: layout.selected?.xy ?? null,
+            selectedPreferredDestination: layout.selected ? preferred.find(pair => equal(pair.from, layout.selected!.xy))?.to ?? null : null,
+            selectedAlternativeDestination: layout.selected ? alternative.find(pair => equal(pair.from, layout.selected!.xy))?.to ?? null : null };
+        }
         if (firstDifference === undefined || firstDifference > 0) continue;
       }
       const moving = trips.find(trip => trip.route!.first && layout.selected && equal(layout.selected.xy, trip.pair.from))
         ?? trips.find(trip => trip.route!.first);
       if (!moving) continue;
-      if (cost < bestCost) arrangementTie = false;
+      if (cost < bestCost) { arrangementTie = false; arrangementComparison = null; }
       bestCost = cost;
       bestPairs = ordered;
       chosen = layout.selected && equal(layout.selected.xy, moving.pair.from)
@@ -175,7 +185,7 @@ function choose(layout: RelativeArrangementLayout, memory: Memory): Choice | nul
         : { kind: 'select', point: objects.get(pointKey(moving.pair.from))!.point, piece: moving.pair.from,
           goal: moving.pair.to, measuredRoute: true, routeClicks: moving.route!.depth, arrangementClicks: cost };
     }
-    return chosen && arrangementTie ? { ...chosen, arrangementTie: true } : chosen;
+    return chosen && arrangementTie ? { ...chosen, arrangementTie: true, ...(arrangementComparison ? { arrangementComparison } : {}) } : chosen;
   }
   const anchored = chooseReachable(translatedRelativeArrangementTargets(layout));
   if (anchored) return anchored;
@@ -313,6 +323,7 @@ export function createSicObservedActuatorArrangement(): NativeFamily<Proposal> {
               arrangementClicks: choice.arrangementClicks, arrangementTie: choice.arrangementTie } : {}),
             selected: layout.selected?.xy, goal: choice.goal, marker, unknownPieces: layout.objects.filter(object => needsCalibration(memory, object)).length,
             controls: memory.gains, destination: memory.destination, point: choice.point, pieceCount: layout.objects.length,
+            ...(choice.kind !== 'learn' && choice.arrangementComparison ? { arrangementComparison: choice.arrangementComparison } : {}),
             pieceInk: choice.kind === 'select' ? layout.objects.find(piece => equal(piece.xy, choice.piece))?.value : layout.selected?.value,
             ...(choice.goal ? { goalFree: !layout.objects.some(piece => equal(piece.xy, choice.goal!)) } : {}) }, evidence) } }],
         sicSituationCard: { strategy, mode: choice.kind === 'place' ? 'solving' : 'exploration',

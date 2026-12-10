@@ -66,6 +66,7 @@ test('F44 terminal readings are retained independently of official progress', ()
   assert.deepEqual(f.returned!.totals, [7, 2, 3]);
   assert.equal(f.completedLevel, 6); assert.equal(f.frameIndex, 2);
   const observed = text(f);
+  assert.match(observed, /^Frame 3 shows the following return\./);
   for (const n of [1, 2, 3]) assert.match(observed, new RegExp(`leftward shift of ${n} column`));
   assert.match(observed, /all 7 pixels/); assert.match(observed, /both pixels/); assert.match(observed, /all 3 pixels/);
   assert.match(observed, /game recorded the completion of level 6/);
@@ -123,6 +124,10 @@ test('all 21 native records from 024 retain measured readings after canonical st
     const returned = readPeriodicProfileReturn(recorded.resolutionObservation, row.before.observation_ref, row.after.observation_ref);
     assert.ok(returned?.returned, `A${row.action}: measured sample must survive native record`);
     assert.equal(returned.predictionMatched, true, `A${row.action}: public shifts must support the current step`);
+    if (returned.completedLevel !== null) {
+      assert.ok(returned.frameIndex !== null);
+      assert.ok(text(returned).startsWith(`Frame ${returned.frameIndex + 1} shows the following return.`));
+    }
     if (row.action === 41) {
       assert.deepEqual(returned.returned.totals, [3, 1, 10]);
       assert.deepEqual(returned.actualShifts, [1, 0, 0]);
@@ -154,4 +159,26 @@ test('all 21 native records from 024 retain measured readings after canonical st
       assert.ok(returned.frameIndex !== null);
     }
   }
+});
+
+
+test('native A43 keeps every predicted gauge reading conditional on the untested reverse button', () => {
+  const row = JSON.parse(readFileSync(new URL('./fixtures/sic-periodic-profile-599f4c67-inverse.json', import.meta.url), 'utf8'));
+  assert.equal(row.sourceSha, '599f4c6785c1e1cefb8dbe58b7fac452e008109e');
+  const frozen = structuredClone(row.facts);
+  const choice = periodicProfileExplanation(row.facts, row.evidence.cited);
+  assert.deepEqual(row.facts, frozen);
+  assert.ok(captureChoiceRationale(choice, { observationRef: row.evidence.beforeRef, sequence: 42, level: 6, stepIndex: 0 }));
+  assert.ok(isReasoningClause(choice.expected));
+  const expected = choice.expected!;
+  assert.equal(expected.kind, 'sentences');
+  if (expected.kind !== 'sentences') assert.fail('a separate prediction is required');
+  const conditional = expected.clauses[0]!;
+  assert.equal(conditional.kind, 'link');
+  if (conditional.kind !== 'link') assert.fail('the complete readings must be inside the conditional');
+  assert.equal(conditional.relation, 'if');
+  const rendered = renderSentence(expected);
+  assert.match(rendered, /3 of 7 pixels.*and.*3 of 2 pixels.*and.*8 of 3 pixels if the leftmost button/);
+  assert.match(rendered, /Check whether the leftmost button.*reverses the measured shifts/);
+  assert.doesNotMatch(rendered, /already|confirmed/);
 });

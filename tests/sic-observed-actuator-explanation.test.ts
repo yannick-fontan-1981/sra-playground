@@ -61,7 +61,7 @@ test('public piece and panel measurements confirm the immediate landing, preserv
   const text = wording(f);
   assert.match(text, /selected piece reached row 3, column 3/i); assert.match(text, /other piece kept the positions/);
   assert.match(text, /planned destination at row 5, column 4 remains unconfirmed/);
-  assert.match(text, /remaining route requires 1 click toward row 5, column 4/);
+  assert.match(text, /planned route would require 1 remaining click toward row 5, column 4/);
   assert.doesNotMatch(text, /completion|positions.*match the visible example/);
 });
 
@@ -92,7 +92,7 @@ test('an unexpected second-piece displacement blocks identity and remaining-rout
   const f = measureObservedActuatorReturn({ ...args, second })!;
   assert.ok(f.returned); assert.equal(f.returned.predictionMatched, false); assert.equal(f.returned.landing, null);
   assert.match(wording(f), /landing.*remains unconfirmed/); assert.match(wording(f), /positions of the other pieces remain unconfirmed/);
-  assert.doesNotMatch(wording(f), /remaining route requires|piece reached/);
+  assert.doesNotMatch(wording(f), /planned route would require|piece reached/);
 });
 
 function terminal() {

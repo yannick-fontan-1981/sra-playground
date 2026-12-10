@@ -4,7 +4,8 @@ import { symbolicDigest } from '../src/logos-engine/v6-hash.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { isReasoningClause, renderSentence } from '../src/sic/reasoning-english.ts';
 import { populationClarityChoice, measurePopulationPlacementReturn, readPopulationPlacementReturn, composePopulationPlacementReturn,
-  type PopulationClarityScene, type PopulationPlacementIntent } from '../src/sic/population-placement-clarity.ts';
+  populationPlacementReturnFocus, populationUnconfirmedColors, type PopulationClarityScene, type PopulationPlacementIntent,
+  type PopulationPlacementReturn } from '../src/sic/population-placement-clarity.ts';
 
 const beforeRef = 'population-test:epoch:1:revision:0:frame:0123456789abcdef';
 const afterRef = 'population-test:epoch:1:revision:1:frame:fedcba9876543210';
@@ -106,4 +107,58 @@ test('a prior color return is cited by its actual reference and an unknown neigh
   assert.match(renderSentence(rationale.expected!), /Compare the color of the piece at row 1, column 3/);
   assert.equal(captureChoiceRationale(populationClarityChoice({ ...value, neighborEffectRef: 'foreign' }, [beforeRef]),
     { observationRef: beforeRef, sequence: 0, level: 1, stepIndex: 0 }), undefined);
+});
+
+test('the moving piece color is measured at its destination even if no stationary neighbor changes', () => {
+  const selfChanged = scene.bodies.map(body => body.cell[1] === 1 ? { cell: [1, 2] as const, appearance: 4 } : body);
+  const result = measurePopulationPlacementReturn(intent, scene, board(), board(selfChanged), beforeRef, afterRef)!;
+  assert.ok(readPopulationPlacementReturn(result, beforeRef, afterRef));
+  assert.match(compose(result), /blue piece moved from row 2, column 2 to row 2, column 3/);
+  assert.match(compose(result), /color of the moving piece at row 2, column 3 changed from blue to green/);
+  assert.match(compose(result), /must compare the returned colors/);
+  assert.doesNotMatch(compose(result), /can use the measured displacement/);
+  assert.match(renderSentence(populationClarityChoice(intent, [beforeRef]).expected!), /Compare the color of the piece at row 2, column 3/);
+});
+
+test('an auxiliary planned position is never described as a reference slot', () => {
+  const aux = { ...intent, support: true, constrained: true, stepsToSlot: 1 };
+  const selected = populationClarityChoice({ ...aux, phase: 'select', command: 6 }, [beforeRef]);
+  assert.match(renderSentence(selected.clause), /toward the planned position at row 2, column 3/);
+  assert.doesNotMatch(renderSentence(selected.clause), /reference slot at row 2, column 3/);
+  const result = measurePopulationPlacementReturn(aux, scene, board(), board(nextBodies), beforeRef, afterRef)!;
+  assert.match(compose(result), /moving piece occupies the planned position at row 2, column 3/);
+  assert.doesNotMatch(compose(result), /occupies the reference slot/);
+  const foreignTarget = { ...result, intent, targets: [[0, 2, 3], [1, 3, 4]] as const };
+  assert.match(compose(foreignTarget), /occupies the planned position/);
+});
+
+test('unconfirmed color identifies the exact planned neighbors without turning selection into their future test', () => {
+  const targets = [[0, 1, 3], [1, 1, 4], [2, 1, 3]] as const;
+  const unconfirmedColors = populationUnconfirmedColors(targets, [[1, 2]], [11]);
+  assert.deepEqual(unconfirmedColors, [{ cell: [1, 1], appearance: 4, neighbors: [[0, 1], [2, 1], [1, 2]] }]);
+  assert.deepEqual(populationUnconfirmedColors(targets, [], [11]), []);
+  const choice = populationClarityChoice({ ...intent, phase: 'select', command: 6, unknownMasks: [11], unconfirmedColors }, [beforeRef]);
+  assert.ok(captureChoiceRationale(choice, { observationRef: beforeRef, sequence: 0, level: 1, stepIndex: 0 }));
+  assert.match(renderSentence(choice.clause, palette), /reference requires the green piece at row 2, column 2/);
+  assert.match(renderSentence(choice.clause, palette), /response.*remains unconfirmed with the planned neighbors/);
+  assert.doesNotMatch(renderSentence(choice.expected!, palette), /green|matching color/);
+  const returned = measurePopulationPlacementReturn(intent, scene, board(), board(nextBodies), beforeRef, afterRef)!;
+  assert.equal(readPopulationPlacementReturn({ ...returned, intent: { ...intent, unconfirmedColors: [
+    { cell: [1, 1], appearance: 4, neighbors: [[3, 3]] },
+  ] } }, beforeRef, afterRef), undefined);
+});
+
+test('the proof includes every changed neighbor, all stationary pieces during selection, and the origin at completion', () => {
+  const before = [{ cell: [2, 2] as const, appearance: 3 }, ...([[1, 2], [3, 2], [2, 1], [1, 3], [3, 3]] as const).map(cell => ({ cell, appearance: 5 }))];
+  const after = before.map((body, i) => i ? { ...body, appearance: 4 } : { cell: [2, 3] as const, appearance: 6 });
+  const result: PopulationPlacementReturn = { schema: 'sic.population-placement.return.v1', beforeRef, afterRef,
+    intent: { ...intent, cell: [2, 2], expected: [2, 3] }, before, after, targets: [[2, 3, 6]], grid: { pitch: 4, offset: [0, 0] }, selection: null };
+  const focus = populationPlacementReturnFocus(result);
+  assert.equal(focus.length, 7);
+  for (const body of [...before, ...after]) assert.ok(focus.some(({ box }) => box[0] === body.cell[1] * 4 && box[1] === body.cell[0] * 4));
+  const selected = populationPlacementReturnFocus({ ...result, intent: { ...result.intent, phase: 'select', command: 6 }, after: before });
+  assert.equal(selected.length, before.length);
+  const complete = populationPlacementReturnFocus({ ...result, completion: { level: 6, animationFrame: 1 } });
+  assert.equal(complete.length, 7);
+  assert.deepEqual(populationPlacementReturnFocus({ ...result, after: null }), []);
 });

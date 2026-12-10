@@ -88,3 +88,12 @@ La source `8c289c99fb7b31258f3e5cf169e4ba15d622db12` corrige le typage TRCP ; le
 GRAV : 80 actions / 240 champs, note 3,7/5 sur le composé actif ; 32 candidats Observed mesurés séparément. ONDE : 44 actions / 132 champs, note 3,4/5 sur le composé actif ; 17 des 21 candidats Observed passent, les quatre fins attendent la mention de leur image d’animation. Les JSON et planches conservent les verdicts, exemples et ancres exactes. TRIA9b : revue 119 actions / 357 champs figée à 2,8/5 ; les 32 sélections non mesurées et les 19 marqueurs omis sont en correction propre, avec les 17 liens de départage ou de révision restants.
 
 Prochaine action exacte : terminer les runs 48481924547 (8c289c99, TEQU/TR87/TRCP) et 48482008654 (2d56bdb4, KATA/CASC/GMAP), puis figer et rejouer les corrections ONDE/TRIA. Les corrections VC33/VOIS suivent leur revue complète, sans toucher les producteurs communs.
+
+
+## Gel des derniers correctifs propres après interruption de l'exécuteur
+
+Les séries finales sont vérifiées : 8c289c99 / run48481924547, TEQU/TR87/TRCP18 niveaux545actions, typage+30tests ; 2d56bdb4 / run48482008654, KATA/CASC/GMAP18 niveaux308actions, typage+51tests. Chaque comparaison F passe ses neuf contrôles. Les revues finales TEQU et TR87 ont été achevées sur305actions/915champs ; notes4,0/5 chacune, Observed proposés séparément. Leur sauvegarde a été interrompue par la mise hors ligne du shell et sera reprise depuis les journaux GitHub, sans prétendre relancer des contrôles locaux.
+
+Ce gel conserve les corrections testées avant l'interruption : ONDE huit tests (condition A43, quatre images terminales) ; TRIA dix-huit tests avec104cycles natifs/split-hydrate (sélections, marqueurs, dix-sept départages) ; VC33/VOIS dix-huit tests (seuil de passage, réapprovisionnement, couleurs et cadrages). Les tentatives locales de typage ont été tuées avec137sansdiagnostic ; le typage global CI reste obligatoire. Les six fichiers VC33/VOIS ont été reconstruits depuis les blobs9b et les patches exacts ; CI doit les vérifier avant tout nouveau résultat.
+
+Prochaine action exacte : suivre le rejeu ONDE/TRIA depuisL1 sur le SHA de ce gel, puis lancer VC33/VOIS avec les mêmes producteurs. Terminer les deltas CASC/GMAP/KATA et les revues des quatre derniers jeux, en conservant explicitement les contrôles d'image interrompus. Ne pas fusionner main, lancer la campagne109 ou publier le site.

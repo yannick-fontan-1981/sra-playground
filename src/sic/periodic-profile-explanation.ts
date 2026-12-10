@@ -76,7 +76,13 @@ export function periodicProfileExplanation(f: PeriodicProfileChoiceFacts, eviden
       object: noun('tie', { of: noun('route', { modifier: 'shortest', plural: true }) }) }));
     if (selecting) expected.push(check(action('be', { subject: pattern(f.layout, f.selected), object: noun('pattern', { modifier: 'selected' }) })),
       check(action('remain', { subject: noun('gauge', { plural: true }), state: 'unchanged' })));
-    else if (f.predicted) expected.push(...gauges(f.layout, f.predicted, 'should'));
+    else if (f.predicted) {
+      const readings = gauges(f.layout, f.predicted, 'should');
+      if (f.left && !f.reverseConfirmed && readings.length) expected.push(relate('if',
+        readings.reduce((all, reading) => relate('and', all, reading)),
+        action('reverse', { subject: button(f.layout, true), object: noun('shift', { modifier: 'measured', plural: true }) })));
+      else expected.push(...readings);
+    }
     if (f.left && !f.reverseConfirmed) expected.push(check(action('reverse', { subject: button(f.layout, true), object: noun('shift', { modifier: 'measured', plural: true }) })));
   }
   return choiceRationale(criterion, sentences(...why), { ...f }, evidence, { expected: sentences(...expected) });
@@ -157,6 +163,8 @@ export function readPeriodicProfileReturn(value: unknown, beforeRef: string, aft
 export function composePeriodicProfileReturn(f: PeriodicProfileReturn): Clause {
   const clauses: Clause[] = [];
   if (f.returned && f.actualShifts) {
+    if (f.frameIndex !== null) clauses.push(action('show', { subject: reference('frame', f.frameIndex + 1),
+      object: noun('return', { modifier: 'following' }) }));
     if (f.before.selected !== f.returned.selected) clauses.push(action('be', { subject: pattern(f.layout, f.returned.selected), object: noun('pattern', { modifier: 'selected' }) }));
     else clauses.push(action('stay', { subject: noun('selection'), state: 'unchanged', tense: 'past' }));
     clauses.push(...shifts(f.layout, f.actualShifts, f.before.profiles.map(profile => profile.length), 'past'), ...gauges(f.layout, f.returned.totals));

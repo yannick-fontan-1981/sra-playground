@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { bandAlignmentChoice, composeBandAlignmentReturn, measureBandAlignmentReturn, readBandAlignmentReturn,
-  simpleBandCenters, passageBandCenters, type BandAlignmentIntent } from '../src/sic/band-alignment-clarity.ts';
+  bandAlignmentFollowingUse, bandAlignmentReturnFocus, simpleBandCenters, passageBandCenters, type BandAlignmentIntent } from '../src/sic/band-alignment-clarity.ts';
+import { observedTrackedRegions } from '../src/sic/completion-evidence.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { isReasoningClause, renderSentence } from '../src/sic/reasoning-english.ts';
 import type { PassageLayout } from '../src/sic/band-passage.ts';
@@ -101,4 +102,55 @@ test('a passage return names the marker destination while preserving the fill qu
   assert.match(renderSentence(composeBandAlignmentReturn(result)), /mark moved from the compartment at pixel \(2, 7\) to the compartment at pixel \(8, 7\)/);
   const refused = measureBandAlignmentReturn(door, { layout }, rows(0), rows(0), beforeRef, afterRef)!;
   assert.doesNotMatch(renderSentence(composeBandAlignmentReturn(refused)), /can continue|mark moved/);
+});
+
+test('temporary passage quantities and the next withdrawal explain the refill, without claiming final alignment', () => {
+  const before = [0, 18, 15, 0, 18], projected = [0, 18, 15, 3, 15];
+  const targets = [{ band: 1, amount: 18 }, { band: 2, amount: 18 }];
+  const followingUse = bandAlignmentFollowingUse(before, projected, [[0, 18, 18, 0, 15]], targets);
+  assert.deepEqual(followingUse, { afterCommands: 1, before: projected, after: [0, 18, 18, 0, 15] });
+  assert.equal(bandAlignmentFollowingUse(before, projected, [[0, 15, 18, 3, 15]], targets), undefined);
+  const refill: BandAlignmentIntent = { ...intent, area: 'compartment', before, projected, targets,
+    centers: [[5, 31], [20, 31], [35, 31], [49, 31], [60, 31]], connected: [3, 4], markerCount: 1,
+    routeLength: 13, targetPurpose: 'passage', followingUse, markerInks: [3],
+    carried: [1], projectedCarried: [1], passageGoal: { control: [28, 39], before: [1], after: [2] } };
+  const choice = bandAlignmentChoice(refill, [beforeRef]);
+  assert.ok(captureChoiceRationale(choice, { observationRef: beforeRef, sequence: 0, level: 1, stepIndex: 0 }));
+  const text = renderSentence(choice.clause);
+  assert.match(text, /current transfer supplies the compartment at pixel \(50, 32\)/);
+  assert.match(text, /from the compartment at pixel \(50, 32\) to the compartment at pixel \(36, 32\) over 3 pixels/);
+  assert.match(text, /passage at pixel \(29, 40\) requires 18 filled pixels in the compartment/);
+  assert.match(text, /shortest route over 13 commands/);
+  assert.doesNotMatch(text, /reference of|preserve alignment|13 transfers/);
+  assert.match(renderSentence(choice.expected!), /marks follow the changed fill/);
+  const leaving = bandAlignmentChoice({ ...intent, before: [10, 6], projected: [8, 8] }, [beforeRef]);
+  assert.doesNotMatch(renderSentence(leaving.clause), /preserve/);
+});
+
+test('the intake limit is bound to both prior returns and the current marker occupancy', () => {
+  const limited: BandAlignmentIntent = { ...intent, carried: [0, 1], markerInks: [3, 4], measuredLimits: [
+    { band: 1, occupant: 1, amount: 12, ref: afterRef, support: beforeRef },
+  ] };
+  const choice = bandAlignmentChoice(limited, [beforeRef, afterRef]);
+  assert.ok(captureChoiceRationale(choice, { observationRef: afterRef, sequence: 1, level: 1, stepIndex: 0 }));
+  assert.match(renderSentence(choice.clause), /search limits the filled length.*to 12 filled pixels while the mark occupies.*because the first return and the later return left/);
+  assert.equal(captureChoiceRationale(bandAlignmentChoice(limited, [afterRef]),
+    { observationRef: afterRef, sequence: 1, level: 1, stepIndex: 0 }), undefined);
+  assert.doesNotMatch(renderSentence(bandAlignmentChoice({ ...limited, carried: [1, 0] }, [beforeRef, afterRef]).clause), /search limits/);
+});
+
+test('a moving mark stays identifiable within its compartment, and every mark and reference is in the actual proof', () => {
+  const result = measure([6, 10]), text = renderSentence(composeBandAlignmentReturn(result));
+  assert.match(text, /mark of the band.*moved from pixel \(5, 2\) to pixel \(7, 2\)/);
+  assert.match(prose([4, 12]), /Both marks stayed in the same positions/);
+  const focus = bandAlignmentReturnFocus({ model, start }, board(), board([6, 10]));
+  assert.equal(focus.filter(region => region.label.startsWith('Fixed reference')).length, 2);
+  assert.equal(focus.filter(region => region.label.startsWith('Marker')).length, 4);
+  const proof = observedTrackedRegions([board(), board([6, 10])], board([6, 10]), focus)!;
+  assert.equal(proof.frameIndex, 1);
+  assert.ok(proof.bounds[1] <= 0 && proof.bounds[3] >= 9);
+  const clipped = board([6, 10]).slice(0, 8);
+  assert.deepEqual(bandAlignmentReturnFocus({ model, start }, board(), clipped), []);
+  assert.equal(readBandAlignmentReturn({ ...result, intent: { ...intent,
+    followingUse: { afterCommands: 1, before: [6, 10], after: [8, 8] } } }, beforeRef, afterRef), undefined);
 });

@@ -1,0 +1,291 @@
+{
+  "sourceSha": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
+  "game": "ONDE",
+  "action": 43,
+  "level": 6,
+  "facts": {
+    "strategy": "align_profile_sums",
+    "input": "ACTION6",
+    "selected": 0,
+    "layout": {
+      "bottom": 40,
+      "buttons": [
+        [
+          44,
+          1,
+          51,
+          5
+        ],
+        [
+          55,
+          1,
+          61,
+          5
+        ]
+      ],
+      "colors": [
+        9,
+        15,
+        8
+      ],
+      "gauges": [
+        {
+          "base": 59,
+          "box": [
+            7,
+            52,
+            15,
+            59
+          ],
+          "height": 7,
+          "x": 11
+        },
+        {
+          "base": 59,
+          "box": [
+            29,
+            57,
+            37,
+            59
+          ],
+          "height": 2,
+          "x": 33
+        },
+        {
+          "base": 59,
+          "box": [
+            50,
+            56,
+            58,
+            59
+          ],
+          "height": 3,
+          "x": 54
+        }
+      ],
+      "selectors": [
+        [
+          3,
+          2,
+          5,
+          3
+        ],
+        [
+          10,
+          2,
+          12,
+          3
+        ],
+        [
+          17,
+          2,
+          19,
+          3
+        ]
+      ],
+      "top": 7
+    },
+    "control": {
+      "action_ref": "ACTION6",
+      "data": {
+        "x": 47,
+        "y": 3
+      }
+    },
+    "previousSelected": 0,
+    "shifts": [
+      -1,
+      -2,
+      -3
+    ],
+    "gain": [
+      1,
+      2,
+      3
+    ],
+    "profiles": [
+      [
+        2,
+        2,
+        1,
+        0,
+        0,
+        1,
+        3,
+        5,
+        3,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        1,
+        1,
+        3,
+        3,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        4,
+        2,
+        0,
+        0,
+        3,
+        1
+      ]
+    ],
+    "totals": [
+      1,
+      2,
+      8
+    ],
+    "targets": [
+      7,
+      2,
+      3
+    ],
+    "predicted": [
+      3,
+      3,
+      8
+    ],
+    "beforeGap": 11,
+    "afterGap": 10,
+    "routeLength": 2,
+    "left": true,
+    "reverseConfirmed": false,
+    "conditionalReverse": true,
+    "directions": {
+      "ACTION3": -1,
+      "ACTION4": 1
+    },
+    "followUp": [
+      {
+        "command": "click the left shared button",
+        "action": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 47,
+            "y": 3
+          }
+        },
+        "shifts": [
+          -1,
+          -2,
+          -3
+        ],
+        "selected": 0,
+        "totals": [
+          7,
+          2,
+          3
+        ],
+        "usesLeftControl": true
+      }
+    ],
+    "alternatives": [
+      {
+        "action": {
+          "action_ref": "ACTION3",
+          "data": {}
+        },
+        "predicted": [
+          3,
+          1,
+          10
+        ],
+        "exhausted": true,
+        "equalLength": false
+      },
+      {
+        "action": {
+          "action_ref": "ACTION4",
+          "data": {}
+        },
+        "predicted": [
+          1,
+          4,
+          6
+        ],
+        "exhausted": true,
+        "equalLength": false
+      },
+      {
+        "action": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 11,
+            "y": 2
+          }
+        },
+        "predicted": [
+          1,
+          2,
+          8
+        ],
+        "exhausted": true,
+        "equalLength": false
+      },
+      {
+        "action": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 18,
+            "y": 2
+          }
+        },
+        "predicted": [
+          1,
+          2,
+          8
+        ],
+        "exhausted": true,
+        "equalLength": false
+      },
+      {
+        "action": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 58,
+            "y": 3
+          }
+        },
+        "predicted": [
+          0,
+          7,
+          1
+        ],
+        "exhausted": true,
+        "equalLength": false
+      }
+    ]
+  },
+  "evidence": {
+    "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:43:frame:54b0c499af38571a",
+    "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:44:frame:652e100f15adad67",
+    "cited": [
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:40:frame:0af64a3f4b5c41d2",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:43:frame:54b0c499af38571a",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:39:frame:22aa838de4cf8f44",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:41:frame:071d87d769d1042e",
+      "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:42:frame:d40c879a97f92482"
+    ],
+    "file": "lot5-artifacts/series-34-final.jsonl.audit.jsonl",
+    "offset": 41832875,
+    "bytes": 348511,
+    "sha256": "b5bcf6029285929b242b3d64848c0d50c3e4e9113796155266417404805a9f5f"
+  },
+  "inheritedCheck": "If the shifts reverse, the gauges should read 3 of 7, 3 of 2, 8 of 3 pixels, from left to right.",
+  "oldComposedCheck": "The gauge at pixel (12, 60) should show 3 of 7 pixels. The gauge at pixel (34, 60) should show 3 of 2 pixels. The gauge at pixel (55, 60) should show 8 of 3 pixels. Check whether the leftmost button at pixel (48, 4) reverses the measured shifts."
+}

@@ -1,11 +1,11 @@
-import { bandAlignmentChoice, measureBandAlignmentReturn, simpleBandCenters, passageBandCenters, type BandAlignmentIntent } from './band-alignment-clarity.ts';
+import { bandAlignmentChoice, bandAlignmentFollowingUse, bandAlignmentReturnFocus, measureBandAlignmentReturn, simpleBandCenters, passageBandCenters, type BandAlignmentIntent } from './band-alignment-clarity.ts';
 import { bandEffect, bandQuantities, findBandPath, measureBandGeometry, type BandSense } from '../logos-engine/v6-band-transfer.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { maximumCommittedActions } from './plan-step.ts';
-import { firstSceneChange, observedCompletionFrame } from './completion-evidence.ts';
+import { firstSceneChange, observedCompletionFrame, observedTrackedRegions, observedSettledRegions } from './completion-evidence.ts';
 import { findPassage, hasCompoundPassages, measurePassage, passageAction, passageBox, passageCommand, passageKey, passageTargetsAligned, passageThresholds, readPassage, samePassage,
   type IntakeLimit, type LegacyPassageLayout, type PassageLayout, type PassageStep, type PassageReading } from './band-passage.ts';
 import type { ReasoningMode } from './reasoning-mode.ts';
@@ -166,6 +166,11 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
     const nextDoor = plan.steps.findIndex(step => layout.controls[step.index]!.kind === 'door');
     const end = plan.steps.at(-1)!.next;
     const targets = thresholds ?? end.carried.map(band => ({ band, amount: end.quantities[band]! }));
+    const passageStep = nextDoor >= 0 ? plan.steps[nextDoor] : undefined;
+    const passageGoal = passageStep && { control: (() => {
+      const command = passageCommand(layout, layout.controls[passageStep.index]!);
+      return [command.data.x!, command.data.y!] as const;
+    })(), before: (plan.steps[nextDoor - 1]?.next ?? current).carried, after: passageStep.next.carried };
     const targetPurpose = thresholds ? 'the passage needs' : 'needed to match the reference height';
     const batch = (layout.markers.length > 1 || layout.depths) && control.kind === 'transfer'
       ? plan.steps.slice(0, Math.min(maximumCommittedActions, nextDoor < 0 ? plan.steps.length : nextDoor)) : [move];
@@ -199,6 +204,11 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
           connected: operation.kind === 'door' ? passageThresholds(operation).map(target => target.band)
             : 'link' in operation ? operation.link : [Math.floor(operation.index / 2), Math.floor(operation.index / 2) + 1],
           before: previous.quantities, projected: step.next.quantities, targets, routeLength: remainingMoves,
+          targetPurpose: thresholds ? 'passage' : 'alignment', ...(passageGoal ? { passageGoal } : {}),
+          markerInks: layout.markers.map(marker => marker.accent),
+          followingUse: bandAlignmentFollowingUse(previous.quantities, step.next.quantities,
+            plan.steps.slice(actions.length, nextDoor < 0 ? undefined : nextDoor).map(later => later.next.quantities), targets),
+          ...(actions.length === 1 && local.refusals?.at(-1)?.ref === ref ? { recentRefusal: local.refusals.at(-1)! } : {}),
           carried: previous.carried, projectedCarried: step.next.carried, measuredLimits: limits, markerCount: layout.markers.length }, evidence) } });
     }
     if (!actions.length) return null;
@@ -309,10 +319,16 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
           const projected = strategy === 'P07' && transfer;
           const remainingMoves = path.length - index;
           const purpose = leg.expected && fillProgress(leg.current, leg.expected, targets, 'band', 'needed to match the reference height');
+          let followingQuantities = leg.expected;
+          const following = sense && followingQuantities ? path.slice(index + 1).map(control =>
+            followingQuantities = bandEffect(followingQuantities!, control, sense, model.step)) : [];
           const choice = bandAlignmentChoice({ kind: projected ? 'transfer' : 'probe', known: !!sense, before: leg.current,
             area: 'band', axis: model.axis, control: [step.action.data.x!, step.action.data.y!], centers: simpleBandCenters(model),
             connected: [Math.floor(leg.control / 2), Math.floor(leg.control / 2) + 1],
-            projected: leg.expected, targets, routeLength: Math.max(0, remainingMoves), measuredLimits: local.blocked, markerCount: targets.length }, evidence);
+            projected: leg.expected, targets, targetPurpose: 'alignment',
+            markerInks: (model.markers as { color: number }[]).map(marker => marker.color),
+            followingUse: bandAlignmentFollowingUse(leg.current, leg.expected, following, targets),
+            routeLength: Math.max(0, remainingMoves), measuredLimits: local.blocked, markerCount: targets.length }, evidence);
           return { ...step, resolutionExplanation: projected ? {
             choice,
             why: `${purpose || 'Earlier clicks showed how filled length transfers between bands.'} ${remainingMoves === 1
@@ -371,7 +387,9 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
       let resolutionObservation = intent && measureBandAlignmentReturn(intent, geometry, first,
         completion || before.level_epoch !== after.level_epoch || before.state !== after.state ? null : second,
         before.observation_ref, after.observation_ref, completion);
-      const observed = () => resolutionObservation ? { resolutionObservation } : {};
+      const focus = !completion && resolutionObservation?.after ? bandAlignmentReturnFocus(geometry, first, second) : [];
+      const resolutionAnimation = focus.length ? observedTrackedRegions(frames, second, focus) ?? observedSettledRegions(first, second, focus) : undefined;
+      const observed = () => ({ ...(resolutionObservation ? { resolutionObservation } : {}), ...(resolutionAnimation ? { resolutionAnimation } : {}) });
       const complete = (frameIndex: number) => {
         const boundary = firstSceneChange(first, frames);
         const frame = (boundary < 0 || frameIndex < boundary) ? frames[frameIndex] : undefined;

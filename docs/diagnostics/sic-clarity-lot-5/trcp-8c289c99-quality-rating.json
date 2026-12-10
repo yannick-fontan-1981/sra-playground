@@ -1,0 +1,42 @@
+{
+  "game": "TRCP",
+  "sourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+  "scope": "All 240 native actions, 720 inherited/composed fields, and 186 separate own-return candidates. Full chronological baseline review at 5816893f plus all 23 changed Why, all 15 changed own returns and all 19 changed native proof pairs read at 8c289c99. Only the active composed triplet is scored; candidate returns are not credited as active display.",
+  "score": 3.8,
+  "axes": {
+    "clarity": {
+      "score": 4,
+      "reason": "All 23 non-merging connection starts now identify the actual source-to-outlet purpose. Route counts and coordinates remain concrete. Seventeen Why fields still inherit ambiguous common palette names; the repeated planning prose remains dense."
+    },
+    "fidelity": {
+      "score": 3,
+      "reason": "Useful source/goal and causal-reuse details are restored without changing measured facts or legacy wording. All 240 active Observed fields still omit action-specific evidence; five Check fields and seventeen Why fields retain common color ambiguities."
+    },
+    "continuity": {
+      "score": 3,
+      "reason": "The 17 first decisions that reuse Click now explain how an earlier opening permits testing the new connection. Subsequent route counts remain linked. The 15 explicit next-connection conclusions exist only in candidates; they are not credited to the active display."
+    },
+    "evidence": {
+      "score": 4,
+      "reason": "All 240 raw-line SHA256 anchors and prior recipe links verified. All 19 new before/after crops inspected and matched exactly to native frame 3; they include every marked outlet when a new outlet fills. Thirteen unchanged intermediate crops still omit an already-filled outlet mentioned by the candidate; the earlier fill witness and full current raster remain available."
+    },
+    "decisiveCoverage": {
+      "score": 5,
+      "numerator": 22,
+      "denominator": 22,
+      "variants": 13,
+      "method": "Existing selectDecisiveMoments in parent-generated decisive-coverage.json. Structural presence is distinct from semantic qualification."
+    }
+  },
+  "historical": {
+    "F": {
+      "score": 1.9,
+      "scope": "Limited historical F samples A1/A143/A240; unchanged"
+    },
+    "5816893f": {
+      "score": 3.5,
+      "scope": "All 240 native actions, active composed display, prior to the source/goal and causal-reuse correction"
+    }
+  },
+  "admission": "No automatic white migration. Pass is an editorial verdict only; the current UI keeps legacy display until common qualification/integration. Candidate Observed remains a separate column."
+}
