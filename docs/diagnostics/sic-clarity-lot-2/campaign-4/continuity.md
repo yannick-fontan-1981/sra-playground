@@ -2,6 +2,23 @@
 
 Lecture des séries 4 et 5 à partir des [archives de départ](../campaign-3/sources.json). Les notes sont des appréciations éditoriales sur les passages relus dans leur ordre. Les chiffres du [registre de revue](review-index.json) distinguent les formulations retenues des propositions. Les contre-épreuves de [la série 4](common-integration/continuity.test.mjs) et de [la série 5](common-integration/concise-why.test.mjs) isolent les conditions d’emploi des nouvelles phrases.
 
+## Contrôle des formulations sur les rejeux
+
+Le [rejeu natif](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48653889696) a permis de vérifier les 485 emplacements retenus pour la signature. La comparaison retrouve la formulation héritée et la composition précédente. Les 424 Why et Check concordent avec la lecture des candidats. Pour les 61 Observed, les mesures indépendantes de CATR figurent ci-dessous. Les validations de signature et de rendu sont consignées séparément dans le bilan du lot.
+
+| Archive | Jeu | Nouveaux Why | Nouveaux Check | Nouveaux Observed | Why blancs réécrits | Orange après admission |
+|---|---|---:|---:|---:|---:|---:|
+| 16458204205 | CATR | 62 | 0 | 61 | 0 | 31 |
+| 16459728108 | COLM | 27 | 0 | 0 | 0 | 84 |
+| 16459931942 | SELE | 29 | 14 | 0 | 5 | 16 |
+| 16458204205 | CONN | 54 | 0 | 0 | 2 | 27 |
+| 16459931942 | RECR | 10 | 0 | 0 | 69 | 65 |
+| 16458629794 | MEMO | 0 | 0 | 0 | 52 | 0 |
+| 16458629794 | LOGI | 0 | 0 | 0 | 19 | 0 |
+| 16458204205 | SEQN | 0 | 0 | 0 | 42 | 0 |
+| 16458629794 | R11L | 0 | 0 | 0 | 39 | 0 |
+| **Total** | **9 jeux** | **182** | **14** | **61** | **228** | **223** |
+
 ## Série 4
 
 | Jeu | Avant | Avis sur 5 | Progrès et réserve |
@@ -44,7 +61,7 @@ Les essais de motifs répétés à A10–15 et A44–49 conservent les phrases h
 
 ## Série 5
 
-Ces quatre jeux avaient déjà trois champs blancs sur toutes leurs actions. La lecture porte sur la fluidité de Why. Le comptage des mentions de coordonnées utilise le terme « pixel » sur les mêmes actions avant et après composition.
+Ces quatre jeux avaient déjà trois champs blancs sur toutes leurs actions. La lecture porte sur la fluidité de Why. Le comptage des mentions de coordonnées utilise le terme « pixel » sur les mêmes actions avant et après composition. Dans les archives `16458629794` et `16458204205`, les 152 Why révisés passent ensemble de 65 678 à 57 547 caractères, de 756 à 560 mentions de coordonnées. Les 196 mentions évitées expliquent le gain de place. La note tient aussi compte de la lisibilité des hypothèses et de la continuité des actions.
 
 | Jeu | Avant | Avis sur 5 | Lecture |
 |---|---:|---:|---|
@@ -60,3 +77,9 @@ Ces quatre jeux avaient déjà trois champs blancs sur toutes leurs actions. La 
 **SEQN.** À A5, deux phrases annonçaient le coût puis le classement. « The shortest tested route can complete both rows with 7 commands. » À A22, Right peut avancer deux lignes et faire perdre un symbole à la troisième. « The shortest tested route can complete all 3 rows with 6 commands, although it includes the possible reset. » Le retour confirme ensuite la remise à zéro. Le qualificatif « tested » limite la portée du minimum. La réécriture retire 44 phrases redondantes de 42 Why en gardant les contrôles individuels des lignes.
 
 **R11L.** À A4, la position de la marque et celle de la pièce figurent dès la sélection. « The center of the piece would be at pixel (49, 25) if the selected mark moves to pixel (52, 15). » Le conditionnel distingue le geste envisagé et la sélection effective. Le calcul du milieu à A5, les arrondis, le refus de placement et la révision à A42–44 restent accessibles. À A55, la phrase sur la source bleue répète sa position. Les 39 sélections retouchées économisent 86 mentions de coordonnées sans résoudre ce dernier problème.
+
+## Points à contrôler pendant l’intégration des cinq lots
+
+La variante d’essai à rang égal utilise le nombre de retours du choix, la profondeur zéro et le pair comparé. Elle écarte les motifs répétés, les marques et les directions où le producteur peut avoir différé le sens inverse. Une autre forme ou commande doit produire une nouvelle signature. Le contrôle transversal doit relever les Why qui changent hors du lot 2, en particulier les choix `input.encounter_order`. Chaque comparaison doit garder l’ancienne phrase et le contexte qui explique l’inconnu recherché. Les essais de commandes sans point et de panneau changent aussi le certificat à la source. Il faut distinguer le renouvellement de signature à texte identique et la véritable reformulation. Le décompte des places occupées n’agit que sur le retour du clic. Aucun choix ni contrôle antérieur n’en dépend.
+
+À CATR A68–70, la composition résume trop tôt l’expérience locale. À A109–110, le coin du site et le point cliqué sont distincts et le texte doit aider à les retrouver. À COLM A38 et A55, l’identité visuelle des deux objets suffit pour motiver une expérience. Le projet de rencontre annoncé par le candidat reste trop abstrait sans indices sur la fonction de ces deux objets. A39 doit aussi conserver le fait qu’Up n’en a déplacé aucun.

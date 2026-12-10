@@ -1,6 +1,6 @@
 # Choisir une route puis vérifier les positions
 
-Cette lecture couvre la fin de la série 1 et la série 2. Elle part des [reçus de la troisième campagne](../campaign-3/sources.json). Les [contre-épreuves](common-integration/physical-routes.test.mjs) changent les faits disponibles ou les pixels. Les nombres ci-dessous décrivent la sélection éditoriale sur ces reçus. Le [registre de revue](review-index.json) et le [décompte](account.json) font foi pour les admissions après rejeu.
+Cette lecture couvre la fin de la série 1 et la série 2. Elle part des [reçus de la troisième campagne](../campaign-3/sources.json). Les [contre-épreuves](common-integration/physical-routes.test.mjs) changent les faits disponibles ou les pixels. Les 731 textes de la sélection éditoriale correspondent aux variantes signables des [rejeux natifs sur bdb3c184](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48653889696). Ils comprennent 729 nouveaux champs et deux reformulations. Hors de cette sélection, 35 signatures de M0R0 et 349 de BP35 changent à texte identique. Le [registre de revue](review-index.json) et le [décompte](account.json) font foi pour les admissions après rejeu.
 
 | Jeu | Avant | Avis sur 5 | Sélection proposée | Motif de la note |
 |---|---:|---:|---|---|
@@ -10,6 +10,8 @@ Cette lecture couvre la fin de la série 1 et la série 2. Elle part des [reçus
 | SK48 | 4,2 | 4,4 | 80 Observed | On distingue la base du support, sa pointe et les pièces arrivées dans l’ordre demandé. Une rétraction contrariée mérite encore un récit propre. |
 | CGWL | 3,8 | 4,0 | 37 Observed | On voit qui suit le transporteur et qui reste à proximité. La cause des retours au départ reste incertaine. |
 | AR25 | 4,5 | 4,6 | 77 Observed | Le déplacement d’un axe et celui d’une pièce sont plus faciles à distinguer. Certaines couvertures après superposition restent difficiles à relire. |
+
+Les comparaisons détaillées figurent dans les artefacts [M0R0 et SK48](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48653889696/artifacts/16460451199), [BP35](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48653889696/artifacts/16460795533), [RE86](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48653889696/artifacts/16461315000) et [AR25 et CGWL](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48653889696/artifacts/16460431831).
 
 ## Série 1
 

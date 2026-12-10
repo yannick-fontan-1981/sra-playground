@@ -1,0 +1,203 @@
+{
+  "first": "2026-12-10T21:42:17.647Z",
+  "last": "2026-12-10T21:52:58.522Z",
+  "elapsedMs": 640875,
+  "wallMs": 1416869,
+  "peak": 7,
+  "reports": [
+    {
+      "kind": "fresh",
+      "run": 48653889696,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "job": 149536518929,
+      "artifact": 16458204205,
+      "sha256": "e0e168c14a516470ff4b1ff255faf47ac2aa5d86b07485cf4a8e44220424387e",
+      "games": [
+        "CATR",
+        "CONN",
+        "SEQN"
+      ],
+      "from": "2026-12-10T21:42:17.647Z",
+      "until": "2026-12-10T21:44:18.139Z",
+      "retained": [
+        "CATR",
+        "CONN",
+        "SEQN"
+      ],
+      "wallMs": 97235
+    },
+    {
+      "kind": "fresh",
+      "run": 48653889696,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "job": 149536519002,
+      "artifact": 16459728108,
+      "sha256": "b0b56e2c372f7a03ae3c41b71465b77cf76dff63a724ee3f0ae3fe0f03680f47",
+      "games": [
+        "SNAR",
+        "COMB",
+        "COLM"
+      ],
+      "from": "2026-12-10T21:44:55.417Z",
+      "until": "2026-12-10T21:47:18.226Z",
+      "retained": [
+        "SNAR",
+        "COMB",
+        "COLM"
+      ],
+      "wallMs": 116270
+    },
+    {
+      "kind": "fresh",
+      "run": 48653889696,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "job": 149536518971,
+      "artifact": 16460451199,
+      "sha256": "ca1b3fe4624558e4245842af82490ab0bfc57d53839085be5ab3c7ea0c01a3c3",
+      "games": [
+        "M0R0",
+        "SK48"
+      ],
+      "from": "2026-12-10T21:45:31.511Z",
+      "until": "2026-12-10T21:48:48.237Z",
+      "retained": [
+        "M0R0",
+        "SK48"
+      ],
+      "wallMs": 164430
+    },
+    {
+      "kind": "fresh",
+      "run": 48653889696,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "job": 149536518858,
+      "artifact": 16459738438,
+      "sha256": "2fb7df34d5926929dd704fe1e1b84f5f8f58b198bcb0b400c2e51f5d232905ac",
+      "games": [
+        "SS07"
+      ],
+      "from": "2026-12-10T21:46:39.067Z",
+      "until": "2026-12-10T21:48:58.727Z",
+      "retained": [
+        "SS07"
+      ],
+      "wallMs": 124504
+    },
+    {
+      "kind": "fresh",
+      "run": 48653889696,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "job": 149536519135,
+      "artifact": 16460240699,
+      "sha256": "10967ff7be9c3adcef48ab9b9c6d558742ad71dc8cb7549063dce22a29ce07c3",
+      "games": [
+        "CWSE",
+        "UPST",
+        "CATL"
+      ],
+      "from": "2026-12-10T21:46:49.399Z",
+      "until": "2026-12-10T21:50:17.205Z",
+      "retained": [
+        "CWSE",
+        "UPST",
+        "CATL"
+      ],
+      "wallMs": 173569
+    },
+    {
+      "kind": "fresh",
+      "run": 48653889696,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "job": 149536518992,
+      "artifact": 16461315000,
+      "sha256": "49903d3c5aca47ac2b714adce8a283ea923e17025df074b8b46876fd31295683",
+      "games": [
+        "RE86"
+      ],
+      "from": "2026-12-10T21:46:50.739Z",
+      "until": "2026-12-10T21:49:31.080Z",
+      "retained": [
+        "RE86"
+      ],
+      "wallMs": 139887
+    },
+    {
+      "kind": "fresh",
+      "run": 48653889696,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "job": 149536518957,
+      "artifact": 16458629794,
+      "sha256": "ccebc4c5d3ff8805045f88546115f51e69833acc9f54307074ecb47077713137",
+      "games": [
+        "R11L",
+        "LOGI",
+        "MEMO"
+      ],
+      "from": "2026-12-10T21:47:31.289Z",
+      "until": "2026-12-10T21:48:53.993Z",
+      "retained": [
+        "R11L",
+        "LOGI",
+        "MEMO"
+      ],
+      "wallMs": 62223
+    },
+    {
+      "kind": "fresh",
+      "run": 48653889696,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "job": 149536519046,
+      "artifact": 16460795533,
+      "sha256": "181ca1ca21e9c9dede28e5d0e2824f88aa0f610453b4b8ce25ed7dd758370654",
+      "games": [
+        "BP35"
+      ],
+      "from": "2026-12-10T21:48:03.975Z",
+      "until": "2026-12-10T21:52:19.917Z",
+      "retained": [
+        "BP35"
+      ],
+      "wallMs": 229259
+    },
+    {
+      "kind": "fresh",
+      "run": 48653889696,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "job": 149536519017,
+      "artifact": 16460431831,
+      "sha256": "9a8f67d26771c76d6088a6568d5889988235a3b840dd546303ad91779d224a43",
+      "games": [
+        "AR25",
+        "CGWL",
+        "DNOI"
+      ],
+      "from": "2026-12-10T21:48:19.329Z",
+      "until": "2026-12-10T21:51:16.691Z",
+      "retained": [
+        "AR25",
+        "CGWL",
+        "DNOI"
+      ],
+      "wallMs": 142490
+    },
+    {
+      "kind": "fresh",
+      "run": 48653889696,
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "job": 149536519082,
+      "artifact": 16459931942,
+      "sha256": "2fcb7fb0d592152784c46404ba5b83a8a2dff0bffcd086e00c978e64b7cf5617",
+      "games": [
+        "RECR",
+        "SELE"
+      ],
+      "from": "2026-12-10T21:49:47.435Z",
+      "until": "2026-12-10T21:52:58.522Z",
+      "retained": [
+        "RECR",
+        "SELE"
+      ],
+      "wallMs": 167002
+    }
+  ]
+}
