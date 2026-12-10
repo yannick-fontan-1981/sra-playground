@@ -151,7 +151,7 @@ Lire le début de l’essai, la case active et le retour de la rangée complète
 | L4 | A32 / 1 · A33 / 2 · A34 / 3 · A35 / 4 · A36 / 5 · A37 / 6 |
 | L6 | A72 / 3 · A75 / 6 · A81 / 12 · A87 / 18 · A93 / 24 |
 
-## [CN04](series-27/CN04.md)
+## [CN04](series-27/README.md)
 
 Comparer les deux extrémités avant de conclure à la connexion.
 
@@ -160,7 +160,7 @@ Comparer les deux extrémités avant de conclure à la connexion.
 | L3 | A92 / 31 · A93 / 32 |
 | L5 | A153 / 17 · A168 / 32 · A169 / 33 · A170 / 34 |
 
-## [S5I5](series-27/S5I5.md)
+## [S5I5](series-27/README.md)
 
 Comparer les dimensions et le sens de la barre avec son état mesuré.
 
@@ -171,7 +171,7 @@ Comparer les dimensions et le sens de la barre avec son état mesuré.
 | L7 | A173 / 2 · A194 / 23 · A195 / 24 · A196 / 25 · A214 / 43 |
 | L8 | A218 / 2 · A219 / 3 |
 
-## [SC25](series-27/SC25.md)
+## [SC25](series-27/README.md)
 
 Vérifier la case reproduite et les marques antérieures qui persistent.
 

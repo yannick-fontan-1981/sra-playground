@@ -8,7 +8,7 @@ Les [quatre liens GRIL](series-18/links-final.json) ont été revérifiés sur l
 | [25](series-25/GABA.md) | [c0b8c90f](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48615755273) | GABA A1–447. Les 439 mouvements intermédiaires ont leur constat. 310 retours proposés. |
 | [26](series-26/CRAF.md) | [911c85c9](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48615840036) | 259 gestes, 34 tests. 93 retours CRAF, 93 [MIND](series-26/MIND.md), 60 [HANO](series-26/HANO.md). |
 
-Les admissions de production ne changent pas. Prochaine vérification sur HPDL L6 A44–45, après la séparation des deux teintes sous la palette de ce reçu.
+[Série 27](series-27/README.md) vérifiée sur [394c4680](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48615742940) puis [f5674073](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48616184057). CN04, SC25 et S5I5 conservent leurs 645 commandes. 618 Why, 625 Check et 480 Observed proposés. A196 de S5I5 distingue l’allongement de la rotation de A195. Prochaine vérification sur HPDL L6 A44–45.
 
 ## Historique de travail
 
