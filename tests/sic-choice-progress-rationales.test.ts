@@ -92,8 +92,8 @@ test('survival explains static-position exposure, continuation tradeoffs and gua
     ranked: [{ input: 'ACTION4', to: [2, 1], immediate: 0.1, cost: 0.2 }, { input: 'ACTION2', to: [1, 2], immediate: 0.3, cost: 0.5 }],
     horizon: 4, discount: 0.45, deadEndCost: 20 };
   contrasts(survivalChoiceRationale, f, { ...f, ranked: [{ ...f.ranked[0]!, immediate: 0.4 }, f.ranked[1]!] },
-    /Right reduces.*immediate exposure.*current position.*rivals/, /selected landing has.*higher exposure.*0.2 costs are less than 0.5 costs/);
-  contrasts(survivalChoiceRationale, f, { ...f, ranked: [f.ranked[0]!, { ...f.ranked[1]!, cost: 0.2 }] }, /0.2 costs are less than 0.5 costs/, /equal cost.*tie uses.*fixed order/);
+    /Right reduces.*immediate exposure.*current position.*rivals/, /selected landing has.*higher exposure.*continuation of Right has the lower exposure/);
+  contrasts(survivalChoiceRationale, f, { ...f, ranked: [f.ranked[0]!, { ...f.ranked[1]!, cost: 0.2 }] }, /Right reduces the immediate exposure against Down/, /equal cost.*tie uses.*fixed order/);
   rendered(survivalChoiceRationale({ ...f, ranked: [f.ranked[0]!] }, evidence));
   contrasts(survivalChoiceRationale, { ...f, kind: 'corridor', rivalNext: [4, 1], projectedGap: 2, ranked: [] },
     { ...f, kind: 'corridor', rivalNext: [6, 1], projectedGap: 4, ranked: [] }, /1 cell is less than 2 cells.*preserves.*open gap/, /1 cell is less than 4 cells.*preserves.*open gap/);

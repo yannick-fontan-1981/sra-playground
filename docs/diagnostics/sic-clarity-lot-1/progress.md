@@ -4,9 +4,17 @@
 
 **Série 02 vérifiée : `0ebd49b4aefc387a5780fe588c8c496f89b006fc`, [run 48468687513](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48468687513).** KLOT 6/6 et 100 actions ; GORI 6/6 et 46 actions. Les 12 préfixes et les deux traces complètes sont identiques à F, sans changement de plafonds. TypeScript et 68 tests réussis. Preuves dans `native-0ebd49b4/` ; archive vérifiée par SHA-256. REGN conserve son reçu natif inchangé sur `475de557`, sans rejeu inutile.
 
-Les revues historiques sont sauvegardées séparément : KLOT 300 champs relus, 113 admissibles (24 Why, 89 Check), note 3,1/5 ; GORI 138 champs, 54 admissibles (28 Why, 24 Check, 2 Observed), note 3,0/5 ; REGN 396 champs, 21 admissibles (1 Why, 18 Check, 2 Observed), note 2,0/5. Ces nombres concernent uniquement le texte exact de `475de557`. Les deux catalogues actualisés sur `0ebd49b4` sont en cours ; aucune propagation automatique des admissions ou des notes. Les notes F restent intactes.
+Les revues historiques sont sauvegardées séparément : KLOT 300 champs relus, 113 admissibles (24 Why, 89 Check), note 3,1/5 ; GORI 138 champs, 54 admissibles (28 Why, 24 Check, 2 Observed), note 3,0/5 ; REGN 396 champs, 21 admissibles (1 Why, 18 Check, 2 Observed), note 2,0/5. Ces nombres concernent uniquement le texte exact de `475de557`. Les deux catalogues actualisés sur `0ebd49b4` sont maintenant terminés ; leurs nouveaux verdicts sont détaillés ci-dessous. Les notes F restent intactes.
 
-**Prochaine action immédiate :** terminer les catalogues KLOT/GORI de `0ebd49b4`, contrôler les actions dans le viewer et sauvegarder leurs verdicts exacts. La série CD82/DC22/ETAG est préparée à partir des reçus F existants ; ses changements n'ont pas encore de reçu natif.
+**Prochaine action immédiate :** lire le run du viewer dédié, vérifier les 12 captures puis conserver son reçu sur son SHA de rendu. Les catalogues KLOT/GORI de `0ebd49b4` sont terminés. La série CD82/DC22/ETAG est préparée à partir des reçus F existants ; ses changements n'ont pas encore de reçu natif.
+
+## Admission des trois priorités et contrôle du viewer
+
+La lecture de la source corrigée est terminée : KLOT **85 Why, 89 Check, 0 Observed** admissibles sur 300 champs, note **3,7/5** sur ses 100 actions ; GORI **32 Why, 43 Check, 2 Observed** sur 138 champs, note **3,4/5** sur ses 46 actions. Ces deux catalogues appartiennent à `0ebd49b4`. REGN conserve **1 Why, 18 Check, 2 Observed** sur 396 champs, note **2,0/5** sur ses 132 actions, source `475de557`. Total **272 champs admissibles / 834**, aucun triplet intégral. Les textes et toutes les preuves exactes sont dans `reviews-0ebd49b4/` et `reviews-475de557/`.
+
+Le viewer du lot charge ces verdicts séparés. L'installation vérifie chaque ancien/nouveau texte, sa source et son empreinte ; trois contre-épreuves empêchent de transférer une admission à un autre SHA, à une phrase modifiée ou à un Observed refusé. Le registre commun de Playground demeure intact en attendant le rapprochement.
+
+Le navigateur local est absent et son téléchargement est refusé (HTTP403). Le contrôle visuel est donc préparé dans le workflow dédié `sic-clarity-lot-1-viewer.yml`, avec la dépendance Playwright 1.56.1 déjà utilisée par le dépôt. Il ouvre 12 actions, compare leurs 36 champs et tous les pixels des 24 images aux reçus, teste les liens et conserve les captures. Il ne rejoue aucun jeu. **Lire son run et ses captures avant de marquer ce contrôle réussi.** Actions : KLOT A1/A8/A62/A100 ; GORI A5/A6/A29/A43 ; REGN A3/A67/A92/A132.
 
 ## Première série vérifiée et source
 

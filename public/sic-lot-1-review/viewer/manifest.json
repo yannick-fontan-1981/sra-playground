@@ -1,0 +1,83 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-manifest.v1",
+  "games": [
+    {
+      "schema": "sic.clarity-lot-1-viewer-install.v1",
+      "game": "KLOT",
+      "sourceSha": "0ebd49b4aefc387a5780fe588c8c496f89b006fc",
+      "reviewSha256": "853e373013f64ce8a5be8d531742d9a3878304fee33c4780dd59fa321ee11608",
+      "proofSha256": "e85e8318e6c676c6fd5056835374bcfe6a4876d90c319ae0e6cb8a58abc1e711",
+      "counts": {
+        "reason": {
+          "approved": 85,
+          "rejected": 15,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 89,
+          "rejected": 11,
+          "pending": 0
+        },
+        "result": {
+          "approved": 0,
+          "rejected": 100,
+          "pending": 0
+        }
+      },
+      "fields": 300,
+      "nativeReplay": false
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-install.v1",
+      "game": "GORI",
+      "sourceSha": "0ebd49b4aefc387a5780fe588c8c496f89b006fc",
+      "reviewSha256": "4396cb9122d24a5f905ef5c30afe193d0d0717900a4971bcef8e97778d6cc187",
+      "proofSha256": "2a2de7dc1650f77a3b8867c15d4db78968c51b5797c09464ceee107bbc335bc2",
+      "counts": {
+        "reason": {
+          "approved": 32,
+          "rejected": 14,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 43,
+          "rejected": 3,
+          "pending": 0
+        },
+        "result": {
+          "approved": 2,
+          "rejected": 44,
+          "pending": 0
+        }
+      },
+      "fields": 138,
+      "nativeReplay": false
+    },
+    {
+      "schema": "sic.clarity-lot-1-viewer-install.v1",
+      "game": "REGN",
+      "sourceSha": "475de557a0086129a9bf0c3bd9283dd24c66c830",
+      "reviewSha256": "9212a596a869f2409721bea00f258bac2fe02f59016784d82ac7f937d4bbabbf",
+      "proofSha256": "4442b630c57c7aff1790e89136620c90caa60e16139e25cb62f733add0099d7a",
+      "counts": {
+        "reason": {
+          "approved": 1,
+          "rejected": 131,
+          "pending": 0
+        },
+        "expectation": {
+          "approved": 18,
+          "rejected": 114,
+          "pending": 0
+        },
+        "result": {
+          "approved": 2,
+          "rejected": 130,
+          "pending": 0
+        }
+      },
+      "fields": 396,
+      "nativeReplay": false
+    }
+  ]
+}

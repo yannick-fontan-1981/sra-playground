@@ -1,0 +1,26 @@
+{
+  "schema": "sic.clarity-lot-1-viewer-install.v1",
+  "game": "GORI",
+  "sourceSha": "0ebd49b4aefc387a5780fe588c8c496f89b006fc",
+  "reviewSha256": "4396cb9122d24a5f905ef5c30afe193d0d0717900a4971bcef8e97778d6cc187",
+  "proofSha256": "2a2de7dc1650f77a3b8867c15d4db78968c51b5797c09464ceee107bbc335bc2",
+  "counts": {
+    "reason": {
+      "approved": 32,
+      "rejected": 14,
+      "pending": 0
+    },
+    "expectation": {
+      "approved": 43,
+      "rejected": 3,
+      "pending": 0
+    },
+    "result": {
+      "approved": 2,
+      "rejected": 44,
+      "pending": 0
+    }
+  },
+  "fields": 138,
+  "nativeReplay": false
+}
