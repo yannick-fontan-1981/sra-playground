@@ -1,0 +1,164 @@
+{
+  "schema": "sic.lot2.isolated-observed.v1",
+  "activeAdmissionChanged": false,
+  "totals": {
+    "R11L": {
+      "actions": 97,
+      "eligible": 73,
+      "source": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
+      "run": "48550034475"
+    },
+    "UPST": {
+      "actions": 72,
+      "eligible": 1,
+      "source": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
+      "run": "48550034475"
+    },
+    "CATR": {
+      "actions": 121,
+      "eligible": 36,
+      "source": "cb1edceabd04ab5cf431d932367d3a9a02271fd6",
+      "run": "48551471206"
+    }
+  },
+  "negativeCasesRejected": 103,
+  "orderedComparisonsSha256": "08449b9d1b991ebd49fb9b14e409783bebf76587227f5e487383289e966c3c50",
+  "examples": [
+    {
+      "game": "R11L",
+      "level": 4,
+      "sequence": 42,
+      "criterion": "linked_group.test_projected_route",
+      "inherited": "The expected pattern of colors is missing at the projected center at column 33, row 56. SIC rules out this marker placement and searches for another.",
+      "activeAlternatives": [
+        "25 pixels changed.",
+        "25 pixels changed.",
+        "The return contradicted the prediction after Click."
+      ],
+      "candidate": "The expected pattern of colors did not appear at pixel (33, 56). The piece remained at pixel (47, 45). SIC excluded the placement at pixel (20, 59) from the next search.",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:ae17ad52b0a8d690",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:28c0ade3eee74252",
+      "decisionSha256": "d739c1f3730d4e12bcfdb1986584d8d8f75e52354768dd23480a54b97c6ad401",
+      "returnSha256": "6c3377d0c3887d8625844b419a2c8bca925a670bb04b31689c9edbd4ed397ed5"
+    },
+    {
+      "game": "R11L",
+      "level": 4,
+      "sequence": 43,
+      "criterion": "linked_group.select_for_next_move",
+      "inherited": "The marker at column 47, row 53 became active and the central pieces stayed in place.",
+      "activeAlternatives": [
+        "26 pixels changed.",
+        "26 pixels changed.",
+        "The return supported the prediction after Click."
+      ],
+      "candidate": "The mark at pixel (47, 53) became active. All 3 central pieces stayed in place. The selected piece remained at pixel (47, 45).",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:28c0ade3eee74252",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:44:frame:88ba7d3121212983",
+      "decisionSha256": "3a3f92bf9514e7a4590aa5b597b5b40e3e2377d7d09edbee3b3ae21a9f7a828f",
+      "returnSha256": "f5553d96d0823b99b8313841ec4ba0a7aa9c3c33e6779d31c36698cf19000e5b"
+    },
+    {
+      "game": "R11L",
+      "level": 4,
+      "sequence": 44,
+      "criterion": "linked_group.test_projected_route",
+      "inherited": "The piece moved to the projected center of its linked markers.",
+      "activeAlternatives": [
+        "99 pixels changed.",
+        "99 pixels changed.",
+        "The return supported the prediction after Click."
+      ],
+      "candidate": "The active mark moved from pixel (47, 53) to pixel (4, 51). The piece moved from pixel (47, 45) to the predicted center at pixel (25, 44).",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:44:frame:88ba7d3121212983",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:deee412f431e54ee",
+      "decisionSha256": "2331d7164e90239fc7aab0f81a1c088ea1d7601b60d24fbef6e3a03ded5267d5",
+      "returnSha256": "6d75d4848f08cfae303bc01621bba8aceb71cbead3449e5f2ae92e3ffd71e88e"
+    },
+    {
+      "game": "UPST",
+      "level": 3,
+      "sequence": 28,
+      "criterion": "growth_compartment.join_candidates",
+      "inherited": "The passage at column 50, row 35 opened. The reserve went from 9 to 8 turns. The measured passages now reach 1 additional compartment where a targeted piece was seen before the click.",
+      "activeAlternatives": [
+        "30 pixels changed.",
+        "30 pixels changed.",
+        "The return supported the prediction after Click."
+      ],
+      "candidate": "The passage at pixel (50, 35) opened. The measured route gives access to an additional compartment. The earlier observation showed 2 targeted pieces in this compartment. The red piece moved from pixel (32, 35) to pixel (46, 35). The reserve changed from 9 turns to 8 turns.",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:28:frame:235a74c64496857b",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:0d5162616acf4de9",
+      "decisionSha256": "bfea6b8af43d806a727438b2212689fe558a271eb7f196cd0a39b2fbb712c9b4",
+      "returnSha256": "9d1973fbe9d33582ad73bbd3efa6c1878b2e9789da77355381a48a9cda41c9f1"
+    },
+    {
+      "game": "CATR",
+      "level": 4,
+      "sequence": 44,
+      "criterion": "relations.addressed_minimum_toggles_toward",
+      "inherited": "The selected control reversed the arrangement of the two samples. 4 pieces moved as projected, and 1 of the 5 framed positions are occupied.",
+      "activeAlternatives": [
+        "123 pixels changed.",
+        "123 pixels changed.",
+        "The return supported the prediction after Click."
+      ],
+      "candidate": "The control at pixel (28, 52) reduced the vertical separation between the blue sample and the yellow sample. The spacing changed from 11 pixels to 5 pixels. 4 pieces reached their predicted positions. 1 of 5 tracked frames was occupied.",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:44:frame:ad9c1ff774394748",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:d244e1b110b1aa26",
+      "decisionSha256": "af308bda65897bbdb2350fb1a9a4731559aeca0ed8da510c004b831ba5451338",
+      "returnSha256": "18c7602d8c7f8d6420e5fe0f8bb9ce6fef40688efddca446b58655a6da8e3213"
+    },
+    {
+      "game": "CATR",
+      "level": 4,
+      "sequence": 45,
+      "criterion": "relations.addressed_minimum_toggles_toward",
+      "inherited": "The selected control reversed the arrangement of the two samples. 2 pieces moved as projected, and 2 of the 6 framed positions are occupied.",
+      "activeAlternatives": [
+        "74 pixels changed.",
+        "74 pixels changed.",
+        "The return supported the prediction after Click."
+      ],
+      "candidate": "The control at pixel (36, 52) reduced the vertical separation between the green sample and the purple sample. The spacing changed from 11 pixels to 5 pixels. 2 pieces reached their predicted positions. 2 of 6 tracked frames were occupied.",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:d244e1b110b1aa26",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:615d8f3cb429ef50",
+      "decisionSha256": "237e8e6ce2edb0acd32f1e158a4c32321922a7b9b2137c30ecf35dadce9c98b9",
+      "returnSha256": "63474e1b26dfff41fb47cdb9c23eb251b1d804e60903bd8c471c8911172b1e06"
+    },
+    {
+      "game": "CATR",
+      "level": 5,
+      "sequence": 49,
+      "criterion": "relations.addressed_minimum_toggles_apart",
+      "inherited": "The selected control reversed the arrangement of the two samples. 4 pieces moved as projected, and 2 of the 4 framed positions are occupied.",
+      "activeAlternatives": [
+        "128 pixels changed.",
+        "128 pixels changed.",
+        "The return supported the prediction after Click."
+      ],
+      "candidate": "The control at pixel (7, 52) increased the vertical separation between the blue sample and the magenta sample. The spacing changed from 5 pixels to 11 pixels. 4 pieces reached their predicted positions. 2 of 4 tracked frames were occupied.",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:49:frame:e2e4b3731fd0abab",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:50:frame:cdfea213b46f2a1a",
+      "decisionSha256": "915c808a688c94247d9abf3a11194c9d85d3e6c12fe8348165f2aeb7c5b64ef3",
+      "returnSha256": "1d6c6695cf427fb0ec32b5b2e797af63a8ed243bc476418eb8fe8bce709ddea6"
+    },
+    {
+      "game": "CATR",
+      "level": 5,
+      "sequence": 111,
+      "criterion": "relations.addressed_minimum_toggles_apart",
+      "inherited": "The selected control reversed the arrangement of the two samples. 2 pieces moved as projected, and 5 of the 7 framed positions are occupied.",
+      "activeAlternatives": [
+        "73 pixels changed.",
+        "73 pixels changed.",
+        "The return supported the prediction after Click."
+      ],
+      "candidate": "The control at pixel (11, 48) increased the horizontal separation between the blue sample and the orange sample. The spacing changed from 5 pixels to 11 pixels. 2 pieces reached their predicted positions. 5 of 7 tracked frames were occupied.",
+      "before": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:111:frame:3028627d4c8b1679",
+      "after": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:112:frame:cad9174ec41ddbdb",
+      "decisionSha256": "45de5a41a2ba5aa45a13ca0059f9ed6dc93997334ae94946d7b0b9a34f0d5631",
+      "returnSha256": "1add062b6fed7c0bae42c88a761b42baf55af89c22e6d53baa86300a7bf52638"
+    }
+  ]
+}

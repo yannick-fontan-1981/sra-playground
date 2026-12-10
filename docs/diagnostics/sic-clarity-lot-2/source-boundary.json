@@ -1,7 +1,7 @@
 {
   "schema": "sic.clarity-lot-2.boundary-check.v1",
   "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
-  "source": "24cb204382dd0c488c9b8b882632b2e168dcea8f",
+  "source": "cb1edceabd04ab5cf431d932367d3a9a02271fd6",
   "branch": "codex/sic-clarity-lot-2",
   "scope": "Git tree object identity, not behavioural equivalence. Source-bound runs cover the games named in review-index.json. No external game or browser coverage is claimed.",
   "unchanged": [
@@ -215,7 +215,7 @@
     {
       "path": "src/sic/choice-marker-placement-rationale.ts",
       "before": null,
-      "after": "56cc862a6760b22863288f480ec9c11635e3429e"
+      "after": "80d72d08a808bdd2aeb7b5d399fcbcfa178b8d79"
     },
     {
       "path": "src/sic/choice-observed-relay-rationale.ts",
@@ -265,7 +265,7 @@
     {
       "path": "src/sic/choice-revealed-grid-rationale.ts",
       "before": null,
-      "after": "af866ec0bfc1a7ed520861f908231cac30468da3"
+      "after": "8c5f8a651ecc0f17bdb19156278249bd9d01712d"
     },
     {
       "path": "src/sic/choice-sequential-carry-clarity.ts",
@@ -290,7 +290,7 @@
     {
       "path": "src/sic/compartment-growth.ts",
       "before": "66022d3f5d3e48fdf0d3fb9ad606d6d1d6b93960",
-      "after": "84bcd4b146e788d421472ffc6dee9eaaaeeaa255"
+      "after": "b0abc93c3e8b4a5753009413ef8d5efe4eef382b"
     },
     {
       "path": "src/sic/directional-reception.ts",
@@ -315,7 +315,7 @@
     {
       "path": "src/sic/linked-group-route.ts",
       "before": "ace6c4b8c65e3a394ec83a1927d2521240ecb098",
-      "after": "05fcd63fd483dd33f6d166dd5210bbf17221b5a1"
+      "after": "ca4da28cedd2f729668cb3b75177fe5faf960bea"
     },
     {
       "path": "src/sic/linked-midpoint.ts",
@@ -335,12 +335,17 @@
     {
       "path": "src/sic/marker-stop-planning.ts",
       "before": "bd4ebfa2e45a3aec180a7cedaba3275cb0b0599b",
-      "after": "9229456284584fcb90527e1269f1b2744ced0d68"
+      "after": "9d91bf15ce5faff8d723e04d84a0ca1f877c5c59"
+    },
+    {
+      "path": "src/sic/marker-stop-shape-purpose.ts",
+      "before": null,
+      "after": "71d38fa9b63c45f101476073971bc18f18f33918"
     },
     {
       "path": "src/sic/navigate-revealed-grid.ts",
       "before": "26cded87692a4d5a3f92b2937a553da11b274c04",
-      "after": "1310e7ac36a2874147511d101a5bd27bb5918efc"
+      "after": "c92594d9e18ab400fc43b28a382b9c0828473692"
     },
     {
       "path": "src/sic/observed-relay-route.ts",
@@ -350,7 +355,7 @@
     {
       "path": "src/sic/observed-shared-relations.ts",
       "before": "b50d068b42a50693e3f7e47881defdf26d954719",
-      "after": "79ef56dfaa2116b4a37ac8e779825e995c1d1716"
+      "after": "76133b8d9cf3e238f5a31c264d98bba2e55f346b"
     },
     {
       "path": "src/sic/occurrence-recall.ts",
@@ -437,11 +442,15 @@
       "blobSha": "3208b27e799d251f6eb20da5e69240bce658df8f"
     }
   ],
-  "precedingSource": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
+  "precedingSource": "24cb204382dd0c488c9b8b882632b2e168dcea8f",
   "followupPaths": [
     "src/sic/choice-marker-placement-rationale.ts",
-    "src/sic/choice-ordered-contact-rationale.ts",
-    "src/sic/marker-coverage.ts",
-    "src/sic/ordered-contact.ts"
+    "src/sic/choice-revealed-grid-rationale.ts",
+    "src/sic/compartment-growth.ts",
+    "src/sic/linked-group-route.ts",
+    "src/sic/marker-stop-planning.ts",
+    "src/sic/marker-stop-shape-purpose.ts",
+    "src/sic/navigate-revealed-grid.ts",
+    "src/sic/observed-shared-relations.ts"
   ]
 }

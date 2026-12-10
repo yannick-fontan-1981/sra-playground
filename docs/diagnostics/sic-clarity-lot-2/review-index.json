@@ -1,7 +1,7 @@
 {
   "schema": "sic.lot2.review-index.v1",
   "status": "lot_review_complete_common_admission_pending",
-  "assemblyParentSha": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
+  "assemblyParentSha": "cb1edceabd04ab5cf431d932367d3a9a02271fd6",
   "branch": "codex/sic-clarity-lot-2",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
@@ -35,8 +35,8 @@
         26
       ],
       "score": 3.5,
-      "nativeSource": "046ec049d8e29055889336e6fa86f8b0a376edd1",
-      "run": 48470168870,
+      "nativeSource": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
+      "run": 48550034475,
       "report": "r11l-proof-delta-046ec049.md",
       "proposals": {
         "why": 41,
@@ -46,21 +46,21 @@
       "reviewStatus": "complete_for_named_source",
       "pendingCorrectionDelta": false,
       "ratingSource": "046ec049d8e29055889336e6fa86f8b0a376edd1",
-      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact. Le rejeu 4373f85f vérifie uniquement la transmission des observations. Les trois champs par action sont identiques à ceux du reçu 046. Aucun changement de note ni d’admission.",
       "fieldReviewFiles": [
         "r11l-actions-5c4e6597.json",
         "r11l-proof-delta-046ec049.json"
       ],
       "nativeArtifact": {
-        "run": 48470168870,
-        "job": 148892089965,
-        "artifactId": 16365213889,
-        "artifactDigest": "sha256:b9bbbd6531efbaaeda8449283f4c4f64185340f293674cc0e4ff31c514e1bd54",
-        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48470168870"
+        "run": 48550034475,
+        "job": 149165830161,
+        "artifactId": 16406863294,
+        "artifactDigest": "sha256:9cec3d6843f0cee8b05e72bcfcc8482bf09593f818d27d3240308553d526f6bf",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550034475"
       },
       "traceVerification": {
-        "report": "priority-046ec049-report.json",
-        "sourceSha": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+        "report": "series17-4373f85f-report.json",
+        "sourceSha": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
         "trace": "9d722ffd662f7dafcbf0182fcc14344246915ade70812874646a1385c02a9092",
         "baselineTrace": "9d722ffd662f7dafcbf0182fcc14344246915ade70812874646a1385c02a9092",
         "sameFTrace": true,
@@ -68,7 +68,10 @@
         "actions": 97,
         "missingWhy": 0,
         "coverageComplete": true
-      }
+      },
+      "reviewedTextSource": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+      "transportReview": "common-candidates/observed-priority/native-verification.md",
+      "isolatedCandidates": "common-candidates/observed-priority/candidate-review.json"
     },
     {
       "game": "UPST",
@@ -84,8 +87,8 @@
         17
       ],
       "score": 3,
-      "nativeSource": "046ec049d8e29055889336e6fa86f8b0a376edd1",
-      "run": 48470168870,
+      "nativeSource": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
+      "run": 48550034475,
       "report": "upst-delta-046-review.md",
       "proposals": {
         "why": 50,
@@ -95,21 +98,21 @@
       "reviewStatus": "complete_for_named_source",
       "pendingCorrectionDelta": false,
       "ratingSource": "5c4e65977e91c78c68fa8b3ecca7304e4fb63659",
-      "ratingScope": "Note complète 3,0 conservée sur 5c ; le delta 046 relit seulement trois champs. Aucun nouveau score global attribué à 046.",
+      "ratingScope": "Note complète 3,0 conservée sur 5c ; le delta 046 relit seulement trois champs. Aucun nouveau score global attribué à 046. Le rejeu 4373f85f vérifie uniquement la transmission des observations. Les trois champs par action sont identiques à ceux du reçu 046. Aucun changement de note ni d’admission.",
       "fieldReviewFiles": [
         "upst-actions-review.json",
         "upst-delta-046-review.json"
       ],
       "nativeArtifact": {
-        "run": 48470168870,
-        "job": 148892089965,
-        "artifactId": 16365213889,
-        "artifactDigest": "sha256:b9bbbd6531efbaaeda8449283f4c4f64185340f293674cc0e4ff31c514e1bd54",
-        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48470168870"
+        "run": 48550034475,
+        "job": 149165830161,
+        "artifactId": 16406863294,
+        "artifactDigest": "sha256:9cec3d6843f0cee8b05e72bcfcc8482bf09593f818d27d3240308553d526f6bf",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550034475"
       },
       "traceVerification": {
-        "report": "priority-046ec049-report.json",
-        "sourceSha": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+        "report": "series17-4373f85f-report.json",
+        "sourceSha": "4373f85f21e7e3b9359c5aad32abb1598c49d92a",
         "trace": "eb53670dec4cedd4802ed4e627590c9d9c71e197d82179fa03bfc0a6acd5f091",
         "baselineTrace": "eb53670dec4cedd4802ed4e627590c9d9c71e197d82179fa03bfc0a6acd5f091",
         "sameFTrace": true,
@@ -117,7 +120,10 @@
         "actions": 72,
         "missingWhy": 0,
         "coverageComplete": true
-      }
+      },
+      "reviewedTextSource": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+      "transportReview": "common-candidates/observed-priority/native-verification.md",
+      "isolatedCandidates": "common-candidates/observed-priority/candidate-review.json"
     },
     {
       "game": "CATR",
@@ -133,8 +139,8 @@
         8
       ],
       "score": 3.3,
-      "nativeSource": "046ec049d8e29055889336e6fa86f8b0a376edd1",
-      "run": 48470168870,
+      "nativeSource": "cb1edceabd04ab5cf431d932367d3a9a02271fd6",
+      "run": 48551471206,
       "report": "catr-review.md",
       "proposals": {
         "why": 38,
@@ -144,20 +150,20 @@
       "reviewStatus": "complete_for_named_source",
       "pendingCorrectionDelta": false,
       "ratingSource": "046ec049d8e29055889336e6fa86f8b0a376edd1",
-      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact. Le rejeu cb1edcea vérifie uniquement la transmission des observations. Les trois champs par action sont identiques à ceux du reçu 046. Aucun changement de note ni d’admission.",
       "fieldReviewFiles": [
         "catr-field-review-046ec049.json"
       ],
       "nativeArtifact": {
-        "run": 48470168870,
-        "job": 148892089965,
-        "artifactId": 16365213889,
-        "artifactDigest": "sha256:b9bbbd6531efbaaeda8449283f4c4f64185340f293674cc0e4ff31c514e1bd54",
-        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48470168870"
+        "run": 48551471206,
+        "job": 149169340461,
+        "artifactId": 16406359189,
+        "artifactDigest": "sha256:d88dfb1e73c053606a8cdc744532963a8a4546bb043de5c8a1bd3a43307d65c5",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48551471206"
       },
       "traceVerification": {
-        "report": "priority-046ec049-report.json",
-        "sourceSha": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+        "report": "series18-cb1edcea-report.json",
+        "sourceSha": "cb1edceabd04ab5cf431d932367d3a9a02271fd6",
         "trace": "d7b968a945b368ea28bea4308057298bed82344fb99ce17952e14b41267e4d93",
         "baselineTrace": "d7b968a945b368ea28bea4308057298bed82344fb99ce17952e14b41267e4d93",
         "sameFTrace": true,
@@ -165,7 +171,10 @@
         "actions": 121,
         "missingWhy": 0,
         "coverageComplete": true
-      }
+      },
+      "reviewedTextSource": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+      "transportReview": "common-candidates/observed-priority/native-verification.md",
+      "isolatedCandidates": "common-candidates/observed-priority/candidate-review.json"
     },
     {
       "game": "AR25",
