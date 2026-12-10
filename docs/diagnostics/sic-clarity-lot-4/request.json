@@ -1,0 +1,10 @@
+{
+  "series": "priority-source-check",
+  "games": [
+    "GRIL",
+    "GARE",
+    "PIPE"
+  ],
+  "replay": false,
+  "tests": []
+}
