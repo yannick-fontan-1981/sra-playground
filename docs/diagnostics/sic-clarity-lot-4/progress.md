@@ -185,3 +185,12 @@ Run [48478834894](https://github.com/yannick-fontan-1981/sra-playground/actions/
 - CN04 :1action,0/6niveau, arrêt explicite `Native retained state requires explicit JSON values`. Le témoin ajouté contient des propriétés optionnelles émises avec `undefined`. Les tests de composition seuls n’avaient pas couvert la frontière mémoire native. Aucune validation CN04 ni nouvelle note revendiquée. Prochaine action : omettre les propriétés absentes, tester la frontière native aprèsA1, puis rejouer CN04 depuisL1.
 
 Le reçu complet est conservé dans `series-02-06/native-receipt-57a94cee.json`. TICT/ZIPP f12 est en cours ; son résultat reste distinct des modifications HPDL/MIND déjà sauvegardées.
+
+
+## Correction de la frontière native CN04 et demande HPDL/MIND
+
+Parent `b525faabad37ac45a63c6fc51a8fb4ca7983f799`. L’erreur CN04 après A1 est reproduite par `retainNativeJson(family.state())` : `rotationProofRef: undefined` était conservé explicitement. Les propriétés optionnelles sont désormais absentes lorsqu’aucune preuve n’existe. Le nouveau test traverse la même frontière JSON, conserve la vraie preuve Up, restaure l’état et produit le même geste A2. Les 40 tests de CN04/CRAF/SERI et de l’ancien agrégateur passent localement. La note CN04 et ses triplets distinguent le reçu refusé de la correction ; aucune preuve de rotation n’est inventée.
+
+La nouvelle demande regroupe CN04, HPDL et MIND, chacun depuis L1, un travailleur et les budgets F. Les huit fichiers de tests couvrent aussi les extractions HPDL/MIND déjà sauvegardées. Prochaine action exacte : vérifier les 240+54+93 = 387 actions, isoler les changements de nombre de preuves des effets physiques, puis relire les 68/18/32 actions de ces trois périmètres. Le correctif WA30 sera rejoué séparément lorsqu’il sera terminé.
+
+TICT/ZIPP sur `f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def`, run [48479074026](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479074026), ont réussi : 159 actions, 12 niveaux, commandes/effets/préfixes/budgets identiques à F. Archive16369212927 :13 367 077 octets, SHA256 `9e75291629c1d07678c3f44688113864d01ce09158bcc5d981db7502e93fcf7f`, empreinte vérifiée. Les 159 publics avant/après, textes hérités, faits de choix et preuves sont identiques à d6af ; seules les formulations changent. La relecture des champs changés est en cours, sans transfert automatique de note.

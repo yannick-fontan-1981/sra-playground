@@ -8,6 +8,7 @@ import { captureChoiceRationale, type CapturedChoiceRationale } from '../src/sic
 import { isReasoningClause, renderSentence } from '../src/sic/reasoning-english.ts';
 import { placedPorts, type PortModel, type PortPose } from '../src/logos-engine/v6-port-assembly.ts';
 import { PointSet } from '../src/logos-engine/v6-point-set.ts';
+import { retainNativeJson } from '../src/logos-engine/v6-native-owned.ts';
 import type { NativeObservation, NativeRows } from '../src/logos-engine/v6-native-types.ts';
 
 type Family = ReturnType<typeof createSicPortPairing>;
@@ -97,6 +98,28 @@ test('calibration names the command order, purpose, actual measured response and
   assert.match(expected(second), /row 3, column 4 moves in the downward direction/);
   assert.match(expected(second), /Measure the displacement.*Compare the positions of the other pieces and the orientations/);
   assert.doesNotMatch(expected(second), /other pieces keep/);
+});
+
+test('the native retention boundary accepts the real A1 state and its A2 continuation without an invented rotation witness', async () => {
+  const first = fixture(1), second = fixture(2), family = await record(first);
+  // Do not JSON.stringify this value first: that would hide undefined fields
+  // before exercising the same strict boundary used by native persistence.
+  const retained = retainNativeJson(family.state());
+  assert.equal(Object.hasOwn(saved(family), 'rotationProofRef'), false);
+  assert.equal(saved(family).motionProofRefs?.ACTION1, first.afterRef);
+  assert.throws(() => retainNativeJson({ ...saved(family), rotationProofRef: undefined }),
+    /Native retained state requires explicit JSON values/);
+  const restored = createSicPortPairing();
+  restored.restore(retained);
+  const before = { ...observation(second, second.decisionRef),
+    available_action_refs: ['ACTION1', 'ACTION2', 'ACTION3', 'ACTION4', 'ACTION5', 'ACTION6'] };
+  const next = await restored.propose(before, second.before, undefined as unknown as Parameters<Family['propose']>[2], 20);
+  assert.ok(next);
+  assert.deepEqual(next.actions, second.proposal.actions);
+  assert.doesNotThrow(() => retainNativeJson(next.local));
+  assert.equal(Object.hasOwn(next.local, 'rotationProofRef'), false);
+  const measured = saved(await record(fixture(5)));
+  assert.equal(retainNativeJson(measured).rotationProofRef, fixture(5).afterRef);
 });
 
 test('the first rotation remains a test, then the actual return supplies direction and a local Check', async () => {

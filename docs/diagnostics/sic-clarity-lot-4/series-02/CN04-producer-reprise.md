@@ -2,18 +2,26 @@
 
 ## État et prochaine action exacte
 
-Les corrections de source et les tests sont prêts pour le gel de SERI, CRAF et CN04. **Rejouer les trois jeux depuis le niveau 1 sur un même SHA figé, puis relire les nouveaux reçus dans l’ordre.** Pour CN04, comparer les 240 commandes, les préfixes, les budgets et les effets à F ; examiner séparément Why, Check et Observed. Les nouvelles phrases de ce dossier sont des projections sur des reçus F, pas le résultat d’un nouveau parcours natif.
+**Prochaine action : rejouer CN04 seul depuis le niveau 1 avec la correction de rétention JSON ci-dessous.** Le run du trio `48478834894`, source `57a94cee059e66d9b3ff5651528bef8e57ebbb93`, a validé CRAF (6 niveaux, 106 actions) et SERI (6 niveaux, 54 actions), mais CN04 a échoué après A1, avant toute validation de niveau. Pour CN04, comparer ensuite les 240 commandes, les préfixes, les budgets et les effets à F ; examiner séparément Why, Check et Observed. Les phrases de fixture de ce dossier ne sont pas déclarées validées par ce parcours interrompu.
 
 Le manifeste local final est `CN04-producer-blobs.json`. Les deux anciens blobs `6b7cc841…` et `dd3c9e4c…` sont remplacés ; ne pas les intégrer.
 
 | Fichier | Blob final |
 | --- | --- |
 | `src/sic/choice-port-pairing.ts` | `bb34b006342d44e853777221c06262cce6aaa5a1` |
-| `src/sic/port-pairing.ts` | `058e2cc1e9f0ca11c62ca5cc1c43b31a2e0218ef` |
-| `tests/sic-port-pairing-clarity.test.ts` | `73e6e3d797dd5bf1619b3fa760bba7426ae8a020` |
+| `src/sic/port-pairing.ts` | `ba2e6b389a1d0e3b8fdda5f5fce578ac72efe72a` |
+| `tests/sic-port-pairing-clarity.test.ts` | `174413632b7ea4c16f04f2687ffa85826db3d354` |
 | `tests/fixtures/sic-port-pairing-clarity-f.json.gz` | `8d83b39aad71d7d9472d7ed65a75010951cc21a4` |
 
 Le producteur de départ `port-pairing.ts`, blob `4824a5850a4c6e9024b62519fcec245a41e38cd1`, a été revérifié sur la branche dédiée avant remise. Il est identique au code F. Le fichier `choice-route-rationales.ts`, blob `1995a597b3241b1470cbfcf91a5e9739b2ca9c63`, reste intact.
+
+## Correction de la frontière native après le run du trio
+
+L’archive `series02-06-57a94cee.zip` a pour SHA256 `43e15be9da7a9c371658baed0e5bc2c270c861badd5f916a90baaaf69df3f2f2`. `candidate.jsonl` donne l’erreur exacte : `Native retained state requires explicit JSON values Start a new reasoning session to continue.` Le typecheck et les tests précédents passaient, mais ne traversaient pas la rétention native.
+
+Le nouveau champ `rotationProofRef` était ajouté avec la valeur `undefined` dans l’état après A1 ; l’initialisation pouvait aussi ajouter les deux champs de preuve avec une valeur absente. `retainNativeJson` rejette précisément ce type de donnée. La correction omet la propriété lorsqu’aucun témoin de rotation n’existe et initialise la table des preuves de déplacement à `{}`. Elle ne change ni les commandes, ni les mesures, ni la frontière commune ; elle ne remplace pas le témoin absent par l’observation courante.
+
+Le nouveau test a d’abord reproduit le même échec sur le vrai retour F d’A1. Après correction il appelle directement `retainNativeJson(family.state())`, sans nettoyage par `JSON.stringify`, conserve la preuve du déplacement Up, restaure l’état et vérifie la commande A2 identique. Il vérifie aussi que la frontière continue à refuser un objet synthétique contenant `rotationProofRef: undefined` et qu’un vrai témoin de rotation A5 reste retenu. Journaux : `CN04-json-boundary-before-fix.log` et `SERI-CRAF-CN04-json-boundary-tests.log`. **40 tests passent, dont 12 CN04.** Le nouveau rejeu complet CN04 reste nécessaire.
 
 ## Périmètre, preuves et limites
 
@@ -57,11 +65,11 @@ Le compositeur commun d’Observed n’est pas touché. A39 perd encore les quat
 
 ## Validation effectuée et prochaine porte
 
-39 tests ciblés passent : 11 CN04, 8 SERI, 6 CRAF et 14 existants. La commande complète et les résultats restent dans `SERI-CRAF-CN04-producer-tests.log`. Les nouveaux tests vérifient notamment les cellules réellement occupées, la cible et les quatre sites, l’effet de la dépendance aux autres pièces, le retour A5 conservé après rotation compatible/retour sans effet/translation, le rejet des témoins futurs ou étrangers, les vieux snapshots sans preuve, les trois phases de chevauchement et A202→A203.
+40 tests ciblés passent après la correction JSON : 12 CN04, 8 SERI, 6 CRAF et 14 existants. La commande complète et les résultats restent dans `SERI-CRAF-CN04-json-boundary-tests.log`. Les nouveaux tests vérifient notamment les cellules réellement occupées, la cible et les quatre sites, l’effet de la dépendance aux autres pièces, le retour A5 conservé après rotation compatible/retour sans effet/translation, le rejet des témoins futurs ou étrangers, les vieux snapshots sans preuve, les trois phases de chevauchement, A202→A203 et la rétention native après A1.
 
 La grammaire et le compositeur acceptent les 26 candidats de fixture, chaque Check indépendamment. Ceci vérifie leur structure et leur provenance, pas leur admission éditoriale. Les 26 lectures gardent leurs commandes et leur but d’origine. `choice-route-rationales.ts`, `choice-family-rationales.ts`, `reasoning-english.ts` et `fallback-projections.ts` sont byte-identiques à F.
 
-Le typecheck complet reste à passer dans la porte GHA du trio ; le typecheck local du chantier précédent avait dépassé la mémoire. Aucun nouveau rejeu CN04 n’est déclaré ici.
+Le typecheck complet du trio a passé sur `57a94cee`; celui de la correction JSON reste à vérifier dans la porte CN04. Le typecheck local du chantier précédent avait dépassé la mémoire. Le parcours CN04 interrompu n’est pas déclaré valide.
 
 ## Cas pour l’intégration commune
 

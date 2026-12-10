@@ -244,8 +244,8 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
       const previousControls = control && state?.epoch === observation.level_epoch - 1 && state.model.unit === model.unit ? state : null;
       const local: Local = prior ?? { model, epoch: observation.level_epoch, poses: model.poses, active: acquired?.active ?? null,
         motion: acquired ? { [acquired.command]: acquired.move } : previousControls?.motion ?? {}, rotate: previousControls?.rotate ?? null,
-        motionProofRefs: acquired ? { [acquired.command]: ref } : previousControls?.motionProofRefs,
-        rotationProofRef: previousControls?.rotationProofRef,
+        motionProofRefs: acquired ? { [acquired.command]: ref } : previousControls?.motionProofRefs ?? {},
+        ...(previousControls?.rotationProofRef ? { rotationProofRef: previousControls.rotationProofRef } : {}),
         attempts: [], evidence: acquired ? [acquired.beforeRef, ref] : previousControls?.evidence.slice(-3) ?? [],
         blockedOverlap: false, stopped: false, frame: observation.frame_hash, ...(control ? { control } : {}) };
       const { poses, active } = local;
@@ -481,7 +481,8 @@ export function createSicPortPairing(family = portPairingId): NativeFamily<Propo
       }
       const selectedKnown = choice.part !== null && model.bodies[choice.part]!.known;
       if (next && active !== null) updatePorts(second, model, next, active);
-      state = { ...local, model, active, motion, rotate, motionProofRefs, rotationProofRef,
+      state = { ...local, model, active, motion, rotate, motionProofRefs,
+        ...(rotationProofRef ? { rotationProofRef } : {}),
         poses: next ?? local.poses, ...(control ? { control } : {}),
         blockedOverlap: local.blockedOverlap || !!choice.overlapping && same(next, local.poses), stopped: !next,
         frame: after.frame_hash, attempts: [...local.attempts, contextKey(before.frame_hash, choice.command.action_ref, choice.part)],
