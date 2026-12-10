@@ -1,13 +1,13 @@
 {
   "schema": "sic.clarity-lot-1-request.v1",
-  "requestId": "series-05-g50t-gigo-hole-recorded-access-and-layout",
+  "requestId": "series-06-isos-keyd-sb26-facets-inventory-slots",
   "branch": "codex/sic-clarity-lot-1",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "G50T",
-    "GIGO",
-    "HOLE"
+    "ISOS",
+    "KEYD",
+    "SB26"
   ],
   "references": {
     "path": "docs/architecture/sic-replay-reference-levels-20261126.json",
@@ -26,13 +26,13 @@
     "tests/sic-lot1-viewer-admission.test.mjs",
     "tests/v6-selected-rigid-native.test.ts"
   ],
-  "scope": "G50T/GIGO/HOLE lot-owned producer corrections after reading the existing F receipts and notes. Further completed producer preparations are saved but only these three games are replayed in this request. One worker, serial L1-to-completion, unchanged F budgets. Reset capture is tested on the retained F SS04 episode without replaying SS04 here. No automatic admission or global campaign.",
-  "nextAction": "Verify the exact source and all three complete paths against F. Read each game chronologically; judge Why/Check/Observed independently, especially G50T A301 held contacts at replay step 17, GIGO A27 prepared opening, and HOLE A43 clipped region/example relationship.",
+  "scope": "Verify the previously prepared facet, inventory and slot producers on three complete routes. Start at level 1, one worker in series, unchanged F budgets. No automatic wording approval.",
+  "nextAction": "Compare all 20 level prefixes, budgets, traces and event traces to F. Read ISOS A1–2 and A33 for measured height, KEYD A1 through pickup and A153 for inventory and crossing, SB26 A86 and A124 for slot selection and submission. Judge each channel against the inherited wording and its own evidence.",
   "printChronologicalReading": true,
   "previousRun": {
     "id": 48395000648,
     "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
     "nativeStarted": true,
-    "result": "Existing F receipts: G50T 7 levels/301 actions; GIGO 6/70; HOLE 6/78. No native replay of these lot-owned corrections yet."
+    "result": "F receipts verified for ISOS 6/33, KEYD 6/153 and SB26 8/124. The prepared producers have no native receipt for these games yet."
   }
 }

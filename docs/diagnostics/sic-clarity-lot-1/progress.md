@@ -1,4 +1,23 @@
-# SIC clarity — lot 1 — point de reprise
+# SIC — clarté du lot 1
+
+## Reprise du 10 décembre 2026
+
+Branche `codex/sic-clarity-lot-1`, tête de départ vérifiée `1cbf184b1993db969491a811fd242a7ecadd962f`. Référence F `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`. Les sources des reçus restent distinctes.
+
+| Série | Source native | Run | Résultat vérifié |
+| --- | --- | --- | --- |
+| 03 | `42e7cd34789dd5807f255b8952930dd635c1bd3d` | 48471840399 | CD82 111, DC22 630, ETAG 274. 18 niveaux, 1 015 actions. Revue en cours. |
+| 04 | `17ead5ea26d49f15c37a1e45d2ae9bf143feacda` | [48473060324](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48473060324) | EVAS 86, FITE 64, FUIT 190. 18 niveaux, 340 actions. TypeScript et 120 tests réussis. |
+| 05 | `1cbf184b1993db969491a811fd242a7ecadd962f` | [48474411488](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48474411488) | G50T 301, GIGO 70, HOLE 78. 19 niveaux, 449 actions. TypeScript et 122 tests réussis. |
+
+Les deux ZIP correspondent aux empreintes GitHub. Le contrôle indépendant de 04 et 05 compare les 37 préfixes, les budgets, les six traces publiques et les six traces d’événements aux fichiers F. Zéro reset ou undo. Les 2 367 références aux lignes de détail, d’exécution et de retour sont vérifiées aux offsets indiqués. Aucun rejeu nécessaire. Les 2 367 champs restent en attente éditoriale à ce stade.
+
+**Série 06 demandée** par `series-06-isos-keyd-sb26-facets-inventory-slots`. Le SHA du commit de la demande sera vérifié dans le manifeste. Les reçus F, leurs empreintes, les notes et les 20 préfixes ont été relus. F compte 33, 153 et 124 actions. Les 18 tests locaux des trois producteurs réussissent.
+
+**Prochaine action exacte** — Conserver les preuves 04 et 05, finaliser les trois catalogues 03 dans le viewer du lot et vérifier le run 06 avant tout autre lancement. Lire ISOS A1→A2 et A33, KEYD de A1 à la prise puis A153, SB26 A86 et A124 dans leurs niveaux. Les anciennes consignes de reprise ci-dessous sont historiques.
+
+<details>
+<summary>Historique des séries 01 à 05 avant la reprise</summary>
 
 ## Série 03 terminée ; série 05 gelée
 
@@ -86,3 +105,5 @@ Les deux producteurs et leurs tests sont sauvegardés avec la demande `priority-
 ## Règle d'admission
 
 Chaque canal est comparé à l'hérité sur la même action. Il faut un texte exact plus clair, fidèle et traçable pour l'admettre. Une réussite du jeu, une forme AST similaire ou l'approbation d'un autre canal ne suffit pas. Les textes en attente ou moins précis restent orange. Les notes F restent liées à F jusqu'à une nouvelle revue explicitement bornée.
+
+</details>
