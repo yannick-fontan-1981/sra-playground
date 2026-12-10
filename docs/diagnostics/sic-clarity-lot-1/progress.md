@@ -1,6 +1,22 @@
 # SIC — clarté du lot 1
 
-## Reprise du 10 décembre 2026
+## Point de reprise du 10 décembre 2026
+
+**Séries 03 à 06 terminées sur la branche `codex/sic-clarity-lot-1`.** Dernier SHA des catalogues et du rendu vérifié [`a7e744ce453a2206f1c03f5b35c2cc4e4afaef67`](https://github.com/yannick-fontan-1981/sra-playground/commit/a7e744ce453a2206f1c03f5b35c2cc4e4afaef67). Les quatre SHA de preuve restent distincts. Les contrôles et la documentation qui suivent ce rendu ne changent aucune phrase.
+
+| Série | Actions | Why admis | Check admis | Observed admis | Blancs | Orange |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [03](reviews-42e7cd34/audit.json) | 1 015 | 64 | 313 | 6 | 383 | 2 662 |
+| [04](reviews-17ead5ea/audit.json) | 340 | 28 | 53 | 0 | 81 | 939 |
+| [05](reviews-1cbf184b/audit.json) | 449 | 78 | 172 | 6 | 256 | 1 091 |
+| [06](reviews-73aa8ed0/audit.json) | 310 | 8 | 196 | 0 | 204 | 726 |
+| **12 jeux** | **2 114** | **178** | **734** | **12** | **924** | **5 418** |
+
+**6 342 verdicts, aucun en attente.** Les 75 niveaux concordent avec F, sans rejeu. Les totaux proviennent des verdicts par champ. Le sous-total 05 précédent avait trois blancs de trop. Les 90 admissions de G50T, les 25 de GIGO et les 141 de HOLE en donnent 256. Aucun verdict de ces trois jeux n’a changé.
+
+**Prochaine action exacte** — Passer à la série 07. Commencer par [SP80](remainder-inventory.md#sp80) A82 puis A110 et son [reçu F](../sic-choice-rationale-109/candidate-f-native-receipts/SP80.json) pour distinguer la préparation de la barre du lancement. Poursuivre avec SS03 A343 et [SS04 A130 → reset → A131](ss04-reset-proof.md), puis A443. Avant toute demande de rejeu, vérifier les notes, les reçus et la prise en charge des récupérations dans les contrôles. Le vérificateur de reçus des séries 03 à 06 suppose zéro récupération. SS04 exige 443 commandes et 444 opérations.
+
+## Reçus et revues du 10 décembre 2026
 
 Branche `codex/sic-clarity-lot-1`, tête de reprise vérifiée `2970dd2b71ed13e90cc41b329c9404150cc1e11f` (descend de `1cbf184b`). Référence F `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`. Les sources des reçus restent distinctes.
 
@@ -47,7 +63,7 @@ Les index [04](native-17ead5ea/artifact-index.json) et [05](native-1cbf184b/arti
 | [GIGO · 3,0/5](reviews-1cbf184b/GIGO-review-1cbf184b.md) | 7 | 18 | 0 | 185 |
 | [HOLE · 3,6/5](reviews-1cbf184b/HOLE-review-1cbf184b.md) | 64 | 77 | 0 | 93 |
 
-[259 blancs et 1 088 orange sur 1 347 champs](reviews-1cbf184b/audit.json). G50T A301 confond les deux pièces enregistrées qui doivent tenir deux contacts distincts. GIGO A27 perd le lien avec les deux refus de Down. HOLE A43 permet de vérifier la bonne région, mais le Why situe mal le bord coupé.
+[256 blancs et 1 091 orange sur 1 347 champs](reviews-1cbf184b/audit.json). G50T A301 confond les deux pièces enregistrées qui doivent tenir deux contacts distincts. GIGO A27 perd le lien avec les deux refus de Down. HOLE A43 permet de vérifier la bonne région, mais le Why situe mal le bord coupé.
 
 **Contrôle navigateur 05 terminé.** Le [run 48552100556](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48552100556) sur `2970dd2b71ed13e90cc41b329c9404150cc1e11f` a vérifié 17 actions, 51 champs, 34 images, 12 liens et 17 ouvertures du résumé. [Captures et empreintes](viewer-2970dd2b/artifact-index.json).
 
@@ -68,13 +84,22 @@ Point de contrôle précédent `1788bf74734eaa9bbdee6ae7c7839d8379fe5e58`. Les v
 | [SB26 · 3,0/5](reviews-73aa8ed0/SB26-review-73aa8ed0.md) | 124 | 1 | 106 | 0 | 265 |
 | **Total** | **310** | **8** | **196** | **0** | **726** |
 
-[L’audit](reviews-73aa8ed0/audit.json) vérifie les 930 comparaisons et leur installation. **204 blancs, 726 orange, aucun triplet**. Les neuf tests locaux d’admission et de récupération passent. Les catalogues gardent les deux textes, leurs preuves et les raisons des décisions. Les quatre séries 03 à 06 totalisent 927 champs admis sur 6 342, dont 12 Observed. Les 5 415 autres gardent l’hérité. Les notes de F, le registre commun et le site restent inchangés.
+[L’audit](reviews-73aa8ed0/audit.json) vérifie les 930 comparaisons et leur installation. **204 blancs, 726 orange, aucun triplet**. Les neuf tests locaux d’admission et de récupération passent. Les catalogues gardent les deux textes, leurs preuves et les raisons des décisions. Les quatre séries 03 à 06 totalisent 924 champs admis sur 6 342, dont 12 Observed. Les 5 418 autres gardent l’hérité. Les notes de F, le registre commun et le site restent inchangés.
 
 - **ISOS A2–3**. Les 89 pixels annoncés au retour ne disent pas que le sommet est monté de six lignes, ce qui motive la répétition. À A7 le Why nomme la face verte et le précédent A6, tandis que le Check indique un coin vide.
 - **KEYD A132–133**. Le porteur arrive bien à la case prévue. La disparition imprévue de l’objet orange libère la place. Le dépôt prévu devient inutile et SIC repart vers le jaune.
 - **SB26 A44–45 et A86–87**. Le Check de sélection montre la bordure. Le placement d’un anneau ne fait pas apparaître la rangée associée. Pour le doublon magenta, le Why perd le numéro de la case, alors que le Check localise les deux extrémités du transfert.
 
-**Prochaine action exacte** — Contrôler le run navigateur déclenché par [`series-06-exact-fields`](viewer-request.json), comparer les 31 actions aux 93 verdicts et les 62 cadrages aux matrices, puis conserver le rapport et les captures sous le SHA de rendu. Aucun rejeu natif.
+**Contrôle navigateur 06 terminé.** Le [run 48563555357](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48563555357) a vérifié le rendu `a7e744ce453a2206f1c03f5b35c2cc4e4afaef67` à partir du natif `73aa8ed0`, sans exécuter SIC. Les 31 actions demandées ont chacune trois champs vérifiés, deux images conformes et un résumé accessible. Les 12 liens ont les empreintes attendues. Les [captures et le rapport](viewer-a7e744ce/artifact-index.json) conservent les 62 cadrages du plateau, tous comparés pixel par pixel aux matrices. Aux fins de niveau, l’image après commande peut déjà montrer le niveau suivant. Les contrôles physiques utilisent alors les images de l’animation dans la preuve native.
+
+Le [contrôle des observations](reviews-73aa8ed0/verify-observations.mjs) recalcule 620 empreintes, compare les 307 raccords et résout 15 844 chemins de preuve distincts par champ. Il reproduit les deux montées d’ISOS, les trois écarts de recharge de KEYD, les huit désaccords natifs et les dix placements d’anneau de SB26. Le [résultat vérifié](reviews-73aa8ed0/observations.json) est indépendant des admissions éditoriales.
+
+Pour reproduire les deux vérifications depuis la racine du dépôt sans lancer de jeu, utiliser les commandes suivantes.
+
+```sh
+node scripts/audit-sic-lot1-editorial.mjs 73aa8ed0 ISOS KEYD SB26
+node docs/diagnostics/sic-clarity-lot-1/reviews-73aa8ed0/verify-observations.mjs
+```
 
 <details>
 <summary>Historique des séries 01 à 05 avant la reprise</summary>
