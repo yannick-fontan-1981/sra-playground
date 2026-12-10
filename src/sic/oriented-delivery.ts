@@ -11,7 +11,7 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { measureSectorNetwork, type SectorNetwork } from './sector-delivery.ts';
 import { measureDeliveryPassage, type DeliveryPassage } from './delivery-passage.ts';
-import { deliveryChoiceRationale, type DeliveryChoiceFacts } from './choice-delivery-rationales.ts';
+import { deliveryChoiceRationale, type DeliveryChoiceFacts } from './choice-oriented-delivery-rationale.ts';
 
 export const orientedDeliveryId = 'sic_oriented_delivery';
 export const verifyOrientedDeliveryId = 'sic_verify_oriented_delivery';
@@ -1676,7 +1676,13 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
             ...(!same(delivery.part, delivery.receiver)
               ? [{ label: 'Proposed receiving cell', box: tileBox(geometry, delivery.receiver) }] : []),
           ] : [];
+          const currentPart=walkStep?.cargoBefore??local.held??step.delivery?.part??step.transfer?.part??step.target;
+          const currentPartInk=currentPart?origin.boxes[key(currentPart)]:undefined;
           const choice=deliveryChoiceRationale({command:action.action_ref,intent:step.intent,index,pose:origin.pose,face:origin.face,
+            ...(currentPartInk===undefined?{}:{currentPartInk}),
+            ...(walkStep?.withdrawnContact?{withdrawnContact:walkStep.withdrawnContact}
+              :walkStep&&peerGuard?.protectedCells.some(site=>Object.hasOwn(walkStep.after.boxes,key(site)))?{partExpectation:'projected' as const}
+                :walkStep&&!peerGuard&&Object.keys(walkStep.after.boxes).length>Number(!!walkStep.cargoAfter)?{partExpectation:'unchanged' as const}:{}),
             held:walkStep?.cargoBefore??local.held,targets:geometry.targets,pending:geometry.targets.filter(cell=>origin.boxes[key(cell)]!==geometry.rest_shell),
             ...(step.target?{goal:step.target}:{}),...(motion?{prediction:motion}:{}),measured:!!known,knownInteraction,invitation:invited,
             ...(local.ownTransportRef?{ownTransport:local.ownTransportRef}:{}),...(step.delivery?{delivery:step.delivery}:{}),...(step.transfer?{transfer:step.transfer}:{}),
@@ -2023,3 +2029,4 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },
   };
 }
+

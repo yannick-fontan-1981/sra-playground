@@ -116,3 +116,12 @@ Après GRIL/GARE/PIPE : AS66, CN04, CRAF, FOGW, GABA, HANO, HPDL, LS19, MIND, PO
 Base de travail : `61c664cc1248b981755469f9c9808ab1b8383882`. PORT, S5I5, SC25 : modules dédiés branchés ; aucune modification de grammaire, de rendu ou de sélection des commandes. Les 12 tests causaux et le contrôle TypeScript ciblé local ont réussi. La requête de ce commit lance les trois jeux depuis le niveau 1 ; résultat natif encore à établir sur le SHA du présent commit. PORT conserve séparément position dans l’animation et position finale, en attente du branchement Observed commun. S5I5 localise les jauges et borne la dernière croissance à la cible. SC25 relie l’exemple au panneau et garde le tir comme test.
 
 **Prochaine action exacte :** relever le SHA de ce commit et son run `SIC clarity lot 4`, vérifier les 521 actions contre F et relire Why/Check/Observed séparément avant toute admission ou réévaluation des notes. Les notes F restent liées à leurs 162 actions relues.
+
+
+## Série 07 — TICT, WA30, ZIPP, correction privée
+
+Source précédente : `e331b3a0f9923bc8ff1ec095373a72d1e0535d24`. PORT/S5I5/SC25 sont en rejeu dans le run `48474765014` sur cette source. La présente série isole quatre producteurs : contrôle initial et lignes de TICT, livraisons orientées de WA30, trace de ZIPP. Les décisions et comparateurs sont conservés. Les 14 tests causaux et le contrôle TypeScript ciblé passent localement. Les 37 cas de faits de décision proviennent de F ; ils ne remplacent pas un reçu du nouveau SHA.
+
+Exemples à confirmer dans les reçus natifs : TICT A5 nomme le blocage de la ligne adverse avant le classement et A49 localise la nouvelle grille ; WA30 A586 annonce 17 commandes restantes, avec destination, contact et vérification de la prochaine position ; ZIPP A69 localise les deux alternatives et la cellule privée d’une connexion. Why et Check sont composés séparément ; Observed et les producteurs de gestes préparés restent des raccordements communs.
+
+**Prochaine action exacte :** ouvrir le run du présent commit, vérifier depuis L1 TICT 58 actions, WA30 613 et ZIPP 101 contre F, puis relire chronologiquement les 170 actions de référence et les moments décisifs nouveaux. Aucune note ni admission blanche anticipée.

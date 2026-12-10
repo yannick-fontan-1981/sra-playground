@@ -1,4 +1,4 @@
-import { linePlacementRationale } from './choice-structure-rationales.ts';
+import { linePlacementRationale } from './choice-line-placement-rationale.ts';
 import { cellPatchCenter, cellPatchChanges, measureCellPatchFields, projectCellPatch,
   type CellPatchGeometry } from '../logos-engine/v6-cell-patch-observation.ts';
 import { lineWindows, NativeLineSearchDomainError, NativeLineSearchWorkBoundError, searchLines } from '../logos-engine/v6-supported-lines.ts';
@@ -346,7 +346,8 @@ export function createSicObservedLinePlacement(): NativeFamily<Proposal> {
             immediate: selected.immediate_goal, ownLineLength: lineThrough(field, point, model.own)?.length ?? 0,
             blocks: completesLine(field, point, model.other), vacant: count, lineLength: length, needsConfirmation: !!state.needsConfirmation,
             strongestReply: selected.strongest_reply, replyForecast: selected.reply_forecast, restoredRef: revision?.observationRef,
-            grid: field.grid, markRoles: model }, [...new Set([...evidence, ...ranked.flatMap(candidate => state.trialRefs?.[trialKey(candidate.point)] ?? []),
+            grid: field.grid, markRoles: model, gridOrigin: field.geometry.origin, clickPoint: [x, y],
+            lineCells: lineThrough(field, point, model.own) }, [...new Set([...evidence, ...ranked.flatMap(candidate => state.trialRefs?.[trialKey(candidate.point)] ?? []),
               ...(revision ? [revision.observationRef] : [])])]),
           why: placementReason(field, model, selected, ranked[0]!, tied, state, attempts, fillsGrid), evidence, ...comparison,
           expected: selected.immediate_goal ? 'Look for the clicked square completing the line and check whether the game advances.'
@@ -442,3 +443,4 @@ export function createSicObservedLinePlacement(): NativeFamily<Proposal> {
     },
   };
 }
+

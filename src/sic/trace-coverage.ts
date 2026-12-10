@@ -9,7 +9,8 @@ import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { observedCompletionFrame } from './completion-evidence.ts';
 import { maximumCommittedActions } from './plan-step.ts';
 import { sicNeedId } from './need-identity.ts';
-import { traceCoverageChoice, type TraceConstraint } from './choice-spatial-rationales.ts';
+import type { TraceConstraint } from './choice-spatial-rationales.ts';
+import { traceCoverageChoice } from './choice-trace-coverage-rationale.ts';
 
 export const traceCoverageId = 'sic_trace_coverage';
 export const verifyTraceCoverageId = 'sic_verify_trace_coverage';
@@ -260,3 +261,4 @@ export function createSicVerifyTraceCoverage(): NativeFamily<Proposal> {
     restore(value: NativeRecord) { state = structuredClone(value.state as State | null); },
   };
 }
+
