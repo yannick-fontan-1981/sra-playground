@@ -4,14 +4,14 @@
 
 - Branche : `codex/sic-clarity-lot-2`, base main/PR318 `966661d1a2537918c5bb9be20f980efafdabd2ef`.
 - Dernière source native vérifiée : `a988df137c8d010bb5db96f8a6dd5ba161234eb3`, run [48483478029](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48483478029), CGWL/MEMO/LOGI : 18 niveaux /257 actions, traces et préfixes F identiques. Artefact16371950911, SHA2563f45e5a651fa5d065512a0de8b34948c8149b4f8daa525b6bcdae6c77e8206d2.
-- Cumul distinct vérifié : **18 jeux /115 niveaux /2782 actions**. RE86 et RECR sont acquis par d693, même si son export HTML a échoué après la sauvegarde complète des reçus.
-- Série SEQN/SK48/SNAR/SS07 : source `a7382ae96a4e05159326c5b18dd4a37d1b59ea7c`, run48487009279, job148948287316 ; typage et tests réussis, rejeux en cours lors de cette sauvegarde. Ne pas créditer les28niveaux/1106actions avant le reçu.
+- Cumul distinct vérifié : **22 jeux /143 niveaux /3888 actions**, par les sources natives détaillées dans les reçus. Les derniers quatre sont acquis sur a7382ae9, run48487009279 ; artefact16374130584, digest1e96b406a0e73f671c03045e3f517ca878cbd78105c714409e3e25e29709e954.
+- SEQN6/46, SK488/348, SNAR6/163 et SS078/549 sont vérifiés sur `a7382ae96a4e05159326c5b18dd4a37d1b59ea7c` ; leurs28niveaux/1106actions et tous les préfixes sont conformes àF, sans erreur d'audit. Les textes attendent la fin de leur revue.
 - Notes et avis de champs sont liés à leurs sources réellement relues. Registre commun inchangé ; aucun nombre d'avis favorables ne représente des admissions blanches.
 - Main, campagne complète 109 jeux et site attendent le rapprochement des cinq lots.
 
 ## Prochaine action exacte
 
-1. Recueillir le run48487009279 (derniers quatre) ; lire ensuite le run déclenché par cette demande COLM/RECR/SELE. Un seul run reste en attente du groupe sériel. Ne pas relancer les mêmes jeux sans exploiter leur reçu.
+1. Recueillir COLM/RECR/SELE sur eac52f90/run48487463707 ; lire ensuite le rejeu CGWL demandé par ce commit. Lire les reçus avant toute relance.
 2. Reconstruire la galerie d693 depuis son artefact16371366380, sans rejouer les980actions. Cet export récupérera aussi les images de revue à distance pendant la coupure du runtime.
 3. Terminer les deltas CGWL/MEMO/LOGI a988 et CWSE/COMB d693. Lire COLM c410, AR25 98, SELE98, RE86/RECR d693 ; les corrections propres COLM/RECR éventuellement justifiées auront leur petite série L1.
 4. Relire les quatre derniers jeux natifs quand le reçu est acquis. Consolider notes par source, avis séparés Why/Check/Observed, cas communs et actions exactes à ouvrir.
@@ -322,3 +322,11 @@ Cette demande rejoue seulement COLM/RECR/SELE depuis L1 sur son propre commit. L
 ## Compléments de revue conservés à distance
 
 Source COLM/RECR/SELE `eac52f907d0e1985727129e0da75be1443ff4f21`, run48487463707 en attente du run48487009279. La deuxième extraction de preuves relit les verdicts sauvegardés CWSEb209/CGWL98/MEMO98 pour réutiliser exactement les champs inchangés ; elle ajoute les empreintes des recadrages natifs des deux côtés et les huit décisions RE86 demandées après lecture. Aucun jeu n'est rejoué par cet export. Le résultat sera lié à ses sources natives et à son SHA d'extraction distinct.
+
+## Derniers quatre vérifiés ; correction de la preuve CGWL bornée
+
+Reçu a738 :28niveaux/1106actions, trace et préfixesF exacts, types/tests/export réussis. Le cumul22/143/3888 est vérifié, sans prétendre à une campagne unique sur le dernierSHA. Source et rapport natifs sont sauvegardés dans `series6-a738-report.json`.
+
+AR25 delta127→98 terminé :159champs modifiés relus,606identiques réutilisés, dix preuves dontA225. Note4,2/5 sur98 ; Why255,Check255,Observed0 favorables ;40/40moments mécaniques. COLMc410 :103actions/309champs,10couples+2animations ; note3,0/5,Why15,Check78,Observed0 ;22/27moments. Les corrections COLM suivantes n'entrent pas dans cette note.
+
+CGWLa988 : seuleA128 montre correctement les partenaires ; les carrés débordant le tableau invalident le témoin, cause localisée dans le producteur propre. Les bornes de preuve sont maintenant coupées au tableau observé, sans changer le carré utilisé par le raisonnement. La trame de victoire déjà vérifiée est conservée et son crop élargi. Voir `cgwl-visible-proof-correction.md`. Deux contre-exemples ajoutés, contrôleCI et rejeuL1 requis. Prochaine action exacte : lire le runCGWL de ce commit, vérifier les huit actions citées et publier le delta.

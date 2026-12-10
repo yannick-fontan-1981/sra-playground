@@ -1,20 +1,18 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "series-7-native-review-corrections-column-duels-relays",
+  "series": "series-8-visible-guarded-protection-at-board-edges",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "COLM",
-    "RECR",
-    "SELE"
+    "CGWL"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
   "revision": 1,
-  "notes": "Own producer corrections discovered by full chronological reviews on c410/d693/98. Commands, choices and budgets unchanged; exact F traces and prefixes required.",
   "previousRun": {
-    "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
-    "runId": 48487009279,
-    "conclusion": "typecheck_and_tests_passed_native_in_progress_at_save"
-  }
+    "sourceSha": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+    "runId": 48483478029,
+    "conclusion": "native_verified_proof_gap_found_in_visual_review"
+  },
+  "notes": "Clip only the family protection witness to observed board bounds, retain the actual completion frame with a wider crop. Choice facts, wording, commands and budgets unchanged; native proof review required."
 }

@@ -1,4 +1,4 @@
-import type { NativePoint } from '../logos-engine/v6-native-types.ts';
+import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { GuardedFerry } from './guarded-ferry.ts';
 import type { CarryChoiceFacts } from './choice-navigation-rationales.ts';
 import { choiceRationale } from './choice-rationale.ts';
@@ -10,7 +10,7 @@ const region = (bank: number) => noun('region', { modifier: bank === 0 ? 'initia
 
 /** Keep the visible square and every waiting object used by the protection
  * argument in the acquired comparison, including a stationary partner. */
-export function guardedCarryProtectionFocus(run: GuardedFerry, state: GuardedFerry['at']) {
+export function guardedCarryProtectionFocus(run: GuardedFerry, state: GuardedFerry['at'], visible: NativeRows) {
   const protectedCargo = new Set<number>();
   for (const [a, b] of run.hazards) {
     if (state.held === a || state.held === b || state.banks[a] !== state.bank || state.banks[b] !== state.bank) continue;
@@ -19,8 +19,14 @@ export function guardedCarryProtectionFocus(run: GuardedFerry, state: GuardedFer
   }
   if (!protectedCargo.size) return [];
   const [x, y] = state.actor;
-  const square: [number, number, number, number] = [x - run.radius, y - run.radius, x + run.radius, y + run.radius];
-  return [{ label: 'Carrier square protecting the waiting objects', box: square },
+  const height = visible.length, width = height ? Math.min(...visible.map(row => row.length)) : 0;
+  if (!width || !height) return [];
+  // The geometric square may extend beyond the observed board. Its visible
+  // intersection must remain a valid native witness, including at either edge.
+  const square: [number, number, number, number] = [Math.max(0, x - run.radius), Math.max(0, y - run.radius),
+    Math.min(width - 1, x + run.radius), Math.min(height - 1, y + run.radius)];
+  if (square[0] > square[2] || square[1] > square[3]) return [];
+  return [{ label: 'Visible carrier square protecting the waiting objects', box: square },
     ...[...protectedCargo].map(i => ({ label: 'Waiting object inside the carrier square', box: run.ferry.cargo[i]!.berths[state.bank] }))];
 }
 

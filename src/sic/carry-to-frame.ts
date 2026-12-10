@@ -570,9 +570,15 @@ export function createSicCarryToFrame(family = carryToFrameId): NativeFamily<Pro
           previousDelivery = { ...run.ferry.model, completed: after.levels_completed,
             evidence: [...new Set([...run.refs, before.observation_ref, after.observation_ref])] };
           const leg = run.plan[0];
-          return leg?.role === 'release' && run.at.held !== null && leg.expect.banks.every(bank => bank === 1)
-            ? deliveryCompletion(run.ferry.cargo.map(({ berths, ink, area }) => ({ box: berths[1], ink, area })), run.at.held, first, frames)
-            : { events: [] };
+          if (leg?.role !== 'release' || run.at.held === null || !leg.expect.banks.every(bank => bank === 1)) return { events: [] };
+          const delivered = deliveryCompletion(run.ferry.cargo.map(({ berths, ink, area }) => ({ box: berths[1], ink, area })), run.at.held, first, frames);
+          const protection = guardedCarryProtectionFocus(run, leg.expect, first);
+          // Keep the already verified completion frame; enlarge only its crop
+          // so the carrier and the protected waiting objects remain visible.
+          return delivered.resolutionCompletion && protection.length ? { ...delivered,
+            resolutionCompletion: { ...delivered.resolutionCompletion,
+              bounds: encloseReturnRegions(delivered.resolutionCompletion.bounds, protection.map(({ box }) => box)),
+              focus: protection } } : delivered;
         }
         if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
         const proof = observeGuardedFerry(run, run.plan[0]!, after, second, frames ?? []);
@@ -603,7 +609,7 @@ export function createSicCarryToFrame(family = carryToFrameId): NativeFamily<Pro
             const start = find_body(before, run.ferry.model.actor) as NativeEntity | null;
             if (start && !equal(start.bbox, actor.bbox)) focus.push({ label: 'Controlled piece before the command', box: start.bbox });
             const leg = run.plan[0]!;
-            focus.push(...guardedCarryProtectionFocus(run, leg.expect));
+            focus.push(...guardedCarryProtectionFocus(run, leg.expect, second));
             if (run.heldBox) focus.push({ label: 'Held passenger before the command', box: run.heldBox });
             if (proof.run.heldBox) focus.push({ label: 'Held passenger at return', box: proof.run.heldBox });
             if (leg.role === 'take' && leg.expect.held !== null) {
