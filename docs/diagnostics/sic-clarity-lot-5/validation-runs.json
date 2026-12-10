@@ -52,5 +52,30 @@
     },
     "artifact": 16362459401,
     "sha256": "31e4a5cebc9115c13761dde60a4a146ceda761a365a52076f746ba0277ef9343"
+  },
+  "thirdRun": {
+    "sourceSha": "b458cf9af5346b6952867536f338bfaabe653128",
+    "run": 48468839997,
+    "job": 148887624283,
+    "nativeVerified": true,
+    "tests": {
+      "pass": 27,
+      "fail": 0,
+      "maskedByPipeline": false
+    },
+    "typecheck": true,
+    "artifact": 16365575707,
+    "sha256": "e15fc0328b42789d61f260159ebe99d2574a67686a4735ec40fab02a74a72754"
+  },
+  "fourthRun": {
+    "sourceSha": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
+    "run": 48471166084,
+    "nativeVerified": false,
+    "status": "in_progress",
+    "localTests": {
+      "pass": 32,
+      "fail": 0
+    },
+    "localTypecheck": true
   }
 }

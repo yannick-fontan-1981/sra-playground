@@ -1,67 +1,66 @@
 # SIC clarity — lot 5 — point de reprise
 
-## Base et périmètre
+## Point courant au 10 décembre 2026
 
-- Branche : `codex/sic-clarity-lot-5`.
-- Base distante vérifiée : `966661d1a2537918c5bb9be20f980efafdabd2ef` (`main`, PR #318 intégrée).
-- Source historique F : `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, run `48395000648`.
-- Priorité : MOTO, VALV, GLOB. Puis CASC, DICO, GMAP, GRAV, KATA, LS20, ONDE, REWI, RSWP, SS06, SS08, SS09, TEQU, TR87, TRCP, TRIA, VC33, VOIS.
-- Intégration main, campagne complète et publication différées au rapprochement des cinq lots.
+- Branche : `codex/sic-clarity-lot-5`. Base main/PR318 : `966661d1a2537918c5bb9be20f980efafdabd2ef`.
+- Dernière source native entièrement vérifiée : **`b458cf9af5346b6952867536f338bfaabe653128`**, [run48468839997](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48468839997). Typage et27/27tests passent ;18niveaux/193actions identiques à F.
+- Nouvelle source corrective sauvegardée : **`b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36`**, [run48471166084](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48471166084).32/32tests et typage local réussis ; rejeu natif des trois jeux depuis L1 en cours. Ne pas attribuer à cette source les résultats b458 avant lecture de son artefact.
+- Intégration main, campagne complète et publication du site différées au rapprochement des cinq lots. Aucun nouvel Observed propre au lot n’est encore raccordé au renderer commun ; aucune admission blanche automatique.
 
-## Résultat vérifié et source en préparation
+**Prochaine action exacte :** lire le résultat et télécharger l’artefact du run48471166084, vérifier son SHA256 puis `priority.jsonl.comparison.json`. Comparer Why/Check/Observed modifiés au reçu b458 et à l’hérité de la même action, notamment MOTO placements, VALV2–4/10/26/42/57 et GLOB placements1/3/5/7/9/11. Vérifier les preuves de libération VALV6→7 et7→8. Ensuite geler/rejouer **CASC puis GMAP** en série ; DICO est une proposition commune à cause du consommateur LP85.
 
-- Dernière source rejouée : `aaba4cd8c5c9c4702faa8ff8f590f45b7850e6e5`, run [48466501535](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48466501535).
-- Les trois reçus vérifiés donnent **18 niveaux et 193 actions**, identiques à F pour les commandes/retours publics et chaque préfixe de niveau : MOTO57, VALV57, GLOB79. Les raisons structurées manquantes passent de116 sur F à2 sur cette source (GLOB74/75, producteur commun). Ce compteur ne vaut pas admission éditoriale.
-- Artefact16362459401, SHA256 `31e4a5cebc9115c13761dde60a4a146ceda761a365a52076f746ba0277ef9343`, 11063851octets. Reçus condensés : `priority-aaba4cd8-receipts.json`.
-- Le typage CI a réussi. Les tests ont réellement donné **19/20**, malgré un statut CI success : le pipeline vers tee masquait l’échec. L’assertion MOTO attendait “appear” au lieu du grammatical “appears”. Le prochain workflow utilise explicitement bash avec pipefail et le test est corrigé. Ne pas certifier cette source comme entièrement verte.
-- Relecture chronologique : GLOB79actions effectuée, MOTO57 et VALV57 en cours. Aucun nouveau blanc automatique. Les résultats typés propres au lot nécessitent encore le raccord commun, volontairement différé.
-- Le report concaténait à tort les candidats Observed de resultClauses ; le viewer en choisit un. Les doublons du report ne sont pas un défaut UI démontré. Export corrigé pour la prochaine source, archive originale conservée.
+## Résultats vérifiés sur b458cf9
 
-**Corrections locales en préparation, non créditées au SHA aaba4cd8 :** continuité MOTO entre niveaux, ordre de placement versus ordre de parcours et preuves centrées sur les plots ; GLOB incertitude de position finale conservée, effet connu non appelé “unmeasured”, Why moins redondant. CASC/GMAP sont préparés dans des espaces séparés ; DICO ensuite, série distincte.
+| Jeu | Niveaux / actions | Actions par niveau | Why structurés manquants | Note actuelle / portée relue |
+|---|---|---|---|---|
+| MOTO |6/6,57|6,7,9,11,11,13|0, contre57 sur F|3,7/5 ;57actions/171champs, preuves ciblées12actions|
+| VALV |6/6,57|10,8,8,3,13,15|0, contre57 sur F|3,0/5 ;57actions/171champs, comparaisons d’animation ciblées|
+| GLOB |6/6,79|4,2,4,2,19,48|2, comme F|3,2/5 ;79actions/237champs, images1/2/11/12|
 
-**Prochaine action exacte :** terminer la correction MOTO, vérifier les tests et le typage sur une source figée, rejouer MOTO/VALV/GLOB depuis L1 en série, puis relire les seules phrases modifiées contre leurs nouveaux reçus. Sauvegarder les verdicts Why/Check/Observed et notes sur le périmètre réellement relu. Geler ensuite CASC/DICO/GMAP.
+Ces notes provisoires évaluent les phrases effectivement composées au SHA indiqué. Les propositions Observed non raccordées restent séparées et ne sont pas créditées au renderer actuel. La présence de116→2 raisons manquantes n’est pas un critère de passage en blanc. Les décisions par champ, textes exacts et localisateurs de preuves sont dans les fichiers `moto-b458cf9-*`, `valv-chronological-review.*`, `glob-b458cf9-field-review.*`.
 
-## Première source candidate sauvegardée
+- Source F : `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, run48395000648. Comparaison complète commandes/retours publics et chaque préfixe de niveau : réussie pour les trois jeux.
+- Artefact b458 :16365575707,11231922octets, SHA256`e15fc0328b42789d61f260159ebe99d2574a67686a4735ec40fab02a74a72754`. Journaux bruts dans l’artefact uniquement ; reçus condensés dans `priority-b458cf9-receipts.json`.
+- Empreinte source b458 :`103b98bf378e72ddaa377ae255b04c3ab4502a6e08c925c5060968b8279c913b`.
+- Couverture structurelle des moments décisifs : MOTO45/45, VALV23/23, GLOB24/27. Calcul par le sélecteur officiel, reproductible avec `scripts/sic-clarity-lot-5-quality.mjs` ; données dans `priority-b458cf9-decisive-coverage.json`. Cette mesure ne qualifie pas la clarté des textes.
 
-- SHA candidate : `de1ed37ad7df3203f17e0b647101cfd632f94eaf`.
-- Premier diagnostic sauvegardé : `110a88053e944ecba8746c38d833eaefd5df2736`.
-- Workflow ciblé : [48465926307](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48465926307), source candidate ci-dessus, tests puis rejeux MOTO → VALV → GLOB en série depuis L1.
-- Statut au gel : en cours ; aucun verdict de rejeu candidat encore déclaré.
-- Les trois producteurs ont désormais des faits de choix et des Check composés, plus des retours mesurés typés. Le raccord de ces nouveaux Observed au rendu commun reste différé et documenté.
-- Inventaire restant sauvegardé : six séries, 18 jeux, 55 comparaisons F déjà acquises ; notes inchangées, portée échantillonnée explicite.
+## Corrections de la nouvelle source b60b274e
 
-**Prochaine action exacte :** lire les steps et artefacts du run 48465926307 ; corriger toute erreur TypeScript/test, puis vérifier le parcours public et chaque préfixe de niveau contre F. Relire les paires de phrases du rapport sans transformer automatiquement la présence d’un certificat en admission.
+- **MOTO** : remplace le pronom ambigu «Move it» par la pièce sélectionnée et sa couleur. Pour5poteaux ou plus, Check/Observed disent «the other pieces of the planned layout» ; les coordonnées individuelles restent dans les faits et la préservation exige toujours le retour mesuré. Le véhicule blanc n’appartient pas à ce groupe.
+- **VALV** : rétablit la répétition de direction A2, les apparences de référence A3/A4 et le contrôle aligné acquis. Pour les libérations A26/A42/A57, compare le stockage plein à sa vidange dans l’animation, au lieu de comparer avant-action/fin où il est vide deux fois. La preuve visuelle utilise la même paire de frames que la phrase. Sans témoin plein et gain d’un récepteur, aucun transfert stockage→récepteurs n’est affirmé. Exemples/faits/offsets dans `valv-return-fixes.*`.
+- **GLOB** : précise que les **formes** des instructions restent identiques lors du placement ; leur surlignage change réellement. Le test contrôle cette distinction. Le résultat ne doit donc plus promettre des instructions inchangées dans tous leurs attributs.
 
-## Diagnostic préalable au 10 décembre 2026
+Exemple VALV A2, candidat Observed : «The filled span ... changed from4pixels to7pixels.» devient une mesure suivie de «The change ... repeated the direction of the first change.» Le retour répond ainsi à la question du deuxième essai et permet de comprendre pourquoi l’inversion est le test suivant. Les chaînes exactes avec espaces, positions et preuves sont dans le JSON, pas recomposées depuis ce résumé.
 
-Les reçus F et les notes existantes ont été lus avant tout nouveau rejeu. MOTO : 6 niveaux / 57 actions / 57 Why manquants ; VALV : 6 / 57 / 57 ; GLOB : 6 / 79 / 2. Les 116 manques signalés sont donc confirmés sur F. Ces nombres restent attachés à F.
+## Séries restantes et propriété des producteurs
 
-Le checkout isolé a été préparé depuis la base exacte. Le disque workspace était saturé ; le checkout a été placé dans /tmp. L’exécuteur est ensuite devenu hors ligne avant toute modification de code ou nouveau rejeu réussi. GitHub reste disponible. Les producteurs et le contrôle ciblé ont ensuite été sauvegardés via GitHub ; le statut courant est indiqué plus haut.
+L’inventaire initial des18jeux et55actions F a été relu avant tout nouveau rejeu (`remaining-inventory.*`). Aucune note historique de ces jeux n’a encore été relevée.
 
-Aucune note, aucune admission Why/Check/Observed et aucun résultat de campagne n’ont été améliorés sur la seule base de ce diagnostic.
+| Série | État et prochaine vérification |
+|---|---|
+| CASC,DICO,GMAP |CASC/GMAP producteurs propres et tests prêts localement ; prochain gel natif. DICO : helper/tests et patch de producteur commun, sans raccord actif.|
+| GRAV,KATA,LS20 |GRAV/KATA en préparation ; LS20 framed-contact partagé, proposition commune.|
+| ONDE,REWI,RSWP |ONDE en préparation ; REWI et RSWP conservés en propositions communes.|
+| SS06,SS08,SS09 |Dossiers de cas/tests pour observed-actor-composition partagé avec SS07.|
+| TEQU,TR87,TRCP |Reçus/échantillons lus ; producteurs propres à examiner, sans modifier les rationales communes.|
+| TRIA,VC33,VOIS |Reçus/échantillons lus ; acteurs, bandes et population propres à examiner.|
 
-## Premiers défauts ancrés
+`f-family-ownership.json` recense les consommateurs observés dans109reçus F. Il interdit de traiter comme exclusifs : subset-experiment(DICO/LP85), framed-contact(LS20/LS19/WA30/TR87), stable-reference(REWI/UPST/CATR), observed-actor-composition(SS06/07/08/09). Les changements de grammaire, renderer et producteurs partagés sont remis comme patches/cas/tests pour l’intégration commune ; aucun raccord silencieux.
 
-| Jeu / action globale | Texte composé F | Détail perdu | Producteur à corriger |
-| --- | --- | --- | --- |
-| MOTO L1 #1 | “15 pixels changed on frame 2.” | Distinguer une modification temporaire au départ d’un mouvement réellement mesuré ; conserver la limite de ce que le retour prouve. | `src/sic/arrange-turn-posts.ts` |
-| MOTO L6 #57 | “SIC completed level 6.” | Entrée de la pièce dans l’ouverture de gauche avec orientation vers l’extérieur lorsqu’un témoin d’animation l’atteste. | même producteur |
-| VALV L1 #1 | “72 pixels changed.” | Variations des champs 0→4, 0→4, 21→13 ; elles répondent à l’essai d’un réglage et doivent être conservées. | `src/sic/field-isolation.ts` |
-| VALV L6 #57 | “SIC completed level 6.” | Libération de la réserve vers les trois récepteurs, lorsque le retour public l’atteste. | même producteur |
-| GLOB L1 #1 | “312 pixels changed.” | La pièce apparaît au départ choisi et les instructions restent identiques : le programme peut ensuite être lancé pour mesurer ses effets. | `src/sic/program-origin.ts` |
-| GLOB L4 #12 | complétion seule | La position finale et l’instruction surlignée doivent répondre à l’hypothèse de redirection. | même producteur |
-| GLOB L6 #79 | complétion seule | Deux mouvements observés et incertitude conservée sur la condition gagnante exacte. | producteur commun : proposition d’intégration |
+## Limites et corrections de qualification antérieure
 
-Preuves réutilisées : `../sic-choice-rationale-109/candidate-f-native-receipts/{MOTO,VALV,GLOB}.json`, `candidate-f-sampled-quality-corpus.json.gz`, `candidate-f-sampled-quality-legacy.json.gz`, `candidate-f-sampled-quality-ratings.json`, et notes éditoriales F. Les localisateurs exacts des membres, octets et SHA-256 sont conservés dans ces corpus.
+- Premier gel de1ed37a : typage échoué, pas de résultat natif.
+- Gel aaba4cd8 :18niveaux/193actions natifs exacts, mais19/20tests seulement. Le pipeline tee masquait une assertion d’accord verbal. Le workflow b458 utilise bash/pipefail ; il passe27/27. L’archive aaba reste inchangée et sa revue MOTO est conservée séparément.
+- L’ancien report concaténait les alternatives de `resultClauses`. Le viewer en choisit une. Les doublons de cet export ne prouvaient donc pas un défaut UI. Le report b458 exporte les alternatives séparément.
+- GLOB74/75 conserve deux Why absents dans un producteur commun. Les pertes communes restantes (sélection, comparaisons, témoins de commandes et condition gagnante exacte) sont ancrées dans `glob-review.md` et la revue79actions.
+- Des images de preuves ont été inspectées directement. Aucun contrôle de l’ensemble du viewer livré n’est revendiqué ; la publication est différée.
 
-## Prochaine action exacte
+## Actions exactes à ouvrir dans Playground
 
-1. Sauvegarder des producteurs propres à MOTO, VALV et GLOB qui capturent les faits de choix avant l’action et les retours publics après l’action, avec tests de contradiction/absence de témoin.
-2. Figer le nouveau SHA ; exécuter les trois jeux en série depuis L1, un worker, avec les budgets historiques. Conserver les journaux comme artefacts et comparer les commandes/retours et préfixes à F.
-3. Relire les actions chronologiquement, valider Why, Check et Observed séparément ; ne modifier la note que pour le périmètre réellement relu.
-4. Le routage des nouveaux résultats typés dans `resolution-reasoning.ts` est commun. Garder ce changement dans une proposition d’intégration et conserver l’ancien Observed orange tant que ce raccord n’est pas intégré.
-5. Ouvrir ensuite la série CASC, DICO, GMAP sur les preuves existantes.
+Lancer chaque jeu en modeSIC depuis L1 ; les numéros A ci-dessous sont globaux dans cette session. Les trajectoires b458 sont identiques à F. Revalider sur b60 avant livraison finale.
 
-## Actions à examiner dans Playground
+- **MOTO** : L1 A1–6 ; L2 A7 (réemploi) ; L3 A14 (ordre des placements) ; L6 A45 (nouvelle disposition), A55–57 (dernier placement et sortie).
+- **VALV** : L1 A1–4 (variation, répétition, inversions), A10 (limite de la victoire) ; L3 A26, L5 A42, L6 A57 (stockage plein puis libération).
+- **GLOB** : L1 A1–4 (placement puis essai), L4 A11–12 (redirection), L6 A74–75 (lacunes communes maintenues orange), A79 (victoire et condition encore ouverte).
 
-Compteurs globaux de la session depuis L1 : MOTO #1–6 puis #45 et #57 ; VALV #1 puis #57 ; GLOB #1–4, #11–12 et #79. Ces repères proviennent de F et devront être revalidés sur le nouveau reçu. Aucun viewer modifié n’a encore été vérifié.
+Après chaque série : sauvegarder la source réellement rejouée, le résultat, les exemples hérités/composés, les verdicts séparés et la prochaine action exacte. Garder les journaux complets dans les artefacts.
