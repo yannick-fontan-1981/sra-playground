@@ -100,12 +100,33 @@ function revisedCrossing(choice: ChoiceRationale, forecast: ActorRouteForecast) 
       purpose: action('reach', { object: count('load', loads.length, loads.length) }) }));
 }
 
+/** A changed guard is a prediction, not a measured opening. Do not
+ * substitute a passage for the crossing unless both fields share control. */
+function releasePrediction(choice: ChoiceRationale, forecast: ActorRouteForecast) {
+  const f = choice.facts as unknown as ActorChoiceFacts;
+  const held = f.relay?.held, end = f.relayStep?.remaining;
+  if (choice.criterion !== 'actors.relay_release' || forecast.kind !== 'pose' || forecast.guard !== 'relay_pose'
+    || !held?.before || held.after || !end || !f.to || !same(held.control, f.from)
+    || !forecast.actors.some(p => p.ink === f.actor && same(p.from, f.from) && same(p.to, f.to!))) return;
+  const linked = forecast.fields.filter(field => field.control && same(field.control, held.control)
+    && field.heldBefore && field.heldAfter === false);
+  const opening = linked.filter(field => field.kind === 'passage' && !field.before && field.after);
+  if (opening.length !== 1 || !linked.some(field => field.kind === 'platform' && field.before && !field.after)) return;
+  return sentences(
+    action('leave', { subject: noun('piece', { ink: f.actor }), object: noun('control', { modifier: 'marked', location: at(f.from) }),
+      destination: { preposition: 'for', term: at(f.to) }, tense: 'would' }),
+    action('predict', { subject: noun('model'), content: action('open', { subject: noun('passage', { location: at(opening[0]!.at) }),
+      destination: { preposition: 'after', term: noun('release', { of: noun('control') }) } }) }),
+    action('require', { subject: noun('route'), object: count('move', end.moves, undefined, 'remaining'),
+      purpose: action('reach', { object: noun('destination', { modifier: 'marked', location: at(end.goal) }) }) }));
+}
+
 /** Keep the original clause unless the guard clarifies the revised plan. */
 export function withActorRouteExpectation(choice: ChoiceRationale | undefined, forecast: ActorRouteForecast | undefined): ChoiceRationale | undefined {
   if (!choice || choice.invalid || !forecast || choice.expected
     || choice.criterion !== 'actors.follow_required_route' && !(choice.criterion.startsWith('actors.relay_')
       && forecast.kind === 'pose' && (forecast.guard === 'relay_pose' || forecast.guard === 'platform_pose'))) return choice;
   const expected = actorRouteExpectedClause(forecast);
-  return expected ? choiceRationale(choice.criterion, revisedCrossing(choice, forecast) ?? choice.clause, { ...choice.facts, forecast }, choice.evidence,
+  return expected ? choiceRationale(choice.criterion, revisedCrossing(choice, forecast) ?? releasePrediction(choice, forecast) ?? choice.clause, { ...choice.facts, forecast }, choice.evidence,
     { ...(choice.goal ? { goal: choice.goal } : {}), expected }) : choice;
 }

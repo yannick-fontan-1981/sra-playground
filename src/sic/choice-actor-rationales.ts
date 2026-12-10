@@ -208,11 +208,20 @@ export function actorChoiceRationale(facts: ActorChoiceFacts, evidence: readonly
   const motion = facts.relayStep?.pieces.find(p => p.ink === facts.actor);
   const sameStep = !facts.relayStep || (motion && end && sameCell(motion.from, facts.from)
     && sameCell(motion.to, end) && !facts.relayStep.transfer && facts.relayStep.nextHolder === undefined);
-  if (route?.held?.before && route.held.after && facts.index > 0 && facts.select === undefined
+  // A command cap can start a fresh prefix in the middle of the route.
+  // Require the complete current pose and the same occupied partner goal.
+  // Neither an old control nor the actor's initial position proves a holder.
+  const continuation = motion && facts.relayStep?.pieces.length === 2 && route?.goals.length === 2
+    && facts.relayStep.pieces.some(p => p.ink !== facts.actor && sameCell(p.from, p.to)
+      && route.goals.some(g => sameCell(g, p.to)) && goal && !sameCell(p.to, goal)
+      && route.finalActors.some(g => sameCell(g, p.to))
+      && facts.actors.some(a => a.ink === p.ink && sameCell(a.cell, p.from)))
+    && facts.actors.some(a => a.ink === facts.actor && (facts.index > 0 || sameCell(a.cell, facts.from)));
+  if (route?.held?.before && route.held.after && (facts.index > 0 || continuation) && facts.select === undefined
       && sameStep && !facts.revision && !facts.contact && !facts.objectMove && !facts.reflection
       && !facts.unsupported && !facts.battery && !facts.experiment
       && route.future?.kind === 'destination' && !route.swap && !route.addedSupports.length && !route.movedLoads.length
-      && facts.actors.some(a => a.ink === facts.actor && sameCell(a.cell, route.held!.control))
+      && (continuation || facts.actors.some(a => a.ink === facts.actor && sameCell(a.cell, route.held!.control)))
       && end && !sameCell(facts.from, route.held.control) && !sameCell(end, route.held.control)
       && goal && facts.unoccupied.length === 1 && route.goals.some(p => sameCell(p, goal))
       && route.finalActors.some(p => sameCell(p, goal)) && route.remaining === facts.planned - facts.index

@@ -63,14 +63,20 @@ export function composeSubsetExperimentReturn(f: SubsetExperimentReturn): Clause
       tense: 'can', purpose: action('change', { object: noun('view') }) }));
   } else {
     const b = f.feedback!;
-    if (b.firstFrame !== null) clauses.push(action('respond', { subject: count('cell', b.firstGroup),
+    const timedSpread = b.response === 'GLOBAL' && b.matchesChosenGroup && !b.modelRefuted
+      && b.firstFrame !== null && b.lastFrame !== null && b.firstFrame < b.lastFrame;
+    const single = timedSpread && b.firstGroup === 1 && b.example[0] === f.point[0] && b.example[1] === f.point[1];
+    if (b.firstFrame !== null) clauses.push(action('respond', { subject: single
+      ? noun('cell', { modifier: 'selected', location: pixel(b.example) }) : count('cell', b.firstGroup),
       destination: { preposition: 'in', term: reference('frame', b.firstFrame) }, tense: 'past' }));
-    clauses.push(b.response === 'GLOBAL'
+    if (timedSpread) clauses.push(action('respond', { subject: count('cell', f.total, f.total),
+      destination: { preposition: 'by', term: reference('frame', b.lastFrame!) }, tense: 'past' }));
+    else clauses.push(b.response === 'GLOBAL'
       ? action('reach', { subject: noun('response'), origin: count('cell', b.firstGroup),
         object: count('cell', f.total, f.total),
         ...(b.lastFrame !== null ? { location: reference('frame', b.lastFrame) } : {}), tense: 'past' })
       : action('stay', { subject: noun('response'), destination: { preposition: 'within', term: count('cell', b.firstGroup, undefined, 'initial') }, tense: 'past' }));
-    clauses.push(action('contain', { subject: noun('group', { modifier: 'initial' }),
+    if (!single) clauses.push(action('contain', { subject: noun('group', { modifier: 'initial' }),
       object: noun('cell', { location: pixel(b.example) }) }));
     if (!b.matchesChosenGroup) clauses.push(action('match', { subject: noun('group', { modifier: 'initial' }),
       object: noun('group', { modifier: 'selected' }), negative: true, tense: 'past' }));
@@ -79,7 +85,12 @@ export function composeSubsetExperimentReturn(f: SubsetExperimentReturn): Clause
       clauses.push(action('keep', { subject: such('SIC'), object: count('candidate', f.candidatesBefore),
         destination: { preposition: 'for', term: noun('test', { article: 'a', modifier: 'new' }) } }));
     } else {
-      clauses.push(relate('if', action('remain', { subject: count('candidate', f.candidatesAfter, f.candidatesBefore),
+      if (timedSpread) clauses.push(relate('if', action('keep', { subject: such('SIC'),
+        object: count('candidate', f.candidatesAfter, f.candidatesBefore),
+        destination: { preposition: 'within', term: noun('group', { modifier: 'initial' }) } }),
+        action('trigger', { subject: noun('cell', { article: 'a', modifier: 'single' }),
+          object: noun('response', { article: 'a', modifier: 'board-wide' }) })));
+      else clauses.push(relate('if', action('remain', { subject: count('candidate', f.candidatesAfter, f.candidatesBefore),
         destination: { preposition: b.response === 'GLOBAL' ? 'within' : 'outside', term: noun('group', { modifier: 'initial' }) } }),
         action('produce', { subject: count('cell', 1), object: noun('response', { of: count('cell', f.total, f.total) }) })));
       if (b.onlyCandidate && f.completedLevel === null) clauses.push(action('test', { subject: such('SIC'),

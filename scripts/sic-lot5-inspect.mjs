@@ -56,6 +56,9 @@ const additional = JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/c
 for (const [game, actions] of Object.entries(additional)) {
   selected[game] = [...new Set([...(selected[game] ?? []), ...actions])].sort((a,b)=>a-b);
 }
+for (const [game, actions] of Object.entries(JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/campagne-3-actions.json')))) {
+  selected[game] = [...new Set([...(selected[game] ?? []), ...actions])].sort((a,b)=>a-b);
+}
 const docs=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/review-register.json'));
 const memory=new Map();
 const decisions='docs/diagnostics/sic-clarity-lot-5/reader-admissions.json';

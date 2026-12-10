@@ -35,7 +35,7 @@ const nouns = {
   terminal: 'terminal', timing: 'timing', delay: 'delay', launch: 'launch', profile: 'profile', tool: 'tool',
   material: 'material', worker: 'worker', activity: 'activity', delivery: 'delivery', reference: 'reference',
   surface: 'surface', mismatch: 'mismatch', fit: 'fit', partition: 'partition', neighbor: 'neighbor',
-  boardOrder: 'column-then-row order', rewrite: 'cell rewrite',
+  rowOrder: 'row-then-column order', boardOrder: 'column-then-row order', rewrite: 'cell rewrite',
   length: 'length', tube: 'tube', layer: 'layer', contribution: 'contribution', span: 'span',
   foundation: 'foundation', load: 'load', bearing: 'bearing', face: 'face', branch: 'branch', seed: 'seed',
   pole: 'pole', network: 'network', size: 'size', instruction: 'instruction', program: 'program',
@@ -129,6 +129,7 @@ const verbs = {
   differ: ['differ', 'differs', 'differed'], fill: ['fill', 'fills', 'filled'], fit: ['fit', 'fits', 'fit'],
   have: ['have', 'has', 'had'], minimize: ['minimize', 'minimizes', 'minimized'],
   predict: ['predict', 'predicts', 'predicted'], prevent: ['prevent', 'prevents', 'prevented'],
+  trigger: ['trigger', 'triggers', 'triggered'],
   produce: ['produce', 'produces', 'produced'], rotate: ['rotate', 'rotates', 'rotated'],
   satisfy: ['satisfy', 'satisfies', 'satisfied'], supply: ['supply', 'supplies', 'supplied'],
   preserve: ['preserve', 'preserves', 'preserved'], reduce: ['reduce', 'reduces', 'reduced'],
@@ -175,7 +176,7 @@ const nounPlurals: Partial<Record<keyof typeof nouns, string>> = {
 const pluralNoun = (head: keyof typeof nouns) => nounPlurals[head] ?? nouns[head] + 's';
 
 type Noun = keyof typeof nouns;
-type Modifier = 'last untested' | 'post-click' | 'same-sized' | 'ready' | 'cooling' | 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower right' | 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'marked' | 'matching' | 'movable'
+type Modifier = 'single' | 'board-wide' | 'first untested' | 'last untested' | 'post-click' | 'same-sized' | 'ready' | 'cooling' | 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower right' | 'active' | 'adjacent' | 'brightest' | 'closed' | 'expected' | 'marked' | 'matching' | 'movable'
   | 'nearby' | 'open' | 'paired' | 'planned' | 'repeated' | 'reserved' | 'selected' | 'visible' | 'highlighted'
   | 'both' | 'all' | 'upper-right' | 'verified' | 'earlier' | 'lost' | 'preparatory' | 'new' | 'unmeasured' | 'first' | 'projected'
   | 'available' | 'compatible' | 'connected' | 'distinctive' | 'empty' | 'filled' | 'fitted' | 'intermediate'

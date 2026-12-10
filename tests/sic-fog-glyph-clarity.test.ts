@@ -34,7 +34,8 @@ test('the next move approaches a projected station, leaving the contact conditio
   const why = renderSentence(reason.clause);
   assert.match(why, /2 contacts would align .* if the station repeats the observed turn/);
   assert.match(why, /approach the predicted position of the moving station at pixel \(8, 6\)/);
-  assert.match(why, /7 moves.*5 remaining moves.*refill at pixel \(4, 2\)/);
+  assert.match(renderSentence(reason.expected), /gauge shows 4 remaining moves/);
+  assert.match(why, /7 moves.*5 remaining moves.*needs the refill at pixel \(4, 2\)/);
   assert.match(renderSentence(reason.expected), /pixel \(3, 1\).*stays unchanged/);
   assert.doesNotMatch(renderSentence(reason.expected), /rotate|contact/);
   assert.equal(captureChoiceRationale({ ...raw, evidence: [...raw.evidence, ref(10)] }, now), undefined);
@@ -131,7 +132,7 @@ test('a recorded crossing needs its original witness and a new, unambiguous entr
     entry: [2, 0], to: [4, 0], distance: 3, target: [5, 1] };
   const plan = fogGlyphChoice(state, route, [ref(9)], false);
   assert.match(renderSentence(plan.clause), /earlier transfer.*from pixel \(3, 1\) to pixel \(5, 1\).*entry at pixel \(3, 1\)/);
-  assert.match(renderSentence(plan.expected!), /reaches pixel \(5, 1\)/);
+  assert.match(renderSentence(plan.expected!), /entry at pixel \(3, 1\) first.*reaches pixel \(5, 1\)/);
   const read = (x: number, units: number) => {
     const rows = board(x, 2, units);
     rows[2][0] = 0;
@@ -171,7 +172,7 @@ test('a refill on the current step needs a live tile and an actual rise in the r
     return rows;
   };
   const before = read(1, 1);
-  assert.match(renderSentence(observedFogGlyphReturn(choice, { before, after: read(2, 3) })!), /1 move to 3 moves/);
+  assert.match(renderSentence(observedFogGlyphReturn(choice, { before, after: read(2, 3) })!), /reserve increased from 1 move to 3 moves/);
   assert.equal(observedFogGlyphReturn(choice, { before, after: read(2, 1) }), undefined);
   assert.notEqual(fogGlyphChoice({ ...state, spent: ['2,0'] }, route, [ref(9)], false).criterion, plan.criterion);
 });

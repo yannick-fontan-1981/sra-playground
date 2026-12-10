@@ -106,6 +106,27 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
           action('change', { subject: noun('region', { article: 'a', modifier: 'remote' }) }))) }))
       : sentences(equal, tiebreak);
   }
+  // A direction with no local target is a fresh control test. Compare the two
+  // recorded alternatives only, even when additional directions are available.
+  const keys = [choice.probe, ...choice.nearestAlternatives.map(a => a.action)];
+  if (depth === 0 && target && !target.shape && !target.box && alternate
+      && choice.otherInputs === 3 && new Set(keys).size === 4 && keys.every(key => /^ACTION[1-4]$/.test(key))
+      && choice.witnessedReturns === 0 && (choice.criterion === 'encounter_order' || choice.criterion === 'fewer_returns')) {
+    const movement = action('move', { subject: probe, object: noun('shape', { article: 'a', modifier: 'visible' }) });
+    const compare = choice.criterion === 'fewer_returns'
+      ? relate('but', action('have', { subject: alternate, object: count('test', choice.alternativeReturns, undefined, 'recorded') }),
+        action('have', { subject: probe, object: noun('test', { article: 'no', modifier: 'recorded' }),
+          destination: { preposition: 'in', term: noun('comparison', { article: 'this' }) } }), 'comma')
+      : rank;
+    return choiceRationale(criterion, sentences(compare, action('test', { object: probe,
+      purpose: check(action('move', { subject: such('it'), object: noun('shape', { article: 'a', modifier: 'visible' }) })) })),
+      { comparison: choice, depth, target, peer: peer ?? null, previousChange: change ?? null },
+      [...evidence, ...(choice.evidence ?? []), ...(change ? [change.evidence] : [])],
+      { goal, expected: sentences(check(relate('or', movement, action('change', { subject: probe,
+          object: noun('appearance', { of: noun('shape', { article:'a' }) }) }))),
+        action('compare', { object: noun('animation'), destination: { preposition: 'with', term: noun('board', { modifier: 'settled' }) } }),
+        check(action('change', { subject: noun('command', { plural: true, modifier: 'available' }) }))) });
+  }
   const expected = depth === 0 ? sentences(
     ...(mixed && rectangle?.inks && target?.shape ? [action('have', {
       subject: count('shape', rectangle.peers.length+1, undefined,'same-sized'),

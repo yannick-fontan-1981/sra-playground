@@ -53,8 +53,14 @@ export function observedProbe(choice: CapturedChoiceRationale, facts: Record<str
       || !Array.isArray(detected) || detected.length > 1 || !detected.every(p => pair(p) && p.value === initial.value && p.size === initial.size)) return;
     const match = detected.length === 1 ? matchCoupledPair(initial, detected[0]!) : null;
     const reported = facts.match as typeof match;
-    if (!match) return reported === null ? action('confirm', { subject: noun('return'), object: noun('correspondence', {
-      article: 'a', modifier: 'unique', of: count('piece', initial.boxes.length) }), negative: true, tense: 'past' }) : undefined;
+    if (!match) {
+      if (reported !== null) return;
+      const pieces = initial.boxes.map(([t,l]) => noun('piece', { location: pixel([l,t]) }));
+      return sentences(action('confirm', { subject: noun('return'), object: noun('correspondence', {
+        article: 'a', modifier: 'unique' }), negative: true, tense: 'past' }),
+        action('remain', { subject: noun('movement', { of: { kind: 'pair', left: pieces[0]!, right: pieces[1]! } }),
+          state: 'unknown' }));
+    }
     if (!reported || !same(match.boxes, reported.boxes) || !same(match.deltas, reported.deltas)) return;
     return sentences(...initial.boxes.map(([t,l], i) => {
       const subject = noun('piece', { location: pixel([l,t]) }), [y,x] = match.boxes[i]!;

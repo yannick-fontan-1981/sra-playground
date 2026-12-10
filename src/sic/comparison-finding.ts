@@ -1,0 +1,62 @@
+import type { NativeRows } from '../logos-engine/v6-native-types.ts';
+import type { CapturedChoiceRationale } from './choice-rationale.ts';
+import type { DirectionalReturn } from './directional-return.ts';
+import { observeFinalInputReaction } from './completion-evidence.ts';
+import { action, color, count, input, noun, reference, sentences, site, such, type Clause } from './reasoning-english.ts';
+
+/** Only the current return can distinguish two trials or establish a visible change. */
+export function comparisonFinding(receipt: DirectionalReturn, choice: CapturedChoiceRationale, won: boolean,
+  boards?: { before: NativeRows; after: NativeRows; frames?: readonly NativeRows[] }): Clause | undefined {
+  const key = choice.criterion;
+  if (key !== 'prepared.comparison_control' && key !== 'cavity-access.measured-stop-or-contrasting-control.v1') return;
+  const check = receipt.nativeCheck, data = check?.observationFacts, captured = choice.capturedAt;
+  if (!check?.observationRef || !captured?.observationRef || check.observationRef === captured.observationRef
+    || captured.sequence !== receipt.sequence - 1 || captured.level !== receipt.fromLevel || receipt.restart || receipt.gameOver) return;
+  const command = 'ACTION' + receipt.command, facts = choice.facts;
+  const bound = data && data.beforeRef === captured.observationRef && data.afterRef === check.observationRef;
+  if (key === 'prepared.comparison_control') {
+    if (!bound || won || data.schema !== 'sic.preparation-contrast.v1' || data.outcome !== 'differential'
+      || check.family !== 'sic_test_prepared_effects' || check.experimentVerdict !== 'supported'
+      || facts.phase !== 'control' || facts.b !== command || command !== data.probe || facts.a !== data.preparation
+      || typeof facts.a !== 'string' || !/^ACTION[1-5]$/.test(facts.a) || !/^ACTION[1-5]$/.test(command)
+      || facts.a === command) return;
+    const first = input(Number(facts.a.slice(6))), second = input(receipt.command);
+    return action('differ', { subject: noun('effect', { of: second }), tense: 'past',
+      object: noun('effect', { modifier: 'recorded', of: second }), destination: { preposition: 'after', term: first } });
+  }
+  if (!boards?.before.length || !boards.before[0]?.length || check.family !== 'sic_cavity_access'
+    || facts.command !== command || facts.strategy !== 'compare_access_to_slot') return;
+  const { before, after, frames } = boards;
+  if (won) {
+    if (!frames?.length || receipt.toLevel === receipt.fromLevel) return;
+    const reaction = observeFinalInputReaction(before, frames, { settledNext: after });
+    if (!reaction || !('exchange' in reaction) || !Array.isArray(reaction.exchange)) return;
+    const frame = reference('frame', reaction.resolutionCompletion.frameIndex + 1);
+    return sentences(...reaction.exchange.map(({ from, to, size }) => action('become', {
+      subject: { ...count('pixel', size), ink: from }, object: color(to), tense: 'past',
+      destination: { preposition: 'in', term: frame } })),
+      action('complete', { subject: such('SIC'), object: reference('level', receipt.fromLevel), tense: 'past' }),
+      action('remain', { subject: noun('winningCondition'), state: 'unknown' }));
+  }
+  if (!bound || data.schema !== 'sic.opening-comparison.v1' || data.command !== command || data.repeated !== true
+    || data.sameBoard !== false || check.experimentVerdict !== 'undecided' || receipt.fromLevel !== receipt.toLevel) return;
+  const openings = facts.openings;
+  if (!Array.isArray(openings) || !openings.length || openings.length !== facts.slots
+    || before.length !== after.length || before.some((row, y) => row.length !== after[y]?.length)) return;
+  const changed = [];
+  for (const box of openings) {
+    if (!Array.isArray(box) || box.length !== 4 || !box.every(Number.isSafeInteger)) return;
+    const [l,t,r,b] = box;
+    if (l < 0 || t < 0 || l > r || t > b || b >= before.length || r >= before[0]!.length) return;
+    if (before.slice(t, b + 1).some((row, y) => row.slice(l, r + 1).some((v, x) => v !== after[t+y]![l+x]))) changed.push(box);
+  }
+  if (!changed.length || changed.length === openings.length) return;
+  const [l,t,r,b] = changed[0]!;
+  return sentences(action('change', { subject: count('opening', changed.length, undefined, 'candidate'),
+      object: noun('appearance', { article:changed.length === 1 ? 'its' : 'their' }), tense: 'past' }),
+    action('include', { subject: noun('change', { plural:true }), tense:'past',
+      object: noun('opening', { location: site((l+r)/2+1,(t+b)/2+1,'pixel') }) }),
+    action('stay', { subject: count('opening', openings.length - changed.length, undefined, 'candidate'), state:'unchanged', tense:'past' }),
+    action('match', { subject: noun('board', { modifier:'settled' }), object: noun('arrangement', { modifier:'earlier', article:'a' }), tense:'past' }),
+    action('remain', { subject: noun('entry', { of: noun('piece', { article:'a' }) }), state:'unconfirmed' }));
+}

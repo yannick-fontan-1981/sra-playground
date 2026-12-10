@@ -1,4 +1,5 @@
 import { explainWorkshopChoice, workshopTimeline } from './observed-service-or-view.ts';
+import { panelSettingChoice } from './panel-service-clarity.ts';
 import { panelMatchingChoice } from './choice-visual-rationales.ts';
 import { measurePanelService, panelServiceProjection, remotePanelServiceChoices, type PanelLattice, type RemotePanelServiceChoice } from '../logos-engine/v6-panel-service-observation.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
@@ -404,7 +405,7 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
           : outputs.length ? 'Compare the selected material in each returned panel with the output its setting displays.'
           : 'Check the returned material and room marker in each panel against the prepared settings.',
       };
-      const choice = panelMatchingChoice({ mode: chain ? 'chain' : transfers ? 'transfer' : 'local', editing: !!point,
+      const baseChoice = panelMatchingChoice({ mode: chain ? 'chain' : transfers ? 'transfer' : 'local', editing: !!point,
         pause: false, job: editedTask ? editedTask.parameter ? 'move' : editedTask.next ? 'rewrite' : 'burn'
           : localService?.kind === 'displayed_rewrite' || outputs.length ? 'rewrite' : 'burn',
         material: editedTask?.panel.material ?? destination?.material ?? proposed?.panel.material ?? null,
@@ -415,6 +416,16 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
           transfer: !!task.parameter, next: task.next ?? null })) : transfers ? transfers.map(item => ({ material: item.panel.material,
           room: item.roomMarker, receiver: item.receiverSite })) : choices.map(({ panel, service }) => ({ material: panel.material,
           kind: service?.kind ?? null, input: service?.input ?? null, output: service?.output ?? null })) }, evidence);
+      const choice = point && destination ? panelSettingChoice(baseChoice, { kind: 'destination', point, ...destination })
+        : point && proposed && localService && proposed.panel.material !== null
+          ? panelSettingChoice(baseChoice, { kind: 'local', point, panel: scene.panels.indexOf(proposed.panel) + 1,
+            material: proposed.panel.material, room: proposed.panel.room_marker, activity: localService.observed_site,
+            output: localService.output })
+        : point && chain?.edit && editedTask && editedTask.panel.material !== null
+          ? panelSettingChoice(baseChoice, { kind: 'chain', point, panel: scene.panels.indexOf(editedTask.panel) + 1,
+            material: editedTask.panel.material, room: editedTask.panel.room_marker, next: editedTask.next,
+            transfer: !!editedTask.parameter, parameter: !!chain.edit.parameter })
+        : baseChoice;
       const parent = 'G_official_completion';
       const objective = { kind: 'apply_matching_material_activities', scope: ref.split(':revision:', 1)[0]!,
         subjects: ['current_materials', 'displayed_receivers'],

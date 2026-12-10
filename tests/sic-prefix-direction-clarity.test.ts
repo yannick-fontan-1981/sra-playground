@@ -33,3 +33,18 @@ test('a route snapshot does not prove the original control is still occupied', (
   assert.notEqual(actorChoiceRationale(f,[])?.criterion,r.criterion);
   assert.notEqual(actorChoiceRationale({...f,to:[4,1]},['up'])?.criterion,r.criterion);
 });
+
+test('a new prefix follows a measured route only with its stationary partner on the other goal', () => {
+  const f: ActorChoiceFacts = { kind:'route', command:'ACTION1', actor:4, index:0, planned:5,
+    actors:[{ink:4,cell:[3,1]},{ink:6,cell:[5,5]}], from:[3,1], to:[3,0], goals:[[7,0],[5,5]], unoccupied:[[7,0]],
+    directions:[{action:'ACTION1',axis:[0,-1], evidence:'up'}],role:{moved:true,contact:false,capacity:0},
+    relayStep:{pieces:[{ink:4,from:[3,1],to:[3,0]},{ink:6,from:[5,5],to:[5,5]}]},
+    relay:{held:{control:[0,1],before:true,after:true},future:{kind:'destination',at:[7,0],remaining:5},
+      goals:[[7,0],[5,5]],finalActors:[[7,0],[5,5]],remaining:5,addedSupports:[],movedLoads:[]} };
+  const c=actorChoiceRationale(f,['up'])!;
+  assert.equal(c.criterion,'actors.follow_required_route');
+  assert.match(renderSentence(c.expected!), /stays at row 6, column 6/);
+  assert.doesNotMatch(renderSentence(c.clause), /occupied|control/);
+  assert.notEqual(actorChoiceRationale({...f, actors:f.actors.slice(0,1)},['up'])?.criterion,c.criterion);
+  assert.notEqual(actorChoiceRationale(f,[])?.criterion,c.criterion);
+});

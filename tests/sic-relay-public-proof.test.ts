@@ -180,3 +180,44 @@ test('A revised crossing identifies the returning holder only with a bound contr
   assert.deepEqual(withActorRouteExpectation(choice, { ...forecast, fields:[] })?.clause, choice.clause);
   assert.deepEqual(withActorRouteExpectation({ ...choice, evidence:[afterRef] }, forecast)?.clause, choice.clause);
 });
+
+test('A retry separates the verified landing from one unmodeled change and the next passage forecast', () => {
+  const choice = { ...choose, criterion:'actors.follow_required_route', expected:undefined,
+    facts:{ kind:'prepare_reserved_loads_and_hold_crossing', command:'ACTION4', actor:8, from:a, to:c,
+      revision:{ kind:'refuted_effect', evidence:[beforeRef] } } };
+  const spot: ActorCell = [1,1], support: ActorCell = [2,1];
+  const forecast = { kind:'pose', guard:'relay_pose', actors:pieces,
+    fields:[{ kind:'platform', at:support, control:c, before:false, after:true, heldBefore:false, heldAfter:true }],
+    groups:[{ kind:'load', before:[[0,1]], after:[[0,1]] }] } as const;
+  const retry = { ...withActorRouteExpectation(choice, forecast)!, capturedAt:captured.capturedAt };
+  const pad = (top:number[][]) => [...structuredClone(top), ...Array.from({length:3}, () => Array(9).fill(7))];
+  const before = pad(start), pose = pad(landed);
+  pose[0]![4] = 2;
+  pose[0]![7] = 0;
+  const extra = structuredClone(pose);
+  extra[3]![3] = 6;
+  const after = structuredClone(extra);
+  after[3]![6] = 5;
+  const sequence = { before, after, frames:[pose, extra, after] };
+  const raw = measureRelayReturn(retry, grid, beforeRef, afterRef, sequence, false);
+  assert.ok(raw);
+  const check = { ...receipt, command:4, clickPosition:undefined,
+    nativeCheck:{ ...receipt.nativeCheck!, observationFacts:raw, matched:false, reason:'actor_outcome_contradicted' } };
+  const result = actorRelayFinding(retry, check, false, sequence);
+  assert.ok(result);
+  assert.match(renderSentence(result), /Frame 1.*did not predict a change at row 2, column 2.*Frame 2.*Frame 3/);
+  assert.doesNotMatch(renderSentence(result), /passage/);
+  assert.equal(actorRelayFinding({ ...retry, evidence:[] }, check, false, sequence),undefined);
+  assert.equal(actorRelayFinding(retry, check, false, { ...sequence, frames:[pose,after,after] }),undefined);
+  const matched = { ...check, nativeCheck:{ ...check.nativeCheck, matched:true, reason:'actor_outcome_observed' } };
+  assert.match(renderSentence(actorRelayFinding(retry, matched, false, sequence)!), /Frame 1.*moved.*row 1, column 3/);
+  assert.equal(actorRelayFinding(retry, matched, false, { ...sequence, after:before }),undefined);
+  const release = actorChoiceRationale({ ...facts, command:'ACTION4', select:undefined, to:c, reflection:undefined,
+    relay:{ ...facts.relay!, goals:[[3,1]], held:{ control:a, before:true, after:false }, future:undefined },
+    relayStep:{ pieces, remaining:{ moves:2, goal:[3,1] } } }, [beforeRef])!;
+  const fields = [{ kind:'platform', at:support, control:a, before:true, after:false, heldBefore:true, heldAfter:false },
+    { kind:'passage', at:spot, control:a, before:false, after:true, heldBefore:true, heldAfter:false }] as const;
+  const next = withActorRouteExpectation(release, { ...forecast, fields })!;
+  assert.match(renderSentence(next.clause),/model predicts.*passage at row 2, column 2 opens.*2 remaining moves/);
+  assert.deepEqual(withActorRouteExpectation(release,{ ...forecast, fields:fields.slice(0,1) })?.clause, release.clause);
+});

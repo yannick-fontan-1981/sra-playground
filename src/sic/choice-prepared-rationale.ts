@@ -350,6 +350,15 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
   if (first && second && ['control','prepare','probe','confirmControl','confirmA','confirmB','reuseA','reuseB'].includes(phase)) {
     const control = phase === 'control' || phase === 'confirmControl', prep = ['prepare','confirmA','reuseA'].includes(phase);
     const repeat = phase.startsWith('confirm') || phase.startsWith('reuse');
+    if (phase === 'control' && a !== b) {
+      const test = check(action('change', { subject: first, object: noun('effect', { of: second }) }));
+      return emit('comparison_' + phase, action('measure', { object: noun('effect', { of: second }),
+        destination: { preposition: 'without', term: first }, purpose: test }),
+        { expected: experiment.expected ?? null, prepEffect: experiment.prepEffect ?? null },
+        action('compare', { object: noun('effect', { of: second }) }), evidence,
+        check(relate('or', action('move', { subject: second, object: noun('piece', { article: 'a' }) }),
+          action('change', { subject: second, object: noun('mark', { article: 'a' }) }))));
+    }
     const clause = control ? action('require', { subject: noun('comparison', { of: noun('effect', { of: second }) }),
       object: noun(repeat ? 'return' : 'measurement', { modifier: repeat ? 'repeated' : 'initial' }),
       destination: { preposition: 'without', term: first } })

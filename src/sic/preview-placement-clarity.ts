@@ -104,8 +104,11 @@ export function previewPlacementClarityChoice(f:PreviewPlacementClarityFacts,evi
       why.push(action('fill',{subject:noun('placement',{modifier:'projected'}),object:assigned(f)}));
       if(f.remainingPieces)why.push(action('require',{subject:noun('plan'),object:count('placement',f.remainingPieces,undefined,'remaining')}));
       else why.push(action('fill',{subject:noun('placement',{modifier:'projected'}),object:noun('region',{modifier:'last',of:noun('frame')})}));
-    }else why.push(action('require',{subject:noun('route'),object:count('inputValue',f.stepsLeft,undefined,'remaining')}));
-    why.push(action('use',{subject:noun('route',{modifier:'shortest'}),object:noun('control',{modifier:'measured',of:command(f)})}));
+      why.push(action('use',{subject:noun('route',{modifier:'shortest'}),object:noun('control',{modifier:'measured',of:command(f)})}));
+    }else{
+      why.push(action('lead',{subject:noun('route',{modifier:'shortest'}),destination:{preposition:'to',term:assigned(f)}}));
+      why.push(action('remain',{subject:count('inputValue',f.stepsLeft),destination:{preposition:'after',term:command(f)}}));
+    }
     if(!transformed(f))expected.push(check(action('appear',{subject:noun('outline',{modifier:'selected'}),destination:{preposition:'at',term:at(f,predicted)}})));
     expected.push(check(action('match',{subject:noun('shape',{of:noun('outline',{modifier:'returned'})}),object:noun('shape',{modifier:'projected'})})));
     if(f.predictedFits)expected.push(check(action('fill',{subject:noun('outline',{modifier:'selected'}),object:assigned(f)})));

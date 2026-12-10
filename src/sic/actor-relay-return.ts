@@ -17,14 +17,24 @@ const cell = (p: unknown): p is NativePoint => Array.isArray(p) && p.length === 
  * pre-transition board witness, never the board of the next level. */
 export function measureRelayReturn(choice: ChoiceRationale | undefined, grid: Grid | undefined,
   beforeRef: string, afterRef: string, boards: Boards, won: boolean, completion?: number | null) {
-  if (!choice?.criterion.startsWith('actors.relay_') || !grid || !beforeRef || !afterRef || beforeRef === afterRef
+  const route = choice?.criterion === 'actors.follow_required_route' && !won
+    && choice.facts.select === undefined && /^ACTION[1-4]$/.test(String(choice.facts.command));
+  if (!choice || (!route && !choice.criterion.startsWith('actors.relay_')) || !grid || !beforeRef || !afterRef || beforeRef === afterRef
     || !boards.frames?.length || won && !natural(completion)) return;
   const { pitch, phase, mask, floor } = grid;
   if (!natural(pitch) || !pitch || pitch > boards.before.length || !cell(phase) || !natural(floor)
     || !Array.isArray(mask) || mask.length < 3 || new Set(mask).size !== mask.length || !mask.every(i => natural(i) && i < pitch * pitch)) return;
   const f = choice.facts as unknown as ActorChoiceFacts, selecting = f.select !== undefined;
   if (selecting !== (choice.criterion === 'actors.relay_selection')) return;
-  const pieces = f.relayStep?.pieces;
+  // These are candidates only. The image test below independently checks
+  // every body, the selection mark, the vacated square and the final board.
+  const forecast = choice.facts.forecast as ActorRouteForecast | undefined;
+  const pieces = f.relayStep?.pieces ?? (route && forecast?.kind === 'pose'
+    && forecast.guard === 'relay_pose' && !forecast.selection ? forecast.actors : undefined);
+  if (route && (!cell(f.from) || !cell(f.to) || !Array.isArray(pieces) || pieces.length !== 2
+    || !pieces.some(p => p?.ink === f.actor && cell(p.from) && cell(p.to)
+      && same(p.from, f.from) && same(p.to, f.to!) && !same(p.from, p.to))
+    || pieces.some(p => p?.ink !== f.actor && (!cell(p?.from) || !cell(p?.to) || !same(p.from, p.to))))) return;
   if (!Array.isArray(pieces) || !pieces.length || pieces.some(p => !p || !cell(p.from) || !cell(p.to) || !natural(p.ink))
     || new Set(pieces.map(p => p.ink)).size !== pieces.length || new Set(pieces.map(p => String(p.from))).size !== pieces.length
     || !pieces.some(p => p.ink === f.actor) || selecting && (!pieces.some(p => p.ink === f.select) || f.actor === f.select || won)) return;
@@ -66,15 +76,19 @@ export function measureRelayReturn(choice: ChoiceRationale | undefined, grid: Gr
  * the state of a support from a colour change. */
 function releaseMismatch(choice: CapturedChoiceRationale, boards: Boards, proof: NonNullable<ReturnType<typeof measureRelayReturn>>) {
   const forecast = choice.facts.forecast as ActorRouteForecast | undefined;
-  if (choice.criterion !== 'actors.relay_release' || forecast?.kind !== 'pose' || forecast.guard !== 'relay_pose'
+  const revision = (choice.facts as unknown as ActorChoiceFacts).revision;
+  const retry = choice.criterion === 'actors.follow_required_route' && revision?.kind === 'refuted_effect'
+    && revision.evidence?.length && revision.evidence.every(ref => choice.evidence.includes(ref));
+  if ((!retry && choice.criterion !== 'actors.relay_release') || forecast?.kind !== 'pose' || forecast.guard !== 'relay_pose'
     || !boards.frames || !Array.isArray(forecast.fields) || !Array.isArray(forecast.groups)
     || !Array.isArray(forecast.actors) || forecast.actors.length !== proof.positions.length
     || !proof.positions.every(p => forecast.actors.some(q => p.ink === q?.ink && cell(q.from) && cell(q.to)
       && same(p.from, q.from) && same(p.to, q.to)))) return;
   const moving = proof.positions.find(p => p.ink === choice.facts.actor);
   if (!moving || same(moving.from, moving.to)) return;
-  const supports: NativePoint[] = forecast.fields.filter(f => f?.kind === 'platform' && f.before === true && f.after === false
-    && f.heldBefore === true && f.heldAfter === false && cell(f.control) && same(f.control, moving.from)).map(f => f.at);
+  const supports: NativePoint[] = forecast.fields.filter(f => f?.kind === 'platform' && cell(f.control)
+    && (retry ? f.before === false && f.after === true && f.heldBefore === false && f.heldAfter === true && same(f.control, moving.to)
+      : f.before === true && f.after === false && f.heldBefore === true && f.heldAfter === false && same(f.control, moving.from))).map(f => f.at);
   const loads = forecast.groups.find(g => g?.kind === 'load');
   if (!supports.length || !loads || !Array.isArray(loads.before) || !Array.isArray(loads.after)
     || !loads.before.every(cell) || !loads.after.every(cell) || !supports.every(cell)
@@ -95,14 +109,33 @@ function releaseMismatch(choice: CapturedChoiceRationale, boards: Boards, proof:
     if (first <= proof.index || path.at(-1) !== after || path.slice(first).some(v => !v || v === before)) return;
     return first;
   };
-  const sites = loads.before.filter((p: NativePoint) => loads.after.some((q: NativePoint) => same(p, q)) && change(p) !== undefined
+  // A second refusal may concern a location absent from this forecast.
+  // Require exactly one unexplained changed tile, with no other motion or
+  // forecast changes. Its function is still unknown at this point.
+  const outside: NativePoint[] = [];
+  if (retry) {
+    if (forecast.fields.some(f => !f || !cell(f.at) || (f.before !== f.after && !supports.some(p => same(p, f.at))))
+      || forecast.groups.some(g => !g || !Array.isArray(g.before) || !Array.isArray(g.after)
+        || !g.before.every(cell) || !g.after.every(cell) || g.before.length !== g.after.length
+        || g.before.some((p: NativePoint) => !g.after.some((q: NativePoint) => same(p,q))))) return;
+    for (let y = 0; y < boards.before.length; y++) for (let x = 0; x < boards.before[y]!.length; x++) {
+      if (boards.before[y]![x] === boards.after[y]?.[x]) continue;
+      const p: NativePoint = [Math.floor((x - phase[0]) / pitch), Math.floor((y - phase[1]) / pitch)];
+      if (proof.positions.some(q => same(q.from, p) || same(q.to, p)) || supports.some(q => same(p,q))) continue;
+      if (!cell(p) || forecast.fields.some(f => same(p, f.at)) || forecast.groups.some(g => g.before.some((q: NativePoint) => same(p,q)))) return;
+      if (!outside.length) outside.push(p);
+      else if (!same(outside[0]!, p)) return;
+    }
+  }
+  const sites = retry ? outside.filter(p => change(p) !== undefined) : loads.before.filter((p: NativePoint) => loads.after.some((q: NativePoint) => same(p, q)) && change(p) !== undefined
     && !forecast.fields.some(f => f && cell(f.at) && same(f.at, p)));
   if (sites.length !== 1) return;
   const spot = sites[0]!, extra = change(spot)!, start = change(supports[0]!);
   if (start === undefined || start <= extra || !supports.every(p => change(p) === start)) return;
   const locations = supports.map(point).reduce((left, right) => pair(left, right));
   return [
-    action('expect', { subject: such('SIC'), object: noun('object', { article: 'a', modifier: 'stationary', location: point(spot) }), tense: 'past' }),
+    retry ? action('predict', { subject: noun('model'), object: noun('change', { article: 'a', location: point(spot) }), negative: true, tense: 'past' })
+      : action('expect', { subject: such('SIC'), object: noun('object', { article: 'a', modifier: 'stationary', location: point(spot) }), tense: 'past' }),
     action('show', { subject: reference('frame', extra + 1), content: action('change', { subject: noun('cell', { location: point(spot) }), tense: 'past' }) }),
     action('show', { subject: reference('frame', start + 1), content: action('change', { subject: count('support', supports.length, supports.length, 'temporary'),
       location: locations, tense: 'past' }) }),

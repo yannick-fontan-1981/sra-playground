@@ -110,7 +110,17 @@ export function scopeChoiceRationale(f: ScopeChoiceFacts, evidence: readonly str
     if (!f.posterior) clauses.push(action('keep', { subject: noun('hypothesis', { modifier: 'current' }), object: count('answerCell', remaining) }));
     if (f.basis === 'first_candidate') {
       clauses.push(noKnownSplit);
-      clauses.push(relate('so', action('rank', { subject: cell, state: 'first',
+      // Describe the selector's actual order. Some producers enumerate a different order.
+      const byRow = f.compared.length > 1 && f.compared.every(({ point: [x,y], mode }, i, options) => {
+        if (mode !== 'candidate') return false;
+        if (!i) return x === chosen.point[0] && y === chosen.point[1];
+        const [px,py] = options[i-1]!.point;
+        return y > py || (y === py && x > px);
+      });
+      if (byRow) clauses.push(action('test', { subject: such('SIC'),
+        object: noun('cell', { modifier: 'first untested', location: site(chosen.point[0] + 1, chosen.point[1] + 1, 'pixel') }),
+        destination: { preposition: 'in', term: noun('rowOrder') } }));
+      else clauses.push(relate('so', action('rank', { subject: cell, state: 'first',
         destination: { preposition: 'in', term: noun('testOrder', { modifier: 'current' }) } }),
         action('test', { subject: such('SIC'), object: noun('cell', { modifier: 'selected' }) })));
     } else clauses.push(action('test', { subject: such('SIC'), object: cell, purpose: action('confirm', { object: noun('answerCell', { modifier: 'remaining' }) }) }));

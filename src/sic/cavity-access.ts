@@ -763,6 +763,8 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
         const observed = [movement?.reviewEvidence, openings?.reviewEvidence, repeatEvidence, limitation].filter(Boolean).join(' ');
         const animation = movement?.resolutionAnimation ?? openings?.resolutionAnimation;
         return { events, ...(animation ? { resolutionAnimation: animation } : {}),
+          ...(!movement && openings ? { resolutionObservation: { schema: 'sic.opening-comparison.v1',
+            beforeRef: before.observation_ref, afterRef: after.observation_ref, command: command.action_ref, repeated, sameBoard } } : {}),
           reviewEvidence: observed, resolutionFinding: { verdict: 'undecided', observed } };
       }
       if (withinScene && proposal.measuresDirection) {

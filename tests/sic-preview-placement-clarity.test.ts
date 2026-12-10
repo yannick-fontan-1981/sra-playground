@@ -285,3 +285,12 @@ test('a measured rotation retains its direction and stable anchor, while a repea
   assert.match(renderSentence(composePreviewPlacementReturn(r)),/anchor of the outline stayed in place/);
   assert.match(renderSentence(previewPlacementClarityChoice(f,[beforeRef]).clause),/tested Space with the different arrangement/);
 });
+
+test('a predicted intermediate anchor and the assigned space have distinct addresses', () => {
+  const f=facts();
+  const step=previewPlacementClarityChoice({...f, predictedFits:false, stepsLeft:1,
+    assignedPose:{...f.assignedPose,anchor:[3,0]}},[beforeRef]);
+  const text=renderSentence(step.clause);
+  assert.match(text,/reaches pixel .*shortest route leads to the assigned space at pixel .*1 input remains after Up/);
+  assert.doesNotMatch(text,/fills the assigned/);
+});

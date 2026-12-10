@@ -34,8 +34,8 @@ test('global feedback retains animation order and the only remaining test locati
       firstFrame: 2, lastFrame: 8, onlyCandidate: [10, 11] } };
   const text = renderSentence(composeSubsetExperimentReturn(f));
   assert.match(text, /1 cell responded in frame 2/);
-  assert.match(text, /response reached all 8 cells from 1 cell at frame 8/);
-  assert.match(text, /1 of 8 candidates remains within.*if/);
+  assert.match(text, /All 8 cells responded by frame 8/);
+  assert.match(text, /keeps 1 of 8 candidates within.*if/);
   assert.match(text, /can test.*pixel \(11, 12\)/);
   const won = renderSentence(composeSubsetExperimentReturn({ ...f, completedLevel: 1 }));
   assert.match(won, /completed level 1/);
@@ -57,4 +57,25 @@ test('foreign return anchors and impossible counts cannot supply an observation'
   assert.equal(readSubsetExperimentReturn({ ...f, candidatesAfter: 9 }, before, after), undefined);
   assert.equal(readSubsetExperimentReturn({ ...f, feedback: { ...f.feedback!, firstGroup: 0 } }, before, after), undefined);
   assert.equal(readSubsetExperimentReturn(f, before, after), f);
+});
+
+import { scopeChoiceRationale, type ScopeOptionFacts } from '../src/sic/choice-scope-rationale.ts';
+test('test order is read from the eligible cells, never inferred from one address', () => {
+  const option = (x:number,y:number):ScopeOptionFacts => ({
+    point:[x,y], group:[x], inside:1, outside:1, worstRemaining:1, mode:'candidate'
+  });
+  const explain = (compared:ScopeOptionFacts[]) => renderSentence(scopeChoiceRationale({
+    basis:'first_candidate', objective:'find_global_response_member', hypothesis:'one_member_causes_global_response',
+    selected:compared[0]!, compared, possible:[0,1], focus:[0,1], totalSites:8, knownSplits:0
+  }, [before])!.clause);
+  assert.match(explain([option(1,0),option(0,1)]),/first untested cell at pixel \(2, 1\).*row-then-column order/);
+  assert.doesNotMatch(explain([option(0,1),option(1,0)]),/row-then-column/);
+  assert.doesNotMatch(explain([option(1,0)]),/row-then-column/);
+});
+test('only matching feedback at the submitted point identifies the selected cell', () => {
+  const f: SubsetExperimentReturn = { ...feedback(), candidatesAfter:1, feedback:{ response:'GLOBAL',
+    firstFrame:2, lastFrame:4, firstGroup:1, example:[4,5], matchesChosenGroup:true, modelRefuted:false, onlyCandidate:[4,5] } };
+  const text=renderSentence(composeSubsetExperimentReturn(f));
+  assert.match(text,/selected cell at pixel \(5, 6\) responded in frame 2.*by frame 4.*if a single cell triggers a board-wide response/);
+  assert.doesNotMatch(renderSentence(composeSubsetExperimentReturn({...f,point:[5,4]})),/selected cell/);
 });

@@ -129,8 +129,9 @@ export function fogGlyphChoice(local: FogGlyphRoute, step: FogGlyphStep, evidenc
   const motif = noun('motif', { ink: glyph.ink });
   const why: Clause[] = [];
   if (need === 'rotation' && contacts) {
-    why.push(relate('but', action('match', { subject: noun('color', { of: noun('motif') }), object: noun('color', { of: exit }) }),
-      action('need', { subject: noun('motif'), object: noun('rotation', { article: 'a' }) }), 'comma'));
+    // The color belongs to both objects. Keep the next turn conditional on the witness.
+    why.push(action('need', { subject: motif, object: noun('rotation', { article: 'a' }),
+      purpose: action('match', { object: noun('exit', { ink: target.glyph.ink, location: pixel(target.at) }) }) }));
     why.push(relate('if', action('align', { subject: count('contact', contacts), object: motif, tense: 'would' }),
       action('repeat', { subject: noun('station'), object: noun('turn', { modifier: 'observed' }) })));
   } else if (need === 'color' && glyph.ink !== target.glyph.ink) {
@@ -153,9 +154,8 @@ export function fogGlyphChoice(local: FogGlyphRoute, step: FogGlyphStep, evidenc
     const next = stop === 'transfer' ? noun('entry', { location: pixel(step.entry) })
       : stop === 'refill' ? noun('refill', { location: pixel(step.to) }) : pixel(step.to);
     why.push(action('move', { subject: command, object: piece, origin: pixel(local.at), tense: 'should',
-      destination: { preposition: 'to', term: next } }));
-    why.push(action('follow', { subject: noun('step', { article: 'this' }), object: noun('route'),
-      destination: { preposition: 'to', term: destination } }));
+      destination: { preposition: 'to', term: next }, purpose: action('follow', { object: noun('route'),
+        destination: { preposition: 'to', term: destination } }) }));
   } else {
     why.push(action('use', { subject: such('SIC'), object: command,
       purpose: action('approach', { object: destination }) }));
@@ -165,11 +165,17 @@ export function fogGlyphChoice(local: FogGlyphRoute, step: FogGlyphStep, evidenc
   why.push(relate(distance > units ? 'but' : 'and', cost, available, 'comma'));
   if (step.refills?.length && (stop !== 'refill' || step.refills.length > 1)) {
     const refills = step.refills.map(point => noun('refill', { location: pixel(point) }));
-    why.push(action('include', { subject: noun('route'), object: refills.length === 1 ? refills[0] : termList(...refills) }));
+    // The deficit proves a refill is necessary on this route, not that every stop is essential.
+    if (distance > units && refills.length === 1) {
+      why.push(action('need', { subject: such('SIC'), object: refills[0], purpose: action('complete', { object: noun('route') }) }));
+    } else why.push(action('include', { subject: noun('route'), object: refills.length === 1 ? refills[0] : termList(...refills) }));
   }
   if (stop === 'refill') why.push(action('restore', { subject: noun('refill'), object: noun('reserve'), tense: 'should' }));
   why.push(action('leave', { subject: noun('route'), object: count('move', step.units, undefined, 'available'), tense: 'should' }));
-  const expected = [check(action('reach', { subject: piece, object: pixel(step.to) }))];
+  const expected: Clause[] = [];
+  if (stop === 'transfer') expected.push(check(action('reach', { subject: piece,
+    object: noun('entry', { location: pixel(step.entry) }), state: 'first' })));
+  expected.push(check(action('reach', { subject: piece, object: pixel(step.to) })));
   if (stop === 'refill') expected.push(check(action('increase', { subject: noun('reserve') })),
     check(action('disappear', { subject: noun('refill') })));
   else if (contact && need === 'color') expected.push(check(relate('while',
@@ -177,7 +183,12 @@ export function fogGlyphChoice(local: FogGlyphRoute, step: FogGlyphStep, evidenc
     action('stay', { subject: noun('outline'), state: 'unchanged' }))));
   else if (contact && need === 'rotation') expected.push(check(action('rotate', { subject: motif })));
   else expected.push(check(action('stay', { subject: motif, state: 'unchanged' })));
-  if (stop !== 'refill') expected.push(action('verify', { object: pair(noun('map'), noun('reserve', { modifier: 'remaining' })) }));
+  if (need === 'rotation' && !contact && stop !== 'refill' && Number.isInteger(units) && units > 0) {
+    // A route consumes one unit per command, including a recorded transfer.
+    // step.units is the projected reserve at the route endpoint, not after this step.
+    expected.push(action('verify', { object: noun('map') }),
+      check(action('show', { subject: noun('gauge'), object: count('move', units - 1, undefined, 'remaining') })));
+  } else if (stop !== 'refill') expected.push(action('verify', { object: pair(noun('map'), noun('reserve', { modifier: 'remaining' })) }));
   if (finish) expected.push(check(action('complete', { subject: such('SIC'), object: noun('level') })));
   const aim = stop === 'transfer' ? 'use_recorded_transfer' : stop === 'refill' ? 'reach_refill'
     : finish ? 'reach_matching_exit' : contact ? 'try_station_contact' : 'approach_' + need;
@@ -246,7 +257,7 @@ export function observedFogGlyphReturn(choice: CapturedChoiceRationale,
     if (matches(after.glyph, target.glyph)) findings.push(action('match', { subject: noun('motif'), object: noun('exit'), tense: 'past' }));
     else if (after.glyph.ink === target.glyph.ink && before.glyph.ink !== target.glyph.ink) findings.push(
       action('match', { subject: noun('color', { modifier: 'new' }), object: noun('color', { of: noun('exit') }), tense: 'past' }));
-    findings.push(action('change', { subject: noun('reserve'), origin: count('move', before.units),
+    findings.push(action(stop === 'refill' ? 'increase' : 'change', { subject: noun('reserve'), origin: count('move', before.units),
       destination: { preposition: 'to', term: count('move', after.units) }, tense: 'past' }));
     if (completedLevel !== undefined) findings.push(action('complete', { subject: such('SIC'), object: reference('level', completedLevel), tense: 'past' }));
     return sentences(...findings);

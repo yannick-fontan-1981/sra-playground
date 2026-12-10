@@ -1,3 +1,4 @@
+import { comparisonFinding } from './comparison-finding.ts';
 import { channelProjectionFinding } from './channel-projection-return.ts';
 import { actorRelayFinding } from './actor-relay-return.ts';
 import { observedFogGlyphReturn } from './fog-glyph-explanation.ts';
@@ -381,7 +382,7 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
     ? stationaryCursorMark(cursor, boards.before, boards.after, boards.frames ?? []) : undefined;
   const movement = won && boards?.frames && (choice.criterion.startsWith('input.') || choice.criterion.startsWith('composition.'))
     ? finalInputMovements(boards.before, boards.after, boards.frames, receipt.fromLevel, receipt.toLevel !== receipt.fromLevel) : undefined;
-  const direct = mark ?? movement ?? serviceOrView ?? relayFinding ?? fogFinding ?? channelProjectionFinding(choice, receipt, won);
+  const direct = comparisonFinding(receipt, choice, won, boards) ?? mark ?? movement ?? serviceOrView ?? relayFinding ?? fogFinding ?? channelProjectionFinding(choice, receipt, won);
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
   const measured = preparedPhysicalReturn(receipt, choice, won, boards)
     ?? observedCarryContact(choice, receipt, won, boards) ?? measuredFinding(receipt, plan, won, boards);
