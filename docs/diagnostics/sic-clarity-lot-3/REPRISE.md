@@ -1,5 +1,13 @@
 # Reprise — SIC explicabilité, lot 3
 
+## Raccord des séries 05d, 06 et 06b du 10 décembre 2026
+
+Départ vérifié sur `5d33cad5bbc3c59b551bcf3b72e61e65067426eb`. Les [59 gestes SMLP](evidence-7bd42b/manifest.json) du [run 48575646260](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48575646260) ont pour source `7bd42b05d0ecf10f015994e87dafbdf96370c14e`. Les [52 gestes STCK](evidence-57d961/manifest.json) du [run 48575234377](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48575234377) ont pour source `57d9615ee57ec68932b72cb379e956c792c42adf`. Les deux archives ZIP correspondent aux empreintes GitHub. Chaque jeu retrouve les six niveaux, les commandes, les événements et les budgets de F. Les 111 résumés et paires d’observations ont été vérifiés aux offsets du journal natif. Les journaux restent dans les artefacts.
+
+Les [90 actions de SS05 et SU15](series-06-verification.json) sont déjà relues sur `8618ee8c`. Leurs 71 propositions et 199 champs hérités excluent les sept gestes du STCK interrompu. Les 580 résumés et paires d’observations de la [série 03](series-03-verification.json) ont été recoupés avec l’archive originale du run 48476898139. Les quatre séries de 03 à 05 et les trois index 05b, 05c et 06 passent le contrôle hors ligne. Le dossier d’intégration reste à 58 propositions sur 132 champs.
+
+**Prochaine action exacte.** Rattacher les verdicts de 05d et 06b à ces paquets. Dans STCK, distinguer l’insertion A7–8 de l’exécution A9–10 et le compte initial de 20 couches avant les neuf éditions du compte visible au lancement A50. Conserver le Check indépendant de la correction du Why.
+
 ## Reprise ciblée des passages de SMLP et de l’insertion de STCK
 
 Le [rejeu STCK 06b](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48575234377) a pour source `57d9615ee57ec68932b72cb379e956c792c42adf`. Le contrôle hors ligne de SMLP situe la répétition dans le producteur de 05c, sur vingt Why. 05b est exempt de cette répétition et reste un historique autonome au commit `e523c3e2c0ad9842b149f27f161afbc8ef52b0d3`. Les tests reproduisent le doublon de 05c. Après correction, chaque objectif apparaît une seule fois et les trois clics doubles annoncent aussi le second effet. Les 156 tests locaux et la vérification TypeScript passent.
