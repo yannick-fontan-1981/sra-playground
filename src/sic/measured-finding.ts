@@ -1,3 +1,4 @@
+import { selectorFinding, markedCardFinding } from './selector-evidence.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { NativeResolution } from './native-resolution.ts';
 import type { DirectionalReturn } from './directional-return.ts';
@@ -86,7 +87,11 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
   try {
     const report = reports.get(check.family);
     const finding = report ? inRange(facts, receipt, won, boards) && report(facts, before, after)
-      : check.family === 'sic_catalogue_comparison' ? !won && catalogueFinding(receipt, choice)
+      : check.family === 'sic_test_prepared_effects' && choice.criterion === 'prepared.recheck_witnessed_preview'
+        ? !won && boards && !!choice.facts.selector && selectorFinding(receipt,choice,boards.before,boards.after) as Clause | undefined
+      : check.family === 'sic_catalogue_comparison' ? !won && (catalogueFinding(receipt, choice)
+        ?? (boards && (markedCardFinding(receipt,choice,boards.before,boards.after)
+          ?? selectorFinding(receipt,choice,boards.before,boards.after))))
       : check.family === 'sic_radial_connection' ? boards && radialFinding(receipt, choice, won, boards)
       : !won && boards && locatedReturn(receipt, choice, boards.before, boards.after);
     return finding && isReasoningClause(finding) ? finding : undefined;

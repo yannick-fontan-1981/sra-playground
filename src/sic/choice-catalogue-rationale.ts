@@ -36,13 +36,13 @@ export function catalogueDisplayWitness(scene: CatalogueDisplay, rows: NativeRow
     visible, backgrounds, empty, coordinateBasis: 'zero_based_public_pixels' as const };
 }
 type DisplayWitness = ReturnType<typeof catalogueDisplayWitness>;
-const shape = (display: DisplayWitness, palette: number) => noun('shape', { ink: palette,
+const shape = (display: DisplayWitness, palette: number) => noun('shape', { ink: palette, contrast:true,
   ...(display.visible.find(item => item.palette === palette)?.anchor
     ? { location: pixel(display.visible.find(item => item.palette === palette)!.anchor!) } : {}) });
-const selector = (control: CatalogueSelector) => noun('control', { ink: control.palette, location: pixel(control.point) });
-const cards = (palette: number) => noun('card', { ink: palette, plural: true });
+const selector = (control: CatalogueSelector) => noun('control', { ink: control.palette, contrast:true, location: pixel(control.point) });
+const cards = (palette: number) => noun('card', { ink: palette, contrast:true, plural: true });
 function card(scene: CatalogueDisplay, index: number): Term {
-  return noun('card', { ink: scene.palette, location: pixel(scene.cards[index]!.point),
+  return noun('card', { ink: scene.palette, contrast:true, location: pixel(scene.cards[index]!.point),
     ...(index === 0 ? { modifier: 'leftmost' as const }
       : index === scene.cards.length - 1 ? { modifier: 'rightmost' as const } : {}) });
 }
@@ -53,7 +53,7 @@ function cardOrder(scene: CatalogueDisplay, index: number): Clause[] {
 }
 function fitReason(scene: CatalogueDisplay, display: DisplayWitness, index: number): Clause[] {
   const selected = card(scene, index), visible = display.visible.find(item => item.palette === scene.palette)!;
-  const pixels = { ...count('pixel', visible.pixels.length, visible.pixels.length, 'visible'), ink: scene.palette };
+  const pixels = { ...count('pixel', visible.pixels.length, visible.pixels.length, 'visible'), ink: scene.palette, contrast:true };
   return [
     action('be', { subject: selected, object: noun('match', { modifier: 'unique' }),
       destination: { preposition: 'for', term: shape(display, scene.palette) } }),
@@ -155,12 +155,19 @@ export function jointCatalogueRationale(local: JointCatalogue, scene: SlottedCat
   const display = catalogueDisplayWitness(scene, rows, [scene.background]);
   const subject = shape(display, choice.palette), known = local.subjects.find(item => item.palette === choice.palette);
   const projection = jointProjection(local, scene, choice), gesture = command(choice.action);
+  const exclusion = choice.kind === 'submit' ? local.exclusions?.find(e=>e.palette===choice.palette
+    && e.remaining===choice.card && e.removed.every(i=>i!==choice.card && scene.cards[i])
+    && evidence.includes(e.before) && evidence.includes(e.after)) : undefined;
   let criterion: string, why: Clause, expected: Clause, goal: Clause;
   if (choice.kind === 'submit') {
     const index = choice.card;
     if (index === undefined || !scene.cards[index] || !known || known.options.length !== 1 || known.options[0]!.card !== index) return;
     criterion = 'submit_unique_card';
-    why = sentences(...fitReason(scene, display, index),
+    why = exclusion ? sentences(
+      action('exclude', {subject:noun('comparison',{modifier:'earlier',evidenceActionRef:exclusion.after}),
+        object:termList(...exclusion.removed.map(i=>card(scene,i))),tense:'past'}),
+      action('remain',{subject:card(scene,index),object:noun('match',{modifier:'unique'}),
+        destination:{preposition:'for',term:subject}})) : sentences(...fitReason(scene, display, index),
       action('preserve', { subject: noun('arrangement', { modifier: 'retained' }), object: noun('order', { of: noun('layer', { plural: true }) }) }));
     expected = submissionCheck(scene, index);
     goal = action('test', { object: noun('submission', { of: card(scene, index) }), instrument: gesture });
@@ -217,6 +224,6 @@ export function jointCatalogueRationale(local: JointCatalogue, scene: SlottedCat
     goal = action('distinguish', { object: noun('arrangement', { modifier: 'remaining', plural: true }), instrument: gesture });
   }
   return choiceRationale('catalogue.joint.' + criterion, why,
-    { choice, context, display, subjects: local.subjects, submitted: local.submitted, measuredStep: local.step, projection },
+    { choice, context, display, ...(exclusion ? {exclusion} : {}), subjects: local.subjects, submitted: local.submitted, measuredStep: local.step, projection },
     evidence, { expected, goal });
 }

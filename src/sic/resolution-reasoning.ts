@@ -346,7 +346,7 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const inputFinding = inputReturn ? composeInputReturn(inputReturn) : undefined;
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
   const measured = measuredFinding(receipt, plan, won, boards);
-  const finding = compartment ? composeCompartmentReturn(compartment) : prepared ? composePreparedReturn(prepared)
+  const finding = compartment ? composeCompartmentReturn(compartment) : prepared ? (prepared.schema === 'sic.preview-return.v1' && !!choice.facts.selector && measured || composePreparedReturn(prepared))
     : inputFinding ?? routeFinding ?? fieldFinding ?? measured ?? legacy?.finding ?? observedBoardClause(receipt, won);
   return {
     goal: choice.goal ?? legacy?.goal ?? choiceCommandGoal(receipt.command, receipt.clickPosition),

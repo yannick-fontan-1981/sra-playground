@@ -28,20 +28,30 @@ export function catalogueFinding(r: DirectionalReturn, choice: CapturedChoiceRat
   const i = a.findIndex(y => y.palette === q.palette), from = a[i]?.origin, to = b[i]?.origin;
   if (!point(from) || !point(to) || same(from, to) || from[1] !== to[1] || Math.abs(to[0] - from[0]) !== f.measuredStepAfter) return;
   let removed = 0;
+  const affected: Clause[] = [];
   for (const [j, before] of a.entries()) {
     const after = b[j]!;
     if (before.palette !== after.palette || (i !== j && !same(before.origin, after.origin))
       || !after.options.length || after.options.length > before.options.length
-      || after.options.some(option => !before.options.some(old => old.above === option.above && old.card === option.card))) return;
-    removed += before.options.length - after.options.length;
+      || after.options.some(option => !before.options.some(old => Number.isSafeInteger(old.above) && Number.isSafeInteger(option.above) && old.above >= 0 && option.above >= 0
+        && (old.above | option.above) === option.above && old.card === option.card))) return;
+    // The occlusion mask can gain bits when a new overlap becomes visible.
+    const lost = before.options.length - after.options.length;
+    if (new Set(after.options.map(o=>o.card)).size !== after.options.length) return;
+    if (lost) affected.push(action('exclude',{subject:noun('view',{modifier:'new'}),
+      object:count('arrangement',lost,undefined,'possible'),
+      destination:{preposition:'for',term:noun('shape',{ink:before.palette,contrast:true})},tense:'past'}));
+    removed += lost;
   }
+  const horizon = (choice.facts.projection as {shifts:number} | null)?.shifts;
+  const pending = horizon && Number.isSafeInteger(horizon) && horizon > 1 && same(f.predicted,(q as {preview?:unknown}).preview)
+    ? [action('require',{subject:noun('view',{modifier:'projected'}),object:count('shift',horizon-1,undefined,'additional')})] : [];
   return sentences(
-    action('move', { subject: noun('shape', { modifier: 'selected', ink: q.palette }), origin: pixel(from),
+    action('move', { subject: noun('shape', { modifier: 'selected', ink: q.palette, contrast:true }), origin: pixel(from),
       destination: { preposition: 'to', term: pixel(to) }, tense: 'past' }),
     action('stay', { subject: noun('shape', { modifier: 'other', plural: true }), manner: 'in place', tense: 'past' }),
-    removed ? action('exclude', { subject: noun('comparison'), object: count('arrangement', removed, undefined, 'candidate'), tense: 'past' })
-      : action('remain', { subject: noun('count', { of: noun('arrangement', { modifier: 'possible', plural: true }) }),
-        state: 'unchanged', tense: 'past' }));
+    ...(removed ? affected : [action('fit',{subject:noun('arrangement',{modifier:'all',plural:true}),
+      object:noun('view',{modifier:'new'}),tense:'past'}),...pending]));
 }
 
 /** Never use the next level as evidence of a connected layout. */

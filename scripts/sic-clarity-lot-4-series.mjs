@@ -58,7 +58,9 @@ if(request.replay&&typed&&tested) {
     verifyMeasuredSource(row,frozen);
     const result={game,sourceSha,sourceDirty:row.sourceDirty,startLevel:row.startLevel,workers:row.parallelWorkers,
       actions:row.actions,levels:row.levels,target:row.target,reason:row.reason,trace:row.trace,
-      sameTrace:row.trace===baseline.trace,sameEffects:JSON.stringify(row.effects)===JSON.stringify(baseline.effects),
+      sameTrace:row.trace===baseline.trace,
+      samePhysicalEffects:JSON.stringify(row.effects.map(e=>e.slice(0,9)))===JSON.stringify(baseline.effects.map(e=>e.slice(0,9))),
+      proofCountsChanged:row.effects.filter((e,i)=>e[9]!==baseline.effects[i]?.[9]).length,sameEffects:JSON.stringify(row.effects)===JSON.stringify(baseline.effects),
       sameLevelPrefixes:JSON.stringify(row.levelStats?.map(x=>[x.level,x.prefixHash]))===JSON.stringify(baseline.levelStats.map(x=>[x.level,x.prefixHash])),
       sameBudgets:JSON.stringify(row.levelStats?.map(x=>x.budget))===JSON.stringify(baseline.levelStats.map(x=>x.budget)),
       nativeCounts:row.rationaleAudit,perLevel:row.levelStats?.map(x=>({level:x.level,won:x.won,actions:x.actions,activeMs:x.activeMs,prefixHash:x.prefixHash}))};
@@ -92,7 +94,7 @@ if(request.replay&&typed&&tested) {
     }
     const c=counts[game]??={actions:0,reason:0,expectation:0,result:0};c.actions++;
     for(const field of ['reason','expectation','result'])c[field]+=Number(Boolean(composed[field]));
-    console.log('SIC_REVIEW_ROW '+JSON.stringify({game,level:row.level,sequence:row.sequence,command:row.command,family:row.family,
+    if(request.focus?.[game]?.includes(row.sequence)) console.log('SIC_REVIEW_ROW '+JSON.stringify({game,level:row.level,sequence:row.sequence,command:row.command,family:row.family,
       criterion:choice?.criterion??null,legacy,composed,facts:choice?.facts??null,evidence:choice?.evidence??[],
       decisionRef:row.decisionRef,sourceSha,location,check:row.receipt?.nativeCheck??null}));
   }
@@ -106,6 +108,8 @@ if(request.replay&&typed&&tested) {
       if(!variants.has(variant)){moments.add(row.sequence);variants.add(variant);}
       if(row.receipt?.nativeCheck?.matched===false)moments.add(row.sequence);
     }
+    const errors=rows.filter(r=>r.audit?.invalidChoice||r.audit?.futureEvidence||r.audit?.foreignEvidence||r.audit?.untraceableEvidence);
+    counts[game].evidenceErrors=errors.map(r=>r.sequence);
     const usable=rows.filter(row=>moments.has(row.sequence)&&Object.values(row.composed).every(Boolean)&&row.choice?.facts
       &&row.choice?.evidence?.length&&!row.audit?.invalidChoice&&!row.audit?.futureEvidence&&!row.audit?.foreignEvidence&&!row.audit?.untraceableEvidence);
     counts[game].decisiveCoverage={moments:[...moments].sort((a,b)=>a-b),complete:usable.map(row=>row.sequence),
@@ -117,6 +121,6 @@ if(request.replay&&typed&&tested) {
   receipt.compositionCounts=counts;console.log('SIC_COMPOSITION_COUNTS '+JSON.stringify(counts));
 }
 receipt.finishedAt=new Date().toISOString();
-receipt.validationPassed=typed&&tested&&(!request.replay||(receipt.results.length===request.games.length&&receipt.results.every(x=>x.levels===x.target&&x.sameTrace&&x.sameLevelPrefixes&&x.sameBudgets)));
+receipt.validationPassed=typed&&tested&&(!request.replay||receipt.validation['native-replay']?.exitCode===0&&Object.values(receipt.compositionCounts??{}).every(s=>!s.evidenceErrors.length))&&(!request.replay||(receipt.results.length===request.games.length&&receipt.results.every(x=>x.levels===x.target&&x.samePhysicalEffects&&x.sameTrace&&x.sameLevelPrefixes&&x.sameBudgets)));
 save();console.log('SIC_SERIES '+JSON.stringify(receipt));
 if(!receipt.validationPassed)process.exitCode=1;

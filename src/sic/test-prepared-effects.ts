@@ -1,3 +1,4 @@
+import { selectorChoice } from './selector-evidence.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action as reasonAction, count as reasonCount, noun as reasonNoun, sentences as reasonSentences } from './reasoning-english.ts';
 import { preparedChoiceRationale } from './choice-prepared-rationale.ts';
@@ -768,7 +769,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       if(comparePreparations && /^ACTION[5-7]$/.test(key))
         retainSituatedOperations(learning,observedSituatedOperations(learning,b,a,before,after,key));
       if(learning.terminal?.length)observeContactDisplacement(m.contactFrontier??=newContactMemory(),learning,b,a,before,after,key);
-      observePreviewBindings(learning,b,a,before,after,key);
+      observePreviewBindings(learning,b,a,before,after,key,{before:rows,after:next});
       if(comparePreparations){
         if(prepareArrival && b.available_action_refs.includes('ACTION6')){
           m.landmarkMemory=observeLandmarks(m.landmarkMemory,before,after,b.observation_ref);
@@ -1008,7 +1009,7 @@ export function createPreparedEffects(informationPreference?: InformationPrefere
       const revision = mechanismRevision(m.lastMechanismRefutation, experiment.mechanism, ref)
         ?? (experiment.contactProject || experiment.mechanism ? walkingRevision(m.lastWalkInterruption, ref) : undefined);
       const explainStep = (index: number, explanation: Record<string, unknown> | null) => {
-        const choice = preparedChoiceRationale(experiment, index, evidence, m.configurations);
+        const choice = selectorChoice(preparedChoiceRationale(experiment, index, evidence, m.configurations), rows, ref);
         const detail: Record<string, unknown> = { ...explanation, ...(choice ? { choice } : {}) };
         return index === 0 && revision && !detail.revision ? { ...detail, revision } : detail;
       };

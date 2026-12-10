@@ -1,3 +1,4 @@
+import { witnessedSelector, type SelectorWitness } from './selector-evidence.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBoardFocus, NativeObservation, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -19,6 +20,7 @@ export type VisualLayout = Record<string, Body[]>;
 type Gesture = { op: string; point?: 'indicator' | 'subject' };
 type PreviewInterface = { subject: string[]; indicator: string[] };
 export type PreviewWitness = {
+  selector?: SelectorWitness;
   interface?: PreviewInterface;
   geometry?: WitnessGeometry;
   before: string;
@@ -221,7 +223,8 @@ export function observePreviewBindings(
   a: NativeObservation,
   before: VisualLayout,
   after: VisualLayout,
-  command: string
+  command: string,
+  boards?: { before: NativeRows; after: NativeRows }
 ) {
   if (
     scope(a) !== scope(b) ||
@@ -292,6 +295,10 @@ export function observePreviewBindings(
         indicatorChanged: !member(after[indicator] ?? [], r.at),
         geometry: { pivots: stationaryPivots(actor, indicator, motion.from.at, motion.to.at, before, after, b) },
       };
+      if (boards) {
+        const selector = witnessedSelector(witness,boards.before,boards.after);
+        if (selector) witness.selector = selector;
+      }
       binding.witnesses.push(witness);
       // Keep a bounded, diverse set. Preserve the first observation from each still represented epoch when possible.
       if (binding.witnesses.length > 12) {

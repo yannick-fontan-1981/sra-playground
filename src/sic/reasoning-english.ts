@@ -1,6 +1,15 @@
 import { colorName } from './contact-discoveries.ts';
 import { publicActionLabels } from './public-command-label.ts';
 
+// With an explicit contrast request, separate saturated blues from nearby
+// turquoise swatches. Other entries keep their existing palette vocabulary.
+function distinctInk(ink: number, palette: readonly string[], contrast?: boolean) {
+  const name = colorName(ink,palette);
+  if (!contrast || name !== 'cyan') return name;
+  const rgb = palette[ink]!;
+  const [r,g,b] = [1,3,5].map(i=>parseInt(rgb.slice(i,i+2),16)) as [number,number,number];
+  return b > g && g > r && (b-g)/(b-r) > 0.5 ? 'blue' : name;
+}
 const nouns = {
   coordinate: 'coordinate', marker: 'marker', midpoint: 'midpoint', averagePosition: 'average position', quarter: 'quarter',
   cursor: 'cursor', hold: 'hold', threat: 'threat', revision: 'revision', check: 'check',
@@ -199,12 +208,12 @@ type Modifier = 'linked' | 'upper left' | 'upper right' | 'lower left' | 'lower 
   | 'small' | 'large' | 'unused' | 'farther' | 'best' | 'fewest' | 'settled' | 'indicated' | 'targeted' | 'most' | 'tied'
   | 'earliest' | 'unmarked' | 'visited' | 'returned' | 'unexpected';
 export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 'these' | 'each' | 'its' | 'their' | 'no'; modifier?: Modifier; plural?: true; ink?: number; of?: Term; with?: Term; containing?: Term; location?: Term;
-    relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' }; evidenceActionRef?: string }
-  | { kind: 'color'; ink: number }
+    contrast?: true; relativeTo?: { anchor: Term; dx: number; dy: number; unit: 'cell' | 'square' }; evidenceActionRef?: string }
+  | { kind: 'color'; ink: number; contrast?: true }
   | { kind: 'input'; command: number; point?: readonly [number, number] }
   | { kind: 'reference'; unit: 'level' | 'frame' | 'action' | 'step'; index: number }
   | { kind: 'site'; column: number; row: number; unit: 'cell' | 'pixel' }
-  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; ink?: number; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' }
+  | { kind: 'count'; count: number; total?: number; head: Noun; modifier?: Modifier; contrast?: true; ink?: number; state?: 'active'; literal?: true; quantity?: 'no' | 'at most' }
   | { kind: 'such'; value: 'SIC' | 'it' | 'them' | 'its place' | 'the same color' | 'level completion' }
   | { kind: 'list'; items: readonly Term[] }
   | { kind: 'pair'; left: Term; right: Term };
@@ -252,7 +261,7 @@ export const sentences = (...clauses: readonly Clause[]): Clause => ({ kind: 'se
 
 export function renderTerm(value: Term, palette: readonly string[] = []): string {
   switch (value.kind) {
-    case 'color': return colorName(value.ink, palette);
+    case 'color': return distinctInk(value.ink, palette, value.contrast);
     case 'such': return value.value;
     case 'input': {
       const name = publicActionLabels['ACTION' + value.command] ?? 'command ' + value.command;
@@ -265,11 +274,11 @@ export function renderTerm(value: Term, palette: readonly string[] = []): string
     case 'count': {
       const quantity = value.count === value.total && value.count > 1 ? (value.count === 2 ? 'both' : `all ${value.count}`)
         : value.total === undefined ? String(value.count) : `${value.count} of ${value.total}`;
-      const ink = value.ink !== undefined && palette[value.ink] ? colorName(value.ink, palette) : undefined;
+      const ink = value.ink !== undefined && palette[value.ink] ? distinctInk(value.ink, palette, value.contrast) : undefined;
       return [value.quantity === 'no' ? 'no' : [value.quantity, quantity].filter(Boolean).join(' '), ink, value.modifier, value.total !== undefined || value.count !== 1 ? pluralNoun(value.head) : nouns[value.head], value.state].filter(Boolean).join(' ');
     }
     case 'noun': {
-      const ink = value.ink !== undefined && palette[value.ink] ? colorName(value.ink, palette) : undefined;
+      const ink = value.ink !== undefined && palette[value.ink] ? distinctInk(value.ink, palette, value.contrast) : undefined;
       const quantifier = value.modifier === 'both' || value.modifier === 'all';
       const earlyModifier = quantifier || value.modifier === 'brightest' || value.modifier === 'selected'
         || value.modifier === 'larger' || value.modifier === 'smaller' || value.modifier === 'largest' || value.modifier === 'smallest';
@@ -373,6 +382,7 @@ export function isReasoningClause(value: unknown, depth = 0, validActionEvidence
   const term = (value: unknown, n = depth + 1): value is Term => {
     if (n > 48 || !value || typeof value !== 'object' || Array.isArray(value)) return false;
     const t = value as Record<string, unknown>, finite = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
+    if (t.contrast !== undefined && t.contrast !== true) return false;
     switch (t.kind) {
       case 'color': return finite(t.ink);
       case 'noun': return typeof t.head === 'string' && Object.hasOwn(nouns, t.head)

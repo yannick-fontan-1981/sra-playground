@@ -4,7 +4,8 @@ import type { CatalogueSlot, SlottedCatalogue } from './catalogue-slots.ts';
 
 type Alternative = { card: number; above: number };
 type Subject = { palette: number; origin: NativePoint; scale: number; cards: CatalogueSlot[]; options: Alternative[] };
-export type JointCatalogue = { epoch: number; lastRef: string; subjects: Subject[]; submitted: number[];
+export type Exclusion = { before: string; after: string; palette: number; remaining: number; removed: number[] };
+export type JointCatalogue = { exclusions?: Exclusion[]; epoch: number; lastRef: string; subjects: Subject[]; submitted: number[];
   step: number | null; tried: string[]; evidence: string[]; stopped: boolean };
 export type JointCatalogueAction = { kind: 'select' | 'move' | 'submit'; action: NativeCommand; palette: number; box: NativeBox;
   card?: number; preview?: { gain: number; shifts: number; revealed: number[]; direction: 'left' | 'right' } };
@@ -176,9 +177,20 @@ export function chooseJointCatalogue(local: JointCatalogue, scene: SlottedCatalo
 export function recordJointCatalogue(local: JointCatalogue, scene: SlottedCatalogue, returned: SlottedCatalogue | null,
   before: NativeRows, after: NativeRows, action: JointCatalogueAction, ref: string, attempt: string): JointCatalogueReturn {
   const next = { ...local, lastRef: ref, tried: [...local.tried.slice(-100), attempt], evidence: [...local.evidence.slice(-6), ref] };
-  const finish = (current: JointCatalogue | null, reason: string) => ({
-    local: current ?? { ...next, stopped: true }, reason, matched: current !== null,
-  });
+  const finish = (current: JointCatalogue | null, reason: string) => {
+    // The last competing card can disappear long before submission. Keep
+    // that return separately from the sliding window of recent observations.
+    if (current) for (const prior of local.subjects) {
+      const options = current.subjects.find(s=>s.palette===prior.palette)?.options;
+      if (prior.options.length < 2 || options?.length !== 1) continue;
+      const remaining = options[0]!.card;
+      const removed = prior.options.filter(o=>o.card!==remaining).map(o=>o.card);
+      if (!removed.length || !prior.options.some(o=>o.card===remaining)) continue;
+      current = { ...current, exclusions: [...(current.exclusions??[]),
+        { before:local.lastRef, after:ref, palette:prior.palette, remaining, removed }] };
+    }
+    return { local: current ?? { ...next, stopped:true }, reason, matched:current!==null };
+  };
   if (!returned || !same(returned.field, scene.field) || returned.background !== scene.background
     || !same(returned.controls, scene.controls) || returned.palette !== action.palette) return finish(null, 'catalogue_geometry_changed');
   const [l, t, r, b] = scene.field;
