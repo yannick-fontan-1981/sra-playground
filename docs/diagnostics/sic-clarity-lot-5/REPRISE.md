@@ -12,9 +12,9 @@ Branche `codex/sic-clarity-lot-5`, issue de main/PR318 `966661d1a2537918c5bb9be2
 | ONDE, REWI, RSWP | **02450a0b3317f906996c48ea1f7df912b9d814ac**, run48474123801 ; ONDE6/44 exactF,15 tests+typage. |44 actions relues. Le présent gel corrige l'ordre des propriétés du layout et les jauges vides ;21 records natifs testés,7 tests. REWI/RSWP dossiers communs.|
 | SS06, SS08, SS09 |12 pairesF et4 contrats de tests conservés. |Intégration commune avecSS07 ; aucune modification active ni hausse de note.|
 | TEQU, TR87, TRCP | **5816893f05203f89f96ed6cbf6d56ae3f9e5a780**, run48475743095 ;18 niveaux/545 actions exactsF ; typage/tests réussis. |TEQU106,TR87199,TRCP240 en relecture ;102/187/186 retours propres disponibles, dont95 différésTR87. Corrections de suivi propres TEQU en préparation ; notes non relevées avant relecture.|
-| TRIA, VC33, VOIS |Sources VC33/VOIS préparées ;11 tests+typage ciblé. TRIA en finition. |Geler les trois jeux puis rejouer depuisL1 ; ancragesF déjà lus.|
+| TRIA, VC33, VOIS |Sources TRIA/VC33/VOIS dans le présent gel ;9 tests TRIA et11 tests VC33/VOIS ciblés. |Geler les trois jeux puis rejouer depuisL1 ; ancragesF déjà lus.|
 
-**Prochaine action exacte :** lire le run déclenché par ce gel GRAV/KATA/ONDE ; vérifier ses18 niveaux et268 actions contreF. En parallèle, finir les deltas CASC/GMAP/GLOB sur7f, la revue TEQU/TR87/TRCP sur581 et le gel TRIA/VC33/VOIS. Aucun résultat n'est transféré à un SHA qui ne l'a pas produit.
+**Prochaine action exacte :** lire le run GRAV/KATA/ONDE 48478380765, source f4e5ec7c7ba79010d62a88ad2928b436e0abfe21 (en cours), puis le run de ce gel TRIA/VC33/VOIS ; vérifier respectivement18 niveaux/268 actions et19 niveaux/507 actions contreF. En parallèle, finir les deltas CASC/GMAP/GLOB sur7f, la revue TEQU/TR87/TRCP sur581 et le gel TRIA/VC33/VOIS. Aucun résultat n'est transféré à un SHA qui ne l'a pas produit.
 
 Les journaux complets restent dans les artefacts. Pour libérer l'espace local, seules les copies extraites audit-events ont été retirées ; ZIP originaux, audits d'action et reçus sont conservés.
 

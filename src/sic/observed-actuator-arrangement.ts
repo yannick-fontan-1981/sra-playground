@@ -1,4 +1,4 @@
-import { actuatorChoiceRationale } from './choice-structure-rationales.ts';
+import { measureObservedActuatorReturn, observedActuatorExplanation } from './observed-actuator-explanation.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativePoint, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -271,7 +271,7 @@ export function createSicObservedActuatorArrangement(): NativeFamily<Proposal> {
       const choice = choose(layout, memory);
       if (!choice) return null;
       const [x, y] = choice.point, ref = observation.observation_ref, parent = 'G_official_completion';
-      const marker = choice.kind === 'place' ? activePads(layout).find(pad => pad.ref === choice.pad)?.selected.xy : undefined;
+      const marker = choice.kind !== 'select' ? activePads(layout).find(pad => pad.ref === choice.pad)?.selected.xy : undefined;
       const gainRefs = choice.kind === 'place' && marker && layout.selected
         ? memory.gainRefs?.[gainKey(layout.selected.value, choice.pad)]?.filter(
           (value, axis): value is string => value !== null && marker[axis] !== choice.marker[axis]) ?? []
@@ -305,14 +305,16 @@ export function createSicObservedActuatorArrangement(): NativeFamily<Proposal> {
       return { status: 'proposed', kind: observedActuatorArrangementId, actions, layout, memory, choice, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch },
         steps: [{ action, point_binding: binding, expected_after: choice.kind === 'place' ? choice.expected : null,
-          resolutionExplanation: { why, expected, evidence, choice: actuatorChoiceRationale({ kind: choice.kind,
+          resolutionExplanation: { why, expected, evidence, choice: observedActuatorExplanation({ kind: choice.kind,
             ...(choice.kind === 'select' ? { piece: choice.piece, measuredRoute: choice.measuredRoute, routeClicks: choice.routeClicks,
               arrangementClicks: choice.arrangementClicks, arrangementTie: choice.arrangementTie } : { pad: choice.pad, nextMarker: choice.marker,
               gains: layout.selected ? gainsFor(memory, layout.selected.value, choice.pad) : undefined }),
             ...(choice.kind === 'learn' ? { axis: choice.axis } : choice.kind === 'place' ? { expected: choice.expected, routeClicks: choice.routeClicks,
               arrangementClicks: choice.arrangementClicks, arrangementTie: choice.arrangementTie } : {}),
             selected: layout.selected?.xy, goal: choice.goal, marker, unknownPieces: layout.objects.filter(object => needsCalibration(memory, object)).length,
-            controls: memory.gains, destination: memory.destination }, evidence) } }],
+            controls: memory.gains, destination: memory.destination, point: choice.point, pieceCount: layout.objects.length,
+            pieceInk: choice.kind === 'select' ? layout.objects.find(piece => equal(piece.xy, choice.piece))?.value : layout.selected?.value,
+            ...(choice.goal ? { goalFree: !layout.objects.some(piece => equal(piece.xy, choice.goal!)) } : {}) }, evidence) } }],
         sicSituationCard: { strategy, mode: choice.kind === 'place' ? 'solving' : 'exploration',
           need: 'Match the relative positions shown by the example', situation: reason, evidence, agenda: [],
           focus: layoutBox(layout, focus), reference: layout.legend.box, control: [x - 1, y - 1, x + 1, y + 1],
@@ -335,13 +337,15 @@ export function createSicObservedActuatorArrangement(): NativeFamily<Proposal> {
     },
     record(before, after, _action, first, second, proposal, _index, frames) {
       const { layout, choice, memory } = proposal;
+      const resolutionObservation = measureObservedActuatorReturn({ before, after, first, second, frames, layout, choice });
       if (after.levels_completed > before.levels_completed) {
         witness = { epoch: after.level_epoch, score: after.levels_completed, refs: [...memory.refs.slice(-5), after.observation_ref],
           shape: layout.shape, gains: memory.gains, ...(memory.gainRefs ? { gainRefs: memory.gainRefs } : {}) };
         const completion = !reachesLegend(layout, first) ? observedCompletionFrame(frames,
           encloseReturnRegions(layout.board, [layout.legend.box]), frame => reachesLegend(layout, frame)) : undefined;
         return { events: [], ...(completion ? { resolutionCompletion: completion,
-          reviewEvidence: 'The winning animation shows the pieces in the relative positions displayed by the example.' } : {}) };
+          reviewEvidence: 'The winning animation shows the pieces in the relative positions displayed by the example.' } : {}),
+          ...(resolutionObservation ? { resolutionObservation } : {}) };
       }
       if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { events: [] };
       const next = readArrangement(after, second, layout), matched = verifyChoice(layout, next, choice);
@@ -378,7 +382,7 @@ export function createSicObservedActuatorArrangement(): NativeFamily<Proposal> {
         : choice.kind === 'learn'
           ? `The control marker moved and the piece changed from ${cellName(layout.selected!.xy)} to ${cellName(selected.xy)}.`
           : `The selected piece reached ${cellName(selected.xy)} while the other pieces kept their positions.`) : undefined;
-      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}) };
+      return { events: [], ...(reviewEvidence ? { reviewEvidence } : {}), ...(resolutionObservation ? { resolutionObservation } : {}) };
     },
     state: () => ({ training, witness, state }),
     restore(value: NativeRecord) {

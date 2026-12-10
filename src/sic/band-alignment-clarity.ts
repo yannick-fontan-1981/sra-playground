@@ -1,0 +1,194 @@
+import { bandQuantities, type BandRecord } from '../logos-engine/v6-band-transfer.ts';
+import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { passageBox, passageTargetsAligned, readPassage, type PassageLayout } from './band-passage.ts';
+import { choiceRationale } from './choice-rationale.ts';
+import { action, check, count, input, noun, reference, relate, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
+
+export interface BandAlignmentIntent {
+  readonly kind: 'probe' | 'transfer' | 'door'; readonly area: 'band' | 'compartment'; readonly axis: 0 | 1;
+  readonly control: NativePoint; readonly centers: readonly NativePoint[]; readonly connected: readonly number[];
+  readonly before: readonly number[]; readonly projected: readonly number[] | null;
+  readonly targets: readonly { band: number; amount: number }[]; readonly routeLength: number;
+  readonly markerCount: number; readonly known: boolean;
+  readonly measuredLimits?: unknown;
+  readonly carried?: readonly number[]; readonly projectedCarried?: readonly number[];
+}
+type Marker = { readonly ink: number; readonly band: number; readonly at: NativePoint; readonly reference: NativePoint;
+  readonly visible: boolean; readonly referenceVisible: boolean; readonly aligned: boolean };
+type Reading = { readonly quantities: readonly number[]; readonly markers: readonly Marker[] };
+export interface BandAlignmentReturn extends Readonly<Record<string, unknown>> {
+  readonly schema: 'sic.band-alignment.return.v1'; readonly beforeRef: string; readonly afterRef: string;
+  readonly intent: BandAlignmentIntent; readonly before: Reading; readonly after: Reading | null;
+  readonly completion?: { readonly level: number; readonly animationFrame?: number };
+}
+const same = (a: readonly number[], b: readonly number[]) => a.length === b.length && a.every((v, i) => v === b[i]);
+const at = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
+const center = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
+const band = (intent: BandAlignmentIntent, index: number) => noun(intent.area, { location: at(intent.centers[index]!) });
+const length = (intent: BandAlignmentIntent, index: number) => noun('length', { modifier: 'filled', of: band(intent, index) });
+const raster = (rows: NativeRows) => rows.length > 0 && !!rows[0]?.length
+  && rows.every(row => row.length === rows[0]!.length && row.every(Number.isSafeInteger));
+const fits = (rows: NativeRows, box: NativeBox) => box.length === 4 && box.every(n => Number.isSafeInteger(n) && n >= 0)
+  && box[0] <= box[2] && box[1] <= box[3] && box[2] < rows[0]!.length && box[3] < rows.length;
+const visible = (rows: NativeRows, box: NativeBox, ink: number) => fits(rows, box)
+  && rows.slice(box[1], box[3] + 1).every(row => row.slice(box[0], box[2] + 1).every(value => value === ink));
+
+/** These points come from the exact sampling rays used by bandQuantities. */
+export function simpleBandCenters(model: BandRecord): NativePoint[] {
+  return (model.probes as number[][]).map(probes => model.axis === 0
+    ? [model.end, Math.floor((Math.min(...probes) + Math.max(...probes)) / 2)]
+    : [Math.floor((Math.min(...probes) + Math.max(...probes)) / 2), model.end]);
+}
+export function passageBandCenters(layout: PassageLayout): NativePoint[] {
+  return layout.bands.map(([l, r], index) => center(passageBox(layout.view,
+    [l, layout.depths?.[index]?.top ?? 0, r, layout.depths?.[index]?.base ?? layout.view.depth - 1])));
+}
+function transfer(before: readonly number[], after: readonly number[]) {
+  if (before.length !== after.length) return null;
+  const donors = after.flatMap((value, i) => value < before[i]! ? [i] : []);
+  const receivers = after.flatMap((value, i) => value > before[i]! ? [i] : []);
+  if (donors.length !== 1 || receivers.length !== 1) return null;
+  const donor = donors[0]!, receiver = receivers[0]!, amount = before[donor]! - after[donor]!;
+  return amount === after[receiver]! - before[receiver]! ? { donor, receiver, amount } : null;
+}
+const change = (intent: BandAlignmentIntent, before: readonly number[], after: readonly number[], tense: 'past' | 'should') => {
+  const effect = transfer(before, after);
+  return effect && action('transfer', { subject: noun('material'), origin: band(intent, effect.donor),
+    destination: { preposition: 'to', term: band(intent, effect.receiver) }, extent: count('pixel', effect.amount), tense });
+};
+const targetClauses = (intent: BandAlignmentIntent, values: readonly number[]) => intent.targets.map(target =>
+  action('require', { subject: noun('reference', { of: band(intent, target.band) }), object: count('pixel', target.amount, undefined, 'filled'),
+    ...(values[target.band] === target.amount ? { purpose: action('preserve', { object: noun('alignment') }) } : {}) }));
+
+/** Immutable selection-time basis: no future return and no inherited prose. */
+export function bandAlignmentChoice(intent: BandAlignmentIntent, evidence: readonly string[]) {
+  const control = noun('control', { location: at(intent.control) });
+  const pair = termList(...intent.connected.map(index => band(intent, index)));
+  const projected = intent.projected && change(intent, intent.before, intent.projected, 'should');
+  let why: Clause, expected: Clause;
+  if (intent.kind === 'probe') {
+    why = sentences(action('connect', { subject: control, object: pair }),
+      action('use', { subject: such('SIC'), object: input(6, intent.control), purpose: action('measure', { object: noun('direction', { of: noun('transfer') }) }) }));
+    expected = sentences(action('compare', { object: noun('length', { modifier: 'filled', of: pair }) }),
+      check(action('follow', { subject: noun('mark', { modifier: 'moving', plural: true }), object: noun('fill', { modifier: 'changed' }) })));
+  } else if (intent.kind === 'door') {
+    why = sentences(...targetClauses(intent, intent.before), action('match', { subject: noun('length', { modifier: 'observed', plural: true }), object: noun('threshold', { modifier: 'required', plural: true }) }),
+      action('use', { subject: such('SIC'), object: input(6, intent.control), purpose: action(intent.known ? 'move' : 'test', { object: noun(intent.known ? 'mark' : 'passage', { plural: intent.known ? true : undefined }) }) }));
+    expected = sentences(check(action('move', { subject: noun('mark', { modifier: 'moving', plural: true }), destination: { preposition: 'between', term: pair } })),
+      check(action('stay', { subject: noun('length', { modifier: 'filled', plural: true }), state: 'unchanged' }), 'that'));
+  } else {
+    const changes = intent.projected?.flatMap((amount, index) => amount === intent.before[index] ? [] : [action('change', {
+      subject: length(intent, index), origin: count('pixel', intent.before[index]!), destination: { preposition: 'to', term: count('pixel', amount) }, tense: 'should' })]) ?? [];
+    why = sentences(...(projected ? [projected] : []), ...changes, ...targetClauses(intent, intent.before),
+      action('find', { subject: noun('search'), object: noun('route', { modifier: 'shortest' }), extent: count('transfer', intent.routeLength), tense: 'past',
+        purpose: action('align', { object: count('mark', intent.markerCount), destination: { preposition: 'with', term: noun('reference', { modifier: 'fixed', plural: true }) } }) }));
+    // Why states the prediction; Check asks whether this return exhibits it.
+    expected = sentences(...(projected ? [check({ ...projected, tense: 'present' })] : []),
+      action('compare', { object: noun('mark', { modifier: 'moving', plural: true }), destination: { preposition: 'with', term: noun('reference', { modifier: 'fixed', plural: true }) } }));
+  }
+  return choiceRationale('band-alignment.located-transfer-and-marker-return.v1', why, { ...intent }, evidence, { expected });
+}
+
+function simpleReading(model: BandRecord, start: readonly number[], rows: NativeRows): Reading | null {
+  if (!raster(rows) || (model.axis !== 0 && model.axis !== 1) || !Array.isArray(model.probes)
+    || model.probes.some((rays: unknown) => !Array.isArray(rays) || !rays.length || rays.some(cross => !Number.isSafeInteger(cross)
+      || cross < 0 || cross >= (model.axis === 0 ? rows.length : rows[0]!.length)))
+    || !Number.isSafeInteger(model.end) || model.end < 0 || model.end >= (model.axis === 0 ? rows[0]!.length : rows.length)) return null;
+  const quantities = bandQuantities(rows, model);
+  if (!quantities.length || quantities.length !== start.length) return null;
+  const markers: Marker[] = (model.markers as { band: number; color: number; mobile: NativeBox; reference: NativeBox }[]).map(marker => {
+    const box = [...marker.mobile] as [number, number, number, number];
+    const delta = model.side * (quantities[marker.band]! - start[marker.band]!);
+    box[model.axis as 0 | 1] += delta; box[(model.axis + 2) as 2 | 3] += delta;
+    const seen = visible(rows, box, marker.color), fixed = visible(rows, marker.reference, marker.color);
+    return { ink: marker.color, band: marker.band, at: center(box), reference: center(marker.reference), visible: seen,
+      referenceVisible: fixed, aligned: seen && fixed && quantities[marker.band] === model.targets[marker.band] };
+  });
+  return { quantities, markers };
+}
+function passageReading(layout: PassageLayout, rows: NativeRows): Reading | null {
+  if (!raster(rows) || !fits(rows, passageBox(layout.view, [0, 0, layout.view.breadth - 1, layout.view.depth - 1]))) return null;
+  const returned = readPassage(rows, layout);
+  if (!returned) return null;
+  const allAligned = passageTargetsAligned(layout, returned);
+  return { quantities: returned.quantities, markers: layout.markers.map((marker, index) => {
+    const fixed = visible(rows, passageBox(layout.view, marker.target), marker.cap);
+    return { ink: marker.accent, band: returned.carried[index]!, at: center(passageBox(layout.view, returned.markerBoxes[index]!)),
+      reference: center(passageBox(layout.view, marker.target)), visible: true, referenceVisible: fixed,
+      aligned: allAligned && fixed };
+  }) };
+}
+export function measureBandAlignmentReturn(intent: BandAlignmentIntent, geometry: { model: BandRecord; start: readonly number[] } | { layout: PassageLayout },
+  first: NativeRows, second: NativeRows | null, beforeRef: string, afterRef: string, completion?: BandAlignmentReturn['completion']): BandAlignmentReturn | undefined {
+  const read = (rows: NativeRows) => 'model' in geometry ? simpleReading(geometry.model, geometry.start, rows) : passageReading(geometry.layout, rows);
+  const before = read(first);
+  if (!before) return;
+  return { schema: 'sic.band-alignment.return.v1', beforeRef, afterRef, intent: structuredClone(intent), before,
+    after: second ? read(second) : null, ...(completion ? { completion } : {}) };
+}
+
+const object = (value: unknown): value is Record<string, any> => !!value && typeof value === 'object' && !Array.isArray(value);
+const natural = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
+const point = (value: unknown): value is NativePoint => Array.isArray(value) && value.length === 2 && value.every(natural);
+const numbers = (value: unknown): value is number[] => Array.isArray(value) && value.every(natural);
+/** An absent, clipped, foreign or malformed receipt never becomes a causal result. */
+export function readBandAlignmentReturn(value: unknown, beforeRef: string, afterRef: string): BandAlignmentReturn | undefined {
+  if (!object(value) || value.schema !== 'sic.band-alignment.return.v1' || value.beforeRef !== beforeRef || value.afterRef !== afterRef || !object(value.intent)) return;
+  const i = value.intent;
+  if (!['probe', 'transfer', 'door'].includes(i.kind) || !['band', 'compartment'].includes(i.area) || ![0, 1].includes(i.axis)
+    || !point(i.control) || !numbers(i.before) || i.before.length < 2 || !Array.isArray(i.centers) || i.centers.length !== i.before.length
+    || !i.centers.every(point) || !numbers(i.connected) || i.connected.length !== 2 || new Set(i.connected).size !== 2
+    || i.connected.some((n: number) => n >= i.before.length) || i.projected !== null && (!numbers(i.projected) || i.projected.length !== i.before.length)
+    || !Array.isArray(i.targets) || !i.targets.length || i.targets.some((t: any) => !object(t) || !natural(t.band) || t.band >= i.before.length || !natural(t.amount))
+    || !natural(i.routeLength) || !natural(i.markerCount) || !i.markerCount || typeof i.known !== 'boolean') return;
+  for (const indices of [i.carried, i.projectedCarried]) if (indices !== undefined && (!numbers(indices)
+    || indices.length !== i.markerCount || indices.some(index => index >= i.before.length))) return;
+  const validReading = (r: unknown): boolean => object(r) && numbers(r.quantities) && r.quantities.length === i.before.length
+    && Array.isArray(r.markers) && r.markers.length === i.markerCount && r.markers.every((m: unknown) => object(m)
+      && natural(m.ink) && natural(m.band) && m.band < i.before.length && point(m.at) && point(m.reference)
+      && typeof m.visible === 'boolean' && typeof m.referenceVisible === 'boolean' && typeof m.aligned === 'boolean'
+      && (!m.aligned || m.visible && m.referenceVisible));
+  if (!validReading(value.before) || !same(value.before.quantities, i.before) || value.after !== null && !validReading(value.after)) return;
+  if (value.completion !== undefined && (!object(value.completion) || !natural(value.completion.level) || value.completion.level < 1
+    || value.completion.animationFrame !== undefined && (!natural(value.completion.animationFrame) || value.completion.animationFrame < 1 || !value.after))) return;
+  return structuredClone(value) as BandAlignmentReturn;
+}
+
+export function composeBandAlignmentReturn(value: BandAlignmentReturn): Clause {
+  const { intent, before, after, completion } = value, clauses: Clause[] = [];
+  if (completion?.animationFrame) clauses.push(action('compare', { object: reference('frame', completion.animationFrame),
+    destination: { preposition: 'with', term: noun('board', { modifier: 'earlier' }) } }));
+  if (!after) clauses.push(action('remain', { subject: noun('alignment', { modifier: 'predicted' }), state: 'unconfirmed' }));
+  else {
+    const moved = change(intent, before.quantities, after.quantities, 'past');
+    if (moved) clauses.push(moved);
+    else if (same(before.quantities, after.quantities)) clauses.push(action('stay', { subject: noun('length', { modifier: 'filled', plural: true }), state: 'unchanged', tense: 'past' }));
+    else clauses.push(action('show', { subject: noun('return'), object: noun('transfer', { modifier: 'equal' }), negative: true, tense: 'past' }));
+    for (let index = 0; index < after.quantities.length; index++) if (after.quantities[index] !== before.quantities[index]) {
+      clauses.push(action('change', { subject: length(intent, index), origin: count('pixel', before.quantities[index]!),
+        destination: { preposition: 'to', term: count('pixel', after.quantities[index]!) }, tense: 'past' }));
+      const target = intent.targets.find(target => target.band === index);
+      if (target) clauses.push(action(after.quantities[index] === target.amount ? 'reach' : 'require', {
+        subject: band(intent, index), object: count('pixel', target.amount, undefined, 'filled'), ...(after.quantities[index] === target.amount ? { tense: 'past' as const } : {}) }));
+    }
+    const markerMoves = after.markers.flatMap((marker, index) => marker.visible && before.markers[index]?.visible && marker.band !== before.markers[index]!.band
+      ? [action('move', { subject: noun('mark', { ink: marker.ink }), origin: band(intent, before.markers[index]!.band),
+        destination: { preposition: 'to', term: band(intent, marker.band) }, tense: 'past' })] : []);
+    clauses.push(...markerMoves);
+    const visibleMarkers = after.markers.every(marker => marker.visible && marker.referenceVisible);
+    const matched = !!intent.projected && same(after.quantities, intent.projected) && visibleMarkers
+      && (!intent.projectedCarried || same(after.markers.map(marker => marker.band), intent.projectedCarried));
+    if (after.markers.every(marker => marker.aligned)) clauses.push(action('align', { subject: count('mark', after.markers.length, after.markers.length),
+      destination: { preposition: 'with', term: noun('reference', { modifier: 'fixed', plural: true }) }, tense: 'past' }));
+    else if (completion) clauses.push(action('remain', { subject: noun('alignment', { modifier: 'complete' }), state: 'unconfirmed' }));
+    if (!completion && intent.kind !== 'probe' && intent.projected) clauses.push(matched
+      ? relate('so', action('match', { subject: noun('return'), object: noun('prediction'), tense: 'past' }), intent.routeLength > 1
+        ? action('continue', { subject: such('SIC'), object: noun('route', { modifier: 'planned' }), tense: 'can' })
+        : action('verify', { subject: such('SIC'), object: noun('completion', { modifier: 'official' }), tense: 'must' }))
+      : relate('so', action('support', { subject: noun('return'), object: noun('prediction'), tense: 'past', negative: true }), action('verify', { subject: such('SIC'), object: noun('route'), tense: 'must' })));
+    else if (!completion && moved && visibleMarkers) clauses.push(action('use', { subject: such('SIC'), object: noun('direction', { modifier: 'observed', of: noun('transfer') }), tense: 'can',
+      purpose: action('prepare', { object: noun('alignment', { of: noun('mark', { plural: true }) }) }) }));
+  }
+  if (completion) clauses.push(action('complete', { subject: such('SIC'), object: reference('level', completion.level), tense: 'past' }));
+  return sentences(...clauses);
+}
