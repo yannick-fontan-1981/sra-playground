@@ -1,0 +1,64 @@
+# Explicabilité SIC · Lot 1 · 21 jeux
+
+**11 661 verdicts sur 136 niveaux.** Dans le viewer du lot, 1 970 champs sont blancs (16,9 %) et 9 691 restent orange. Les 3 886 commandes et le seul reset de SS04 forment 3 887 opérations. Chaque opération a un Why, un Check et un Observed. Le reset est le seul triplet entièrement blanc.
+
+**La difficulté principale est de restituer ce qui a changé.** Sur les 17 Observed admis, 16 concernent les quinze premiers jeux et le dernier concerne le reset. Sur les six dernières parties, aucun résultat composé de commande ne restitue mieux que l’hérité l’effet physique et ses conséquences. À SWCH A162, trois pixels changent malgré le refus du déplacement. À TU93 A190, le poursuivant reste impossible à distinguer d’une patrouille. Ni la différence globale ni le succès d’une prévision ne suffisent à raconter ces retours.
+
+## Résultats par jeu
+
+Cliquer sur le code ouvre sa revue et les preuves correspondantes. Les trois colonnes centrales comptent les admissions indépendantes. Les notes évaluent la qualité des candidats selon le [barème à cinq axes](../sic-choice-rationale-109/explainability-rubric.md). Chaque note reste liée à son reçu. Celle de REGN demeure provisoire. Les notes historiques de F et le registre de production sont inchangés.
+
+| Jeu | Niveaux | Commandes | Why | Check | Observed | Orange | Note /5 | Lacune et correction restante |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [KLOT](reviews-0ebd49b4/KLOT-chronological-0ebd49b4.md) | 6 | 100 | 85 | 89 | 0 | 126 | 3,7 | À A62, préciser que la pièce jaune reste à cheval sur l’ouverture et doit encore descendre. |
+| [GORI](reviews-0ebd49b4/GORI-review-0ebd49b4.md) | 6 | 46 | 32 | 43 | 2 | 61 | 3,4 | À A29, signaler que SIC ne reconnaît plus la même jauge, ce qui motive un nouvel essai à A30. |
+| [REGN](reviews-475de557/REGN-review-475de557.md) | 6 | 132 | 1 | 18 | 2 | 375 | 2,0 | À A92, corriger la conversion des coordonnées pour situer l’entrée du transfert en (15, 38). |
+| [CD82](reviews-42e7cd34/CD82-review-42e7cd34.md) | 6 | 111 | 58 | 87 | 0 | 188 | 3,3 | À A21, montrer que la marque de 55 pixels en bas à droite achève la copie. |
+| [DC22](reviews-42e7cd34/DC22-review-42e7cd34.md) | 6 | 630 | 1 | 0 | 6 | 1883 | 1,7 | À A569, décrire la montée conjointe de l’outil et du support qui justifie de répéter le clic. |
+| [ETAG](reviews-42e7cd34/ETAG-review-42e7cd34.md) | 6 | 274 | 5 | 226 | 0 | 591 | 3,1 | Distinguer le pas préparatoire d’A131 du test de passage à A135 et citer le seul précédent, A8. |
+| [EVAS](reviews-17ead5ea/EVAS-review-17ead5ea.md) | 6 | 86 | 16 | 19 | 0 | 223 | 3,1 | À A86, relier le départ à la phase 116 à l’arrivée sur la sortie rayée 16 images plus tard. |
+| [FITE](reviews-17ead5ea/FITE-review-17ead5ea.md) | 6 | 64 | 12 | 34 | 0 | 146 | 3,2 | À A34, expliquer que SIC accepte le risque à droite pour éviter l’impasse du bas. |
+| [FUIT](reviews-17ead5ea/FUIT-review-17ead5ea.md) | 6 | 190 | 0 | 0 | 0 | 570 | 1,4 | Distinguer l’approche de l’obstacle à A174, sa prise à A188 et les contacts à A189–190. |
+| [G50T](reviews-1cbf184b/G50T-review-1cbf184b.md) | 7 | 301 | 7 | 77 | 6 | 813 | 3,0 | À A301, identifier les deux pièces qui maintiennent chacune un contact pendant le dernier pas. |
+| [GIGO](reviews-1cbf184b/GIGO-review-1cbf184b.md) | 6 | 70 | 7 | 18 | 0 | 185 | 3,0 | À A25–26, montrer que la pièce reste en place après l’animation, d’où le déplacement des salles à A27. |
+| [HOLE](reviews-1cbf184b/HOLE-review-1cbf184b.md) | 6 | 78 | 64 | 77 | 0 | 93 | 3,6 | À A43, situer le contour tronqué au bord inférieur et montrer que la région devient magenta. |
+| [ISOS](reviews-73aa8ed0/ISOS-review-73aa8ed0.md) | 6 | 33 | 5 | 1 | 0 | 93 | 2,8 | À A7, pointer une case occupée du motif et montrer comment la dernière pièce complète l’assemblage. |
+| [KEYD](reviews-73aa8ed0/KEYD-review-73aa8ed0.md) | 6 | 153 | 2 | 89 | 0 | 368 | 2,7 | À A132, expliquer que le passage consomme l’objet orange et rend son dépôt inutile. |
+| [SB26](reviews-73aa8ed0/SB26-review-73aa8ed0.md) | 8 | 124 | 1 | 106 | 0 | 265 | 3,0 | Distinguer la sélection signalée par la bordure à A44 de la pose de l’anneau en troisième case à A45. |
+| [SP80](reviews-9cd99f85/SP80-review-9cd99f85.md) | 6 | 110 | 53 | 84 | 0 | 193 | 3,5 | À A82, montrer le déplacement de la barre. À A110, montrer le remplissage simultané à l’image 22. |
+| [SS03](reviews-9cd99f85/SS03-review-9cd99f85.md) | 8 | 491 | 130 | 193 | 0 | 1150 | 3,0 | À A343, identifier la marque libérée et les deux passages inversés. À A483, séparer les deux décalages. |
+| [SS04](reviews-9cd99f85/SS04-review-9cd99f85.md) | 8 | 443 | 30 | 59 | 1 | 1242 | 2,8 | Distinguer l’approche à A363 de la pression à A364 et localiser le nouvel appui. Garder les repères cohérents. |
+| [SWCH](reviews-7deb0a6a/SWCH-review-7deb0a6a.md) | 6 | 198 | 14 | 170 | 0 | 410 | 3,0 | Le sol est utilisable à A160. Le refus d’A162 impose un détour avant le contact à A168. Expliquer ce détour. |
+| [THER](reviews-7deb0a6a/THER-review-7deb0a6a.md) | 6 | 47 | 0 | 17 | 0 | 124 | 2,8 | À A47, montrer où manquent quatre cellules et vérifier la longueur et les dix comptes sur le retour. |
+| [TU93](reviews-7deb0a6a/TU93-review-7deb0a6a.md) | 9 | 205 | 0 | 23 | 0 | 592 | 1,7 | Fournir les 177 attentes absentes. Qualifier les recouvrements à A190 et A196. Montrer les quatre positions ensemble à A205. |
+| **Total** | **136** | **3 886** | **523** | **1 430** | **17** | **9 691** | | **1 970 blancs** |
+
+Les 443 commandes de SS04 apportent 29 Why et 58 Check. Le reset indépendant ajoute un blanc dans chacune des trois colonnes, soit 90 blancs au total. La commande après cette récupération conserve le numéro 131.
+
+## Ce qui est vérifié
+
+- Le [relevé des 21 jeux](bilan-21.json) associe à chaque jeu son SHA natif et les empreintes SHA-256 du catalogue, des preuves et du viewer. Le [contrôle](verify-lot.py) compare le texte hérité, le candidat et le verdict de chaque champ avec la version installée. Il refuse les doublons et les champs manquants.
+- Les [preuves de 03 à 06](cross-check-03-06/README.md) et le [contrôle navigateur antérieur](viewer-ee8038d0/viewer-check.json) sont conservés sous leur version d’origine. Les quinze premiers jeux gardent leurs 1 196 blancs sur 7 176 comparaisons.
+- Les [3 135 verdicts de 07](reviews-9cd99f85/audit.json) portent sur le [run natif 48573161532](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573161532). Les [1 350 verdicts de 08](reviews-7deb0a6a/audit.json) portent sur le [run natif 48574670714](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48574670714). Ces 43 niveaux gardent les budgets et traces vérifiés par rapport à F.
+- Les [vérifications de chronologie](cross-check-07-08/verified.json) portent sur 2 988 empreintes d’états de commande, 1 489 raccords, 871 références de continuation et 53 398 chemins vers les faits. Le reset est comparé directement aux deux états adjacents et au plateau d’entrée. Pour 1 351 commandes, le reçu atteste aussi la recomposition depuis les faits. Les 143 autres conservent la clause rendue et ses preuves. Les [mesures sur les retours](cross-check-07-08/observations.json) ne changent aucun verdict.
+- Le [rapprochement avec la PR #319](../sic-clarity-integration/lot-1-series-07-08.md) distingue les catalogues du lot des admissions présentes sur main. Il reste à confronter les nouvelles propositions à l’état commun. Aucune publication dans cette branche.
+
+## Corrections proposées pour Observed
+
+Trois lecteurs de faits et leurs compositions anglaises ont été éprouvés séparément sur les images des reçus. Pour [SP80](../sic-clarity-integration/lot-1-observed/README.md), 91 propositions distinguent la sélection, le déplacement et le lancement. Les 19 superpositions ambiguës entraînent une abstention. Pour [THER](../sic-clarity-integration/lot-1-observed/THER.md), les 22 éditions permettent de recompter les cellules et les marques. Pour [TU93](../sic-clarity-integration/lot-1-observed/TU93.md), les 28 retours du dernier niveau distinguent arrivée individuelle et positions simultanées. Quatre d’entre eux laissent une position du poursuivant incertaine.
+
+Les 17 tests sur archives et cas synthétiques vérifient ces lecteurs hors moteur. Leur raccordement à une nouvelle source demandera une capture native et une revue indépendante. Aucun de ces textes ultérieurs ne compte dans les blancs du tableau.
+
+## Reproduire les contrôles hors moteur
+
+Depuis la racine du dépôt avec Node 24 et Python 3, ces commandes lisent les archives sans lancer de jeu.
+
+```sh
+D=docs/diagnostics/sic-clarity-lot-1
+node --test --test-concurrency=1 docs/diagnostics/sic-clarity-integration/lot-1-observed/*test.mjs
+python3 "$D/verify-lot.py" | diff - "$D/bilan-21.json"
+node scripts/audit-sic-lot1-editorial.mjs 9cd99f85 SP80 SS03 SS04 | diff - "$D/reviews-9cd99f85/audit.json"
+node scripts/audit-sic-lot1-editorial.mjs 7deb0a6a SWCH THER TU93 | diff - "$D/reviews-7deb0a6a/audit.json"
+node "$D/cross-check-07-08/verify.mjs" | diff - "$D/cross-check-07-08/verified.json"
+node "$D/cross-check-07-08/observations.mjs" | diff - "$D/cross-check-07-08/observations.json"
+```

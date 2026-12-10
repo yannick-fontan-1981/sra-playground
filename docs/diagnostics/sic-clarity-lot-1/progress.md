@@ -1,5 +1,11 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · 21 catalogues rapprochés
+
+Dernier SHA vérifié `f0ab69c02c49aa1090e1de64f50a50843a40bb27`. Le [bilan des 21 jeux](BILAN-21.md) et les [totaux vérifiés](bilan-21.json) couvrent 136 niveaux et 11 661 champs. Le viewer du lot a 523 Why, 1 430 Check et 17 Observed blancs. 9 691 champs restent orange. Les [conclusions pour la PR #319](../sic-clarity-integration/lot-1-series-07-08.md) distinguent les 771 propositions de commandes, les trois champs du reset et les 53 écarts du gel précédent. Les lecteurs expérimentaux de [SP80](../sic-clarity-integration/lot-1-observed/README.md), [THER](../sic-clarity-integration/lot-1-observed/THER.md) et [TU93](../sic-clarity-integration/lot-1-observed/TU93.md) passent 17 tests sur archives et cas synthétiques, sans modifier les textes installés.
+
+Les 100 et 107 tests ciblés passent en local. Les deux suites partagent des tests. Surveiller le [viewer 48604129231](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48604129231) et la [continuité 48601308206](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601308206), puis vérifier leurs artefacts avant de clôturer. Aucun changement de résolution, aucune intégration dans main ni publication.
+
 ## Série 08 · Catalogues et demande de contrôle navigateur
 
 THER poussé sur `4fc22f1fa2c660521ed6dd2732be0d9b66967ad6`. [TU93](reviews-7deb0a6a/TU93-review-7deb0a6a.md) termine les [1 350 verdicts](reviews-7deb0a6a/audit.json) de `7deb0a6a`, run 48574670714. 14 Why et 210 Check blancs, 1 126 orange, aucun Observed blanc. Sur les six jeux, 774 blancs, 3 711 orange et 4 485 verdicts. Les essais locaux de Chromium sur SS04 et de TypeScript ont été interrompus. Vérifier la [demande de contrôle du viewer](viewer-request.json) sur son propre SHA, les 43 niveaux dans les deux modes et la continuité isolée de `061acd6c`. Les projections du lot ne changent aucune admission commune.
