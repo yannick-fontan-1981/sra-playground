@@ -24,7 +24,21 @@ const support=join(out,'field-review-viewer');
 mkdirSync(support,{recursive:true});
 const save=(file,data)=>writeFileSync(join(out,file),JSON.stringify(data)+'\n');
 const canonical=ref=>ref?.slice(ref.indexOf(':epoch:'));
-const selected=new Map();
+const selected=new Map(), projected=[], delta=[];
+const trial=process.argv.includes('--project');
+const prepared=new Map();
+if(trial) {
+  for(const path of ['rewrite-proposals.json','physical-results.json']){
+    for(const g of read(new URL(path,import.meta.url)).games)
+      for(const e of g.fields)prepared.set([g.code,e.sequence,e.field].join('/'),e);
+  }
+  for(const [game,groups] of Object.entries(reviews.select))
+    groups.forEach((indices,i)=>indices.forEach(n=>{
+      const key=[game,n,fields[i]].join('/');
+      assert.ok(!selected.has(key),key);
+      selected.set(key,prepared.get(key)??{inspect:true});
+    }));
+}
 for(const {code,fields:items} of reviews.games??[]) for(const item of items){
   const key=[code,item.sequence,item.field].join('/');
   assert.ok(!selected.has(key),key);
@@ -108,12 +122,14 @@ for(const [game,spec] of Object.entries(reviews.sources??{})){
   const candidate=await walk(source===baseline.replaySource?previous:current,game,source,true);
   assert.deepEqual(candidate.prefixes,old.prefixes);
   const {palette,levels}=candidate;
-  const total={game,source,fields:{},rebound:0};
+  const total={game,source,fields:{},rebound:0,
+    prefixAndBudgetDigest:hash(JSON.stringify(candidate.prefixes)),
+    commandsAndPublicBoards:hash(JSON.stringify(candidate.rows.map(r=>[r.command,r.publicPair])))};
   for(const row of candidate.rows){
     const {n,level,before,after,step}=row, prior=old.rows[n-1],expected={};
-    for(const k of ['level','prev','next','before','after','command'])assert.deepEqual(row[k],prior[k],game+' '+n+' '+k);
+    for(const k of ['level','prev','next','before','after','command','publicPair'])assert.deepEqual(row[k],prior[k],game+' '+n+' '+k);
     for(const field of fields){
-      const key=[game,n,field].join('/'), review=selected.get(key);
+      const key=[game,n,field].join('/'); let review=selected.get(key);
       const {legacy,options}=row.fields[field], previous=prior.fields[field];
       assert.equal(legacy,previous.legacy,key);
       const previousToken=original[game]?.[field]?.[n-1];
@@ -125,6 +141,11 @@ for(const [game,spec] of Object.entries(reviews.sources??{})){
       if(was&&!preserved)changes.push(compared);
       if(!was||!preserved)proposed.push(compared);
       let pick=preserved;
+      if(trial && review?.inspect){
+        const option=options[0];
+        assert.ok(option?.token && option.text,key);
+        review={...compared,composed:option.text,exactFieldDigest:option.token};
+      }
       if(review) {
         pick=options.find(x=>x.token && x.token===review.exactFieldDigest);
         assert.ok(pick,key+' not bound to reviewed clause');
@@ -134,10 +155,13 @@ for(const [game,spec] of Object.entries(reviews.sources??{})){
         assert.equal(review.criterion,row.criterion);
         assert.equal(canonical(review.before),before);
         if(field==='result')assert.equal(canonical(review.after),after);
+        const {options:ignored,...details}=compared;
+        projected.push({...details,composed:pick.text,exactFieldDigest:pick.token});
         selected.delete(key);
       }
       if(was&&!pick)unresolved.push(key);
       if(pick) {
+        if(pick.token!==previousToken)delta.push([game,field,n,pick.token]);
         if(was && pick.token!==previousToken)total.rebound++;
         ((registry[game]??={})[field]??=[])[n-1]=pick.token;
       }
@@ -152,12 +176,21 @@ for(const [game,spec] of Object.entries(reviews.sources??{})){
   writeFileSync(join(support,game+'.json.gz'),gzipSync(JSON.stringify({game,sourceSha:source,palette,
     levels:[...levels].map(([l,timeline])=>summary(l,timeline))})));
 }
+save('reviewed.json',projected);
+save('delta.json',delta);
 save('candidates.json',proposed);
 save('changed.json',changes);
 save('account.json',{reports,unresolved});
-console.log(JSON.stringify({reports,unresolved}));
+console.log('Checked',reports.length,'games. Unresolved',unresolved);
 assert.equal(selected.size,0);
+assert.deepEqual(unresolved,[]);
 if(!unresolved.length) {
   save('field-reviews.json',registry);
+  console.log('REGISTRY',hash(readFileSync(join(out,'field-reviews.json'))));
+  if(trial) {
+    for(const row of delta)console.log('SICDELTA',JSON.stringify(row));
+    for(const row of projected.filter(e=>e.game==='R11L' && e.sequence>=53 && e.field==='expectation'))console.log('SICCHECK',row.sequence,row.composed);
+    for(const row of reports)console.log('SICCOUNT',JSON.stringify(row));
+  }
   save('field-review-viewer.json',{sources:reviews.sources,cases});
 }
