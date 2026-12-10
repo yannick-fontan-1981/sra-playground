@@ -116,6 +116,7 @@ test('orthogonal selection does not promise an unmeasured Space recipient', () =
   assert.match(result.why, /Check whether Space transfers the selection to the horizontal line/);
   assert.match(result.check, /selection changes/);
   assert.match(result.check, /arrangement stays in place/);
+  assert.match(result.check, /Identify the recipient of the selection after Space/);
   assert.doesNotMatch(result.check, /selection transfers to/);
 });
 
@@ -139,7 +140,8 @@ for (const sample of returnCases.cases) test(`native AR25 A${sample.sequence}: n
   const command = proposal.actions[0]!;
   const checked = await family.after!(proposal, 0, before, after, sample.first, sample.second);
   assert.equal(checked.matched, true);
-  const recorded = await family.record!(before, after, command, sample.first, sample.second, proposal, 0, []);
+  const publicFrames = sample.sequence === 209 ? [] : [sample.second];
+  const recorded = await family.record!(before, after, command, sample.first, sample.second, proposal, 0, publicFrames);
   const saved = family.state!();
   assert.doesNotThrow(() => retainNativeJson(saved));
   const next = await family.propose(after, sample.second, [], 20);
@@ -171,6 +173,12 @@ for (const sample of returnCases.cases) test(`native AR25 A${sample.sequence}: n
     assert.deepEqual(detail.returned?.selection?.requested.point, wanted);
     assert.deepEqual(detail.returned?.selection?.observed.point, actual);
     assert.match(text, /Action (132|225) showed that .* received the selection and .* did not receive the selection/);
+    assert.ok(recorded.resolutionAnimation);
+    const proof = cropObservedAnimation(recorded.resolutionAnimation, sample.first, publicFrames, sample.second);
+    assert.ok(proof);
+    const [left, top, right, bottom] = recorded.resolutionAnimation.bounds;
+    for (const [x, y] of [wanted, actual]) assert.ok(left <= x! && x! <= right && top <= y! && y! <= bottom,
+      'the selection comparison must include both the requested piece and the actual recipient');
   }
   // Explanation metadata is orthogonal to planning: restoring the same measured
   // state without that metadata must produce the identical actions and forecasts.
@@ -189,6 +197,43 @@ for (const sample of returnCases.cases) test(`native AR25 A${sample.sequence}: n
   const future = sample.afterRef.replace(/:revision:(\d+):/, (_match, value) => `:revision:${Number(value) + 1}:`);
   const invalid = reflectedPlacementChoice(sample.facts, { ...detail, returned: { ...detail.returned!, observationRef: future } }, [...raw.evidence, future]);
   assert.equal(captureChoiceRationale(invalid, { observationRef: sample.afterRef, sequence: sample.sequence, level: sample.level, stepIndex: 0 }), undefined);
+});
+
+const deltaCases = JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/sic-reflection-delta-127b6c07.json.gz', import.meta.url))).toString('utf8')) as {
+  rows: { sequence: number; facts: ReflectionChoiceFacts & { display: ReflectionDisplayFacts }; evidence: string[];
+    capturedAt: { observationRef: string; sequence: number; level: number; stepIndex: number } }[] };
+
+test('native A19/A30/A70 distinguish two effect records for one button from two competing commands', () => {
+  for (const sample of deltaCases.rows.filter(row => [19, 30, 70].includes(row.sequence))) {
+    const value = reflectedPlacementChoice(sample.facts, sample.facts.display, sample.evidence);
+    const captured = captureChoiceRationale(value, sample.capturedAt);
+    assert.ok(captured);
+    const why = renderSentence(captured.clause);
+    assert.match(why, /measured displacement of the (horizontal|vertical) line of reflection.*ranks before the transferred displacement of the pieces/);
+    assert.doesNotMatch(why, /priority of the role|among 2 compatible (controls|commands)/);
+  }
+  const sameRole = rendered({ ...facts, eligibleControls: [
+    { role: 'axis', action: 'ACTION1', delta: [0, -1] }, { role: 'axis', action: 'ACTION2', delta: [0, -1] },
+  ] });
+  assert.match(sameRole.why, /Up ranks first among 2 compatible commands with the order of the commands/);
+  assert.doesNotMatch(sameRole.why, /transferred displacement of the pieces/);
+});
+
+test('native equal-count exchanges name lost and other covered targets rather than preserving the same coverage', () => {
+  for (const sample of deltaCases.rows.filter(row => row.facts.coveredBefore === row.facts.coveredAfter && row.facts.display.newTargetCount > 0)) {
+    const value = reflectedPlacementChoice(sample.facts, sample.facts.display, sample.evidence);
+    const captured = captureChoiceRationale(value, sample.capturedAt);
+    assert.ok(captured);
+    const why = renderSentence(captured.clause), n = sample.facts.display.newTargetCount;
+    assert.match(why, /keeps the count of the covered cells unchanged/);
+    assert.match(why, new RegExp('lose coverage of ' + n + ' marked cells'));
+    assert.match(why, new RegExp('cover ' + n + ' other targets'));
+    assert.doesNotMatch(why, /keeps the coverage unchanged/);
+  }
+  const noExchange = rendered({ ...facts, coveredBefore: 4, coveredAfter: 4 },
+    { ...display, newTargetCount: 0, lostTargetCount: 0, newlyCoveredTarget: null });
+  assert.match(noExchange.why, /count of the covered cells unchanged/);
+  assert.doesNotMatch(noExchange.why, /lose coverage|other targets/);
 });
 
 

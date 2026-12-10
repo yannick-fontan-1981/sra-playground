@@ -12,11 +12,21 @@ const display:SequentialCarryDisplay={ink:14,expectedActor:[37,37,42,42],finalDe
 test('the final sequential release describes two complete deliveries without inventing another crossing',()=>{
  const raw=sequentialCarryChoice(facts,display,['before']);
  const why=renderSentence(raw.clause,palette),expected=renderSentence(raw.expected!,palette);
- assert.match(why,/green object.*reached the green receiver at pixel \(48, 40\)/);
+ assert.match(why,/green object.*reached the receiving region/);
+ assert.match(why,/can transfer.*to the green receiver at pixel \(48, 40\)/);
+ assert.doesNotMatch(why,/reached the green receiver/);
  assert.match(why,/should complete both deliveries/);
  assert.doesNotMatch(why,/next crossing|another crossing|next pickup/);
  assert.match(expected,/both receivers contain the matching objects/);
  assert.match(expected,/official counter advances/);
+});
+
+test('a crossing does not claim that a carried object already occupies a remote receiver',()=>{
+ const raw=sequentialCarryChoice({...facts,phase:'cross',held:[42,32,45,35],frame:[47,7,52,12]},
+ {...display,ink:4,finalDelivery:false},['before']);
+ const expected=renderSentence(raw.expected!,palette);
+ assert.match(expected,/dark gray object appears in the receiving region/);
+ assert.doesNotMatch(expected,/beside the dark gray receiver|occupies.*receiver/);
 });
 
 test('an intermediate release identifies the waiting object and does not promise completion',()=>{

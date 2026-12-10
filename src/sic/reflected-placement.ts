@@ -278,6 +278,12 @@ function selectedOrthogonalBox(world: OrthogonalWorld): NativeBox {
   return orthogonalBox(world, line.map(supportKey));
 }
 
+function requestedOrthogonalBox(world: OrthogonalWorld, owner: OrthogonalFocusKey): NativeBox {
+  if (typeof owner === 'number') return selectedOrthogonalBox({ ...world, focus: owner });
+  const index = owner === 'piece' ? world.pieces?.active : Number(owner.slice(6));
+  return orthogonalBox(world, world.pieces?.masks[index ?? -1] ?? world.body);
+}
+
 function countProjectedCoverage(world: World) {
   const body = new Set(world.bodies.flatMap(piece => [...piece]));
   const reflection = reflectCoverPoints(body, world.axis, world.dim);
@@ -733,6 +739,9 @@ export function createSicReflectedPlacement(family = reflectedPlacementId): Nati
         const animation = observedTrackedRegions(frames, rows, [
           { label: 'Previous selection', box: selectedOrthogonalBox(local.world) },
           { label: 'Selection after the command', box: selectedOrthogonalBox(world) },
+          ...(family === reflectedPlacementId && proposal.requestedContributor !== undefined ? [
+            { label: 'Contributor requested by this plan', box: requestedOrthogonalBox(local.world, proposal.requestedContributor) },
+          ] : []),
         ]);
         const animatedWorld = animation && orthogonalReturn(proposal, index, frames[animation.frameIndex]!);
         return { events: [], reviewEvidence: `The selection moved to the ${focus}. The measured pieces and lines kept their positions.`,

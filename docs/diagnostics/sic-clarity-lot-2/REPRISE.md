@@ -9,10 +9,10 @@
 
 ## Prochaine action à cette tête
 
-1. Finir les revues de CGWL/COLM/COMB sur c410d7e4, puis les quatre revues de b2094b93. CONN c410 est relu : 66 actions, 198 champs, note 3,2/5 ; la correction de ses actions 42/44 attend son rejeu.
-2. Exploiter le rejeu correctif CONN demandé par ce commit depuis L1 ; comparer A42 et A44 à c410, avec leurs images, avant de réviser la note.
-3. Achever les deltas AR25/BP35 sur 127b6c07 en réutilisant les revues 874aeb06.
-4. Livrer MEMO/RE86/RECR/SELE puis SEQN/SK48/SNAR/SS07. Les candidats DNOI et M0R0 sont isolés, testés, sans raccord actif ni crédit dans la note native.
+1. Lire le run demandé par ce commit pour AR25/CGWL/MEMO/SELE depuis L1. AR25 et CGWL sont des corrections de clarté/proof après leurs revues ; MEMO et SELE sont les deux prochains jeux propres prêts. Les budgets et décisions restent inchangés.
+2. Revoir les seuls deltas AR25 par rapport à 127 et CGWL par rapport à c410 ; puis relire MEMO et SELE avec leurs preuves natives. Leurs notes antérieures ne sont pas attribuées à cette nouvelle source.
+3. Finir les revues COLM/COMB sur c410, CWSE/LOGI/M0R0 sur b209. CONN5eeb et DNOIb209 sont terminés. Conserver les candidats DNOI/M0R0 hors du score natif.
+4. Publier RE86/RECR puis SEQN/SK48/SNAR/SS07 par petites séries avec les tests propres. Recueillir la correction de provenance COMB sans modifier la stratégie.
 
 Les sections ci-dessous conservent l'historique ; cette section et le dernier reçu priment pour la reprise.
 
@@ -237,3 +237,15 @@ Les quatre traces complètes et tous les préfixes de niveaux correspondent à F
 DNOI : sept tests, typage ciblé. Le seuil du producteur partagé porte sur deux antécédents indépendants de même couleur initiale, dont au moins un donnant la cible actuelle. Le candidat ne prétend pas que tous les antécédents confirment le même couple de couleurs. Voir `dnoi-common-candidate.md`.
 
 M0R0 : neuf tests, typage ciblé. Le candidat distingue une collision avec un obstacle mobile d'un maintien par une plaque, notamment A210. Aucun raccord au producteur partagé ; le patch proposé reste un document. Voir `m0r0-candidate.md`.
+
+## Revues enregistrées après la série 4
+
+- CONN : correction native `5eeb12dabd49817bff985fd83e68c9c0cc46605a`, run `48479635078`, six niveaux et 66 actions identiques à F. A44 Why modifié ; A42 preuve élargie. Note **3,3/5** après reprise des 197 champs identiques de la revue c410. Voir [le delta](conn-delta-5eeb12da.md).
+- CGWL c410 : 167 actions / 501 champs relus, 14 paires d'images ; **3,1/5**, 62/68 moments couverts. Voir [la revue](cgwl-review.md). Le nouveau correctif sépare la rive atteinte du dépôt futur et situe le carré protecteur ; douze tests et typage ciblé passent. Il attend son reçu.
+- DNOI b209 : 59 actions / 177 champs relus par réutilisation exacte de F et contrôle des résultats natifs, treize paires d'images ; **1,6/5**, Check manquant sur 59/59 actions. Voir [la revue](dnoi-review.md). Tous les champs actifs restent orange ; le candidat commun isolé n'entre pas dans la note.
+- AR25 : correction après 127 : deux mesures d'un même bouton ne deviennent pas deux rôles prioritaires ; un compte inchangé de cibles ne devient pas une couverture identique ; le Check conserve la question du destinataire de la sélection et le cadre inclut la pièce demandée. Quinze tests et typage ciblé passent. Voir `ar25-corrections-127b6c07.md`.
+- SELE : sept tests de famille passent. Le lancement relie source, relais ordonnés et récepteur ; la rotation distingue le geste actuel des tours restant à faire. Le typage complet et le rejeu seront ceux de ce commit.
+
+Le prochain reçu peut porter de 14 à 16 le nombre de jeux vérifiés. Ne pas l'annoncer avant sa fin ni remplacer les preuves historiques par son SHA.
+
+BP35 : delta 874→127 terminé, 327 champs modifiés relus et 864 champs identiques réutilisés. Note **3,3/5 sur 127** ; propositions favorables Why 162, Check 262, Observed 0. Les 44 Check répétitifs sont inclus dans les 135 Check conservés orange. Voir `bp35-delta-127-review.md`. AR25 : delta 874→127 terminé sur 255 actions, note **3,8/5 sur 127**, Why 233 et Check 244 favorables, Observed 0. Les corrections préparées après 127 attendent leur propre reçu. Le registre commun n'est pas modifié.

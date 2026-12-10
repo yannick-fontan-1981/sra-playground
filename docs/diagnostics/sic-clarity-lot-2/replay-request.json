@@ -1,18 +1,21 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "conn-tactical-proof-correction",
+  "series": "series-5a-corrections-and-memo-sele",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "CONN"
+    "AR25",
+    "CGWL",
+    "MEMO",
+    "SELE"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
   "previousRun": {
-    "sourceSha": "c410d7e48445083be6e8b3c3903ab8e19637667c",
-    "runId": 48476486819,
+    "sourceSha": "5eeb12dabd49817bff985fd83e68c9c0cc46605a",
+    "runId": 48479635078,
     "conclusion": "verified_6_levels_66_actions"
   },
-  "notes": "Explain actual alternative winning cells and the search order; include the complete blocking line in the return proof. Shared DNOI/M0R0 candidates remain disconnected.",
+  "notes": "AR25 and CGWL source-only clarity/proof corrections, MEMO and SELE first native family reviews. Compare source-specific deltas and full F traces; no shared producer wiring.",
   "revision": 1
 }

@@ -54,9 +54,12 @@ export function reflectedPlacementChoice(f: ReflectionChoiceFacts, d: Reflection
       object: noun('selection', { of: requested }) }),
     check(action('transfer', { subject: command, object: noun('selection'),
       destination: { preposition: 'to', term: requested } })));
-    expected = check(relate('and', f.orthogonal ? action('change', { subject: noun('selection') })
+    const selectionCheck = check(relate('and', f.orthogonal ? action('change', { subject: noun('selection') })
       : action('transfer', { subject: noun('selection'), destination: { preposition: 'to', term: requested } }),
     action('stay', { subject: noun('arrangement'), manner: 'in place' })));
+    expected = f.orthogonal ? sentences(selectionCheck, action('identify', {
+      object: noun('recipient', { of: noun('selection') }), destination: { preposition: 'after', term: command },
+    })) : selectionCheck;
   } else if (!d.projected || f.coveredAfter === null) {
     criterion = 'measure_named_contributor';
     why = sentences(action('rank', { subject: command, state: 'first',
@@ -73,21 +76,44 @@ export function reflectedPlacementChoice(f: ReflectionChoiceFacts, d: Reflection
       ? action('support', { subject: noun('displacement', { modifier: 'measured' }), object: noun('movement', { of: selected }) })
       : check(action('move', { subject: command, object: selected, destination: { preposition: 'to', term: at(d.projected.point) } }));
     const result: Clause = f.coveredAfter === f.coveredBefore
-      ? action('keep', { subject: noun('movement', { modifier: 'projected' }), object: noun('coverage'), state: 'unchanged' })
+      ? action('keep', { subject: noun('movement', { modifier: 'projected' }),
+        object: noun('count', { of: noun('cell', { modifier: 'covered', plural: true }) }), state: 'unchanged' })
       : action('change', { subject: noun('movement', { modifier: 'projected' }), object: noun('coverage'),
         origin: count('cell', f.coveredBefore, f.total, 'marked'),
         destination: { preposition: 'to', term: count('cell', f.coveredAfter, f.total, 'marked') } });
     const sample: Clause[] = d.newlyCoveredTarget ? [action('cover', {
       subject: cover, object: noun('cell', { modifier: 'marked', location: at(d.newlyCoveredTarget) }), tense: 'should',
     })] : [];
-    const priority: Clause[] = (f.eligibleControls?.length ?? 0) > 1 ? [action('rank', {
-      subject: command, state: 'first', destination: { preposition: 'among', term: count('control', f.eligibleControls!.length, undefined, 'compatible') },
-      instrument: f.orthogonal ? noun('order', { modifier: 'observed' }) : noun('priority', { of: noun('role', { of: selected }) }),
-    })] : [];
+    const exchanged: Clause[] = f.coveredAfter === f.coveredBefore && d.newTargetCount > 0 && d.lostTargetCount > 0
+      ? [relate('and', action('lose', { subject: cover, object: noun('coverage', { article: undefined, of: count('cell', d.lostTargetCount, undefined, 'marked') }), tense: 'should' }),
+        action('cover', { subject: cover, object: count('target', d.newTargetCount, undefined, 'other'), tense: 'should' }))] : [];
+    const priority: Clause[] = [];
+    const controls = (f.eligibleControls ?? []).flatMap(value => value && typeof value === 'object'
+      && 'role' in value && (value.role === 'axis' || value.role === 'piece')
+      ? [{ role: value.role, action: 'action' in value && typeof value.action === 'string' ? value.action : null }] : []);
+    if (controls.length > 1) {
+      if (f.orthogonal) priority.push(action('rank', { subject: command, state: 'first',
+        destination: { preposition: 'among', term: count('control', controls.length, undefined, 'compatible') },
+        instrument: noun('order', { modifier: 'observed' }) }));
+      else {
+        const selectedRole = f.focus === 'axis' ? 'axis' : 'piece';
+        // The native sort prefers measurements on this contributor role, then
+        // transferred piece effects, then command order. Two effect records can
+        // name the SAME button; they must not become two different commands.
+        if (controls[0]!.role === selectedRole && controls.some(control => control.role !== selectedRole))
+          priority.push(action('rank', { subject: noun('displacement', { modifier: 'measured', of: selected }),
+            destination: { preposition: 'before', term: noun('displacement', { modifier: 'transferred', of: pieces }) } }));
+        const preferred = controls.filter(control => control.role === controls[0]!.role);
+        const commands = new Set(preferred.flatMap(control => control.action === null ? [] : [control.action]));
+        if (commands.size > 1) priority.push(action('rank', { subject: command, state: 'first',
+          destination: { preposition: 'among', term: count('command', commands.size, undefined, 'compatible') },
+          instrument: noun('order', { of: noun('command', { plural: true }) }) }));
+      }
+    }
     const preparation: Clause[] = d.required && f.coveredAfter <= f.coveredBefore
       ? [action('prepare', { subject: noun('movement', { modifier: 'projected' }),
         object: noun('alignment', { modifier: 'planned', location: at(d.required.point) }) })] : [];
-    why = sentences(...required, observedBasis, position, result, ...preparation, ...sample, ...priority);
+    why = sentences(...required, observedBasis, position, result, ...exchanged, ...preparation, ...sample, ...priority);
     const fixed = d.selected?.kind === 'piece' ? noun('line', { of: noun('reflection', { article: undefined }), plural: true }) : pieces;
     expected = sentences(check(relate('and', action('reach', { subject: selected, object: at(d.projected.point) }),
       action('stay', { subject: fixed, manner: 'in place' }))),

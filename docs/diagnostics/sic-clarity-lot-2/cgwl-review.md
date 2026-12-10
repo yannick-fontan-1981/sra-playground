@@ -1,28 +1,31 @@
-# CGWL — priorité donnée aux obligations successives
+# CGWL — revue complète de c410d7e4
 
-## Source et preuve relues
+Source : `c410d7e48445083be6e8b3c3903ab8e19637667c`, run `48476486819`, artefact `16368138820`. Six niveaux et 167 actions, identiques à F par trace et par préfixe. Les 501 champs ont été relus chronologiquement ; 14 paires d'images ont été inspectées : A1, A15, A31, A64, A76, A77, A93, A94, A105, A106, A113, A125, A155 et A167. La revue des tableaux de preuve ne vaut pas contrôle de l'interface dans un navigateur.
 
-Source de travail : main `966661d1a2537918c5bb9be20f980efafdabd2ef`. Reçu historique F : `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, 6 niveaux, 167 actions ; note F 1,9/5 sur trois échantillons. Les 167 lignes du journal F ont été indexées par phase ; lecture détaillée de A1–2 et A104–106, A166–167. Ce n'est pas encore une revue chronologique complète des candidats du lot.
+**Note : 3,1/5 sur c410**. Clarté 2,5 ; fidélité 3,0 ; continuité 2,5 ; preuves 3,0 ; couverture 4,6 (62/68 moments, dont 52 mécaniques). Quinze Check manquent au premier niveau. Propositions favorables : Why 88/167, Check 143/167, Observed 0/167. Chaque motif et ancrage est conservé dans [cgwl-field-review-c410d7e4.json.gz](cgwl-field-review-c410d7e4.json.gz). Le registre d'admission reste inchangé.
 
-## Défauts et correction propre à la famille
+## Décisions à ouvrir
 
-À L5 A105, le texte composé perd l'identité du passager libéré et de celui à reprendre. À L6 A167, le même producteur annonce une nouvelle traversée alors que le dernier dépôt est précisément le but. Le nouveau certificat `carry_identity` distingue ces cas à partir du plan retenu, de l'état avant/après projeté et de l'identité des objets. Il conserve ces données dans `facts.display`, sans changer ni chercher un autre parcours.
+- L2, locale 16, globale A31 : la dernière libération annonce la fin des deux livraisons ; elle ne promet plus une traversée supplémentaire.
+- L5, locales 12→13, globales A76→77 : un retour remet le plateau au départ, puis la route change. Observed doit garder l'hypothèse de la paire et sa portée ; un simple nombre de pixels est insuffisant.
+- L5, locales 29→30, globales A93→94 : deuxième révision, avec deux contraintes de séparation.
+- L5, locales 41→42, globales A105→106 : libérer le gris foncé permet de prendre le gris clair ; traverser vide laisserait cette paire ensemble.
+- L5, locale 49, globale A113, puis L6 locale 30, globale A155 : le gris clair est reposé au départ pour libérer le transporteur avant le vert.
+- L5 locale 61, globale A125 et L6 locale 42, globale A167 : dernière libération, trois récepteurs complets visibles dans la même trame.
 
-L'ancien Why dynamique A167 disait en substance que libérer l'objet prépare la prochaine traversée. Le nouveau candidat doit dire que le plan prévoit tous les objets dans leurs récepteurs après la libération du dernier objet. Son Check nomme ce dernier récepteur, le porteur vide, tous les récepteurs et la confirmation officielle. Cet exemple est attendu du producteur et testé ; il attend encore son rejeu natif.
+## Corrections propres après cette revue
 
-À A106, les données du contre-factuel sont les mêmes que celles de `explainGuardedFerryLeg` : traverser sans reprendre l'objet laisserait la paire retenue ensemble. La référence du reset est conservée comme témoin de la disposition projetée, pas comme preuve définitive de sa cause.
+À A57→58, le gris foncé a traversé, mais son point de portage est encore à distance du récepteur. Le texte c410 affirme qu'il l'a déjà atteint. Le composeur propre distingue maintenant la **rive de réception atteinte** du **placement dans le récepteur attendu après la libération**. Le Check de traversée ne promet plus une apparition près d'un cadre éloigné. Le contre-exemple utilise un portage et un récepteur à des hauteurs différentes.
 
-## Contrôle
+La phrase « within 20 pixels » ne disait pas de quels objets la distance était mesurée. La correction situe les deux objets dans le carré visible du transporteur, avec les trois positions. Les faits retiennent le rayon et les limites exactes du carré calculés à partir des valeurs utilisées par le plan. Un test déplace le transporteur hors de portée et exige la disparition de cette justification.
 
-Cinq contre-exemples locaux passent : dépôt terminal / dépôt intermédiaire, paire retenue / paire déjà séparée, mouvement préparatoire, capture immuable et refus de preuve future. Il reste à vérifier le typecheck et le rejeu complet CGWL L1, avec les mêmes 167 commandes et retours publics que F.
+Les couleurs identifient déjà les récepteurs ; le composeur évite « light gray matching receiver ». Les prises conflictuelles ne répètent plus une deuxième fois la même séparation. Douze tests passent, typage ciblé sans erreur. Aucun choix, état de recherche ou budget n'est modifié. La note c410 ne crédite pas ces changements avant leur rejeu.
 
-Les 101 actions F du parcours gardé sont le périmètre du producteur modifié ; les autres producteurs restent à relire lors du rejeu. `Observed` demeure soumis à la qualification commune du retour physique. Aucun registre d'admission et aucune note ne sont modifiés par ces tests.
+## Demandes pour l'intégration commune
 
-## Prochaine action exacte
+1. Coordonnées : le composeur commun de portage utilise des points zéro-base alors que les Check propres présentent les positions une-base. Cas A16, A20, A23, A33, A50 ; vérifier la conversion au bord de l'écran et l'identité d'un objet déjà porté.
+2. Référence de preuve : le rendu remplace parfois le nom de la paire projetée par « Action 76 ». À A77/A94, garder ensemble le contenu du fait et le lien au retour antérieur. Tester deux paires et deux resets distincts.
+3. Observed : conserver déplacement réel, portage, dépôt, objets préservés, et reset hypothétique. Le dernier compteur de niveau ne remplace pas la configuration visible.
+4. Les clauses de portage du premier niveau ont besoin d'un Check séparé et d'un objet situé à sa position actuelle. Tester prise A10, absence de déplacement A11/A13, passage A14 et livraison A15.
 
-Inclure CGWL dans la série CGWL/COLM/COMB/CONN après les priorités et AR25/BP35/CATL. Relire ensuite les 167 actions dans l'ordre, comparer Why, Check et chaque candidat Observed séparément, inspecter en particulier L5 A104–106 puis L6 A166–167.
-
-
-## Complément avant rejeu
-
-Lecture ordonnée F terminée sur les167actions. Les dépôts finaux séquentiels A31/A46/A64 annonçaient une autre traversée : le producteur propre distingue maintenant le dernier dépôt de la collecte suivante. Il conserve le nom du prochain objet, la position immédiate et les livraisons antérieures. Les positions d'un objet tenu viennent de sa boîte courante. Les mouvements gardés précisent aussi le transfert après traversée et le nombre de mouvements de l'autre côté ; un dépôt sur le côté de départ ne devient pas un récepteur inventé. Dix contre-exemples passent. Statut toujours : en attente du rejeu de la série3. Note et blancs inchangés.
+Ces cas ne sont pas blanchis sur la base de leur seule réussite.

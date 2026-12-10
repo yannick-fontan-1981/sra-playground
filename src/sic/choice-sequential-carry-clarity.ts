@@ -21,7 +21,9 @@ export function sequentialCarryChoice(f:CarryChoiceFacts,d:SequentialCarryDispla
   const next=d.nextPickup?noun('object',{ink:d.nextPickup.ink,location:corner(d.nextPickup.box)}):null;
   const why:Clause[]=[],expected:Clause[]=[];
   if(f.phase==='release') {
-    why.push(action('reach',{subject:object,object:frame,tense:'past'}));
+    why.push(action('reach',{subject:object,object:noun('region',{modifier:'receiving'}),tense:'past'}));
+    why.push(action('transfer',{subject:noun('release',{of:object}),object,
+      destination:{preposition:'to',term:frame},tense:'can'}));
     if(d.finalDelivery) why.push(action('complete',{subject:noun('release',{of:object}),
       object:count('delivery',d.total,d.total),tense:'should'}));
     else if(next) why.push(action('free',{subject:noun('release',{of:object}),object:carrier,
@@ -44,7 +46,7 @@ export function sequentialCarryChoice(f:CarryChoiceFacts,d:SequentialCarryDispla
       if(f.held) expected.push(check(action('move',{subject:pair(carrier,noun('object',{ink:d.ink})),state:'together'})));
       if(f.phase==='approach') expected.push(check(action('stay',{subject:object,manner:'in place'})));
       if(f.phase==='cross') expected.push(check(action('appear',{subject:noun('object',{ink:d.ink}),
-        destination:{preposition:'beside',term:frame}})));
+        destination:{preposition:'in',term:noun('region',{modifier:'receiving'})}})));
       if(f.phase==='return'&&(f.delivered??0)>0) expected.push(check(action('remain',{
         subject:count('delivery',f.delivered!),state:'complete'})));
     }
