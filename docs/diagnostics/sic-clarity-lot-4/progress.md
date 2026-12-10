@@ -1,3 +1,9 @@
+# SIC · lot 4 · quatrième campagne en cours
+
+[Suivi](pass-4/README.md) · [Point de départ](pass-3/merged/README.md)
+
+Les 21 jeux conservent la référence de 9 267 propositions et 4 727 admissions. Première série en préparation avec SS02 L1 A6 à A40, AS66 et LS19. Aucun changement du registre.
+
 # SIC · lot 4 · troisième campagne et synchronisation
 
 [**Bilan et notes des 21 jeux**](pass-3/README.md) · [Validation sur le SHA fusionné](pass-3/merged/README.md) · [Exemples](pass-3/examples.md) · [310 gestes à ouvrir](pass-3/playground.md) · [Remise commune](common-integration.md) · [Journal](history-pass-3.md)
