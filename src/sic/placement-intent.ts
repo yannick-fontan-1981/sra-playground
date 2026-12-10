@@ -65,13 +65,14 @@ function flow(f:Flow,c:Command) {
   ensure(select===(c.id===6));
   const now=select ? 'select the '+bar+' at '+from+' for placement at '+target :
     cmd+' would move the '+bar+' from '+from+' to '+at(p.landing);
-  const progress=!select && !same(p.landing,p.target) && 'the target at '+target+' is '+units(f.moves,'move')+' away including this one';
+  const progress=!select && (!same(p.landing,p.target) ? 'the target at '+target+' is '+units(f.moves,'move')+' away including this one' :
+    f.moves===1 && 'this would reach its planned position in 1 move');
   const aim=variant==='stacked'?'that placement keeps the planned paths to '+all+' clear':
     'the completed layout should direct the flow to '+all;
   let turn:string|undefined;
   if(variant==='directed') {
     ensure(s.deflection && f.remainingPieces===0);
-    turn='this is the last placement before launch, where the flow should turn at '+at(s.deflection.obstacle)+' toward '+list(s.deflection.exits.map(p=>at(p)));
+    turn='this is the last placement before launch, and the flow should turn at '+at(s.deflection.obstacle)+' toward '+list(s.deflection.exits.map(p=>at(p)));
   }
   const expectation=select ? prose('check that the highlight switches to the '+bar+' at '+from+' while the pieces stay in place') :
     prose('look for the '+bar+' from '+from+' at '+at(p.landing)+' after '+cmd,

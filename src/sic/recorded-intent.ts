@@ -69,21 +69,21 @@ export function recordedIntent(choice:Choice,c:Command) {
         return {reason:prose(only && 'only one of the '+units(t!.considered,'candidate contact')+' is reachable on the current map',
           'the contact at '+dest+' is '+units(n,'move')+' away',
           'based on the measured '+distance+'-pixel shift, '+lead,
-          (!f.retained || !f.projection?.peers.length) && 'a visible line leads to the patch near '+patch+', so test whether standing on the contact changes it',
+          (!f.retained || !f.projection?.peers.length) && 'a narrow line leads to the patch near '+patch+', so test whether standing on the contact changes it',
           floor || peers,other,coincide||false)};
       }
       if(timing && f.crossing && f.linkedContact && f.pulse) {
         ensure(f.crossingDelay>1 && f.replayTick+f.crossingDelay-1===f.crossingTick);
         return {reason:prose('the recorded signal at '+at(f.linkedContact)+' flashed on step '+natural(f.pulse.tick),
           'to enter at '+at(f.crossing.entry)+' if it repeats in '+units(f.crossingDelay,'command')+' including this one, take '+cmd+' to '+to+' now',
-          'the crossing would test whether the piece emerges at '+at(f.crossing.position),other)};
+          'the crossing would test whether the piece emerges at '+at(f.crossing.position),other && cmd+' starts a route of '+units(n,'move')+' to '+dest,other)};
       }
       if(k==='replay.reach_destination_with_recorded_contacts' && f.support && !f.support.timedShift) {
         const s=f.support;
         ensure(s.atStep<=s.tick && s.tick>=f.replayTick);
         return {reason:prose(lead+' on the way to the marked destination at '+dest+' in '+count,
           'a recorded piece should press the contact at '+at(s.contact)+' on step '+natural(s.atStep),
-          'this should expose the floor needed at '+at(s.landing)+' on step '+natural(s.tick),other,peers)};
+          'this should expose the floor needed at '+at(s.landing)+' on step '+natural(s.tick),other,coincide||peers)};
       }
     });
     return {expectation,...reason};

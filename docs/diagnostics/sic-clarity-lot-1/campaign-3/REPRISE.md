@@ -23,3 +23,7 @@ DC22 `cdca5560`. Comparer les empreintes avant et après pour éviter de transfo
 ### Série 3 · faces, poursuite et inventaire
 
 Le point de départ de l'observation est `61d6cd9d`. ISOS distingue la face choisie du contour à obtenir. FUIT n'utilise le bout d'une projection que si le départ, le premier pas et la longueur coïncident avec la décision avant émission. Préserver les autres hypothèses de A1, A2, A14 et A28. KEYD sépare l'objet utile plus loin et la première case de la route. Recomposer les 21 sessions à partir des preuves scellées et comparer les variantes. Le même passage complète SS03 A483 et les lecteurs de placement utilisés en série 7.
+
+### Série 4 · pièces et expériences successives
+
+Source initiale `41bb2fe5`. GIGO replace l’ouverture dans la salle mobile. EVAS précise la durée déjà observée et l’attente. SB26 lie le jeton à la séquence du modèle. Sur les séries 3 et 4, 607 Why et 278 Check de ces familles sont retenus pour scellement, en plus des marqueurs transversaux. Les neuf tests passent. G50T conserve la durée du trajet concurrent et SP80 distingue le dernier déplacement du lancement. Prochaine action : valider les prévisions temporelles et les contacts.
