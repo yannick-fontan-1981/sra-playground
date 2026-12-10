@@ -14,8 +14,8 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ? pathToFileURL(
 const output = resolve(process.argv[2]); mkdirSync(output, { recursive: true });
 const request = JSON.parse(readFileSync(process.argv[3] ?? 'docs/diagnostics/sic-clarity-lot-1/viewer-request.json', 'utf8'));
 assert.equal(request.schema, 'sic.clarity-lot-1-viewer-request.v1');
-const subpath = [2,3].includes(request.campaign) ? '/campaign-2' : '';
-const campaign = [2,3].includes(request.campaign) ? '&campaign='+request.campaign : '';
+const subpath = [2,3,4].includes(request.campaign) ? '/campaign-2' : '';
+const campaign = subpath ? '&campaign='+request.campaign : '';
 const viewerSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const log = openSync(join(output, 'vite.log'), 'w');
 // Repeated development loads retain hundreds of transformed modules per
@@ -130,6 +130,7 @@ async function verifyOrder(page, game, data, mode) {
       assert.equal(row.link, row.href, id);
       assert.deepEqual(row.links, links, id);
       const params = new URL(row.href).searchParams;
+      assert.equal(params.get('campaign'), subpath ? String(request.campaign) : null, id);
       assert.deepEqual([params.get('game'), params.get('action'), params.get('view'), row.pressed],
         [game, String(action.sequence), reading ? 'reading' : null, 'true'], id);
       assert.equal(row.headings[0][1].split(' · ').slice(0, 3).join(' · '),
@@ -205,10 +206,29 @@ try {
     const bytes = gunzipSync(readFileSync('public/sic-lot-1-review'+subpath+'/viewer/' + game.toLowerCase() + '.json.gz'));
     let data = JSON.parse(bytes);
     if (request.checkComparisonOrder === true) verifyInstallation(game,data);
-    if(request.campaign===3) {
-      const raw=gunzipSync(readFileSync('public/sic-lot-1-review'+subpath+'/third/'+game+'.json.gz'));
-      assert.equal(digest(raw),JSON.parse(readFileSync('src/sic-lot-1-seals.json'))[game]);
-      data=applyReading(data,JSON.parse(raw),digest(bytes));
+    if(request.campaign===3 || request.campaign===4) {
+      const folder=request.campaign===4 ? 'fourth' : 'third';
+      const seals=request.campaign===4 ? 'src/sic-lot-1-fourth-seals.json' : 'src/sic-lot-1-seals.json';
+      const root='public/sic-lot-1-review'+subpath+'/';
+      const relative=folder+'/'+game+'.json.gz';
+      const raw=gunzipSync(readFileSync(root+relative));
+      assert.equal(digest(raw),JSON.parse(readFileSync(seals))[game]);
+      const patch=JSON.parse(raw);
+      assert.equal(patch.proofSha256,digest(readFileSync(root+data.artifacts.proof)));
+      data=applyReading(data,patch,digest(bytes),folder);
+      assert.equal(data.artifacts['Reviewed changes'],relative);
+
+      // A valid document with the wrong seal must never display a reviewed field.
+      if(request.campaign===4 && !report.rejectedAlteredPatch) {
+        const target=origin+'/sic-lot-1-review'+subpath+'/'+relative;
+        const reject=route=>route.fulfill({status:200,contentType:'application/json',body:raw.toString()+' '});
+        await page.route(target,reject);
+        await page.goto(origin+'/sic-lot-1-review.html?game='+game+'&action=1'+campaign);
+        await page.waitForFunction(()=>document.querySelector('#lot-status')?.textContent.includes('The field review changed.'));
+        assert.equal(await page.locator('#lot-content > section').count(),0);
+        await page.unroute(target,reject);
+        report.rejectedAlteredPatch=true;
+      }
     }
     assert.equal(data.sourceSha, request.nativeSources[game]);
     if (request.checkComparisonOrder === true) {
@@ -339,8 +359,29 @@ try {
             channel, recovery: i ? [op.operation, sequence, i].join(':') : null,
           }))));
       }
-      if (nativePanel) assert.ok(await page.locator('[data-sic-resolution-action="' + sequence + '"]').count(), 'The selected action must exist in the normal summary');
-      else assert.match(await page.locator('#lot-status').textContent(), /cannot be matched to reviewed text/);
+      if (nativePanel) {
+        const row=page.locator('[data-sic-resolution-action="' + sequence + '"]');
+        assert.equal(await row.count(),1,'The normal summary must contain the selected command exactly once');
+        const spans=await row.locator('[data-sic-explanation-field]').evaluateAll(nodes=>nodes.map(node=>({
+          channel:node.dataset.sicExplanationField,status:node.dataset.sicExplanation,
+          text:node.textContent,prewritten:node.classList.contains('sic-prewritten-explanation'),
+          color:getComputedStyle(node).color,
+        })));
+        assert.equal(spans.length,expectedFields.length);
+        report.normalSummary ??= {composed_qualified:0,prewritten:0,absent:0};
+        for(const [i,span] of spans.entries()){
+          const field=expectedFields[i];
+          assert.equal(span.channel,['reason','expectation','result'][i%3]);
+          assert.ok(Object.hasOwn(report.normalSummary,span.status));
+          assert.equal(span.prewritten,span.status==='prewritten');
+          if(span.prewritten) assert.equal(span.color,'rgb(232, 149, 56)');
+          if(span.status==='composed_qualified'){
+            assert.equal(field.verdict,'approved');
+            assert.equal(span.text.replace(/\s+/g,' ').trim(),field.candidate.replace(/\s+/g,' ').trim());
+          }
+          ++report.normalSummary[span.status];
+        }
+      } else assert.match(await page.locator('#lot-status').textContent(), /cannot be matched to reviewed text/);
       await page.locator('#lot-comparison').click();
       await page.locator('#lot-next').click();
       if (sequence < data.totals.actions) assert.equal(await page.locator('#lot-action').inputValue(), String(sequence + 1));

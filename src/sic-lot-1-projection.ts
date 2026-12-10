@@ -7,18 +7,21 @@ export type ReadingPatch = {
   viewerSha256:string; proofSha256:string; notes:string[];
   fields:[number,Field,string,string,number][];
 };
-export function applyReading<T extends Session>(session:T, patch:ReadingPatch, viewerDigest:string):T {
+export function applyReading<T extends Session>(session:T, patch:ReadingPatch, viewerDigest:string, directory:'third'|'fourth'='third'):T {
   if(patch.schema!=='sic.field-comparison.v3' || patch.sourceSha!==session.sourceSha || patch.code!==session.code
-    || !/^[a-f0-9]{64}$/.test(viewerDigest) || patch.viewerSha256!==viewerDigest)
+    || !/^[a-f0-9]{64}$/.test(viewerDigest) || patch.viewerSha256!==viewerDigest
+    || !/^[a-f0-9]{64}$/.test(patch.proofSha256) || !Array.isArray(patch.notes) || !Array.isArray(patch.fields))
     throw Error('The comparison is not for this exact session.');
   const seen=new Set<string>();
   const actions=session.actions.map(x=>({...x,fields:{...x.fields}}));
   for(const [number,field,id,text,note] of patch.fields) {
     const action=actions[number-1], previous=action?.fields[field], reviewNotes=patch.notes[note];
-    if(!action || action.sequence!==number || !previous || previous.id!==id || previous.verdict==='approved'
-      || !text.trim() || !reviewNotes || seen.has(id)) throw Error('An exact field cannot be matched.');
+    if(!Number.isSafeInteger(number) || !action || action.sequence!==number || !['reason','expectation','result'].includes(field)
+      || !previous || previous.id!==id || !id || previous.verdict!=='rejected' || seen.has(id)
+      || typeof text!=='string' || !text.trim() || !Number.isSafeInteger(note)
+      || typeof reviewNotes!=='string' || !reviewNotes.trim()) throw Error('An exact field cannot be matched.');
     seen.add(id);
     action.fields[field]={...previous,candidate:text,verdict:'approved',reviewNotes};
   }
-  return {...session,actions,artifacts:{...session.artifacts,'Reviewed changes':'third/'+session.code+'.json.gz'}};
+  return {...session,actions,artifacts:{...session.artifacts,'Reviewed changes':directory+'/'+session.code+'.json.gz'}};
 }

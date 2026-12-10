@@ -1,5 +1,6 @@
 import {applyReading,type ReadingPatch} from './sic-lot-1-projection.ts';
 import seals from './sic-lot-1-seals.json';
+import fourthSeals from './sic-lot-1-fourth-seals.json';
 import './styles.css';
 import './sra-agent.css';
 import './sic-g-review.css';
@@ -31,12 +32,14 @@ const fields: readonly Field[] = ['reason', 'expectation', 'result'];
 const names: Record<Field, string> = { reason: 'Why', expectation: 'Check', result: 'Observed' };
 const allowed = ['KLOT','GORI','REGN','CD82','DC22','ETAG','EVAS','FITE','FUIT','G50T','GIGO','HOLE','ISOS','KEYD','SB26','SP80','SS03','SS04','SWCH','THER','TU93'];
 const campaign = new URL(location.href).searchParams.get('campaign');
-const thirdCampaign = campaign==='3';
-const secondCampaign = campaign==='2' || thirdCampaign;
+// Both patches are complete projections from the same archived C2 viewer.
+const projection = campaign === '4' ? { directory: 'fourth', seals: fourthSeals } as const
+  : campaign === '3' ? { directory: 'third', seals } as const : undefined;
+const secondCampaign = campaign === '2' || !!projection;
 const dataRoot = '/sic-lot-1-review/' + (secondCampaign ? 'campaign-2/' : '');
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = '<main class="g-review-wrap"><header class="g-review-header"><a class="brand" href="/">SRA Playground</a></header>'
-  + '<section class="g-review-intro"><p class="eyebrow">Lot 1 · ' + (thirdCampaign ? 'Campaign 3 · ' : '') + 'retained native sessions</p><h1>Read each choice in order</h1>'
+  + '<section class="g-review-intro"><p class="eyebrow">Lot 1 · ' + (projection ? 'Campaign ' + campaign + ' · ' : '') + 'retained native sessions</p><h1>Read each choice in order</h1>'
   + '<p>Read the reviewed text to follow each move, or compare both versions with the boards before and after the command.</p>'
   + '<p class="g-review-scope">White marks an approved explanation. Orange marks the original wording. Opening this page does not run SIC.</p></section>'
   + '<form id="lot-form" class="g-review-navigation"><label>Game <select id="lot-game"></select></label>'
@@ -59,7 +62,7 @@ function actionUrl(game: string, action: number): string {
   const url = new URL('/sic-lot-1-review.html', location.origin);
   url.searchParams.set('game', game); url.searchParams.set('action', String(action));
   if (reading) url.searchParams.set('view', 'reading');
-  if (secondCampaign) url.searchParams.set('campaign', thirdCampaign?'3':'2');
+  if (secondCampaign && campaign) url.searchParams.set('campaign', campaign);
   return url.pathname + url.search;
 }
 function link(label: string, href: string): HTMLAnchorElement {
@@ -192,14 +195,14 @@ async function fetchGame(code: string): Promise<RetainedGame> {
   if (!validRetainedOrder(data.actions) || recoveries.length !== (data.totals.recoveries ?? 0)
       || data.totals.operations !== undefined && data.totals.operations !== data.totals.actions + recoveries.length)
     throw new Error('The retained session has an inconsistent recovery count.');
-  if(thirdCampaign) {
-    const response=await fetch(dataRoot+'third/'+code+'.json.gz');
+  if(projection) {
+    const response=await fetch(dataRoot+projection.directory+'/'+code+'.json.gz');
     if(!response.ok) throw Error('Missing reviewed changes.');
     const bytes=new Uint8Array(await response.arrayBuffer());
     const patch=bytes[0]===31 && bytes[1]===139 ?
       await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : new TextDecoder().decode(bytes);
-    if(await sha256(patch)!==(seals as Record<string,string>)[code]) throw Error('The field review changed.');
-    return applyReading(data, JSON.parse(patch) as ReadingPatch, await sha256(text));
+    if(await sha256(patch)!==(projection.seals as Record<string,string>)[code]) throw Error('The field review changed.');
+    return applyReading(data, JSON.parse(patch) as ReadingPatch, await sha256(text), projection.directory);
   }
   return data;
 }
