@@ -10,6 +10,10 @@ Contrôles et marqueurs `bc5abc3b`. Résumé et reset `68bb3633` (A129–132 rel
 
 DC22 `cdca5560`. Comparer les empreintes avant et après pour éviter de transformer une perte de suivi en transfert (REGN A92). Distinguer contact, poids maintenu, retrait, ouverture et fermeture. SS03 A48 conserve le Why antérieur si le lien vers le futur contrôle manque. SS04 A129–132 exige le résumé ordinaire en plus des deux lectures. G50T distingue déplacement attendu, autres pièces enregistrées et fenêtre de passage. Les cinq tests de retour et les cinq tests de pression, de prévision et de rattachement passent. Prochaine étape : figer les plages revues et les exclusions par canal.
 
+### Série 3 · faces, poursuite et inventaire
+
+Le point de départ de l'observation est `61d6cd9d`. ISOS distingue la face choisie du contour à obtenir. FUIT n'utilise le bout d'une projection que si le départ, le premier pas et la longueur coïncident avec la décision avant émission. Préserver les autres hypothèses de A1, A2, A14 et A28. KEYD sépare l'objet utile plus loin et la première case de la route. Recomposer les 21 sessions à partir des preuves scellées et comparer les variantes. Le même passage complète SS03 A483 et les lecteurs de placement utilisés en série 7.
+
 ## 10 décembre · Fin de la deuxième campagne · Lot 1 synchronisé
 
 [Résultats des 21 jeux](campaign-2/BILAN-21.md) · [Exemples anglais](campaign-2/EXEMPLES.md) · [Mesures et limites](campaign-2/CONTROLES.md) · [Passage à l’intégration commune](../sic-clarity-integration/lot-1-campaign-2.md)

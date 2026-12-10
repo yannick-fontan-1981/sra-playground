@@ -37,7 +37,7 @@ function pressure(f:Pressure,k:string,c:Command):Intent {
     const connected=Object.keys(doors).filter(x=>doors[x]?.controls.includes(pad));
     if(connected.length && (connected.length===1 || connected.every(x=>f.openBefore.includes(x)) || connected.every(x=>!f.openBefore.includes(x)))) {
       const gate=connected[0]!, passage=connected.length===1?'the passage at '+at(gate):
-        'the '+units(connected.length,'linked opening')+' including the one at '+at(gate), control='the control at '+at(pad);
+        'the '+units(connected.length,'linked passage')+' near '+at(gate), control='the control at '+at(pad);
       if (k==='prepare_linked_pressure' && !f.pressureHeld && !f.openBefore.includes(gate)) {
         reason=prose('the route to '+exit+' needs a weight on '+control+' to open '+passage,
           move+(b===pad?', putting it on the control':', the next step toward that placement'));
@@ -90,7 +90,26 @@ function circuit(f:Circuit,k:string,c:Command):Intent {
     : undefined;
   const plan=route?.reachesExit && !route.retained && 'before starting this segment, SIC found a route of '+units(route.commands,'command')+' to '+exit;
   let reason:string|undefined;
-  if(k==='reach_gate_or_pull_stance' && steady && stance && piece && next && f.nextBefore?.actor===stance && !next.gateMotion
+  if(k==='use_gate_displacement') {
+    const gate=(step as typeof step & {gateMotion?:{actor:string;bodies:string[];shifts:{gate:string;delta:Point;actor:boolean;bodies:string[]}[]}}).gateMotion;
+    ensure(gate && gate.actor===b && gate.shifts.length>1 && gate.shifts.length===e.closed.length);
+    let chain=gate.bodies;
+    const changes=gate.shifts.map((shift,i)=>{
+      const [dx,dy]=shift.delta;
+      ensure(!shift.actor && e.closed.some(x=>x.at===shift.gate) && shift.bodies.length && shift.bodies.every(x=>chain.includes(x)));
+      ensure(Math.abs(dx)+Math.abs(dy)===grid.pitch && !(dx && dy));
+      const direction=dx ? dx>0?'right':'left':dy>0?'down':'up';
+      const shifted=shift.bodies.map(pos=>{const [x,y]=point(pos);return [x+dx,y+dy].join(',');});
+      const stayed=chain.filter(x=>!shift.bodies.includes(x));
+      const gained=shifted.filter(x=>!chain.includes(x));
+      chain=stayed.concat(shifted);
+      ensure(new Set(chain).size===chain.length && gained.length===1);
+      return (i?'then the':'the')+' closing barrier at '+cell(shift.gate)+' would push '+
+        (shifted.length===1?'one piece':'a line of '+units(shifted.length,'piece'))+' '+direction+' into '+cell(gained[0]!);
+    });
+    ensure(samePlaces(chain,step.after.bodies));
+    reason=prose(move,...changes,...e.opened.map(gate=>'this would open the passage at '+cell(gate.at)+' on the way to '+exit));
+  } else if(k==='reach_gate_or_pull_stance' && steady && stance && piece && next && f.nextBefore?.actor===stance && !next.gateMotion
     && f.nextBefore.bodies.includes(piece) && !next.after.bodies.includes(piece) && next.after.bodies.includes(stance)) {
     reason=prose(move+(stance===b?', the square needed for the next pull':', on the way to the pulling position at '+cell(stance)),
       'from '+cell(stance)+', '+name(next.action.action_ref)+' would take the controlled piece to '+cell(next.after.actor)+' and pull the piece at '+cell(piece)+' into '+cell(stance),f.segmentRemaining>0 && 'this step leaves '+units(f.segmentRemaining,'move')+' in the current segment',plan);
