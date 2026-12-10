@@ -1,0 +1,185 @@
+{
+  "scope": "Three recovered clean local G receipts vs frozen official F level budgets/actions/public prefixes",
+  "checks": [
+    {
+      "game": "FT09",
+      "source": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "levels": [
+        {
+          "level": 1,
+          "budgetMatch": true,
+          "actionsMatch": true,
+          "prefixMatch": true,
+          "won": true,
+          "withinActionCap": true,
+          "withinScoredTime": true
+        },
+        {
+          "level": 2,
+          "budgetMatch": true,
+          "actionsMatch": true,
+          "prefixMatch": true,
+          "won": true,
+          "withinActionCap": true,
+          "withinScoredTime": true
+        },
+        {
+          "level": 3,
+          "budgetMatch": true,
+          "actionsMatch": true,
+          "prefixMatch": true,
+          "won": true,
+          "withinActionCap": true,
+          "withinScoredTime": true
+        },
+        {
+          "level": 4,
+          "budgetMatch": true,
+          "actionsMatch": true,
+          "prefixMatch": true,
+          "won": true,
+          "withinActionCap": true,
+          "withinScoredTime": true
+        },
+        {
+          "level": 5,
+          "budgetMatch": true,
+          "actionsMatch": true,
+          "prefixMatch": true,
+          "won": true,
+          "withinActionCap": true,
+          "withinScoredTime": true
+        },
+        {
+          "level": 6,
+          "budgetMatch": true,
+          "actionsMatch": true,
+          "prefixMatch": true,
+          "won": true,
+          "withinActionCap": true,
+          "withinScoredTime": true
+        }
+      ]
+    },
+    {
+      "game": "SPOR",
+      "source": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "levels": [
+        {
+          "level": 1,
+          "budgetMatch": true,
+          "actionsMatch": true,
+          "prefixMatch": true,
+          "won": true,
+          "withinActionCap": true,
+          "withinScoredTime": true
+        },
+        {
+          "level": 2,
+          "budgetMatch": true,
+          "actionsMatch": true,
+          "prefixMatch": true,
+          "won": true,
+          "withinActionCap": true,
+          "withinScoredTime": true
+        },
+        {
+          "level": 3,
+          "budgetMatch": true,
+          "actionsMatch": true,
+          "prefixMatch": true,
+          "won": true,
+          "withinActionCap": true,
+          "withinScoredTime": true
+        },
+        {
+          "level": 4,
+          "budgetMatch": true,
+          "actionsMatch": true,
+          "prefixMatch": true,
+          "won": true,
+          "withinActionCap": true,
+          "withinScoredTime": true
+        },
+        {
+          "level": 5,
+          "budgetMatch": true,
+          "actionsMatch": true,
+          "prefixMatch": true,
+          "won": true,
+          "withinActionCap": true,
+          "withinScoredTime": true
+        },
+        {
+          "level": 6,
+          "budgetMatch": true,
+          "actionsMatch": true,
+          "prefixMatch": true,
+          "won": true,
+          "withinActionCap": true,
+          "withinScoredTime": true
+        }
+      ]
+    },
+    {
+      "game": "ESCT",
+      "source": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "levels": [
+        {
+          "level": 1,
+          "budgetMatch": true,
+          "actionsMatch": true,
+          "prefixMatch": true,
+          "won": true,
+          "withinActionCap": true,
+          "withinScoredTime": true
+        },
+        {
+          "level": 2,
+          "budgetMatch": true,
+          "actionsMatch": true,
+          "prefixMatch": true,
+          "won": true,
+          "withinActionCap": true,
+          "withinScoredTime": true
+        },
+        {
+          "level": 3,
+          "budgetMatch": true,
+          "actionsMatch": true,
+          "prefixMatch": true,
+          "won": true,
+          "withinActionCap": true,
+          "withinScoredTime": true
+        },
+        {
+          "level": 4,
+          "budgetMatch": true,
+          "actionsMatch": true,
+          "prefixMatch": true,
+          "won": true,
+          "withinActionCap": true,
+          "withinScoredTime": true
+        },
+        {
+          "level": 5,
+          "budgetMatch": true,
+          "actionsMatch": true,
+          "prefixMatch": true,
+          "won": true,
+          "withinActionCap": true,
+          "withinScoredTime": true
+        },
+        {
+          "level": 6,
+          "budgetMatch": true,
+          "actionsMatch": true,
+          "prefixMatch": true,
+          "won": true,
+          "withinActionCap": true,
+          "withinScoredTime": true
+        }
+      ]
+    }
+  ]
+}

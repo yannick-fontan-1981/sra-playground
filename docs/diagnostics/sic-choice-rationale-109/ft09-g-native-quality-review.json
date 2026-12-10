@@ -1,0 +1,139 @@
+{
+  "schema": "sic.explainability-quality-review.v1",
+  "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+  "reviewer": "audit_campaign — independent chronological review",
+  "reviewDate": "2026-12-09",
+  "reviewMethod": "Read all 225 exact G channel phrases beside the legacy phrase of the same action; inspect determining source facts, before/after images63/64/75 and each native proof reconstructed from raw journals.",
+  "noteQualityScope": "Complete FT09 text review, six levels and 75 operations at native source 81e97572. No remote G campaign is claimed.",
+  "progressNote": "All225 channel judgments are favorable on their exact source-bound wording; this records comparative improvement, not perfect effortless reading. Dense reasons42/44/45 remain a limitation.",
+  "games": {
+    "FT09": {
+      "sampleSha256": "f397ac8a9989931ba87af17b3d208d87c91cd82ec4c99c81cd749531497981eb",
+      "reviewExtent": "complete",
+      "reviewedSamples": [
+        "FT09:L1:action:1",
+        "FT09:L1:action:2",
+        "FT09:L1:action:3",
+        "FT09:L1:action:4",
+        "FT09:L2:action:5",
+        "FT09:L2:action:6",
+        "FT09:L2:action:7",
+        "FT09:L2:action:8",
+        "FT09:L2:action:9",
+        "FT09:L2:action:10",
+        "FT09:L2:action:11",
+        "FT09:L3:action:12",
+        "FT09:L3:action:13",
+        "FT09:L3:action:14",
+        "FT09:L3:action:15",
+        "FT09:L3:action:16",
+        "FT09:L3:action:17",
+        "FT09:L3:action:18",
+        "FT09:L3:action:19",
+        "FT09:L3:action:20",
+        "FT09:L3:action:21",
+        "FT09:L3:action:22",
+        "FT09:L3:action:23",
+        "FT09:L3:action:24",
+        "FT09:L3:action:25",
+        "FT09:L4:action:26",
+        "FT09:L4:action:27",
+        "FT09:L4:action:28",
+        "FT09:L4:action:29",
+        "FT09:L4:action:30",
+        "FT09:L4:action:31",
+        "FT09:L4:action:32",
+        "FT09:L4:action:33",
+        "FT09:L4:action:34",
+        "FT09:L4:action:35",
+        "FT09:L4:action:36",
+        "FT09:L4:action:37",
+        "FT09:L4:action:38",
+        "FT09:L4:action:39",
+        "FT09:L4:action:40",
+        "FT09:L4:action:41",
+        "FT09:L5:action:42",
+        "FT09:L5:action:43",
+        "FT09:L5:action:44",
+        "FT09:L5:action:45",
+        "FT09:L5:action:46",
+        "FT09:L5:action:47",
+        "FT09:L5:action:48",
+        "FT09:L5:action:49",
+        "FT09:L5:action:50",
+        "FT09:L5:action:51",
+        "FT09:L5:action:52",
+        "FT09:L5:action:53",
+        "FT09:L5:action:54",
+        "FT09:L5:action:55",
+        "FT09:L5:action:56",
+        "FT09:L5:action:57",
+        "FT09:L5:action:58",
+        "FT09:L5:action:59",
+        "FT09:L5:action:60",
+        "FT09:L5:action:61",
+        "FT09:L5:action:62",
+        "FT09:L6:action:63",
+        "FT09:L6:action:64",
+        "FT09:L6:action:65",
+        "FT09:L6:action:66",
+        "FT09:L6:action:67",
+        "FT09:L6:action:68",
+        "FT09:L6:action:69",
+        "FT09:L6:action:70",
+        "FT09:L6:action:71",
+        "FT09:L6:action:72",
+        "FT09:L6:action:73",
+        "FT09:L6:action:74",
+        "FT09:L6:action:75"
+      ],
+      "dimensions": {
+        "clarity": {
+          "score": 4,
+          "reason": "Les 225 champs G ont été lus chronologiquement avec leurs anciens textes. Les faits auparavant cachés aux actions 48/60/67 et la nature du voisin aux actions 65/73/74/75 sont maintenant compréhensibles. Le motif, la cellule, le risque temporaire et le contrôle qui le répare sont identifiables. Les blocs 42/44/45 comptent encore 219–268mots; le parcours ne mérite pas 5/5 pour une lecture sans effort."
+        },
+        "fidelity": {
+          "score": 4.5,
+          "reason": "Les 75 captures préalables, critères de choix, compteurs du préfixe et retours acquis ont été reconstruits depuis les journaux G. Les sept omissions F sont corrigées sans prêter une certitude à l’effet inconnu. Les prédictions restent distinctes du retour. Les 38 contre-épreuves ciblées passent, y compris changement du centre, géométrie non centrale, retrait d’appui, contradiction de retour et absence de frame de victoire."
+        },
+        "continuity": {
+          "score": 4.5,
+          "reason": "63 présente le test avant le plan, et64 réutilise explicitement son retour acquis. Les préparations31–34 gardent le prochain effet inconnu, puis37 le mesure. Les fins4/11/25/41/62/75 décrivent la modification physique avant la complétion. Les restaurations69/70/73/75 restent compréhensibles mais gagneraient à citer directement le geste qui a créé leur régression temporaire."
+        },
+        "evidence": {
+          "score": 4.5,
+          "reason": "Les 225 phrases sont liées à leurs faits, producteursG, positions de lignes et empreintes dans les trois journaux intègres. Le reçu de l’alignement est acquis avant 1 et retenu à 63/64. Les images publiques avant/après63/64/75 ont été inspectées; elles montrent les changements annoncés. Cette revue ne prétend pas avoir ouvert toutes les preuves cliquables dans le navigateur livré."
+        }
+      },
+      "channelReview": {
+        "reason": {
+          "composed": 75,
+          "accepted": 75,
+          "held": 0,
+          "finding": "75 Why indépendamment relus. Les sept refus F sont corrigés sur G; chaque admission conserve son texte exact et ses faits. Les raisons denses 42/44/45 sont jugées utiles par rapport au texte orange générique, avec une réserve explicite dans la note de clarté."
+        },
+        "expectation": {
+          "composed": 75,
+          "accepted": 75,
+          "held": 0,
+          "finding": "75 Check relus séparément: incertitude des probes, couleurs, voisinage effectivement affecté et préservation du reste. Les admissions sont indépendantes des Why et Observed."
+        },
+        "result": {
+          "composed": 75,
+          "accepted": 75,
+          "held": 0,
+          "finding": "75 Observed relus séparément et reconstruits depuis les retours acquis. Les six fins gardentFrame 1, le changement physique, la préservation du reste et la complétion officielle."
+        }
+      },
+      "limitations": "La noteG est 4,5/5 après calcul égalitaire; elle ne signifie pas absence de coût de lecture. Les blocs 42/44/45 restent trop longs pour un suivi sans effort idéal. Les liens rétrospectifs de restauration pourraient être plus directs aux actions69/70/73/75. La couverture décisive 38/38 mesure présence des phrases et preuves; ce n’est pas une mesure de compréhension. Cette revue native locale ne qualifie aucun autre jeu ni un nouveauSHA de producteur. Les 225 avis favorables ne sont des champs blancs effectivement livrés qu’après compilation du registre, projection et contrôle du viewer.",
+      "additionalReviewEvidence": [
+        "docs/diagnostics/sic-choice-rationale-109/ft09-g-editorial-review.md",
+        "docs/diagnostics/sic-choice-rationale-109/ft09-g-qualification-review-notes.json",
+        "docs/diagnostics/sic-choice-rationale-109/ft09-g-editorial-comparisons.json",
+        "docs/diagnostics/sic-choice-rationale-109/ft09-g-editorial-source-proof.json.gz",
+        "docs/diagnostics/sic-choice-rationale-109/ft09-g-review-validation.json",
+        "docs/diagnostics/sic-choice-rationale-109/candidate-g-ft09-native-quality-receipt.json"
+      ]
+    }
+  }
+}

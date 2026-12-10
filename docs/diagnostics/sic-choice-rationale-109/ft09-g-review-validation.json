@@ -1,0 +1,22 @@
+{
+  "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+  "sourceProofRebuiltExactly": true,
+  "sourceProofSha256": "70cec16b81425ed778a2a8be7a24fa0cb4c7283f5c6ae1f6cdda2e2ca3dfde2f",
+  "nativeReplay": "Retained clean G replay, no new replay for this review.",
+  "counterexampleTests": {
+    "pass": 38,
+    "fail": 0,
+    "logSha256": "54e828b4074631f8e6a8a3532dd24e26c8e6fb49998229448fc69682c454a691"
+  },
+  "editorialValidation": {
+    "passed": 225,
+    "failed": 0,
+    "channels": {
+      "reason": 75,
+      "expectation": 75,
+      "result": 75
+    }
+  },
+  "admissionConflicts": [],
+  "notes": "The validator checks binding. The independent reading supplies each judgment. Actual active registry projection and browser delivery remain separate."
+}
