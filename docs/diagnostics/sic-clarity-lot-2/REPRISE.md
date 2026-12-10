@@ -30,10 +30,10 @@ Le correctif propre enregistre pour chaque autre pièce ses positions avant et p
 
 [Revue](snar-review-65c45cd3.md) : 3,9/5, 162 Why et 163 Check proposés, aucun Observed. À A158 la case est occupée ; à A159 elle ne l’est plus et la phrase conserve l’évitement au passé. À A105 on ne peut pas attribuer la révision à un refus : l’ancienne cible n’est pas retenue. La preuve de mouvement A6 doit rester accessible à A8 malgré A7 immobile. Voir aussi les 17 cas communs et les 14 sous-cas SS07. [Delta intermédiaire RE86](re86-delta-65c45cd3.json) : 42 comparaisons et 16 paires inspectées.
 
+## RE86 — revue finale 6e0047b4
+
+[Rejeu 48505029560](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48505029560), job 149008637353, source `6e0047b498234cd48652034bb1122c15336d7121`. 292 tests, 8 niveaux et 561 actions vérifiés ; 62 projections contrôlées. [Revue](re86-review-6e0047b4.md) : 4,3/5 ; 551 Why, 561 Check et zéro Observed proposés. A155 rétablit que les autres pièces peuvent rester en place ; A163 dit qu’on atteint la pose. A411 et neuf autres détours restent orange.
+
 ## Prochaine action exacte
 
-[Run 48505029560](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48505029560), job 149008637353, source `6e0047b498234cd48652034bb1122c15336d7121` : typage et tests réussis, rejeu en cours. Vérifier **RE86 uniquement**, depuis L1, les 8 préfixes F et les 561 actions. Comparer les 39 Why avec la source 65c45cd3 et l’hérité ; garder les détours de dimensions en orange s’ils n’ont pas de sous-but prouvé. Terminer en parallèle les revues SK48 sur 65c45cd3. Puis actualiser guide, index et bilan.
-
-## Contrôles et remise commune
-
-[Navigation](PLAYGROUND.md) : 300 actions globales et locales recalculées sur les 22 jeux ; les trois dernières revues restent antérieures à la série 12. [Périmètre des modifications](source-boundary.json) : 31 objets Git inchangés, dont les registres, le rendu et les fichiers publics. [Intégration commune](common-integration.md) : 16 groupes de cas et 14 contre-épreuves SS07. SK48 A96 et A97 ont les mêmes pixels et la même commande mais pas le même acteur ni la même cible. Aucun rapprochement sur main ni déploiement.
+SK48 sur 65c45cd3 : finir le dossier des 348 actions. Reprendre A172 (L6, 15e geste) et A343 (L8, 37e) : l’hérité dit que la pointe se rétracte, le composé ne conserve que son arrivée. Rattacher le verbe du contact futur à la pose immédiatement précédente dans le chemin choisi. Contrôler les 137 cas et les positions fixes des guides. Rejouer SK48 seul depuis L1 et revoir les différences, puis arrêter la série.

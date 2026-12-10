@@ -1,7 +1,7 @@
 {
   "schema": "sic.lot2.review-index.v1",
   "status": "reviewed_sources_targeted_corrections_pending",
-  "assemblyParentSha": "6e0047b498234cd48652034bb1122c15336d7121",
+  "assemblyParentSha": "00df8b71bc4a29ce55dbb4ad3473f2104e1ebbd3",
   "branch": "codex/sic-clarity-lot-2",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
@@ -19,8 +19,7 @@
     "displayCounts": null
   },
   "pending": [
-    "SK48",
-    "RE86"
+    "SK48"
   ],
   "games": [
     {
@@ -608,20 +607,22 @@
         98,
         155
       ],
-      "score": 4.1,
-      "nativeSource": "3c2eb27fe0d14d11e3a36ac82033c3293d8f9257",
-      "run": 48493618837,
-      "report": "re86-delta-d693e563-3c2eb27f.md",
+      "score": 4.3,
+      "nativeSource": "6e0047b498234cd48652034bb1122c15336d7121",
+      "run": 48505029560,
+      "report": "re86-review-6e0047b4.md",
       "proposals": {
-        "why": 511,
+        "why": 551,
         "check": 561,
         "observed": 0
       },
       "reviewStatus": "complete_for_named_source",
-      "pendingCorrectionDelta": true,
-      "ratingSource": "3c2eb27fe0d14d11e3a36ac82033c3293d8f9257",
-      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "pendingCorrectionDelta": false,
+      "ratingSource": "6e0047b498234cd48652034bb1122c15336d7121",
+      "ratingScope": "Revue chronologique 3c suivie des 42 Why relus sur 65c, puis 39 Pourquoi finalisés sur 6e0047b4. Identité des textes, preuves et traces repris contrôlée sur les 561 actions. 72/72 moments mécaniques.",
       "fieldReviewFiles": [
+        "re86-delta-6e0047b4.json",
+        "re86-delta-65c45cd3.json",
         "re86-delta-d693e563-3c2eb27f.json",
         "re86-delta-3c2eb27f-L1.json",
         "re86-delta-3c2eb27f-L2.json",
@@ -633,11 +634,11 @@
         "re86-delta-3c2eb27f-L8.json"
       ],
       "nativeArtifact": {
-        "run": 48493618837,
-        "job": 148970349293,
-        "artifactId": 16375203485,
-        "artifactDigest": "sha256:e7b2d93fabe9f837baaf0fcbeef6413571c96fbaa2b9876248c0e9700f0ad982",
-        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48493618837"
+        "run": 48505029560,
+        "job": 149008637353,
+        "artifactId": 16384070853,
+        "artifactDigest": "sha256:a6c0366c0f2465e7bc41a7f0ef37befdb293337edfc01552c6bb69d8721c2009",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48505029560"
       }
     },
     {
