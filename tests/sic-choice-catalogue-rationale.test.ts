@@ -90,6 +90,11 @@ test('selecting a shape for information is distinct from executing its first shi
   assert.match(explain(moving).why, /This command tests 1 shift/);
   assert.match(explain(moving).why, /size of the shift remains unconfirmed/);
   assert.match(explain(moving).check, /Measure the displacement/);
+  for (const choice of [selecting, moving]) {
+    assert.ok(isReasoningClause(choice.clause), 'The projected-view branch must use the closed shared grammar');
+    assert.ok(isReasoningClause(choice.expected));
+    assert.ok(captureChoiceRationale(choice, { observationRef: ref(2), sequence: 1, level: 1, stepIndex: 0 }));
+  }
   assert.equal((selecting.facts.projection as any).commandCost, 3);
   assert.equal((moving.facts.projection as any).commandCost, 2);
   assert.equal((moving.facts.projection as any).strideBasis, 'shape_scale_hypothesis');
@@ -133,7 +138,8 @@ test('visible anchors, selector identity and card masks are retained from the so
   const changed = structuredClone(scene);
   changed.palette = 3;
   changed.cards[2]!.point = [23, 27];
-  const value = singleCatalogueRationale(changed, rows, { ...selected, strategy: 'test_unique_catalogue_match', candidates: [2], backgrounds: [1] }, [ref(2)])!;
+  const value = singleCatalogueRationale(changed, rows, { ...selected, strategy: 'test_unique_catalogue_match', candidates: [2], backgrounds: [1],
+    target: 3, command: { action_ref: 'ACTION6', data: { x: 23, y: 27 } } }, [ref(2)])!;
   assert.match(explain(value).why, /green rightmost card at pixel \(24, 28\)/);
   assert.equal((value.facts.display as any).palette, 3);
   assert.deepEqual((value.facts.selected as any).candidates, [2]);

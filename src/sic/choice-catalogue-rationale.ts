@@ -140,7 +140,7 @@ function projectedGain(display: DisplayWitness, projection: NonNullable<ReturnTy
     action('compare', { subject: such('SIC'), object: noun('reduction', { modifier: 'projected' }),
       instrument: noun('cost', { of: count('command', projection.commandCost) }) }),
     ...(projection.strideBasis === 'shape_scale_hypothesis'
-      ? [action('use', { subject: noun('projection'), object: count('pixel', projection.stride),
+      ? [action('use', { subject: noun('view', { modifier: 'projected' }), object: count('pixel', projection.stride),
           destination: { preposition: 'for', term: count('shift', 1) } }),
         action('remain', { subject: noun('size', { of: noun('shift') }), state: 'unconfirmed' })] : []),
   ];
