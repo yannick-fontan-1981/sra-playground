@@ -2,6 +2,7 @@ import type { NativeBox, NativeCommand, NativeObservation, NativeRows } from '..
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
 import { measureChangedRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { ChoiceRationale } from './choice-rationale.ts';
+import { describeRecheck, recheckResponse, validRecheck } from './recheck-response.ts';
 import { commandTerm } from './choice-input-rationale.ts';
 import { observedCommandKey } from './observed-command-frontier.ts';
 import { action, color, count, noun, sentences, site, termList, type Clause } from './reasoning-english.ts';
@@ -11,6 +12,7 @@ interface InputReturnFacts {
   readonly beforeRef: string;
   readonly afterRef: string;
   readonly command: string;
+  readonly recheck?: ReturnType<typeof recheckResponse>;
   readonly changedPixels: number;
   readonly changedRegions: number;
   readonly frames: number;
@@ -65,7 +67,11 @@ export function measureInputReturn(choice: ChoiceRationale | undefined, before: 
   });
   const measured = measureChangedRegions(first, second);
   const validFrames = frames.filter(frame => frame.length === first.length && frame.every(row => row.length === first[0]!.length));
+  const recheck = !!choice.facts.frontier;
+  if (recheck && (!frames.length || validFrames.length !== frames.length || changes(frames.at(-1)!, second)
+    || !same(before.palette ?? [], after.palette ?? []))) return;
   return { schema: 'sic.input-return.v1', beforeRef: before.observation_ref, afterRef: after.observation_ref, command: key,
+    ...(recheck ? { recheck: recheckResponse(first, second, frames, measured.regions[0]) } : {}),
     changedPixels: measured.totalPixels, changedRegions: measured.regions.length,
     frames: validFrames.length, changedFrames: validFrames.filter(frame => changes(first, frame) > 0).length,
     commandsBefore: [...before.available_action_refs], commandsAfter: [...after.available_action_refs],
@@ -92,10 +98,12 @@ export function readInputReturn(value: unknown, beforeRef: string, afterRef: str
   if (f.rectangle && (!box(f.rectangle.before) || !box(f.rectangle.after) || !Number.isSafeInteger(f.rectangle.ink)
     || f.rectangle.before[0] !== f.rectangle.after[0] || f.rectangle.before[1] !== f.rectangle.after[1]
     || f.rectangle.before[3] !== f.rectangle.after[3] || f.rectangle.before[2] === f.rectangle.after[2])) return;
+  if (f.recheck !== undefined && !validRecheck(f.recheck, f)) return;
   return f;
 }
 
 export function composeInputReturn(f: InputReturnFacts): Clause | undefined {
+  if (f.recheck) return describeRecheck(f.recheck, f, commandTerm(f.command)!);
   // A changed-pixel total alone remains a gap. Keep the legacy result unless
   // this receipt can name an observed object or a measured color replacement.
   if (f.changedPixels && !f.rectangle && !f.target?.replacements.length) return;
