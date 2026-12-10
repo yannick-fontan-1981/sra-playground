@@ -1,4 +1,4 @@
-import { bandAlignmentChoice, bandAlignmentFollowingUse, bandAlignmentReturnFocus, measureBandAlignmentReturn, simpleBandCenters, passageBandCenters, type BandAlignmentIntent } from './band-alignment-clarity.ts';
+import { bandAlignmentChoice, bandAlignmentFollowingUse, bandAlignmentReturnFocus, measureBandAlignmentReturn, readBandAlignmentReturn, simpleBandCenters, passageBandCenters, type BandAlignmentIntent } from './band-alignment-clarity.ts';
 import { bandEffect, bandQuantities, findBandPath, measureBandGeometry, type BandSense } from '../logos-engine/v6-band-transfer.ts';
 import { ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -364,19 +364,39 @@ export function createSicVerifyBandTransfer(family = verifyBandTransferId): Nati
             && markersMatch(packet.frame_rows, proposal.model, proposal.start, proposal.route[index]!.current));
       return { admitted, reason: admitted ? 'current_band_scope_bound' : 'band_scope_changed' };
     },
-    after(proposal, index, before, after, _first, second) {
+    after(proposal, index, before, after, first, second) {
       const scored = after.levels_completed > before.levels_completed;
+      // Only a continuing, measured edge can publish here. record() retains
+      // the independent closure measurement and any winning frame proof.
+      const continuingReturn = () => {
+        if (scored || before.level_epoch !== after.level_epoch || before.state !== after.state
+          || before.observation_ref === after.observation_ref) return {};
+        const explanation = proposal.steps?.[index]?.resolutionExplanation as { choice?: { facts?: BandAlignmentIntent } } | undefined;
+        const intent = explanation?.choice?.facts;
+        const command = proposal.actions[index];
+        if (!intent?.projected || command?.action_ref !== 'ACTION6'
+          || intent.control[0] !== command.data.x || intent.control[1] !== command.data.y) return {};
+        const geometry = proposal.passage ? { layout: proposal.passage.state.layout } : { model: proposal.model, start: proposal.start };
+        const result = measureBandAlignmentReturn(intent, geometry, first, second, before.observation_ref, after.observation_ref);
+        if (!result?.after || !equal(intent.projected, result.after.quantities)
+          || ![result.before, result.after].every(reading => reading.markers.every(marker => marker.visible && marker.referenceVisible))
+          || intent.projectedCarried && !equal(intent.projectedCarried, result.after.markers.map(marker => marker.band))
+          || !readBandAlignmentReturn(result, before.observation_ref, after.observation_ref)) return {};
+        return { resolutionObservation: result };
+      };
       if (proposal.passage) {
         const { moves, state: local } = proposal.passage, move = moves[index]!;
         const matched = !scored && samePassage(move.next, readPassage(second, local.layout));
-        return { matched: scored || matched, seal_prefix: scored || !matched || index + 1 >= moves.length, reason: scored ? 'official_boundary'
+        return { ...(matched && index + 1 < moves.length ? continuingReturn() : {}),
+          matched: scored || matched, seal_prefix: scored || !matched || index + 1 >= moves.length, reason: scored ? 'official_boundary'
           : !matched ? 'band_passage_prediction_contradicted' : local.layout.controls[move.index]!.kind === 'door'
             ? 'marker_transfer_preserved_quantities' : 'observed_band_return',
           ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
       }
       const expected = proposal.route?.[index]?.expected ?? proposal.expected;
       const matched = !scored && expected ? equal(bandQuantities(second, proposal.model), expected) : null;
-      return { matched, seal_prefix: !matched || index + 1 >= proposal.actions.length,
+      return { ...(matched && index + 1 < proposal.actions.length ? continuingReturn() : {}),
+        matched, seal_prefix: !matched || index + 1 >= proposal.actions.length,
         reason: scored ? 'official_boundary' : matched === false ? 'band_transfer_contradicted' : 'observed_band_return',
         ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
     },

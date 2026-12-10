@@ -1,3 +1,4 @@
+import { observedProbe } from './observed-probe.ts';
 import type { NativeRows, NativePoint } from '../logos-engine/v6-native-types.ts';
 import type { WorkshopLayout, WorkshopState, WorkshopTurn } from './stocked-service-turn.ts';
 import { choiceRationale, type CapturedChoiceRationale } from './choice-rationale.ts';
@@ -10,6 +11,13 @@ const panel = (i: number) => reference('panel', i + 1);
 const piece = (ink: number, n = 1): Term => ({ ...count('piece', n), ink });
 const pixel = (point: NativePoint) => site(point[0] + 1, point[1] + 1, 'pixel');
 type Edit = { panel: number; col: number; pause: boolean; point: NativePoint };
+type Setting = { input: number; kind: 'move' | 'burn' | 'rewrite' };
+function selectedSetting(edit: Edit, job: Setting | null | undefined, colors: Palette) {
+  if (edit.pause) return noun('pause');
+  if (job && edit.col === 0) return noun('material', { ink: colors.materials[job.input]! });
+  if (job && edit.col === 1) return noun(job.kind === 'burn' ? 'receiver' : job.kind === 'move' ? 'transfer' : 'operation');
+  return noun('setting', { modifier: 'planned' });
+}
 type Palette = { rooms: number[]; materials: number[] };
 const room = (colors: Palette, i: number) => noun('room', { ink: colors.rooms[i]! });
 const stockText = (colors: Palette, state: WorkshopState, forecast: boolean): Clause[] => {
@@ -43,11 +51,12 @@ export function explainWorkshopChoice(layout: WorkshopLayout, stock: WorkshopSta
     why.push(action('begin', { subject: input(5), object: noun('turn', { modifier: 'next' }) }));
     expected.push(...stockText(colors, turn.expected, true));
   } else {
-    const planned = turn.jobs[edit.panel];
-    const setting = edit.pause ? noun('pause') : edit.col === 0 && planned ? noun('material', { ink: colors.materials[planned.input]! })
-      : noun('setting', { modifier: 'planned' });
-    why.push(action(edit.pause ? 'stop' : 'prepare', { subject: noun('click', { location: pixel(edit.point) }), object: panel(edit.panel),
-      purpose: edit.pause ? action('preserve', { object: noun('stock', { modifier: 'reserved' }) }) : action('select', { object: setting }) }));
+    const setting = selectedSetting(edit, turn.jobs[edit.panel], colors);
+    const click = noun('click', { location: pixel(edit.point) });
+    why.push(edit.pause ? action('stop', { subject: click, object: panel(edit.panel),
+      purpose: action('preserve', { object: noun('stock', { modifier: 'reserved' }) }) })
+      : action('select', { subject: click, object: setting, destination: { preposition: 'on', term: panel(edit.panel) },
+        purpose: action('prepare', { object: noun('turn', { modifier: 'next' }) }) }));
     expected.push(check(relate('while', action(edit.pause ? 'stop' : 'select', { subject: panel(edit.panel),
       ...(edit.pause ? {} : { object: setting }), location: pixel(edit.point) }),
       action('remain', { subject: noun('stock'), state: 'unchanged' }))));
@@ -72,7 +81,7 @@ export function explainWorkshopChoice(layout: WorkshopLayout, stock: WorkshopSta
     evidence, { expected: sentences(...expected) });
 }
 
-type Timeline = { stockFrame: number | null; proofFrame: number; flashes: number[]; steadyFrom: number | null; last: number };
+type Timeline = { stockFrame: number | null; proofFrame: number; flashes: number[]; steadyFrom: number | null; last: number; darker?: false };
 /** The first complete witness can precede the settled appearance. Require a repeatable
  * bright pattern across every receiver and the full darker tail before naming flashes. */
 export function workshopTimeline(layout: WorkshopLayout, frames: readonly NativeRows[], proofIndex: number,
@@ -81,17 +90,22 @@ export function workshopTimeline(layout: WorkshopLayout, frames: readonly Native
   const stockIndex = values.findIndex(v => v && same(v.stock, proof.stock));
   const result: Timeline = { stockFrame: stockIndex < 0 ? null : stockIndex + 1, proofFrame: proofIndex + 1,
     flashes: [], steadyFrom: null, last: frames.length };
+  // Only the retained joint witness needs a readable panel. Later tile transitions
+  // are separate measurements and do not establish stock or worker continuity.
+  const at = values[proofIndex];
   if (proofIndex < 0 || frames.length - proofIndex < 3 || !proof.hot.every(Boolean)
-    || !values.slice(proofIndex).every(v => same(v, proof))) return result;
+    || !at || !same(at.stock, proof.stock) || !same(at.workers, proof.workers) || !same(at.hot, proof.hot)) return result;
   const tiles = frames.slice(proofIndex).map(rows => layout.rooms.map(({ furnace: [x, y] }) =>
     rows.slice(y, y + layout.unit).flatMap(row => row.slice(x, x + layout.unit))));
   const flash = tiles[0]!, steady = tiles.at(-1)!;
   const brightness = (tile: number[]) => tile.map(i => lightness(palette[i]));
-  if (!flash.every((tile, i) => {
+  if (!flash.every((tile, i) => tile.length === layout.unit ** 2 && steady[i]!.length === tile.length
+    && !same(tile, steady[i]) && !same(steady[i], layout.rooms[i]!.cold))) return result;
+  const darker = flash.every((tile, i) => {
     const a = brightness(tile), b = brightness(steady[i]!);
     return a.length === layout.unit ** 2 && b.length === a.length && [...a, ...b].every(v => v >= 0)
       && a.reduce((x,y) => x+y, 0) > b.reduce((x,y) => x+y, 0);
-  })) return result;
+  });
   const pulses: number[] = [];
   for (const [i, tile] of tiles.entries()) {
     if (same(tile, flash)) {
@@ -100,7 +114,8 @@ export function workshopTimeline(layout: WorkshopLayout, frames: readonly Native
   }
   const finalFlash = tiles.map(t => same(t, flash)).lastIndexOf(true);
   if (finalFlash >= tiles.length - 2) return result;
-  return { ...result, flashes: pulses, steadyFrom: proofIndex + finalFlash + 2 };
+  if (!darker && pulses.length < 2) return result;
+  return { ...result, flashes: pulses, steadyFrom: proofIndex + finalFlash + 2, ...(!darker ? { darker: false as const } : {}) };
 }
 
 type Observation = {
@@ -111,6 +126,12 @@ export function observedServiceOrView(choice: CapturedChoiceRationale, facts: un
   command: number, click?: NativePoint): Clause | undefined {
   const beforeRef = choice.capturedAt.observationRef;
   if (!afterRef || !beforeRef || afterRef === beforeRef || !facts || typeof facts !== 'object') return;
+  const prior = /^(.*):epoch:(\d+):revision:(\d+):frame:[a-f0-9]+$/.exec(beforeRef);
+  const next = /^(.*):epoch:(\d+):revision:(\d+):frame:[a-f0-9]+$/.exec(afterRef);
+  if (!prior || !next || prior[1] !== next[1] || Number(prior[2]) !== choice.capturedAt.level
+    || Number(next[3]) !== Number(prior[3]) + 1 || (!won && prior[2] !== next[2])) return;
+  const probe = observedProbe(choice, facts as Record<string, unknown>, afterRef, won, command, click);
+  if (probe) return probe;
   if (choice.criterion.startsWith('view.')) {
     const result = readFramedSearchReturn(facts, beforeRef, afterRef);
     if (!result || choice.facts.command !== 'ACTION' + command || !same(result.selected, choice.facts.window)
@@ -120,7 +141,7 @@ export function observedServiceOrView(choice: CapturedChoiceRationale, facts: un
   }
   if (!['workshop.prepare_setting', 'workshop.execute_turn'].includes(choice.criterion)) return;
   const ret = facts as Observation, colors = choice.facts.colors as Palette, edit = choice.facts.edit as Edit | null;
-  const requirements = choice.facts.requirements as { stock: WorkshopState; projectedStock: WorkshopState };
+  const requirements = choice.facts.requirements as { stock: WorkshopState; projectedStock: WorkshopState; jobs: (Setting | null)[] };
   const state = ret.measured;
   const valid = (n: number) => Number.isSafeInteger(n) && n >= 0;
   if (ret.schema !== 'sic.workshop-return.v1' || ret.beforeRef !== beforeRef || ret.afterRef !== afterRef
@@ -131,13 +152,17 @@ export function observedServiceOrView(choice: CapturedChoiceRationale, facts: un
     || !Array.isArray(state.workers) || !state.workers.every(r => valid(r) && r < colors.rooms.length)
     || !Array.isArray(state.hot) || state.hot.length !== colors.rooms.length || !state.hot.every(h => typeof h === 'boolean')
     || (won ? ret.completed !== choice.capturedAt.level : ret.completed !== null)
-    || !same(state, edit ? requirements?.stock : requirements?.projectedStock)) return;
+    || !same(state.stock, (edit ? requirements?.stock : requirements?.projectedStock)?.stock)
+    || !same(state.workers, (edit ? requirements?.stock : requirements?.projectedStock)?.workers)
+    || !same(state.hot, (edit ? requirements?.stock : requirements?.projectedStock)?.hot)) return;
   if (edit) {
     if (won || command !== 6 || !click || !same(edit.point, click) || !valid(edit.panel) || edit.panel >= state.workers.length) return;
+    const job = requirements.jobs?.[edit.panel];
+    if (!edit.pause && (!job || !valid(job.input) || job.input >= colors.materials.length || !['burn','move','rewrite'].includes(job.kind))) return;
     const r = state.workers[edit.panel]!;
     const after = state.stock[r]!.flatMap((n, i) => n ? [piece(colors.materials[i]!, n)] : []);
     return sentences(action(edit.pause ? 'stop' : 'select', { subject: panel(edit.panel), tense: 'past',
-      ...(edit.pause ? {} : { object: noun(edit.col === 0 ? 'material' : 'setting', { modifier: 'planned' }) }), location: pixel(click) }),
+      ...(edit.pause ? {} : { object: selectedSetting(edit, job, colors) }), location: pixel(click) }),
       action('remain', { subject: noun('stock'), state: 'unchanged', tense: 'past' }),
       ...(after.length ? [action('contain', { subject: room(colors, r), object: termList(...after), tense: 'past' })] : []));
   }
@@ -159,7 +184,7 @@ export function observedServiceOrView(choice: CapturedChoiceRationale, facts: un
     && valid(t.steadyFrom) && t.steadyFrom > t.flashes.at(-1)! && t.steadyFrom < t.last) {
     clauses.push(action('flash', { subject: receivers, state: 'together', tense: 'past',
       destination: { preposition: 'in', term: termList(...t.flashes.map(i => reference('frame', i))) } }),
-    action('stay', { subject: noun('receiver', { plural: true }), state: 'dark', tense: 'past', origin: reference('frame', t.steadyFrom),
+    action('stay', { subject: noun('receiver', { plural: true }), state: t.darker === false ? 'unchanged' : 'dark', tense: 'past', origin: reference('frame', t.steadyFrom),
       destination: { preposition: 'through', term: reference('frame', t.last) } }));
   } else clauses.push(...stockText(colors, state, false));
   clauses.push(action('record', { subject: noun('game'), object: noun('completion', { of: reference('level', ret.completed!) }), tense: 'past' }));

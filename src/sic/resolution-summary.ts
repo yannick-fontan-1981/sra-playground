@@ -3,7 +3,7 @@ import { cropReturn, describeMeasuredPatch, encloseReturnRegions } from '../logo
 import { sicObservedControlRecovery, sicObservedCoverageDeadlock, sicObservedGameOver, sicObservedMotionCycle, sicObservedRecoverableSupportRoute, sicObservedTransportDeadlock,
   sicObservedUnplannedMaterialLoss, sicObservedWeightShortage } from '../logos-engine/v6-native-types.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
-import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
+import { boardPixelLocation, publicActionLabels, stationaryInputReport } from './public-command-label.ts';
 import { cropCompletionWitness, cropObservedAnimation } from './completion-evidence.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { NativeResolution, RecordedResolutionReturn, ResolutionEvidence, ResolutionEvidenceSource, ResolutionStopEvidence } from './native-resolution.ts';
@@ -304,10 +304,7 @@ function boardObservation(receipt: DirectionalReturn, measurement = false): stri
   }
   if (patch) return patch;
   if (receipt.publicResponse?.commandsUnchanged) {
-    const point = receipt.clickPosition;
-    const label = publicActionLabels[`ACTION${receipt.command}`];
-    const input = point ? `the click at ${boardPixelLocation(...point)}` : label ?? 'this input';
-    return `After ${input} in this arrangement, the final board and available inputs matched those before the test.`;
+    return stationaryInputReport(`ACTION${receipt.command}`, receipt.clickPosition);
   }
   if (receipt.changes) return 'The settled board showed no visible change.';
   return undefined;

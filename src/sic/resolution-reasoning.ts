@@ -1,3 +1,4 @@
+import { channelProjectionFinding } from './channel-projection-return.ts';
 import { actorRelayFinding } from './actor-relay-return.ts';
 import { observedFogGlyphReturn } from './fog-glyph-explanation.ts';
 import { observedServiceOrView } from './observed-service-or-view.ts';
@@ -338,8 +339,8 @@ function observedFieldReturn(plan: NativeResolution | null, receipt: Directional
 
 /** Keep the winning animation on the old board. Match unique full masks, never
  * the new level, and leave the causal role of each movement open. */
-export function finalInputMovements(before: NativeRows, after: NativeRows, frames: readonly NativeRows[], level: number) {
-  const witness = observeFinalInputReaction(before, frames, { settledNext: after })?.resolutionCompletion;
+export function finalInputMovements(before: NativeRows, after: NativeRows, frames: readonly NativeRows[], level: number, changedLevel: boolean) {
+  const witness = observeFinalInputReaction(before, frames, { settledNext: changedLevel ? after : undefined })?.resolutionCompletion;
   if (!witness || witness.frameIndex == null) return;
   const image = frames[witness.frameIndex];
   if (!image || image.length !== before.length || !image.every((row,i)=>row.length===before[i]?.length)) return;
@@ -377,8 +378,8 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
     && cursor.command === 'ACTION6:' + receipt.clickPosition?.join(',')
     ? stationaryCursorMark(cursor, boards.before, boards.after, boards.frames ?? []) : undefined;
   const movement = won && boards?.frames && (choice.criterion.startsWith('input.') || choice.criterion.startsWith('composition.'))
-    ? finalInputMovements(boards.before, boards.after, boards.frames, receipt.fromLevel) : undefined;
-  const direct = mark ?? movement ?? serviceOrView ?? relayFinding ?? fogFinding;
+    ? finalInputMovements(boards.before, boards.after, boards.frames, receipt.fromLevel, receipt.toLevel !== receipt.fromLevel) : undefined;
+  const direct = mark ?? movement ?? serviceOrView ?? relayFinding ?? fogFinding ?? channelProjectionFinding(choice, receipt, won);
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
   const measured = measuredFinding(receipt, plan, won, boards);
   const finding = direct ?? (compartment ? composeCompartmentReturn(compartment) : prepared ? composePreparedReturn(prepared)

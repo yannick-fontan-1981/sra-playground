@@ -43,6 +43,9 @@ function variants(step,gameCode,palette,knownEvidence,field) {
 
 const folder=process.argv[2], sha=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const selected={
+ GMAP:[13,14,15,16], TR87:[1,2,3,4,27,28,29,30,161,163,165,166], TRIA:[1,13,14,15], ONDE:[1,2,8,9], DICO:[1,2,3,4,28,29,30,71],
+ TRCP:[1,20,54,101,102,120,121,123,150,220,224], TEQU:[1,23,40,66,106], CASC:[2,3,67,68], GRAV:[1,3,21,66], KATA:[1,6,22,50,102,143],
+ VC33:[1,26,27,55,92,155,190], VOIS:[1,27,91,180,181,182,185,196], VALV:[4,25,26,48], MOTO:[3,7,9,14],
  GLOB:[13,14,19,31,32,37,38,39,59,60,61,69,70,72,73,74,75,79],
  RSWP:[61,62,63,64,65,66,67,68,109,110], REWI:[1,2,3,27,28,29,30,31],
  LS20:[8,295,345,346,347,392,393], SS06:[103,104,105,405], SS08:[334,335,336],SS09:[448,449,450],
@@ -69,11 +72,32 @@ for await(const line of createInterface({input:createReadStream(folder+'/run.jso
     const options=candidates.map(c=>({text:resolutionSentence(c.clause,palette,c.choice),key:exactFieldDigest(c)}));
     return {field,legacy:candidates[0]?.legacy,options,display:shown[Math.max(0,i)]};
   });
-  const target=(selected[game]??docs.entries.find(e=>e.game===game)?.playgroundActions?.slice(0,3).map(x=>x.action)??[1]).includes(n);
+  const target=(game==='TEQU' && step.choice?.criterion==='prepared.recheck_witnessed_preview')||(selected[game]??docs.entries.find(e=>e.game===game)?.playgroundActions?.slice(0,3).map(x=>x.action)??[1]).includes(n);
   table.push({game,level,n,fields,target,before:sha(row.publicBefore),after:sha(row.publicAfter),command:sha(row.command),
-    proof:!!step.proof?.after,criterion:step.choice?.criterion});
+    proof:!!step.proof?.after,criterion:step.choice?.criterion, audit:row.audit,
+    cited:step.choice?.evidence, decision:row.decisionRef, returned:row.receipt?.nativeCheck?.observationRef,
+    published:row.acquiredState?.trace?.some(t=>t.recorded_returns?.some(x=>x.action===n))});
 }
 writeFileSync(folder+'/fields.json',JSON.stringify(table));
+const priorPath=process.argv[3];
+if(priorPath){
+  const prior=JSON.parse(readFileSync(priorPath));
+  assert.equal(table.length,prior.length);
+  let compared=0;
+  for(const [i,b] of table.entries()){
+    const a=prior[i];
+    assert.ok(a.game===b.game && a.n===b.n && a.level===b.level && a.command===b.command
+      && a.before===b.before && a.after===b.after, 'public board, frames or input changed at '+b.game+' '+b.n);
+    compared++;
+    for(const [k,x] of a.fields.entries()){
+      const y=b.fields[k];
+      if(x.display.status==='composed_qualified'&&y.display.status!=='composed_qualified'){
+        console.log('RECHECK '+JSON.stringify([b.game,b.n,k,x.legacy===y.legacy,x.display.text===y.options[0]?.text,y.options[0]?.key,b.criterion]));
+      }
+    }
+  }
+  console.log('PUBLIC_MATCH '+compared);
+}
 const runs=readFileSync(folder+'/run.jsonl','utf8').trim().split('\n').map(JSON.parse);
 for(const r of runs){
   const a=table.filter(x=>x.game===r.code);
@@ -120,7 +144,7 @@ try{
     const displayed=[];
     for(const level of levels){
       await page.locator('select.sic-resolution-level').selectOption(String(level.level));
-      const pages=page.locator('[data-sic-summary-content] select').first();
+      const pages=page.locator('.sic-resolution-controls:has(button:text-is("Next actions")) select');
       const ranges=await pages.count()?await pages.locator('option').count():1;
       for(let index=0;index<ranges;index++){
       if(ranges>1)await pages.selectOption(String(index));

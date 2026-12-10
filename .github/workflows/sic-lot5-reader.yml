@@ -40,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        games: ['GLOB,GMAP,TRIA,ONDE,DICO','RSWP,REWI,UPST,CATR','LS20,LS19,TR87','SS06','SS09','SS08','SS07','WA30','CASC,GRAV,KATA,TRCP,MOTO','VC33,TEQU,VALV,VOIS','REGN,DC22']
+        games: ['GLOB,GMAP,TRIA,ONDE,DICO','RSWP,REWI,UPST,CATR','LS20,LS19,TR87','SS06','SS09','SS08','SS07','WA30','CASC,GRAV,KATA,TRCP,MOTO','VC33,TEQU,VALV,VOIS','REGN,DC22','LP85']
     env:
       GAMES: ${{ matrix.games }}
       SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
@@ -61,11 +61,18 @@ jobs:
           node scripts/check-sic-choice-rationale.mjs "$GAMES" auto reader/run.jsonl 1 sic > reader/native.log 2>&1 || { tail -c 1300 reader/native.log; exit 1; }
       - name: Compare decisions and the rendered fields in Chromium
         env:
+          GH_TOKEN: ${{ github.token }}
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser/node_modules/playwright/index.mjs
         run: |
           npm install --prefix "$RUNNER_TEMP/browser" --no-save --package-lock=false playwright@1.56.1
           "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install chromium > reader/browser-setup.log
-          node --max-old-space-size=6000 scripts/sic-lot5-inspect.mjs reader | tee reader/review.log
+          base=()
+          if [[ "$GAMES" != LP85 ]]; then
+            gh run download 48631086560 --name "reader-$GAMES-1" -D frozen
+            test "$(cat frozen/source.sha)" = "7674863dd105f5b281389df3561dfa579904c443"
+            base=(frozen/fields.json)
+          fi
+          node --max-old-space-size=6000 scripts/sic-lot5-inspect.mjs reader "${base[@]}" | tee reader/review.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

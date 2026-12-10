@@ -62,7 +62,7 @@ test('a later arrival, not the older stationary key, restored the layout',()=>{
   const returned = {...group,arrival:{...edge('ACTION5',7),from:'different'},inks:[1,2,1]};
   const full = choose(returned,0,1,[1,2,3,4,5,7,8]);
   assert.match(renderSentence(full.clause),/Space restored the earlier layout.*Space left this layout unchanged on an earlier visit/);
-  assert.match(renderSentence(full.expected!),/3 same-sized shapes/);
+  assert.match(renderSentence(full.expected!),/4 same-sized shapes have 2 different colors.*3 same-sized shapes/);
   for(const candidate of [choose(returned), choose(returned,0,1,[2,3,4,5,7,8]),
     choose({...returned,arrival:{...returned.arrival,from:source}},0,1,[1,2,3,4,5,7,8]),
     choose({...returned,arrival:{...returned.arrival,evidence:ref(0)}},0,1,[0,1,2,3,4,5,8])])

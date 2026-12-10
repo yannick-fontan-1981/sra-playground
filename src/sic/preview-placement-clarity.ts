@@ -189,6 +189,18 @@ export function composePreviewPlacementReturn(r:PreviewPlacementReturnFacts):Cla
       }
       else if(r.observed==='completion')clauses.push(action('fill',{subject:noun('outline',{modifier:'selected'}),object:noun('region',{modifier:'last',of:noun('frame')}),
         location:reference('frame',r.frameIndex!+1)}));
+    }else if(f.phase==='move_preview_into_partition'&&r.learnedEffect?.kind==='translation'
+      &&f.predictedPose&&samePose(to,f.predictedPose)&&!equal(to.anchor,f.assignedPose.anchor)){
+      // Measure the remaining offset independently of the number of planned
+      // commands. A later turn can still be needed once the anchors coincide.
+      const gap=(pose:Pose)=>Math.abs(pose.anchor[0]-f.assignedPose.anchor[0])+Math.abs(pose.anchor[1]-f.assignedPose.anchor[1]);
+      const before=gap(f.currentPose),remaining=gap(to);
+      if(before===remaining+1){
+        clauses.push(action('be',{subject:noun('anchor',{modifier:'planned',location:at(f,f.assignedPose)}),
+          object:count('cell',remaining),manner:'away'}));
+        if(!equal(to.mask,f.assignedPose.mask))clauses.push(action('differ',{subject:noun('outline',{modifier:'selected'}),
+          object:noun('outline',{of:assigned(f)})}));
+      }else clauses.push(action('match',{subject:noun('movement'),object:noun('prediction'),tense:'past'}));
     }else if(r.learnedEffect)clauses.push(action('support',{subject:noun('return'),object:noun('control',{modifier:'measured',of:command(f)}),tense:'past'}));
     else if(r.sameShape)clauses.push(action('remain',{subject:noun('effect',{of:command(f)}),state:'unconfirmed'}));
   }else if(r.observed==='unverified_completion')clauses.push(action('remain',{subject:noun('fit',{of:noun('frame')}),state:'unconfirmed'}));
@@ -225,7 +237,7 @@ export function readPreviewPlacementReturn(value:unknown,beforeRef:string,afterR
       if(!integer(r.selectionColor)||r.selectionColor===f.addressedColor||r.sameShape!==null||r.fitted!==null)return;
       return candidate;
     }
-    if(!pose(r.pose))return;
+    if(!pose(r.pose)||f.predictedPose!=null&&!pose(f.predictedPose))return;
     const base=r.observed==='selection'||r.observed==='switch'?candidate.choice.addressedPose:candidate.choice.currentPose;
     if(r.sameShape!==equal(base.mask,r.pose.mask)||r.fitted!==samePose(candidate.choice.assignedPose,r.pose))return;
     if((r.observed==='selection'||r.observed==='switch')&&(!integer(r.selectionColor)||r.selectionColor===f.addressedColor||!samePose(base,r.pose)))return;
@@ -235,7 +247,7 @@ export function readPreviewPlacementReturn(value:unknown,beforeRef:string,afterR
     if(r.observed==='completion'&&(f.remainingPieces!==0||r.completedLevel===null||r.frameIndex===null||r.fitted!==true||r.otherPiecesPreserved!==true))return;
     if(r.learnedEffect!==null){
       const e=record(r.learnedEffect);
-      if(!e||!(e.kind==='translation'&&cell(e.delta)||e.kind==='transform'&&['rotate_cw','rotate_ccw','reflect_rows','reflect_columns'].includes(String(e.transform))))return;
+      if(!e||!equal(e.evidence,[beforeRef,afterRef])||!(e.kind==='translation'&&cell(e.delta)||e.kind==='transform'&&['rotate_cw','rotate_ccw','reflect_rows','reflect_columns'].includes(String(e.transform))))return;
       const measured=candidate.learnedEffect!;
       if(measured.kind==='translation'){
         if(!equal(base.mask,r.pose.mask)||!equal(measured.delta,[r.pose.anchor[0]-base.anchor[0],r.pose.anchor[1]-base.anchor[1]])

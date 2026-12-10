@@ -236,7 +236,9 @@ export function readTurnPostReturn(value: unknown, beforeRef: string, afterRef: 
   if (record.observed === 'opening_entry' && (facts.kind !== 'launch' || !record.confirmed
     || record.frameIndex === null || record.completedLevel === null)) return;
   if (record.observed === 'launch_arrangement' && (facts.kind !== 'launch' || record.frameIndex !== null || !facts.layout)) return;
-  if (record.completedLevel !== null && !record.confirmed) return;
+  if (record.completedLevel !== null && (!record.confirmed || record.completedLevel !== facts.completedLevels + 1)) return;
+  if (record.observed === 'selection' && !facts.point!.every((n, axis) => n === facts.posts[facts.index!]!.point[axis])) return;
+  if (record.observed === 'placement' && !facts.point!.every((n, axis) => n === facts.layout![facts.index!]![axis])) return;
   if (record.otherPostsUnchanged === true && (!record.positions || !record.positions.every((p, i) =>
     facts.kind === 'place' && i === facts.index || p.every((n, axis) => n === facts.posts[i]!.point[axis])))) return;
   if (record.remainingPlacements !== null && (!record.positions || !facts.layout

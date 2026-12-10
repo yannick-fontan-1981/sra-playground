@@ -22,6 +22,7 @@ export function measureRelayReturn(choice: ChoiceRationale | undefined, grid: Gr
   if (!natural(pitch) || !pitch || pitch > boards.before.length || !cell(phase) || !natural(floor)
     || !Array.isArray(mask) || mask.length < 3 || new Set(mask).size !== mask.length || !mask.every(i => natural(i) && i < pitch * pitch)) return;
   const f = choice.facts as unknown as ActorChoiceFacts, selecting = f.select !== undefined;
+  if (selecting !== (choice.criterion === 'actors.relay_selection')) return;
   const pieces = f.relayStep?.pieces;
   if (!Array.isArray(pieces) || !pieces.length || pieces.some(p => !p || !cell(p.from) || !cell(p.to) || !natural(p.ink))
     || new Set(pieces.map(p => p.ink)).size !== pieces.length || new Set(pieces.map(p => String(p.from))).size !== pieces.length
@@ -61,12 +62,24 @@ export function measureRelayReturn(choice: ChoiceRationale | undefined, grid: Gr
 
 export function actorRelayFinding(choice: CapturedChoiceRationale, receipt: DirectionalReturn, won: boolean, boards?: Boards): Clause | undefined {
   const raw = receipt.nativeCheck?.observationFacts as ReturnType<typeof measureRelayReturn>;
+  if (receipt.nativeCheck?.family !== 'sic_observed_actor_composition' || !receipt.sessionId || receipt.gameOver || receipt.restart
+    || choice.capturedAt.sequence !== receipt.sequence - 1 || choice.capturedAt.level !== receipt.fromLevel
+    || !choice.capturedAt.observationRef.startsWith(receipt.sessionId + ':epoch:' + receipt.fromLevel + ':revision:')
+    || !receipt.nativeCheck.observationRef?.startsWith(receipt.sessionId + ':epoch:' + receipt.toLevel + ':revision:')
+    || !won && receipt.fromLevel !== receipt.toLevel) return;
+  const earlier = /:revision:(\d+):frame:[a-f0-9]+$/.exec(choice.capturedAt.observationRef);
+  const later = /:revision:(\d+):frame:([a-f0-9]+)$/.exec(receipt.nativeCheck.observationRef);
+  if (!earlier || !later || Number(earlier[1]) + 1 !== Number(later[1])
+    || receipt.nativeCheck.boardFingerprint && receipt.nativeCheck.boardFingerprint !== later[2]) return;
   if (!raw || !boards || raw.schema !== 'sic.actor-relay-return.v1' || receipt.nativeCheck?.matched !== true
     || raw.beforeRef !== choice.capturedAt.observationRef || raw.afterRef !== receipt.nativeCheck.observationRef
     || raw.command !== 'ACTION' + receipt.command || raw.won !== won) return;
   const proof = measureRelayReturn(choice, raw.grid, raw.beforeRef, raw.afterRef, boards, won, raw.index);
   if (!proof || proof.index !== raw.index || proof.frames !== raw.frames || proof.mark !== raw.mark
-    || String(proof.other) !== String(raw.other) || JSON.stringify(raw.positions) !== JSON.stringify(proof.positions)) return;
+    || (proof.other ? !cell(raw.other) || !same(proof.other, raw.other) : raw.other !== undefined)
+    || !Array.isArray(raw.positions) || raw.positions.length !== proof.positions.length
+    || raw.positions.some((p, i) => !p || p.ink !== proof.positions[i]!.ink || !cell(p.from) || !cell(p.to)
+      || !same(p.from, proof.positions[i]!.from) || !same(p.to, proof.positions[i]!.to))) return;
   const f = choice.facts as unknown as ActorChoiceFacts;
   const frame = reference('frame', proof.index + 1);
   const clauses: Clause[] = [];

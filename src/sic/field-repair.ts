@@ -260,7 +260,14 @@ export function createSicFieldRepair(policy: SymmetryPolicy): NativeFamily<Field
       if (checked?.fieldMatched) known.push({ point, before: value, expected, ref: after.observation_ref });
       if (checked && after.levels_completed === before.levels_completed && oldRows.length === newRows.length
         && oldRows.every((row, y) => row.length === newRows[y]?.length)) {
-        return { events: [], reviewEvidence: describeRepairReturn(repair, newRows, before.palette ?? [], checked) };
+        const [x, y] = point, [w, h] = repair.size;
+        const inks = [...new Set(newRows.slice(y, y + h).flatMap(row => row.slice(x, x + w)))];
+        const failedFill = inks.length > 1 && !checked.fieldMatched && hasValue(oldRows, point, repair.size, value);
+        return { events: [], reviewEvidence: describeRepairReturn(repair, newRows, before.palette ?? [], checked),
+          ...(failedFill ? { resolutionObservation: { schema: 'sic.mixed-fill-return.v1',
+            beforeRef: before.observation_ref, afterRef: after.observation_ref, point, size: repair.size,
+            value, expected, inks, otherChanges: checked.otherFieldPixelsChanged, outside: checked.peripheralChanges,
+            commandPoint: [_command.data.x, _command.data.y] } } : {}) };
       }
       if (after.levels_completed > before.levels_completed && hasValue(oldRows, point, repair.size, value)) {
         const [left, top, right, bottom] = repair.bounds;

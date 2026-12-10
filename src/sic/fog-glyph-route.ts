@@ -205,7 +205,25 @@ function visibleTarget(rows: NativeRows, local: FogGlyphRoute): Target | null {
   return peers.length === 1 ? peers[0]! : null;
 }
 
-function scanFog(rows: NativeRows, local: FogGlyphRoute, ref: string, rotationContact = false): FogGlyphRoute {
+/** Re-read the map without issuing evidence or updating the route memory. */
+export function measureFogDiscovery(beforeRows: NativeRows, afterRows: NativeRows, local: FogGlyphRoute, step: FogGlyphStep) {
+  if (!local?.carry?.memory?.reserve || !local.positions || !local.glyph || local.target || !step.band?.vector
+    || !step.entry || !same(step.entry, step.to)) return;
+  const { carry, hiddenInk } = local;
+  const before = measuredFogDisplay(beforeRows, carry, hiddenInk), after = measuredFogDisplay(afterRows, carry, hiddenInk);
+  if (!before || !after || !same(before.at, local.at) || before.units !== local.units || !match(before.glyph, local.glyph)
+    || !match(before.glyph, after.glyph) || same(before.at, after.at) || visibleTarget(beforeRows, local)) return;
+  const [dx, dy] = step.band.vector;
+  const x = after.at[0] - step.entry[0], y = after.at[1] - step.entry[1];
+  if (x * dy !== y * dx || x * dx + y * dy <= 0) return;
+  const { target, atlas } = scanFog(afterRows, { ...local, at: after.at });
+  if (!target) return;
+  const tiles = local.positions.filter(at => !same(at, after.at) && !local.atlas[pointKey(at)] && atlas[pointKey(at)]
+    && !pixelsAt(afterRows, at, carry.memory.pitch).includes(hiddenInk)).length;
+  if (tiles) return { after, target, tiles };
+}
+
+function scanFog(rows: NativeRows, local: FogGlyphRoute, ref?: string, rotationContact = false): FogGlyphRoute {
   const { carry: { memory: { pitch, floor, reserve, bandInks }, stations }, at, hiddenInk } = local;
   const seen = visibleTarget(rows, local), previous = local.target;
   const sameTarget = seen && previous && same(seen.at, previous.at) && match(seen.glyph, previous.glyph);
@@ -245,7 +263,7 @@ function scanFog(rows: NativeRows, local: FogGlyphRoute, ref: string, rotationCo
     atlas[key] = 'wall';
   }
   const measured = rotationContact ? at : rotation.length === 1 ? rotation[0] : undefined;
-  return { ...local, atlas, target, bands: strips, refs: [...local.refs.slice(-7), ref],
+  return { ...local, atlas, target, bands: strips, refs: ref === undefined ? local.refs : [...local.refs.slice(-7), ref],
     samples: measured ? [...local.samples.slice(-23), { at: measured, tick: local.tick }] : local.samples };
 }
 

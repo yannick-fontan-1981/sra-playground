@@ -32,7 +32,8 @@ const choose = actorChoiceRationale(facts, [beforeRef])!;
 const captured = { ...choose, capturedAt: { level: 1, sequence: 0, stepIndex: 0, observationRef: beforeRef } };
 const boards = { before: start, after: selected, frames: [selected] };
 const proof = measureRelayReturn(choose, grid, beforeRef, afterRef, boards, false)!;
-const receipt = { command: 6, clickPosition: [4, 1], nativeCheck: { matched: true, observationFacts: proof, observationRef: afterRef } } as DirectionalReturn;
+const receipt = { sessionId: 'session', sequence: 1, fromLevel: 1, toLevel: 1, command: 6, clickPosition: [4, 1],
+  nativeCheck: { family:'sic_observed_actor_composition', matched: true, observationFacts: proof, observationRef: afterRef } } as DirectionalReturn;
 
 test('A relay click checks the marker and positions before the planned command', () => {
   assert.equal(choose.criterion, 'actors.relay_selection');
@@ -40,6 +41,9 @@ test('A relay click checks the marker and positions before the planned command',
   assert.doesNotMatch(renderSentence(choose.clause), /produced|landing/);
   assert.match(renderSentence(choose.expected!), /selection mark.*stay in place/);
   assert.match(renderSentence(actorRelayFinding(captured, receipt, false, boards)!), /selection mark moved.*Both pieces stayed/);
+  const sorted = { ...proof, positions: proof.positions.map(({ink, from, to}) => ({ from, ink, to })) };
+  assert.ok(actorRelayFinding(captured, { ...receipt, nativeCheck: { ...receipt.nativeCheck!, observationFacts:sorted } }, false, boards));
+  assert.equal(actorRelayFinding(captured, { ...receipt, sessionId:'foreign' }, false, boards), undefined);
   assert.equal(actorRelayFinding(captured, { ...receipt, clickPosition: [1, 1] }, false, boards), undefined);
   assert.equal(actorRelayFinding(captured, { ...receipt, nativeCheck: { ...receipt.nativeCheck!, observationRef: beforeRef } }, false, boards), undefined);
   assert.equal(actorRelayFinding(captured, { ...receipt, nativeCheck: undefined }, false, boards), undefined);
@@ -69,4 +73,58 @@ test('A reflected arrival requires one frame with both complete bodies and a sep
   assert.equal(observe(true, 2)?.index, 2);
   animation.frames.pop();
   assert.equal(observe(false), undefined);
+});
+
+test('The holder stays put on the approach, receives control on click, then leaves on the movement', () => {
+  const held = { control:b, before:true, after:true };
+  const route = { ...facts, command:'ACTION4', select:undefined, to:c, reflection:undefined,
+    relay:{ ...facts.relay!, goals:[c,[1,3] as const], held, future:undefined }, relayStep:{ pieces, nextHolder:2 } };
+  const approach = actorChoiceRationale(route, [beforeRef])!;
+  assert.equal(approach.criterion, 'actors.relay_before_switch');
+  assert.match(renderSentence(approach.clause), /while .*holds the marked control/);
+  const releasing = { ...held, after:false };
+  const moves = [{ ink:8, from:c, to:c }, { ink:2, from:b, to:a }];
+  const relay = { ...route.relay, held:releasing };
+  const click = actorChoiceRationale({ ...route, actor:8, command:'ACTION6', select:2, from:c, to:undefined,
+    actors:[{ink:8,cell:c},{ink:2,cell:b}], next:{ actor:2, from:b, to:a, command:'ACTION3' },
+    relay, relayStep:{pieces:moves, turnLength:5} }, [beforeRef])!;
+  assert.equal(click.criterion, 'actors.relay_selection');
+  assert.match(renderSentence(click.clause), /would leave .*column 1.*5 commands/);
+  assert.doesNotMatch(renderSentence(click.expected!), /crossing|would leave/);
+  const leave = actorChoiceRationale({ ...route, command:'ACTION3', actor:2, from:b, to:a, relay,
+    relayStep:{pieces:moves, remaining:{moves:4, goal:[1,3]}} }, [beforeRef])!;
+  assert.equal(leave.criterion, 'actors.relay_release');
+  assert.match(renderSentence(leave.clause), /4 remaining moves.*row 4, column 2/);
+});
+
+test('Single-piece platform finish uses the current edge and the joint winning image', () => {
+  const solo = actorChoiceRationale({ ...facts, command:'ACTION4', select:undefined, from:b, to:c, index:4, planned:5,
+    actors:[{ ink:8, cell:a }], relay:{ ...facts.relay!, future:undefined, finalActors:[c] },
+    relayStep:{ pieces:[{ink:8, from:b, to:c}] }, reflection:undefined }, [beforeRef])!;
+  assert.equal(solo.criterion, 'actors.relay_destination');
+  const choice = withActorRouteExpectation(solo, { kind:'pose', guard:'platform_pose',
+    actors:[{ink:8, from:b, to:c}], groups:[], fields:[] })!;
+  assert.match(renderSentence(choice.expected!), /from row 1, column 2 to row 1, column 3/);
+  const frame = (x:number) => {
+    const rows = Array.from({length:3}, () => Array(9).fill(3));
+    for (const offset of grid.mask) rows[Math.floor(offset/3)]![x+offset%3] = offset === 5 ? 0 : 8;
+    return rows;
+  };
+  const old = frame(3), end = frame(6);
+  const boards = { before: old, after:end, frames:[old, old, end] };
+  const factsForWin = measureRelayReturn(choice, grid, beforeRef, afterRef, boards, true, 2);
+  assert.ok(factsForWin);
+  const won = actorRelayFinding({ ...choice, capturedAt: { ...captured.capturedAt, stepIndex:4 } },
+    { ...receipt, command:4, clickPosition:undefined, nativeCheck:{ ...receipt.nativeCheck!, observationFacts: factsForWin } }, true, boards);
+  assert.match(renderSentence(won!), /Frame 3 shows.*column 2.*column 3.*completed level 1/);
+});
+
+test('Unrelated route certificates retain their exact reviewed shape and evidence', () => {
+  const ordinary = { ...facts, command:'ACTION4', select:undefined, from:a, to:c, next:undefined,
+    relay:{ ...facts.relay!, goals:[c,[2,1] as const], future:undefined }, reflection:undefined, knownSelection:beforeRef };
+  const references = [afterRef];
+  const original = actorChoiceRationale({ ...ordinary, relayStep:undefined }, references);
+  const untouched = actorChoiceRationale({ ...ordinary, relayStep:{pieces} }, references);
+  assert.equal(original?.criterion, 'actors.follow_required_route');
+  assert.equal(JSON.stringify(untouched), JSON.stringify(original));
 });

@@ -90,7 +90,7 @@ test('official acceptance requires the unique pre-click pixel match and the actu
   const accepted = measureFramedSearchReturn(args)!;
   assert.ok(readFramedSearchReturn(accepted, beforeLast.observation_ref, args.after.observation_ref));
   assert.match(text(accepted), /upper left corner at pixel \(8, 6\) matched the reference sample.*before the click at pixel \(12, 10\)/);
-  assert.match(text(accepted), /level counter advanced from level 5 to level 6/);
+  assert.match(text(accepted), /number of completed levels increased from 5 to 6/);
   assert.equal(measureFramedSearchReturn({ ...args, first: [] }), undefined);
   assert.equal(measureFramedSearchReturn({ ...args, command: { action_ref: 'ACTION6', data: { x: 30, y: 20 } } }), undefined);
   assert.equal(measureFramedSearchReturn({ ...args, first: board([[7, 5], [29, 20]]) }), undefined);

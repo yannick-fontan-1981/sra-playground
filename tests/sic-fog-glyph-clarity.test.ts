@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fogGlyphChoice, observedFogGlyphReturn } from '../src/sic/fog-glyph-explanation.ts';
+import { fogGlyphChoice, framedContactChoice, observedFogGlyphReturn } from '../src/sic/fog-glyph-explanation.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { coupledChoiceRationale, framedChoiceRationale } from '../src/sic/choice-route-rationales.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
@@ -77,4 +77,38 @@ test('probe checks compare measured boxes without assuming either actor responds
   assert.match(renderSentence(control(sites).expected!), /after Up.*whether each shape moves/);
   assert.equal(control([sites[0], sites[0]]).expected, undefined);
   assert.equal(control([]).expected, undefined);
+});
+
+test('a surface probe distinguishes an unchanged moving piece from a newly rotated display', () => {
+  const rows = Array.from({ length: 8 }, () => Array(16).fill(0));
+  for (const x of [1, 9]) {
+    for (let y = 1; y <= 5; y++) rows[y].fill(6, x, x + 5);
+    rows[2][x + 1] = rows[2][x + 2] = rows[3][x + 1] = 4;
+  }
+  rows[7][0] = 3;
+  rows[7][1] = 5;
+  const after = structuredClone(rows);
+  after[7][0] = 0;
+  after[7][1] = 3;
+  const choice = captureChoiceRationale(framedContactChoice({ kind: 'initial', input: 'ACTION4', purpose: 'contact',
+    known: { rotation: false, shape: false, color: false }, contact: false, current: { at: [0, 7], pitch: 1 },
+    target: null, step: { landing: [1, 7] }, route: { target: [1, 7] },
+    model: { pair: { sites: [[1, 1, 5, 5], [9, 1, 13, 5]] } }, index: 0 }, [ref(9)]), now)!;
+  assert.doesNotMatch(renderSentence(choice.clause), /rotat|turn/);
+  assert.match(renderSentence(choice.expected!), /both motifs/);
+  const finding = () => observedFogGlyphReturn(choice, { before: rows, after });
+  assert.equal(finding(), undefined);
+  after[3][2] = 6;
+  after[3][3] = 4;
+  assert.match(renderSentence(finding()!), /kept its appearance.*quarter turn.*other motif stayed unchanged/);
+  after[2][10] = 6;
+  assert.equal(finding(), undefined);
+});
+
+test('an unexplored crossing cannot announce a landing or an exit before its return', () => {
+  const probe = { ...step, need: 'discover_exit', entry: step.to, band: { vector: [1, 0] }, effect: 'transport' };
+  const choice = captureChoiceRationale(fogGlyphChoice({ ...local, target: null }, probe, [ref(9)], false), now)!;
+  assert.match(renderSentence(choice.clause), /unknown.*band at pixel \(3, 1\).*exit/);
+  assert.match(renderSentence(choice.expected!), /landing.*tiles.*motif/);
+  assert.equal(observedFogGlyphReturn(choice, { before: board(1, 2, 3), after: board(2, 2, 2) }), undefined);
 });

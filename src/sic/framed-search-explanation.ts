@@ -122,8 +122,8 @@ export function composeFramedSearchReturn(f: FramedSearchReturn): Clause {
   if (f.kind === 'submission' && f.click && f.counter) return sentences(
     action('match', { subject: noun('window', { with: noun('corner', { modifier: 'upper left', location: pixel(f.selected!) }) }),
       object: sample(), tense: 'past', destination: { preposition: 'before', term: noun('click', { location: site(f.click[0]+1, f.click[1]+1,'pixel') }) } }),
-    f.accepted ? action('advance', { subject: noun('levelCounter'), origin: reference('level', f.counter[0]),
-      destination: { preposition: 'to', term: reference('level', f.counter[1]) }, tense: 'past' })
+    f.accepted ? action('increase', { subject: noun('completionCount'), origin: reference('reading', f.counter[0]),
+      destination: { preposition: 'to', term: reference('reading', f.counter[1]) }, tense: 'past' })
       : action('advance', { subject: noun('levelCounter'), tense: 'past', negative: true }));
   if (f.kind === 'submission') return sentences(action('match', { subject: noun('window', { modifier: 'selected', location: pixel(f.selected!) }),
     object: sample(), tense: 'past', destination: { preposition: 'before', term: noun('click') } }),

@@ -1,4 +1,4 @@
-import { fogGlyphChoice } from './fog-glyph-explanation.ts';
+import { fogGlyphChoice, framedContactChoice, measuredContactTurn } from './fog-glyph-explanation.ts';
 import { framedChoiceRationale } from './choice-route-rationales.ts';
 import { morphologyPairs, type MorphologyPair } from '../logos-engine/v6-morphology-measurements.ts';
 import { ObservedMeter } from '../logos-engine/v6-inventory-caller-context.ts';
@@ -203,6 +203,10 @@ function reviewFogStep(local: FogGlyphRoute, step: FogGlyphStep, observed: NonNu
     case 'fog_transport_landing_measured':
       effect = `Entering at ${position(step.entry)} established a transfer to ${position(state.at)}. SIC can use the connection on later routes. ${changes || 'The displayed motif stayed the same.'}`;
       focus.push({ label: 'Transfer entry', box: footprint(step.entry, pitch) });
+      if (state.target && !local.target) {
+        effect += ` The newly visible area shows an exit candidate at ${position(state.target.at)}.`;
+        focus.push({ label: 'Revealed exit motif', box: state.target.box });
+      }
       break;
     case 'fog_matching_exit_revealed':
       effect = state.target ? `The revealed area shows a framed exit candidate at ${position(state.target.at)}.` : '';
@@ -456,11 +460,11 @@ function trackReserveCue(first: NativeRows, returned: NativeRows, surface: Nativ
 }
 function reviewFramedArrival(first: NativeRows, returned: NativeRows, frames: readonly NativeRows[], body: Body,
   landing: NativePoint, plan: Plan, managed: ManagedFramedPlan | undefined, reserveBand?: FramedReserve, effect?: string,
-  cue?: ReserveCue) {
+  cue?: ReserveCue, turn?: ReturnType<typeof measuredContactTurn>) {
   const { at, pitch } = body;
   const prior = pixelsAt(first, at, pitch), endpoint = pixelsAt(returned, landing, pitch);
   const sameMotif = prior.length === endpoint.length && endpoint.every((ink, index) => ink === prior[index]);
-  const arrival = `The tracked piece reached ${position(landing)}.${sameMotif ? ' Its visible motif stayed the same.' : ''}`;
+  const arrival = `The tracked piece reached ${position(landing)}.${sameMotif ? turn ? ' The moving piece kept its appearance.' : ' Its visible motif stayed the same.' : ''}`;
   const testedExit = plan.contact && pointKey(landing) === pointKey(plan.target) && (!managed || managed.obligation === 'exit');
   const gauge = managed ? measureManagedReserve(first, returned, managed) : reserveBand && {
     from: reserveSteps(first, reserveBand), to: reserveSteps(returned, reserveBand),
@@ -476,6 +480,7 @@ function reviewFramedArrival(first: NativeRows, returned: NativeRows, frames: re
       : undefined;
   const focus = [{ label: 'Tracked piece before the command', box: footprint(at, pitch) },
     { label: 'Observed position of the tracked piece', box: footprint(landing, pitch) }];
+  if (turn) focus.push({ label: 'Rotated motif', box: turn.box });
   if (gauge) focus.push({ label: 'Movement gauge', box: gauge.gauge });
   else if (strip) focus.push({ label: 'Color strip that changed',
     box: [strip.left, strip.row, strip.right - 1, strip.row] });
@@ -892,7 +897,7 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         steps: actions.map((action, index) => ({ action, expected_after: walk[index]?.landing ?? null,
           ...(walk[index] ? { landingBefore: walk[index]!.beneath } : {}),
           resolutionExplanation: { ...explainFramedWalk(plan, managed, walk[index], index, !!inset),
-            choice: framedChoiceRationale({ kind: managed ? 'managed' : 'initial', purpose: managed?.obligation ?? (plan ? 'contact' : 'control'),
+            choice: framedContactChoice({ kind: managed ? 'managed' : 'initial', purpose: managed?.obligation ?? (plan ? 'contact' : 'control'),
               input: action.action_ref, contact: !!plan?.contact, inset: !!inset, trials: local.trials,
               known: { rotation: !!rotation, shape: false, color: false }, current: body, target, step: walk[index] ?? plan,
               model: { pair, inset, surface, blocked: local.blocked, tested: local.tested }, route: managed ?? plan, reserve: managed?.reserve,
@@ -1314,7 +1319,12 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
             const [next] = await morphologyPairs(second, 'eligible_components');
             const rotation = next.length === 1 && observedFramedRotation(proposal.pair, next[0]!,
               pixelsAt(first, plan.landing, pitch), after.observation_ref);
-            if (rotation) state.rotation = rotation;
+            if (rotation) {
+              state.rotation = rotation;
+              const turn = measuredContactTurn(first, second, proposal.pair.sites);
+              if (turn) return reviewFramedArrival(first, second, frames, body, plan.landing, plan, proposal.managed, state.reserveBand,
+                `The motif at ${position(turn.at)} rotated by a ${turn.amount} turn. The other motif stayed the same.`, cue, turn);
+            }
           }
           return reviewFramedArrival(first, second, frames, body, plan.landing, plan, proposal.managed, state.reserveBand, undefined, cue);
         } else {

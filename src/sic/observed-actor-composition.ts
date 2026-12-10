@@ -4668,8 +4668,16 @@ function actorChoiceFacts(o: NativeObservation, offer: Offer, step: Step, index:
         ? { command: future.action, pieces: motions(future).filter(item =>
           future.projected.includes(encode(key(item.to))) && key(item.to) !== key(item.from)) } : undefined;
       const handoff = relayLine.findIndex(part => part.actor !== linked.actor);
+      const endpoint = relayLine.at(-1)?.after.actors[linked.actor];
+      const goal = endpoint !== undefined && actorDestinations(offer, h).includes(decodeCell(endpoint));
+      const moves = relayLine.slice(1).filter(part => part.before.actors[linked.actor] !== part.after.actors[linked.actor]).length;
+      const subsequent = relayLine[1];
+      const nextHolder = handoff === 1 && held && subsequent && subsequent.before.actors[subsequent.actor] === held.control
+        ? inks[subsequent.actor] : undefined;
       facts.relayStep = {
         pieces: motions(linked),
+        ...(linkedIndex >= 0 && goal && endpoint !== undefined && moves ? { remaining: { moves, goal: point(decodeCell(endpoint)) } } : {}),
+        ...(linkedIndex >= 0 && nextHolder !== undefined ? { nextHolder } : {}),
         ...(transfer?.pieces.length ? { transfer } : {}),
         ...(step.select !== undefined && handoff > 0 ? { turnLength: handoff } : {}),
       };
@@ -4701,6 +4709,10 @@ function actorChoiceFacts(o: NativeObservation, offer: Offer, step: Step, index:
     const held = field.platforms.find(mark => mark.activeWhenPressed && platformAvailable(mark,planned.before));
     const future = line.find(candidate => candidate.projected.length || candidate.before.loads.some(cell => !candidate.after.loads.includes(cell)));
     const cell = (value:number) => point(decodeCell(value));
+    // Single-piece platform routes also carry a step-local pose. The roster in
+    // the initial proposal cannot supply the origin of a later prefix edge.
+    if (planned.after.actor === field.goal && planned.before.actor !== planned.after.actor)
+      facts.relayStep = { pieces: [{ ink: step.actor, from: cell(planned.before.actor), to: cell(planned.after.actor) }] };
     facts.relay = { goals: [cell(field.goal)], remaining: line.length, addedSupports: [],
       movedLoads: planned.after.loads.filter(value => !planned.before.loads.includes(value)).map(cell),
       finalActors: [cell(line.at(-1)?.after.actor ?? planned.after.actor)],
@@ -4858,7 +4870,6 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
     const why = [topology, deferredWhy, revised].filter(Boolean).join(' ');
     const facts = actorChoiceFacts(o,offer,step,index,h,scene);
     const references = [...new Set([...evidence, ...(facts.control?.evidence ?? []), ...(facts.revision?.evidence ?? []),
-      ...(facts.relayStep && facts.knownSelection && facts.select === undefined ? [facts.knownSelection] : []),
       ...(facts.exchangeTrial ? [facts.exchangeTrial.evidence] : []), ...(facts.battery?.evidence ?? []),
       ...(facts.relay?.future?.evidence ? [facts.relay.future.evidence] : []),
       ...(facts.pressure?.evidence ?? []), ...(facts.hydraulic?.supportEvidence ? [facts.hydraulic.supportEvidence] : []),
@@ -7014,7 +7025,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
       const valid=admitted&&setupBound&&coverageBound&&controlBound&&joint&&modelBound&&contactBound&&projectionBound&&platformBound&&rosterBound&&linkedEffectBound&&transportBound&&accessBound&&gateTrialBound&&gateHoldBound&&measurementBound;
       return {admitted:valid,reason:valid?'observed_actor_and_local_contact_preserved':'actor_or_contact_changed'};
     },
-    after(p,index,b,a,first,second) {
+    after(p,index,b,a,first,second,frames=[]) {
       const step=p.steps[index]!;
       const boundary=b.level_epoch!==a.level_epoch||b.levels_completed!==a.levels_completed;
       const scene=h.shape&&decode(second,h.shape,h);
@@ -7132,7 +7143,18 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         ? { ink: step.actor, from: point(prior.active.cell), to: point(scene.active.cell) } : undefined;
       const observed = interruption ? changedApproachResult : selection ?? (p.offer.kind === 'calibrate_actor_action'
         && prior && scene && prior.active.ink === step.actor ? describeCalibrationReturn(a, prior.active, scene.active) : undefined);
+      // Publish the current return before deferred recording or review can
+      // replace it. Crossing levels needs an independent old-board witness.
+      const choice = step.resolutionExplanation?.choice;
+      const won = a.levels_completed > b.levels_completed;
+      const arrival = won && choice?.criterion === 'actors.relay_destination'
+        ? observeActorCompletion(first, frames, p, index, h, b.level_epoch !== a.level_epoch ? second : undefined)
+          ?.resolutionCompletion?.frameIndex : undefined;
+      const immediate = matched && (won || (!boundary && prior && scene))
+        ? measureRelayReturn(choice, h.shape, b.observation_ref, a.observation_ref,
+          { before: first, after: second, frames }, won, arrival) : undefined;
       return {matched,seal_prefix:sealed,...(observed?{observed}:{}), ...(actorMotion ? { actorMotion } : {}),
+        ...(immediate ? { resolutionObservation: immediate } : {}),
         reason:boundary?'official_boundary':matched && step.supportAccess && p.offer.access
         ? 'reserved_support_formed' : matched && p.offer.access?.crossing && step.to === p.offer.target
           ? 'reserved_access_reached' : matched?'actor_outcome_observed':'actor_outcome_contradicted'};
@@ -7708,7 +7730,7 @@ export function createObservedActorComposition(policy:Readonly<PhaseResumePolicy
         if (actor || coverage) {
           const reviewEvidence = [actor?.observed, coverage?.observed].filter(Boolean).join(' ');
           const comparison = observedTrackedRegions(frames, second, [...(actor?.focus ?? []), ...(coverage?.focus ?? [])]);
-          return { events: [], reviewEvidence, ...(comparison ? { resolutionAnimation: comparison } : {}) };
+          return { events: [], reviewEvidence, ...(comparison ? { resolutionAnimation: comparison } : {}), ...proof };
         }
       }
       return {events:[],...proof};

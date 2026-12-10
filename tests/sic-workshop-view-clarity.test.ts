@@ -37,7 +37,7 @@ test('a panel click reserves the input without advancing the turn', () => {
   assert.match(renderSentence(choice.expected!, palette), /stock remains unchanged/);
   const facts = { schema: 'sic.workshop-return.v1', beforeRef: ref(5), afterRef: ref(6), completed: null, measured: stock };
   const result = observedServiceOrView(choice, facts, ref(6), false, 6, [12,5])!;
-  assert.match(renderSentence(result, palette), /stock remained unchanged/i);
+  assert.match(renderSentence(result, palette), /selected the purple material.*stock remained unchanged/i);
   assert.equal(observedServiceOrView(choice, facts, ref(6), false, 5), undefined);
   assert.equal(observedServiceOrView(choice, { ...facts, measured: end }, ref(6), false, 6, [12,5]), undefined);
 });
@@ -47,7 +47,8 @@ test('the turn describes individual jobs and the receiver appearances independen
   assert.match(renderSentence(choice.clause, palette), /3 turns.*remaining work.*Space.*Panel 1.*convert.*Panel 2.*receiver.*consume/i);
   assert.match(renderSentence(choice.expected!, palette), /should be ready.*should be cooling/i);
   const facts = { schema:'sic.workshop-return.v1', beforeRef:ref(5), afterRef:ref(6), completed:null, measured:end };
-  const result = observedServiceOrView(choice, facts, ref(6), false, 5)!;
+  const result = observedServiceOrView(choice, { ...facts,
+    measured: { hot:end.hot, workers:end.workers, stock:end.stock } }, ref(6), false, 5)!;
   assert.match(renderSentence(result, palette), /1 orange piece.*initial pattern.*changed pattern/);
   assert.equal(observedServiceOrView(choice, facts, ref(7), false, 5), undefined);
   assert.equal(observedServiceOrView(choice, undefined, ref(6), false, 5), undefined);
@@ -60,6 +61,8 @@ test('stock, first joint proof, repeated flashes and persistence require separat
     ? { ...empty, hot:[false,false] } : empty;
   const observe = (sequence: typeof frames) => workshopTimeline(layout as any, sequence, 2, palette, measure, empty);
   assert.deepEqual(observe(frames), { stockFrame:2, proofFrame:3, flashes:[3,5], steadyFrom:6, last:7 });
+  assert.deepEqual(workshopTimeline(layout as any, frames, 2, palette, rows => rows === frames[3] ? null : measure(rows), empty),
+    observe(frames), 'panel occlusion between pulses does not erase the receiver tiles');
   assert.deepEqual(observe(frames.slice(0,3)).flashes, []);
   assert.deepEqual(observe([...frames.slice(0,4),[[1,0]],...frames.slice(5)]).flashes, []);
   assert.deepEqual(observe([...frames,[[1,1]]]).flashes, []);

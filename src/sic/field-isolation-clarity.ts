@@ -435,7 +435,7 @@ export function readFieldIsolationReturn(value: unknown, beforeRef: string, afte
   const interval = (v: unknown) => v === null || Array.isArray(v) && v.length === 2 && v.every(integer) && v[0]! <= v[1]!;
   const kinds = ['discover', 'repeat', 'reverse', 'restore', 'isolate', 'serve', 'close_loss', 'open_relay', 'open_receiver',
     'protect_receiver', 'deliver', 'charge_storage', 'test_release', 'release_store'];
-  if (f.schema !== 'sic.field-isolation-return.v1' || f.beforeRef !== beforeRef || f.afterRef !== afterRef || !kinds.includes(f.kind)
+  if (!beforeRef || !afterRef || beforeRef === afterRef || f.schema !== 'sic.field-isolation-return.v1' || f.beforeRef !== beforeRef || f.afterRef !== afterRef || !kinds.includes(f.kind)
     || !Array.isArray(f.control) || f.control.length !== 2 || !f.control.every(integer) || typeof f.outcome !== 'string'
     || !Array.isArray(f.fields) || !Array.isArray(f.contents) || f.fields.length > 6 || f.contents.length > 10) return;
   if (!f.fields.every(m => m && box(m.box) && interval(m.from) && interval(m.to)
@@ -467,6 +467,13 @@ export function readFieldIsolationReturn(value: unknown, beforeRef: string, afte
     || f.completion.beforeAnimationFrame !== undefined && (!integer(f.completion.beforeAnimationFrame) || !f.completion.beforeAnimationFrame
       || f.completion.beforeAnimationFrame >= f.completion.animationFrame)
     || f.completion.effectOnly !== undefined && f.completion.effectOnly !== true)) return;
+  // The earlier animation anchor is reserved for a filled chamber
+  // followed by a receiver gain. An empty source alone cannot certify it.
+  if (f.completion?.beforeAnimationFrame !== undefined &&
+    (!f.contents.some(part => part.role === 'compartment' && part.unit === 'empty'
+      && part.changed && part.from === 0 && part.to > 0)
+      || !f.contents.some(part => part.role === 'receiver' && part.unit === 'empty'
+        && part.changed && part.to < part.from))) return;
   return f;
 }
 

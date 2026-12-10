@@ -50,7 +50,8 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
     object: noun('inputValue', { modifier: 'untested', of: probe }) }),
     action('require', { subject: noun('test', { of: probe }), object: count('step', depth, undefined, 'observed') })) : unknown;
   const reason = rectangle && key ? relate('so', returnedBy ? sentences(
-    action('restore', { subject: returnedBy, object: noun('layout', { modifier: 'earlier' }), tense: 'past' }),
+    action('restore', { subject: returnedBy.kind === 'input' && returnedBy.point
+      ? noun('click', { location:site(returnedBy.point[0]+1,returnedBy.point[1]+1,'pixel') }) : returnedBy, object: noun('layout', { modifier: 'earlier' }), tense: 'past' }),
     action('leave', { subject: key, object: noun('layout', { article: 'this' }), state: 'unchanged', tense: 'past',
       destination: { preposition: 'on', term: noun('visit', { article: 'a', modifier: 'earlier' }) } }),
     action('leave', { subject: count('click', rectangle.clicks.length), object: noun('layout', { article: 'this' }),
@@ -106,6 +107,9 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
       : sentences(equal, tiebreak);
   }
   const expected = depth === 0 ? sentences(
+    ...(mixed && rectangle?.inks && target?.shape ? [action('have', {
+      subject: count('shape', rectangle.peers.length+1, undefined,'same-sized'),
+      object:count('color',new Set([...rectangle.inks,target.shape.color]).size,undefined,'different') })] : []),
     ...(rectangle && target?.shape ? [action('compare', { object: shape(target, probe),
       destination: { preposition: 'with', term: count('shape', rectangle.peers.length, undefined, mixed ? 'same-sized' : 'matching') } })] : []),
     target?.shape && probe.kind === 'input' && probe.point
@@ -114,7 +118,8 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
       : check(action('change', { subject: probe, object: noun('board') })),
     action('compare', { object: noun('animation'), destination: { preposition: 'with', term: noun('board', { modifier: 'settled' }) } }),
     check(action('change', { subject: noun('command', { plural: true, modifier: 'available' }) }))) : undefined;
-  return choiceRationale(criterion, sentences(reason, rank, ...(choice.otherInputs > 1
+  const detailed = criterion.endsWith('.larger_shape') && choice.witnessedReturns > 0;
+  return choiceRationale(criterion, sentences(...(detailed ? [] : [reason]), rank, ...(choice.otherInputs > 1
     ? [action('have', { subject: noun('comparison', { article: 'this' }), object: count('inputValue', choice.otherInputs, undefined, 'other'), purpose: action('test') })] : [])),
     { comparison: choice, depth, ...(rectangle ? { rectangle } : {}), target: target ?? null, peer: peer ?? null, previousChange: change ?? null },
     [...evidence, ...(choice.evidence ?? []), ...(change ? [change.evidence] : [])], { goal, ...(expected ? { expected } : {}) });

@@ -1,13 +1,82 @@
+import { framedPatterns } from '../logos-engine/v6-geometric-scene.ts';
+import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
+import { pixelsAt, pointKey } from './managed-framed-access.ts';
+import { rotated } from './managed-glyph-access.ts';
 import type { NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { action, check, color, count, input, noun, pair, reference, relate, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
 import { choiceRationale, type CapturedChoiceRationale } from './choice-rationale.ts';
-import { framedChoiceRationale } from './choice-route-rationales.ts';
-import { fogGlyphAlignmentContacts, measuredFogDisplay, type FogGlyphRoute, type FogGlyphStep } from './fog-glyph-route.ts';
+import { framedChoiceRationale, type FramedChoiceFacts } from './choice-route-rationales.ts';
+import { measureFogDiscovery, fogGlyphAlignmentContacts, measuredFogDisplay, type FogGlyphRoute, type FogGlyphStep } from './fog-glyph-route.ts';
 
 const pixel = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
 const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
 const matches = (a: FogGlyphRoute['glyph'], b: FogGlyphRoute['glyph']) =>
   a.mask === b.mask && a.ink === b.ink && a.turn === b.turn;
+
+function contactProbe(facts: Readonly<Record<string, unknown>>) {
+  const { kind, purpose, inset, contact } = facts;
+  if (kind !== 'initial' || purpose !== 'contact' || inset || contact) return;
+  const body = facts.current as { at: NativePoint; pitch: number } | null;
+  const step = facts.step as { from?: NativePoint; landing: NativePoint } | null;
+  const route = facts.route as { target: NativePoint } | null;
+  const sites = (facts.model as { pair?: { sites?: number[][] } } | null)?.pair?.sites;
+  if (!body?.at || !step?.landing || !route?.target || !same(step.landing, route.target) || sites?.length !== 2
+    || sites.some(box => !Array.isArray(box) || box.length !== 4 || !box.every(Number.isInteger))
+    || sites[0]!.join() === sites[1]!.join()) return;
+  return { from: step.from ?? body.at, pitch: body.pitch, landing: step.landing, sites };
+}
+
+export function framedContactChoice(facts: FramedChoiceFacts, evidence: readonly string[]) {
+  const probe = contactProbe({ ...facts });
+  if (!probe) return framedChoiceRationale(facts, evidence);
+  const at = pixel(probe.landing);
+  const why = sentences(action('differ', { subject: noun('surface', { location: at }),
+    destination: { preposition: 'from', term: noun('floor', { modifier: 'observed' }) } }),
+    action('change', { subject: noun('contact'), object: noun('motif', { modifier: 'displayed' }), tense: 'may' }));
+  const expected = sentences(check(action('reach', { subject: noun('piece'), object: at })),
+    action('compare', { object: noun('motif', { modifier: 'both', plural: true }),
+      destination: { preposition: 'after', term: noun('contact') } }),
+    check(action('change', { subject: noun('access') })));
+  return choiceRationale('frames.test_contrasting_surface', why, { ...facts }, evidence, { expected });
+}
+
+/** The moving piece and the two framed patterns are independent readings.
+ * Accept a unique rotation of one pattern with its peer unchanged. */
+export function measuredContactTurn(before: NativeRows, after: NativeRows, sites: number[][]) {
+  if (sites.length !== 2) return;
+  const read = (rows: NativeRows) => framedPatterns(rows, geometricComponents(rows));
+  const first = read(before), second = read(after);
+  let change;
+  for (const box of sites) {
+    const [a, b] = [first, second].map(patterns => patterns.find(p => p.bbox.join() === box.join()));
+    if (!a || !b || a.scale !== b.scale || a.color !== b.color) return;
+    const prior = a.mask.map(pointKey).sort().join(';'), next = b.mask.map(pointKey).sort().join(';');
+    if (prior === next) continue;
+    const turns = [1, 2, 3].filter(n => rotated(prior, n) === next);
+    if (change || turns.length !== 1) return;
+    change = { at: b.center, box: b.bbox, amount: turns[0] === 2 ? 'half' as const : 'quarter' as const };
+  }
+  return change;
+}
+
+function contactFinding(choice: CapturedChoiceRationale, before: NativeRows, after: NativeRows) {
+  const probe = contactProbe(choice.facts);
+  if (!probe) return;
+  const { from, landing, pitch, sites } = probe;
+  if (!Number.isInteger(pitch) || pitch < 1 || [before, after].some(rows => [from, landing].some(([x, y]) =>
+    x < 0 || y < 0 || x + pitch > (rows[0]?.length ?? 0) || y + pitch > rows.length))) return;
+  const prior = pixelsAt(before, from, pitch).join();
+  if (prior !== pixelsAt(after, landing, pitch).join() || prior === pixelsAt(after, from, pitch).join()
+    || prior === pixelsAt(before, landing, pitch).join()) return;
+  const turn = measuredContactTurn(before, after, sites);
+  if (!turn) return;
+  return sentences(action('move', { subject: noun('piece'), origin: pixel(from),
+    destination: { preposition: 'to', term: pixel(landing) }, tense: 'past' }),
+    action('keep', { subject: noun('piece'), object: noun('appearance', { article: 'its' }), tense: 'past' }),
+    action('rotate', { subject: noun('motif', { location: pixel(turn.at) }), tense: 'past',
+      destination: { preposition: 'by', term: noun('turn', { article: 'a', modifier: turn.amount }) } }),
+    action('stay', { subject: noun('motif', { modifier: 'other' }), state: 'unchanged', tense: 'past' }));
+}
 
 /** The route endpoint, next landing and current effect are distinct.
  * Cite the underlying exit and rotation measurements directly on the
@@ -23,6 +92,16 @@ export function fogGlyphChoice(local: FogGlyphRoute, step: FogGlyphStep, evidenc
     color: glyph.ink, targetColor: target?.glyph.ink };
   const retained = [target?.evidence, carry.rotation.evidence, carry.rotationWitness, step.transferEvidence];
   const refs = [...evidence, ...retained.filter((ref): ref is string => !!ref)];
+  if (step.band && !target && need === 'discover_exit') {
+    const why = sentences(action('remain', { subject: noun('landing', { of: noun('transfer') }), state: 'unknown' }),
+      action('enter', { subject: such('SIC'), object: noun('band', { location: pixel(step.entry) }),
+        purpose: action('find', { object: noun('exit') }) }),
+      action('show', { subject: noun('gauge'), object: count('move', units, undefined, 'remaining') }));
+    const expected = sentences(action('measure', { object: noun('landing') }),
+      action('verify', { object: noun('tile', { modifier: 'new', plural: true }) }),
+      check(action('change', { subject: noun('motif', { modifier: 'displayed' }) })));
+    return choiceRationale('frames.measure_unknown_transfer_landing', why, facts, refs, { expected });
+  }
   if (!target?.evidence || !carry.rotation.evidence || step.band || step.wait || step.transferEvidence
     || !['rotation', 'color', 'exit'].includes(need) || effect !== null && effect !== need
     || distance > units && !step.refills?.length) return framedChoiceRationale(facts, refs);
@@ -64,8 +143,7 @@ export function fogGlyphChoice(local: FogGlyphRoute, step: FogGlyphStep, evidenc
     const refills = step.refills.map(point => noun('refill', { location: pixel(point) }));
     why.push(action('include', { subject: noun('route'), object: refills.length === 1 ? refills[0] : termList(...refills) }));
   }
-  why.push(action('predict', { subject: noun('plan'), object: count('move', step.units, undefined, 'remaining'),
-    destination: { preposition: 'on', term: noun('arrival') } }));
+  why.push(action('leave', { subject: noun('route'), object: count('move', step.units, undefined, 'available'), tense: 'should' }));
   const expected = [check(action('reach', { subject: piece, object: pixel(step.to) }))];
   if (contact && need === 'color') expected.push(check(relate('while',
     action('change', { subject: noun('color'), destination: { preposition: 'to', term: color(target.glyph.ink) } }),
@@ -83,8 +161,23 @@ export function fogGlyphChoice(local: FogGlyphRoute, step: FogGlyphStep, evidenc
 export function observedFogGlyphReturn(choice: CapturedChoiceRationale,
   boards: { readonly before: NativeRows; readonly after: NativeRows; readonly frames?: readonly NativeRows[] } | undefined,
   completedLevel?: number): Clause | undefined {
+  if (boards && completedLevel === undefined && choice.criterion === 'frames.test_contrasting_surface'
+    && choice.evidence.includes(choice.capturedAt.observationRef)) return contactFinding(choice, boards.before, boards.after);
   if (!boards || choice.facts.kind !== 'fog' || !choice.criterion.startsWith('frames.')) return;
   const local = choice.facts.model as FogGlyphRoute, step = choice.facts.step as FogGlyphStep;
+  if (step?.band && !local?.target && step.need === 'discover_exit' && completedLevel === undefined
+    && choice.evidence.includes(choice.capturedAt.observationRef)) {
+    const measured = measureFogDiscovery(boards.before, boards.after, local, step);
+    if (!measured) return;
+    const { after, target, tiles } = measured;
+    return sentences(action('move', { subject: noun('piece'), origin: pixel(step.entry),
+      destination: { preposition: 'to', term: pixel(after.at) }, tense: 'past' }),
+      action('reveal', { subject: noun('transfer'), object: count('tile', tiles, undefined, 'new'), tense: 'past' }),
+      action('show', { subject: noun('map'), object: noun('exit', { modifier: 'candidate', location: pixel(target.at), ink: target.glyph.ink }), tense: 'past' }),
+      action('stay', { subject: noun('motif', { modifier: 'displayed' }), state: 'unchanged', tense: 'past' }),
+      action('change', { subject: noun('reserve'), origin: count('move', local.units),
+        destination: { preposition: 'to', term: count('move', after.units) }, tense: 'past' }));
+  }
   if (!local?.target?.evidence || !local.carry?.rotation?.evidence || !step?.to || !local.at || !local.glyph
     || !local.carry.memory?.reserve || !Array.isArray(local.carry.memory.actor) || !Array.isArray(local.carry.display?.box)
     || !choice.evidence.includes(local.target.evidence) || !choice.evidence.includes(local.carry.rotation.evidence)

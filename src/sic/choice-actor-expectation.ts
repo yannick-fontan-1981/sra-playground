@@ -82,7 +82,7 @@ export function actorRouteExpectedClause(forecast: ActorRouteForecast): Clause |
 export function withActorRouteExpectation(choice: ChoiceRationale | undefined, forecast: ActorRouteForecast | undefined): ChoiceRationale | undefined {
   if (!choice || choice.invalid || !forecast || choice.expected
     || choice.criterion !== 'actors.follow_required_route' && !(choice.criterion.startsWith('actors.relay_')
-      && forecast.kind === 'pose' && forecast.guard === 'relay_pose')) return choice;
+      && forecast.kind === 'pose' && (forecast.guard === 'relay_pose' || forecast.guard === 'platform_pose'))) return choice;
   const expected = actorRouteExpectedClause(forecast);
   return expected ? choiceRationale(choice.criterion, choice.clause, { ...choice.facts, forecast }, choice.evidence,
     { ...(choice.goal ? { goal: choice.goal } : {}), expected }) : choice;

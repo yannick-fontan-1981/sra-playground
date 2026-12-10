@@ -719,8 +719,9 @@ export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
         : separated && opened ? observeChannelOpening(first, second, state.layout, proposal, state.threads, after.palette) : undefined;
       const mixProof = reviewEvidence ? observeChannelMixtureProof(state.layout, proposal, second, frames) : undefined;
       const returned = resolutionObservation?.returned, area = state.layout.pitch ** 2 - 1;
-      const outletProof = reviewEvidence && returned?.outlets.some(outlet => outlet.after.ink === outlet.expected && outlet.after.count >= area
-        && (outlet.before.ink !== outlet.expected || outlet.before.count < area))
+      // A branching route still cites the outlet filled on an earlier click.
+      // Include it in this return's own frame even if its color did not change.
+      const outletProof = reviewEvidence && returned?.outlets.some(outlet => outlet.after.ink === outlet.expected && outlet.after.count >= area)
         ? observedTrackedRegions(frames, second, [
           { label: 'Selected cell that extends the connection', box: tile.box },
           ...returned.allOutlets.map(outlet => ({ label: 'Marked outlet compared with its planned color', box: outlet.after.box })),

@@ -1,3 +1,4 @@
+import { channelProjectionRecord } from './channel-projection-return.ts';
 import { panelChoice, type PanelChoiceFacts } from './choice-panel-rationales.ts';
 import { choiceRationale, type ChoiceRationale } from './choice-rationale.ts';
 import { action as reasonAction, compareTerms, count as reasonCount, noun as reasonNoun, sentences as reasonSentences } from './reasoning-english.ts';
@@ -36,7 +37,7 @@ import { measureComponentTranslations } from './observed-translation.ts';
 import { componentCenterPoint } from './interior-shape-targets.ts';
 import { observedCommandFrontier, observedCommandKey as commandKey, observedCommandState as interfaceKey, oppositeDirection, rememberCommandReturn,
   stationaryCommandEvidence, type ObservedCommandChoice, type ObservedCommandGraph } from './observed-command-frontier.ts';
-import { addressedCommandLabel, boardPixelLocation } from './public-command-label.ts';
+import { addressedCommandLabel, boardPixelLocation, stationaryInputReport } from './public-command-label.ts';
 import { compileStrategyGraph, resolveStrategyGraph } from './strategy-agenda.ts';
 import { matchesCollectionEdit, proposeCollectionTrial, type CollectionTrial } from './collection-experiment.ts';
 import { observedRepeatedInputChange, repeatedInputTargets, repeatedRectangleSize, repeatedSitePosition } from './repeated-input-targets.ts';
@@ -2367,6 +2368,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const coverageCompletion = proposal.checkCoverageExit && scored
         ? observeCoverageCompletion(state.coverage, state.travel, command, rows, frames ?? []) : undefined;
       const carryCompletion = carry && scored ? observeFieldCarryCompletion(carry, index, rows, frames ?? []) : undefined;
+      const channelRecord = channelProjectionRecord(proposal.fallbackProjection, command, before, after, rows, afterRows, frames ?? []);
       const fallbackCompletion = proposal.fallbackProjection && scored
         ? observeFallbackCompletion(proposal.fallbackProjection, before, after, rows, afterRows, frames ?? []) : undefined;
       const witness = accessCompletion ?? coverageCompletion ?? carryCompletion
@@ -2389,7 +2391,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const completion = evidence ? { events: [], ...evidence } : fallbackCompletion ?? (reaction ? {
         events: [], ...reaction, reviewEvidence: [walked?.reviewEvidence, reaction.reviewEvidence].filter(Boolean).join(' '),
       } : walked);
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { ...(completion ?? { events: [] }), ...channelRecord };
       enterEpoch(before.level_epoch);
       let accessAnimation: ReturnType<typeof observePushAccessAnimation>;
       if (access) {
@@ -2818,7 +2820,7 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
       const visibleMovement = !completion && !reviewEvidence && !resolutionFinding && !accessAnimation && !crossingAnimation && !coverageReturn?.animation && !exchangeAnimation && !carryAnimation
           && before.level_epoch === after.level_epoch && before.state === after.state && before.frame_hash !== after.frame_hash
           && /^ACTION[1-4]$/.test(command.action_ref)
-        ? observeMeasuredProfileDirection(before, command, rows, afterRows, frames ?? [])
+        ? observeMeasuredProfileDirection(before, command, rows, afterRows, frames ?? [], after)
           ?? observeInputMovement(rows, afterRows, frames ?? [], before.palette ?? []) : undefined;
       const interrupted = interruptedWalks.get(proposal);
       const walkChange = interrupted?.ref === after.observation_ref ? interrupted : undefined;
@@ -2835,10 +2837,10 @@ export function createSicPublicInputExploration(fallback = false): NativeFamily<
         ...(inputObservation.target ? [{ label: 'Clicked shape', box: inputObservation.target.box }] : []),
         ...(inputObservation.rectangle ? [{ label: 'Rectangle whose width changed', box: inputObservation.rectangle.before }] : []),
       ]) : undefined;
-      if (inputImage && inputObservation?.changedPixels === 0 && inputObservation.sameCommands
+      if (inputImage && command.action_ref !== 'ACTION6' && inputObservation?.changedPixels === 0 && inputObservation.sameCommands
         && !inputObservation.changedFrames && inputObservation.frames && !reviewEvidence)
-        reviewEvidence = 'The board and the available commands stayed the same. No change was visible in the returned frames.';
-      return completion ? { ...completion, events } : { events, ...(reviewEvidence ? { reviewEvidence } : {}),
+        reviewEvidence = stationaryInputReport(command.action_ref);
+      return completion ? { ...completion, events, ...channelRecord } : { events, ...channelRecord, ...(reviewEvidence ? { reviewEvidence } : {}),
         ...(groupObservation ? { resolutionObservation: groupObservation } : {}),
         ...(inputObservation ? { resolutionObservation: inputObservation } : {}),
         ...(inputImage ? { resolutionAnimation: inputImage } : {}),

@@ -176,7 +176,13 @@ export function readPairedChannelsReturn(value: unknown, beforeRef: string, afte
     || r.outlets.some(outlet => outlet.expected !== f.result || !r.allOutlets.some(all => same(all, outlet)))
     || r.mixtureConfirmed !== (f.merging && r.sources.length === 2 && r.sources.every(source => source.after.ink === f.result
       || r.selected.after.ink === f.result && source.pigmentChanges > 0 && source.otherChanges === 0))
-    || f.completedLevel !== null && (f.frameIndex === null || !r.allOutlets.every(outlet => filled(outlet, f.pitch, 'after')))
+    || r.allOutlets.length !== r.outlets.length + r.neighbors.length
+    || new Set(r.allOutlets.map(outlet => outlet.after.box.join(','))).size !== r.allOutlets.length
+    || r.neighbors.some(peer => !r.allOutlets.some(o => same(o.before, peer.before) && same(o.after, peer.after)))
+    || f.completedLevel !== null && (f.frameIndex === null || !r.allOutlets.every(outlet => filled(outlet, f.pitch, 'after'))
+      || r.allOutlets.every(outlet => filled(outlet, f.pitch, 'before'))
+      || r.selected.before.ink !== f.closed || r.selected.after.ink === f.closed
+      || r.neighbors.some(n => n.before.ink !== n.after.ink) || f.merging && !r.mixtureConfirmed)
     || f.completedLevel === null && f.frameIndex !== null) return;
   return structuredClone(f);
 }

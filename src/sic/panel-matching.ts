@@ -504,7 +504,7 @@ export function createSicVerifyPanelConfiguration(): NativeFamily<Proposal> {
                   const receiverText = changed ? `${changed} ${changed === 1 ? 'receiver differs' : 'receivers differ'} from the initial pattern.`
                     : 'All receivers show their initial pattern.';
                   const animation = timeline.flashes.length && timeline.steadyFrom !== null
-                    ? ` The receivers flashed together in ${listMaterials.format(timeline.flashes.map(i => 'frame ' + i))} and stayed darker from frame ${timeline.steadyFrom} through frame ${timeline.last}.` : '';
+                    ? ` The receivers flashed together in ${listMaterials.format(timeline.flashes.map(i => 'frame ' + i))} and stayed ${timeline.darker === false ? 'unchanged' : 'darker'} from frame ${timeline.steadyFrom} through frame ${timeline.last}.` : '';
                   const emptied = timeline.stockFrame && measured.stock.every(row => row.every(n => !n))
                     ? `The rooms were empty by frame ${timeline.stockFrame}. ` : '';
                   return { events: [], resolutionCompletion: witness,
