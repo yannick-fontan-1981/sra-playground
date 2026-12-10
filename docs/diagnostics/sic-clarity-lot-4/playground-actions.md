@@ -172,10 +172,14 @@ Carte de référence, périodes, sens et dernière victoire issue d’un sondage
 
 ## SKBN
 
-Marche de préparation puis poussée vers une destination, historique F. [Revue](series-06/SKBN-review.json.gz) · [Run 4f9d2632](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648)
+Retrouver la caisse qui avance, le dépôt différé et la position finale réellement visible. [Revue](series-13/SKBN-full-4f9d2632.md) · [Run 4f9d2632](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48395000648)
 
 | Niveau | Actions globales A | Rangs locaux |
 |---|---|---|
+| L1 | 22 | 22 |
+| L2 | 24–28, 32 | 2–6, 10 |
+| L3 | 35, 43–46, 51 | 3, 11–14, 19 |
+| L4 | 69 | 18 |
 | L5 | 89–90 | 20–21 |
 | L6 | 91, 109 | 1, 19 |
 

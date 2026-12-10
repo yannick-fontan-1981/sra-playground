@@ -2,13 +2,13 @@
 
 Branche `codex/sic-clarity-lot-4` issue de la PR #318 `966661d1`. [Index](review-index.json) · [Actions Playground](playground-actions.md) · [Cas communs](common-integration.md).
 
-**17 revues intégrales sur 21**, 2994 actions relues, 8982 champs, 1338 Why, 1717 Check et 19 Observed proposés en blanc. Aucune activation commune. Les 17 raisons encore absentes des priorités sont GARE A1–16 et PIPE A13.
+**18 revues intégrales sur 21**, 3041 actions relues, 9123 champs, 1338 Why, 1717 Check et 19 Observed proposés en blanc. Aucune activation commune. Les 17 raisons encore absentes des priorités sont GARE A1–16 et PIPE A13.
 
 ## Derniers résultats vérifiés
 
 [Série 12](series-12/README.md) au SHA `0cbd3acde3adbd5c27c9aea7407f348d7f6c3b32`. 26 tests et 521 gestes, quatre contrôles F réussis. [PORT](series-12/PORT-review-0cbd3acd.md) A27 distingue la liaison mesurée de l’inverse attendu. [SC25](series-12/SC25-full-0cbd3acd.md) A71 retrouve l’autre encoche en (5, 45), neuf déplacements contre sept. 4,0/5 sur chacun des deux jeux entiers. S5I5 passe de 3,6 sur le reçu 12 à 4,0 sur le reçu 14, sur les 252 gestes.
 
-[Série 13](series-13/README.md) sur F `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`. AS66, LS19 et SS02 relus sur 1 039 actions avec les preuves archivées. SKBN en cours. La cause du problème au début d’AS66 A127 est visible dès la fin d’A126.
+[Série 13](series-13/README.md) sur F `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`. AS66, LS19, SKBN et SS02 relus sur 1 148 actions avec les preuves archivées. Tous les champs conservent leur repli orange. Sur SKBN A28 le texte perd la caisse poussée de (3, 3) à (3, 4) et sa destination (2, 5). La cause du problème au début d’AS66 A127 est visible dès la fin d’A126.
 
 [Série 14](series-14/README.md) sur `39bb2c629a198fc8a1d2b2d4c1c1e800e1d3c96b`. Typage, 70 tests et les 865 gestes vérifiés depuis L1. Le Check de S5I5 A214 vise un pixel visible et la révision de WA30 A452 distingue la position attendue du retour précédent.
 

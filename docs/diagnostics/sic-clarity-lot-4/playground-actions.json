@@ -1335,10 +1335,80 @@
       "game": "SKBN",
       "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
       "runId": 48395000648,
-      "reviewFile": "series-06/SKBN-review.json.gz",
-      "purpose": "Marche de préparation puis poussée vers une destination ; historique F.",
-      "numberingEvidence": "playground-anchors-source-bound.json",
+      "reviewFile": "series-13/SKBN-full-4f9d2632.json.gz",
+      "purpose": "Retrouver la caisse qui avance, le dépôt différé et la position finale réellement visible.",
+      "numberingEvidence": "series-13/SKBN-full-4f9d2632.json.gz",
       "anchors": [
+        {
+          "level": 1,
+          "globalAction": 22,
+          "localAction": 22
+        },
+        {
+          "level": 2,
+          "globalAction": 24,
+          "localAction": 2
+        },
+        {
+          "level": 2,
+          "globalAction": 25,
+          "localAction": 3
+        },
+        {
+          "level": 2,
+          "globalAction": 26,
+          "localAction": 4
+        },
+        {
+          "level": 2,
+          "globalAction": 27,
+          "localAction": 5
+        },
+        {
+          "level": 2,
+          "globalAction": 28,
+          "localAction": 6
+        },
+        {
+          "level": 2,
+          "globalAction": 32,
+          "localAction": 10
+        },
+        {
+          "level": 3,
+          "globalAction": 35,
+          "localAction": 3
+        },
+        {
+          "level": 3,
+          "globalAction": 43,
+          "localAction": 11
+        },
+        {
+          "level": 3,
+          "globalAction": 44,
+          "localAction": 12
+        },
+        {
+          "level": 3,
+          "globalAction": 45,
+          "localAction": 13
+        },
+        {
+          "level": 3,
+          "globalAction": 46,
+          "localAction": 14
+        },
+        {
+          "level": 3,
+          "globalAction": 51,
+          "localAction": 19
+        },
+        {
+          "level": 4,
+          "globalAction": 69,
+          "localAction": 18
+        },
         {
           "level": 5,
           "globalAction": 89,

@@ -1586,10 +1586,10 @@
       "game": "SKBN",
       "totalActions": 109,
       "levels": 6,
-      "reviewedActions": 62,
-      "reviewedFields": 186,
+      "reviewedActions": 109,
+      "reviewedFields": 327,
       "score": 1.8,
-      "reviewFile": "series-06/SKBN-review.json.gz",
+      "reviewFile": "series-13/SKBN-full-4f9d2632.json.gz",
       "eligibleWhyCheckObserved": [
         0,
         0,
@@ -1598,14 +1598,15 @@
       "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
       "runId": 48395000648,
       "historicalF": true,
-      "completeTextReview": false,
+      "completeTextReview": true,
       "native": {
         "newReplay": false,
         "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
         "runId": 48395000648
       },
       "runtimeAdmissionsActivated": 0,
-      "scoreQualification": "Provisional on these exact reviewed actions only."
+      "scoreQualification": "All retained F actions. No new replay or common producer activation.",
+      "reviewNote": "series-13/SKBN-full-4f9d2632.md"
     },
     {
       "game": "SS02",
@@ -2028,6 +2029,7 @@
       "S5I5",
       "SC25",
       "SERI",
+      "SKBN",
       "SS02",
       "TICT",
       "ZIPP"
@@ -2035,13 +2037,12 @@
     "partialReviewGames": [
       "CN04",
       "FOGW",
-      "SKBN",
       "WA30"
     ],
-    "reviewedActions": 2994,
-    "reviewedFields": 8982,
+    "reviewedActions": 3041,
+    "reviewedFields": 9123,
     "totalActions": 3882,
-    "unreviewedActions": 888,
+    "unreviewedActions": 841,
     "totalLevels": 136,
     "nativeReplayedGames": 17,
     "nativeReplayedActions": 2734,
@@ -2049,7 +2050,7 @@
     "remainingSharedMissingWhy": 17,
     "filledInitiallyMissingWhy": 111,
     "newRuntimeAdmissions": 0,
-    "playgroundAnchors": 273,
+    "playgroundAnchors": 287,
     "priorityDynamicWhyPresence": {
       "initiallyMissing": 128,
       "newlyProduced": 111,
@@ -2074,12 +2075,12 @@
       "Observed": 19,
       "total": 3074
     },
-    "notAdmittedFields": 5908
+    "notAdmittedFields": 6049
   },
   "sourceAudits": [
     "source-identity-78666b51.json",
     "source-identity-1d433334.json",
     "source-identity-d34b1d49.json"
   ],
-  "nextExactAction": "Rejouer S5I5, WA30 et FOGW depuis le niveau 1 pour contrôler les corrections de la série 15."
+  "nextExactAction": "Vérifier les révisions WA30, FOGW et S5I5 sur 15b, puis le chevauchement CN04 sur 16."
 }
