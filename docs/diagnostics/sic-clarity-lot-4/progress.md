@@ -1,7 +1,34 @@
-# Point de reprise SIC — lot 4
+# SIC — reprise du lot 4
 
-Branche `codex/sic-clarity-lot-4`, base main `966661d1a2537918c5bb9be20f980efafdabd2ef`, PR #318. Dernier gel de code `df61125cbbc05a50ab896a0842747e6c99190f7e`. [Reçu 17](series-17/receipt.json) · [Revue WA30](series-17/WA30-full-df61125c.md) · [GRIL A40–43](gril/selector-40-43.md).
+Branche `codex/sic-clarity-lot-4`, issue de main après la PR #318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Dernier gel de code vérifié `df61125cbbc05a50ab896a0842747e6c99190f7e`, [run 48560920199](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48560920199). Dernier commit de matrices contrôlé `84e37299d7872f45e08f1eba6cb337608c4f51b0`.
 
-**21 parcours relus.** La dernière série termine WA30 en 613 actions sur neuf niveaux, 56 tests et quatre comparaisons F réussies. Les positions et bords à tester sont explicités pour 121 gestes. À A558 une pièce apparaît à la place prévue libre de pièce, et A559 révise le plan sur cette observation. Les 517 Why, 592 Check et 6 Observed proposés restent à intégrer champ par champ.
+[Remise et notes par jeu](delivery.md) · [Actions dans Playground](playground-actions.md) · [Index](review-index.json) · [Cas communs](common-integration.md) · [Vérification](checked.json)
 
-**Prochaine action** — vérifier les matrices et les 444 repères de l’index, puis rapprocher les cas communs en commençant par le témoin GRIL L5 A29 et le clic de L6 A40.
+## Prochaine action exacte
+
+Au rapprochement des cinq lots, ouvrir **GRIL L5 A29 puis L6 A40–43**, avec [ces quatre images](gril/selector-40-43.md). Sur A40, vérifier que la source du clic antérieur est le retour de A29 en (27, 5) et que la cible actuelle est le bouton bleu en (22, 5). Confirmer le rôle du cadre blanc et le changement des six cartes, sans attribuer à A40 le but de A43. Garder les trois champs de A40 orange tant que ce test ne passe pas. Enchaîner avec GARE L5 A39–41, PIPE L5 A42→49 puis WA30 L9 A558→559.
+
+Les 21 revues textuelles sont terminées. Les journaux complets sont dans les artefacts des runs. Réutiliser les reçus individuels avant toute nouvelle exécution. Les prochains changements concernent le rapprochement commun, le rendu, le viewer et les décisions d’admission. Aucun changement de main ni publication.
+
+## Résultat vérifié
+
+- **3 882 actions sur 136 niveaux**, 11 646 champs évalués séparément. 4 727 candidats au blanc, dont 2 126 Why, 2 578 Check et 23 Observed. 6 918 orange et un Why ouvert, GRIL L6 A72, en repli. Aucune activation. Les 444 repères du guide correspondent aux matrices.
+- Sur les 128 raisons absentes des trois priorités, 111 sont produites. Les 17 restantes appartiennent aux producteurs communs, GARE A1–16 et PIPE A13.
+- En série 17, 613 gestes sur neuf niveaux, 56 tests, trace, effets, préfixes et budgets identiques à F. Le Check générique de WA30 A558 situe à présent les deux conditions. La pièce à bord noir en (4, 13) explique la reprise A559. Les [preuves et décisions](series-17/WA30-full-df61125c.md) incluent la pièce distante de A81 et les témoins anciens A612–613.
+- Les [quatre jeux communs](series-13/README.md) sont relus sur `4f9d2632957dfafcb9752a870435ca91d6ac4bc4` et gardent F comme seule source. Les 17 jeux rejoués restent rattachés aux SHAs individuels. Pour GARE et PIPE, les effets physiques concordent malgré `sameEffects=false` sur le compte de preuves. SERI a terminé dans un ancien run en échec sur CN04. CN04 a depuis réussi séparément.
+
+## Reçus depuis le palier cb6c65ca
+
+| Série | SHA et run | Jeux | Actions | Tests |
+|---|---|---|---:|---:|
+| [08](series-08/README.md) | [16bdfeec](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48549299005) | GABA, MIND | 540 | 52 |
+| [09](series-09/README.md) | [10fd60d6](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48550738326) | GABA, HANO, HPDL | 561 | 63 |
+| [10](series-10/README.md) | [a60842f2](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48552165913) | GABA, MIND, HANO | 600 | 68 |
+| [11](series-11/README.md) | [6568ecba](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48553431672) | GABA, CRAF, ZIPP | 654 | 101 |
+| [12](series-12/README.md) | [0cbd3acd](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48555376899) | PORT, S5I5, SC25 | 521 | 26 |
+| [14](series-14/README.md) | [39bb2c62](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48556879253) | S5I5, WA30 | 865 | 70 |
+| [15](series-15/README.md) | [e09ef02a](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48559107195) | S5I5, WA30, FOGW | 1038 | 112 |
+| [16](series-16/README.md) | [ff6c10c2](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48559430935) | CN04 | 240 | 18 |
+| [17](series-17/README.md) | [df61125c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48560920199) | WA30 | 613 | 56 |
+
+Ne pas additionner les passages successifs d’un même jeu. Le premier essai de la série 15 sur `f304b755` s’est arrêté au typage avant le rejeu. Il est documenté dans la [série 15](series-15/README.md). La série 16 rétablit les suites de tests distinctes de PORT et CN04. Les [remises historiques](delivery-d34b1d49.md) restent consultables. Les actions et les notes courantes sont celles de [l’index consolidé](review-index.json).

@@ -1,15 +1,35 @@
 {
   "schema": "sic.lot4.playground-actions.v1",
-  "numbering": "One-based global since L1; one-based local within the level of the cited native receipt.",
+  "numbering": "Global and level-local ranks start at 1 for each cited receipt. The initial audit SHA applies to historical numbering only.",
   "games": [
     {
       "game": "GRIL",
       "sourceSha": "2c1678a3163b142d6ca0745f90e015c555adef61",
       "runId": 48470656875,
       "reviewFile": "gril/review-2c1678a3.json.gz",
-      "purpose": "Contour de sélection, puis comparaison des catalogues ; déplacement immédiat et vue projetée.",
+      "purpose": "Suivre le cadre du bandeau supérieur et les six cartes du bas. Les témoins de A40, A41 et A42 sont A29, A32 et A35. En A43, la comparaison change de but.",
       "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
       "anchors": [
+        {
+          "level": 5,
+          "globalAction": 29,
+          "localAction": 3
+        },
+        {
+          "level": 5,
+          "globalAction": 32,
+          "localAction": 6
+        },
+        {
+          "level": 5,
+          "globalAction": 35,
+          "localAction": 9
+        },
+        {
+          "level": 5,
+          "globalAction": 39,
+          "localAction": 13
+        },
         {
           "level": 6,
           "globalAction": 40,
@@ -42,13 +62,38 @@
         },
         {
           "level": 6,
+          "globalAction": 56,
+          "localAction": 17
+        },
+        {
+          "level": 6,
           "globalAction": 57,
           "localAction": 18
         },
         {
           "level": 6,
+          "globalAction": 58,
+          "localAction": 19
+        },
+        {
+          "level": 6,
+          "globalAction": 59,
+          "localAction": 20
+        },
+        {
+          "level": 6,
           "globalAction": 60,
           "localAction": 21
+        },
+        {
+          "level": 6,
+          "globalAction": 61,
+          "localAction": 22
+        },
+        {
+          "level": 6,
+          "globalAction": 62,
+          "localAction": 23
         },
         {
           "level": 6,
@@ -62,6 +107,26 @@
         },
         {
           "level": 6,
+          "globalAction": 65,
+          "localAction": 26
+        },
+        {
+          "level": 6,
+          "globalAction": 69,
+          "localAction": 30
+        },
+        {
+          "level": 6,
+          "globalAction": 70,
+          "localAction": 31
+        },
+        {
+          "level": 6,
+          "globalAction": 72,
+          "localAction": 33
+        },
+        {
+          "level": 6,
           "globalAction": 74,
           "localAction": 35
         }
@@ -72,7 +137,7 @@
       "sourceSha": "ed3accf70678e8e32a7cafe601a9e7b56dbef820",
       "runId": 48471529024,
       "reviewFile": "gare/review-ed3accf7.json",
-      "purpose": "Première réception avant que le même train reparte ; horizon intermédiaire distinct du remplissage final.",
+      "purpose": "Après A39, repérer la première réception à A41 et le but prévu quatre gestes après A39.",
       "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
       "anchors": [
         {
@@ -107,13 +172,38 @@
         },
         {
           "level": 5,
+          "globalAction": 40,
+          "localAction": 6
+        },
+        {
+          "level": 5,
           "globalAction": 41,
           "localAction": 7
         },
         {
           "level": 5,
+          "globalAction": 42,
+          "localAction": 8
+        },
+        {
+          "level": 5,
+          "globalAction": 43,
+          "localAction": 9
+        },
+        {
+          "level": 5,
           "globalAction": 44,
           "localAction": 10
+        },
+        {
+          "level": 5,
+          "globalAction": 45,
+          "localAction": 11
+        },
+        {
+          "level": 5,
+          "globalAction": 46,
+          "localAction": 12
         },
         {
           "level": 5,
@@ -137,6 +227,11 @@
         },
         {
           "level": 6,
+          "globalAction": 53,
+          "localAction": 3
+        },
+        {
+          "level": 6,
           "globalAction": 54,
           "localAction": 4
         },
@@ -152,7 +247,7 @@
       "sourceSha": "822f7bb72ed008baf0704e9d6761283b1546147c",
       "runId": 48469574987,
       "reviewFile": "pipe/review-822f7bb7.json.gz",
-      "purpose": "Sens de rotation inconnu, témoin antérieur et raccordement confirmé dans la frame gagnante.",
+      "purpose": "Ouvrir la mesure de rotation A42 avant son réemploi en A49–51 et la mesure A61 avant A84.",
       "numberingEvidence": "source-identity-78666b51.json#nativeResultsBySource",
       "anchors": [
         {
@@ -164,6 +259,11 @@
           "level": 3,
           "globalAction": 14,
           "localAction": 2
+        },
+        {
+          "level": 5,
+          "globalAction": 42,
+          "localAction": 1
         },
         {
           "level": 5,
@@ -179,6 +279,11 @@
           "level": 5,
           "globalAction": 51,
           "localAction": 10
+        },
+        {
+          "level": 6,
+          "globalAction": 61,
+          "localAction": 1
         },
         {
           "level": 6,
@@ -1733,12 +1838,437 @@
     },
     {
       "game": "WA30",
-      "sourceSha": "d34b1d497de7a9d7ef388d6a1b864c5b6aaaa1da",
-      "runId": 48493388728,
-      "reviewFile": "series-07/WA30-native-review-d34b1d49.json.gz",
-      "purpose": "Transfert et contact prévu, relation devant démontrée par pose+face=cible, puis retour de réfutation à la cellule et au bord retenus ; réserve ancienne décrite comme ancienne.",
-      "numberingEvidence": "series-07/native-receipt-d34b1d49.json",
+      "sourceSha": "df61125cbbc05a50ab896a0842747e6c99190f7e",
+      "runId": 48560920199,
+      "reviewFile": "series-17/WA30-full-df61125c.json.gz",
+      "purpose": "Contrôler la case prévue avant de lire l’écart et la révision. A379–381 distingue deux attentes du contact, A387 explique A403, A558 prépare A559.",
+      "numberingEvidence": "series-17/receipt.json",
       "anchors": [
+        {
+          "level": 1,
+          "globalAction": 1,
+          "localAction": 1
+        },
+        {
+          "level": 1,
+          "globalAction": 2,
+          "localAction": 2
+        },
+        {
+          "level": 1,
+          "globalAction": 3,
+          "localAction": 3
+        },
+        {
+          "level": 1,
+          "globalAction": 4,
+          "localAction": 4
+        },
+        {
+          "level": 1,
+          "globalAction": 5,
+          "localAction": 5
+        },
+        {
+          "level": 1,
+          "globalAction": 6,
+          "localAction": 6
+        },
+        {
+          "level": 2,
+          "globalAction": 27,
+          "localAction": 1
+        },
+        {
+          "level": 2,
+          "globalAction": 28,
+          "localAction": 2
+        },
+        {
+          "level": 2,
+          "globalAction": 31,
+          "localAction": 5
+        },
+        {
+          "level": 2,
+          "globalAction": 32,
+          "localAction": 6
+        },
+        {
+          "level": 2,
+          "globalAction": 33,
+          "localAction": 7
+        },
+        {
+          "level": 2,
+          "globalAction": 36,
+          "localAction": 10
+        },
+        {
+          "level": 2,
+          "globalAction": 37,
+          "localAction": 11
+        },
+        {
+          "level": 2,
+          "globalAction": 70,
+          "localAction": 44
+        },
+        {
+          "level": 2,
+          "globalAction": 71,
+          "localAction": 45
+        },
+        {
+          "level": 2,
+          "globalAction": 74,
+          "localAction": 48
+        },
+        {
+          "level": 2,
+          "globalAction": 77,
+          "localAction": 51
+        },
+        {
+          "level": 2,
+          "globalAction": 78,
+          "localAction": 52
+        },
+        {
+          "level": 2,
+          "globalAction": 80,
+          "localAction": 54
+        },
+        {
+          "level": 2,
+          "globalAction": 81,
+          "localAction": 55
+        },
+        {
+          "level": 2,
+          "globalAction": 82,
+          "localAction": 56
+        },
+        {
+          "level": 3,
+          "globalAction": 88,
+          "localAction": 3
+        },
+        {
+          "level": 3,
+          "globalAction": 89,
+          "localAction": 4
+        },
+        {
+          "level": 3,
+          "globalAction": 90,
+          "localAction": 5
+        },
+        {
+          "level": 3,
+          "globalAction": 91,
+          "localAction": 6
+        },
+        {
+          "level": 3,
+          "globalAction": 92,
+          "localAction": 7
+        },
+        {
+          "level": 3,
+          "globalAction": 93,
+          "localAction": 8
+        },
+        {
+          "level": 3,
+          "globalAction": 94,
+          "localAction": 9
+        },
+        {
+          "level": 3,
+          "globalAction": 95,
+          "localAction": 10
+        },
+        {
+          "level": 3,
+          "globalAction": 124,
+          "localAction": 39
+        },
+        {
+          "level": 3,
+          "globalAction": 125,
+          "localAction": 40
+        },
+        {
+          "level": 3,
+          "globalAction": 131,
+          "localAction": 46
+        },
+        {
+          "level": 3,
+          "globalAction": 132,
+          "localAction": 47
+        },
+        {
+          "level": 3,
+          "globalAction": 139,
+          "localAction": 54
+        },
+        {
+          "level": 3,
+          "globalAction": 154,
+          "localAction": 69
+        },
+        {
+          "level": 3,
+          "globalAction": 161,
+          "localAction": 76
+        },
+        {
+          "level": 4,
+          "globalAction": 173,
+          "localAction": 12
+        },
+        {
+          "level": 4,
+          "globalAction": 174,
+          "localAction": 13
+        },
+        {
+          "level": 4,
+          "globalAction": 198,
+          "localAction": 37
+        },
+        {
+          "level": 4,
+          "globalAction": 209,
+          "localAction": 48
+        },
+        {
+          "level": 5,
+          "globalAction": 210,
+          "localAction": 1
+        },
+        {
+          "level": 5,
+          "globalAction": 214,
+          "localAction": 5
+        },
+        {
+          "level": 5,
+          "globalAction": 215,
+          "localAction": 6
+        },
+        {
+          "level": 5,
+          "globalAction": 216,
+          "localAction": 7
+        },
+        {
+          "level": 5,
+          "globalAction": 217,
+          "localAction": 8
+        },
+        {
+          "level": 5,
+          "globalAction": 222,
+          "localAction": 13
+        },
+        {
+          "level": 5,
+          "globalAction": 296,
+          "localAction": 87
+        },
+        {
+          "level": 5,
+          "globalAction": 297,
+          "localAction": 88
+        },
+        {
+          "level": 5,
+          "globalAction": 298,
+          "localAction": 89
+        },
+        {
+          "level": 5,
+          "globalAction": 309,
+          "localAction": 100
+        },
+        {
+          "level": 5,
+          "globalAction": 310,
+          "localAction": 101
+        },
+        {
+          "level": 5,
+          "globalAction": 322,
+          "localAction": 113
+        },
+        {
+          "level": 6,
+          "globalAction": 325,
+          "localAction": 3
+        },
+        {
+          "level": 6,
+          "globalAction": 326,
+          "localAction": 4
+        },
+        {
+          "level": 6,
+          "globalAction": 327,
+          "localAction": 5
+        },
+        {
+          "level": 6,
+          "globalAction": 328,
+          "localAction": 6
+        },
+        {
+          "level": 6,
+          "globalAction": 338,
+          "localAction": 16
+        },
+        {
+          "level": 7,
+          "globalAction": 379,
+          "localAction": 9
+        },
+        {
+          "level": 7,
+          "globalAction": 380,
+          "localAction": 10
+        },
+        {
+          "level": 7,
+          "globalAction": 381,
+          "localAction": 11
+        },
+        {
+          "level": 7,
+          "globalAction": 387,
+          "localAction": 17
+        },
+        {
+          "level": 7,
+          "globalAction": 394,
+          "localAction": 24
+        },
+        {
+          "level": 7,
+          "globalAction": 401,
+          "localAction": 31
+        },
+        {
+          "level": 7,
+          "globalAction": 402,
+          "localAction": 32
+        },
+        {
+          "level": 7,
+          "globalAction": 403,
+          "localAction": 33
+        },
+        {
+          "level": 7,
+          "globalAction": 412,
+          "localAction": 42
+        },
+        {
+          "level": 8,
+          "globalAction": 429,
+          "localAction": 17
+        },
+        {
+          "level": 8,
+          "globalAction": 451,
+          "localAction": 39
+        },
+        {
+          "level": 8,
+          "globalAction": 452,
+          "localAction": 40
+        },
+        {
+          "level": 8,
+          "globalAction": 461,
+          "localAction": 49
+        },
+        {
+          "level": 8,
+          "globalAction": 462,
+          "localAction": 50
+        },
+        {
+          "level": 8,
+          "globalAction": 467,
+          "localAction": 55
+        },
+        {
+          "level": 8,
+          "globalAction": 468,
+          "localAction": 56
+        },
+        {
+          "level": 8,
+          "globalAction": 486,
+          "localAction": 74
+        },
+        {
+          "level": 8,
+          "globalAction": 487,
+          "localAction": 75
+        },
+        {
+          "level": 8,
+          "globalAction": 512,
+          "localAction": 100
+        },
+        {
+          "level": 8,
+          "globalAction": 513,
+          "localAction": 101
+        },
+        {
+          "level": 8,
+          "globalAction": 515,
+          "localAction": 103
+        },
+        {
+          "level": 8,
+          "globalAction": 516,
+          "localAction": 104
+        },
+        {
+          "level": 8,
+          "globalAction": 520,
+          "localAction": 108
+        },
+        {
+          "level": 8,
+          "globalAction": 521,
+          "localAction": 109
+        },
+        {
+          "level": 8,
+          "globalAction": 522,
+          "localAction": 110
+        },
+        {
+          "level": 8,
+          "globalAction": 523,
+          "localAction": 111
+        },
+        {
+          "level": 9,
+          "globalAction": 548,
+          "localAction": 1
+        },
+        {
+          "level": 9,
+          "globalAction": 549,
+          "localAction": 2
+        },
         {
           "level": 9,
           "globalAction": 553,
@@ -1766,6 +2296,16 @@
         },
         {
           "level": 9,
+          "globalAction": 569,
+          "localAction": 22
+        },
+        {
+          "level": 9,
+          "globalAction": 570,
+          "localAction": 23
+        },
+        {
+          "level": 9,
           "globalAction": 575,
           "localAction": 28
         },
@@ -1788,6 +2328,16 @@
           "level": 9,
           "globalAction": 609,
           "localAction": 62
+        },
+        {
+          "level": 9,
+          "globalAction": 610,
+          "localAction": 63
+        },
+        {
+          "level": 9,
+          "globalAction": 611,
+          "localAction": 64
         },
         {
           "level": 9,
@@ -1887,5 +2437,6 @@
       ]
     }
   ],
-  "sourceAuditBaseSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03"
+  "sourceAuditBaseSha": "78666b5195d8e41e6f8d094ecdf0677781bf1d03",
+  "latestCodeFreeze": "df61125cbbc05a50ab896a0842747e6c99190f7e"
 }

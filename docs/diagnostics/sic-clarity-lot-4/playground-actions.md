@@ -6,31 +6,32 @@ Lancer SIC depuis le niveau 1 pour retrouver ses observations antérieures. Dans
 
 ## GRIL
 
-Contour de sélection, puis comparaison des catalogues, déplacement immédiat et vue projetée. [Revue](gril/review-2c1678a3.json.gz) · [Run 2c1678a3](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48470656875)
+[Images et témoins A40–43](gril/selector-40-43.md) · Suivre le cadre du bandeau supérieur et les six cartes du bas. Les témoins de A40, A41 et A42 sont A29, A32 et A35. En A43, la comparaison change de but. [Revue](gril/review-2c1678a3.md) · [Run 2c1678a3](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48470656875)
 
 | Niveau | Actions globales A | Rangs locaux |
 |---|---|---|
-| L6 | 40–43, 48–49, 57, 60, 63–64, 74 | 1–4, 9–10, 18, 21, 24–25, 35 |
+| L5 | 29, 32, 35, 39 | 3, 6, 9, 13 |
+| L6 | 40–43, 48–49, 56–65, 69–70, 72, 74 | 1–4, 9–10, 17–26, 30–31, 33, 35 |
 
 ## GARE
 
-Première réception avant que le même train reparte, horizon intermédiaire distinct du remplissage final. [Revue](gare/review-ed3accf7.json) · [Run ed3accf7](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48471529024)
+Après A39, repérer la première réception à A41 et le but prévu quatre gestes après A39. [Revue](gare/review-ed3accf7.md) · [Run ed3accf7](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48471529024)
 
 | Niveau | Actions globales A | Rangs locaux |
 |---|---|---|
 | L4 | 22–23, 25–27 | 4–5, 7–9 |
-| L5 | 39, 41, 44, 47–48, 50 | 5, 7, 10, 13–14, 16 |
-| L6 | 52, 54, 56 | 2, 4, 6 |
+| L5 | 39–48, 50 | 5–14, 16 |
+| L6 | 52–54, 56 | 2–4, 6 |
 
 ## PIPE
 
-Sens de rotation inconnu, témoin antérieur et raccordement confirmé dans la frame gagnante. [Revue](pipe/review-822f7bb7.json.gz) · [Run 822f7bb7](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48469574987)
+Ouvrir la mesure de rotation A42 avant son réemploi en A49–51 et la mesure A61 avant A84. [Revue](pipe/REPRISE.md) · [Run 822f7bb7](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48469574987)
 
 | Niveau | Actions globales A | Rangs locaux |
 |---|---|---|
 | L3 | 13–14 | 1–2 |
-| L5 | 49–51 | 8–10 |
-| L6 | 84 | 24 |
+| L5 | 42, 49–51 | 1, 8–10 |
+| L6 | 61, 84 | 1, 24 |
 
 ## AS66
 
@@ -171,7 +172,7 @@ Comparer deux encoches, puis repérer le changement de taille qui prépare le tr
 
 ## SERI
 
-Carte de référence, périodes, sens et dernière victoire issue d’un sondage. [Revue](series-06/SERI-review-57a94cee.json.gz) · [Run 57a94cee](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48478834894)
+Carte de référence, périodes, sens et dernière victoire issue d’un sondage. [Revue](series-06/SERI-review-57a94cee.md) · [Run 57a94cee](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48478834894)
 
 | Niveau | Actions globales A | Rangs locaux |
 |---|---|---|
@@ -202,7 +203,7 @@ Distinguer la fin du préfixe et la première poussée, puis repérer les marque
 
 ## TICT
 
-Départage d’ex æquo, nouvelle grille et diagonale terminale à nommer. [Revue](series-07/TICT-review-f12a6fb9.json.gz) · [Run f12a6fb9](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479074026)
+Départage d’ex æquo, nouvelle grille et diagonale terminale à nommer. [Revue](series-07/TICT-review-f12a6fb9.md) · [Run f12a6fb9](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479074026)
 
 | Niveau | Actions globales A | Rangs locaux |
 |---|---|---|
@@ -211,11 +212,19 @@ Départage d’ex æquo, nouvelle grille et diagonale terminale à nommer. [Revu
 
 ## WA30
 
-Transfert et contact prévu, relation devant démontrée par pose+face=cible, puis retour de réfutation à la cellule et au bord retenus, réserve ancienne décrite comme ancienne. [Revue](series-07/WA30-native-review-d34b1d49.json.gz) · [Run d34b1d49](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48493388728)
+Contrôler la case prévue avant de lire l’écart et la révision. A379–381 distingue deux attentes du contact, A387 explique A403, A558 prépare A559. [Revue](series-17/WA30-full-df61125c.md) · [Run df61125c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48560920199)
 
 | Niveau | Actions globales A | Rangs locaux |
 |---|---|---|
-| L9 | 553, 556–559, 575, 586, 595–596, 609, 612–613 | 6, 9–12, 28, 39, 48–49, 62, 65–66 |
+| L1 | 1–6 | 1–6 |
+| L2 | 27–28, 31–33, 36–37, 70–71, 74, 77–78, 80–82 | 1–2, 5–7, 10–11, 44–45, 48, 51–52, 54–56 |
+| L3 | 88–95, 124–125, 131–132, 139, 154, 161 | 3–10, 39–40, 46–47, 54, 69, 76 |
+| L4 | 173–174, 198, 209 | 12–13, 37, 48 |
+| L5 | 210, 214–217, 222, 296–298, 309–310, 322 | 1, 5–8, 13, 87–89, 100–101, 113 |
+| L6 | 325–328, 338 | 3–6, 16 |
+| L7 | 379–381, 387, 394, 401–403, 412 | 9–11, 17, 24, 31–33, 42 |
+| L8 | 429, 451–452, 461–462, 467–468, 486–487, 512–513, 515–516, 520–523 | 17, 39–40, 49–50, 55–56, 74–75, 100–101, 103–104, 108–111 |
+| L9 | 548–549, 553, 556–559, 569–570, 575, 586, 595–596, 609–613 | 1–2, 6, 9–12, 22–23, 28, 39, 48–49, 62–66 |
 
 ## ZIPP
 
