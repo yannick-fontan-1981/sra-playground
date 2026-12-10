@@ -4,9 +4,9 @@
   "repository": "yannick-fontan-1981/sra-playground",
   "branch": "codex/sic-clarity-lot-5",
   "baseMainSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
-  "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+  "sourceInspectionSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
   "latestRootHandoffSha": "694f435a177f43fb793e084dca0cad2bf6d5fa75",
-  "status": "Shared integration contracts and tests remain proposed. No shared producer, renderer or admission registry is changed. Completed own-family validation is linked separately in finalOwnFollowup and the final field ledgers.",
+  "status": "After PR 319, lot 5 only. Shared explanation producers changed on this branch. No new white admissions, common renderer change or publication. Recheck on the next common SHA.",
   "scope": {
     "ownAdapters": 14,
     "nativeFamilyIds": 15,
@@ -62,6 +62,58 @@
     {
       "path": "docs/diagnostics/sic-clarity-lot-5/glob-cadbd207-comparison.json",
       "blobSha": "9c57e94328dbbd68e6230833c78e1f74f4c4f16d"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-5/own-return-module-provenance-05dd2061.json",
+      "blobSha": "641af883453a398871813105d759e93a82ae2bfc"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-5/glob-05dd2061-comparison.json",
+      "blobSha": "83f37847dc3d869fba92d68bebf21cd55492a3c6"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-5/glob-05dd2061-controls.json",
+      "blobSha": "9328e45ab937b15f681f09d18e62e55cfe107b8d"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-5/glob-05dd2061-starts.json",
+      "blobSha": "32ec1a2038e8670ce0ef0f1d7a18cb41a17f9108"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-5/decisive-coverage-05dd2061.json",
+      "blobSha": "c724df5eb2a9fa1f30765a1b2dba04ccba02a099"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-5/shared-05dd2061.json",
+      "blobSha": "f920162564f0e2569bcb84691f117da2b1f1d565"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-5/glob-05dd2061-field-review.json",
+      "blobSha": "3e72d822cf2f0337790e7c8c8592fdf5f30b6ee4"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-5/glob-05dd2061-review.md",
+      "blobSha": "761b2d26fb8e4e54e80de8d1a55c10cd08399de8"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-5/rswp-rewi-f-witnesses.json",
+      "blobSha": "bc6539939b41f612d2c5739ca5bbdd32cc99570d"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-5/rswp-rewi-f-witnesses.md",
+      "blobSha": "f151d323ec7c7d6115b3eed3661f437c00e110e2"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-5/verify-glob-05dd2061.py",
+      "blobSha": "d11ddeb61f56cf5af6b994584a1565161833e128"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-5/verify-glob-reserves.py",
+      "blobSha": "4b99f8e4daf59be8bf2d90924b2f4d2c7a3dc6dc"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-5/verify-glob-control-choice.py",
+      "blobSha": "69f33669a350a2d5036a4fdfb1bfe4c51541b0b9"
     }
   ],
   "ownership": {
@@ -1107,7 +1159,7 @@
       "reader": "readTurnPostReturn",
       "composer": "composeTurnPostReturn",
       "moduleBlobSha": "97f4d2e95c938ddd6b69a0e087ee53ccb2275134",
-      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "sourceInspectionSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
       "knownPublicationSplit": {
         "immediate": 57,
         "deferred": 0,
@@ -1155,7 +1207,7 @@
       "reader": "readFieldIsolationReturn",
       "composer": "composeFieldIsolationReturn",
       "moduleBlobSha": "a27a74aecdddcf9b59cd1db455910b880c9bf283",
-      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "sourceInspectionSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
       "knownPublicationSplit": {
         "immediate": 57,
         "deferred": 0,
@@ -1203,14 +1255,14 @@
       "reader": "readProgramOriginReturn",
       "composer": "composeProgramOriginReturn",
       "moduleBlobSha": "349ce4acbbda2cde2baa4a7fc581d4cf88d6048c",
-      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "sourceInspectionSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
       "knownPublicationSplit": {
         "immediate": 12,
         "deferred": 0,
-        "source": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+        "source": "05dd20616edcbfe01aa7544df89a5c10cb199839",
         "historical": false,
-        "runId": 48575696496,
-        "review": "glob-cadbd207-field-review.json"
+        "runId": 48604384614,
+        "review": "glob-05dd2061-field-review.json"
       },
       "countMeaning": "Exact retained route own-family coverage target, not a semantic acceptance or white-UI count.",
       "specificTests": [
@@ -1229,15 +1281,15 @@
         "T07",
         "T08"
       ],
-      "nativeSourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "nativeSourceSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
       "nativeModuleBlobSha": "349ce4acbbda2cde2baa4a7fc581d4cf88d6048c",
       "moduleMatchesNative": true,
       "producerModule": "src/sic/program-origin.ts",
       "producerBlobSha": "23b10af3787db33e35da9845a802f32fdef2aff5",
       "nativeProducerBlobSha": "23b10af3787db33e35da9845a802f32fdef2aff5",
       "producerMatchesNative": true,
-      "nativeRunId": 48575696496,
-      "nativeArtifactId": 16420481147,
+      "nativeRunId": 48604384614,
+      "nativeArtifactId": 16433289562,
       "provenanceCheck": "git_blob_identity_against_last_native",
       "provenanceScope": "This producer and reader only. The native result stays bound to nativeSourceSha."
     },
@@ -1252,7 +1304,7 @@
       "reader": "readCascadeReturn",
       "composer": "composeCascadeReturn",
       "moduleBlobSha": "d1c81ab04c3d886cccaf7d99a2b4fbd506b28757",
-      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "sourceInspectionSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
       "knownPublicationSplit": {
         "immediate": 92,
         "deferred": 1,
@@ -1299,7 +1351,7 @@
       "reader": "readChartRouteReturn",
       "composer": "composeChartRouteReturn",
       "moduleBlobSha": "a323aea5ad1858c357fc8dbb7c03430762bc84e2",
-      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "sourceInspectionSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
       "knownPublicationSplit": {
         "immediate": 60,
         "deferred": 0,
@@ -1346,7 +1398,7 @@
       "reader": "readMatchingEdgesReturn",
       "composer": "composeMatchingEdgesReturn",
       "moduleBlobSha": "e097a0629b4b610e7df21d3cd241fd6a08a3187c",
-      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "sourceInspectionSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
       "knownPublicationSplit": {
         "immediate": 17,
         "deferred": 15,
@@ -1393,7 +1445,7 @@
       "reader": "readPreviewPlacementReturn",
       "composer": "composePreviewPlacementReturn",
       "moduleBlobSha": "a5726edde98bff1f5df992dc9b6245555cc64c1f",
-      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "sourceInspectionSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
       "knownPublicationSplit": {
         "immediate": 52,
         "deferred": 92,
@@ -1440,7 +1492,7 @@
       "reader": "readPeriodicProfileReturn",
       "composer": "composePeriodicProfileReturn",
       "moduleBlobSha": "e72aeda061880cd7a8e0e1d79d3a2e2404f22b5c",
-      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "sourceInspectionSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
       "knownPublicationSplit": {
         "immediate": 21,
         "deferred": 0,
@@ -1487,7 +1539,7 @@
       "reader": "readStagedMarksReturn",
       "composer": "composeStagedMarksReturn",
       "moduleBlobSha": "f50856f6f027a3cb979b5534ce8ed90cd8e0726a",
-      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "sourceInspectionSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
       "knownPublicationSplit": {
         "immediate": 102,
         "deferred": 0,
@@ -1534,7 +1586,7 @@
       "reader": "readGlyphReturn",
       "composer": "composeGlyphReturn",
       "moduleBlobSha": "aa85673d44f05e5a982a1b8dd4d2347b09a85fec",
-      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "sourceInspectionSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
       "knownPublicationSplit": {
         "immediate": 92,
         "deferred": 95,
@@ -1581,7 +1633,7 @@
       "reader": "readPairedChannelsReturn",
       "composer": "composePairedChannelsReturn",
       "moduleBlobSha": "858a254df1860bf1f72f4b0c9b247ce6f1399429",
-      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "sourceInspectionSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
       "knownPublicationSplit": {
         "immediate": 186,
         "deferred": 0,
@@ -1628,7 +1680,7 @@
       "reader": "readObservedActuatorReturn",
       "composer": "composeObservedActuatorReturn",
       "moduleBlobSha": "b4b227072ce49b905a3e1ba4180679d3e56b0c53",
-      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "sourceInspectionSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
       "knownPublicationSplit": {
         "immediate": 104,
         "deferred": 0,
@@ -1675,7 +1727,7 @@
       "reader": "readBandAlignmentReturn",
       "composer": "composeBandAlignmentReturn",
       "moduleBlobSha": "12fecc0896a67429ee288ea479360d94b6c5cf2c",
-      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "sourceInspectionSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
       "knownPublicationSplit": {
         "immediate": 54,
         "deferred": 138,
@@ -1723,7 +1775,7 @@
       "reader": "readPopulationPlacementReturn",
       "composer": "composePopulationPlacementReturn",
       "moduleBlobSha": "b9e082eff4cd4e4fb44ffef8a0eb2c8374bf0187",
-      "sourceInspectionSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+      "sourceInspectionSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
       "knownPublicationSplit": {
         "immediate": 66,
         "deferred": 130,
@@ -5649,7 +5701,8 @@
         "T06",
         "T09"
       ],
-      "open": "REWI L1 A1→2→3; L6 A31; include UPST/CATR."
+      "open": "At A31 distinguish the corner (8,6) from the click (12,10). Cite A27 if counting four failed views. Include UPST and CATR on integration.",
+      "measuredProof": "rswp-rewi-f-witnesses.json"
     },
     {
       "id": "C06",
@@ -5835,7 +5888,8 @@
         "T06",
         "T10"
       ],
-      "open": "RSWP L6 A61–68 and A109–110; recover accepted native witness before admission."
+      "open": "At A110 the first simultaneous witness is frame 18. Correct ready stations and preserve the difference between a flash and the later settled dark state. Test all three rooms.",
+      "measuredProof": "rswp-rewi-f-witnesses.json"
     },
     {
       "id": "C07",
@@ -8246,7 +8300,7 @@
     {
       "id": "C13",
       "priority": "P1",
-      "title": "GLOB two absent reasons and Checks",
+      "title": "GLOB control comparison captured before execution",
       "owner": "Shared recheck-directional-controls",
       "games": [
         "GLOB",
@@ -8265,158 +8319,160 @@
         "A74": "Space vs Click(3,45),0/0tests,30 other inputs, current order",
         "A75": "Click(3,45) vs Click(13,45),0/0tests,30 other inputs"
       },
-      "beforeFactStatus": "Inherited comparator exists; typed criterion null and cited[] require capture at real producer before composition.",
-      "returnedFact": "A74 located55-pixel patch plus12 other regions; generic312-pixel count loses where. A75 unchanged board and command set are separate.",
+      "beforeFactStatus": "Both duels captured at depth zero in the level control graph, sequences 73 and 74. Space remains eligible at A75 with one return in the earlier state.",
+      "returnedFact": "A74 shows two transient orange flashes and a settled white-to-dark-gray change at the selected sample. A75 retains the board and all three commands. A76 reverses the 312 changed pixels.",
       "contract": "Capture actual comparator/order and transient-response/command-set measurement; do not fabricate choice facts by parsing inherited wording.",
       "examples": [
         {
           "action": 74,
           "level": 6,
-          "criterion": null,
+          "criterion": "input.encounter_order.input_order",
           "evidence": {
             "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:3aac38881fa77502",
             "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:31786f85cd685073",
-            "cited": [],
-            "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
-            "offset": 113579779,
-            "bytes": 867387,
-            "sha256": "cf071e7b37f3bf85a918c4423922cf616b2f4b5b328dc07f0f972da61351d6d6"
+            "cited": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:3aac38881fa77502"
+            ],
+            "file": "lot5-artifacts/series-glob.jsonl.audit.jsonl",
+            "offset": 25109875,
+            "bytes": 902801,
+            "sha256": "d9a2037087cfbac1771e2a4b78d539eae7f6cbf0f1baa6180df114abab2b967d"
           },
           "fields": {
             "why": {
-              "verdict": "retain_orange",
-              "reason": "No composed field; retain the inherited explanation.",
+              "verdict": "candidate_text_accepted_pending_integration",
+              "reason": "SIC is comparing visible responses. The local graph has zero tests for both inputs, so encounter order favors Space.",
               "inheritedText": "The effect of Space is still open on this board. SIC checks for a response to this input. This comparison has no recorded tests of Space or Click at row 45, column 3. The test order breaks the tie by putting Space first. There are 30 other inputs to test on this board.",
-              "composedText": null,
+              "composedText": "SIC compares Space with clicks to find a control with a visible response. Space and a click at pixel (3, 45) have no recorded tests in this comparison, so the test order ranks Space first. This comparison includes 30 other inputs.",
               "inheritedSha256": "ffa71f6facb31ac3dec1c81397d0e329176da227fa3e5e74d7dcefdd5812e589",
-              "composedSha256": null,
+              "composedSha256": "579f7de6d38d4b674a121683aa0146a35bc27897d6e67eef15fef549ad4bd5dc",
               "whiteAdmission": false,
-              "comparisonToPrevious": "identical_text_and_retained_review"
+              "comparisonToPrevious": "changed_and_reviewed"
             },
             "check": {
-              "verdict": "retain_orange",
-              "reason": "No composed field; retain the inherited explanation.",
+              "verdict": "candidate_text_accepted_pending_integration",
+              "reason": "Compare animation and settled image and check commands, without using the point chosen later.",
               "inheritedText": "Watch for a visible response, including one that appears briefly and disappears. Also check whether the available commands change.",
-              "composedText": null,
+              "composedText": "Check whether Space changes the board. Compare the animation with the final frame to identify temporary changes. Check whether the available commands change.",
               "inheritedSha256": "cedba266bb5e580de70cbcae9d12c29e8a1840b7b35f60c3a9598f9c634987fa",
-              "composedSha256": null,
+              "composedSha256": "91e0dcf6b4c85349d20036c4daeaa9c5af7585415eea0899a6bf5dcec7300377",
               "whiteAdmission": false,
-              "comparisonToPrevious": "identical_text_and_retained_review"
+              "comparisonToPrevious": "changed_and_reviewed"
             },
             "observed": {
-              "verdict": "retain_orange",
-              "reason": "A located observation or causal connection retained by the inherited wording is missing.",
+              "verdict": "candidate_text_accepted_pending_integration",
+              "reason": "Locates both flashes and the final dark gray separately, preserving 55 connected pixels, 12 other regions and command availability.",
               "inheritedText": "A patch of 55 connected pixels changed between row 41, column 3 and row 49, column 11. 12 other regions changed.",
-              "composedText": "312 pixels changed.",
+              "composedText": "Pixel (3, 45) changed from white to dark gray. Pixel (3, 45) became orange temporarily in frame 62 and frame 70. The final frame showed dark gray at pixel (3, 45). The largest region contained 55 connected pixels from pixel (3, 41) to pixel (11, 49). 12 other regions changed. All 3 available commands stayed unchanged.",
               "inheritedSha256": "f85e3c556519e8efa8b26d9935ebfa6bf8cc60a0ea02ac59e09bf771401ed847",
-              "composedSha256": "b18a83c8b1885deb899ac2c77486dc8570ff26bd568de0adfa630cdbbbce928c",
+              "composedSha256": "c2908a40eaa23789a027f1c49bb9b12d598dd9b3995136c171ea4ca4db935d8b",
               "whiteAdmission": false,
-              "comparisonToPrevious": "identical_text_and_retained_review"
+              "comparisonToPrevious": "changed_and_reviewed"
             }
           },
           "proposedObserved": null,
-          "comparisonSourceSha": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
+          "comparisonSourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+          "family": "sic_recheck_directional_controls",
+          "command": {
+            "id": 5
+          },
+          "choiceCapturedAt": 73,
           "verification": {
-            "action": 74,
-            "oldAuditHashMatches": true,
             "auditHashMatches": true,
             "commandIdentical": true,
             "inheritedIdentical": true,
-            "familyIdentical": true,
-            "criterionIdentical": true,
-            "choiceFactsIdentical": true,
-            "observationFactsIdentical": true,
-            "proofIdentical": true,
-            "publicBeforeRasterSha256": "3aac38881fa775021fa01738dcd201fd0062428341186793b89d477d5c9ee051",
-            "publicBeforeAnimationSha256": "e153939b8c1cbc94da5a68ca9528d35c947ccc5055f7afb483dd2598dcf6b6ea",
-            "publicAfterRasterSha256": "31786f85cd685073cab664b0b4eac0361b63162741b6fd9ea9d4d24adcb55bde",
-            "publicAfterAnimationSha256": "c644d4088e7420d9cdc69e1e6f48515071d25199a7af1274db022aeaf6027aeb",
-            "fullSummaryProofIdentical": true
+            "proofIdentical": true
           },
-          "factPaths": [
-            "Identical choiceFacts and observationFacts carried from the linked b60 review; current raw audit locator above."
-          ]
+          "factPaths": {
+            "why": "rawChoice.facts and rawChoice.evidence",
+            "check": "rawChoice.expected and rawChoice.facts",
+            "observed": "publicBefore, publicAfter and receipt.nativeCheck"
+          }
         },
         {
           "action": 75,
           "level": 6,
-          "criterion": null,
+          "criterion": "input.encounter_order.input_order",
           "evidence": {
             "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:31786f85cd685073",
             "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:31786f85cd685073",
-            "cited": [],
-            "file": "lot5-artifacts/series-2b.jsonl.audit.jsonl",
-            "offset": 114447166,
-            "bytes": 862028,
-            "sha256": "baa00841c9ebcc27c713ba0c02dc567cc522feaa03501a913094ca1438de8dff"
+            "cited": [
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:31786f85cd685073",
+              "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:3aac38881fa77502"
+            ],
+            "file": "lot5-artifacts/series-glob.jsonl.audit.jsonl",
+            "offset": 26012676,
+            "bytes": 903426,
+            "sha256": "def0a2fafc841ca6ab26081f1fbb2241bec9f0e142d3c747f76accaa166a88ad"
           },
           "fields": {
             "why": {
-              "verdict": "retain_orange",
-              "reason": "No composed field; retain the inherited explanation.",
+              "verdict": "candidate_text_accepted_pending_integration",
+              "reason": "Space remains available with one test in a different state. Encounter order decides between the two clicks with none.",
               "inheritedText": "A click on the position at row 45, column 3 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 45, column 3 or Click at row 45, column 13. The test order breaks the tie by putting Click at row 45, column 3 first. There are 30 other inputs to test on this board.",
-              "composedText": null,
+              "composedText": "SIC tests the response of the dark gray shape at pixel (3, 45) with a click. Space has 1 recorded test in this comparison. A click at pixel (3, 45) and a click at pixel (13, 45) have no recorded tests in this comparison, so the test order ranks a click at pixel (3, 45) first. This comparison includes 30 other inputs.",
               "inheritedSha256": "4d2983b5d413722f9d5b7224eaebaa698cb9fa2e7847e6fcc7dedd84c0134354",
-              "composedSha256": null,
+              "composedSha256": "33719569f872db739aa6f30f812d4679065128e931861df6aa1a59931b1e1d1f",
               "whiteAdmission": false,
-              "comparisonToPrevious": "identical_text_and_retained_review"
+              "comparisonToPrevious": "changed_and_reviewed"
             },
             "check": {
-              "verdict": "retain_orange",
-              "reason": "No composed field; retain the inherited explanation.",
+              "verdict": "candidate_text_accepted_pending_integration",
+              "reason": "Identifies the clicked shape, other regions, temporary changes and commands.",
               "inheritedText": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
-              "composedText": null,
+              "composedText": "Check whether the dark gray shape at pixel (3, 45) changes or a different region changes. Compare the animation with the final frame to identify temporary changes. Check whether the available commands change.",
               "inheritedSha256": "fb23d5a072380e00397c924dbf52e55a668ebb4eef3aa8da6b457a6bcf52fa7f",
-              "composedSha256": null,
+              "composedSha256": "88a74bf996c59fb4d60c68f193876f429f90c29a946b2bd7ea916248ce7d6d17",
               "whiteAdmission": false,
-              "comparisonToPrevious": "identical_text_and_retained_review"
+              "comparisonToPrevious": "changed_and_reviewed"
             },
             "observed": {
-              "verdict": "retain_orange",
-              "reason": "The unchanged available commands are omitted.",
+              "verdict": "candidate_text_accepted_pending_integration",
+              "reason": "One unchanged frame, the same board and all three commands still available. No claim about what another attempt could do.",
               "inheritedText": "The settled image and the available commands stayed the same.",
-              "composedText": "The board did not change after Click at pixel (3, 45).",
+              "composedText": "Click at pixel (3, 45) left the settled board unchanged. The returned frame showed no visible change. All 3 available commands stayed unchanged.",
               "inheritedSha256": "61f8334833bc87848e2d764ea16fafd19fa3098a46adc4a0ca1a5762009b69fc",
-              "composedSha256": "8ee7043d6d080d1b69ed0a342a6dfec5d6c28dfae7bcb9abd059c7484268ec17",
+              "composedSha256": "ce556a62c15390d48a73995f49d6c4cdf30beb88a857fdb0e851c1e05ec7b9e5",
               "whiteAdmission": false,
-              "comparisonToPrevious": "identical_text_and_retained_review"
+              "comparisonToPrevious": "changed_and_reviewed"
             }
           },
           "proposedObserved": null,
-          "comparisonSourceSha": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
+          "comparisonSourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+          "family": "sic_recheck_directional_controls",
+          "command": {
+            "id": 6,
+            "data": {
+              "x": 2,
+              "y": 44
+            }
+          },
+          "choiceCapturedAt": 74,
           "verification": {
-            "action": 75,
-            "oldAuditHashMatches": true,
             "auditHashMatches": true,
             "commandIdentical": true,
             "inheritedIdentical": true,
-            "familyIdentical": true,
-            "criterionIdentical": true,
-            "choiceFactsIdentical": true,
-            "observationFactsIdentical": true,
-            "proofIdentical": true,
-            "publicBeforeRasterSha256": "31786f85cd685073cab664b0b4eac0361b63162741b6fd9ea9d4d24adcb55bde",
-            "publicBeforeAnimationSha256": "c644d4088e7420d9cdc69e1e6f48515071d25199a7af1274db022aeaf6027aeb",
-            "publicAfterRasterSha256": "31786f85cd685073cab664b0b4eac0361b63162741b6fd9ea9d4d24adcb55bde",
-            "publicAfterAnimationSha256": "c2557ff21c22aff7e1e69b3d3757742b2951344b22e84af888b4dc1b75d5705f",
-            "fullSummaryProofIdentical": true
+            "proofIdentical": true
           },
-          "factPaths": [
-            "Identical choiceFacts and observationFacts carried from the linked b60 review; current raw audit locator above."
-          ]
+          "factPaths": {
+            "why": "rawChoice.facts and rawChoice.evidence",
+            "check": "rawChoice.expected and rawChoice.facts",
+            "observed": "publicBefore, publicAfter and receipt.nativeCheck"
+          }
         }
       ],
       "tests": [
         "T07",
         "T09"
       ],
-      "open": "GLOB L6 A73→74→75→76; include REGN.",
+      "open": "Requalify the six separate texts on the integration SHA and inspect the viewer. GLOB and REGN matched F on the lot branch.",
       "offlineControl": {
-        "test": "verify-glob-rechecks.py",
-        "result": "glob-rechecks-7f8293b2.json",
-        "review": "GLOB-RECHECKS.md",
-        "status": "comparator_not_captured"
-      }
+        "test": "verify-glob-control-choice.py",
+        "result": "glob-05dd2061-controls.json",
+        "review": "glob-05dd2061-review.md",
+        "status": "verified_before_execution"
+      },
+      "examplesSourceSha": "05dd20616edcbfe01aa7544df89a5c10cb199839"
     },
     {
       "id": "C14",
@@ -9068,7 +9124,11 @@
         "T09",
         "T10"
       ],
-      "open": "GLOB A13/A69/A77–79 with exact prior cited witness; compare TEQU common branch."
+      "open": "GLOB A60–61 and A70 earlier visit, A72–73 local question, same dimensions across colors at A19/A37/A39/A61, A13/A31/A59/A79 remaining observations and A79 check.",
+      "latestReview": "glob-05dd2061-field-review.json",
+      "examplesScope": "Earlier snapshots retained. Refer to latestReview for current field verdicts.",
+      "beforeProof": "verify-glob-05dd2061.py",
+      "returnProof": "verify-glob-reserves.py --require-groups"
     },
     {
       "id": "C15",
@@ -11398,10 +11458,6 @@
   ],
   "openNativeRequests": [
     {
-      "case": "C06",
-      "request": "RSWP A110 actual stock/hot witness; expected.hot alone insufficient."
-    },
-    {
       "case": "C04",
       "request": "LS20 A345–347/A392–393 raw return, old-board final frame and retained rule refs."
     },
@@ -11411,33 +11467,40 @@
     }
   ],
   "validation": {
-    "commonFilesModified": 0,
-    "sharedTestsRun": false,
+    "commonFilesModified": 12,
+    "sharedTestsRun": true,
     "newWhiteAdmissions": 0,
     "nativeGames": [
-      "GLOB"
+      "GLOB",
+      "REGN",
+      "CATR",
+      "DC22"
     ],
-    "workflowScope": "Dedicated lot-5 workflow only",
-    "nativeSourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
-    "localArchiveAudit": "archive-return-audit-cadbd207.json"
+    "workflowScope": "Targeted lot checks, four F comparisons and archive-only checks. No common campaign.",
+    "nativeSourceSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
+    "localArchiveAudit": "archive-return-audit-cadbd207.json",
+    "modifiedFileScope": "Production files under src/sic on this branch since 6e4677bd. No merge.",
+    "targetedTests": 117,
+    "viewer": false,
+    "continuity": false
   },
-  "nextExactAction": "Après accord des cinq lots, figer la source commune et vérifier le raccord du premier cas différé CASC A2 à A3. Tester les 14 lecteurs sur cette source. Reprendre GLOB A74 et A75 avec le producteur partagé. Ne qualifier que le texte et les témoins exacts de chaque champ.",
+  "nextExactAction": "GLOB L6 A32, A59–61 and A69–70. Show that the earlier unchanged Space belongs to a restored arrangement. Check the A32 binding independently of the immediately preceding change. Preserve size versus color and test the shared integration before activation.",
   "finalOwnFollowup": {
-    "sourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
-    "runId": 48575696496,
-    "jobId": 149255476363,
-    "artifactId": 16420481147,
-    "archiveSha256": "27479d0e7958854fa0ef42a80a499c829791a84217e3c2d2711ffc66a259c7fc",
+    "sourceSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
+    "runId": 48604384614,
+    "artifactId": 16433289562,
+    "archiveSha256": "f869ea1f5499f3cad0cbf54053103416f11ac099ab275fecf4e95e6873a46d13",
+    "jobId": 149359102979,
     "tests": {
-      "tests": 39,
-      "pass": 39,
+      "tests": 117,
+      "pass": 117,
       "fail": 0
     },
     "typecheck": true,
     "comparisons": [
       {
         "code": "GLOB",
-        "sourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+        "sourceSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
         "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
         "checks": {
           "source": true,
@@ -11460,31 +11523,54 @@
           19,
           48
         ],
-        "missingWhy": 2,
+        "missingWhy": 0,
         "invalidChoice": 0,
         "futureEvidence": 0,
         "foreignEvidence": 0,
         "untraceableEvidence": 0,
-        "sourceTreeFingerprint": "1f2002586d0aaff246eaa3a5d3730651da0af7675cc7ea432e026174e0a16fce",
+        "sourceTreeFingerprint": "fb73d94af9c3c9c97706878d99086a032f3ac22905459bc56978b797a7293276",
         "trace": "6fb3f6be470fc772e2ab9adb751ef63530045c3a49b67df2889a7b82ef2ae382",
-        "verified": true
+        "verified": true,
+        "referenceMissingWhy": 2,
+        "effectsAndLevelDigest": "d206f73189cf9d6f0570085de1cc47ff3f87ffbb9a0798000a94f9e971b81973",
+        "scoredMs": [
+          2497,
+          698,
+          1642,
+          656,
+          7065,
+          19809
+        ]
       }
     ],
-    "verification": "glob-cadbd207-comparison.json",
-    "startEvidence": "glob-cadbd207-starts.json",
+    "verification": "glob-05dd2061-comparison.json",
+    "startEvidence": "glob-05dd2061-starts.json",
+    "controlEvidence": "glob-05dd2061-controls.json",
+    "sharedConsumers": {
+      "artifactId": 16432474641,
+      "archiveSha256": "3cf6e5d684e889cc67edc56fe905829429e8bafb1c729ee0fa1ef8c3486c71ca",
+      "results": "shared-05dd2061.json"
+    },
+    "archiveProof": {
+      "runId": 48607527373,
+      "jobId": 149370501353,
+      "artifactId": 16435591091,
+      "sourceSha": "f7a7d3853a6dec7d80dedf8994b46987584aa5c4",
+      "replay": false
+    },
     "games": [
       "GLOB"
     ],
     "levels": 6,
     "actions": 79,
     "reviews": [
-      "glob-cadbd207-field-review.json"
+      "glob-05dd2061-field-review.json"
     ],
-    "scope": "Single native run from L1. The other games keep their own native receipts. No common viewer activation."
+    "scope": "GLOB from L1 with three independent shared-consumer controls. Other lot games retain their own source receipts."
   },
   "moduleProvenance": {
-    "path": "own-return-module-provenance-cadbd207.json",
-    "comparedHeadSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+    "path": "own-return-module-provenance-05dd2061.json",
+    "comparedHeadSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
     "games": 14,
     "comparisons": 28,
     "matchesLastNative": 28,
@@ -11551,12 +11637,18 @@
       "case": "C20",
       "request": "TRIA A14 exact combined-comparison publication pointer.",
       "proof": "tria-a14.json"
+    },
+    {
+      "case": "C06",
+      "request": "RSWP A110 actual stock/hot witness; expected.hot alone insufficient.",
+      "proof": "rswp-rewi-f-witnesses.json",
+      "scope": "Accepted witness measured on F. Wording and admission still open."
     }
   ],
   "globStartEvidence": {
-    "sourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
-    "runId": 48575696496,
-    "review": "glob-cadbd207-field-review.json",
+    "sourceSha": "05dd20616edcbfe01aa7544df89a5c10cb199839",
+    "runId": 48604384614,
+    "review": "glob-05dd2061-field-review.json",
     "trialLinks": [
       [
         2,
@@ -11567,7 +11659,7 @@
         9
       ]
     ],
-    "sourceEvidence": "glob-cadbd207-starts.json",
+    "sourceEvidence": "glob-05dd2061-starts.json",
     "viaMark": {
       "action": 10,
       "frame": 20,
@@ -11676,5 +11768,79 @@
       "vois-a59347e0-field-review.json"
     ],
     "scope": "VALV and VOIS native replays. The other twelve retain their previous runs. No execution of the common integration suite."
+  },
+  "previousGlobFollowup": {
+    "sourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+    "runId": 48575696496,
+    "jobId": 149255476363,
+    "artifactId": 16420481147,
+    "archiveSha256": "27479d0e7958854fa0ef42a80a499c829791a84217e3c2d2711ffc66a259c7fc",
+    "tests": {
+      "tests": 39,
+      "pass": 39,
+      "fail": 0
+    },
+    "typecheck": true,
+    "comparisons": [
+      {
+        "code": "GLOB",
+        "sourceSha": "cadbd207dbd18a2dd05d752fcbc917ee69c8112e",
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "checks": {
+          "source": true,
+          "cleanSource": true,
+          "fromL1": true,
+          "completed": true,
+          "actions": true,
+          "publicEffects": true,
+          "levelPrefixes": true,
+          "budgets": true,
+          "auditComplete": true
+        },
+        "levels": 6,
+        "actions": 79,
+        "levelActions": [
+          4,
+          2,
+          4,
+          2,
+          19,
+          48
+        ],
+        "missingWhy": 2,
+        "invalidChoice": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "untraceableEvidence": 0,
+        "sourceTreeFingerprint": "1f2002586d0aaff246eaa3a5d3730651da0af7675cc7ea432e026174e0a16fce",
+        "trace": "6fb3f6be470fc772e2ab9adb751ef63530045c3a49b67df2889a7b82ef2ae382",
+        "verified": true
+      }
+    ],
+    "verification": "glob-cadbd207-comparison.json",
+    "startEvidence": "glob-cadbd207-starts.json",
+    "games": [
+      "GLOB"
+    ],
+    "levels": 6,
+    "actions": 79,
+    "reviews": [
+      "glob-cadbd207-field-review.json"
+    ],
+    "scope": "Single native run from L1. The other games keep their own native receipts. No common viewer activation."
+  },
+  "postIntegration": {
+    "mainSha": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+    "mergedLotFreeze": "c1c976ed",
+    "lotReviewSha": "1c16d274859156c680ca3f95c7a2a9527604d28a",
+    "productionCommits": [
+      "9b020c4e17f534996395b24084952826d95f2b0b",
+      "ba07891a201a5c5b8c0a4275b2506f11b30594fc",
+      "05dd20616edcbfe01aa7544df89a5c10cb199839"
+    ],
+    "newAdmissions": 0,
+    "viewerChecked": false,
+    "runContinuityOnIntegration": true,
+    "previousArchiveAuditRetained": true
   }
 }
