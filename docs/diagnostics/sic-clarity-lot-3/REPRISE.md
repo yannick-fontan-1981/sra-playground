@@ -1,5 +1,21 @@
 # Reprise — SIC explicabilité, lot 3
 
+## Reçus vérifiés de la série 07
+
+Le [run 48583312102](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48583312102) a réussi sur `e88dfd2b35ed5d66e99c2c4f568e870e10707f5e`. [Manifeste](evidence-e88dfd/manifest.json) de l’artefact 16422333347, SHA-256 `a498293211e3288f126007bd374f8eeb9bab5704af526cd8dea2b8036bbb6a1b`. Les neuf contrôles passent sur chacun des trois jeux. Les 415 gestes des 19 niveaux se déroulent depuis L1, dans les budgets, sans récupération. Les commandes, les observations publiques avant et après chaque geste, les 806 images de retour, les textes hérités et les continuations concordent avec F.
+
+| Jeu | Niveaux | Gestes | Why / Check / Observed présents | Paquets ciblés |
+| --- | ---: | ---: | ---: | ---: |
+| [SYME](syme-source-review.json) | 6 | 78 | 78 / 0 / 78 | 20 |
+| [TN36](tn36-source-review.json) | 7 | 138 | 138 / 11 / 138 | 48 |
+| [WEAV](weav-source-review.json) | 6 | 199 | 199 / 199 / 199 | 30 |
+
+Les sept changements de faits dans TN36 concernent A65–70 et A138. Sur WEAV, la référence du retour A5 est ajoutée dans huit choix du premier niveau. Le [contrôle local de continuité](validation-local-06c-07-manifest.json) confirme les six niveaux de WEAV, dont dix gestes en continuation au premier. TypeScript global et les 104 tests ciblés passent sur le code actif. Les journaux complémentaires sont dans [l’archive de contrôle](validation-local-06c-07.zip).
+
+Le [prototype SYME](syme-field-repair.patch) reste isolé pour l’intégration avec DNOI. Sa copie de test a passé TypeScript, 69 tests et la recomposition des 78 gestes de F. Le rejeu de la branche conserve le producteur partagé d’origine. Il ne valide donc aucune phrase issue du prototype.
+
+**Prochaine action exacte.** Archiver les 98 décisions de lecture avec les preuves des trois champs. Conserver l’hérité à chaque perte, notamment pour les retours de couleur sur SYME et les centres de WEAV. Vérifier les neuf champs des témoins A27 de SYME, A138 de TN36 et A199 de WEAV avant le rapprochement commun.
+
 ## Bilan du 10 décembre après SMLP 05d et STCK 06c
 
 Branche `codex/sic-clarity-lot-3`. Le dernier gel de code est `e88dfd2b35ed5d66e99c2c4f568e870e10707f5e`. Le [run 48583312102](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48583312102) concerne SYME, TN36 et WEAV. Il est exclu des chiffres ci-dessous.

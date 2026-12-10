@@ -1,0 +1,133 @@
+{
+  "archive": "validation-local-06c-07.zip",
+  "sha256": "11f456917e874fff90d6588ee58abf74e1738190afed63bf1eb5dcb8b6ba085b",
+  "lot": 3,
+  "sourceSha": "e88dfd2b35ed5d66e99c2c4f568e870e10707f5e",
+  "checkedOutSha": "23ac814e3a1c2956f0ace8f301d30270b17f67e1",
+  "codeComparison": "Aucune différence dans src, scripts et tests entre le gel et la vérification finale du code. La revue des archives a ses propres SHA.",
+  "types": "npm run typecheck",
+  "tests": {
+    "passed": 104,
+    "failed": 0,
+    "commands": "node --test --test-concurrency=1 tests/sic-choice-code-route-step.test.ts tests/sic-crossing-step-clarity.test.ts tests/sic-choice-delivery-rationales.test.ts tests/sic-choice-spatial-rationales.test.ts tests/sic-choice-program-rationales.test.ts tests/sic-choice-marked-collection-step.test.ts tests/sic-shared-arrival-step.test.ts tests/sic-shared-arrival-timing.test.ts tests/sic-program-terrain.test.ts"
+  },
+  "WEAV": {
+    "command": "SIC_STUDY_CONTINUITY=1 SIC_STUDY_WORKERS=1 SIC_STUDY_SOLVER=sic node scripts/compare-source100.mjs . . OUTPUT source:WEAV 1 6 48",
+    "validator": "scripts/verify-sic-continuity.mjs checkRun",
+    "levels": [
+      {
+        "game": "WEAV",
+        "level": 1,
+        "commands": 27,
+        "continued": 10,
+        "physical": "known crossing-cell advances 6-7, known crossing-cell advances 9-11, known crossing-cell advances 13-15, known crossing-cell advances 17-18, known crossing-cell advances 20-22, known crossing-cell advances 24-26",
+        "series": 6,
+        "longest": 3
+      },
+      {
+        "game": "WEAV",
+        "level": 2,
+        "commands": 28,
+        "continued": 0,
+        "physical": "",
+        "series": 0,
+        "longest": 1
+      },
+      {
+        "game": "WEAV",
+        "level": 3,
+        "commands": 24,
+        "continued": 0,
+        "physical": "",
+        "series": 0,
+        "longest": 1
+      },
+      {
+        "game": "WEAV",
+        "level": 4,
+        "commands": 40,
+        "continued": 0,
+        "physical": "",
+        "series": 0,
+        "longest": 1
+      },
+      {
+        "game": "WEAV",
+        "level": 5,
+        "commands": 40,
+        "continued": 0,
+        "physical": "",
+        "series": 0,
+        "longest": 1
+      },
+      {
+        "game": "WEAV",
+        "level": 6,
+        "commands": 40,
+        "continued": 0,
+        "physical": "",
+        "series": 0,
+        "longest": 1
+      }
+    ]
+  },
+  "scope": "Contrôle local WEAV seul. Les rapports TN36 et WEAV incluent des tests communs au groupe de 104. Les tests SYME concernent exclusivement la copie isolée.",
+  "files": [
+    {
+      "name": "07-global-final.log",
+      "sha256": "fae6f2a6e6a58abce2d4697cfcc4af50796b7cc696ea816de0db1e68302d53f4"
+    },
+    {
+      "name": "07-target.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "07-tests.log",
+      "sha256": "ba7c02826a39a99f2d03b27cfae3249ad4d409a6dee6a10bffac672f59bc1b60"
+    },
+    {
+      "name": "validated06.log",
+      "sha256": "de115cc25afd950f479ee0baa4e554ad3400bb5524de1d9bb821f07104faf454"
+    },
+    {
+      "name": "validated07.log",
+      "sha256": "2c55898d1b5b94f2a25912158a3e751ef5665f35c61a77a438814cb082858cd8"
+    },
+    {
+      "name": "admissions07.json",
+      "sha256": "caca391b27ae4a1cbe98e2d26982dcb38467d81e3b0bfa787dd8f045da0f8561"
+    },
+    {
+      "name": "cava.log",
+      "sha256": "2a4ea03d6b18a7efc79123fabf7f74751293703b390f87bb30c8000ab21f505e"
+    },
+    {
+      "name": "weav-ct-01.log",
+      "sha256": "fc9cd84ca70e03074225ab25d252f9ce24565a8c6f583ac5b699b1d8ec1d29ba"
+    },
+    {
+      "name": "weav-ct-01.jsonl",
+      "sha256": "068e5ec2172e14db2e1802ed95942c628a062cabb6f0054fe6b5f720d8a155f2"
+    },
+    {
+      "name": "weav-ct-01-check.log",
+      "sha256": "a93b222a3b8366b6e6d9b3aee7d378a1d0aa4beca676e3163d8f575692d68a84"
+    },
+    {
+      "name": "syme-extended.log",
+      "sha256": "7ed22822b4a333012e2274539dc037d341c934d5f1b8811e876527ebf5bdea57"
+    },
+    {
+      "name": "syme-tsc-patched.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "tn36-tests.log",
+      "sha256": "d923451ed198097aa4d90c50e313e9be2b06f7326756c8778312a1f938b67b1b"
+    },
+    {
+      "name": "weav-tests.log",
+      "sha256": "e0bb02f935fc0f03eb2318806ea80f3a72d8b315f92d9561f85527809b9fc20e"
+    }
+  ]
+}
