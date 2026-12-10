@@ -85,6 +85,7 @@ import {
 } from './observed-platform-relay.ts';
 import { sicNeedId } from './need-identity.ts';
 import { actorChoiceRationale, actorStopRationale, type ActorChoiceFacts, type ActorChoiceSelection, type ActorStopFacts } from './choice-actor-rationales.ts';
+import { withImmediateActorObligations } from './choice-actor-obligations.ts';
 import { withActorRouteExpectation, type ActorRouteForecast } from './choice-actor-expectation.ts';
 import { withActorRevisionRecoveryEvidence, type ActorRevisionRecoveryDetail, type RevisionReflectorObservation, type RevisionRouteSearch } from './actor-revision-recovery-evidence.ts';
 import { chooseTransport } from './compose-transport.ts';
@@ -4845,7 +4846,7 @@ function proposed(o: NativeObservation, offer: Offer, steps: (Step & { point_bin
       ...(facts.pressure?.evidence ?? []), ...(facts.hydraulic?.supportEvidence ? [facts.hydraulic.supportEvidence] : []),
       ...(facts.hydraulic?.responseEvidence ? [facts.hydraulic.responseEvidence] : []),
       ...(facts.reflection?.evidence ? [facts.reflection.evidence] : [])])];
-    const choice = withActorRouteExpectation(actorChoiceRationale(facts,references),actorRouteForecast(step,h));
+    const choice = withImmediateActorObligations(withActorRouteExpectation(actorChoiceRationale(facts,references),actorRouteForecast(step,h)));
     return { ...step, expected_after: step.to ? point(step.to) : null,
       resolutionExplanation: explanation || plannedTest || why || choice ? { ...explanation, ...(why ? { why } : {}), ...(plannedTest ? { plannedTest } : {}), ...(choice ? { choice } : {}) } : null };
   });
