@@ -1576,5 +1576,26 @@
       "artifact": 16376475587,
       "archiveSha256": "5de949e04ff457967f4e3c1f7cf34b8aeb8396355cea1fe528b1053475a95707"
     }
+  ],
+  "proofOnlyRecoveries": [
+    {
+      "nativeSourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+      "extractionSourceSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+      "runId": 48495290447,
+      "jobId": 148975946218,
+      "artifactId": 16377345176,
+      "archiveSha256": "5d817351b6ed9679f9a28247462c8a7df85584f23f8a570a373c50a189ab517a",
+      "rawRowsVerified": 3,
+      "imageSha256": "6c849e7893601a3f7f6581d6df0841fd0fe4d53e9e8467a479e096dac5144e76",
+      "actions": [
+        44,
+        46,
+        48
+      ],
+      "game": "VALV",
+      "nativeReplayed": false,
+      "sourceArtifactId": 16377020557,
+      "manifest": "valv-relay-proof-supplement-8c8add9f.json"
+    }
   ]
 }

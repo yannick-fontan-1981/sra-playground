@@ -6,9 +6,9 @@
 
 Ce dossier rassemble **14 adaptateurs de retour**, **7 remises nécessitant l’intégration commune**, **21 groupes de cas** et **10 contrats de test proposés**. Les 14 adaptateurs couvrent **15 identifiants de famille native** : VOIS en utilise deux. Leur parcours de référence contient **1 443 actions propres** à retrouver exactement après intégration. Ce nombre décrit la couverture du transport ; il ne compte ni des textes admis ni des champs blancs.
 
-L’inspection des modules et des cas part de `72ce3f1fafd481640a036b3a843b289280abccb0`, sur la branche `codex/sic-clarity-lot-5`, issue du main PR #318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Les exemples natifs gardent leur SHA propre : F `4f9d2632`, GRAV `599f4c67`, TEQU/TR87/TRCP `8c289c99`, KATA/CASC `2d56bdb4`, TRIA `72ce3f1f`. La tête de remise du coordinateur est `164e5eaadd0e19988a7c5b8699cd6a669d37e839`.
+L’inspection des modules et des cas part de `72ce3f1fafd481640a036b3a843b289280abccb0`, sur la branche `codex/sic-clarity-lot-5`, issue du main PR #318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Les exemples natifs gardent leur SHA propre : F `4f9d2632`, GRAV `599f4c67`, TEQU/TR87/TRCP `8c289c99`, KATA/CASC `2d56bdb4`, TRIA `72ce3f1f`. Le dernier contrôle propre VALV/VC33 a été exécuté sur `8c8add9f485006b1a4569ab78b6042096802424a` ; les métadonnées historiques gardent leur source d'inspection.
 
-**Aucun producteur commun, rendu, registre d’admission ou workflow n’a été modifié par ce dossier.** Aucun nouveau rejeu, test commun, score ou blanc UI n’est annoncé. Les corrections propres VALV/VC33 restent dans leur chantier et leur revue finale ; leurs anciennes lacunes ne sont pas transférées au backlog commun. Les revues finales VOIS/TRIA/GMAP déjà publiées font autorité pour leurs textes.
+**Aucun producteur commun, rendu, registre d’admission ou workflow n’a été modifié par ce dossier.** Aucun nouveau rejeu, test commun, score ou blanc UI n’est annoncé. Les corrections propres VALV/VC33 sont vérifiées sur `8c8add9f` : 31 tests, 13 niveaux et 249 actions identiques à F. Leurs ledgers finaux font autorité ; leurs anciennes lacunes corrigées ne sont pas transférées au backlog commun. Les revues finales VOIS/TRIA/GMAP déjà publiées font autorité pour leurs textes.
 
 Le fichier [common-integration-final.json](./common-integration-final.json) contient les contrats, les faits avant/retour, les comparaisons anglaises, les localisateurs bruts, les empreintes et les références aux dossiers d’origine. Les identifiants C01–C21 et T01–T10 ci-dessous renvoient à ses objets.
 
@@ -288,3 +288,17 @@ Le dossier [f-family-ownership.json](https://github.com/yannick-fontan-1981/sra-
 8. Réserver l’intégration main, la campagne complète et la publication du site au rapprochement collectif.
 
 Les contrats proposés ne constituent pas des résultats de test. Ce dossier est la remise concrète pour exécuter ce prochain travail, avec les lacunes encore ouvertes et leur preuve manquante explicitement nommées.
+
+
+## Dernier complément : VALV/VC33 et grammaire des mesures
+
+Le [reçu final 8c8add9f](final-followup-native-8c8add9f.json) conserve le résultat natif et les neuf contrôles par jeu. [VALV](valv-8c8add9f-field-review.json) et [VC33](vc33-8c8add9f-field-review.json) séparent les champs actifs, les propositions propres et leur disponibilité immédiate ou différée. La [contrelecture VC33](vc33-8c8add9f-counter-review.md) porte sur six actions et ne crée aucune note globale supplémentaire. La [planche VALV A44/A46/A48](images/valv-final-incoming-relay.png) rouvre trois preuves du même artefact, sans nouveau rejeu.
+
+**C19 / T10 — VALV A25 :** le retour propre contient les bonnes mesures, mais répète les constructions « the count of the empty pixels » et les noms des récepteurs. L'intégration de la grammaire doit permettre une formulation plus courte sans perdre les coordonnées, les unités, les valeurs, les preuves ni la distinction entre seuil atteint et libération encore à essayer. Le JSON donne le texte actuel, une cible de formulation et le contrat de test. Cette cible n'est pas un texte déjà exécuté ou admis.
+
+Les 31 tests propres ne valent pas exécution de la suite commune T01–T10. Les notes restent attachées aux champs réellement composés et au périmètre relu ; les retours proposés ne sont pas comptés comme déjà affichés en blanc.
+
+
+## Provenance des modules livrés
+
+Les 28 fichiers propres (producteur et module de retour de chacun des 14 jeux) ont été comparés à leur dernière source native : **28 identités de blobs, aucun écart** à `d135edab`. Le [registre de provenance](own-return-module-provenance-d135edab.json) fournit les SHA complets. Les trois anciennes empreintes de modules de retour VALV, VC33 et VOIS ont été actualisées dans `ownReturnRegistry`, avec la source native et le run correspondant. Ce contrôle documentaire ne constitue pas un nouveau rejeu ni une preuve d'identité de tout le dépôt.

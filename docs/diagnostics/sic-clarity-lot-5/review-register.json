@@ -1,10 +1,10 @@
 {
   "schema": "sic.lot5-final-review-register.v1",
-  "status": "Final VALV and VC33 follow-ups pending",
+  "status": "Own source-bound reviews completed with field-specific holds; seven common integration handoffs",
   "branch": "codex/sic-clarity-lot-5",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
-  "policy": "Scores concern currently composed fields on the reviewed source. Typed return candidates are separately reviewed. Candidate counts do not modify the shared admission registry or assert a published white UI.",
+  "policy": "Scores concern the currently composed fields at the stated native source and within the stated reviewed scope. Proposed measured returns have separate factual and editorial verdicts. Candidate eligibility is not activation in the common admission registry or a claim about the published white UI. Historical F sampled ratings receive no credit from a later source.",
   "aggregate": {
     "games": 21,
     "ownProducerGames": 14,
@@ -12,12 +12,50 @@
     "ownNativeActions": 1677,
     "ownActiveFields": 5031,
     "ownReturnProposalsReviewed": 1443,
-    "sharedProducerGames": 7,
-    "pendingOwnFollowups": [
+    "pendingOwnFollowups": [],
+    "newWhiteAdmissionsActivated": 0,
+    "commonIntegrationGames": 7,
+    "reviewedGameCodes": [
+      "MOTO",
       "VALV",
-      "VC33"
+      "GLOB",
+      "CASC",
+      "DICO",
+      "GMAP",
+      "GRAV",
+      "KATA",
+      "LS20",
+      "ONDE",
+      "REWI",
+      "RSWP",
+      "SS06",
+      "SS08",
+      "SS09",
+      "TEQU",
+      "TR87",
+      "TRCP",
+      "TRIA",
+      "VC33",
+      "VOIS"
     ],
-    "newWhiteAdmissionsActivated": 0
+    "ownSemanticReviewBasis": "Complete chronological baseline reviews followed by source-bound identity comparisons and review of changed fields; distinct final native runs, not a new 14-game or 109-game campaign.",
+    "fieldCandidates": {
+      "why": 1544,
+      "check": 1589,
+      "activeObserved": 86,
+      "proposedObserved": 1414,
+      "proposedReviewed": 1443
+    },
+    "priorityStructuredWhy": {
+      "referenceMissing": 116,
+      "finalMissing": 2,
+      "game": "GLOB",
+      "actions": [
+        74,
+        75
+      ],
+      "meaning": "Missing structured reasons, not white-UI or editorial acceptance count."
+    }
   },
   "entries": [
     {
@@ -122,12 +160,27 @@
           "gesture": 13,
           "action": 57
         }
-      ]
+      ],
+      "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
+      "ownModuleProvenance": {
+        "moduleBlobSha": "97f4d2e95c938ddd6b69a0e087ee53ccb2275134",
+        "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+        "nativeSourceSha": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
+        "nativeModuleBlobSha": "97f4d2e95c938ddd6b69a0e087ee53ccb2275134",
+        "moduleMatchesNative": true,
+        "producerModule": "src/sic/arrange-turn-posts.ts",
+        "producerBlobSha": "8743553ba6cd7e6ee397b8d1b37631e0bd40c02c",
+        "nativeProducerBlobSha": "8743553ba6cd7e6ee397b8d1b37631e0bd40c02c",
+        "producerMatchesNative": true,
+        "nativeRunId": 48471166084,
+        "nativeArtifactId": 16364979992,
+        "provenanceCheck": "git_blob_identity_against_last_native"
+      }
     },
     {
       "game": "VALV",
-      "sourceSha": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
-      "nativeRunId": 48471166084,
+      "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+      "nativeRunId": 48494141710,
       "nativeLevels": 6,
       "nativeActions": 57,
       "levelActions": [
@@ -139,25 +192,29 @@
         15
       ],
       "scope": "Complete chronological review, plus source-bound identity checks and review of changed fields",
-      "latestFollowupPending": true,
-      "activeComposedScore": 3,
-      "scoreSourceSha": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
+      "latestFollowupPending": false,
+      "activeComposedScore": 3.7,
+      "scoreSourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
       "reviewedActions": 57,
       "reviewedActiveFields": 171,
       "historicalSampleIds": null,
       "fieldCandidates": {
-        "why": 43,
-        "check": 41,
+        "why": 31,
+        "check": 57,
         "activeObserved": 0,
-        "proposedObserved": 36,
-        "proposedReviewed": 57
+        "proposedObserved": 30,
+        "proposedReviewed": 57,
+        "proposedFactuallyVerified": 57
       },
       "newWhiteAdmissionsActivated": 0,
-      "review": "valv-b60-review.json",
-      "proofSupplements": [],
+      "review": "valv-8c8add9f-field-review.json",
+      "proofSupplements": [
+        "proof-recovery-final-followup-8c8add9f.json",
+        "valv-relay-proof-supplement-8c8add9f.json"
+      ],
       "nativeReceipt": {
         "code": "VALV",
-        "sourceSha": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
+        "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
         "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
         "checks": {
           "source": true,
@@ -185,10 +242,10 @@
         "futureEvidence": 0,
         "foreignEvidence": 0,
         "untraceableEvidence": 0,
-        "sourceTreeFingerprint": "595b222c76c95c33298825532375f0f2ecb2f739975dc2264464cee26487c4d5",
+        "sourceTreeFingerprint": "03ee7785433e1cba570f64c8e05a2eeb2caeeaefc4549c870a590a82eea1900d",
         "trace": "3679e26e7b98a7acd4abd3f322750cad1dc5acec61550673ee1fc829ae1da50a",
         "verified": true,
-        "runId": 48471166084
+        "runId": 48494141710
       },
       "playgroundActions": [
         {
@@ -223,6 +280,11 @@
         },
         {
           "level": 1,
+          "gesture": 9,
+          "action": 9
+        },
+        {
+          "level": 1,
           "gesture": 10,
           "action": 10
         },
@@ -248,6 +310,11 @@
         },
         {
           "level": 3,
+          "gesture": 3,
+          "action": 21
+        },
+        {
+          "level": 3,
           "gesture": 7,
           "action": 25
         },
@@ -255,6 +322,11 @@
           "level": 3,
           "gesture": 8,
           "action": 26
+        },
+        {
+          "level": 5,
+          "gesture": 4,
+          "action": 33
         },
         {
           "level": 5,
@@ -268,6 +340,21 @@
         },
         {
           "level": 6,
+          "gesture": 2,
+          "action": 44
+        },
+        {
+          "level": 6,
+          "gesture": 4,
+          "action": 46
+        },
+        {
+          "level": 6,
+          "gesture": 6,
+          "action": 48
+        },
+        {
+          "level": 6,
           "gesture": 14,
           "action": 56
         },
@@ -276,7 +363,92 @@
           "gesture": 15,
           "action": 57
         }
-      ]
+      ],
+      "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
+      "ownModuleProvenance": {
+        "moduleBlobSha": "e043767613949fd7c105b5a4c51dee486c7cbb64",
+        "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+        "nativeSourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+        "nativeModuleBlobSha": "e043767613949fd7c105b5a4c51dee486c7cbb64",
+        "moduleMatchesNative": true,
+        "producerModule": "src/sic/field-isolation.ts",
+        "producerBlobSha": "ab2b13b0e7d65cd7b654e0ce574f8df195d59147",
+        "nativeProducerBlobSha": "ab2b13b0e7d65cd7b654e0ce574f8df195d59147",
+        "producerMatchesNative": true,
+        "nativeRunId": 48494141710,
+        "nativeArtifactId": 16377020557,
+        "provenanceCheck": "git_blob_identity_against_last_native"
+      },
+      "editorialHolds": {
+        "why": 26,
+        "check": 0,
+        "activeObserved": 57,
+        "proposedObserved": 27,
+        "reason": "Facts verified; 23 charging Why plus A26/A41/A56 remain too repetitive. 23 charging proposed returns plus A41/A56/A43/A45 remain too repetitive. Shared grammar case C19/T10 retains the exact details and conditional next trial.",
+        "whyActions": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56
+        ],
+        "proposedObservedActions": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          43,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56
+        ]
+      },
+      "ownReturnPublication": {
+        "immediate": 57,
+        "deferred": 0,
+        "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+        "policy": "Delayed rows keep the original action and first later publication; do not admit before publication."
+      }
     },
     {
       "game": "GLOB",
@@ -390,7 +562,22 @@
           "gesture": 48,
           "action": 79
         }
-      ]
+      ],
+      "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
+      "ownModuleProvenance": {
+        "moduleBlobSha": "1856f71af27427863884b3f687a6fa33f3a57d8c",
+        "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+        "nativeSourceSha": "7f8293b2ffd15077414e98a827f1f7c50bc97ba4",
+        "nativeModuleBlobSha": "1856f71af27427863884b3f687a6fa33f3a57d8c",
+        "moduleMatchesNative": true,
+        "producerModule": "src/sic/program-origin.ts",
+        "producerBlobSha": "0c689d9ca92faf5145942a5801eabf4d7cc26370",
+        "nativeProducerBlobSha": "0c689d9ca92faf5145942a5801eabf4d7cc26370",
+        "producerMatchesNative": true,
+        "nativeRunId": 48476838310,
+        "nativeArtifactId": 16368867565,
+        "provenanceCheck": "git_blob_identity_against_last_native"
+      }
     },
     {
       "game": "CASC",
@@ -541,7 +728,22 @@
           "gesture": 22,
           "action": 95
         }
-      ]
+      ],
+      "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
+      "ownModuleProvenance": {
+        "moduleBlobSha": "d1c81ab04c3d886cccaf7d99a2b4fbd506b28757",
+        "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+        "nativeSourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+        "nativeModuleBlobSha": "d1c81ab04c3d886cccaf7d99a2b4fbd506b28757",
+        "moduleMatchesNative": true,
+        "producerModule": "src/sic/gated-cascade.ts",
+        "producerBlobSha": "3ae34a955c80095696167ac87c1a730aa60f16d7",
+        "nativeProducerBlobSha": "3ae34a955c80095696167ac87c1a730aa60f16d7",
+        "producerMatchesNative": true,
+        "nativeRunId": 48482008654,
+        "nativeArtifactId": 16371312545,
+        "provenanceCheck": "git_blob_identity_against_last_native"
+      }
     },
     {
       "game": "DICO",
@@ -604,7 +806,10 @@
           "gesture": 37,
           "action": 71
         }
-      ]
+      ],
+      "reviewedSamples": 3,
+      "reviewedResets": 0,
+      "scoreStatus": "Historical F sample rating retained; common-case review does not imply a new full-game score."
     },
     {
       "game": "GMAP",
@@ -753,7 +958,22 @@
           "gesture": 17,
           "action": 69
         }
-      ]
+      ],
+      "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
+      "ownModuleProvenance": {
+        "moduleBlobSha": "a323aea5ad1858c357fc8dbb7c03430762bc84e2",
+        "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+        "nativeSourceSha": "db10012306fd4073935c873605ff823b8c02942f",
+        "nativeModuleBlobSha": "a323aea5ad1858c357fc8dbb7c03430762bc84e2",
+        "moduleMatchesNative": true,
+        "producerModule": "src/sic/chart-route.ts",
+        "producerBlobSha": "aba8b69b1094cc20f5a4278f72acf2bc4582bec0",
+        "nativeProducerBlobSha": "aba8b69b1094cc20f5a4278f72acf2bc4582bec0",
+        "producerMatchesNative": true,
+        "nativeRunId": 48486866050,
+        "nativeArtifactId": 16373074394,
+        "provenanceCheck": "git_blob_identity_against_last_native"
+      }
     },
     {
       "game": "GRAV",
@@ -887,7 +1107,22 @@
           "gesture": 10,
           "action": 80
         }
-      ]
+      ],
+      "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
+      "ownModuleProvenance": {
+        "moduleBlobSha": "e097a0629b4b610e7df21d3cd241fd6a08a3187c",
+        "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+        "nativeSourceSha": "599f4c6785c1e1cefb8dbe58b7fac452e008109e",
+        "nativeModuleBlobSha": "e097a0629b4b610e7df21d3cd241fd6a08a3187c",
+        "moduleMatchesNative": true,
+        "producerModule": "src/sic/settle-matching-edges.ts",
+        "producerBlobSha": "63af96c31f846e3999eeb22b93891eac9bcd5fd9",
+        "nativeProducerBlobSha": "63af96c31f846e3999eeb22b93891eac9bcd5fd9",
+        "producerMatchesNative": true,
+        "nativeRunId": 48478941113,
+        "nativeArtifactId": 16369795728,
+        "provenanceCheck": "git_blob_identity_against_last_native"
+      }
     },
     {
       "game": "KATA",
@@ -1023,7 +1258,22 @@
           "gesture": 41,
           "action": 144
         }
-      ]
+      ],
+      "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
+      "ownModuleProvenance": {
+        "moduleBlobSha": "a5726edde98bff1f5df992dc9b6245555cc64c1f",
+        "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+        "nativeSourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+        "nativeModuleBlobSha": "a5726edde98bff1f5df992dc9b6245555cc64c1f",
+        "moduleMatchesNative": true,
+        "producerModule": "src/sic/preview-placement.ts",
+        "producerBlobSha": "f78cac4c5f0a1b8b0e866a933e2e5db3919c3406",
+        "nativeProducerBlobSha": "f78cac4c5f0a1b8b0e866a933e2e5db3919c3406",
+        "producerMatchesNative": true,
+        "nativeRunId": 48482008654,
+        "nativeArtifactId": 16371312545,
+        "provenanceCheck": "git_blob_identity_against_last_native"
+      }
     },
     {
       "game": "LS20",
@@ -1093,7 +1343,10 @@
           "gesture": 107,
           "action": 393
         }
-      ]
+      ],
+      "reviewedSamples": 3,
+      "reviewedResets": 0,
+      "scoreStatus": "Historical F sample rating retained; common-case review does not imply a new full-game score."
     },
     {
       "game": "ONDE",
@@ -1192,7 +1445,22 @@
           "gesture": 6,
           "action": 44
         }
-      ]
+      ],
+      "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
+      "ownModuleProvenance": {
+        "moduleBlobSha": "e72aeda061880cd7a8e0e1d79d3a2e2404f22b5c",
+        "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+        "nativeSourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+        "nativeModuleBlobSha": "e72aeda061880cd7a8e0e1d79d3a2e2404f22b5c",
+        "moduleMatchesNative": true,
+        "producerModule": "src/sic/periodic-profile-alignment.ts",
+        "producerBlobSha": "fd877594a0b117808c71ff9f42912b27190bc86d",
+        "nativeProducerBlobSha": "fd877594a0b117808c71ff9f42912b27190bc86d",
+        "producerMatchesNative": true,
+        "nativeRunId": 48485082391,
+        "nativeArtifactId": 16372366772,
+        "provenanceCheck": "git_blob_identity_against_last_native"
+      }
     },
     {
       "game": "REWI",
@@ -1249,7 +1517,10 @@
           "gesture": 5,
           "action": 31
         }
-      ]
+      ],
+      "reviewedSamples": 2,
+      "reviewedResets": 0,
+      "scoreStatus": "Historical F sample rating retained; common-case review does not imply a new full-game score."
     },
     {
       "game": "RSWP",
@@ -1306,7 +1577,10 @@
           "gesture": 50,
           "action": 110
         }
-      ]
+      ],
+      "reviewedSamples": 2,
+      "reviewedResets": 0,
+      "scoreStatus": "Historical F sample rating retained; common-case review does not imply a new full-game score."
     },
     {
       "game": "SS06",
@@ -1383,7 +1657,10 @@
           "gesture": 61,
           "action": 405
         }
-      ]
+      ],
+      "reviewedSamples": 3,
+      "reviewedResets": 0,
+      "scoreStatus": "Historical F sample rating retained; common-case review does not imply a new full-game score."
     },
     {
       "game": "SS08",
@@ -1405,7 +1682,7 @@
       "latestFollowupPending": false,
       "activeComposedScore": 2.7,
       "scoreSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
-      "reviewedActions": 4,
+      "reviewedActions": 3,
       "reviewedActiveFields": null,
       "historicalSampleIds": [
         "SS08:L1:action:1",
@@ -1466,7 +1743,10 @@
           "gesture": 38,
           "action": 463
         }
-      ]
+      ],
+      "reviewedSamples": 4,
+      "reviewedResets": 1,
+      "scoreStatus": "Historical F sample rating retained; common-case review does not imply a new full-game score."
     },
     {
       "game": "SS09",
@@ -1488,7 +1768,7 @@
       "latestFollowupPending": false,
       "activeComposedScore": 2.4,
       "scoreSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
-      "reviewedActions": 5,
+      "reviewedActions": 3,
       "reviewedActiveFields": null,
       "historicalSampleIds": [
         "SS09:L1:action:1",
@@ -1550,7 +1830,10 @@
           "gesture": 135,
           "action": 739
         }
-      ]
+      ],
+      "reviewedSamples": 5,
+      "reviewedResets": 2,
+      "scoreStatus": "Historical F sample rating retained; common-case review does not imply a new full-game score."
     },
     {
       "game": "TEQU",
@@ -1694,7 +1977,22 @@
           "gesture": 20,
           "action": 106
         }
-      ]
+      ],
+      "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
+      "ownModuleProvenance": {
+        "moduleBlobSha": "f50856f6f027a3cb979b5534ce8ed90cd8e0726a",
+        "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+        "nativeSourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+        "nativeModuleBlobSha": "f50856f6f027a3cb979b5534ce8ed90cd8e0726a",
+        "moduleMatchesNative": true,
+        "producerModule": "src/sic/staged-marks.ts",
+        "producerBlobSha": "791e553e78bd059a3250a9b682a8310b683802db",
+        "nativeProducerBlobSha": "791e553e78bd059a3250a9b682a8310b683802db",
+        "producerMatchesNative": true,
+        "nativeRunId": 48481924547,
+        "nativeArtifactId": 16369628862,
+        "provenanceCheck": "git_blob_identity_against_last_native"
+      }
     },
     {
       "game": "TR87",
@@ -1808,7 +2106,22 @@
           "gesture": 49,
           "action": 199
         }
-      ]
+      ],
+      "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
+      "ownModuleProvenance": {
+        "moduleBlobSha": "aa85673d44f05e5a982a1b8dd4d2347b09a85fec",
+        "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+        "nativeSourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+        "nativeModuleBlobSha": "aa85673d44f05e5a982a1b8dd4d2347b09a85fec",
+        "moduleMatchesNative": true,
+        "producerModule": "src/sic/glyph-editing.ts",
+        "producerBlobSha": "042a5445eda8b0083a7943203e5adceb6f9fb5a4",
+        "nativeProducerBlobSha": "042a5445eda8b0083a7943203e5adceb6f9fb5a4",
+        "producerMatchesNative": true,
+        "nativeRunId": 48481924547,
+        "nativeArtifactId": 16369628862,
+        "provenanceCheck": "git_blob_identity_against_last_native"
+      }
     },
     {
       "game": "TRCP",
@@ -1912,7 +2225,22 @@
           "gesture": 49,
           "action": 240
         }
-      ]
+      ],
+      "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
+      "ownModuleProvenance": {
+        "moduleBlobSha": "858a254df1860bf1f72f4b0c9b247ce6f1399429",
+        "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+        "nativeSourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+        "nativeModuleBlobSha": "858a254df1860bf1f72f4b0c9b247ce6f1399429",
+        "moduleMatchesNative": true,
+        "producerModule": "src/sic/paired-channels.ts",
+        "producerBlobSha": "edac68a86411120b3344c05b550c96addcdc1a7b",
+        "nativeProducerBlobSha": "edac68a86411120b3344c05b550c96addcdc1a7b",
+        "producerMatchesNative": true,
+        "nativeRunId": 48481924547,
+        "nativeArtifactId": 16369628862,
+        "provenanceCheck": "git_blob_identity_against_last_native"
+      }
     },
     {
       "game": "TRIA",
@@ -2056,12 +2384,27 @@
           "gesture": 32,
           "action": 119
         }
-      ]
+      ],
+      "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
+      "ownModuleProvenance": {
+        "moduleBlobSha": "b4b227072ce49b905a3e1ba4180679d3e56b0c53",
+        "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+        "nativeSourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+        "nativeModuleBlobSha": "b4b227072ce49b905a3e1ba4180679d3e56b0c53",
+        "moduleMatchesNative": true,
+        "producerModule": "src/sic/observed-actuator-arrangement.ts",
+        "producerBlobSha": "057ffd761c8b99ce04f8fe776d35bdd673dd3396",
+        "nativeProducerBlobSha": "057ffd761c8b99ce04f8fe776d35bdd673dd3396",
+        "producerMatchesNative": true,
+        "nativeRunId": 48485082391,
+        "nativeArtifactId": 16372366772,
+        "provenanceCheck": "git_blob_identity_against_last_native"
+      }
     },
     {
       "game": "VC33",
-      "sourceSha": "db10012306fd4073935c873605ff823b8c02942f",
-      "nativeRunId": 48486866050,
+      "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+      "nativeRunId": 48494141710,
       "nativeLevels": 7,
       "nativeActions": 192,
       "levelActions": [
@@ -2074,25 +2417,29 @@
         49
       ],
       "scope": "Complete chronological review, plus source-bound identity checks and review of changed fields",
-      "latestFollowupPending": true,
-      "activeComposedScore": null,
-      "scoreSourceSha": null,
+      "latestFollowupPending": false,
+      "activeComposedScore": 3.9,
+      "scoreSourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
       "reviewedActions": 192,
       "reviewedActiveFields": 576,
       "historicalSampleIds": null,
       "fieldCandidates": {
-        "why": null,
-        "check": null,
+        "why": 192,
+        "check": 192,
         "activeObserved": 0,
-        "proposedObserved": null,
-        "proposedReviewed": 192
+        "proposedObserved": 192,
+        "proposedReviewed": 192,
+        "proposedFactuallyVerified": 192
       },
       "newWhiteAdmissionsActivated": 0,
-      "review": "vc33-9b66471f-field-review.json",
-      "proofSupplements": [],
+      "review": "vc33-8c8add9f-field-review.json",
+      "proofSupplements": [
+        "proof-recovery-final-followup-8c8add9f.json",
+        "vc33-8c8add9f-counter-review.json"
+      ],
       "nativeReceipt": {
         "code": "VC33",
-        "sourceSha": "db10012306fd4073935c873605ff823b8c02942f",
+        "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
         "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
         "checks": {
           "source": true,
@@ -2121,10 +2468,10 @@
         "futureEvidence": 0,
         "foreignEvidence": 0,
         "untraceableEvidence": 0,
-        "sourceTreeFingerprint": "f6df1658c615e4f3f08efd9bebdf01871a9b923112b216adee91723fdaa49536",
+        "sourceTreeFingerprint": "03ee7785433e1cba570f64c8e05a2eeb2caeeaefc4549c870a590a82eea1900d",
         "trace": "e12ebb632fd8ac8edf61338c721aa5cf37f52f4b9fdbbf0cd4ec7f82d90518e9",
         "verified": true,
-        "runId": 48486866050
+        "runId": 48494141710
       },
       "playgroundActions": [
         {
@@ -2192,7 +2539,35 @@
           "gesture": 49,
           "action": 192
         }
-      ]
+      ],
+      "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
+      "ownModuleProvenance": {
+        "moduleBlobSha": "12fecc0896a67429ee288ea479360d94b6c5cf2c",
+        "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+        "nativeSourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+        "nativeModuleBlobSha": "12fecc0896a67429ee288ea479360d94b6c5cf2c",
+        "moduleMatchesNative": true,
+        "producerModule": "src/sic/band-alignment.ts",
+        "producerBlobSha": "62bd39f6675fd3b7975dd5dfbd737b9d23469cb9",
+        "nativeProducerBlobSha": "62bd39f6675fd3b7975dd5dfbd737b9d23469cb9",
+        "producerMatchesNative": true,
+        "nativeRunId": 48494141710,
+        "nativeArtifactId": 16377020557,
+        "provenanceCheck": "git_blob_identity_against_last_native"
+      },
+      "editorialHolds": {
+        "why": 0,
+        "check": 0,
+        "activeObserved": 192,
+        "proposedObserved": 0,
+        "reason": "Current Observed remains generic; own measured candidates need common rendering, first-publication handling and field admission."
+      },
+      "ownReturnPublication": {
+        "immediate": 54,
+        "deferred": 138,
+        "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+        "policy": "Delayed rows keep the original action and first later publication; do not admit before publication."
+      }
     },
     {
       "game": "VOIS",
@@ -2311,7 +2686,36 @@
           "gesture": 71,
           "action": 196
         }
-      ]
+      ],
+      "scoreStatus": "Score of currently composed fields at this source; own return proposals are excluded until common rendering and admission.",
+      "ownModuleProvenance": {
+        "moduleBlobSha": "e78d8264522aacc1290fa1f2dd1971ef2c643cf3",
+        "sourceInspectionSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+        "nativeSourceSha": "db10012306fd4073935c873605ff823b8c02942f",
+        "nativeModuleBlobSha": "e78d8264522aacc1290fa1f2dd1971ef2c643cf3",
+        "moduleMatchesNative": true,
+        "producerModule": "src/sic/population-placement.ts",
+        "producerBlobSha": "6a804f7763231881a3374c1d404122b9ec9386c2",
+        "nativeProducerBlobSha": "6a804f7763231881a3374c1d404122b9ec9386c2",
+        "producerMatchesNative": true,
+        "nativeRunId": 48486866050,
+        "nativeArtifactId": 16373074394,
+        "provenanceCheck": "git_blob_identity_against_last_native"
+      }
     }
-  ]
+  ],
+  "moduleProvenance": {
+    "path": "own-return-module-provenance-d135edab.json",
+    "comparedHeadSha": "d135edab06d1ab8dd554ce1e62c2a6bd889f18a5",
+    "games": 14,
+    "comparisons": 28,
+    "matchesLastNative": 28,
+    "differencesSinceLastNative": 0,
+    "staleRegistryReturnBlobGames": [
+      "VALV",
+      "VC33",
+      "VOIS"
+    ],
+    "proposedRegistryMetadataUpdates": 14
+  }
 }

@@ -1,11 +1,8 @@
 {
   "schema": "sic.lot5-playground-actions.v1",
   "branch": "codex/sic-clarity-lot-5",
-  "pendingFollowup": [
-    "VALV",
-    "VC33"
-  ],
-  "interpretation": "A is the action sequence in the native receipt; g is the action count inside its level. Recovery events remain separate.",
+  "status": "Source-bound guide for completed own reviews and common handoffs",
+  "policy": "Replay each stated source from L1; g is level-local command; A is receipt action. New white admissions remain a separate shared integration step.",
   "games": [
     {
       "game": "MOTO",
@@ -58,13 +55,12 @@
       ],
       "question": "Pièce sélectionnée, plots préservés, trajet du véhicule et dernier placement.",
       "review": "moto-b60b274e-field-review.json",
-      "scope": "Full chronological baseline review plus independently checked final source deltas.",
-      "pendingFollowup": false
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
     },
     {
       "game": "VALV",
-      "sourceSha": "b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36",
-      "runId": 48471166084,
+      "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+      "runId": 48494141710,
       "levelActions": [
         10,
         8,
@@ -106,6 +102,11 @@
         },
         {
           "level": 1,
+          "gesture": 9,
+          "action": 9
+        },
+        {
+          "level": 1,
           "gesture": 10,
           "action": 10
         },
@@ -131,6 +132,11 @@
         },
         {
           "level": 3,
+          "gesture": 3,
+          "action": 21
+        },
+        {
+          "level": 3,
           "gesture": 7,
           "action": 25
         },
@@ -138,6 +144,11 @@
           "level": 3,
           "gesture": 8,
           "action": 26
+        },
+        {
+          "level": 5,
+          "gesture": 4,
+          "action": 33
         },
         {
           "level": 5,
@@ -151,6 +162,21 @@
         },
         {
           "level": 6,
+          "gesture": 2,
+          "action": 44
+        },
+        {
+          "level": 6,
+          "gesture": 4,
+          "action": 46
+        },
+        {
+          "level": 6,
+          "gesture": 6,
+          "action": 48
+        },
+        {
+          "level": 6,
           "gesture": 14,
           "action": 56
         },
@@ -160,10 +186,9 @@
           "action": 57
         }
       ],
-      "question": "Séparer l'essai d'isolement, l'amorçage du relais, la charge du stockage et le gain réel des récepteurs.",
-      "review": "valv-b60-review.json",
-      "scope": "Full chronological baseline review plus independently checked final source deltas.",
-      "pendingFollowup": true
+      "question": "Relier chaque répétition au retour précédent ; distinguer amorçage, charge, réception et essai de libération ; vérifier les contrôleurs protégés.",
+      "review": "valv-8c8add9f-field-review.json",
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
     },
     {
       "game": "GLOB",
@@ -226,8 +251,7 @@
       ],
       "question": "Forme d'instruction distincte du surlignage ; origine choisie ; relecture commune A74–75 ; composition finale.",
       "review": "glob-7f8293b2-field-review.json",
-      "scope": "Full chronological baseline review plus independently checked final source deltas.",
-      "pendingFollowup": false
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
     },
     {
       "game": "CASC",
@@ -325,8 +349,7 @@
       ],
       "question": "Prendre le contrôle de cette pièce pour dévoiler une connexion, combler un trou ou préparer une jonction ; vérifier la sélection obtenue.",
       "review": "casc-2d56-review.json",
-      "scope": "Full chronological baseline review plus independently checked final source deltas.",
-      "pendingFollowup": false
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
     },
     {
       "game": "DICO",
@@ -359,8 +382,7 @@
       ],
       "question": "Relier l'ensemble visible retiré aux candidats éliminés ; séparer apparition de la fin et plein effet.",
       "review": "dico-review.md",
-      "scope": "Historical F receipt; sampled/common-case review, not a new full native review.",
-      "pendingFollowup": false
+      "scope": "Historical F receipt; sampled/common-case review, not a new full native review."
     },
     {
       "game": "GMAP",
@@ -458,8 +480,7 @@
       ],
       "question": "Acquis conservés et fragment de carte ajouté ; à A66, une connexion mesurée et neuf possibles, puis décision A67.",
       "review": "gmap-db100123-field-review.json",
-      "scope": "Full chronological baseline review plus independently checked final source deltas.",
-      "pendingFollowup": false
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
     },
     {
       "game": "GRAV",
@@ -542,8 +563,7 @@
       ],
       "question": "La pièce jaune libère le couloir de la bleue ; garder les contacts acquis. Le retour A66 est publié à A70.",
       "review": "grav-599f4c67-field-review.json",
-      "scope": "Full chronological baseline review plus independently checked final source deltas.",
-      "pendingFollowup": false
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
     },
     {
       "game": "KATA",
@@ -626,8 +646,7 @@
       ],
       "question": "Bonne position de test, rotation attendue et reflet encore compatible ; incertitude conservée à A45–46 et A75.",
       "review": "kata-2d56bdb4-field-review.json",
-      "scope": "Full chronological baseline review plus independently checked final source deltas.",
-      "pendingFollowup": false
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
     },
     {
       "game": "LS20",
@@ -666,8 +685,7 @@
       ],
       "question": "Rotation acquise en L1 ; arrivée immédiate (9,35), station future (54,35), réserve 15→14 et recharge préparée.",
       "review": "ls20-common-integration-cases.json",
-      "scope": "Historical F receipt; sampled/common-case review, not a new full native review.",
-      "pendingFollowup": false
+      "scope": "Historical F receipt; sampled/common-case review, not a new full native review."
     },
     {
       "game": "ONDE",
@@ -715,8 +733,7 @@
       ],
       "question": "Déplacement partagé, sélection seule, écart temporairement accru et condition d'inversion avant les trois jauges prédites.",
       "review": "onde-72ce3f1f-field-review.json",
-      "scope": "Full chronological baseline review plus independently checked final source deltas.",
-      "pendingFollowup": false
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
     },
     {
       "game": "REWI",
@@ -744,8 +761,7 @@
       ],
       "question": "La fenêtre concordante autorise la sélection ; elle ne vaut pas encore confirmation officielle de fin.",
       "review": "series-onde-rewi-rswp-review.json",
-      "scope": "Historical F receipt; sampled/common-case review, not a new full native review.",
-      "pendingFollowup": false
+      "scope": "Historical F receipt; sampled/common-case review, not a new full native review."
     },
     {
       "game": "RSWP",
@@ -773,8 +789,7 @@
       ],
       "question": "Nommer les trois activités, matériaux et salles ; à la fin, vérifier ready/cooling sur la même image.",
       "review": "series-onde-rewi-rswp-review.json",
-      "scope": "Historical F receipt; sampled/common-case review, not a new full native review.",
-      "pendingFollowup": false
+      "scope": "Historical F receipt; sampled/common-case review, not a new full native review."
     },
     {
       "game": "SS06",
@@ -819,8 +834,7 @@
       ],
       "question": "Plan, sélection, puis Space : A104 ne s'attribue pas le déplacement de l'action suivante.",
       "review": "ss-common-cases.json",
-      "scope": "Historical F receipt; sampled/common-case review, not a new full native review.",
-      "pendingFollowup": false
+      "scope": "Historical F receipt; sampled/common-case review, not a new full native review."
     },
     {
       "game": "SS08",
@@ -870,8 +884,7 @@
       ],
       "question": "Sélection avant départ de l'appui ; préserver l'acteur déjà placé ; vérifier l'occupation simultanée à la fin.",
       "review": "ss-common-cases.json",
-      "scope": "Historical F receipt; sampled/common-case review, not a new full native review.",
-      "pendingFollowup": false
+      "scope": "Historical F receipt; sampled/common-case review, not a new full native review."
     },
     {
       "game": "SS09",
@@ -921,8 +934,7 @@
       ],
       "question": "Sélection avant effet du relais ; lois acquises conservées aux reprises ; destinations dans une même image finale.",
       "review": "ss-common-cases.json",
-      "scope": "Historical F receipt; sampled/common-case review, not a new full native review.",
-      "pendingFollowup": false
+      "scope": "Historical F receipt; sampled/common-case review, not a new full native review."
     },
     {
       "game": "TEQU",
@@ -1015,8 +1027,7 @@
       ],
       "question": "Couverture horizontale, couleur effectivement déposée, combinaison et deux appuis du modèle ; effet final A8 non confirmé visuellement.",
       "review": "tequ-8c289c99-field-review.json",
-      "scope": "Full chronological baseline review plus independently checked final source deltas.",
-      "pendingFollowup": false
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
     },
     {
       "game": "TR87",
@@ -1079,8 +1090,7 @@
       ],
       "question": "Modifier un symbole correct pour apprendre son cycle ; dériver la cible des règles ; séparer préparation immédiate et test ultérieur.",
       "review": "tr87-8c289c99-field-review.json",
-      "scope": "Full chronological baseline review plus independently checked final source deltas.",
-      "pendingFollowup": false
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
     },
     {
       "game": "TRCP",
@@ -1133,8 +1143,7 @@
       ],
       "question": "Activation utile au circuit suivant, sorties remplies et frame gagnante ; collision des noms de couleur A143.",
       "review": "trcp-8c289c99-field-review.json",
-      "scope": "Full chronological baseline review plus independently checked final source deltas.",
-      "pendingFollowup": false
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
     },
     {
       "game": "TRIA",
@@ -1227,13 +1236,12 @@
       ],
       "question": "Sélection et indicateur de commande distincts ; premier départage réel ; nouveau plan A110→111 depuis les positions retournées.",
       "review": "tria-72ce3f1f-field-review.json",
-      "scope": "Full chronological baseline review plus independently checked final source deltas.",
-      "pendingFollowup": false
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
     },
     {
       "game": "VC33",
-      "sourceSha": "db10012306fd4073935c873605ff823b8c02942f",
-      "runId": 48486866050,
+      "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+      "runId": 48494141710,
       "levelActions": [
         5,
         9,
@@ -1311,9 +1319,8 @@
         }
       ],
       "question": "Seuil temporaire et cible finale ; approvisionner avant retrait ; refus limité au transfert dans cette disposition ; alignement final.",
-      "review": "vc33-9b66471f-field-review.json",
-      "scope": "Full chronological baseline review plus independently checked final source deltas.",
-      "pendingFollowup": true
+      "review": "vc33-8c8add9f-field-review.json",
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
     },
     {
       "game": "VOIS",
@@ -1381,8 +1388,7 @@
       ],
       "question": "Pièce mobile et nouvelle couleur ; voisins affectés, références et auxiliaires séparés ; cadrage et frame terminale.",
       "review": "vois-db100123-field-review.json",
-      "scope": "Full chronological baseline review plus independently checked final source deltas.",
-      "pendingFollowup": false
+      "scope": "Full chronological baseline review plus independently checked final source deltas."
     }
   ]
 }

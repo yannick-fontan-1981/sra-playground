@@ -1,0 +1,2766 @@
+{
+  "schema": "sic.lot5-independent-targeted-review.v1",
+  "date": "2026-12-10",
+  "game": "VC33",
+  "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+  "baselineSha": "db10012306fd4073935c873605ff823b8c02942f",
+  "reviewer": "inventory_remaining",
+  "scope": {
+    "semanticActions": [
+      46,
+      98,
+      99,
+      100,
+      101,
+      178
+    ],
+    "semanticFields": 18,
+    "wholeRouteIdentityActions": 192,
+    "globalScore": null,
+    "globalScoreChanged": false,
+    "commonRendererChanged": false,
+    "whiteFieldsPublished": 0
+  },
+  "verdict": "Favorable for these six actions: targeted causal gaps corrected, legacy useful details retained, no route/proof regression. Current Observed retains inherited orange. This is not a new whole-game review or rating.",
+  "validation": {
+    "run": 48494141710,
+    "job": 148972083739,
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48494141710/job/148972083739",
+    "typecheck": "passed in CI",
+    "tests": {
+      "total": 31,
+      "passed": 31,
+      "failed": 0
+    },
+    "receipt": {
+      "code": "VC33",
+      "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+      "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "checks": {
+        "source": true,
+        "cleanSource": true,
+        "fromL1": true,
+        "completed": true,
+        "actions": true,
+        "publicEffects": true,
+        "levelPrefixes": true,
+        "budgets": true,
+        "auditComplete": true
+      },
+      "levels": 7,
+      "actions": 192,
+      "levelActions": [
+        5,
+        9,
+        23,
+        21,
+        65,
+        20,
+        49
+      ],
+      "missingWhy": 0,
+      "invalidChoice": 0,
+      "futureEvidence": 0,
+      "foreignEvidence": 0,
+      "untraceableEvidence": 0,
+      "sourceTreeFingerprint": "03ee7785433e1cba570f64c8e05a2eeb2caeeaefc4549c870a590a82eea1900d",
+      "trace": "e12ebb632fd8ac8edf61338c721aa5cf37f52f4b9fdbbf0cd4ec7f82d90518e9",
+      "verified": true
+    },
+    "rawProofComparison": {
+      "game": "VC33",
+      "oldSource": "db10012306fd4073935c873605ff823b8c02942f",
+      "newSource": "8c8add9f485006b1a4569ab78b6042096802424a",
+      "actions": 192,
+      "rawHashesVerified": 384,
+      "changes": {
+        "proofBeforeAfter": [],
+        "publicFramesPalette": [],
+        "command": [],
+        "proofMetadata": []
+      }
+    },
+    "independentRowComparison": {
+      "beforeCount": 192,
+      "afterCount": 192,
+      "actionsOrdered": true,
+      "changes": {
+        "command": [],
+        "level": [],
+        "family": [],
+        "criterion": [],
+        "refs": [],
+        "proof": [],
+        "legacy": [],
+        "why": [
+          9,
+          11,
+          13,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32,
+          34,
+          36,
+          38,
+          39,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          49,
+          51,
+          53,
+          55,
+          57,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          71,
+          72,
+          73,
+          74,
+          75,
+          77,
+          78,
+          79,
+          80,
+          82,
+          83,
+          84,
+          85,
+          99,
+          101,
+          102,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          115,
+          124,
+          125,
+          126,
+          127,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180
+        ],
+        "check": [],
+        "currentObserved": [],
+        "proposedObserved": [],
+        "observationFacts": [
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          69,
+          70,
+          75,
+          76,
+          80,
+          81,
+          85,
+          86,
+          113,
+          114,
+          127,
+          128,
+          136,
+          137,
+          154,
+          155,
+          166,
+          167,
+          180,
+          181,
+          182
+        ],
+        "choiceFacts": [
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182
+        ],
+        "choiceFactsExceptFinalTargets": [],
+        "observationFactsExceptFinalTargets": [],
+        "deferredText": [],
+        "deferredFactsExceptFinalTargets": [],
+        "deferredPublication": [],
+        "deferredFacts": [
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          71,
+          72,
+          73,
+          74,
+          77,
+          78,
+          79,
+          82,
+          83,
+          84,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          124,
+          125,
+          126,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179
+        ]
+      },
+      "metadataOnlyFinalTargets": true
+    },
+    "localExecution": false
+  },
+  "artifact": {
+    "id": 16377020557,
+    "bytes": 16119776,
+    "sha256": "4fedd78cd9066913f5fcf175ce9c64c0f69ddc43fa4cf38782f1e6799f5ee4a7",
+    "url": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48494141710/artifacts/16377020557"
+  },
+  "sourceReview": {
+    "mode": "Read-only source review completed before CI; native qualification now supplied by this document",
+    "base": "db10012306fd4073935c873605ff823b8c02942f",
+    "blobs": {
+      "main": "62bd39f6675fd3b7975dd5dfbd737b9d23469cb9",
+      "clarity": "12fecc0896a67429ee288ea479360d94b6c5cf2c",
+      "tests": "f838e5c623d4db2573c073296016b5b09c2ffd1e"
+    },
+    "confirmed": [
+      "finalTargets maps end.carried/end.quantities from the already selected goal-reaching plan; no second search, selection mutation, memory mutation or new acquisition.",
+      "A46 reuses followingUse.before[2]=15 and after[2]=18; future transfer remains conditional.",
+      "A178 describes 28→26 toward final10 and8→10 toward final18; temporary passage30 remains explicit.",
+      "A99/A101 text excludes the failed transfer in its earlier arrangement; passageKey binds both quantities/carried and command, never bans a whole position."
+    ],
+    "localExecution": false
+  },
+  "visual": {
+    "files": [
+      {
+        "path": "lot5-artifacts/review-images/vc33-followup-part1.png",
+        "filename": "vc33-followup-part1.png",
+        "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+        "game": "VC33",
+        "actions": [
+          26,
+          38,
+          40,
+          46,
+          98,
+          105
+        ],
+        "sha256": "6ff3d7e38a5619545099419b5540544b75201b9b3561df5c36b2906fecef450d",
+        "bytes": 39578,
+        "parts": 3
+      },
+      {
+        "path": "lot5-artifacts/review-images/vc33-followup-part2.png",
+        "filename": "vc33-followup-part2.png",
+        "sourceSha": "8c8add9f485006b1a4569ab78b6042096802424a",
+        "game": "VC33",
+        "actions": [
+          99,
+          101,
+          114,
+          178,
+          192
+        ],
+        "sha256": "dd90c2c11f2a798b3932b214d31ef0429b62aa14498c1fa461c57d9e7c3aa00d",
+        "bytes": 39355,
+        "parts": 3
+      }
+    ],
+    "reconstruction": "All base64 parts in LOT5_PROOF_IMAGE_DATA joined in part order; decoded lengths match metadata; both sheets displayed and inspected.",
+    "semanticPanels": [
+      46,
+      98,
+      99,
+      101,
+      178
+    ],
+    "action100": "No dedicated panel; equality of before/after frame hash and neighboring depicted frames plus measured facts reviewed.",
+    "wholeGameRasterReread": false
+  },
+  "structuralCoverage": {
+    "numerator": 45,
+    "denominator": 45,
+    "variants": 33,
+    "meaning": "Structural presence only; not a semantic score or white admission."
+  },
+  "targeted": [
+    {
+      "action": 46,
+      "level": 4,
+      "levelAction": 9,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 52,
+          "y": 62
+        }
+      },
+      "channels": {
+        "Why": {
+          "verdict": "eligible_on_reviewed_scope",
+          "current": "The material should transfer from the compartment at pixel (61, 32) to the compartment at pixel (50, 32) over 3 pixels. The filled length of the compartment at pixel (50, 32) should change from 0 pixels to 3 pixels. The filled length of the compartment at pixel (61, 32) should change from 18 pixels to 15 pixels. The current transfer supplies the compartment at pixel (50, 32) so SIC prepares the later transfer after 1 command. The material should transfer from the compartment at pixel (50, 32) to the compartment at pixel (36, 32) over 3 pixels. The later transfer should change the filled length of the compartment at pixel (36, 32) from 15 pixels to 18 pixels. The passage at pixel (29, 40) requires 18 filled pixels in the compartment at pixel (21, 32). The passage at pixel (29, 40) requires 18 filled pixels in the compartment at pixel (36, 32). The dark gray mark should move from the compartment at pixel (21, 32) to the compartment at pixel (36, 32) when SIC uses the passage at pixel (29, 40). The search found the shortest route over 13 commands to align 1 mark with the fixed references.",
+          "previousComposed": "The material should transfer from the compartment at pixel (61, 32) to the compartment at pixel (50, 32) over 3 pixels. The filled length of the compartment at pixel (50, 32) should change from 0 pixels to 3 pixels. The filled length of the compartment at pixel (61, 32) should change from 18 pixels to 15 pixels. The current transfer supplies the compartment at pixel (50, 32) so SIC prepares the later transfer after 1 command. The material should transfer from the compartment at pixel (50, 32) to the compartment at pixel (36, 32) over 3 pixels. The passage at pixel (29, 40) requires 18 filled pixels in the compartment at pixel (21, 32). The passage at pixel (29, 40) requires 18 filled pixels in the compartment at pixel (36, 32). SIC uses the passage at pixel (29, 40) when the dark gray mark should move from the compartment at pixel (21, 32) to the compartment at pixel (36, 32). The search found the shortest route over 13 commands to align 1 mark with the fixed references.",
+          "inherited": "This puts fill in compartment 4, where the route draws from it on the next move. That later transfer takes compartment 3 from 15 to 18 pixels of fill, reaching the 18 the passage needs. The route has 12 more moves after this transfer.",
+          "reason": "The later donor/recipient link missing from composed db100 is explicit: the supplied compartment at (50,32) can next send 3 pixels to (36,32), taking it 15→18 as required by the passage. followingUse was already retained before the action. The legacy 12 further commands equals routeLength13 including the current command."
+        },
+        "Check": {
+          "verdict": "eligible_unchanged_on_reviewed_scope",
+          "current": "Check whether the material transfers from the compartment at pixel (61, 32) to the compartment at pixel (50, 32) over 3 pixels. Check whether the moving marks follow the changed fill. Compare the moving marks with the fixed references. Check that the moving marks stay in the compartment at pixel (21, 32).",
+          "previousComposed": "Check whether the material transfers from the compartment at pixel (61, 32) to the compartment at pixel (50, 32) over 3 pixels. Check whether the moving marks follow the changed fill. Compare the moving marks with the fixed references. Check that the moving marks stay in the compartment at pixel (21, 32).",
+          "inherited": "Check for a transfer of 3 pixels of filled length from compartment 5 to compartment 4, counted from the left and compare the positions of the markers above the fill.",
+          "reason": "Same located source→recipient, amount3 and preserved marker compartment as db100. No useful legacy measurement lost."
+        },
+        "Observed": {
+          "verdict": "keep_inherited_orange_pending_common_integration",
+          "current": "32 pixels changed.",
+          "inherited": "The filled lengths show a transfer of 3 pixels of filled length from compartment 5 to compartment 4, counted from the left.",
+          "candidate": "The material transferred from the compartment at pixel (61, 32) to the compartment at pixel (50, 32) over 3 pixels. The filled length of the compartment at pixel (50, 32) changed from 0 pixels to 3 pixels. The filled length of the compartment at pixel (61, 32) changed from 18 pixels to 15 pixels. 1 of 1 marks stayed in the same positions. The return matched the prediction so SIC can continue the planned route.",
+          "candidateTiming": {
+            "kind": "immediate"
+          },
+          "candidateVerdict": "eligible_candidate_only",
+          "reason": "Candidate measures the immediate0→3 and18→15 transfer with marker position preserved, then authorizes the retained route. Current composed text only says32 pixels changed; inherited remains required."
+        }
+      },
+      "choiceFacts": {
+        "kind": "transfer",
+        "known": true,
+        "area": "compartment",
+        "axis": 1,
+        "control": [
+          52,
+          62
+        ],
+        "centers": [
+          [
+            5,
+            31
+          ],
+          [
+            20,
+            31
+          ],
+          [
+            35,
+            31
+          ],
+          [
+            49,
+            31
+          ],
+          [
+            60,
+            31
+          ]
+        ],
+        "connected": [
+          3,
+          4
+        ],
+        "before": [
+          0,
+          18,
+          15,
+          0,
+          18
+        ],
+        "projected": [
+          0,
+          18,
+          15,
+          3,
+          15
+        ],
+        "targets": [
+          {
+            "band": 1,
+            "amount": 18
+          },
+          {
+            "band": 2,
+            "amount": 18
+          }
+        ],
+        "routeLength": 13,
+        "targetPurpose": "passage",
+        "finalTargets": [
+          {
+            "band": 2,
+            "amount": 33
+          }
+        ],
+        "passageGoal": {
+          "control": [
+            28,
+            39
+          ],
+          "before": [
+            1
+          ],
+          "after": [
+            2
+          ]
+        },
+        "markerInks": [
+          4
+        ],
+        "followingUse": {
+          "afterCommands": 1,
+          "before": [
+            0,
+            18,
+            15,
+            3,
+            15
+          ],
+          "after": [
+            0,
+            18,
+            18,
+            0,
+            15
+          ]
+        },
+        "carried": [
+          1
+        ],
+        "projectedCarried": [
+          1
+        ],
+        "measuredLimits": [],
+        "markerCount": 1
+      },
+      "immediateFacts": {
+        "schema": "sic.band-alignment.return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:7f61a54c477f152e",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:47:frame:fc9d5faf2b9a3d07",
+        "intent": {
+          "kind": "transfer",
+          "known": true,
+          "area": "compartment",
+          "axis": 1,
+          "control": [
+            52,
+            62
+          ],
+          "centers": [
+            [
+              5,
+              31
+            ],
+            [
+              20,
+              31
+            ],
+            [
+              35,
+              31
+            ],
+            [
+              49,
+              31
+            ],
+            [
+              60,
+              31
+            ]
+          ],
+          "connected": [
+            3,
+            4
+          ],
+          "before": [
+            0,
+            18,
+            15,
+            0,
+            18
+          ],
+          "projected": [
+            0,
+            18,
+            15,
+            3,
+            15
+          ],
+          "targets": [
+            {
+              "band": 1,
+              "amount": 18
+            },
+            {
+              "band": 2,
+              "amount": 18
+            }
+          ],
+          "routeLength": 13,
+          "targetPurpose": "passage",
+          "finalTargets": [
+            {
+              "band": 2,
+              "amount": 33
+            }
+          ],
+          "passageGoal": {
+            "control": [
+              28,
+              39
+            ],
+            "before": [
+              1
+            ],
+            "after": [
+              2
+            ]
+          },
+          "markerInks": [
+            4
+          ],
+          "followingUse": {
+            "afterCommands": 1,
+            "before": [
+              0,
+              18,
+              15,
+              3,
+              15
+            ],
+            "after": [
+              0,
+              18,
+              18,
+              0,
+              15
+            ]
+          },
+          "carried": [
+            1
+          ],
+          "projectedCarried": [
+            1
+          ],
+          "measuredLimits": [],
+          "markerCount": 1
+        },
+        "before": {
+          "quantities": [
+            0,
+            18,
+            15,
+            0,
+            18
+          ],
+          "markers": [
+            {
+              "ink": 4,
+              "band": 1,
+              "at": [
+                20,
+                42
+              ],
+              "reference": [
+                43,
+                29
+              ],
+              "visible": true,
+              "referenceVisible": true,
+              "aligned": false
+            }
+          ]
+        },
+        "after": {
+          "quantities": [
+            0,
+            18,
+            15,
+            3,
+            15
+          ],
+          "markers": [
+            {
+              "ink": 4,
+              "band": 1,
+              "at": [
+                20,
+                42
+              ],
+              "reference": [
+                43,
+                29
+              ],
+              "visible": true,
+              "referenceVisible": true,
+              "aligned": false
+            }
+          ]
+        }
+      },
+      "proof": {
+        "label": "Observed comparison",
+        "caption": "Compare the tracked sites",
+        "beforeLabel": "Before the tested action",
+        "afterLabel": "Animation frame 1 from the tested action",
+        "focus": [
+          {
+            "label": "Compartment 1 fill",
+            "box": [
+              0,
+              0,
+              11,
+              63
+            ]
+          },
+          {
+            "label": "Compartment 2 fill",
+            "box": [
+              15,
+              0,
+              26,
+              63
+            ]
+          },
+          {
+            "label": "Compartment 3 fill",
+            "box": [
+              30,
+              0,
+              41,
+              63
+            ]
+          },
+          {
+            "label": "Compartment 4 fill",
+            "box": [
+              45,
+              0,
+              53,
+              63
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:7f61a54c477f152e",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:47:frame:fc9d5faf2b9a3d07",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:7f61a54c477f152e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:42:frame:773912bcc19a082f",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:43:frame:afca488e656044e2",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:44:frame:0e68b87cdd8eb569",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:45:frame:987748bc8b0ee170"
+        ],
+        "file": "lot5-artifacts/series-final-followup.jsonl.audit.jsonl",
+        "offset": 13102519,
+        "bytes": 366977,
+        "sha256": "676bc81e1e367b783410ac5c7ca34b0361f2db096c919c6a9fb117abc03f29cd"
+      },
+      "deferred": null,
+      "visual": "Panel A46: the second-right compartment gains fill, the rightmost compartment loses it, and the mark remains in its current compartment. Native crop includes both sites."
+    },
+    {
+      "action": 98,
+      "level": 5,
+      "levelAction": 40,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 62,
+          "y": 47
+        }
+      },
+      "channels": {
+        "Why": {
+          "verdict": "eligible_on_reviewed_scope",
+          "current": "The return of action 97 supported the prediction. The material should transfer from the compartment at pixel (32, 58) to the compartment at pixel (32, 42) over 3 pixels. The filled length of the compartment at pixel (32, 42) should change from 39 pixels to 42 pixels. The filled length of the compartment at pixel (32, 58) should change from 12 pixels to 9 pixels. The reference of the compartment at pixel (32, 7) requires 42 filled pixels to preserve the alignment. The reference of the compartment at pixel (32, 42) requires 48 filled pixels. The search found the shortest route over 3 commands to align 2 marks with the fixed references.",
+          "previousComposed": "The return of action 97 supported the prediction. The material should transfer from the compartment at pixel (32, 58) to the compartment at pixel (32, 42) over 3 pixels. The filled length of the compartment at pixel (32, 42) should change from 39 pixels to 42 pixels. The filled length of the compartment at pixel (32, 58) should change from 12 pixels to 9 pixels. The reference of the compartment at pixel (32, 7) requires 42 filled pixels to preserve the alignment. The reference of the compartment at pixel (32, 42) requires 48 filled pixels. The search found the shortest route over 3 commands to align 2 marks with the fixed references.",
+          "inherited": "This transfer takes compartment 3 from 39 to 42 pixels of fill, closer to the 48 needed to match the reference height. The route has 2 more moves after this transfer.",
+          "reason": "Unchanged: the attempted39→42 toward48 and preserved42 in the first compartment remain explicit; no success is asserted before the return. Legacy2 further commands equals routeLength3."
+        },
+        "Check": {
+          "verdict": "eligible_unchanged_on_reviewed_scope",
+          "current": "Check whether the material transfers from the compartment at pixel (32, 58) to the compartment at pixel (32, 42) over 3 pixels. Check whether the moving marks follow the changed fill. Compare the moving marks with the fixed references. Check that the moving marks stay in the compartment at pixel (32, 7) and the compartment at pixel (32, 42).",
+          "previousComposed": "Check whether the material transfers from the compartment at pixel (32, 58) to the compartment at pixel (32, 42) over 3 pixels. Check whether the moving marks follow the changed fill. Compare the moving marks with the fixed references. Check that the moving marks stay in the compartment at pixel (32, 7) and the compartment at pixel (32, 42).",
+          "inherited": "Check for a transfer of 3 pixels of filled length from compartment 4 to compartment 3, counted from the top and compare the positions of the markers above the fill.",
+          "reason": "Unchanged located3 pixel transfer and marker checks. The failure is left to Observed."
+        },
+        "Observed": {
+          "verdict": "keep_inherited_orange_pending_common_integration",
+          "current": "1 pixel changed.",
+          "inherited": "The measured fill lengths stayed the same, and each marker stayed in its compartment.",
+          "candidate": "The filled lengths stayed unchanged. Both marks stayed in the same positions. The return did not support the prediction so SIC must verify the route.",
+          "candidateTiming": {
+            "kind": "immediate"
+          },
+          "candidateVerdict": "eligible_candidate_only",
+          "reason": "Candidate correctly reports unchanged filled lengths and both marker positions, refutes the prediction and requires route verification. The1 pixel board change is not mistaken for a transfer."
+        }
+      },
+      "choiceFacts": {
+        "kind": "transfer",
+        "known": true,
+        "area": "compartment",
+        "axis": 0,
+        "control": [
+          62,
+          47
+        ],
+        "centers": [
+          [
+            31,
+            6
+          ],
+          [
+            31,
+            24
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            31,
+            57
+          ]
+        ],
+        "connected": [
+          2,
+          3
+        ],
+        "before": [
+          42,
+          0,
+          39,
+          12
+        ],
+        "projected": [
+          42,
+          0,
+          42,
+          9
+        ],
+        "targets": [
+          {
+            "band": 0,
+            "amount": 42
+          },
+          {
+            "band": 2,
+            "amount": 48
+          }
+        ],
+        "routeLength": 3,
+        "targetPurpose": "alignment",
+        "markerInks": [
+          4,
+          4
+        ],
+        "carried": [
+          0,
+          2
+        ],
+        "projectedCarried": [
+          0,
+          2
+        ],
+        "measuredLimits": [],
+        "markerCount": 2
+      },
+      "immediateFacts": {
+        "schema": "sic.band-alignment.return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:98:frame:27b5b07dda263169",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:99:frame:f025d416b2da1f7b",
+        "intent": {
+          "kind": "transfer",
+          "known": true,
+          "area": "compartment",
+          "axis": 0,
+          "control": [
+            62,
+            47
+          ],
+          "centers": [
+            [
+              31,
+              6
+            ],
+            [
+              31,
+              24
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              31,
+              57
+            ]
+          ],
+          "connected": [
+            2,
+            3
+          ],
+          "before": [
+            42,
+            0,
+            39,
+            12
+          ],
+          "projected": [
+            42,
+            0,
+            42,
+            9
+          ],
+          "targets": [
+            {
+              "band": 0,
+              "amount": 42
+            },
+            {
+              "band": 2,
+              "amount": 48
+            }
+          ],
+          "routeLength": 3,
+          "targetPurpose": "alignment",
+          "markerInks": [
+            4,
+            4
+          ],
+          "carried": [
+            0,
+            2
+          ],
+          "projectedCarried": [
+            0,
+            2
+          ],
+          "measuredLimits": [],
+          "markerCount": 2
+        },
+        "before": {
+          "quantities": [
+            42,
+            0,
+            39,
+            12
+          ],
+          "markers": [
+            {
+              "ink": 4,
+              "band": 0,
+              "at": [
+                18,
+                6
+              ],
+              "reference": [
+                20,
+                15
+              ],
+              "visible": true,
+              "referenceVisible": true,
+              "aligned": false
+            },
+            {
+              "ink": 4,
+              "band": 2,
+              "at": [
+                21,
+                41
+              ],
+              "reference": [
+                14,
+                50
+              ],
+              "visible": true,
+              "referenceVisible": true,
+              "aligned": false
+            }
+          ]
+        },
+        "after": {
+          "quantities": [
+            42,
+            0,
+            39,
+            12
+          ],
+          "markers": [
+            {
+              "ink": 4,
+              "band": 0,
+              "at": [
+                18,
+                6
+              ],
+              "reference": [
+                20,
+                15
+              ],
+              "visible": true,
+              "referenceVisible": true,
+              "aligned": false
+            },
+            {
+              "ink": 4,
+              "band": 2,
+              "at": [
+                21,
+                41
+              ],
+              "reference": [
+                14,
+                50
+              ],
+              "visible": true,
+              "referenceVisible": true,
+              "aligned": false
+            }
+          ]
+        }
+      },
+      "proof": {
+        "label": "Observed comparison",
+        "caption": "Compare the tracked sites",
+        "beforeLabel": "Before the tested action",
+        "afterLabel": "Animation frame 1 from the tested action",
+        "focus": [
+          {
+            "label": "Compartment 1 fill",
+            "box": [
+              0,
+              0,
+              63,
+              13
+            ]
+          },
+          {
+            "label": "Compartment 2 fill",
+            "box": [
+              0,
+              17,
+              63,
+              31
+            ]
+          },
+          {
+            "label": "Compartment 3 fill",
+            "box": [
+              0,
+              35,
+              63,
+              48
+            ]
+          },
+          {
+            "label": "Compartment 4 fill",
+            "box": [
+              0,
+              52,
+              63,
+              63
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:98:frame:27b5b07dda263169",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:99:frame:f025d416b2da1f7b",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:87:frame:b64cc2b455ea87ed",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:3b243ba853ab4222",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:48d80795a80c8b44",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:85:frame:a4d4ba3d6ea893bd",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:86:frame:e263f46d547aec9e"
+        ],
+        "file": "lot5-artifacts/series-final-followup.jsonl.audit.jsonl",
+        "offset": 36789652,
+        "bytes": 447950,
+        "sha256": "825d8becaa3699ed93d981a36ff60a8a6c378769ef891b8845f728aaf6ed243a"
+      },
+      "deferred": null,
+      "visual": "Panel A98: compartment fill endpoints and markers match before/after; the unrelated top-strip pixel does not support the planned transfer."
+    },
+    {
+      "action": 99,
+      "level": 5,
+      "levelAction": 41,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 62,
+          "y": 18
+        }
+      },
+      "channels": {
+        "Why": {
+          "verdict": "eligible_on_reviewed_scope",
+          "current": "Action 98 did not increase the filled length of the compartment at pixel (32, 42). The search excludes the refused transfer in the earlier arrangement. The material should transfer from the compartment at pixel (32, 7) to the compartment at pixel (32, 25) over 3 pixels. The filled length of the compartment at pixel (32, 7) should change from 42 pixels to 39 pixels. The filled length of the compartment at pixel (32, 25) should change from 0 pixels to 3 pixels. The current transfer supplies the compartment at pixel (32, 25) so SIC prepares the later transfer after 2 commands. The material should transfer from the compartment at pixel (32, 25) to the compartment at pixel (32, 7) over 3 pixels. The later transfer should change the filled length of the compartment at pixel (32, 7) from 39 pixels to 42 pixels. The reference of the compartment at pixel (32, 7) requires 42 filled pixels. The reference of the compartment at pixel (32, 42) requires 48 filled pixels. The search found the shortest route over 5 commands to align 2 marks with the fixed references.",
+          "previousComposed": "Action 98 did not increase the filled length of the compartment at pixel (32, 42). The search excludes the refused arrangement from the route. The material should transfer from the compartment at pixel (32, 7) to the compartment at pixel (32, 25) over 3 pixels. The filled length of the compartment at pixel (32, 7) should change from 42 pixels to 39 pixels. The filled length of the compartment at pixel (32, 25) should change from 0 pixels to 3 pixels. The current transfer supplies the compartment at pixel (32, 25) so SIC prepares the later transfer after 2 commands. The material should transfer from the compartment at pixel (32, 25) to the compartment at pixel (32, 7) over 3 pixels. The reference of the compartment at pixel (32, 7) requires 42 filled pixels. The reference of the compartment at pixel (32, 42) requires 48 filled pixels. The search found the shortest route over 5 commands to align 2 marks with the fixed references.",
+          "inherited": "This puts fill in compartment 2, where the route draws from it in 2 moves. That later transfer takes compartment 1 from 39 to 42 pixels of fill, reaching the 42 needed to match the reference height. The route has 4 more moves after this transfer.",
+          "reason": "Action98 refusal is scoped to its transfer in the earlier arrangement. The source does not exclude all visits to that arrangement. The added later transfer39→42 preserves the useful legacy continuation detail; current first-to-second transfer remains42→39 and0→3."
+        },
+        "Check": {
+          "verdict": "eligible_unchanged_on_reviewed_scope",
+          "current": "Check whether the material transfers from the compartment at pixel (32, 7) to the compartment at pixel (32, 25) over 3 pixels. Check whether the moving marks follow the changed fill. Compare the moving marks with the fixed references. Check that the moving marks stay in the compartment at pixel (32, 7) and the compartment at pixel (32, 42).",
+          "previousComposed": "Check whether the material transfers from the compartment at pixel (32, 7) to the compartment at pixel (32, 25) over 3 pixels. Check whether the moving marks follow the changed fill. Compare the moving marks with the fixed references. Check that the moving marks stay in the compartment at pixel (32, 7) and the compartment at pixel (32, 42).",
+          "inherited": "Check for a transfer of 3 pixels of filled length from compartment 1 to compartment 2, counted from the top and compare the positions of the markers above the fill.",
+          "reason": "Unchanged located3 pixel transfer and marker compartment checks."
+        },
+        "Observed": {
+          "verdict": "keep_inherited_orange_pending_common_integration",
+          "current": "92 pixels changed.",
+          "inherited": "The filled lengths show a transfer of 3 pixels of filled length from compartment 1 to compartment 2, counted from the top. One marker followed the changing fill level.",
+          "candidate": "The material transferred from the compartment at pixel (32, 7) to the compartment at pixel (32, 25) over 3 pixels. The filled length of the compartment at pixel (32, 7) changed from 42 pixels to 39 pixels. The compartment at pixel (32, 7) requires 42 filled pixels. The filled length of the compartment at pixel (32, 25) changed from 0 pixels to 3 pixels. The dark gray mark of the compartment at pixel (32, 7) moved from pixel (19, 7) to pixel (22, 7). The return matched the prediction so SIC can continue the planned route.",
+          "candidateTiming": {
+            "kind": "deferred",
+            "publishedAtAction": 100,
+            "phase": "sealed_prefix"
+          },
+          "candidateVerdict": "eligible_candidate_only",
+          "reason": "The measured result is deferred, published at A100, not an immediate result available in A99. It names42→39 and0→3 and the first mark displacement; actual generic Observed remains orange."
+        }
+      },
+      "choiceFacts": {
+        "kind": "transfer",
+        "known": true,
+        "area": "compartment",
+        "axis": 0,
+        "control": [
+          62,
+          18
+        ],
+        "centers": [
+          [
+            31,
+            6
+          ],
+          [
+            31,
+            24
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            31,
+            57
+          ]
+        ],
+        "connected": [
+          0,
+          1
+        ],
+        "before": [
+          42,
+          0,
+          39,
+          12
+        ],
+        "projected": [
+          39,
+          3,
+          39,
+          12
+        ],
+        "targets": [
+          {
+            "band": 0,
+            "amount": 42
+          },
+          {
+            "band": 2,
+            "amount": 48
+          }
+        ],
+        "routeLength": 5,
+        "targetPurpose": "alignment",
+        "markerInks": [
+          4,
+          4
+        ],
+        "followingUse": {
+          "afterCommands": 2,
+          "before": [
+            39,
+            3,
+            42,
+            9
+          ],
+          "after": [
+            42,
+            0,
+            42,
+            9
+          ]
+        },
+        "recentRefusal": {
+          "amount": 39,
+          "band": 2,
+          "donor": 3,
+          "occupant": 1,
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:99:frame:f025d416b2da1f7b",
+          "supply": 12
+        },
+        "carried": [
+          0,
+          2
+        ],
+        "projectedCarried": [
+          0,
+          2
+        ],
+        "measuredLimits": [],
+        "markerCount": 2
+      },
+      "immediateFacts": null,
+      "proof": {
+        "label": "Observed comparison",
+        "caption": "Compare the tracked sites",
+        "beforeLabel": "Before the tested action",
+        "afterLabel": "Animation frame 1 from the tested action",
+        "focus": [
+          {
+            "label": "Compartment 1 fill",
+            "box": [
+              0,
+              0,
+              63,
+              13
+            ]
+          },
+          {
+            "label": "Compartment 2 fill",
+            "box": [
+              0,
+              17,
+              63,
+              31
+            ]
+          },
+          {
+            "label": "Compartment 3 fill",
+            "box": [
+              0,
+              35,
+              63,
+              48
+            ]
+          },
+          {
+            "label": "Compartment 4 fill",
+            "box": [
+              0,
+              52,
+              63,
+              63
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:99:frame:f025d416b2da1f7b",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:100:frame:35a294e94b178a0e",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:99:frame:f025d416b2da1f7b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:95:frame:774097f1e22b1fc3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:96:frame:be5ef1e5dab626ac",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:97:frame:52f0174b32bfe189",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:98:frame:27b5b07dda263169"
+        ],
+        "file": "lot5-artifacts/series-final-followup.jsonl.audit.jsonl",
+        "offset": 37237602,
+        "bytes": 408161,
+        "sha256": "bb5592c953d0c3cc22e003999213e2d576ec2476b1935b16242abf2e210324e1"
+      },
+      "deferred": {
+        "facts": {
+          "schema": "sic.band-alignment.return.v1",
+          "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:99:frame:f025d416b2da1f7b",
+          "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:100:frame:35a294e94b178a0e",
+          "intent": {
+            "kind": "transfer",
+            "known": true,
+            "area": "compartment",
+            "axis": 0,
+            "control": [
+              62,
+              18
+            ],
+            "centers": [
+              [
+                31,
+                6
+              ],
+              [
+                31,
+                24
+              ],
+              [
+                31,
+                41
+              ],
+              [
+                31,
+                57
+              ]
+            ],
+            "connected": [
+              0,
+              1
+            ],
+            "before": [
+              42,
+              0,
+              39,
+              12
+            ],
+            "projected": [
+              39,
+              3,
+              39,
+              12
+            ],
+            "targets": [
+              {
+                "band": 0,
+                "amount": 42
+              },
+              {
+                "band": 2,
+                "amount": 48
+              }
+            ],
+            "routeLength": 5,
+            "targetPurpose": "alignment",
+            "markerInks": [
+              4,
+              4
+            ],
+            "followingUse": {
+              "afterCommands": 2,
+              "before": [
+                39,
+                3,
+                42,
+                9
+              ],
+              "after": [
+                42,
+                0,
+                42,
+                9
+              ]
+            },
+            "recentRefusal": {
+              "amount": 39,
+              "band": 2,
+              "donor": 3,
+              "occupant": 1,
+              "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:99:frame:f025d416b2da1f7b",
+              "supply": 12
+            },
+            "carried": [
+              0,
+              2
+            ],
+            "projectedCarried": [
+              0,
+              2
+            ],
+            "measuredLimits": [],
+            "markerCount": 2
+          },
+          "before": {
+            "quantities": [
+              42,
+              0,
+              39,
+              12
+            ],
+            "markers": [
+              {
+                "ink": 4,
+                "band": 0,
+                "at": [
+                  18,
+                  6
+                ],
+                "reference": [
+                  20,
+                  15
+                ],
+                "visible": true,
+                "referenceVisible": true,
+                "aligned": false
+              },
+              {
+                "ink": 4,
+                "band": 2,
+                "at": [
+                  21,
+                  41
+                ],
+                "reference": [
+                  14,
+                  50
+                ],
+                "visible": true,
+                "referenceVisible": true,
+                "aligned": false
+              }
+            ]
+          },
+          "after": {
+            "quantities": [
+              39,
+              3,
+              39,
+              12
+            ],
+            "markers": [
+              {
+                "ink": 4,
+                "band": 0,
+                "at": [
+                  21,
+                  6
+                ],
+                "reference": [
+                  20,
+                  15
+                ],
+                "visible": true,
+                "referenceVisible": true,
+                "aligned": false
+              },
+              {
+                "ink": 4,
+                "band": 2,
+                "at": [
+                  21,
+                  41
+                ],
+                "reference": [
+                  14,
+                  50
+                ],
+                "visible": true,
+                "referenceVisible": true,
+                "aligned": false
+              }
+            ]
+          }
+        },
+        "evidence": {
+          "file": "lot5-artifacts/series-final-followup.jsonl.audit.jsonl",
+          "offset": 37645763,
+          "bytes": 387450,
+          "sha256": "16866dede21504943a665d2546606311494747c05325ef34eac3166368c313a7",
+          "jsonPointer": "/acquiredState/trace/125/facts",
+          "publishedAtAction": 100,
+          "phase": "sealed_prefix",
+          "family": "sic_verify_band_transfer",
+          "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:99:frame:f025d416b2da1f7b",
+          "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:100:frame:35a294e94b178a0e"
+        },
+        "factsSha256": "02d4e10319f10a05395407ef817701eeaa4ed48864b02e63ab1266038055b055"
+      },
+      "visual": "Panel A99: first horizontal fill shortens by3, second gains3, first mark moves with fill."
+    },
+    {
+      "action": 100,
+      "level": 5,
+      "levelAction": 42,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 62,
+          "y": 47
+        }
+      },
+      "channels": {
+        "Why": {
+          "verdict": "eligible_on_reviewed_scope",
+          "current": "The return of action 99 supported the prediction. The material should transfer from the compartment at pixel (32, 58) to the compartment at pixel (32, 42) over 3 pixels. The filled length of the compartment at pixel (32, 42) should change from 39 pixels to 42 pixels. The filled length of the compartment at pixel (32, 58) should change from 12 pixels to 9 pixels. The reference of the compartment at pixel (32, 7) requires 42 filled pixels. The reference of the compartment at pixel (32, 42) requires 48 filled pixels. The search found the shortest route over 4 commands to align 2 marks with the fixed references.",
+          "previousComposed": "The return of action 99 supported the prediction. The material should transfer from the compartment at pixel (32, 58) to the compartment at pixel (32, 42) over 3 pixels. The filled length of the compartment at pixel (32, 42) should change from 39 pixels to 42 pixels. The filled length of the compartment at pixel (32, 58) should change from 12 pixels to 9 pixels. The reference of the compartment at pixel (32, 7) requires 42 filled pixels. The reference of the compartment at pixel (32, 42) requires 48 filled pixels. The search found the shortest route over 4 commands to align 2 marks with the fixed references.",
+          "inherited": "This transfer takes compartment 3 from 39 to 42 pixels of fill, closer to the 48 needed to match the reference height. The route has 3 more moves after this transfer.",
+          "reason": "Unchanged: a second transfer from the fourth to third compartment is attempted after A99 changed the arrangement; prior support is not used as proof of the upcoming result."
+        },
+        "Check": {
+          "verdict": "eligible_unchanged_on_reviewed_scope",
+          "current": "Check whether the material transfers from the compartment at pixel (32, 58) to the compartment at pixel (32, 42) over 3 pixels. Check whether the moving marks follow the changed fill. Compare the moving marks with the fixed references. Check that the moving marks stay in the compartment at pixel (32, 7) and the compartment at pixel (32, 42).",
+          "previousComposed": "Check whether the material transfers from the compartment at pixel (32, 58) to the compartment at pixel (32, 42) over 3 pixels. Check whether the moving marks follow the changed fill. Compare the moving marks with the fixed references. Check that the moving marks stay in the compartment at pixel (32, 7) and the compartment at pixel (32, 42).",
+          "inherited": "Check for a transfer of 3 pixels of filled length from compartment 4 to compartment 3, counted from the top and compare the positions of the markers above the fill.",
+          "reason": "Unchanged located3 pixel transfer and marker compartment checks."
+        },
+        "Observed": {
+          "verdict": "keep_inherited_orange_pending_common_integration",
+          "current": "The board did not change after Click at pixel (63, 48).",
+          "inherited": "The measured fill lengths stayed the same, and each marker stayed in its compartment.",
+          "candidate": "The filled lengths stayed unchanged. Both marks stayed in the same positions. The return did not support the prediction so SIC must verify the route.",
+          "candidateTiming": {
+            "kind": "immediate"
+          },
+          "candidateVerdict": "eligible_candidate_only",
+          "reason": "Immediate candidate again reports unchanged filled lengths/markers and requires route verification. Before/after frame hashes are identical. No successful transfer is claimed."
+        }
+      },
+      "choiceFacts": {
+        "kind": "transfer",
+        "known": true,
+        "area": "compartment",
+        "axis": 0,
+        "control": [
+          62,
+          47
+        ],
+        "centers": [
+          [
+            31,
+            6
+          ],
+          [
+            31,
+            24
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            31,
+            57
+          ]
+        ],
+        "connected": [
+          2,
+          3
+        ],
+        "before": [
+          39,
+          3,
+          39,
+          12
+        ],
+        "projected": [
+          39,
+          3,
+          42,
+          9
+        ],
+        "targets": [
+          {
+            "band": 0,
+            "amount": 42
+          },
+          {
+            "band": 2,
+            "amount": 48
+          }
+        ],
+        "routeLength": 4,
+        "targetPurpose": "alignment",
+        "markerInks": [
+          4,
+          4
+        ],
+        "carried": [
+          0,
+          2
+        ],
+        "projectedCarried": [
+          0,
+          2
+        ],
+        "measuredLimits": [],
+        "markerCount": 2
+      },
+      "immediateFacts": {
+        "schema": "sic.band-alignment.return.v1",
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:100:frame:35a294e94b178a0e",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:101:frame:35a294e94b178a0e",
+        "intent": {
+          "kind": "transfer",
+          "known": true,
+          "area": "compartment",
+          "axis": 0,
+          "control": [
+            62,
+            47
+          ],
+          "centers": [
+            [
+              31,
+              6
+            ],
+            [
+              31,
+              24
+            ],
+            [
+              31,
+              41
+            ],
+            [
+              31,
+              57
+            ]
+          ],
+          "connected": [
+            2,
+            3
+          ],
+          "before": [
+            39,
+            3,
+            39,
+            12
+          ],
+          "projected": [
+            39,
+            3,
+            42,
+            9
+          ],
+          "targets": [
+            {
+              "band": 0,
+              "amount": 42
+            },
+            {
+              "band": 2,
+              "amount": 48
+            }
+          ],
+          "routeLength": 4,
+          "targetPurpose": "alignment",
+          "markerInks": [
+            4,
+            4
+          ],
+          "carried": [
+            0,
+            2
+          ],
+          "projectedCarried": [
+            0,
+            2
+          ],
+          "measuredLimits": [],
+          "markerCount": 2
+        },
+        "before": {
+          "quantities": [
+            39,
+            3,
+            39,
+            12
+          ],
+          "markers": [
+            {
+              "ink": 4,
+              "band": 0,
+              "at": [
+                21,
+                6
+              ],
+              "reference": [
+                20,
+                15
+              ],
+              "visible": true,
+              "referenceVisible": true,
+              "aligned": false
+            },
+            {
+              "ink": 4,
+              "band": 2,
+              "at": [
+                21,
+                41
+              ],
+              "reference": [
+                14,
+                50
+              ],
+              "visible": true,
+              "referenceVisible": true,
+              "aligned": false
+            }
+          ]
+        },
+        "after": {
+          "quantities": [
+            39,
+            3,
+            39,
+            12
+          ],
+          "markers": [
+            {
+              "ink": 4,
+              "band": 0,
+              "at": [
+                21,
+                6
+              ],
+              "reference": [
+                20,
+                15
+              ],
+              "visible": true,
+              "referenceVisible": true,
+              "aligned": false
+            },
+            {
+              "ink": 4,
+              "band": 2,
+              "at": [
+                21,
+                41
+              ],
+              "reference": [
+                14,
+                50
+              ],
+              "visible": true,
+              "referenceVisible": true,
+              "aligned": false
+            }
+          ]
+        }
+      },
+      "proof": {
+        "label": "Observed comparison",
+        "caption": "Compare the tracked sites",
+        "beforeLabel": "Before the tested action",
+        "afterLabel": "Animation frame 1 from the tested action",
+        "focus": [
+          {
+            "label": "Compartment 1 fill",
+            "box": [
+              0,
+              0,
+              63,
+              13
+            ]
+          },
+          {
+            "label": "Compartment 2 fill",
+            "box": [
+              0,
+              17,
+              63,
+              31
+            ]
+          },
+          {
+            "label": "Compartment 3 fill",
+            "box": [
+              0,
+              35,
+              63,
+              48
+            ]
+          },
+          {
+            "label": "Compartment 4 fill",
+            "box": [
+              0,
+              52,
+              63,
+              63
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:100:frame:35a294e94b178a0e",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:101:frame:35a294e94b178a0e",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:99:frame:f025d416b2da1f7b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:95:frame:774097f1e22b1fc3",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:96:frame:be5ef1e5dab626ac",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:97:frame:52f0174b32bfe189",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:98:frame:27b5b07dda263169"
+        ],
+        "file": "lot5-artifacts/series-final-followup.jsonl.audit.jsonl",
+        "offset": 37645763,
+        "bytes": 387450,
+        "sha256": "16866dede21504943a665d2546606311494747c05325ef34eac3166368c313a7"
+      },
+      "deferred": null,
+      "visual": "No separate A100 panel. Its before/after board hash is the same35a294e94b178a0e, also A99 after/A101 before. The numerical facts and full proof comparison, not an unviewed separate image, establish this unchanged return."
+    },
+    {
+      "action": 101,
+      "level": 5,
+      "levelAction": 43,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 62,
+          "y": 12
+        }
+      },
+      "channels": {
+        "Why": {
+          "verdict": "eligible_on_reviewed_scope",
+          "current": "Action 100 did not increase the filled length of the compartment at pixel (32, 42). The search excludes the refused transfer in the earlier arrangement. The material should transfer from the compartment at pixel (32, 25) to the compartment at pixel (32, 7) over 3 pixels. The filled length of the compartment at pixel (32, 7) should change from 39 pixels to 42 pixels. The filled length of the compartment at pixel (32, 25) should change from 3 pixels to 0 pixels. The reference of the compartment at pixel (32, 7) requires 42 filled pixels. The reference of the compartment at pixel (32, 42) requires 48 filled pixels. The search found the shortest route over 6 commands to align 2 marks with the fixed references.",
+          "previousComposed": "Action 100 did not increase the filled length of the compartment at pixel (32, 42). The search excludes the refused arrangement from the route. The material should transfer from the compartment at pixel (32, 25) to the compartment at pixel (32, 7) over 3 pixels. The filled length of the compartment at pixel (32, 7) should change from 39 pixels to 42 pixels. The filled length of the compartment at pixel (32, 25) should change from 3 pixels to 0 pixels. The reference of the compartment at pixel (32, 7) requires 42 filled pixels. The reference of the compartment at pixel (32, 42) requires 48 filled pixels. The search found the shortest route over 6 commands to align 2 marks with the fixed references.",
+          "inherited": "This transfer takes compartment 1 from 39 to 42 pixels of fill, reaching the 42 needed to match the reference height. The route has 5 more moves after this transfer.",
+          "reason": "Action100 refusal is scoped to the transfer in its earlier arrangement. Current3 pixel reverse transfer returns[39,3,39,12] to[42,0,39,12], revisiting the arrangement before A99; this disproves the old whole-arrangement exclusion wording."
+        },
+        "Check": {
+          "verdict": "eligible_unchanged_on_reviewed_scope",
+          "current": "Check whether the material transfers from the compartment at pixel (32, 25) to the compartment at pixel (32, 7) over 3 pixels. Check whether the moving marks follow the changed fill. Compare the moving marks with the fixed references. Check that the moving marks stay in the compartment at pixel (32, 7) and the compartment at pixel (32, 42).",
+          "previousComposed": "Check whether the material transfers from the compartment at pixel (32, 25) to the compartment at pixel (32, 7) over 3 pixels. Check whether the moving marks follow the changed fill. Compare the moving marks with the fixed references. Check that the moving marks stay in the compartment at pixel (32, 7) and the compartment at pixel (32, 42).",
+          "inherited": "Check for a transfer of 3 pixels of filled length from compartment 2 to compartment 1, counted from the top and compare the positions of the markers above the fill.",
+          "reason": "Unchanged reverse direction from (32,25) to(32,7), amount3 and marker compartment checks."
+        },
+        "Observed": {
+          "verdict": "keep_inherited_orange_pending_common_integration",
+          "current": "93 pixels changed.",
+          "inherited": "The filled lengths show a transfer of 3 pixels of filled length from compartment 2 to compartment 1, counted from the top. One marker followed the changing fill level.",
+          "candidate": "The material transferred from the compartment at pixel (32, 25) to the compartment at pixel (32, 7) over 3 pixels. The filled length of the compartment at pixel (32, 7) changed from 39 pixels to 42 pixels. The compartment at pixel (32, 7) reached 42 filled pixels. The filled length of the compartment at pixel (32, 25) changed from 3 pixels to 0 pixels. The dark gray mark of the compartment at pixel (32, 7) moved from pixel (22, 7) to pixel (19, 7). The return matched the prediction so SIC can continue the planned route.",
+          "candidateTiming": {
+            "kind": "deferred",
+            "publishedAtAction": 104,
+            "phase": "sealed_prefix"
+          },
+          "candidateVerdict": "eligible_candidate_only",
+          "reason": "Candidate is deferred until A104. It measures39→42,3→0 and the mark returning from(22,7) to(19,7). Current generic Observed remains orange."
+        }
+      },
+      "choiceFacts": {
+        "kind": "transfer",
+        "known": true,
+        "area": "compartment",
+        "axis": 0,
+        "control": [
+          62,
+          12
+        ],
+        "centers": [
+          [
+            31,
+            6
+          ],
+          [
+            31,
+            24
+          ],
+          [
+            31,
+            41
+          ],
+          [
+            31,
+            57
+          ]
+        ],
+        "connected": [
+          0,
+          1
+        ],
+        "before": [
+          39,
+          3,
+          39,
+          12
+        ],
+        "projected": [
+          42,
+          0,
+          39,
+          12
+        ],
+        "targets": [
+          {
+            "band": 0,
+            "amount": 42
+          },
+          {
+            "band": 2,
+            "amount": 48
+          }
+        ],
+        "routeLength": 6,
+        "targetPurpose": "alignment",
+        "markerInks": [
+          4,
+          4
+        ],
+        "recentRefusal": {
+          "amount": 39,
+          "band": 2,
+          "donor": 3,
+          "occupant": 1,
+          "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:101:frame:35a294e94b178a0e",
+          "supply": 12
+        },
+        "carried": [
+          0,
+          2
+        ],
+        "projectedCarried": [
+          0,
+          2
+        ],
+        "measuredLimits": [],
+        "markerCount": 2
+      },
+      "immediateFacts": null,
+      "proof": {
+        "label": "Observed comparison",
+        "caption": "Compare the tracked sites",
+        "beforeLabel": "Before the tested action",
+        "afterLabel": "Animation frame 1 from the tested action",
+        "focus": [
+          {
+            "label": "Compartment 1 fill",
+            "box": [
+              0,
+              0,
+              63,
+              13
+            ]
+          },
+          {
+            "label": "Compartment 2 fill",
+            "box": [
+              0,
+              17,
+              63,
+              31
+            ]
+          },
+          {
+            "label": "Compartment 3 fill",
+            "box": [
+              0,
+              35,
+              63,
+              48
+            ]
+          },
+          {
+            "label": "Compartment 4 fill",
+            "box": [
+              0,
+              52,
+              63,
+              63
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:101:frame:35a294e94b178a0e",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:102:frame:cc5a75e618bfc983",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:101:frame:35a294e94b178a0e",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:97:frame:52f0174b32bfe189",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:98:frame:27b5b07dda263169",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:99:frame:f025d416b2da1f7b",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:100:frame:35a294e94b178a0e"
+        ],
+        "file": "lot5-artifacts/series-final-followup.jsonl.audit.jsonl",
+        "offset": 38033213,
+        "bytes": 389059,
+        "sha256": "def32a01238f6c0b2ee2108ec32eb25dc5f2402ddc12672b3591eb9e6dbc24cf"
+      },
+      "deferred": {
+        "facts": {
+          "schema": "sic.band-alignment.return.v1",
+          "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:101:frame:35a294e94b178a0e",
+          "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:102:frame:cc5a75e618bfc983",
+          "intent": {
+            "kind": "transfer",
+            "known": true,
+            "area": "compartment",
+            "axis": 0,
+            "control": [
+              62,
+              12
+            ],
+            "centers": [
+              [
+                31,
+                6
+              ],
+              [
+                31,
+                24
+              ],
+              [
+                31,
+                41
+              ],
+              [
+                31,
+                57
+              ]
+            ],
+            "connected": [
+              0,
+              1
+            ],
+            "before": [
+              39,
+              3,
+              39,
+              12
+            ],
+            "projected": [
+              42,
+              0,
+              39,
+              12
+            ],
+            "targets": [
+              {
+                "band": 0,
+                "amount": 42
+              },
+              {
+                "band": 2,
+                "amount": 48
+              }
+            ],
+            "routeLength": 6,
+            "targetPurpose": "alignment",
+            "markerInks": [
+              4,
+              4
+            ],
+            "recentRefusal": {
+              "amount": 39,
+              "band": 2,
+              "donor": 3,
+              "occupant": 1,
+              "ref": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:101:frame:35a294e94b178a0e",
+              "supply": 12
+            },
+            "carried": [
+              0,
+              2
+            ],
+            "projectedCarried": [
+              0,
+              2
+            ],
+            "measuredLimits": [],
+            "markerCount": 2
+          },
+          "before": {
+            "quantities": [
+              39,
+              3,
+              39,
+              12
+            ],
+            "markers": [
+              {
+                "ink": 4,
+                "band": 0,
+                "at": [
+                  21,
+                  6
+                ],
+                "reference": [
+                  20,
+                  15
+                ],
+                "visible": true,
+                "referenceVisible": true,
+                "aligned": false
+              },
+              {
+                "ink": 4,
+                "band": 2,
+                "at": [
+                  21,
+                  41
+                ],
+                "reference": [
+                  14,
+                  50
+                ],
+                "visible": true,
+                "referenceVisible": true,
+                "aligned": false
+              }
+            ]
+          },
+          "after": {
+            "quantities": [
+              42,
+              0,
+              39,
+              12
+            ],
+            "markers": [
+              {
+                "ink": 4,
+                "band": 0,
+                "at": [
+                  18,
+                  6
+                ],
+                "reference": [
+                  20,
+                  15
+                ],
+                "visible": true,
+                "referenceVisible": true,
+                "aligned": false
+              },
+              {
+                "ink": 4,
+                "band": 2,
+                "at": [
+                  21,
+                  41
+                ],
+                "reference": [
+                  14,
+                  50
+                ],
+                "visible": true,
+                "referenceVisible": true,
+                "aligned": false
+              }
+            ]
+          }
+        },
+        "evidence": {
+          "file": "lot5-artifacts/series-final-followup.jsonl.audit.jsonl",
+          "offset": 39193848,
+          "bytes": 388157,
+          "sha256": "68081963eb12a584a9fa60d1d3c1e344f463b18f8ac9c9c016a7a1996d3fbaeb",
+          "jsonPointer": "/acquiredState/trace/123/facts",
+          "publishedAtAction": 104,
+          "phase": "sealed_prefix",
+          "family": "sic_verify_band_transfer",
+          "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:101:frame:35a294e94b178a0e",
+          "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:102:frame:cc5a75e618bfc983"
+        },
+        "factsSha256": "51aaa4eca9215a1bb622c23914d257435ace16732b7f4c94e9860935b5f1986a"
+      },
+      "visual": "Panel A101 shows the reverse of A99: first fill/mark return, second compartment empties."
+    },
+    {
+      "action": 178,
+      "level": 7,
+      "levelAction": 35,
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 42,
+          "y": 9
+        }
+      },
+      "channels": {
+        "Why": {
+          "verdict": "eligible_on_reviewed_scope",
+          "current": "The return of action 177 supported the prediction. The material should transfer from the compartment at pixel (32, 32) to the compartment at pixel (49, 19) over 2 pixels. The filled length of the compartment at pixel (32, 32) should change from 28 pixels to 26 pixels. The filled length of the compartment at pixel (49, 19) should change from 8 pixels to 10 pixels. The final alignment requires 10 filled pixels in the compartment at pixel (32, 32). The final alignment requires 18 filled pixels in the compartment at pixel (49, 19). The passage at pixel (23, 43) requires 6 filled pixels in the compartment at pixel (15, 44). The passage at pixel (23, 43) requires 30 filled pixels in the compartment at pixel (32, 32). The dark gray mark should move from the compartment at pixel (32, 32) to the compartment at pixel (15, 44) when SIC uses the passage at pixel (23, 43). The search found the shortest route over 15 commands to align 3 marks with the fixed references.",
+          "previousComposed": "The return of action 177 supported the prediction. The material should transfer from the compartment at pixel (32, 32) to the compartment at pixel (49, 19) over 2 pixels. The filled length of the compartment at pixel (32, 32) should change from 28 pixels to 26 pixels. The filled length of the compartment at pixel (49, 19) should change from 8 pixels to 10 pixels. The passage at pixel (23, 43) requires 6 filled pixels in the compartment at pixel (15, 44). The passage at pixel (23, 43) requires 30 filled pixels in the compartment at pixel (32, 32). SIC uses the passage at pixel (23, 43) when the dark gray mark should move from the compartment at pixel (32, 32) to the compartment at pixel (15, 44). The search found the shortest route over 15 commands to align 3 marks with the fixed references.",
+          "inherited": "This temporarily takes compartment 3 from 28 to 26 pixels of fill. It must still reach the 30 the passage needs. The route has 14 more moves after this transfer.",
+          "reason": "The selected plan end supplies finalTargets: band2 needs10, band3 needs18. Current28→26 at(32,32) and8→10 at(49,19) progress toward those final quantities, while the distinct passage requirements6/30 remain explicit. The mark movement is conditional on using that passage. No next-board or eventual win is used as selection-time evidence."
+        },
+        "Check": {
+          "verdict": "eligible_unchanged_on_reviewed_scope",
+          "current": "Check whether the material transfers from the compartment at pixel (32, 32) to the compartment at pixel (49, 19) over 2 pixels. Check whether the moving marks follow the changed fill. Compare the moving marks with the fixed references. Check that the moving marks stay in the compartment at pixel (49, 44), the compartment at pixel (49, 19), and the compartment at pixel (32, 32).",
+          "previousComposed": "Check whether the material transfers from the compartment at pixel (32, 32) to the compartment at pixel (49, 19) over 2 pixels. Check whether the moving marks follow the changed fill. Compare the moving marks with the fixed references. Check that the moving marks stay in the compartment at pixel (49, 44), the compartment at pixel (49, 19), and the compartment at pixel (32, 32).",
+          "inherited": "Check for a transfer of 2 pixels of filled length from compartment 3 to compartment 4, counted from the left and compare the positions of the markers above the fill.",
+          "reason": "Unchanged2 pixel transfer, marker motion and preserved membership in the three current compartments. Final targets are not asserted to be reached by this action."
+        },
+        "Observed": {
+          "verdict": "keep_inherited_orange_pending_common_integration",
+          "current": "74 pixels changed.",
+          "inherited": "The filled lengths show a transfer of 2 pixels of filled length from compartment 3 to compartment 4, counted from the left. 2 markers followed the changing fill levels.",
+          "candidate": "The material transferred from the compartment at pixel (32, 32) to the compartment at pixel (49, 19) over 2 pixels. The filled length of the compartment at pixel (32, 32) changed from 28 pixels to 26 pixels. The compartment at pixel (32, 32) requires 30 filled pixels to prepare the passage at pixel (23, 43). The filled length of the compartment at pixel (49, 19) changed from 8 pixels to 10 pixels. The dark gray mark of the compartment at pixel (49, 19) moved from pixel (50, 18) to pixel (50, 20). The dark gray mark of the compartment at pixel (32, 32) moved from pixel (33, 38) to pixel (33, 36). The return matched the prediction so SIC can continue the planned route.",
+          "candidateTiming": {
+            "kind": "deferred",
+            "publishedAtAction": 180,
+            "phase": "sealed_prefix"
+          },
+          "candidateVerdict": "eligible_candidate_only",
+          "reason": "Candidate remains deferred until A180. It measures28→26 and8→10 plus both marker displacements; the current74 pixels-changed sentence remains orange. No new claim of final alignment is added to the return."
+        }
+      },
+      "choiceFacts": {
+        "kind": "transfer",
+        "known": true,
+        "area": "compartment",
+        "axis": 1,
+        "control": [
+          42,
+          9
+        ],
+        "centers": [
+          [
+            14,
+            18
+          ],
+          [
+            14,
+            43
+          ],
+          [
+            31,
+            31
+          ],
+          [
+            48,
+            18
+          ],
+          [
+            48,
+            43
+          ]
+        ],
+        "connected": [
+          3,
+          2
+        ],
+        "before": [
+          0,
+          6,
+          28,
+          8,
+          10
+        ],
+        "projected": [
+          0,
+          6,
+          26,
+          10,
+          10
+        ],
+        "targets": [
+          {
+            "amount": 6,
+            "band": 1
+          },
+          {
+            "amount": 30,
+            "band": 2
+          }
+        ],
+        "routeLength": 15,
+        "targetPurpose": "passage",
+        "finalTargets": [
+          {
+            "band": 2,
+            "amount": 10
+          },
+          {
+            "band": 3,
+            "amount": 18
+          },
+          {
+            "band": 1,
+            "amount": 18
+          }
+        ],
+        "passageGoal": {
+          "control": [
+            22,
+            42
+          ],
+          "before": [
+            4,
+            3,
+            2
+          ],
+          "after": [
+            4,
+            3,
+            1
+          ]
+        },
+        "markerInks": [
+          4,
+          4,
+          4
+        ],
+        "carried": [
+          4,
+          3,
+          2
+        ],
+        "projectedCarried": [
+          4,
+          3,
+          2
+        ],
+        "measuredLimits": [],
+        "markerCount": 3
+      },
+      "immediateFacts": null,
+      "proof": {
+        "label": "Observed comparison",
+        "caption": "Compare the tracked sites",
+        "beforeLabel": "Before the tested action",
+        "afterLabel": "Animation frame 1 from the tested action",
+        "focus": [
+          {
+            "label": "Compartment 1 fill",
+            "box": [
+              0,
+              0,
+              13,
+              21
+            ]
+          },
+          {
+            "label": "Compartment 2 fill",
+            "box": [
+              0,
+              24,
+              13,
+              47
+            ]
+          },
+          {
+            "label": "Compartment 3 fill",
+            "box": [
+              16,
+              0,
+              31,
+              47
+            ]
+          },
+          {
+            "label": "Compartment 4 fill",
+            "box": [
+              34,
+              0,
+              47,
+              21
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:178:frame:956db27e9d294983",
+        "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:179:frame:8108dcd682602ed3",
+        "cited": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:168:frame:7a7eb361f79cf5a0",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:164:frame:aabd2cfecd4bfeb8",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:165:frame:8d5b662b282638eb",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:166:frame:280afe7aed8b4153",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:167:frame:dbb0dfbac11adcd7"
+        ],
+        "file": "lot5-artifacts/series-final-followup.jsonl.audit.jsonl",
+        "offset": 74753939,
+        "bytes": 453270,
+        "sha256": "5fe0c05616c5f11d839e164664c874c41a68deca352e7d490fa642739d18e6f1"
+      },
+      "deferred": {
+        "facts": {
+          "schema": "sic.band-alignment.return.v1",
+          "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:178:frame:956db27e9d294983",
+          "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:179:frame:8108dcd682602ed3",
+          "intent": {
+            "kind": "transfer",
+            "known": true,
+            "area": "compartment",
+            "axis": 1,
+            "control": [
+              42,
+              9
+            ],
+            "centers": [
+              [
+                14,
+                18
+              ],
+              [
+                14,
+                43
+              ],
+              [
+                31,
+                31
+              ],
+              [
+                48,
+                18
+              ],
+              [
+                48,
+                43
+              ]
+            ],
+            "connected": [
+              3,
+              2
+            ],
+            "before": [
+              0,
+              6,
+              28,
+              8,
+              10
+            ],
+            "projected": [
+              0,
+              6,
+              26,
+              10,
+              10
+            ],
+            "targets": [
+              {
+                "amount": 6,
+                "band": 1
+              },
+              {
+                "amount": 30,
+                "band": 2
+              }
+            ],
+            "routeLength": 15,
+            "targetPurpose": "passage",
+            "finalTargets": [
+              {
+                "band": 2,
+                "amount": 10
+              },
+              {
+                "band": 3,
+                "amount": 18
+              },
+              {
+                "band": 1,
+                "amount": 18
+              }
+            ],
+            "passageGoal": {
+              "control": [
+                22,
+                42
+              ],
+              "before": [
+                4,
+                3,
+                2
+              ],
+              "after": [
+                4,
+                3,
+                1
+              ]
+            },
+            "markerInks": [
+              4,
+              4,
+              4
+            ],
+            "carried": [
+              4,
+              3,
+              2
+            ],
+            "projectedCarried": [
+              4,
+              3,
+              2
+            ],
+            "measuredLimits": [],
+            "markerCount": 3
+          },
+          "before": {
+            "quantities": [
+              0,
+              6,
+              28,
+              8,
+              10
+            ],
+            "markers": [
+              {
+                "ink": 4,
+                "band": 4,
+                "at": [
+                  49,
+                  43
+                ],
+                "reference": [
+                  22,
+                  18
+                ],
+                "visible": true,
+                "referenceVisible": true,
+                "aligned": false
+              },
+              {
+                "ink": 4,
+                "band": 3,
+                "at": [
+                  49,
+                  17
+                ],
+                "reference": [
+                  40,
+                  26
+                ],
+                "visible": true,
+                "referenceVisible": true,
+                "aligned": false
+              },
+              {
+                "ink": 4,
+                "band": 2,
+                "at": [
+                  32,
+                  37
+                ],
+                "reference": [
+                  22,
+                  50
+                ],
+                "visible": true,
+                "referenceVisible": true,
+                "aligned": false
+              }
+            ]
+          },
+          "after": {
+            "quantities": [
+              0,
+              6,
+              26,
+              10,
+              10
+            ],
+            "markers": [
+              {
+                "ink": 4,
+                "band": 4,
+                "at": [
+                  49,
+                  43
+                ],
+                "reference": [
+                  22,
+                  18
+                ],
+                "visible": true,
+                "referenceVisible": true,
+                "aligned": false
+              },
+              {
+                "ink": 4,
+                "band": 3,
+                "at": [
+                  49,
+                  19
+                ],
+                "reference": [
+                  40,
+                  26
+                ],
+                "visible": true,
+                "referenceVisible": true,
+                "aligned": false
+              },
+              {
+                "ink": 4,
+                "band": 2,
+                "at": [
+                  32,
+                  35
+                ],
+                "reference": [
+                  22,
+                  50
+                ],
+                "visible": true,
+                "referenceVisible": true,
+                "aligned": false
+              }
+            ]
+          }
+        },
+        "evidence": {
+          "file": "lot5-artifacts/series-final-followup.jsonl.audit.jsonl",
+          "offset": 75657528,
+          "bytes": 476437,
+          "sha256": "c59b215f0f2dfc44df968d39a0329b7b91efb38a76d1ba75b4c74470ba70ed7b",
+          "jsonPointer": "/acquiredState/trace/124/facts",
+          "publishedAtAction": 180,
+          "phase": "sealed_prefix",
+          "family": "sic_verify_band_transfer",
+          "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:178:frame:956db27e9d294983",
+          "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:7:revision:179:frame:8108dcd682602ed3"
+        },
+        "factsSha256": "907de1b3a3f215f447a83543156ce79c3dbe84766a5f53275f6e85e49eddac7d"
+      },
+      "visual": "Panel A178: central fill/mark move upward2; upper-right fill/mark move downward2; lower-right mark stays. Native crop includes both affected compartments. Actual native coordinates are(32,32)/(49,19), unlike the synthetic test centers."
+    }
+  ],
+  "nextAction": "Root may merge this counter-review into the exact-source final VC33 ledger maintained by review_valv; preserve delayed result publication at A100/A104/A180. No further targeted replay requested.",
+  "playground": [
+    {
+      "level": 4,
+      "actions": [
+        46
+      ],
+      "levelActions": [
+        9
+      ],
+      "purpose": "Read the current supply and the planned15→18 transfer separately."
+    },
+    {
+      "level": 5,
+      "actions": [
+        98,
+        99,
+        100,
+        101
+      ],
+      "levelActions": [
+        40,
+        41,
+        42,
+        43
+      ],
+      "purpose": "Follow refusal, changed arrangement, second refusal, and permitted return to the earlier arrangement."
+    },
+    {
+      "level": 7,
+      "actions": [
+        178
+      ],
+      "levelActions": [
+        35
+      ],
+      "purpose": "Compare current transfer28→26/8→10 with final10/18 and temporary passage6/30."
+    }
+  ]
+}
