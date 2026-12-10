@@ -13,7 +13,13 @@ for name in request.get("reviewInputs",[]):
     path=Path(name);raw=path.read_bytes()
     data=gzip.decompress(raw) if path.suffix==".gz" else raw
     parsed=json.loads(data)
-    encoded=json.dumps(compact(parsed),separators=(",",":"),ensure_ascii=False)
+    projected=parsed
+    if request.get("reviewProjections",{}).get(name)=="verdicts":
+        selected=("schema","game","sourceSha","scope","quality","rating","fieldVerdictCounts","counts","totals","dynamicDecisiveCoverage","decisiveMoments")
+        projected={k:parsed[k] for k in selected if k in parsed}
+        rows=parsed.get("rows",parsed.get("actions",[]))
+        projected["rows"]=[{k:row[k] for k in ("sequence","level","levelAction","review") if k in row} for row in rows]
+    encoded=json.dumps(compact(projected),separators=(",",":"),ensure_ascii=False)
     parts=[encoded[i:i+24000] for i in range(0,len(encoded),24000)]
     for i,part in enumerate(parts):
         print("SIC_LOT2_PRIOR_CHUNK "+json.dumps({"file":name,"index":i,"total":len(parts),"content":part},separators=(",",":")),flush=True)

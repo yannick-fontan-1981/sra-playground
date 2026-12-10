@@ -1,63 +1,12 @@
 {
   "schema": "sic.clarity-lot-2-evidence-export-request.v1",
-  "revision": 6,
-  "purpose": "Review corrected RE86 native text/facts/proof delta and retrieve retained compressed verdict tables for the lot index. No replay.",
+  "revision": 7,
+  "purpose": "Recover saved RE86 d693 field verdicts after runtime replacement; no replay and no recomposition.",
   "reviewInputs": [
-    "docs/diagnostics/sic-clarity-lot-2/bp35-delta-127-review.json.gz",
-    "docs/diagnostics/sic-clarity-lot-2/dnoi-field-review-b2094b93.json.gz",
-    "docs/diagnostics/sic-clarity-lot-2/m0r0-actions-review.json.gz"
+    "docs/diagnostics/sic-clarity-lot-2/re86-actions-d693e563.json"
   ],
-  "sources": [
-    {
-      "key": "series10",
-      "sourceSha": "3c2eb27fe0d14d11e3a36ac82033c3293d8f9257",
-      "runId": 48493618837,
-      "artifactId": 16375203485,
-      "artifactName": "sic-clarity-lot-2-3c2eb27fe0d14d11e3a36ac82033c3293d8f9257-attempt-1",
-      "artifactDigest": "sha256:e7b2d93fabe9f837baaf0fcbeef6413571c96fbaa2b9876248c0e9700f0ad982",
-      "games": {
-        "RE86": {
-          "actions": [
-            1,
-            4,
-            5,
-            6,
-            7,
-            8,
-            20,
-            25,
-            26,
-            27,
-            73,
-            74,
-            134,
-            135,
-            140,
-            143,
-            164,
-            186,
-            263,
-            266,
-            288,
-            387,
-            407,
-            419,
-            420,
-            489,
-            490,
-            560,
-            561
-          ],
-          "animations": [
-            5,
-            26,
-            419,
-            489,
-            561
-          ]
-        }
-      },
-      "rebuildGallery": false
-    }
-  ]
+  "reviewProjections": {
+    "docs/diagnostics/sic-clarity-lot-2/re86-actions-d693e563.json": "verdicts"
+  },
+  "sources": []
 }

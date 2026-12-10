@@ -81,7 +81,8 @@ for (const code of request.games) {
     assert.equal(native.rationaleAudit.untraceableEvidence, 0, 'Evidence belongs to the executed chronology');
   } catch (error) { problems.push(String(error)); report.errors.push({ code, message: String(error) }); }
   const compact = { code, sourceSha: sha, status: problems.length ? 'needs_investigation' : 'verified',
-    problems, levels: native?.levels ?? null, actions: native?.actions ?? null,
+    problems, nativeStatus: native?.status ?? null, nativeMessage: native?.message ?? null,
+    levels: native?.levels ?? null, actions: native?.actions ?? null,
     commandsByLevel: native?.levelStats?.map(level => level.actions) ?? null,
     trace: native?.trace ?? null, baselineTrace: baseline?.trace ?? null,
     sameFTrace: Boolean(native?.trace && native.trace === baseline?.trace),

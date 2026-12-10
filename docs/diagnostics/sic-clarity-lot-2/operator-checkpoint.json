@@ -1,7 +1,7 @@
 {
   "repo": "yannick-fontan-1981/sra-playground",
   "branch": "codex/sic-clarity-lot-2",
-  "head": "53d7ef9286288f522c180c844cbf6327f64ea053",
+  "head": "4e97bc543e526eea447716fbadc873dc494ae831",
   "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "priority": {
@@ -4452,7 +4452,7 @@
     }
   ],
   "series11": {
-    "status": "requested",
+    "status": "failed_pending_json_correction",
     "games": [
       "SNAR"
     ],
@@ -4465,6 +4465,35 @@
       "clarity": 15,
       "choiceBodiesUnchanged": 9,
       "ciPending": true
-    }
+    },
+    "source": "4e97bc543e526eea447716fbadc873dc494ae831",
+    "run": 48496073860,
+    "job": 148978574266
+  },
+  "series11Failed": {
+    "source": "4e97bc543e526eea447716fbadc873dc494ae831",
+    "run": 48496073860,
+    "job": 148978574266,
+    "status": "native_json_failure_before_acquired_action",
+    "artifact": {
+      "id": 16377023277,
+      "digest": "sha256:8d3369a39d6cf468d3923f5e785ffa42fdad0ceebc940928e7376e83289256d9"
+    },
+    "nativeMessage": "Native retained state requires explicit JSON values Start a new reasoning session to continue.",
+    "typecheck": "success",
+    "tests": "success",
+    "levels": 0,
+    "actions": 1,
+    "credit": "No completed level, no F-equivalent trace; a738 review preserved."
+  },
+  "evidenceExport7": {
+    "status": "requested",
+    "purpose": "Recover d693 verdicts only, no replay"
+  },
+  "re86RootDeltaEntry": {
+    "path": "docs/diagnostics/sic-clarity-lot-2/re86-root-delta-3c2eb27f-A1-186.json",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "1a42782562e44683b8bce5f07076b663ba895ca6"
   }
 }

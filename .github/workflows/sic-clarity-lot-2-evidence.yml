@@ -13,45 +13,6 @@ concurrency:
   group: sic-clarity-lot-2-evidence-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  export:
-    name: Retained evidence ${{ matrix.key }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - key: series10
-            run: 48493618837
-            artifact: sic-clarity-lot-2-3c2eb27fe0d14d11e3a36ac82033c3293d8f9257-attempt-1
-    env:
-      SIC_LOT2_OUTPUT: /tmp/sic-lot2-evidence
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - name: Download existing source receipts
-        uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          run-id: ${{ matrix.run }}
-          name: ${{ matrix.artifact }}
-          path: source-artifact
-      - name: Validate chronological evidence and export metadata
-        run: node scripts/sic-clarity-lot-2-export-evidence.mjs "${{ matrix.key }}" source-artifact "$SIC_LOT2_OUTPUT"
-      - name: Export exact native pixels and recover the interrupted gallery
-        run: python3 scripts/sic-clarity-lot-2-export-evidence.py "${{ matrix.key }}" source-artifact "$SIC_LOT2_OUTPUT"
-      - name: Retain recovered evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: sic-lot2-evidence-${{ matrix.key }}-${{ github.sha }}-attempt-${{ github.run_attempt }}
-          path: /tmp/sic-lot2-evidence/
-          if-no-files-found: error
-          retention-days: 30
   review_inputs:
     name: Retained editorial baselines
     runs-on: ubuntu-24.04
