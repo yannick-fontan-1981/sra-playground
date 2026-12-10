@@ -1,3 +1,4 @@
+import { symbolRowFinding } from './symbol-row-return.ts';
 import { measureLineReturn, composeLineReturn } from './repeated-line-return.ts';
 import type { RepeatedLinearChoiceFacts } from './choice-repeated-linear-rationale.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -109,6 +110,7 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
         || !f.sampleRows.every((row, j) => row.every((v, i) => v === boards.before[y+j]?.[x+i] && v === boards.before[t+1+j]?.[l+1+i]))) return;
       return composeFramedSearchReturn(f);
     }
+    if (check.family === 'sic_verify_parallel_symbol_prefixes' && boards) return symbolRowFinding(receipt, choice, won, boards);
     const report = reports.get(check.family);
     const finding = report ? inRange(facts, receipt, won, boards) && report(facts, before, after)
       : check.family === 'sic_catalogue_comparison' ? !won && catalogueFinding(receipt, choice)

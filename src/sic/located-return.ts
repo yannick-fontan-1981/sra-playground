@@ -11,6 +11,7 @@ type Check = NonNullable<DirectionalReturn['nativeCheck']>;
 type Link = {
   marker: NativePoint; from: NativePoint; actual: NativePoint; plannedPlacement: NativePoint; predicted: NativePoint;
 } & ({ kind: 'selected' | 'moved'; activeMarker: NativePoint; stationaryCenters: NativePoint[] }
+    | { kind: 'contact'; marks: NativePoint[]; ink: number; earlier: NativePoint[] }
     | { kind: 'painted'; activeMarker: NativePoint; before: number[]; after: number[] }
     | { kind: 'refused_pattern'; testedCenter: NativePoint; excluded: boolean });
 type Passage = {
@@ -40,8 +41,10 @@ const move = (subject: Term, from: NativePoint, end: NativePoint) => past('move'
 const distinct = (xs: readonly unknown[]) => new Set(xs.map(x=>JSON.stringify(x))).size === xs.length;
 const changed = (subject: Term, from: Term, end: Term) => past('change',subject,{origin:from,destination:to(end)});
 
-function linked(c: Check, r: DirectionalReturn, f: Link, q: LinkedGroupFacts) {
-  if (c.family !== 'sic_route_by_linked_groups' || c.reason !== 'compare_both_linked_groups_after_click'
+function linked(c: Check, r: DirectionalReturn, f: Link, q: LinkedGroupFacts, before: NativeRows, after: NativeRows) {
+  if (c.family !== 'sic_route_by_linked_groups' || c.reason !== (f.kind === 'painted'
+      ? 'partial_signature_added_and_previous_colors_preserved'
+      : f.kind === 'contact' ? 'linked_group_contact_observed' : 'compare_both_linked_groups_after_click')
     || ![f.marker,f.from,f.actual,f.plannedPlacement,f.predicted].every(point)
     || !same(f.marker,q.anchor) || !same(f.from,q.center) || !same(f.plannedPlacement,q.move)
     || !same(r.clickPosition,q.selecting ? f.marker : f.plannedPlacement)) return;
@@ -63,6 +66,18 @@ function linked(c: Check, r: DirectionalReturn, f: Link, q: LinkedGroupFacts) {
       past('remain',noun('piece'),{location:at(f.actual)}),
       past('exclude',such('SIC'),{object:noun('placement',{of:noun('marker'),location:at(f.plannedPlacement)}),
         origin:noun('search',{modifier:'next'})}));
+  }
+  if (f.kind === 'contact') {
+    if (c.matched !== true || q.pickupQuarters !== null || !same(f.actual,q.goal)
+      || !same(f.actual,f.predicted) || !same(f.earlier,q.earlierContacts)
+      || !Array.isArray(f.marks) || !f.marks.length || !distinct(f.marks) || !f.marks.every(point)
+      || !Number.isSafeInteger(f.ink) || f.ink < 0
+      || !f.marks.every(([x,y]) => after[y]?.[x] === f.ink && Number.isSafeInteger(before[y]?.[x]))
+      || !f.marks.some(([x,y]) => before[y]?.[x] !== f.ink)) return;
+    return sentences(past('reach',noun('piece',{location:at(f.from)}),
+        {object:noun('destination',{modifier:'marked',location:at(f.actual)})}),
+      past('change',noun('mark',{article:'its',plural:true}),{destination:to(color(f.ink))}),
+      ...f.earlier.map(p => past('remain',noun('contact',{modifier:'earlier',location:at(p)}),{state:'unchanged'})));
   }
   if (f.kind === 'painted') {
     if (c.matched !== true || q.pickupQuarters?.length !== 4 || q.beforeQuarters?.length !== 4
@@ -185,7 +200,7 @@ export function locatedReturn(receipt: DirectionalReturn, choice: CapturedChoice
     case 'sic.linked-group-return.v1':
       if (decision.selecting ? criterion === 'linked_group.select_for_next_move'
         : ['linked_group.test_projected_route','linked_group.reuse_measured_route','linked_group.prepare_required_colors'].includes(criterion)) {
-        return linked(check, receipt, facts as unknown as Link, decision as unknown as LinkedGroupFacts);
+        return linked(check, receipt, facts as unknown as Link, decision as unknown as LinkedGroupFacts, before, after);
       }
       break;
     case 'sic.compartment-progress.v1':

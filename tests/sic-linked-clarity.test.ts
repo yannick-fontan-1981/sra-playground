@@ -40,7 +40,7 @@ test('an initial marker experiment remains a question until a measured return ex
   assert.doesNotMatch(first.why, /earlier return confirmed/);
   const learned = render(linkedMarkerChoice({ ...facts, intent: 'align', coupling: earlier }, evidence));
   assert.match(learned.why, /earlier return confirmed/);
-  assert.match(learned.check, /active mark.*pixel \(13, 9\)/);
+  assert.match(learned.check, /active marker.*pixel \(13, 9\)/);
   assert.match(learned.check, /projected midpoint at pixel \(12, 7\)/);
   assert.equal(learned.captured.facts.rule, 'floor_mean_of_two_marker_positions');
   assert.deepEqual(learned.captured.facts.grammarDependency, ['midpoint']);

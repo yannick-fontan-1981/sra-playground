@@ -34,6 +34,8 @@ type Proposal = NativeProposal & { local: State; scene: Scene; chosen: Occurrenc
 const empty = (epoch = 0): State => ({ epoch, context: null, seen: [], rules: {}, calibration: null, visited: [], stopped: false });
 const occurrenceMeasurement = { allowNarrowerForeground: true, readOccludedIndicators: true };
 
+const indicatorCenter = ({bbox:[l,t,r,b]}: Indicator): NativePoint => [Math.floor((l+r)/2), Math.floor((t+b)/2)];
+
 function hasMeter(scene: Scene) {
   const [first, second] = scene.indicators;
   if (!first || !second || scene.indicators.length < 3) return false;
@@ -343,7 +345,8 @@ export function createSicVerifyOccurrenceChoice(): NativeFamily<Proposal> {
       { chosen: { point: chosen.point, color: chosen.color }, total: scene.occurrences.length,
         ...(reference && referenceRef ? { reference: { point: reference.point, color: reference.color,
           clicked: reference.id === local.context!.chosen.id }, referenceRef } : {}),
-        rotationAllowed, scaleAllowed, recalibratedSize, indicatorCount: scene.indicators.length }, evidence);
+        rotationAllowed, scaleAllowed, recalibratedSize, indicatorCount: scene.indicators.length,
+        ...(hasMeter(scene) ? { indicatorRange: [indicatorCenter(scene.indicators[0]!), indicatorCenter(scene.indicators.at(-1)!)] as const } : {}) }, evidence);
       return { status: 'proposed', kind: verifyOccurrenceChoiceId, actions, local, scene, chosen, predictions, needId: need.id,
         ...(rotationTest ? { rotationTest: true } : {}), ...(scaleTest ? { scaleTest: true } : {}),
         steps: [{ action: command, expected_after: null, point_binding: binding,

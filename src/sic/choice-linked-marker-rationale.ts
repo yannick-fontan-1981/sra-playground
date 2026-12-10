@@ -37,10 +37,10 @@ function projectedCenter(points: readonly NativePoint[], projected: NativePoint)
 }
 export function linkedMarkerChoice(f: LinkedMarkerFacts, evidence: readonly string[]) {
   const piece = noun('piece', { modifier: 'central', location: at(f.actor) });
-  const active = noun('mark', { modifier: 'active', location: at(f.active) });
-  const passive = noun('mark', { modifier: 'other', location: at(f.passive) });
+  const active = noun('marker', { modifier: 'active', location: at(f.active) });
+  const passive = noun('marker', { modifier: 'other', location: at(f.passive) });
   const destination = noun('destination', { modifier: 'marked', location: at(f.goal) });
-  const selected = noun('mark', { location: at(f.target) });
+  const selected = noun('marker', { location: at(f.target) });
   const center = projectedCenter([f.passive, f.target], f.prediction);
   const basis: Clause[] = f.coupling ? [action('confirm', {
     subject: noun('return', { modifier: 'earlier', evidenceActionRef: f.coupling }),
@@ -68,13 +68,13 @@ export function linkedMarkerChoice(f: LinkedMarkerFacts, evidence: readonly stri
       subject: at(f.target), object: noun('placement', { modifier: 'first', with: noun('clearance', { article: undefined }) }),
     })] : []),
     projection, ...center.rounding,
-    same(f.prediction, f.goal) ? action('align', { subject: noun('center', { modifier: 'projected' }),
-      destination: { preposition: 'with', term: destination } })
-      : action('test', { object: noun('placement', { modifier: 'new', location: at(f.target) }) }),
+    ...(same(f.prediction, f.goal) ? [action('align', { subject: noun('center', { modifier: 'projected' }),
+      destination: { preposition: 'with', term: noun('center', { of: destination }) } })]
+      : f.intent === 'measure' && f.clearCorners ? [] : [action('test', { object: noun('placement', { modifier: 'new', location: at(f.target) }) })]),
   );
   const expected = f.intent === 'select' ? check(relate('and',
     action('become', { subject: selected, state: 'active' }),
-    action('stay', { subject: pair(pair(active, passive), piece), manner: 'in place' })))
+    action('stay', { subject: pair(count('marker',2,2), piece), manner: 'in place' })))
     : check(relate('and', action('reach', { subject: active, object: at(f.target) }),
       action('reach', { subject: piece, object: noun(center.matches ? 'midpoint' : 'center', { modifier: 'projected', location: at(f.prediction) }) })));
   return choiceRationale('linked_marker.' + f.intent, why,
@@ -148,9 +148,6 @@ export function linkedGroupRouteChoice(f: LinkedGroupFacts, evidence: readonly s
       ? action('show', { subject: noun('return', { modifier: 'earlier', evidenceActionRef: f.confirmedAt }), tense: 'past',
           content: action('follow', { subject: piece, object: center.relation }) })
       : action('be', { subject: piece, location: center.relation }));
-    if (!f.confirmedAt) mechanism.push(check(action('follow', {
-      subject: noun('piece'), object: noun('center', { modifier: 'new', location: at(f.nextCenter) }),
-    })));
   }
   const projection = relate(linked ? 'if' : 'when', action('be', {
     subject: linked ? center.calculation : noun('center', { of: piece }), location: at(f.nextCenter), tense: 'would',
@@ -199,7 +196,10 @@ export function linkedGroupRouteChoice(f: LinkedGroupFacts, evidence: readonly s
   );
   return choiceRationale('linked_group.' + (f.selecting ? 'select_for_next_move'
     : pickup ? 'prepare_required_colors' : f.confirmedAt ? 'reuse_measured_route' : 'test_projected_route'),
-    sentences(...revision, ...selection, ...mechanism, projection, ...(linked ? center.rounding : []), progress, ...colorGoal,
+    sentences(...revision, ...selection, ...mechanism, projection, ...(linked ? center.rounding : []),
+      ...(linked && !f.confirmedAt ? [check(action('follow', {
+        subject: noun('piece'), object: noun('center', { modifier: 'new' }),
+      }))] : []), progress, ...colorGoal,
       ...(linked ? [action('fit', { subject: noun('piece', { modifier: 'complete' }),
         along: noun('route', { modifier: 'projected' }) })] : [
       action('have', { subject: noun('movement', { modifier: 'projected' }),

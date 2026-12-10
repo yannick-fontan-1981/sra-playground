@@ -2,7 +2,11 @@
 
 La [PR 319](https://github.com/yannick-fontan-1981/sra-playground/pull/319) a livré la v382. La branche du lot a avancé de `e0069cdb` à `8ba33093` sans réécriture. Le registre de `68e774ac` et le rapport de [48573613590](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590) sur `fb3ba515` ont les empreintes publiées. Le [décompte reproductible](campaign-2/baseline.mjs) donne [5 676 admissions et 5 988 champs en attente](campaign-2/baseline.json) sur les 11 664 champs. Les notes du premier passage restent attachées à leur propre source.
 
-**Série 1** · 503 champs admis sur 870. Reprendre les 92 champs orange de R11L, 92 d’UPST et 183 de CATR à partir des lots de rejeu 12, 21 et 24. Préserver les Observed déjà intégrés et vérifier les trois signatures après une modification de la décision capturée. Ni publication ni campagne de 109 jeux sur cette branche.
+**Rejeu 1 validé** · [48601497854](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601497854) sur `b0f70823`, artefact 16430039607. Typage, 305 tests, 290 actions et 18 niveaux depuis L1, aucun écart de parcours. La [revue CATR](campaign-2/catr.md) inclut le nouvel essai de fenêtre d’UPST. Conserver A50 Why en réexaminant la projection de la pièce qui quitte temporairement le cadre. [Croissance](campaign-2/upst.md) et [réparations](campaign-2/rewrite.md) restent des propositions avant installation.
+
+**Rejeu suivant** · R11L après correction du contrôle des quarts de couleur, puis MEMO et SEQN. Vérifier les reçus avant de relancer. Le premier rejeu local de CATR s’est arrêté à 86 commandes, le rejeu GitHub complet fait foi.
+
+**Référence initiale** · 503 champs admis sur 870. Reprendre les 92 champs orange de R11L, 92 d’UPST et 183 de CATR à partir des lots de rejeu 12, 21 et 24. Préserver les Observed déjà intégrés et vérifier les trois signatures après une modification de la décision capturée. Ni publication ni campagne de 109 jeux sur cette branche.
 
 ---
 

@@ -13,6 +13,7 @@ export interface OccurrenceDisplayFacts {
   readonly scaleAllowed: boolean;
   readonly recalibratedSize: boolean;
   readonly indicatorCount: number;
+  readonly indicatorRange?: readonly [NativePoint, NativePoint];
 }
 const located = (p: OccurrenceDisplayFacts['chosen'], earlier = false): Term => noun('piece', {
   ink: p.color, ...(earlier ? { of: noun('board', { modifier: 'earlier' }) } : {}), location: site(p.point[0] + 1, p.point[1] + 1, 'pixel'),
@@ -61,7 +62,12 @@ export function occurrenceClarityChoice(f: RecallFacts, display: OccurrenceDispl
     else why.push(action('agree', { subject: count('rule', f.rules, undefined, 'supported'),
       destination: { preposition: 'on', term: chosen } }));
   }
-  const expected = sentences(check(action('change', { subject: count('indicator', 1, display.indicatorCount), object: noun('color', { article: undefined }) })),
+  const range = display.indicatorRange;
+  const expected = sentences(...(range ? [action('compare', {
+    object: noun('row', { of: noun('indicator', { plural: true, article: undefined }) }),
+    origin: site(range[0][0]+1,range[0][1]+1,'pixel'),
+    destination: { preposition: 'to', term: site(range[1][0]+1,range[1][1]+1,'pixel') },
+  })] : []),check(action('change', { subject: count('indicator', 1, display.indicatorCount), object: noun('color', { article: undefined }) })),
     check(action('remain', { subject: noun('indicator', { modifier: 'other', plural: true }), state: 'unchanged' })),
     relate('if', check(action('advance', { subject: noun('counter', { modifier: 'official' }) })),
       action('complete', { subject: noun('game'), object: noun('level', { article: 'this' }) })));
