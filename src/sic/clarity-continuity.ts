@@ -1,3 +1,6 @@
+import { matchesExplanationFacts, explanationClauseShapeSha256 } from './explanation-match.ts';
+import type { BrowserReviewCriteria } from './resolution-explanation-migration.ts';
+import reviews from './choice-rationale-reviewed.json' with { type: 'json' };
 import { lineCompletionScore } from './column-alignment-plan.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import { action, check, compareTerms, count, input, noun, pair, reference, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
@@ -18,6 +21,18 @@ function command(v: unknown): Extract<Term, {kind:'input'}> | undefined {
   return { kind:'input', command:Number(m[1]), ...(point(location) ? {point:location} : {}) };
 }
 
+// Keep an independently reviewed original reason when the producer's facts
+// and captured clause shape match its guard. No text or return participates.
+// This only selects wording. The viewer still validates the exact English,
+// provenance and evidence before it can show an approved field.
+function retainedReason(c: CapturedChoiceRationale): boolean {
+  const variants = (reviews.criteria as unknown as BrowserReviewCriteria)[c.criterion]?.variants;
+  if (!variants?.length || !c.clause) return false;
+  const shape = explanationClauseShapeSha256(c.clause);
+  return variants.some(v => v.reasonReviewed === true && v.clauseShapeSha256 === shape
+    && v.editorialReview?.channel === 'reason' && matchesExplanationFacts(c.facts, v.match));
+}
+
 /** Tie-breakers compare trial counts on the current frontier, not cumulative
  * results. A larger area is an ordering cue, never evidence of control. */
 function equalTrials(c: CapturedChoiceRationale): Clause | undefined {
@@ -31,6 +46,7 @@ function equalTrials(c: CapturedChoiceRationale): Clause | undefined {
   const larger = c.criterion === 'input.encounter_order.larger_shape';
   if (larger && (!shape || !rival || other?.repeated || other?.marker || !natural(shape.area)
     || !natural(rival.area) || shape.area <= rival.area)) return;
+  if (retainedReason(c)) return;
   const stages: Clause[] = [];
   // A directed probe with four movement alternatives may defer the reverse
   // of the last observed change. Its producer already explains that evidence.

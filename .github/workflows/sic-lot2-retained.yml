@@ -6,6 +6,9 @@ on:
       - .github/workflows/sic-lot2-retained.yml
       - docs/diagnostics/sic-clarity-lot-2/campaign-3/common-integration/import.test.mjs
       - docs/diagnostics/sic-clarity-lot-2/campaign-3/common-integration/returned.json
+      - src/sic/clarity-continuity.ts
+      - src/sic/explanation-match.ts
+      - docs/diagnostics/sic-clarity-lot-2/campaign-5/retained.test.mjs
       - scripts/verify-sic-integration-retained.mjs
       - scripts/sic-choice-rationale-reviewed.json
       - docs/diagnostics/sic-clarity-lot-2/campaign-3/common-integration/import-reviews.mjs
@@ -24,7 +27,7 @@ jobs:
           node-version: 24
           cache: npm
       - name: Exercise the optional joint importer and its negative cases
-        run: node --test docs/diagnostics/sic-clarity-lot-2/campaign-3/common-integration/import.test.mjs
+        run: node --test docs/diagnostics/sic-clarity-lot-2/campaign-5/retained.test.mjs docs/diagnostics/sic-clarity-lot-2/campaign-3/common-integration/import.test.mjs
       - name: Build the ordinary Playground with the reviewed sources
         run: |
           mkdir -p /tmp/retained
