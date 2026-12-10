@@ -50,3 +50,11 @@ Le [test de confrontation](common-integration/physical.test.mjs) lit les trois p
 ```sh
 SIC_LOT2_RECEIPTS=/chemin/vers/les/reçus node --test common-integration/physical.test.mjs
 ```
+
+## Décision après les deux rejeux natifs
+
+Le [run 48603492783](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603492783/artifacts/16431154637) confirme les 22 niveaux et 979 commandes des trois jeux. Sur les 33 propositions, les deux retours intermédiaires A106 et A158 de SNAR restaient de simples décomptes. Les autres textes et signatures concordaient, y compris celui de RE86 A419, laissé orange car les dimensions 22 × 4 disparaissaient.
+
+Le mécanisme de navigation reporte l’enregistrement de la trajectoire jusqu’à la fermeture de sa séquence. Sur une étape encore ouverte, le producteur transmet maintenant la mesure de la seule commande courante. Le [contre-exemple à deux pas](common-integration/grid-prefix.test.mjs) vérifie que le premier retour reste indépendant du suivant et qu’un préfixe dépourvu de la preuve antérieure est rejeté.
+
+Le [run 48607372979](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48607372979/artifacts/16434771257) sur `bee68c12` confirme les six niveaux et 163 commandes de SNAR. « 14 pixels changed. » devient « The controlled piece moved from row 8, column 7 to row 8, column 8. » À A158, « 125 pixels changed. » devient « The controlled piece moved from row 5, column 12 to row 5, column 11. » Le registre retient ainsi 8 Observed pour SNAR, 22 pour RE86 et 2 pour AR25. Leurs 1 958 Why et Check restent admis.

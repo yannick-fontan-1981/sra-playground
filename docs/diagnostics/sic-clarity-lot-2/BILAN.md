@@ -1,10 +1,66 @@
 # SIC · Lot 2 · Deuxième campagne
 
-La [PR 319](https://github.com/yannick-fontan-1981/sra-playground/pull/319) a livré la v382. La branche du lot a avancé de `e0069cdb` à `8ba33093` sans réécriture. Le registre de `68e774ac` et le rapport de [48573613590](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590) sur `fb3ba515` ont les empreintes publiées. Le [décompte reproductible](campaign-2/baseline.mjs) donne [5 676 admissions et 5 988 champs en attente](campaign-2/baseline.json) sur les 11 664 champs. Les notes du premier passage restent attachées à leur propre source.
+**6 059 champs admis sur 11 664, soit 51,9 %** sur la branche `codex/sic-clarity-lot-2`. Le [registre contrôlé](https://github.com/yannick-fontan-1981/sra-playground/commit/ea1d227ee3060f2ac9e4c064ad94959b2d3844e9) ajoute 383 blancs et conserve les 5 676 de la v382. Les 5 605 champs restants gardent le libellé orange **Prewritten explanation**. Le déploiement v382 et `main` n’ont pas été modifiés par le lot.
 
-**Rejeu 2 validé** · [48603060246](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603060246) sur `11e9a7be`, artefact 16432706171. Typage et 306 tests, 18 niveaux, 203 actions. Les [42 résultats de SEQN](campaign-2/seqn.md) et les 60 contrôles de MEMO concordent avec les reçus. Le Check de R11L A2 doit être réadmis séparément. La version locale de SEQN arrêtée à A42 est remplacée par le reçu GitHub complet.
+| Champ | Blanc v382 | Orange v382 | Blanc branche | Orange branche | Gain |
+|---|---:|---:|---:|---:|---:|
+| Why | 2 407 | 1 481 | 2 485 | 1 403 | +78 |
+| Check | 3 039 | 849 | 3 218 | 670 | +179 |
+| Observed | 230 | 3 658 | 356 | 3 532 | +126 |
 
-**En cours** · Confronter les [33 résultats physiques](campaign-2/physical.md) au [rejeu 3](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603492783) sur `b0598931`. Réserver RE86 A419. Le rejeu 4 ne concerne que R11L, où la lecture des quarts a été regroupée par résultat et couleur. Les [92 contrôles de SS07](campaign-2/ss07.md) et la variante de CATL dans [les sept autres revues](campaign-2/next-1.md) restent isolés pour intégration commune. Aucun de ces avis ne modifie encore la couleur du texte. Ne pas rejouer les 109 jeux ni publier sur cette branche.
+Les [385 décisions](campaign-2/validated.json) contiennent l’hérité, les anciennes variantes, le texte retenu, le critère, la référence avant le geste, le retour pour Observed et la signature. Deux textes blancs ont changé, le Check de R11L A2 et le Why de CATR A50. Les 152 autres signatures renouvelées conservent la phrase précédente. Les [comptes et empreintes](campaign-2/account.json) et la [référence par jeu](campaign-2/baseline.json) distinguent ces renouvellements des gains. Aucun champ déjà admis n’a été retiré.
+
+**Vérification du rendu en cours** · [48608536952](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48608536952) sur `ea1d227e`. Le registre a été reconstruit à l’identique et le contrôle de continuité a réussi. La partie R11L lancée sur la version compilée a retrouvé les six niveaux et 97 actions. Les trois champs A42–44 ont les signatures et couleurs attendues. Vérifier ensuite les 592 actions ciblées sur les 22 jeux. Ne pas déduire un résultat d’affichage des seules signatures.
+
+## Lecture par jeu
+
+Les notes avant sont celles des premières revues sur leurs SHA respectifs. Les notes après évaluent la clarté des passages relus, avec une attention particulière aux refus, aux changements de plan et aux effets différés. Ce sont des estimations éditoriales ciblées. Les colonnes de champs indiquent **blanc / orange** après admission. Le lien de chaque jeu détaille les exemples et les réserves. Les états provisoires figurant dans les notes par jeu restent attachés à leur date de revue.
+
+| Jeu | Note /5 avant → après | Why | Check | Observed | Gain | Reçu |
+|---|---:|---:|---:|---:|---:|---|
+| [R11L](campaign-2/centres.md) | 3,5 → 4,2 | 96 / 1 | 97 / 0 | 91 / 6 | +85 | [`ad9a5958`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48605177814/artifacts/16434320397) |
+| [UPST](campaign-2/upst.md) | 3,0 → 3,5 | 53 / 19 | 62 / 10 | 47 / 25 | +38 | [`b0f70823`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601497854/artifacts/16430039607) |
+| [CATR](campaign-2/catr.md) | 3,3 → 3,6 | 47 / 74 | 107 / 14 | 38 / 83 | +12 | [`b0f70823`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601497854/artifacts/16430039607) |
+| [AR25](campaign-2/physical.md) | 4,2 → 4,3 | 255 / 0 | 255 / 0 | 2 / 253 | +2 | [`b0598931`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603492783/artifacts/16431154637) |
+| [BP35](campaign-2/next-1.md) | 3,3 → 3,3 | 162 / 235 | 262 / 135 | 0 / 397 | +0 | [`fb3ba515`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590/artifacts/16418232746) |
+| [CATL](campaign-2/next-1.md) | 3,9 → 3,9 | 32 / 16 | 48 / 0 | 0 / 48 | +0 | [`fb3ba515`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590/artifacts/16419573776) |
+| [CGWL](campaign-2/next-1.md) | 3,6 → 3,6 | 107 / 60 | 149 / 18 | 0 / 167 | +0 | [`fb3ba515`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590/artifacts/16419626606) |
+| [COLM](campaign-2/next-1.md) | 3,6 → 3,6 | 67 / 36 | 94 / 9 | 0 / 103 | +0 | [`fb3ba515`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590/artifacts/16420750406) |
+| [COMB](campaign-2/next-1.md) | 3,7 → 3,7 | 86 / 4 | 86 / 4 | 5 / 85 | +0 | [`fb3ba515`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590/artifacts/16418957702) |
+| [CONN](campaign-2/next-1.md) | 3,3 → 3,3 | 7 / 59 | 66 / 0 | 12 / 54 | +0 | [`fb3ba515`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590/artifacts/16419751962) |
+| [CWSE](campaign-2/next-1.md) | 3,9 → 3,9 | 177 / 18 | 141 / 54 | 0 / 195 | +0 | [`fb3ba515`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590/artifacts/16418198733) |
+| [DNOI](campaign-2/rewrite.md) | 1,6 → 2,8 | 5 / 54 | 59 / 0 | 0 / 59 | +64 | [`fb3ba515`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590/artifacts/16419626606) |
+| [LOGI](campaign-2/restant.md) | 4,0 → 4,0 | 30 / 0 | 30 / 0 | 0 / 30 | +0 | [`fb3ba515`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590/artifacts/16420591458) |
+| [M0R0](campaign-2/rewrite.md) | 1,6 → 2,6 | 6 / 204 | 44 / 166 | 0 / 210 | +50 | [`fb3ba515`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590/artifacts/16418957702) |
+| [MEMO](campaign-2/centres.md) | 3,8 → 4,0 | 60 / 0 | 60 / 0 | 0 / 60 | +60 | [`11e9a7be`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603060246/artifacts/16432706171) |
+| [RE86](campaign-2/physical.md) | 4,4 → 4,4 | 561 / 0 | 561 / 0 | 22 / 539 | +22 | [`b0598931`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603492783/artifacts/16431154637) |
+| [RECR](campaign-2/restant.md) | 3,7 → 3,7 | 107 / 27 | 121 / 13 | 61 / 73 | +0 | [`fb3ba515`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590/artifacts/16419626606) |
+| [SELE](campaign-2/restant.md) | 3,8 → 3,8 | 88 / 29 | 93 / 24 | 27 / 90 | +0 | [`fb3ba515`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590/artifacts/16420245596) |
+| [SEQN](campaign-2/seqn.md) | 3,9 → 4,4 | 42 / 4 | 42 / 4 | 42 / 4 | +42 | [`11e9a7be`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603060246/artifacts/16432706171) |
+| [SK48](campaign-2/restant.md) | 4,0 → 4,0 | 332 / 16 | 338 / 10 | 1 / 347 | +0 | [`fb3ba515`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590/artifacts/16420600536) |
+| [SNAR](campaign-2/physical.md) | 4,1 → 4,2 | 163 / 0 | 163 / 0 | 8 / 155 | +8 | [`bee68c12`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48607372979/artifacts/16434771257) |
+| [SS07](campaign-2/ss07.md) | 2,5 → 2,5 | 2 / 547 | 340 / 209 | 0 / 549 | +0 | [`fb3ba515`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590/artifacts/16420196465) |
+
+## Reçus
+
+La branche est passée de `e0069cdb` à `8ba33093` par avance rapide. Le registre de `68e774ac` et le [run 48573613590](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590) sur `fb3ba515` fixent la v382. Les 15 archives pertinentes ont été réutilisées. Les 22 jeux couvrent 143 niveaux et 3 888 actions distinctes. Pour 14 jeux, la deuxième passe relit les reçus communs. Les huit autres ont été rejoués depuis L1. La somme des exécutions ci-dessous inclut des reprises de R11L et de SNAR.
+
+| Source | Run et artefact | Jeux | Niveaux | Actions |
+|---|---|---|---:|---:|
+| `b0f70823` | [48601497854 · 16430039607](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601497854/artifacts/16430039607) | R11L, UPST, CATR | 18 | 290 |
+| `11e9a7be` | [48603060246 · 16432706171](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603060246/artifacts/16432706171) | R11L, MEMO, SEQN | 18 | 203 |
+| `b0598931` | [48603492783 · 16431154637](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603492783/artifacts/16431154637) | SNAR, RE86, AR25 | 22 | 979 |
+| `ad9a5958` | [48605177814 · 16434320397](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48605177814/artifacts/16434320397) | R11L | 6 | 97 |
+| `bee68c12` | [48607372979 · 16434771257](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48607372979/artifacts/16434771257) | SNAR | 6 | 163 |
+
+La première [projection sur reçus](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48607233330/artifacts/16435141914) précède le dernier raccord de SNAR. Les nouveaux reçus retenus conservent les commandes, les observations publiques complètes, les animations, les empreintes de préfixe, les limites d’actions et de temps. Les anciens essais locaux interrompus de CATR A86 et SEQN A42 sont remplacés par les runs complets. Le contrôle de continuité s’appuie sur les 26 archives communes, soit 27 jeux, 175 niveaux et 8 551 commandes. Aucune campagne globale supplémentaire.
+
+
+## Prochaine intégration commune
+
+1. Reprendre [l’adaptateur et les contre-épreuves](campaign-2/common-integration/README.md). Les 92 propositions de Check SS07, les 16 Why CATL et les lectures expérimentales DNOI, M0R0 et CATR restent isolés. Commencer par l’identité de l’acteur au moment de l’action et par la séparation des effets immédiats et des engagements de maintien.
+2. Traiter les 3 532 Observed restants par famille. Les 946 autres retours des trois jeux de la série physique et RE86 A419 appellent une comparaison des positions, des dimensions et des effets différés. Sur R11L, conserver les six fins orange tant que le lecteur ne distingue pas le contact montré de la position finale inconnue.
+3. À la réunion des cinq lots, recalculer les signatures sur la source commune et comparer le rendu à la branche. Réserver la fusion, les 109 jeux et la publication à cette étape. La [PR 319](https://github.com/yannick-fontan-1981/sra-playground/pull/319) est déjà livrée. Conserver l’historique ci-dessous comme archive.
 
 ---
 

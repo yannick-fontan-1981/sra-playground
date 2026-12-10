@@ -1,12 +1,39 @@
 # SIC · Lot 2 · Deuxième campagne
 
-La [PR 319](https://github.com/yannick-fontan-1981/sra-playground/pull/319) a livré la v382. La branche du lot a avancé de `e0069cdb` à `8ba33093` sans réécriture. Le registre de `68e774ac` et le rapport de [48573613590](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590) sur `fb3ba515` ont les empreintes publiées. Le [décompte reproductible](campaign-2/baseline.mjs) donne [5 676 admissions et 5 988 champs en attente](campaign-2/baseline.json) sur les 11 664 champs. Les notes du premier passage restent attachées à leur propre source.
+**6 059 champs admis sur 11 664, soit 51,9 %** sur la branche `codex/sic-clarity-lot-2`. Le [registre contrôlé](https://github.com/yannick-fontan-1981/sra-playground/commit/ea1d227ee3060f2ac9e4c064ad94959b2d3844e9) ajoute 383 blancs et conserve les 5 676 de la v382. Les 5 605 champs restants gardent le libellé orange **Prewritten explanation**. Le déploiement v382 et `main` n’ont pas été modifiés par le lot.
 
-**Rejeu 1 validé** · [48601497854](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601497854) sur `b0f70823`, artefact 16430039607. Typage, 305 tests, 290 actions et 18 niveaux depuis L1, aucun écart de parcours. La [revue CATR](campaign-2/catr.md) inclut le nouvel essai de fenêtre d’UPST. Conserver A50 Why en réexaminant la projection de la pièce qui quitte temporairement le cadre. [Croissance](campaign-2/upst.md) et [réparations](campaign-2/rewrite.md) restent des propositions avant installation.
+| Champ | Blanc v382 | Orange v382 | Blanc branche | Orange branche | Gain |
+|---|---:|---:|---:|---:|---:|
+| Why | 2 407 | 1 481 | 2 485 | 1 403 | +78 |
+| Check | 3 039 | 849 | 3 218 | 670 | +179 |
+| Observed | 230 | 3 658 | 356 | 3 532 | +126 |
 
-**Rejeu 2 validé** · [48603060246](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603060246) sur `11e9a7be`, artefact 16432706171. Typage et 306 tests, 18 niveaux, 203 actions. Les [42 résultats de SEQN](campaign-2/seqn.md) et les 60 contrôles de MEMO concordent avec les reçus. Le Check de R11L A2 doit être réadmis séparément. La version locale de SEQN arrêtée à A42 est remplacée par le reçu GitHub complet.
+Les [385 décisions](campaign-2/validated.json) contiennent l’hérité, les anciennes variantes, le texte retenu, le critère, la référence avant le geste, le retour pour Observed et la signature. Deux textes blancs ont changé, le Check de R11L A2 et le Why de CATR A50. Les 152 autres signatures renouvelées conservent la phrase précédente. Les [comptes et empreintes](campaign-2/account.json) et la [référence par jeu](campaign-2/baseline.json) distinguent ces renouvellements des gains. Aucun champ déjà admis n’a été retiré.
 
-**En cours** · Confronter les [33 résultats physiques](campaign-2/physical.md) au [rejeu 3](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603492783) sur `b0598931`. Réserver RE86 A419. Le rejeu 4 ne concerne que R11L, où la lecture des quarts a été regroupée par résultat et couleur. Les [92 contrôles de SS07](campaign-2/ss07.md) et la variante de CATL dans [les sept autres revues](campaign-2/next-1.md) restent isolés pour intégration commune. Aucun de ces avis ne modifie encore la couleur du texte. Ne pas rejouer les 109 jeux ni publier sur cette branche.
+**Vérification du rendu en cours** · [48608536952](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48608536952) sur `ea1d227e`. Le registre a été reconstruit à l’identique et le contrôle de continuité a réussi. La partie R11L lancée sur la version compilée a retrouvé les six niveaux et 97 actions. Les trois champs A42–44 ont les signatures et couleurs attendues. Vérifier ensuite les 592 actions ciblées sur les 22 jeux. Ne pas déduire un résultat d’affichage des seules signatures.
+
+[Bilan par jeu](BILAN.md) · [Index de campagne](campaign-2/review-index.json) · [Jeux et actions à ouvrir](PLAYGROUND.md)
+
+## Reçus
+
+La branche est passée de `e0069cdb` à `8ba33093` par avance rapide. Le registre de `68e774ac` et le [run 48573613590](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590) sur `fb3ba515` fixent la v382. Les 15 archives pertinentes ont été réutilisées. Les 22 jeux couvrent 143 niveaux et 3 888 actions distinctes. Pour 14 jeux, la deuxième passe relit les reçus communs. Les huit autres ont été rejoués depuis L1. La somme des exécutions ci-dessous inclut des reprises de R11L et de SNAR.
+
+| Source | Run et artefact | Jeux | Niveaux | Actions |
+|---|---|---|---:|---:|
+| `b0f70823` | [48601497854 · 16430039607](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48601497854/artifacts/16430039607) | R11L, UPST, CATR | 18 | 290 |
+| `11e9a7be` | [48603060246 · 16432706171](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603060246/artifacts/16432706171) | R11L, MEMO, SEQN | 18 | 203 |
+| `b0598931` | [48603492783 · 16431154637](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48603492783/artifacts/16431154637) | SNAR, RE86, AR25 | 22 | 979 |
+| `ad9a5958` | [48605177814 · 16434320397](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48605177814/artifacts/16434320397) | R11L | 6 | 97 |
+| `bee68c12` | [48607372979 · 16434771257](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48607372979/artifacts/16434771257) | SNAR | 6 | 163 |
+
+La première [projection sur reçus](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48607233330/artifacts/16435141914) précède le dernier raccord de SNAR. Les nouveaux reçus retenus conservent les commandes, les observations publiques complètes, les animations, les empreintes de préfixe, les limites d’actions et de temps. Les anciens essais locaux interrompus de CATR A86 et SEQN A42 sont remplacés par les runs complets. Le contrôle de continuité s’appuie sur les 26 archives communes, soit 27 jeux, 175 niveaux et 8 551 commandes. Aucune campagne globale supplémentaire.
+
+
+## Prochaine intégration commune
+
+1. Reprendre [l’adaptateur et les contre-épreuves](campaign-2/common-integration/README.md). Les 92 propositions de Check SS07, les 16 Why CATL et les lectures expérimentales DNOI, M0R0 et CATR restent isolés. Commencer par l’identité de l’acteur au moment de l’action et par la séparation des effets immédiats et des engagements de maintien.
+2. Traiter les 3 532 Observed restants par famille. Les 946 autres retours des trois jeux de la série physique et RE86 A419 appellent une comparaison des positions, des dimensions et des effets différés. Sur R11L, conserver les six fins orange tant que le lecteur ne distingue pas le contact montré de la position finale inconnue.
+3. À la réunion des cinq lots, recalculer les signatures sur la source commune et comparer le rendu à la branche. Réserver la fusion, les 109 jeux et la publication à cette étape. La [PR 319](https://github.com/yannick-fontan-1981/sra-playground/pull/319) est déjà livrée. Conserver l’historique ci-dessous comme archive.
 
 ---
 
