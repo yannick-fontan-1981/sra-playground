@@ -30,7 +30,7 @@ SPECS = {
     "db100": (INPUT / "db100", "series-7b-final"),
     "b60": (INPUT / "b60", "priority"),
     "8c8a": (INPUT / "8c8a", "series-final-followup"),
-    "d323": (INPUT / "d323", "series-concise"),
+    "previous": (INPUT / "previous", "series-concise"),
     "current": (Path("lot5-artifacts"), "series-concise" if CONCISE else "series-final-followup" if FOLLOWUP else "series-7b-final"),
 }
 indices = {}
@@ -85,7 +85,7 @@ def compare(old, new, game):
     return result
 
 if PLACEMENT:
-    comparisons = [compare("d323", "current", game) for game in ("VALV", "VOIS")]
+    comparisons = [compare("previous", "current", game) for game in ("VALV", "VOIS")]
 elif CONCISE:
     comparisons = [compare("8c8a", "current", "VALV"), compare("db100", "current", "VOIS")]
 else:

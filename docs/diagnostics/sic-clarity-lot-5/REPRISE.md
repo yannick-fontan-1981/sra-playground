@@ -6,7 +6,7 @@ Branche `codex/sic-clarity-lot-5`, base PR #318 `966661d1`. [Rapprochement des c
 
 [Rejeu de `72f7960ac2127f86618bf490b428fe3197739a7a`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48552560803) depuis L1, 12 niveaux, 253 actions identiques à F, typage et 48 tests réussis. Les [12 liens entre pièces](placement-links-72f7960a.json) correspondent tous à l’ordre déjà décidé. [VOIS](vois-72f7960a-field-review.json) A182 précise la case (5,11) libérée pour la pièce de (5,10). [VALV](valv-72f7960a-field-review.json) A4 ne dit plus « preserve the other field » dans le retour proposé. Le champ (51,24) est le même que celui choisi à A5. Les deux notes restent à 4,0/5.
 
-**Prochaine action** — vérifier la dernière correction de chronologie de VALV A4. Le contrôle aligné est établi seulement dans le retour, le Why doit garder l’objectif de préserver un champ. Vérifier également VOIS A115, qui répète la destination trois fois. Les 48 tests locaux passent. Comparer depuis L1 avec la source de cette série avant de mettre à jour la synthèse.
+**Prochaine action** — reprendre le [point 694f435a](https://github.com/yannick-fontan-1981/sra-playground/tree/694f435a177f43fb793e084dca0cad2bf6d5fa75) et vérifier la dernière correction de chronologie de VALV A4. Le contrôle aligné est établi seulement dans le retour, le Why doit garder l’objectif de préserver un champ. Vérifier également VOIS A115, qui répète la destination trois fois. Les 48 tests locaux passent. Comparer depuis L1 avec la source de cette série avant de mettre à jour la synthèse.
 
 ## Première série VALV et VOIS
 

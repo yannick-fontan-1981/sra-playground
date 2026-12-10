@@ -95,10 +95,10 @@ jobs:
         if: steps.scope.outputs.replay == 'true'
         uses: actions/download-artifact@v4
         with:
-          name: sic-clarity-lot-5-d323f0ff0994394f952bd898262b1dfb336c31d5-attempt-1
-          run-id: 48551127381
+          name: sic-clarity-lot-5-72f7960ac2127f86618bf490b428fe3197739a7a-attempt-1
+          run-id: 48552560803
           github-token: ${{ github.token }}
-          path: lot5-proof-inputs/d323
+          path: lot5-proof-inputs/previous
       - name: Recompute source-bound decisive coverage
         if: steps.scope.outputs.replay == 'true'
         run: node scripts/sic-clarity-lot-5-quality.mjs lot5-artifacts series-concise

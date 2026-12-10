@@ -92,8 +92,11 @@ export function fieldIsolationChoice(local: State, target: Target, evidence: rea
   } else if (phase === 'restore') {
     why = sentences(action('restore', { subject: control,
       object: noun('appearance', { modifier: 'earlier', ...(fields.length > 1 ? { plural: true as const } : {}), of: compared }), tense: 'past' }),
-      clickFor(target, action('restore', { object: previousAppearance('initial'),
-        destination: { preposition: 'before', term: noun('test', { of: noun('control', { modifier: 'aligned' }) }) } })));
+      clickFor(target, action('restore', { object: previousAppearance('initial') })),
+      // The alignment is only sought after the initial appearances match.
+      action('need', { subject: such('SIC'), object: noun('control', { article: 'a' }),
+        purpose: action('keep', { object: noun('field', { article: 'a' }), state: 'unchanged',
+          destination: { preposition: 'during', term: noun('trial', { modifier: 'next' }) } }) }));
     expected = check(action('match', { subject: compared, object: previousAppearance('initial') }));
   } else if (phase === 'isolate') {
     why = sentences(...novel.map(field => action('show', { subject: named('field', field.bbox), object: noun('color', { article: 'a', modifier: 'new' }), tense: 'past' })),

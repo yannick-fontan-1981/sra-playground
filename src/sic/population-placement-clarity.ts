@@ -71,7 +71,7 @@ export function populationClarityChoice(intent: PopulationPlacementIntent, evide
     if (intent.inquiry) why.push(action('require', { subject: noun('test', { of: noun('color', { of: piece(intent.inquiry.stationary) }) }),
       object: noun('movement', { of: piece(intent.cell) }) }));
     else if (intent.ordered && intent.slot) {
-      if (!plannedColors.length) why.push(action('require', { subject: noun('order', { modifier: 'selected' }),
+      if (!plannedColors.length && !intent.nextPiece) why.push(action('require', { subject: noun('order', { modifier: 'selected' }),
         object: noun('movement', { of: piece(intent.cell) }), destination: { preposition: 'toward', term: slot(intent.slot, intent.support) } }));
     }
     else {
@@ -120,7 +120,7 @@ export function populationClarityChoice(intent: PopulationPlacementIntent, evide
   if (intent.constrained && intent.slot && !intent.support) why.push(action('cross', { subject: noun('entry', { article: 'each', of: slot(intent.slot, intent.support) }),
     object: noun('slot', { modifier: 'other', plural: true, of: noun('reference') }) }));
   if (intent.stepsToSlot !== null && intent.stepsToSlot > 0) why.push(action('require', { subject: noun('route'), object: count('move', intent.stepsToSlot, undefined, 'remaining'),
-    purpose: action('reach', { object: intent.slot ? slot(intent.slot, intent.support) : noun('slot') }) }));
+    ...(intent.nextPiece && intent.phase === 'select' ? {} : { purpose: action('reach', { object: intent.slot ? slot(intent.slot, intent.support) : noun('slot') }) }) }));
   // A prefix can contain many steps after one observed color change. Avoid
   // repeating its whole list while a different piece is still approaching.
   if (intent.changedNeighbors.length && intent.neighborEffectRef && (!plannedColors.length

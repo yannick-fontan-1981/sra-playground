@@ -202,7 +202,11 @@ test('repeat, reversal and restoration locate all three fields once and preserve
     } else if (phase === 'reverse') {
       assert.match(why, /size.*matches.*size.*their patterns differ/);
       assert.match(check, /match their recorded appearances after the first click/);
-    } else assert.match(check, /match their initial appearances/);
+    } else {
+      assert.match(check, /match their initial appearances/);
+      assert.match(why, /restore their initial appearances\. SIC needs a control to keep a field unchanged during the next trial\./);
+      assert.doesNotMatch(why, /align|pixel \(51, 34\)/);
+    }
   }
 });
 

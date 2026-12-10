@@ -309,6 +309,13 @@ test('the next piece comes from the complete vacancy plan, never just a projecte
     assert.doesNotMatch(why, /preserves the access|route frees|has moved/);
     assert.doesNotMatch(renderSentence(plan.expected!, palette), /should free|with green/);
   }
+  const linked = populationClarityChoice({ ...intent, phase: 'select', command: 6, expected: null,
+    cell: select.cell, slot: select.slot, nextPiece: next.cell, order: 'move_vacancy', stepsToSlot: 1,
+    unknownMasks: [], unconfirmedColors: [], witnessedColors: [] }, [beforeRef]);
+  const linkedWhy = renderSentence(linked.clause, palette);
+  assert.equal(linkedWhy.split('row 2, column 4').length, 2, linkedWhy);
+  assert.match(linkedWhy, /requires 1 remaining move\./);
+  assert.match(linkedWhy, /should free the cell at row 2, column 3 for the piece at row 2, column 2/);
   assert.deepEqual(nextPopulationPlacementPiece(move, order.slice(1), occupied), next.cell);
   assert.equal(nextPopulationPlacementPiece(select, order.slice(0, 2), occupied), undefined);
   assert.equal(nextPopulationPlacementPiece(move, order, new Set(['[1,2]'])), undefined);
