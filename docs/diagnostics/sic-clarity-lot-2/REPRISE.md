@@ -1,6 +1,12 @@
-# SIC · Lot 2 · Quatrième campagne en cours
+# SIC · Lot 2 · Campagne 5
 
-Repartir de [la progression](campaign-4/progress.md) et du [run natif](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48653889696) sur `bdb3c184`. Le registre est encore celui de `59d8700b`. Les premières lectures sont dans [physical.md](campaign-4/physical.md), [interactions.md](campaign-4/interactions.md) et [continuity.md](campaign-4/continuity.md). Avant toute signature, comparer les 22 archives aux [reçus précédents](campaign-3/sources.json). Conserver toutes les anciennes admissions et contrôler les nouveaux textes dans le navigateur. Synchroniser depuis main en dernier.
+**Source du code et du registre** [0681ed52](https://github.com/yannick-fontan-1981/sra-playground/commit/0681ed52370085531e6fdb374808fb13a671be38). [Bilan des 22 jeux](campaign-5/BILAN.md) · [Avis et preuves](campaign-5/verdicts.json) · [Corpus coté](campaign-5/quality-c5.json).
+
+La [conservation historique](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48675892782) passe, avec six tests, la construction et les 957 champs des trois jeux et des cinq réinitialisations. La [vérification locale](campaign-5/project.mjs) sur les reçus de la quatrième campagne retrouve 9 859 blancs et 1 805 orange. Aucun changement du solveur. Le contrôle combiné de Playground et des contacts est en cours sur [48675892661](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48675892661).
+
+**Prochaine action** · Lire la conclusion des jobs `render` et `contact` de ce run avant de faire le rapprochement final depuis main. Si l’un échoue, reprendre les dix archives de [sources.json](campaign-4/sources.json). Conserver les signatures de 0681ed52. Le dossier [d’intégration](campaign-5/INTEGRATION.md) distingue les vérifications C4, C5 et communes.
+
+## Archive des reprises précédentes
 
 # SIC · Lot 2 · Reprise après la troisième campagne
 

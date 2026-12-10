@@ -1,3 +1,15 @@
+# SIC · Lot 2 · Cinquième campagne
+
+[Notes, cinq axes et périmètre des 22 jeux](campaign-5/BILAN.md) · [Dernières vérifications et action suivante](REPRISE.md) · [Dix décisions avec textes et preuves](campaign-5/verdicts.json)
+
+**4,23/5 de lecture en moyenne** sur 22 jeux. Les estimations ciblées portent sur 231 gestes. La présence des trois textes, des faits et des références antérieures est contrôlée sur les 1 120 moments décisifs de la chronologie. Il reste 25 Check à composer sur ces moments. Les admissions atteignent **9 859 blancs sur 11 664 champs**, dont trois Why et sept Observed supplémentaires. Les 1 805 autres champs restent orange.
+
+## Quatrième campagne
+
+La [projection sur 7a8d6011](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48657804950) a vérifié le passage de 8 421 à 9 849 blancs. Les [1 428 nouvelles admissions et 243 reformulations](campaign-4/review-index.json) ont conservé les positions précédemment signées. Les [1 269 renouvellements à texte identique](campaign-4/account.json) ne sont pas des gains. La régression distincte de la recomposition historique de SPOR a été corrigée pendant la cinquième campagne.
+
+---
+
 # SIC · Lot 2 · Troisième campagne
 
 Sur **11 664 champs** de 22 jeux, **8 421 sont blancs et 3 243 restent orange**. La couverture passe de 51,95 % à 72,20 %, soit +20,25 points. La part des anciens champs orange effectivement remplacée est de 42,14 %. Tous les 6 059 emplacements précédemment admis conservent une signature valide.

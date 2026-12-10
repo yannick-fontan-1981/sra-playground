@@ -33,3 +33,7 @@ Les 22 rejeux à `bdb3c184` ont couvert les 143 niveaux et les 3 888 actions. 
 | Total hors SS07 | 1 092 | 243 |
 
 Pour SS07, sept trames de fin sont déjà reliées aux deux occupations. À A549, la victoire conserve le même numéro d’époque. Le [rejeu complémentaire](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48656159747) sur `bfd83733` vérifie le rattachement du dernier témoin, la mesure des portes et le décompte des gestes du même acteur. Aucun autre jeu du lot n’emploie ces choix de relais.
+
+## Clôture vérifiée sur les reçus
+
+Le [contrôle sur 7a8d6011](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48657804950) a validé la projection C4 et le rendu des 11 664 champs. Les 8 421 admissions de départ sont conservées. SS07 apporte les 336 admissions complémentaires avec le reçu `bfd83733`. Le [décompte final](review-index.json) atteint 9 849 blancs, dont 1 428 nouveaux, et 1 815 orange. L’artefact [16461148758](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48657804950/artifacts/16461148758) conserve les textes et les images. Le contrôle indépendant de SPOR a été résolu sur [e5aa0ee5](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48675328396). Voir le [bilan suivant](../campaign-5/BILAN.md) pour la relecture et l’ajout de dix champs.
