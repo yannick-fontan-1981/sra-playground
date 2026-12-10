@@ -145,47 +145,7 @@ export function cavityAccessChoice(facts: CavityAccessChoiceFacts, evidence: rea
     { ...facts, ...(frontier ? { frontier: frontier.facts } : {}) }, [...evidence, ...(frontier?.evidence ?? [])]);
 }
 
-export function connectedMaterialChoice(facts: {
-  mechanism: 'frontier' | 'repeat' | 'probe' | 'encounter_measure' | 'encounter_contact' | 'encounter_route' | 'contact'
-    | 'watch' | 'diversion_awake' | 'diversion_follow' | 'diversion_prepare' | 'patrol_measure' | 'patrol_route' | 'guarded' | 'route';
-  shortest: number | null; alternatives: number; obstacles: number; clearLanding: boolean; ordinary: boolean;
-  guardState: unknown; current: unknown; projected: unknown; controls: unknown; measuredEdges: unknown; removals: unknown;
-}, evidence: readonly string[]) {
-  const clear = action('avoid', { subject: n('landing', 'selected'), object: noun('position', { modifier: 'projected', of: n('guard') }) });
-  const contact = relate('so', action('reveal', { subject: n('contact', 'earlier'), object: n('tile', 'open'),
-    destination: { preposition: 'after', term: n('move', 'next') }, tense: 'past' }),
-    check(action('clear', { subject: n('contact', 'lateral'), object: n('tile', 'next') })));
-  const clause: Clause = {
-    frontier: relate('because', action('return', { subject: n('move', 'measured'), destination: { preposition: 'to', term: n('tile', 'known') } }),
-      action('have', { subject: n('tile', 'known'), object: n('inputValue', 'untested') })),
-    repeat: relate('so', action('move', { subject: n('inputValue', 'selected'), object: n('piece'), location: n('tile', 'other'), tense: 'past' }),
-      check(action('have', { subject: n('tile', 'current'), object: n('connection', 'same') }))),
-    probe: relate('so', action('require', { subject: noun('effect', { of: n('inputValue', 'selected') }), object: n('measurement'), location: n('tile', 'current') }),
-      check(action('connect', { subject: n('tile', 'current'), object: n('tile', 'adjacent') }))),
-    encounter_measure: relate('so', action('avoid', { subject: n('landing', 'selected'), object: pair(n('position', 'occupied'), n('tile', 'facing')) }),
-      check(action('reach', { subject: n('piece', 'controlled'), object: n('landing'), destination: { preposition: 'before', term: noun('movement', { of: n('patrol') }) } }))),
-    encounter_contact: list(action('avoid', { subject: n('approach', 'lateral'), object: n('tile', 'facing') }),
-      check(action('remain', { subject: n('patrol', 'selected'), state: 'visible' })), clear),
-    encounter_route: clear,
-    contact,
-    watch: relate('because', action('preserve', { subject: n('landing', 'selected'), object: n('clearance') }),
-      action('avoid', { subject: n('landing', 'selected'), object: c('position', facts.alternatives, 'projected') })),
-    diversion_awake: relate('because', action('leave', { subject: n('guard'), object: n('passage', 'required'), tense: 'may' }),
-      action('find', { subject: n('search'), object: n('route', 'complete'), purpose: action('avoid', { object: n('guard') }), tense: 'past' })),
-    diversion_follow: relate('while', action('follow', { subject: n('guard', 'modeled'), object: n('position', 'earlier') }),
-      action('remain', { subject: n('landing', 'selected'), state: 'open' })),
-    diversion_prepare: relate('because', action('prepare', { subject: n('route', 'selected'), object: n('escape') }),
-      action('occupy', { subject: n('guard'), object: n('passage', 'required') })),
-    patrol_measure: relate('so', action('avoid', { subject: n('landing', 'selected'), object: pair(n('position', 'observed'), n('position', 'adjacent')) }),
-      check(action('advance', { subject: c('patrol', facts.obstacles) }))),
-    patrol_route: list(action('predict', { subject: n('model'), object: c('position', facts.alternatives, 'compatible') }), clear),
-    guarded: relate('because', action('use', { subject: n('route'), object: n('connection', 'observed') }),
-      action('avoid', { subject: n('landing', 'selected'), object: n('tile', 'facing') })),
-    route: action('reach', { subject: n('route', 'shortest'), object: n('piece', 'distinctive'),
-      extent: c('command', facts.shortest!), destination: { preposition: 'through', term: n('connection', 'measured') }, tense: 'may' }),
-  }[facts.mechanism];
-  return choiceRationale('material-route.connected-floor-and-timed-clearance.v1', clause, facts, evidence);
-}
+export { connectedMaterialChoice } from './choice-connected-material-rationale.ts';
 
 export function branchAlignmentChoice(facts: {
   variant: 'linear' | 'directed' | 'stacked'; phase: 'learn' | 'select' | 'move' | 'launch';

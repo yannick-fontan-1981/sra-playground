@@ -37,7 +37,7 @@ L'extraction ne confond pas le rendu exact d'une clause capturée avec une recon
 
 Chaque fiche `*-comparisons.pending.json` a une entrée indépendante pour Why, Check et Observed. Toutes commencent avec le verdict `pending`. Il faut lire le parcours dans l'ordre, nommer le fait décisif et comparer la phrase à l'héritage sur cette même action. Aucune représentante de famille ne valide automatiquement ses voisines.
 
-Les sessions comportant undo/reset restent hors du format de preuve intégrale de cette première série : le script refuse de les convertir silencieusement en preuve limitée aux commandes. Il faut étendre explicitement la conservation des récupérations avant une série qui en contient.
+Les sessions comportant undo/reset conservent maintenant ces opérations séparément : leur position vient du journal brut, tandis que les numéros des commandes restent inchangés. Le manifeste et la comparaison incluent les comptes et la trace complète des événements de F. Chaque récupération a ses propres faits, tableaux avant/après, cible, trois champs et identifiants éditoriaux. Voir `ss04-reset-proof.md` pour la preuve native F du reset après A130 et les tests de capture/compte/comparaison. Aucun champ de récupération ne reçoit le texte ni le verdict de la commande précédente.
 
 ## Viewer du lot
 

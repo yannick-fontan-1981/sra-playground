@@ -11,11 +11,13 @@ interface ReviewAction {
   readonly sequence: number; readonly level: number; readonly fields: Readonly<Record<Field, Comparison>>;
   readonly before: readonly (readonly number[])[]; readonly after: readonly (readonly number[])[];
   readonly facts: unknown; readonly evidence: readonly string[]; readonly locations: unknown;
+  readonly recoveries?: readonly ReviewRecovery[];
 }
+interface ReviewRecovery extends Omit<ReviewAction, 'recoveries'> { readonly operation: 'reset' | 'undo'; readonly occurrence: number; readonly operationIndex: number; }
 interface RetainedGame {
   readonly schema: 'sic.clarity-lot-1-viewer.v1'; readonly sourceSha: string; readonly code: string;
   readonly nativeReplay: false; readonly routeVerified: boolean; readonly palette: readonly string[];
-  readonly totals: { readonly levels: number; readonly actions: number; readonly fields: number };
+  readonly totals: { readonly levels: number; readonly actions: number; readonly operations?: number; readonly recoveries?: number; readonly fields: number };
   readonly levels: readonly ResolutionLevel[]; readonly actions: readonly ReviewAction[];
   readonly scope: string; readonly artifacts: Readonly<Record<string, string>>;
 }
@@ -60,8 +62,8 @@ function board(rows: readonly (readonly number[])[], palette: readonly string[],
 function compare(action: ReviewAction): void {
   content.replaceChildren();
   const heading = document.createElement('h2'); heading.textContent = active!.code + ' · Level ' + action.level + ' · Action ' + action.sequence; content.append(heading);
-  for (const field of fields) {
-    const value = action.fields[field], section = document.createElement('section'), title = document.createElement('h3');
+  const showFields = (record: ReviewAction) => { for (const field of fields) {
+    const value = record.fields[field], section = document.createElement('section'), title = document.createElement('h3');
     title.textContent = names[field]; section.append(title);
     const inherited = paragraph('Prewritten explanation: ' + (value.legacy ?? 'No inherited explanation is available.'));
     inherited.style.color = '#ffb56b'; section.append(inherited);
@@ -69,10 +71,20 @@ function compare(action: ReviewAction): void {
     candidate.style.color = value.verdict === 'approved' ? '#f5f5f5' : '#c3c6cf'; section.append(candidate);
     if (value.reviewNotes) section.append(paragraph(value.reviewNotes));
     content.append(section);
-  }
+  } };
+  showFields(action);
   const boards = document.createElement('div'); boards.style.display = 'flex'; boards.style.flexWrap = 'wrap'; boards.style.gap = '1rem';
   boards.append(board(action.before, active!.palette, 'Before the command'), board(action.after, active!.palette, 'After the command'));
   content.append(boards);
+  for (const recovery of action.recoveries ?? []) {
+    const title = document.createElement('h2'); title.id = recovery.operation + '-' + recovery.occurrence;
+    title.textContent = (recovery.operation === 'reset' ? 'Reset' : 'Undo') + ' after action ' + action.sequence;
+    content.append(title, paragraph('This is a separate recovery operation. The next command remains action ' + (action.sequence + 1) + '.'));
+    showFields(recovery);
+    const frames = document.createElement('div'); frames.style.display = 'flex'; frames.style.flexWrap = 'wrap'; frames.style.gap = '1rem';
+    frames.append(board(recovery.before, active!.palette, 'Before recovery'), board(recovery.after, active!.palette, 'After recovery'));
+    content.append(frames);
+  }
   const proof = el<HTMLElement>('#lot-proof'); proof.replaceChildren();
   proof.append(paragraph(active!.scope), paragraph('Source: ' + active!.sourceSha),
     paragraph('Route comparison with F: ' + (active!.routeVerified ? 'verified' : 'not verified')),
@@ -80,7 +92,8 @@ function compare(action: ReviewAction): void {
   const artifacts = document.createElement('ul');
   for (const [label, path] of Object.entries(active!.artifacts)) { const item = document.createElement('li'); item.append(link(label, dataRoot + path)); artifacts.append(item); }
   proof.append(artifacts);
-  const details = document.createElement('pre'); details.textContent = JSON.stringify({ facts: action.facts, knownEvidence: action.evidence, locations: action.locations }, null, 2);
+  const details = document.createElement('pre'); details.textContent = JSON.stringify({ facts: action.facts, knownEvidence: action.evidence, locations: action.locations,
+    recoveries: action.recoveries?.map(row => ({ operation: row.operation, occurrence: row.occurrence, facts: row.facts, evidence: row.evidence, locations: row.locations })) }, null, 2);
   details.style.whiteSpace = 'pre-wrap'; proof.append(details);
 }
 function showComparison(): void { panel.hidden = true; content.hidden = false; }
@@ -90,6 +103,10 @@ function nativeFieldsMatchReview(): boolean {
   for (const row of panel.querySelectorAll<HTMLElement>('[data-sic-resolution-action]')) {
     const sequence = Number(row.dataset.sicResolutionAction);
     const captured = active.actions.find(item => item.sequence === sequence);
+    // The common row has repeated unkeyed Why/Check/Observed recovery spans.
+    // Keep this page in the exact comparison until those spans can be matched
+    // to independently reviewed operation IDs by the common integration.
+    if (captured?.recoveries?.length) return false;
     for (const field of fields) {
       const displayed = row.querySelector<HTMLElement>('[data-sic-explanation-field="' + field + '"]');
       if (displayed?.dataset.sicExplanation !== 'composed_qualified') continue;
@@ -129,7 +146,9 @@ function navigate(sequence: number): void {
   select.value = active.code; compare(action); showComparison();
   const url = actionUrl(active.code, sequence); history.replaceState(null, '', url);
   el<HTMLAnchorElement>('#lot-link').href = url;
-  status.textContent = active.code + ' · ' + active.totals.actions + ' retained actions · Level ' + action.level + ' · source ' + active.sourceSha.slice(0, 8);
+  status.textContent = active.code + ' · ' + active.totals.actions + ' retained actions'
+    + (active.totals.recoveries ? ' + ' + active.totals.recoveries + ' recovery operations' : '')
+    + ' · Level ' + action.level + ' · source ' + active.sourceSha.slice(0, 8);
 }
 async function fetchGame(code: string): Promise<RetainedGame> {
   const response = await fetch(dataRoot + 'viewer/' + code.toLowerCase() + '.json.gz');
@@ -141,6 +160,10 @@ async function fetchGame(code: string): Promise<RetainedGame> {
   if (data.schema !== 'sic.clarity-lot-1-viewer.v1' || data.nativeReplay !== false || data.code !== code
       || !/^[a-f0-9]{40}$/.test(data.sourceSha) || data.actions.length !== data.totals.actions)
     throw new Error('The retained session has an inconsistent source or action count.');
+  const recoveries = data.actions.flatMap(action => action.recoveries ?? []);
+  if (recoveries.length !== (data.totals.recoveries ?? 0)
+      || data.totals.operations !== undefined && data.totals.operations !== data.totals.actions + recoveries.length)
+    throw new Error('The retained session has an inconsistent recovery count.');
   return data;
 }
 async function loadGame(code: string, sequence: number): Promise<void> {

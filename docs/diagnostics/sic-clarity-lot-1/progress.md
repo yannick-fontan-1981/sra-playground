@@ -1,5 +1,17 @@
 # SIC clarity — lot 1 — point de reprise
 
+## Série 03 terminée ; série 05 gelée
+
+**Source native 42e7cd34789dd5807f255b8952930dd635c1bd3d, run 48471840399 : 18/18 niveaux, 1 015 actions.** CD82 111, DC22 630, ETAG 274 ; les 18 préfixes, trois traces publiques et trois eventTrace correspondent à F, zéro reset/undo, limites conservées. TypeScript et tests réussis. Archive vérifiée (`92475ed66f197cdcdc1680c7b32ebf539e32667020410fbcbdf7e89d783ddfcd`), preuves/lectures/viewer conservés dans `native-42e7cd34/`. Les revues chronologiques de cette source sont en cours ; aucune admission ni note nouvelle n’est déduite du succès du parcours.
+
+**Série 04 : source 17ead5ea26d49f15c37a1e45d2ae9bf143feacda, run 48473060324 actif.** EVAS/FITE/FUIT, à collecter avant toute nouvelle relance.
+
+**Série 05 : demande `series-05-g50t-gigo-hole-recorded-access-and-layout`.** Le SHA du commit contenant cette demande est sa source exacte. G50T explicite le passage enregistré et les contacts à maintenir au bon pas du rejeu ; GIGO rattache l’ouverture immédiate à la sortie visée ; HOLE conserve région, exemple et priorité réelle du contour. Les préparations ISOS/KEYD/SB26 et SWCH/THER/TU93 sont aussi sauvegardées, sans leur attribuer un reçu natif. Notes de préparation et tests dans les fichiers `preflight-*`.
+
+Le harnais conserve désormais les récupérations comme événements distincts. Le témoin F de SS04 (A130, reset, A131) confirme 443 commandes et 444 opérations ; 6 tests de récupération et les 3 contre-épreuves d’admission du viewer passent. Aucun rejeu SS04 n’est encore revendiqué.
+
+**Prochaine action exacte :** terminer les catalogues exacts CD82/DC22/ETAG à partir de `native-42e7cd34/`, collecter les séries 04 et 05 sans les relancer, puis demander ISOS/KEYD/SB26. Garder tous les champs en attente orange.
+
 ## Dernier résultat et prochaine action
 
 **Viewer terminé : `4a2f94be9b65e2c9fbddadb59c9a57bbbc9ca85c`, run 48472069950.** 12 actions, 36 champs, 24 images et 12 liens contrôlés ; les 12 captures ont été inspectées. Rapport/captures/empreintes : `viewer-4a2f94be/`. La tentative précédente a été conservée comme échec du contrôle HTTP gzip, sans résultat positif attribué.

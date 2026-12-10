@@ -1,4 +1,4 @@
-import { inventoryAccessChoice } from './choice-access-rationales.ts';
+import { inventoryAccessChoice } from './choice-inventory-access-rationale.ts';
 import { provisional_scenes } from '../logos-engine/v6-inventory-initial.ts';
 import { world_complements, transferred_shape, display_matches } from '../logos-engine/v6-inventory-contrast.ts';
 import { complements, current_goal_witnesses, revalidate } from '../logos-engine/v6-inventory-boundary.ts';
@@ -369,14 +369,31 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
       binding: { observation_ref: ref, level_epoch: observation.level_epoch },
       steps: actions.map((action, index) => ({ action, expected_after: scene.map.nodes[legs[index]!.position.at]!.at,
         resolutionExplanation: { ...explainInventoryStep(scene, index ? legs[index - 1]!.position : position, legs[index]!, route!.slice(index + 1)),
-          choice: inventoryAccessChoice({ kind: legs[index]!.kind, milestone: route!.slice(index + 1).find(step => step.kind !== 'walk')?.kind ?? null,
-            known: knownInteraction || !interaction, recalled: false, reusable: reusableKeyAt(scene, legs[index]!) !== null,
-            retentionProven: !!retentionEvidence, beforeEnergy: (index ? legs[index - 1]!.position : position).energy,
-            afterEnergy: legs[index]!.position.energy, remaining: route!.length - index - 1,
-            freeSlots: slotContents((index ? legs[index - 1]!.position : position).held).filter(item => item === null).length,
-            crossing: plannedPassage(scene.map, route!.slice(index + 1), (index ? legs[index - 1]!.position : position).objects.indexOf((index ? legs[index - 1]!.position : position).at))?.position.at !== undefined
-              ? scene.map.nodes[plannedPassage(scene.map, route!.slice(index + 1), (index ? legs[index - 1]!.position : position).objects.indexOf((index ? legs[index - 1]!.position : position).at))!.position.at]!.at : null,
-            sourceState: { before: index ? legs[index - 1]!.position : position, projected: legs[index]!.position } }, evidence),
+          choice: (() => {
+            const before = index ? legs[index - 1]!.position : position, step = legs[index]!;
+            const rest = route!.slice(index + 1), milestone = rest.find(next => next.kind !== 'walk');
+            const gate = scene.map.nodes[step.position.at]!.gate;
+            const object = step.kind === 'unlock' && gate !== null ? scene.map.gateKeys?.[gate] ?? gate
+              : step.kind === 'deposit' && typeof before.held === 'number' ? before.held
+                : before.objects.indexOf(step.kind === 'walk' && milestone?.kind === 'pick' ? milestone.position.at : before.at);
+            const crossing = plannedPassage(scene.map, rest, before.objects.indexOf(before.at));
+            return inventoryAccessChoice({ kind: step.kind, milestone: milestone?.kind ?? null,
+              known: knownInteraction || !interaction, recalled: false, reusable: reusableKeyAt(scene, step) !== null,
+              retentionProven: !!retentionEvidence, beforeEnergy: before.energy, afterEnergy: step.position.energy,
+              remaining: route!.length - index - 1, freeSlots: slotContents(before.held).filter(item => item === null).length,
+              crossing: step.kind === 'unlock' ? scene.map.nodes[step.position.at]!.at
+                : crossing ? scene.map.nodes[crossing.position.at]!.at : null,
+              sourceState: { before, projected: step.position }, input: step.input,
+              current: scene.map.nodes[before.at]!.at, expected: scene.map.nodes[step.position.at]!.at,
+              target: scene.map.nodes[(step.kind === 'walk' ? milestone : step)?.position.at ?? step.position.at]!.at,
+              goal: scene.map.nodes[scene.map.goal]!.at, objectColor: object >= 0 ? scene.links[object]?.source_value : undefined,
+              objectIndex: object >= 0 ? object : undefined,
+              objectAt: object >= 0 && before.objects[object]! >= 0 ? scene.map.nodes[before.objects[object]!]!.at : undefined,
+              milestoneAt: milestone ? scene.map.nodes[milestone.position.at]!.at : undefined,
+              slotBoxes: (scene.slots ?? [scene.slot]).map(slot => slot.bounds), inventoryBefore: slotContents(before.held),
+              inventoryAfter: slotContents(step.position.held), meterAt: [meter.x, meter.y], projectedRoute: true,
+              opaqueDisplay: scene.opaqueSlotInk !== undefined }, evidence);
+          })(),
           ...(index === 0 && alternatives.length ? { alternatives } : {}) } })),
       sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
         instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
@@ -516,10 +533,17 @@ export function createSicVerifyInventoryTransfer(family = verifyInventoryTransfe
             choice: inventoryAccessChoice({ kind: purpose, milestone: null, known: routeSupported || knownInteraction,
               interaction, knownDisplacement: routeSupported,
               recalled: !!local.recalled, reusable: false, retentionProven: false,
-              beforeEnergy: local.meter?.length ?? null, afterEnergy: null, remaining: pathToTarget ? pathToTarget.length - index : null,
+              beforeEnergy: local.meter ? local.meter.length - index : null, afterEnergy: null,
+              remaining: pathToTarget ? pathToTarget.length - index : null,
               freeSlots: local.emptySlot ? 1 : null, crossing: purpose === 'passage' ? target.at : local.scene.link.gate,
               sourceState: { controls: local.controls, target: target.at, here: walk[index]?.here ?? here,
-                expected: walk[index]?.destination.at ?? expected, passageObserved: local.passageObserved, transfer: local.transfer } }, evidence) } })),
+                expected: walk[index]?.destination.at ?? expected, passageObserved: local.passageObserved, transfer: local.transfer },
+              input: action.action_ref, current: walk[index]?.here ?? here, expected: walk[index]?.destination.at ?? expected,
+              target: target.at, goal: scene.goal, objectAt: purpose === 'source' || purpose === 'reuse' || purpose === 'reserve' ? target.at : undefined,
+              objectColor: purpose === 'source' || purpose === 'passage' ? scene.link.color : undefined,
+              remainingIncludesCurrent: true, transferObserved: !!local.transfer, projectedRoute: false,
+              slotBoxes: local.recalled ? [local.recalled.slot.bounds] : local.emptySlot ? [local.emptySlot.bounds] : undefined,
+              meterAt: local.meter ? [local.meter.x, local.meter.y] : undefined, opaqueDisplay: !!local.recalled }, evidence) } })),
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },

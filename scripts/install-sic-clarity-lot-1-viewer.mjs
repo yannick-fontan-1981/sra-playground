@@ -25,22 +25,27 @@ export function applyExactReview(payload, proof, review) {
   assert.equal(proof.routeVerified, true);
   assert.equal(payload.routeVerified, true);
   assert.equal(payload.nativeReplay, false);
-  assert.equal(review.examples.length, proof.examples.length * 3);
+  const proofOperations = [...proof.examples, ...proof.recoveryExamples ?? []];
+  assert.equal(review.examples.length, proofOperations.length * 3);
   assert.equal(payload.actions.length, proof.examples.length);
   const rows = new Map(review.examples.map(row => [row.id, row]));
   assert.equal(rows.size, review.examples.length, 'A duplicate verdict cannot replace another channel');
-  const native = new Map(proof.examples.map(row => [row.sequence, row]));
+  const key = row => row.operation ? row.operation + ':' + row.sequence + ':' + row.occurrence : 'action:' + row.sequence;
+  const native = new Map(proofOperations.map(row => [key(row), row]));
   const counts = { reason: { approved: 0, rejected: 0, pending: 0 }, expectation: { approved: 0, rejected: 0, pending: 0 },
     result: { approved: 0, rejected: 0, pending: 0 } };
   const installed = structuredClone(payload);
-  for (const action of installed.actions) {
-    const captured = native.get(action.sequence);
+  const displayed = installed.actions.flatMap(action => [action, ...action.recoveries ?? []]);
+  assert.equal(displayed.length, proofOperations.length, 'No retained recovery may disappear from review');
+  for (const action of displayed) {
+    const captured = native.get(key(action));
     assert.ok(captured);
     assert.equal(captured.level, action.level);
     for (const channel of channels) {
       const field = action.fields[channel], row = rows.get(field.id);
       assert.ok(row, 'Every displayed channel needs its own exact verdict');
       assert.equal(row.channel, channel); assert.equal(row.sequence, action.sequence); assert.equal(row.level, action.level);
+      if (action.operation) { assert.equal(row.kind, 'recovery'); assert.equal(row.operation, action.operation); assert.equal(row.occurrence, action.occurrence); }
       assert.equal(row.sourceSha, proof.sourceSha); assert.equal(row.sourceDirty, false);
       assert.equal(row.composedText, field.candidate); assert.equal(row.legacyText, field.legacy);
       assert.equal(captured.phrases[channel], field.candidate); assert.equal(captured.legacy[channel], field.legacy);

@@ -47,9 +47,9 @@ test('slot preparation, a selected matching token, and an untested submit comman
   const place = slotTransferRationale({ ...base, stage: 'place_selected_token', active: 0, source: 0 }, evidence);
   const submit = slotTransferRationale({ ...base, contents: [1, 2], stage: 'submit_completed_sequence', active: null }, evidence);
   const known = slotTransferRationale({ ...base, contents: [1, 2], stage: 'submit_completed_sequence', active: null, repeated: true }, evidence);
-  assert.match(sentence(select), /requires the selection/);
-  assert.match(sentence(place), /observed selection supports/);
-  assert.match(sentence(submit), /unaddressed command.*can test/);
+  assert.match(sentence(select), /Select.*available tile to prepare the transfer/);
+  assert.match(sentence(place), /Transfer the selected.*tile to the empty slot/);
+  assert.match(sentence(submit), /slots match the reference.*Space can test the submission/);
   assert.match(sentence(known), /earlier return supports/);
   assert.notEqual(sentence(submit), sentence(known));
 });

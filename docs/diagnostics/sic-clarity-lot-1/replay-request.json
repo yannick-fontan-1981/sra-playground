@@ -1,32 +1,38 @@
 {
   "schema": "sic.clarity-lot-1-request.v1",
-  "requestId": "series-04-evas-fite-fuit-physical-preparation",
+  "requestId": "series-05-g50t-gigo-hole-recorded-access-and-layout",
   "branch": "codex/sic-clarity-lot-1",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "EVAS",
-    "FITE",
-    "FUIT"
+    "G50T",
+    "GIGO",
+    "HOLE"
   ],
   "references": {
     "path": "docs/architecture/sic-replay-reference-levels-20261126.json",
     "sha256": "6e5332322bd7d46e8f25babc72eafd086059f65984931e6b3c3277303f482f56"
   },
   "unitTests": [
-    "tests/sic-choice-spatial-rationales.test.ts",
-    "tests/sic-choice-progress-rationales.test.ts",
-    "tests/sic-choice-lot1-spatial-progress.test.ts",
-    "tests/sic-choice-motion-rationales.test.ts",
+    "tests/sic-choice-replay-rationale.test.ts",
+    "tests/sic-choice-route-rationales.test.ts",
+    "tests/sic-choice-nested-passage-rationale.test.ts",
+    "tests/sic-choice-legend-recolor-rationale.test.ts",
+    "tests/sic-choice-facet-growth-rationale.test.ts",
+    "tests/sic-choice-inventory-access-rationale.test.ts",
+    "tests/sic-choice-slot-transfer-rationale.test.ts",
+    "tests/sic-choice-lot1-contact-quota-encounter.test.ts",
+    "tests/sic-clarity-lot-1-recovery.test.mjs",
+    "tests/sic-lot1-viewer-admission.test.mjs",
     "tests/v6-selected-rigid-native.test.ts"
   ],
-  "scope": "EVAS and FITE lot-owned producer corrections; unchanged FUIT receives its complete chronological capture to assess its shared producer without modifying that producer. Existing F receipts and sampled reviews read before this replay. Unchanged F budgets, one worker, serial L1-to-completion. No automatic admission/rating or publication.",
-  "nextAction": "Compare every F level prefix and full trace, then read EVAS A1-A86, FITE A1-A64, FUIT A1-A190 chronologically. Recheck Why/Check/Observed independently; identify prepared light timing, static rival separation and deferred pickup purpose with their actual facts.",
+  "scope": "G50T/GIGO/HOLE lot-owned producer corrections after reading the existing F receipts and notes. Further completed producer preparations are saved but only these three games are replayed in this request. One worker, serial L1-to-completion, unchanged F budgets. Reset capture is tested on the retained F SS04 episode without replaying SS04 here. No automatic admission or global campaign.",
+  "nextAction": "Verify the exact source and all three complete paths against F. Read each game chronologically; judge Why/Check/Observed independently, especially G50T A301 held contacts at replay step 17, GIGO A27 prepared opening, and HOLE A43 clipped region/example relationship.",
   "printChronologicalReading": true,
   "previousRun": {
     "id": 48395000648,
     "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
     "nativeStarted": true,
-    "result": "Existing F receipts: EVAS 6/6, 86 actions; FITE 6/6, 64 actions; FUIT 6/6, 190 actions. No prior native replay of the lot-owned EVAS/FITE corrections; FUIT shared producer is unchanged."
+    "result": "Existing F receipts: G50T 7 levels/301 actions; GIGO 6/70; HOLE 6/78. No native replay of these lot-owned corrections yet."
   }
 }

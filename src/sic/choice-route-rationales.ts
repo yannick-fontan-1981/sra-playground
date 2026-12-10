@@ -662,67 +662,7 @@ export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readon
   return choiceRationale(criterion, clause, { ...facts }, evidence);
 }
 
-export interface ReplayChoiceFacts {
-  kind: 'recorded' | 'legacy'; intention: 'commit' | 'move' | 'probe' | 'replay'; input: string;
-  pendingPulse?: { tick: number; ref: string } | null; changed: number; pulseProbe?: boolean; shiftBlock?: NativePoint;
-  crossing?: unknown; crossingTick?: number; pulse?: { tick: number; ref: string }; entering?: boolean;
-  support?: { index: number; tick: number; atStep: number; timedShift: boolean; ref?: string };
-  contactChoice?: { reachable: number; moves: number; alternative?: number; considered?: number };
-  remaining: number; current: unknown; expected: unknown; destination: unknown; route: unknown; history: unknown;
-  restored?: boolean; reversible?: boolean; replaying?: boolean; completed?: boolean; untested?: readonly string[];
-  projection?: unknown; node?: unknown; controls?: unknown; candidates?: unknown; retained?: boolean;
-}
-export function replayChoiceRationale(facts: ReplayChoiceFacts, evidence: readonly string[]) {
-  let clause: Clause, criterion: string;
-  if (facts.intention === 'commit') {
-    criterion = facts.pendingPulse ? 'replay.record_timed_signal' : 'replay.record_sustained_contact';
-    clause = relate('so', facts.pendingPulse ? action('produce', { subject: noun('contact'), object: noun('signal'), tense: 'past', destination: { preposition: 'at', term: reference('step', facts.pendingPulse.tick) } })
-      : action('change', { subject: noun('contact'), object: count('pixel', facts.changed, undefined, 'remote'), tense: 'past' }),
-      action('preserve', { subject: noun('recording'), object: noun(facts.pendingPulse ? 'timing' : 'contact'), purpose: action('supply', { object: noun('access', { of: noun('piece', { modifier: 'next' }) }) }) }));
-  } else if (facts.intention === 'replay') {
-    criterion = 'replay.test_remaining_control_after_reversible_effect';
-    clause = all([action('open', { subject: noun('contact'), object: noun('passage'), tense: 'past' }),
-      action('restore', { subject: noun('departure'), object: noun('obstruction'), tense: 'past' }),
-      action('repeat', { subject: noun('return'), object: noun('opening'), tense: 'past' }),
-      check(action('repeat', { subject: command(facts.input), object: noun('route', { modifier: 'earlier' }), tense: 'may' }))]);
-  } else if (facts.intention === 'probe') {
-    criterion = 'replay.measure_first_untried_control';
-    clause = relate('so', action('require', { subject: noun('approach'), object: noun('displacement', { modifier: 'unmeasured' }) }),
-      action('rank', { subject: command(facts.input), state: 'first', destination: { preposition: 'among', term: count('command', facts.untested?.length ?? 0, undefined, 'untested') },
-        purpose: action('measure', { object: noun('movement') }) }));
-  } else if (facts.crossing && !facts.pulseProbe && !facts.shiftBlock) {
-    criterion = facts.entering ? 'replay.enter_during_signal' : 'replay.prepare_timed_crossing';
-    clause = relate('so', action('predict', { subject: noun('route', { modifier: 'recorded' }), object: noun('signal'), destination: { preposition: 'at', term: reference('step', facts.crossingTick ?? 0) } }),
-      action('synchronize', { subject: noun('approach'), object: noun('entry'), destination: { preposition: 'with', term: noun('signal') }, purpose: check(action('transfer', { subject: noun('frame'), object: noun('piece'), tense: 'may' })) }));
-  } else if (facts.pulseProbe || facts.shiftBlock) {
-    criterion = facts.pulseProbe ? 'replay.test_visible_signal_connection' : 'replay.test_linked_obstruction_shift';
-    clause = relate('so', action('connect', { subject: noun('shape', { modifier: 'visible' }), object: pair(noun('contact'), noun(facts.pulseProbe ? 'frame' : 'obstruction')) }),
-      check(action(facts.pulseProbe ? 'activate' : 'move', { subject: noun('contact'), object: noun(facts.pulseProbe ? 'signal' : 'obstruction'), tense: 'may' })));
-  } else if (facts.support) {
-    criterion = facts.support.timedShift ? 'replay.use_timed_prepared_floor' : 'replay.use_recorded_held_support';
-    clause = relate('so', action('reveal', { subject: noun(facts.support.timedShift ? 'shift' : 'contact', { modifier: 'recorded' }), object: noun('floor'),
-      destination: { preposition: 'at', term: reference('step', facts.support.atStep) }, tense: 'may' }),
-      action('require', { subject: noun('landing', { modifier: 'planned' }), object: noun('floor'), destination: { preposition: 'at', term: reference('step', facts.support.tick) } }));
-  } else if (facts.kind === 'legacy' && facts.changed && !facts.replaying) {
-    criterion = facts.restored ? 'replay.retest_contact_after_restoration' : 'replay.leave_contact_to_test_persistence';
-    clause = facts.restored ? relate('so', action('restore', { subject: noun('departure'), object: noun('obstruction'), tense: 'past' }),
-      check(action('repeat', { subject: noun('contact'), object: noun('opening'), tense: 'may' })))
-      : relate('so', action('change', { subject: noun('contact'), object: count('pixel', facts.changed, undefined, 'remote'), tense: 'past' }),
-        action('distinguish', { subject: noun('departure'), object: pair(noun('effect', { modifier: 'temporary' }), noun('effect', { modifier: 'permanent' })), tense: 'can' }));
-  } else {
-    const choice = facts.contactChoice;
-    criterion = choice?.reachable === 1 ? 'replay.only_reachable_contact' : choice?.alternative === choice?.moves && !!choice ? 'replay.first_equally_short_contact'
-      : choice?.alternative !== undefined ? 'replay.shorter_contact_route' : facts.completed ? 'replay.continue_after_held_contact' : 'replay.approach_linked_contact';
-    clause = choice?.reachable === 1 ? action('have', { subject: count('contact', 1, choice.considered ?? choice.reachable), object: noun('route', { modifier: 'available' }) })
-      : choice?.alternative !== undefined ? relate('and', compareTerms(count('move', choice.moves), choice.alternative === choice.moves ? 'equals' : 'is less than', count('move', choice.alternative)),
-        action('rank', { subject: noun('contact', { modifier: 'selected' }), state: 'first', instrument: noun('order', { of: noun('search') }) }))
-        : facts.completed ? relate('so', action('hold', { subject: noun('piece', { modifier: 'recorded' }), object: noun('contact'), tense: 'may' }),
-          action('supply', { subject: noun('floor', { modifier: 'visible' }), object: noun('access', { of: noun('receiver') }) }))
-          : relate('so', action('connect', { subject: noun('line', { modifier: 'visible' }), object: pair(noun('contact'), noun('obstruction', { modifier: 'remote' })) }),
-            check(action('change', { subject: noun('contact'), object: noun('obstruction', { modifier: 'remote' }), tense: 'may' })));
-  }
-  return choiceRationale(criterion, clause, { ...facts }, evidence);
-}
+export { replayChoiceRationale, type ReplayChoiceFacts } from './choice-replay-rationale.ts';
 
 export interface RemoteChoiceFacts {
   kind: 'initial' | 'carried' | 'phased'; operation: 'trial' | 'control' | 'walk' | 'portal' | 'grip' | 'button' | 'switch';

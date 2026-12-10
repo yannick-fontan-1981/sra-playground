@@ -6,7 +6,7 @@ import { motionIntoFootprint } from './observed-translation.ts';
 import { navigationPrimitives, resolveNavigationPrimitives } from './navigation-primitives.ts';
 import { sicNeedId } from './need-identity.ts';
 import { boardPixelLocation, publicActionLabels } from './public-command-label.ts';
-import { nestedPassageChoice } from './choice-spatial-rationales.ts';
+import { nestedPassageRouteChoice } from './choice-nested-passage-rationale.ts';
 
 export const nestedPassageId = 'sic_nested_passage';
 export const learnNestedPassageId = 'sic_connect_openings_after_observed_motion';
@@ -604,6 +604,8 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
               : ' Check the new alignment of its openings.';
       const choice = direction && alternatives?.every(item => item.applicability === 'inapplicable')
         ? ` ${publicActionLabels[move.input]} is the only usable shift of this room from its current position.` : '';
+      const roomFacts = (index: number) => ({ index, width: layout.rooms[index]!.width, height: layout.rooms[index]!.height,
+        before: boxFor(layout, position, index), after: boxFor(layout, move.position, index) });
       return {
         status: 'proposed', kind: family, local, move, needId: need.id, attempt: positionKey(position) + '/' + positionKey(move.position),
         ...(crossing ? { crossing } : {}), ...(clearedRouteCell ? { clearedRouteCell } : {}),
@@ -611,11 +613,19 @@ export function createSicNestedPassage(family = nestedPassageId): NativeFamily<P
         ...(clearance ? { clearance } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, expected_after: move.position.rooms, resolutionExplanation: { why: why + choice,
-          choice: nestedPassageChoice({ kind: move.click ? 'select' : move.input === 'ACTION5' ? 'test'
+          choice: nestedPassageRouteChoice({ kind: move.click ? 'select' : move.input === 'ACTION5' ? 'test'
             : crossing ? 'opening' : clearedRouteCell ? 'clear_wall' : movedRouteWall ? 'prepare_wall' : clearance ? 'clear_room' : 'move',
+            command: move.input, room: roomFacts(selected),
+            parent: room.parent >= 0 && layout.rooms[room.parent] ? roomFacts(room.parent) : null,
+            openingRoom: crossing ? roomFacts(openingRoom) : null,
             shortest: !!immediate, routeLength: commands, carried: carried.length,
+            carriedRooms: carried,
             onlyShift: !!direction && !!alternatives?.every(item => item.applicability === 'inapplicable'), rejected: local.rejected,
             opening: crossing ?? null, clearance: clearance ?? null,
+            clearedRouteCell: clearedRouteCell || null, movedRouteWall: movedRouteWall ?? null,
+            laterRoom: clearance && laterRoom ? { ...roomFacts(clearance.room), opening: laterOpening ?? null } : null,
+            source: { before: sourceSite(layout, position), after: sourceSite(layout, move.position) },
+            exit: centerOfCell(layout, layout.exit),
             connection: { projection: projection ?? null, end: end ?? null, source: layout.source, exit: layout.exit },
             before: { layout, position }, projected: move.position,
             route: { steps: route ?? null, search: local.routeChoice ?? null },

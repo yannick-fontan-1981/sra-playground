@@ -191,3 +191,7 @@ Les fichiers `choice-*-rationales.ts` rassemblent plusieurs constructeurs. Une m
 After the priority trio is verified and saved, begin series CD82/DC22/ETAG: read retained action contexts chronologically around CD82 L5 A88, DC22 L6 A389, ETAG L5 A131, trace selecting facts, then edit only their owned producers. Native cases modified must replay from L1 before white admission or new ratings.
 
 État de sauvegarde : contenu préparé sans exécution locale supplémentaire ; l'environnement de travail est passé hors ligne pendant l'inventaire. Les deux blobs sont destinés au commit coordonné du lot 1. Aucune intégration sur main et aucune publication de site ne sont faites par ce document.
+
+## Correction de la cartographie SWCH
+
+La source de SWCH A160 est `seated-contact.ts::seatedAccessChoice`, désormais extraite dans `choice-seated-contact-rationale.ts`. L’ancienne attribution à `framedChoiceRationale` dans l’inventaire était incorrecte. Le reçu natif à venir vérifiera les nouveaux faits de carreau, lumière et ouverture.

@@ -340,9 +340,9 @@ test('recorded support reasons use the contact comparison, measured pulse and wi
   const facts: ReplayChoiceFacts = { kind: 'recorded', intention: 'move', input: 'ACTION4', changed: 3, remaining: 3,
     current: [1, 2], expected: [2, 2], destination: [4, 2], route: [], history: {}, contactChoice: { moves: 3, alternative: 5, considered: 3, reachable: 2 } };
   contrasts(replayChoiceRationale, facts, { ...facts, contactChoice: { ...facts.contactChoice!, alternative: 3 } }, /3 moves are less than 5 moves/, /3 moves equal 3 moves/);
-  contrasts(replayChoiceRationale, { ...facts, intention: 'commit', pendingPulse: { tick: 2, ref: earlier } }, { ...facts, intention: 'commit' }, /contact produced.*signal.*preserves.*timing/, /contact changed 3 remote pixels.*preserves.*contact/);
+  contrasts(replayChoiceRationale, { ...facts, intention: 'commit', pendingPulse: { tick: 2, ref: earlier } }, { ...facts, intention: 'commit' }, /contact at pixel \(5, 3\) produced.*signal.*preserves.*timing/, /contact at pixel \(5, 3\) changed 3 remote pixels.*preserves.*contact/);
   contrasts(replayChoiceRationale, { ...facts, kind: 'legacy', contactChoice: undefined, restored: false }, { ...facts, kind: 'legacy', contactChoice: undefined, restored: true },
-    /departure can distinguish/, /departure restored.*whether.*contact may repeat/);
+    /departure can distinguish/, /departure restored.*whether.*contact.*may repeat/);
   for (const variant of [{ intention: 'replay' as const }, { intention: 'probe' as const, untested: ['ACTION4', 'ACTION5'] },
     { crossing: { entry: [4, 2] }, crossingTick: 6 }, { pulseProbe: true }, { shiftBlock: point(3, 3) },
     { support: { index: 1, tick: 5, atStep: 4, timedShift: true } }, { contactChoice: undefined, completed: true },

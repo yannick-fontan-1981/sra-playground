@@ -1,0 +1,3832 @@
+{
+  "schema": "sic.clarity-lot-1.preflight.v1",
+  "baseSha": "42e7cd34789dd5807f255b8952930dd635c1bd3d",
+  "scope": [
+    "GIGO",
+    "HOLE"
+  ],
+  "candidateSourceSha": null,
+  "status": "source prepared; native replay and chronological comparison pending",
+  "files": {
+    "src/sic/choice-nested-passage-rationale.ts": "44deb3eecb1bac623d9d2849486e3a011bdf5231fd12c0495c4bc8802850c36c",
+    "src/sic/nested-passage.ts": "9171294d1791438d21e7d37bc7aaafc5706e3f0cfe35c1dfe870b798c7255cf0",
+    "src/sic/choice-legend-recolor-rationale.ts": "ba876b015069cdc860bd73f30291c5184ae09a82a344a882ab6542d75ad6c605",
+    "src/sic/legend-recolor.ts": "1b2bbeaf855001745b60903d6cb7de66b7cd3c71f98eacb535fdb51f66335473",
+    "tests/sic-choice-nested-passage-rationale.test.ts": "319587d628b1493a2350f8d2845f290f307d2977db75e5af9d66da9cc91e7741",
+    "tests/sic-choice-legend-recolor-rationale.test.ts": "7c02bcee588cb777b3af2d938546d29caed43302bf3316899d9ff7c6199e6093"
+  },
+  "baselineSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "baselineRunId": 48395000648,
+  "receipts": {
+    "GIGO": {
+      "code": "GIGO",
+      "sourceIdentitySchema": "sic.measured-source-identity.v2",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "checkoutDirty": true,
+      "sourceDirty": false,
+      "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+      "frozenSourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+      "instrumentationSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "startLevel": 1,
+      "target": 6,
+      "mode": "sic",
+      "parallelWorkers": 1,
+      "wallMs": 59743,
+      "rationaleAudit": {
+        "actions": 70,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 70,
+        "qualified": 0,
+        "gaps": 70,
+        "operations": 70,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 70,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 6,
+            "timeline": 6,
+            "completedAt": 6
+          },
+          {
+            "level": 2,
+            "actions": 9,
+            "timeline": 9,
+            "completedAt": 15
+          },
+          {
+            "level": 3,
+            "actions": 9,
+            "timeline": 9,
+            "completedAt": 24
+          },
+          {
+            "level": 4,
+            "actions": 13,
+            "timeline": 13,
+            "completedAt": 37
+          },
+          {
+            "level": 5,
+            "actions": 19,
+            "timeline": 19,
+            "completedAt": 56
+          },
+          {
+            "level": 6,
+            "actions": 14,
+            "timeline": 14,
+            "completedAt": 70
+          }
+        ]
+      },
+      "eventTrace": "341261180f3e789cc60e8361933fdf601134dcba6675248db469e188c00fdbe8",
+      "auditMs": 1422,
+      "recoveries": {
+        "reset": 0,
+        "undo": 0
+      },
+      "resumes": 69,
+      "gaps": {
+        "continued": {
+          "count": 0,
+          "median": null
+        },
+        "boundary": {
+          "count": 69,
+          "median": 604
+        }
+      },
+      "series": [],
+      "pathKinds": [],
+      "effects": [
+        [
+          2,
+          null,
+          584,
+          [
+            8,
+            14,
+            51,
+            41
+          ],
+          3,
+          0,
+          "P05",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          1
+        ],
+        [
+          2,
+          null,
+          584,
+          [
+            8,
+            16,
+            51,
+            43
+          ],
+          3,
+          0,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          1
+        ],
+        [
+          4,
+          null,
+          425,
+          [
+            8,
+            18,
+            53,
+            43
+          ],
+          3,
+          0,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          2
+        ],
+        [
+          6,
+          {
+            "x": 35,
+            "y": 27
+          },
+          424,
+          [
+            10,
+            18,
+            53,
+            43
+          ],
+          1,
+          0,
+          "P05",
+          "sic_nested_passage",
+          "Change the selected room to move its openings independently",
+          3
+        ],
+        [
+          3,
+          null,
+          92,
+          [
+            32,
+            26,
+            47,
+            39
+          ],
+          3,
+          0,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          4
+        ],
+        [
+          1,
+          null,
+          2301,
+          [
+            0,
+            1,
+            63,
+            62
+          ],
+          38,
+          1,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          1,
+          null,
+          548,
+          [
+            19,
+            7,
+            48,
+            52
+          ],
+          3,
+          1,
+          "P05",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          1
+        ],
+        [
+          1,
+          null,
+          548,
+          [
+            19,
+            5,
+            48,
+            50
+          ],
+          3,
+          1,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          1
+        ],
+        [
+          3,
+          null,
+          551,
+          [
+            17,
+            5,
+            48,
+            48
+          ],
+          3,
+          1,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          2
+        ],
+        [
+          6,
+          {
+            "x": 22,
+            "y": 10
+          },
+          448,
+          [
+            17,
+            5,
+            46,
+            48
+          ],
+          1,
+          1,
+          "P05",
+          "sic_nested_passage",
+          "Change the selected room to move its openings independently",
+          3
+        ],
+        [
+          2,
+          null,
+          160,
+          [
+            21,
+            9,
+            38,
+            24
+          ],
+          3,
+          1,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          4
+        ],
+        [
+          2,
+          null,
+          160,
+          [
+            21,
+            11,
+            38,
+            26
+          ],
+          3,
+          1,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          4,
+          null,
+          111,
+          [
+            21,
+            13,
+            40,
+            26
+          ],
+          3,
+          1,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 22,
+            "y": 28
+          },
+          244,
+          [
+            21,
+            13,
+            40,
+            40
+          ],
+          1,
+          1,
+          "P05",
+          "sic_nested_passage",
+          "Change the selected room to move its openings independently",
+          5
+        ],
+        [
+          2,
+          null,
+          1979,
+          [
+            8,
+            1,
+            63,
+            62
+          ],
+          53,
+          2,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 35,
+            "y": 23
+          },
+          221,
+          [
+            16,
+            19,
+            49,
+            37
+          ],
+          1,
+          2,
+          "P05",
+          "sic_nested_passage",
+          "Change the selected room to move its openings independently",
+          1
+        ],
+        [
+          4,
+          null,
+          56,
+          [
+            34,
+            22,
+            45,
+            34
+          ],
+          2,
+          2,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          1
+        ],
+        [
+          4,
+          null,
+          56,
+          [
+            35,
+            22,
+            46,
+            34
+          ],
+          2,
+          2,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          2
+        ],
+        [
+          4,
+          null,
+          56,
+          [
+            36,
+            22,
+            47,
+            34
+          ],
+          2,
+          2,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          3
+        ],
+        [
+          4,
+          null,
+          56,
+          [
+            37,
+            22,
+            48,
+            34
+          ],
+          2,
+          2,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          4
+        ],
+        [
+          6,
+          {
+            "x": 20,
+            "y": 25
+          },
+          77,
+          [
+            19,
+            22,
+            48,
+            34
+          ],
+          1,
+          2,
+          "P05",
+          "sic_nested_passage",
+          "Change the selected room to move its openings independently",
+          5
+        ],
+        [
+          2,
+          null,
+          41,
+          [
+            19,
+            24,
+            27,
+            31
+          ],
+          2,
+          2,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          2,
+          null,
+          41,
+          [
+            19,
+            25,
+            27,
+            32
+          ],
+          2,
+          2,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          4,
+          null,
+          1126,
+          [
+            8,
+            14,
+            63,
+            62
+          ],
+          35,
+          3,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          2,
+          null,
+          0,
+          null,
+          2,
+          3,
+          "witnessedPreview",
+          "sic_test_prepared_effects",
+          "Test whether this subject reaches the indicated site using its witnessed action",
+          3
+        ],
+        [
+          2,
+          null,
+          0,
+          null,
+          2,
+          3,
+          "witnessedPreview",
+          "sic_test_prepared_effects",
+          "Test whether this subject reaches the indicated site using its witnessed action",
+          3
+        ],
+        [
+          3,
+          null,
+          371,
+          [
+            11,
+            16,
+            53,
+            40
+          ],
+          2,
+          3,
+          "P05",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          1
+        ],
+        [
+          3,
+          null,
+          371,
+          [
+            10,
+            16,
+            52,
+            40
+          ],
+          2,
+          3,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          1
+        ],
+        [
+          3,
+          null,
+          371,
+          [
+            9,
+            16,
+            51,
+            40
+          ],
+          2,
+          3,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          2
+        ],
+        [
+          6,
+          {
+            "x": 32,
+            "y": 20
+          },
+          224,
+          [
+            9,
+            16,
+            50,
+            40
+          ],
+          1,
+          3,
+          "P05",
+          "sic_nested_passage",
+          "Change the selected room to move its openings independently",
+          3
+        ],
+        [
+          3,
+          null,
+          128,
+          [
+            31,
+            20,
+            48,
+            38
+          ],
+          2,
+          3,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          4
+        ],
+        [
+          3,
+          null,
+          128,
+          [
+            30,
+            20,
+            47,
+            38
+          ],
+          2,
+          3,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          1,
+          null,
+          107,
+          [
+            30,
+            19,
+            46,
+            38
+          ],
+          2,
+          3,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 15,
+            "y": 21
+          },
+          128,
+          [
+            15,
+            19,
+            46,
+            37
+          ],
+          1,
+          3,
+          "P05",
+          "sic_nested_passage",
+          "Change the selected room to move its openings independently",
+          5
+        ],
+        [
+          4,
+          null,
+          62,
+          [
+            15,
+            21,
+            26,
+            33
+          ],
+          2,
+          3,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          4,
+          null,
+          62,
+          [
+            16,
+            21,
+            27,
+            33
+          ],
+          2,
+          3,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          2,
+          null,
+          1663,
+          [
+            8,
+            5,
+            63,
+            62
+          ],
+          51,
+          4,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          2,
+          null,
+          522,
+          [
+            14,
+            7,
+            47,
+            49
+          ],
+          2,
+          4,
+          "P05",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          1
+        ],
+        [
+          2,
+          null,
+          522,
+          [
+            14,
+            8,
+            47,
+            50
+          ],
+          2,
+          4,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          1
+        ],
+        [
+          2,
+          null,
+          522,
+          [
+            14,
+            9,
+            47,
+            51
+          ],
+          2,
+          4,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          2
+        ],
+        [
+          6,
+          {
+            "x": 22,
+            "y": 16
+          },
+          175,
+          [
+            14,
+            10,
+            47,
+            51
+          ],
+          1,
+          4,
+          "P05",
+          "sic_nested_passage",
+          "Change the selected room to move its openings independently",
+          3
+        ],
+        [
+          4,
+          null,
+          21,
+          [
+            22,
+            16,
+            27,
+            20
+          ],
+          2,
+          4,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          4
+        ],
+        [
+          4,
+          null,
+          21,
+          [
+            23,
+            16,
+            28,
+            20
+          ],
+          2,
+          4,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          2,
+          null,
+          24,
+          [
+            24,
+            16,
+            28,
+            21
+          ],
+          2,
+          4,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 20,
+            "y": 14
+          },
+          65,
+          [
+            20,
+            14,
+            30,
+            24
+          ],
+          1,
+          4,
+          "P05",
+          "sic_nested_passage",
+          "Change the selected room to move its openings independently",
+          5
+        ],
+        [
+          2,
+          null,
+          64,
+          [
+            20,
+            14,
+            30,
+            25
+          ],
+          2,
+          4,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 33,
+            "y": 14
+          },
+          88,
+          [
+            20,
+            14,
+            41,
+            25
+          ],
+          1,
+          4,
+          "P05",
+          "sic_nested_passage",
+          "Change the selected room to move its openings independently",
+          5
+        ],
+        [
+          3,
+          null,
+          44,
+          [
+            32,
+            14,
+            41,
+            24
+          ],
+          2,
+          4,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          3,
+          null,
+          44,
+          [
+            31,
+            14,
+            40,
+            24
+          ],
+          2,
+          4,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          2,
+          null,
+          36,
+          [
+            31,
+            14,
+            39,
+            25
+          ],
+          2,
+          4,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 16,
+            "y": 31
+          },
+          131,
+          [
+            16,
+            15,
+            41,
+            47
+          ],
+          1,
+          4,
+          "P05",
+          "sic_nested_passage",
+          "Change the selected room to move its openings independently",
+          5
+        ],
+        [
+          2,
+          null,
+          181,
+          [
+            16,
+            31,
+            41,
+            48
+          ],
+          2,
+          4,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 16,
+            "y": 12
+          },
+          191,
+          [
+            16,
+            12,
+            43,
+            48
+          ],
+          1,
+          4,
+          "P05",
+          "sic_nested_passage",
+          "Change the selected room to move its openings independently",
+          5
+        ],
+        [
+          2,
+          null,
+          212,
+          [
+            16,
+            12,
+            43,
+            29
+          ],
+          2,
+          4,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          2,
+          null,
+          212,
+          [
+            16,
+            13,
+            43,
+            30
+          ],
+          2,
+          4,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          2,
+          null,
+          1738,
+          [
+            0,
+            5,
+            63,
+            62
+          ],
+          43,
+          5,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          4,
+          null,
+          688,
+          [
+            8,
+            8,
+            54,
+            47
+          ],
+          2,
+          5,
+          "P05",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          1
+        ],
+        [
+          6,
+          {
+            "x": 37,
+            "y": 14
+          },
+          312,
+          [
+            9,
+            8,
+            54,
+            47
+          ],
+          1,
+          5,
+          "P05",
+          "sic_nested_passage",
+          "Change the selected room to move its openings independently",
+          1
+        ],
+        [
+          2,
+          null,
+          37,
+          [
+            37,
+            14,
+            43,
+            21
+          ],
+          2,
+          5,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          2
+        ],
+        [
+          2,
+          null,
+          37,
+          [
+            37,
+            15,
+            43,
+            22
+          ],
+          2,
+          5,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          3
+        ],
+        [
+          4,
+          null,
+          28,
+          [
+            37,
+            16,
+            44,
+            22
+          ],
+          2,
+          5,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          4
+        ],
+        [
+          6,
+          {
+            "x": 35,
+            "y": 12
+          },
+          85,
+          [
+            35,
+            12,
+            47,
+            24
+          ],
+          1,
+          5,
+          "P05",
+          "sic_nested_passage",
+          "Change the selected room to move its openings independently",
+          5
+        ],
+        [
+          2,
+          null,
+          85,
+          [
+            35,
+            12,
+            47,
+            25
+          ],
+          2,
+          5,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          2,
+          null,
+          85,
+          [
+            35,
+            13,
+            47,
+            26
+          ],
+          2,
+          5,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          4,
+          null,
+          80,
+          [
+            35,
+            14,
+            48,
+            26
+          ],
+          2,
+          5,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 10,
+            "y": 11
+          },
+          182,
+          [
+            10,
+            11,
+            48,
+            44
+          ],
+          1,
+          5,
+          "P05",
+          "sic_nested_passage",
+          "Change the selected room to move its openings independently",
+          5
+        ],
+        [
+          4,
+          null,
+          239,
+          [
+            10,
+            11,
+            29,
+            44
+          ],
+          2,
+          5,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          4,
+          null,
+          239,
+          [
+            11,
+            11,
+            30,
+            44
+          ],
+          2,
+          5,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 16,
+            "y": 13
+          },
+          173,
+          [
+            12,
+            11,
+            30,
+            44
+          ],
+          1,
+          5,
+          "P05",
+          "sic_nested_passage",
+          "Change the selected room to move its openings independently",
+          5
+        ],
+        [
+          2,
+          null,
+          176,
+          [
+            3,
+            7,
+            44,
+            62
+          ],
+          51,
+          6,
+          "P07",
+          "sic_nested_passage",
+          "Move the selected room and its contents toward a continuous passage",
+          5
+        ]
+      ],
+      "decisions": {
+        "P05": 21,
+        "P07": 47,
+        "witnessedPreview": 2
+      },
+      "usage": {
+        "sic_nested_passage": 68,
+        "sic_test_prepared_effects": 2
+      },
+      "actions": 70,
+      "levels": 6,
+      "reason": "target_levels_completed",
+      "status": "stopped",
+      "authority": 70,
+      "solverFamilies": 185,
+      "levelStats": [
+        {
+          "level": 1,
+          "won": true,
+          "activeMs": 3305,
+          "budget": {
+            "actions": 11,
+            "activeTimeMs": 11000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GIGO; level=1; won=true",
+            "timeBasis": "measured"
+          },
+          "actions": 6,
+          "ms": 3573,
+          "gameMs": 124,
+          "costs": {
+            "init": {
+              "ms": 1053,
+              "count": 1
+            },
+            "advance": {
+              "ms": 1324,
+              "count": 6
+            },
+            "resume": {
+              "ms": 897,
+              "count": 5
+            }
+          },
+          "graph": "4553a2215bbbc6e7552dc218e8929b379d4a17ef6aa7879cf868f9fde61500e9",
+          "deltas": 1754,
+          "acquiredRecords": 6,
+          "nodes": 481,
+          "traceEvents": 36,
+          "prefixHash": "15b0d65c05018848267cb86c623ca7cd94fb1c1fb6a901a27af99c1b1c5deb7e",
+          "scoredMs": 3412,
+          "settlementMs": 161
+        },
+        {
+          "level": 2,
+          "won": true,
+          "activeMs": 4594,
+          "budget": {
+            "actions": 14,
+            "activeTimeMs": 13000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GIGO; level=2; won=true",
+            "timeBasis": "measured"
+          },
+          "actions": 9,
+          "ms": 4997,
+          "gameMs": 167,
+          "costs": {
+            "init": {
+              "ms": 0,
+              "count": 0
+            },
+            "advance": {
+              "ms": 1844,
+              "count": 9
+            },
+            "resume": {
+              "ms": 2691,
+              "count": 9
+            }
+          },
+          "graph": "4e58d05d88dd2a479746489c43194050fa4486f5b2881fb0b0085b2adc9ebfa6",
+          "deltas": 3773,
+          "acquiredRecords": 15,
+          "nodes": 581,
+          "traceEvents": 90,
+          "prefixHash": "43072bf3635a00b20a3407954b1ba394ad39ae7e129df32144c7489b40952a7d",
+          "scoredMs": 4804,
+          "settlementMs": 193
+        },
+        {
+          "level": 3,
+          "won": true,
+          "activeMs": 4525,
+          "budget": {
+            "actions": 14,
+            "activeTimeMs": 13000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GIGO; level=3; won=true",
+            "timeBasis": "measured"
+          },
+          "actions": 9,
+          "ms": 4966,
+          "gameMs": 134,
+          "costs": {
+            "init": {
+              "ms": 0,
+              "count": 0
+            },
+            "advance": {
+              "ms": 2054,
+              "count": 9
+            },
+            "resume": {
+              "ms": 2438,
+              "count": 9
+            }
+          },
+          "graph": "8de0bb645f1814d83b37a1af780e57caab1ccbb20b0e68a8369e97ea03721642",
+          "deltas": 5796,
+          "acquiredRecords": 24,
+          "nodes": 685,
+          "traceEvents": 128,
+          "prefixHash": "2adc76dff6583f7e77bca98456d6bb577c394e27f7f9647c08fb19da1020b764",
+          "scoredMs": 4632,
+          "settlementMs": 334
+        },
+        {
+          "level": 4,
+          "won": true,
+          "activeMs": 7803,
+          "budget": {
+            "actions": 16,
+            "activeTimeMs": 16000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GIGO; level=4; won=true",
+            "timeBasis": "measured"
+          },
+          "actions": 13,
+          "ms": 8574,
+          "gameMs": 223,
+          "costs": {
+            "init": {
+              "ms": 0,
+              "count": 0
+            },
+            "advance": {
+              "ms": 3688,
+              "count": 13
+            },
+            "resume": {
+              "ms": 4116,
+              "count": 13
+            }
+          },
+          "graph": "2af47bedd3815cf025ff70b908525a0934428912305a3a4e6901354d5dca923d",
+          "deltas": 8792,
+          "acquiredRecords": 37,
+          "nodes": 910,
+          "traceEvents": 128,
+          "prefixHash": "16cae2952c38b434d61c2be3ad2486733c8a3224619768aa93409b176d55deaa",
+          "scoredMs": 8259,
+          "settlementMs": 316
+        },
+        {
+          "level": 5,
+          "won": true,
+          "activeMs": 19198,
+          "budget": {
+            "actions": 24,
+            "activeTimeMs": 35000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=GIGO; level=5; won=true",
+            "timeBasis": "measured"
+          },
+          "actions": 19,
+          "ms": 20682,
+          "gameMs": 288,
+          "costs": {
+            "init": {
+              "ms": 0,
+              "count": 0
+            },
+            "advance": {
+              "ms": 7156,
+              "count": 19
+            },
+            "resume": {
+              "ms": 12175,
+              "count": 19
+            }
+          },
+          "graph": "ea7268e6962ecccddb2d60bcef84a4b8afa4085f89a1b6dedb1c530655821e45",
+          "deltas": 13147,
+          "acquiredRecords": 56,
+          "nodes": 1213,
+          "traceEvents": 128,
+          "prefixHash": "094d9f4aff1e40fd8b377dbcee4479003b271fd74b29a04cea8bca98aa159d4e",
+          "scoredMs": 20286,
+          "settlementMs": 396
+        },
+        {
+          "level": 6,
+          "won": true,
+          "activeMs": 15138,
+          "budget": {
+            "actions": 19,
+            "activeTimeMs": 21000,
+            "source": "docs/architecture/sic-v8-validation.md :: GIGO niveau 6, mesurer les murs d'un pixel derrière un marqueur plus large",
+            "timeBasis": "measured"
+          },
+          "actions": 14,
+          "ms": 16317,
+          "gameMs": 305,
+          "costs": {
+            "init": {
+              "ms": 0,
+              "count": 0
+            },
+            "advance": {
+              "ms": 5385,
+              "count": 14
+            },
+            "resume": {
+              "ms": 9807,
+              "count": 14
+            }
+          },
+          "graph": "e7c28dd62432b30f56a1cb0471e1acb8dd19adc675a4de6617b08334d741fc9b",
+          "deltas": 16372,
+          "acquiredRecords": 70,
+          "nodes": 1452,
+          "traceEvents": 128,
+          "prefixHash": "7e2a8b61573d7cab9b0aaa41bf8d2dc815c5ad194f672221f6ba4fd1fb7d58c3",
+          "scoredMs": 15921,
+          "settlementMs": 396
+        }
+      ],
+      "trace": "7e2a8b61573d7cab9b0aaa41bf8d2dc815c5ad194f672221f6ba4fd1fb7d58c3",
+      "detailsPath": "candidate.jsonl.audit.jsonl",
+      "eventsPath": "candidate.jsonl.audit-events.jsonl"
+    },
+    "HOLE": {
+      "code": "HOLE",
+      "sourceIdentitySchema": "sic.measured-source-identity.v2",
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "checkoutDirty": true,
+      "sourceDirty": false,
+      "sourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+      "frozenSourceTreeFingerprint": "27c8a9cb42c9cf3ce60cabf6d2b2a971bfa94d062b6e56ac9c84398cbdfb3f16",
+      "instrumentationSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "startLevel": 1,
+      "target": 6,
+      "mode": "sic",
+      "parallelWorkers": 1,
+      "wallMs": 34182,
+      "rationaleAudit": {
+        "actions": 78,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 78,
+        "qualified": 0,
+        "gaps": 78,
+        "operations": 78,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 78,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 5,
+            "timeline": 5,
+            "completedAt": 5
+          },
+          {
+            "level": 2,
+            "actions": 6,
+            "timeline": 6,
+            "completedAt": 11
+          },
+          {
+            "level": 3,
+            "actions": 10,
+            "timeline": 10,
+            "completedAt": 21
+          },
+          {
+            "level": 4,
+            "actions": 9,
+            "timeline": 9,
+            "completedAt": 30
+          },
+          {
+            "level": 5,
+            "actions": 21,
+            "timeline": 21,
+            "completedAt": 51
+          },
+          {
+            "level": 6,
+            "actions": 27,
+            "timeline": 27,
+            "completedAt": 78
+          }
+        ]
+      },
+      "eventTrace": "c2500c8397b8532e9085018bb1cf7462b4c11414ebe24b05e0873427b77463e4",
+      "auditMs": 612,
+      "recoveries": {
+        "reset": 0,
+        "undo": 0
+      },
+      "resumes": 77,
+      "gaps": {
+        "continued": {
+          "count": 0,
+          "median": null
+        },
+        "boundary": {
+          "count": 77,
+          "median": 412
+        }
+      },
+      "series": [],
+      "pathKinds": [],
+      "effects": [
+        [
+          6,
+          {
+            "x": 22,
+            "y": 59
+          },
+          44,
+          [
+            1,
+            57,
+            25,
+            62
+          ],
+          1,
+          0,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 0 enclosed spaces. Select the color indicated by the legend.",
+          1
+        ],
+        [
+          6,
+          {
+            "x": 18,
+            "y": 14
+          },
+          133,
+          [
+            12,
+            8,
+            24,
+            20
+          ],
+          1,
+          0,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+          1
+        ],
+        [
+          6,
+          {
+            "x": 20,
+            "y": 32
+          },
+          95,
+          [
+            20,
+            32,
+            31,
+            43
+          ],
+          1,
+          0,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+          2
+        ],
+        [
+          6,
+          {
+            "x": 40,
+            "y": 59
+          },
+          44,
+          [
+            19,
+            57,
+            43,
+            62
+          ],
+          1,
+          0,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have one enclosed space. Select the color indicated by the legend.",
+          3
+        ],
+        [
+          6,
+          {
+            "x": 43,
+            "y": 11
+          },
+          627,
+          [
+            1,
+            4,
+            51,
+            62
+          ],
+          16,
+          1,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have one enclosed space. Apply the selected color to the matching region.",
+          4
+        ],
+        [
+          6,
+          {
+            "x": 22,
+            "y": 59
+          },
+          44,
+          [
+            1,
+            57,
+            25,
+            62
+          ],
+          1,
+          1,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 0 enclosed spaces. Select the color indicated by the legend.",
+          1
+        ],
+        [
+          6,
+          {
+            "x": 10,
+            "y": 13
+          },
+          97,
+          [
+            10,
+            4,
+            21,
+            16
+          ],
+          1,
+          1,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+          1
+        ],
+        [
+          6,
+          {
+            "x": 13,
+            "y": 59
+          },
+          44,
+          [
+            10,
+            57,
+            25,
+            62
+          ],
+          1,
+          1,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have one enclosed space. Select the color indicated by the legend.",
+          2
+        ],
+        [
+          6,
+          {
+            "x": 43,
+            "y": 7
+          },
+          89,
+          [
+            36,
+            4,
+            51,
+            11
+          ],
+          1,
+          1,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have one enclosed space. Apply the selected color to the matching region.",
+          3
+        ],
+        [
+          6,
+          {
+            "x": 31,
+            "y": 59
+          },
+          44,
+          [
+            10,
+            57,
+            34,
+            62
+          ],
+          1,
+          1,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 2 enclosed spaces. Select the color indicated by the legend.",
+          4
+        ],
+        [
+          6,
+          {
+            "x": 18,
+            "y": 30
+          },
+          1070,
+          [
+            0,
+            0,
+            63,
+            62
+          ],
+          16,
+          2,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 2 enclosed spaces. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 40,
+            "y": 59
+          },
+          44,
+          [
+            1,
+            57,
+            43,
+            62
+          ],
+          1,
+          2,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 0 enclosed spaces. Select the color indicated by the legend.",
+          1
+        ],
+        [
+          6,
+          {
+            "x": 8,
+            "y": 2
+          },
+          95,
+          [
+            8,
+            2,
+            19,
+            13
+          ],
+          1,
+          2,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+          1
+        ],
+        [
+          6,
+          {
+            "x": 13,
+            "y": 59
+          },
+          44,
+          [
+            10,
+            57,
+            43,
+            62
+          ],
+          1,
+          2,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have one enclosed space. Select the color indicated by the legend.",
+          2
+        ],
+        [
+          6,
+          {
+            "x": 43,
+            "y": 5
+          },
+          92,
+          [
+            36,
+            2,
+            51,
+            9
+          ],
+          1,
+          2,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have one enclosed space. Apply the selected color to the matching region.",
+          3
+        ],
+        [
+          6,
+          {
+            "x": 22,
+            "y": 59
+          },
+          44,
+          [
+            10,
+            57,
+            25,
+            62
+          ],
+          1,
+          2,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 2 enclosed spaces. Select the color indicated by the legend.",
+          4
+        ],
+        [
+          6,
+          {
+            "x": 8,
+            "y": 28
+          },
+          177,
+          [
+            8,
+            26,
+            31,
+            35
+          ],
+          1,
+          2,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 2 enclosed spaces. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 58,
+            "y": 59
+          },
+          44,
+          [
+            19,
+            57,
+            61,
+            62
+          ],
+          1,
+          2,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The visible outline meets the edge of the field and has 3 enclosed spaces. Select the color indicated by the legend.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 49,
+            "y": 30
+          },
+          203,
+          [
+            36,
+            26,
+            63,
+            35
+          ],
+          1,
+          2,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The visible outline meets the edge of the field and has 3 enclosed spaces. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 31,
+            "y": 59
+          },
+          44,
+          [
+            28,
+            57,
+            61,
+            62
+          ],
+          1,
+          2,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The surrounding regions of the example and the field correspond. Select the color indicated by the legend.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 34,
+            "y": 27
+          },
+          1549,
+          [
+            0,
+            0,
+            63,
+            62
+          ],
+          16,
+          3,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The surrounding regions of the example and the field correspond. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 14,
+            "y": 8
+          },
+          133,
+          [
+            8,
+            2,
+            20,
+            14
+          ],
+          1,
+          3,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+          1
+        ],
+        [
+          6,
+          {
+            "x": 40,
+            "y": 59
+          },
+          44,
+          [
+            1,
+            57,
+            43,
+            62
+          ],
+          1,
+          3,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The region and its example both have one enclosed space. Select the color indicated by the legend.",
+          1
+        ],
+        [
+          6,
+          {
+            "x": 43,
+            "y": 5
+          },
+          89,
+          [
+            36,
+            2,
+            51,
+            9
+          ],
+          1,
+          3,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The region and its example both have one enclosed space. Apply the selected color to the matching region.",
+          2
+        ],
+        [
+          6,
+          {
+            "x": 22,
+            "y": 59
+          },
+          44,
+          [
+            19,
+            57,
+            43,
+            62
+          ],
+          1,
+          3,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The region and its example both have 2 enclosed spaces. Select the color indicated by the legend.",
+          3
+        ],
+        [
+          6,
+          {
+            "x": 8,
+            "y": 18
+          },
+          177,
+          [
+            8,
+            16,
+            31,
+            25
+          ],
+          1,
+          3,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The region and its example both have 2 enclosed spaces. Apply the selected color to the matching region.",
+          4
+        ],
+        [
+          6,
+          {
+            "x": 13,
+            "y": 59
+          },
+          44,
+          [
+            10,
+            57,
+            25,
+            62
+          ],
+          1,
+          3,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The region and its example both have 3 enclosed spaces. Select the color indicated by the legend.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 8,
+            "y": 29
+          },
+          230,
+          [
+            8,
+            27,
+            38,
+            36
+          ],
+          1,
+          3,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The region and its example both have 3 enclosed spaces. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 49,
+            "y": 59
+          },
+          44,
+          [
+            10,
+            57,
+            52,
+            62
+          ],
+          1,
+          3,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The region and its example both have 4 enclosed spaces. Select the color indicated by the legend.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 26,
+            "y": 41
+          },
+          1802,
+          [
+            0,
+            0,
+            55,
+            62
+          ],
+          16,
+          4,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The region and its example both have 4 enclosed spaces. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 13,
+            "y": 59
+          },
+          44,
+          [
+            1,
+            57,
+            16,
+            62
+          ],
+          1,
+          4,
+          "witnessedPreview",
+          "sic_test_prepared_effects",
+          "Test whether this subject reaches the indicated site using its witnessed action",
+          3
+        ],
+        [
+          6,
+          {
+            "x": 4,
+            "y": 59
+          },
+          44,
+          [
+            1,
+            57,
+            16,
+            62
+          ],
+          1,
+          4,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The region and its example both have 0 enclosed spaces. Select the color indicated by the legend.",
+          1
+        ],
+        [
+          6,
+          {
+            "x": 8,
+            "y": 1
+          },
+          87,
+          [
+            8,
+            1,
+            19,
+            12
+          ],
+          1,
+          4,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+          1
+        ],
+        [
+          6,
+          {
+            "x": 31,
+            "y": 59
+          },
+          44,
+          [
+            1,
+            57,
+            34,
+            62
+          ],
+          1,
+          4,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The region and its example both have one enclosed space. Select the color indicated by the legend.",
+          2
+        ],
+        [
+          6,
+          {
+            "x": 47,
+            "y": 4
+          },
+          90,
+          [
+            40,
+            1,
+            55,
+            8
+          ],
+          1,
+          4,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The region and its example both have one enclosed space. Apply the selected color to the matching region.",
+          3
+        ],
+        [
+          6,
+          {
+            "x": 40,
+            "y": 59
+          },
+          44,
+          [
+            28,
+            57,
+            43,
+            62
+          ],
+          1,
+          4,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The region and its example both have 2 enclosed spaces. Select the color indicated by the legend.",
+          4
+        ],
+        [
+          6,
+          {
+            "x": 8,
+            "y": 14
+          },
+          177,
+          [
+            8,
+            12,
+            31,
+            21
+          ],
+          1,
+          4,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The region and its example both have 2 enclosed spaces. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 22,
+            "y": 59
+          },
+          44,
+          [
+            19,
+            57,
+            43,
+            62
+          ],
+          1,
+          4,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The region and its example both have 3 enclosed spaces. Select the color indicated by the legend.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 8,
+            "y": 26
+          },
+          230,
+          [
+            8,
+            24,
+            38,
+            33
+          ],
+          1,
+          4,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The region and its example both have 3 enclosed spaces. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 58,
+            "y": 59
+          },
+          44,
+          [
+            19,
+            57,
+            61,
+            62
+          ],
+          1,
+          4,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The region and its example both have 4 enclosed spaces. Select the color indicated by the legend.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 26,
+            "y": 38
+          },
+          263,
+          [
+            8,
+            34,
+            45,
+            43
+          ],
+          1,
+          4,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The region and its example both have 4 enclosed spaces. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 49,
+            "y": 59
+          },
+          44,
+          [
+            46,
+            57,
+            61,
+            62
+          ],
+          1,
+          4,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The visible outline meets the edge of the field and has 5 enclosed spaces. Select the color indicated by the legend.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 8,
+            "y": 47
+          },
+          340,
+          [
+            8,
+            45,
+            52,
+            54
+          ],
+          1,
+          4,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The visible outline meets the edge of the field and has 5 enclosed spaces. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 13,
+            "y": 59
+          },
+          44,
+          [
+            10,
+            57,
+            52,
+            62
+          ],
+          1,
+          4,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The surrounding regions of the example and the field correspond. Select the color indicated by the legend.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 6,
+            "y": 0
+          },
+          1724,
+          [
+            6,
+            0,
+            63,
+            54
+          ],
+          1,
+          4,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The surrounding regions of the example and the field correspond. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 43,
+            "y": 5
+          },
+          12,
+          [
+            41,
+            4,
+            46,
+            7
+          ],
+          1,
+          4,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 11,
+            "y": 17
+          },
+          18,
+          [
+            9,
+            15,
+            14,
+            20
+          ],
+          1,
+          4,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 19,
+            "y": 17
+          },
+          20,
+          [
+            17,
+            15,
+            22,
+            19
+          ],
+          1,
+          4,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 11,
+            "y": 29
+          },
+          18,
+          [
+            9,
+            27,
+            14,
+            32
+          ],
+          1,
+          4,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 18,
+            "y": 29
+          },
+          20,
+          [
+            16,
+            27,
+            21,
+            31
+          ],
+          1,
+          4,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 25,
+            "y": 29
+          },
+          3075,
+          [
+            1,
+            0,
+            63,
+            62
+          ],
+          16,
+          5,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The smaller matching examples mark the legend. The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 14,
+            "y": 48
+          },
+          121,
+          [
+            14,
+            40,
+            57,
+            50
+          ],
+          1,
+          5,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 2 enclosed spaces. Apply the selected color to the matching region.",
+          1
+        ],
+        [
+          6,
+          {
+            "x": 31,
+            "y": 59
+          },
+          44,
+          [
+            1,
+            57,
+            34,
+            62
+          ],
+          1,
+          5,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 0 enclosed spaces. Select the color indicated by the legend.",
+          1
+        ],
+        [
+          6,
+          {
+            "x": 20,
+            "y": 2
+          },
+          34,
+          [
+            11,
+            1,
+            30,
+            3
+          ],
+          1,
+          5,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+          2
+        ],
+        [
+          6,
+          {
+            "x": 36,
+            "y": 1
+          },
+          119,
+          [
+            36,
+            1,
+            60,
+            17
+          ],
+          1,
+          5,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+          3
+        ],
+        [
+          6,
+          {
+            "x": 48,
+            "y": 33
+          },
+          87,
+          [
+            38,
+            29,
+            58,
+            37
+          ],
+          1,
+          5,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+          4
+        ],
+        [
+          6,
+          {
+            "x": 10,
+            "y": 38
+          },
+          23,
+          [
+            8,
+            36,
+            13,
+            41
+          ],
+          1,
+          5,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 55,
+            "y": 51
+          },
+          18,
+          [
+            52,
+            50,
+            58,
+            53
+          ],
+          1,
+          5,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 0 enclosed spaces. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 13,
+            "y": 59
+          },
+          44,
+          [
+            10,
+            57,
+            34,
+            62
+          ],
+          1,
+          5,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 4 enclosed spaces. Select the color indicated by the legend.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 10,
+            "y": 16
+          },
+          214,
+          [
+            10,
+            5,
+            45,
+            21
+          ],
+          1,
+          5,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 4 enclosed spaces. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 49,
+            "y": 59
+          },
+          44,
+          [
+            10,
+            57,
+            52,
+            62
+          ],
+          1,
+          5,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 3 enclosed spaces. Select the color indicated by the legend.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 23,
+            "y": 24
+          },
+          114,
+          [
+            23,
+            20,
+            59,
+            27
+          ],
+          1,
+          5,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 3 enclosed spaces. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 22,
+            "y": 59
+          },
+          44,
+          [
+            19,
+            57,
+            52,
+            62
+          ],
+          1,
+          5,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 5 enclosed spaces. Select the color indicated by the legend.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 28,
+            "y": 37
+          },
+          116,
+          [
+            15,
+            32,
+            42,
+            42
+          ],
+          1,
+          5,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The region and its example both have 5 enclosed spaces. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 13,
+            "y": 59
+          },
+          44,
+          [
+            10,
+            57,
+            25,
+            62
+          ],
+          1,
+          5,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The surrounding regions of the example and the field correspond. Select the color indicated by the legend.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 34,
+            "y": 27
+          },
+          1872,
+          [
+            6,
+            0,
+            63,
+            54
+          ],
+          1,
+          5,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The surrounding regions of the example and the field correspond. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 34,
+            "y": 48
+          },
+          55,
+          [
+            22,
+            41,
+            55,
+            48
+          ],
+          1,
+          5,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 4,
+            "y": 59
+          },
+          44,
+          [
+            1,
+            57,
+            16,
+            62
+          ],
+          1,
+          5,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The corresponding example shows a single color inside its pockets. Select the color indicated by the legend.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 19,
+            "y": 11
+          },
+          68,
+          [
+            14,
+            6,
+            25,
+            16
+          ],
+          1,
+          5,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 27,
+            "y": 8
+          },
+          22,
+          [
+            24,
+            6,
+            30,
+            10
+          ],
+          1,
+          5,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 30,
+            "y": 11
+          },
+          45,
+          [
+            30,
+            8,
+            40,
+            16
+          ],
+          1,
+          5,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 24,
+            "y": 16
+          },
+          61,
+          [
+            18,
+            13,
+            30,
+            20
+          ],
+          1,
+          5,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 40,
+            "y": 59
+          },
+          44,
+          [
+            1,
+            57,
+            43,
+            62
+          ],
+          1,
+          5,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The corresponding example shows a single color inside its pockets. Select the color indicated by the legend.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 53,
+            "y": 23
+          },
+          29,
+          [
+            48,
+            21,
+            58,
+            25
+          ],
+          1,
+          5,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 28,
+            "y": 24
+          },
+          21,
+          [
+            28,
+            22,
+            41,
+            25
+          ],
+          1,
+          5,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 45,
+            "y": 24
+          },
+          23,
+          [
+            41,
+            23,
+            50,
+            26
+          ],
+          1,
+          5,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 31,
+            "y": 59
+          },
+          44,
+          [
+            28,
+            57,
+            43,
+            62
+          ],
+          1,
+          5,
+          "acquire_legend_pigment",
+          "sic_legend_recolor",
+          "The corresponding example shows a single color inside its pockets. Select the color indicated by the legend.",
+          5
+        ],
+        [
+          6,
+          {
+            "x": 17,
+            "y": 35
+          },
+          77,
+          [
+            17,
+            33,
+            40,
+            41
+          ],
+          16,
+          6,
+          "apply_legend_pigment",
+          "sic_legend_recolor",
+          "The corresponding example shows a single color inside its pockets. Apply the selected color to the matching region.",
+          5
+        ]
+      ],
+      "decisions": {
+        "acquire_legend_pigment": 29,
+        "apply_legend_pigment": 48,
+        "witnessedPreview": 1
+      },
+      "usage": {
+        "sic_legend_recolor": 77,
+        "sic_test_prepared_effects": 1
+      },
+      "actions": 78,
+      "levels": 6,
+      "reason": "target_levels_completed",
+      "status": "stopped",
+      "authority": 78,
+      "solverFamilies": 185,
+      "levelStats": [
+        {
+          "level": 1,
+          "won": true,
+          "activeMs": 1862,
+          "budget": {
+            "actions": 10,
+            "activeTimeMs": 11000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=HOLE; level=1; won=true",
+            "timeBasis": "measured"
+          },
+          "actions": 5,
+          "ms": 1985,
+          "gameMs": 43,
+          "costs": {
+            "init": {
+              "ms": 751,
+              "count": 1
+            },
+            "advance": {
+              "ms": 680,
+              "count": 5
+            },
+            "resume": {
+              "ms": 434,
+              "count": 4
+            }
+          },
+          "graph": "f65ba117e5905ea5b49b027f65e281d1b68ae0c6040db299a0eb151115d56c98",
+          "deltas": 1530,
+          "acquiredRecords": 5,
+          "nodes": 467,
+          "traceEvents": 30,
+          "prefixHash": "012c8aaf2cae6c42b84cff41bc39f11d4d9a76d61fdd2817e600c406ea372ebb",
+          "scoredMs": 1888,
+          "settlementMs": 97
+        },
+        {
+          "level": 2,
+          "won": true,
+          "activeMs": 1478,
+          "budget": {
+            "actions": 11,
+            "activeTimeMs": 10000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=HOLE; level=2; won=true",
+            "timeBasis": "measured"
+          },
+          "actions": 6,
+          "ms": 1637,
+          "gameMs": 49,
+          "costs": {
+            "init": {
+              "ms": 0,
+              "count": 0
+            },
+            "advance": {
+              "ms": 849,
+              "count": 6
+            },
+            "resume": {
+              "ms": 642,
+              "count": 6
+            }
+          },
+          "graph": "61835e9c531cc4419e3b090dead7b092e7c06be5401d955639972f3fcfe4b162",
+          "deltas": 2875,
+          "acquiredRecords": 11,
+          "nodes": 529,
+          "traceEvents": 66,
+          "prefixHash": "af732526acba237a8c1e085a9d73a9ba48e9e3a52c181a17a138a183c9f71df5",
+          "scoredMs": 1451,
+          "settlementMs": 186
+        },
+        {
+          "level": 3,
+          "won": true,
+          "activeMs": 2920,
+          "budget": {
+            "actions": 15,
+            "activeTimeMs": 15000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=HOLE; level=3; won=true",
+            "timeBasis": "measured"
+          },
+          "actions": 10,
+          "ms": 3216,
+          "gameMs": 61,
+          "costs": {
+            "init": {
+              "ms": 0,
+              "count": 0
+            },
+            "advance": {
+              "ms": 1770,
+              "count": 10
+            },
+            "resume": {
+              "ms": 1197,
+              "count": 10
+            }
+          },
+          "graph": "1e59e5713d9e27bcfacb0f117afb5d974f98aecdebb782032da3a8cd942b8688",
+          "deltas": 5133,
+          "acquiredRecords": 21,
+          "nodes": 648,
+          "traceEvents": 126,
+          "prefixHash": "e8e2121889d31df93f3c3aa94e478a1d9ce39385eb36ae4c8921e739f0074c00",
+          "scoredMs": 3071,
+          "settlementMs": 145
+        },
+        {
+          "level": 4,
+          "won": true,
+          "activeMs": 2928,
+          "budget": {
+            "actions": 14,
+            "activeTimeMs": 14000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=HOLE; level=4; won=true",
+            "timeBasis": "measured"
+          },
+          "actions": 9,
+          "ms": 3176,
+          "gameMs": 56,
+          "costs": {
+            "init": {
+              "ms": 0,
+              "count": 0
+            },
+            "advance": {
+              "ms": 1672,
+              "count": 9
+            },
+            "resume": {
+              "ms": 1281,
+              "count": 9
+            }
+          },
+          "graph": "d50d338c02189d2b78af5f6554a8f04d19f6faf637daaeb2f6c0a865901f6993",
+          "deltas": 7188,
+          "acquiredRecords": 30,
+          "nodes": 778,
+          "traceEvents": 128,
+          "prefixHash": "c5f15e74aa132b85e6d1fe375529a8353c37a0964457337d03e0002fe20be482",
+          "scoredMs": 3028,
+          "settlementMs": 148
+        },
+        {
+          "level": 5,
+          "won": true,
+          "activeMs": 8963,
+          "budget": {
+            "actions": 24,
+            "activeTimeMs": 29000,
+            "source": "docs/architecture/sic-v8-level6-campaign-7bb9f152.json :: source=7bb9f15298c4e7d93a5c55f6f71ffa2fbe6acdaa; game=HOLE; level=5; won=true",
+            "timeBasis": "measured"
+          },
+          "actions": 21,
+          "ms": 9691,
+          "gameMs": 109,
+          "costs": {
+            "init": {
+              "ms": 0,
+              "count": 0
+            },
+            "advance": {
+              "ms": 5498,
+              "count": 21
+            },
+            "resume": {
+              "ms": 3617,
+              "count": 21
+            }
+          },
+          "graph": "73b5b8d066adc27cf91bf0cccb38af5a6493a47af68e22ce0263109b6b93fa6a",
+          "deltas": 12027,
+          "acquiredRecords": 51,
+          "nodes": 1124,
+          "traceEvents": 128,
+          "prefixHash": "e75b601c864cd6f0a839cba87c9877d8587f7833ee23492f124b88e1a393c7b6",
+          "scoredMs": 9268,
+          "settlementMs": 423
+        },
+        {
+          "level": 6,
+          "won": true,
+          "activeMs": 13049,
+          "budget": {
+            "actions": 33,
+            "activeTimeMs": 33000,
+            "source": "docs/architecture/sic-v8-validation.md :: HOLE niveau 6, retrouver un contour de la couleur du fond",
+            "timeBasis": "measured"
+          },
+          "actions": 27,
+          "ms": 13965,
+          "gameMs": 130,
+          "costs": {
+            "init": {
+              "ms": 0,
+              "count": 0
+            },
+            "advance": {
+              "ms": 8282,
+              "count": 27
+            },
+            "resume": {
+              "ms": 4980,
+              "count": 27
+            }
+          },
+          "graph": "722deae81ecdc483dd9579240c2070a8c8b915a51ceeb61f727229f025c8f41a",
+          "deltas": 18336,
+          "acquiredRecords": 78,
+          "nodes": 1656,
+          "traceEvents": 128,
+          "prefixHash": "f243570d5075a0824ceb6586edcdcefa8690a9ac50a199cff3add98642185902",
+          "scoredMs": 13688,
+          "settlementMs": 277
+        }
+      ],
+      "trace": "f243570d5075a0824ceb6586edcdcefa8690a9ac50a199cff3add98642185902",
+      "detailsPath": "candidate.jsonl.audit.jsonl",
+      "eventsPath": "candidate.jsonl.audit-events.jsonl"
+    }
+  },
+  "reviewedSamples": [
+    {
+      "id": "GIGO:L1:action:1",
+      "old": {
+        "reason": "Move the 22 × 13 room down to prepare a connection from the source to the exit. This moves the room’s opening to row 26, column 10. The projected passage uses it at row 28, column 12 after the remaining moves. The shortest modeled route uses 6 commands to align the openings. Down is the only usable shift of this room from its current position.",
+        "expectation": "The selected room and its contents should shift together by one cell down. Check whether the opening reaches row 26, column 10.",
+        "result": "The selected room’s walls shifted one cell down and match their projected layout. The opening is visible at row 26, column 10. The projected route uses it at row 28, column 12 after further room moves. The source marker moved with the room to row 32, column 40."
+      },
+      "candidateF": {
+        "reason": "The projected passage requires the aligned opening and the projected gap of 4 pixels is less than the current gap of 6 pixels. The same movement carries 2 enclosed rooms. The current model excludes the other shift.",
+        "expectation": null,
+        "result": "584 pixels changed. The return supported the prediction after Down."
+      },
+      "proof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 231049042,
+          "bytes": 103884,
+          "sha256": "6aa08f33544b5ba3c58253d7efd73f617ed08ff36fd295dada2f8cecb2cf33d8"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 458570390,
+          "bytes": 79195,
+          "sha256": "b00c573af04735e58aa7b9ee5cf5a65ecfb99a5f8c572aa55c2308de9f9c8187"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:7e07e56969825161",
+        "sourceChoiceSha256": "2b62b78124898d4e1c02118cb585fe5f1c3a8797b5a28ae9295a2fb0f2403592",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:7e07e56969825161"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:7e07e56969825161"
+        ],
+        "beforeSha256": "5e5e54e39a81fefa8281c8d96aef8b3aa15de700d23f47017f6bc605cdcf9c87",
+        "publicCommandSha256": "9e7e65453739bbc64ba155eed18a37bd5fb1196c7f29ded1da660b94414d7ad8",
+        "acquired": {
+          "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 458649585,
+          "bytes": 14023,
+          "sha256": "ad4825052f4011ad915287fa078b5e1e78486f4df1e3ad971fc5af43dd2564da"
+        }
+      },
+      "nativeReplayed": false,
+      "editorialApproval": null
+    },
+    {
+      "id": "GIGO:L6:action:70",
+      "old": {
+        "reason": "Move the 13 × 13 room down to prepare a connection from the source to the exit. This puts the room’s opening at row 27, column 23, where the projected passage crosses its wall. The retained route has 1 command to align the openings.",
+        "expectation": "The selected room and its contents should shift together by one cell down. Check whether the opening reaches row 27, column 23.",
+        "result": "The winning animation draws one continuous line from the source through the aligned room openings to the exit. The game recorded another completed level."
+      },
+      "candidateF": {
+        "reason": "The projected passage requires the aligned opening and the projected movement aligns the opening with the required passage. The search found the complete route over 1 command.",
+        "expectation": null,
+        "result": "SIC completed level 6."
+      },
+      "proof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 266870234,
+          "bytes": 1117923,
+          "sha256": "8e3b5f04e3dc9bbd435e91c2780bc782fe4f76270a40aa19fb6db2e3af7295dc"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 490718715,
+          "bytes": 928586,
+          "sha256": "758792c11375e01861aef33316263ef07de2f77eda21f1387d4cfe9dd2d4420b"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:4aceeda192111692",
+        "sourceChoiceSha256": "f5f24a4606fea2ca2264785dd9f96c923d4ca7d5cf87ea8f1a81edd8156db4c4",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:4aceeda192111692",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:e21a0cc9d28c22d6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:7f060ce1964111ff",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:dfe4d9c30f11fdbe",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:2b4101bc630613c1"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:70:frame:4aceeda192111692",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:66:frame:e21a0cc9d28c22d6",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:67:frame:7f060ce1964111ff",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:68:frame:dfe4d9c30f11fdbe",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:69:frame:2b4101bc630613c1"
+        ],
+        "beforeSha256": "56c61658a1369f235e6b89971a24ff0483e5c6ef6bea1867221ba315ea8e102c",
+        "publicCommandSha256": "9e7e65453739bbc64ba155eed18a37bd5fb1196c7f29ded1da660b94414d7ad8",
+        "acquired": {
+          "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 491647301,
+          "bytes": 91250,
+          "sha256": "8dee0f392bf367426864c6fdf7333e03d9ef31684b8282347444119df77c94ab"
+        }
+      },
+      "nativeReplayed": false,
+      "editorialApproval": null
+    },
+    {
+      "id": "GIGO:L4:action:27",
+      "old": {
+        "reason": "Move the 42 × 25 room left to prepare a connection from the source to the exit. This moves the room’s opening to row 41, column 51. The projected passage uses it at row 41, column 49 after the remaining moves. The retained route has 11 commands to align the openings.",
+        "expectation": "The selected room and its contents should shift together by one cell left. Check whether the opening reaches row 41, column 51.",
+        "result": "The selected room’s walls shifted one cell left and match their projected layout. The opening is visible at row 41, column 51. The projected route uses it at row 41, column 49 after further room moves. The source marker moved with the room to row 28, column 23."
+      },
+      "candidateF": {
+        "reason": "The projected passage requires the aligned opening and the projected gap of 2 pixels is less than the current gap of 3 pixels. The same movement carries 4 enclosed rooms. The search found the complete route over 11 commands.",
+        "expectation": null,
+        "result": "371 pixels changed. The return supported the prediction after Left."
+      },
+      "proof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 238316000,
+          "bytes": 498300,
+          "sha256": "292b036d84bca2248b6fe27324f83f0f21072d37afd867a05321036e930fadf2"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 465557225,
+          "bytes": 348861,
+          "sha256": "506f4e581a88713f12f278a0741765f0484464f29e533e547de0ac3142435c6d"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:ecf48aa040b0b50b",
+        "sourceChoiceSha256": "73d8250f6fb337f63e008199862280167d7e9bd70013d738c5cb565ec40e0509",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:ecf48aa040b0b50b"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:27:frame:ecf48aa040b0b50b"
+        ],
+        "beforeSha256": "54e21934362f2d10bfd20976f98dd3afff9ab8c758b336156e2561f4593f3e97",
+        "publicCommandSha256": "a22883e93273fa52419f3f34bb7e1125f2cd14a1f32561e419adc15324916c4b",
+        "acquired": {
+          "artifact": "choice-rationale-lot-19-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6232269d0d9b08436a46c0169096fa9ec99453e96f00cd2ea2e08adb4cf346d8",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 465906086,
+          "bytes": 95544,
+          "sha256": "eee3ec8d0ba1713bb62a53e733d4c9421008dd740798c1c2c34b972cf10019f1"
+        }
+      },
+      "nativeReplayed": false,
+      "editorialApproval": null
+    },
+    {
+      "id": "HOLE:L1:action:1",
+      "old": {
+        "reason": "The region and its example both have 0 enclosed spaces. The example uses blue here, so select that swatch before painting.",
+        "expectation": "Check whether the blue swatch gains the selection border while the field stays in place.",
+        "result": "The blue swatch had the selection border after the click and the field stayed in place."
+      },
+      "candidateF": {
+        "reason": "The selected region and the matching example have 0 pockets and the enclosed region ranks first among 3 unfilled regions and the active pigment differs from the blue pigment so the blue swatch can prepare the matching mark.",
+        "expectation": null,
+        "result": "44 pixels changed. The return supported the prediction after Click."
+      },
+      "proof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 152735413,
+          "bytes": 77303,
+          "sha256": "08e2f70c4a9a409ac87e8ebfa15d0e00ddd40339cba40e40bcd64f15605d0bf8"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 300692853,
+          "bytes": 56306,
+          "sha256": "0c40587f2ec67f96049727b66cb9dcb9b961f204d4835f962dfe50ca1a3809a7"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:e4e1a575a19b1589",
+        "sourceChoiceSha256": "226d46dc0679e8ca739937b287c5f5cbb0ba23aa1d175db6cc29e48d9a8f35d7",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:e4e1a575a19b1589"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:e4e1a575a19b1589"
+        ],
+        "beforeSha256": "022c0f22a51ee73e04d132e8ac1e0e000a5d9859131ae5e5b277eecf6d619862",
+        "publicCommandSha256": "e6c9bc8e9e08abd98dede3a21f1725685965ed40dee36751a06a8e925e9f625b",
+        "acquired": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 300749159,
+          "bytes": 7276,
+          "sha256": "382f83810169c19e6644a65e08f6dae2ba1b804ebecae223b59b326fadcb177a"
+        }
+      },
+      "nativeReplayed": false,
+      "editorialApproval": null
+    },
+    {
+      "id": "HOLE:L6:action:78",
+      "old": {
+        "reason": "The corresponding example shows a single color inside its pockets. The selected yellow matches that example. 5 regions still need their example colors.",
+        "expectation": "Check whether the region takes on yellow while regions assigned a different color keep their appearance.",
+        "result": "A frame of the winning animation shows every measured region in its matching example color. The legend still has the same examples. The game recorded another completed level."
+      },
+      "candidateF": {
+        "reason": "The enclosed pocket contains the yellow color within the example and the active pigment matches the yellow color of the example so the command can paint the unfilled region.",
+        "expectation": null,
+        "result": "SIC completed level 6."
+      },
+      "proof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 172179873,
+          "bytes": 462583,
+          "sha256": "0b992ff521cf52cd6d78469d4f5f670be66ffce31ca3add3d1eb8021bad13ac6"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 319159932,
+          "bytes": 346249,
+          "sha256": "0981a629e0df7b2b26f63d69b2663d6a0ab2a74c22543a98e22849d720e8c214"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:7f971b1d95c196c4",
+        "sourceChoiceSha256": "f4be56956ce8b482a7ef1be3252a829972bc54717a198a0fee71d1f06be44aa1",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:7f971b1d95c196c4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:43b9cabd98fce729",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:f9b8835237311f41",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:0938716b64d69052",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:c69f4a1b09053354"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:78:frame:7f971b1d95c196c4",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:74:frame:43b9cabd98fce729",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:f9b8835237311f41",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:76:frame:0938716b64d69052",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:77:frame:c69f4a1b09053354"
+        ],
+        "beforeSha256": "915f1229cf374a6c8bc6d34625954f4f892c39dd04e55c390214bb0c1b184c79",
+        "publicCommandSha256": "0e219ee8299bd60c99e435855ec68c77502dd7ce24f06b7eccda9a2993bfcd24",
+        "acquired": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 319506181,
+          "bytes": 86909,
+          "sha256": "2704e3b28ccd448df393eda4feb39ba7db61499ec91dce6e95a808e1be63e8ae"
+        }
+      },
+      "nativeReplayed": false,
+      "editorialApproval": null
+    },
+    {
+      "id": "HOLE:L5:action:43",
+      "old": {
+        "reason": "The visible outline meets the edge of the field and has 5 enclosed spaces. The selected magenta matches that example. 8 regions still need their example colors.",
+        "expectation": "Check whether the region takes on magenta while regions assigned a different color keep their appearance.",
+        "result": "The selected region took on magenta. Any other recolored region was assigned the same color."
+      },
+      "candidateF": {
+        "reason": "The selected region and the matching example have 5 pockets and the outline reaches the border and the enclosed region ranks first among 8 unfilled regions and the active pigment matches the magenta color of the example so the command can paint the unfilled region.",
+        "expectation": null,
+        "result": "340 pixels changed. The return supported the prediction after Click."
+      },
+      "proof": {
+        "detail": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit.jsonl",
+          "offset": 162368758,
+          "bytes": 266327,
+          "sha256": "592e1d683563579ee095ba3cfaa2e2d373ae34a4df1b8646780b5095a8a0557a"
+        },
+        "executed": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 309732938,
+          "bytes": 174728,
+          "sha256": "bf03e12460895a70dacfc70471b7aec4e5707c28776d665eef78ed56ae1c4e3d"
+        },
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:5dbaa7cf660671f5",
+        "sourceChoiceSha256": "5286a430406d51c2d89b46293d6a874af3c6d9c93a069384e6aa17dd6025609e",
+        "knownCitedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:5dbaa7cf660671f5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:878ac792a0ff41be",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:40:frame:b1d157d48e4cc2c1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:41:frame:0c046100db3de5a8",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:58b072ae32ac8cdd"
+        ],
+        "citedEvidence": [
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:43:frame:5dbaa7cf660671f5",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:39:frame:878ac792a0ff41be",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:40:frame:b1d157d48e4cc2c1",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:41:frame:0c046100db3de5a8",
+          "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:58b072ae32ac8cdd"
+        ],
+        "beforeSha256": "590ff1ea6349c06c9b2ac7fe7a2a5c91b51e804a7373daf8a8094d4449da30df",
+        "publicCommandSha256": "6311dc3275c54a77badf67a39377c9ff62acaa2eb7f9ef5ecdedab52e4c640ad",
+        "acquired": {
+          "artifact": "choice-rationale-lot-25-4f9d2632957dfafcb9752a870435ca91d6ac4bc4-attempt-1",
+          "artifactSha256": "6ccfed6397a3f15209876933c62c02f1f85581c2dc33a8099c26502556df52cf",
+          "member": "candidate.jsonl.audit-events.jsonl",
+          "offset": 309907666,
+          "bytes": 79953,
+          "sha256": "99a28b213928ff3d1cefdcb73ff94ea0b43e3a6ac614c81275a08de09201316e"
+        }
+      },
+      "nativeReplayed": false,
+      "editorialApproval": null
+    }
+  ],
+  "sourceCallerAudit": {
+    "nestedPassageRouteChoice": [
+      "src/sic/nested-passage.ts"
+    ],
+    "legendRecolorRegionChoice": [
+      "src/sic/legend-recolor.ts"
+    ],
+    "registeredAliases": [
+      "sic_connect_openings_after_observed_motion",
+      "sic_match_visible_example"
+    ],
+    "otherGamesUsingTheseFamiliesIn109FReceipts": []
+  },
+  "validation": {
+    "targetedTests": {
+      "pass": 73,
+      "fail": 0,
+      "newTests": 18,
+      "existingTests": 55,
+      "log": "unit-tests.log"
+    },
+    "typecheck": {
+      "exitCode": 0,
+      "log": "typecheck.log"
+    },
+    "diffCheck": {
+      "exitCode": 0
+    }
+  },
+  "editorialAdoptions": 0,
+  "ratingUpdate": null,
+  "nextAction": "Freeze all six source/test files together, replay GIGO and HOLE from level 1 with original F budgets, compare every level prefix and full trace, extract the two new helper certificates, then read all 70/78 actions in order and judge Why/Check/Observed separately. Keep common producer and palette/Observed gaps orange."
+}

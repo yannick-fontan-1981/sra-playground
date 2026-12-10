@@ -2,7 +2,7 @@
 
 ## Reçus et notes relus avant relance
 
-Le reçu F `candidate-f-native-receipts/CD82.json` est de source **`4f9d2632957dfafcb9752a870435ca91d6ac4bc4`**. Il parcourt L1–L6, **111 actions**, soit **9, 12, 22, 27, 19, 22**, avec la trace `5a27a69097809fc1d40cedfc19ba787d8879dec94b481f8b56a1aec490ee13cd`. Il ne manque aucun Why au sens mécanique ; les 111 choix restent non admis.
+Le reçu F `candidate-f-native-receipts/CD82.json` est de source **`4f9d2632957dfafcb9752a870435ca91d6ac4bc4`**. Il parcourt L1–L6, **111 actions**, soit **9, 12, 22, 27, 19, 22**, avec la trace publique `c57275d5e07b7b408beed7eef9ad330ad6d1081e23dddb6022394c9c1d534380` et l’empreinte `eventTrace` `5a27a69097809fc1d40cedfc19ba787d8879dec94b481f8b56a1aec490ee13cd`. Il ne manque aucun Why au sens mécanique ; les 111 choix restent non admis.
 
 La note F **1,8/5 provisoire** porte seulement sur **A1, A88, A90, A111**. Ses cinq axes sont **2 / 3 / 1,5 / 2,5 / 0**, et aucun des 16 moments décisifs inventoriés n’avait ses trois textes composés. Les quatre comparaisons et les questions de la revue existante ont été relues : outil où, marque pour quoi, orientation sans peinture puis empreinte, et retour permettant de réduire les hypothèses. **Aucun nouveau score n’est attribué avant le nouveau reçu et sa lecture.**
 

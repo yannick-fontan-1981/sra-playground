@@ -17,6 +17,7 @@ import { artifactDigest } from './sic-choice-rationale-artifact.mjs';
 import { frozenSourceFingerprint, verifyMeasuredSource } from './sic-frozen-source-identity.mjs';
 import { historicalReplayReferences, replayCampaignBudgets } from './sic-replay-budgets.mjs';
 import { choiceClauseShapeSha256 } from './sic-choice-rationale-review.mjs';
+import { Lot1OperationLedger, captureLot1Recovery } from './sic-clarity-lot-1-recovery.mjs';
 import { captureChoiceRationale, choiceReasonClause } from '../src/sic/choice-rationale.ts';
 import { maskedPiecesChoice } from '../src/sic/choice-masked-pieces-rationale.ts';
 import { animationContactChoiceRationale, regulatedContactRationaleFromFacts } from '../src/sic/choice-animation-contact-rationale.ts';
@@ -25,6 +26,15 @@ import { surfaceChoiceRationale } from '../src/sic/choice-route-rationales.ts';
 import { cavityAccessChoice } from '../src/sic/choice-motion-rationales.ts';
 import { lightRouteChoice } from '../src/sic/choice-spatial-rationales.ts';
 import { survivalChoiceRationale } from '../src/sic/choice-progress-rationales.ts';
+import { legendRecolorRegionChoice } from '../src/sic/choice-legend-recolor-rationale.ts';
+import { nestedPassageRouteChoice } from '../src/sic/choice-nested-passage-rationale.ts';
+import { replayChoiceRationale } from '../src/sic/choice-replay-rationale.ts';
+import { facetGrowthRationale } from '../src/sic/choice-facet-growth-rationale.ts';
+import { inventoryAccessChoice } from '../src/sic/choice-inventory-access-rationale.ts';
+import { slotTransferRationale } from '../src/sic/choice-slot-transfer-rationale.ts';
+import { seatedAccessChoice } from '../src/sic/choice-seated-contact-rationale.ts';
+import { prefixQuotaRationale } from '../src/sic/choice-prefix-quota-rationale.ts';
+import { connectedMaterialChoice } from '../src/sic/choice-connected-material-rationale.ts';
 import { resolutionSentence, resultClauses } from '../src/sic/resolution-language-en.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -40,8 +50,18 @@ const sourcePaths = ['src/sic/move-masked-pieces.ts', 'src/sic/choice-masked-pie
   'src/sic/choice-input-rationale.ts', 'src/sic/observed-command-frontier.ts',
   'src/sic/lit-route.ts', 'src/sic/choice-spatial-rationales.ts',
   'src/sic/observed-survival.ts', 'src/sic/choice-progress-rationales.ts',
+  'src/sic/legend-recolor.ts', 'src/sic/choice-legend-recolor-rationale.ts',
+  'src/sic/nested-passage.ts', 'src/sic/choice-nested-passage-rationale.ts',
+  'src/sic/replay-access.ts', 'src/sic/choice-replay-rationale.ts',
+  'src/sic/facet-growth.ts', 'src/sic/choice-facet-growth-rationale.ts',
+  'src/sic/inventory-access.ts', 'src/sic/choice-inventory-access-rationale.ts',
+  'src/sic/slot-transfer.ts', 'src/sic/choice-slot-transfer-rationale.ts',
+  'src/sic/seated-contact.ts', 'src/sic/choice-seated-contact-rationale.ts',
+  'src/sic/observed-prefix-quotas.ts', 'src/sic/choice-prefix-quota-rationale.ts',
+  'src/sic/material-route.ts', 'src/sic/choice-connected-material-rationale.ts',
   'src/sic/choice-rationale.ts', 'src/sic/reasoning-english.ts', 'src/sic/resolution-language-en.ts',
-  'src/sic/resolution-reasoning.ts', 'src/sic/native-resolution.ts', 'scripts/sic-clarity-lot-1-evidence.mjs'];
+  'src/sic/resolution-reasoning.ts', 'src/sic/native-resolution.ts', 'src/sic/recovery-return.ts',
+  'scripts/sic-clarity-lot-1-recovery.mjs', 'scripts/sic-clarity-lot-1-evidence.mjs'];
 const initialAnimationCriteria = new Set(['animation_contact.observe_transient_motion',
   'animation_contact.refine_transient_path', 'animation_contact.test_transient_contact']);
 const exactFamilyComposers = new Map([
@@ -49,12 +69,21 @@ const exactFamilyComposers = new Map([
   ['surface-copy.stroke-fit-and-control-information.v1', surfaceCopyChoice],
   ['cavity-access.measured-stop-or-contrasting-control.v1', cavityAccessChoice],
   ['lit-route.exposure-ranking-and-measured-phase.v1', lightRouteChoice],
+  ['legend-recolor.example-correspondence.v1', legendRecolorRegionChoice],
+  ['nested-passage.opening-connection-and-room-clearance.v1', nestedPassageRouteChoice],
+  ['inventory-access.object-match-slot-and-reserve.v1', inventoryAccessChoice],
+  ['seated-contact.contact-return-and-access-prerequisites.v1', seatedAccessChoice],
+  ['material-route.connected-floor-and-timed-clearance.v1', connectedMaterialChoice],
 ]);
 const familyComposer = criterion => exactFamilyComposers.get(criterion)
   ?? (criterion?.startsWith('animation_contact.') ? initialAnimationCriteria.has(criterion)
     ? animationContactChoiceRationale : regulatedContactRationaleFromFacts
     : criterion?.startsWith('surfaces.') ? surfaceChoiceRationale
-      : criterion?.startsWith('survival.') ? survivalChoiceRationale : undefined);
+      : criterion?.startsWith('survival.') ? survivalChoiceRationale
+        : criterion?.startsWith('replay.') ? replayChoiceRationale
+          : criterion?.startsWith('facets.') ? facetGrowthRationale
+            : criterion?.startsWith('slots.') ? slotTransferRationale
+              : criterion?.startsWith('quotas.') ? prefixQuotaRationale : undefined);
 const canonical = value => value === null || typeof value !== 'object' ? value : Array.isArray(value)
   ? value.map(canonical) : Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
 const hash = value => createHash('sha256').update(typeof value === 'string' || Buffer.isBuffer(value)
@@ -120,6 +149,7 @@ function prepare(output) {
     same(replayCampaignBudgets(code, receipt.target, historical, supplied), receipt.levelStats.map(row => row.budget), code + ': original F budgets');
     return { code, path: baselineDirectory + '/' + code + '.json', sha256: hash(bytes),
       levels: receipt.levels, actions: receipt.actions, trace: receipt.trace,
+      eventTrace: receipt.eventTrace, recoveries: receipt.recoveries, operations: receipt.rationaleAudit.operations,
       levelStats: receipt.levelStats.map(({ level, actions, prefixHash, budget }) => ({ level, actions, prefixHash, budget })) };
   });
   const manifest = { schema: 'sic.clarity-lot-1-manifest.v1', sourceSha,
@@ -161,17 +191,20 @@ async function extract(manifest, resultPath, output) {
   const detailMember = basename(resultPath) + '.audit.jsonl', eventMember = basename(resultPath) + '.audit-events.jsonl';
   const location = (member, record) => ({ member, offset: record.offset, bytes: record.bytes, sha256: record.sha256 });
   const raw = new Map(), details = new Map(manifest.request.games.map(code => [code, []]));
+  const recoveryDetails = new Map(manifest.request.games.map(code => [code, []]));
+  const ledgers = new Map(manifest.request.games.map(code => [code, new Lot1OperationLedger(code, manifest.sourceSha)]));
   const choiceOf = row => row.decision?.resolutionEvidence?.choice ?? row.decision?.choice ?? row.choice ?? null;
   for await (const record of indexedArtifactLines(resultPath + '.audit-events.jsonl', files[eventMember])) {
     const row = record.row, code = row.game ?? row.code;
-    if (!['executed', 'acquired'].includes(row.kind)) continue;
+    if (!['executed', 'acquired', 'recovery', 'stop'].includes(row.kind)) continue;
     assert.ok(details.has(code)); assert.equal(row.sourceSha, manifest.sourceSha);
+    ledgers.get(code).accept(row, location(eventMember, record));
     const key = code + ':' + row.sequence;
     if (row.kind === 'executed') {
       assert.equal(raw.has(key), false, key + ': unique execution');
       raw.set(key, { choice: choiceOf(row), command: row.command, before: row.before, after: row.after,
         knownEvidence: row.knownEvidence ?? [], locations: { executed: location(eventMember, record) } });
-    } else {
+    } else if (row.kind === 'acquired') {
       assert.ok(raw.has(key), key + ': acquisition follows execution');
       assert.equal(raw.get(key).receipt, undefined, key + ': unique acquisition');
       raw.get(key).receipt = row.receipt; raw.get(key).locations.acquired = location(eventMember, record);
@@ -179,9 +212,9 @@ async function extract(manifest, resultPath, output) {
   }
   for await (const record of indexedArtifactLines(resultPath + '.audit.jsonl', files[detailMember])) {
     const row = record.row, code = row.game ?? row.code;
-    if (row.kind !== 'action') continue;
+    if (!['action', 'recovery'].includes(row.kind)) continue;
     assert.ok(details.has(code)); assert.equal(row.sourceSha, manifest.sourceSha);
-    details.get(code).push({ row, location: location(detailMember, record) });
+    (row.kind === 'action' ? details : recoveryDetails).get(code).push({ row, location: location(detailMember, record) });
   }
   const sourceFingerprints = sourcePaths.map(path => {
     const frozen = execFileSync('git', ['show', manifest.sourceSha + ':' + path], { cwd: root });
@@ -195,12 +228,13 @@ async function extract(manifest, resultPath, output) {
     verifyMeasuredSource(result, manifest.frozenSource);
     assert.equal(result.checkoutDirty, false); assert.equal(result.startLevel, 1);
     assert.equal(result.parallelWorkers, 1); assert.equal(result.mode, 'sic');
-    assert.equal(result.recoveries?.reset ?? 0, 0, 'Recovery sessions need an explicit recovery extension before an action-only proof can be called complete');
-    assert.equal(result.recoveries?.undo ?? 0, 0);
+    const ledger = ledgers.get(code), operations = ledger.verify(result, old);
+    assert.equal(recoveryDetails.get(code).length, ledger.recoveries.length, 'Every raw recovery has its reduced detail');
     const route = { game: code, sourceSha: result.sourceSha, baselineSha: manifest.request.baselineSha,
       officialLevels: result.levels, actions: result.actions, trace: result.trace, expectedTrace: old.trace,
       sameTrace: result.trace === old.trace, sameLevelCounts: result.levels === old.levels,
       sameActionCounts: result.actions === old.actions, reason: result.reason,
+      operationComparison: operations,
       levels: result.levelStats.map(level => {
         const before = old.levelStats.find(item => item.level === level.level);
         return { level: level.level, won: level.won, actions: level.actions, prefixHash: level.prefixHash,
@@ -209,12 +243,13 @@ async function extract(manifest, resultPath, output) {
           originalBudgetPreserved: hash(level.budget) === hash(before?.budget),
           activeMs: level.activeMs, budget: level.budget };
       }) };
-    route.verified = route.sameTrace && route.sameLevelCounts && route.sameActionCounts
+    route.verified = route.sameTrace && route.sameLevelCounts && route.sameActionCounts && operations.verified
       && route.reason === 'target_levels_completed' && route.levels.every(level => level.won && level.sameActionsAndReturns && level.originalBudgetPreserved);
     routeReport.push(route);
     write(join(output, code + '-receipt.json'), result);
     write(join(output, code + '-route-comparison.json'), route);
-    const examples = [], comparisons = [], levels = [], viewerActions = [];
+    const examples = [], comparisons = [], levels = [], viewerActions = [], recoveryExamples = [];
+    const actionPositions = new Map(ledger.operations.filter(entry => entry.kind === 'action').map(entry => [entry.sequence, entry.operationIndex]));
     for (const [{ row, location: detail }, index] of details.get(code).map((item, index) => [item, index])) {
       assert.equal(row.sequence, index + 1, code + ': chronological actions');
       const event = raw.get(code + ':' + row.sequence), choice = choiceOf(row);
@@ -244,7 +279,7 @@ async function extract(manifest, resultPath, output) {
       if (choice) assert.equal(phrases.reason, row.audit.why, 'Frozen English renders the captured reason');
       const legacy = { reason: summary.rationale || null, expectation: summary.expected || null, result: summary.result || null };
       const locations = { detail, ...event.locations };
-      const example = { sequence: row.sequence, level: row.level, command: row.command, choice,
+      const example = { kind: 'action', sequence: row.sequence, level: row.level, operationIndex: actionPositions.get(row.sequence), command: row.command, choice,
         reasonClause, expectedClause, resultClause, receipt: row.receipt, phrases, legacy, palette,
         publicBefore: row.publicBefore, publicAfter: row.publicAfter,
         publicBeforeSha256: hash(row.publicBefore), publicAfterSha256: hash(row.publicAfter),
@@ -282,33 +317,72 @@ async function extract(manifest, resultPath, output) {
         facts: choice?.facts ?? null, evidence: cited, locations });
     }
     assert.equal(examples.length, result.actions);
+    for (const [index, entry] of ledger.recoveries.entries()) {
+      const anchor = details.get(code).find(item => item.row.sequence === entry.sequence)?.row;
+      const example = captureLot1Recovery(entry, recoveryDetails.get(code)[index], anchor,
+        raw.get(code + ':' + entry.row.targetAction)?.before);
+      recoveryExamples.push(example);
+      const fields = {};
+      for (const channel of channels) {
+        const id = code + ':' + example.level + ':' + example.operation + ':' + example.sequence + ':' + example.occurrence + ':' + channel;
+        const clause = channel === 'reason' ? example.reasonClause : channel === 'expectation' ? example.expectedClause : example.resultClause;
+        comparisons.push({ id, sourceSha: manifest.sourceSha, sourceDirty: false, game: code, kind: 'recovery',
+          operation: example.operation, occurrence: example.occurrence, operationIndex: example.operationIndex,
+          level: example.level, sequence: example.sequence, channel, criterion: example.choice?.criterion ?? null,
+          clauseShapeSha256: clause ? choiceClauseShapeSha256(clause) : null,
+          composedText: example.phrases[channel], legacyText: example.legacy[channel],
+          composedTextSha256: example.phrases[channel] ? hash(example.phrases[channel]) : null,
+          decisiveFacts: channel === 'result' ? ['publicBefore', 'publicAfter', 'targetBoard', 'targetAction', 'resultFacts'] : ['choice.facts', 'choice.evidence', 'choice.capturedAt'],
+          evidence: example.evidence, verdict: 'pending', grammaticalEnglish: null, understandableWithoutProofPanel: null,
+          improvesExplanation: null, faithfulToDecision: null, reviewNotes: '',
+          proof: { document: code + '-source-proof.json.gz', kind: 'recovery', operation: example.operation,
+            sequence: example.sequence, occurrence: example.occurrence, locations: example.locations } });
+        fields[channel] = { id, legacy: example.legacy[channel], candidate: example.phrases[channel], verdict: 'pending', reviewNotes: '' };
+      }
+      const parent = viewerActions.find(action => action.sequence === example.sequence);
+      assert.ok(parent, 'The viewer retains the action preceding this recovery');
+      parent.recoveries ??= [];
+      parent.recoveries.push({ sequence: example.sequence, level: example.level, operation: example.operation,
+        occurrence: example.occurrence, operationIndex: example.operationIndex, fields,
+        before: example.publicBefore.frame, after: example.publicAfter.frame,
+        facts: { ...example.choice?.facts, resultFacts: example.resultFacts, targetAction: example.targetAction },
+        evidence: example.evidence, locations: example.locations });
+    }
     const prioritySequences = new Set();
+    for (const recovery of recoveryExamples) { prioritySequences.add(recovery.sequence); prioritySequences.add(recovery.sequence + 1); }
     for (const level of levels) { prioritySequences.add(level.timeline[0].action); prioritySequences.add(level.timeline.at(-1).action); }
     const variants = new Set();
     for (const example of examples) {
       const variant = (example.choice?.criterion ?? '<missing>') + ':' + (example.choice?.facts?.kind ?? '');
       if (!variants.has(variant)) { variants.add(variant); prioritySequences.add(example.sequence); }
     }
-    readingReports.push({ code, sourceSha: manifest.sourceSha,
-      chronology: examples.map(example => ({ id: code + ':' + example.level + ':' + example.sequence, sequence: example.sequence, level: example.level, command: example.command,
+    const chronology = [...examples, ...recoveryExamples].sort((a, b) => a.operationIndex - b.operationIndex);
+    assert.equal(chronology.length, operations.operations, 'The reading includes every native operation');
+    readingReports.push({ code, sourceSha: manifest.sourceSha, operations: operations.operations, recoveries: operations.recoveries,
+      chronology: chronology.map(example => ({ id: code + ':' + example.level + ':'
+        + (example.kind === 'recovery' ? example.operation + ':' + example.sequence + ':' + example.occurrence : example.sequence),
+        kind: example.kind, operation: example.operation ?? null, occurrence: example.occurrence ?? null, operationIndex: example.operationIndex,
+        sequence: example.sequence, level: example.level, command: example.command ?? null,
         criterion: example.choice?.criterion ?? null, phrases: example.phrases, legacy: example.legacy,
         salientFacts: salientFacts(example.choice?.facts), evidence: example.choice?.evidence ?? [], proof: example.locations.detail })),
-      selected: examples.filter(example => prioritySequences.has(example.sequence)).map(example => ({
+      selected: chronology.filter(example => example.kind === 'recovery' || prioritySequences.has(example.sequence)).map(example => ({
+        kind: example.kind, operation: example.operation ?? null, occurrence: example.occurrence ?? null, operationIndex: example.operationIndex,
         sequence: example.sequence, level: example.level, command: example.command,
         criterion: example.choice?.criterion ?? null, facts: example.choice?.facts ?? null, phrases: example.phrases,
         legacy: example.legacy, evidence: example.choice?.evidence ?? [], locations: example.locations,
         sourceFactsComposeText: example.machineChecks.sourceFactsComposeText })) });
     const proof = { schema: 'sic.clarity-lot-1-native-proof.v1', sourceSha: manifest.sourceSha,
       sourceDirty: false, sourceTreeFingerprint: result.sourceTreeFingerprint, sourceFingerprints,
-      files, baseline: old, replay: { startLevel: 1, workers: 1, mode: 'sic', actions: result.actions, levels: result.levels, trace: result.trace },
-      scope: 'Complete native action trajectory. Separate field judgments are pending. No score or admission is inferred.',
-      routeVerified: route.verified, examples };
+      files, baseline: old, replay: { startLevel: 1, workers: 1, mode: 'sic', actions: result.actions, levels: result.levels, trace: result.trace,
+        operations: operations.operations, recoveries: operations.recoveries, eventTrace: operations.eventTrace },
+      scope: 'Complete native commands and recoveries in raw chronological order. Separate field judgments are pending. No score or admission is inferred.',
+      routeVerified: route.verified, examples, recoveryExamples, chronology: ledger.operations, stops: ledger.stops };
     gzipJson(join(output, code + '-source-proof.json.gz'), proof);
     write(join(output, code + '-comparisons.pending.json'), { schema: 'sic.explanation-editorial-comparisons.v1',
       sourceSha: manifest.sourceSha, sourceDirty: false, game: code, examples: comparisons });
     const payload = { schema: 'sic.clarity-lot-1-viewer.v1', sourceSha: manifest.sourceSha, code, nativeReplay: false,
       routeVerified: route.verified, palette: examples[0]?.palette ?? [], levels, actions: viewerActions,
-      totals: { levels: result.levels, actions: result.actions, fields: comparisons.length },
+      totals: { levels: result.levels, actions: result.actions, operations: operations.operations, recoveries: recoveryExamples.length, fields: comparisons.length },
       scope: proof.scope, artifacts: { proof: code + '-source-proof.json.gz', comparisons: code + '-comparisons.pending.json',
         receipt: code + '-receipt.json', route: code + '-route-comparison.json' } };
     gzipJson(join(output, 'viewer', code.toLowerCase() + '.json.gz'), payload);
