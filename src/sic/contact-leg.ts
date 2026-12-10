@@ -42,7 +42,7 @@ export function scoredApproach(c: FrontierContact, index: number, expected: Clau
     const final = s.to === project.site;
     if (final !== (index === project.steps.length - 1)) return;
     const test = action('reach', { subject: controlled, object: mark });
-    return { proof, why: sentences(precedent(), final
+    return { proof, why: sentences(...(!index || final ? [precedent()] : []), final
       ? action('move', { subject: command, object: controlled, tense: 'can', destination: { preposition: 'onto', term: mark } })
       : action('move', { subject: command, object: controlled, tense: 'can',
         destination: { preposition: 'to', term: at(s.to) }, purpose: action('approach', { object: mark }) })),
@@ -54,9 +54,12 @@ export function scoredApproach(c: FrontierContact, index: number, expected: Clau
     || s.from === project.site || (s.to === push.from) !== (j === index + 1)) return;
   const object = noun('object', { location: at(push.to) });
   return { proof: { ...proof, stationary: contactCellBox(c, push.to), objectCell: push.to, objectRole: push.role },
-    why: sentences(precedent(), ...(push.from === s.to ? [] : [motion]), action('need', { subject: noun('push', { modifier: 'next' }),
-      object: controlled, location: at(push.from), purpose: action('move', { object,
-        destination: { preposition: 'to', term: at(push.placed) } }) })),
+    why: sentences(...(!index ? [precedent()] : []), ...(push.from === s.to ? [] : [motion]),
+      push.from === s.to ? action('use', { object: command, purpose: action('reach', {
+        object: noun('position', { location: at(push.from) }), purpose: action('push', { object,
+          destination: { preposition: 'to', term: at(push.placed) } }) }) })
+        : action('need', { subject: noun('push', { modifier: 'next' }), object: controlled, location: at(push.from),
+          purpose: action('move', { object, destination: { preposition: 'to', term: at(push.placed) } }) })),
     expected: check(relate('while', action('move', { subject: command, object: controlled, origin: at(s.from),
       destination: { preposition: 'to', term: at(s.to) } }), action('stay', { subject: noun('object'), location: at(push.to) }))) };
 }
@@ -147,6 +150,21 @@ export function observedContactLeg(choice: CapturedChoiceRationale, r: Direction
   const shapes = (rows: NativeRows, box: NativeBox, id: string) => geometricComponents(rows).filter(p => p.area > 1
     && p.bbox[0] >= box[0] && p.bbox[1] >= box[1] && p.bbox[2] <= box[2] && p.bbox[3] <= box[3]
     && symbolicDigest(poseFamilyKey({ ...p, palette_value: p.color })).slice(0, 24) === id);
+  if (leg.walk && !s.role && r.nativeCheck?.matched === false && r.nativeCheck.reason === 'walk_observation_changed') {
+    // A single new pixel of the right colour is evidence to inspect, not
+    // an arrival. The object can retain its outline while its centre changes.
+    const prior = shapes(before, source, leg.actor), ink = prior[0]?.color;
+    if (prior.length !== 1 || ink === undefined || c.includes(ink) || b.includes(ink)
+      || d.filter(v => v === ink).length !== 1 || d[Math.floor(d.length / 2)] !== ink
+      || shapes(after, target, leg.actor).length || !leg.stationary || !good(leg.stationary)
+      || !valid(leg.objectCell) || !leg.objectRole || !choice.evidence.includes(String(choice.facts.scoring))
+      || shapes(before, leg.stationary, leg.objectRole).length !== 1 || shapes(after, leg.stationary, leg.objectRole).length !== 1) return;
+    return sentences(action('show', { subject: noun('cell', { location: at(s.to) }), tense: 'past',
+      object: { ...count('pixel', 1), ink } }),
+      relate('so', action('appear', { subject: noun('outline', { modifier: 'complete', of: controlled }), negative: true, tense: 'past' }),
+        action('stop', { subject: such('SIC'), tense: 'past', purpose: action('verify', { object: noun('position', { modifier: 'predicted' }) }) }), 'comma'),
+      action('stay', { subject: noun('outline', { of: noun('object') }), location: at(leg.objectCell), tense: 'past' }));
+  }
   const actors = shapes(after, target, leg.actor);
   if (actors.length !== 1 || shapes(before, target, leg.actor).length || b.includes(actors[0]!.color)) return;
   if (leg.walk) {

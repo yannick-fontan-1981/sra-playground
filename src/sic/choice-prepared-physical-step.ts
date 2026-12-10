@@ -149,3 +149,46 @@ export function relayFinish(contact: FrontierContact, index: number) {
       action(transfer ? 'stay' : 'reach', { subject: actor,
         ...(transfer ? { location: cell(step.to) } : { object: cell(step.to) }) }))) };
 }
+
+// A placement prepares a transfer, not proof of it. Only the matched
+// return from that transfer licenses the explanation of a follow-up move.
+export function accessTrial(t: MechanismTrial, index: number) {
+  const { plan: p, cause } = t, s = p.steps[index];
+  if (!s || cause.tag !== 'projected_access_limit' || !p.arrival || !p.otherSurface
+    || !same(cause.arrival, p.arrival) || !p.witnessRefs?.length
+    || p.rankBasis?.criterion !== 'witnessed_preview_access') return;
+  const command = commandTerm(s.op), transfer = commandTerm(cause.op);
+  if (!command || !transfer) return;
+  const arrival = noun('cell', { location: center(s.to) });
+  const target = noun('piece', { modifier: 'movable' });
+  const reached = action('reach', { subject: actor, object: arrival });
+  const expected = check(relate('while', reached, action('stay', { subject: target, location: center(s.placed) })));
+  const guard = t.guard?.index === index ? t.guard : undefined;
+  if (s.stage === 'write' && !same(s.c, s.placed)) {
+    const read = p.steps.slice(index + 1).find(next => next.stage === 'read');
+    if (!read || read.op !== cause.op || !same(read.c,p.placed) || !same(read.to,p.arrival)) return;
+    const push = action('move', { subject: command, object: target, origin: center(s.c),
+      destination: { preposition: 'to', term: center(s.placed) } });
+    const reason = same(s.placed, p.placed)
+      ? action('prepare', { subject: noun('push', { article: 'this' }), object: noun('test', { of: transfer }) })
+      : action('require', { subject: noun('test', { of: transfer }), object: target, location: center(p.placed) });
+    return { criterion:'change_stalled_access', expected:check(relate('and',push,reached)),
+      why:sentences(action('push', { object:target, origin:center(s.c), destination:{preposition:'to', term:center(s.placed)}, instrument:command }),
+        reason, action('reach', { subject: noun('route', { modifier: 'projected' }),
+        object: center(p.arrival), destination: { preposition:'outside', term:noun('region',{ modifier:'current' }) }, tense:'may' })) };
+  }
+  if (!guard?.actor || !guard.piece || !same(guard.piece,s.c) || !same(s.c,s.placed)) return;
+  if (s.stage === 'read' && guard.indicatorMatched && same(s.c,p.placed) && same(s.to,p.arrival) && s.op === cause.op)
+    return { criterion:'read_prepared_access', expected, why:sentences(
+      action('be', { subject: target, location:center(guard.piece) }),
+      action('mark', { subject: noun('indicator', { modifier:'current' }), object: noun('arrival', { modifier:'predicted', location:center(s.to) }),
+        destination:{preposition:'outside',term:noun('region',{modifier:'current'})} }),
+      action('use', { object:command, purpose:action('test',{object:noun('transfer'),origin:center(guard.actor)}) })) };
+  const prior=t.previousReturn;
+  if (s.stage === 'use' && prior?.index === index-1 && prior.stage === 'read' && prior.matched
+    && prior.actor && same(prior.actor,guard.actor) && same(s.p,p.arrival) && p.use && same(p.use,s.to))
+    return { criterion:'use_confirmed_access', expected, why:sentences(
+      action('confirm', { subject:noun('return',{modifier:'earlier'}),object:noun('arrival',{modifier:'predicted'}),tense:'past' }),
+      action('use',{ object: command, purpose: check(action('move',{subject:actor, origin:center(guard.actor),
+        destination:{preposition:'to', term:noun('cell',{modifier:'neighboring',location:center(s.to)})}})) })) };
+}
