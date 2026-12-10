@@ -1,6 +1,6 @@
 # Du premier essai à la révision du plan
 
-Lecture des séries 4 et 5 à partir des [archives de départ](../campaign-3/sources.json). Les notes sont des appréciations éditoriales sur les passages relus dans leur ordre. Les chiffres du [registre de revue](review-index.json) distinguent les formulations retenues des propositions. Les [contre-épreuves](common-integration/continuity.test.mjs) isolent les conditions d’emploi des nouvelles phrases.
+Lecture des séries 4 et 5 à partir des [archives de départ](../campaign-3/sources.json). Les notes sont des appréciations éditoriales sur les passages relus dans leur ordre. Les chiffres du [registre de revue](review-index.json) distinguent les formulations retenues des propositions. Les contre-épreuves de [la série 4](common-integration/continuity.test.mjs) et de [la série 5](common-integration/concise-why.test.mjs) isolent les conditions d’emploi des nouvelles phrases.
 
 ## Série 4
 
@@ -17,6 +17,8 @@ Lecture des séries 4 et 5 à partir des [archives de départ](../campaign-3/sou
 À A1, « The effect of Click at the gray shape at pixel (32, 21) is unknown in this arrangement » devient « Check whether the gray shape at pixel (32, 21) changes after this click or a different region changes ». La comparaison avec la forme noire en (25, 27) repose sur 141 pixels contre 104. A3 revient à l’ordre des essais. La surface ne devient jamais une promesse de résultat. Pour Why, il faut les deux commandes de même rang sur les essais, le critère réellement retenu et les faits sur la forme le cas échéant. Les formes répétées restent hors de cette variante.
 
 A22 et A25 déplacent deux pièces. A23 et A26 prennent ensuite leur sens en comparant les places occupées, zéro puis une sur trois. Pour Observed, la nouvelle mesure demande deux références consécutives, des pièces suivies dans les mêmes salles et des centres inchangés. La ligne signale le premier cadre vide si son centre correspond à un pixel entier. Les transferts effectifs et les inversions gardent leur propre lecture. À A52–53 puis A74–75, un ensemble de cadres occupés ne garantit aucun passage de niveau.
+
+Le [contrôle indépendant des centres sur les images publiques](common-integration/check-framed-centres.mjs) relit les 61 retours concernés dans l’archive `16458204205`. Les 532 carrés de 3 × 3 pixels centrés sur les pièces concordent avant et après le geste. Sur les 287 cadres mesurés, 214 ont un intérieur uniforme occupé et 73 conservent le motif de la place vide. Les positions correspondent à la mesure des centres. A26 précise « The frame at pixel (29, 18) was empty. » A75 constate « All 12 tracked pieces stayed in place after the click. All 6 framed positions were occupied. »
 
 ### COLM
 

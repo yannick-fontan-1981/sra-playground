@@ -1,3 +1,7 @@
+# SIC · Lot 2 · Quatrième campagne en cours
+
+Repartir de [la progression](campaign-4/progress.md) et du [run natif](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48653889696) sur `bdb3c184`. Le registre est encore celui de `59d8700b`. Les premières lectures sont dans [physical.md](campaign-4/physical.md), [interactions.md](campaign-4/interactions.md) et [continuity.md](campaign-4/continuity.md). Avant toute signature, comparer les 22 archives aux [reçus précédents](campaign-3/sources.json). Conserver toutes les anciennes admissions et contrôler les nouveaux textes dans le navigateur. Synchroniser depuis main en dernier.
+
 # SIC · Lot 2 · Reprise après la troisième campagne
 
 Le 10 décembre 2026, la branche `codex/sic-clarity-lot-2` contient tous les commits de [main à 1e48ce6c](https://github.com/yannick-fontan-1981/sra-playground/commit/1e48ce6c03513fe87ef14be3f751fe5031a7fd01). Après le présent commit documentaire, elle compte **37 commits d’avance et 0 de retard**. La dernière vérification du code porte sur [b28e6b13](https://github.com/yannick-fontan-1981/sra-playground/commit/b28e6b13ae99d72f614b28fe474096d9abc3bfad). Le [reçu de synchronisation](campaign-3/post-main.json) conserve les sources de chaque contrôle et la comparaison qui précédait ce commit (36 et 0).

@@ -31,7 +31,7 @@ const support=join(out,'field-review-viewer');
 mkdirSync(support,{recursive:true});
 const save=(file,data)=>writeFileSync(join(out,file),JSON.stringify(data)+'\n');
 const canonical=ref=>ref?.slice(ref.indexOf(':epoch:'));
-const selected=new Map(), sources={};
+const selected=new Map(), sources={}, certificates=[], renewals=[];
 if(decisions) for(const [game,n,field,token] of read(decisions).accepted){
   const key=[game,n,field].join('/');
   assert.ok(!selected.has(key),key);
@@ -115,7 +115,7 @@ async function walk(dir,game,source,keep) {
 
 for(const [game,spec] of Object.entries(retained.sources)){
   const previousReceipt=previousSources.find(a=>a.games.includes(game));
-  const fresh=plan.archives.find(a=>a.games.includes(game));
+  const fresh=plan.archives.find(a=>a.kind==='fresh' && a.games.includes(game));
   if(!decisions && !fresh)continue;
   if(decisions)assert.ok(fresh,game+' lacks a native replay for this campaign');
   const old=await walk(join(root,'old'),game,previousReceipt.source,false);
@@ -123,7 +123,7 @@ for(const [game,spec] of Object.entries(retained.sources)){
   const candidate=await walk(join(root,'fresh'),game,source,true);
   assert.deepEqual(candidate.prefixes,old.prefixes);
   assert.equal(candidate.continuous,old.continuous,game+' continuous series, gesture types and recoveries');
-  const {palette,levels}=candidate,targets=new Set([...spec.targets,...(plan.examine?.[game]??[])]);
+  const {palette,levels}=candidate,targets=new Set();
   const total={game,source,continuous:candidate.continuous,fields:{},rebound:0,reworded:0,wallMs:candidate.wallMs,times:candidate.stats,
     prefixAndBudgetDigest:hash(JSON.stringify(candidate.prefixes)),
     commandsAndPublicBoards:hash(JSON.stringify(candidate.rows.map(r=>[r.command,r.publicPair])))};
@@ -147,6 +147,11 @@ for(const [game,spec] of Object.entries(retained.sources)){
         assert.ok(token&&!preserved,key);
         pick=options.find(x=>x.token===token);
         assert.ok(pick,key+' no longer matches the reviewed certificate and texts');
+        assert.ok(pick.text?.trim() && pick.text!==legacy,key+' identical to inherited');
+        const refs=[...new Set(step.choice.evidence.map(canonical))];
+        certificates.push({game,level,sequence:n,channel:field,criterion:row.criterion,before,beforeHash:row.prev,
+          ...(field==='result'?{after,afterHash:row.next}:{}),cited:refs,
+          legacyHash:hash(legacy??''),composedHash:hash(pick.text),sourceSha:source});
         projected.push({...compared,composed:pick.text,exactFieldDigest:pick.token});
         selected.delete(key);targets.add(n);
       }
@@ -154,6 +159,7 @@ for(const [game,spec] of Object.entries(retained.sources)){
       if(pick) {
         if(pick.token!==previousToken){
           delta.push([game,field,n,pick.token]);
+          if(previousToken)renewals.push([game,n,field,previousToken,pick.token]);
           
         }
         if(was && pick.token!==previousToken){
@@ -169,7 +175,7 @@ for(const [game,spec] of Object.entries(retained.sources)){
     }
     if(decisions){targets.add(n);cases.push({game,level,sequence:n,expected});}
   }
-  sources[game]={...spec,source,targets:[...targets].sort((a,b)=>a-b),...(fresh?{artifact:fresh.artifact,run:fresh.run}:{})};
+  sources[game]={source,trace:baseline.rows.find(r=>r.game===game).trace,targets:[...targets].sort((a,b)=>a-b),...(fresh?{artifact:fresh.artifact,run:fresh.run}:{})};
   reports.push(total);
   console.log('ACCOUNT',game,JSON.stringify(total.fields),total.rebound,total.reworded);
   if(decisions)writeFileSync(join(support,game+'.json.gz'),gzipSync(JSON.stringify({game,sourceSha:source,palette,
@@ -179,13 +185,20 @@ save('reviewed.json',projected);
 save('delta.json',delta);
 save('candidates.json',proposed);
 save('account.json',{reports,unresolved});
-console.log('Checked',reports.length,'games. Unresolved',unresolved);
+console.log('Checked',reports.length,'games. Awaiting signed replacements',unresolved.length);
 if(decisions){
   assert.equal(selected.size,0);
   assert.deepEqual(unresolved,[]);
   assert.equal(reports.length,22);
   // The reviewed texts, commands, criteria and frame references are bound to the approval list.
   if(!process.argv.includes('--draft'))assert.equal(hash(JSON.stringify(projected)),read(decisions).reviewSha256);
+  const catalogue={certificates,renewals};
+  save('catalogue.json',catalogue);
+  if(!process.argv.includes('--draft')){
+    assert.equal(hash(JSON.stringify(catalogue)),read(decisions).catalogueSha256);
+    assert.deepEqual(read(new URL('common-integration/catalogue.json',import.meta.url)),catalogue);
+    assert.deepEqual(renewals,read(decisions).renewals);
+  }
   save('field-reviews.json',registry);
   // Sparse action indices are serialized as null by JSON. Verify the two files byte for byte.
   if(!process.argv.includes('--draft'))assert.ok(readFileSync('src/sic/exact-field-reviews.json').equals(readFileSync(join(out,'field-reviews.json'))),
