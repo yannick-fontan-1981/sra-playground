@@ -43,11 +43,21 @@ Les 443 commandes de SS04 apportent 29 Why et 58 Check. Le reset indépendant aj
 - Les [vérifications de chronologie](cross-check-07-08/verified.json) portent sur 2 988 empreintes d’états de commande, 1 489 raccords, 871 références de continuation et 53 398 chemins vers les faits. Le reset est comparé directement aux deux états adjacents et au plateau d’entrée. Pour 1 351 commandes, le reçu atteste aussi la recomposition depuis les faits. Les 143 autres conservent la clause rendue et ses preuves. Les [mesures sur les retours](cross-check-07-08/observations.json) ne changent aucun verdict.
 - Le [rapprochement avec la PR #319](../sic-clarity-integration/lot-1-series-07-08.md) distingue les catalogues du lot des admissions présentes sur main. Il reste à confronter les nouvelles propositions à l’état commun. Aucune publication dans cette branche.
 
+## Contrôle du viewer des séries 07 et 08
+
+Le [run 48604129231](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48604129231) a contrôlé la version `f0ab69c02c49aa1090e1de64f50a50843a40bb27` sur Chromium 141, sans rejeu. Le [rapport](viewer-f0ab69c0/viewer-check.json) et les [empreintes vérifiées](viewer-f0ab69c0/artifact-index.json) conservent les sources natives. Chaque mode, **Before / candidate** et **Read reviewed text**, a parcouru les 43 niveaux dans l’ordre. Sur 1 495 opérations, les 4 485 champs et leurs couleurs concordent avec les verdicts, dont 774 blancs et 3 711 orange en lecture. Les 2 990 images de chaque parcours et les 1 452 raccords internes concordent. Le contrôle distingue les 37 changements de niveau.
+
+Les 61 captures des décisions ciblées comprennent 62 opérations, 186 champs et 124 images. Le reset après A130 apparaît sous son propre titre, avec ses deux plateaux. Les 24 fichiers liés ont été contrôlés octet par octet. Les deux suites ciblées de 100 et 107 tests, partiellement communes, les trois tests d’admission et TypeScript ont réussi.
+
+Le panneau supplémentaire **Resolution Summary** s’ouvre pour 56 des 61 commandes essayées. Les cinq autres (SS04 A120, A129, A130, A131 et A132) appartiennent à une page contenant le reset. Le résumé commun n’identifie pas indépendamment ses champs. Le viewer revient donc à la comparaison exacte pour cette page. La numérotation et les deux modes demandés sont préservés.
+
 ## Corrections proposées pour Observed
 
-Trois lecteurs de faits et leurs compositions anglaises ont été éprouvés séparément sur les images des reçus. Pour [SP80](../sic-clarity-integration/lot-1-observed/README.md), 91 propositions distinguent la sélection, le déplacement et le lancement. Les 19 superpositions ambiguës entraînent une abstention. Pour [THER](../sic-clarity-integration/lot-1-observed/THER.md), les 22 éditions permettent de recompter les cellules et les marques. Pour [TU93](../sic-clarity-integration/lot-1-observed/TU93.md), les 28 retours du dernier niveau distinguent arrivée individuelle et positions simultanées. Quatre d’entre eux laissent une position du poursuivant incertaine.
+Cinq lecteurs de faits et leurs compositions anglaises ont été éprouvés séparément sur les images des reçus. Pour [SP80](../sic-clarity-integration/lot-1-observed/README.md), 91 propositions distinguent la sélection, le déplacement et le lancement. Les 19 superpositions ambiguës entraînent une abstention. Pour [THER](../sic-clarity-integration/lot-1-observed/THER.md), les 22 éditions permettent de recompter les cellules et les marques. Pour [TU93](../sic-clarity-integration/lot-1-observed/TU93.md), les 28 retours du dernier niveau distinguent arrivée individuelle et positions simultanées. Quatre d’entre eux laissent une position du poursuivant incertaine.
 
-Les 17 tests sur archives et cas synthétiques vérifient ces lecteurs hors moteur. Leur raccordement à une nouvelle source demandera une capture native et une revue indépendante. Aucun de ces textes ultérieurs ne compte dans les blancs du tableau.
+Pour [SS03](../sic-clarity-integration/lot-1-observed/SS03.md), le lecteur sépare les pièces déjà en place à l’image 3 d’A343 des passages qui changent à l’image 4. Pour [SWCH](../sic-clarity-integration/lot-1-observed/SWCH.md), il distingue l’avancée en terrain sombre à A160, le refus à A162 et la découverte de la salle à A168.
+
+Les 27 tests sur archives et cas synthétiques vérifient ces lecteurs hors moteur. Leur raccordement à une nouvelle source demandera une capture native et une revue indépendante. Aucun de ces textes ultérieurs ne compte dans les blancs du tableau.
 
 ## Reproduire les contrôles hors moteur
 
