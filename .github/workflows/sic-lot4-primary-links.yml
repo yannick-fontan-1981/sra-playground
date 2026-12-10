@@ -1,0 +1,49 @@
+name: Lot 4 retained primary evidence in Chromium
+on:
+  push:
+    branches: [codex/sic-clarity-lot-4]
+    paths: ['docs/diagnostics/sic-clarity-lot-4/link-request.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  viewer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - id: request
+        run: |
+          node - <<'JS' >> "$GITHUB_OUTPUT"
+          const {sha,run}=require('./docs/diagnostics/sic-clarity-lot-4/link-request.json')
+          if (!/^[a-f0-9]{40}$/.test(sha)||!Number.isSafeInteger(run)) throw Error('invalid native source')
+          console.log('sha='+sha)
+          console.log('run='+run)
+          JS
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ steps.request.outputs.run }}
+          name: sic-clarity-lot-4-${{ steps.request.outputs.sha }}-1
+          path: /tmp/native
+      - name: Verify retained field colours and the sources of the prior observations
+        env:
+          PLAYWRIGHT_MODULE: /tmp/tools/node_modules/playwright/index.mjs
+          NATIVE: ${{ steps.request.outputs.sha }}
+        run: |
+          npm ci
+          npm install --prefix /tmp/tools --no-save --package-lock=false playwright@1.56.1
+          /tmp/tools/node_modules/.bin/playwright install --with-deps chromium
+          node scripts/verify-sic-lot4-links.mjs /tmp/native /tmp/review "$NATIVE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot4-links-${{ github.sha }}
+          path: /tmp/review
+          retention-days: 30
