@@ -8,15 +8,18 @@
 - Priorité : MOTO, VALV, GLOB. Puis CASC, DICO, GMAP, GRAV, KATA, LS20, ONDE, REWI, RSWP, SS06, SS08, SS09, TEQU, TR87, TRCP, TRIA, VC33, VOIS.
 - Intégration main, campagne complète et publication différées au rapprochement des cinq lots.
 
-## Validation intermédiaire et source active
+## Résultat vérifié et source en préparation
 
-- Source de développement actuelle : `aaba4cd8c5c9c4702faa8ff8f590f45b7850e6e5`.
-- Le run `48465926307` sur `de1ed37a` a échoué au typage, avant les tests et rejeux. Erreurs corrigées : accès aux tuples sous garde de longueur, compatibilité de `findLast`, et forme du retour explicatif.
-- Le nouveau contrôle ciblé est [48466501535](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48466501535) sur cette nouvelle source.
-- Les images incomplètes sont désormais refusées comme preuve. Le texte MOTO parle du virage projeté sans prétendre que le plot est déjà placé.
-- État : aucun rejeu candidat terminé ni note mise à jour à cet instant.
+- Dernière source rejouée : `aaba4cd8c5c9c4702faa8ff8f590f45b7850e6e5`, run [48466501535](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48466501535).
+- Les trois reçus vérifiés donnent **18 niveaux et 193 actions**, identiques à F pour les commandes/retours publics et chaque préfixe de niveau : MOTO57, VALV57, GLOB79. Les raisons structurées manquantes passent de116 sur F à2 sur cette source (GLOB74/75, producteur commun). Ce compteur ne vaut pas admission éditoriale.
+- Artefact16362459401, SHA256 `31e4a5cebc9115c13761dde60a4a146ceda761a365a52076f746ba0277ef9343`, 11063851octets. Reçus condensés : `priority-aaba4cd8-receipts.json`.
+- Le typage CI a réussi. Les tests ont réellement donné **19/20**, malgré un statut CI success : le pipeline vers tee masquait l’échec. L’assertion MOTO attendait “appear” au lieu du grammatical “appears”. Le prochain workflow utilise explicitement bash avec pipefail et le test est corrigé. Ne pas certifier cette source comme entièrement verte.
+- Relecture chronologique : GLOB79actions effectuée, MOTO57 et VALV57 en cours. Aucun nouveau blanc automatique. Les résultats typés propres au lot nécessitent encore le raccord commun, volontairement différé.
+- Le report concaténait à tort les candidats Observed de resultClauses ; le viewer en choisit un. Les doublons du report ne sont pas un défaut UI démontré. Export corrigé pour la prochaine source, archive originale conservée.
 
-**Prochaine action exacte :** lire ce second contrôle ; une fois le typage et les tests réussis, vérifier les trois reçus et leurs préfixes avant de qualifier les phrases. Une lacune MOTO de continuité entre niveaux a été repérée : le premier geste d’un nouveau niveau doit dire quelle preuve de lancement est réutilisée, sous quelle correspondance de forme et de pas. Ne pas compter ce point comme corrigé avant son propre SHA et rejeu.
+**Corrections locales en préparation, non créditées au SHA aaba4cd8 :** continuité MOTO entre niveaux, ordre de placement versus ordre de parcours et preuves centrées sur les plots ; GLOB incertitude de position finale conservée, effet connu non appelé “unmeasured”, Why moins redondant. CASC/GMAP sont préparés dans des espaces séparés ; DICO ensuite, série distincte.
+
+**Prochaine action exacte :** terminer la correction MOTO, vérifier les tests et le typage sur une source figée, rejouer MOTO/VALV/GLOB depuis L1 en série, puis relire les seules phrases modifiées contre leurs nouveaux reçus. Sauvegarder les verdicts Why/Check/Observed et notes sur le périmètre réellement relu. Geler ensuite CASC/DICO/GMAP.
 
 ## Première source candidate sauvegardée
 

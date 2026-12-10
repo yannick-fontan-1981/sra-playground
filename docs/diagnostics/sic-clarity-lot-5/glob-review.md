@@ -30,3 +30,25 @@ The common `origin.*` variants in the former shared rationale module are left in
 Run the seven new family tests, TypeScript, then the three serial priority replays on a frozen SHA. Read GLOB actions1–4,5–6,7–10,11–12 in chronological order, then13–31 and32–79 to locate the first shared-producer gap. Compare each Why, Check and Observed separately with its inherited sentence and proof. Native receipts and source comparisons determine whether F action anchors remain valid.
 
 Useful Playground anchors after confirmation: L1#1 placement/#2 measurement/#3 chosen start/#4 run; L3#9–10 repeat-effect hypothesis; L4#11–12 neighboring-mark hypothesis; L6#79 completion with unresolved exact cause. Do not label these viewer-verified before opening them.
+
+## Chronological review of all 79 actions on aaba4cd8
+
+Native receipt: 6 levels / 79 actions, exact F public effects and all level prefixes. L1–L4 use the local origin producer at actions1–12. L5 actions13–31 and L6 actions32–79 use common exploration, prepared effects, recheck and composition producers. Their inherited and composed Why/Check/Observed were compared in action order.
+
+The review found two further local corrections: A2/A8 must retain the unknown settled position; A8 must not call previously retained instruction effects unmeasured. These corrections require a later source SHA and replay. The probe Why loses a redundant rank sentence; the novel-instruction Why identifies the still unknown program step and makes predicted arrival conditional on the retained hypotheses.
+
+Common integration cases, retained orange:
+
+- A13: selection Why loses the two identified pieces, Check is absent; Observed loses why a movement test is still useful. Captured cursor source/target boxes and mark offsets are present.
+- A19,37–39,60–61,70: repeated-shape probes lose their group comparison and the earlier unsuccessful controls. Observed also loses clicked-vs-matching-shape distinctions. A19/39/61 reduce a located change plus 33 unchanged peers to a pixel count.
+- A31/79: completion drops two observed moving shapes and uncertainty about the exact winning condition; A79 also lacks Check and its Why leaves numeric return counts unbound to their commands.
+- A59: the selected-color change is useful, but the separate connected patch location is lost; no white admission for this incomplete result.
+- A69: “1 test equals 1 test” does not name the alternative click. A72/73 name alternatives later but still leave count ownership implicit.
+- A74/75: both recheck Why and Check are absent. A75 result also omits preserved commands. These are the two remaining missing structured Why.
+- A77/78: Check/Observed distinguish measured arrivals correctly; A78 has zero tracked peers, so omitting the inherited generic claim about matching pieces is faithful. Why must still bind the earlier command and witness to the current hypothesis; their literal commands differ in the retained witness, so no inferred claim that the current command produced the earlier arrival.
+
+A63's result clearly reports the second site turning black while the target became magenta, answering why the expected two-site combination failed. A71/76 retain the intermediate combination without claiming the final combination is ready. Routine input tests A14–18,20–30,32–36,40–58,62,64–68 preserve selected/alternative comparisons, local-vs-remote Check and bounded no-response results. They do not cure the decisive gaps above.
+
+Export correction: aaba4cd8's pairs report concatenated resultClauses, which are alternatives in panel.ts. Apparent duplicated sentences are a report defect, not an observed viewer defect. The next exporter preserves these candidates separately. Native receipts and original raw evidence remain unchanged.
+
+Shared grammar case: noun(position,{article:a,modifier:unique}) renders “an unique position”; proposed regression requires “a unique position”. This lot uses the grammatical definite form and leaves the common grammar correction for joint integration.

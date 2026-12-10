@@ -40,5 +40,17 @@
         }
       ]
     }
-  ]
+  ],
+  "secondRun": {
+    "sourceSha": "aaba4cd8c5c9c4702faa8ff8f590f45b7850e6e5",
+    "run": 48466501535,
+    "nativeVerified": true,
+    "tests": {
+      "pass": 19,
+      "fail": 1,
+      "maskedByPipeline": true
+    },
+    "artifact": 16362459401,
+    "sha256": "31e4a5cebc9115c13761dde60a4a146ceda761a365a52076f746ba0277ef9343"
+  }
 }
