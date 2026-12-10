@@ -18,9 +18,12 @@ assert.equal(new Set(request.games).size, request.games.length);
 for (const code of request.games) assert.ok(allowed.includes(code), 'Only the assigned lot can run');
 const witnesses = request.witnessGames ?? [];
 assert.ok(Array.isArray(witnesses) && witnesses.length <= 1);
-assert.ok(witnesses.every(code => ['PRTL', 'KA59', 'LF52'].includes(code) && !request.games.includes(code)),
-  'One modified priority game may accompany a small series as an explicit witness');
-const scheduled = [...witnesses, ...request.games];
+assert.ok(witnesses.every(code => !request.games.includes(code) && (['PRTL', 'KA59', 'LF52'].includes(code)
+  || code === 'DNOI' && request.games.includes('SYME'))),
+  'One priority game or the shared repair witness for SYME may accompany the series');
+const controls = process.argv.includes('--contact-witnesses') ? ['CASC','SC25'] : [];
+if (controls.length) assert.deepEqual(request.games, ['SS01','SS05']);
+const scheduled = [...witnesses, ...request.games, ...controls];
 const output = resolve(process.argv[2] ?? 'qualification/sic-clarity-lot-3');
 mkdirSync(output, { recursive: true });
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -31,7 +34,7 @@ const referencePath = 'docs/architecture/sic-replay-reference-levels-20261126.js
 assert.equal(hash(readFileSync(referencePath)), '6e5332322bd7d46e8f25babc72eafd086059f65984931e6b3c3277303f482f56');
 const receiptDirectory = 'docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts';
 const report = { schema: 'sic.clarity-lot-replay.v1', lot: 3, series: request.series, sourceSha: sha,
-  requestedGames: request.games, witnessGames: witnesses,
+  requestedGames: request.games, witnessGames: [...witnesses,...controls],
   sourceTreeFingerprint: frozen.sourceTreeFingerprint, runId: process.env.GITHUB_RUN_ID ?? null,
   attempt: Number(process.env.GITHUB_RUN_ATTEMPT ?? 1), games: [], startedAt: new Date().toISOString(),
   admission: 'No new field is admitted by this mechanical run.', ratings: 'Historical ratings are unchanged.' };
@@ -102,22 +105,23 @@ for (const code of scheduled) {
       };
       reading.push(item);
       appendFileSync(join(destination, 'chronological-reading.jsonl'), JSON.stringify(item) + '\n');
-      console.log('SIC_LOT3_READING ' + JSON.stringify(item));
+      if (request.series !== 'series-17') console.log('SIC_LOT3_READING ' + JSON.stringify(item));
       if (selected.has(row.sequence)) {
         const proposal = row.availableDecision?.proposal;
         const packet = { ...item, facts: step.choice?.facts ?? null, choice: step.choice ?? null,
           summary: step, palette, before: row.publicBefore, after: row.publicAfter, receipt: row.receipt,
           proposal: proposal ? Object.fromEntries(['kind', 'binding', 'periodicRoute', 'periodicMoves',
-            'route', 'layout', 'steps', 'sicSituationCard', 'actions'].filter(key => proposal[key] !== undefined)
+            'route', 'contactFrontierForecast', 'mechanismForecast', 'layout', 'steps', 'sicSituationCard', 'actions'].filter(key => proposal[key] !== undefined)
             .map(key => [key, proposal[key]])) : null };
         writeFileSync(join(destination, 'action-' + row.sequence + '.json'), JSON.stringify(packet, null, 2) + '\n');
-        console.log('SIC_LOT3_PACKET ' + JSON.stringify(packet));
+        if (request.series !== 'series-17') console.log('SIC_LOT3_PACKET ' + JSON.stringify(packet));
       }
     }
     assert.equal(reading.length, native.actions, code + ': full chronological reading export');
   } catch (error) { errors.push(String(error)); }
   const game = { code, sourceSha: sha, startedAt, finishedAt: new Date().toISOString(),
-    role: witnesses.includes(code) ? 'modified_priority_witness' : 'requested_series',
+    role: controls.includes(code) ? 'shared_contact_witness' : !witnesses.includes(code) ? 'requested_series'
+      : code === 'DNOI' ? 'shared_producer_witness' : 'modified_priority_witness',
     processExit: processResult.status, errors, verified: errors.length === 0,
     levels: native?.levels ?? null, actions: native?.actions ?? null,
     counts: native?.levelStats?.map(level => level.actions) ?? [], audit: native?.rationaleAudit ?? null,
@@ -127,11 +131,14 @@ for (const code of scheduled) {
     missingWhyActions: reading.filter(row => !row.candidate.Why).map(row => row.action),
   };
   report.games.push(game); save();
-  console.log('SIC_LOT3_RESULT ' + JSON.stringify(game));
+  console.log('SIC_LOT3_RESULT ' + JSON.stringify({...game,audit:undefined}));
   if (errors.length) failed = true;
 }
 report.finishedAt = new Date().toISOString();
 report.verified = !failed;
 save();
-console.log('SIC_LOT3_REPORT ' + JSON.stringify(report));
+if (!failed && request.series === 'series-17') {
+  const { verify } = await import('../docs/diagnostics/sic-clarity-lot-3/verify-17.mjs');
+  verify(output,report);
+} else console.log('SIC_LOT3_REPORT ' + JSON.stringify(report));
 process.exitCode = failed ? 1 : 0;

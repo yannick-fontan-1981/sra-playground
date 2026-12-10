@@ -8,6 +8,8 @@ import { observedReception } from './reception-obligations.ts';
 import { displayPhysicalReturn } from './display-physical-return.ts';
 import { patternFinding } from './pattern-finding.ts';
 import { enhancedPhysicalResult as physicalResult } from './physical-results.ts';
+import { observedCarryContact } from './carry-contact-return.ts';
+import { preparedPhysicalReturn } from './prepared-physical-return.ts';
 import { measuredFinding } from './measured-finding.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
@@ -361,6 +363,8 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
     ?? (boards && plan?.family === receipt.nativeCheck?.family ? displayPhysicalReturn(receipt,choice,won,boards) : undefined)
     ?? (boards && !inputFinding && plan?.family === receipt.nativeCheck?.family ? probeFinding(receipt,choice,won,boards) : undefined)
     ?? routeObservation(receipt,plan,won,boards)
+    ?? preparedPhysicalReturn(receipt, choice, won, boards)
+    ?? observedCarryContact(choice, receipt, won, boards)
     ?? measuredFinding(receipt, plan, won, boards)
     ?? (boards && plan?.family === receipt.nativeCheck?.family ? physicalResult(receipt, choice, won, boards) : undefined);
   const pattern = patternFinding(receipt, plan, won, boards) ?? indicatorFinding(receipt, plan, won, boards);

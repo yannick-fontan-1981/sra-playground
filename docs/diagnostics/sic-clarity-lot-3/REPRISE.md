@@ -1,5 +1,21 @@
 # Reprise — SIC explicabilité, lot 3
 
+## Série 17 · SS01 et SS05
+
+### Résultat du premier assemblage de la PR 320
+
+Les [rejeux du code combiné](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48636663300) retrouvent les 1 085 commandes des quatre jeux sur 28 niveaux. L’étape suivante a détecté 834 empreintes à actualiser dans le registre généré. La [reprojection suivie du contrôle Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48638737446) réutilise ces reçus après génération du registre. Les 33 champs, 33 images et 73 liens des onze actions sont vérifiés. [Détail du contrôle](series-17-combined.json).
+
+Sur les dix actions de la campagne, 9 Why, 10 Check et 10 Observed sont blancs. Le Why de SS01 A376 reste orange. Le témoin SS01 A37 conserve ses deux champs blancs et son Why orange. Les essais sans contact établi de CASC A67–68 et SC25 A152 restent en dehors de la nouvelle règle. SC25 A153 conserve son producteur de contact terminal.
+
+Les contrôles relancés par la correction du registre font foi pour la fusion. Le contrôle obligatoire de continuité reste distinct du rendu du panneau.
+
+Source rejouée [`ccbfd53b4b0bb89a143d19b712c9a47145eea5d0`](https://github.com/yannick-fontan-1981/sra-playground/commit/ccbfd53b4b0bb89a143d19b712c9a47145eea5d0), [exécution 48633893947](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48633893947), [artefact 16450288775](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48633893947/artifacts/16450288775). Les [comparaisons](series-17-review.json) lient les phrases et les positions aux [dix décisions de la série 16](series-17-before.json).
+
+Les 837 gestes et les 1 817 images correspondent aux observations de la série 16. Les deux parcours retrouvent les commandes, plafonds, traces et récupérations de F. Les deux jeux ont chacun huit niveaux. Le contrôle du rendu combiné valide 29 champs sur les 30 relus. Les autres propositions de la série 16 restent séparées. [Lecture action par action](series-17.md).
+
+Les 29 signatures sont installées dans cette branche. [Contrôle de la projection et du rendu](verify-17-integration.mjs). Le bilan du code combiné figure dans les contrôles de la PR. [Archives intermédiaires du lot](https://github.com/yannick-fontan-1981/sra-playground/tree/ccbfd53b4b0bb89a143d19b712c9a47145eea5d0/docs/diagnostics/sic-clarity-lot-3).
+
 ## Série 05 du 10 décembre 2026
 
 Source rejouée **`804e4edd7e6b09ebf88bf7788dabdab68be0bf8d`**, [run 48563648553](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48563648553), [rapport](evidence-804e4e/report.json) et [manifeste](evidence-804e4e/manifest.json) de l’artefact `16413573538`. Empreinte SHA-256 `a8f0921b689c6dea97fd21566da21fa7cd7f1c242ba60c1bbcc16c54cd6d9fa6`. Les trois reçus depuis L1 retrouvent les 20 niveaux, 774 actions, traces et budgets de F. Les 2 322 champs ont été confrontés aux résumés et aux empreintes des images avant et après le geste. La récupération autonome de SS01, comptée séparément, est conservée dans [reset.json.gz](evidence-804e4e/SS01/reset.json.gz). La revue LP85 04b a été sauvegardée au commit `83267da0ab7d4f746be781d45afb8211d2fcc8bd`.
