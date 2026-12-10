@@ -96,3 +96,15 @@ Point documentaire publié `330611deb84301d30d5edafd01c2a712d417a3cd`. Les rappo
 La requête 02b rejoue CAVA/CLRS avec PRTL témoin depuis L1. Corrections : CAVA ne mentionne un support fragile que s’il est utilisé par le trajet et distingue départ immédiat et départ ultérieur ; CLRS ne dit plus qu’une pièce est déjà sélectionnée avant le clic et réserve le contrôle d’accord complet au dernier ajustement ; PRTL décrit le besoin de charge durable sans appeler vide une plaque occupée momentanément par le personnage. Tests ciblés et TypeScript ciblé réussis. Le CI doit confirmer la source gelée.
 
 Le relais PRTL L2 reste une tranche séparée ; il sera rejoué avec DAME/ELAS/LIFE après ses contre-épreuves. Prochaine action exacte après 02b : relire CAVA A39/A41/A72/A74/A76, CLRS A48/A49/A62/A63/A70/A73/A74/A75/A81, PRTL A90–103 ; conserver les autres champs hérités.
+
+## Résultat 02b et gel de la série 03
+
+Source 02b **`4ebc92f7b5eae6224257e79c839f13c9114fb75d`**, run **48474328721** réussi : PRTL/CAVA/CLRS, 18 niveaux, 275 actions, mêmes traces F, budgets respectés. `evidence-4ebc92/` conserve les preuves et les journaux de validation. Les 25 actions modifiées PRTL/CLRS ont leurs 75 champs relus dans `native-02b-prtl-clrs-review.json` : 12 Why et neuf Check CLRS proposés, deux Check PRTL proposés ; les autres champs gardent l’hérité. La revue CAVA de ce SHA suit.
+
+Le gel03 rejoue DAME/ELAS/LIFE et PRTL témoin depuis L1. PRTL L2 conserve son vrai témoin de traversée pour expliquer les 18 actions de relais. DAME distingue sélection encore inconnue, offres réellement révélées et saut choisi. ELAS distingue prochaine case et stationnement futur. LIFE conserve les identités, comptages de bord et marques de la combinaison. Les 46 tests ciblés de cette série réussissent localement ; CI global restant. Les notes attendent le reçu exact.
+
+**Dossier d’intégration préparé : 58 champs exacts LF52/AMZE/KA59.** `editorial-comparisons.json`, `review-lot3.json` et `admission-validation.json` ne sont pas inscrits au registre global. Le validateur utilise l’API de présentation existante avec un registre proposé explicite : 58 champs seraient blancs, 74 restent hérités sur les 44 actions contrôlées ; retirer une preuve, altérer un fait ou changer le texte retire l’admission. Les comparaisons sont éditoriales, leur liaison est contrôlée mécaniquement. Commande reproductible : `node scripts/validate-sic-clarity-lot-3-admissions.mjs`. L’intégrateur devra rapprocher le catalogue et ses empreintes avec les quatre autres lots ; aucune modification du rendu commun.
+
+Prochaine action exacte : collecter le reçu03, lire DAME A1–7/A64–65, ELAS A92 jusqu’à la couverture et A268, LIFE les chaînes sélection→combinaison, PRTL A8–25. Puis LKEY/LP85/POLA. Les dernières séries sont relues par leurs producteurs avant de décider les changements propres et les cas communs.
+
+Les chemins de journaux locaux cités dans les revues source sont conservés comme membres de `validation-local-03.zip` (manifeste associé). Les journaux natifs et les contrôles CI restent dans les artefacts du SHA exécuté.

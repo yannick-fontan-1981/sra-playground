@@ -9,6 +9,7 @@ import { checkLinkedSupport, chooseLinkedSupport, measureLinkedSupports, type Li
 import { linkedOpeningChoiceRationale } from './choice-linked-opening-rationale.ts';
 import { supportLinkChoiceRationale } from './choice-support-link-rationale.ts';
 import { basicLinkChoiceRationale } from './choice-basic-link-rationale.ts';
+import { relayLinkChoiceRationale } from './choice-relay-link-rationale.ts';
 
 export const linkOpeningsId = 'sic_link_openings';
 export const learnLinkOpeningsId = 'sic_test_visible_opening_controls';
@@ -25,7 +26,8 @@ type PlateLink = Pick<LinkedLoad, 'button' | 'idle' | 'pixels' | 'passage'> & {
 type FallLink = { departure: NativeBox; arrival: NativeBox; shelf: NativeBox; landing: NativeBox; releaseDirection: number };
 type Scene = { endpoints: Endpoint[]; actorColor: number; actorMask: string; goal: NativeBox; goalColor?: number; goalMask?: string;
   footGap?: number; relay?: [RelayLeg, RelayLeg]; load?: LinkedLoad; flight?: FallLink; plateLink?: PlateLink; supports?: LinkedSupports };
-type State = { crossingWitness?: { from: NativeBox; to: NativeBox; ref: string }; epoch: number; scene: Scene; refs: string[]; selected: number | null; walkRef: string | null; crossed: boolean; rejected: string[];
+type State = { crossingWitness?: { from: NativeBox; to: NativeBox; ref: string };
+  relayCrossing?: { leg: number; from: NativeBox; to: NativeBox; ref: string }; epoch: number; scene: Scene; refs: string[]; selected: number | null; walkRef: string | null; crossed: boolean; rejected: string[];
   leg?: number; settleRef?: string; held?: boolean; stationed?: NativeBox; redirection?: { entry: NativeBox; release: NativeBox } };
 type PriorLink = { completed: number; scene: Scene; proof: string };
 type Choice = { kind: 'select' | 'place' | 'walk' | 'settle' | 'take' | 'drop'; input: string; target: NativeBox; index: number; reason: string;
@@ -978,7 +980,7 @@ export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Pro
       const attempt = JSON.stringify([choice.kind, choice.index, choice.input, controlled, local.selected, ...(scene.relay ? [local.leg ?? 0] : [])]);
       if (local.rejected.includes(attempt)) return null;
       const ref = observation.observation_ref;
-      const evidence: [string, ...string[]] = [ref, ...local.refs.filter(v => v !== ref)];
+      const evidence: [string, ...string[]] = [ref, ...new Set([...local.refs, ...(local.relayCrossing ? [local.relayCrossing.ref] : [])].filter(v => v !== ref))];
       const mode = execution?.reasoningMode ?? 'exploration';
       const offer = { input: choice.input, expected: center(choice.target), evidence };
       const reuse = choice.kind === 'walk' && local.walkRef !== null;
@@ -1008,6 +1010,15 @@ export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Pro
         ? supportLinkChoiceRationale({ kind: choice.kind, actor: controlled, target: choice.target,
           command: Number(choice.input.slice(6)), point: choice.point, plan: support.choice.linkPlan }, evidence)
         : undefined;
+      const relayChoiceFacts = scene.relay && scene.footGap
+        && (choice.kind === 'select' || choice.kind === 'place' || choice.kind === 'walk' || choice.kind === 'settle')
+        ? relayLinkChoiceRationale({ kind: choice.kind, actor: controlled, target: choice.target, goal: scene.goal,
+          command: Number(choice.input.slice(6)), point: choice.point, chosenIndex: choice.index, selectedIndex: local.selected,
+          leg: local.leg ?? 0, footGap: scene.footGap, crossing: local.relayCrossing,
+          route: scene.relay.map(leg => ({ ...leg, pair: leg.pair.map(endpoint => ({ ...endpoint,
+            present: placed(rows, endpoint), controlActive: endpointKey(rows, endpoint),
+            symbolPixels: region(rows, endpoint.box).flat().filter(ink => ink === endpoint.color).length })) })) }, evidence)
+        : undefined;
       const basicChoice = !scene.supports && !scene.plateLink && !scene.load && !scene.relay && !scene.flight
         && (choice.kind === 'select' || choice.kind === 'walk')
         ? basicLinkChoiceRationale({ kind: choice.kind, actor: controlled, target: choice.target, goal: scene.goal,
@@ -1026,7 +1037,7 @@ export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Pro
           ? linkedOpeningChoiceRationale({ kind: 'supported_exit', actor: controlled, target: choice.target,
             command: Number(choice.input.slice(6)), plates: scene.supports.plates, occupied: support.occupied,
             passage: scene.supports.gate, passageOpen: support.open }, evidence)
-          : basicChoice ?? supportLinkChoice;
+          : basicChoice ?? supportLinkChoice ?? relayChoiceFacts;
       return {
         status: 'proposed', kind: family, local, choice, actor: controlled, needId: need.id, attempt,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
@@ -1099,7 +1110,10 @@ export function createSicLinkOpenings(family = linkOpeningsId): NativeFamily<Pro
       const crossingActor = reason === 'linked_crossing_observed' && !local.scene.relay && !local.scene.load
         && !local.scene.flight && !local.scene.plateLink && !local.scene.supports
         ? actor(geometricComponents(second), local.scene) : null;
+      const relayCrossingActor = reason === 'linked_crossing_observed' && local.scene.relay
+        ? actor(geometricComponents(second), local.scene) : null;
       state = { ...local,
+        ...(relayCrossingActor ? { relayCrossing: { leg: (local.leg ?? 0) + 1, from: proposal.actor, to: relayCrossingActor, ref: after.observation_ref } } : {}),
         ...(crossingActor ? { crossingWitness: { from: proposal.actor, to: crossingActor, ref: after.observation_ref } } : {}),
         selected: reason && choice.kind === 'select' ? choice.index : local.selected,
         walkRef: reason && choice.kind === 'walk' ? after.observation_ref : local.walkRef,

@@ -1,0 +1,257 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "lot": 3,
+  "game": "ELAS",
+  "nativeProofSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "sourceStatus": "unfrozen source, native replay required",
+  "historicalPrereview": {
+    "game": "ELAS",
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "baseline": {
+      "actions": 268,
+      "levels": 6,
+      "actionsByLevel": [
+        2,
+        9,
+        22,
+        46,
+        82,
+        107
+      ],
+      "missingWhy": 0,
+      "missingChoice": 0,
+      "recoveries": {
+        "reset": 0,
+        "undo": 0
+      }
+    },
+    "rating": {
+      "value": 2.1,
+      "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "provisional": true,
+      "scope": [
+        "ELAS:L1:action:1",
+        "ELAS:L6:action:268",
+        "ELAS:L5:action:92"
+      ],
+      "changed": false,
+      "decisiveCoverage": 0,
+      "moments": 29
+    },
+    "exactSampleSha256": "d4aa637baf50e7dd162b116ca89e64eb91658535f3311991edf3e24719ada6e1",
+    "reviewScope": "Existing F sampled text and receipt reread, not a new replay or full chronological/visual review",
+    "sourceFiles": [
+      {
+        "path": "src/sic/observed-pattern-layout.ts",
+        "functions": [
+          "previewStepExplanation",
+          "structuredPatternChoice",
+          "comparePreviewOptions"
+        ],
+        "sourceSha": "966661d1a2537918c5bb9be20f980efafdabd2ef"
+      },
+      {
+        "path": "src/sic/choice-structure-rationales.ts",
+        "functions": [
+          "patternLayoutRationale"
+        ],
+        "sourceSha": "966661d1a2537918c5bb9be20f980efafdabd2ef"
+      }
+    ],
+    "firstNarrativeGap": {
+      "afterAction": "ELAS:L1:action:1",
+      "problem": "The click's 22-pixel result never tells the reader that the border confirmed selection while positions stayed unchanged, so the next movement starts without a readable selection confirmation."
+    },
+    "samples": [
+      {
+        "id": "ELAS:L1:action:1",
+        "level": 1,
+        "sequence": 1,
+        "command": {
+          "action_ref": "ACTION6",
+          "data": {
+            "x": 28,
+            "y": 25
+          }
+        },
+        "family": "sic_compose_measured_supports",
+        "evidence": [
+          {
+            "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/ELAS.json",
+            "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+            "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+            "jsonPointer": "/effects/0"
+          },
+          {
+            "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.md",
+            "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+            "heading": "ELAS:L1:action:1"
+          }
+        ],
+        "why": {
+          "legacy": "At 2×, the small reference fits this area of the larger grid. The current model gives a route of 2 commands. Select the top piece at row 4, column 4 so it can move to row 3, column 4.",
+          "composedF": "The yellow piece occupies the top layer of the stack at pixel (27, 23) so the selection enables the next transfer to pixel (27, 19). The reference requires the yellow color at pixel (27, 19). The scaled reference fits the measured grid. The search finds 1 complete route over 2 commands."
+        },
+        "check": {
+          "legacy": "A selection border should appear at row 4, column 4 while the pieces stay in place.",
+          "composedF": null
+        },
+        "observed": {
+          "legacy": "The border confirmed the selection and the pieces stayed in place.",
+          "composedF": "22 pixels changed. The return supported the prediction after Click."
+        },
+        "admission": "Unchanged; no new white approval",
+        "imageReview": false,
+        "analysis": {
+          "why": "The 2x fitting/reference rationale is mostly retained, but the composed pixel anchor must be reconciled with the actual click box and the visible grid; a pixel and a cell are different coordinate spaces.",
+          "check": "No dynamic Check for selection border at row4/column4 with no moved piece.",
+          "observed": "The inherited border confirmation becomes only 22 changed pixels.",
+          "retainedFacts": [
+            "selected top layer",
+            "piece color",
+            "source and destination",
+            "reference scale",
+            "measured supports"
+          ],
+          "sourceGap": "This action uses sic_compose_measured_supports, not the later observed-pattern-layout producer. Locate its actual branch before changing any helper.",
+          "proposedTest": "A top-layer selection must not be reported as movement. Vary reference scale and board origin, keeping the same selected logical cell, and ensure the label/focus still identifies the actual click target."
+        }
+      },
+      {
+        "id": "ELAS:L5:action:92",
+        "level": 5,
+        "sequence": 92,
+        "command": {
+          "action_ref": "ACTION1",
+          "data": {}
+        },
+        "family": "sic_match_observed_pattern_layout",
+        "evidence": [
+          {
+            "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/ELAS.json",
+            "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+            "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+            "jsonPointer": "/effects/91"
+          },
+          {
+            "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.md",
+            "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+            "heading": "ELAS:L5:action:92"
+          }
+        ],
+        "why": {
+          "legacy": "The piece is surplus to the example. The measured route lets SIC put it at row 2, column 5 so a matching piece can later cover it. The measured response to Up predicts a move from row 3, column 7 to row 2, column 7. Both options take 3 moves. SIC keeps the first option it considered.",
+          "composedF": "The board has the orange surplus piece so the required piece can cover the orange piece at row 3, column 7 at row 2, column 5 and the selected route ranks first among the matching routes with the order of the search and the measured control can move the orange piece at row 3, column 7 to row 2, column 7."
+        },
+        "check": {
+          "legacy": "The selected piece should reach row 2, column 7 while the unrelated pieces keep their positions.",
+          "composedF": null
+        },
+        "observed": {
+          "legacy": "The selected piece reached row 2, column 7.",
+          "composedF": "72 pixels changed. The return supported the prediction after Up."
+        },
+        "admission": "Unchanged; no new white approval",
+        "imageReview": false,
+        "analysis": {
+          "why": "The composed text attaches current row3/column7 and eventual parking row2/column5 to the same object phrase. The reader must guess that this Up command actually goes to row2/column7 first.",
+          "check": "No dynamic Check even though next=(row2,col7) and preservation of unrelated pieces are known.",
+          "observed": "The observed arrival at row2/column7 is replaced by 72 changed pixels.",
+          "retainedFacts": [
+            "intent park",
+            "color orange",
+            "from row3/column7",
+            "next row2/column7",
+            "goal row2/column5",
+            "routeLength3",
+            "alternative.routeLength3",
+            "controlRef for Up"
+          ],
+          "sourceGap": "patternLayoutRationale gives the piece its current location, then adds the parking goal as the cover action's location, creating consecutive 'at ... at ...'. These are two temporal stages and must be separate clauses. Equal route lengths should be explicit, not a supposed causal superiority.",
+          "editorialTarget": "This Up moves the orange piece from row3/column7 to row2/column7. The measured three-move route then parks it at row2/column5 so a required piece can cover it. Both options take three moves; the search kept the first. This is a writing target, not generated or admitted text.",
+          "proposedTest": "Use from != next != goal and equal three-move alternatives. The immediate Check must mention next only, while Why names the later parking goal and tie. A return at goal instead of next must contradict this particular step."
+        }
+      },
+      {
+        "id": "ELAS:L6:action:268",
+        "level": 6,
+        "sequence": 268,
+        "command": {
+          "action_ref": "ACTION2",
+          "data": {}
+        },
+        "family": "sic_match_observed_pattern_layout",
+        "evidence": [
+          {
+            "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/ELAS.json",
+            "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+            "nativeSourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+            "jsonPointer": "/effects/267"
+          },
+          {
+            "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-sampled-quality-review.md",
+            "containerSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+            "heading": "ELAS:L6:action:268"
+          }
+        ],
+        "why": {
+          "legacy": "The piece matches the example's color at row 3, column 4. The measured controls give it a route of 1 step there. The measured response to Down predicts a move from row 2, column 4 to row 3, column 4.",
+          "composedF": "The example needs the yellow piece at row 3, column 4 and the measured control can move the yellow piece at row 2, column 4 to row 3, column 4."
+        },
+        "check": {
+          "legacy": "The selected piece should reach row 3, column 4 while the unrelated pieces keep their positions.",
+          "composedF": null
+        },
+        "observed": {
+          "legacy": "Animation frame 1 shows all 16 visible pieces in the colors and cells shown by the example. The game recorded another completed level.",
+          "composedF": "SIC completed level 6."
+        },
+        "admission": "Unchanged; no new white approval",
+        "imageReview": false,
+        "analysis": {
+          "why": "The composed cause is locally clear: the example needs the yellow piece at row3/column4 and the measured control moves it there from row2/column4. Preserve that scope; it does not prove all pieces match yet.",
+          "check": "No dynamic Check for that one arrival with all unrelated pieces fixed.",
+          "observed": "The inherited animation frame1 confirms all16 visible pieces in their example colors/cells; the composed output drops this physical proof and reports only completion.",
+          "retainedFacts": [
+            "example goals",
+            "selected piece from/next",
+            "measured Down evidence",
+            "all16 final visible pieces",
+            "completion animation frame1"
+          ],
+          "sourceGap": "The full correspondence is a result/animation proof issue, not something to infer from the reason's single planned move.",
+          "proposedTest": "Final completion with a retained animation containing all16 correct cells can state the correspondence. If the animation is absent, occluded or one piece differs, do not claim all16 match from the score alone."
+        }
+      }
+    ],
+    "nextExactAction": "Replay ELAS from L1; read L1 A1-A2, then the L5 parking sequence around global A92 through arrival at its eventual goal, then L6 A268 with completion animation frame1.",
+    "admissionDecision": {
+      "why": "No new white approval; fix and reread named missing links",
+      "check": "All sampled composed Check fields absent",
+      "observed": "Keep inherited physical observations visible in orange; generic pixel/score text is insufficient"
+    },
+    "commonIntegration": "Any change to shared choice helpers, grammar or result/render layer must be coordinated. No shared code edited in this prereview."
+  },
+  "changes": [
+    "Keep immediate next cell separate from eventual parking/alignment goal",
+    "Name the measured command and retain its prior return and actual displacement",
+    "Preserve the equally long alternative and search-order tie without implying superiority",
+    "Emit independent selection, movement and cover checks"
+  ],
+  "ownedFiles": [
+    "src/sic/choice-pattern-step-rationale.ts",
+    "src/sic/observed-pattern-layout.ts"
+  ],
+  "localValidation": {
+    "targetedTests": "5/5",
+    "strictScopedTypescript": "passed",
+    "log": "/tmp/sic-lot3-tests/pattern-step.tap"
+  },
+  "limits": [
+    "A1 uses measured-support composition and remains a shared integration case.",
+    "Uncover/clear retain existing shared candidate; no common producer modified.",
+    "Observed remains unchanged; final physical matching must be recovered from the animation by the common outcome producer.",
+    "No admission or rating update before native replay."
+  ],
+  "nextAction": "Replay ELAS from L1 with DAME/LIFE, then read parking A92 through arrival and cover, and final A268."
+}
