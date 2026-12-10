@@ -85,7 +85,7 @@ export function singleCatalogueRationale(scene: CatalogueDisplay, rows: NativeRo
     const control = scene.controls.find(item => item.palette === selected.target);
     if (!control || !selected.submitted.includes(scene.palette)) return;
     why = sentences(
-      action('record', { subject: such('SIC'), object: noun('submission', { of: noun('card', { ink: scene.palette }) }), tense: 'past' }),
+      action('record', { subject: such('SIC'), object: noun('submission', { of: noun('card', { ink: scene.palette, contrast:true }) }), tense: 'past' }),
       action('need', { subject: shape(display, control.palette), object: noun('comparison', { of: cards(control.palette) }) }),
       action('rank', { subject: noun('order', { of: noun('control', { plural: true }) }), object: selector(control), state: 'first',
         destination: { preposition: 'among', term: count('control', selected.selectorOrder.length, undefined, 'remaining') } }),
@@ -165,8 +165,8 @@ export function jointCatalogueRationale(local: JointCatalogue, scene: SlottedCat
     criterion = 'submit_unique_card';
     why = exclusion ? sentences(
       action('exclude', {subject:noun('comparison',{modifier:'earlier',evidenceActionRef:exclusion.after}),
-        object:termList(...exclusion.removed.map(i=>card(scene,i))),tense:'past'}),
-      action('remain',{subject:card(scene,index),object:noun('match',{modifier:'unique'}),
+        object:exclusion.removed.length>2 ? count('card',exclusion.removed.length,undefined,'other') : termList(...exclusion.removed.map(i=>noun('card',{rankFromLeft:i+1,ink:scene.palette,contrast:true}))),tense:'past'}),
+      action('remain',{subject:noun('card',{rankFromLeft:index+1,ink:scene.palette,contrast:true,location:pixel(scene.cards[index]!.point)}),object:noun('match',{modifier:'unique'}),
         destination:{preposition:'for',term:subject}})) : sentences(...fitReason(scene, display, index),
       action('preserve', { subject: noun('arrangement', { modifier: 'retained' }), object: noun('order', { of: noun('layer', { plural: true }) }) }));
     expected = submissionCheck(scene, index);
@@ -191,7 +191,7 @@ export function jointCatalogueRationale(local: JointCatalogue, scene: SlottedCat
       criterion = 'read_unseen_cards';
       why = sentences(
         action('compare', { subject: such('SIC'), object: cards(choice.palette), tense: 'past', negative: true }),
-        action('open', { subject: gesture, object: cards(choice.palette), tense: 'can', instrument: selector(control),
+        action('open', { subject: noun('button',{ink:choice.palette,contrast:true,location:pixel(control.point)}), object: cards(choice.palette), tense: 'can',
           purpose: action('compare', { object: noun('arrangement', { modifier: 'possible', plural: true,
             of: noun('shape', { modifier: 'visible', plural: true }) }) }) }));
     }

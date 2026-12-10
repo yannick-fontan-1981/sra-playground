@@ -4,7 +4,7 @@ import { radialExplanationReturn, type RadialExplanationScene } from './radial-e
 import { measureRadialPorts } from '../logos-engine/v6-radial-port-observation.ts';
 import type { CapturedChoiceRationale } from './choice-rationale.ts';
 import type { DirectionalReturn } from './directional-return.ts';
-import { action, count, noun, reference, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
+import { action, count, noun, pair, reference, relate, sentences, site, such, type Clause } from './reasoning-english.ts';
 
 type Boards = { readonly before: NativeRows; readonly after: NativeRows; readonly frames?: readonly NativeRows[] };
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -17,6 +17,27 @@ type Subject = { palette: number; origin: NativePoint; options: { above: number;
  * Use the retained candidates on each side, never the projected gain. */
 export function catalogueFinding(r: DirectionalReturn, choice: CapturedChoiceRationale): Clause | undefined {
   const c = r.nativeCheck, f = c?.observationFacts;
+  if (choice.criterion === 'catalogue.single.seek_distinguishing_view' && c && f) {
+    const selected=choice.facts.selected as {candidates:number[];command:unknown};
+    const display=choice.facts.display as {palette:number;cards:{point:NativePoint}[]};
+    const a=f.beforeCandidates,b=f.afterCandidates;
+    if(f.schema!=='sic.catalogue-return.v1'||f.mode!=='single'||f.strategy!=='seek_distinguishing_view'
+      ||f.comparable!==true||f.officialProgress!==false||f.beforeRef!==choice.capturedAt.observationRef||f.afterRef!==c.observationRef
+      ||!same(f.command,selected.command)||!same(f.command,{action_ref:'ACTION'+r.command,data:{}})
+      ||!same(f.fieldBefore,f.fieldAfter)||f.activeBefore!==display.palette||f.activeAfter!==display.palette
+      ||!Array.isArray(a)||!Array.isArray(b)||!b.length||a.length<2||!same(a,selected.candidates)
+      ||!Array.isArray(f.backgroundsAfter)||!f.backgroundsAfter.length||new Set(b).size!==b.length
+      ||new Set(a).size!==a.length||!a.every(i=>Number.isSafeInteger(i)&&point(display.cards[i]?.point))
+      ||!b.every(i=>a.includes(i)))return;
+    const ink=display.palette;
+    const eliminated=a.length-b.length;
+    const keep=b.length===1 ? noun('card',{rankFromLeft:b[0]+1,ink,contrast:true,location:pixel(display.cards[b[0]]!.point)})
+      : {...count('card',b.length),ink,contrast:true as const};
+    return sentences(
+      ...(eliminated?[action('exclude',{subject:pair(noun('shape',{ink,contrast:true,modifier:'visible'}),noun('background',{modifier:'exposed'})),
+        object:count('card',eliminated),tense:'past'})]:[]),
+      b.length===1?action('remain',{subject:keep,object:noun('match',{modifier:'unique'})}):action('fit',{subject:keep,object:noun('view',{modifier:'new'})}));
+  }
   if (!c || !f || choice.criterion !== 'catalogue.joint.test_projected_shift'
     || f.schema !== 'sic.catalogue-return.v1' || f.beforeRef !== choice.capturedAt.observationRef
     || f.afterRef !== c.observationRef || f.mode !== 'joint' || f.strategy !== 'move' || f.officialProgress !== false
@@ -48,9 +69,12 @@ export function catalogueFinding(r: DirectionalReturn, choice: CapturedChoiceRat
   const horizon = (choice.facts.projection as {shifts:number} | null)?.shifts;
   const pending = horizon && Number.isSafeInteger(horizon) && horizon > 1 && same(f.predicted,(q as {preview?:unknown}).preview)
     ? [action('require',{subject:noun('view',{modifier:'projected'}),object:count('shift',horizon-1,undefined,'additional')})] : [];
+  const anchor=(choice.facts.display as {visible?:{palette:number;anchor?:NativePoint}[]}|undefined)?.visible?.find(s=>s.palette===q.palette)?.anchor;
+  const shift=to[0]-from[0];
   return sentences(
-    action('move', { subject: noun('shape', { modifier: 'selected', ink: q.palette, contrast:true }), origin: pixel(from),
-      destination: { preposition: 'to', term: pixel(to) }, tense: 'past' }),
+    action('move', {subject:noun('shape',{modifier:'selected',ink:q.palette,contrast:true,...(point(anchor)?{location:pixel(anchor)}:{})}),
+      object:count('pixel',Math.abs(shift)),destination:{preposition:'toward',term:noun('edge',{
+        modifier:shift>0?'rightmost':'leftmost',of:noun('field')})},tense:'past'}),
     action('stay', { subject: noun('shape', { modifier: 'other', plural: true }), manner: 'in place', tense: 'past' }),
     ...(removed ? affected : [action('fit',{subject:noun('arrangement',{modifier:'all',plural:true}),
       object:noun('view',{modifier:'new'}),tense:'past'}),...pending]));
