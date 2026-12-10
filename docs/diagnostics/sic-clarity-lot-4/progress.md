@@ -249,3 +249,12 @@ Source native `1bdb93530c95b7e3d682f3fb0fdefb2969759214`, run `48479980776`. HPD
 La revue MIND sur ce même SHA reste historique : 32 actions, 3,4/5, 7 Why et 26 Check éligibles, aucun Observed. La comparaison non bornée reste orange sur cette source. La correction suivante est figée à `78666b5195d8e41e6f8d094ecdf0677781bf1d03` et doit recevoir son propre reçu. Les 50 actions et 150 champs des deux revues, leurs preuves publiques et les contrôles d'identité sont archivés dans `series-04/`.
 
 **Prochaine action :** récupérer CRAF/MIND sur `78666b51`, comparer les champs modifiés à leur revue précédente ; terminer FOGW/WA30 sur `d2bb9230`. HPDL est terminé pour son périmètre relu.
+
+
+## Tous les rejeux privés du lot sont reçus
+
+Dernier gel de code : `78666b5195d8e41e6f8d094ecdf0677781bf1d03`. Le run `48482958716` réussit TypeScript, les tests ciblés et les rejeux depuis L1 : CRAF 106 actions / 6 niveaux, MIND 93 / 6. Trace, effets, préfixes de niveau et budgets sont identiques à F pour ces deux jeux. Archive `16370364577`, SHA-256 `62e761c2ac701e2a39bf18061bd26ec3ec0b612544a3274ed1db5dbb3f3da2a7`, 14 183 041 octets.
+
+Les 17 jeux privés ont désormais leurs reçus natifs : 2 734 actions et 105 niveaux, répartis sur leurs SHAs respectifs. Cela ne constitue pas une campagne commune de 17 jeux sur un SHA unique. Pour GARE et PIPE, `sameEffects=false` reste conservé dans les reçus bruts : les différences sont les compteurs de preuves à l’index 9, contrôlés séparément des effets physiques. Le run global `57a94cee` reste en échec à cause de CN04 ; seul le résultat individuel réussi de SERI est retenu sur ce SHA. CN04 a ensuite réussi sur `1bdb9353`.
+
+**Prochaine action exacte :** terminer les matrices natives CN04, FOGW, WA30, CRAF et MIND sur leurs dernières sources ; formaliser les 252 champs AS66/LS19 déjà bornés à leurs 84 actions F ; publier l’index des 21 revues, les ancres Playground et le dossier commun. Aucun nouveau rejeu n’est requis sans défaut concret. Le registre d’admission, main et le site restent hors de cette remise.
