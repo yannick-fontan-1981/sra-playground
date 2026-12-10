@@ -181,9 +181,9 @@ export function recordJointCatalogue(local: JointCatalogue, scene: SlottedCatalo
     // The last competing card can disappear long before submission. Keep
     // that return separately from the sliding window of recent observations.
     if (current) for (const prior of local.subjects) {
-      const options = current.subjects.find(s=>s.palette===prior.palette)?.options;
+      const options: Alternative[] | undefined = current.subjects.find(s=>s.palette===prior.palette)?.options;
       if (prior.options.length < 2 || options?.length !== 1) continue;
-      const remaining = options[0]!.card;
+      const remaining: number = options[0]!.card;
       const removed = prior.options.filter(o=>o.card!==remaining).map(o=>o.card);
       if (!removed.length || !prior.options.some(o=>o.card===remaining)) continue;
       current = { ...current, exclusions: [...(current.exclusions??[]),

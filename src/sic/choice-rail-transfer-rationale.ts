@@ -1,5 +1,5 @@
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, count, input, noun, pair, relate, sentences, site, termList, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, count, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
 
 type Cell = { col: number; row: number };
 type Grid = { x: number; y: number; pitch: number };
@@ -25,16 +25,16 @@ export interface RailChoiceFacts {
   retainedReturn: string | null;
 }
 
-const point = (grid: Grid, cell: Cell): readonly [number, number] =>
+export const point = (grid: Grid, cell: Cell): readonly [number, number] =>
   [grid.x + cell.col * grid.pitch + Math.floor(grid.pitch / 2), grid.y + cell.row * grid.pitch + Math.floor(grid.pitch / 2)];
-const position = (grid: Grid, cell: Cell) => {
+export const position = (grid: Grid, cell: Cell) => {
   const [x, y] = point(grid, cell);
   return site(x + 1, y + 1, 'pixel');
 };
-const carrierCenter = (grid: Grid, train: Train) => site(
+export const trainCenter = (grid: Grid, train: Train) => site(
   grid.x + train.col * grid.pitch + Math.floor(train.length * grid.pitch / 2) + 1,
   grid.y + train.row * grid.pitch + Math.floor(grid.pitch / 2) + 1, 'pixel');
-const carrierAt = (grid: Grid, train: Train) => noun('carrier', { location: carrierCenter(grid, train),
+const trainAt = (grid: Grid, train: Train) => noun('train', { location: trainCenter(grid, train),
   ...(train.bays?.length ? { modifier: train.bays.some(bay => bay.box) ? 'loaded' as const : 'empty' as const } : {}) });
 const receiverAt = (grid: Grid, effect: RailTransferEffect) => effect.fills
   ? noun('slot', { modifier: 'matching', location: position(grid, effect.destination) })
@@ -44,11 +44,10 @@ const receiverAt = (grid: Grid, effect: RailTransferEffect) => effect.fills
  * to the current picture. Keep that distinction in the text and in the facts. */
 function transferProjection(grid: Grid, effect: RailTransferEffect): Clause {
   return action('move', {
-    subject: noun('transfer', { modifier: 'projected', location: position(grid, effect.arm) }),
+    subject: noun('transferArm', { location: position(grid, effect.arm) }),
     object: noun('load'), tense: 'should', origin: position(grid, effect.source),
     destination: { preposition: 'to', term: receiverAt(grid, effect) },
-    purpose: effect.fills ? action('fill', { object: noun('slot', { modifier: 'matching' }) })
-      : effect.exposes ? action('expose', { object: noun('slot', { location: position(grid, effect.source) }) }) : undefined,
+    purpose: effect.exposes ? action('expose', { object: noun('slot', { location: position(grid, effect.source) }) }) : undefined,
   });
 }
 
@@ -72,22 +71,25 @@ function transferClauses(grid: Grid, trace: readonly RailTransferEffect[], timin
     const first = path[0]!, last = path.at(-1)!;
     const clause = path.length === 1 ? transferProjection(grid, last) : action('reach', {
       subject: noun('load', { location: position(grid, first.source) }), object: receiverAt(grid, last), tense: 'should',
-      destination: { preposition: 'through', term: noun('transfer', { plural: true,
+      destination: { preposition: 'through', term: noun('transferArm', { plural: true,
         location: termList(...path.map(effect => position(grid, effect.arm))) }) },
-      ...(last.fills ? { purpose: action('fill', { object: noun('slot', { modifier: 'matching' }) }) } : {}),
     });
-    return timing === undefined ? clause : relate('when', clause, action('be', {
-      subject: timing === 'next' ? noun('move', { modifier: 'next' }) : count('move', timing, undefined, 'remaining'), state: 'complete',
-    }));
+    if (timing === undefined) return clause;
+    // All deadlines start at the same shift. Counting again from the first
+    // reception would extend the projected route.
+    return relate('when', clause, timing === 'next'
+      ? action('be', { subject: noun('move', { modifier: 'next' }), state: 'complete' })
+      : action('complete', { subject: such('SIC'), object: count('move', timing),
+        destination: { preposition: 'after', term: noun('shift', { article: 'this' }) } }));
   });
 }
 
 const sameTransfer = (a: RailTransferEffect, b: RailTransferEffect) => a.load === b.load && a.fills === b.fills && a.exposes === b.exposes
   && (['source', 'arm', 'destination'] as const).every(part => a[part].row === b[part].row && a[part].col === b[part].col);
 
-function movement(grid: Grid, before: Train, after: Train, travel: number, command?: Term): Clause {
-  return action('move', { subject: command, object: carrierAt(grid, before),
-    destination: { preposition: 'to', term: carrierCenter(grid, after) },
+function movement(grid: Grid, before: Train, after: Train, command?: Term) {
+  return action('move', { subject: command, object: trainAt(grid, before),
+    destination: { preposition: 'to', term: trainCenter(grid, after) },
     ...(command ? { tense: 'should' as const } : {}) });
 }
 
@@ -124,10 +126,12 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
   const { grid, before, after, move, prediction, effect, continuation } = facts;
   const trace = facts.transferTrace ?? (effect ? [effect] : []);
   const emptied = !!before.bays?.some(bay => bay.box) && !!after.bays?.length && after.bays.every(bay => !bay.box);
-  const command = input(6, point(grid, move.rail));
-  const shift = movement(grid, before, after, move.travel, command);
-  const orientation = action('be', { subject: noun('movement', { modifier: 'projected' }),
-    object: noun('shift', { article: 'a', modifier: after.col < before.col ? 'leftward' : 'rightward', of: count('cell', move.travel) }) });
+  const shift = action('use', { object: noun('rail', { location: position(grid, move.rail) }),
+    purpose: movement(grid, before, after) });
+  const direction = after.col < before.col ? 'leftward' : 'rightward';
+  const orientation = check(action('complete', { subject: trainAt(grid, before),
+    object: noun('shift', { article: 'a', modifier: direction, of: count('railCell', move.travel) }),
+    destination: { preposition: 'with', term: noun('rear', { article: 'its', location: position(grid, after) }) } }));
   let criterion: string, selectedBecause: Clause;
   if (facts.selection === 'retained') {
     criterion = facts.retainedReturn ? 'continue_confirmed_route' : 'continue_available_route';
@@ -138,11 +142,9 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
         object: noun('alignment', { modifier: 'available' }), destination: { preposition: 'at', term: noun('step', { modifier: 'next' }) } });
   } else if (facts.selection === 'preparation') {
     criterion = 'prepare_later_transfer';
-    selectedBecause = sentences(
-      action('project', { subject: noun('alignment', { article: 'no', modifier: 'available' }),
-        object: noun('slot', { article: 'a', modifier: 'filled' }), destination: { preposition: 'after', term: count('shift', 1) } }),
-      action('project', { subject: noun('alignment', { article: 'no', modifier: 'available' }),
-        object: noun('slot', { article: 'a', modifier: 'exposed' }), destination: { preposition: 'after', term: count('shift', 1) } }));
+    selectedBecause = relate('or',
+      action('fill', { subject: noun('shift', { article: 'no', modifier: 'available' }), object: noun('slot', { article: 'a' }), tense: 'should' }),
+      action('expose', { object: noun('slot', { article: 'a' }), destination: { preposition: 'in', term: count('move', 1) } }));
   } else {
     const ranked = preference(facts);
     criterion = ranked.criterion;
@@ -154,27 +156,32 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
   const preparedReception = continuation?.firstRetainedReception && continuation.firstRetainedReception.afterMoves > 1
     ? continuation.firstRetainedReception : null;
   if (continuation?.moves[0]) {
-    const next = continuation.moves[0];
-    routeClauses.push(action('require', { subject: noun('route', { modifier: 'prepared' }),
+    if (!continuation.terminalEffect || continuation.purpose === 'expose') routeClauses.push(action('require', { subject: noun('route', { modifier: 'prepared' }),
       object: count('move', continuation.moves.length, undefined, 'remaining'),
       purpose: action(continuation.purpose === 'fill' ? 'fill' : 'expose', { object: noun('slot') }) }));
-    routeClauses.push(movement(grid, continuation.nextBefore, continuation.nextAfter, next.travel,
-      noun('move', { modifier: 'next' })));
-    routeClauses.push(...transferClauses(grid, continuation.nextTransfers ?? [], 'next'));
+    if (!preparedReception) {
+      routeClauses.push(movement(grid, continuation.nextBefore, continuation.nextAfter,
+        noun('move', { modifier: 'next' })));
+      routeClauses.push(...transferClauses(grid, continuation.nextTransfers ?? [], 'next'));
+    } else if (continuation.nextTransfers?.length === 1) {
+      const pickup = continuation.nextTransfers[0]!;
+      routeClauses.push(action('bring', { subject: noun('move', { modifier: 'next' }), object: noun('load'),
+        origin: position(grid, pickup.source), destination: { preposition: 'to', term: position(grid, pickup.destination) }, tense: 'should' }));
+    } else routeClauses.push(...transferClauses(grid, continuation.nextTransfers ?? [], 'next'));
     if (preparedReception) routeClauses.push(...transferClauses(grid, [preparedReception.effect], preparedReception.afterMoves));
     if (continuation.terminalEffect && (continuation.moves.length > 1 || !continuation.nextTransfers?.length)
       && !(preparedReception?.afterMoves === continuation.moves.length && sameTransfer(preparedReception.effect, continuation.terminalEffect))) {
       routeClauses.push(...transferClauses(grid, [continuation.terminalEffect], continuation.moves.length));
     }
   }
-  const why = sentences(selectedBecause, shift, orientation,
+  const why = sentences(selectedBecause, shift,
     ...(trace.length > 1 ? [action('predict', { subject: noun('model'), object: count('transfer', prediction.transfers),
       destination: { preposition: 'after', term: noun('shift', { modifier: 'current' }) } })] : []),
     ...transferClauses(grid, trace),
-    ...(emptied ? [action('be', { subject: noun('carrier', { location: carrierCenter(grid, after) }), state: 'empty', tense: 'should' })] : []),
+    ...(emptied ? [action('be', { subject: noun('train', { location: trainCenter(grid, after) }), state: 'empty', tense: 'should' })] : []),
     ...(preparedReception ? [action('align', { subject: noun('shift', { modifier: 'current' }),
       object: receiverAt(grid, preparedReception.effect),
-      destination: { preposition: 'with', term: noun('transfer', { modifier: 'projected', location: position(grid, preparedReception.effect.arm) }) } })] : []),
+      destination: { preposition: 'with', term: noun('transferArm', { location: position(grid, preparedReception.effect.arm) }) } })] : []),
     ...routeClauses);
   const returnedLoad = trace.length ? sentences(
     ...transferPaths(trace).map(path => check(action('occupy', {
@@ -183,17 +190,18 @@ export function railTransferChoice(facts: RailChoiceFacts, evidence: readonly st
     ...(facts.exposedSites ?? (effect?.exposes ? [effect.source] : [])).map(cell => check(action('be', {
       subject: noun('slot', { location: position(grid, cell) }), state: 'visible',
     }))),
-    ...(emptied ? [check(action('be', { subject: noun('carrier', { location: carrierCenter(grid, after) }), state: 'empty' }))] : []),
-    action('predict', { subject: noun('model'), object: count('transfer', prediction.transfers) }))
+    ...(emptied ? [check(action('be', { subject: noun('train', { location: trainCenter(grid, after) }), state: 'empty' }))] : []))
     : prediction.transfers ? check(action('match', {
       subject: noun('position', { of: noun('load', { plural: true }), plural: true }),
       object: noun('prediction', { of: count('transfer', prediction.transfers) }) }))
-      : check(action('stay', { subject: noun('load', { article: 'each' }), state: 'unchanged',
-        destination: { preposition: 'on', term: noun('carrier', { article: 'its' }) } }));
+      : check(action('keep', { subject: noun('load', { article: 'each' }), object: such('its place'),
+        destination: { preposition: 'on', term: noun('train', { article: 'its' }) } }));
   const firstArm = prediction.transfers > 0 ? prediction.arms[0] : undefined;
-  const expected = sentences(check({ ...(shift as Extract<Clause, { kind: 'action' }>), tense: 'present' }), orientation, returnedLoad,
-    ...(firstArm ? [action('predict', { subject: noun('model'),
-      object: noun('transfer', { article: 'a', location: position(grid, firstArm) }) })] : []));
+  const expected = sentences(orientation,
+    ...(firstArm ? [check(action('transfer', { subject: noun('transferArm', { location: position(grid, firstArm) }),
+      object: noun('load', { article: 'a' }) })),
+      ...(prediction.transfers > 1 ? [action('predict', { subject: noun('model'), object: count('transfer', prediction.transfers) })] : [])] : []),
+    returnedLoad);
   return choiceRationale('rail.' + criterion, why, facts as unknown as Record<string, unknown>, evidence, {
     goal: action('fill', { object: noun('slot', { modifier: 'matching', plural: true }), instrument: noun('load', { plural: true }) }),
     expected,

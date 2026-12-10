@@ -11,6 +11,8 @@ function distinctInk(ink: number, palette: readonly string[], contrast?: boolean
   return b > g && g > r && (b-g)/(b-r) > 0.5 ? 'blue' : name;
 }
 const nouns = {
+  train: 'train', rail: 'rail', railCell: 'rail cell', transferArm: 'transfer arm',
+  rear: 'rear', interior: 'interior', corner: 'corner',
   coordinate: 'coordinate', marker: 'marker', midpoint: 'midpoint', averagePosition: 'average position', quarter: 'quarter',
   cursor: 'cursor', hold: 'hold', threat: 'threat', revision: 'revision', check: 'check',
   relationship: 'relationship', colorReference: 'color reference', rest: 'rest', type: 'type', reuse: 'reuse', batch: 'batch',

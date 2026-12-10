@@ -53,7 +53,7 @@ function cardOrder(scene: CatalogueDisplay, index: number): Clause[] {
 }
 function fitReason(scene: CatalogueDisplay, display: DisplayWitness, index: number): Clause[] {
   const selected = card(scene, index), visible = display.visible.find(item => item.palette === scene.palette)!;
-  const pixels = { ...count('pixel', visible.pixels.length, visible.pixels.length, 'visible'), ink: scene.palette, contrast:true };
+  const pixels = { ...count('pixel', visible.pixels.length, visible.pixels.length, 'visible'), ink: scene.palette, contrast:true as const };
   return [
     action('be', { subject: selected, object: noun('match', { modifier: 'unique' }),
       destination: { preposition: 'for', term: shape(display, scene.palette) } }),

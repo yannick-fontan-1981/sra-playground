@@ -1,3 +1,5 @@
+import { framedFinding } from './choice-framed-rationale.ts';
+import { railFinding } from './choice-rail-return.ts';
 import { selectorFinding, markedCardFinding } from './selector-evidence.ts';
 import type { NativeRows } from '../logos-engine/v6-native-types.ts';
 import type { NativeResolution } from './native-resolution.ts';
@@ -89,6 +91,9 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
     const finding = report ? inRange(facts, receipt, won, boards) && report(facts, before, after)
       : check.family === 'sic_test_prepared_effects' && choice.criterion === 'prepared.recheck_witnessed_preview'
         ? !won && boards && !!choice.facts.selector && selectorFinding(receipt,choice,boards.before,boards.after) as Clause | undefined
+      : check.family === 'sic_follow_visible_rail_transfers' ? boards && railFinding(receipt,choice,won,boards)
+      : check.family === 'sic_framed_reception' || check.family === 'sic_follow_observed_framed_transfer'
+        ? boards && framedFinding(receipt,choice,won,boards)
       : check.family === 'sic_catalogue_comparison' ? !won && (catalogueFinding(receipt, choice)
         ?? (boards && (markedCardFinding(receipt,choice,boards.before,boards.after)
           ?? selectorFinding(receipt,choice,boards.before,boards.after))))
