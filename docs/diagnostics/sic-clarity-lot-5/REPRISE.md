@@ -8,13 +8,13 @@ Branche `codex/sic-clarity-lot-5`, issue de main/PR318 `966661d1a2537918c5bb9be2
 |---|---|---|
 | MOTO, VALV, GLOB | **b60b274e7b1fc3c1fc09e63a52a676ab9ffd6e36**, run48471166084 ; 18 niveaux,193 actions exacts F ;32 tests et typage réussis. |579 champs relus avec reprise contrôlée de b458. MOTO3,9/5, VALV3,0/5, GLOB3,2/5. Corriger la portée grammaticale de6 Check GLOB lors d’un prochain gel.|
 | CASC, DICO, GMAP | **899b8ac5ebb04846ad000d3fe9f085180d71cbe1**, run48471697282 ; CASC6/95 et GMAP6/69 exacts F ;27 tests et typage réussis. |CASC/GMAP en relecture chronologique. DICO proposé pour intégration commune, sans modification active de subset-experiment.|
-| GRAV, KATA, LS20 | **9b27c536429fcab5c009e4978967ba2e03a995c0**, run48473338103 en cours.11 tests propres réussis localement. |Lire l’artefact avant toute relance ; vérifier GRAV/KATA depuis L1. LS20 partagé : dossier de cas/tests, sans raccord actif.|
-| ONDE, REWI, RSWP |Sources préparées ;15 tests propres réussis. Pas de nouveau reçu natif. |Prochain gel ONDE seul. REWI/RSWP restent des propositions communes.|
+| GRAV, KATA, LS20 | **9b27c536429fcab5c009e4978967ba2e03a995c0**, run48473338103 réussi ;12 niveaux/224 actions exactsF,11 tests+typage. Les retours typés étaient absents du reçu (mauvaise clé). Correction transport **efef857a2c3e5262a097c8e59e67a1f1099460f9**, run48474888179 réussi ; artefact à relire. |Relire les retours efef ; la relecture complète9b a détecté des liens causaux propres GRAV/KATA à préciser. LS20 partagé : dossier de cas/tests, sans raccord actif.|
+| ONDE, REWI, RSWP |**02450a0b3317f906996c48ea1f7df912b9d814ac**, run48474123801 réussi ; ONDE6/44 exactF,15 tests+typage. |Correction ONDE à faire : comparaison des layouts sensible à l’ordre des propriétés, qui rejette à tort certaines jauges. Aucun crédit Observed pour ces retours. REWI/RSWP restent des propositions communes.|
 | SS06, SS08, SS09 |12 paires F conservées dans ss-common-cases ;4 contrats de tests proposés. |Intégration commune avec SS07 ; aucune modification active ni hausse de note.|
-| TEQU, TR87, TRCP |Sources propres en préparation ; TEQU/TR87 :11 tests et typage ciblé réussis. TRCP :8 tests ciblés réussis après dernière tournure. |Geler ensemble et rejouer depuis L1.|
+| TEQU, TR87, TRCP |Sources propres dans ce gel ; TEQU/TR87 :11 tests et typage ciblé réussis. TRCP :8 tests ciblés réussis après dernière tournure. |Lire le run déclenché par ce gel, puis relire les reçus depuisL1 avant toute note.|
 | TRIA, VC33, VOIS |VC33/VOIS sources prêtes ;11 tests et typage réussis. TRIA à préparer. |Rejeu après gel de la série et lecture des cas existants.|
 
-**Prochaine action exacte :** récupérer les steps puis l’artefact du run48473338103, vérifier son SHA256 et les deux comparaisons F. Relire les retours GRAV/KATA dans l’ordre. Sauvegarder en parallèle le gel ONDE et les dossiers communs, puis traiter les lacunes propres GMAP A3/A4/A5 repérées lors de la revue899. Le fichier `validation-runs.json` garde l’historique des validations.
+**Prochaine action exacte :** vérifier l’artefact efef857a (run48474888179), puis les reçus TEQU/TR87/TRCP du présent gel. Regrouper les corrections chronologiques CASC/GMAP avec la portée GLOB ; regrouper les corrections GRAV/KATA avec le retour ONDE. Conserver les preuves antérieures liées à leur SHA. Le fichier `validation-runs.json` garde l’historique des validations.
 
 ## Prioritaires — derniers résultats et limites
 

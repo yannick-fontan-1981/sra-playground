@@ -7,7 +7,8 @@ import { navigationPrimitives } from './navigation-primitives.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
 import { sicNeedId } from './need-identity.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
-import { channelChoiceRationale, type ChannelChoiceFacts } from './choice-navigation-rationales.ts';
+import type { ChannelChoiceFacts } from './choice-navigation-rationales.ts';
+import { pairedChannelExplanation, measurePairedChannelsReturn } from './paired-channels-explanation.ts';
 
 export const pairedChannelsId = 'sic_paired_channels';
 export const verifyChannelAccessId = 'sic_verify_channel_access';
@@ -505,9 +506,11 @@ export function channelOpeningChoice(layout: Layout,threads:Thread[],step:Channe
   evidence:readonly string[],recipes:readonly Recipe[]=[],selection?:ChannelChoiceFacts['selection']){
   const thread=threads.find(item=>item.pair===step.pair)!;
   const recipe=step.pair.other?recipes.find(item=>item.result===step.pair.color&&samePigments(item,step.pair.from.color,step.pair.other!.color)):undefined;
-  return channelChoiceRationale({point:step.tile.point,sources:[step.pair.from,...(step.pair.other?[step.pair.other]:[])].map(tile=>({point:tile.point,color:tile.color})),
+  return pairedChannelExplanation({point:step.tile.point,sources:[step.pair.from,...(step.pair.other?[step.pair.other]:[])].map(tile=>({point:tile.point,color:tile.color})),
     outlets:outlets(step.pair).map(tile=>({point:tile.point,color:tile.color})),remaining:closedChannelCells(layout,threads,step,rows)!.length,total:thread.clicks.length,
-    merging:!!step.merging,result:step.pair.color,tested,otherChannels:layout.pairs.length-1,...(recipe?{recipe}:{}),...(selection?{selection}:{})},
+    merging:!!step.merging,result:step.pair.color,tested,otherChannels:layout.pairs.length-1,...(recipe?{recipe}:{}),...(selection?{selection}:{}),
+    selectedBox:step.tile.box,sourceBoxes:[step.pair.from,...(step.pair.other?[step.pair.other]:[])].map(tile=>tile.box),
+    outletBoxes:outlets(step.pair).map(tile=>tile.box),otherOutlets:otherOutlets(layout,step.pair).length},
   [...new Set([...evidence,...(recipe?[recipe.evidence,...(recipe.before?[recipe.before]:[])]:[])])]);
 }
 
@@ -686,9 +689,14 @@ export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
         ...(reached ? { sic_need: { id: proposal.needId, status: 'satisfied' as const } } : {}) };
     },
     record(before, after, action, first, second, proposal, _index, frames = []) {
+      const route = proposal.state.threads.find(thread => thread.pair === proposal.pair
+        || key(thread.pair.from.point) === key(proposal.pair.from.point) && key(thread.pair.to.point) === key(proposal.pair.to.point));
+      const resolutionObservation = route ? measurePairedChannelsReturn({ before, after, first, second, frames,
+        layout: proposal.state.layout, step: proposal, route: route.clicks }) : undefined;
       const completion = after.levels_completed > before.levels_completed
         ? observeChannelCompletion(first, frames, proposal.state.layout, proposal) : undefined;
-      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return completion ?? { events: [] };
+      if (before.level_epoch !== after.level_epoch || before.state !== after.state) return { ...(completion ?? { events: [] }),
+        ...(resolutionObservation ? { resolutionObservation } : {}) };
       const { state, tile } = proposal;
       retainMixture(before, after, action, first, second, state.layout);
       const opened = measureTile(second, ...tile.point, state.layout.pitch).color !== state.layout.closed;
@@ -710,8 +718,8 @@ export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
       const reviewEvidence = observedBranch ? 'The same circuit filled all its outlets and preserved the neighboring circuits.'
         : separated && opened ? observeChannelOpening(first, second, state.layout, proposal, state.threads, after.palette) : undefined;
       const mixProof = reviewEvidence && observeChannelMixtureProof(state.layout, proposal, second, frames);
-      return completion ?? { events: [], ...(reviewEvidence ? { reviewEvidence } : {}),
-        ...(mixProof ? { resolutionAnimation: mixProof } : {}) };
+      return { ...(completion ?? { events: [], ...(reviewEvidence ? { reviewEvidence } : {}),
+        ...(mixProof ? { resolutionAnimation: mixProof } : {}) }), ...(resolutionObservation ? { resolutionObservation } : {}) };
     },
     state: () => ({ memory, recipes, observedEpoch, observedScope, observed }),
     restore(value: NativeRecord) {

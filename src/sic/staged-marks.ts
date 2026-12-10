@@ -1,4 +1,5 @@
-import { stagedMarkRationale, spanChoiceRationale, type StagedMarkFacts } from './choice-structure-rationales.ts';
+import type { StagedMarkFacts } from './choice-structure-rationales.ts';
+import { locatedStagedMarkChoice, locatedSpanChoice, retainStagedMarksReturn, type StagedMarksReturn } from './staged-marks-clarity.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import type { NativeBoardFocus, NativeBox, NativeCommand, NativeExecution, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -87,32 +88,38 @@ function newMarkedLayer(before: Scene, after: Scene) {
 }
 
 function reviewStagedMarkReturn({ choice, scene }: MarksProposal, confirmed: string | null, after: Scene,
-  settled: NativeRows, frames: readonly NativeRows[], palette: readonly string[]) {
+  settled: NativeRows, frames: readonly NativeRows[], palette: readonly string[],
+  retain: (data: Partial<StagedMarksReturn>) => StagedMarksReturn | undefined, remainingSources: number) {
   const source = choice.selectedMark;
   const focus: NativeBoardFocus[] = [
     ...(source ? [{ label: 'Selected source mark', box: source }] : []),
     { label: 'Outline before the command', box: scene.preview },
   ];
   let reviewEvidence: string;
+  let observed: Partial<StagedMarksReturn>;
   if (confirmed === 'new_marked_layer_observed') {
     const layer = newMarkedLayer(scene, after);
     if (!layer) return {};
     const marks = layer.marks.map(mark => ({ box: mark.box, color: colorName(mark.color, palette) }));
     const beneath = source && coversX(layer.box, source) && layer.box[1] > source[3];
     const corresponding = source && marks.find(mark => coversX(mark.box, source) || coversX(source, mark.box));
+    observed = { kind: 'marked-layer', afterBox: layer.box, layer, beneathSource: !!beneath, remainingSources };
     const markedLayer = beneath ? `The new layer below the source mark at ${markPosition(source!)}` : 'The new layer';
     reviewEvidence = `${markedLayer} carries ${marks.map(mark => `a ${mark.color} mark at ${markPosition(mark.box)}`).join(' and ')}.`;
     focus.push({ label: 'New marked layer', box: layer.box },
       ...((corresponding ?? marks[0]) ? [{ label: 'Mark visible in the new layer', box: (corresponding ?? marks[0])!.box }] : []));
   } else if (confirmed === 'preview_alignment_observed') {
+    observed = { kind: 'alignment', afterBox: after.preview };
     reviewEvidence = 'The outline moved to cover the selected mark horizontally.';
     for (const box of choice.otherMarks ?? []) focus.push({ label: 'Other missing source mark', box });
     focus.push({ label: 'Outline after alignment', box: after.preview });
   } else if (confirmed === 'preview_narrowed_and_marks_preserved') {
-    return { reviewEvidence: 'The outline narrowed and the combined marks stayed visible in their layer.' };
+    return { reviewEvidence: 'The outline narrowed and the combined marks stayed visible in their layer.',
+      resolutionObservation: retain({ kind: 'narrowing', afterBox: after.preview, marksPreserved: true,
+        width: { before: width(scene.preview), after: width(after.preview), unit: 'pixel' } }) };
   } else return {};
   const resolutionAnimation = observedTrackedRegions(frames, settled, focus);
-  return { reviewEvidence, ...(resolutionAnimation ? { resolutionAnimation } : {}) };
+  return { reviewEvidence, resolutionObservation: retain(observed), ...(resolutionAnimation ? { resolutionAnimation } : {}) };
 }
 
 export function chooseStagedMarkStep({ preview, layers }: Scene, local: Pick<State, 'model' | 'resizeRef' | 'rejected'>): Choice | null {
@@ -257,8 +264,8 @@ async function spanProposal(
   return { status: 'proposed', kind: verifyCombinedMarksId, span, pose, step, needId: need.id, actions: [action],
     binding: { observation_ref: ref, level_epoch: observation.level_epoch },
     steps: [{ action, expected_after: target, ...(witness ? { point_binding: witness } : {}), resolutionExplanation: { why, expected, evidence,
-      choice: spanChoiceRationale({ kind: step.kind, width: pose.w, targetWidth: step.beam.w, x: pose.x, targetX: step.beam.x,
-        refused: span.refused, click: !!step.point, sharesLoad: !!sharesLoad, bearings: load?.bearings, load, target: step.beam, plan: span.plan, alignmentRef: alignment }, evidence),
+      choice: locatedSpanChoice({ kind: step.kind, width: pose.w, targetWidth: step.beam.w, x: pose.x, targetX: step.beam.x,
+        refused: span.refused, click: !!step.point, sharesLoad: !!sharesLoad, bearings: load?.bearings, load, target: step.beam, plan: span.plan, alignmentRef: alignment }, evidence, target, contacts.map(contact => contact.box)),
       ...(alternatives.length ? { alternatives } : {}),
       ...(primaryEvidence ? { primaryEvidence } : {}), ...(focus.length ? { boardFocus: focus } : {}),
     } }],
@@ -335,7 +342,8 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
         steps: [{ action, expected_after: choice.target, ...(witness ? { point_binding: witness } : {}),
           resolutionExplanation: { why: choice.why, expected: choice.expected, evidence,
-            ...(choice.choiceFacts ? { choice: stagedMarkRationale(choice.choiceFacts, evidence) } : {}),
+            ...(choice.choiceFacts ? { choice: locatedStagedMarkChoice(choice.choiceFacts, evidence, choice.selectedMark,
+              choice.selectedMark ? rows[choice.selectedMark[1]]?.[choice.selectedMark[0]] : undefined) } : {}),
             ...(choice.alternatives ? { alternatives: choice.alternatives } : {}),
           } }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
@@ -362,6 +370,14 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
       return { matched: !!reason, seal_prefix: true, reason: reason ?? 'stage_effect_not_confirmed' };
     },
     record(before, after, _action, first, second, proposal, _index, frames) {
+      const sourceBox = !isSpan(proposal) ? proposal.choice.selectedMark : undefined;
+      const sourceColor = sourceBox ? first[sourceBox[1]]?.[sourceBox[0]] : undefined;
+      const retain = (data: Partial<StagedMarksReturn>) => retainStagedMarksReturn({
+        kind: 'completion-unobserved', beforeBox: isSpan(proposal) ? proposal.pose.box : proposal.scene.preview,
+        afterBox: null, source: sourceBox && sourceColor !== undefined ? { box: sourceBox, color: sourceColor } : null,
+        layer: null, beneathSource: false, remainingSources: null, marksPreserved: false, width: null,
+        stock: null, stocksUnchanged: false, completion: null, ...data,
+      }, before.observation_ref, after.observation_ref);
       if (isSpan(proposal)) {
         if (learned && after.levels_completed > before.levels_completed) {
           learned = { ...learned, completed: after.levels_completed, confirmedSpan: true,
@@ -388,7 +404,9 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
           if (confirmed && after.levels_completed === before.levels_completed) {
             if (step.kind === 'place') {
               const animation = observedTrackedRegions(frames ?? [], second, focus);
-              return { events: [], reviewEvidence: placement(second), ...(animation ? { resolutionAnimation: animation } : {}) };
+              return { events: [], reviewEvidence: placement(second), resolutionObservation: retain({ kind: 'span-placement', afterBox: location,
+                stock: stock ? { width: step.beam.w, before: spanStock(first, stock), after: spanStock(second, stock) } : null }),
+                ...(animation ? { resolutionAnimation: animation } : {}) };
             }
             if (nextPose) {
               const effect = step.kind === 'resize'
@@ -397,7 +415,10 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
               const animation = observedTrackedRegions(frames ?? [], second, [
                 { label: 'Outline before the edit', box: pose.box }, { label: 'Outline after the edit', box: nextPose.box },
               ]);
-              return { events: [], reviewEvidence: `${effect} Stock stayed the same.`, ...(animation ? { resolutionAnimation: animation } : {}) };
+              return { events: [], reviewEvidence: `${effect} Stock stayed the same.`, resolutionObservation: retain({ kind: 'span-edit', afterBox: nextPose.box,
+                width: { before: pose.w, after: nextPose.w, unit: 'cell' },
+                stocksUnchanged: layout.slots.every(slot => spanStock(first, slot) === spanStock(second, slot)) }),
+                ...(animation ? { resolutionAnimation: animation } : {}) };
             }
           }
         }
@@ -408,9 +429,12 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
             bases.every(([l, t, r]) => first[t]!.slice(l, r + 1).every((ink, index) => frame[t]?.[l + index] === ink))
             && observedSpanPlacement(layout, step.beam, first, frame));
           if (witness?.frameIndex != null) return { events: [], reviewEvidence: placement(frames[witness.frameIndex]!),
-            resolutionCompletion: { ...witness, focus } };
+            resolutionCompletion: { ...witness, focus }, resolutionObservation: retain({ kind: 'span-placement', afterBox: location,
+              stock: stock ? { width: step.beam.w, before: spanStock(first, stock), after: spanStock(frames[witness.frameIndex]!, stock) } : null,
+              completion: { level: before.levels_completed + 1, frameIndex: witness.frameIndex } }) };
         }
-        return { events: [] };
+        return { events: [], ...(after.levels_completed > before.levels_completed ? { resolutionObservation: retain({
+          kind: 'completion-unobserved', completion: { level: before.levels_completed + 1, frameIndex: null } }) } : {}) };
       }
       const { local, choice, scene } = proposal;
       if (after.levels_completed > before.levels_completed) {
@@ -426,9 +450,17 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
               return !!returned?.layers.some(layer => coversX(layer.box, reference.mark)
                 && containsSignatures(layer, signatures) && !scene.layers.some(previous => same(previous.box, layer.box)));
             });
-            if (witness) return { events: [], resolutionCompletion: witness,
-              reviewEvidence: 'The winning animation shows a new layer aligned with the reference mark and carrying all the combined marks.' };
+            if (witness?.frameIndex != null) {
+              const returned = readStagedMarks(geometricComponents(frames[witness.frameIndex]!), local.model);
+              const layer = returned?.layers.find(layer => coversX(layer.box, reference.mark) && containsSignatures(layer, signatures)
+                && !scene.layers.some(previous => same(previous.box, layer.box)));
+              return { events: [], resolutionCompletion: witness,
+                resolutionObservation: layer ? retain({ kind: 'marked-layer', afterBox: layer.box, layer,
+                  completion: { level: before.levels_completed + 1, frameIndex: witness.frameIndex } }) : undefined,
+                reviewEvidence: 'The winning animation shows a new layer aligned with the reference mark and carrying all the combined marks.' };
+            }
             return { events: [], resolutionCompletion: { frameIndex: null, bounds },
+              resolutionObservation: retain({ kind: 'completion-unobserved', completion: { level: before.levels_completed + 1, frameIndex: null } }),
               reviewEvidence: 'Before the final input, one layer held all the combined marks and the outline spanned the reference.' };
           }
         }
@@ -441,7 +473,9 @@ export function createSicVerifyCombinedMarks(): NativeFamily<Proposal> {
         ...measureMarkEffects(proposal, first, second, after.observation_ref, confirmed),
         resizeRef: choice.input === 'ACTION2' && confirmed ? after.observation_ref : local.resizeRef,
         rejected: confirmed ? local.rejected : [...local.rejected, scene.preview.join(',')] };
-      return { events: [], ...(returned ? reviewStagedMarkReturn(proposal, confirmed, returned, second, frames ?? [], after.palette ?? []) : {}) };
+      return { events: [], ...(returned ? reviewStagedMarkReturn(proposal, confirmed, returned, second, frames ?? [], after.palette ?? [], retain,
+        local.model.donors.filter(donor => !returned.layers.some(layer => coversX(layer.box, donor.mark)
+          && layer.box[1] > donor.box[3] && layer.marks.length === 1)).length) : {}) };
     },
     state: () => ({ state, learned, planning }),
     restore(value: NativeRecord) {

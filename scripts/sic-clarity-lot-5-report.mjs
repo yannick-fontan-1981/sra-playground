@@ -14,6 +14,9 @@ import { readChartRouteReturn, composeChartRouteReturn } from '../src/sic/chart-
 import { readMatchingEdgesReturn, composeMatchingEdgesReturn } from '../src/sic/settle-matching-edges-clarity.ts';
 import { readPreviewPlacementReturn, composePreviewPlacementReturn } from '../src/sic/preview-placement-clarity.ts';
 import { readPeriodicProfileReturn, composePeriodicProfileReturn } from '../src/sic/periodic-profile-explanation.ts';
+import { readStagedMarksReturn, composeStagedMarksReturn } from '../src/sic/staged-marks-clarity.ts';
+import { readGlyphReturn, composeGlyphReturn } from '../src/sic/glyph-editing-clarity.ts';
+import { readPairedChannelsReturn, composePairedChannelsReturn } from '../src/sic/paired-channels-explanation.ts';
 
 const path = process.argv[2];
 assert.ok(path, 'Expected chronological result JSONL');
@@ -71,7 +74,8 @@ for await (const line of createInterface({ input: createReadStream(path + '.audi
     [readFieldIsolationReturn, composeFieldIsolationReturn], [readProgramOriginReturn, composeProgramOriginReturn],
     [readCascadeReturn, composeCascadeReturn], [readChartRouteReturn, composeChartRouteReturn],
     [readMatchingEdgesReturn, composeMatchingEdgesReturn], [readPreviewPlacementReturn, composePreviewPlacementReturn],
-    [readPeriodicProfileReturn, composePeriodicProfileReturn]];
+    [readPeriodicProfileReturn, composePeriodicProfileReturn], [readStagedMarksReturn, composeStagedMarksReturn],
+    [readGlyphReturn, composeGlyphReturn], [readPairedChannelsReturn, composePairedChannelsReturn]];
   for (const [read, compose] of returnReaders) {
     const data = read(returned, beforeRef, afterRef);
     if (data) { candidateReturn = renderSentence(compose(data), palette); candidateSchema = data.schema; break; }
@@ -111,7 +115,7 @@ for (const row of pairs) {
 }
 writeFileSync(path + '.return-coverage.json', JSON.stringify({ sourceSha: process.env.GITHUB_SHA, families: returnCoverage }, null, 2) + '\n');
 assert.ok(comparisons.every(row => row.verified), 'Native trajectory or source verification failed; preserve artifacts before further editing');
-for (const game of ['MOTO', 'VALV', 'GLOB', 'CASC', 'GMAP', 'GRAV', 'KATA', 'ONDE']) {
+for (const game of ['MOTO', 'VALV', 'GLOB', 'CASC', 'GMAP', 'GRAV', 'KATA', 'ONDE', 'TEQU', 'TR87', 'TRCP']) {
   if (runs.some(run => run.code === game)) assert.ok(pairs.some(row => row.game === game && (row.proposedObserved || row.deferredObserved)),
     game + ': no typed family return reached the native audit; do not qualify the new Observed');
 }
