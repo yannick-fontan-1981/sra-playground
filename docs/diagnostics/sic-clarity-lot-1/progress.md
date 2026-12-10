@@ -1,0 +1,28 @@
+# SIC clarity — lot 1 — point de reprise
+
+## État sauvegardé
+
+- Branche : `codex/sic-clarity-lot-1`.
+- Base vérifiée : `main` `966661d1a2537918c5bb9be20f980efafdabd2ef`, PR #318 intégrée.
+- Périmètre : KLOT, GORI, REGN en priorité ; puis CD82, DC22, ETAG, EVAS, FITE, FUIT, G50T, GIGO, HOLE, ISOS, KEYD, SB26, SP80, SS03, SS04, SWCH, THER, TU93.
+- Dernière preuve native des trois priorités relue : F `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, run `48395000648`. Les reçus indiquent KLOT 100 actions / 100 Why absents, GORI 46 / 32, REGN 132 / 2 ; total 134. Ce ne sont pas des mesures sur la branche de lot.
+- Aucun rejeu du lot, aucune nouvelle admission et aucune nouvelle note à ce point. Les notes historiques restent liées à leur source et à leur périmètre par échantillons.
+- Le runtime local est passé hors ligne pendant la préparation, avant les modifications. Les acquisitions et sauvegardes continuent par GitHub. Les contrôles natifs doivent être exécutés sur un SHA propre avant tout verdict de correction.
+
+## Premiers défauts reliés à leur producteur
+
+- KLOT : `src/sic/move-masked-pieces.ts` possède le choix, les positions prédites et la route complète, mais n'attache pas de `choiceRationale`. Le texte hérité explique parfois que le geste dégage la suite sans identifier la pièce ou l'espace qui sera réutilisé. Composer les phrases depuis ces faits, avant la commande ; conserver le texte hérité pour comparaison.
+- GORI : `src/sic/animation-contact.ts` possède jauge, cible, visée, obstacles et portails évités, mais n'attache pas les Why/Check correspondants. Nouveau producteur propre à cette famille en préparation.
+- REGN : A45 L4 expose un score brut au lieu du contact préparé ; A132 L6 compare deux nombres d'essais sans nommer les commandes. Les deux Why absents sont A83/A84 L5 (`sic_recheck_directional_controls`). Ces points touchent des producteurs communs : consigner les cas et tests pour l'intégration commune.
+
+## Discipline de validation
+
+Chaque Why, Check et Observed est comparé séparément à l'anglais hérité de la même action. Le blanc nécessite un texte exact relu, plus clair, fidèle, relié à des faits retenus avant le choix et aux retours réellement observés. Aucun blanc n'est accordé par réussite du jeu, identité de forme AST ou propagation entre champs.
+
+Après une modification de producteur : figer le SHA, lancer depuis L1 avec un seul worker, garder les jeux en série, comparer les préfixes de commandes/retours et les limites aux reçus F. Les journaux complets restent en artefacts. Les changements de grammaire/rendu/producteurs communs sont des demandes d'intégration documentées.
+
+## Prochaine action exacte
+
+Achever les deux producteurs locaux KLOT/GORI et leurs tests, sauvegarder les sources sur cette branche, puis lancer les trois rejeux ciblés KLOT,GORI,REGN sur le SHA figé. Extraire les trois champs de chaque action, relire chaque niveau dans l'ordre, enregistrer les refus autant que les admissions et ouvrir les actions de préparation dans le viewer du lot. Ensuite seulement poursuivre la petite série CD82, DC22, ETAG.
+
+Main, la campagne complète et le Site attendent le rapprochement des cinq lots.
