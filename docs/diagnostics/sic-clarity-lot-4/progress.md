@@ -1,5 +1,18 @@
 # SIC clarté — lot 4
 
+## Point de reprise — rejeu prioritaire vérifié
+
+- Source native propre : `6148e78ed7574c5b6a00d4ff17d9d289f8783249`.
+- Run [48466933820](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48466933820), job `148881220470` : typecheck, neuf fichiers de tests ciblés et trois rejeux depuis L1 réussis.
+- GRIL : 6/6 niveaux, 74 actions ; GARE : 6/6, 56 ; PIPE : 6/6, 84. Les 18 préfixes de niveau, traces publiques complètes et budgets correspondent à F.
+- La comparaison brute `effects` diffère sur GARE (25 lignes) et PIPE (43). Vérification complète des tuples : seul l'indice 9, `explanation.evidence.length`, change. Commandes, pixels modifiés, cadres, transitions, stratégies, familles et situations sont identiques. Les nouvelles preuves de continuation/rotation expliquent les références supplémentaires. Voir `priority-effect-comparison.json`.
+- Artefact ZIP `16363896596` : 21 290 602 octets, SHA256 `7a1673aa43a13120bd3f2f63927e18700c33d379a3cf81e7b6fa2433e566d52a`, téléchargement vérifié. Il contient les reçus, journaux, 214 comparaisons complètes avec plateaux, 77 images ciblées et résultats des tests.
+- Présence composée : GRIL 74 Why/74 Check ; GARE 40/40 ; PIPE 83/83. Ainsi 111 des 128 raisons manquantes de F sont maintenant produites. Les 17 restantes relèvent de producteurs communs (GARE A1–A16, PIPE L3 A13). Présence ne signifie ni admission, ni qualité humaine.
+- Aucun nouveau champ admis automatiquement ; les notes ne sont pas encore mises à jour. La revue ordonnée des trois canaux et les demandes d'intégration commune sont en cours.
+- GRIL L6 A40, image effectivement lue : le contour blanc sélectionne le carré bleu du bandeau supérieur ; les cartes du bas deviennent bleues. Les mots «piece» et «arrival» ne donnent pas ce rôle au lecteur. `preview.peers=[]` : le Check actuel n'affirme aucun pair fixe. Le défaut concerne aussi A41/A42 et doit être traité dans le producteur commun préparé. Ne pas répéter le diagnostic historique de pairs omis comme s'il décrivait cette preuve.
+- Prochaine action exacte : achever les trois revues intégrales, sauvegarder les jugements séparés et les défauts restants, puis lire la série AS66–CN04–CRAF dans les reçus F déjà disponibles avant tout nouveau rejeu.
+- Run préparatoire `48466486624`, source `b4fda2d2` : tests ciblés réussis mais typecheck refusé (nom hors lexique GRIL). Aucun jeu rejoué sur cette source. La correction utilise le nom existant `view` ; elle est validée sur la source native ci-dessus.
+
 ## Série prioritaire en cours — 10 décembre 2026
 - Dernier checkpoint de producteurs : `318ba8da720b2afec7bdef2ad486280f2f27fc71`. Les corrections complémentaires de preuve et le producteur catalogue sont sauvegardés avec cette demande de rejeu.
 - Producteurs : catalogue GRIL, transferts ferroviaires GARE et rotation PIPE. Le choix des commandes est conservé ; la preuve de continuation GARE et la preuve discriminante PIPE sont retenues explicitement.
