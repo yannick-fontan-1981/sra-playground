@@ -1,6 +1,6 @@
 # SIC — lot 2 : reprise vérifiable
 
-Branche `codex/sic-clarity-lot-2` · base PR #318 `966661d1a2537918c5bb9be20f980efafdabd2ef` · parent publié `f6bc4eccaa781d4b71637197d700b81f3f3aeef7`. [Historique](HISTORIQUE.md) · [Index des 22 dossiers](review-index.json).
+Branche `codex/sic-clarity-lot-2` · base PR #318 `966661d1a2537918c5bb9be20f980efafdabd2ef` · source de la série 12 `65c45cd3bc8b6a6478d74b39f79c4425c78a0988`. [Historique](HISTORIQUE.md) · [Index des 22 dossiers](review-index.json).
 
 ## Sources relues avant la série 12
 
@@ -14,8 +14,12 @@ Les 22 jeux ont un reçu depuis L1 et une revue sur source identifiée : 143 niv
 
 - [SK48](sk48-corrections-a738.md) : différencier l’effet réellement mesuré, le prochain contact, l’ordre des guides et la limite découverte quand la pointe rentre seule. Vérifier A12→13, A43, A124, A255 et A261→262.
 - [SNAR](snar-motion-evidence-fix.md) : garder la date du déplacement malgré les retours immobiles. A123 distingue le passage écarté (ligne 7, colonne 14) du détour (ligne 8, colonne 13). Vérifier aussi A8/A10/A12/A16 et A149/A158–159. À A140, le Check du dernier pas vise le passage actuel, pas des cases suivantes inexistantes. A105 reste en réserve : aucune ancienne cible d’attente retenue.
-- [RE86](re86-progress-and-exclusion-correction.md) : citer le filtre qui a réellement écarté la commande opposée à A33 et quantifier le rapprochement à A155, sans prêter au plan une règle gloutonne. Les détours de forme tels qu’A411 restent à qualifier.
+- [RE86](re86-progress-and-exclusion-correction.md) : citer le filtre qui a réellement écarté la commande opposée à A33 et dire que la distance diminue à A155 (27→24 calculé dans le dossier), sans prêter au plan une règle gloutonne. Les détours de forme tels qu’A411 restent à qualifier.
 
 ## Prochaine action exacte
 
-Sur le SHA du dernier changement de [replay-request.json](replay-request.json), relever le run de la série 12 **SK48 → SNAR → RE86**. Vérifier le typage, les tests puis les 22 préfixes F et 1 072 actions en partant de L1. Vérifier le SHA-256 du ZIP ; comparer ses review-rows et journaux aux trois sources ci-dessus. Aucun résultat de la série 12 n’est encore crédité. Les notes et avis précédents restent attachés à leurs reçus. 
+[Run 48503388745](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48503388745), job 149003055093 : typage et tests ciblés réussis. Récupérer l’artefact de la série 12 **SK48 → SNAR → RE86**. Vérifier les 22 préfixes F et 1 072 actions en partant de L1. Vérifier le SHA-256 du ZIP ; comparer ses review-rows et journaux aux trois sources ci-dessus. Aucun résultat de la série 12 n’est encore crédité. Les notes et avis précédents restent attachés à leurs reçus. 
+
+## Contrôles et remise commune
+
+[Navigation](PLAYGROUND.md) : 300 actions globales et locales recalculées sur les 22 jeux ; les trois dernières revues restent antérieures à la série 12. [Périmètre des modifications](source-boundary.json) : 31 objets Git inchangés, dont les registres, le rendu et les fichiers publics. [Intégration commune](common-integration.md) : 16 groupes de cas et 14 contre-épreuves SS07. SK48 A96 et A97 ont les mêmes pixels et la même commande mais pas le même acteur ni la même cible. Aucun rapprochement sur main ni déploiement.

@@ -296,3 +296,15 @@ Les textes exacts, faits, hashes, offsets et contre-épreuves figurent dans [ss0
 - **load_before_release_and_prior_support_scope** — A25, A55, A179, A180, A204, A249, A272, A314, A430, A445, A451, A496, A497, A498. A498 : contrôle tenu avant, relâché après, trois emplacements chargés [8,5],[9,5],[10,5] ; demander si les appuis persistent. A497 est seulement une sélection. Un témoin ancien doit être présenté comme tel, avec son niveau et sa portée, sans conclure à la présence actuelle.
 - **composed_check_coverage** — A5, A7, A22, A25, A28, A216, A329, A367, A368, A416, A431, A445, A498. Étendre dans l’intégration commune avec des contrats propres aux essais inconnus et aux actions de sélection ; ne pas projeter automatiquement la garde de route sur une expérience inconnue. Tester chaque critère et chaque champ séparément.
 - **observed_identity_and_completion_geometry** — A1, A2, A3, A4, A7, A22, A54, A113, A141, A214, A283, A328, A347, A415, A417, A498, A549. Composer chaque alternative indépendamment, sans concaténation. Préserver le retour au point de départ A2, la marque sans déplacement A3, l’objet immobile A7, les positions réciproques A417 et l’occupation conjointe dans un unique frame gagnant aux huit fins.
+
+
+## common-sk48-transfer-and-reentry
+
+SK48, L4 A92–98 (locales 1–7), source `a7382ae96a4e05159326c5b18dd4a37d1b59ea7c`. [Comparaisons et preuves](sk48-field-review-a738-L4.json) · [Synthèse](sk48-review-a738.md).
+
+A92 reuses Up without saying which observed effect was carried forward. An empty preview.peers list does not prove that neighbours stay fixed. A93–97 repeat the earlier-level, one-move rationale without locating the subject tested; A98 resumes the contact plan without the deciding link.
+
+- A92: require the earlier Up witness and its original scope; preview.peers=[] forbids a claim of preserved neighbours. Qualify the measurable landing independently from Why.
+- A93–97: one preparation per actor, explicit destination and immediate test. An absent Check remains pending.
+- A96→97: same pixels and Right, distinct actor, marker and contactBoxes. Do not merge choices, copy explanations or use the following return as prior evidence.
+- A98: cite the observation or limitation that actually restored the local model. Without a retained transition fact, leave the handover unqualified.

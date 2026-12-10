@@ -1,6 +1,6 @@
 {
   "schema": "sic.lot2.playground-actions.v1",
-  "preparedFromHead": "613e24d6e7282022f69b0029a8352297a895907f",
+  "preparedFromHead": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
   "numbering": "Action number is global to the continuous L1 session; localAction is only a cross-check within its level.",
   "uiSourceFiles": [
     "src/main.ts",
@@ -250,7 +250,7 @@
           "localAction": 47
         }
       ],
-      "purpose": "Parcourir les ancres de préparation, déplacement et changement de rôle, puis la dernière action. Comparer les attentes à la même projection native ; le détail de chaque différence se trouve dans le delta 127→98."
+      "purpose": "A225→226 : après Espace, le marqueur est en (41, 41) au lieu de (23, 23). Le déplacement vers la gauche vise donc (38, 41). Le retour générique perd la pièce concernée."
     },
     {
       "game": "BP35",
@@ -342,6 +342,11 @@
           "localAction": 8
         },
         {
+          "sequence": 39,
+          "level": 5,
+          "localAction": 7
+        },
+        {
           "sequence": 41,
           "level": 6,
           "localAction": 1
@@ -352,7 +357,7 @@
           "localAction": 8
         }
       ],
-      "purpose": "Entrées et fins L1/L3/L6 : distinguer le choix de la relation, le contrôle attendu et la relation réellement observée. Les Observed génériques restent à rapprocher avec leur preuve physique."
+      "purpose": "A39 : le motif rouge–jaune–rouge rompt la continuité. Deux règles compatibles désignent le repère orange (57, 53). Vérifier le septième repère, sans prétendre voir la séquence suivante."
     },
     {
       "game": "CGWL",
@@ -536,7 +541,7 @@
           "localAction": 9
         }
       ],
-      "purpose": "A42 et A44 : décision, attente et fin du niveau ; A66 : fin du parcours. Comparer le delta ciblé aux champs inchangés du dossier c410."
+      "purpose": "A44 : trois coups gagnent. La recherche depuis le centre examine la colonne 3 avant 2 et 6. Chercher la diagonale jaune dans l’animation ; « SIC completed level 3 » ne la décrit pas."
     },
     {
       "game": "CWSE",
@@ -882,6 +887,11 @@
           "localAction": 21
         },
         {
+          "sequence": 163,
+          "level": 4,
+          "localAction": 29
+        },
+        {
           "sequence": 164,
           "level": 4,
           "localAction": 30
@@ -895,6 +905,26 @@
           "sequence": 180,
           "level": 4,
           "localAction": 46
+        },
+        {
+          "sequence": 191,
+          "level": 5,
+          "localAction": 5
+        },
+        {
+          "sequence": 192,
+          "level": 5,
+          "localAction": 6
+        },
+        {
+          "sequence": 201,
+          "level": 5,
+          "localAction": 15
+        },
+        {
+          "sequence": 215,
+          "level": 5,
+          "localAction": 29
         },
         {
           "sequence": 263,
@@ -922,6 +952,11 @@
           "localAction": 1
         },
         {
+          "sequence": 411,
+          "level": 8,
+          "localAction": 5
+        },
+        {
           "sequence": 419,
           "level": 8,
           "localAction": 13
@@ -942,6 +977,11 @@
           "localAction": 84
         },
         {
+          "sequence": 494,
+          "level": 8,
+          "localAction": 88
+        },
+        {
           "sequence": 560,
           "level": 8,
           "localAction": 154
@@ -952,7 +992,7 @@
           "localAction": 155
         }
       ],
-      "purpose": "A5–8 : acquisition des commandes puis sélection. A33 : raison d’exclusion de Left encore ouverte. A51/A164 : changer de pièce parce que son placement est achevé. A143→154 : approche puis contact de couleur. A266/A288 : changements de forme. A387 : projection hors champ. A419→420 : couleur prévue réfutée puis révision ; A561 : preuve de fin."
+      "purpose": "A5 : ultime commande non mesurée. A33 : pourquoi tester Right plutôt que Left ? A155→163 et A201 : distinguer rapprochement et arrivée. A266 et A411 : comparer un redimensionnement utile et un détour qui reste à expliquer. A419→420 : couleur reçue différente puis révision. A560→561 : dernier mouvement puis couverture."
     },
     {
       "game": "RECR",
@@ -1291,6 +1331,11 @@
           "localAction": 1
         },
         {
+          "sequence": 159,
+          "level": 6,
+          "localAction": 2
+        },
+        {
           "sequence": 161,
           "level": 6,
           "localAction": 4
@@ -1306,6 +1351,16 @@
           "localAction": 29
         },
         {
+          "sequence": 261,
+          "level": 7,
+          "localAction": 35
+        },
+        {
+          "sequence": 262,
+          "level": 7,
+          "localAction": 36
+        },
+        {
           "sequence": 306,
           "level": 7,
           "localAction": 80
@@ -1316,16 +1371,41 @@
           "localAction": 1
         },
         {
+          "sequence": 311,
+          "level": 8,
+          "localAction": 5
+        },
+        {
+          "sequence": 312,
+          "level": 8,
+          "localAction": 6
+        },
+        {
+          "sequence": 313,
+          "level": 8,
+          "localAction": 7
+        },
+        {
+          "sequence": 322,
+          "level": 8,
+          "localAction": 16
+        },
+        {
           "sequence": 348,
           "level": 8,
           "localAction": 42
         }
       ],
-      "purpose": "A11–13 : base actuelle et chaîne déplacée. A43 : parcours réel, contact futur et simulation sans commande ont trois horizons distincts. A92–98 : transfert d’un témoin puis deux tests terminaux différents. A124 : guides récepteurs sans ordre de référence. A157/A307/A348 : interchangeabilité, deux supports et deux références."
+      "purpose": "A12→13 : les trois pièces se déplacent ensemble. A43 : distinguer geste, futur contact et simulation sans commande. A92–98 : témoins d’autres niveaux, deux essais différents. A124 : guides de réception. A255 : support mobile, pièce fixe. A261→262 : la pointe rentre sans les cubes. A307 et A348 : deux supports, puis deux ordres."
     },
     {
       "game": "SNAR",
       "actions": [
+        {
+          "sequence": 6,
+          "level": 1,
+          "localAction": 6
+        },
         {
           "sequence": 8,
           "level": 1,
@@ -1347,6 +1427,16 @@
           "localAction": 11
         },
         {
+          "sequence": 12,
+          "level": 1,
+          "localAction": 12
+        },
+        {
+          "sequence": 16,
+          "level": 1,
+          "localAction": 16
+        },
+        {
           "sequence": 33,
           "level": 2,
           "localAction": 17
@@ -1360,6 +1450,11 @@
           "sequence": 104,
           "level": 5,
           "localAction": 5
+        },
+        {
+          "sequence": 105,
+          "level": 5,
+          "localAction": 6
         },
         {
           "sequence": 110,
@@ -1382,6 +1477,11 @@
           "localAction": 5
         },
         {
+          "sequence": 140,
+          "level": 6,
+          "localAction": 6
+        },
+        {
           "sequence": 142,
           "level": 6,
           "localAction": 8
@@ -1390,6 +1490,11 @@
           "sequence": 144,
           "level": 6,
           "localAction": 10
+        },
+        {
+          "sequence": 149,
+          "level": 6,
+          "localAction": 15
         },
         {
           "sequence": 158,
@@ -1412,7 +1517,7 @@
           "localAction": 29
         }
       ],
-      "purpose": "A8–11 : mouvement antérieur réellement observé, attente puis franchissement ; vérifier que la référence n’est pas remplacée par un retour immobile. A33–34 : refus puis détour. A104/A123/A158 : occupation observée ou danger prévu. A142 : segment suivant réel, puis A163 : fin."
+      "purpose": "A8–11 : dater le déplacement antérieur malgré les retours immobiles. A33→34 : refus puis détour. A104→105 : changement de route dont la cause précise reste ouverte. A123, A149 et A158–159 : passage écarté ou danger prévu. A140 : vérifier le passage actuel. A163 : arrivée."
     },
     {
       "game": "SS07",

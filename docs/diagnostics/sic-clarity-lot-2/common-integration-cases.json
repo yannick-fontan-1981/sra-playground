@@ -2,7 +2,7 @@
   "schema": "sic.clarity-lot-2-common-integration-cases.v1",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "branch": "codex/sic-clarity-lot-2",
-  "preparedFromHead": "613e24d6e7282022f69b0029a8352297a895907f",
+  "preparedFromHead": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
   "status": "handoff_cases_unapplied",
   "boundarySource": "producer-boundary.json",
   "boundaryScope": "106 available F receipts; absence outside that sample is not a proof of general exclusivity.",
@@ -468,6 +468,34 @@
         "Grammar tests must preserve subject, modality, location and relation; a grammatical string alone does not admit the case.",
         "A cross name cannot replace independent horizontal/vertical endpoints.",
         "Agreement and difference use correct complements, with singular/plural counterexamples."
+      ]
+    },
+    {
+      "id": "common-sk48-transfer-and-reentry",
+      "games": [
+        "SK48"
+      ],
+      "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+      "actions": [
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98
+      ],
+      "producer": "sic_learn_transport_access / sic_test_prepared_effects / transition back to ordered contact",
+      "issue": "A92 reuses Up without saying which observed effect was carried forward. An empty preview.peers list does not prove that neighbours stay fixed. A93–97 repeat the earlier-level, one-move rationale without locating the subject tested; A98 resumes the contact plan without the deciding link.",
+      "evidenceFiles": [
+        "sk48-review-a738.md",
+        "sk48-field-review-a738-L4.json"
+      ],
+      "tests": [
+        "A92: require the earlier Up witness and its original scope; preview.peers=[] forbids a claim of preserved neighbours. Qualify the measurable landing independently from Why.",
+        "A93–97: one preparation per actor, explicit destination and immediate test. An absent Check remains pending.",
+        "A96→97: same pixels and Right, distinct actor, marker and contactBoxes. Do not merge choices, copy explanations or use the following return as prior evidence.",
+        "A98: cite the observation or limitation that actually restored the local model. Without a retained transition fact, leave the handover unqualified."
       ]
     }
   ],
