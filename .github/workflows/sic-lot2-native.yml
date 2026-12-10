@@ -68,7 +68,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           P=/tmp/comparison
-          mkdir -p "$P"
+          mkdir -p "$P/v382"
           ln -s "$SIC_LOT2_OUTPUT" "$P/fresh"
           jq --argjson batch "$BATCH" --arg source "$GITHUB_SHA" '{archives:[{games:$batch.games,source:$source}], examine:.}' "$C/probes.json" > "$P/plan.json"
           node "$C/plan.mjs" "$P/plan.json" | jq '.archives |= map(select(.artifact))' > "$P/history.json"

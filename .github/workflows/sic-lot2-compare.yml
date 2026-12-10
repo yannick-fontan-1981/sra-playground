@@ -26,7 +26,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          mkdir -p "$P"
+          mkdir -p "$P/v382"
           node "$C/plan.mjs" "$C/receipts.json" > "$P/all.json"
           python "$C/../campaign-2/acquire.py" "$P" "$P/all.json"
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/{owner}/{repo}/git/blobs/68947ed2dcf086d5dc924b60e19f084c22d0af5a" > "$P/c2.json"

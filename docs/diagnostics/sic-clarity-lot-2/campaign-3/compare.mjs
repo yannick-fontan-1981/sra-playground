@@ -75,7 +75,8 @@ async function walk(dir,game,source,keep) {
     const prior=new Set(known);
     if(returned)known.add(returned);
     palette=r.publicBefore.palette;
-    const row={n,level:r.level,before,after,prev,next,command:r.command,criterion:c.criterion,fields:{}};
+    const publicPair=hash(JSON.stringify([prev,next,r.publicBefore.palette,r.publicAfter.palette,r.publicBefore.frames,r.publicAfter.frames,receipt.frameCount]));
+    const row={n,level:r.level,before,after,prev,next,publicPair,command:r.command,criterion:c.criterion,fields:{}};
     for(const field of fields){
       const legacy=field==='reason'?s.rationale:field==='expectation'?s.expected:s.result;
       const clauses=field==='result'?[...(s.controlHoldingClaim?[controlHoldingClause(s.controlHoldingClaim)]:[]), ...resultClauses(s)]

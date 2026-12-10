@@ -18,7 +18,9 @@ const piece=(c:number,pos?:Point)=>noun('piece',{ink:c,...(pos?{location:at(pos)
 const cursor=(p:Point,q:Point)=>same(p,q)
   ? action('stay',{subject:noun('cursor'),location:at(q),tense:'past'})
   : action('move',{subject:noun('cursor'),origin:at(p),destination:to(at(q)),tense:'past'});
-const matching=(filled:number,total:number)=>action('hold',{subject:count('receiver',filled,total),
+const matching=(filled:number,total:number)=>total===1&&filled===0
+  ? action('hold',{subject:noun('receiver'),negative:true,object:noun('piece',{modifier:'matching',article:'a'})})
+  : action('hold',{subject:count('receiver',filled,total),
   object:noun('piece',{modifier:'matching',plural:filled===1?undefined:true,article:filled===1?'a':undefined})});
 
 function direction([x,y]:Point): ReturnType<typeof action>['manner'] {
@@ -48,7 +50,7 @@ export function withReceptionBearing<T extends ChoiceRationale|undefined>(choice
       purpose:action('reach',{object:target})}),
       action('point',{object:beam(),manner,purpose:check(relate('and',
         action('move',{subject:noun('piece'),destination:to(at(facts.display.expectedPiece.pos))}),
-        action('become',{object:color(facts.display.expectedPiece.color)})))}));
+        action('become',{subject:noun('piece',{article:'this'}),object:color(facts.display.expectedPiece.color)})))}));
     return JSON.parse(JSON.stringify({...choice,clause}));
   }
   if(!e || facts.kind!=='exposure' || !valid(e.afterActor) || !same(facts.actor,e.beforeActor))return choice;

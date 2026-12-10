@@ -20,5 +20,24 @@
     "games": [
       "SNAR"
     ]
+  },
+  {
+    "name": "cargo",
+    "games": [
+      "SK48",
+      "CGWL"
+    ]
+  },
+  {
+    "name": "bearing",
+    "games": [
+      "CWSE"
+    ]
+  },
+  {
+    "name": "passage",
+    "games": [
+      "SS07"
+    ]
   }
 ]

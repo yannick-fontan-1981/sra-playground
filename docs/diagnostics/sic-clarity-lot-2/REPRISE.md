@@ -1,3 +1,11 @@
+# SIC · Lot 2 · Campagne 3 en cours
+
+[Sources, corrections et contrôles](campaign-3/README.md) · [Référence certifiée](campaign-3/baseline.json)
+
+La dernière base signée avant la revue des candidats est `b185feea`. Les résultats des essais natifs et les signatures de la troisième campagne doivent rester distincts des deux bilans historiques.
+
+## Historique
+
 # SIC · Lot 2 · Deuxième campagne
 
 **6 059 champs admis sur 11 664, soit 51,9 %** sur la branche `codex/sic-clarity-lot-2`. Le [registre contrôlé](https://github.com/yannick-fontan-1981/sra-playground/commit/ea1d227ee3060f2ac9e4c064ad94959b2d3844e9) ajoute 383 blancs et conserve les 5 676 de la v382. Les 5 605 champs restants gardent le libellé orange **Prewritten explanation**. Le déploiement v382 et `main` n’ont pas été modifiés par le lot.

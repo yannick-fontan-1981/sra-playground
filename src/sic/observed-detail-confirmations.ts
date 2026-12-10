@@ -47,7 +47,7 @@ function newVisit(choice: ChoiceRationale): Clause | undefined {
   const selected = f.controls[f.factor];
   if (!selected || key(f.cycle) !== key(selected.values)
     || !Array.isArray(selected.swatches) || selected.swatches.length !== f.cycle.length
-    || selected.swatches.some((s, i) => s?.value !== f.cycle[i])
+    || selected.swatches.some((s: {value:number}, i:number) => s?.value !== f.cycle[i])
     || f.fromSwatch !== f.cycle.indexOf(f.from) + 1 || f.toSwatch !== f.cycle.indexOf(f.to) + 1
     || f.toSwatch !== f.fromSwatch % f.cycle.length + 1
     || !Array.isArray(f.cards) || !Array.isArray(f.visitedKeys) || f.total !== f.cards.length

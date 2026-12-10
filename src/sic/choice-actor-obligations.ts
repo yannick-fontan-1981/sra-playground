@@ -197,7 +197,7 @@ function destinationReason(f:Facts,evidence:readonly string[]):Clause|undefined 
   const target=marked(second);
   if(same(other.from,second))steps.push(action('stay',{subject:partner,tense:'must',
     destination:{preposition:'on',term:target}}));
-  else if(same(f.from,second))steps.push(action('free',{subject:noun('move',{article:'this'}),tense:'would',
+  else if(same(f.from,second))steps.splice(1,0,action('free',{subject:noun('move',{article:'this'}),tense:'would',
     object:target,destination:{preposition:'for',term:partner}}));
   else steps.push(action('require',{subject:noun('plan'),object:partner,destination:{preposition:'on',term:target}}));
   return sentences(...steps);

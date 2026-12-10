@@ -54,3 +54,30 @@ test('An unsupported contact projection or a level boundary without its frame ca
   e.receipt.nativeCheck.matched=true;
   assert.equal(phrase(e,true),undefined);
 });
+
+test('Take and return use distinct positions. A second plausible passenger cancels the claim',()=>{
+  const first=blank(18,14),second=blank(18,14);
+  for(const frame of [first,second]){
+    frame[6][7]=7;
+    frame[8][3]=4;
+  }
+  first[3][3]=14;
+  second[3][6]=14;
+  const facts={command:'ACTION5',phase:'take',held:null,actor:point(7,6),
+    guarded:{bank:0,afterBank:0,banks:[0,0],afterBanks:[0,0],held:null,afterHeld:0,
+      protectedPairs:0,hazards:[],radius:5,pickupDistances:[5]},
+    display:{active:0,beforeActor:[7,6],afterActor:[7,6],terminal:false,guardRadius:5,guardSquare:[2,1,12,11],
+      cargo:[3,8].map((y,i)=>({centers:[[3,y],[14,y]],berths:[point(3,y),point(14,y)],ink:i===0?14:4}))}};
+  const take=()=>sample('sic_carry_to_frame',5,'carry_identity.take.next_obligation',facts,first,second,
+    'pickup_and_transport_offset_observed',true);
+  assert.match(phrase(take()),/left its waiting position at pixel \(4, 4\).*held.*pixel \(7, 4\)/);
+  second[4][8]=14;
+  assert.equal(phrase(take()),undefined);
+  second[4][8]=0;
+  facts.held=point(6,3);
+  facts.phase='release';
+  Object.assign(facts.guarded,{held:0,afterHeld:null});
+  const release=sample('sic_carry_to_frame',5,'carry_identity.release.next_obligation',facts,second,first,
+    'release_in_matching_berth_observed',true);
+  assert.match(phrase(release),/matching receiver at pixel \(4, 4\).*empty in the initial region/);
+});

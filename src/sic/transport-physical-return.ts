@@ -74,7 +74,7 @@ function rooted(r:DirectionalReturn,f:SupportFacts,before:Rows,after:Rows,won:bo
       return sources.length===1&&same(p.bbox,sources[0]!.bbox.map((n,i)=>i%2?n+dy:n));
     });
     if(!chain||positions.some(p=>p[0]!==positions[0]![0]))return;
-    return sentences(...motion,past('move',count('piece',positions.length),{state:'together',extent:count('pixel',Math.abs(dy))}),
+    return sentences(...motion,past('move',count('piece',positions.length),{state:'together',destination:{preposition:'by',term:count('pixel',Math.abs(dy))}}),
       past('contradict',noun('movement'),{object:noun('prediction')}),past('stop',such('SIC'),{object:noun('route')}));
   }
   if(!won&&(check.reason!=='contact_projection_confirmed'||check.matched!==true))return;
@@ -112,7 +112,8 @@ function crossed(r:DirectionalReturn,f:SupportFacts,before:Rows,after:Rows,won:b
     if(q.select){
       if(won||!d.selectionPoint||!same(d.selectionPoint,r.clickPosition)||!same(a.pose,b.pose)||d.activeBefore===d.activeAfter||
         c.reason!=='active_support_switched'||!b.tints.every((ink,i)=>ink!==a.tints[i]))continue;
-      results.push(sentences(past('change',input(r.command,d.selectionPoint),{object:count('mark',2,2)}),
+      results.push(sentences(past('change',noun('mark',{plural:true,of:count('support',2,2)}),
+        {destination:{preposition:'after',term:input(r.command,d.selectionPoint)}}),
         still(pair(noun('support',{plural:true}),noun('piece',{plural:true})))));
       continue;
     }
@@ -162,14 +163,31 @@ function ferry(r:DirectionalReturn,f:CargoFacts,before:Rows,after:Rows){
   const carrier=noun('carrier'),subject=noun('center',{of:carrier});
   const report:Clause[]=[];
   const active=d.active===null?undefined:d.cargo[d.active];
-  if(f.phase==='release'){
+  if(f.phase==='take'){
+    if(c.reason!=='pickup_and_transport_offset_observed'||!active||g.held!==null||g.afterHeld===null||!same(from,to)
+      ||g.bank!==g.afterBank||g.banks[g.afterHeld]!==g.bank||g.afterBanks[g.afterHeld]!==g.bank
+      ||g.pickupDistances?.length!==1||f.held)return;
+    const site=active.centers[g.bank]!,box=active.berths[g.bank]!;
+    if(!same(center(box),site)||Math.abs(Math.hypot(site[0]-to[0],site[1]-to[1])-g.pickupDistances[0]!)>1e-8)return;
+    const free=parts.filter(p=>p.color===active.ink&&same(center(p.bbox),site));
+    if(free.length!==1)return;
+    const prior=free[0]!;
+    const neighbors=next.filter(p=>p.color===active.ink&&p.area>=Math.ceil(prior.area/2)
+      &&!same(p.bbox,prior.bbox)&&p.bbox[2]-p.bbox[0]<=box[2]-box[0]+3
+      &&Math.hypot(center(p.bbox)[0]-to[0],center(p.bbox)[1]-to[1])<=g.pickupDistances![0]!+4);
+    if(neighbors.length!==1||next.some(p=>p.color===active.ink&&same(p.bbox,prior.bbox)))return;
+    const [x,y]=neighbors[0]!.bbox;
+    report.push(past('leave',noun('object',{ink:active.ink}),{object:noun('position',{article:'its',modifier:'waiting',location:at(site)})}),
+      past('hold',noun('carrier',{location:at(to)}),{object:noun('object',{ink:active.ink,location:at([x,y])})}));
+  }else if(f.phase==='release'){
     if(c.reason!=='release_in_matching_berth_observed'||!active||g.held===null||g.afterHeld!==null||!same(from,to)
       ||g.afterBanks[g.held]!==g.afterBank||!f.held)return;
     const site=active.centers[g.afterBank]!,box=active.berths[g.afterBank]!;
     if(!same(center(box),site)||countInk(after,box,active.ink)<=countInk(before,box,active.ink))return;
     report.push(past('release',carrier,{object:noun('object',{ink:active.ink}),
       destination:{preposition:'into',term:noun('receiver',{modifier:'matching',location:at(site)})}}),
-      past('be',noun('carrier',{location:at(to)}),{state:'empty'}));
+      past('be',noun('carrier',{location:at(to)}),{state:'empty',
+        destination:{preposition:'in',term:noun('region',{modifier:g.afterBank===1?'receiving':'initial'})}}));
   }else if(f.phase==='move'||f.phase==='cross'){
     if(c.reason!=='actor_and_cargo_positions_confirmed'||same(from,to)||g.held!==g.afterHeld
       ||(f.phase==='cross')!==(g.bank!==g.afterBank))return;

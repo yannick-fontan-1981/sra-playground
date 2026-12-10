@@ -58,7 +58,7 @@ test('A discovered rule and a rule with no candidate have distinct observations'
   e.facts.revision={key:'2:seen:false',kind:'supported',candidates:1,count:2};
   assert.match(renderSentence(e.run(),palette),/remembered piece.*successful click on 2 boards/);
   e.facts.revision={key:'1:previous:true',kind:'excluded',candidates:0};
-  assert.match(renderSentence(e.run(),palette),/No piece matched the shape and color.*sequence advanced/);
+  assert.match(renderSentence(e.run(),palette),/No piece matched the shape and the color.*sequence advanced/);
 });
 test('A terminal claim needs the old scene, a visible change and official progress',()=>{
   const e=example({won:true});

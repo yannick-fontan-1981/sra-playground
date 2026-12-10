@@ -1,0 +1,17 @@
+# Troisième campagne du lot 2
+
+La comparaison part de [b185feea](https://github.com/yannick-fontan-1981/sra-playground/commit/b185feeaf07d492c7539d72925ad7ee4cadd7402). Les 22 jeux, 143 niveaux et 3 888 actions comptaient 6 059 champs blancs. Les 385 avis signés de la deuxième campagne concordent tous avec le registre, dont les deux remplacements de texte blanc. Le [point de départ](baseline.json) fige les notes et les compteurs par jeu.
+
+## Comment lire les preuves
+
+1. [Inspection](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48630823520) des actions chronologiques de la campagne précédente. Les archives et leurs SHA-256 sont ceux de [validated.json](../campaign-2/validated.json). Les commandes, observations et variantes complètes sont conservées dans les artefacts.
+2. [Premier essai de la nouvelle grammaire](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48630514247) et [essai des centres](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48631461716). La [comparaison](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48632720121) retrouve les 16 décomptes exacts de CATL et les sept champs manquants de R11L. Les nouvelles formulations de R11L ont ensuite été raccourcies.
+3. Les [rejeux ciblés](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48634502982) et les [compléments](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635823014) vérifient séparément les tests unitaires et les exécutions natives. Les seuls candidats admissibles sont ceux qui ont ensuite été relus et rattachés au registre. Un échec d'une étape reste attaché au run.
+4. Le [comparateur](compare.mjs) vérifie le nombre de niveaux, le préfixe après chaque niveau, les limites natives, les commandes, les images avant et après, toutes les trames publiques et les états officiels. Il recalcule les empreintes des couples d’images. Le compteur de la campagne 2 nommé `commandsAndPublicBoards` utilisait `publicPair` sans l’initialiser. Les empreintes individuelles des images étaient contrôlées séparément. La nouvelle empreinte de ce compteur inclut bien les retours.
+5. Chaque avis porte sur un jeu, une action, un champ et une empreinte exacte. Le comparateur exige l'identité du certificat et de la phrase, de l’hérité et, pour Observed, du retour. Il refuse toute perte et toute substitution. Les textes identiques dont seul le certificat a changé sont consignés séparément.
+
+## Limites des expériences
+
+L’essai SS07 [016f438e](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48631581774) a révélé des propriétés facultatives incompatibles avec le registre natif après sept actions. La normalisation JSON avant capture et les contre-épreuves structurelles répondent à cet échec. Les tentatives [f1557870](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48632182270), [ec2828e9](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48632720006) et [027c7138](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48633773918) ont révélé des erreurs TypeScript ou des attentes historiques à revoir. Elles ne servent pas à signer les phrases.
+
+Les numéros d’action, codes de jeux et listes d’avis ne sont utilisés qu'en diagnostic ou à l’admission exacte. La décision reste fondée sur la situation. Le travail de la branche ne publie aucune version du site.
