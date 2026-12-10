@@ -43,8 +43,8 @@ function variants(step,gameCode,palette,knownEvidence,field) {
 
 const folder=process.argv[2], sha=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const selected={
- GMAP:[13,14,15,16], TR87:[1,2,3,4,27,28,29,30,161,163,165,166], TRIA:[1,13,14,15], ONDE:[1,2,8,9], DICO:[1,2,3,4,28,29,30,71],
- TRCP:[1,20,54,101,102,120,121,123,150,220,224], TEQU:[1,23,40,66,106], CASC:[2,3,67,68], GRAV:[1,3,21,66], KATA:[1,6,22,50,102,143],
+ GMAP:[13,14,15,16], TR87:[1,2,3,4,27,28,29,30,161,163,165,166], TRIA:[1,13,14,15], ONDE:[1,2,8,9,18,24,25,26,27,28,29,30,31,33,34,35,39,40,41,42,43,44], DICO:[1,2,3,4,28,29,30,71],
+ TRCP:[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,65,72,76,77,101,102,120,121,123,126,131,138,143,145,148,150,163,169,206,211,216,220,224], TEQU:[1,23,40,66,106], CASC:[2,3,67,68], GRAV:[1,3,21,66], KATA:[1,6,22,50,102,143],
  VC33:[1,26,27,55,92,155,190], VOIS:[1,27,91,180,181,182,185,196], VALV:[4,25,26,48], MOTO:[3,7,9,14],
  GLOB:[13,14,19,31,32,37,38,39,59,60,61,69,70,72,73,74,75,79],
  RSWP:[61,62,63,64,65,66,67,68,109,110], REWI:[1,2,3,27,28,29,30,31],
@@ -55,7 +55,7 @@ const memory=new Map();
 const decisions='docs/diagnostics/sic-clarity-lot-5/reader-admissions.json';
 const reviewed=existsSync(decisions) ? JSON.parse(readFileSync(decisions,'utf8')) : null;
 const native=readFileSync(folder+'/source.sha','utf8').trim();
-const review=reviewed?.source===native ? reviewed.entries : [];
+const review=reviewed?.entries.filter(e=>(e.source??reviewed.source)===native)??[];
 const installed=JSON.parse(readFileSync('src/sic/exact-field-reviews.json','utf8'));
 const previous=process.argv[3]?JSON.parse(readFileSync(process.argv[3],'utf8')):null;
 const priorProofs=new Map();
@@ -153,7 +153,7 @@ for(const [key,item] of targets){
   item.firstRecord=closures.get(key)??null;
   const references=(item.evidence??[]).map(ref=>[...receipts].find(([k,r])=>k.startsWith(item.game+'-')&&r.returned===ref)?.[0]).filter(Boolean);
   const directObs=!!item.observation;
-  if(['SS06','SS08','SS09','GLOB','RSWP','REWI','LS20','VOIS','VC33'].includes(item.game)){
+  if(['SS06','SS08','SS09','GLOB','RSWP','REWI','LS20','VOIS','VC33','ONDE','TRCP'].includes(item.game)){
     console.log('WHEN '+JSON.stringify([item.game,item.n,item.firstRecord,item.observation,item.frame,item.count,item.observed,item.matched,references]));
   }
   item.direct=directObs;

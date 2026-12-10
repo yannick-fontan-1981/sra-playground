@@ -5,7 +5,7 @@
   "comparison": "7674863dd105f5b281389df3561dfa579904c443",
   "priorRun": 48631086560,
   "controlAudit": 48638018950,
-  "scope": "Les 190 décisions du lot sont indépendantes par champ. Huit Why de TR87 ont conservé leur texte. Les 23 Check de SS07 conservent en plus leur prédiction, leur capture et leurs références. Toute autre formulation dépend du registre antérieur ou reste en attente.",
+  "scope": "Chaque champ est lié au choix natif et à une formulation vérifiée. Pour les dix jeux rejoués, la source de la ligne prévaut sur celle du lot. Les 303 décisions du lot comprennent 37 mesures de jauge précisées et huit Why de TR87 reconduits. Les 23 Check de SS07 sont comptés à part.",
   "entries": [
     {
       "game": "GLOB",
@@ -13,7 +13,8 @@
       "field": "reason",
       "inherited": "A distinctive mark singles out one of two similar pieces. Clicking the other piece can show whether the mark follows selection.",
       "text": "A green line at pixel (3, 62) distinguishes the lower piece from the matching piece at pixel (3, 45). SIC uses the click to check whether the line follows the selection.",
-      "signature": "2ac4b161a04f54553ee7c7d09dd9fdceec95ded02d7a3d0f908b67af56345d66"
+      "signature": "2ac4b161a04f54553ee7c7d09dd9fdceec95ded02d7a3d0f908b67af56345d66",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -21,7 +22,8 @@
       "field": "reason",
       "inherited": "A non-click command and several earlier clicks left the board unchanged. The repeated shape at row 19, column 30 gives SIC a different click to test. This comparison has no recorded tests of Click at row 18, column 29 or Click at row 16, column 32. The test order breaks the tie by putting Click at row 18, column 29 first. There are 31 other inputs to test on this board.",
       "text": "Space and 4 earlier clicks left this settled board unchanged, so SIC tests a repeated shape at pixel (29, 18). A click at pixel (29, 18) and a click at pixel (32, 16) have no recorded tests in this comparison. The test order ranks a click at pixel (29, 18) first. This comparison has 31 other inputs to test.",
-      "signature": "c4f101c2e4dfbf6b0a1fc0a1452caeadb0c997041e6e75d3c35df1c31d2636ed"
+      "signature": "c4f101c2e4dfbf6b0a1fc0a1452caeadb0c997041e6e75d3c35df1c31d2636ed",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -29,7 +31,8 @@
       "field": "reason",
       "inherited": "A non-click command and several earlier clicks left the board unchanged. The repeated shape at row 19, column 30 gives SIC a different click to test. This comparison has no recorded tests of Click at row 18, column 29 or Click at row 16, column 32. The test order breaks the tie by putting Click at row 18, column 29 first. There are 31 other inputs to test on this board.",
       "text": "Space and 4 earlier clicks left this settled board unchanged, so SIC tests a repeated shape at pixel (29, 18). A click at pixel (29, 18) and a click at pixel (32, 16) have no recorded tests in this comparison. The test order ranks a click at pixel (29, 18) first. This comparison has 31 other inputs to test.",
-      "signature": "880b215cd8a7f47876189e5c926328c325f4e76dbe9cccc58946e8c150049fe3"
+      "signature": "880b215cd8a7f47876189e5c926328c325f4e76dbe9cccc58946e8c150049fe3",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -37,7 +40,8 @@
       "field": "reason",
       "inherited": "A non-click command and several earlier clicks left the board unchanged. The repeated shape at row 17, column 33 gives SIC a different click to test. This comparison has no recorded tests of Click at row 16, column 32 or Click at row 18, column 35. The test order breaks the tie by putting Click at row 16, column 32 first. There are 30 other inputs to test on this board.",
       "text": "Space and 4 earlier clicks left this settled board unchanged, so SIC tests a repeated shape at pixel (32, 16). A click at pixel (32, 16) and a click at pixel (35, 18) have no recorded tests in this comparison. The test order ranks a click at pixel (32, 16) first. This comparison has 30 other inputs to test.",
-      "signature": "93909f7dd7bef8a5104442d88b5eb490c6b20089a57451f7de82be055bbf837a"
+      "signature": "93909f7dd7bef8a5104442d88b5eb490c6b20089a57451f7de82be055bbf837a",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -45,7 +49,8 @@
       "field": "reason",
       "inherited": "A non-click command and several earlier clicks left the board unchanged. The repeated shape at row 19, column 36 gives SIC a different click to test. This comparison has no recorded tests of Click at row 18, column 35 or Click at row 11, column 29. The test order breaks the tie by putting Click at row 18, column 35 first. There are 29 other inputs to test on this board.",
       "text": "Space and 4 earlier clicks left this settled board unchanged, so SIC tests a repeated shape at pixel (35, 18). A click at pixel (35, 18) and a click at pixel (29, 11) have no recorded tests in this comparison. The test order ranks a click at pixel (35, 18) first. This comparison has 29 other inputs to test.",
-      "signature": "da9acda4e86e5c8e975d16025db5dfe3223849fd681c1119ec337b360be3edfc"
+      "signature": "da9acda4e86e5c8e975d16025db5dfe3223849fd681c1119ec337b360be3edfc",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -53,7 +58,8 @@
       "field": "reason",
       "inherited": "A non-click command and several earlier clicks left the board unchanged. The repeated shape at row 12, column 30 gives SIC a different click to test. This comparison has no recorded tests of Click at row 11, column 29 or Click at row 13, column 32. The test order breaks the tie by putting Click at row 11, column 29 first. There are 28 other inputs to test on this board.",
       "text": "The click at pixel (7, 45) restored the earlier layout. Space left this layout unchanged on an earlier visit. 4 clicks left this layout unchanged, so SIC tests a repeated shape at pixel (29, 11). A click at pixel (29, 11) and a click at pixel (32, 13) have no recorded tests in this comparison. The test order ranks a click at pixel (29, 11) first. This comparison has 28 other inputs to test.",
-      "signature": "758c6d4098408568f0851c17deff2437598cc1e51c8fc00a0d01ac017950be84"
+      "signature": "758c6d4098408568f0851c17deff2437598cc1e51c8fc00a0d01ac017950be84",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -61,7 +67,8 @@
       "field": "reason",
       "inherited": "A non-click command and several earlier clicks left the board unchanged. The repeated shape at row 14, column 33 gives SIC a different click to test. This comparison has no recorded tests of Click at row 13, column 32 or Click at row 25, column 29. The test order breaks the tie by putting Click at row 13, column 32 first. There are 27 other inputs to test on this board.",
       "text": "The click at pixel (7, 45) restored the earlier layout. Space left this layout unchanged on an earlier visit. 4 clicks left this layout unchanged, so SIC tests a repeated shape at pixel (32, 13). A click at pixel (32, 13) and a click at pixel (29, 25) have no recorded tests in this comparison. The test order ranks a click at pixel (32, 13) first. This comparison has 27 other inputs to test.",
-      "signature": "b1393500f796c77a16b80d11b864f98c71001e5d86b944803014f636b79422e7"
+      "signature": "b1393500f796c77a16b80d11b864f98c71001e5d86b944803014f636b79422e7",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -69,7 +76,8 @@
       "field": "reason",
       "inherited": "The effect of Space is still open on this board. SIC checks for a response to this input. This comparison has counted the same number of tests for Space and Click at row 51, column 32 (1 each). The test order breaks the tie by putting Space first. There are 5 other inputs to test on this board.",
       "text": "The effect of Space is unknown in this arrangement. Space has 1 recorded test in this comparison, and a click at pixel (32, 51) has 1 recorded test. The test order ranks Space first. This comparison has 5 other inputs to test.",
-      "signature": "47d4adab34a2b30c79d6d78d3c0ee7c53cebb3b9f6334b587e88ede6b9eee928"
+      "signature": "47d4adab34a2b30c79d6d78d3c0ee7c53cebb3b9f6334b587e88ede6b9eee928",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -77,7 +85,8 @@
       "field": "reason",
       "inherited": "A non-click command and several earlier clicks left the board unchanged. The repeated shape at row 26, column 30 gives SIC a different click to test. This comparison has counted fewer tests of Click at row 25, column 29 than Click at row 45, column 23 (0 vs 1). There are 26 other inputs to test on this board.",
       "text": "Space restored the earlier layout. Space left this layout unchanged on an earlier visit. 4 clicks left this layout unchanged, so SIC tests a repeated shape at pixel (29, 25). A click at pixel (29, 25) has 0 recorded tests in this comparison while a click at pixel (23, 45) has 1 test, so SIC tests a click at pixel (29, 25) first. This comparison has 26 other inputs to test.",
-      "signature": "74730f1354d1c65b5b81d47016012dc64c8e199ef725ca191a667111d9cf1ee6"
+      "signature": "74730f1354d1c65b5b81d47016012dc64c8e199ef725ca191a667111d9cf1ee6",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -85,7 +94,8 @@
       "field": "reason",
       "inherited": "A click on the black shape at row 51, column 32 tests whether that spot responds on its own or affects another part of the board. This comparison has counted the same number of tests for Click at row 51, column 32 and Click at row 38, column 32 (1 each). The test order puts the larger visible shape first (674 versus 64 pixels). There are 4 other inputs to test on this board.",
       "text": "A click at pixel (32, 51) has 1 recorded test in this comparison, and a click at pixel (32, 38) has 1 recorded test. The larger black shape at pixel (32, 51) ranks before the gray shape at pixel (32, 38) because 674 pixels exceed 64 pixels. SIC uses this click to check whether the black shape at pixel (32, 51) changes or a remote region changes. This comparison has 4 other inputs to test.",
-      "signature": "a28377c9a24c75678d664da4a7e0d95d35c5c549ee9f72b105b8f7baf793fd1f"
+      "signature": "a28377c9a24c75678d664da4a7e0d95d35c5c549ee9f72b105b8f7baf793fd1f",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -93,7 +103,8 @@
       "field": "reason",
       "inherited": "A click on the gray shape at row 38, column 32 tests whether that spot responds on its own or affects another part of the board. This comparison has counted the same number of tests for Click at row 38, column 32 and Click at row 45, column 3 (1 each). The test order puts the larger visible shape first (64 versus 32 pixels).",
       "text": "A click at pixel (32, 38) has 1 recorded test in this comparison, and a click at pixel (3, 45) has 1 recorded test. The larger gray shape at pixel (32, 38) ranks before the white shape at pixel (3, 45) because 64 pixels exceed 32 pixels. SIC uses this click to check whether the gray shape at pixel (32, 38) changes or a remote region changes. This comparison has 3 other inputs to test.",
-      "signature": "1c530446d976341aa6ea3d64697518bb3e5b6e119ae759f6670b49b5cae40abf"
+      "signature": "1c530446d976341aa6ea3d64697518bb3e5b6e119ae759f6670b49b5cae40abf",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -101,7 +112,8 @@
       "field": "reason",
       "inherited": "The effect of Space is still open on this board. SIC checks for a response to this input. This comparison has no recorded tests of Space or Click at row 45, column 3. The test order breaks the tie by putting Space first. There are 30 other inputs to test on this board.",
       "text": "SIC compares Space with clicks to find a control with a visible response. Space and a click at pixel (3, 45) have no recorded tests in this comparison, so the test order ranks Space first. This comparison includes 30 other inputs.",
-      "signature": "c20732c5fb003c58a623ca355f3eb8e56954db7b954f4b70e3a9bdc994add3c0"
+      "signature": "c20732c5fb003c58a623ca355f3eb8e56954db7b954f4b70e3a9bdc994add3c0",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -109,7 +121,8 @@
       "field": "reason",
       "inherited": "A click on the position at row 45, column 3 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 45, column 3 or Click at row 45, column 13. The test order breaks the tie by putting Click at row 45, column 3 first. There are 30 other inputs to test on this board.",
       "text": "SIC tests the response of the dark gray shape at pixel (3, 45) with a click. Space has 1 recorded test in this comparison. A click at pixel (3, 45) and a click at pixel (13, 45) have no recorded tests in this comparison, so the test order ranks a click at pixel (3, 45) first. This comparison includes 30 other inputs.",
-      "signature": "a8edb12a4368339f597d0c9e92abb05071b9c5e477f33ac32d989774ae604e44"
+      "signature": "a8edb12a4368339f597d0c9e92abb05071b9c5e477f33ac32d989774ae604e44",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -117,7 +130,8 @@
       "field": "reason",
       "inherited": "After the same preceding command, SIC has fewer returns for Space than for Click at row 28, column 44.",
       "text": "Space and a click at pixel (44, 28) have no recorded tests on this board. The last command was a click. SIC counts clicks at all positions together. Click followed a click in 41 trials, and Space followed a click in 2 trials, so SIC tests Space.",
-      "signature": "39c075c0292f8c3a2d363d3a6a1a482e5499072a7eb9e3d47b9f727be1b4f903"
+      "signature": "39c075c0292f8c3a2d363d3a6a1a482e5499072a7eb9e3d47b9f727be1b4f903",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -125,7 +139,8 @@
       "field": "expectation",
       "inherited": "Look for the mark to leave the first piece and appear on the other one.",
       "text": "Check whether the horizontal line of 3 green pixels moves from pixel (3, 62) to pixel (3, 50).",
-      "signature": "e45ee3a33074162be75746bb6afcd9aa7e9de008cab788e458d97a96584e3e11"
+      "signature": "e45ee3a33074162be75746bb6afcd9aa7e9de008cab788e458d97a96584e3e11",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -133,7 +148,8 @@
       "field": "expectation",
       "inherited": "Compare the clicked shape and its matching shapes. Check whether the click affects one shape, the group, or another part of the board.",
       "text": "34 same-sized shapes have 5 different colors. Compare the black shape at pixel (29, 18) with 33 same-sized shapes. Check whether the black shape at pixel (29, 18) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
-      "signature": "61cac08f43df4ef3e428fe2edbdd69e6590a642c5186eb25f93ab3ec39f0cbac"
+      "signature": "61cac08f43df4ef3e428fe2edbdd69e6590a642c5186eb25f93ab3ec39f0cbac",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -141,7 +157,8 @@
       "field": "expectation",
       "inherited": "Compare the clicked shape and its matching shapes. Check whether the click affects one shape, the group, or another part of the board.",
       "text": "34 same-sized shapes have 6 different colors. Compare the green shape at pixel (29, 18) with 33 same-sized shapes. Check whether the green shape at pixel (29, 18) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
-      "signature": "31f2d8478c07b6071627835364c1223340dfcc29088315fe01885fea34500e03"
+      "signature": "31f2d8478c07b6071627835364c1223340dfcc29088315fe01885fea34500e03",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -149,7 +166,8 @@
       "field": "expectation",
       "inherited": "Compare the clicked shape and its matching shapes. Check whether the click affects one shape, the group, or another part of the board.",
       "text": "Compare the black shape at pixel (32, 16) with 4 matching shapes. Check whether the black shape at pixel (32, 16) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
-      "signature": "f5be8a65d0cf552e457597868dde40dd2101041d77a71798e124dd284e329587"
+      "signature": "f5be8a65d0cf552e457597868dde40dd2101041d77a71798e124dd284e329587",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -157,7 +175,8 @@
       "field": "expectation",
       "inherited": "Compare the clicked shape and its matching shapes. Check whether the click affects one shape, the group, or another part of the board.",
       "text": "34 same-sized shapes have 6 different colors. Compare the black shape at pixel (35, 18) with 33 same-sized shapes. Check whether the black shape at pixel (35, 18) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
-      "signature": "c076cd60a796340aedb225d9aede82fb3788853f9ad95e9849fe1e0692bb1775"
+      "signature": "c076cd60a796340aedb225d9aede82fb3788853f9ad95e9849fe1e0692bb1775",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -165,7 +184,8 @@
       "field": "expectation",
       "inherited": "Compare the clicked shape and its matching shapes. Check whether the click affects one shape, the group, or another part of the board.",
       "text": "Compare the black shape at pixel (29, 11) with 4 matching shapes. Check whether the black shape at pixel (29, 11) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
-      "signature": "6592f33815d4c3e39f26cb6005ba12c10f63f233eac4c6aa146366204c232365"
+      "signature": "6592f33815d4c3e39f26cb6005ba12c10f63f233eac4c6aa146366204c232365",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -173,7 +193,8 @@
       "field": "expectation",
       "inherited": "Compare the clicked shape and its matching shapes. Check whether the click affects one shape, the group, or another part of the board.",
       "text": "34 same-sized shapes have 6 different colors. Compare the black shape at pixel (32, 13) with 33 same-sized shapes. Check whether the black shape at pixel (32, 13) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
-      "signature": "b4516b3f689f786953a244d7ec985cf5dcc6d2c5bf374ebb19fae8255aafe63d"
+      "signature": "b4516b3f689f786953a244d7ec985cf5dcc6d2c5bf374ebb19fae8255aafe63d",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -181,7 +202,8 @@
       "field": "expectation",
       "inherited": "Compare the clicked shape and its matching shapes. Check whether the click affects one shape, the group, or another part of the board.",
       "text": "Compare the black shape at pixel (29, 25) with 4 matching shapes. Check whether the black shape at pixel (29, 25) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
-      "signature": "0925a948ee755d04203fffaa7ec062461a2f58f18cae2516dec8e3a40fc3f471"
+      "signature": "0925a948ee755d04203fffaa7ec062461a2f58f18cae2516dec8e3a40fc3f471",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -190,7 +212,8 @@
       "inherited": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
       "text": "Check whether the black shape at pixel (32, 51) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
       "signature": "242d8fac75fec91945961d43ae6f713796328a5492258c458bbf4dc2db567d1e",
-      "replaces": "e7e66d6e8b56f15fd4b07f25e31c8d02a246b9bf21d726b8d8f69bb44bcc56ff"
+      "replaces": "e7e66d6e8b56f15fd4b07f25e31c8d02a246b9bf21d726b8d8f69bb44bcc56ff",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -199,7 +222,8 @@
       "inherited": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
       "text": "Check whether the gray shape at pixel (32, 38) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
       "signature": "bac2ac380e95f6ad37a81cda4ce7f0e46fafd365df2ce5ece9b2dfb4cc4ee840",
-      "replaces": "6b789b7545ed8afd336917e59ea434b88c167b082da3ad8aef5cc9789bd17491"
+      "replaces": "6b789b7545ed8afd336917e59ea434b88c167b082da3ad8aef5cc9789bd17491",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -207,7 +231,8 @@
       "field": "expectation",
       "inherited": "Watch for a visible response, including one that appears briefly and disappears. Also check whether the available commands change.",
       "text": "Check whether Space changes the board. Compare the animation with the final frame to identify temporary changes. Check whether the available commands change.",
-      "signature": "56f08101e0854c45bc0987b089310bcc12e87ab9903d6802a12d93b010d0d337"
+      "signature": "56f08101e0854c45bc0987b089310bcc12e87ab9903d6802a12d93b010d0d337",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -215,7 +240,8 @@
       "field": "expectation",
       "inherited": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
       "text": "Check whether the dark gray shape at pixel (3, 45) changes or a different region changes. Compare the animation with the final frame to identify temporary changes. Check whether the available commands change.",
-      "signature": "22ec6b9cc7ac2bb9e14053187632a4cef911786906815cc4c34fac4808a98e19"
+      "signature": "22ec6b9cc7ac2bb9e14053187632a4cef911786906815cc4c34fac4808a98e19",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -223,7 +249,8 @@
       "field": "expectation",
       "inherited": "Compare the visible pieces and controls with their state after the preceding command.",
       "text": "Compare the returned board with the post-click layout. Check whether Space moves a piece or the available commands change. Compare the animation with the settled board.",
-      "signature": "4152ef13b38b077d2a052f6419272cfe8df5311007e8110e76321774f6d11ff9"
+      "signature": "4152ef13b38b077d2a052f6419272cfe8df5311007e8110e76321774f6d11ff9",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -231,7 +258,8 @@
       "field": "result",
       "inherited": "At row 19, column 30, the clicked spot changed in the settled image. The 33 other same-sized shapes looked the same at their original positions. Elsewhere on the board, a patch of 55 connected pixels changed between row 41, column 3 and row 49, column 11. 6 other regions changed.",
       "text": "The black shape at pixel (29, 18) became magenta. 33 same-sized shapes kept their appearance in the final frame. 55 connected pixels changed from pixel (3, 41) to pixel (11, 49). 6 other regions changed. The available commands remained unchanged.",
-      "signature": "c3c29b19ce5c374419e16165215623d1150069e2a56bd5a51ff5330b5b131a15"
+      "signature": "c3c29b19ce5c374419e16165215623d1150069e2a56bd5a51ff5330b5b131a15",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -239,7 +267,8 @@
       "field": "result",
       "inherited": "2 shapes moved before the level changed, including one from column 29, row 18 to column 32, row 3. The exact winning condition remains open. The game recorded another completed level.",
       "text": "Frame 32 showed 2 movements. The magenta shape moved from pixel (29, 18) to pixel (32, 3). The white shape moved from pixel (3, 41) to pixel (3, 53). SIC completed level 5. The winning condition remains unknown.",
-      "signature": "a4c01fc4bc0ca8a6ebdc55f243a5f79672fe3d8b9f6014b527101661ae523966"
+      "signature": "a4c01fc4bc0ca8a6ebdc55f243a5f79672fe3d8b9f6014b527101661ae523966",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -247,7 +276,8 @@
       "field": "result",
       "inherited": "At row 19, column 30, the clicked spot kept its appearance. The 33 other same-sized shapes looked the same at their original positions. Nothing else changed in the settled image.",
       "text": "The green shape at pixel (29, 18) stayed unchanged in the final frame. 33 same-sized shapes kept their appearance in the final frame. The returned frame showed no visible change. The available commands remained unchanged.",
-      "signature": "e0a9ed33668f50fff1b62c89e81ff4fad525d97cf09f737de5af09f6e3cd8fe7"
+      "signature": "e0a9ed33668f50fff1b62c89e81ff4fad525d97cf09f737de5af09f6e3cd8fe7",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -255,7 +285,8 @@
       "field": "result",
       "inherited": "At row 17, column 33, the clicked spot kept its appearance. The 4 other same-sized shapes looked the same at their original positions. Nothing else changed in the settled image.",
       "text": "The black shape at pixel (32, 16) stayed unchanged in the final frame. 4 matching shapes kept their appearance in the final frame. The returned frame showed no visible change. The available commands remained unchanged.",
-      "signature": "bca3ae425a2af2f6238e32297f1197607184d303c5029fdfaf8419c360728232"
+      "signature": "bca3ae425a2af2f6238e32297f1197607184d303c5029fdfaf8419c360728232",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -263,7 +294,8 @@
       "field": "result",
       "inherited": "At row 19, column 36, the clicked spot changed in the settled image. The 33 other same-sized shapes looked the same at their original positions. Elsewhere on the board, a patch of 55 connected pixels changed between row 41, column 3 and row 49, column 11. 11 other regions changed.",
       "text": "The black shape at pixel (35, 18) became magenta. 33 same-sized shapes kept their appearance in the final frame. 55 connected pixels changed from pixel (3, 41) to pixel (11, 49). 11 other regions changed. The available commands remained unchanged.",
-      "signature": "33d0bc3e819e3a4eb91759ae7dd2927638d26c735c68ee63ae431ac772545f4c"
+      "signature": "33d0bc3e819e3a4eb91759ae7dd2927638d26c735c68ee63ae431ac772545f4c",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -271,7 +303,8 @@
       "field": "result",
       "inherited": "A patch of 55 connected pixels changed between row 41, column 3 and row 49, column 11. 12 other regions changed.",
       "text": "23 green pixels became gray in the selected green shape at pixel (7, 45). The largest region contained 55 connected pixels from pixel (3, 41) to pixel (11, 49). 12 other regions changed. All 3 available commands stayed unchanged. This return did not establish direct control of the observed changes.",
-      "signature": "575cc90b00ded56e0ba9f901a0c12f47abfe5d78ec30860384d2e5a43a16ac34"
+      "signature": "575cc90b00ded56e0ba9f901a0c12f47abfe5d78ec30860384d2e5a43a16ac34",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -279,7 +312,8 @@
       "field": "result",
       "inherited": "At row 12, column 30, the clicked spot kept its appearance. The 4 other same-sized shapes looked the same at their original positions. Nothing else changed in the settled image.",
       "text": "The black shape at pixel (29, 11) stayed unchanged in the final frame. 4 matching shapes kept their appearance in the final frame. The returned frame showed no visible change. The available commands remained unchanged.",
-      "signature": "bd77b966a75d8a2ee1283846fcdd84530d17f8b3da97b060048c584f866105f4"
+      "signature": "bd77b966a75d8a2ee1283846fcdd84530d17f8b3da97b060048c584f866105f4",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -287,7 +321,8 @@
       "field": "result",
       "inherited": "At row 14, column 33, the clicked spot changed in the settled image. The 33 other same-sized shapes looked the same at their original positions. Elsewhere on the board, a patch of 55 connected pixels changed between row 41, column 3 and row 49, column 11. 11 other regions changed.",
       "text": "The black shape at pixel (32, 13) became magenta. 33 same-sized shapes kept their appearance in the final frame. 55 connected pixels changed from pixel (3, 41) to pixel (11, 49). 11 other regions changed. The available commands remained unchanged.",
-      "signature": "1baf8573edaa4aae3085da6282e5dd9b3ec94e25dfa89b9dac6a20d831d7a1f6"
+      "signature": "1baf8573edaa4aae3085da6282e5dd9b3ec94e25dfa89b9dac6a20d831d7a1f6",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -295,7 +330,8 @@
       "field": "result",
       "inherited": "A patch of 55 connected pixels changed between row 41, column 3 and row 49, column 11. 12 other regions changed.",
       "text": "Pixel (3, 45) changed from white to dark gray. Pixel (3, 45) became orange temporarily in frame 62 and frame 70. The final frame showed dark gray at pixel (3, 45). The largest region contained 55 connected pixels from pixel (3, 41) to pixel (11, 49). 12 other regions changed. All 3 available commands stayed unchanged.",
-      "signature": "813c3ba6a4c6e8fbc84f81b1f473804743f22d43ee5b71f645d392cba3ebf550"
+      "signature": "813c3ba6a4c6e8fbc84f81b1f473804743f22d43ee5b71f645d392cba3ebf550",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -303,7 +339,8 @@
       "field": "result",
       "inherited": "At row 26, column 30, the clicked spot kept its appearance. The 4 other same-sized shapes looked the same at their original positions. Nothing else changed in the settled image.",
       "text": "The black shape at pixel (29, 25) stayed unchanged in the final frame. 4 matching shapes kept their appearance in the final frame. The returned frame showed no visible change. The available commands remained unchanged.",
-      "signature": "61691e0efedab335e9633c3fca33d0bc51b42abea6d6b5cbc948d9ad3f0d2338"
+      "signature": "61691e0efedab335e9633c3fca33d0bc51b42abea6d6b5cbc948d9ad3f0d2338",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -311,7 +348,8 @@
       "field": "result",
       "inherited": "A patch of 55 connected pixels changed between row 41, column 3 and row 49, column 11. 12 other regions changed.",
       "text": "Pixel (3, 45) changed from white to dark gray. Pixel (3, 45) became orange temporarily in frame 62 and frame 70. The final frame showed dark gray at pixel (3, 45). The largest region contained 55 connected pixels from pixel (3, 41) to pixel (11, 49). 12 other regions changed. All 3 available commands stayed unchanged.",
-      "signature": "b697801c2f15793c0b18c7ac958e7a80abd9b16752e2f5f03c804d0c62b287d6"
+      "signature": "b697801c2f15793c0b18c7ac958e7a80abd9b16752e2f5f03c804d0c62b287d6",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -319,7 +357,8 @@
       "field": "result",
       "inherited": "The settled image and the available commands stayed the same.",
       "text": "Click at pixel (3, 45) left the settled board unchanged. The returned frame showed no visible change. All 3 available commands stayed unchanged.",
-      "signature": "0ff1514a5193e0a107cb8ec08eab19271ee6464bf44919a44fd89203132c3bb8"
+      "signature": "0ff1514a5193e0a107cb8ec08eab19271ee6464bf44919a44fd89203132c3bb8",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GLOB",
@@ -327,7 +366,8 @@
       "field": "result",
       "inherited": "2 shapes moved before the level changed, including one from column 23, row 6 to column 29, row 18. The exact winning condition remains open. The game recorded another completed level.",
       "text": "Frame 56 showed 2 movements. The magenta shape moved from pixel (23, 6) to pixel (29, 18). The white shape moved from pixel (3, 41) to pixel (53, 53). SIC completed level 6. The winning condition remains unknown.",
-      "signature": "c464d1f2586b85e2607997a40944e8710a1feb51e9f31a0c949ca54726c2be8d"
+      "signature": "c464d1f2586b85e2607997a40944e8710a1feb51e9f31a0c949ca54726c2be8d",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "RSWP",
@@ -943,7 +983,8 @@
       "field": "result",
       "inherited": "The piece at column 32, row 22 stayed in place. The piece at column 38, row 34 stayed in place.",
       "text": "The piece at pixel (32, 22) stayed in place. The piece at pixel (38, 34) stayed in place.",
-      "signature": "7851ff61917ab5a2f65172f04a4539e20756e970a80261255e98fba2aa87dad5"
+      "signature": "7851ff61917ab5a2f65172f04a4539e20756e970a80261255e98fba2aa87dad5",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GMAP",
@@ -951,7 +992,8 @@
       "field": "result",
       "inherited": "The piece at column 32, row 22 stayed in place. The piece at column 38, row 34 stayed in place.",
       "text": "The piece at pixel (32, 22) stayed in place. The piece at pixel (38, 34) stayed in place.",
-      "signature": "249dbec84d733693f03ec1edeee835b1209339ba7cdbec7722cf7af94a85751a"
+      "signature": "249dbec84d733693f03ec1edeee835b1209339ba7cdbec7722cf7af94a85751a",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "GMAP",
@@ -959,7 +1001,8 @@
       "field": "result",
       "inherited": "The piece at column 32, row 22 stayed in place. The piece at column 38, row 34 stayed in place.",
       "text": "The piece at pixel (32, 22) stayed in place. The piece at pixel (38, 34) stayed in place.",
-      "signature": "02d8841693d8e338dfb45c00ed4ed49cda269173633dcc7cf6d603e53488f730"
+      "signature": "02d8841693d8e338dfb45c00ed4ed49cda269173633dcc7cf6d603e53488f730",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "TRIA",
@@ -967,7 +1010,8 @@
       "field": "expectation",
       "inherited": "Check that the cell changes from blue to black and the rest of the pattern stays unchanged.",
       "text": "Check whether the cell at pixel (28, 20) changes in place from blue to black and the rest of the pattern stays unchanged.",
-      "signature": "e9807e0a317a7e2de9c0f06f2c027f1d65964c538ab9cc0c94fcf9d7ecae3280"
+      "signature": "e9807e0a317a7e2de9c0f06f2c027f1d65964c538ab9cc0c94fcf9d7ecae3280",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "TRIA",
@@ -975,7 +1019,8 @@
       "field": "result",
       "inherited": "The selected cell at (27, 19) is no longer a single color. The predicted black fill did not appear. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
       "text": "The cell at pixel (28, 20) showed 2 colors. The black predicted fill did not appear. The rest of the pattern stayed unchanged. The board changed outside the pattern.",
-      "signature": "39f62591360c3e3cf4544fe26e7f514aba95e606367376185c7c3b78564907b4"
+      "signature": "39f62591360c3e3cf4544fe26e7f514aba95e606367376185c7c3b78564907b4",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "ONDE",
@@ -983,7 +1028,8 @@
       "field": "result",
       "inherited": "Pattern 1 matches a one-column shift left. It stayed selected. The other measured patterns stayed the same. The gauge changed from 1 of 5 to 3 of 5 pixels.",
       "text": "The selected pattern at pixel (5, 3) matched a leftward shift of 1 column. The selection stayed unchanged. The other patterns stayed unchanged. The gauge at pixel (26, 60) changed from 1 of 5 pixels to 3 of 5 pixels.",
-      "signature": "e6853a772b94488bf1e0edc7d5f7e5d36972a5ca19ae05fad2a2e79b974e6b94"
+      "signature": "e6853a772b94488bf1e0edc7d5f7e5d36972a5ca19ae05fad2a2e79b974e6b94",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "ONDE",
@@ -991,7 +1037,8 @@
       "field": "result",
       "inherited": "Pattern 1 matches a one-column shift right. It stayed selected. The other measured patterns stayed the same. The gauge changed from 3 of 5 to 1 of 5 pixels.",
       "text": "The selected pattern at pixel (5, 3) matched a rightward shift of 1 column. The selection stayed unchanged. The other patterns stayed unchanged. The gauge at pixel (26, 60) changed from 3 of 5 pixels to 1 of 5 pixels.",
-      "signature": "96d6e130410f5d9281eb7f19f5c828bf41d14edb5ce9f8ec72cf882f32610fbc"
+      "signature": "96d6e130410f5d9281eb7f19f5c828bf41d14edb5ce9f8ec72cf882f32610fbc",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "DICO",
@@ -999,7 +1046,8 @@
       "field": "reason",
       "inherited": "The previous animation stayed within the responding group. Under the current rule, 6 of 8 candidates remain. SIC has seen this kind of control test a group. This group contains 2 of the 6 possible answers. Under the current rule, this test leaves the fewest possibilities in the less favorable outcome, at most 4.",
       "text": "The earlier response stayed within the tested group so SIC keeps 6 of 8 possible answer cells under the current hypothesis. The selected purple control at pixel (28, 4) shares the same color with a group containing 2 of 6 possible answer cells. A control with the same shape tested a group. SIC found 1 available group test in the current view. Either response leaves at most 4 possible answer cells under the current hypothesis.",
-      "signature": "aab49e51a09cbf66a50cdc99af8724b1cbe7fd9a25ce8f1ea053bed6b9916012"
+      "signature": "aab49e51a09cbf66a50cdc99af8724b1cbe7fd9a25ce8f1ea053bed6b9916012",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "DICO",
@@ -1007,7 +1055,8 @@
       "field": "reason",
       "inherited": "SIC has seen this kind of control test a group. This group contains 64 of the 128 possible answers. Under the current rule, this test leaves the fewest possibilities in the less favorable outcome, at most 64.",
       "text": "The selected cyan control at pixel (7, 4) shares the same color with a group containing 64 of 128 possible answer cells. A control with the same shape tested a group. Either response leaves at most 64 possible answer cells under the current hypothesis. The selected test minimizes the worst-case count of the possible answer cells among 2 available group tests. The current test order resolves the tie.",
-      "signature": "78fd47a335a41369c62b736a04769363d862253c86f84b09f21d812a8470f4e2"
+      "signature": "78fd47a335a41369c62b736a04769363d862253c86f84b09f21d812a8470f4e2",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "DICO",
@@ -1015,7 +1064,8 @@
       "field": "reason",
       "inherited": "SIC has seen this kind of control test a group. This group contains 32 of the 64 possible answers. Under the current rule, this test leaves the fewest possibilities in the less favorable outcome, at most 32.",
       "text": "The selected cyan control at pixel (7, 4) shares the same color with a group containing 32 of 64 possible answer cells. A control with the same shape tested a group. Either response leaves at most 32 possible answer cells under the current hypothesis. The selected test minimizes the worst-case count of the possible answer cells among 2 available group tests. The current test order resolves the tie.",
-      "signature": "b85954fa59dc5dd31807510e0d45bfd6f2f0a61dc7a35842d17e0aabdfdbf4ef"
+      "signature": "b85954fa59dc5dd31807510e0d45bfd6f2f0a61dc7a35842d17e0aabdfdbf4ef",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "DICO",
@@ -1023,7 +1073,8 @@
       "field": "expectation",
       "inherited": "If this is the deciding cell, its response should spread across the board. A response limited to this cell would count against it under the current rule. Check whether the game advances.",
       "text": "Check whether the response reaches all 8 cells or the response stays within the selected cell. The current hypothesis excludes the selected cell when the response stays within the selected cell. Check whether the game advances.",
-      "signature": "3ba3e783d999cde8a19570459b21f3b0446e5d171ecf60451772c36a4ad05df0"
+      "signature": "3ba3e783d999cde8a19570459b21f3b0446e5d171ecf60451772c36a4ad05df0",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "DICO",
@@ -1031,7 +1082,8 @@
       "field": "expectation",
       "inherited": "Check whether the control changes which cells are visible. A change of view alone leaves the possible answers as they were.",
       "text": "Check whether the click reveals a different group. SIC keeps all 64 possible answer cells when the click changes the view.",
-      "signature": "6edd29ed7bc12b91f9f1148ff21909de54ba1193e7c09fcdf8105fe14c1a3003"
+      "signature": "6edd29ed7bc12b91f9f1148ff21909de54ba1193e7c09fcdf8105fe14c1a3003",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "DICO",
@@ -1039,7 +1091,8 @@
       "field": "expectation",
       "inherited": "If this is the deciding cell, its response should spread across the board. A response limited to this cell would count against it under the current rule. Check whether the game advances.",
       "text": "Check whether the response reaches all 360 cells or the response stays within the selected cell. The current hypothesis excludes the selected cell when the response stays within the selected cell. Check whether the game advances.",
-      "signature": "a1bb3592cd80b5a2e79ab5350bf4eaeb69322f953deb34bd313dcbad5226ce3a"
+      "signature": "a1bb3592cd80b5a2e79ab5350bf4eaeb69322f953deb34bd313dcbad5226ce3a",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "DICO",
@@ -1047,7 +1100,8 @@
       "field": "result",
       "inherited": "The click narrowed the visible group from 8 to 6 cells. This supports using this control to change the view. All 8 possible answers stay in consideration.",
       "text": "The control at pixel (17, 4) changed the visible group from 8 cells to 6 cells. SIC kept all 8 candidates after the change of the view. SIC can use the control at pixel (17, 4) to change the view.",
-      "signature": "e309ec07ebffe00fcf68187876fb8b50727261e84a028b6d619b8bcdc0449cf0"
+      "signature": "e309ec07ebffe00fcf68187876fb8b50727261e84a028b6d619b8bcdc0449cf0",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "DICO",
@@ -1055,7 +1109,8 @@
       "field": "result",
       "inherited": "The animation stayed within the 2 cells that responded first. If one cell triggers a response across the board, 6 of 8 possible answers remain outside the group that responded first.",
       "text": "The response stayed within 2 initial cells. The initial group contains the cell at pixel (14, 27). 6 of 8 candidates remain outside the initial group if 1 cell produces the response of all 8 cells.",
-      "signature": "8ee83746fa29196d6adaf396c7d0767c098bfe250e22b00be46ba20aacb40619"
+      "signature": "8ee83746fa29196d6adaf396c7d0767c098bfe250e22b00be46ba20aacb40619",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "DICO",
@@ -1063,7 +1118,8 @@
       "field": "result",
       "inherited": "In frame 2, 2 cells respond. By frame 8, all 8 cells have responded. If one cell triggers a response across the board, 2 of 6 possible answers remain inside the group that responded first.",
       "text": "2 cells responded in frame 2. The response reached all 8 cells from 2 cells at frame 8. The initial group contains the cell at pixel (26, 27). 2 of 6 candidates remain within the initial group if 1 cell produces the response of all 8 cells.",
-      "signature": "60ae28cc45e9c78f6b3cb72f5ae12080a37f1995dbe001bbd984ce6c8cc3ef02"
+      "signature": "60ae28cc45e9c78f6b3cb72f5ae12080a37f1995dbe001bbd984ce6c8cc3ef02",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "DICO",
@@ -1071,7 +1127,8 @@
       "field": "result",
       "inherited": "The animation stayed in a single cell. If one cell triggers a response across the board, 1 of 2 possible answers remains outside the group that responded first. The only cell still possible under that rule is at row 39, column 26.",
       "text": "The response stayed within 1 initial cell. The initial group contains the cell at pixel (26, 27). 1 of 2 candidates remains outside the initial group if 1 cell produces the response of all 8 cells. SIC can test the cell at pixel (26, 39).",
-      "signature": "d009c54f6fd741fc55c8d65a8cf28f73f8b1f5c290a07eb1f231dad6e695f85e"
+      "signature": "d009c54f6fd741fc55c8d65a8cf28f73f8b1f5c290a07eb1f231dad6e695f85e",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "DICO",
@@ -1079,7 +1136,8 @@
       "field": "result",
       "inherited": "The animation stayed within the 64 cells that responded first. If one cell triggers a response across the board, 64 of 128 possible answers remain outside the group that responded first.",
       "text": "The response stayed within 64 initial cells. The initial group contains the cell at pixel (9, 24). 64 of 128 candidates remain outside the initial group if 1 cell produces the response of all 128 cells.",
-      "signature": "db84bff30cc7663c90eef393aa7c5607262c59721a9a015fffd6d8a7ee7442e8"
+      "signature": "db84bff30cc7663c90eef393aa7c5607262c59721a9a015fffd6d8a7ee7442e8",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "DICO",
@@ -1087,7 +1145,8 @@
       "field": "result",
       "inherited": "The click narrowed the visible group from 128 to 120 cells. This supports using this control to change the view. All 64 possible answers stay in consideration.",
       "text": "The control at pixel (38, 4) changed the visible group from 128 cells to 120 cells. SIC kept all 64 candidates after the change of the view. SIC can use the control at pixel (38, 4) to change the view.",
-      "signature": "5485d62c67c7114d4b396d4794f8aa0cedaed1ac90935dd986ab8a8f64630668"
+      "signature": "5485d62c67c7114d4b396d4794f8aa0cedaed1ac90935dd986ab8a8f64630668",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "DICO",
@@ -1095,7 +1154,8 @@
       "field": "result",
       "inherited": "The animation stayed within the 32 cells that responded first. If one cell triggers a response across the board, 32 of 64 possible answers remain outside the group that responded first.",
       "text": "The response stayed within 32 initial cells. The initial group contains the cell at pixel (33, 24). 32 of 64 candidates remain outside the initial group if 1 cell produces the response of all 128 cells.",
-      "signature": "1c35eaac39e2517d7dc0ab57be562038e228bde24cab36cfed0d04a659fcf0d4"
+      "signature": "1c35eaac39e2517d7dc0ab57be562038e228bde24cab36cfed0d04a659fcf0d4",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "TEQU",
@@ -1463,7 +1523,8 @@
       "field": "result",
       "inherited": "The selected cell at column 22, row 27 opened. The planned route has 5 closed cells left. The next one is at column 22, row 31.",
       "text": "The selected cell at pixel (24, 29) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 5 openings. SIC can test the opening of the next cell at pixel (24, 33).",
-      "signature": "c9e77542e5bb3e020ac5b79aa49fbbbaf87e0db9d7d36e475084da8b9aa74004"
+      "signature": "c9e77542e5bb3e020ac5b79aa49fbbbaf87e0db9d7d36e475084da8b9aa74004",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "TRCP",
@@ -1471,7 +1532,8 @@
       "field": "result",
       "inherited": "The selected cell at column 14, row 19 opened. The planned route has 4 closed cells left. The next one is at column 14, row 15.",
       "text": "The selected cell at pixel (16, 21) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 4 openings. SIC can test the opening of the next cell at pixel (16, 17).",
-      "signature": "7284793b7a17e5ebb64920c617924c9a27f0ec78f0976c11d9858c8e5905b37c"
+      "signature": "7284793b7a17e5ebb64920c617924c9a27f0ec78f0976c11d9858c8e5905b37c",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     },
     {
       "game": "SS09",
@@ -1774,6 +1836,1111 @@
       "retained": true,
       "oldCriterion": "actors.follow_required_route",
       "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "ONDE",
+      "action": 24,
+      "field": "reason",
+      "inherited": "The gauges read 3 (target 2), 1 of 3 pixels from left to right. Directional controls already move the selected pattern. The two matching buttons could move several patterns together. SIC tests the right one first to measure its effect.",
+      "text": "The gauge at pixel (21, 60) shows 3 pixels (target 2). The gauge at pixel (48, 60) shows 1 of 3 pixels. The measured directions moved the cyan pattern at pixel (5, 3). 2 buttons match the appearance. Click at pixel (59, 4) tests the shared shift before the leftmost button at pixel (48, 4).",
+      "signature": "c931d6c6e0358bfcbd416dc1625dacbc85dd54b632a9b6022e73fb134e861566",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "1b0f911c60b15a4537ea3a917ad55861a3bb9bc08e9c50e4d7a7c2879421b26e",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 25,
+      "field": "reason",
+      "inherited": "The gauges read 0 of 2, 5 (target 3) pixels from left to right. Select pattern 2 from the left so the following moves can shift it. The shortest route found with the measured controls takes 2 commands. Then press Right. The gauges should reach 2 of 2, 3 of 3 pixels.",
+      "text": "The gauge at pixel (21, 60) shows 0 of 2 pixels. The gauge at pixel (48, 60) shows 5 pixels (target 3). The following shift requires the selection of the red pattern at pixel (12, 3). The search found the shortest route of 2 commands to the match of all targets. The remaining sequence uses Right.",
+      "signature": "460e0c03caaff1b210a957f8c3d758a70709429827e53eaa4fc986ce3430618a",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "7c43a2cd50f90633183698cd10b9aa78fcb6d8f6209f911aca1f71a01732aef9",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 26,
+      "field": "reason",
+      "inherited": "The gauges read 0 of 2, 5 (target 3) pixels from left to right. Reuse Right to shift pattern 2 from the left. This measured move reaches every target.",
+      "text": "The gauge at pixel (21, 60) shows 0 of 2 pixels. The gauge at pixel (48, 60) shows 5 pixels (target 3). The earlier returns supported the shift of Right. The red pattern at pixel (12, 3) would match a rightward shift of 1 column. The search found the shortest route of 1 command to the match of all targets.",
+      "signature": "98cd858d10fa16f7fd6fb282907894927dc54d180a740f771976f695f351cff6",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "d98a4ee23a211dfa7c711260df5ff7327f88cc1d761ede33249bdf835dd49a28",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 27,
+      "field": "reason",
+      "inherited": "The gauges read 2 of 5, 4 (target 3) pixels from left to right. Directional controls already move the selected pattern. The two matching buttons could move several patterns together. SIC tests the right one first to measure its effect.",
+      "text": "The gauge at pixel (24, 60) shows 2 of 5 pixels. The gauge at pixel (47, 60) shows 4 pixels (target 3). The measured directions moved the cyan pattern at pixel (5, 3). 2 buttons match the appearance. Click at pixel (59, 4) tests the shared shift before the leftmost button at pixel (48, 4).",
+      "signature": "f6c0e1ad9c25c2610f7d23f12856ac46a13aedff44ed8337264750b8c7915b71",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "73bdc5b4388af2ab2f6d71f793feb4d62fefacf7932ea3ad83653e40a29b5c11",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 28,
+      "field": "reason",
+      "inherited": "The gauges read 3 of 5, 5 (target 3) pixels from left to right. Reuse Left to shift pattern 1 from the left. The shortest route found with the measured controls takes 5 commands. Search order breaks the tie with another shortest route.",
+      "text": "The gauge at pixel (24, 60) shows 3 of 5 pixels. The gauge at pixel (47, 60) shows 5 pixels (target 3). The earlier returns supported the shift of Left. The cyan pattern at pixel (5, 3) would match a leftward shift of 1 column. The search found the shortest route of 5 commands to the match of all targets. The remaining sequence uses Click at pixel (12, 3), Right, Click at pixel (59, 4), and Click at pixel (59, 4). The order of the search resolves the tie of the shortest routes.",
+      "signature": "584088b9a7d11c42af69f3931097b7f805e67b15f35a8907e75a235efdb68519",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "3a07be69516f983e6e41726d6ee245143aedea20128b4d2ecb12ed7a7d69a33e",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 29,
+      "field": "reason",
+      "inherited": "The gauges read 3 of 5, 4 (target 3) pixels from left to right. Select pattern 2 from the left so the following moves can shift it. The shortest route found with the measured controls takes 4 commands. Search order breaks the tie with another shortest route. Then press Right → click the right shared button → click the right shared button. The gauges should reach 5 of 5, 3 of 3 pixels.",
+      "text": "The gauge at pixel (24, 60) shows 3 of 5 pixels. The gauge at pixel (47, 60) shows 4 pixels (target 3). The following shift requires the selection of the purple pattern at pixel (12, 3). The search found the shortest route of 4 commands to the match of all targets. The remaining sequence uses Right, Click at pixel (59, 4), and Click at pixel (59, 4). The order of the search resolves the tie of the shortest routes.",
+      "signature": "bf346cea3435d2afaa616536396d550713dd57374e743f44405b9edd61a9a129",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "70c798b2e24b50180e5add5d50a05a07f6b95d8ea5d4227aace0f05293973e66",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 30,
+      "field": "reason",
+      "inherited": "The gauges read 3 of 5, 4 (target 3) pixels from left to right. Reuse Right to shift pattern 2 from the left. The shortest route found with the measured controls takes 3 commands. Search order breaks the tie with another shortest route. The total gap to the marks grows from 3 to 4 pixels on this step. Then click the right shared button twice. The gauges should reach 5 of 5, 3 of 3 pixels.",
+      "text": "The gauge at pixel (24, 60) shows 3 of 5 pixels. The gauge at pixel (47, 60) shows 4 pixels (target 3). The earlier returns supported the shift of Right. The purple pattern at pixel (12, 3) would match a rightward shift of 1 column. The current step would increase the total gap from 3 pixels to 4 pixels. The search found the shortest route of 3 commands to the match of all targets. The remaining sequence uses Click at pixel (59, 4) and Click at pixel (59, 4). The order of the search resolves the tie of the shortest routes.",
+      "signature": "857a9a74ed89252e53b2235ba8ce4ac1ba22f6e4a87244450bc4b805edd7db0c",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "e1285465057ad95608987c01d92abcb7dfa05afaf74ba1e5ba1c0e3ff4315a7a",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 31,
+      "field": "reason",
+      "inherited": "The gauges read 2 of 5, 4 (target 3) pixels from left to right. Reuse the observed response to the right button. The patterns shifted 1, 2, and 3 columns right, in the order of their selectors. The shortest route found with the measured controls takes 2 commands. The total gap to the marks grows from 4 to 6 pixels on this step. Then click the right shared button. The gauges should reach 5 of 5, 3 of 3 pixels.",
+      "text": "The gauge at pixel (24, 60) shows 2 of 5 pixels. The gauge at pixel (47, 60) shows 4 pixels (target 3). The earlier returns supported the shift of Click at pixel (59, 4). The cyan pattern at pixel (5, 3) would match a rightward shift of 1 column. The purple pattern at pixel (12, 3) would match a rightward shift of 2 columns. The red pattern at pixel (19, 3) would match a rightward shift of 3 columns. The current step would increase the total gap from 4 pixels to 6 pixels. The search found the shortest route of 2 commands to the match of all targets. The remaining sequence uses Click at pixel (59, 4).",
+      "signature": "ddba5d694b4d309447148c5d78551f64071fd75436d93ebcadefef10cf082d35",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "b8e80af506e686d0af1aba7688bec98728d9b7aa355466350704c547364a46d1",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 33,
+      "field": "reason",
+      "inherited": "The gauges read 7 (target 3), 6 (target 3), 5 (target 4) pixels from left to right. Directional controls already move the selected pattern. The two matching buttons could move several patterns together. SIC tests the right one first to measure its effect.",
+      "text": "The gauge at pixel (14, 60) shows 7 pixels (target 3). The gauge at pixel (35, 60) shows 6 pixels (target 3). The gauge at pixel (54, 60) shows 5 pixels (target 4). The measured directions moved the cyan pattern at pixel (5, 3). 2 buttons match the appearance. Click at pixel (59, 4) tests the shared shift before the leftmost button at pixel (48, 4).",
+      "signature": "ddc990fc3c231cd148ff0b7cacaa502b22642d5fd347729547341f8d985228a1",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "349ca343b5cc8dddc17eb6f8aef6b17c7703780b14b4e702b05904c81d2c2181",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 34,
+      "field": "reason",
+      "inherited": "The gauges read 2 of 3, 6 (target 3), 4 of 4 pixels from left to right. Reuse Right to shift pattern 1 from the left. The shortest route found with the measured controls takes 5 commands. Search order breaks the tie with another shortest route.",
+      "text": "The gauge at pixel (14, 60) shows 2 of 3 pixels. The gauge at pixel (35, 60) shows 6 pixels (target 3). The gauge at pixel (54, 60) shows all 4 pixels. The earlier returns supported the shift of Right. The cyan pattern at pixel (5, 3) would match a rightward shift of 1 column. The search found the shortest route of 5 commands to the match of all targets. The remaining sequence uses Right, Click at pixel (12, 3), Left, and Click at pixel (59, 4). The order of the search resolves the tie of the shortest routes.",
+      "signature": "1a7fb7baf014d697239abf0648309c7874903a298253fcdfdac4023ee65d3c85",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "125bb85dd624d255d2f0662924d2f8d2ffab7a4b25f0b2a6b49619e34596b0d5",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 35,
+      "field": "reason",
+      "inherited": "The gauges read 1 of 3, 4 (target 3), 3 of 4 pixels from left to right. Reuse Right to shift pattern 1 from the left. The shortest route found with the measured controls takes 4 commands. Search order breaks the tie with another shortest route. The total gap to the marks grows from 4 to 5 pixels on this step. Then select pattern 2 from the left → press Left → click the right shared button. The gauges should reach 3 of 3, 3 of 3, 4 of 4 pixels.",
+      "text": "The gauge at pixel (14, 60) shows 1 of 3 pixels. The gauge at pixel (35, 60) shows 4 pixels (target 3). The gauge at pixel (54, 60) shows 3 of 4 pixels. The earlier returns supported the shift of Right. The cyan pattern at pixel (5, 3) would match a rightward shift of 1 column. The current step would increase the total gap from 4 pixels to 5 pixels. The search found the shortest route of 4 commands to the match of all targets. The remaining sequence uses Click at pixel (12, 3), Left, and Click at pixel (59, 4). The order of the search resolves the tie of the shortest routes.",
+      "signature": "a126ccf33399ae21e171fbad6af7de377bd80c21e6b4ad978b6897e63e08f70a",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "a32d06f1fc0c1ce55415d8fbd7dca20d67b2c6bdeab1a7850a48942f6291d84c",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 39,
+      "field": "reason",
+      "inherited": "The gauges read 1 of 7, 5 (target 2), 3 of 3 pixels from left to right. Directional controls already move the selected pattern. The two matching buttons could move several patterns together. SIC tests the right one first to measure its effect.",
+      "text": "The gauge at pixel (12, 60) shows 1 of 7 pixels. The gauge at pixel (34, 60) shows 5 pixels (target 2). The gauge at pixel (55, 60) shows all 3 pixels. The measured directions moved the cyan pattern at pixel (5, 3). 2 buttons match the appearance. Click at pixel (59, 4) tests the shared shift before the leftmost button at pixel (48, 4).",
+      "signature": "902d584ed0bb9aafdb6c130853865e2e542172a280d7a024ae357637bd0c2a82",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "9d657b82f91ae042a978dd5cbfeeb4b41c056db55f3f5abf1f009d60c656ef0d",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 40,
+      "field": "reason",
+      "inherited": "The gauges read 2 of 7, 3 (target 2), 6 (target 3) pixels from left to right. Reuse Right to shift pattern 1 from the left. The shortest route the model found takes 5 commands if the left control reverses the measured shifts. Search order breaks the tie with another shortest route. The total gap to the marks grows from 9 to 10 pixels on this step. Then press Right → press Right → click the left shared button → click the left shared button. The gauges should reach 7 of 7, 2 of 2, 3 of 3 pixels.",
+      "text": "The gauge at pixel (12, 60) shows 2 of 7 pixels. The gauge at pixel (34, 60) shows 3 pixels (target 2). The gauge at pixel (55, 60) shows 6 pixels (target 3). The earlier returns supported the shift of Right. The cyan pattern at pixel (5, 3) would match a rightward shift of 1 column. The current step would increase the total gap from 9 pixels to 10 pixels. The search found the shortest route of 5 commands to the match of all targets if the leftmost button at pixel (48, 4) reverses the measured shifts. The remaining sequence uses Right, Right, Click at pixel (48, 4), and Click at pixel (48, 4). The order of the search resolves the tie of the shortest routes.",
+      "signature": "e435a53ae4fed9fa0fd75868a1777515f7d4f1514020b918502c69796465d411",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "ec440091d7344c9b782c7e1ca00f6a0449eb2f5c78129d9034ceca8b075e0bc4",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 41,
+      "field": "reason",
+      "inherited": "The gauges read 3 of 7, 1 of 2, 8 (target 3) pixels from left to right. Reuse Right to shift pattern 1 from the left. The shortest route the model found takes 4 commands if the left control reverses the measured shifts. Search order breaks the tie with another shortest route. The total gap to the marks grows from 10 to 12 pixels on this step. Then press Right → click the left shared button → click the left shared button. The gauges should reach 7 of 7, 2 of 2, 3 of 3 pixels.",
+      "text": "The gauge at pixel (12, 60) shows 3 of 7 pixels. The gauge at pixel (34, 60) shows 1 of 2 pixels. The gauge at pixel (55, 60) shows 8 pixels (target 3). The earlier returns supported the shift of Right. The cyan pattern at pixel (5, 3) would match a rightward shift of 1 column. The current step would increase the total gap from 10 pixels to 12 pixels. The search found the shortest route of 4 commands to the match of all targets if the leftmost button at pixel (48, 4) reverses the measured shifts. The remaining sequence uses Right, Click at pixel (48, 4), and Click at pixel (48, 4). The order of the search resolves the tie of the shortest routes.",
+      "signature": "1040a14512e1d6e6d53e44a11d3d8fab524ffc25625c9774e44cb05f09d4d906",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "a2e79beb2144167026fccf5e0ef72613fe239d8cf5a98a398c170d3356c545f1",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 42,
+      "field": "reason",
+      "inherited": "The gauges read 3 of 7, 1 of 2, 10 (target 3) pixels from left to right. Reuse Right to shift pattern 1 from the left. The shortest route the model found takes 3 commands if the left control reverses the measured shifts. Search order breaks the tie with another shortest route.",
+      "text": "The gauge at pixel (12, 60) shows 3 of 7 pixels. The gauge at pixel (34, 60) shows 1 of 2 pixels. The gauge at pixel (55, 60) shows 10 pixels (target 3). The earlier returns supported the shift of Right. The cyan pattern at pixel (5, 3) would match a rightward shift of 1 column. The search found the shortest route of 3 commands to the match of all targets if the leftmost button at pixel (48, 4) reverses the measured shifts. The remaining sequence uses Click at pixel (48, 4) and Click at pixel (48, 4). The order of the search resolves the tie of the shortest routes.",
+      "signature": "3dfd03e5102cf8ad42d1d102264b81314140feb713a6b5c113038833662f2b03",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "0b454418a004f4c370a5156c149bf84ce2cde80bfabe73b0f06a511dcc8fae4c",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 43,
+      "field": "reason",
+      "inherited": "The gauges read 1 of 7, 2 of 2, 8 (target 3) pixels from left to right. An observed click on the right control shifted the patterns. The patterns shifted 1, 2, and 3 columns right, in the order of their selectors. SIC tests whether the matching control on the left reverses those shifts. The shortest route the model found takes 2 commands if the left control reverses the measured shifts.",
+      "text": "The gauge at pixel (12, 60) shows 1 of 7 pixels. The gauge at pixel (34, 60) shows both pixels. The gauge at pixel (55, 60) shows 8 pixels (target 3). The earlier return supported the shift of the rightmost button at pixel (59, 4). Click at pixel (48, 4) tests the reverse shift. The cyan pattern at pixel (5, 3) would match a leftward shift of 1 column. The purple pattern at pixel (12, 3) would match a leftward shift of 2 columns. The red pattern at pixel (19, 3) would match a leftward shift of 3 columns. The search found the shortest route of 2 commands to the match of all targets if the leftmost button at pixel (48, 4) reverses the measured shifts. The remaining sequence uses Click at pixel (48, 4).",
+      "signature": "1169ee49fc5e65dab95c8ee6a91f72c371c0682bb754a9c63dcc443d4b22cfc5",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "14b841ea0f915f8637d2cf51b1f773fbe4cad2cec6663f5d3cfeb5b8555c8730",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 44,
+      "field": "reason",
+      "inherited": "The gauges read 3 of 7, 3 (target 2), 8 (target 3) pixels from left to right. Reuse the observed response to the left button. The patterns shifted 1, 2, and 3 columns left, in the order of their selectors. This measured move reaches every target.",
+      "text": "The gauge at pixel (12, 60) shows 3 of 7 pixels. The gauge at pixel (34, 60) shows 3 pixels (target 2). The gauge at pixel (55, 60) shows 8 pixels (target 3). The earlier returns supported the shift of Click at pixel (48, 4). The cyan pattern at pixel (5, 3) would match a leftward shift of 1 column. The purple pattern at pixel (12, 3) would match a leftward shift of 2 columns. The red pattern at pixel (19, 3) would match a leftward shift of 3 columns. The search found the shortest route of 1 command to the match of all targets.",
+      "signature": "d5a29858a29494b060e8242e5ab31394895b51e9110d8fa6ba04b0d82e55c5a8",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "4ed92b3b5135f5efc428d8ad8c5c10c0691cc655ed3bea664330e1aafdf7a1a5",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 28,
+      "field": "expectation",
+      "inherited": "After this move the gauges should read 3 of 5, 4 (target 3) pixels, from left to right.",
+      "text": "The gauge at pixel (24, 60) should show 3 of 5 pixels. The gauge at pixel (47, 60) should show 4 pixels (target 3).",
+      "signature": "011800ab9833b5b8d56db9fda288bedad717d486f66c169c46726c2023d74169",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "3ddc9bbc196275116dc05c77d15d3ead923540688f29a224f867e194eb294895",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 30,
+      "field": "expectation",
+      "inherited": "After this move the gauges should read 2 of 5, 4 (target 3) pixels, from left to right.",
+      "text": "The gauge at pixel (24, 60) should show 2 of 5 pixels. The gauge at pixel (47, 60) should show 4 pixels (target 3).",
+      "signature": "0e40a9d884b196edcbadddd70a7e8a4663c802df2eab23aabdc6a82792210e02",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "f08078f90b097cac2dca9ad6dba69725523c8cba823e2c8fe87d3dcb50b28404",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 34,
+      "field": "expectation",
+      "inherited": "After this move the gauges should read 1 of 3, 4 (target 3), 3 of 4 pixels, from left to right.",
+      "text": "The gauge at pixel (14, 60) should show 1 of 3 pixels. The gauge at pixel (35, 60) should show 4 pixels (target 3). The gauge at pixel (54, 60) should show 3 of 4 pixels.",
+      "signature": "c5d68e448ec9f499cddb8a49e57bde8dea8e617e645dab886d299d0c12b73957",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "8f9295f860cf2d13f1311371e6de7be5cb2c418486af355ab6dfddaaf959c6d4",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 40,
+      "field": "expectation",
+      "inherited": "After this move the gauges should read 3 of 7, 1 of 2, 8 (target 3) pixels, from left to right.",
+      "text": "The gauge at pixel (12, 60) should show 3 of 7 pixels. The gauge at pixel (34, 60) should show 1 of 2 pixels. The gauge at pixel (55, 60) should show 8 pixels (target 3).",
+      "signature": "e5a53f9f11d3fd1f9bf2946dd76ac31315b554649ee1408476589359430aeb3f",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "afb64862eacaa220745f29cd7bb29cfbbbee503a0f73177e44169c402603dc5b",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 41,
+      "field": "expectation",
+      "inherited": "After this move the gauges should read 3 of 7, 1 of 2, 10 (target 3) pixels, from left to right.",
+      "text": "The gauge at pixel (12, 60) should show 3 of 7 pixels. The gauge at pixel (34, 60) should show 1 of 2 pixels. The gauge at pixel (55, 60) should show 10 pixels (target 3).",
+      "signature": "1d4994724dd53fa4edcc022cf1713249687342f8e4e5a1dc0e8089c42bf3dd72",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "cb4426ab1e7b103222a0735127b7ac28e1954e029ced9cad4546f54603758abd",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 42,
+      "field": "expectation",
+      "inherited": "After this move the gauges should read 1 of 7, 2 of 2, 8 (target 3) pixels, from left to right.",
+      "text": "The gauge at pixel (12, 60) should show 1 of 7 pixels. The gauge at pixel (34, 60) should show both pixels. The gauge at pixel (55, 60) should show 8 pixels (target 3).",
+      "signature": "5df1f7a7be8951f3789ffce07b611abf9fd89e60ffa561e5bb36af911564e1e3",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "529bf996423035376aff585f0bf48c4996123b92095fbc343fa44d116760eaf6",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 43,
+      "field": "expectation",
+      "inherited": "If the shifts reverse, the gauges should read 3 of 7, 3 (target 2), 8 (target 3) pixels, from left to right.",
+      "text": "The gauge at pixel (12, 60) should show 3 of 7 pixels and the gauge at pixel (34, 60) should show 3 pixels (target 2) and the gauge at pixel (55, 60) should show 8 pixels (target 3) if the leftmost button at pixel (48, 4) reverses the measured shifts. Check whether the leftmost button at pixel (48, 4) reverses the measured shifts.",
+      "signature": "d82aa0d33d20e77800e315183b4798cf4936cc87454809449adfa2fc7bc374a0",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "c8a8296cef1a88f7eca5d9a036ad5c6a5e1da4c6a7331e38f53eda537d7cff7e",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 8,
+      "field": "result",
+      "inherited": "Pattern 1 matches a one-column shift left. It stayed selected. The other measured patterns stayed the same. From left to right, the gauges changed from 4 of 4, 3 (target 2) to 6 (target 4), 1 of 2 pixels.",
+      "text": "The selected pattern at pixel (5, 3) matched a leftward shift of 1 column. The selection stayed unchanged. The other patterns stayed unchanged. The gauge at pixel (19, 60) changed from all 4 pixels to 6 pixels (target 4). The gauge at pixel (46, 60) changed from 3 pixels (target 2) to 1 of 2 pixels.",
+      "signature": "116f20a645bc3810b94b8c7392ad57b262133156bca59af8911b645848f46900",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "ONDE",
+      "action": 9,
+      "field": "result",
+      "inherited": "Pattern 1 matches a one-column shift right. It stayed selected. The other measured patterns stayed the same. From left to right, the gauges changed from 6 (target 4), 1 of 2 to 4 of 4, 3 (target 2) pixels.",
+      "text": "The selected pattern at pixel (5, 3) matched a rightward shift of 1 column. The selection stayed unchanged. The other patterns stayed unchanged. The gauge at pixel (19, 60) changed from 6 pixels (target 4) to all 4 pixels. The gauge at pixel (46, 60) changed from 1 of 2 pixels to 3 pixels (target 2).",
+      "signature": "a85d3531f839a8619a537fc444dd4f0528179a588cda11c62a2da6b7e1059ffc",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "ONDE",
+      "action": 18,
+      "field": "result",
+      "inherited": "A patch of 14 connected pixels changed from one color to another between row 2, column 3 and row 5, column 7. 7 other regions changed.",
+      "text": "6 black pixels became white in the selected black shape at pixel (32, 37). The largest region contained 14 connected pixels from pixel (3, 2) to pixel (7, 5). 7 other regions changed. All 4 available commands stayed unchanged. This return did not establish direct control of the observed changes.",
+      "signature": "d0fe13930300e54f228de773e56fc29bcf0692b1d67c7e378ba95368b33d1de0",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "ONDE",
+      "action": 24,
+      "field": "result",
+      "inherited": "Pattern 1 shifted 1 column right. Pattern 2 shifted 3 columns right. Gauge heights are now 0 of 2, 5 (target 3) pixels, from left to right.",
+      "text": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The red pattern at pixel (12, 3) matched a rightward shift of 3 columns. The gauge at pixel (21, 60) shows 0 of 2 pixels. The gauge at pixel (48, 60) shows 5 pixels (target 3). The return supports the shared shift.",
+      "signature": "45bd5ea3655b197505c1d701364a0d0607ff5c3ef76a66eacf43b10c2b1b9173",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "762c0e1a7d4e7d224b80dc137d3d38b4a3b73462984add9f07ab69bafd694a81",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 25,
+      "field": "result",
+      "inherited": "Pattern 2 is selected. The gauge readings stayed the same.",
+      "text": "The red pattern at pixel (12, 3) is the selected pattern. The gauge at pixel (21, 60) shows 0 of 2 pixels. The gauge at pixel (48, 60) shows 5 pixels (target 3). The heights of the gauges stayed unchanged. The return supports the prediction of the current step.",
+      "signature": "add3239af6caab03dbd677e729fd8bb972a08f8ad5efe0edb849f358af8a93b4",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "3f36a44dad72525169f94705b99f54af66641bd9a97a44854a16dee26f887a44",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 27,
+      "field": "result",
+      "inherited": "Pattern 1 shifted 1 column right. Pattern 2 shifted 2 columns right. Pattern 3 shifted 3 columns right. Gauge heights are now 3 of 5, 5 (target 3) pixels, from left to right.",
+      "text": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The purple pattern at pixel (12, 3) matched a rightward shift of 2 columns. The red pattern at pixel (19, 3) matched a rightward shift of 3 columns. The gauge at pixel (24, 60) shows 3 of 5 pixels. The gauge at pixel (47, 60) shows 5 pixels (target 3). The return supports the shared shift.",
+      "signature": "1d7fc058b53c40064098965eec37cb025a0aa7ea10c7a8e5f10ff0c7269d0c26",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "dffc073fd9b0fda24be5492a07cd04da27119df28a25316d80f9965c1801af25",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 28,
+      "field": "result",
+      "inherited": "Pattern 1 shifted 1 column left. Gauge heights are now 3 of 5, 4 (target 3) pixels, from left to right.",
+      "text": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a leftward shift of 1 column. The gauge at pixel (24, 60) shows 3 of 5 pixels. The gauge at pixel (47, 60) shows 4 pixels (target 3). The return supports the prediction of the current step.",
+      "signature": "eeccfb5c7eb2d37651b31775c515106fe4ab584007938a99c998cbcb6e4ceeb8",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "2c1df5106fface1ed2650d2cafcca1f74393d547374f20751d3473a018b0deaf",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 29,
+      "field": "result",
+      "inherited": "Pattern 2 is selected. The gauge readings stayed the same.",
+      "text": "The purple pattern at pixel (12, 3) is the selected pattern. The gauge at pixel (24, 60) shows 3 of 5 pixels. The gauge at pixel (47, 60) shows 4 pixels (target 3). The heights of the gauges stayed unchanged. The return supports the prediction of the current step.",
+      "signature": "9929cef037903d8b571f301da00c5b32b74e5318d4ea78c2a58d0b65b717ef95",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "20ac3944137541b5d1f1e67768afb411045113aedc9f53c25d515e7deb85519d",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 30,
+      "field": "result",
+      "inherited": "Pattern 2 shifted 1 column right. Gauge heights are now 2 of 5, 4 (target 3) pixels, from left to right.",
+      "text": "The selection stayed unchanged. The purple pattern at pixel (12, 3) matched a rightward shift of 1 column. The gauge at pixel (24, 60) shows 2 of 5 pixels. The gauge at pixel (47, 60) shows 4 pixels (target 3). The return supports the prediction of the current step.",
+      "signature": "ccecb6ff06c1e1e3b801de99f6ca64fc7bbca9157a52d92b451a3ef2bf5a598a",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "b87908c1aa4742b171c81c6f199c6aa47cc755ed9e1d2ee8a3769ea440397bf8",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 33,
+      "field": "result",
+      "inherited": "Pattern 1 shifted 1 column right. Pattern 2 shifted 2 columns right. Pattern 3 shifted 3 columns right. Gauge heights are now 2 of 3, 6 (target 3), 4 of 4 pixels, from left to right.",
+      "text": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The purple pattern at pixel (12, 3) matched a rightward shift of 2 columns. The red pattern at pixel (19, 3) matched a rightward shift of 3 columns. The gauge at pixel (14, 60) shows 2 of 3 pixels. The gauge at pixel (35, 60) shows 6 pixels (target 3). The gauge at pixel (54, 60) shows all 4 pixels. The return supports the shared shift.",
+      "signature": "59cc563e089343d92b56e14b3e17e234cdd5751a91ec16a2ab33b1ad6d022411",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "8f686cfbb36a3c6ab3e2da127903eea3695bd5dbf4b972b78c0813c13b5ee9a7",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 34,
+      "field": "result",
+      "inherited": "Pattern 1 shifted 1 column right. Gauge heights are now 1 of 3, 4 (target 3), 3 of 4 pixels, from left to right.",
+      "text": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The gauge at pixel (14, 60) shows 1 of 3 pixels. The gauge at pixel (35, 60) shows 4 pixels (target 3). The gauge at pixel (54, 60) shows 3 of 4 pixels. The return supports the prediction of the current step.",
+      "signature": "b0e572d3310565790667541b58f6535dac9234f071ba0c8bd9455e1ed8e331ec",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "ceedb3bbac9b238e0336876c54733aa818ece4988449d2232730c74857bf9956",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 39,
+      "field": "result",
+      "inherited": "Pattern 1 shifted 1 column right. Pattern 2 shifted 2 columns right. Pattern 3 shifted 3 columns right. Gauge heights are now 2 of 7, 3 (target 2), 6 (target 3) pixels, from left to right.",
+      "text": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The purple pattern at pixel (12, 3) matched a rightward shift of 2 columns. The red pattern at pixel (19, 3) matched a rightward shift of 3 columns. The gauge at pixel (12, 60) shows 2 of 7 pixels. The gauge at pixel (34, 60) shows 3 pixels (target 2). The gauge at pixel (55, 60) shows 6 pixels (target 3). The return supports the shared shift.",
+      "signature": "839a4e6bb327dfbaa1788e4d84f40ddcdc1515b481031522fe985253ed501b6d",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "b1669d555a5774771c7b31b28bf9e10b85fcdf53c79a835c0a8b934f6611f317",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 40,
+      "field": "result",
+      "inherited": "Pattern 1 shifted 1 column right. Gauge heights are now 3 of 7, 1 of 2, 8 (target 3) pixels, from left to right.",
+      "text": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The gauge at pixel (12, 60) shows 3 of 7 pixels. The gauge at pixel (34, 60) shows 1 of 2 pixels. The gauge at pixel (55, 60) shows 8 pixels (target 3). The return supports the prediction of the current step. The reverse shift of the leftmost button at pixel (48, 4) remains unconfirmed.",
+      "signature": "eea0693d72e4902ba6af081edb51810c086f64094cdb032d7e1745d2be92d902",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "f53b0181333e13b0c5d0e1e42f776505d86f04df0da804b0720c1baa969380d8",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 41,
+      "field": "result",
+      "inherited": "Pattern 1 shifted 1 column right. Gauge heights are now 3 of 7, 1 of 2, 10 (target 3) pixels, from left to right.",
+      "text": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The gauge at pixel (12, 60) shows 3 of 7 pixels. The gauge at pixel (34, 60) shows 1 of 2 pixels. The gauge at pixel (55, 60) shows 10 pixels (target 3). The return supports the prediction of the current step. The reverse shift of the leftmost button at pixel (48, 4) remains unconfirmed.",
+      "signature": "c119b0407b7c862e6387c4260290984dcdc253548f7356e4087e3892d225de8f",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "676ef2c32c69c01f45019fd40932191b9e622097c150f237c5ea31ff487c06c4",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 42,
+      "field": "result",
+      "inherited": "Pattern 1 shifted 1 column right. Gauge heights are now 1 of 7, 2 of 2, 8 (target 3) pixels, from left to right.",
+      "text": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a rightward shift of 1 column. The gauge at pixel (12, 60) shows 1 of 7 pixels. The gauge at pixel (34, 60) shows both pixels. The gauge at pixel (55, 60) shows 8 pixels (target 3). The return supports the prediction of the current step. The reverse shift of the leftmost button at pixel (48, 4) remains unconfirmed.",
+      "signature": "eb1a24bbe17c660d574545ee79d355f607ff7206cd4ceb48d13a25f95d7083fb",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "5bbf7bdfb946507f5d498359f4772af254f1a015baba623f61e1991b4ea0233c",
+      "renewal": true
+    },
+    {
+      "game": "ONDE",
+      "action": 43,
+      "field": "result",
+      "inherited": "Pattern 1 shifted 1 column left. Pattern 2 shifted 2 columns left. Pattern 3 shifted 3 columns left. Gauge heights are now 3 of 7, 3 (target 2), 8 (target 3) pixels, from left to right.",
+      "text": "The selection stayed unchanged. The cyan pattern at pixel (5, 3) matched a leftward shift of 1 column. The purple pattern at pixel (12, 3) matched a leftward shift of 2 columns. The red pattern at pixel (19, 3) matched a leftward shift of 3 columns. The gauge at pixel (12, 60) shows 3 of 7 pixels. The gauge at pixel (34, 60) shows 3 pixels (target 2). The gauge at pixel (55, 60) shows 8 pixels (target 3). The return supports the prediction of the current step. The return supports the reverse shift of the leftmost button at pixel (48, 4).",
+      "signature": "81db85a501c14e12b73a39292fb0458cfa3895aa8ff5146014ceccdedfc9da0b",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+      "replaces": "129666d6d0a277e5cfb970ca8c95b05231e0e5ffd69e1436bb13724e5acfbb06",
+      "renewal": true
+    },
+    {
+      "game": "TRCP",
+      "action": 7,
+      "field": "reason",
+      "inherited": "12 closed cells remain on the planned route to the outlet at column 14, row 39. Earlier selections opened cells, so the same action can start this connection.",
+      "text": "The planned route should connect the light blue source at pixel (48, 17) to the marked outlet at pixel (16, 41). The planned route of the marked outlet at pixel (16, 41) requires 12 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 2 other channels. The initial layout required 24 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+      "signature": "1d1d2fbc76920e7d0e7776b23fc3351842d7d3993b7ac20b780cc8f1cf127e34",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 25,
+      "field": "reason",
+      "inherited": "8 closed cells remain on the planned route to the outlet at column 26, row 47. Selecting this cell tests whether the planned connection can be opened.",
+      "text": "The planned route should connect the light blue source at pixel (52, 17) to the marked outlet at pixel (28, 49). The planned route of the marked outlet at pixel (28, 49) requires 8 openings. The click tests the opening of the selected cell at pixel (52, 21). The planned route should preserve the separation of 2 other channels. The initial layout required 30 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+      "signature": "abbad70534dd8473478249abcc73e669e75862125cbac6ddbb633969c1883833",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 44,
+      "field": "reason",
+      "inherited": "11 closed cells remain on the planned route to the outlet at column 26, row 23. Earlier selections opened cells, so the same action can start this connection.",
+      "text": "The planned route should connect the light green source at pixel (20, 49) to the marked outlet at pixel (28, 25). The planned route of the marked outlet at pixel (28, 25) requires 11 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 2 other channels. The initial layout required 30 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+      "signature": "f6b4d028d5c1c72bb25eb34993203fa941cb36dbd0a2b78bc3f0c3ad3b86773a",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 65,
+      "field": "reason",
+      "inherited": "12 closed cells remain on the planned route to the outlet at column 18, row 11. Earlier selections opened cells, so the same action can start this connection.",
+      "text": "The planned route should connect the yellow source at pixel (36, 21) and the light blue source at pixel (44, 53) to the marked outlet at pixel (20, 13). The planned route of the marked outlet at pixel (20, 13) requires 12 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 3 other channels. The initial layout required 37 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+      "signature": "29d23e9521439c88f995137c0836438c15f213920f5c22c6a3bdafc600524654",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 72,
+      "field": "reason",
+      "inherited": "The yellow and light blue source paths meet at this cell. 5 closed cells remain on the planned route to the outlet at column 18, row 11.",
+      "text": "The planned route of the marked outlet at pixel (20, 13) requires 5 openings. The routes of the yellow source at pixel (36, 21) and the light blue source at pixel (44, 53) meet at the selected cell at pixel (44, 49). The opening of the selected cell at pixel (44, 49) tests the prediction of the light green mixture. The planned route should preserve the separation of 3 other channels. The initial layout required 37 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+      "signature": "15e69e110cf052e6156cc15f3a0694a97db7dbcdee2d30a289ba4e4c101d8319",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 77,
+      "field": "reason",
+      "inherited": "The red and light blue source paths meet at this cell. 2 closed cells remain on the planned route to the outlet at column 50, row 27.",
+      "text": "The planned route of the marked outlet at pixel (52, 29) requires 2 openings. The routes of the red source at pixel (44, 21) and the light blue source at pixel (52, 21) meet at the selected cell at pixel (48, 21). The opening of the selected cell at pixel (48, 21) tests the prediction of the purple mixture. The planned route should preserve the separation of 3 other channels. The initial layout required 37 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+      "signature": "f8816bf4e1d6ccd60cdd5067183f8c13477b4216d668783433c474506c80bb62",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 126,
+      "field": "reason",
+      "inherited": "12 closed cells remain on the planned route to the outlet at column 54, row 43. Earlier selections opened cells, so the same action can start this connection.",
+      "text": "The planned route should connect the light blue source at pixel (32, 29) and the light green source at pixel (24, 53) to the marked outlet at pixel (56, 45). The planned route of the marked outlet at pixel (56, 45) requires 12 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 3 other channels. The initial layout required 46 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+      "signature": "729c0085ce9bfe89976ee0692a0aab12b21db533f1714fc9a844228864a0ed83",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 131,
+      "field": "reason",
+      "inherited": "The light blue and light green source paths meet at this cell. 7 closed cells remain on the planned route to the outlet at column 54, row 43.",
+      "text": "The planned route of the marked outlet at pixel (56, 45) requires 7 openings. The routes of the light blue source at pixel (32, 29) and the light green source at pixel (24, 53) meet at the selected cell at pixel (28, 53). The opening of the selected cell at pixel (28, 53) tests the prediction of the cyan mixture. The planned route should preserve the separation of 3 other channels. The initial layout required 46 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+      "signature": "0c7b6037c306568c3ca09a0a0e3f6ea9f12ca9724192c23d351d8b540559d9ee",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 138,
+      "field": "reason",
+      "inherited": "7 closed cells remain on the planned route to the outlet at column 30, row 20. Selecting this cell tests whether the planned connection can be opened.",
+      "text": "The planned route should connect the light green source at pixel (44, 28) and the light blue source at pixel (32, 40) to the marked outlet at pixel (32, 22). The planned route of the marked outlet at pixel (32, 22) requires 7 openings. The click tests the opening of the selected cell at pixel (41, 28). The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+      "signature": "80e83b0c0cd08b1f78f85f5a919cb2abcd826af7bd85b0ef4430ea7f37ca561e",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 143,
+      "field": "reason",
+      "inherited": "The light green and light blue source paths meet at this cell. 2 closed cells remain on the planned route to the outlet at column 30, row 20.",
+      "text": "The planned route of the marked outlet at pixel (32, 22) requires 2 openings. The routes of the light green source at pixel (44, 28) and the light blue source at pixel (32, 40) meet at the selected cell at pixel (32, 37). The earlier test produced cyan from the light blue pigment and the light green pigment. The opening of the selected cell at pixel (32, 37) tests the prediction of the cyan mixture. The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+      "signature": "1af70505de3ae1f756ee1e998f4fb0dce65526b2cda6740fa3dae71d54179aab",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 163,
+      "field": "reason",
+      "inherited": "13 closed cells remain on the planned route to the outlet at column 12, row 38. Earlier selections opened cells, so the same action can start this connection.",
+      "text": "The planned route should connect the red source at pixel (50, 46) and the light green source at pixel (26, 52) to the marked outlet at pixel (14, 40). The planned route of the marked outlet at pixel (14, 40) requires 13 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+      "signature": "1d0eb700e14bb22c3cdd0db61ec73b4897747f9963f8a54518a617479cf6930e",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 169,
+      "field": "reason",
+      "inherited": "The red and light green source paths meet at this cell. 7 closed cells remain on the planned route to the outlet at column 12, row 38.",
+      "text": "The planned route of the marked outlet at pixel (14, 40) requires 7 openings. The routes of the red source at pixel (50, 46) and the light green source at pixel (26, 52) meet at the selected cell at pixel (29, 52). The opening of the selected cell at pixel (29, 52) tests the prediction of the brown mixture. The planned route should preserve the separation of 4 other channels. The initial layout required 54 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+      "signature": "a7c5fd691bdc51daa05438e3e6962bcb5c163065a0443cbe7fb74cd6e1045495",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 206,
+      "field": "reason",
+      "inherited": "10 closed cells remain on the planned route to the outlet at column 33, row 23. Earlier selections opened cells, so the same action can start this connection.",
+      "text": "The planned route should connect the light green source at pixel (41, 13) and the light blue source at pixel (53, 31) to the marked outlet at pixel (35, 25). The planned route of the marked outlet at pixel (35, 25) requires 10 openings. The earlier selection opened a cell, so SIC can test this connection with Click. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+      "signature": "f5c8ce3ca8a67924d201964f85e62e8617355dfae38ff2ad15f5511d0351469b",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 211,
+      "field": "reason",
+      "inherited": "The light green and light blue source paths meet at this cell. 5 closed cells remain on the planned route to the outlet at column 33, row 23.",
+      "text": "The planned route of the marked outlet at pixel (35, 25) requires 5 openings. The routes of the light green source at pixel (41, 13) and the light blue source at pixel (53, 31) meet at the selected cell at pixel (53, 28). The earlier test produced cyan from the light blue pigment and the light green pigment. The opening of the selected cell at pixel (53, 28) tests the prediction of the cyan mixture. The planned route should preserve the separation of 5 other channels. The initial layout required 49 openings. The selected layout minimizes the count of the openings among the compared layouts.",
+      "signature": "4c700275367fbf24cded3083cca797f7a3c17d2471688da6597e70c276beae8d",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 18,
+      "field": "expectation",
+      "inherited": "The selected cell should open and the outlet at column 14, row 39 should turn light blue.",
+      "text": "Check whether the selected cell at pixel (16, 45) opens. Check whether the marked outlet at pixel (16, 41) shows light blue. Check whether 2 other outlets keep the same color with the largest count of the pixels.",
+      "signature": "ce09acbac2cbfc83dd357a95dfd76af79de011b2453d05a51fc657144953389e",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 32,
+      "field": "expectation",
+      "inherited": "The selected cell should open and the outlet at column 26, row 47 should turn light blue.",
+      "text": "Check whether the selected cell at pixel (32, 49) opens. Check whether the marked outlet at pixel (28, 49) shows light blue. Check whether 2 other outlets keep the same color with the largest count of the pixels.",
+      "signature": "e5b2631c1a68a91940d6cf8efcc51ee2b335c86738aedcc6a0392da127f11dbd",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 54,
+      "field": "expectation",
+      "inherited": "The selected cell should open and the outlet at column 26, row 23 should turn light green.",
+      "text": "Check whether the selected cell at pixel (28, 21) opens. Check whether the marked outlet at pixel (28, 25) shows light green. Check whether 2 other outlets keep the same color with the largest count of the pixels.",
+      "signature": "ea7d2d20ba70b1da239f7a178ec846d1136382c1e063d112d10c153744ebe9d0",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 72,
+      "field": "expectation",
+      "inherited": "Check whether the selected cell opens and the predicted light green mixture appears. Check whether the other outlets keep their colors.",
+      "text": "Check whether the selected cell at pixel (44, 49) opens. Check whether the selected cell at pixel (44, 49) shows light green. The remaining route should require 4 openings. Check whether 3 other outlets keep the same color with the largest count of the pixels.",
+      "signature": "b023d2a27588675d54395fa73b9b5a2fbe626b22c0d21c2c755dbf507e6b3063",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 76,
+      "field": "expectation",
+      "inherited": "The selected cell should open and the outlet at column 18, row 11 should turn light green.",
+      "text": "Check whether the selected cell at pixel (24, 13) opens. Check whether the marked outlet at pixel (20, 13) shows light green. Check whether 3 other outlets keep the same color with the largest count of the pixels.",
+      "signature": "16457f03b08e5d3e77c5ba6f89b8ba5dce357c0b56aca7581bf52ad5150cfef6",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 2,
+      "field": "result",
+      "inherited": "The selected cell at column 22, row 31 opened. The planned route has 4 closed cells left. The next one is at column 22, row 35.",
+      "text": "The selected cell at pixel (24, 33) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 4 openings. SIC can test the opening of the next cell at pixel (24, 37).",
+      "signature": "b44f32c20f6c0c856e03df566fc395b9c2952bb4011e6a38f3d8f2513a960d02",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 3,
+      "field": "result",
+      "inherited": "The selected cell at column 22, row 35 opened. The planned route has 3 closed cells left. The next one is at column 26, row 39.",
+      "text": "The selected cell at pixel (24, 37) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 3 openings. SIC can test the opening of the next cell at pixel (28, 41).",
+      "signature": "42f174f7606f7be5941469d353128c21f0fd586dd65f8bebde055dc77788b3d5",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 4,
+      "field": "result",
+      "inherited": "The selected cell at column 26, row 39 opened. The planned route has 2 closed cells left. The next one is at column 30, row 39.",
+      "text": "The selected cell at pixel (28, 41) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 2 openings. SIC can test the opening of the next cell at pixel (32, 41).",
+      "signature": "4f45651b5903bbbe27dc2dc6dedbb95ec4735a1f72836343c7e84616a8c2f00c",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 5,
+      "field": "result",
+      "inherited": "The selected cell at column 30, row 39 opened. The planned route has 1 closed cell left. The next one is at column 34, row 39.",
+      "text": "The selected cell at pixel (32, 41) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 1 opening. SIC can test the opening of the next cell at pixel (36, 41).",
+      "signature": "f2f01bc63ce9fe94ace1564dd388297327e679ef40d83a5b8dafeef0871030ba",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 6,
+      "field": "result",
+      "inherited": "The selected cell at column 34, row 39 opened. The marked outlet now shows the planned color.",
+      "text": "The selected cell at pixel (36, 41) opened. Both other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (40, 41) showed yellow. 1 of 3 marked outlets showed the planned colors. SIC can test the next connection.",
+      "signature": "41f532c8f013d35b0bf74963ae5db4cf5519633f0ea2a82462f648cdd0e51e8e",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 7,
+      "field": "result",
+      "inherited": "The selected cell at column 46, row 19 opened. The planned route has 11 closed cells left. The next one is at column 46, row 27.",
+      "text": "The selected cell at pixel (48, 21) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 11 openings. SIC can test the opening of the next cell at pixel (48, 29).",
+      "signature": "661e5da94b0978360e29aca6f201a459a23792180d02dbf3e1e0f3314040ea30",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 8,
+      "field": "result",
+      "inherited": "The selected cell at column 46, row 27 opened. The planned route has 10 closed cells left. The next one is at column 46, row 31.",
+      "text": "The selected cell at pixel (48, 29) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 10 openings. SIC can test the opening of the next cell at pixel (48, 33).",
+      "signature": "e0df71709cacbb0b23f4d4b7ad7f3751239873ffce7c884907634d34b54d905c",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 9,
+      "field": "result",
+      "inherited": "The selected cell at column 46, row 31 opened. The planned route has 9 closed cells left. The next one is at column 46, row 35.",
+      "text": "The selected cell at pixel (48, 33) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 9 openings. SIC can test the opening of the next cell at pixel (48, 37).",
+      "signature": "b630c84ca9822a3e90310f93a384a5b9b38dcedb0b68e194b9b49fa640e43c43",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 10,
+      "field": "result",
+      "inherited": "The selected cell at column 46, row 35 opened. The planned route has 8 closed cells left. The next one is at column 46, row 39.",
+      "text": "The selected cell at pixel (48, 37) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 8 openings. SIC can test the opening of the next cell at pixel (48, 41).",
+      "signature": "9214f9a15ecc585dc824a33294a86854c67b29fc2a6b5d8e929906dce37f1500",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 11,
+      "field": "result",
+      "inherited": "The selected cell at column 46, row 39 opened. The planned route has 7 closed cells left. The next one is at column 46, row 43.",
+      "text": "The selected cell at pixel (48, 41) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 7 openings. SIC can test the opening of the next cell at pixel (48, 45).",
+      "signature": "58e331d591d074531e28afc797690c00275d0713c493ba337d1e1bfa0410ed4c",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 12,
+      "field": "result",
+      "inherited": "The selected cell at column 46, row 43 opened. The planned route has 6 closed cells left. The next one is at column 42, row 47.",
+      "text": "The selected cell at pixel (48, 45) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 6 openings. SIC can test the opening of the next cell at pixel (44, 49).",
+      "signature": "d40279e46a69ad8e53de7c22ec0cd11cfd95cf9bd45a2be2439f6b2c749f4a64",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 13,
+      "field": "result",
+      "inherited": "The selected cell at column 42, row 47 opened. The planned route has 5 closed cells left. The next one is at column 34, row 47.",
+      "text": "The selected cell at pixel (44, 49) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 5 openings. SIC can test the opening of the next cell at pixel (36, 49).",
+      "signature": "ed423f69e51122b369dadf95e9f42a1f38910b96cd88c7ba45ad6f5d8cf2d1e4",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 14,
+      "field": "result",
+      "inherited": "The selected cell at column 34, row 47 opened. The planned route has 4 closed cells left. The next one is at column 30, row 47.",
+      "text": "The selected cell at pixel (36, 49) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 4 openings. SIC can test the opening of the next cell at pixel (32, 49).",
+      "signature": "50dd9df5a29b71040135703463f22d4a05ca9fad05da222603f34ebb4c5c9e1d",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 15,
+      "field": "result",
+      "inherited": "The selected cell at column 30, row 47 opened. The planned route has 3 closed cells left. The next one is at column 26, row 47.",
+      "text": "The selected cell at pixel (32, 49) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 3 openings. SIC can test the opening of the next cell at pixel (28, 49).",
+      "signature": "868f02ead340be521fa9f0b5f2457121d9a6df5f5dfcb31266221466da3f9e69",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 16,
+      "field": "result",
+      "inherited": "The selected cell at column 26, row 47 opened. The planned route has 2 closed cells left. The next one is at column 18, row 47.",
+      "text": "The selected cell at pixel (28, 49) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 2 openings. SIC can test the opening of the next cell at pixel (20, 49).",
+      "signature": "8f7c7c8196cead69b834b5e0dce19a3abb8423a3eefa407e042a1aa2c0573e08",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 17,
+      "field": "result",
+      "inherited": "The selected cell at column 18, row 47 opened. The planned route has 1 closed cell left. The next one is at column 14, row 43.",
+      "text": "The selected cell at pixel (20, 49) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 1 opening. SIC can test the opening of the next cell at pixel (16, 45).",
+      "signature": "d1e8393fa93d518640698ca4b3a5ac69b0d7a956ed8f70452d39b79da0e71e96",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 18,
+      "field": "result",
+      "inherited": "The selected cell at column 14, row 43 opened. The marked outlet now shows the planned color.",
+      "text": "The selected cell at pixel (16, 45) opened. Both other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (16, 41) showed light blue. 2 of 3 marked outlets showed the planned colors. SIC can test the next connection.",
+      "signature": "a6e285ad346362b378e07bbf904f0c1794a050e400857fad7e8780c444c23ccf",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 19,
+      "field": "result",
+      "inherited": "The selected cell at column 14, row 27 opened. The planned route has 5 closed cells left. The next one is at column 14, row 19.",
+      "text": "The selected cell at pixel (16, 29) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 5 openings. SIC can test the opening of the next cell at pixel (16, 21).",
+      "signature": "c9a55697eaf895322e11cdfc8d231c191541744f14b683dc3fdeca1743bbddcc",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 21,
+      "field": "result",
+      "inherited": "The selected cell at column 14, row 15 opened. The planned route has 3 closed cells left. The next one is at column 18, row 15.",
+      "text": "The selected cell at pixel (16, 17) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 3 openings. SIC can test the opening of the next cell at pixel (20, 17).",
+      "signature": "581bdb62c4e445646df6e4b8e700a1ab84df43a6c4b13d9fbf8a31e846457e9f",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 22,
+      "field": "result",
+      "inherited": "The selected cell at column 18, row 15 opened. The planned route has 2 closed cells left. The next one is at column 26, row 15.",
+      "text": "The selected cell at pixel (20, 17) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 2 openings. SIC can test the opening of the next cell at pixel (28, 17).",
+      "signature": "3c1140e6930734da214be43e9d09dc5eeb6b560bbb7702507544b3fb6b9a26e7",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 23,
+      "field": "result",
+      "inherited": "The selected cell at column 26, row 15 opened. The planned route has 1 closed cell left. The next one is at column 30, row 19.",
+      "text": "The selected cell at pixel (28, 17) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 1 opening. SIC can test the opening of the next cell at pixel (32, 21).",
+      "signature": "048ee91ae28ae162df5c998b780100742ad9e4aec4063184494b4d874706b46c",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 24,
+      "field": "result",
+      "inherited": "The winning animation shows all 3 marked outlets filled with their planned colors after this cell opened. The game recorded another completed level.",
+      "text": "The selected cell at pixel (32, 21) opened. Both other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (32, 25) showed red. Frame 3 showed the planned colors at all 3 marked outlets. The game recorded the completion of level 1.",
+      "signature": "e5637f784bd083fbce4816765faa42f3aecce969b79ddc5895e19e80465e42b1",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 25,
+      "field": "result",
+      "inherited": "The selected cell at column 50, row 19 opened. The planned route has 7 closed cells left. The next one is at column 50, row 27.",
+      "text": "The selected cell at pixel (52, 21) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 7 openings. SIC can test the opening of the next cell at pixel (52, 29).",
+      "signature": "843f9267b4f7d33fba3c3475c21a3811ccf9aed54247419b320e555675f46192",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 26,
+      "field": "result",
+      "inherited": "The selected cell at column 50, row 27 opened. The planned route has 6 closed cells left. The next one is at column 46, row 31.",
+      "text": "The selected cell at pixel (52, 29) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 6 openings. SIC can test the opening of the next cell at pixel (48, 33).",
+      "signature": "cbf30851abc10619012340f7e8dc4261d8eff7aaf30a1b9ae33a2ee05be4d625",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 27,
+      "field": "result",
+      "inherited": "The selected cell at column 46, row 31 opened. The planned route has 5 closed cells left. The next one is at column 42, row 35.",
+      "text": "The selected cell at pixel (48, 33) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 5 openings. SIC can test the opening of the next cell at pixel (44, 37).",
+      "signature": "7a289d620f4fa2fb61fd83f03d5c25afda18a89cf4f95a15b26bedb42c73721c",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 28,
+      "field": "result",
+      "inherited": "The selected cell at column 42, row 35 opened. The planned route has 4 closed cells left. The next one is at column 42, row 43.",
+      "text": "The selected cell at pixel (44, 37) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 4 openings. SIC can test the opening of the next cell at pixel (44, 45).",
+      "signature": "dd3e152163e2561332d6e7a752022d90e78c415be3b48b94da9ae524b9570518",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 29,
+      "field": "result",
+      "inherited": "The selected cell at column 42, row 43 opened. The planned route has 3 closed cells left. The next one is at column 38, row 47.",
+      "text": "The selected cell at pixel (44, 45) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 3 openings. SIC can test the opening of the next cell at pixel (40, 49).",
+      "signature": "08aab6d18be71850f0a4c37f60d00294d1ec1f970e0e79c3da0675c1097a6318",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 30,
+      "field": "result",
+      "inherited": "The selected cell at column 38, row 47 opened. The planned route has 2 closed cells left. The next one is at column 34, row 47.",
+      "text": "The selected cell at pixel (40, 49) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 2 openings. SIC can test the opening of the next cell at pixel (36, 49).",
+      "signature": "cac4a914a0fdb1d5379190408ea89a109d5f1f9beb7b5584ada26e9eaf8769ba",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 31,
+      "field": "result",
+      "inherited": "The selected cell at column 34, row 47 opened. The planned route has 1 closed cell left. The next one is at column 30, row 47.",
+      "text": "The selected cell at pixel (36, 49) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 1 opening. SIC can test the opening of the next cell at pixel (32, 49).",
+      "signature": "47ecaa66fb5f66fb5f4ee7207f086b195f2ca2c42dad1eccfb028c0aa120dbfb",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 32,
+      "field": "result",
+      "inherited": "The selected cell at column 30, row 47 opened. The marked outlet now shows the planned color.",
+      "text": "The selected cell at pixel (32, 49) opened. Both other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (28, 49) showed light blue. 1 of 3 marked outlets showed the planned colors. SIC can test the next connection.",
+      "signature": "414954e5d49243cf5e09b69ef96b6c35a06649d276eef75732f1700613dcef0b",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 33,
+      "field": "result",
+      "inherited": "The selected cell at column 18, row 27 opened. The planned route has 10 closed cells left. The next one is at column 18, row 31.",
+      "text": "The selected cell at pixel (20, 29) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 10 openings. SIC can test the opening of the next cell at pixel (20, 33).",
+      "signature": "8277109d70588d23b9c2e33db3fdccfedbf3c3a2ad7770ca936def488afdf701",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 34,
+      "field": "result",
+      "inherited": "The selected cell at column 18, row 31 opened. The planned route has 9 closed cells left. The next one is at column 18, row 35.",
+      "text": "The selected cell at pixel (20, 33) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 9 openings. SIC can test the opening of the next cell at pixel (20, 37).",
+      "signature": "39f84dd534addd76b39b8fee8fc09c7f53d6e7ebf0e6b4cbb145f796560a610c",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 35,
+      "field": "result",
+      "inherited": "The selected cell at column 18, row 35 opened. The planned route has 8 closed cells left. The next one is at column 22, row 39.",
+      "text": "The selected cell at pixel (20, 37) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 8 openings. SIC can test the opening of the next cell at pixel (24, 41).",
+      "signature": "eda9d29363b2e3ce58703256335993abc29eb00c3f384c0c701fd7ddfc80309d",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 36,
+      "field": "result",
+      "inherited": "The selected cell at column 22, row 39 opened. The planned route has 7 closed cells left. The next one is at column 26, row 35.",
+      "text": "The selected cell at pixel (24, 41) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 7 openings. SIC can test the opening of the next cell at pixel (28, 37).",
+      "signature": "7d2b5c3bde9540f0cf32ea36b090482ff460dfb992ba8bb025c2e41d81223c3a",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 37,
+      "field": "result",
+      "inherited": "The selected cell at column 26, row 35 opened. The opened cell shows orange, the predicted mixture. The other 2 outlets kept their dominant colors. The planned route has 6 closed cells left. The next one is at column 30, row 31.",
+      "text": "The selected cell at pixel (28, 37) opened. The selected cell showed orange. The measured mixture matched the prediction. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 6 openings. SIC can test the opening of the next cell at pixel (32, 33).",
+      "signature": "cb72363a605d8ce65cdf2f0de02b5f23556bb67e52fcb3f4a9adf14e13ee2c36",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 38,
+      "field": "result",
+      "inherited": "The selected cell at column 30, row 31 opened. The planned route has 5 closed cells left. The next one is at column 34, row 31.",
+      "text": "The selected cell at pixel (32, 33) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 5 openings. SIC can test the opening of the next cell at pixel (36, 33).",
+      "signature": "d3f5928f4c6237c99533bec31f3649f9e000a068f043f6fa9f173d3f83e96e77",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 39,
+      "field": "result",
+      "inherited": "The selected cell at column 34, row 31 opened. The planned route has 4 closed cells left. The next one is at column 34, row 27.",
+      "text": "The selected cell at pixel (36, 33) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 4 openings. SIC can test the opening of the next cell at pixel (36, 29).",
+      "signature": "3257057c654aabd9299f4c31a5898c074254ee3f5274acf58152d3e6a56c3728",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 40,
+      "field": "result",
+      "inherited": "The selected cell at column 34, row 27 opened. The planned route has 3 closed cells left. The next one is at column 38, row 23.",
+      "text": "The selected cell at pixel (36, 29) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 3 openings. SIC can test the opening of the next cell at pixel (40, 25).",
+      "signature": "f57e8610745134ca5e815f96133284117bf9a30fa8d1a6b7a4698ae884f8be50",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 41,
+      "field": "result",
+      "inherited": "The selected cell at column 38, row 23 opened. The planned route has 2 closed cells left. The next one is at column 42, row 23.",
+      "text": "The selected cell at pixel (40, 25) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 2 openings. SIC can test the opening of the next cell at pixel (44, 25).",
+      "signature": "b44ff2a0d10d1359975b1ac3e2949ea7812828008c0a1ab506833669e4ba4a8d",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 42,
+      "field": "result",
+      "inherited": "The selected cell at column 42, row 23 opened. The planned route has 1 closed cell left. The next one is at column 42, row 19.",
+      "text": "The selected cell at pixel (44, 25) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 1 opening. SIC can test the opening of the next cell at pixel (44, 21).",
+      "signature": "e1032948e05b6b9a39765afed2beceab76bc830b5725a3f225881b77c99bffe0",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 43,
+      "field": "result",
+      "inherited": "The selected cell at column 42, row 19 opened. The marked outlet now shows the planned color.",
+      "text": "The selected cell at pixel (44, 21) opened. Both other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (44, 17) showed orange. 2 of 3 marked outlets showed the planned colors. SIC can test the next connection.",
+      "signature": "bcf179c7f1c9c0a3f428c0b9d0f58bbe3021fd8ec5d04e29f58f703627ebf4c0",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 44,
+      "field": "result",
+      "inherited": "The selected cell at column 14, row 47 opened. The planned route has 10 closed cells left. The next one is at column 10, row 47.",
+      "text": "The selected cell at pixel (16, 49) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 10 openings. SIC can test the opening of the next cell at pixel (12, 49).",
+      "signature": "75bd7c0e7b829a8bf93183be7bab21770d88ed059d0690517cce38e9ded6e385",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 45,
+      "field": "result",
+      "inherited": "The selected cell at column 10, row 47 opened. The planned route has 9 closed cells left. The next one is at column 10, row 43.",
+      "text": "The selected cell at pixel (12, 49) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 9 openings. SIC can test the opening of the next cell at pixel (12, 45).",
+      "signature": "aa237f77dee24518188dd7d3e29cd1f15fab3785d19ea9ec8c031be10868c18a",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 46,
+      "field": "result",
+      "inherited": "The selected cell at column 10, row 43 opened. The planned route has 8 closed cells left. The next one is at column 10, row 39.",
+      "text": "The selected cell at pixel (12, 45) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 8 openings. SIC can test the opening of the next cell at pixel (12, 41).",
+      "signature": "a3c6a67dffe940ba0efec6693f42ec682cad68413e43a6c947112b875f96aafa",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 47,
+      "field": "result",
+      "inherited": "The selected cell at column 10, row 39 opened. The planned route has 7 closed cells left. The next one is at column 10, row 35.",
+      "text": "The selected cell at pixel (12, 41) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 7 openings. SIC can test the opening of the next cell at pixel (12, 37).",
+      "signature": "e3e35dc000e438fb9ea1ca0b91107d6f1b267a2f7e6cce5b373b8a1eaade911c",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 48,
+      "field": "result",
+      "inherited": "The selected cell at column 10, row 35 opened. The planned route has 6 closed cells left. The next one is at column 10, row 27.",
+      "text": "The selected cell at pixel (12, 37) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 6 openings. SIC can test the opening of the next cell at pixel (12, 29).",
+      "signature": "9054b23c75a9c50d81709927f3860e7112b74529af9d170fbf90cefec2ead57e",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 49,
+      "field": "result",
+      "inherited": "The selected cell at column 10, row 27 opened. The planned route has 5 closed cells left. The next one is at column 10, row 19.",
+      "text": "The selected cell at pixel (12, 29) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 5 openings. SIC can test the opening of the next cell at pixel (12, 21).",
+      "signature": "7bfc9e1540e8cf9c4a36283038102ef50d6b13f270a698a7191eac73dd2565c7",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 50,
+      "field": "result",
+      "inherited": "The selected cell at column 10, row 19 opened. The planned route has 4 closed cells left. The next one is at column 14, row 15.",
+      "text": "The selected cell at pixel (12, 21) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 4 openings. SIC can test the opening of the next cell at pixel (16, 17).",
+      "signature": "568d47494b13cfa9bce18bc8e0926fe43708ebb088c52eb99333cc7a204f737d",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 51,
+      "field": "result",
+      "inherited": "The selected cell at column 14, row 15 opened. The planned route has 3 closed cells left. The next one is at column 22, row 15.",
+      "text": "The selected cell at pixel (16, 17) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 3 openings. SIC can test the opening of the next cell at pixel (24, 17).",
+      "signature": "2e4588852b403d6fdfb06ccd6168ef076b9968392c3f4cb210d2ce925050fec9",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 52,
+      "field": "result",
+      "inherited": "The selected cell at column 22, row 15 opened. The planned route has 2 closed cells left. The next one is at column 26, row 15.",
+      "text": "The selected cell at pixel (24, 17) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 2 openings. SIC can test the opening of the next cell at pixel (28, 17).",
+      "signature": "0f2c5bd7a20b0a73d696e6baa208404d0d21ccd95e5194ef16c5d4faea6b32a1",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 53,
+      "field": "result",
+      "inherited": "The selected cell at column 26, row 15 opened. The planned route has 1 closed cell left. The next one is at column 26, row 19.",
+      "text": "The selected cell at pixel (28, 17) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 1 opening. SIC can test the opening of the next cell at pixel (28, 21).",
+      "signature": "f8978200b0f1d4dc44e55b1ddc7b65916c7918dbf009fab3ec82d1ae9930dc01",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 54,
+      "field": "result",
+      "inherited": "The winning animation shows all 3 marked outlets filled with their planned colors after this cell opened. The game recorded another completed level.",
+      "text": "The selected cell at pixel (28, 21) opened. Both other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (28, 25) showed light green. Frame 3 showed the planned colors at all 3 marked outlets. The game recorded the completion of level 2.",
+      "signature": "23a33b6f878e9790dd46b2aa26232c41ee73deb686972ada82db461247bf71e7",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 72,
+      "field": "result",
+      "inherited": "The selected cell at column 42, row 47 opened. The opened cell shows light green, the predicted mixture. The other 3 outlets kept their dominant colors. The planned route has 4 closed cells left. The next one is at column 34, row 15.",
+      "text": "The selected cell at pixel (44, 49) opened. The selected cell showed light green. The measured mixture matched the prediction. All 3 other outlets kept the same color with the largest count of the pixels. The remaining route requires 4 openings. SIC can test the opening of the next cell at pixel (36, 17).",
+      "signature": "f92ff6aed6416295c25de44c6c0f40c5649e3a4671c0d771b0c7b189ebf5669b",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
+    },
+    {
+      "game": "TRCP",
+      "action": 76,
+      "field": "result",
+      "inherited": "The selected cell at column 22, row 11 opened. The marked outlet now shows the planned color.",
+      "text": "The selected cell at pixel (24, 13) opened. All 3 other outlets kept the same color with the largest count of the pixels. The marked outlet at pixel (20, 13) showed light green. 2 of 4 marked outlets showed the planned colors. SIC can test the next connection.",
+      "signature": "0c9ffed0b495f89cfd4e5e82f1c646fc48fad2d85391fd0c956c7b68209afe91",
+      "source": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28"
     }
+  ],
+  "latestSource": "a71b81cf5f225c843a5e0adeaa6d7e813cbd0f28",
+  "latestRun": 48641814209,
+  "latestGames": [
+    "GLOB",
+    "GMAP",
+    "TRIA",
+    "ONDE",
+    "DICO",
+    "CASC",
+    "GRAV",
+    "KATA",
+    "TRCP",
+    "MOTO"
   ]
 }
