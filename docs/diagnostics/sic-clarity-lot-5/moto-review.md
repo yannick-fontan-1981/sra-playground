@@ -54,6 +54,24 @@ Ces exemples décrivent les champs à comparer ; ils ne remplacent pas un reçu 
 
 Les positions ci-dessus sont en **pixels affichés, base 1**, conformément au renderer. Les commandes du reçu conservent leurs coordonnées natives en base 0.
 
+## Rendu exact d'un témoin synthétique de la correction
+
+Ce texte a été rendu avec les constructeurs et le renderer de la grammaire commune dans un exécuteur JavaScript isolé. Il s'agit du témoin translaté du test unitaire, sans palette, **pas d'un reçu natif MOTO**.
+
+Why de sélection :
+
+> The model predicts that 1 quarter turn redirects the moving piece from the rightward heading to the downward heading at pixel (11, 15). Select the movable piece at pixel (15, 15) so SIC can move it to pixel (11, 15).
+
+Check correspondant :
+
+> Check whether the selection marks appear around the movable piece at pixel (15, 15). Check whether the movable pieces stay in place.
+
+Why du lancement :
+
+> The visible positions of the movable pieces match the planned layout. The projected route leaves room for the moving piece. The model predicts that the moving piece can reach the opening at pixel (15, 29) with the downward heading. Use Space to test the prepared route.
+
+Cette révision retire l'ancienne ambiguïté du brouillon où la phrase nommait le poteau comme s'il occupait déjà sa position projetée. Le modèle décrit un virage au point prévu ; l'instruction identifie séparément la pièce à son emplacement actuel.
+
 ## Proposition pour l'intégration commune
 
 Dans `src/sic/resolution-reasoning.ts`, ajouter un branchement isolé pour les critères `turn_posts.` :

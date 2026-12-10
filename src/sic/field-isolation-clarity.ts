@@ -14,7 +14,14 @@ const at = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
 const middle = ([l, t, r, b]: NativeBox): NativePoint => [Math.floor((l + r) / 2), Math.floor((t + b) / 2)];
 const named = (head: Parameters<typeof noun>[0], box: NativeBox) => noun(head, { location: at(middle(box)) });
 const sameBox = (a: NativeBox, b: NativeBox) => a.every((n, i) => n === b[i]);
-const pixelValues = (rows: NativeRows, [l, t, r, b]: NativeBox) => rows.slice(t, b + 1).flatMap(row => row.slice(l, r + 1));
+const validRaster = (rows: NativeRows) => rows.length > 0 && (rows[0]?.length ?? 0) > 0
+  && rows.every(row => row.length === rows[0]!.length && row.every(Number.isSafeInteger));
+const containsBox = (rows: NativeRows, box: NativeBox) => Array.isArray(box) && box.length === 4
+  && box.every(value => Number.isSafeInteger(value) && value >= 0)
+  && box[0] <= box[2] && box[1] <= box[3] && box[3] < rows.length
+  && rows.slice(box[1], box[3] + 1).every(row => box[2] < row.length);
+const pixelValues = (rows: NativeRows, box: NativeBox) => containsBox(rows, box)
+  ? rows.slice(box[1], box[3] + 1).flatMap(row => row.slice(box[0], box[2] + 1)) : [];
 const pixels = (rows: NativeRows, box: NativeBox, ink: number) => pixelValues(rows, box).filter(value => value === ink).length;
 const gateOpen = (rows: NativeRows, gate: Target, layout: SupplyLayout) => {
   const current = currentControl(rows, gate);
@@ -22,7 +29,7 @@ const gateOpen = (rows: NativeRows, gate: Target, layout: SupplyLayout) => {
 };
 const full = (rows: NativeRows, box: NativeBox, empty: number) => {
   const values = pixelValues(rows, box);
-  return values[0] !== empty && values.every(value => value === values[0]);
+  return values.length > 0 && values[0] !== empty && values.every(value => value === values[0]);
 };
 const list = (items: readonly Term[]) => items.length === 1 ? items[0]! : termList(...items);
 const clickFor = (target: Target, purpose: Clause) => action('use', { subject: such('SIC'), object: input(6, target.point), purpose });
@@ -205,7 +212,9 @@ const span = (value: any): readonly [number, number] | null => value?.pixel_exte
 
 export function measureIsolationReturn(local: State, target: Target, before: NativeRows, after: NativeRows,
   fields: readonly Field[], beforeRef: string, afterRef: string, outcome: string, continuation?: Phase,
-  completion?: FieldIsolationReturn['completion']): FieldIsolationReturn {
+  completion?: FieldIsolationReturn['completion']): FieldIsolationReturn | undefined {
+  if (!validRaster(before) || !validRaster(after) || before.length !== after.length || before[0]!.length !== after[0]!.length
+    || ![target.bbox, ...fields.map(field => field.bbox)].every(box => containsBox(before, box) && containsBox(after, box))) return;
   const first = fieldStates(before, fields), last = fieldStates(after, fields);
   const oldControl = currentControl(before, target), newControl = currentControl(after, target);
   return { schema: 'sic.field-isolation-return.v1', beforeRef, afterRef, kind: local.phase, control: target.point,
@@ -217,7 +226,11 @@ export function measureIsolationReturn(local: State, target: Target, before: Nat
 }
 
 export function measureSupplyReturn(choice: SupplyChoice, layout: SupplyLayout, before: NativeRows, after: NativeRows,
-  beforeRef: string, afterRef: string, outcome: string, completion?: FieldIsolationReturn['completion']): FieldIsolationReturn {
+  beforeRef: string, afterRef: string, outcome: string, completion?: FieldIsolationReturn['completion']): FieldIsolationReturn | undefined {
+  const boxes = [choice.target.bbox, ...layout.receivers.map(receiver => receiver.box),
+    ...(layout.stored ? layout.stores.map(store => store.box) : [layout.stock.box, layout.relay.box])];
+  if (!validRaster(before) || !validRaster(after) || before.length !== after.length || before[0]!.length !== after[0]!.length
+    || !boxes.every(box => containsBox(before, box) && containsBox(after, box))) return;
   const contents: ContentsMeasure[] = [];
   const add = (role: ContentsMeasure['role'], box: NativeBox, ink: number, unit: ContentsMeasure['unit']) => {
     const from = pixelValues(before, box), to = pixelValues(after, box);
@@ -240,8 +253,8 @@ export function readFieldIsolationReturn(value: unknown, beforeRef: string, afte
   if (!value || typeof value !== 'object' || Array.isArray(value)) return;
   const f = value as FieldIsolationReturn;
   const integer = (n: unknown): n is number => typeof n === 'number' && Number.isSafeInteger(n) && n >= 0;
-  const box = (v: unknown): v is NativeBox => Array.isArray(v) && v.length === 4 && v.every(integer) && v[0] <= v[2] && v[1] <= v[3];
-  const interval = (v: unknown) => v === null || Array.isArray(v) && v.length === 2 && v.every(integer) && v[0] <= v[1];
+  const box = (v: unknown): v is NativeBox => Array.isArray(v) && v.length === 4 && v.every(integer) && v[0]! <= v[2]! && v[1]! <= v[3]!;
+  const interval = (v: unknown) => v === null || Array.isArray(v) && v.length === 2 && v.every(integer) && v[0]! <= v[1]!;
   const kinds = ['discover', 'repeat', 'reverse', 'restore', 'isolate', 'serve', 'close_loss', 'open_relay', 'open_receiver',
     'protect_receiver', 'deliver', 'charge_storage', 'test_release', 'release_store'];
   if (f.schema !== 'sic.field-isolation-return.v1' || f.beforeRef !== beforeRef || f.afterRef !== afterRef || !kinds.includes(f.kind)

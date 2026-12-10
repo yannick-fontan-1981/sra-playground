@@ -34,17 +34,20 @@ test('a field return reports the measured span and comparison it enables; change
   const choice = fieldIsolationChoice(local, target, [beforeRef]);
   const frozenChoice = JSON.stringify(choice);
   const observed = measureIsolationReturn(local, target, first, second, [field], beforeRef, afterRef, 'field_comparison_supported', 'repeat');
+  assert.ok(observed);
   assert.ok(readFieldIsolationReturn(observed, beforeRef, afterRef));
   assert.deepEqual(observed.fields[0]!.from, [0, 0]);
   assert.deepEqual(observed.fields[0]!.to, [4, 4]);
   assert.match(renderSentence(composeFieldIsolationReturn(observed)), /filled span of the field at pixel \(12, 13\) changed from 0 pixels to 4 pixels/);
   assert.match(renderSentence(composeFieldIsolationReturn(observed)), /can repeat Click.*to compare the changes/);
   const noReturn = measureIsolationReturn(local, target, first, first, [field], beforeRef, afterRef, 'field_prediction_refuted');
+  assert.ok(noReturn);
   assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(noReturn)), /to 4 pixels|can repeat/);
   assert.match(renderSentence(composeFieldIsolationReturn(noReturn)), /did not support the prediction/);
   assert.equal(JSON.stringify(choice), frozenChoice);
   second[15]![10] = 7;
   const opaque = measureIsolationReturn(local, target, first, second, [field], beforeRef, afterRef, 'field_comparison_supported');
+  assert.ok(opaque);
   assert.equal(opaque.fields[0]!.to, null);
   assert.match(renderSentence(composeFieldIsolationReturn(opaque)), /span.*remains unconfirmed/);
 });
@@ -80,10 +83,12 @@ test('a release observation requires the measured source loss and receiver gain 
   second[1]![1] = 2; second[1]![2] = 2;
   second[10]![10] = 2; second[10]![11] = 2;
   const actual = measureSupplyReturn(choice, layout, first, second, beforeRef, afterRef, 'stored_supply_released_by_its_gate');
+  assert.ok(actual);
   assert.ok(readFieldIsolationReturn(actual, beforeRef, afterRef));
   assert.match(renderSentence(composeFieldIsolationReturn(actual)), /Material moved from the source.*into the receiver/);
   second[10]![10] = 0; second[10]![11] = 0;
   const missingGain = measureSupplyReturn(choice, layout, first, second, beforeRef, afterRef, 'stored_supply_released_by_its_gate');
+  assert.ok(missingGain);
   assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(missingGain)), /Material moved/);
   const scoreOnly = { ...actual, contents: [], completion: { level: 1, animationFrame: 1 } };
   assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(scoreOnly)), /Material moved/);
@@ -91,4 +96,17 @@ test('a release observation requires the measured source loss and receiver gain 
   assert.equal(readFieldIsolationReturn({ ...actual, beforeRef: 'foreign' }, beforeRef, afterRef), undefined);
   assert.equal(readFieldIsolationReturn({ ...actual, contents: [{ ...actual.contents[0], to: NaN }] }, beforeRef, afterRef), undefined);
   assert.equal(readFieldIsolationReturn(null, beforeRef, afterRef), undefined);
+});
+
+test('a clipped or malformed board cannot turn a missing measurement into an empty or full area', () => {
+  const first = rows(), field = { id: 'field', bbox: [10, 10, 13, 15] as NativeBox,
+    axis: 1, side: 0, fill_palette: 2, alternative_fill_palette: 0 };
+  const clipped = first.slice(0, 12);
+  assert.equal(measureIsolationReturn(local, target, first, clipped, [field], beforeRef, afterRef, 'field_comparison_supported'), undefined);
+  const ragged = rows(); ragged[11] = [];
+  assert.equal(measureIsolationReturn(local, target, first, ragged, [field], beforeRef, afterRef, 'field_comparison_supported'), undefined);
+  const nonfinite = rows(); nonfinite[11]![11] = NaN;
+  assert.equal(measureIsolationReturn(local, target, first, nonfinite, [field], beforeRef, afterRef, 'field_comparison_supported'), undefined);
+  const outside = { ...field, bbox: [20, 10, 25, 15] as NativeBox };
+  assert.equal(measureIsolationReturn(local, target, first, first, [outside], beforeRef, afterRef, 'field_comparison_supported'), undefined);
 });

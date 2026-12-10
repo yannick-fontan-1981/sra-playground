@@ -45,7 +45,7 @@ export function programOriginExplanation(facts: ProgramOriginFacts, evidence: re
     if (support !== undefined) clauses.push(action('support', { subject: count('variant', support, undefined, 'modeled'), object: start }));
   } else if (facts.novel) {
     criterion = 'origin.isolate_new_instruction';
-    clauses.push(action('need', { subject: count('instruction', 1, undefined, 'unmeasured'), object: noun('effect', { modifier: 'observed' }) }));
+    clauses.push(action('need', { subject: count('symbol', 1, undefined, 'unmeasured'), object: noun('effect', { modifier: 'observed' }) }));
     clauses.push(action('minimize', { subject: noun('placement', { location: pixel(facts.origin) }),
       object: noun('count', { of: count('node', facts.novel.movement, undefined, 'other') }),
       destination: { preposition: 'among', term: count('origin', facts.novel.alternatives.length, undefined, 'modeled') } }));
@@ -80,6 +80,7 @@ interface Layout {
   readonly nodes: number[][]; readonly boxes: number[][]; readonly word: string[]; readonly common_fill: number;
 }
 export interface ProgramOriginReturn {
+  readonly [key: string]: unknown;
   readonly schema: 'sic.program-origin-return.v1';
   readonly beforeRef: string; readonly afterRef: string;
   readonly phase: 'placement' | 'run';
@@ -135,7 +136,7 @@ export function measureProgramOriginReturn(args: { layout: Layout; origin: numbe
   const moves: ProgramOriginReturn['moves'][number][] = [];
   let previous = origin;
   for (let instruction = 1; instruction <= layout.word.length; instruction++) {
-    const result = traced.findLast(entry => entry.instruction === instruction);
+    const result = traced.filter(entry => entry.instruction === instruction).at(-1);
     if (!result) break;
     moves.push({ instruction, from: center(layout.nodes[previous]!), to: center(layout.nodes[result.node]!), frame: result.frame });
     previous = result.node;

@@ -55,7 +55,7 @@ test('selection, placement and launch retain different questions and the visible
   assert.match(renderSentence(selecting.expected!), /selection marks/);
   assert.match(renderSentence(placing.expected!), /appear at pixel \(11, 15\)/);
   assert.match(renderSentence(placing.expected!), /stay in place/);
-  assert.match(renderSentence(launching.clause), /clearance for the moving piece/);
+  assert.match(renderSentence(launching.clause), /room for the moving piece/);
   assert.match(renderSentence(launching.expected!), /enter the opening.*downward heading/);
 });
 
@@ -117,8 +117,8 @@ test('a placement result distinguishes unfinished preparation from launch readin
     remainingPlacements: 1, completedLevel: null,
   };
   assert.match(renderSentence(composeTurnPostReturn(base)), /1 remaining repositioning/);
-  assert.doesNotMatch(renderSentence(composeTurnPostReturn(base)), /test of the launch/);
-  assert.match(renderSentence(composeTurnPostReturn({ ...base, remainingPlacements: 0 })), /prepare the test of the launch/);
+  assert.doesNotMatch(renderSentence(composeTurnPostReturn(base)), /can test the launch/);
+  assert.match(renderSentence(composeTurnPostReturn({ ...base, remainingPlacements: 0 })), /SIC can test the launch/);
 });
 
 test('return reader rejects malformed or mismatched proof before the renderer can use it', () => {

@@ -1,6 +1,6 @@
 import type { NativeBox, NativePoint } from '../logos-engine/v6-native-types.ts';
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, count, input, noun, reference, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
+import { action, check, count, input, noun, reference, relate, sentences, site, such, termList, type Clause } from './reasoning-english.ts';
 
 /** Captured by the search branch which selected the layout. */
 export interface TurnPostLayoutProof {
@@ -44,14 +44,13 @@ const allPosts = (facts: TurnPostChoiceFacts) => termList(...facts.posts.map((_,
 
 function projectedTurn(facts: TurnPostChoiceFacts): Clause {
   const step = facts.proof?.route.find(step => step.index === facts.index);
-  const pivot = post(facts, facts.index!, facts.layout![facts.index!]!);
-  const turn = action('require', { subject: noun('route', { modifier: 'planned' }),
-    object: count('turn', facts.posts[facts.index!]!.quarters, undefined, 'quarter'), location: pivot });
-  if (!step) return turn;
-  return sentences(turn, action('predict', { subject: noun('model'), content: action('redirect', {
-    subject: pivot, object: moving(facts), origin: heading(step.incoming),
-    destination: { preposition: 'to', term: heading(step.outgoing) },
-  }) }));
+  const rotation = count('turn', facts.posts[facts.index!]!.quarters, undefined, 'quarter');
+  const location = pixel(facts.layout![facts.index!]!);
+  if (!step) return action('require', { subject: noun('route', { modifier: 'planned' }), object: rotation, location });
+  return action('predict', { subject: noun('model'), content: action('redirect', {
+    subject: rotation, object: moving(facts), origin: heading(step.incoming),
+    destination: { preposition: 'to', term: heading(step.outgoing) }, location,
+  }) });
 }
 
 export function turnPostChoiceRationale(facts: TurnPostChoiceFacts, evidence: readonly string[]) {
@@ -67,23 +66,23 @@ export function turnPostChoiceRationale(facts: TurnPostChoiceFacts, evidence: re
       check(action('redirect', { subject: allPosts(facts), object: moving(facts) })));
   } else if (facts.kind === 'select') {
     why = sentences(projectedTurn(facts),
-      action('occupy', { subject: post(facts), negative: true, object: noun('position', {
-        modifier: 'planned', location: pixel(facts.layout![facts.index!]!),
-      }) }),
-      action('select', { object: post(facts), purpose: action('prepare', { object: noun('repositioning', { of: post(facts) }) }) }));
+      relate('so', action('select', { object: post(facts) }),
+        action('move', { subject: such('SIC'), object: such('it'), tense: 'can',
+          destination: { preposition: 'to', term: pixel(facts.layout![facts.index!]!) } })));
     expected = sentences(check(action('appear', { subject: noun('mark', { modifier: 'selection', plural: true }),
       destination: { preposition: 'around', term: post(facts) } })),
       check(action('stay', { subject: noun('piece', { modifier: 'movable', plural: true }), manner: 'in place' })));
   } else if (facts.kind === 'place') {
-    why = sentences(action('have', { subject: post(facts), object: noun('mark', { modifier: 'selection', plural: true }) }),
-      projectedTurn(facts), action('move', { object: post(facts), destination: { preposition: 'to', term: pixel(facts.point!) },
-        purpose: action('prepare', { object: noun('turn', { modifier: 'planned' }) }) }));
-    expected = sentences(check(action('appear', { subject: post(facts), destination: { preposition: 'at', term: pixel(facts.point!) } })),
+    why = sentences(action('identify', { subject: noun('mark', { modifier: 'selection', plural: true }), object: post(facts) }),
+      projectedTurn(facts), action('move', { object: such('it'), destination: { preposition: 'to', term: pixel(facts.point!) } }));
+    expected = sentences(check(action('appear', { subject: noun('piece', { modifier: 'selected', ink: facts.posts[facts.index!]!.color }),
+        destination: { preposition: 'at', term: pixel(facts.point!) } })),
       check(action('stay', { subject: termList(...facts.posts.flatMap((_, index) => index === facts.index ? [] : [post(facts, index)])), manner: 'in place' })));
   } else {
     why = sentences(action('match', { subject: noun('position', { modifier: 'visible', plural: true, of: noun('piece', { modifier: 'movable', plural: true }) }),
       object: noun('layout', { modifier: 'planned' }) }),
-      action('have', { subject: noun('route', { modifier: 'projected' }), object: noun('clearance'), destination: { preposition: 'for', term: moving(facts) } }),
+      action('leave', { subject: noun('route', { modifier: 'projected' }), object: noun('room', { article: undefined }),
+        destination: { preposition: 'for', term: moving(facts) } }),
       action('predict', { subject: noun('model'), content: action('reach', { subject: moving(facts), object: opening(facts),
         destination: { preposition: 'with', term: heading(facts.exitHeading) }, tense: 'can' }) }),
       action('use', { object: input(facts.command), purpose: action('test', { object: noun('route', { modifier: 'prepared' }) }) }));
@@ -125,7 +124,7 @@ export function composeTurnPostReturn(result: TurnPostReturnFacts): Clause {
     clauses.push(action('move', { subject: post(facts), tense: 'past', destination: { preposition: 'to', term: pixel(facts.point!) } }));
     if (result.otherPostsUnchanged) clauses.push(action('stay', { subject: termList(...facts.posts.flatMap((_, index) => index === facts.index ? [] : [post(facts, index)])), manner: 'in place', tense: 'past' }));
     if (result.remainingPlacements === 0) clauses.push(action('match', { subject: noun('layout', { modifier: 'visible' }), object: noun('layout', { modifier: 'planned' }) }),
-      action('prepare', { object: noun('test', { of: noun('launch') }) }));
+      action('test', { subject: such('SIC'), object: noun('launch'), tense: 'can' }));
     else if (result.remainingPlacements !== null) clauses.push(action('require', { subject: noun('plan'),
       object: count('repositioning', result.remainingPlacements, undefined, 'remaining') }));
   } else if (result.observed === 'returned_translation') {
