@@ -159,3 +159,8 @@ Validation locale : 39 tests dans quatre fichiers. Les notes F restent inchangé
 - TICT/WA30/ZIPP sur `d6af9503`, run [48474969792](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48474969792) : 6+9+6 niveaux, 58+613+101 = 772 actions ; quatre comparaisons réussies, zéro récupération ; TypeScript et tests ciblés réussis. Les reçus et empreintes d’archives sont archivés dans series-03 et series-07. Ce résultat ne qualifie pas les corrections privées suivantes : TICT A6 départage final, ZIPP progression et point de départ du trait, WA30 détails de transfert encore en revue.
 
 Les revues chronologiques PORT/S5I5/SC25 sur `e331b3a0` ont repéré des corrections privées supplémentaires : but de couverture et hypothèse de transfert, alternatives du Check, copie exemple→panneau et hausse de jauge attendue après un contact futur. Leur seconde version sera rejouée sur une source distincte ; aucune promotion en blanc anticipée.
+
+
+## Deuxième version privée TICT/ZIPP — demande ciblée
+
+Parent `57a94cee059e66d9b3ff5651528bef8e57ebbb93`. Relecture native d6af archivée dans series-07 ; TICT A6 explique désormais le dernier départage entre deux coins, ZIPP retrouve sa progression et le point de départ du nouveau lien. Détails, exemples et preuves dans `series-07/corrections-v2.md` et `series07-v2-examples.json`. TypeScript et 15 tests locaux réussis. La demande rejoue seulement TICT et ZIPP depuis L1 ; WA30 reste sur sa source d6af en attendant la fin de sa revue et ses corrections de transfert. Prochaine action : vérifier le reçu des 159 actions, puis qualifier séparément les champs modifiés. Les notes ne sont pas relevées avant ce contrôle.

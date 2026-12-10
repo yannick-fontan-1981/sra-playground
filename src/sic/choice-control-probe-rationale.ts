@@ -12,10 +12,10 @@ export function contrastControlsChoice(f:LocatedControlFacts,evidence:readonly s
   const click=input(6,f.clickPoint), selected=noun('square',{modifier:'selected',location:pixel(f.clickPoint)});
   const clauses:Clause[]=[];
   if(f.initial) {
-    clauses.push(action('have',{subject:noun('square',{modifier:'aligned',plural:true}),object:noun('appearance',{modifier:'identical'})}));
+    clauses.push(action('have',{subject:noun('square',{modifier:'aligned',plural:true}),object:noun('appearance',{modifier:'identical',article:undefined})}));
     clauses.push(action('rank',{subject:selected,state:'first',instrument:noun('order',{modifier:'leftmost'}),destination:{preposition:'in',term:noun('row',{modifier:'uppermost'})}}));
   } else {
-    clauses.push(action('change',{subject:noun('click',{modifier:'earlier',...(f.sourcePoint?{location:pixel(f.sourcePoint)}:{})}),object:count('square',f.changedControls),tense:'past'}));
+    clauses.push(action('change',{subject:noun('click',{modifier:'earlier',...(f.sourcePoint?{location:pixel(f.sourcePoint)}:{})}),object:count('control',f.changedControls),tense:'past'}));
     if(f.changedRemotePoints.length) clauses.push(action('change',{subject:noun('square',{modifier:'remote',plural:f.changedRemotePoints.length>1?true:undefined,location:termList(...f.changedRemotePoints.map(pixel))}),tense:'past'}));
     if(f.distanceOrder==='only') clauses.push(action('remain',{subject:count('square',1,undefined,'untested'),location:pixel(f.clickPoint)}));
     else if(f.distanceOrder==='tied') clauses.push(action('rank',{subject:selected,state:'first',instrument:noun('order',{modifier:'observed'}),destination:{preposition:'among',term:count('square',f.options.length,undefined,'untested')}}));

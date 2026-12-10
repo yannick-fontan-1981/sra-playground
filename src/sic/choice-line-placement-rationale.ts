@@ -27,8 +27,10 @@ export function linePlacementRationale(facts: LocatedLineFacts, evidence: readon
   const ownInk = markInk(facts.markRoles, 'own'), otherInk = markInk(facts.markRoles, 'other');
   const own = noun('mark', { modifier: 'controlled', ...(ownInk === undefined ? {} : { ink: ownInk }), location: cell(selected.point) });
   const opposing = noun('mark', { modifier: 'opposing', ...(otherInk === undefined ? {} : { ink: otherInk }) });
+  const lineDirection = facts.lineCells?.length ? facts.lineCells.every(p => p[0] === facts.lineCells![0]![0]) ? 'vertical' as const
+    : facts.lineCells.every(p => p[1] === facts.lineCells![0]![1]) ? 'horizontal' as const : undefined : undefined;
   const clauses: Clause[] = [];
-  if (facts.restoredRef) clauses.push(action('restore', { subject: noun('return', { modifier: 'earlier', of: noun('action', { modifier: 'earlier', evidenceActionRef: facts.restoredRef }) }), object: grid, tense: 'past' }));
+  if (facts.restoredRef) clauses.push(action('restore', { subject: noun('return', { of: noun('action', { modifier: 'earlier', evidenceActionRef: facts.restoredRef }) }), object: grid, tense: 'past' }));
   if (facts.needsConfirmation) {
     clauses.push(action('differ', { subject: grid, destination: { preposition: 'from', term: noun('grid', { modifier: 'earlier' }) } }));
     clauses.push(check(action('preserve', { subject: pair(own, opposing), object: noun('role', { modifier: 'earlier', plural: true }) })));
@@ -36,7 +38,7 @@ export function linePlacementRationale(facts: LocatedLineFacts, evidence: readon
   if (facts.immediate || facts.ownLineLength > 1) {
     const earlier = facts.lineCells?.filter(p => !same(p, selected.point));
     if (earlier?.length) clauses.push(action('occupy', { subject: count('mark', earlier.length, undefined, 'matching'), object: termList(...earlier.map(cell)) }));
-    clauses.push(action('complete', { subject: chosen, object: noun('line', { of: count('mark', facts.lineLength) }), tense: 'should', destination: { preposition: 'in', term: grid } }));
+    clauses.push(action('complete', { subject: chosen, object: noun('line', { of: count('mark', facts.lineLength), ...(lineDirection ? { modifier: lineDirection } : {}) }), tense: 'should', destination: { preposition: 'in', term: grid } }));
   } else if (facts.vacant === 1) {
     clauses.push(action('remain', { subject: count('cell', 1, undefined, 'empty'), location: cell(selected.point), destination: { preposition: 'in', term: grid } }));
     clauses.push(action('fill', { subject: click, object: grid, tense: 'should' }));
@@ -47,23 +49,25 @@ export function linePlacementRationale(facts: LocatedLineFacts, evidence: readon
     const sameWindows = equallyTried.filter(p => p.windows === selected.windows);
     const lessTried = tied.find(p => p.attempts > selected.attempts);
     const fewerLines = equallyTried.find(p => p.windows < selected.windows);
-    if (tied.length > 1) clauses.push(action('tie', { subject: termList(...tied.map(p => placement(p.point))), destination: { preposition: 'under', term: noun('reply', { modifier: 'modeled', plural: true }) } }));
+    if (tied.length > 1) clauses.push(action('tie', { subject: count('placement', tied.length, undefined, 'possible'), destination: { preposition: 'under', term: noun('reply', { modifier: 'modeled', plural: true }) } }));
     if (lessTried) {
       clauses.push(action('have', { subject: chosen, object: count('trial', selected.attempts, undefined, 'earlier') }));
       clauses.push(action('have', { subject: placement(lessTried.point), object: count('trial', lessTried.attempts, undefined, 'earlier') }));
       clauses.push(action('minimize', { subject: noun('selection'), object: noun('count', { of: noun('trial', { modifier: 'earlier', plural: true }) }) }));
-    } else if (fewerLines) {
+    }
+    if (fewerLines) {
       clauses.push(action('belong', { subject: noun('cell', { location: cell(selected.point) }), object: count('line', selected.windows, undefined, 'possible') }));
       clauses.push(action('belong', { subject: noun('cell', { location: cell(fewerLines.point) }), object: count('line', fewerLines.windows, undefined, 'possible') }));
-    } else if (sameWindows.length > 1) clauses.push(action('rank', { subject: chosen, state: 'first', instrument: noun('boardOrder'), destination: { preposition: 'among', term: termList(...sameWindows.map(p => placement(p.point))) } }));
-    else clauses.push(action('rank', { subject: chosen, state: 'first', instrument: noun('score', { of: noun('reply', { modifier: 'modeled', plural: true }) }), destination: { preposition: 'among', term: count('placement', facts.candidates.length, undefined, 'compared') } }));
+    }
+    if (sameWindows.length > 1) clauses.push(action('rank', { subject: chosen, state: 'first', instrument: noun('boardOrder'), destination: { preposition: 'among', term: termList(...sameWindows.map(p => placement(p.point))) } }));
+    if (tied.length === 1 && !facts.blocks) clauses.push(action('leave', { subject: chosen, object: noun('position', { modifier: 'best' }), tense: 'should', destination: { preposition: 'against', term: noun('reply', { modifier: 'modeled', plural: true }) } }));
     if (facts.strongestReply) clauses.push(action('use', { subject: noun('comparison'), object: noun('reply', { modifier: 'modeled', location: cell(facts.strongestReply) }) }));
     if (facts.replyForecast === 'open') clauses.push(action('remain', { subject: noun('completion', { of: noun('line') }), state: 'open', destination: { preposition: 'under', term: noun('reply', { modifier: 'modeled', plural: true }) } }));
   }
   if (facts.clickPoint) clauses.push(action('select', { subject: click, object: noun('cell', { location: cell(selected.point) }), destination: { preposition: 'in', term: grid } }));
   const checks: Clause[] = [check(action('appear', { subject: own, destination: { preposition: 'in', term: grid } }))];
   if (facts.immediate || facts.ownLineLength > 1) {
-    checks.push(check(action('complete', { subject: own, object: noun('line', { of: count('mark', facts.lineLength), ...(facts.lineCells?.length ? { location: termList(...facts.lineCells.map(cell)) } : {}) }) })));
+    checks.push(check(action('complete', { subject: own, object: noun('line', { of: count('mark', facts.lineLength), ...(lineDirection ? { modifier: lineDirection } : {}), ...(facts.lineCells?.length ? { location: termList(...facts.lineCells.map(cell)) } : {}) }) })));
     checks.push(check(action('advance', { subject: noun('game') })));
   } else if (facts.vacant === 1) checks.push(check(action('appear', { subject: noun('grid', { modifier: 'new' }), destination: { preposition: 'after', term: noun('completion', { of: grid }) } })));
   else if (facts.strongestReply) checks.push(action('compare', { object: noun('reply', { modifier: 'returned' }), destination: { preposition: 'with', term: noun('reply', { modifier: 'modeled', location: cell(facts.strongestReply) }) } }));

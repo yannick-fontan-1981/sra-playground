@@ -50,6 +50,15 @@ test('restored grid and actual trial counts govern the tied placement',()=>{
   const changed=text(linePlacementRationale(r.facts,r.evidence),r.palette);
   assert.match(changed,/2 earlier trials/);assert.doesNotMatch(changed,/untried|0 earlier trials/);
 });
+test('line count does not hide the final board-order tie between equally good corners',()=>{
+  const r=sample('TICT',6), c=linePlacementRationale(r.facts,r.evidence), why=text(c,r.palette);
+  assert.match(why,/3 possible lines/);assert.match(why,/2 possible lines/);
+  assert.match(why,/column-then-row order/);
+  assert.match(why,/among the placement at row 3, column 1 and the placement at row 3, column 3/);
+  r.facts.candidates=r.facts.candidates.filter((p:any)=>p.point.join()!=='2,2');
+  const oneCorner=text(linePlacementRationale(r.facts,r.evidence),r.palette);
+  assert.match(oneCorner,/3 possible lines/);assert.doesNotMatch(oneCorner,/column-then-row order/);
+});
 test('complete line names its two earlier cells and checks game progress separately',()=>{
   const r=sample('TICT',58);r.facts.lineCells=[[0,0],[1,1],[2,2]];
   const c=linePlacementRationale(r.facts,r.evidence);
@@ -61,7 +70,10 @@ test('complete line names its two earlier cells and checks game progress separat
 test('control probe distinguishes the clicked square, previous remote return, and next test',()=>{
   const r=sample('TICT',2),f={...r.facts,clickPoint:[40,8],sourcePoint:[8,8],changedRemotePoints:[[32,32]],receiverPoints:[[24,32],[32,32]],minimumChanges:1};
   const c=contrastControlsChoice(f,r.evidence), why=text(c,r.palette), check=text(c,r.palette,'expected');
+  assert.equal(isReasoningClause(c.clause,0,()=>true),true);
+  assert.equal(isReasoningClause(c.expected,0,()=>true),true);
   assert.match(why,/pixel \(9, 9\)/);assert.match(why,/pixel \(33, 33\)/);assert.match(why,/farthest/);
+  assert.match(why,/changed 1 control/);
   assert.match(check,/a visible change appears among/);assert.doesNotMatch(check,/Check whether the remote squares.* change\./);
   f.distanceOrder='nearest';assert.match(text(contrastControlsChoice(f,r.evidence),r.palette),/nearest/);
 });
@@ -97,8 +109,12 @@ test('contact forecast names where and how many turns without claiming its futur
 });
 test('trace alternatives share a located degree witness only while their witnesses agree',()=>{
   const r=sample('ZIPP',69), c=traceCoverageChoice(r.facts,r.evidence), why=text(c,r.palette);
+  assert.match(why,/trace covers 16 of 25 cells/);
+  assert.match(why,/from the cell at row 3, column 2/);
   assert.match(why,/row 2, column 2 and row 3, column 1/);
   assert.match(why,/row 3, column 3 with 1 remaining connection/);
+  assert.match(why,/requires an entry and an exit/);
+  assert.match(text(c,r.palette,'expected'),/new connection appears between the cell at row 3, column 2 and the cell at row 3, column 3/);
   assert.equal((why.match(/needs 2 connections/g)??[]).length,1);
   r.facts.alternatives.findLast((a:any)=>a.reason==='degree').stranded=[4,3];
   assert.equal((text(traceCoverageChoice(r.facts,r.evidence),r.palette).match(/needs 2 connections/g)??[]).length,2);
@@ -114,5 +130,5 @@ test('first complete route does not make the other locally possible option impos
   const r=sample('ZIPP',78), c=traceCoverageChoice(r.facts,r.evidence), why=text(c,r.palette);
   assert.match(why,/row 4, column 3 remains among the possible options/);assert.match(why,/found the complete route first/);
   assert.match(why,/planned test requires 1 visit/);assert.match(why,/role of the modeled endpoint .* remains unconfirmed/);
-  assert.match(text(c,r.palette,'expected'),/preserves the earlier prefix/);assert.doesNotMatch(why,/only route|acquired rule/);
+  assert.match(text(c,r.palette,'expected'),/earlier connections stay visible/);assert.doesNotMatch(why,/only route|acquired rule/);
 });
