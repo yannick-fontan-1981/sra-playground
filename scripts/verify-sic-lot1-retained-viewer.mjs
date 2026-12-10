@@ -1,3 +1,4 @@
+import {applyReading} from '../src/sic-lot-1-projection.ts';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync, spawn } from 'node:child_process';
@@ -13,8 +14,8 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ? pathToFileURL(
 const output = resolve(process.argv[2]); mkdirSync(output, { recursive: true });
 const request = JSON.parse(readFileSync(process.argv[3] ?? 'docs/diagnostics/sic-clarity-lot-1/viewer-request.json', 'utf8'));
 assert.equal(request.schema, 'sic.clarity-lot-1-viewer-request.v1');
-const subpath = request.campaign === 2 ? '/campaign-2' : '';
-const campaign = request.campaign === 2 ? '&campaign=2' : '';
+const subpath = [2,3].includes(request.campaign) ? '/campaign-2' : '';
+const campaign = [2,3].includes(request.campaign) ? '&campaign='+request.campaign : '';
 const viewerSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const log = openSync(join(output, 'vite.log'), 'w');
 // Repeated development loads retain hundreds of transformed modules per
@@ -201,10 +202,16 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
   page.on('pageerror', error => report.errors.push(error.message));
   for (const [game, sequences] of Object.entries(request.actions)) {
-    const data = JSON.parse(gunzipSync(readFileSync('public/sic-lot-1-review'+subpath+'/viewer/' + game.toLowerCase() + '.json.gz')));
+    const bytes = gunzipSync(readFileSync('public/sic-lot-1-review'+subpath+'/viewer/' + game.toLowerCase() + '.json.gz'));
+    let data = JSON.parse(bytes);
+    if (request.checkComparisonOrder === true) verifyInstallation(game,data);
+    if(request.campaign===3) {
+      const raw=gunzipSync(readFileSync('public/sic-lot-1-review'+subpath+'/third/'+game+'.json.gz'));
+      assert.equal(digest(raw),JSON.parse(readFileSync('src/sic-lot-1-seals.json'))[game]);
+      data=applyReading(data,JSON.parse(raw),digest(bytes));
+    }
     assert.equal(data.sourceSha, request.nativeSources[game]);
     if (request.checkComparisonOrder === true) {
-      verifyInstallation(game, data);
       report.comparisonOrder ??= [];
       report.comparisonOrder.push(await verifyOrder(page, game, data, 'comparison'));
     }

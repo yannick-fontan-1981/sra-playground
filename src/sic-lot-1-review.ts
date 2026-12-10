@@ -1,3 +1,5 @@
+import {applyReading,type ReadingPatch} from './sic-lot-1-projection.ts';
+import seals from './sic-lot-1-seals.json';
 import './styles.css';
 import './sra-agent.css';
 import './sic-g-review.css';
@@ -28,11 +30,13 @@ interface RetainedGame {
 const fields: readonly Field[] = ['reason', 'expectation', 'result'];
 const names: Record<Field, string> = { reason: 'Why', expectation: 'Check', result: 'Observed' };
 const allowed = ['KLOT','GORI','REGN','CD82','DC22','ETAG','EVAS','FITE','FUIT','G50T','GIGO','HOLE','ISOS','KEYD','SB26','SP80','SS03','SS04','SWCH','THER','TU93'];
-const secondCampaign = new URL(location.href).searchParams.get('campaign') === '2';
+const campaign = new URL(location.href).searchParams.get('campaign');
+const thirdCampaign = campaign==='3';
+const secondCampaign = campaign==='2' || thirdCampaign;
 const dataRoot = '/sic-lot-1-review/' + (secondCampaign ? 'campaign-2/' : '');
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = '<main class="g-review-wrap"><header class="g-review-header"><a class="brand" href="/">SRA Playground</a></header>'
-  + '<section class="g-review-intro"><p class="eyebrow">Lot 1 · retained native sessions</p><h1>Read each choice in order</h1>'
+  + '<section class="g-review-intro"><p class="eyebrow">Lot 1 · ' + (thirdCampaign ? 'Campaign 3 · ' : '') + 'retained native sessions</p><h1>Read each choice in order</h1>'
   + '<p>Read the reviewed text to follow each move, or compare both versions with the boards before and after the command.</p>'
   + '<p class="g-review-scope">White marks an approved explanation. Orange marks the original wording. Opening this page does not run SIC.</p></section>'
   + '<form id="lot-form" class="g-review-navigation"><label>Game <select id="lot-game"></select></label>'
@@ -55,7 +59,7 @@ function actionUrl(game: string, action: number): string {
   const url = new URL('/sic-lot-1-review.html', location.origin);
   url.searchParams.set('game', game); url.searchParams.set('action', String(action));
   if (reading) url.searchParams.set('view', 'reading');
-  if (secondCampaign) url.searchParams.set('campaign', '2');
+  if (secondCampaign) url.searchParams.set('campaign', thirdCampaign?'3':'2');
   return url.pathname + url.search;
 }
 function link(label: string, href: string): HTMLAnchorElement {
@@ -170,6 +174,10 @@ function navigate(sequence: number): void {
     + (active.totals.recoveries ? ' + ' + active.totals.recoveries + ' recovery operations' : '')
     + ' · Level ' + action.level + ' · source ' + active.sourceSha.slice(0, 8);
 }
+async function sha256(text:string) {
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+}
 async function fetchGame(code: string): Promise<RetainedGame> {
   const response = await fetch(dataRoot + 'viewer/' + code.toLowerCase() + '.json.gz');
   if (!response.ok) throw new Error('No retained session is installed for ' + code + '.');
@@ -184,6 +192,15 @@ async function fetchGame(code: string): Promise<RetainedGame> {
   if (!validRetainedOrder(data.actions) || recoveries.length !== (data.totals.recoveries ?? 0)
       || data.totals.operations !== undefined && data.totals.operations !== data.totals.actions + recoveries.length)
     throw new Error('The retained session has an inconsistent recovery count.');
+  if(thirdCampaign) {
+    const response=await fetch(dataRoot+'third/'+code+'.json.gz');
+    if(!response.ok) throw Error('Missing reviewed changes.');
+    const bytes=new Uint8Array(await response.arrayBuffer());
+    const patch=bytes[0]===31 && bytes[1]===139 ?
+      await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : new TextDecoder().decode(bytes);
+    if(await sha256(patch)!==(seals as Record<string,string>)[code]) throw Error('The field review changed.');
+    return applyReading(data, JSON.parse(patch) as ReadingPatch, await sha256(text));
+  }
   return data;
 }
 async function loadGame(code: string, sequence: number): Promise<void> {

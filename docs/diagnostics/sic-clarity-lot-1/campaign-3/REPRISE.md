@@ -35,3 +35,7 @@ Source précédente `6348bbed`. A175 et A190–197 de TU93 séparent le prochain
 ### Série 6 · mesures et conclusions
 
 Source précédente `7ef45f16`. GORI relie le point mesuré au second essai. Pour CD82, recompter les différences sur les deux images et réserver les retours exigeant un nombre de modèles non établi. THER conserve la distinction entre le dernier essai et le quota. Avec les couleurs de HOLE, 202 nouveaux champs de ces familles et 5 tests de mesure. Prochaine action : rapprocher les plages des sept séries, leurs sources et les lecteurs.
+
+### Série 7 · scellement des 21 lectures
+
+Mesures `86515c39`. HOLE distingue la sélection et le recoloriage. ETAG compare les ouvertures disponibles. KLOT A55 et A68 utilisent la forme quand deux couleurs ont le même nom anglais. SP80 sépare la prévision de l’essai du flux. Recomposition hors moteur sur les reçus L1, 5 356 gains et 232 réserves parmi les formulations nouvelles. Résultat local : 9 295 blancs et 2 150 triplets, 48 tests ciblés. Vérifier les huit contrôles GitHub de cette source puis comparer la branche à main.
