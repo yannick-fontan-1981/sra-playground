@@ -1,5 +1,12 @@
 # SIC clarté — lot 4
 
+## Série 4 sauvegardée — HPDL, LS19, MIND
+
+- Source relue F `4f9d2632`, run `48395000648` ; **109 actions / 327 champs**. HPDL18/54 (1,6/5), LS1959/332 (1,9/5), MIND32/93 (2,1/5). Portées exactes et niveaux complets relus dans `series-04/README.md`.
+- Résultat : orange conservé ; aucune modification de producteur commun ni nouveau rejeu. Les blobs sources sont identiques à F, les archives et les lignes d'images utiles sont vérifiées.
+- Cas concrets : HPDL A32 vise le gris clair mais ne produit immédiatement que le rouge ; LS19 A315 possède4 mouvements et n'acquiert sa recharge qu'en A317 ; MIND A72 saisit la troisième couleur, A75 soumet, A76 réduit effectivement à104 réponses. Le témoin de soumission transféré manque dans le certificat A75.
+- Prochaine action exacte : rapprocher ces contre-épreuves communes, finir les séries3/5/6/7 et vérifier le dernier Check GRIL sur le run déclenché par `2c1678a3`.
+
 ## Correctif final GRIL — horizon du Check
 
 - Le rejeu des trois jeux sur `822f7bb7` reste vérifié. La relecture a isolé quatre Check GRIL (A57/A60/A63/A64) qui distinguaient le pas immédiat mais omettaient encore le nombre de déplacements requis pour la vue projetée.
