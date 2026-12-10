@@ -1,3 +1,4 @@
+import { deliveryWalkFinding } from './delivery-walk-return.ts';
 import { transportOccupationFinding } from './transport-occupation-clarity.ts';
 import { framedFinding } from './choice-framed-rationale.ts';
 import { railFinding } from './choice-rail-return.ts';
@@ -96,6 +97,7 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
       : check.family === 'sic_framed_reception' || check.family === 'sic_follow_observed_framed_transfer'
         ? boards && framedFinding(receipt,choice,won,boards)
       : check.family === 'sic_transport_contact' ? !won && transportOccupationFinding(receipt,choice)
+      : check.family === 'sic_verify_oriented_delivery' ? !won && deliveryWalkFinding(receipt,choice)
       : check.family === 'sic_catalogue_comparison' ? !won && (catalogueFinding(receipt, choice)
         ?? (boards && (markedCardFinding(receipt,choice,boards.before,boards.after)
           ?? selectorFinding(receipt,choice,boards.before,boards.after))))

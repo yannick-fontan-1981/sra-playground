@@ -1,38 +1,35 @@
 {
-  "series": "series-21-direct-occupation-and-transfer",
+  "series": "series-22-checked-carriers-and-reception",
   "games": [
-    "SKBN",
-    "SK48"
+    "WA30"
   ],
   "replay": true,
   "tests": [
-    "tests/sic-transport-occupation-clarity.test.ts"
+    "tests/sic-oriented-delivery-clarity.test.ts",
+    "tests/sic-oriented-revisions-lot4.test.ts",
+    "tests/sic-lot4-series07-clarity.test.ts",
+    "tests/sic-oriented-delivery-contract.test.mjs",
+    "tests/sic-delivery-walk-return.test.ts"
   ],
   "focus": {
-    "SKBN": [
-      22,
-      24,
-      25,
-      26,
-      27,
-      28,
-      32,
-      35,
-      43,
-      44,
-      45,
-      46,
-      51,
-      69,
-      89,
-      90,
-      91,
-      109
-    ],
-    "SK48": [
-      1,
-      52,
-      348
+    "WA30": [
+      81,
+      379,
+      380,
+      381,
+      387,
+      403,
+      451,
+      452,
+      487,
+      512,
+      513,
+      557,
+      558,
+      559,
+      610,
+      612,
+      613
     ]
   }
 }

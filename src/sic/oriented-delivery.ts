@@ -11,6 +11,7 @@ import { maximumCommittedActions } from './plan-step.ts';
 import { observedMechanicsGroup } from './strategy-agenda.ts';
 import { measureSectorNetwork, type SectorNetwork } from './sector-delivery.ts';
 import { measureDeliveryPassage, type DeliveryPassage } from './delivery-passage.ts';
+import { measureDeliveryWalk } from './delivery-walk-return.ts';
 import { deliveryChoiceRationale, type DeliveryChoiceFacts } from './choice-oriented-delivery-rationale.ts';
 
 export const orientedDeliveryId = 'sic_oriented_delivery';
@@ -1809,6 +1810,7 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
         }
         let matched = false, interceptionReached = false;
         let peerDifference: PeerPartDifference | undefined;
+        let resolutionObservation: ReturnType<typeof measureDeliveryWalk>;
         if (before.state === after.state && (!local.parallel || !carrierForms(second, local.geometry, local.parallel.ink).length)) {
           const actual = orientedCouplingScene(second, local.geometry, local.color) as Scene | null;
           const old = walk.withdrawnContact || proposal.peerGuard
@@ -1817,6 +1819,15 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
             && (proposal.peerGuard
               ? peerRouteReturn(proposal, walk, before, after, old, actual, difference => { peerDifference = difference; })
               : matchesScene(actual, walk.after));
+          const firstScene = proposal.peerGuard ? old : walk.before;
+          const difference = peerDifference as PeerPartDifference | undefined;
+          if (family === verifyOrientedDeliveryId && firstScene && actual && !walk.withdrawnContact
+            && (!difference || difference.kind === 'unaccounted_parts')) {
+            const checked = proposal.peerGuard?.protectedCells ?? [];
+            resolutionObservation = measureDeliveryWalk(before.observation_ref, after.observation_ref,
+              firstScene, walk.after, actual, local.geometry.targets,
+              checked.some(p => Object.hasOwn(walk.after.boxes, key(p))) ? checked : [], difference?.expected);
+          }
           if (matched && actual && proposal.sectorWalk && local.interference) {
             const forms = carrierForms(second, local.geometry, local.interference.ink);
             interceptionReached = forms.length === 1 && distance(forms[0]!.point, actual.pose) <= sectorInterceptionRange;
@@ -1824,7 +1835,8 @@ export function createSicVerifyOrientedDelivery(family = verifyOrientedDeliveryI
         }
         if (!matched) rejectedWalkReturns.set(proposal, { ref: after.observation_ref, peerDifference });
         return { matched, seal_prefix: !matched || interceptionReached || index + 1 === proposal.actions.length,
-          reason: matched ? 'carrier_and_parts_followed_declared_route' : 'carrier_or_parts_diverged' };
+          reason: matched ? 'carrier_and_parts_followed_declared_route' : 'carrier_or_parts_diverged',
+          ...(resolutionObservation ? { resolutionObservation } : {}) };
       }
       const parallel = proposal.local.parallel;
       if (parallel) {
