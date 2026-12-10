@@ -308,3 +308,12 @@ A92 reuses Up without saying which observed effect was carried forward. An empty
 - A93–97: one preparation per actor, explicit destination and immediate test. An absent Check remains pending.
 - A96→97: same pixels and Right, distinct actor, marker and contactBoxes. Do not merge choices, copy explanations or use the following return as prior evidence.
 - A98: cite the observation or limitation that actually restored the local model. Without a retained transition fact, leave the handover unqualified.
+
+## common-snar-previous-motion-link
+
+SNAR, source `65c45cd3bc8b6a6478d74b39f79c4425c78a0988`. [Dossier](snar-review-65c45cd3.md) · [Verdicts](snar-field-review-65c45cd3.json).
+
+The displayed prior motion must cite the return that actually registered a displacement, even if a newer stationary frame or a recalled obstacle intervenes.
+
+- A8: the earlier action link must lead to A6, not the stationary A7. Repeat after another stationary return and after recall.
+- A158→159: keep the initial occupied crossing distinct from the current detour; do not present a prior obstacle as still present.

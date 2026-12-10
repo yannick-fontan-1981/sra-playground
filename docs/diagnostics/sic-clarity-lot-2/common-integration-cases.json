@@ -2,7 +2,7 @@
   "schema": "sic.clarity-lot-2-common-integration-cases.v1",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "branch": "codex/sic-clarity-lot-2",
-  "preparedFromHead": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
+  "preparedFromHead": "6e0047b498234cd48652034bb1122c15336d7121",
   "status": "handoff_cases_unapplied",
   "boundarySource": "producer-boundary.json",
   "boundaryScope": "106 available F receipts; absence outside that sample is not a proof of general exclusivity.",
@@ -496,6 +496,33 @@
         "A93–97: one preparation per actor, explicit destination and immediate test. An absent Check remains pending.",
         "A96→97: same pixels and Right, distinct actor, marker and contactBoxes. Do not merge choices, copy explanations or use the following return as prior evidence.",
         "A98: cite the observation or limitation that actually restored the local model. Without a retained transition fact, leave the handover unqualified."
+      ]
+    },
+    {
+      "id": "common-snar-previous-motion-link",
+      "games": [
+        "SNAR"
+      ],
+      "sourceSha": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
+      "producer": "shared temporal evidence link and viewer",
+      "actions": [
+        6,
+        7,
+        8,
+        10,
+        12,
+        16,
+        158,
+        159
+      ],
+      "issue": "The displayed prior motion must cite the return that actually registered a displacement, even if a newer stationary frame or a recalled obstacle intervenes.",
+      "evidenceFiles": [
+        "snar-review-65c45cd3.md",
+        "snar-field-review-65c45cd3.json"
+      ],
+      "tests": [
+        "A8: the earlier action link must lead to A6, not the stationary A7. Repeat after another stationary return and after recall.",
+        "A158→159: keep the initial occupied crossing distinct from the current detour; do not present a prior obstacle as still present."
       ]
     }
   ],

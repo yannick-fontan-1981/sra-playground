@@ -26,9 +26,13 @@ Parent `51dd4453a617359fafe53a20e13a4261f1583838`. La comparaison des 42 Why de 
 
 Le correctif propre enregistre pour chaque autre pièce ses positions avant et projetée sur ce geste. La phrase « The other pieces can stay in place. » requiert au moins une paire et l’égalité sur les deux axes pour toutes. Le test négatif déplace une seule des deux autres pièces et vérifie aussi l’absence de données. Le plan, Check et Observed ne changent pas.
 
+## SNAR — revue finale 65c45cd3
+
+[Revue](snar-review-65c45cd3.md) : 3,9/5, 162 Why et 163 Check proposés, aucun Observed. À A158 la case est occupée ; à A159 elle ne l’est plus et la phrase conserve l’évitement au passé. À A105 on ne peut pas attribuer la révision à un refus : l’ancienne cible n’est pas retenue. La preuve de mouvement A6 doit rester accessible à A8 malgré A7 immobile. Voir aussi les 17 cas communs et les 14 sous-cas SS07. [Delta intermédiaire RE86](re86-delta-65c45cd3.json) : 42 comparaisons et 16 paires inspectées.
+
 ## Prochaine action exacte
 
-Relever le run de la série 13 sur le dernier SHA de replay-request.json. Vérifier **RE86 uniquement**, depuis L1, les 8 préfixes F et les 561 actions. Comparer les 39 Why avec la source 65c45cd3 et l’hérité ; garder les détours de dimensions en orange s’ils n’ont pas de sous-but prouvé. Terminer en parallèle les revues SK48 et SNAR sur 65c45cd3. Puis actualiser guide, index et bilan.
+[Run 48505029560](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48505029560), job 149008637353, source `6e0047b498234cd48652034bb1122c15336d7121` : typage et tests réussis, rejeu en cours. Vérifier **RE86 uniquement**, depuis L1, les 8 préfixes F et les 561 actions. Comparer les 39 Why avec la source 65c45cd3 et l’hérité ; garder les détours de dimensions en orange s’ils n’ont pas de sous-but prouvé. Terminer en parallèle les revues SK48 sur 65c45cd3. Puis actualiser guide, index et bilan.
 
 ## Contrôles et remise commune
 

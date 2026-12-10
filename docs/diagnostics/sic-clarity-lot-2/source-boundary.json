@@ -1,7 +1,7 @@
 {
   "schema": "sic.clarity-lot-2.boundary-check.v1",
   "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
-  "source": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
+  "source": "6e0047b498234cd48652034bb1122c15336d7121",
   "branch": "codex/sic-clarity-lot-2",
   "scope": "Git tree object identity, not behavioural equivalence. Source-bound runs cover the games named in review-index.json. No external game or browser coverage is claimed.",
   "unchanged": [
@@ -215,7 +215,7 @@
     {
       "path": "src/sic/choice-marker-placement-rationale.ts",
       "before": null,
-      "after": "ebec6c799eb9d83a6797188c56bacf03f9517405"
+      "after": "56cc862a6760b22863288f480ec9c11635e3429e"
     },
     {
       "path": "src/sic/choice-observed-relay-rationale.ts",
@@ -325,7 +325,7 @@
     {
       "path": "src/sic/marker-coverage.ts",
       "before": "29fc11aeacbf3b370f37a4e6c6daf01398f2cbea",
-      "after": "d46eb82c4e637108b4caf215431c536ac90afb13"
+      "after": "054aeed51512b0af269e9cbccbca6221b22c7597"
     },
     {
       "path": "src/sic/marker-proof-focus.ts",
@@ -436,5 +436,10 @@
       "source": "f6bc4eccaa781d4b71637197d700b81f3f3aeef7",
       "blobSha": "3208b27e799d251f6eb20da5e69240bce658df8f"
     }
+  ],
+  "precedingSource": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
+  "followupPaths": [
+    "src/sic/choice-marker-placement-rationale.ts",
+    "src/sic/marker-coverage.ts"
   ]
 }
