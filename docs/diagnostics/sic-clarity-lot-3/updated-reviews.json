@@ -22,5 +22,15 @@
     "reviewSha256": {
       "SYME": "5b1224c0452ebd66215745bf9b00423386099a729e2a4ffabcec0276aa686cc6"
     }
+  },
+  {
+    "series": "11",
+    "source": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7",
+    "manifestSha256": "0d6eed41cf5f2f65c3e899a28fd05e9cba3f5311df5236792a492933d7473b28",
+    "reviewSha256": {
+      "STCK": "5e44714439e028f1a9df9e0b4c1322be786fa5698a94c2bb13850fa30cb3922c",
+      "POLA": "0e6b79405948181555b0779c4c2df4ea4f4985c9d6f3a4121fb8d5bc3c2e8e28",
+      "SS01": "520aa62d85e2650f5b1806b95fde5dd054de0ec46f6f0244e2d08af9153fb09f"
+    }
   }
 ]

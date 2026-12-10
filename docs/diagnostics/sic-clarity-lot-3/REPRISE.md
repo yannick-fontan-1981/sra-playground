@@ -1,5 +1,23 @@
 # Reprise — SIC explicabilité, lot 3
 
+## 10 décembre · 11 relue, gel 12 demandé
+
+Dernière tête vérifiée `004bbcd68f1dcdadb6d32a19713e1028d70c7b19`, [run 48608730316](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48608730316). Producteurs de 12 sur `2110aaed7dc67669f69286ff53317d981201bf91`. Les 82 tests et le typecheck concernent ces fichiers locaux. Le rejeu de 12 reste à qualifier.
+
+[Série 11](series-11-manifest.json) sur `0d2bc0fcbe4d046bc424075ee95cd605152cdab7`, [run 48605302427](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48605302427), artefact 16434745426. Les 536 commandes et 1 333 images concordent avec les archives. Les 130 tests et TypeScript passent sur le run. Comparaison des 423 champs sélectionnés, chaque jeu repart du niveau 1.
+
+| Revue | Note sur 5 | Gestes | Why | Check | Observed | Orange |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [SS01](series-11-SS01-review.json) | 2,8 | 49 | 11 | 12 | 8 | 116 |
+| [POLA](series-11-POLA-review.json) | 2,8 | 40 | 4 | 4 | 3 | 109 |
+| [STCK](series-11-STCK-review.json) | 3,5 | 52 | 17 | 29 | 21 | 89 |
+
+SS01 revient au départ du niveau après A279. L’unique reset est compté, 445 opérations pour 444 gestes. A308 retrouve le même état initial et essaie Down. À A442 les deux pièces ont des destinations distinctes. À A444, les 7 pixels hors silhouettes incluent deux changements du curseur. Les cinq pixels hors des deux cases complètes sont une autre mesure. Observed reste en orange. POLA A38 montre un visiteur distinct de la pièce choisie. La cible redevient visible à l’image 4. A40 permet de vérifier le maintien avant validation. À STCK A50 le nombre de couches lisibles a baissé. Trois couches redeviennent visibles à l’image 3, ce qui interdit de conclure à une suppression pendant le réglage.
+
+**Séries 03–11 dédoublonnées** — 660 gestes, 1 980 champs, 883 propositions (285 Why, 406 Check, 192 Observed), 1 097 hérités. Les 58 et les dix restent séparés. Aucune admission.
+
+**Suite immédiate** — vérifier les archives de 12 puis reprendre le décompte des mesures au début d’un plan pour SYME et DNOI et le motif des interrupteurs requis à TN36 A125. Les Check POLA A23 et A38 restent à créer.
+
 ## 10 décembre · Série 12 prête pour le contrôle natif
 
 Dernière tête vérifiée `92e6b9ca072fa506a4e0e1de375d995815e72986`. Les deux vérificateurs du lot confirment le bilan 03–10 de 831 propositions et 1 134 hérités, et séparément les 58 du premier registre. Le typecheck global local et les 82 tests ciblés de la série 12 passent sur l’assemblage restauré. Le contrat complet de continuité est lancé sur ces mêmes fichiers src et scripts.

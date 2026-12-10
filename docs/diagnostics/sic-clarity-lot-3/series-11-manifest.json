@@ -1,0 +1,346 @@
+{
+  "source": "0d2bc0fcbe4d046bc424075ee95cd605152cdab7",
+  "run": "48605302427",
+  "artifact": "16434745426",
+  "archiveSha256": "d2dfa12a82719e1b459884683ff7169de29c11db487376b2765a348b67d3c8cb",
+  "games": {
+    "POLA": {
+      "reference": "b6a4e4",
+      "frames": 113,
+      "reviewed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "legacyUnchanged": true,
+      "changed": {
+        "Why": [],
+        "Check": [],
+        "Observed": [
+          23,
+          38,
+          40
+        ]
+      }
+    },
+    "STCK": {
+      "reference": "7aa72b",
+      "frames": 620,
+      "reviewed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "legacyUnchanged": true,
+      "changed": {
+        "Why": [],
+        "Check": [],
+        "Observed": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          15,
+          22,
+          23,
+          24,
+          25,
+          37,
+          43,
+          44,
+          45,
+          46,
+          50,
+          51,
+          52
+        ]
+      }
+    },
+    "SS01": {
+      "reference": "804e4e",
+      "frames": 600,
+      "reviewed": [
+        1,
+        2,
+        3,
+        4,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        250,
+        251,
+        252,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        306,
+        307,
+        308,
+        309,
+        310,
+        320,
+        366,
+        433,
+        434,
+        435,
+        436,
+        437,
+        438,
+        439,
+        440,
+        441,
+        442,
+        443,
+        444
+      ],
+      "legacyUnchanged": true,
+      "changed": {
+        "Why": [
+          1,
+          2,
+          38,
+          39,
+          40,
+          41,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          441,
+          442,
+          443,
+          444
+        ],
+        "Check": [
+          1,
+          2,
+          38,
+          39,
+          40,
+          41,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          441,
+          442,
+          443,
+          444
+        ],
+        "Observed": [
+          1,
+          38,
+          39,
+          40,
+          441,
+          442,
+          443,
+          444
+        ]
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "series-11-POLA-timeline.json.gz",
+      "sha256": "7f2a5c0c0885fa5c942bd72de64399cdcd78b62b7508cf508cd26de5c5fa16af",
+      "bytes": 13079
+    },
+    {
+      "path": "series-11-POLA-1.json.gz",
+      "sha256": "ba0f6eb7c3d0923749b1808734d13e6be0a827a9ed545a50926a6526c7624098",
+      "bytes": 42485
+    },
+    {
+      "path": "series-11-POLA-2.json.gz",
+      "sha256": "9b48e22661da1508f0630e516639c70c89858b570abd45dc6160b7a2c744dee1",
+      "bytes": 43524
+    },
+    {
+      "path": "series-11-POLA-3.json.gz",
+      "sha256": "0b5947c20f54c3cc478e3c1fd69f05996bd6d69def69e8cc7cba122163edca0e",
+      "bytes": 47118
+    },
+    {
+      "path": "series-11-POLA-4.json.gz",
+      "sha256": "e3522169f1fc1a01e6733d165b14d30c95d6fd733d68d16ed2cad66cdb383a3c",
+      "bytes": 17336
+    },
+    {
+      "path": "series-11-STCK-timeline.json.gz",
+      "sha256": "d03e33fdebba384f59fa142d0a02e6c18d81f3567c37eabc24adf4e0e9c6f5a5",
+      "bytes": 16973
+    },
+    {
+      "path": "series-11-STCK-1.json.gz",
+      "sha256": "0aaffaf9c1a1c7995ac487bf630de6daf0bb36a22a7ca4fa49c747a789c487c4",
+      "bytes": 60578
+    },
+    {
+      "path": "series-11-STCK-2.json.gz",
+      "sha256": "a07da5f198b419737414681343a1822df302ecd8e33fbd5831e10b1fd9ec8878",
+      "bytes": 74122
+    },
+    {
+      "path": "series-11-STCK-3.json.gz",
+      "sha256": "b94a1cd3a17955ece4066e16c237dfb59e1223569de3293c5d594a3acc46a23f",
+      "bytes": 69515
+    },
+    {
+      "path": "series-11-STCK-4.json.gz",
+      "sha256": "a7b6ae20e5c5db7e285ab0a6ffce2dafc339868e294f27b8f5968e7059530654",
+      "bytes": 70289
+    },
+    {
+      "path": "series-11-STCK-5.json.gz",
+      "sha256": "410612f787d01ea4b58384bd2eb90265707aee322b8adcab7bdaacccfe297cc5",
+      "bytes": 61918
+    },
+    {
+      "path": "series-11-SS01-timeline.json.gz",
+      "sha256": "f6c6f18e7ab160c370bf1b0f0a27e217c238bb4da0ac0acf13b50346241bb9d5",
+      "bytes": 103585
+    },
+    {
+      "path": "series-11-SS01-1.json.gz",
+      "sha256": "f720dc86e1943c2f5b803c6525d9fb9325005a8b28ca4e5ba8d086d44c51f90d",
+      "bytes": 43098
+    },
+    {
+      "path": "series-11-SS01-2.json.gz",
+      "sha256": "ee72bf359fc492ea875d1712532fc7c7addab13f3498528224de5cde064f8074",
+      "bytes": 42005
+    },
+    {
+      "path": "series-11-SS01-3.json.gz",
+      "sha256": "188e82157ba212a039ffc8bcccb1f852d769404bb377c50600e103f9ddec16f3",
+      "bytes": 34644
+    },
+    {
+      "path": "series-11-SS01-4.json.gz",
+      "sha256": "fd6c9c99f20337b3babca918b493a5fae5ed0f383c2136991382f524d9252f86",
+      "bytes": 33957
+    },
+    {
+      "path": "series-11-SS01-5.json.gz",
+      "sha256": "7587642da07d1fa475da7e5d8a374a67f3e43bba0bc9bdaf1334f9d162ff0c8f",
+      "bytes": 3159
+    }
+  ],
+  "validation": {
+    "typescript.log": "7c10b60a29f7baa63e0e264f7ddcb45830e743c1b1392f8954a77efb9531681d",
+    "admission-validation.json": "caca391b27ae4a1cbe98e2d26982dcb38467d81e3b0bfa787dd8f045da0f8561",
+    "producer-tests.log": "6556c24930f7f67a5c6c9e585d0cf782f1b4831b95ebe6ab8a055141ae32d410"
+  }
+}

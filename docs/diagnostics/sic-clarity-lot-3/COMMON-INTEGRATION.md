@@ -237,3 +237,7 @@ Les deux contrôles de sélection de TN36 montrent les deux symboles immobiles e
 ## Série 12 · Clics, teintes et preuves physiques
 
 Les noms de teintes claires sont précisés uniquement si le terme demande de distinguer la nuance visible. La palette numérique, les rôles et les noms des clauses antérieures restent intacts. Une animation passagère interdit le résumé de clic sans effet visible. Pour un contact, attester séparément la position des deux motifs puis les images de disparition. Pour les combinaisons, compter les centres visibles et la surface dans le cadre de réception séparément. La présence de couleurs autour d’un récepteur ne permet pas de localiser les pièces superposées. Contrôler ces cas sur les producteurs des autres lots avant toute reprise commune.
+
+## Série 11 · Mesures qui ne sont pas interchangeables
+
+Les observations doivent distinguer les pixels hors silhouettes et les pixels hors cases (SS01 A444), une occupation fugitive et un maintien sur plusieurs images (POLA A38 et A40), les couches encore visibles et les couches réellement retirées (STCK A50). Les preuves de chaque retour sont indexées dans [le manifeste 11](series-11-manifest.json). Le passage au départ après A279 est une récupération comptabilisée. Aucun de ces constats ne doit apparaître dans le choix antérieur.
