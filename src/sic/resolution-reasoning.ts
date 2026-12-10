@@ -1,4 +1,5 @@
-import { physicalResult } from './physical-results.ts';
+import { patternFinding } from './pattern-finding.ts';
+import { enhancedPhysicalResult as physicalResult } from './physical-results.ts';
 import { measuredFinding } from './measured-finding.ts';
 import type { DirectionalReturn } from './directional-return.ts';
 import type { ContactFinding } from './contact-discoveries.ts';
@@ -348,13 +349,14 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
   const measured = measuredFinding(receipt, plan, won, boards)
     ?? (boards && plan?.family === receipt.nativeCheck?.family ? physicalResult(receipt, choice, won, boards) : undefined);
-  const finding = compartment ? composeCompartmentReturn(compartment) : prepared ? composePreparedReturn(prepared)
-    : inputFinding ?? routeFinding ?? fieldFinding ?? measured ?? legacy?.finding ?? observedBoardClause(receipt, won);
+  const pattern = patternFinding(receipt, plan, won, boards);
+  const finding = pattern ?? (compartment ? composeCompartmentReturn(compartment) : prepared ? composePreparedReturn(prepared)
+    : inputFinding ?? routeFinding ?? fieldFinding ?? measured ?? legacy?.finding ?? observedBoardClause(receipt, won));
   return {
     goal: choice.goal ?? legacy?.goal ?? choiceCommandGoal(receipt.command, receipt.clickPosition),
     why: choiceReasonClause(choice), expected: choice.expected ?? legacy?.expected,
     finding, evidenceRef: receipt.nativeCheck?.observationRef ?? choice.capturedAt.observationRef,
-    ...(compartment || prepared || inputFinding || routeFinding || fieldFinding || measured ? { findingCoversObservation: true as const } : {}),
+    ...(pattern || compartment || prepared || inputFinding || routeFinding || fieldFinding || measured ? { findingCoversObservation: true as const } : {}),
     ...(legacy?.decision ? { decision: legacy.decision } : {}),
   };
 }

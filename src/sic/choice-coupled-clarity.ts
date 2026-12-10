@@ -2,10 +2,10 @@ import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 import type { CoupledPair, CoupledPairBox } from '../logos-engine/v6-coupled-pair-observation.ts';
 import type { AuxiliaryRoute } from './auxiliary-coupled-route.ts';
 import type { MovableStop } from './pressure-movable-stop.ts';
-import { pressureOpen, type PressureState, type PressureStep } from './pressure-coupled-route.ts';
+import { pressureOpen, type PressureState, type PressureStep, type PressureField } from './pressure-coupled-route.ts';
 import type { CoupledChoiceFacts } from './choice-route-rationales.ts';
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, count, input, noun, pair, relate, sentences, site, termList, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, count, input, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
 
 type Locations = readonly [NativePoint, NativePoint];
 type Passage = { plates: readonly NativePoint[]; gates: readonly NativePoint[]; open: boolean; known: boolean };
@@ -117,8 +117,100 @@ export function coupledAuxiliaryClaritySites(local: AuxiliaryRoute): CoupledClar
       commands: clearance.index + 1, evidence: clearance.evidence } } : {}) };
 }
 
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+const at = ([x,y]: NativePoint) => site(x+1, y+1);
+
+/** Include the effect of the moving member on the passage even when the other member is blocked.
+ * No returned board is available to this function. Count commands in the selected route, starting here. */
+export function heldPassage(f: CoupledClarityFacts): Clause | undefined {
+  const s = f.sites, held = s.obstacle?.heldMember, change = s.changes[0];
+  if (f.kind !== 'pressure' || s.unit !== 'cell' || !s.projected || !s.obstacle || !s.meeting
+    || s.changes.length !== 1 || !change?.gates.length || f.select || f.selectedObstacle
+    || (held !== 0 && held !== 1) || f.held !== held || !same(s.pieces[held], s.projected[held])
+    || !same(s.obstacle.before,s.obstacle.after) || !Array.isArray(f.previous) || !Array.isArray(f.route)) return;
+  const field = f.field as PressureField, path = f.route as (PressureStep & {heldMember?:number; pose?:{cell:number}})[];
+  const point = (cell: number): NativePoint => [cell%field.width,Math.floor(cell/field.width)];
+  const step = path[0], rel = f.changed == null ? undefined : field?.relations?.[f.changed];
+  const moving = 1 - held;
+  if (!step?.pose || step.heldMember !== held || !rel || f.remaining !== path.length
+    || step.command !== f.input || !same(point(step.pose.cell),s.obstacle.before)
+    || !same(step.changes,[f.changed]) || !same(step.positions.map(point),s.projected)
+    || !same(f.previous.map(point),s.pieces) || !same(path.at(-1)?.positions.map(point),[s.meeting,s.meeting])
+    || !same(rel.plates.map(point),change.plates) || !change.gates.every(p => rel.gates.some(g => same(point(g),p)))
+    || change.open !== f.intendedOpen || change.known !== f.knownGate
+    || rel.plates.includes(f.previous[moving]) === change.open
+    || rel.plates.includes(step.positions[moving]!) !== change.open) return;
+  const dep = f.passageDependency;
+  if ((change.open && dep?.kind !== 'crossing') || (!change.open && dep)) return;
+  if (dep?.kind === 'crossing') {
+    const crossing = path[dep.commands - 1], cell = crossing?.positions[dep.member];
+    if (dep.commands < 2 || !crossing || cell == null || !rel.gates.includes(cell)
+      || !same(point(cell),dep.gate) || !same(dep.plate,s.projected[moving])
+      || !crossing.gateCrossings.includes(f.changed!) || path.slice(0,dep.commands)
+        .some(t=>!pressureOpen(field,t.positions)[f.changed!])) return;
+  }
+  const member = (i:number) => noun('piece',{modifier:i===0?'first':'second',location:at(s.pieces[i]!)});
+  const plate = change.open ? s.projected[moving]! : s.pieces[moving]!;
+  const band = rel.gates.map(point).sort((a,b)=>a[0]-b[0]);
+  const horizontal = band.length > 1 && band.every((p,i)=>p[0]===band[0]![0]+i && p[1]===band[0]![1]);
+  const why: Clause[] = [
+    action('block',{subject:noun('obstacle',{location:at(s.obstacle.before)}),object:member(held)}),
+    action(change.open?'reach':'leave',{subject:change.open?member(moving):noun('piece',{modifier:moving===0?'first':'second'}),object:noun('plate',{location:at(plate)}),
+      instrument:input(Number(f.input.slice(6))),tense:'can'}),
+    action(change.open?'open':'close',{subject:noun('move',{article:'this'}), tense:change.known?'can':'may',
+      object:noun('passage',{...(change.gates.length>1?{plural:true}:{})}),
+      ...(horizontal ? {origin:at(band[0]!),destination:{preposition:'to' as const,term:at(band.at(-1)!)}}
+        : {location:termList(...change.gates.map(at))})})
+  ];
+  if (dep?.kind === 'crossing') why.push(action('cross',{subject:noun('piece',{modifier:dep.member===0?'first':'second'}),
+    object:noun('passage'),location:at(dep.gate),destination:{preposition:'on',term:reference('step',dep.commands)},tense:'can'}));
+  for (const other of s.occupied) {
+    if (!other.plates.some(p=>same(p,s.pieces[held])) || !other.gates.length) return;
+    why.push(action('keep',{subject:noun('plate',{location:at(s.pieces[held])}),object:noun('passage',{
+      ...(other.gates.length>1?{plural:true}:{}),location:termList(...other.gates.map(at))}),state:'open',tense:other.known?'can':'may'}));
+  }
+  return sentences(...why,action('project',{subject:noun('route',{modifier:'selected'}),object:noun('meeting',{location:at(s.meeting)}),
+    extent:count('command',f.remaining,undefined,'remaining')}));
+}
+
+/** Use only the recorded movement of the preceding comparison. A still
+ * piece, an unrelated command or a missing sample leaves the old fallback. */
+function directionProbe(f: CoupledClarityFacts, evidence:readonly string[]) {
+  const s=f.sites, order=f.untested;
+  if (f.kind!=='probe' || s.unit!=='pixel' || !s.matchingAppearance || f.field || f.route || !order?.length
+    || !order.every(c=>/^ACTION[1-4]$/.test(c)) || order[0]!==f.input || new Set(order).size!==order.length
+    || !Array.isArray(f.samples) || s.pieces.length!==2 || !evidence.length) return;
+  const samples=f.samples as {input:string;first:NativePoint;second:NativePoint}[];
+  const place=([x,y]:NativePoint)=>site(x+1,y+1,'pixel');
+  const direction=(name:string)=>input(Number(name.slice(6)));
+  const pieces=noun('piece',{modifier:'both',location:pair(place(s.pieces[0]),place(s.pieces[1]))});
+  const why:Clause[]=[action('share',{subject:pieces,object:noun('appearance',{modifier:'same'})})];
+  const prior=samples.at(-1);
+  if(prior){
+    if (!/^ACTION[1-4]$/.test(prior.input) || order.includes(prior.input)
+      || ![prior.first,prior.second].every(p=>Array.isArray(p) && p.length===2 && p.every(Number.isSafeInteger)
+        && (p[0]===0)!==(p[1]===0))) return;
+    const dot=prior.first[0]*prior.second[0]+prior.first[1]*prior.second[1];
+    if (!dot) return;
+    why.push(action('move',{subject:direction(prior.input),object:noun('piece',{modifier:'both'}),tense:'past',
+      destination:{preposition:'in',term:dot<0?noun('direction',{modifier:'opposite',plural:true,article:undefined})
+        :noun('direction',{modifier:'same'})}}));
+  }
+  if(order.length>1) why.push(action('be',{subject:noun('testOrder',{modifier:'remaining'}),object:termList(...order.map(direction))}));
+  else why.push(action('be',{subject:direction(f.input),object:noun('direction',{modifier:'untested'})}));
+  why.push(action('test',{object:direction(f.input),purpose:action('measure',{object:noun('movement',{of:noun('piece',{article:'each'})})})}),
+    action('need',{subject:such('SIC'),object:noun('measurement',{article:'these',plural:true}),
+      purpose:action('predict',{object:noun('meeting',{article:'a'})})}));
+  const expected=sentences(check(action('move',{subject:pieces})),
+    action('measure',{object:noun('displacement',{of:noun('piece',{article:'each'})})}),
+    action('compare',{object:noun('direction',{article:'their',plural:true})}));
+  return choiceRationale('coupled_clarity.measure_direction',sentences(...why),{...f},evidence,{expected});
+}
+
 /** The cause of holding and the passage it affects are deliberately separate facts. */
 export function coupledClarityRationale(f: CoupledClarityFacts, evidence: readonly string[]) {
+  const measured = directionProbe(f,evidence);
+  if (measured) return measured;
   const s = f.sites, at = ([x, y]: NativePoint) => site(x + 1, y + 1, s.unit);
   const piece = (i: number) => noun('piece', { modifier: i === 0 ? 'first' : 'second', location: at(s.pieces[i]!) });
   const both = pair(piece(0), piece(1)), route = noun('route', { modifier: f.retained ? 'retained' : 'selected' });
@@ -236,5 +328,5 @@ export function coupledClarityRationale(f: CoupledClarityFacts, evidence: readon
   for (const passage of s.changes) checks.push(check(action(passage.open ? 'open' : 'close', { subject: passages(passage) })));
   for (const passage of s.crossings) checks.push(check(action('remain', { subject: passages(passage), state: 'open' })));
   if (!clauses.length || !checks.length) return undefined;
-  return choiceRationale('coupled_clarity.' + criterion, sentences(...clauses), { ...f }, evidence, { expected: sentences(...checks) });
+  return choiceRationale('coupled_clarity.' + criterion, heldPassage(f) ?? sentences(...clauses), { ...f }, evidence, { expected: sentences(...checks) });
 }

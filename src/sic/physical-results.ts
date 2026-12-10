@@ -7,7 +7,7 @@ import type { ReflectionDisplayFacts } from './choice-reflected-placement-ration
 import type { ReflectionChoiceFacts } from './choice-route-rationales.ts';
 import type { MarkerStopDisplay } from './choice-marker-placement-rationale.ts';
 import type { StopMarkerFacts } from './choice-structure-rationales.ts';
-import { countProjectedOrthogonalCoverage, reconcileOrthogonalReflection, selectOrthogonalContributor, type OrthogonalWorld } from './orthogonal-reflection.ts';
+import { countProjectedOrthogonalCoverage, moveOrthogonalContributor, orthogonalFocusKey, reconcileOrthogonalReflection, selectOrthogonalContributor, type OrthogonalWorld } from './orthogonal-reflection.ts';
 import { action, color, count, input, isReasoningClause, noun, pair, relate, sentences, site, such, type Clause, type Term } from './reasoning-english.ts';
 
 const same = (x: unknown,y: unknown) => JSON.stringify(x) === JSON.stringify(y);
@@ -50,7 +50,7 @@ export function gridRecord(grid: Grid, previous: State, current: State, target: 
     previous:take(previous), current:take(current) };
 }
 
-function gridOutcome(r: Receipt, choice: Decision, before: Rows, after: Rows) {
+function gridOutcome(r: Receipt, choice: Decision, before: Rows, after: Rows, extended: boolean) {
   const check=r.nativeCheck!, f=check.observationFacts as ReturnType<typeof gridRecord>;
   const q=choice.facts as unknown as Walk;
   if(f?.schema!=='sic.grid-outcome.v1'||f.beforeObservationRef!==choice.capturedAt.observationRef
@@ -67,13 +67,47 @@ function gridOutcome(r: Receipt, choice: Decision, before: Rows, after: Rows) {
   if(q.kind==='move' && check.reason==='observed_grid_step' && check.matched===true
     && b.position===f.target && !opened.length && b.charges===a.charges && !q.uncertain)
     return past('move',piece,{origin:start,destination:to(end)});
-  if(a.position!==b.position) return;
+
   const stayed=past('stay',piece,{location:start}), obstacle=noun('obstacle',{article:'a'});
   const blocked=a.obstacles.includes(f.target), occupied=b.obstacles.includes(f.target);
+  if(a.position!==b.position) {
+    if(extended && q.kind==='move' && q.uncertain && !q.entryKnown && !q.markerDirection && !opened.length
+      && b.charges===a.charges && check.reason==='observed_grid_step' && check.matched===true && b.position===f.target)
+      return sentences(past('move',piece,{origin:start,destination:to(end)}),
+        past('confirm',noun('step',{article:'this'}),{content:past('be',noun('cell'),{state:'open'})}));
+    return;
+  }
   if (q.kind==='move' && check.matched===false && check.reason==='grid_step_contradicted' && !opened.length
     && !blocked && occupied && a.charges===b.charges)
     return sentences(stayed,past('occupy',obstacle,{object:noun('cell',{modifier:'targeted',location:end})}),
       action('remain',{subject:noun('entry',{location:end}),state:'unconfirmed'}));
+  if(extended && q.kind==='move' && !opened.length && b.charges===a.charges
+    && !q.markerDirection && !q.entryKnown && q.uncertain){
+    if(check.reason==='grid_step_contradicted' && check.matched===false && !blocked && !occupied)
+      return sentences(stayed,past('enter',piece,{object:noun('cell',{modifier:'targeted',location:end}),negative:true}),
+        action('remain',{subject:noun('entry'),state:'unconfirmed'}));
+  }
+  if(extended && q.kind==='pulse' && r.command===5 && check.matched===true && check.reason==='check_revealed_cells'
+    && q.blocked && opened.length===1 && opened[0]===f.target && b.charges===a.charges-1){
+    return sentences(stayed,past('open',noun('passage',{location:end}),{destination:{preposition:'after',term:input(r.command)}}),
+      change(noun('reserve'),count('pulse',a.charges),count('pulse',b.charges)));
+  }
+  if(extended && q.kind==='wait' && !opened.length && (b.charges===a.charges || b.charges===a.charges-1)
+    && blocked===q.obstacles.some(p=>same(p,q.target)) && !same(before,after)
+    && ((check.matched===null && check.reason==='observe_obstacle_phase')
+      || (check.matched===true && check.reason==='verify_stationary_control_return'))) {
+    const crossing=noun('crossing',{location:end});
+    const state=blocked ? occupied ? past('remain',crossing,{state:'occupied'})
+      : past('leave',noun('obstacle'),{object:crossing})
+      : occupied ? past('occupy',obstacle,{object:crossing})
+      : past('occupy',noun('obstacle',{article:'no'}),{object:crossing});
+    if(b.charges!==a.charges) return sentences(stayed,state,
+      change(noun('reserve'),count('pulse',a.charges),count('pulse',b.charges)));
+    if(blocked && !occupied && r.command===5) return sentences(stayed,state,
+      past('open',noun('passage',{article:'no',modifier:'new'})));
+    return sentences(relate('but',past('change',noun('board')),stayed,'comma'),state,
+      ...(a.charges ? [past('remain',noun('reserve'),{destination:{preposition:'at',term:count('pulse',a.charges)}})] : []));
+  }
   if(q.kind!=='wait'||r.command!==5||check.matched!==null||check.reason!=='observe_obstacle_phase'
     ||!blocked || !q.obstacles.some(p=>same(p,q.target))) return;
   if(occupied && opened.length===1 && b.charges===a.charges-1)
@@ -122,6 +156,73 @@ function reflection(r: Receipt, choice: Decision, before: Rows, after: Rows) {
     past('cover',pair(noun('piece',{plural:true}),noun('reflection',{plural:true})),{object:count('cell',q.coveredAfter,q.total,'marked')}));
 }
 
+// The selection marker identifies the contributor. An anchor is a point on
+// that contributor, not an assumed identity for the next command.
+function contributor(world: OrthogonalWorld, owner: unknown) {
+  const point = (x:number,y:number):Point=>[x*world.pitch+world.phase[0]+Math.floor(world.pitch/2),
+    y*world.pitch+world.phase[1]+Math.floor(world.pitch/2)];
+  if(owner===0 || owner===1) return {kind:owner===0?'vertical_axis':'horizontal_axis',color:world.axisInk,
+    point:point(owner===0?world.axes[0]:0,owner===1?world.axes[1]:0)};
+  const mask = owner==='piece' && !world.pieces ? world.body : typeof owner==='string' && /^piece:\d+$/.test(owner)
+    ? world.pieces?.masks[Number(owner.slice(6))] : undefined;
+  const first=mask?.map(key=>key.split(',').map(Number) as [number,number])
+    .sort((u,v)=>u[0]-v[0] || u[1]-v[1])[0];
+  if(!first) return;
+  return {kind:'piece',color:world.direct,point:point(...first)};
+}
+
+function reflectedOutcome(r: Receipt, choice: Decision, before: Rows, after: Rows) {
+  const check=r.nativeCheck!, q=choice.facts as unknown as ReflectionChoiceFacts & {display:ReflectionDisplayFacts};
+  const a=q.before as OrthogonalWorld,d=q.display;
+  if(!q.orthogonal || !Number.isSafeInteger(a.pitch) || a.pitch<2 || a.pitch>8
+    || !a.size.every(n=>Number.isSafeInteger(n)&&n>0&&n<=64) || !a.phase.every(n=>Number.isSafeInteger(n)&&n>=0)
+    || !d.selected || !d.requested || q.input!=='ACTION'+r.command || check.matched!==true
+    || check.reason!=='compare_orthogonal_contributors_and_newly_visible_cells'
+    || q.focus!==orthogonalFocusKey(a) || q.total!==a.targets.length || q.coveredBefore!==countProjectedOrthogonalCoverage(a)
+    || !same(reconcileOrthogonalReflection(a,before)?.targets,a.targets)) return;
+  const agrees=(subject:NonNullable<ReflectionDisplayFacts['selected']>,world:OrthogonalWorld,owner:unknown)=>{
+    const actual=contributor(world,owner);
+    return !!actual && subject.kind===actual.kind && subject.color===actual.color && same(subject.point,actual.point);
+  };
+  if(!agrees(d.selected,a,q.focus)||!agrees(d.requested,a,q.desired))return;
+  const label=(world:OrthogonalWorld,loc?:Point)=>world.focus==='piece'
+    ? noun('piece',loc?{location:px(loc)}:{modifier:'selected'})
+    : noun('line',{modifier:world.focus===0?'vertical':'horizontal',...(loc?{location:px(loc)}:{})});
+  if(choice.criterion==='reflection_detail.select_named_contributor' && !q.expected && !d.projected) {
+    const b=selectOrthogonalContributor(a,after);
+    if(!b||!same(a.targets,b.targets)||!same(a.axes,b.axes)||!same(a.body,b.body)) return;
+    const recipient=orthogonalFocusKey(b),actual=contributor(b,recipient);
+    if(!actual || (b.focus==='piece' && after[actual.point[1]]?.[actual.point[0]]!==b.marker))return;
+    const selected=past('select',input(r.command),{object:label(b,actual.point)});
+    const fixed=past('stay',pair(noun('piece',{plural:true}),noun('line',{plural:true})),{manner:'in place'});
+    if(recipient===q.desired) return sentences(selected,fixed);
+    if(b.focus!=='piece'||d.requested.kind!=='piece'||same(actual.point,d.requested.point))return;
+    return sentences(relate('but',selected,past('select',such('it'),{negative:true,
+      object:noun('piece',{modifier:'targeted',location:px(d.requested.point)})}),'comma'),fixed);
+  }
+  if(!['reflection_detail.verify_named_transferred_control','reflection_detail.move_named_contributor'].includes(choice.criterion)
+    || !q.expected || !d.projected || q.desired!==q.focus || q.coveredAfter==null)return;
+  const from=d.selected.point,end=d.projected.point;
+  const delta:Point=[(end[0]-from[0])/a.pitch,(end[1]-from[1])/a.pitch];
+  if(!delta.every(Number.isSafeInteger)||Math.abs(delta[0])+Math.abs(delta[1])!==1)return;
+  const projected=moveOrthogonalContributor(a,delta), intended=q.expected as OrthogonalWorld;
+  if(!same(projected.axes,intended.axes)||!same(projected.body,intended.body)||!same(projected.targets,intended.targets)
+    ||!same(projected.pieces,intended.pieces)||!agrees(d.projected,projected,q.focus)
+    ||countProjectedOrthogonalCoverage(projected)!==q.coveredAfter) return;
+  const b=reconcileOrthogonalReflection(projected,after,a);
+  if(!b || (a.focus==='piece' && (before[from[1]]?.[from[0]]!==a.marker || after[end[1]]?.[end[0]]!==b.marker))) return;
+  const moved=past('move',label(a),{origin:px(from),destination:to(px(end))});
+  const covered=countProjectedOrthogonalCoverage(b);
+  const total=(n:number,k:number)=>count('cell',n,k,'marked');
+  const subjects=pair(noun('piece',a.pieces?{plural:true}:{}),noun('reflection',{plural:true}));
+  const coverage=past('cover',subjects,{object:total(covered,b.targets.length)});
+  if(b.targets.length>q.total) return sentences(moved,
+    past('reveal',noun('movement'),{object:count('cell',b.targets.length-q.total,undefined,'marked')}),coverage);
+  if(!same(a.targets,b.targets))return;
+  return sentences(moved,covered===q.coveredBefore ? coverage :
+    change(noun('coverage'),total(q.coveredBefore,q.total),total(covered,q.total)));
+}
+
 const center=([l,t,r,b]:Box):Point=>[Math.ceil((l+r)/2),Math.ceil((t+b)/2)];
 function border([l,t,r,b]:Box) {
   const pixels:Point[]=[];
@@ -130,7 +231,7 @@ function border([l,t,r,b]:Box) {
   for(let y=t+1;y<b;y++) pixels.push([l,y],[r,y]);
   return pixels;
 }
-function outline(r: Receipt, choice: Decision, before: Rows, after: Rows) {
+function outline(r: Receipt, choice: Decision, before: Rows, after: Rows, extended: boolean) {
   const c=r.nativeCheck!,q=choice.facts as unknown as StopMarkerFacts & {display:MarkerStopDisplay},d=q.display;
   if(q.selecting || !same(q.before,d.before)||!same(q.expected,d.expected)||!same(q.final,d.final)
     ||d.command!=='ACTION'+r.command || d.before.pieces.length!==2 || d.expected.pieces.length!==2
@@ -170,7 +271,9 @@ function outline(r: Receipt, choice: Decision, before: Rows, after: Rows) {
     if (after[sample[1]]?.[sample[0]]!==ink || (revision && before[sample[1]]?.[sample[0]]!==a.color)) return;
     const recolored=past('change',noun('contact'),{object:noun('outline'),origin:color(a.color),destination:to(color(ink))});
     const sampleResult=past('show',noun('outline'),{object:color(ink),location:px(sample)});
-    if(!confirmed) return sentences(moved,relate('but',past('predict',such('SIC'),{object:color(b.color)}),recolored,'comma'),
+    const size=past('keep',noun('outline'),{object:pair(
+      noun('width',{article:'its',of:count('pixel',w(end))}),noun('height',{article:'its',of:count('pixel',h(end))}))});
+    if(!confirmed) return sentences(moved,...(extended?[size]:[]),relate('but',past('predict',such('SIC'),{object:color(b.color)}),recolored,'comma'),
       sampleResult,past('stop',such('SIC'),{object:noun('route')}),stationary);
     return sentences(recolored,sampleResult,moved,stationary);
   }
@@ -181,17 +284,24 @@ function outline(r: Receipt, choice: Decision, before: Rows, after: Rows) {
       change(noun('height',{article:'its'}),count('pixel',h(from)),count('pixel',h(end))),moved,stationary,
       action('require',{subject:noun('outline'), object:noun('placement',{article:'a',modifier:'later'}),
         purpose:action('cover',{object:count('marker',q.markers,undefined,'assigned')})}));
-  if(q.effect===null && choice.criterion==='marker_stop.approach_next_contact' && w(from)===w(end) && h(from)===h(end)) {
+  const fitting=extended && choice.criterion==='marker_stop.follow_route_to_assigned_fit';
+  if(q.effect===null && (choice.criterion==='marker_stop.approach_next_contact' || fitting) && w(from)===w(end) && h(from)===h(end)) {
     const [u,v]=center(end),dx=u-cx,dy=v-cy;
     if ((!dx===!dy) || ![1,2,3,4].includes(r.command) || (dy<0?1:dy>0?2:dx<0?3:4)!==r.command) return;
+    const marks:Clause[]=[];
+    if(fitting && q.incomingCovered) {
+      if(!same(b.markers,a.markers)||b.markers.length!==q.markers||!q.markers||ink!==(b.targetColor??b.color)
+        ||!b.markers.every(p=>border(end).some(x=>same(p,x))))return;
+      marks.push(past('cover',noun('outline',{ink}),{object:count('marker',q.markers,q.markers,'assigned')}));
+    }
     return sentences(past('move',input(r.command),{object:noun('outline',{ink}),origin:px(center(from)),
-      destination:to(px(center(end)))}),past('cover',noun('movement'),{object:count('pixel',Math.abs(dx)+Math.abs(dy))}),stationary);
+      destination:to(px(center(end)))}),past('cover',noun('movement'),{object:count('pixel',Math.abs(dx)+Math.abs(dy))}),stationary,...marks);
   }
 }
 
 // Limit the public-board comparison to this receipt and its immediate predecessor.
 const fingerprint=(rows:Rows)=>sha256Bytes(new TextEncoder().encode(JSON.stringify(rows))).slice(0,16);
-export function physicalResult(r: Receipt, choice: Decision, won: boolean,
+function readPhysicalResult(extended:boolean,r: Receipt, choice: Decision, won: boolean,
   boards:{ before: Rows; after: Rows }): Clause | undefined {
   const c=r.nativeCheck, at=choice.capturedAt;
   if(won||!c||!['sic_navigate_revealed_grid','sic_reflected_placement','sic_verify_marker_placement'].includes(c.family)
@@ -206,11 +316,23 @@ export function physicalResult(r: Receipt, choice: Decision, won: boolean,
     ||at.observationRef!==ref(revision,before)||c.observationRef!==ref(revision+1,after)
     ||!c.observationRef.endsWith(':frame:'+c.boardFingerprint))return;
   try {
-    const report=c.family==='sic_navigate_revealed_grid' ? gridOutcome(r,choice,before,after)
-      :c.family==='sic_reflected_placement' ? reflection(r,choice,before,after) : outline(r,choice,before,after);
+    const report=c.family==='sic_navigate_revealed_grid' ? gridOutcome(r,choice,before,after,extended)
+      :c.family==='sic_reflected_placement' ? (extended?reflectedOutcome:reflection)(r,choice,before,after)
+      : outline(r,choice,before,after,extended);
     return report && isReasoningClause(report) ? report : undefined;
   } catch (error) {
     if (!(error instanceof TypeError || error instanceof RangeError)) throw error;
     return;
   }
+}
+
+// Retain the original projection for reproducible archived comparisons.
+export function physicalResult(r: Receipt, choice: Decision, won: boolean,
+  boards:{before:Rows; after:Rows}) {
+  return readPhysicalResult(false,r,choice,won,boards);
+}
+
+export function enhancedPhysicalResult(r: Receipt, choice: Decision, won: boolean,
+  boards:{before:Rows; after:Rows}) {
+  return readPhysicalResult(true,r,choice,won,boards);
 }

@@ -211,7 +211,7 @@ export type Term = { kind: 'noun'; head: Noun; article?: 'the' | 'a' | 'this' | 
 
 type Action = {
   kind: 'action'; subject?: Term; verb: keyof typeof verbs; object?: Term;
-  manner?: 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily';
+  manner?: 'up and right' | 'up and left' | 'down and right' | 'down and left' | 'up' | 'down' | 'left' | 'right' | 'in place' | 'one cell' | 'elsewhere' | 'away' | 'temporarily';
   state?: 'held' | 'together' | 'open' | 'closed' | 'unclear' | 'active' | 'complete' | 'visible' | 'first' | 'empty' | 'filled' | 'unchanged' | 'occupied' | 'unknown' | 'known' | 'unmatched' | 'farther' | 'unconfirmed';
   origin?: Term;
   instrument?: Term;

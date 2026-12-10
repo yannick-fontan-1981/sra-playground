@@ -12,6 +12,53 @@ export type FieldRepairFacts = {
   candidates: readonly { point: readonly number[]; support: number }[]; continuation: boolean;
   unchangedSources: boolean; modelInputs: unknown;
 };
+
+/** The selected candidate and its tie-break are already recorded. Verify them
+ * against those options before using a shorter explanation. In particular a
+ * previous local change is not a guarantee of the same target colour. */
+function supportedRepair(f: FieldRepairFacts, evidence: readonly string[]): Clause | undefined {
+  const valid = (p:readonly number[]) => p.length === 2 && p.every(n=>Number.isSafeInteger(n)&&n>=0);
+  const coords = (p:readonly number[]) => site(p[0]!+1,p[1]!+1,'pixel');
+  const first = f.candidates[0];
+  const targets = f.candidates.filter(o=>o.support===f.support);
+  if (!f.unchangedSources || f.fits < 1 || !valid(f.point) || !first || f.candidates.length < 2
+    || f.sources.length !== f.support || !f.support || !targets.length
+    || !f.sources.every(s=>s.value===f.expected && valid(s.point) && s.point.join()!==f.point.join())
+    || new Set(f.sources.map(s=>s.point.join())).size!==f.support
+    || first.point.join()!==f.point.join() || first.support!==f.support
+    || new Set(f.candidates.map(c=>c.point.join())).size!==f.candidates.length
+    || f.candidates.some(c=>!valid(c.point) || c.support>f.support)
+    || targets.some(c=>c.point[0]!<f.point[0]! || c.point[0]===f.point[0] && c.point[1]!<f.point[1]!)
+    || !f.priorRewrites.every(p=>evidence.includes(p.ref))
+    || new Set(f.priorRewrites.map(p=>p.address)).size!==f.priorRewrites.length
+    || new Set(f.priorRewrites.map(p=>p.ref)).size!==f.priorRewrites.length) return;
+  const selected = noun('cell',{ink:f.before,location:coords(f.point)});
+  const witnesses = f.sources.slice(0,2).map(s=>coords(s.point));
+  const examples = noun('cell',{modifier:'unchanged',...(witnesses.length===2?{plural:true}:{}),
+    location:witnesses.length===2?pair(witnesses[0]!,witnesses[1]!):witnesses[0]!});
+  const explanation:Clause[] = [
+    action('predict',{subject:f.fits===1?noun('pattern'):count('pattern',f.fits,f.fits,'supported'),
+      object:color(f.expected),destination:{preposition:'for',term:selected}}),
+    f.support>2 ? action('include',{subject:{...count('cell',f.support,undefined,'matching'),ink:f.expected},
+      object:examples}) : action('show',{subject:examples,object:color(f.expected)}),
+  ];
+  if (targets.length>1) explanation.push(action('rank',{
+    subject:noun('boardOrder',{article:undefined}),object:noun('cell',{article:'this'}),state:'first',
+    destination:{preposition:'among',term:count('repair',targets.length,undefined,'tied')},
+  }));
+  else explanation.push(action('have',{subject:noun('repair',{article:'this'}),
+    object:noun('support',{modifier:'highest'}),destination:{preposition:'among',term:count('repair',f.candidates.length,undefined,'eligible')}}));
+  const prior = f.priorRewrites.length;
+  const successes = f.priorRewrites.filter(p=>p.expected===f.expected).length;
+  if (prior) explanation.push(action('change',{subject:count('click',prior,undefined,'earlier'),
+    object:noun('cell',{article:prior===1?'a':undefined,ink:f.before,...(prior===1?{}:{plural:true})}),
+    manner:'in place',tense:'past'}));
+  if (f.effectKnown && prior>=2 && successes) explanation.push(action('show',{
+    subject:count('return',successes,prior,'independent'),object:color(f.expected),tense:'past'}));
+  else explanation.push(check(action('restore',{subject:noun('click',{article:'this'}),object:noun('correspondence'),manner:'in place'})));
+  return sentences(...explanation);
+}
+
 /** Consume the already selected repair; never rediscover, rank or change it.
  * priorRewrites are filtered by the producer to the current initial color,
  * then to distinct addresses AND observation refs. A known effect needs two
@@ -57,7 +104,7 @@ export function fieldRepairChoice(f: FieldRepairFacts, evidence: readonly string
   const expected = check(relate('and', action('change', { subject: selected, origin: color(f.before),
     destination: { preposition: 'to', term: color(f.expected) }, manner: 'in place' }),
   action('stay', { subject: noun('rest', { of: noun('pattern') }), state: 'unchanged' })));
-  return choiceRationale('field-repair.model-consensus-and-independent-rewrite.v1', sentences(...clauses),
+  return choiceRationale('field-repair.model-consensus-and-independent-rewrite.v1', supportedRepair(f, evidence) ?? sentences(...clauses),
   { ...f, effectSupportScope: { initialColor: f.before, independentReturns: f.priorRewrites.length,
     matchingTargetReturns: sameTarget, requiredIndependentReturns: 2 } }, evidence,
   { goal: action('restore', { object: noun('correspondence'), location: selected }), expected });

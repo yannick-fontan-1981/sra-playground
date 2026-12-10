@@ -1,3 +1,4 @@
+import { trackedCheck } from './tracked-configuration.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { commandTerm } from './choice-input-rationale.ts';
 import { action, check, color, compareTerms, count, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
@@ -262,7 +263,8 @@ export function preparedChoiceRationale(experiment: Experiment, offset: number, 
     const addressed = sites.filter(part => part.from !== part.expected), target = sites.filter(part => part.from !== part.target);
     if (addressed.length !== 1 || !target.length || sites.some(part => part.from === undefined || part.expected === undefined || part.target === undefined)) return;
     const changed = addressed[0]!;
-    const expected = check(relate('while', action('become', { subject: noun('site', { ink: changed.from, location: changed.site }), object: color(changed.expected) }),
+    const expected = trackedCheck({trial:config, factors:configurations.factors})
+      ?? check(relate('while', action('become', { subject: noun('site', { ink: changed.from, location: changed.site }), object: color(changed.expected) }),
       action('keep', { subject: noun('site', { modifier: 'other', plural: true }), object: noun('color', { article: 'their', plural: true }) })));
     return emit('shortest_untried_configuration', sentences(
       action('change', { subject: noun('control', { plural: true, modifier: 'earlier' }), object: count('site', configurations.factors.length, undefined, 'separate'), tense: 'past' }),
