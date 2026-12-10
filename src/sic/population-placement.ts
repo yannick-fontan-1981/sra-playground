@@ -213,6 +213,35 @@ export function measureTransferredPopulationSelection(first: NativeRows, second:
   return null;
 }
 
+/** A committed prefix can end before the next selection. Consult the full
+ * retained order, and only name the next piece when its leg really leads
+ * into the vacancy made by this one-step placement. No return is assumed. */
+export function nextPopulationPlacementPiece(step: Choice, ordered: readonly Choice[] | undefined,
+  occupied: ReadonlySet<string>): Cell | undefined {
+  if (!ordered || !step.ordered || !step.slot || !occupied.has(key(step.cell))) return;
+  const index = ordered.indexOf(step), selecting = step.command.action_ref === 'ACTION6';
+  if (index < 0 || selecting && (step.expected || step.placementOrder !== 'move_vacancy')) return;
+  const moveIndex = index + Number(selecting), move = ordered[moveIndex], next = ordered[moveIndex + 1];
+  if (!move?.ordered || !move.expected || !move.slot || !cardinal.includes(move.command.action_ref)
+    || key(move.cell) !== key(step.cell) || key(move.slot) !== key(step.slot) || key(move.expected) !== key(step.slot)
+    || distance(move.cell, move.expected) !== 1 || occupied.has(key(move.expected))) return;
+  if (!next?.ordered || next.command.action_ref !== 'ACTION6' || next.expected || next.placementOrder !== 'move_vacancy'
+    || !next.slot || key(next.slot) !== key(step.cell) || key(next.cell) === key(step.cell) || !occupied.has(key(next.cell))) return;
+  const blocked = new Set(occupied);
+  blocked.delete(key(step.cell));
+  blocked.add(key(move.expected));
+  blocked.delete(key(next.cell));
+  let cursor = next.cell;
+  for (const part of ordered.slice(moveIndex + 2)) {
+    if (part.command.action_ref === 'ACTION6') break;
+    if (!part.ordered || !part.slot || !part.expected || !cardinal.includes(part.command.action_ref)
+      || key(part.cell) !== key(cursor) || key(part.slot) !== key(step.cell)
+      || distance(cursor, part.expected) !== 1 || blocked.has(key(part.expected))) return;
+    cursor = part.expected;
+  }
+  return key(cursor) === key(step.cell) ? next.cell : undefined;
+}
+
 function orderReferencePlacements(scene: Scene, controls: Controls, deadline: number, positions?: Cell[], useVacancy=false): Choice[] | null {
   const targets = positions ?? scene.target.map(([row, col]): Cell => [row, col]);
   if(useVacancy && positions){
@@ -622,6 +651,7 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
             ? stepOrder!.slice(at + 1).findIndex(next => next.expected && key(next.expected) === key(step.slot!)) : -1;
           const stepOccupied = new Set(scene.bodies.map(body => key(key(body.cell) === key(choice.cell) ? step.cell : body.cell)));
           const stepEmpty = targets.filter(target => !stepOccupied.has(key(target)));
+          const nextPiece = nextPopulationPlacementPiece(step, local.ordered, stepOccupied);
           // Only the intended actor moves in this prefix. A new neighboring
           // arrangement is a forecast for the Check, never an observation.
           const projected = new Set(stepOccupied);
@@ -638,6 +668,7 @@ export function createSicVerifyReferencePlacement(family = verifyReferencePlacem
               : step === choice && phase === 'test_selected_displacement' ? 'probe' : step.expected ? 'move' : 'probe',
             command: Number(step.command.action_ref.slice(6)), cell: step.cell, slot: step.slot, expected: step.expected,
             ordered: !!step.ordered, order: step.placementOrder ?? null, retainsSlot: !!step.retainsSlot,
+            ...(nextPiece ? { nextPiece } : {}),
             support: !!local.support?.cells.some(cell => step.slot && key(cell) === key(step.slot)), inquiry: step.inquiry ?? null,
             controls: Object.keys(controls).length, available: available.length, emptySlots: stepEmpty, active: local.active,
             candidates, selectedDistance: empty.length ? Math.min(...empty.map(slot => distance(step.cell, slot))) : null,

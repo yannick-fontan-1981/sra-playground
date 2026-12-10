@@ -11,6 +11,8 @@ Source `d323f0ff0994394f952bd898262b1dfb336c31d5`, [run 48551127381](https://git
 
 Le [contrôle de l’export](archive-return-audit-d323f0ff.json) sur `68a64ab573207edd0e4016ad9f6c90d37caa9c70` confirme les 1 443 paires de 14 jeux à leurs SHA natifs. 972 sont immédiates, 471 différées. Aucun accès anticipé au lecteur. [44 tests](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48551562829) dont deux contrôles de corruption et de chronologie. [Reçus](validation-runs.json).
 
-**Prochaine action** — corriger VALV L1 A2 et A4, puis VOIS L6 A134/139, A169–170 et A181–184 à partir du plan déjà retenu. Rejouer uniquement ces deux jeux depuis L1. Reprendre chaque verdict de cette série et actualiser le registre de synthèse après vérification. Garder les 253 Observed hérités, sans admission commune.
+**Série suivante en vérification.** Point de contrôle `7e44591e4b38524e45b21ce31ba6e6aab3b08c65`. Le retour de VALV L1 A4 remplace « preserve the other field » par le champ aligné en (51,24). VOIS L6 A182 doit nommer la case (5,11) libérée pour la pièce de (5,10) seulement quand la suite du plan déjà calculé l’atteste. Les 48 tests locaux passent.
+
+**Prochaine action** — vérifier le run de ce commit sur ces deux jeux depuis L1, comparer les 253 gestes aux reçus de `d323f0ff`, refaire le contrôle des retours archivés et reprendre les verdicts champ par champ. Garder les 253 Observed hérités, sans admission commune.
 
 Les autres jeux conservent leurs [notes](REVIEW-REGISTER.md) et [repères](PLAYGROUND-OPEN.md). Le [point historique](https://github.com/yannick-fontan-1981/sra-playground/blob/10c2cfb8e8becdcfe6f412a13ac71a9f321fe312/docs/diagnostics/sic-clarity-lot-5/REPRISE.md) détaille les séries précédentes. Aucun changement sur main ou sur le site.

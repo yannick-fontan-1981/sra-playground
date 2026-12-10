@@ -55,6 +55,11 @@ export function fieldIsolationChoice(local: State, target: Target, evidence: rea
   const { phase, fields, history } = local;
   const control = noun('control', { location: at(target.point) });
   const tracked = fields.length ? list(fields.map(field => named('field', field.bbox))) : noun('field', { modifier: 'other', plural: true });
+  const sites = fields.map(field => at(middle(field.bbox)));
+  const compared = fields.length > 1 ? noun('field', { plural: true, location: list(sites) }) : tracked;
+  const previousAppearance = (modifier: 'earlier' | 'initial' | 'recorded') => fields.length > 1
+    ? noun('appearance', { article: 'their', modifier, plural: true })
+    : noun('appearance', { article: 'its', modifier });
   const isolated = fields.find(field => field.id === local.other);
   const novel = fields.filter(field => history.some(sample => sample[field.id]?.opaque_replacement));
   let why: Clause, expected: Clause;
@@ -67,23 +72,29 @@ export function fieldIsolationChoice(local: State, target: Target, evidence: rea
       destination: { preposition: 'outside', term: control } }));
   } else if (phase === 'repeat') {
     why = sentences(action('change', { subject: noun('click', { modifier: 'first' }), object: count('field', fields.length), tense: 'past' }),
-      clickFor(target, action('compare', { object: noun('change', { plural: true }), destination: { preposition: 'in', term: tracked } })),
+      clickFor(target, action('compare', { object: noun('change', { plural: true }), destination: { preposition: 'in', term: compared } })),
       check(action('repeat', { subject: noun('change', { plural: true }) })),
-      check(action('depend', { subject: noun('change', { plural: true }), object: noun('appearance', { modifier: 'current', of: tracked }) })));
-    expected = sentences(action('compare', { object: noun('direction', { of: noun('change', { plural: true, location: tracked }) }),
+      check(action('depend', { subject: noun('change', { plural: true }),
+        object: noun('appearance', { modifier: 'current', of: noun('field', { article: 'each' }) }) })));
+    expected = sentences(action('compare', { object: noun('direction', { plural: true,
+      of: noun('change', { plural: true, location: sites.length ? list(sites) : tracked }) }),
       destination: { preposition: 'with', term: noun('direction', { modifier: 'earlier', plural: true }) } }),
-      action('compare', { object: noun('appearance', { of: tracked }), destination: { preposition: 'with', term: noun('appearance', { modifier: 'earlier', of: tracked }) } }));
+      action('compare', { object: noun('appearance', { of: noun('field', { article: 'each' }) }),
+        destination: { preposition: 'with', term: noun('appearance', { article: 'its', modifier: 'earlier' }) } }));
   } else if (phase === 'reverse') {
-    why = sentences(action('match', { subject: noun('size', { of: control }), object: noun('size', { of: named('control', local.forward.bbox) }) }),
-      action('differ', { subject: noun('pattern', { of: control }), destination: { preposition: 'from', term: noun('pattern', { of: named('control', local.forward.bbox) }) } }),
-      clickFor(target, check(action('restore', { subject: control, object: noun('appearance', { modifier: 'earlier', of: tracked }) }))));
-    expected = check(action('match', { subject: noun('appearance', { of: tracked }),
-      object: noun('appearance', { modifier: 'recorded', of: tracked }), destination: { preposition: 'after', term: noun('click', { modifier: 'first' }) } }));
+    why = sentences(relate('but', action('match', { subject: noun('size', { of: control }),
+      object: noun('size', { of: named('control', local.forward.bbox) }) }),
+      action('differ', { subject: noun('pattern', { article: 'their', plural: true }) }), 'comma'),
+      clickFor(target, check(action('restore', { subject: noun('control', { article: 'this' }),
+        object: noun('appearance', { modifier: 'earlier', ...(fields.length > 1 ? { plural: true as const } : {}), of: compared }) }))));
+    expected = check(action('match', { subject: compared, object: previousAppearance('recorded'),
+      destination: { preposition: 'after', term: noun('click', { modifier: 'first' }) } }));
   } else if (phase === 'restore') {
-    why = sentences(action('restore', { subject: control, object: noun('appearance', { modifier: 'earlier', of: tracked }), tense: 'past' }),
-      clickFor(target, action('restore', { object: noun('appearance', { modifier: 'initial', of: tracked }),
+    why = sentences(action('restore', { subject: control,
+      object: noun('appearance', { modifier: 'earlier', ...(fields.length > 1 ? { plural: true as const } : {}), of: compared }), tense: 'past' }),
+      clickFor(target, action('restore', { object: previousAppearance('initial'),
         destination: { preposition: 'before', term: noun('test', { of: noun('control', { modifier: 'aligned' }) }) } })));
-    expected = check(action('match', { subject: noun('appearance', { of: tracked }), object: noun('appearance', { modifier: 'initial', of: tracked }) }));
+    expected = check(action('match', { subject: compared, object: previousAppearance('initial') }));
   } else if (phase === 'isolate') {
     why = sentences(...novel.map(field => action('show', { subject: named('field', field.bbox), object: noun('color', { article: 'a', modifier: 'new' }), tense: 'past' })),
       action('align', { subject: control, destination: { preposition: 'with', term: isolated ? named('field', isolated.bbox) : noun('field', { modifier: 'other' }) } }),
@@ -485,14 +496,19 @@ export function composeFieldIsolationReturn(f: FieldIsolationReturn): Clause {
       object: noun('direction', { of: noun('change', { modifier: 'first' }) }), tense: 'past' }));
   }
   const references = f.fields.map(field => field.reference);
-  if (references.length && references.every(ref => ref && ref.kind === references[0]!.kind && ref.expectedDigest === ref.observedDigest)) {
-    const tracked = list(f.fields.map(field => named('field', field.box)));
-    clauses.push(action('match', { subject: noun('appearance', { of: tracked }),
-      object: noun('appearance', { modifier: references[0]!.kind === 'initial' ? 'initial' : 'recorded', of: tracked }),
+  const matchesReference = references.length > 0 && references.every(ref => ref && ref.kind === references[0]?.kind
+    && ref.expectedDigest === ref.observedDigest);
+  if (matchesReference) {
+    // The individual measurements above already locate every compared field.
+    clauses.push(action('match', { subject: noun('field', { article: 'each' }),
+      object: noun('appearance', { article: f.fields.length > 1 ? 'its' : 'the',
+        modifier: references[0]!.kind === 'initial' ? 'initial' : 'recorded' }),
       ...(references[0]!.kind === 'after_first_click' ? { destination: { preposition: 'after' as const, term: noun('click', { modifier: 'first' }) } } : {}), tense: 'past' }));
   }
-  if (f.alignedControl) clauses.push(action('align', { subject: noun('control', { location: at(f.alignedControl.point) }),
-    destination: { preposition: 'with', term: named('field', f.alignedControl.field) } }));
+  const alignment = f.alignedControl;
+  const aligned = alignment && f.fields.some(field => sameBox(field.box, alignment.field)) ? alignment : undefined;
+  if (aligned) clauses.push(action('align', { subject: noun('control', { location: at(aligned.point) }),
+    destination: { preposition: 'with', term: named('field', aligned.field) } }));
   const observedReceivers = f.contents.filter(part => part.role === 'receiver');
   const bufferedTrial = f.kind === 'charge_storage' || f.kind === 'test_release';
   const gateOnly = (f.kind === 'open_receiver' && f.controlState === 'open'
@@ -601,8 +617,11 @@ export function composeFieldIsolationReturn(f: FieldIsolationReturn): Clause {
     purpose: action('restore', { object: noun('appearance', { modifier: 'earlier', plural: true }) }) }));
   else if (f.continuation === 'restore') clauses.push(action('repeat', { subject: such('SIC'), object: input(6, f.control), tense: 'can',
     purpose: action('restore', { object: noun('appearance', { modifier: 'initial', plural: true }) }) }));
-  else if (f.continuation === 'isolate') clauses.push(action('test', { subject: such('SIC'), object: noun('control', { modifier: 'aligned' }), tense: 'can',
-    purpose: action('preserve', { object: noun('field', { modifier: 'other' }) }) }));
+  else if (f.continuation === 'isolate' && f.kind === 'restore' && !f.completion && aligned
+    && matchesReference && references[0]?.kind === 'initial' && f.outcome === 'field_comparison_supported') {
+    clauses.push(action('test', { subject: such('SIC'), object: noun('control', { modifier: 'aligned' }), tense: 'can',
+      purpose: action('preserve', { object: named('field', aligned.field) }) }));
+  }
   if (f.outcome === 'field_prediction_refuted' || f.outcome === 'supply_return_contradicted') clauses.push(action('support', {
     subject: noun('return'), object: noun('prediction'), tense: 'past', negative: true }));
   if (f.completion) {

@@ -182,6 +182,53 @@ test('repeat and reversal compare the exact retained direction and appearance, n
   assert.match(renderSentence(composeFieldIsolationReturn(restored)), /control at pixel \(4, 4\) aligns with the field/);
 });
 
+test('repeat, reversal and restoration locate all three fields once and preserve the comparison order', () => {
+  const fields = [
+    { id: 'left', bbox: [5, 4, 7, 6] as NativeBox },
+    { id: 'right', bbox: [14, 4, 16, 6] as NativeBox },
+    { id: 'reserve', bbox: [8, 17, 12, 18] as NativeBox },
+  ];
+  const inverse = { point: [2, 12] as NativePoint, bbox: [1, 11, 3, 13] as NativeBox };
+  for (const phase of ['repeat', 'reverse', 'restore'] as const) {
+    const choice = fieldIsolationChoice({ ...local, phase, fields, inverse }, phase === 'repeat' ? target : inverse, [beforeRef]);
+    assert.ok(captureChoiceRationale(choice, capturedAt));
+    const why = renderSentence(choice.clause), check = renderSentence(choice.expected!);
+    for (const text of [why, check]) for (const site of ['pixel (7, 6)', 'pixel (16, 6)', 'pixel (11, 18)']) {
+      assert.equal(text.split(site).length, 2, text);
+    }
+    if (phase === 'repeat') {
+      assert.match(check, /directions of the changes.*earlier directions.*appearance of each field.*its earlier appearance/);
+      assert.match(why, /changes repeat.*depend on the current appearance of each field/);
+    } else if (phase === 'reverse') {
+      assert.match(why, /size.*matches.*size.*their patterns differ/);
+      assert.match(check, /match their recorded appearances after the first click/);
+    } else assert.match(check, /match their initial appearances/);
+  }
+});
+
+test('restoration names only the acquired aligned field and never offers an unproved isolation trial', () => {
+  const fields = [5, 12, 18].map((x, index) => ({ id: 'field-' + index,
+    bbox: [x, 7, x + 2, 10] as NativeBox, axis: 1, side: 0, fill_palette: 2, alternative_fill_palette: 0 }));
+  const initial = rows(), once = rows();
+  for (const field of fields) for (let x = field.bbox[0]; x <= field.bbox[2]; x++) once[10]![x] = 2;
+  const history = [fieldStates(initial, fields), fieldStates(once, fields)];
+  const restored = measureIsolationReturn({ ...local, phase: 'restore', fields, history }, target,
+    once, initial, fields, beforeRef, afterRef, 'field_comparison_supported', 'isolate', undefined,
+    { gate: target, other: 'field-1' })!;
+  assert.ok(readFieldIsolationReturn(restored, beforeRef, afterRef));
+  const text = renderSentence(composeFieldIsolationReturn(restored));
+  assert.match(text, /Each field matched its initial appearance/);
+  assert.match(text, /aligns with the field at pixel \(14, 9\).*to preserve the field at pixel \(14, 9\)/);
+  assert.doesNotMatch(text, /other field|preserve the field at pixel \((7|20), 9\)/);
+  for (const evidence of [
+    { ...restored, alignedControl: undefined },
+    { ...restored, alignedControl: { point: target.point, field: target.bbox } },
+    { ...restored, outcome: 'field_prediction_refuted' },
+    { ...restored, completion: { level: 1, animationFrame: 1 } },
+    { ...restored, fields: restored.fields.map((field, i) => i === 0 ? { ...field, reference: undefined } : field) },
+  ]) assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(evidence)), /SIC can test/);
+});
+
 test('an effect-only winning witness keeps the exact winning condition open', () => {
   const result = measureIsolationReturn({ ...local, phase: 'serve' }, target, rows(), rows(), [], beforeRef, afterRef,
     'isolated_field_preserved', undefined, { level: 1, animationFrame: 2, effectOnly: true });

@@ -21,6 +21,7 @@ export interface PopulationPlacementIntent {
   readonly controls: number; readonly available: number; readonly changedNeighbors: readonly Cell[];
   readonly neighborEffectRef: string | null; readonly unknownMasks: readonly number[]; readonly stepsToSlot: number | null;
   readonly nextCommand: number | null;
+  readonly nextPiece?: Cell;
   readonly unconfirmedColors?: readonly PlannedColor[];
   readonly witnessedColors?: readonly WitnessedColor[];
 }
@@ -60,7 +61,9 @@ export function populationClarityChoice(intent: PopulationPlacementIntent, evide
   const plannedColors: (PlannedColor | WitnessedColor)[] = [...(intent.unconfirmedColors ?? []), ...(intent.witnessedColors ?? [])];
   const changesNeighborhood = (cell: Cell) => intent.phase !== 'select' && !!intent.expected
     && (distance(intent.cell, cell) <= 1 || distance(intent.expected, cell) <= 1);
-  const explainsPlan = (target: PlannedColor) => intent.phase !== 'move' || changesNeighborhood(target.cell);
+  const explainsPlan = (target: PlannedColor) => intent.phase === 'select'
+    ? [target.cell, ...target.neighbors].some(site => equal(intent.cell, site) || !!intent.slot && equal(intent.slot, site))
+    : changesNeighborhood(target.cell);
   const arrivalColor = plannedColors.find(target => intent.expected && equal(intent.expected, target.cell));
   const matchesPlan = (target: PlannedColor) => target.projectedMask !== undefined && target.projectedMask ===
     referencePopulationNeighborhood(target.cell, new Set(target.neighbors.map(referencePopulationCellKey))).local_direction_mask;
@@ -106,20 +109,22 @@ export function populationClarityChoice(intent: PopulationPlacementIntent, evide
       intent.inquiry ? action('compare', { object: noun('color', { of: piece(intent.inquiry.stationary) }) })
         : action('compare', { object: noun('color', { of: noun('neighbor', { modifier: 'stationary', plural: true }) }) }));
   }
-  if (intent.ordered && intent.slot) why.push(intent.order === 'move_vacancy'
+  if (intent.ordered && intent.slot && intent.nextPiece) why.push(action('free', { subject: noun('move'), tense: 'should',
+    object: noun('cell', { location: at(intent.cell) }), destination: { preposition: 'for', term: piece(intent.nextPiece) } }));
+  else if (intent.ordered && intent.slot) why.push(intent.order === 'move_vacancy'
     ? action('free', { subject: noun('route', { modifier: 'selected' }), object: noun('cell', { plural: true }), purpose: action('prepare', { object: noun('placement', { modifier: 'next', plural: true }) }) })
     : action('preserve', { subject: noun('order', { modifier: 'selected' }), object: noun('access'), destination: { preposition: 'to', term: count('slot', intent.emptySlots.length, undefined, 'remaining') } }));
   else if (intent.slot && intent.expected) why.push(action('preserve', { subject: noun('assignment', { modifier: intent.retainsSlot ? 'earlier' : 'selected' }),
     object: noun('destination', { modifier: 'distinct' }), destination: { preposition: 'for', term: noun('piece', { article: 'each' }) } }),
     action('reach', { subject: noun('piece', { article: 'each' }), object: noun('destination', { article: 'its', modifier: 'assigned' }), tense: 'can' }));
-  if (intent.constrained && intent.slot) why.push(action('cross', { subject: noun('entry', { article: 'each', of: slot(intent.slot, intent.support) }),
+  if (intent.constrained && intent.slot && !intent.support) why.push(action('cross', { subject: noun('entry', { article: 'each', of: slot(intent.slot, intent.support) }),
     object: noun('slot', { modifier: 'other', plural: true, of: noun('reference') }) }));
   if (intent.stepsToSlot !== null && intent.stepsToSlot > 0) why.push(action('require', { subject: noun('route'), object: count('move', intent.stepsToSlot, undefined, 'remaining'),
     purpose: action('reach', { object: intent.slot ? slot(intent.slot, intent.support) : noun('slot') }) }));
   // A prefix can contain many steps after one observed color change. Avoid
   // repeating its whole list while a different piece is still approaching.
   if (intent.changedNeighbors.length && intent.neighborEffectRef && (!plannedColors.length
-    || intent.phase === 'select' || intent.changedNeighbors.some(changesNeighborhood))) {
+    || (intent.phase === 'select' && plannedColors.some(explainsPlan)) || intent.changedNeighbors.some(changesNeighborhood))) {
     // Keep the earlier changed cells and their source in facts. Do not read
     // out a second list when the sourced plan below names the actual sites.
     const namedPlan = evidence.includes(intent.neighborEffectRef) && plannedColors.some(target =>
@@ -253,6 +258,9 @@ export function readPopulationPlacementReturn(value: unknown, beforeRef: string,
     || new Set(value.targets.map((target: number[]) => key([target[0]!, target[1]!]))).size !== value.targets.length) return;
   if (i.witnessedColors?.some((known: WitnessedColor) => !value.targets.some(([row, col, ink]: [number, number, number]) =>
     known.cell[0] === row && known.cell[1] === col && known.appearance === ink))) return;
+  if (i.nextPiece !== undefined && (!cell(i.nextPiece) || !i.ordered || !i.slot || equal(i.cell, i.nextPiece)
+    || !value.before.some(body => equal(body.cell, i.nextPiece)) || value.before.some(body => equal(body.cell, i.slot))
+    || distance(i.cell, i.slot) !== 1 || (i.phase === 'select' ? i.order !== 'move_vacancy' : !i.expected || !equal(i.expected, i.slot)))) return;
   if (value.selection !== null && (!object(value.selection) || i.phase !== 'select' || !cell(value.selection.cell)
     || !equal(value.selection.cell, i.cell) || !value.after || !value.before.every(body => value.after.some((peer: Body) => equal(body.cell, peer.cell)))
     || !Array.isArray(value.selection.samples) || !value.selection.samples.length || value.selection.samples.length * 2 >= (value.grid.pitch - 1) ** 2

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { symbolicDigest } from '../src/logos-engine/v6-hash.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
-import { assessPopulationSupport, createSicVerifyReferencePlacement } from '../src/sic/population-placement.ts';
+import { assessPopulationSupport, createSicVerifyReferencePlacement, nextPopulationPlacementPiece } from '../src/sic/population-placement.ts';
 import { isReasoningClause, renderSentence } from '../src/sic/reasoning-english.ts';
 import { populationClarityChoice, measurePopulationPlacementReturn, readPopulationPlacementReturn, composePopulationPlacementReturn,
   populationPlacementReturnFocus, populationUnconfirmedColors, type PopulationClarityScene, type PopulationPlacementIntent,
@@ -288,4 +288,56 @@ test('an absent, foreign, future or inconsistent color witness cannot certify a 
   for (const bad of [{ evidenceRef: afterRef }, { mask: 3 }, { appearance: 3 }, { projectedMask: 16 }])
     assert.equal(readPopulationPlacementReturn({ ...result, intent: { ...value, witnessedColors: [{ ...witnessedColor, ...bad }] } }, beforeRef, afterRef), undefined);
   assert.equal(readPopulationPlacementReturn({ ...result, intent: { ...value, unknownMasks: [11] } }, beforeRef, afterRef), undefined);
+});
+
+test('the next piece comes from the complete vacancy plan, never just a projected prefix or a later result', () => {
+  type Step = Parameters<typeof nextPopulationPlacementPiece>[0];
+  const select: Step = { cell: [1, 2], slot: [1, 3], expected: null, placementOrder: 'move_vacancy', ordered: true,
+    command: { action_ref: 'ACTION6', data: { x: 9, y: 5 } } };
+  const move: Step = { cell: [1, 2], slot: [1, 3], expected: [1, 3], ordered: true, command: { action_ref: 'ACTION4', data: {} } };
+  const next: Step = { ...select, cell: [1, 1], slot: [1, 2] };
+  const fill: Step = { ...move, cell: [1, 1], slot: [1, 2], expected: [1, 2] };
+  const occupied = new Set(['[1,1]', '[1,2]']), order = [select, move, next, fill];
+  for (const step of [select, move]) {
+    const nextPiece = nextPopulationPlacementPiece(step, order, occupied);
+    assert.deepEqual(nextPiece, [1, 1]);
+    const plan = populationClarityChoice({ ...intent, phase: step === select ? 'select' : 'move',
+      command: step === select ? 6 : 4, order: step.placementOrder ?? null, cell: step.cell, slot: step.slot,
+      expected: step.expected, emptySlots: [[1, 3]], nextPiece, witnessedColors: [witnessedColor] }, [beforeRef]);
+    const why = renderSentence(plan.clause, palette);
+    assert.match(why, /The move should free the cell at row 2, column 3 for the piece at row 2, column 2/);
+    assert.doesNotMatch(why, /preserves the access|route frees|has moved/);
+    assert.doesNotMatch(renderSentence(plan.expected!, palette), /should free|with green/);
+  }
+  assert.deepEqual(nextPopulationPlacementPiece(move, order.slice(1), occupied), next.cell);
+  assert.equal(nextPopulationPlacementPiece(select, order.slice(0, 2), occupied), undefined);
+  assert.equal(nextPopulationPlacementPiece(move, order, new Set(['[1,2]'])), undefined);
+  assert.equal(nextPopulationPlacementPiece(move, order, new Set([...occupied, '[1,3]'])), undefined);
+  for (const bad of [ { ...next, slot: [2, 1] }, { ...next, placementOrder: 'keep_access' }, { ...next, cell: [1, 2] } ] as Step[])
+    assert.equal(nextPopulationPlacementPiece(move, [move, bad, fill], occupied), undefined);
+  assert.equal(nextPopulationPlacementPiece(move, [move, next], occupied), undefined);
+  assert.equal(nextPopulationPlacementPiece(move, [move, next, { ...fill, cell: [0, 2] }], occupied), undefined);
+  assert.equal(nextPopulationPlacementPiece(move, [move, next, { ...fill, expected: [2, 1] }], occupied), undefined);
+  const far: Step = { ...next, cell: [1, 0] };
+  const path = [move, far, { ...fill, cell: far.cell, expected: fill.cell }, fill];
+  assert.deepEqual(nextPopulationPlacementPiece(move, path, new Set(['[1,0]', '[1,2]'])), far.cell);
+  assert.equal(nextPopulationPlacementPiece(move, path, new Set(['[1,0]', ...occupied])), undefined);
+});
+
+test('support is a planned position, and unrelated selections do not raise the remote color question', () => {
+  const selection: PopulationPlacementIntent = { ...intent, command: 6, phase: 'select', expected: null, order: 'move_vacancy',
+    support: true, constrained: true, nextPiece: [3, 2], unknownMasks: [11], unconfirmedColors: [plannedColor] };
+  const why = renderSentence(populationClarityChoice(selection, [beforeRef]).clause, palette);
+  assert.match(why, /planned position at row 2, column 3/);
+  assert.match(why, /should free the cell at row 2, column 2 for the piece at row 4, column 3/);
+  assert.match(why, /remains unconfirmed/);
+  assert.doesNotMatch(why, /Each entry|crosses the other slots/);
+  const remote: PopulationPlacementIntent = { ...intent, phase: 'select', command: 6, expected: null, order: 'move_vacancy',
+    cell: [7, 7], slot: [2, 3], unknownMasks: [11], unconfirmedColors: [plannedColor] };
+  assert.doesNotMatch(renderSentence(populationClarityChoice(remote, [beforeRef]).clause, palette), /green|unconfirmed/);
+  assert.match(renderSentence(populationClarityChoice({ ...remote, slot: [2, 1] }, [beforeRef]).clause, palette), /green/);
+  const probe = populationClarityChoice({ ...remote, phase: 'probe', command: 1, expected: [6, 7] }, [beforeRef]);
+  assert.doesNotMatch(renderSentence(probe.clause, palette), /green|unconfirmed/);
+  const returned = measurePopulationPlacementReturn(intent, scene, board(), board(nextBodies), beforeRef, afterRef)!;
+  assert.equal(readPopulationPlacementReturn({ ...returned, intent: { ...intent, nextPiece: [3, 2] } }, beforeRef, afterRef), undefined);
 });

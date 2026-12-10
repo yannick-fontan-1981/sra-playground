@@ -31,7 +31,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   targeted:
-    name: Lot 5 VALV and VOIS review of repeated decisions
+    name: Lot 5 VALV and VOIS placement links and checks
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
@@ -91,22 +91,14 @@ jobs:
           if test -f lot5-artifacts/series-concise.jsonl; then
             node scripts/sic-clarity-lot-5-report.mjs lot5-artifacts/series-concise.jsonl
           fi
-      - name: Reopen measured VOIS baseline db100123
+      - name: Reopen the previous VALV and VOIS measurements
         if: steps.scope.outputs.replay == 'true'
         uses: actions/download-artifact@v4
         with:
-          name: sic-clarity-lot-5-db10012306fd4073935c873605ff823b8c02942f-attempt-1
-          run-id: 48486866050
+          name: sic-clarity-lot-5-d323f0ff0994394f952bd898262b1dfb336c31d5-attempt-1
+          run-id: 48551127381
           github-token: ${{ github.token }}
-          path: lot5-proof-inputs/db100
-      - name: Reopen measured VALV baseline 8c8add9f
-        if: steps.scope.outputs.replay == 'true'
-        uses: actions/download-artifact@v4
-        with:
-          name: sic-clarity-lot-5-8c8add9f485006b1a4569ab78b6042096802424a-attempt-1
-          run-id: 48494141710
-          github-token: ${{ github.token }}
-          path: lot5-proof-inputs/8c8a
+          path: lot5-proof-inputs/d323
       - name: Recompute source-bound decisive coverage
         if: steps.scope.outputs.replay == 'true'
         run: node scripts/sic-clarity-lot-5-quality.mjs lot5-artifacts series-concise
@@ -116,7 +108,7 @@ jobs:
           python3 -m venv /tmp/lot5-proof-venv
           /tmp/lot5-proof-venv/bin/pip --disable-pip-version-check install --quiet Pillow==10.4.0
           /tmp/lot5-proof-venv/bin/python -m py_compile scripts/sic-clarity-lot-5-proof-recovery.py
-          /tmp/lot5-proof-venv/bin/python scripts/sic-clarity-lot-5-proof-recovery.py --concise
+          /tmp/lot5-proof-venv/bin/python scripts/sic-clarity-lot-5-proof-recovery.py --placement-links
       - name: Retain journals and exact-source evidence
         if: always()
         uses: actions/upload-artifact@v4

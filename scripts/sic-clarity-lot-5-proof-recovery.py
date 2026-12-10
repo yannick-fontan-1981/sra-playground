@@ -10,7 +10,8 @@ import re
 import sys
 
 RELAY_ONLY = "--relay-only" in sys.argv
-CONCISE = "--concise" in sys.argv
+PLACEMENT = "--placement-links" in sys.argv
+CONCISE = "--concise" in sys.argv or PLACEMENT
 FOLLOWUP = "--final-followup" in sys.argv or RELAY_ONLY or CONCISE
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -29,6 +30,7 @@ SPECS = {
     "db100": (INPUT / "db100", "series-7b-final"),
     "b60": (INPUT / "b60", "priority"),
     "8c8a": (INPUT / "8c8a", "series-final-followup"),
+    "d323": (INPUT / "d323", "series-concise"),
     "current": (Path("lot5-artifacts"), "series-concise" if CONCISE else "series-final-followup" if FOLLOWUP else "series-7b-final"),
 }
 indices = {}
@@ -82,7 +84,9 @@ def compare(old, new, game):
     assert not changed["publicFramesPalette"] and not changed["command"], result
     return result
 
-if CONCISE:
+if PLACEMENT:
+    comparisons = [compare("d323", "current", game) for game in ("VALV", "VOIS")]
+elif CONCISE:
     comparisons = [compare("8c8a", "current", "VALV"), compare("db100", "current", "VOIS")]
 else:
     comparisons = [] if RELAY_ONLY else ([compare("db100", "current", "VC33"), compare("b60", "current", "VALV")] if FOLLOWUP else [
@@ -240,6 +244,11 @@ if CONCISE:
         ("current", "VOIS", [126,152,170,179,180,181], "vois-concise-witness.png"),
         ("current", "VOIS", [182,183,184,185,195,196], "vois-concise-reuse.png"),
     ]
+if PLACEMENT:
+    followup_sheets.extend([
+        ("current", "VALV", [1,2,3,4,5,6], "valv-fields.png"),
+        ("current", "VOIS", [115,116,134,139,169,170], "vois-vacancies.png"),
+    ])
 if RELAY_ONLY:
     followup_sheets = [("current", "VALV", [44,46,48], "valv-final-incoming-relay.png")]
 for key, game, ids, name in (followup_sheets if FOLLOWUP else [
