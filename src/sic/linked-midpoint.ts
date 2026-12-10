@@ -1,3 +1,4 @@
+import { linkedMarkerChoice } from './choice-linked-marker-rationale.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -159,7 +160,14 @@ export function createSicVerifyLinkedMotion(): NativeFamily<Proposal> {
       return {
         status: 'proposed', kind: verifyLinkedMotionId, local, scene, intent, target, prediction, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, expected_after: prediction, point_binding: witness, resolutionExplanation }],
+        steps: [{ action, expected_after: prediction, point_binding: witness, resolutionExplanation: { ...resolutionExplanation,
+          choice: linkedMarkerChoice({ intent, actor: scene.actor.point, active: scene.active.point, passive: scene.passive.point,
+            target, prediction, goal: layout.goal, coupling: local.coupling }, evidence),
+          retainDecisionBoard: true,
+          boardFocus: [{ label: 'Active marker', box: scene.active.box }, { label: 'Other marker', box: scene.passive.box },
+            { label: 'Central piece', box: scene.actor.box }, { label: 'Marked destination', box: layout.goalBox }],
+          ...(local.coupling ? { primaryEvidence: local.coupling } : {}),
+        } }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash,
           instructions: decision.receipt.instructions, edited: 'edited' in decision.receipt && decision.receipt.edited === true,
           situation: facts },

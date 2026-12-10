@@ -3,7 +3,7 @@
 ## Point de reprise
 - Branche : `codex/sic-clarity-lot-2`.
 - Base imposée et vérifiée sur GitHub : `966661d1a2537918c5bb9be20f980efafdabd2ef` (main, PR #318).
-- Stade : audit chronologique prioritaire terminé ; corrections spécifiques en préparation.
+- Stade : producteurs R11L, UPST et CATR ajoutés ; contrôle ciblé configuré. Aucun rejeu de cette source encore reçu au moment de ce gel.
 - SHA de code évalué : aucun nouveau rejeu à ce stade. F reste F (`4f9d2632957dfafcb9752a870435ca91d6ac4bc4`, run `48395000648`).
 - Intégration main, campagne complète et publication : différées jusqu'au rapprochement des cinq lots, conformément à la demande.
 
@@ -44,3 +44,9 @@ Ne pas considérer les corrections prévues ci-dessus comme exécutées.
 3. Comparer traces et préfixes des niveaux aux reçus F ; relire les trois champs composés dans l'ordre et enregistrer les verdicts par champ avec preuves.
 4. Après cette série : AR25, BP35, CATL ; puis CGWL, COLM, COMB, CONN ; CWSE, DNOI, LOGI, M0R0 ; MEMO, RE86, RECR, SELE ; SEQN, SK48, SNAR, SS07.
 5. Mettre à jour ce fichier après chaque série avec SHA, résultat mesuré, exemples avant/après et prochaine action.
+
+## Gel de la série prioritaire
+Les producteurs et tests spécifiques sont sauvegardés avec un workflow ciblé sur la seule branche du lot. Le SHA exécuté sera conservé par Actions dans source.sha, report.json et chaque reçu natif. Les registres et les notes restent inchangés.
+La revue source a corrigé avant gel une erreur du nouveau Check UPST : après taille acquise, contrôler les passages restants et comparer la taille, sans demander une croissance supplémentaire. La contre-épreuve augmente la taille de référence et exige alors à nouveau la croissance.
+Les 19 reçus et revues échantillonnées restants sont inventoriés dans remaining-series.json (3 598 actions historiques, aucune nouvelle campagne implicite).
+Prochaine action immédiate : lire le résultat Actions de ce gel, corriger toute erreur de type/test/rejeu, puis relire les 290 actions candidates et leurs preuves. Les textes restent orange sans admission éditoriale indépendante.

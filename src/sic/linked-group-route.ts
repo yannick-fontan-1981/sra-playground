@@ -1,3 +1,4 @@
+import { linkedGroupRouteChoice, type LinkedRejectedPlacement } from './choice-linked-marker-rationale.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeEntity, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal,
   NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
@@ -23,7 +24,9 @@ type Group = { readonly color: number; readonly goal: NativePoint; readonly targ
 type Configuration = { scene: Scene; groups: readonly Group[] };
 type Move = { readonly index: number; readonly point: NativePoint };
 type Memory = { readonly epoch: number; readonly scene: Scene; readonly groups: readonly Group[]; readonly focus: number | null;
-  readonly route: readonly Move[]; readonly denied: readonly string[]; readonly stopped: boolean };
+  readonly route: readonly Move[]; readonly denied: readonly string[]; readonly stopped: boolean;
+  /** Explanation-only witness for a placement already excluded by denied. */
+  readonly lastRejected?: LinkedRejectedPlacement | null };
 type Proposal = NativeProposal & { readonly local: Memory; readonly index: number; readonly move: Move; readonly selecting: boolean;
   readonly prediction: NativePoint; readonly needId: string };
 type Mismatch = { kind: 'piece_position' | 'piece_colors' | 'active_marker' | 'earlier_contact' | 'earlier_marker' | 'pickup' | 'contact';
@@ -579,7 +582,7 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
       if (decision.result !== strategy) return null;
       const ref = observation.observation_ref;
       const evidence: [string, ...string[]] = [ref, ...new Set([...(scene.patterned && retained ? [retained.ref] : []),
-        ...local.groups.flatMap(other => [other.confirmedAt, other.contactAt, other.pickupRef])]
+        ...local.groups.flatMap(other => [other.confirmedAt, other.contactAt, other.pickupRef]), local.lastRejected?.observationRef]
         .filter((item): item is string => !!item && item !== ref))];
       const situation = selecting ? 'Select one anchor while preserving the other groups'
         : pickup ? 'Bring the linked piece to the source of colors needed by its destination'
@@ -617,7 +620,23 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
       return {
         status: 'proposed', kind: linkedGroupRouteId, local, index, move, selecting, prediction, needId: need.id,
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, actions: [action],
-        steps: [{ action, point_binding: witness, expected_after: prediction, resolutionExplanation }],
+        steps: [{ action, point_binding: witness, expected_after: prediction, resolutionExplanation: { ...resolutionExplanation,
+          choice: linkedGroupRouteChoice({ selecting, color: group.color, patterned: !!group.bodyPattern,
+            anchor, move: move.point, center: centroid(group.anchors), nextCenter, goal: group.goal,
+            destination: destinationPoint, anchors: group.anchors, remaining: movesAfterThis,
+            otherGroups: local.groups.length - 1, earlierContacts: local.groups.filter(item => !!item.contactAt).map(item => item.goal),
+            confirmedAt: group.confirmedAt, pickupQuarters: pickup?.quarters ?? null,
+            beforeQuarters: group.bodyPattern ? uniformQuarters(group.bodyPattern, radius) : null,
+            lastRejected: local.lastRejected ?? null }, evidence),
+          retainDecisionBoard: true,
+          boardFocus: [{ label: selecting ? 'Marker selected now' : 'Marker moved now', box: areaBox(anchor, radius) },
+            { label: 'Linked piece before this click', box: areaBox(centroid(group.anchors), radius) },
+            { label: selecting ? 'Center after the next movement' : 'Projected center', box: areaBox(nextCenter, radius) },
+            { label: 'Marked destination', box: group.target },
+            ...(pickup ? [{ label: 'Next source of required colors', box: pickup.box }] : [])],
+          ...(local.lastRejected ? { primaryEvidence: local.lastRejected.observationRef }
+            : group.confirmedAt ? { primaryEvidence: group.confirmedAt } : {}),
+        } }],
         sicSrcDecision: { workflow: decision.receipt.workflow, hash: decision.receipt.src_hash, instructions: decision.receipt.instructions,
           edited: 'edited' in decision.receipt && decision.receipt.edited === true, situation: facts },
         sicSituationCard: { strategy, need: 'Bring each linked group to its destination and preserve contacts already made',
@@ -685,9 +704,11 @@ export function createSicLinkedGroupRoute(): NativeFamily<Proposal> {
         const groups = local.groups.map((item, i) => i === index
           ? { ...item, anchors: points, confirmedAt: ref, contactAt: touching ? ref : null, contactColor,
             ...(acquired ? { bodyPattern: acquired, pickups: item.pickups!.slice(1), pickupRef: ref } : {}) } : item);
-        state = { ...local, groups, route: touching || acquired ? [] : local.route.slice(1), focus: touching ? null : index };
+        state = { ...local, groups, route: touching || acquired ? [] : local.route.slice(1), focus: touching ? null : index, lastRejected: null };
       } else if (retained) {
-        state = { ...local, denied: [...local.denied, deniedKey(group.anchors, move)], route: [] };
+        state = { ...local, denied: [...local.denied, deniedKey(group.anchors, move)], route: [],
+          lastRejected: { observationRef: after.observation_ref, anchor: group.anchors[move.index]!,
+            destination: move.point, prediction, mismatch: mismatch?.kind ?? 'unconfirmed_return' } };
       } else state = { ...local, stopped: true };
       if (mismatch) return { events: [], ...linkedReturnEvidence(proposal, mismatch, retained, second, frames ?? []) };
       return { events: [], reviewEvidence: selecting ? `The marker at ${location(group.anchors[move.index]!)} became active and the central pieces stayed in place.`

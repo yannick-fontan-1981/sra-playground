@@ -1,0 +1,14 @@
+{
+  "schema": "sic.clarity-lot-2-request.v1",
+  "series": "priority-1",
+  "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+  "games": [
+    "R11L",
+    "UPST",
+    "CATR"
+  ],
+  "requestedFromLevel": 1,
+  "parallelWorkers": 1,
+  "notes": "Original budgets and chronological native harness. No admission or score inferred from success."
+}

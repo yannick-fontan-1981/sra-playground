@@ -1,0 +1,49 @@
+name: SIC clarity lot 2 targeted review
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/sic-clarity-lot-2]
+    paths:
+      - .github/workflows/sic-clarity-lot-2.yml
+      - docs/diagnostics/sic-clarity-lot-2/replay-request.json
+permissions:
+  contents: read
+concurrency:
+  group: sic-clarity-lot-2-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  targeted:
+    name: Lot 2 source-bound replay and review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      SIC_REPLAY_REFERENCES: docs/architecture/sic-replay-reference-levels-20261126.json
+      SIC_LOT2_OUTPUT: ${{ runner.temp }}/sic-clarity-lot-2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Prepare existing runtime
+        run: |
+          mkdir -p "$SIC_LOT2_OUTPUT"
+          git rev-parse HEAD > "$SIC_LOT2_OUTPUT/source.sha"
+          npm ci > "$SIC_LOT2_OUTPUT/npm-ci.log" 2>&1
+          node scripts/prepare-python.mjs > "$SIC_LOT2_OUTPUT/prepare.log" 2>&1
+      - name: Check types and the lot's causal counterexamples
+        run: |
+          npm run typecheck > "$SIC_LOT2_OUTPUT/typecheck.log" 2>&1 || { cat "$SIC_LOT2_OUTPUT/typecheck.log"; exit 1; }
+          node --test tests/sic-linked-clarity.test.ts tests/sic-compartment-growth-clarity.test.ts tests/sic-shared-relation-clarity.test.ts tests/sic-repeated-linear-clarity.test.ts > "$SIC_LOT2_OUTPUT/tests.log" 2>&1 || { cat "$SIC_LOT2_OUTPUT/tests.log"; exit 1; }
+      - name: Replay only the requested games, serially from L1
+        run: node scripts/sic-clarity-lot-2-run.mjs
+      - name: Retain all receipts, journals, text and visual comparisons
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sic-clarity-lot-2-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/sic-clarity-lot-2/
+          if-no-files-found: error
+          retention-days: 30

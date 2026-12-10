@@ -1,3 +1,4 @@
+import { repeatedLinearChoiceRationale } from './choice-repeated-linear-rationale.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeFamily, NativePoint, NativeProgramHandle, NativeProposal, NativeRecord, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { chooseLanding, landingModule } from './highlighted-route-card.ts';
@@ -81,8 +82,11 @@ export function createSicTrialRepeatedLinearControls(): NativeFamily<Proposal> {
         alternative: choice.alternative ? `ACTION6:${choice.alternative}` : undefined,
         nearestAlternatives: choice.nearestAlternatives.map(peer => ({ ...peer, action: `ACTION6:${peer.action}` })) };
       const comparison = addressedChoice && explainInputChoice(addressedChoice, frontier.depth, null, undefined, observation.palette ?? []);
+      const rationale = addressedChoice && repeatedLinearChoiceRationale(addressedChoice, frontier.depth,
+        { point: target.point, box: target.box, length: target.length, comparableSites }, evidence);
       const resolutionExplanation = {
         ...comparison, purpose: label, evidence,
+        ...(rationale ? { choice: rationale } : {}),
         why: routeSupported ? comparison?.why ?? 'A measured click reaches an arrangement with an untested line.'
           : ['Several visible lines have the same length.', comparison?.why].filter(Boolean).join(' '),
         expected: routeSupported ? 'Check whether the previous change repeats before testing the next line.'

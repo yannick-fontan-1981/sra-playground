@@ -1,3 +1,4 @@
+import { composeCompartmentGrowthChoice } from './choice-compartment-growth-rationale.ts';
 import { geometricComponents, ObservedInputDomain } from '../logos-engine/v6-native-observer.ts';
 import type { NativeBox, NativeCommand, NativeFamily, NativeObservation, NativePoint, NativeProgramHandle, NativeProposal, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -345,6 +346,36 @@ export function recalledCompartmentChoiceRationale(choice: Choice, model: Pick<R
 }
 
 type CompartmentChoice = Choice | TimedCompartmentChoice;
+
+/** Snapshot the selected branch before issuing the click. This metadata cannot
+ * change the chosen gate, search order, clock policy or native guards. */
+export function compartmentGrowthChoiceRationale(choice: CompartmentChoice, layout: CompartmentLayout,
+  rows: NativeRows, turns: number | null, evidence: readonly string[], learningEvidence: readonly string[] = []) {
+  const tracked = choice.focus[0];
+  if (!tracked) return;
+  const open = openGates(layout, rows), opens = !open.includes(choice.gate);
+  const after = opens ? [...open, choice.gate] : open.filter(gate => gate !== choice.gate);
+  const route = 'route' in choice ? choice.route : [];
+  const protectedRegion = gateRegion(choice.threshold.room, open);
+  const boundary = route.find(gate => !open.includes(gate) && gate.rooms.some(room => protectedRegion.has(room)));
+  const beforeRegion = gateRegion(tracked.room, open), afterRegion = gateRegion(tracked.room, after);
+  const companions = choice.focus.slice(1);
+  return composeCompartmentGrowthChoice({
+    phase: choice.phase, gate: choice.gate.point, opens, tracked, reference: choice.threshold, companions,
+    route: route.map(gate => ({ point: gate.point, open: open.includes(gate) })),
+    boundary: boundary?.point ?? null,
+    connectedBefore: beforeRegion.has(choice.threshold.room), connectedAfter: afterRegion.has(choice.threshold.room),
+    reachableBefore: companions.filter(piece => beforeRegion.has(piece.room)).length,
+    newlyReachable: companions.filter(piece => !beforeRegion.has(piece.room) && afterRegion.has(piece.room)).length,
+    preservesAccess: companions.filter(piece => beforeRegion.has(piece.room)).every(piece => afterRegion.has(piece.room)),
+    preservesApproach: route.filter(gate => open.includes(gate)).every(gate => after.includes(gate)),
+    turns, reusesClock: 'reusesClock' in choice && choice.reusesClock === true,
+    matchingShape: inhabitantShape(rows, tracked) === inhabitantShape(rows, choice.threshold), learningEvidence,
+    feeding: (choice.feeding ?? []).map(option => ({ point: option.gate.point, participants: option.participants,
+      resources: option.resources, links: option.links, score: option.score })),
+  }, evidence);
+}
+
 const gateLocation = ({ point: [x, y] }: Gate) => `column ${x + 1}, row ${y + 1}`;
 const quantity = (count: number, unit: string) => `${count} ${unit}${count === 1 ? '' : 's'}`;
 const feedingCounts = (option: CompartmentFeedingOption) =>
@@ -732,7 +763,8 @@ export function createSicVerifyCompartmentGrowth(): NativeFamily<Proposal> {
         grower: reusable?.grower ?? acquiring!.encounter!.color, actions: [action],
         ...((timed || encounter) && meter && turns !== null ? { timing: { meter, turns } } : {}),
         binding: { observation_ref: ref, level_epoch: observation.level_epoch }, steps: [{ action, point_binding: target, expected_after: null,
-          resolutionExplanation: { ...explainCompartmentExperiment(choice, reason, turns, { layout, rows }), evidence } }],
+          resolutionExplanation: { ...explainCompartmentExperiment(choice, reason, turns, { layout, rows }), evidence,
+            choice: compartmentGrowthChoiceRationale(choice, layout, rows, turns, evidence, learned) } }],
         sicSituationCard: { strategy, need: encounter ? 'Test an encounter made reachable by an observed opening' : 'Grow a sprite before opening access to the isolated reference', situation: reason,
           evidence, agenda: [], mode, triggerCard: chooseLanding, target: [x, y, x, y], focus: choice.focus.map(sprite => sprite.box),
           threshold: choice.threshold.box, ...(timed ? { turnsLeft: turns, gateOpens: timed.expectedOpen,
