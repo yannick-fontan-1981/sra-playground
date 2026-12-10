@@ -1,5 +1,15 @@
 # SIC clarté — lot 4
 
+## Dernier rejeu vérifié — source 822f7bb7
+
+- **Source native propre : `822f7bb72ed008baf0704e9d6761283b1546147c`.**
+- Run [48469574987](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48469574987), job `148890077667` : succès. Typecheck et **50 tests ciblés / 10 fichiers** réussis.
+- Depuis L1, un worker, plafonds F inchangés : GRIL 6/6 en 74 actions ; GARE 6/6 en 56 ; PIPE 6/6 en 84. **18 niveaux / 214 actions**, zéro récupération. Traces publiques et tous les préfixes de niveau identiques à F.
+- Les tuples d'effets sont intégralement identiques au premier natif `6148e78e`. Contre F, seules les longueurs de preuves (indice9) diffèrent : 25 lignes GARE et 43 PIPE ; aucune différence physique/comportementale aux indices0–8.
+- ZIP `16364373715`, 21 441 754 octets, SHA256 `6841d0bcd8bbc555c56f62930eb631d67b5422891782e253692e6f6a5e74e73c`, vérifié au téléchargement. 99 fichiers, dont les journaux complets, 214 comparaisons et **84 triptyques**.
+- Présence Why/Check : GRIL74/74, GARE40/40, PIPE83/83. Les 17 lacunes communes restent explicites. Aucune admission automatique.
+- Prochaine action exacte : finir la revue delta des trois jeux sur cette source, sauvegarder les jugements et notes actuels ; compléter les séries3–7 déjà en lecture. Le registre commun, la campagne109 et le site restent au rapprochement collectif.
+
 ## Série 2 sauvegardée — AS66, CN04, CRAF
 
 - Checkpoint source de branche avant sauvegarde : `822f7bb72ed008baf0704e9d6761283b1546147c`. Preuves natives relues : F `4f9d2632`, run `48395000648`.
