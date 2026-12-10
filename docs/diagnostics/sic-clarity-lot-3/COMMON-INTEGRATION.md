@@ -195,3 +195,9 @@ Les lectures sont liées à [26a616e9](series-04b-verification.json) et [804e4ed
 | [SS01 A39 et A442–444](ss01-native-review-804e4e.json) | Confronter le [prototype isolé](ss01-prepared-physical-step.patch) aux [faits disponibles](evidence-804e4e/SS01/frontier.json.gz). À A39, Right prépare le contact. À A442 le pair rejoint 114. Aux deux pas suivants le pair reste en 114 et le marcheur atteint 147 puis 148. L’hérité et le candidat confondent les destinataires. Rejeter les rôles intervertis, la cible locale absente et le témoin étranger. |
 
 Le [rapport du prototype](ss01-source-review.json) donne le blob de départ du producteur partagé et l’empreinte du patch. L’application à blanc, TypeScript et 83 tests ont réussi dans un arbre isolé. Pour le rapprochement des lots, vérifier `git apply --check docs/diagnostics/sic-clarity-lot-3/ss01-prepared-physical-step.patch` sur la base commune. Seul un rejeu de la source intégrée permettra de juger ses nouvelles formulations. La série 05 a utilisé le producteur partagé inchangé.
+
+## Retours à préserver après 05d et 06c
+
+- [SMLP A42–43](smlp-native-review-7bd42b.json). Le passage en (35,49) s’ouvre et celui en (41,31) se ferme. Le même clic inverse les deux. Avant le clic, les deux effets constituent une prévision. Lors de la décision suivante, la référence du retour doit justifier les deux. Contrôler un retour où seule la première porte a changé.
+- [SS05 A139](ss05-native-review-8618ee.json). La différence de 81 pixels ne décrit ni le contact ni la disparition. Tester deux motifs qui se touchent puis restent distincts.
+- [STCK A9–10 et A50–52](stck-native-review-7aa72b.json). Avant la transition de plateau, contrôler les emplacements du porteur et de la voisine dans la même image. Le [contrôle des images](verify-stck-frames.mjs) distingue le compte initial de A41, la superposition des motifs, les 17 couches détectables avant A50 et les 16 au retour.

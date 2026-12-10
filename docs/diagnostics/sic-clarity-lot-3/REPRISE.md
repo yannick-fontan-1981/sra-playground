@@ -1,8 +1,30 @@
 # Reprise — SIC explicabilité, lot 3
 
+## Bilan du 10 décembre après SMLP 05d et STCK 06c
+
+Branche `codex/sic-clarity-lot-3`. Le dernier gel de code est `e88dfd2b35ed5d66e99c2c4f568e870e10707f5e`. Le [run 48583312102](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48583312102) concerne SYME, TN36 et WEAV. Il est exclu des chiffres ci-dessous.
+
+| Jeu et source | Niveaux et gestes du reçu | Actions relues | Why proposés | Check proposés | Observed proposés | Hérités | Note ciblée sur 5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [SMLP 05d](smlp-native-review-7bd42b.json) · `7bd42b05` | 6 / 59 | 59 | 48 | 56 | 0 | 73 | 3,8 |
+| [SS05 06](ss05-native-review-8618ee.json) · `8618ee8c` | 8 / 393 | 55 | 8 | 46 | 0 | 111 | 3,3 |
+| [SU15 06](su15-native-review-8618ee.json) · `8618ee8c` | 9 / 122 | 35 | 7 | 10 | 0 | 88 | 2,4 |
+| [STCK 06c](stck-native-review-7aa72b.json) · `7aa72b19` | 6 / 52 | 52 | 17 | 29 | 0 | 110 | 3,0 |
+| Total | 29 / 626 | 201 | 80 | 141 | 0 | 382 | |
+
+Les [20 Why de SMLP](series-05d-verification.json) suspendus sur 05c sont proposés après correction. À A33, la configuration courante ne donne aucune arrivée commune dans les douze modèles. Quatre modifications portent le soutien à huit sur douze au pas 18. À A37, les réglages concurrents coûtent au moins un clic pour le même soutien. Le lancement teste cette prévision. L’image 54 montre les trois couleurs ensemble près du récepteur. A42 ouvre le passage en (35,49) et ferme celui en (41,31). A43 s’appuie sur ces deux changements constatés. Les couples A48–49 et A56–57 ont la même structure. Les 118 Check et Observed sont inchangés par rapport à 05c. Les 59 Observed restent en orange.
+
+Le [rejeu 06b](series-06b-verification.json) fixe le point de comparaison de STCK à 12 Why et 27 Check sur 52 actions. Le [rejeu 06c](series-06c-verification.json) le remplace. Les 620 images de retour ont été examinées. A7 et A8 ajoutent deux instructions en (47,57) sans déplacer le porteur. Space à A9 l’amène en (45,22), avec deux couches en (49,28). A10 réutilise les mêmes instructions. À l’image 18, le porteur atteint (49,24) et la voisine a disparu. L’image 25 appartient déjà au prochain plateau. À A50, distinguer le calcul initial sur 20 couches, les 17 que le décodeur distingue juste avant Space et les 16 détectées au retour. À A51, 27 projections donnent au plus 12 couches. Il en reste deux. À A52, la dernière pile disparaît à l’image 15 et le porteur revient à l’image 28.
+
+Les deux jeux du [run partiel 06](series-06-verification.json) conservent leurs verdicts. En SS05 A139, le seul nombre de pixels omet le contact puis la disparition des motifs. Les sept gestes du STCK interrompu ne contribuent à aucune somme. Les [58 propositions réservées](review-lot3.json) restent séparées.
+
+**Séries 03 à 06 sans doublon.** Retenir LP85 04b, SMLP 05d et STCK 06c. Sur 479 actions, 420 champs sont proposés (166 Why, 252 Check, 2 Observed) et 1 017 restent hérités. Les notes portent sur les seuls passages relus. Aucun changement de registre ni déploiement. Le [contrôle des archives](verify-series.mjs) relit aussi les versions remplacées, sans les additionner. Les journaux natifs restent dans les artefacts.
+
+**Prochaine action exacte.** Vérifier les neuf contrôles des trois jeux de 07, puis relire les 98 gestes de la demande en distinguant les propositions du prototype SYME et les textes effectivement rejoués.
+
 ## Gel de la série 07
 
-Le [run STCK 06c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48582323733) sur `7aa72b19485d20989cfa1f010386c046dafa8acd` retrouve les 52 décisions, les observations, les événements et les six niveaux de F pour la trace, et de 06b pour les images. Seuls les Why A7–10 et A50 et les Check A9–10 ont changé. Sur 05d, les 20 Why de réglage de SMLP ont chacun un seul objectif. Les 118 Check et Observed restent identiques à 05c.
+Le [run STCK 06c](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48582323733) sur `7aa72b19485d20989cfa1f010386c046dafa8acd` retrouve les 52 commandes, les événements et les six niveaux de F. Ses images sont identiques à celles de 06b. Seuls les Why A7–10 et A50 et les Check A9–10 ont changé. Sur 05d, les 20 Why de réglage de SMLP ont chacun un seul objectif. Les 118 Check et Observed restent identiques à 05c.
 
 Les reçus F des trois derniers jeux du lot couvrent 415 actions et 19 niveaux. Les contrôles locaux de TypeScript ciblé et les 104 tests passent. Les changements portent sur les producteurs dédiés de TN36 et WEAV. Le producteur de SYME, également utilisé par DNOI, reste inchangé dans cette série. La sélection des gestes est fixée dans [la demande](replay-request.json).
 
