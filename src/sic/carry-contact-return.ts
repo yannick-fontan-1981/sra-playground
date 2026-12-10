@@ -21,6 +21,8 @@ const same = (a: NativeRows, b: NativeRows) => a.length === b.length && a.every(
  * the approach or their disappearance from the tested cells. */
 export function observedCarryContact(choice: CapturedChoiceRationale, receipt: DirectionalReturn, won: boolean,
   boards?: Boards): Clause | undefined {
+  if (choice.criterion === 'carry.test_matching_reflection' && !won && boards)
+    return observedExchange(choice, receipt, boards);
   if (choice.criterion === 'carry.reuse_feasible_carry_route' && !won && boards)
     return observedCarryLeg(choice, receipt, boards);
   const touch = choice.criterion === 'carry.test_joint_effect';
@@ -180,4 +182,42 @@ function observedCarryLeg(choice: CapturedChoiceRationale, r: DirectionalReturn,
         plural: occupied.length > 1 ? true : undefined, location: termList(...occupied.map(cell)) }) }, tense: 'past' }));
   }
   return sentences(...moves);
+}
+
+// A projected landing does not establish arrival. Check both ends of the
+// exchange and the occupied mark throughout the public animation.
+function observedExchange(choice: CapturedChoiceRationale, receipt: DirectionalReturn, boards: Boards) {
+  const { before: start, step, grid, index, witness, marks, target, reflectionTrial } = choice.facts as unknown as
+    CarryFacts & { witness: string; marks: Record<string, unknown>; target: string; reflectionTrial: boolean };
+  const { before, after, frames } = boards, pre = choice.capturedAt, check = receipt.nativeCheck;
+  if (!choice.expected || !reflectionTrial || !grid || !start || !step?.after || !witness || !choice.evidence.includes(witness)
+    || index !== 0 || pre.stepIndex !== index || receipt.fromLevel !== pre.level || receipt.toLevel !== pre.level
+    || receipt.restart || receipt.gameOver || receipt.sequence !== pre.sequence + 1 || !receipt.sessionId
+    || step.action.action_ref !== 'ACTION' + receipt.command || step.after.actor !== target
+    || check?.family !== 'sic_public_input_exploration' || !check.matched || check.reason !== 'local_carry_witnessed'
+    || !frames?.length || frames.length !== receipt.frameCount || !same(after, frames.at(-1)!)
+    || firstSceneChange(before, frames) >= 0 || start.bodies.length !== 1 || step.after.bodies.length !== 1) return;
+  const id = receipt.sessionId + ':epoch:' + pre.level + ':revision:';
+  const rev = /:revision:(\d+):frame:[0-9a-f]{16}$/.exec(pre.observationRef);
+  if (!rev || !pre.observationRef.startsWith(id) || !check.boardFingerprint
+    || check.observationRef !== id + (Number(rev[1]) + 1) + ':frame:' + check.boardFingerprint) return;
+  const fixed = start.bodies[0]!, { pitch, phase } = grid;
+  const keys = [start.actor, target, fixed];
+  if (!marks?.[fixed] || step.after.bodies[0] !== fixed || new Set(keys).size !== keys.length || !natural(pitch) || !pitch
+    || !phase?.every(v => natural(v) && v < pitch) || !keys.every(k => /^\d+,\d+$/.test(k) && point(k).every((v,i) =>
+      natural(v) && v % pitch === phase[i] && v + pitch <= (i ? before.length : before[0]!.length)))) return;
+  const tile = (rows: NativeRows, key: string) => {
+    const [x,y] = point(key);
+    return rows.slice(y,y+pitch).flatMap(row => row.slice(x,x+pitch));
+  };
+  const pattern = tile(before,start.actor), mark = tile(before,target), body = tile(before,fixed);
+  if (new Set(pattern).size < 2 || new Set(mark).size < 2 || new Set(body).size < 2
+    || pattern.join() === mark.join() || pattern.join() !== tile(after,target).join()
+    || mark.join() !== tile(after,start.actor).join() || !frames.every(f => tile(f,fixed).join() === body.join())) return;
+  const at = (k: string) => site(1+(point(k)[0]-phase[0])/pitch,1+(point(k)[1]-phase[1])/pitch);
+  return sentences(action('move', { subject: noun('piece', { with: noun('outline') }), tense: 'past',
+    origin: at(start.actor), destination: { preposition: 'to', term: at(target) } }),
+    action('appear', { subject: noun('mark', { modifier: 'matching' }), location: at(start.actor), tense: 'past' }),
+    action('stay', { subject: noun('piece', { modifier: 'movable' }), tense: 'past',
+      destination: { preposition: 'on', term: noun('mark', { location: at(fixed) }) } }));
 }

@@ -150,9 +150,11 @@ export function observedContactLeg(choice: CapturedChoiceRationale, r: Direction
   const actors = shapes(after, target, leg.actor);
   if (actors.length !== 1 || shapes(before, target, leg.actor).length || b.includes(actors[0]!.color)) return;
   if (leg.walk) {
-    if (s.role || !r.nativeCheck?.matched || r.nativeCheck.reason !== 'approach_pose_confirmed'
+    if (s.role || !r.nativeCheck?.matched || !['approach_pose_confirmed','walk_confirmed'].includes(r.nativeCheck.reason ?? '')
       || !choice.facts.scoring || !choice.evidence.includes(String(choice.facts.scoring))
-      || shapes(before, source, leg.actor).length !== 1 || a.join() !== d.join() || b.join() !== c.join()) return;
+      || shapes(before, source, leg.actor).length !== 1 || a.slice().sort().join() !== d.slice().sort().join()
+      || b.join() !== c.join() || measureChangedRegions(before, after).totalPixels !==
+        a.filter((v,i) => b[i] !== v).length + c.filter((v,i) => d[i] !== v).length) return;
     const reached = action('move', { subject: controlled, origin: at(s.from),
       destination: { preposition: 'to', term: at(s.to) }, tense: 'past' });
     if (!leg.stationary) return reached;

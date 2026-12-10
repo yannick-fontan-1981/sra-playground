@@ -138,5 +138,7 @@ save();
 if (!failed && ['series-17','series-18'].includes(request.series)) {
   const { verify } = await import('../docs/diagnostics/sic-clarity-lot-3/verify-17.mjs');
   verify(output,report);
+  if (request.series === 'series-18') execFileSync(process.execPath,
+    ['docs/diagnostics/sic-clarity-lot-3/audit-18.mjs',output], { stdio:'inherit' });
 } else console.log('SIC_LOT3_REPORT ' + JSON.stringify(report));
 process.exitCode = failed ? 1 : 0;

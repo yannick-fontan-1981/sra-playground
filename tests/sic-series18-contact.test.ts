@@ -46,3 +46,40 @@ test('Only the last move onto a witnessed mark checks for progress', () => {
   assert.match(renderSentence(scoredApproach(c,1,expected)!.expected,[]),/mark at row 4, column 2.*level advances/);
   assert.equal(scoredApproach(c,1,undefined),undefined);
 });
+
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { preparedPhysicalReturn } from '../src/sic/prepared-physical-return.ts';
+import { observedCarryContact } from '../src/sic/carry-contact-return.ts';
+function archived(game: string, n: number) {
+  const file = '../docs/diagnostics/sic-clarity-lot-3/series-16-'+game+'-'+Math.ceil(n/12)+'.json.gz';
+  const p=JSON.parse(gunzipSync(readFileSync(new URL(file,import.meta.url))).toString()).find((a:any)=>a.action===n);
+  const choice=p.summary.choice;
+  return { choice, receipt:p.receipt, boards:{ before:p.before.frame, after:p.after.frame, frames:p.after.frames } };
+}
+
+test('The piece can rotate on arrival, but the object must have the same shape and position', () => {
+  const {choice,receipt,boards}=archived('SS01',367);
+  choice.facts.leg={source:[44,23,46,25],target:[44,26,46,28],actor:'524c84acc9ad5eca57fd7923',walk:true,
+    stationary:[41,26,43,28],objectCell:212,objectRole:choice.facts.nextContact.role};
+  const result=()=>preparedPhysicalReturn(receipt,choice,false,boards);
+  assert.match(renderSentence(result()!,[]),/row 10, column 16 while the object stayed at row 10, column 15/);
+  boards.after[26][41]^=1;
+  boards.frames[0]=boards.after;
+  assert.equal(result(),undefined);
+});
+
+test('An exchange requires the marker at the old position and the fixed piece in every frame', () => {
+  const {choice,receipt,boards}=archived('SS05',32);
+  choice.facts.grid={pitch:3,phase:[2,2]};
+  choice.facts.witness=choice.evidence[0];
+  choice.expected=expected;
+  const result=()=>observedCarryContact(choice,receipt,false,boards);
+  assert.match(renderSentence(result()!,[]),/row 11, column 16.*mark appeared at row 8, column 13.*row 10, column 3/);
+  boards.frames[0][29][8]^=1;
+  assert.equal(result(),undefined);
+  boards.frames[0][29][8]^=1;
+  boards.after[23][38]^=1;
+  boards.frames[boards.frames.length-1]=boards.after;
+  assert.equal(result(),undefined);
+});
