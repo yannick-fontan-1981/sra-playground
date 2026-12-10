@@ -1,11 +1,35 @@
 {
   "schema": "sic.clarity-lot-1-viewer-request.v1",
-  "requestId": "priority-exact-reviews-01",
+  "requestId": "priority-viewer-02-http-content-encoding",
   "scope": "Twelve retained actions, their 36 independently judged fields, all before/after pixels and artifact links. No native replay or site publication.",
-  "actions": { "KLOT": [1, 8, 62, 100], "GORI": [5, 6, 29, 43], "REGN": [3, 67, 92, 132] },
+  "actions": {
+    "KLOT": [
+      1,
+      8,
+      62,
+      100
+    ],
+    "GORI": [
+      5,
+      6,
+      29,
+      43
+    ],
+    "REGN": [
+      3,
+      67,
+      92,
+      132
+    ]
+  },
   "nativeSources": {
     "KLOT": "0ebd49b4aefc387a5780fe588c8c496f89b006fc",
     "GORI": "0ebd49b4aefc387a5780fe588c8c496f89b006fc",
     "REGN": "475de557a0086129a9bf0c3bd9283dd24c66c830"
+  },
+  "previousAttempt": {
+    "runId": 48471125787,
+    "viewerSha": "bdb0710f3edf409b1414bfb6a23c8705dc6b1b7b",
+    "result": "Artifact proof bytes were decoded by HTTP gzip before Playwright body comparison; no action checks completed. Received SHA equals exact decompressed stored proof. Compare the explicit encoding and retain both hashes."
   }
 }

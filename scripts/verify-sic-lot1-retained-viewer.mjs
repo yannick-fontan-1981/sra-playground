@@ -34,8 +34,15 @@ try {
       const response = await page.request.get(origin + '/sic-lot-1-review/' + file);
       assert.equal(response.status(), 200, game + ' ' + name + ' link');
       const body = await response.body();
-      assert.equal(digest(body), digest(readFileSync('public/sic-lot-1-review/' + file)), 'Artifact links must retain exact bytes');
-      report.links.push({ game, name, file, sha256: digest(body) });
+      const stored = readFileSync('public/sic-lot-1-review/' + file);
+      const encoding = response.headers()['content-encoding'] ?? 'identity';
+      assert.ok(encoding === 'identity' || encoding === 'gzip', 'The artifact encoding must be explicit and supported');
+      // Playwright decodes HTTP Content-Encoding before exposing response.body().
+      // Compare that exact representation, retaining both transport and source
+      // hashes so a changed file cannot be accepted merely because it parses.
+      const expectedBody = encoding === 'gzip' ? gunzipSync(stored) : stored;
+      assert.equal(digest(body), digest(expectedBody), game + ' ' + name + ': decoded artifact bytes must match the stored file');
+      report.links.push({ game, name, file, encoding, storedSha256: digest(stored), receivedSha256: digest(body) });
     }
     for (const sequence of sequences) {
       const action = data.actions.find(row => row.sequence === sequence); assert.ok(action);
