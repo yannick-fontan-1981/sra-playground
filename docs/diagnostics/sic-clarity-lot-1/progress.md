@@ -1,5 +1,9 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Campagne 2 · Mesures et choix
+
+[17 tests du catalogue et du reset](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48630432287) réussis sur `dca489b8`. Les six lecteurs de retour sont raccordés à la projection native. La capture associe le choix à la révision suivante et à la progression officielle. Une décision antérieure supplémentaire est recevable pour une case masquée uniquement si les deux observations se raccordent sans récupération. Les comptes de tubes et l’évitement des mobiles sont calculés avant la commande. Aucune admission à cette étape. Prochain contrôle, vérifier les tests du raccordement et les nouveaux candidats sur les parcours complets.
+
 ## 10 décembre · Campagne 2 · Identité des récupérations
 
 Départ vérifié sur `21426d57`, 28 commits propres et aucun retard sur `8ba33093` (PR #319). Le catalogue de comparaison inclut les commandes de 07 et 08 et réserve une entrée indépendante aux récupérations avant tout remplacement de verdict. Sur SS04, les trois champs d’A130 et d’A131 restent orange et les trois champs du reset restent distincts. Le registre de production est inchangé. Contrôle prévu sur les neuf champs et sur des cas contradictoires. Suite immédiate, raccorder les mesures du retour aux preuves natives et figer la source.

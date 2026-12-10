@@ -121,6 +121,7 @@ type Landmark = { readonly priority: number; readonly step: ResolutionStep; read
 type Recovery = { readonly text: string; readonly clause: Clause; readonly events: NonNullable<ResolutionStep['recoveryEvents']> };
 type MutableLevel = { actions: number; decisions: number; reasons: number; checks: number; contradictions: number; completedAt?: number; stop?: string;
   stopEvidenceAction?: number; stopCode?: string;
+  lastReceipt?: { readonly returnedRef: string; readonly decisionRef: string };
   entryBoard?: NativeRows; entryAction?: number; lastDecisionBoard?: NativeRows; lastDecisionAction?: number;
   readonly actionsByNumber: Map<number, Landmark>; readonly recoveries: Map<number, Recovery>;
   readonly recordedEffects: Map<number, { text: string; proof?: ResolutionStep['proof']; supportingObservationRef?: string }>; };
@@ -342,7 +343,8 @@ function describePublicResponse(response: DirectionalReturn['publicResponse']) {
 }
 
 function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | null, won: boolean,
-  before?: NativeRows, after?: NativeRows, frames?: readonly NativeRows[]) {
+  before?: NativeRows, after?: NativeRows, frames?: readonly NativeRows[],
+  previous?: { readonly board: NativeRows; readonly returnedRef: string; readonly decisionRef: string }) {
   const { nativeCheck: check, explorationTrial: trial, decision } = receipt;
   const transfer = plan?.orderedTransfer;
   const result = check?.reason, lastStep = trial && receipt.explorationStep === trial.steps.length - 1;
@@ -353,7 +355,7 @@ function summarizeReturn(receipt: DirectionalReturn, plan: NativeResolution | nu
   const checkResult = recordedExplorationOutcome(result);
   const contradicted = check?.experimentVerdict === 'refuted' || check?.matched === false && check.experimentVerdict !== 'undecided';
   const evidence = plan?.resolutionEvidence;
-  const reasoning = projectResolutionReasoning(receipt, plan, won, before && after ? { before, after, frames } : undefined);
+  const reasoning = projectResolutionReasoning(receipt, plan, won, before && after ? { before, after, frames, previous } : undefined);
   const boardFinding = observedBoardClause(receipt, won);
   const title = transfer ? `Transfer the exposed member from support ${transfer.from} to support ${transfer.to}`
     : won && trial?.pressure?.kind === 'exit' ? 'Reach the destinations through the open door'
@@ -607,6 +609,8 @@ export class ResolutionHistory {
     const level = this.levels.get(receipt.fromLevel);
     const entry = level?.actionsByNumber.get(receipt.sequence);
     if (!level || receipt.sessionId !== this.session || !entry || entry.captured) return;
+    const previous = level.lastDecisionBoard && level.lastReceipt && level.lastDecisionAction === receipt.sequence - 1
+      && !level.recoveries.has(receipt.sequence - 1) ? { board: level.lastDecisionBoard, ...level.lastReceipt } : undefined;
     if (before?.length) {
       if (!level.entryBoard) { level.entryBoard = structuredClone(before); level.entryAction = receipt.sequence; }
       level.lastDecisionBoard = structuredClone(before); level.lastDecisionAction = receipt.sequence;
@@ -615,9 +619,11 @@ export class ResolutionHistory {
     if (observationRef?.startsWith(`${receipt.sessionId}:epoch:`)) {
       this.returnedObservations.set(observationRef, { level: receipt.fromLevel, action: receipt.sequence });
     }
-    const { priority, step, why, checked, contradicted, measured } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence, before, after, frames);
+    const { priority, step, why, checked, contradicted, measured } = summarizeReturn(receipt, plan, level.completedAt === receipt.sequence, before, after, frames, previous);
     const evidence = plan?.resolutionEvidence;
     const choiceRef = evidence?.choice?.capturedAt.observationRef;
+    level.lastReceipt = choiceRef && observationRef && before?.length
+      ? { decisionRef: choiceRef, returnedRef: observationRef } : undefined;
     if (choiceRef) this.decisionObservations.set(choiceRef, { level: receipt.fromLevel, beforeAction: receipt.sequence });
     const focus = evidence?.boardFocus;
     const decisionFocus = focus?.length ? focus : evidence?.choice && before?.length && before[0]?.length

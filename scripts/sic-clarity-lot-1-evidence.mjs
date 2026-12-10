@@ -66,6 +66,9 @@ const sourcePaths = ['src/sic/move-masked-pieces.ts', 'src/sic/choice-masked-pie
   'src/sic/choice-pull-circuit-rationale.ts', 'src/sic/observed-exchange.ts',
   'src/sic/choice-bound-exchange-rationale.ts',
   'src/sic/choice-rationale.ts', 'src/sic/reasoning-english.ts', 'src/sic/resolution-language-en.ts',
+  'src/sic/measure-choice-return.ts', 'src/sic/resolution-summary.ts', 'src/sic/directional-return.ts',
+  ...['index','branch-return','pull-return','exchange-return','contact-return','quota-return','encounter-return']
+    .map(name => 'src/sic/physical-returns/' + name + '.ts'),
   'src/sic/resolution-reasoning.ts', 'src/sic/native-resolution.ts', 'src/sic/recovery-return.ts',
   'scripts/sic-clarity-lot-1-recovery.mjs', 'scripts/sic-clarity-lot-1-evidence.mjs'];
 const initialAnimationCriteria = new Set(['animation_contact.observe_transient_motion',
@@ -293,6 +296,7 @@ async function extract(manifest, resultPath, output) {
       const locations = { detail, ...event.locations };
       const example = { kind: 'action', sequence: row.sequence, level: row.level, operationIndex: actionPositions.get(row.sequence), command: row.command, choice,
         reasonClause, expectedClause, resultClause, receipt: row.receipt, phrases, legacy, palette,
+        ...(summary.reasoning?.physicalEvidence ? { physicalEvidence: summary.reasoning.physicalEvidence } : {}),
         publicBefore: row.publicBefore, publicAfter: row.publicAfter,
         publicBeforeSha256: hash(row.publicBefore), publicAfterSha256: hash(row.publicAfter),
         officialCompletion: row.publicAfter.levelsCompleted > row.publicBefore.levelsCompleted, locations,
@@ -310,7 +314,7 @@ async function extract(manifest, resultPath, output) {
           clauseShapeSha256: clause ? choiceClauseShapeSha256(clause) : null,
           composedText: phrases[channel], legacyText: legacy[channel],
           composedTextSha256: phrases[channel] ? hash(phrases[channel]) : null,
-          decisiveFacts: channel === 'result' ? ['receipt', 'publicBefore', 'publicAfter'] : ['choice.facts', 'choice.evidence', 'choice.capturedAt'],
+          decisiveFacts: channel === 'result' ? ['receipt', 'publicBefore', 'publicAfter', ...(example.physicalEvidence ? ['physicalEvidence'] : [])] : ['choice.facts', 'choice.evidence', 'choice.capturedAt'],
           evidence: [...new Set([...cited, ...(channel === 'result' ? [row.receipt?.nativeCheck?.observationRef].filter(Boolean) : [])])],
           verdict: 'pending', grammaticalEnglish: null, understandableWithoutProofPanel: null,
           improvesExplanation: null, faithfulToDecision: null, reviewNotes: '',

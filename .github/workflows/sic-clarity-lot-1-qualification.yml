@@ -25,6 +25,15 @@ jobs:
           node --test --test-concurrency=1 tests/sic-exact-field-{catalogue,reviews}.test.mjs tests/sic-clarity-lot-1-recovery.test.mjs > "$dir/catalogue.log" 2>&1 || { tail -80 "$dir/catalogue.log"; exit 1; }
           tail -10 "$dir/catalogue.log"
           git ls-tree HEAD src experiments public/python reference/v6 package.json package-lock.json scripts/verify-sic-continuity.mjs scripts/prepare-python.mjs scripts/compare-source100.mjs scripts/measure-ss01-manipulation.mjs scripts/python-runtime-assets.json
+      - name: Verify native return readers and pre-command explanations
+        run: |
+          dir="$RUNNER_TEMP/lot1"
+          npm ci > "$dir/install.log" 2>&1
+          failed=0
+          node node_modules/typescript/bin/tsc --noEmit > "$dir/tsc.log" 2>&1 || { head -45 "$dir/tsc.log"; failed=1; }
+          node --test --test-concurrency=1 tests/sic-physical-returns.test.mjs tests/sic-choice-{lot1*,branch-alignment*,pull-circuit*,bound-exchange*}.test.ts tests/sic-material-route-patrol.test.ts > "$dir/tests.log" 2>&1 || { tail -100 "$dir/tests.log" | cut -c1-300; failed=1; }
+          tail -9 "$dir/tests.log"
+          exit "$failed"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
