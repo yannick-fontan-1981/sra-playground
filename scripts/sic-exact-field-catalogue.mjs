@@ -163,6 +163,19 @@ export function readFieldReviews() {
     }
   }
 
+  // Reviewed independently on the two full public trajectories. Apply last
+  // so an explicit reserve also retires any earlier vote on that field.
+  const positions=join(three,'series-17-review.json');
+  const physical=read(positions);
+  for(const r of physical.decisions) {
+    assert.ok(['SS01','SS05'].includes(r.game));
+    for(const key of names) {
+      const channel=display[key];
+      put(3,positions,r.game,r,physical.source,key,r.approved.includes(channel),r.legacy[channel],r.text[channel],
+        {digest:r.sha256[channel],cited:r.links});
+    }
+  }
+
   // Same independent decisions as sic-clarity-lot-4/check-review.py.
   const four=folder(4);
   const positive4=new Set(['pass','white','eligible_white','eligible_white_after_integration','candidate_white']);

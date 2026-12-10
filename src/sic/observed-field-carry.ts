@@ -1,4 +1,4 @@
-import { fieldCarryChoice } from './choice-transport-rationales.ts';
+import { fieldCarryStepChoice } from './choice-field-carry-step.ts';
 import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
 import { firstSceneChange, observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
@@ -1001,7 +1001,7 @@ export function observeFieldCarryAnimation(plan: FieldCarryPlan, index: number, 
 
 function explainFieldCarryStep(plan: FieldCarryPlan, index: number, exit: Cell | undefined) {
   const { before, step, after, placed, movedSupport, addedSupport, onSupport, supportAt } = fieldStep(plan, index);
-  const choice = fieldCarryChoice(plan, index, { placed, movedSupport: !!movedSupport, addedSupport: !!addedSupport, onSupport: !!onSupport, supportAt }, exit);
+  const choice = fieldCarryStepChoice(plan, index, { placed, movedSupport: !!movedSupport, addedSupport: !!addedSupport, onSupport: !!onSupport, supportAt }, exit, pitch);
   const evidence = plan.evidence, where = squareName(after.actor, plan.memory.profile);
   if (plan.observe) return {
     choice, purpose: 'Measure the effect of an untested input',
