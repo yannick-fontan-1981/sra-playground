@@ -1,6 +1,6 @@
 # Reprendre le chantier de généralisation à partir des explications
 
-**Lot actif 04 · première paire candidate · prêt à commencer.** 10 décembre 2026. [Lot 03 · SS05 clos](lots/03-ss05/BILAN.md) sur les [preuves figées de la série 17][ss], tête de départ `4e4e4ed0`. [Bilan 01 · LOGI](lots/01-logi/BILAN.md) · [Bilan 02 · LP85](lots/02-lp85/BILAN.md).
+**Lot actif 04b · seconde paire candidate · prêt à commencer.** 10 décembre 2026. [Lot 04 · LOGI et LP85 clos](lots/04-logi-lp85/BILAN.md) sur la base `d4ae2958`. **Contraste.** LOGI reclasse des réglages accessibles après un geste confirmé. LP85 suspend un ticket contredit avant de connaître une autre route. Le filtrage des modèles ne suffit pas à établir une stratégie de composition commune. Lot 05 différé.
 
 ## Prompt à copier dans une nouvelle conversation
 
@@ -16,13 +16,13 @@ pousse sur la branche de travail et vérifie le commit distant.
 Termine par le résultat, ses limites et le prompt suivant. Arrête-toi après ce lot.
 ```
 
-## Travail ouvert · 04 · Une paire candidate, LOGI et LP85
+## Travail ouvert · 04b · LP85 et SS05
 
-**Les deux décisions dépendent-elles de la même relation observable ?** La phase A est close. Pour SS05, le premier itinéraire calculé après le contact dépend de la disposition relue. La nécessité du contact est établie seulement dans le modèle local étudié. Garder ce résultat en réserve. Aucune comparaison interjeux n’a été engagée au lot 03.
+**À quel moment la mesure permet-elle de construire une route utilisable ?** Une seule paire à examiner, LP85 L8 A184 → A185 et SS05 A139 → A140. SS05 est resté en réserve pendant le lot 04. Aucun rapprochement avec cet épisode n’a encore été évalué.
 
-1. Lire la [phase B](README.md), le [bilan LOGI](lots/01-logi/BILAN.md) et le [bilan LP85](lots/02-lp85/BILAN.md). Retenir une seule paire d’épisodes dans les fenêtres de ces deux bilans. Réutiliser les images, tickets et références qu’ils citent, dont la [revue LP85][lp]. Garder les sources figées.
-2. Comparer les deux images et les dépendances qui justifient les décisions. Pour chaque épisode, distinguer ce qui était connu avant le geste, l’obligation du plan restant, la mesure, le moment où elle devient disponible et son effet sur le premier choix suivant. Vérifier la différence graphique et relever les différences qui changent le raisonnement. Ne supposer aucun principe commun.
-3. **Arrêt** · Consigner dans `lots/04-logi-lp85/BILAN.md` les preuves, les limites et un verdict motivé de correspondance, contraste ou rejet. Si une relation est suffisamment étayée, préparer la fiche 05. Sinon, conserver le contraste ou le rejet et préparer au plus une autre paire pour 04b. Ne traiter ni cette nouvelle paire ni la variation de prémisse dans la même conversation. Actualiser `REPRISE.md`, créer le commit et le pousser sur la branche de travail, vérifier la tête distante et relire les deux documents poussés. Ne modifier ni moteur, ni admissions, ni site.
+1. Lire la [phase B](README.md), la conclusion du [bilan 04](lots/04-logi-lp85/BILAN.md), le [bilan LP85](lots/02-lp85/BILAN.md) et le [bilan SS05](lots/03-ss05/BILAN.md). Réutiliser les images et tickets figés de la [revue LP85][lp] et de la [série 17][ss]. Pour LP85, ne reprendre A182–183 que pour situer les connaissances disponibles avant A184.
+2. Décrire séparément les deux situations graphiques, les obligations et les dépendances. Distinguer ce que SIC savait avant le geste, ce qu’il pouvait prévoir, ce que le clic change dans l’image et ce que le retour apprend sur l’effet. Retrouver le premier choix qui en dépend. Vérifier si une même relation l’explique, avec ses limites de coût et de preuve. Relire Why, Check et Observed séparément. Ne présupposer aucun principe commun.
+3. **Arrêt** · Consigner preuves, limites et verdict motivé dans `lots/04b-lp85-ss05/BILAN.md`. Préparer la fiche 05 seulement si la correspondance est étayée. Sinon, documenter la limite de cette recherche et s’arrêter sans ouvrir de troisième paire. Aucune nouvelle variation de prémisse, aucun jeu à créer. Actualiser `REPRISE.md`, créer le commit et le pousser sur la branche documentaire, vérifier la tête distante et relire les documents poussés. Ne modifier ni moteur, ni admissions, ni site.
 
 ## Comment garder chaque conversation courte
 
