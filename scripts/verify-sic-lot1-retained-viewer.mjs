@@ -55,9 +55,12 @@ try {
         candidateColor: getComputedStyle(section.querySelectorAll('p')[1]).color,
         legacyColor: getComputedStyle(section.querySelectorAll('p')[0]).color,
       })));
-      assert.equal(observed.length, 3);
-      for (const [i, channel] of ['reason', 'expectation', 'result'].entries()) {
-        const field = action.fields[channel], actual = observed[i];
+      const operations = [action, ...action.recoveries ?? []];
+      const expectedFields = operations.flatMap(row => ['reason', 'expectation', 'result'].map(key => row.fields[key]));
+      assert.equal(observed.length, expectedFields.length);
+      for (const [i, field] of expectedFields.entries()) {
+        const actual = observed[i];
+        assert.equal(actual.name, ['Why', 'Check', 'Observed'][i % 3]);
         assert.equal(actual.inherited, 'Prewritten explanation: ' + (field.legacy ?? 'No inherited explanation is available.'));
         assert.equal(actual.candidate, 'Candidate (' + field.verdict + '): ' + (field.candidate ?? 'No composed explanation is available.'));
         assert.equal(actual.candidateColor, field.verdict === 'approved' ? 'rgb(245, 245, 245)' : 'rgb(195, 198, 207)');
@@ -66,8 +69,8 @@ try {
       const images = await page.locator('#lot-content canvas').evaluateAll(canvases => canvases.map(canvas => ({
         width: canvas.width, height: canvas.height, rgba: [...canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data],
       })));
-      assert.equal(images.length, 2);
-      for (const [index, rows] of [action.before, action.after].entries()) {
+      assert.equal(images.length, operations.length * 2);
+      for (const [index, rows] of operations.flatMap(op => [op.before, op.after]).entries()) {
         assert.equal(images[index].height, rows.length); assert.equal(images[index].width, rows[0].length);
         const expected = rows.flatMap(row => row.flatMap(ink => {
           const color = data.palette[ink]; assert.match(color, /^#[0-9a-f]{6}$/i);
@@ -79,12 +82,17 @@ try {
       await page.screenshot({ path: join(output, screenshot), fullPage: true });
       await page.locator('#lot-summary').click();
       const nativePanel = await page.locator('#lot-panel').isVisible();
+      if (action.recoveries?.length) assert.equal(nativePanel, false, 'Unkeyed recovery fields stay in the exact comparison');
       if (nativePanel) assert.ok(await page.locator('[data-sic-resolution-action="' + sequence + '"]').count(), 'The selected action must exist in the normal summary');
       else assert.match(await page.locator('#lot-status').textContent(), /normal renderer admits a field without/);
       await page.locator('#lot-comparison').click();
       await page.locator('#lot-next').click();
       if (sequence < data.totals.actions) assert.equal(await page.locator('#lot-action').inputValue(), String(sequence + 1));
       report.actions.push({ game, sequence, level: action.level, nativeSourceSha: data.sourceSha, screenshot,
+        ...(action.recoveries?.length ? {recoveries:action.recoveries.map(row => ({
+          operation: row.operation, occurrence: row.occurrence, operationIndex: row.operationIndex,
+          fields: Object.fromEntries(Object.entries(row.fields).map(([key, field]) => [key, field.verdict]))
+        }))} : {}),
         normalSummaryAvailable: nativePanel, fields: Object.fromEntries(Object.entries(action.fields).map(([key, field]) => [key, field.verdict])) });
     }
   }

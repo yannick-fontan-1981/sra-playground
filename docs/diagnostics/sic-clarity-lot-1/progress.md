@@ -1,6 +1,14 @@
 # SIC — clarté du lot 1
 
-## Point de reprise du 10 décembre 2026
+## Série 07 — préparation du 10 décembre 2026
+
+Branche `codex/sic-clarity-lot-1`, point de départ vérifié `d81f95b78713a319b0a7c66c5e824867dd405361`. La vérification des trois empreintes de reçus et des échantillons de F confirme 22 niveaux, 1 044 commandes et un reset. SP80 A82 doit distinguer le déplacement actuel de la barre du lancement A110. À SS03 A343, le premier geste libère déjà un appui. À SS04 A443, le but immédiat est la sortie.
+
+Le contrôle des reçus, l’audit des textes et le test du viewer distinguent désormais les opérations attachées à une commande. Sur les preuves F de SS04, A130 reste la commande 130, le reset est l’opération 131 et A131 est l’opération 132. **10 tests de récupération et d’admission réussis**, dont le refus d’un reset manquant, déplacé ou remplacé par Undo. Le nouvel audit reproduit les quatre rapports des séries 03 à 06 et le contrôle indépendant reproduit le rapport natif 06 sans récupération.
+
+**Prochaine action exacte** — Tester les trois producteurs de la série 07, vérifier les budgets de F et geler la demande de rejeu. Garder la récupération distincte pour lire ses trois champs.
+
+## Séries 03 à 06 — bilan du 10 décembre 2026
 
 **Séries 03 à 06 terminées sur la branche `codex/sic-clarity-lot-1`.** Dernier SHA des catalogues et du rendu vérifié [`a7e744ce453a2206f1c03f5b35c2cc4e4afaef67`](https://github.com/yannick-fontan-1981/sra-playground/commit/a7e744ce453a2206f1c03f5b35c2cc4e4afaef67). Les quatre SHA de preuve restent distincts. Les contrôles et la documentation qui suivent ce rendu ne changent aucune phrase.
 
@@ -14,7 +22,7 @@
 
 **6 342 verdicts, aucun en attente.** Les 75 niveaux concordent avec F, sans rejeu. Les totaux proviennent des verdicts par champ. Le sous-total 05 précédent avait trois blancs de trop. Les 90 admissions de G50T, les 25 de GIGO et les 141 de HOLE en donnent 256. Aucun verdict de ces trois jeux n’a changé.
 
-**Prochaine action exacte** — Passer à la série 07. Commencer par [SP80](remainder-inventory.md#sp80) A82 puis A110 et son [reçu F](../sic-choice-rationale-109/candidate-f-native-receipts/SP80.json) pour distinguer la préparation de la barre du lancement. Poursuivre avec SS03 A343 et [SS04 A130 → reset → A131](ss04-reset-proof.md), puis A443. Avant toute demande de rejeu, vérifier les notes, les reçus et la prise en charge des récupérations dans les contrôles. Le vérificateur de reçus des séries 03 à 06 suppose zéro récupération. SS04 exige 443 commandes et 444 opérations.
+**Préparation de la série 07.** Commencer par [SP80](remainder-inventory.md#sp80) A82 puis A110 et son [reçu F](../sic-choice-rationale-109/candidate-f-native-receipts/SP80.json) pour distinguer la préparation de la barre du lancement. Poursuivre avec SS03 A343 et [SS04 A130 → reset → A131](ss04-reset-proof.md), puis A443. Avant toute demande de rejeu, vérifier les notes, les reçus et la prise en charge des récupérations dans les contrôles. Le vérificateur initial supposait zéro récupération. SS04 exige 443 commandes et 444 opérations.
 
 ## Reçus et revues du 10 décembre 2026
 

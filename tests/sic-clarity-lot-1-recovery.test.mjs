@@ -117,3 +117,28 @@ test('installing an exact review requires three additional verdicts for the sepa
   const wrongOperation = structuredClone(review); wrongOperation.examples[3].operation = 'undo';
   assert.throws(() => applyExactReview(payload, proof, wrongOperation));
 });
+
+test('the independent audit preserves the 444 operations including a separately keyed reset', async () => {
+  const { orderedLot1Proof } = await import('../scripts/sic-lot1-proof-operations.mjs');
+  const { operations } = await fullLedger();
+  const examples = operations.filter(row => row.kind === 'action').map(({location, ...row}) =>
+    ({...row, locations:{executed:location}}));
+  const { entry, detail, anchor, targetBefore } = await recovered();
+  const recovery = captureLot1Recovery(entry, detail, anchor, targetBefore);
+  const proof = {examples, recoveryExamples:[recovery], chronology:operations};
+  const viewer = {actions:examples.map(({sequence,level}) => ({sequence,level}))};
+  const reset = {level:4, sequence:130, operation:'reset', operationIndex:131, occurrence:1};
+  viewer.actions[129].recoveries = [reset];
+  const rows = orderedLot1Proof(proof, viewer);
+  assert.equal(rows.length, 444);
+  assert.equal(rows[130].example, recovery);
+  assert.equal(rows[131].example.sequence, 131);
+  assert.throws(() => orderedLot1Proof({...proof, recoveryExamples:[]}, viewer));
+  for (const change of [{operation:'undo'}, {sequence:131}, {occurrence:2}, {operationIndex:130}]) {
+    const modified = structuredClone(viewer);
+    Object.assign(modified.actions[129].recoveries[0], change);
+    assert.throws(() => orderedLot1Proof(proof, modified));
+  }
+  delete viewer.actions[129].recoveries;
+  assert.throws(() => orderedLot1Proof(proof, viewer));
+});
