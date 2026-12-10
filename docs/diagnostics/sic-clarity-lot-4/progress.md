@@ -4,7 +4,13 @@ Branche `codex/sic-clarity-lot-4`, issue de main après la PR #318 `966661d1a253
 
 [Remise et notes par jeu](delivery.md) · [Actions dans Playground](playground-actions.md) · [Index](review-index.json) · [Cas communs](common-integration.md) · [Vérification](checked.json)
 
-## Prochaine action exacte
+## Deuxième passe · référence intégrée
+
+Le 10 décembre, branche avancée de `38018880` à `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65` par avance rapide après vérification de l’ascendance. La PR #319 inclut les cinq sources et la version privée 382. Le registre et la projection publiés sont désormais la référence de comparaison. Les chiffres ci-dessous restent les décisions historiques du premier lot. Les travaux ci-dessous ne republient rien.
+
+Prochaine action exacte — reproduire les couleurs des 21 jeux depuis les archives de [la campagne commune](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590) sur `fb3ba515` avec le lecteur intégré, puis comparer les témoins de GRIL L5 A29, 32, 35 aux actions L6 A40–43. Sur les cinq branches, le transfert de la préparation est partagé avec le lot 5. Préserver ses autres rôles. Le raccord des mesures est partagé avec le lot 2.
+
+## Première passe · point historique
 
 Au rapprochement des cinq lots, ouvrir **GRIL L5 A29 puis L6 A40–43**, avec [ces quatre images](gril/selector-40-43.md). Sur A40, vérifier que la source du clic antérieur est le retour de A29 en (27, 5) et que la cible actuelle est le bouton bleu en (22, 5). Confirmer le rôle du cadre blanc et le changement des six cartes, sans attribuer à A40 le but de A43. Garder les trois champs de A40 orange tant que ce test ne passe pas. Enchaîner avec GARE L5 A39–41, PIPE L5 A42→49 puis WA30 L9 A558→559.
 
