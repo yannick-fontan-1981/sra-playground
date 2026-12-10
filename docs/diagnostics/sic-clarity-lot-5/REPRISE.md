@@ -69,3 +69,10 @@ Après chaque série, sauvegarder le SHA réellement rejoué, le résultat, les 
 ## Complément natif vérifié
 
 GRAV599f4c67 :6 niveaux/80 actions exactsF, nouveaux faits et cadrages à relire contre efef. ONDE599f4c67 :6/44 exactF. KATA du même gel ne vaut aucun résultat complet ; le fichier `kata-599f4c67-regression.md` conserve cause et test. Reçus condensés : `series-34-599f4c67-receipts.json` et `series-7-9b66471f-receipts.json`.
+
+
+## Contrôles 33769703 et 2d898871 — arrêt avant tout rejeu
+
+- `33769703f14a066685ea052e31763f8829fb5f9b`, run `48480323188`, job `148926020036` : typage passé ; le contrôle d’existence arrête le job sur `tests/sic-chart-route-clarity.test.ts`, nom erroné du test `tests/sic-chart-route-explanation.test.ts`. Aucun rejeu KATA/CASC/GMAP effectué.
+- `2d8988713d4fcee5ed7ddcdd08f516218a7a9848`, run `48480673712`, job `148927194794` : typage arrêté dans TRCP. `reviewEvidence && observeChannelMixtureProof(...)` pouvait être typé comme chaîne vide ; une branche conditionnelle explicite conserve exactement la même preuve sans cette valeur. Aucun rejeu TEQU/TR87/TRCP effectué.
+- Prochaine action : vérifier le correctif TRCP et les 30 tests de la série 6, puis rejouer TEQU/TR87/TRCP depuis L1. Relancer ensuite KATA/CASC/GMAP avec le vrai nom de test. Aucun verdict de parcours n’est attribué à ces deux SHA.

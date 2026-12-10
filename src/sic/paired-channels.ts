@@ -717,7 +717,7 @@ export function createSicVerifyChannelAccess(): NativeFamily<Proposal> {
         && endpointReached(second, proposal.pair, state.layout.pitch) && !endpointReached(first, proposal.pair, state.layout.pitch);
       const reviewEvidence = observedBranch ? 'The same circuit filled all its outlets and preserved the neighboring circuits.'
         : separated && opened ? observeChannelOpening(first, second, state.layout, proposal, state.threads, after.palette) : undefined;
-      const mixProof = reviewEvidence && observeChannelMixtureProof(state.layout, proposal, second, frames);
+      const mixProof = reviewEvidence ? observeChannelMixtureProof(state.layout, proposal, second, frames) : undefined;
       const returned = resolutionObservation?.returned, area = state.layout.pitch ** 2 - 1;
       const outletProof = reviewEvidence && returned?.outlets.some(outlet => outlet.after.ink === outlet.expected && outlet.after.count >= area
         && (outlet.before.ink !== outlet.expected || outlet.before.count < area))
