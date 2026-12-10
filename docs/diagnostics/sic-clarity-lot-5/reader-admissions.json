@@ -1,0 +1,1779 @@
+{
+  "schema": "sic.lot5.reader-admissions.v1",
+  "source": "2f0d331ce49965932b479a535c44eed9e647a24a",
+  "run": 48635255005,
+  "comparison": "7674863dd105f5b281389df3561dfa579904c443",
+  "priorRun": 48631086560,
+  "controlAudit": 48638018950,
+  "scope": "Les 190 décisions du lot sont indépendantes par champ. Huit Why de TR87 ont conservé leur texte. Les 23 Check de SS07 conservent en plus leur prédiction, leur capture et leurs références. Toute autre formulation dépend du registre antérieur ou reste en attente.",
+  "entries": [
+    {
+      "game": "GLOB",
+      "action": 13,
+      "field": "reason",
+      "inherited": "A distinctive mark singles out one of two similar pieces. Clicking the other piece can show whether the mark follows selection.",
+      "text": "A green line at pixel (3, 62) distinguishes the lower piece from the matching piece at pixel (3, 45). SIC uses the click to check whether the line follows the selection.",
+      "signature": "2ac4b161a04f54553ee7c7d09dd9fdceec95ded02d7a3d0f908b67af56345d66"
+    },
+    {
+      "game": "GLOB",
+      "action": 19,
+      "field": "reason",
+      "inherited": "A non-click command and several earlier clicks left the board unchanged. The repeated shape at row 19, column 30 gives SIC a different click to test. This comparison has no recorded tests of Click at row 18, column 29 or Click at row 16, column 32. The test order breaks the tie by putting Click at row 18, column 29 first. There are 31 other inputs to test on this board.",
+      "text": "Space and 4 earlier clicks left this settled board unchanged, so SIC tests a repeated shape at pixel (29, 18). A click at pixel (29, 18) and a click at pixel (32, 16) have no recorded tests in this comparison. The test order ranks a click at pixel (29, 18) first. This comparison has 31 other inputs to test.",
+      "signature": "c4f101c2e4dfbf6b0a1fc0a1452caeadb0c997041e6e75d3c35df1c31d2636ed"
+    },
+    {
+      "game": "GLOB",
+      "action": 37,
+      "field": "reason",
+      "inherited": "A non-click command and several earlier clicks left the board unchanged. The repeated shape at row 19, column 30 gives SIC a different click to test. This comparison has no recorded tests of Click at row 18, column 29 or Click at row 16, column 32. The test order breaks the tie by putting Click at row 18, column 29 first. There are 31 other inputs to test on this board.",
+      "text": "Space and 4 earlier clicks left this settled board unchanged, so SIC tests a repeated shape at pixel (29, 18). A click at pixel (29, 18) and a click at pixel (32, 16) have no recorded tests in this comparison. The test order ranks a click at pixel (29, 18) first. This comparison has 31 other inputs to test.",
+      "signature": "880b215cd8a7f47876189e5c926328c325f4e76dbe9cccc58946e8c150049fe3"
+    },
+    {
+      "game": "GLOB",
+      "action": 38,
+      "field": "reason",
+      "inherited": "A non-click command and several earlier clicks left the board unchanged. The repeated shape at row 17, column 33 gives SIC a different click to test. This comparison has no recorded tests of Click at row 16, column 32 or Click at row 18, column 35. The test order breaks the tie by putting Click at row 16, column 32 first. There are 30 other inputs to test on this board.",
+      "text": "Space and 4 earlier clicks left this settled board unchanged, so SIC tests a repeated shape at pixel (32, 16). A click at pixel (32, 16) and a click at pixel (35, 18) have no recorded tests in this comparison. The test order ranks a click at pixel (32, 16) first. This comparison has 30 other inputs to test.",
+      "signature": "93909f7dd7bef8a5104442d88b5eb490c6b20089a57451f7de82be055bbf837a"
+    },
+    {
+      "game": "GLOB",
+      "action": 39,
+      "field": "reason",
+      "inherited": "A non-click command and several earlier clicks left the board unchanged. The repeated shape at row 19, column 36 gives SIC a different click to test. This comparison has no recorded tests of Click at row 18, column 35 or Click at row 11, column 29. The test order breaks the tie by putting Click at row 18, column 35 first. There are 29 other inputs to test on this board.",
+      "text": "Space and 4 earlier clicks left this settled board unchanged, so SIC tests a repeated shape at pixel (35, 18). A click at pixel (35, 18) and a click at pixel (29, 11) have no recorded tests in this comparison. The test order ranks a click at pixel (35, 18) first. This comparison has 29 other inputs to test.",
+      "signature": "da9acda4e86e5c8e975d16025db5dfe3223849fd681c1119ec337b360be3edfc"
+    },
+    {
+      "game": "GLOB",
+      "action": 60,
+      "field": "reason",
+      "inherited": "A non-click command and several earlier clicks left the board unchanged. The repeated shape at row 12, column 30 gives SIC a different click to test. This comparison has no recorded tests of Click at row 11, column 29 or Click at row 13, column 32. The test order breaks the tie by putting Click at row 11, column 29 first. There are 28 other inputs to test on this board.",
+      "text": "The click at pixel (7, 45) restored the earlier layout. Space left this layout unchanged on an earlier visit. 4 clicks left this layout unchanged, so SIC tests a repeated shape at pixel (29, 11). A click at pixel (29, 11) and a click at pixel (32, 13) have no recorded tests in this comparison. The test order ranks a click at pixel (29, 11) first. This comparison has 28 other inputs to test.",
+      "signature": "758c6d4098408568f0851c17deff2437598cc1e51c8fc00a0d01ac017950be84"
+    },
+    {
+      "game": "GLOB",
+      "action": 61,
+      "field": "reason",
+      "inherited": "A non-click command and several earlier clicks left the board unchanged. The repeated shape at row 14, column 33 gives SIC a different click to test. This comparison has no recorded tests of Click at row 13, column 32 or Click at row 25, column 29. The test order breaks the tie by putting Click at row 13, column 32 first. There are 27 other inputs to test on this board.",
+      "text": "The click at pixel (7, 45) restored the earlier layout. Space left this layout unchanged on an earlier visit. 4 clicks left this layout unchanged, so SIC tests a repeated shape at pixel (32, 13). A click at pixel (32, 13) and a click at pixel (29, 25) have no recorded tests in this comparison. The test order ranks a click at pixel (32, 13) first. This comparison has 27 other inputs to test.",
+      "signature": "b1393500f796c77a16b80d11b864f98c71001e5d86b944803014f636b79422e7"
+    },
+    {
+      "game": "GLOB",
+      "action": 69,
+      "field": "reason",
+      "inherited": "The effect of Space is still open on this board. SIC checks for a response to this input. This comparison has counted the same number of tests for Space and Click at row 51, column 32 (1 each). The test order breaks the tie by putting Space first. There are 5 other inputs to test on this board.",
+      "text": "The effect of Space is unknown in this arrangement. Space has 1 recorded test in this comparison, and a click at pixel (32, 51) has 1 recorded test. The test order ranks Space first. This comparison has 5 other inputs to test.",
+      "signature": "47d4adab34a2b30c79d6d78d3c0ee7c53cebb3b9f6334b587e88ede6b9eee928"
+    },
+    {
+      "game": "GLOB",
+      "action": 70,
+      "field": "reason",
+      "inherited": "A non-click command and several earlier clicks left the board unchanged. The repeated shape at row 26, column 30 gives SIC a different click to test. This comparison has counted fewer tests of Click at row 25, column 29 than Click at row 45, column 23 (0 vs 1). There are 26 other inputs to test on this board.",
+      "text": "Space restored the earlier layout. Space left this layout unchanged on an earlier visit. 4 clicks left this layout unchanged, so SIC tests a repeated shape at pixel (29, 25). A click at pixel (29, 25) has 0 recorded tests in this comparison while a click at pixel (23, 45) has 1 test, so SIC tests a click at pixel (29, 25) first. This comparison has 26 other inputs to test.",
+      "signature": "74730f1354d1c65b5b81d47016012dc64c8e199ef725ca191a667111d9cf1ee6"
+    },
+    {
+      "game": "GLOB",
+      "action": 72,
+      "field": "reason",
+      "inherited": "A click on the black shape at row 51, column 32 tests whether that spot responds on its own or affects another part of the board. This comparison has counted the same number of tests for Click at row 51, column 32 and Click at row 38, column 32 (1 each). The test order puts the larger visible shape first (674 versus 64 pixels). There are 4 other inputs to test on this board.",
+      "text": "A click at pixel (32, 51) has 1 recorded test in this comparison, and a click at pixel (32, 38) has 1 recorded test. The larger black shape at pixel (32, 51) ranks before the gray shape at pixel (32, 38) because 674 pixels exceed 64 pixels. SIC uses this click to check whether the black shape at pixel (32, 51) changes or a remote region changes. This comparison has 4 other inputs to test.",
+      "signature": "a28377c9a24c75678d664da4a7e0d95d35c5c549ee9f72b105b8f7baf793fd1f"
+    },
+    {
+      "game": "GLOB",
+      "action": 73,
+      "field": "reason",
+      "inherited": "A click on the gray shape at row 38, column 32 tests whether that spot responds on its own or affects another part of the board. This comparison has counted the same number of tests for Click at row 38, column 32 and Click at row 45, column 3 (1 each). The test order puts the larger visible shape first (64 versus 32 pixels).",
+      "text": "A click at pixel (32, 38) has 1 recorded test in this comparison, and a click at pixel (3, 45) has 1 recorded test. The larger gray shape at pixel (32, 38) ranks before the white shape at pixel (3, 45) because 64 pixels exceed 32 pixels. SIC uses this click to check whether the gray shape at pixel (32, 38) changes or a remote region changes. This comparison has 3 other inputs to test.",
+      "signature": "1c530446d976341aa6ea3d64697518bb3e5b6e119ae759f6670b49b5cae40abf"
+    },
+    {
+      "game": "GLOB",
+      "action": 74,
+      "field": "reason",
+      "inherited": "The effect of Space is still open on this board. SIC checks for a response to this input. This comparison has no recorded tests of Space or Click at row 45, column 3. The test order breaks the tie by putting Space first. There are 30 other inputs to test on this board.",
+      "text": "SIC compares Space with clicks to find a control with a visible response. Space and a click at pixel (3, 45) have no recorded tests in this comparison, so the test order ranks Space first. This comparison includes 30 other inputs.",
+      "signature": "c20732c5fb003c58a623ca355f3eb8e56954db7b954f4b70e3a9bdc994add3c0"
+    },
+    {
+      "game": "GLOB",
+      "action": 75,
+      "field": "reason",
+      "inherited": "A click on the position at row 45, column 3 tests whether that spot responds on its own or affects another part of the board. This comparison has no recorded tests of Click at row 45, column 3 or Click at row 45, column 13. The test order breaks the tie by putting Click at row 45, column 3 first. There are 30 other inputs to test on this board.",
+      "text": "SIC tests the response of the dark gray shape at pixel (3, 45) with a click. Space has 1 recorded test in this comparison. A click at pixel (3, 45) and a click at pixel (13, 45) have no recorded tests in this comparison, so the test order ranks a click at pixel (3, 45) first. This comparison includes 30 other inputs.",
+      "signature": "a8edb12a4368339f597d0c9e92abb05071b9c5e477f33ac32d989774ae604e44"
+    },
+    {
+      "game": "GLOB",
+      "action": 79,
+      "field": "reason",
+      "inherited": "After the same preceding command, SIC has fewer returns for Space than for Click at row 28, column 44.",
+      "text": "Space and a click at pixel (44, 28) have no recorded tests on this board. The last command was a click. SIC counts clicks at all positions together. Click followed a click in 41 trials, and Space followed a click in 2 trials, so SIC tests Space.",
+      "signature": "39c075c0292f8c3a2d363d3a6a1a482e5499072a7eb9e3d47b9f727be1b4f903"
+    },
+    {
+      "game": "GLOB",
+      "action": 13,
+      "field": "expectation",
+      "inherited": "Look for the mark to leave the first piece and appear on the other one.",
+      "text": "Check whether the horizontal line of 3 green pixels moves from pixel (3, 62) to pixel (3, 50).",
+      "signature": "e45ee3a33074162be75746bb6afcd9aa7e9de008cab788e458d97a96584e3e11"
+    },
+    {
+      "game": "GLOB",
+      "action": 19,
+      "field": "expectation",
+      "inherited": "Compare the clicked shape and its matching shapes. Check whether the click affects one shape, the group, or another part of the board.",
+      "text": "34 same-sized shapes have 5 different colors. Compare the black shape at pixel (29, 18) with 33 same-sized shapes. Check whether the black shape at pixel (29, 18) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "signature": "61cac08f43df4ef3e428fe2edbdd69e6590a642c5186eb25f93ab3ec39f0cbac"
+    },
+    {
+      "game": "GLOB",
+      "action": 37,
+      "field": "expectation",
+      "inherited": "Compare the clicked shape and its matching shapes. Check whether the click affects one shape, the group, or another part of the board.",
+      "text": "34 same-sized shapes have 6 different colors. Compare the green shape at pixel (29, 18) with 33 same-sized shapes. Check whether the green shape at pixel (29, 18) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "signature": "31f2d8478c07b6071627835364c1223340dfcc29088315fe01885fea34500e03"
+    },
+    {
+      "game": "GLOB",
+      "action": 38,
+      "field": "expectation",
+      "inherited": "Compare the clicked shape and its matching shapes. Check whether the click affects one shape, the group, or another part of the board.",
+      "text": "Compare the black shape at pixel (32, 16) with 4 matching shapes. Check whether the black shape at pixel (32, 16) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "signature": "f5be8a65d0cf552e457597868dde40dd2101041d77a71798e124dd284e329587"
+    },
+    {
+      "game": "GLOB",
+      "action": 39,
+      "field": "expectation",
+      "inherited": "Compare the clicked shape and its matching shapes. Check whether the click affects one shape, the group, or another part of the board.",
+      "text": "34 same-sized shapes have 6 different colors. Compare the black shape at pixel (35, 18) with 33 same-sized shapes. Check whether the black shape at pixel (35, 18) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "signature": "c076cd60a796340aedb225d9aede82fb3788853f9ad95e9849fe1e0692bb1775"
+    },
+    {
+      "game": "GLOB",
+      "action": 60,
+      "field": "expectation",
+      "inherited": "Compare the clicked shape and its matching shapes. Check whether the click affects one shape, the group, or another part of the board.",
+      "text": "Compare the black shape at pixel (29, 11) with 4 matching shapes. Check whether the black shape at pixel (29, 11) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "signature": "6592f33815d4c3e39f26cb6005ba12c10f63f233eac4c6aa146366204c232365"
+    },
+    {
+      "game": "GLOB",
+      "action": 61,
+      "field": "expectation",
+      "inherited": "Compare the clicked shape and its matching shapes. Check whether the click affects one shape, the group, or another part of the board.",
+      "text": "34 same-sized shapes have 6 different colors. Compare the black shape at pixel (32, 13) with 33 same-sized shapes. Check whether the black shape at pixel (32, 13) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "signature": "b4516b3f689f786953a244d7ec985cf5dcc6d2c5bf374ebb19fae8255aafe63d"
+    },
+    {
+      "game": "GLOB",
+      "action": 70,
+      "field": "expectation",
+      "inherited": "Compare the clicked shape and its matching shapes. Check whether the click affects one shape, the group, or another part of the board.",
+      "text": "Compare the black shape at pixel (29, 25) with 4 matching shapes. Check whether the black shape at pixel (29, 25) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "signature": "0925a948ee755d04203fffaa7ec062461a2f58f18cae2516dec8e3a40fc3f471"
+    },
+    {
+      "game": "GLOB",
+      "action": 72,
+      "field": "expectation",
+      "inherited": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+      "text": "Check whether the black shape at pixel (32, 51) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "signature": "242d8fac75fec91945961d43ae6f713796328a5492258c458bbf4dc2db567d1e",
+      "replaces": "e7e66d6e8b56f15fd4b07f25e31c8d02a246b9bf21d726b8d8f69bb44bcc56ff"
+    },
+    {
+      "game": "GLOB",
+      "action": 73,
+      "field": "expectation",
+      "inherited": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+      "text": "Check whether the gray shape at pixel (32, 38) changes or a different region changes. Compare the animation with the settled board. Check whether the available commands change.",
+      "signature": "bac2ac380e95f6ad37a81cda4ce7f0e46fafd365df2ce5ece9b2dfb4cc4ee840",
+      "replaces": "6b789b7545ed8afd336917e59ea434b88c167b082da3ad8aef5cc9789bd17491"
+    },
+    {
+      "game": "GLOB",
+      "action": 74,
+      "field": "expectation",
+      "inherited": "Watch for a visible response, including one that appears briefly and disappears. Also check whether the available commands change.",
+      "text": "Check whether Space changes the board. Compare the animation with the final frame to identify temporary changes. Check whether the available commands change.",
+      "signature": "56f08101e0854c45bc0987b089310bcc12e87ab9903d6802a12d93b010d0d337"
+    },
+    {
+      "game": "GLOB",
+      "action": 75,
+      "field": "expectation",
+      "inherited": "Compare the clicked area with the rest of the board. Check for a local change, a change elsewhere, or a change in available commands.",
+      "text": "Check whether the dark gray shape at pixel (3, 45) changes or a different region changes. Compare the animation with the final frame to identify temporary changes. Check whether the available commands change.",
+      "signature": "22ec6b9cc7ac2bb9e14053187632a4cef911786906815cc4c34fac4808a98e19"
+    },
+    {
+      "game": "GLOB",
+      "action": 79,
+      "field": "expectation",
+      "inherited": "Compare the visible pieces and controls with their state after the preceding command.",
+      "text": "Compare the returned board with the post-click layout. Check whether Space moves a piece or the available commands change. Compare the animation with the settled board.",
+      "signature": "4152ef13b38b077d2a052f6419272cfe8df5311007e8110e76321774f6d11ff9"
+    },
+    {
+      "game": "GLOB",
+      "action": 19,
+      "field": "result",
+      "inherited": "At row 19, column 30, the clicked spot changed in the settled image. The 33 other same-sized shapes looked the same at their original positions. Elsewhere on the board, a patch of 55 connected pixels changed between row 41, column 3 and row 49, column 11. 6 other regions changed.",
+      "text": "The black shape at pixel (29, 18) became magenta. 33 same-sized shapes kept their appearance in the final frame. 55 connected pixels changed from pixel (3, 41) to pixel (11, 49). 6 other regions changed. The available commands remained unchanged.",
+      "signature": "c3c29b19ce5c374419e16165215623d1150069e2a56bd5a51ff5330b5b131a15"
+    },
+    {
+      "game": "GLOB",
+      "action": 31,
+      "field": "result",
+      "inherited": "2 shapes moved before the level changed, including one from column 29, row 18 to column 32, row 3. The exact winning condition remains open. The game recorded another completed level.",
+      "text": "Frame 32 showed 2 movements. The magenta shape moved from pixel (29, 18) to pixel (32, 3). The white shape moved from pixel (3, 41) to pixel (3, 53). SIC completed level 5. The winning condition remains unknown.",
+      "signature": "a4c01fc4bc0ca8a6ebdc55f243a5f79672fe3d8b9f6014b527101661ae523966"
+    },
+    {
+      "game": "GLOB",
+      "action": 37,
+      "field": "result",
+      "inherited": "At row 19, column 30, the clicked spot kept its appearance. The 33 other same-sized shapes looked the same at their original positions. Nothing else changed in the settled image.",
+      "text": "The green shape at pixel (29, 18) stayed unchanged in the final frame. 33 same-sized shapes kept their appearance in the final frame. The returned frame showed no visible change. The available commands remained unchanged.",
+      "signature": "e0a9ed33668f50fff1b62c89e81ff4fad525d97cf09f737de5af09f6e3cd8fe7"
+    },
+    {
+      "game": "GLOB",
+      "action": 38,
+      "field": "result",
+      "inherited": "At row 17, column 33, the clicked spot kept its appearance. The 4 other same-sized shapes looked the same at their original positions. Nothing else changed in the settled image.",
+      "text": "The black shape at pixel (32, 16) stayed unchanged in the final frame. 4 matching shapes kept their appearance in the final frame. The returned frame showed no visible change. The available commands remained unchanged.",
+      "signature": "bca3ae425a2af2f6238e32297f1197607184d303c5029fdfaf8419c360728232"
+    },
+    {
+      "game": "GLOB",
+      "action": 39,
+      "field": "result",
+      "inherited": "At row 19, column 36, the clicked spot changed in the settled image. The 33 other same-sized shapes looked the same at their original positions. Elsewhere on the board, a patch of 55 connected pixels changed between row 41, column 3 and row 49, column 11. 11 other regions changed.",
+      "text": "The black shape at pixel (35, 18) became magenta. 33 same-sized shapes kept their appearance in the final frame. 55 connected pixels changed from pixel (3, 41) to pixel (11, 49). 11 other regions changed. The available commands remained unchanged.",
+      "signature": "33d0bc3e819e3a4eb91759ae7dd2927638d26c735c68ee63ae431ac772545f4c"
+    },
+    {
+      "game": "GLOB",
+      "action": 59,
+      "field": "result",
+      "inherited": "A patch of 55 connected pixels changed between row 41, column 3 and row 49, column 11. 12 other regions changed.",
+      "text": "23 green pixels became gray in the selected green shape at pixel (7, 45). The largest region contained 55 connected pixels from pixel (3, 41) to pixel (11, 49). 12 other regions changed. All 3 available commands stayed unchanged. This return did not establish direct control of the observed changes.",
+      "signature": "575cc90b00ded56e0ba9f901a0c12f47abfe5d78ec30860384d2e5a43a16ac34"
+    },
+    {
+      "game": "GLOB",
+      "action": 60,
+      "field": "result",
+      "inherited": "At row 12, column 30, the clicked spot kept its appearance. The 4 other same-sized shapes looked the same at their original positions. Nothing else changed in the settled image.",
+      "text": "The black shape at pixel (29, 11) stayed unchanged in the final frame. 4 matching shapes kept their appearance in the final frame. The returned frame showed no visible change. The available commands remained unchanged.",
+      "signature": "bd77b966a75d8a2ee1283846fcdd84530d17f8b3da97b060048c584f866105f4"
+    },
+    {
+      "game": "GLOB",
+      "action": 61,
+      "field": "result",
+      "inherited": "At row 14, column 33, the clicked spot changed in the settled image. The 33 other same-sized shapes looked the same at their original positions. Elsewhere on the board, a patch of 55 connected pixels changed between row 41, column 3 and row 49, column 11. 11 other regions changed.",
+      "text": "The black shape at pixel (32, 13) became magenta. 33 same-sized shapes kept their appearance in the final frame. 55 connected pixels changed from pixel (3, 41) to pixel (11, 49). 11 other regions changed. The available commands remained unchanged.",
+      "signature": "1baf8573edaa4aae3085da6282e5dd9b3ec94e25dfa89b9dac6a20d831d7a1f6"
+    },
+    {
+      "game": "GLOB",
+      "action": 69,
+      "field": "result",
+      "inherited": "A patch of 55 connected pixels changed between row 41, column 3 and row 49, column 11. 12 other regions changed.",
+      "text": "Pixel (3, 45) changed from white to dark gray. Pixel (3, 45) became orange temporarily in frame 62 and frame 70. The final frame showed dark gray at pixel (3, 45). The largest region contained 55 connected pixels from pixel (3, 41) to pixel (11, 49). 12 other regions changed. All 3 available commands stayed unchanged.",
+      "signature": "813c3ba6a4c6e8fbc84f81b1f473804743f22d43ee5b71f645d392cba3ebf550"
+    },
+    {
+      "game": "GLOB",
+      "action": 70,
+      "field": "result",
+      "inherited": "At row 26, column 30, the clicked spot kept its appearance. The 4 other same-sized shapes looked the same at their original positions. Nothing else changed in the settled image.",
+      "text": "The black shape at pixel (29, 25) stayed unchanged in the final frame. 4 matching shapes kept their appearance in the final frame. The returned frame showed no visible change. The available commands remained unchanged.",
+      "signature": "61691e0efedab335e9633c3fca33d0bc51b42abea6d6b5cbc948d9ad3f0d2338"
+    },
+    {
+      "game": "GLOB",
+      "action": 74,
+      "field": "result",
+      "inherited": "A patch of 55 connected pixels changed between row 41, column 3 and row 49, column 11. 12 other regions changed.",
+      "text": "Pixel (3, 45) changed from white to dark gray. Pixel (3, 45) became orange temporarily in frame 62 and frame 70. The final frame showed dark gray at pixel (3, 45). The largest region contained 55 connected pixels from pixel (3, 41) to pixel (11, 49). 12 other regions changed. All 3 available commands stayed unchanged.",
+      "signature": "b697801c2f15793c0b18c7ac958e7a80abd9b16752e2f5f03c804d0c62b287d6"
+    },
+    {
+      "game": "GLOB",
+      "action": 75,
+      "field": "result",
+      "inherited": "The settled image and the available commands stayed the same.",
+      "text": "Click at pixel (3, 45) left the settled board unchanged. The returned frame showed no visible change. All 3 available commands stayed unchanged.",
+      "signature": "0ff1514a5193e0a107cb8ec08eab19271ee6464bf44919a44fd89203132c3bb8"
+    },
+    {
+      "game": "GLOB",
+      "action": 79,
+      "field": "result",
+      "inherited": "2 shapes moved before the level changed, including one from column 23, row 6 to column 29, row 18. The exact winning condition remains open. The game recorded another completed level.",
+      "text": "Frame 56 showed 2 movements. The magenta shape moved from pixel (23, 6) to pixel (29, 18). The white shape moved from pixel (3, 41) to pixel (53, 53). SIC completed level 6. The winning condition remains unknown.",
+      "signature": "c464d1f2586b85e2607997a40944e8710a1feb51e9f31a0c949ca54726c2be8d"
+    },
+    {
+      "game": "RSWP",
+      "action": 61,
+      "field": "reason",
+      "inherited": "Reserve one purple piece for panel 1. SIC counted 2 in the cyan room. The plan has panel 1 turn purple material into orange material in the cyan room.",
+      "text": "The click at pixel (41, 13) selects the purple material on panel 1 to prepare the next turn. The cyan room contains 2 purple pieces. Panel 1 would convert 1 purple piece into 1 orange piece at the station of the cyan room.",
+      "signature": "c577e45e6cacc20cb84937b7be1f9455fd6fe2c10edb936a33f2d5040a97e1e1"
+    },
+    {
+      "game": "RSWP",
+      "action": 62,
+      "field": "reason",
+      "inherited": "The plan has panel 1 turn purple material into orange material in the cyan room.",
+      "text": "The click at pixel (46, 18) selects the operation on panel 1 to prepare the next turn. The cyan room contains 2 purple pieces. Panel 1 would convert 1 purple piece into 1 orange piece at the station of the cyan room.",
+      "signature": "f9d91fe8c74436f4d54392139d18909151c5e284fb74aeee83e4b23bdf41eb65"
+    },
+    {
+      "game": "RSWP",
+      "action": 63,
+      "field": "reason",
+      "inherited": "Reserve one orange piece for panel 2. SIC counted 2 in the yellow room. The plan has panel 2 turn orange material into brown material in the yellow room.",
+      "text": "The click at pixel (41, 36) selects the orange material on panel 2 to prepare the next turn. The yellow room contains 2 orange pieces. Panel 2 would convert 1 orange piece into 1 brown piece at the station of the yellow room.",
+      "signature": "513d950bf24f8a3979439f6bd779088e6207706c419a2f8d47b6c7eceff0a331"
+    },
+    {
+      "game": "RSWP",
+      "action": 64,
+      "field": "reason",
+      "inherited": "The plan has panel 2 turn orange material into brown material in the yellow room.",
+      "text": "The click at pixel (46, 36) selects the operation on panel 2 to prepare the next turn. The yellow room contains 2 orange pieces. Panel 2 would convert 1 orange piece into 1 brown piece at the station of the yellow room.",
+      "signature": "30cbdc2de6ae26f6a70e8a05ba8f1f048ed6dfb2e27bcd58b6aaad76b6d7a6d6"
+    },
+    {
+      "game": "RSWP",
+      "action": 65,
+      "field": "reason",
+      "inherited": "Reserve one brown piece for panel 3. SIC counted 2 in the magenta room. The plan has panel 3 use the ready receiver in the magenta room for brown material.",
+      "text": "The click at pixel (41, 59) selects the brown material on panel 3 to prepare the next turn. The magenta room contains 2 brown pieces. Panel 3 would use the ready receiver at pixel (29, 50) in the magenta room to consume 1 brown piece.",
+      "signature": "cbe4dd25c41dcc782c9a79fa5f2bbc08ec98edb3a932e7d0e0a1127396e9c414"
+    },
+    {
+      "game": "RSWP",
+      "action": 66,
+      "field": "reason",
+      "inherited": "The plan has panel 3 use the ready receiver in the magenta room for brown material. The receiver at row 50, column 29 has its ready appearance.",
+      "text": "The click at pixel (46, 49) selects the receiver on panel 3 to prepare the next turn. The magenta room contains 2 brown pieces. Panel 3 would use the ready receiver at pixel (29, 50) in the magenta room to consume 1 brown piece.",
+      "signature": "0d8f79904e40eb828798b913bab75643e198cc947f4450bd3860aca9d4b8c553"
+    },
+    {
+      "game": "RSWP",
+      "action": 67,
+      "field": "reason",
+      "inherited": "SIC found a schedule that uses all the remaining material in 10 turns, starting with this assignment. The search gave extra weight to reducing the work that would remain. The plan has panel 1 turn purple material into orange material in the cyan room. The plan has panel 2 turn orange material into brown material in the yellow room. The plan has panel 3 use the ready receiver in the magenta room for brown material. Run these jobs together and compare the stock afterward.",
+      "text": "The selected schedule would clear the remaining stock in 10 turns. The search favored a reduction of the remaining work. Space begins the next turn. Panel 1 would convert 1 purple piece into 1 orange piece at the station of the cyan room. Panel 2 would convert 1 orange piece into 1 brown piece at the station of the yellow room. Panel 3 would use the ready receiver at pixel (29, 50) in the magenta room to consume 1 brown piece.",
+      "signature": "f438c3d666c0101dd89f70e304a2d3d6b6697d78d8792d73d6f375515f3b9dec"
+    },
+    {
+      "game": "RSWP",
+      "action": 68,
+      "field": "reason",
+      "inherited": "Reserve one orange piece for panel 1. SIC counted 2 in the cyan room. The plan gives panel 1 the transfer of orange material from the cyan room to the yellow room.",
+      "text": "The click at pixel (41, 18) selects the orange material on panel 1 to prepare the next turn. The cyan room contains 2 orange pieces. Panel 1 would move 1 orange piece from the cyan room to the yellow room.",
+      "signature": "9112323f8d1908b11a89c589f7c44b222fdae65c1aac5b7a26c3008c507148f3"
+    },
+    {
+      "game": "RSWP",
+      "action": 109,
+      "field": "reason",
+      "inherited": "The plan has panel 3 use the ready receiver in the yellow room for brown material. The receiver at row 32, column 29 has its ready appearance.",
+      "text": "The click at pixel (46, 49) selects the receiver on panel 3 to prepare the next turn. The yellow room contains 1 brown piece. Panel 3 would use the ready receiver at pixel (29, 32) in the yellow room to consume 1 brown piece.",
+      "signature": "97ccfced567139a539a6278d7361371214c01ce6c017dc13c3cc436876432466"
+    },
+    {
+      "game": "RSWP",
+      "action": 110,
+      "field": "reason",
+      "inherited": "SIC found a schedule that uses all the remaining material in 1 turn, starting with this assignment. The search examined schedules with the lowest estimated total number of turns first. The plan has panel 1 use the ready receiver in the magenta room for brown material. The plan has panel 2 use the ready receiver in the cyan room for brown material. The plan has panel 3 use the ready receiver in the yellow room for brown material. Run these jobs together and compare the stock afterward.",
+      "text": "The selected schedule would clear the remaining stock in 1 turn. The search favored the lowest estimated number of turns. Space begins the next turn. Panel 1 would use the ready receiver at pixel (29, 50) in the magenta room to consume 1 brown piece. Panel 2 would use the ready receiver at pixel (29, 17) in the cyan room to consume 1 brown piece. Panel 3 would use the ready receiver at pixel (29, 32) in the yellow room to consume 1 brown piece.",
+      "signature": "350c8ebc78a28a460ec0bffadbd3c55a9a2c34b87e6e7a14ff40d5942bcf7a1d"
+    },
+    {
+      "game": "RSWP",
+      "action": 61,
+      "field": "expectation",
+      "inherited": "Check that this setting changes to the planned job while the existing stock stays in place.",
+      "text": "Check whether panel 1 selects the purple material at pixel (41, 13) while the stock remains unchanged.",
+      "signature": "57714fa329dd1763fcfd89f0b8bf42c5c66b71c239e3f1199dc465727031e515"
+    },
+    {
+      "game": "RSWP",
+      "action": 62,
+      "field": "expectation",
+      "inherited": "Check that this setting changes to the planned job while the existing stock stays in place.",
+      "text": "Check whether panel 1 selects the operation at pixel (46, 18) while the stock remains unchanged.",
+      "signature": "97f5c8ca2b18d6841ea17f619a8b36e3420c5f1aae01b835d8f279a81ca1e9a4"
+    },
+    {
+      "game": "RSWP",
+      "action": 63,
+      "field": "expectation",
+      "inherited": "Check that this setting changes to the planned job while the existing stock stays in place.",
+      "text": "Check whether panel 2 selects the orange material at pixel (41, 36) while the stock remains unchanged.",
+      "signature": "bddb1e499fc9075abb70f17fbb12fa5ee4b455c2fc9a00257c806a978a56f2d5"
+    },
+    {
+      "game": "RSWP",
+      "action": 64,
+      "field": "expectation",
+      "inherited": "Check that this setting changes to the planned job while the existing stock stays in place.",
+      "text": "Check whether panel 2 selects the operation at pixel (46, 36) while the stock remains unchanged.",
+      "signature": "806c674cb9df56a950f342fa65923104a6b847cefb3f9344d17bfd2673066779"
+    },
+    {
+      "game": "RSWP",
+      "action": 65,
+      "field": "expectation",
+      "inherited": "Check that this setting changes to the planned job while the existing stock stays in place.",
+      "text": "Check whether panel 3 selects the brown material at pixel (41, 59) while the stock remains unchanged.",
+      "signature": "613daec30fd83f413e1cfa27fec17410ecefaa3deb1f19e19d9d34680ee28936"
+    },
+    {
+      "game": "RSWP",
+      "action": 66,
+      "field": "expectation",
+      "inherited": "Check that this setting changes to the planned job while the existing stock stays in place.",
+      "text": "Check whether panel 3 selects the receiver at pixel (46, 49) while the stock remains unchanged.",
+      "signature": "44524b86d5665fc39666aca03833cbb047b061748de1b230dfbb3a1c7e7b4d20"
+    },
+    {
+      "game": "RSWP",
+      "action": 68,
+      "field": "expectation",
+      "inherited": "Check that this setting changes to the planned job while the existing stock stays in place.",
+      "text": "Check whether panel 1 selects the orange material at pixel (41, 18) while the stock remains unchanged.",
+      "signature": "85fb11a38888d47b625e52856b72110e5cb3fa0094cf9e602ca8a21a1cdb8123"
+    },
+    {
+      "game": "RSWP",
+      "action": 109,
+      "field": "expectation",
+      "inherited": "Check that this setting changes to the planned job while the existing stock stays in place.",
+      "text": "Check whether panel 3 selects the receiver at pixel (46, 49) while the stock remains unchanged.",
+      "signature": "811d88d864e4bc9b5bd702460d420b4e798d34454b42a1b137a86c77a2ababe3"
+    },
+    {
+      "game": "RSWP",
+      "action": 110,
+      "field": "expectation",
+      "inherited": "Panel 1 should show the magenta room. Panel 2 should show the cyan room. Panel 3 should show the yellow room. The cyan room should contain no pieces of material. Its receiver should be cooling. The yellow room should contain no pieces of material. Its receiver should be cooling. The magenta room should contain no pieces of material. Its receiver should be cooling.",
+      "text": "Panel 1 should show the magenta room. Panel 2 should show the cyan room. Panel 3 should show the yellow room. The cyan room should be empty and its receiver should be cooling. The yellow room should be empty and its receiver should be cooling. The magenta room should be empty and its receiver should be cooling.",
+      "signature": "2bf1b9fd948a2376004df055e5ba5e0a7c02472671b893d92d83edb0e4c525d3"
+    },
+    {
+      "game": "RSWP",
+      "action": 61,
+      "field": "result",
+      "inherited": "Panel 1 selects purple material at row 13, column 41. 2 purple pieces remain in the cyan room before the turn runs.",
+      "text": "Panel 1 selected the purple material at pixel (41, 13). The stock remained unchanged. The cyan room contained 2 purple pieces and 1 orange piece.",
+      "signature": "77675d4a5b212a1116c10a110332cda6fee36d259c2a66920855ab86152ab5ad"
+    },
+    {
+      "game": "RSWP",
+      "action": 63,
+      "field": "result",
+      "inherited": "Panel 2 selects orange material at row 36, column 41. 2 orange pieces remain in the yellow room before the turn runs.",
+      "text": "Panel 2 selected the orange material at pixel (41, 36). The stock remained unchanged. The yellow room contained 2 orange pieces and 1 brown piece.",
+      "signature": "9609a318c46aa31443ff05878fbbc64395760ee4c804df467478761ddbffd165"
+    },
+    {
+      "game": "RSWP",
+      "action": 65,
+      "field": "result",
+      "inherited": "Panel 3 selects brown material at row 59, column 41. 2 brown pieces remain in the magenta room before the turn runs.",
+      "text": "Panel 3 selected the brown material at pixel (41, 59). The stock remained unchanged. The magenta room contained 1 orange piece and 2 brown pieces.",
+      "signature": "3dd34a3025a173ad38b00a7c19ac1e8dfc685256fe8107990d115dd9083e43d7"
+    },
+    {
+      "game": "RSWP",
+      "action": 67,
+      "field": "result",
+      "inherited": "Panel 1 shows the cyan room. Panel 2 shows the yellow room. Panel 3 shows the magenta room. The cyan room contains 1 purple piece and 2 orange pieces. Its receiver is ready. The yellow room contains 1 orange piece and 2 brown pieces. The magenta room contains 1 orange piece and 1 brown piece. Its receiver is cooling.",
+      "text": "Panel 1 showed the cyan room. Panel 2 showed the yellow room. Panel 3 showed the magenta room. The cyan room contained 1 purple piece and 2 orange pieces and its receiver showed its initial pattern. The yellow room contained 1 orange piece and 2 brown pieces and its receiver showed its initial pattern. The magenta room contained 1 orange piece and 1 brown piece and its receiver showed a changed pattern.",
+      "signature": "c7a2ef1065ddc7b6d9b689fdbc6ca6afd97f60216ad2577760e4b3aa41dfeb3f"
+    },
+    {
+      "game": "RSWP",
+      "action": 68,
+      "field": "result",
+      "inherited": "Panel 1 selects orange material at row 18, column 41. 2 orange pieces remain in the cyan room before the turn runs.",
+      "text": "Panel 1 selected the orange material at pixel (41, 18). The stock remained unchanged. The cyan room contained 1 purple piece and 2 orange pieces.",
+      "signature": "f0ede96d3040f84e11c9d70496c9f425be54ff90d5ba94061c090ac5669764ef"
+    },
+    {
+      "game": "RSWP",
+      "action": 110,
+      "field": "result",
+      "inherited": "The rooms were empty by frame 2. Frame 18 shows the predicted stock and panel assignments. 3 receivers differ from the initial pattern. The receivers flashed together in frame 18 and frame 20 and stayed darker from frame 21 through frame 28. The game recorded another completed level.",
+      "text": "All 3 rooms were empty by frame 2. Frame 18 shows the planned assignments of the panels. All 3 receivers flashed together in frame 18 and frame 20. The receivers stayed dark from frame 21 through frame 28. The game recorded the completion of level 6.",
+      "signature": "a859277e417d3286f7e11e6589b09c61666dc75decdf03f4950a3d1a8cab79ad"
+    },
+    {
+      "game": "REWI",
+      "action": 3,
+      "field": "reason",
+      "inherited": "The area beginning at row 21, column 30 is the only one of 1749 positions that matches the 8 × 8 sample pixel for pixel. Selecting it tests whether an exact match is the level condition. The 2 earlier views searched for this sample yielded zero exact matches.",
+      "text": "1 of 1749 windows matches the reference sample of 8 horizontal pixels and 8 vertical pixels. The upper left corner of the match is at pixel (30, 21). The click at pixel (34, 25) tests the exact match against the condition of the level. 2 searched views did not contain an exact match.",
+      "signature": "8ac3027d6a147875677ef80de6b69736c2c6db25fcc8128f62a4cf36d02acfe9"
+    },
+    {
+      "game": "REWI",
+      "action": 31,
+      "field": "reason",
+      "inherited": "The area beginning at row 6, column 8 is the only one of 1749 positions that matches the 8 × 8 sample pixel for pixel. Selecting it tests whether an exact match is the level condition. The 4 earlier views searched for this sample yielded zero exact matches.",
+      "text": "1 of 1749 windows matches the reference sample of 8 horizontal pixels and 8 vertical pixels. The upper left corner of the match is at pixel (8, 6). The click at pixel (12, 10) tests the exact match against the condition of the level. 4 searched views did not contain an exact match.",
+      "signature": "01413137c9924e49216feefcfa12a560bc2e7d7f1e92332a8408a3d22c7dc4c8"
+    },
+    {
+      "game": "REWI",
+      "action": 3,
+      "field": "expectation",
+      "inherited": "If the game accepts this match, the level counter should advance.",
+      "text": "Check whether the level counter advances after the click at pixel (34, 25).",
+      "signature": "e8c96ecad37b5c5bbae43758347df3653260b106dbf0426347b1de25d932c45b"
+    },
+    {
+      "game": "REWI",
+      "action": 31,
+      "field": "expectation",
+      "inherited": "If the game accepts this match, the level counter should advance.",
+      "text": "Check whether the level counter advances after the click at pixel (12, 10).",
+      "signature": "d28025d47bc298cd992ab0017bdc7261d9e6054e8bee60403026f4f6179aaff1"
+    },
+    {
+      "game": "REWI",
+      "action": 1,
+      "field": "result",
+      "inherited": "The larger view changed and the framed sample stayed in place. None of the 1749 positions in the new view matches the sample pixel for pixel.",
+      "text": "The larger view changed while the reference sample remained unchanged. 0 of 1749 windows match the reference sample.",
+      "signature": "621f774a678d0d76f5636ef55602284a6fe8a220e8c4b4dea7479f504aa9caa5"
+    },
+    {
+      "game": "REWI",
+      "action": 2,
+      "field": "result",
+      "inherited": "The larger view changed and the framed sample stayed in place. Of 1749 positions checked, only the area starting at row 21, column 30 matches the sample pixel for pixel.",
+      "text": "The larger view changed while the reference sample remained unchanged. 1 of 1749 windows matches the reference sample. The unique match begins at pixel (30, 21).",
+      "signature": "afb70a28f078d0e41685b433f2f1c4fb5baaf94914d24ac19e377ee18af2c3f5"
+    },
+    {
+      "game": "REWI",
+      "action": 3,
+      "field": "result",
+      "inherited": "The board at submission shows the framed sample and the same pixel pattern at the clicked position. The game accepted the selection. The game recorded another completed level.",
+      "text": "The window with the upper left corner at pixel (30, 21) matched the reference sample before the click at pixel (34, 25). The number of completed levels increased from 0 to 1.",
+      "signature": "6d8ca5f5f36b3c32582e0b653e02c68c34643336f903ee8e3a6b796126726e2a"
+    },
+    {
+      "game": "REWI",
+      "action": 27,
+      "field": "result",
+      "inherited": "The larger view changed and the framed sample stayed in place. None of the 1749 positions in the new view matches the sample pixel for pixel.",
+      "text": "The larger view changed while the reference sample remained unchanged. 0 of 1749 windows match the reference sample.",
+      "signature": "e8b50f0f5ddaaf5e825ad90975c8651a85cfe31a9fc2dec948c364bdde35ea02"
+    },
+    {
+      "game": "REWI",
+      "action": 28,
+      "field": "result",
+      "inherited": "The larger view changed and the framed sample stayed in place. None of the 1749 positions in the new view matches the sample pixel for pixel.",
+      "text": "The larger view changed while the reference sample remained unchanged. 0 of 1749 windows match the reference sample.",
+      "signature": "abbba5e48a29f113d68ab2142a5facb8faf9ef632046ed777cfd5c918bfddcbf"
+    },
+    {
+      "game": "REWI",
+      "action": 29,
+      "field": "result",
+      "inherited": "The larger view changed and the framed sample stayed in place. None of the 1749 positions in the new view matches the sample pixel for pixel.",
+      "text": "The larger view changed while the reference sample remained unchanged. 0 of 1749 windows match the reference sample.",
+      "signature": "87eed37e8a5a8d066055e1d61973789ce014c070b744922e18710b36d67e89ef"
+    },
+    {
+      "game": "REWI",
+      "action": 30,
+      "field": "result",
+      "inherited": "The larger view changed and the framed sample stayed in place. Of 1749 positions checked, only the area starting at row 6, column 8 matches the sample pixel for pixel.",
+      "text": "The larger view changed while the reference sample remained unchanged. 1 of 1749 windows matches the reference sample. The unique match begins at pixel (8, 6).",
+      "signature": "c1444f2976fc05020209b31f7b4884abb5c3646c710d1361b0c43182a3465fbf"
+    },
+    {
+      "game": "REWI",
+      "action": 31,
+      "field": "result",
+      "inherited": "The board at submission shows the framed sample and the same pixel pattern at the clicked position. The game accepted the selection. The game recorded another completed level.",
+      "text": "The window with the upper left corner at pixel (8, 6) matched the reference sample before the click at pixel (12, 10). The number of completed levels increased from 5 to 6.",
+      "signature": "c2cfcca162a13bae2c20c2d40636027d428b0558cec21fdbddc1b86929858e43"
+    },
+    {
+      "game": "LS20",
+      "action": 8,
+      "field": "reason",
+      "inherited": "The surface at row 31, column 20 differs from the floor used so far. Entering it tests whether it changes the moving motif.",
+      "text": "The surface at pixel (20, 31) differs from the observed floor. The contact may change the displayed motif.",
+      "signature": "f63dcd4ef780dfc21754b34a93ae7c0d76200dab1a92162290036c26073c1b78"
+    },
+    {
+      "game": "LS20",
+      "action": 295,
+      "field": "reason",
+      "inherited": "The landing beyond the strip at row 21, column 40 is still unmapped. Enter the strip to find it and continue looking for the matching exit. The gauge shows 13 moves available.",
+      "text": "The landing of the transfer remains unknown. SIC enters the band at pixel (40, 21) to find the exit. The gauge shows 13 remaining moves.",
+      "signature": "b0bcaec357da3afcf6741d83a60319467adeea0d583b98a8f7c526a79457d5bd"
+    },
+    {
+      "game": "LS20",
+      "action": 345,
+      "field": "reason",
+      "inherited": "The display is green and the exit needs red. The route heads to the color station to change the display. The route to row 41, column 10 takes 1 move. The gauge shows 16 moves available. The plan projects 15 moves left on arrival.",
+      "text": "The exit at pixel (30, 51) requires the red motif. Down should bring the piece to the station at pixel (10, 41) to recolor the green motif. The route requires 1 move, and the gauge shows 16 remaining moves. The route should leave 15 available moves.",
+      "signature": "fc3aeb7b1dfead3c2d7aa357e0867bc25f13c32c27d95c6af2603cd8e9643aa0"
+    },
+    {
+      "game": "LS20",
+      "action": 346,
+      "field": "reason",
+      "inherited": "The exit needs a different orientation. If the station repeats the observed turn, 2 contacts would align the motif. The route to row 36, column 55 takes 20 moves. The gauge shows 15 moves available. The route includes the refill at row 51, column 55. The plan projects 16 moves left on arrival.",
+      "text": "The color of the motif matches the color of the exit at pixel (30, 51), but the motif needs a rotation. 2 contacts would align the red motif if the station repeats the observed turn. SIC uses Up to approach the predicted position of the moving station at pixel (55, 36). The route requires 20 moves, but the gauge shows 15 remaining moves. The route includes the refill at pixel (55, 51). The route should leave 16 available moves.",
+      "signature": "24e6c962945671c7ab6a8c86ce908d848cf4d65e108684d6626dd989f510e583"
+    },
+    {
+      "game": "LS20",
+      "action": 392,
+      "field": "reason",
+      "inherited": "The displayed motif matches the remembered exit. The route uses the cells learned earlier to return to it. The route to row 51, column 30 takes 2 moves. The gauge shows 10 moves available. The plan projects 8 moves left on arrival.",
+      "text": "The red motif matches the exit at pixel (30, 51). SIC uses Down to approach the exit. The route requires 2 moves, and the gauge shows 10 remaining moves. The route should leave 8 available moves.",
+      "signature": "c1fec98a59fe02a6fa63fa2767a615fbc9f51b09ebc1c8730fb17da67dd1a647"
+    },
+    {
+      "game": "LS20",
+      "action": 393,
+      "field": "reason",
+      "inherited": "The displayed motif matches the remembered exit. The route uses the cells learned earlier to return to it. The route to row 51, column 30 takes 1 move. The gauge shows 9 moves available. The plan projects 8 moves left on arrival.",
+      "text": "The red motif matches the exit at pixel (30, 51). Down should bring the piece to the exit. The route requires 1 move, and the gauge shows 9 remaining moves. The route should leave 8 available moves.",
+      "signature": "788aa25dba511137e5da4623963c3d0c54ad663ff475bcb734d11df2ab134d16"
+    },
+    {
+      "game": "LS20",
+      "action": 8,
+      "field": "expectation",
+      "inherited": "Check the piece at row 31, column 20. Compare its motif and check whether contact changes access.",
+      "text": "Check whether the piece reaches pixel (20, 31). Compare both motifs after the contact. Check whether the access changes.",
+      "signature": "285c2c4aeaa6fed68c28e86c0dc3358630b4e87294d53289e35b12d7a2c9150f"
+    },
+    {
+      "game": "LS20",
+      "action": 295,
+      "field": "expectation",
+      "inherited": "Check where the piece reappears, which tiles become visible and whether the display changes.",
+      "text": "Measure the landing. Verify the new tiles. Check whether the displayed motif changes.",
+      "signature": "5ba1dff5d518c21ff919ab8112c4fd944b217ea6cde406e45dc953f06aa98a45"
+    },
+    {
+      "game": "LS20",
+      "action": 345,
+      "field": "expectation",
+      "inherited": "Check the piece at row 41, column 10. Compare the displayed color and outline after contact.",
+      "text": "Check whether the piece reaches pixel (10, 41). Check whether the color changes to red while the outline stays unchanged. Verify the map and the remaining reserve.",
+      "signature": "2b31fb371e04f5e3bcc81e5d1ad245c3361e7ffa86171b136567341fce202dc2"
+    },
+    {
+      "game": "LS20",
+      "action": 346,
+      "field": "expectation",
+      "inherited": "Check the piece at row 36, column 10. Check the map and the movement reserve after the step.",
+      "text": "Check whether the piece reaches pixel (10, 36). Check whether the red motif stays unchanged. Verify the map and the remaining reserve.",
+      "signature": "ab380e29c4f9a0d93e6fc58bdd75a06e1506f32345e553e1f8d2c63d7ae90276"
+    },
+    {
+      "game": "LS20",
+      "action": 347,
+      "field": "expectation",
+      "inherited": "Check the piece at row 31, column 10. Check the map and the movement reserve after the step.",
+      "text": "Check whether the piece reaches pixel (10, 31). Check whether the red motif stays unchanged. Verify the map and the remaining reserve.",
+      "signature": "43b62787ca59c1325d5c5bd977b49cdd3712844833950943c54a23586ed7825d"
+    },
+    {
+      "game": "LS20",
+      "action": 392,
+      "field": "expectation",
+      "inherited": "Check the piece at row 46, column 30. Check the map and the movement reserve after the step.",
+      "text": "Check whether the piece reaches pixel (30, 46). Check whether the red motif stays unchanged. Verify the map and the remaining reserve.",
+      "signature": "2b231795913f8230beb2ff536821a89b533ea8ec1e571f2194b5aa5eadd17b9a"
+    },
+    {
+      "game": "LS20",
+      "action": 393,
+      "field": "expectation",
+      "inherited": "Check the piece at row 51, column 30. Check the map and the movement reserve after the step.",
+      "text": "Check whether the piece reaches pixel (30, 51). Check whether the red motif stays unchanged. Verify the map and the remaining reserve. Check whether SIC completes the level.",
+      "signature": "3ca24110ecbd4a83d6d6ed492e526971cbc71d84ba1a3f67e5fc6893c685c580"
+    },
+    {
+      "game": "LS20",
+      "action": 8,
+      "field": "result",
+      "inherited": "The tracked piece reached row 31, column 20. The moving piece kept its appearance. The motif at row 58, column 6 rotated by a quarter turn. The other motif stayed the same.",
+      "text": "The piece moved from pixel (25, 31) to pixel (20, 31). The piece kept its appearance. The motif at pixel (6, 58) rotated by a quarter turn. The other motif stayed unchanged.",
+      "signature": "a4a88157f611a213196e5b58ce44a4c62db469b7f9c0e6f467ec6baec7f2ac67"
+    },
+    {
+      "game": "LS20",
+      "action": 345,
+      "field": "result",
+      "inherited": "The piece reached row 41, column 10. The display color changed from green to red. The color now matches the remembered exit. The gauge showed 15 moves available after the command.",
+      "text": "The piece reached pixel (10, 41). The color changed from green to red while the outline stayed unchanged. The new color matched the color of the exit. The reserve changed from 16 moves to 15 moves.",
+      "signature": "74d6c91db7119e9f594843a56428651e9d316097dc3eb258323a6c8c465c449e"
+    },
+    {
+      "game": "LS20",
+      "action": 346,
+      "field": "result",
+      "inherited": "The piece reached row 36, column 10. The displayed motif stayed the same. The gauge showed 14 moves available after the command.",
+      "text": "The piece reached pixel (10, 36). The red motif stayed unchanged. The reserve changed from 15 moves to 14 moves.",
+      "signature": "9fbebde4aa45a1b40daae5e0e56103607ccbf0d54153201846d0478ea1dace55"
+    },
+    {
+      "game": "LS20",
+      "action": 347,
+      "field": "result",
+      "inherited": "The piece reached row 31, column 10. The displayed motif stayed the same. The gauge showed 13 moves available after the command.",
+      "text": "The piece reached pixel (10, 31). The red motif stayed unchanged. The reserve changed from 14 moves to 13 moves.",
+      "signature": "4d8fbc5c6e52ed431bb037e5c1e45fc87bc1c5799f0e0772cebe38d4c776e69d"
+    },
+    {
+      "game": "LS20",
+      "action": 392,
+      "field": "result",
+      "inherited": "The piece reached row 46, column 30. The displayed motif stayed the same. The gauge showed 9 moves available after the command.",
+      "text": "The piece reached pixel (30, 46). The red motif stayed unchanged. The motif matched the exit. The reserve changed from 10 moves to 9 moves.",
+      "signature": "88652efc3f9fefef646de5eae0bfaa1f72ccdf3b78ae9041545fc41d4d41966d"
+    },
+    {
+      "game": "LS20",
+      "action": 393,
+      "field": "result",
+      "inherited": "The winning animation shows the piece at the exit found on the partial map, with the matching motif on the display. The game recorded another completed level.",
+      "text": "Frame 1 showed that the piece reached pixel (30, 51). The red motif stayed unchanged. The motif matched the exit. The reserve changed from 9 moves to 8 moves. SIC completed level 7.",
+      "signature": "c6e630261748f2f9daa1df2e6bb9eb137945960cab55a2afb3300e383ff9ade5"
+    },
+    {
+      "game": "SS06",
+      "action": 103,
+      "field": "reason",
+      "inherited": "The later reflection needs the orange piece aligned at row 9, column 4. This move follows the approach to that square.",
+      "text": "The planned transfer requires the orange piece at row 9, column 4. Up should move the orange piece from row 10, column 4 to row 9, column 4. Space may project the orange piece to row 8, column 5.",
+      "signature": "d054f7a44d64eb4bd9fcf8c333d6ad53b54deb9ea6c9e1d279c79a8ad54b52da"
+    },
+    {
+      "game": "SS06",
+      "action": 104,
+      "field": "reason",
+      "inherited": "The planned route needs the red piece to act next. The next command is Space, from row 6, column 4. The planned route uses this piece for 1 command before control changes again.",
+      "text": "The orange piece has the selection mark, but the plan needs the red piece at row 6, column 4. Select the red piece before Space. The plan requires 1 command before the next switch.",
+      "signature": "d40f7d11d77738c76b2da3f2496e36376e4d8edd1949e25918aa9d2c03550869"
+    },
+    {
+      "game": "SS06",
+      "action": 105,
+      "field": "reason",
+      "inherited": "The measured reflection predicts a landing at row 8, column 5 from the current arrangement.",
+      "text": "The visible outline at row 8, column 5 matches the projected landing. Space produced a transfer in an earlier test. Space should move the orange piece from row 9, column 4 to row 8, column 5 while the red piece stays at row 6, column 4.",
+      "signature": "3d0720e507e803ae24be28b9a294762ec37f0c59b6633940c32eb4385973f9e5"
+    },
+    {
+      "game": "SS06",
+      "action": 405,
+      "field": "reason",
+      "inherited": "The movement measured earlier predicts a landing on the marked destination at row 16, column 14.",
+      "text": "The return of action 404 supported the prediction. The red piece can reach the marked destination at row 16, column 14 from row 16, column 13 with Right.",
+      "signature": "fb0d00ef61661eef0ac1b3553f781aa60c93a11d9da4c218c750043e9b3a73fd"
+    },
+    {
+      "game": "SS06",
+      "action": 103,
+      "field": "expectation",
+      "inherited": "Check the orange piece at row 9, column 4.",
+      "text": "Check whether the red piece stays at row 6, column 4. Check whether the orange piece moves from row 10, column 4 to row 9, column 4. Check whether 1 reflector moves from row 9, column 4 to row 8, column 4.",
+      "signature": "39904f23f43174c78474994ddb25e2ffc1062f0d23e65adf6186c5c5db69eb39"
+    },
+    {
+      "game": "SS06",
+      "action": 104,
+      "field": "expectation",
+      "inherited": "Look for the selection mark on the red piece while the pieces stay where they are.",
+      "text": "Check whether the selection mark moves from the orange piece to the red piece at row 6, column 4 while both pieces stay in place.",
+      "signature": "f0a9d3b1aed34146b9959324f22390eb35e562a305b1e7e4f20579f99cee7bb4"
+    },
+    {
+      "game": "SS06",
+      "action": 105,
+      "field": "expectation",
+      "inherited": "The red piece should stay on its present square. Check the reflected piece at row 8, column 5.",
+      "text": "Check whether the red piece stays at row 6, column 4. Check whether the orange piece moves from row 9, column 4 to row 8, column 5.",
+      "signature": "7f91996b59e9fee564a005d89a24052c5789f6225102897848cc2e5935e1463e"
+    },
+    {
+      "game": "SS06",
+      "action": 405,
+      "field": "expectation",
+      "inherited": "Check the red piece at row 16, column 14.",
+      "text": "Check whether the red piece moves from row 16, column 13 to row 16, column 14.",
+      "signature": "dd97c0aa43574f79d4ea80b345e3ca9ef94b450dc7137372eb3e1ecd0d604fd9"
+    },
+    {
+      "game": "SS06",
+      "action": 103,
+      "field": "result",
+      "inherited": "The red piece stayed at row 6, column 4. The orange piece moved from row 10, column 4 to row 9, column 4.",
+      "text": "The red piece stayed at row 6, column 4. Frame 3 shows that the orange piece moved from row 10, column 4 to row 9, column 4.",
+      "signature": "a33896330da4b3d606bf0ad30e0acbc3d4b0ef178d044c8a78148c81e3377bd1"
+    },
+    {
+      "game": "SS06",
+      "action": 104,
+      "field": "result",
+      "inherited": "The selection mark is on the red piece at row 6, column 4. It left the orange piece. The pieces stayed on their squares.",
+      "text": "The white selection mark moved from the orange piece to the red piece at row 6, column 4. Both pieces stayed in place.",
+      "signature": "951f7077e8850d8ce0c1412cf31267fc29fa5c948171778cdf3dca8f2422d694"
+    },
+    {
+      "game": "SS06",
+      "action": 105,
+      "field": "result",
+      "inherited": "The red piece stayed at row 6, column 4. The orange piece moved from row 9, column 4 to row 8, column 5.",
+      "text": "The red piece stayed at row 6, column 4. Frame 3 shows that the orange piece moved from row 9, column 4 to row 8, column 5.",
+      "signature": "c4622af82f9248272bc76424bb95467bd5faf5557c1d54b9906c621c8937eb1a"
+    },
+    {
+      "game": "SS06",
+      "action": 405,
+      "field": "result",
+      "inherited": "The winning animation shows the controlled piece on the marked destination. The game recorded another completed level.",
+      "text": "Frame 3 shows that the red piece moved from row 16, column 13 to row 16, column 14. SIC completed level 8.",
+      "signature": "8c2f8a9d464a61cbc31450d1de3b06b56ea3a7db9f6cc7cbbe13027e05b9e688"
+    },
+    {
+      "game": "SS08",
+      "action": 334,
+      "field": "reason",
+      "inherited": "The control at row 14, column 14 keeps an available crossing in the model. Continue toward a marked destination while it stays held.",
+      "text": "The return of action 333 supported the prediction. Up should move the orange piece from row 15, column 9 to row 14, column 9 while the purple piece holds the marked control at row 14, column 14. The held control can keep the crossing open. The next command requires the control of the purple piece.",
+      "signature": "4561a8f0cebfb534d58aaba9990071d4ef5601b13aa0738e86c594e8b251abb1"
+    },
+    {
+      "game": "SS08",
+      "action": 335,
+      "field": "reason",
+      "inherited": "The planned route needs the purple piece to act next. Up should move it from row 14, column 14 to row 13, column 14. The planned route uses this piece for 9 commands before control changes again.",
+      "text": "The orange piece has the selection mark, but the plan needs the purple piece at row 14, column 14. Select the purple piece before Up. The purple piece would leave the marked control at row 14, column 14 for row 13, column 14 with Up. The plan requires 9 commands before the next switch.",
+      "signature": "1ebc06c210868b8ece282f97b36673eddf110f30cc54382a08adeccf203ad8f2"
+    },
+    {
+      "game": "SS08",
+      "action": 336,
+      "field": "reason",
+      "inherited": "This step takes the purple piece to row 13, column 14. The route needs 8 more moves of this piece to reach the marked destination at row 15, column 18.",
+      "text": "The purple piece would leave the marked control at row 14, column 14 for row 13, column 14. The route requires 8 remaining moves to reach the marked destination at row 15, column 18. Check whether the crossing stays open.",
+      "signature": "3e2900ae040808d7b7acaec6949485fe276cd103e48027ab158a88254c77e25f"
+    },
+    {
+      "game": "SS08",
+      "action": 334,
+      "field": "expectation",
+      "inherited": "Check the orange piece at row 14, column 9.",
+      "text": "Check whether the orange piece moves from row 15, column 9 to row 14, column 9. Check whether the purple piece stays at row 14, column 14. Check whether 1 reflector moves from row 14, column 9 to row 13, column 9.",
+      "signature": "c501fdfd1edaa7fa067f4effa777f2ed2f79d03ee690f30e691c9c53ac90b8f5"
+    },
+    {
+      "game": "SS08",
+      "action": 335,
+      "field": "expectation",
+      "inherited": "Look for the selection mark on the purple piece while the pieces stay where they are.",
+      "text": "Check whether the selection mark moves from the orange piece to the purple piece at row 14, column 14 while both pieces stay in place.",
+      "signature": "842b031b106da535973050abc7243997de6956f26cf77ef312766865f728fc67"
+    },
+    {
+      "game": "SS08",
+      "action": 336,
+      "field": "expectation",
+      "inherited": "Check the purple piece at row 13, column 14. Check whether the platform at row 14, column 12 retracts. Check whether the platform at row 14, column 13 retracts.",
+      "text": "Check whether the orange piece stays at row 14, column 9. Check whether the purple piece moves from row 14, column 14 to row 13, column 14. Check whether 2 temporary supports do not stay active at row 14, column 12 and row 14, column 13.",
+      "signature": "f7100cd912c1702b7728ed0daca6dc3364336f2862a93a3f61acf853b1503a15"
+    },
+    {
+      "game": "SS08",
+      "action": 334,
+      "field": "result",
+      "inherited": "The purple piece stayed at row 14, column 14. The orange piece moved from row 15, column 9 to row 14, column 9.",
+      "text": "Frame 3 shows that the orange piece moved from row 15, column 9 to row 14, column 9. The purple piece stayed at row 14, column 14.",
+      "signature": "8c4364046fdf10a79b8634948af5126afc003307e96df4aacb87c41f59622e57"
+    },
+    {
+      "game": "SS08",
+      "action": 335,
+      "field": "result",
+      "inherited": "The selection mark is on the purple piece at row 14, column 14. It left the orange piece. The pieces stayed on their squares.",
+      "text": "The white selection mark moved from the orange piece to the purple piece at row 14, column 14. Both pieces stayed in place.",
+      "signature": "b5209afa8ee4588929bee71ead199c748ba67fcfdb153db11927d9a6e7706f4b"
+    },
+    {
+      "game": "GMAP",
+      "action": 13,
+      "field": "result",
+      "inherited": "The piece at column 32, row 22 stayed in place. The piece at column 38, row 34 stayed in place.",
+      "text": "The piece at pixel (32, 22) stayed in place. The piece at pixel (38, 34) stayed in place.",
+      "signature": "7851ff61917ab5a2f65172f04a4539e20756e970a80261255e98fba2aa87dad5"
+    },
+    {
+      "game": "GMAP",
+      "action": 14,
+      "field": "result",
+      "inherited": "The piece at column 32, row 22 stayed in place. The piece at column 38, row 34 stayed in place.",
+      "text": "The piece at pixel (32, 22) stayed in place. The piece at pixel (38, 34) stayed in place.",
+      "signature": "249dbec84d733693f03ec1edeee835b1209339ba7cdbec7722cf7af94a85751a"
+    },
+    {
+      "game": "GMAP",
+      "action": 15,
+      "field": "result",
+      "inherited": "The piece at column 32, row 22 stayed in place. The piece at column 38, row 34 stayed in place.",
+      "text": "The piece at pixel (32, 22) stayed in place. The piece at pixel (38, 34) stayed in place.",
+      "signature": "02d8841693d8e338dfb45c00ed4ed49cda269173633dcc7cf6d603e53488f730"
+    },
+    {
+      "game": "TRIA",
+      "action": 1,
+      "field": "expectation",
+      "inherited": "Check that the cell changes from blue to black and the rest of the pattern stays unchanged.",
+      "text": "Check whether the cell at pixel (28, 20) changes in place from blue to black and the rest of the pattern stays unchanged.",
+      "signature": "e9807e0a317a7e2de9c0f06f2c027f1d65964c538ab9cc0c94fcf9d7ecae3280"
+    },
+    {
+      "game": "TRIA",
+      "action": 1,
+      "field": "result",
+      "inherited": "The selected cell at (27, 19) is no longer a single color. The predicted black fill did not appear. The rest of the pattern stayed unchanged. The area outside the pattern also changed.",
+      "text": "The cell at pixel (28, 20) showed 2 colors. The black predicted fill did not appear. The rest of the pattern stayed unchanged. The board changed outside the pattern.",
+      "signature": "39f62591360c3e3cf4544fe26e7f514aba95e606367376185c7c3b78564907b4"
+    },
+    {
+      "game": "ONDE",
+      "action": 1,
+      "field": "result",
+      "inherited": "Pattern 1 matches a one-column shift left. It stayed selected. The other measured patterns stayed the same. The gauge changed from 1 of 5 to 3 of 5 pixels.",
+      "text": "The selected pattern at pixel (5, 3) matched a leftward shift of 1 column. The selection stayed unchanged. The other patterns stayed unchanged. The gauge at pixel (26, 60) changed from 1 of 5 pixels to 3 of 5 pixels.",
+      "signature": "e6853a772b94488bf1e0edc7d5f7e5d36972a5ca19ae05fad2a2e79b974e6b94"
+    },
+    {
+      "game": "ONDE",
+      "action": 2,
+      "field": "result",
+      "inherited": "Pattern 1 matches a one-column shift right. It stayed selected. The other measured patterns stayed the same. The gauge changed from 3 of 5 to 1 of 5 pixels.",
+      "text": "The selected pattern at pixel (5, 3) matched a rightward shift of 1 column. The selection stayed unchanged. The other patterns stayed unchanged. The gauge at pixel (26, 60) changed from 3 of 5 pixels to 1 of 5 pixels.",
+      "signature": "96d6e130410f5d9281eb7f19f5c828bf41d14edb5ce9f8ec72cf882f32610fbc"
+    },
+    {
+      "game": "DICO",
+      "action": 3,
+      "field": "reason",
+      "inherited": "The previous animation stayed within the responding group. Under the current rule, 6 of 8 candidates remain. SIC has seen this kind of control test a group. This group contains 2 of the 6 possible answers. Under the current rule, this test leaves the fewest possibilities in the less favorable outcome, at most 4.",
+      "text": "The earlier response stayed within the tested group so SIC keeps 6 of 8 possible answer cells under the current hypothesis. The selected purple control at pixel (28, 4) shares the same color with a group containing 2 of 6 possible answer cells. A control with the same shape tested a group. SIC found 1 available group test in the current view. Either response leaves at most 4 possible answer cells under the current hypothesis.",
+      "signature": "aab49e51a09cbf66a50cdc99af8724b1cbe7fd9a25ce8f1ea053bed6b9916012"
+    },
+    {
+      "game": "DICO",
+      "action": 28,
+      "field": "reason",
+      "inherited": "SIC has seen this kind of control test a group. This group contains 64 of the 128 possible answers. Under the current rule, this test leaves the fewest possibilities in the less favorable outcome, at most 64.",
+      "text": "The selected cyan control at pixel (7, 4) shares the same color with a group containing 64 of 128 possible answer cells. A control with the same shape tested a group. Either response leaves at most 64 possible answer cells under the current hypothesis. The selected test minimizes the worst-case count of the possible answer cells among 2 available group tests. The current test order resolves the tie.",
+      "signature": "78fd47a335a41369c62b736a04769363d862253c86f84b09f21d812a8470f4e2"
+    },
+    {
+      "game": "DICO",
+      "action": 30,
+      "field": "reason",
+      "inherited": "SIC has seen this kind of control test a group. This group contains 32 of the 64 possible answers. Under the current rule, this test leaves the fewest possibilities in the less favorable outcome, at most 32.",
+      "text": "The selected cyan control at pixel (7, 4) shares the same color with a group containing 32 of 64 possible answer cells. A control with the same shape tested a group. Either response leaves at most 32 possible answer cells under the current hypothesis. The selected test minimizes the worst-case count of the possible answer cells among 2 available group tests. The current test order resolves the tie.",
+      "signature": "b85954fa59dc5dd31807510e0d45bfd6f2f0a61dc7a35842d17e0aabdfdbf4ef"
+    },
+    {
+      "game": "DICO",
+      "action": 4,
+      "field": "expectation",
+      "inherited": "If this is the deciding cell, its response should spread across the board. A response limited to this cell would count against it under the current rule. Check whether the game advances.",
+      "text": "Check whether the response reaches all 8 cells or the response stays within the selected cell. The current hypothesis excludes the selected cell when the response stays within the selected cell. Check whether the game advances.",
+      "signature": "3ba3e783d999cde8a19570459b21f3b0446e5d171ecf60451772c36a4ad05df0"
+    },
+    {
+      "game": "DICO",
+      "action": 29,
+      "field": "expectation",
+      "inherited": "Check whether the control changes which cells are visible. A change of view alone leaves the possible answers as they were.",
+      "text": "Check whether the click reveals a different group. SIC keeps all 64 possible answer cells when the click changes the view.",
+      "signature": "6edd29ed7bc12b91f9f1148ff21909de54ba1193e7c09fcdf8105fe14c1a3003"
+    },
+    {
+      "game": "DICO",
+      "action": 71,
+      "field": "expectation",
+      "inherited": "If this is the deciding cell, its response should spread across the board. A response limited to this cell would count against it under the current rule. Check whether the game advances.",
+      "text": "Check whether the response reaches all 360 cells or the response stays within the selected cell. The current hypothesis excludes the selected cell when the response stays within the selected cell. Check whether the game advances.",
+      "signature": "a1bb3592cd80b5a2e79ab5350bf4eaeb69322f953deb34bd313dcbad5226ce3a"
+    },
+    {
+      "game": "DICO",
+      "action": 1,
+      "field": "result",
+      "inherited": "The click narrowed the visible group from 8 to 6 cells. This supports using this control to change the view. All 8 possible answers stay in consideration.",
+      "text": "The control at pixel (17, 4) changed the visible group from 8 cells to 6 cells. SIC kept all 8 candidates after the change of the view. SIC can use the control at pixel (17, 4) to change the view.",
+      "signature": "e309ec07ebffe00fcf68187876fb8b50727261e84a028b6d619b8bcdc0449cf0"
+    },
+    {
+      "game": "DICO",
+      "action": 2,
+      "field": "result",
+      "inherited": "The animation stayed within the 2 cells that responded first. If one cell triggers a response across the board, 6 of 8 possible answers remain outside the group that responded first.",
+      "text": "The response stayed within 2 initial cells. The initial group contains the cell at pixel (14, 27). 6 of 8 candidates remain outside the initial group if 1 cell produces the response of all 8 cells.",
+      "signature": "8ee83746fa29196d6adaf396c7d0767c098bfe250e22b00be46ba20aacb40619"
+    },
+    {
+      "game": "DICO",
+      "action": 3,
+      "field": "result",
+      "inherited": "In frame 2, 2 cells respond. By frame 8, all 8 cells have responded. If one cell triggers a response across the board, 2 of 6 possible answers remain inside the group that responded first.",
+      "text": "2 cells responded in frame 2. The response reached all 8 cells from 2 cells at frame 8. The initial group contains the cell at pixel (26, 27). 2 of 6 candidates remain within the initial group if 1 cell produces the response of all 8 cells.",
+      "signature": "60ae28cc45e9c78f6b3cb72f5ae12080a37f1995dbe001bbd984ce6c8cc3ef02"
+    },
+    {
+      "game": "DICO",
+      "action": 4,
+      "field": "result",
+      "inherited": "The animation stayed in a single cell. If one cell triggers a response across the board, 1 of 2 possible answers remains outside the group that responded first. The only cell still possible under that rule is at row 39, column 26.",
+      "text": "The response stayed within 1 initial cell. The initial group contains the cell at pixel (26, 27). 1 of 2 candidates remains outside the initial group if 1 cell produces the response of all 8 cells. SIC can test the cell at pixel (26, 39).",
+      "signature": "d009c54f6fd741fc55c8d65a8cf28f73f8b1f5c290a07eb1f231dad6e695f85e"
+    },
+    {
+      "game": "DICO",
+      "action": 28,
+      "field": "result",
+      "inherited": "The animation stayed within the 64 cells that responded first. If one cell triggers a response across the board, 64 of 128 possible answers remain outside the group that responded first.",
+      "text": "The response stayed within 64 initial cells. The initial group contains the cell at pixel (9, 24). 64 of 128 candidates remain outside the initial group if 1 cell produces the response of all 128 cells.",
+      "signature": "db84bff30cc7663c90eef393aa7c5607262c59721a9a015fffd6d8a7ee7442e8"
+    },
+    {
+      "game": "DICO",
+      "action": 29,
+      "field": "result",
+      "inherited": "The click narrowed the visible group from 128 to 120 cells. This supports using this control to change the view. All 64 possible answers stay in consideration.",
+      "text": "The control at pixel (38, 4) changed the visible group from 128 cells to 120 cells. SIC kept all 64 candidates after the change of the view. SIC can use the control at pixel (38, 4) to change the view.",
+      "signature": "5485d62c67c7114d4b396d4794f8aa0cedaed1ac90935dd986ab8a8f64630668"
+    },
+    {
+      "game": "DICO",
+      "action": 30,
+      "field": "result",
+      "inherited": "The animation stayed within the 32 cells that responded first. If one cell triggers a response across the board, 32 of 64 possible answers remain outside the group that responded first.",
+      "text": "The response stayed within 32 initial cells. The initial group contains the cell at pixel (33, 24). 32 of 64 candidates remain outside the initial group if 1 cell produces the response of all 128 cells.",
+      "signature": "1c35eaac39e2517d7dc0ab57be562038e228bde24cab36cfed0d04a659fcf0d4"
+    },
+    {
+      "game": "TEQU",
+      "action": 27,
+      "field": "reason",
+      "inherited": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 52, row 62.5. Down produced the earlier arrival and can test whether the marker still works here.",
+      "text": "An earlier level showed that Down moved a matching piece from pixel (60, 62.5) to pixel (52, 62.5). The current indicator marks pixel (52, 62.5). SIC uses Down to check whether the piece at pixel (60, 62.5) reaches pixel (52, 62.5).",
+      "signature": "cb89d7bc5f2a2b7c8f3754ce1f4d2530efd2bc937444c33b5331c0c2435853ca"
+    },
+    {
+      "game": "TEQU",
+      "action": 28,
+      "field": "reason",
+      "inherited": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 44, row 62.5. Up produced the earlier arrival and can test whether the marker still works here.",
+      "text": "An earlier level showed that Up moved a matching piece from pixel (52, 62.5) to pixel (60, 62.5). The current indicator marks pixel (44, 62.5). SIC uses Up to check whether the piece at pixel (52, 62.5) reaches pixel (44, 62.5).",
+      "signature": "eafcbf105abe400b8aca86ca311b26ed4de9200cca0f1ffbbb0809a5b9740b55"
+    },
+    {
+      "game": "TEQU",
+      "action": 50,
+      "field": "reason",
+      "inherited": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 52, row 62.5. Down produced the earlier arrival and can test whether the marker still works here.",
+      "text": "An earlier level showed that Down moved a matching piece from pixel (60, 62.5) to pixel (52, 62.5). The current indicator marks pixel (52, 62.5). SIC uses Down to check whether the piece at pixel (60, 62.5) reaches pixel (52, 62.5).",
+      "signature": "b31261bdc80124ca27abac10b46b51fbb94f67e9f6f054fa68b0ec7f6e36689f"
+    },
+    {
+      "game": "TEQU",
+      "action": 51,
+      "field": "reason",
+      "inherited": "The same kind of marker predicted an arrival in an earlier level. This marker points to column 52, row 62.5. Up produced the earlier arrival and can test whether the marker still works here.",
+      "text": "An earlier level showed that Up moved a matching piece from pixel (60, 62.5) to pixel (52, 62.5). The current indicator marks pixel (52, 62.5). SIC uses Up to check whether the piece at pixel (60, 62.5) reaches pixel (52, 62.5).",
+      "signature": "3f5b0f6ec95b57428e5ffee93d37954dc871a5b6a2a628a69c2e33e6f987021e"
+    },
+    {
+      "game": "TEQU",
+      "action": 27,
+      "field": "expectation",
+      "inherited": "Check whether the piece at column 60, row 62.5 covers column 52, row 62.5 while the matching pieces stay in place.",
+      "text": "Check whether the piece at pixel (60, 62.5) covers pixel (52, 62.5).",
+      "signature": "6e6d568f61936c87aff70a226ffddd30a553c5d57f8f0701a8ec2d8e9d70609e",
+      "replaces": "a6be77641495f887e1e8ba0fef6517d2b9a46f7b52468caef03ec76ac4cbf063"
+    },
+    {
+      "game": "TEQU",
+      "action": 28,
+      "field": "expectation",
+      "inherited": "Check whether the piece at column 52, row 62.5 covers column 44, row 62.5 while the matching pieces stay in place.",
+      "text": "Check whether the piece at pixel (52, 62.5) covers pixel (44, 62.5).",
+      "signature": "6683fe65e20fa0c12b615ab15cd292d3a680eb912ebf758f2a8ebea3b476a924",
+      "replaces": "d1618f12207ffa5cec76935906c56a1f5e100ab666386c8101cd7b7f1c72cb52"
+    },
+    {
+      "game": "TEQU",
+      "action": 50,
+      "field": "expectation",
+      "inherited": "Check whether the piece at column 60, row 62.5 covers column 52, row 62.5 while the matching pieces stay in place.",
+      "text": "Check whether the piece at pixel (60, 62.5) covers pixel (52, 62.5).",
+      "signature": "06d909633101c153b7e7642aa6540abb0744e334fe9647d46860a099e6dc4d43",
+      "replaces": "214b76f92b8302c585b2e8283a4d4d727f6a60b658f8e9346ef3a7d07c30d0a8"
+    },
+    {
+      "game": "TEQU",
+      "action": 51,
+      "field": "expectation",
+      "inherited": "Check whether the piece at column 60, row 62.5 covers column 52, row 62.5 while the matching pieces stay in place.",
+      "text": "Check whether the piece at pixel (60, 62.5) covers pixel (52, 62.5) while 1 matching piece stays in place.",
+      "signature": "f40242d3594ed5044eca540b1113155549a43775f3b008771b490e87e9888607",
+      "replaces": "a7b605eca89fea0784055ddb4260fe7f6a163e107e61ce391412775f1e4f6931"
+    },
+    {
+      "game": "TEQU",
+      "action": 27,
+      "field": "result",
+      "inherited": "The predicted piece moved and covered the indicated position at column 52, row 62.5. The matching pieces kept their positions.",
+      "text": "The tracked piece at pixel (60, 62.5) moved to pixel (52, 62.5). It covered the indicated position at pixel (52, 62.5).",
+      "signature": "49ff48ab2f254b999c720e6c00a5fab6a541d2fcd4fbc4f12e294d19d906fcaf",
+      "replaces": "caf0bc2f4d0d05d9d1c64d0da5bf019854ef5f804439e41e94c0781cd912d9a3"
+    },
+    {
+      "game": "TEQU",
+      "action": 28,
+      "field": "result",
+      "inherited": "The tracked piece was at column 60, row 62.5 after the command. The marker at column 44, row 62.5 did not predict a new arrival for it.",
+      "text": "The tracked piece at pixel (52, 62.5) moved to pixel (60, 62.5). It did not cover the indicated position at pixel (44, 62.5).",
+      "signature": "376fc5c0a450524cb1a838b8424ed7f64a890b814210fc73f2b333fd1562fef4",
+      "replaces": "c452c4c64e894bdc2a090afc6b1fa23b2511c7d270f6b3e9aff96e375f111558"
+    },
+    {
+      "game": "TEQU",
+      "action": 50,
+      "field": "result",
+      "inherited": "The predicted piece moved and covered the indicated position at column 52, row 62.5. The matching pieces kept their positions.",
+      "text": "The tracked piece at pixel (60, 62.5) moved to pixel (52, 62.5). It covered the indicated position at pixel (52, 62.5).",
+      "signature": "68e575f63ef986c6f4cf42ec82af9b742f3a6248ee764e0d691ffaea001ac1f7",
+      "replaces": "e9ba79d9a1075e2c4fabdc020e794463829e714a92d21c15289a47540c3d31fc"
+    },
+    {
+      "game": "TEQU",
+      "action": 51,
+      "field": "result",
+      "inherited": "The predicted piece moved and covered the indicated position at column 52, row 62.5. The matching pieces kept their positions.",
+      "text": "The tracked piece at pixel (60, 62.5) moved to pixel (52, 62.5). It covered the indicated position at pixel (52, 62.5). 1 matching piece stayed in place.",
+      "signature": "2cffe5b6e0d1053ff95dda2cfe6f0b675e5f4149ff2c45b3342762d6170b6897",
+      "replaces": "984bf6728b24b2e46116ed66fb450245be8bbd14a8b054df1f4760226c9b7d2a"
+    },
+    {
+      "game": "VC33",
+      "action": 26,
+      "field": "result",
+      "inherited": "The return transferred 2 pixels of filled length from band 5 to band 4, counted from the left.",
+      "text": "The material transferred from the band at pixel (53, 58) to the band at pixel (43, 58) over 2 pixels. The filled length of the band at pixel (43, 58) changed from 18 pixels to 20 pixels. The band at pixel (43, 58) requires 18 filled pixels. The filled length of the band at pixel (53, 58) changed from 16 pixels to 14 pixels. The band at pixel (53, 58) requires 10 filled pixels. The yellow mark of the band at pixel (53, 58) moved from pixel (54, 42) to pixel (54, 44). The purple mark of the band at pixel (43, 58) moved from pixel (43, 40) to pixel (43, 38). The return matched the prediction so SIC can continue the planned route.",
+      "signature": "8c3643192a26aa1bb346991a70aea43428869155ce7b63d4ab104fd3159f31da"
+    },
+    {
+      "game": "VC33",
+      "action": 27,
+      "field": "result",
+      "inherited": "The return transferred 2 pixels of filled length from band 4 to band 3, counted from the left.",
+      "text": "The material transferred from the band at pixel (43, 58) to the band at pixel (32, 58) over 2 pixels. The filled length of the band at pixel (32, 58) changed from 0 pixels to 2 pixels. The filled length of the band at pixel (43, 58) changed from 20 pixels to 18 pixels. The band at pixel (43, 58) reached 18 filled pixels. The purple mark of the band at pixel (43, 58) moved from pixel (43, 38) to pixel (43, 40). The return matched the prediction so SIC can continue the planned route.",
+      "signature": "6a57562a3b7472d2a7fa3b9e138fd337ac6222812684f2fddce59812054f2f88"
+    },
+    {
+      "game": "VC33",
+      "action": 55,
+      "field": "result",
+      "inherited": "The filled lengths show a transfer of 3 pixels of filled length from compartment 5 to compartment 4, counted from the left.",
+      "text": "The material transferred from the compartment at pixel (61, 32) to the compartment at pixel (50, 32) over 3 pixels. The filled length of the compartment at pixel (50, 32) changed from 0 pixels to 3 pixels. The filled length of the compartment at pixel (61, 32) changed from 6 pixels to 3 pixels. The mark stayed in the same position. The return matched the prediction so SIC can continue the planned route.",
+      "signature": "e73a5262a2c8afaa75ba3ad1ea90f9cc1131505f4d632c9250e3918c51d2f048"
+    },
+    {
+      "game": "VC33",
+      "action": 92,
+      "field": "result",
+      "inherited": "The filled lengths show a transfer of 3 pixels of filled length from compartment 4 to compartment 3, counted from the top. One marker followed the changing fill level.",
+      "text": "The material transferred from the compartment at pixel (32, 58) to the compartment at pixel (32, 42) over 3 pixels. The filled length of the compartment at pixel (32, 42) changed from 21 pixels to 24 pixels. The compartment at pixel (32, 42) requires 48 filled pixels. The filled length of the compartment at pixel (32, 58) changed from 30 pixels to 27 pixels. The dark gray mark of the compartment at pixel (32, 42) moved from pixel (40, 42) to pixel (37, 42). The return matched the prediction so SIC can continue the planned route.",
+      "signature": "b0e34ecaa70923587b427a5c71f482b2d6e5868e9d998a90ce53af468e17cfa8"
+    },
+    {
+      "game": "VC33",
+      "action": 190,
+      "field": "result",
+      "inherited": "The filled lengths show a transfer of 2 pixels of filled length from compartment 3 to compartment 4, counted from the left. 2 markers followed the changing fill levels.",
+      "text": "The material transferred from the compartment at pixel (32, 32) to the compartment at pixel (49, 19) over 2 pixels. The filled length of the compartment at pixel (32, 32) changed from 16 pixels to 14 pixels. The compartment at pixel (32, 32) requires 10 filled pixels. The filled length of the compartment at pixel (49, 19) changed from 12 pixels to 14 pixels. The compartment at pixel (49, 19) requires 18 filled pixels. The dark gray mark of the compartment at pixel (32, 32) moved from pixel (33, 26) to pixel (33, 24). The dark gray mark of the compartment at pixel (49, 19) moved from pixel (50, 22) to pixel (50, 24). The return matched the prediction so SIC can continue the planned route.",
+      "signature": "4efe9ef98e734052152641d10dcac7b2c79b3e2f04d67f321dd9d18b06c1f4c9"
+    },
+    {
+      "game": "VOIS",
+      "action": 181,
+      "field": "result",
+      "inherited": "A selection mark appeared on the piece at row 5, column 11. The pieces stayed in the same cells.",
+      "text": "The selection mark appeared at the piece at row 5, column 11. All 9 pieces stayed in the same cells. SIC can use Right to test the movement of the piece at row 5, column 11.",
+      "signature": "dd85a5d4514024a8bda135a257dac7d347f209b3ef34a0bb1fde0018c9afc856"
+    },
+    {
+      "game": "VOIS",
+      "action": 185,
+      "field": "result",
+      "inherited": "A selection mark appeared on the piece at row 11, column 5. The pieces stayed in the same cells.",
+      "text": "The selection mark appeared at the piece at row 11, column 5. All 9 pieces stayed in the same cells. SIC can use Up to test the movement of the piece at row 11, column 5.",
+      "signature": "d19ca920c55405d188a7f227bc2b5ba1e41de58e18435beaa861ad23e7ce0d98"
+    },
+    {
+      "game": "TR87",
+      "action": 1,
+      "field": "reason",
+      "inherited": "The board offers directional commands, and SIC still needs to identify which piece responds to one.",
+      "text": "The control of the piece remains unclear so Up ranks first among the untested commands to measure the translation.",
+      "signature": "65b9caf68a9fb772b8ddff3d8a1d81ab501c511118efb6b4a11f51572abcdb56",
+      "replaces": "dcc1875c0fe93ce03fe3d40b037fd4112a96737348f93959f97328ee32e85de2"
+    },
+    {
+      "game": "TR87",
+      "action": 2,
+      "field": "reason",
+      "inherited": "The board offers directional commands, and SIC still needs to identify which piece responds to one.",
+      "text": "The control of the piece remains unclear so Down ranks first among the untested commands to measure the translation.",
+      "signature": "d049bbc751f8d9642c1b80d3eb7f704e2dcb067fe8ca78201998a1576a11d500",
+      "replaces": "649ef3acafe168bfa9ce7d832a435e1c824982ba4891b4edc84b6d55dcb949d9"
+    },
+    {
+      "game": "TR87",
+      "action": 3,
+      "field": "reason",
+      "inherited": "The board offers directional commands, and SIC still needs to identify which piece responds to one.",
+      "text": "The control of the piece remains unclear so Left ranks first among the untested commands to measure the translation.",
+      "signature": "18fef5fcca05b24f6ddd17d5c858e44372b9ef7b21538d2eb76566dbc76b19a6",
+      "replaces": "c482881ec881882a8263efe4bc7a7ba947883bc43f8c8d972c31c2f256d689b7"
+    },
+    {
+      "game": "TR87",
+      "action": 4,
+      "field": "reason",
+      "inherited": "The board offers directional commands, and SIC still needs to identify which piece responds to one.",
+      "text": "The control of the piece remains unclear so Right ranks first among the untested commands to measure the translation.",
+      "signature": "0b1ee0c6bc35c18b109074563666baa32d50be1b5028a53deb457f554804275f",
+      "replaces": "b62fb7650a66c6daaff22e5f1dd964351ac8a9aadde0b9c3fbbd425d54cf381a"
+    },
+    {
+      "game": "TR87",
+      "action": 161,
+      "field": "reason",
+      "inherited": "The board offers directional commands, and SIC still needs to identify which piece responds to one.",
+      "text": "The control of the piece remains unclear so Up ranks first among the untested commands to measure the translation.",
+      "signature": "47e1b3c23c69005b4bbb25fe81b274cb95c3c754977d58fb08e0fea571fa7bb8",
+      "replaces": "c29353983ec7a661aa3c99801a2a9b3da3e89839f7df64b0061897b9e400abaf"
+    },
+    {
+      "game": "TR87",
+      "action": 163,
+      "field": "reason",
+      "inherited": "The board offers directional commands, and SIC still needs to identify which piece responds to one.",
+      "text": "The control of the piece remains unclear so Down ranks first among the untested commands to measure the translation.",
+      "signature": "56d1838e544ffd1ce848937186f3495ef34b7d9082348b0e687472bd222fd660",
+      "replaces": "5477c4965f43a58f45d90c2b5c31c43b064c01c38246c6cb0d4f4289e5006d3e"
+    },
+    {
+      "game": "TR87",
+      "action": 165,
+      "field": "reason",
+      "inherited": "The board offers directional commands, and SIC still needs to identify which piece responds to one.",
+      "text": "The control of the piece remains unclear so Left ranks first among the untested commands to measure the translation.",
+      "signature": "bae9524de3621d938884f2c84da6683e1e1ee5c7f63b64b2b4c66b049857a9d7",
+      "replaces": "db9e140abaaaa38b641072db5b462e7f7f18bd187c6c5c44230397e1f4a8f975"
+    },
+    {
+      "game": "TR87",
+      "action": 166,
+      "field": "reason",
+      "inherited": "The board offers directional commands, and SIC still needs to identify which piece responds to one.",
+      "text": "The control of the piece remains unclear so Right ranks first among the untested commands to measure the translation.",
+      "signature": "a32d07eaa8fd5161d6538e7fb77705261ce475e0e7d35569998ff4fd02fffb5e",
+      "replaces": "7b19c20c908e7f960c4f3c6bf219bafd85c03d960d0d6f4449d66b3bcb7e70df"
+    },
+    {
+      "game": "TR87",
+      "action": 1,
+      "field": "expectation",
+      "inherited": "Compare the positions of the shapes and check for one that moves by a regular step.",
+      "text": "Compare the positions of the shape at pixel (24, 24) and the shape at pixel (30, 53) after Up. Check whether each shape moves. Measure the distance of each movement.",
+      "signature": "7e7c30c79ede5c698ab9083bfad184642992fb9c1a7f7f3265abaa274aa25ada"
+    },
+    {
+      "game": "TR87",
+      "action": 2,
+      "field": "expectation",
+      "inherited": "Compare the positions of the shapes and check for one that moves by a regular step.",
+      "text": "Compare the positions of the shape at pixel (24, 24) and the shape at pixel (30, 53) after Down. Check whether each shape moves. Measure the distance of each movement.",
+      "signature": "2dde6c40d2cca340d40243d8891f5389182b32f636e2252a8317b8992c16fb71"
+    },
+    {
+      "game": "TR87",
+      "action": 3,
+      "field": "expectation",
+      "inherited": "Compare the positions of the shapes and check for one that moves by a regular step.",
+      "text": "Compare the positions of the shape at pixel (24, 24) and the shape at pixel (30, 53) after Left. Check whether each shape moves. Measure the distance of each movement.",
+      "signature": "a117e7fc514fb8f856738d0626f95955e428b520a027f22053e976923227e05e"
+    },
+    {
+      "game": "TR87",
+      "action": 4,
+      "field": "expectation",
+      "inherited": "Compare the positions of the shapes and check for one that moves by a regular step.",
+      "text": "Compare the positions of the shape at pixel (24, 24) and the shape at pixel (30, 53) after Right. Check whether each shape moves. Measure the distance of each movement.",
+      "signature": "dea8dedaa0688d767d338f93877fd2f0bbff22db99923c1144c38c0ca1f3e026"
+    },
+    {
+      "game": "TR87",
+      "action": 161,
+      "field": "expectation",
+      "inherited": "Compare the positions of the shapes and check for one that moves by a regular step.",
+      "text": "Compare the positions of the shape at pixel (10, 6) and the shape at pixel (10, 18) after Up. Check whether each shape moves. Measure the distance of each movement.",
+      "signature": "0a8847d2e253d24ff9d5feb993ba2a87253262716ba37bfca2542cc7c1e5b715"
+    },
+    {
+      "game": "TR87",
+      "action": 163,
+      "field": "expectation",
+      "inherited": "Compare the positions of the shapes and check for one that moves by a regular step.",
+      "text": "Compare the positions of the shape at pixel (10, 6) and the shape at pixel (10, 18) after Down. Check whether each shape moves. Measure the distance of each movement.",
+      "signature": "0b27b1f5075748fed731143fb0a2f7bdb14857897d03d897af0a7e2558926aea"
+    },
+    {
+      "game": "TR87",
+      "action": 165,
+      "field": "expectation",
+      "inherited": "Compare the positions of the shapes and check for one that moves by a regular step.",
+      "text": "Compare the positions of the shape at pixel (10, 6) and the shape at pixel (10, 18) after Left. Check whether each shape moves. Measure the distance of each movement.",
+      "signature": "0edc45134c58f36fea3c1ee0c2b4a2512f55a921bed829271f3ceddd1446a37e"
+    },
+    {
+      "game": "TR87",
+      "action": 166,
+      "field": "expectation",
+      "inherited": "Compare the positions of the shapes and check for one that moves by a regular step.",
+      "text": "Compare the positions of the shape at pixel (10, 6) and the shape at pixel (10, 18) after Right. Check whether each shape moves. Measure the distance of each movement.",
+      "signature": "ce5d68e3102e6e5c3b88c6e9f8c47e03568f6e229e1a9b3be4ca148c8c3682db"
+    },
+    {
+      "game": "TR87",
+      "action": 27,
+      "field": "expectation",
+      "inherited": "Check whether each piece moves, how far it moves and whether it follows the other in the same direction.",
+      "text": "Check whether the first piece at pixel (8, 8) moves. Check whether the second piece at pixel (22, 44) moves. Measure the displacement of the first piece at pixel (8, 8) and the second piece at pixel (22, 44). Compare the direction of the first piece at pixel (8, 8) with the direction of the second piece at pixel (22, 44).",
+      "signature": "2d1256f53a116a5d1d5cbd5fd57e33d2b4d0d45da1ffd7335dab9ad0920b2abb"
+    },
+    {
+      "game": "TR87",
+      "action": 28,
+      "field": "expectation",
+      "inherited": "Check whether each piece moves, how far it moves and whether it follows the other in the same direction.",
+      "text": "Check whether the first piece at pixel (8, 8) moves. Check whether the second piece at pixel (22, 44) moves. Measure the displacement of the first piece at pixel (8, 8) and the second piece at pixel (22, 44). Compare the direction of the first piece at pixel (8, 8) with the direction of the second piece at pixel (22, 44).",
+      "signature": "dd85d15e18f8cd140fae6a568b4ed9be04227b5b39858511bd4806757ac4e5a8"
+    },
+    {
+      "game": "TR87",
+      "action": 29,
+      "field": "expectation",
+      "inherited": "Check whether each piece moves, how far it moves and whether it follows the other in the same direction.",
+      "text": "Check whether the first piece at pixel (8, 8) moves. Check whether the second piece at pixel (22, 44) moves. Measure the displacement of the first piece at pixel (8, 8) and the second piece at pixel (22, 44). Compare the direction of the first piece at pixel (8, 8) with the direction of the second piece at pixel (22, 44).",
+      "signature": "53ac80e3f263c23d32ff3e8b05935813e825c2f91fb5d029940039a09a914a17"
+    },
+    {
+      "game": "TR87",
+      "action": 30,
+      "field": "expectation",
+      "inherited": "Check whether each piece moves, how far it moves and whether it follows the other in the same direction.",
+      "text": "Check whether the first piece at pixel (8, 8) moves. Check whether the second piece at pixel (22, 44) moves. Measure the displacement of the first piece at pixel (8, 8) and the second piece at pixel (22, 44). Compare the direction of the first piece at pixel (8, 8) with the direction of the second piece at pixel (22, 44).",
+      "signature": "2a2ca79a4b429b03c46c5ae875754924a05f4989d22097e72da94dd6a856c43d"
+    },
+    {
+      "game": "TR87",
+      "action": 27,
+      "field": "result",
+      "inherited": "The piece at column 8, row 8 stayed in place. The piece at column 22, row 44 stayed in place.",
+      "text": "The piece at pixel (8, 8) stayed in place. The piece at pixel (22, 44) stayed in place.",
+      "signature": "03f32d43c4f77870e2f375262b77fdff724eb14e663dd16f20c78c23d0f2708a"
+    },
+    {
+      "game": "TR87",
+      "action": 28,
+      "field": "result",
+      "inherited": "The piece at column 8, row 8 stayed in place. The piece at column 22, row 44 stayed in place.",
+      "text": "The piece at pixel (8, 8) stayed in place. The piece at pixel (22, 44) stayed in place.",
+      "signature": "f22786c00a00734ad059872f6e8cdc73beda830a7c9c8a303f522ae004fe4004"
+    },
+    {
+      "game": "TR87",
+      "action": 29,
+      "field": "result",
+      "inherited": "The piece at column 8, row 8 stayed in place. The piece at column 22, row 44 stayed in place.",
+      "text": "The piece at pixel (8, 8) stayed in place. The piece at pixel (22, 44) stayed in place.",
+      "signature": "b96ba59db1eddcc298ad0704039bc1b0545e95e2a7c898c32eda16cd0f744662"
+    },
+    {
+      "game": "TR87",
+      "action": 30,
+      "field": "result",
+      "inherited": "The piece at column 8, row 8 stayed in place. The piece at column 22, row 44 stayed in place.",
+      "text": "The piece at pixel (8, 8) stayed in place. The piece at pixel (22, 44) stayed in place.",
+      "signature": "b5fe67f1158eb9e080522e1056c3d391385ea9d785ed857fd68f9edf0682502c"
+    },
+    {
+      "game": "TRCP",
+      "action": 1,
+      "field": "result",
+      "inherited": "The selected cell at column 22, row 27 opened. The planned route has 5 closed cells left. The next one is at column 22, row 31.",
+      "text": "The selected cell at pixel (24, 29) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 5 openings. SIC can test the opening of the next cell at pixel (24, 33).",
+      "signature": "c9e77542e5bb3e020ac5b79aa49fbbbaf87e0db9d7d36e475084da8b9aa74004"
+    },
+    {
+      "game": "TRCP",
+      "action": 20,
+      "field": "result",
+      "inherited": "The selected cell at column 14, row 19 opened. The planned route has 4 closed cells left. The next one is at column 14, row 15.",
+      "text": "The selected cell at pixel (16, 21) opened. Both other outlets kept the same color with the largest count of the pixels. The remaining route requires 4 openings. SIC can test the opening of the next cell at pixel (16, 17).",
+      "signature": "7284793b7a17e5ebb64920c617924c9a27f0ec78f0976c11d9858c8e5905b37c"
+    },
+    {
+      "game": "SS09",
+      "action": 448,
+      "field": "reason",
+      "inherited": "The control at row 12, column 7 keeps an available crossing in the model. Continue toward a marked destination while it stays held.",
+      "text": "The return of action 447 supported the prediction. Right should move the magenta piece from row 5, column 17 to row 5, column 18 while the orange piece holds the marked control at row 12, column 7. The held control can keep the crossing open. The next command requires the control of the orange piece.",
+      "signature": "57d014ff0feb7c690dc574a575f3ec57d08874ad4d79e69057aa1044b7650c01"
+    },
+    {
+      "game": "SS09",
+      "action": 449,
+      "field": "reason",
+      "inherited": "The planned route needs the orange piece to act next. Up should move it from row 12, column 7 to row 11, column 7.",
+      "text": "The magenta piece has the selection mark, but the plan needs the orange piece at row 12, column 7. Select the orange piece before Up. The orange piece would leave the marked control at row 12, column 7 for row 11, column 7 with Up.",
+      "signature": "b20ff13c8f265365e514c92fbcc0ef4216beb282106eeb959aaf850cbb00da79"
+    },
+    {
+      "game": "SS09",
+      "action": 450,
+      "field": "reason",
+      "inherited": "This step takes the orange piece to row 11, column 7. The route needs 26 more moves of this piece to reach the marked destination at row 5, column 17.",
+      "text": "The orange piece would leave the marked control at row 12, column 7 for row 11, column 7. The route requires 26 remaining moves to reach the marked destination at row 5, column 17. Check whether the crossing stays open.",
+      "signature": "0aac0d172110b45f32f791216ae144e45d9b69ac4e403f430724488a7bbd65b0"
+    },
+    {
+      "game": "SS09",
+      "action": 448,
+      "field": "expectation",
+      "inherited": "Check the magenta piece at row 5, column 18.",
+      "text": "Check whether the magenta piece moves from row 5, column 17 to row 5, column 18. Check whether the orange piece stays at row 12, column 7.",
+      "signature": "75f93aad030aaaf19e5704e610e761706a70a972015f4a508e1063349ed91df2"
+    },
+    {
+      "game": "SS09",
+      "action": 449,
+      "field": "expectation",
+      "inherited": "Look for the selection mark on the orange piece while the pieces stay where they are.",
+      "text": "Check whether the selection mark moves from the magenta piece to the orange piece at row 12, column 7 while both pieces stay in place.",
+      "signature": "5fbe796c4249724265d7ca86ad452529056edcbba8227ebf7b178df117ca5c84"
+    },
+    {
+      "game": "SS09",
+      "action": 450,
+      "field": "expectation",
+      "inherited": "Check the orange piece at row 11, column 7. Check whether the platform at row 8, column 13 retracts.",
+      "text": "Check whether the magenta piece stays at row 5, column 18. Check whether the orange piece moves from row 12, column 7 to row 11, column 7. Check whether 1 temporary support does not stay active at row 8, column 13.",
+      "signature": "28aa681480d4403966392f7c53cea1be47a3423ee888bf3a51773492250a174f"
+    },
+    {
+      "game": "SS09",
+      "action": 448,
+      "field": "result",
+      "inherited": "The magenta piece moved from row 5, column 17 to row 5, column 18. The orange piece stayed at row 12, column 7.",
+      "text": "Frame 3 shows that the magenta piece moved from row 5, column 17 to row 5, column 18. The orange piece stayed at row 12, column 7.",
+      "signature": "2a68d47b55670ef51de25ac95c4f86c8dc672cf6bb8988b4c9ef5632b09664c2"
+    },
+    {
+      "game": "SS09",
+      "action": 449,
+      "field": "result",
+      "inherited": "The selection mark is on the orange piece at row 12, column 7. It left the magenta piece. The pieces stayed on their squares.",
+      "text": "The white selection mark moved from the magenta piece to the orange piece at row 12, column 7. Both pieces stayed in place. The board changed at pixel (48, 9).",
+      "signature": "404727b69ec93f7d065dcf09a71c27f7b2621c74582c01a519c4d7374e501d27"
+    },
+    {
+      "game": "SS09",
+      "action": 450,
+      "field": "result",
+      "inherited": "The magenta piece stayed at row 5, column 18. The orange piece moved from row 12, column 7 to row 11, column 7.",
+      "text": "The magenta piece stayed at row 5, column 18. Frame 3 shows that the orange piece moved from row 12, column 7 to row 11, column 7.",
+      "signature": "489ceb44d28a2abba6c4773de3dac0def9096851ac6dfcc97ac2af900e1ba38c"
+    },
+    {
+      "game": "SS07",
+      "action": 39,
+      "field": "expectation",
+      "signature": "bb8b40af1694d1de3c23f56bef481f320340e2800c45ece06182d9f4ec9dffee",
+      "replaces": "b0fe245c1dfcb9b2f32683caffe7a0d3ed3fadabd286c4d9d3f8f534de4b469c",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 49,
+      "field": "expectation",
+      "signature": "901ca5cb36f3a62589b01a9983e405c29060386c3a854b8b6d67b9ce027ac9ed",
+      "replaces": "d5618d7d306f1503424c399d89fa988c40d7c123e0c67690b00f025b3eb8e706",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 68,
+      "field": "expectation",
+      "signature": "575e5a90d942d7d7665d98907ea86e1a59bb00361f540821ee340305c59f3983",
+      "replaces": "e2694415db07aed9402df21fa495903fc19362e1ec21a040bd3d28bc3895812a",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 71,
+      "field": "expectation",
+      "signature": "3f36264546360fb87571ba101b6a7c4115397f9721a79139ec530294f37fbf7f",
+      "replaces": "6bfd12edb55d4226f53b0219cd1b60e3005739e75eb68c56c40374621907c425",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 74,
+      "field": "expectation",
+      "signature": "d7992268f41f26ef3d94cdaef8d97f1e9d2c0b22ab7d428df63236fbb2bf95fb",
+      "replaces": "45793dff87a2fb7f6825af2d9394078870deeb6657629924c2af3889e685536a",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 89,
+      "field": "expectation",
+      "signature": "cb49d6bbf645131d275bf5ffdbcc8af82a0e58a42c236f4a9fdaba02a8ff5c0f",
+      "replaces": "d4fb76a2679b3eb6ac40dc767e664b6a628812bf6df3aede108519f3c5fffa01",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 92,
+      "field": "expectation",
+      "signature": "7cc91e0d9dd2399424f30a1a81f88bfa71ad27cb21fb5be432878a4081a699ec",
+      "replaces": "0e43a06db39a08f22528588e093b6318925ad51946e8a71b04f356adbc69e3eb",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 95,
+      "field": "expectation",
+      "signature": "fae15e2270f37eac9f5414015bffecce840ec36e0a40a5c7fbb65c48ae8d1ff2",
+      "replaces": "ceaee54cb8551494c0821fc9cce764c1e3df90e6f155200f5bf3476028733031",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 106,
+      "field": "expectation",
+      "signature": "878ccecfcdd6299e1c96aa522c008e9259b36e189ee7e1719d10022d0dcc2af8",
+      "replaces": "1868d16603af3d60f7fafddccaf83ca182f07f5908b2cc104ced60a7d29e6f9b",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 109,
+      "field": "expectation",
+      "signature": "1c0b6f3143f8df6501f73ef4b846d7196860e7228861fb0da4f12e9e0651272e",
+      "replaces": "d5d04c8bacb7f9351c74988a4145b9a2beba66a19ba4ba00533e7f8b8f644202",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 121,
+      "field": "expectation",
+      "signature": "f3c59632549a09d96cae0cdf14444822a7004c683523169caeff184618038c75",
+      "replaces": "6e31477b373b81d52a0b5c35ba9ddc5613cafae6402a1499c088a3e627cbbd9f",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 125,
+      "field": "expectation",
+      "signature": "523a82538da74e38ee4abbb858dd0744c2e1913d93c2459c70d47033e1eb8d7a",
+      "replaces": "9ebc213723d6b02261e88198e616a09a106bf1f4ff62c6c43ae357e29268d080",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 137,
+      "field": "expectation",
+      "signature": "058d90851e692299b00a2cd2517dd1b5f4936d8afa264ec871f75538da25abfd",
+      "replaces": "737e8cdc462275892b6fe4831cc2e1c35e0ea7a58b1996842624b385a38cbcae",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 145,
+      "field": "expectation",
+      "signature": "8e14c7fdd73e0d6660b9288ddd9479c046dc5e611fe7b258e2171acc9d4863fc",
+      "replaces": "9daf70ef13db2c8d6bde6a1fd613689a1e80ae4b6f02f332820be3055e540bb0",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 156,
+      "field": "expectation",
+      "signature": "8b708e0dd1f50b8b8d9a11eeb7e07f72d764785ee82bc41f5cfdd6613ec62cde",
+      "replaces": "048b14d0bdfb079e4fc62a4fe9f26ec72c18b8e5d27bc5e9f6651d47a8fde23c",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 171,
+      "field": "expectation",
+      "signature": "0957014947e8b0cfe2203bc53864caa28afe393da6b40f241ec7fecb4b6902ba",
+      "replaces": "063e84e490ec1f8e0bede4e8235b8e05bb82524629a7dfd6378da7722b2c92a7",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 220,
+      "field": "expectation",
+      "signature": "937c9275c318c842eabb205e6d7ce8c1bae5ad9e3419b66e28d0e0b17b7f83fe",
+      "replaces": "586a124c0423d7256654e12064a5fd9b7a2192bc6ed8fd4f2654ea61a5e3ccc3",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 231,
+      "field": "expectation",
+      "signature": "31987917eb47ef66346ff3cd1a5a84c45d73f85962fc4dd8db4218eac833c423",
+      "replaces": "6646bdd31abaa42fe87592862a42bb0c435bef2b4e3312ecd2fe3b84f5dc8450",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 282,
+      "field": "expectation",
+      "signature": "0971c962520aae35a4d318a84958d93b7d8caf13bc81dfdf56f5af997f63741d",
+      "replaces": "c2b8768589f0faedc633045553d8b981a90d1527054b4a70a16bef898d59a7d0",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 289,
+      "field": "expectation",
+      "signature": "13cb2e9cdf776553932fdbdfd2dcd6b9f4186cc079d78028545bfcf4b0a30cbc",
+      "replaces": "3abb60cca3540bf952b9eb5b9418beb81c617a89dbcba1b5ea0730a2dd99718f",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 305,
+      "field": "expectation",
+      "signature": "778abfc85638522d4262e1bb7775b43d36ec63dc6fa523aa1acd057ab5becd34",
+      "replaces": "46d28e8855d398503e88d11f43f669538b9e5c20e453af7707804126d32666d6",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 541,
+      "field": "expectation",
+      "signature": "7cd07d0354cd200c62da424751502164c11fa188162e514b9c0f393eb4a8a525",
+      "replaces": "641427202050a36bf7d8be79936d301e827176337eaa9c44f41dcdaea503bdef",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    },
+    {
+      "game": "SS07",
+      "action": 547,
+      "field": "expectation",
+      "signature": "0655982241c7d5fa931eb06fb768ea7e7fe9361e488570f8e3be4767fe9ba3eb",
+      "replaces": "bd3bf07bba737399b8f6031a7ca72da014f80e8fc39d5c961dce1372968abca3",
+      "retained": true,
+      "oldCriterion": "actors.follow_required_route",
+      "newCriterion": "actors.relay_alignment"
+    }
+  ]
+}

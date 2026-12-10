@@ -1,5 +1,5 @@
 // Replay projection audit. All fields have separate signatures. No approval is inferred here.
-import {createReadStream, readFileSync, writeFileSync} from 'node:fs';
+import {createReadStream, readFileSync, writeFileSync, existsSync} from 'node:fs';
 import {createInterface} from 'node:readline';
 import {createHash} from 'node:crypto';
 import {createServer} from 'vite';
@@ -52,9 +52,35 @@ const selected={
 };
 const docs=JSON.parse(readFileSync('docs/diagnostics/sic-clarity-lot-5/review-register.json'));
 const memory=new Map();
+const decisions='docs/diagnostics/sic-clarity-lot-5/reader-admissions.json';
+const reviewed=existsSync(decisions) ? JSON.parse(readFileSync(decisions,'utf8')) : null;
+const native=readFileSync(folder+'/source.sha','utf8').trim();
+const review=reviewed?.source===native ? reviewed.entries : [];
+const installed=JSON.parse(readFileSync('src/sic/exact-field-reviews.json','utf8'));
+const previous=process.argv[3]?JSON.parse(readFileSync(process.argv[3],'utf8')):null;
+const priorProofs=new Map();
+if(previous && review.some(e=>e.retained&&previous.some(x=>x.game===e.game))){
+  const file=process.argv[3].replace(/fields\.json$/,'run.jsonl.audit.jsonl');
+  for await(const line of createInterface({input:createReadStream(file),crlfDelay:Infinity})){
+    const r=JSON.parse(line);
+    if(r.kind==='action'&&review.some(e=>e.retained&&r.code===e.game&&r.sequence===e.action)){
+      const choice=r.summary.choice;
+      priorProofs.set(r.code+'-'+r.sequence,{expected:choice.expected,cited:choice.evidence,at:choice.capturedAt});
+    }
+  }
+}
+const used=new Set();
+const certificates=new Map();
+// Publication in the trace may happen at prefix closure. These dates are
+// exported after projection, and never participate in a decision or admission.
+const closures=new Map(),targets=new Map(),receipts=new Map();
 const table=[];
 for await(const line of createInterface({input:createReadStream(folder+'/run.jsonl.audit.jsonl'),crlfDelay:Infinity})){
   const row=JSON.parse(line);
+  for(const t of row.acquiredState?.trace??[]) for(const result of t.recorded_returns??[]){
+    const k=row.code+'-'+result.action;
+    if(!closures.has(k))closures.set(k,row.sequence);
+  }
   if(row.kind!=='action')continue;
   const {code:game,level,sequence:n,summary:step}=row;
   assert.ok(step,game+' '+n+' missing summary');
@@ -70,18 +96,82 @@ for await(const line of createInterface({input:createReadStream(folder+'/run.jso
     const shown=candidates.map(c=>explanationPresentation(c));
     const i=shown.findIndex(c=>c.status==='composed_qualified');
     const options=candidates.map(c=>({text:resolutionSentence(c.clause,palette,c.choice),key:exactFieldDigest(c)}));
-    return {field,legacy:candidates[0]?.legacy,options,display:shown[Math.max(0,i)]};
+    const display=shown[Math.max(0,i)];
+    const decision=review.find(e=>e.game===game&&e.action===n&&e.field===field);
+    if(decision){
+      const id=[game,n,field].join('-'), c=candidates[0];
+      assert.ok(!used.has(id),id+' duplicate');
+      assert.ok(!row.sourceDirty && !row.projectionError && !row.audit?.futureEvidence && !row.audit?.invalidChoice
+        && !row.audit?.foreignEvidence && !row.audit?.untraceableEvidence,id+' native integrity');
+      assert.equal(c.choice?.capturedAt?.sequence,n-1,id);
+      assert.equal(c.choice?.capturedAt?.observationRef,row.decisionRef,id);
+      assert.equal(c.choice?.capturedAt?.level,level,id);
+      assert.deepEqual(c.choice,row.decision?.resolutionEvidence?.choice,id+' captured source');
+      if(decision.retained){
+        const prior=previous?.find(e=>e.game===game&&e.n===n);
+        const original=prior?.fields.find(f=>f.field===field);
+        assert.equal(original?.display.variant,'exact-'+decision.replaces,id+' prior signature');
+        assert.equal(c.legacy,original.legacy,id+' control inheritance');
+        assert.equal(display.text,original.display.text,id+' control wording');
+        assert.equal(prior.criterion,decision.oldCriterion,id);
+        assert.equal(step.choice.criterion,decision.newCriterion,id);
+        assert.deepEqual(priorProofs.get(game+'-'+n),
+          {expected:c.choice.expected,cited:c.choice.evidence,at:c.choice.capturedAt},id+' control references and predicate');
+      } else {
+        assert.equal(c.legacy,decision.inherited,id+' inherited');
+        assert.equal(display.text,decision.text,id+' rendered');
+      }
+      assert.equal(display.variant,'exact-'+decision.signature,id);
+      assert.equal(options[0].key,decision.signature,id);
+      assert.ok(!exactFieldPresentation({...c,legacy:(c.legacy??'')+' '},installed),id+' changed inheritance');
+      assert.ok(!exactFieldPresentation({...c,knownEvidence:new Set()},installed),id+' stripped evidence');
+      if(field==='result'){
+        assert.equal(c.returnedRef,row.receipt?.nativeCheck?.observationRef,id+' immediate return');
+        assert.ok(!exactFieldPresentation({...c,returnedRef:row.decisionRef},installed),id+' wrong receipt');
+      } else assert.equal(exactFieldDigest({...c,returnedRef:undefined}),decision.signature,id+' future-independent');
+      used.add(id);
+      certificates.set(id,{id,level,criterion:c.choice.criterion,cited:c.choice.evidence,decision:row.decisionRef,
+        ...(field==='result'?{returned:c.returnedRef}:{}),signature:decision.signature});
+    }
+    return {field,legacy:candidates[0]?.legacy,options,display};
   });
-  const target=(game==='TEQU' && step.choice?.criterion==='prepared.recheck_witnessed_preview')||(selected[game]??docs.entries.find(e=>e.game===game)?.playgroundActions?.slice(0,3).map(x=>x.action)??[1]).includes(n);
+  receipts.set(game+'-'+n,{decision:row.decisionRef,returned:row.receipt?.nativeCheck?.observationRef});
+  const target=review.some(e=>e.game===game&&e.action===n)||(game==='TEQU' && step.choice?.criterion==='prepared.recheck_witnessed_preview')||(selected[game]??docs.entries.find(e=>e.game===game)?.playgroundActions?.slice(0,3).map(x=>x.action)??[1]).includes(n);
+  if(target) {
+    const obs=row.receipt?.nativeCheck?.observationFacts;
+    targets.set(game+'-'+n,{game,n,level,evidence:step.choice?.evidence,
+      observation:obs?.schema,frame:obs?.index==null?null:obs.index+1,
+      settled:obs?.timeline,observed:step.proof?.afterLabel??null,matched:row.receipt?.nativeCheck?.matched,
+      count:row.publicAfter.frames?.length,verified:row.audit?.futureEvidence===false});
+  }
   table.push({game,level,n,fields,target,before:sha(row.publicBefore),after:sha(row.publicAfter),command:sha(row.command),
     proof:!!step.proof?.after,criterion:step.choice?.criterion, audit:row.audit,
     cited:step.choice?.evidence, decision:row.decisionRef, returned:row.receipt?.nativeCheck?.observationRef,
     published:row.acquiredState?.trace?.some(t=>t.recorded_returns?.some(x=>x.action===n))});
 }
+for(const [key,item] of targets){
+  item.firstRecord=closures.get(key)??null;
+  const references=(item.evidence??[]).map(ref=>[...receipts].find(([k,r])=>k.startsWith(item.game+'-')&&r.returned===ref)?.[0]).filter(Boolean);
+  const directObs=!!item.observation;
+  if(['SS06','SS08','SS09','GLOB','RSWP','REWI','LS20','VOIS','VC33'].includes(item.game)){
+    console.log('WHEN '+JSON.stringify([item.game,item.n,item.firstRecord,item.observation,item.frame,item.count,item.observed,item.matched,references]));
+  }
+  item.direct=directObs;
+}
+writeFileSync(folder+'/publication.json',JSON.stringify([...targets.values()]));
+assert.equal(used.size,review.filter(e=>memory.has(e.game)).length,'missing reviewed field');
+writeFileSync(folder+'/certificates.json',JSON.stringify([...certificates.values()]));
+console.log('CERTIFICATES '+used.size);
 writeFileSync(folder+'/fields.json',JSON.stringify(table));
 const priorPath=process.argv[3];
 if(priorPath){
-  const prior=JSON.parse(readFileSync(priorPath));
+  const prior=previous;
+  const pairs=table.map((b,i)=>({game:b.game,level:b.level,action:b.n,
+    fields:b.fields.map((f,k)=>({name:f.field,initialLegacy:prior[i].fields[k].legacy,
+      previous:prior[i].fields[k].options.map(x=>x.text),inherited:f.legacy,
+      candidate:f.options.map(x=>x.text),displayed:f.display,initialDisplay:prior[i].fields[k].display,
+      reviewed:used.has([b.game,b.n,f.field].join('-'))}))}));
+  writeFileSync(folder+'/side-by-side.json',JSON.stringify(pairs));
   assert.equal(table.length,prior.length);
   let compared=0;
   for(const [i,b] of table.entries()){
@@ -104,7 +194,7 @@ for(const r of runs){
   assert.equal(a.length,r.actions);
   const ref=JSON.parse(readFileSync('docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/'+r.code+'.json'));
   const same=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
-  const checks=[r.sourceSha===process.env.GITHUB_SHA,!r.sourceDirty,r.startLevel===1,r.parallelWorkers===1,r.mode==='sic',
+  const checks=[r.sourceSha===native,!r.sourceDirty,r.startLevel===1,r.parallelWorkers===1,r.mode==='sic',
     r.reason==='target_levels_completed',r.levels===ref.levels,r.actions===ref.actions,
     same(r.effects.map(x=>x.slice(0,6)),ref.effects.map(x=>x.slice(0,6))),
     same(r.levelStats.map(x=>x.prefixHash),ref.levelStats.map(x=>x.prefixHash)),
@@ -132,6 +222,7 @@ try{
   for(const [game,m] of memory){
     const levels=[...m.levels].map(([level,timeline])=>levelView(level,timeline));
     const payload={game,levels,palette:m.palette};
+    console.log('PALETTE '+JSON.stringify([game,m.palette]));
     await page.goto('http://127.0.0.1:5179/retained.html');
     await page.evaluate(async({levels,palette,game})=>{
       await Promise.all([import('/src/styles.css'),import('/src/sra-agent.css')]);
@@ -157,6 +248,41 @@ try{
       }
     }
     const expected=table.filter(x=>x.game===game);
+    let bitmaps=0,followed=0;
+    // Exercise the actual jump form and evidence buttons after the page audit.
+    for(const item of expected.filter(x=>x.target)){
+      const level=levels.find(l=>l.level===item.level);
+      const step=level.timeline.find(s=>s.action===item.n);
+      await page.locator('select.sic-resolution-level').selectOption(String(item.level));
+      await page.locator('.sic-resolution-jump input').fill(String(item.n));
+      await page.locator('.sic-resolution-jump button').click();
+      const row=page.locator('[data-sic-resolution-action="'+item.n+'"]');
+      assert.equal(await row.evaluate(el=>document.activeElement===el),true);
+      const canvases=await row.evaluate(el=>[...el.querySelectorAll('canvas')].map(c=>({
+        w:c.width,h:c.height,p:[...c.getContext('2d').getImageData(0,0,c.width,c.height).data]})));
+      for(const rows of [step.decisionBoard?.rows,step.proof?.before,step.proof?.after].filter(Boolean)){
+        const pixels=Buffer.from(rows.flatMap(line=>line.flatMap(ink=>{
+          const color=m.palette[ink]??'#000000';
+          return [1,3,5].map(i=>parseInt(color.slice(i,i+2),16)).concat(255);
+        })));
+        assert.ok(canvases.some(c=>c.w===rows[0].length&&c.h===rows.length&&pixels.equals(Buffer.from(c.p))),
+          game+' A'+item.n+' expected public image');
+        bitmaps++;
+      }
+      const links=row.locator('button.sic-resolution-evidence-link');
+      const labels=await links.allTextContents();
+      const index=labels.findIndex(x=>/action (\d+)/i.test(x)&&!x.startsWith('View pattern proof'));
+      if(index!==-1){
+        const n=Number(/action (\d+)/i.exec(labels[index])[1]);
+        const dest=levels.find(l=>l.timeline.some(s=>s.action===n));
+        assert.ok(dest,game+' evidence target '+n);
+        await links.nth(index).evaluate(el=>el.click());
+        assert.deepEqual(await page.evaluate(()=>[Number(document.activeElement.dataset.sicResolutionAction),
+          Number(document.querySelector('select.sic-resolution-level').value)]),[n,dest.level]);
+        followed++;
+      }
+    }
+    console.log('PROOFS '+JSON.stringify([game,bitmaps,followed]));
     writeFileSync(folder+'/'+game+'-browser.json',JSON.stringify(displayed));
     const mismatches=[];
     for(const x of expected){
