@@ -1,7 +1,7 @@
 {
   "schema": "sic.lot2.review-index.v1",
-  "status": "reviewed_sources_targeted_corrections_pending",
-  "assemblyParentSha": "00df8b71bc4a29ce55dbb4ad3473f2104e1ebbd3",
+  "status": "verified_sources_pending_sk48_delta",
+  "assemblyParentSha": "24cb204382dd0c488c9b8b882632b2e168dcea8f",
   "branch": "codex/sic-clarity-lot-2",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
@@ -16,7 +16,8 @@
   "admission": {
     "registryChanged": false,
     "countsAreProposals": true,
-    "displayCounts": null
+    "displayCounts": null,
+    "policy": "Independent per-field review proposals only. Unproposed slots include missing candidates and do not measure displayed orange strings. No pooled, cross-source rating."
   },
   "pending": [
     "SK48"
@@ -58,6 +59,17 @@
         "artifactId": 16365213889,
         "artifactDigest": "sha256:b9bbbd6531efbaaeda8449283f4c4f64185340f293674cc0e4ff31c514e1bd54",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48470168870"
+      },
+      "traceVerification": {
+        "report": "priority-046ec049-report.json",
+        "sourceSha": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+        "trace": "9d722ffd662f7dafcbf0182fcc14344246915ade70812874646a1385c02a9092",
+        "baselineTrace": "9d722ffd662f7dafcbf0182fcc14344246915ade70812874646a1385c02a9092",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 97,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -96,6 +108,17 @@
         "artifactId": 16365213889,
         "artifactDigest": "sha256:b9bbbd6531efbaaeda8449283f4c4f64185340f293674cc0e4ff31c514e1bd54",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48470168870"
+      },
+      "traceVerification": {
+        "report": "priority-046ec049-report.json",
+        "sourceSha": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+        "trace": "eb53670dec4cedd4802ed4e627590c9d9c71e197d82179fa03bfc0a6acd5f091",
+        "baselineTrace": "eb53670dec4cedd4802ed4e627590c9d9c71e197d82179fa03bfc0a6acd5f091",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 72,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -133,6 +156,17 @@
         "artifactId": 16365213889,
         "artifactDigest": "sha256:b9bbbd6531efbaaeda8449283f4c4f64185340f293674cc0e4ff31c514e1bd54",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48470168870"
+      },
+      "traceVerification": {
+        "report": "priority-046ec049-report.json",
+        "sourceSha": "046ec049d8e29055889336e6fa86f8b0a376edd1",
+        "trace": "d7b968a945b368ea28bea4308057298bed82344fb99ce17952e14b41267e4d93",
+        "baselineTrace": "d7b968a945b368ea28bea4308057298bed82344fb99ce17952e14b41267e4d93",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 121,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -174,6 +208,17 @@
         "artifactId": 16370493982,
         "artifactDigest": "sha256:09d97d9a889c6f90d428a34ef34b38fdea4cf91524c3439344d80b491a51e5b3",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48480804182"
+      },
+      "traceVerification": {
+        "report": "series5a-98-report.json",
+        "sourceSha": "98fad8daecf669d72878416491c0d373c90f23a1",
+        "trace": "943997fc739b7cbe9c9361daacf563489df89aebd5ac2ed638de23a1d57a7a90",
+        "baselineTrace": "943997fc739b7cbe9c9361daacf563489df89aebd5ac2ed638de23a1d57a7a90",
+        "sameFTrace": true,
+        "levels": 8,
+        "actions": 255,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -214,6 +259,17 @@
         "artifactId": 16368601549,
         "artifactDigest": "sha256:5fa1c67485fa2fc7f6dcb5d8505058b00613a37ad9794746148731f7db1f49c5",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48475960666"
+      },
+      "traceVerification": {
+        "report": "series2-127b6c07-report.json",
+        "sourceSha": "127b6c07d7823b3e7a0ab589dd573d70110dbf76",
+        "trace": "2bb8a8821410f494a366540b02717f15aa4324f6038e8440742ed5a748419735",
+        "baselineTrace": "2bb8a8821410f494a366540b02717f15aa4324f6038e8440742ed5a748419735",
+        "sameFTrace": true,
+        "levels": 9,
+        "actions": 397,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -252,6 +308,17 @@
         "artifactId": 16368360781,
         "artifactDigest": "sha256:b63c8446f7408f587c6aa7fcb95867ac12d1d63ccd9170cbf660dc30d15f1bc2",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48475070372"
+      },
+      "traceVerification": {
+        "report": "CATL-dcbcd84b-result.json",
+        "sourceSha": "dcbcd84b121e55a51857781de9980ca40c570c91",
+        "trace": "af1f95da9d4c8f1b78b2fd1124321b7dddf89c7e5296a10ccb11a94e49f17bd4",
+        "baselineTrace": "af1f95da9d4c8f1b78b2fd1124321b7dddf89c7e5296a10ccb11a94e49f17bd4",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 48,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -290,6 +357,17 @@
         "artifactId": 16374421721,
         "artifactDigest": "sha256:c9b6b52cabf84ececadcdf585652173b9922631867e3f39a040352befe977fa0",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48488819982"
+      },
+      "traceVerification": {
+        "report": "series8-b1b076-report.json",
+        "sourceSha": "b1b076c9b4acbc7933f5737bfeaee02f15d1b74f",
+        "trace": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+        "baselineTrace": "e3419ba179db97e57c5b63bb515e7d7abca1991678dda6866b40201496c43a99",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 167,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -328,6 +406,17 @@
         "artifactId": 16373466549,
         "artifactDigest": "sha256:ab481c64c16be5644ba07a6d1323d2aaf34de3372d4272389a482e523a207241",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48487463707"
+      },
+      "traceVerification": {
+        "report": "series7-eac52f-report.json",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "trace": "96fa4f9de4fa3bdd962b528ee2cd5b87cb45f32b373cc4545c3aa208986102db",
+        "baselineTrace": "96fa4f9de4fa3bdd962b528ee2cd5b87cb45f32b373cc4545c3aa208986102db",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 103,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -365,6 +454,17 @@
         "artifactId": 16371366380,
         "artifactDigest": "sha256:5f83de94492e63ba850b1bfab3ba5eb5ac9c24657862e070b8108e1681b9a9b0",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48482544000"
+      },
+      "traceVerification": {
+        "report": "operator-checkpoint.json#series5b.results",
+        "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+        "trace": "80c6811d4aa24dc191d81b44e45949e23dea345b57f40eb5d3ff846703cad585",
+        "baselineTrace": "80c6811d4aa24dc191d81b44e45949e23dea345b57f40eb5d3ff846703cad585",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 90,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -403,6 +503,17 @@
         "artifactId": 16368974465,
         "artifactDigest": "sha256:c96b409638d86e28b09d0432259849397b07f190d494c80e9fe98fe5ada15a6c",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479635078"
+      },
+      "traceVerification": {
+        "report": "conn-5eeb12da-report.json",
+        "sourceSha": "5eeb12dabd49817bff985fd83e68c9c0cc46605a",
+        "trace": "8e8cf2b2c5d6f9dc7036537baaadefd931ba012d7f41d0fd069bf3ac2f17252e",
+        "baselineTrace": "8e8cf2b2c5d6f9dc7036537baaadefd931ba012d7f41d0fd069bf3ac2f17252e",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 66,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -441,6 +552,17 @@
         "artifactId": 16371366380,
         "artifactDigest": "sha256:5f83de94492e63ba850b1bfab3ba5eb5ac9c24657862e070b8108e1681b9a9b0",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48482544000"
+      },
+      "traceVerification": {
+        "report": "operator-checkpoint.json#series5b.results",
+        "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
+        "trace": "6c91655b9494547ad9303fcb7e0199842229e8d173816885f4ad25bef53f4682",
+        "baselineTrace": "6c91655b9494547ad9303fcb7e0199842229e8d173816885f4ad25bef53f4682",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 195,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -478,6 +600,17 @@
         "artifactId": 16369423354,
         "artifactDigest": "sha256:a292aae87e86704cdc8255d491e22c56a3752cb9b407c46fc4428a6c907d27bf",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48477801292"
+      },
+      "traceVerification": {
+        "report": "series4-b2094b93-report.json",
+        "sourceSha": "b2094b937aa7d163b4b596fdf704271511840e4f",
+        "trace": "2dfa31a94e2f96e98a18a2c7434ce9c5eb308fd3cf0ff4174bf5f5365d1b0393",
+        "baselineTrace": "2dfa31a94e2f96e98a18a2c7434ce9c5eb308fd3cf0ff4174bf5f5365d1b0393",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 59,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -515,6 +648,17 @@
         "artifactId": 16371950911,
         "artifactDigest": "sha256:3f45e5a651fa5d065512a0de8b34948c8149b4f8daa525b6bcdae6c77e8206d2",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48483478029"
+      },
+      "traceVerification": {
+        "report": "series5c-a988-report.json",
+        "sourceSha": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+        "trace": "b3c796ba0d1d3c7a9659ee41229cdc7ec884885648bbc94d30b63c228f4cda3d",
+        "baselineTrace": "b3c796ba0d1d3c7a9659ee41229cdc7ec884885648bbc94d30b63c228f4cda3d",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 30,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -552,6 +696,17 @@
         "artifactId": 16369423354,
         "artifactDigest": "sha256:a292aae87e86704cdc8255d491e22c56a3752cb9b407c46fc4428a6c907d27bf",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48477801292"
+      },
+      "traceVerification": {
+        "report": "series4-b2094b93-report.json",
+        "sourceSha": "b2094b937aa7d163b4b596fdf704271511840e4f",
+        "trace": "d52f4f1d457c15cef26f2e207f68d5aa33b6df93ca2d756f9a095580200dfa53",
+        "baselineTrace": "d52f4f1d457c15cef26f2e207f68d5aa33b6df93ca2d756f9a095580200dfa53",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 210,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -590,6 +745,17 @@
         "artifactId": 16371950911,
         "artifactDigest": "sha256:3f45e5a651fa5d065512a0de8b34948c8149b4f8daa525b6bcdae6c77e8206d2",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48483478029"
+      },
+      "traceVerification": {
+        "report": "series5c-a988-report.json",
+        "sourceSha": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+        "trace": "07bdf38a8695e76c7c529246c227239f9bd089dfe53b732945fe94f8823d4968",
+        "baselineTrace": "07bdf38a8695e76c7c529246c227239f9bd089dfe53b732945fe94f8823d4968",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 60,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -639,6 +805,17 @@
         "artifactId": 16384070853,
         "artifactDigest": "sha256:a6c0366c0f2465e7bc41a7f0ef37befdb293337edfc01552c6bb69d8721c2009",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48505029560"
+      },
+      "traceVerification": {
+        "report": "series13-6e0047b4-report.json",
+        "sourceSha": "6e0047b498234cd48652034bb1122c15336d7121",
+        "trace": "84051177248408ec33e9ec8107c0a602f3edc80c418aeed0548ea4849b080963",
+        "baselineTrace": "84051177248408ec33e9ec8107c0a602f3edc80c418aeed0548ea4849b080963",
+        "sameFTrace": true,
+        "levels": 8,
+        "actions": 561,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -677,6 +854,17 @@
         "artifactId": 16373466549,
         "artifactDigest": "sha256:ab481c64c16be5644ba07a6d1323d2aaf34de3372d4272389a482e523a207241",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48487463707"
+      },
+      "traceVerification": {
+        "report": "series7-eac52f-report.json",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "trace": "4be4de76c6c24bedf078832d5615149b4a0558ee6783abaa817c8b349eaf6b04",
+        "baselineTrace": "4be4de76c6c24bedf078832d5615149b4a0558ee6783abaa817c8b349eaf6b04",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 134,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -714,6 +902,17 @@
         "artifactId": 16373466549,
         "artifactDigest": "sha256:ab481c64c16be5644ba07a6d1323d2aaf34de3372d4272389a482e523a207241",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48487463707"
+      },
+      "traceVerification": {
+        "report": "series7-eac52f-report.json",
+        "sourceSha": "eac52f907d0e1985727129e0da75be1443ff4f21",
+        "trace": "6aff4e85b7cebed8180d46dd14bdb1ce481d4afc3887f83b37e8435787f69022",
+        "baselineTrace": "6aff4e85b7cebed8180d46dd14bdb1ce481d4afc3887f83b37e8435787f69022",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 117,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -751,6 +950,17 @@
         "artifactId": 16375105930,
         "artifactDigest": "sha256:38b0d1bb3d73b6adcefbbc6b5924ed84728428cda93c3a83bf280d3888c16975",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48491114876"
+      },
+      "traceVerification": {
+        "report": "series9-dd6b4115-report.json",
+        "sourceSha": "dd6b411537fe4ed755e428055e78fee84f6d0b5d",
+        "trace": "01c45fc26789501146653109c428564964299ce525dbf0e0e36c9f68eedf838e",
+        "baselineTrace": "01c45fc26789501146653109c428564964299ce525dbf0e0e36c9f68eedf838e",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 46,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -768,36 +978,47 @@
         80,
         42
       ],
-      "score": 3,
-      "nativeSource": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
-      "run": 48487009279,
-      "report": "sk48-review-a738.md",
+      "score": 3.8,
+      "nativeSource": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
+      "run": 48503388745,
+      "report": "sk48-review-65c45cd3.md",
       "proposals": {
-        "why": 55,
-        "check": 303,
+        "why": 195,
+        "check": 325,
         "observed": 1
       },
       "reviewStatus": "complete_for_named_source",
       "pendingCorrectionDelta": true,
-      "ratingSource": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
-      "ratingScope": "Revue complète de la source indiquée, ou base chronologique complète suivie d'un delta avec égalité vérifiée des champs repris. Voir le dossier pour l'échantillon visuel exact.",
+      "ratingSource": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
+      "ratingScope": "Revue des 348 actions sur 65c45cd3. 156/160 moments ; 39 comparaisons visuelles du delta. Les 137 Why sans opération future et les 13 Check sans immobilité restent réservés.",
       "fieldReviewFiles": [
-        "sk48-actions-review-a738.json",
-        "sk48-field-review-a738-L1.json",
-        "sk48-field-review-a738-L2.json",
-        "sk48-field-review-a738-L3.json",
-        "sk48-field-review-a738-L4.json",
-        "sk48-field-review-a738-L5.json",
-        "sk48-field-review-a738-L6.json",
-        "sk48-field-review-a738-L7.json",
-        "sk48-field-review-a738-L8.json"
+        "sk48-actions-review-65c45cd3.json",
+        "sk48-field-review-65c45cd3-L1.json",
+        "sk48-field-review-65c45cd3-L2.json",
+        "sk48-field-review-65c45cd3-L3.json",
+        "sk48-field-review-65c45cd3-L4.json",
+        "sk48-field-review-65c45cd3-L5.json",
+        "sk48-field-review-65c45cd3-L6.json",
+        "sk48-field-review-65c45cd3-L7.json",
+        "sk48-field-review-65c45cd3-L8.json"
       ],
       "nativeArtifact": {
-        "run": 48487009279,
-        "job": 148948287316,
-        "artifactId": 16374130584,
-        "artifactDigest": "sha256:1e96b406a0e73f671c03045e3f517ca878cbd78105c714409e3e25e29709e954",
-        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48487009279"
+        "run": 48503388745,
+        "job": 149003055093,
+        "artifactId": 16381079353,
+        "artifactDigest": "sha256:7747445886a365b42ceee4d80f22dde23ed165dadfd387706745c446afee9371",
+        "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48503388745"
+      },
+      "traceVerification": {
+        "report": "series12-65c45cd3-report.json",
+        "sourceSha": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
+        "trace": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
+        "baselineTrace": "8a2de5509a5edd2f058a373dfd64b55a0e6434524d53d36e4c5cdcfd385ddf21",
+        "sameFTrace": true,
+        "levels": 8,
+        "actions": 348,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -835,6 +1056,17 @@
         "artifactId": 16381079353,
         "artifactDigest": "sha256:7747445886a365b42ceee4d80f22dde23ed165dadfd387706745c446afee9371",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48503388745"
+      },
+      "traceVerification": {
+        "report": "series12-65c45cd3-report.json",
+        "sourceSha": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
+        "trace": "40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b",
+        "baselineTrace": "40b06f85374db265048d2038dc306694100f2092255abc2059fea4e09f79169b",
+        "sameFTrace": true,
+        "levels": 6,
+        "actions": 163,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     },
     {
@@ -882,7 +1114,34 @@
         "artifactId": 16374130584,
         "artifactDigest": "sha256:1e96b406a0e73f671c03045e3f517ca878cbd78105c714409e3e25e29709e954",
         "runUrl": "https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48487009279"
+      },
+      "traceVerification": {
+        "report": "series6-a738-report.json",
+        "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+        "trace": "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69",
+        "baselineTrace": "879a8eef9f3b634269c66d60adca7315bbda3a150ae483bea13c0cf4e2e54e69",
+        "sameFTrace": true,
+        "levels": 8,
+        "actions": 549,
+        "missingWhy": 0,
+        "coverageComplete": true
       }
     }
-  ]
+  ],
+  "totals": {
+    "games": 22,
+    "levels": 143,
+    "distinctActions": 3888,
+    "fieldSlots": 11664,
+    "missingWhy": 0,
+    "invalidChoices": 0,
+    "futureEvidence": 0,
+    "untraceableEvidence": 0,
+    "foreignEvidence": 0,
+    "why": 2259,
+    "check": 3026,
+    "observed": 120,
+    "proposedFields": 5405,
+    "notProposed": 6259
+  }
 }

@@ -40,4 +40,6 @@ Parent `fdf8d3205f1dfcc3412ff00752fcb1249abc2271`. A172 et A343 : la destination
 
 ## Prochaine action exacte
 
-Récupérer le run du dernier changement de replay-request.json. Vérifier typage, tests et **SK48 seul depuis L1, huit préfixes et 348 actions F**. Relire le delta contre 65c45cd3 : 137 Why et 13 Check attendus, confirmer les nombres réels. Vérifier d’abord A172, A213, A249, A261, A290, A327, A343 puis les autres gestes de même famille. Mettre à jour la note de SK48, les comptes par champ, le guide et le bilan. Aucun autre rejeu prévu.
+[SK48 65c45cd3](sk48-review-65c45cd3.md) : 3,8/5, 195 Why / 325 Check / 1 Observed proposés. Les guides rouge–orange et bleu–vert de A124 remplacent le faux 0/4 ; à A262 la pointe, pas les cubes, s’est retirée à A261. 137 Why et 13 Check restent en réserve avant correction du verbe et de l’immobilité.
+
+[Run 48506315389](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48506315389), job 149012998133 sur `24cb204382dd0c488c9b8b882632b2e168dcea8f` : typage et tests réussis. Vérifier **SK48 seul depuis L1, huit préfixes et 348 actions F**. Relire le delta contre 65c45cd3 : 137 Why et 13 Check attendus, confirmer les nombres réels. Vérifier d’abord A172, A213, A249, A261, A290, A327, A343 puis les autres gestes de même famille. Mettre à jour la note de SK48, les comptes par champ, le guide et le bilan. Aucun autre rejeu prévu.

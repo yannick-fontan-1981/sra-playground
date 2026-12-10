@@ -1,7 +1,7 @@
 {
   "schema": "sic.clarity-lot-2.boundary-check.v1",
   "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
-  "source": "6e0047b498234cd48652034bb1122c15336d7121",
+  "source": "24cb204382dd0c488c9b8b882632b2e168dcea8f",
   "branch": "codex/sic-clarity-lot-2",
   "scope": "Git tree object identity, not behavioural equivalence. Source-bound runs cover the games named in review-index.json. No external game or browser coverage is claimed.",
   "unchanged": [
@@ -230,7 +230,7 @@
     {
       "path": "src/sic/choice-ordered-contact-rationale.ts",
       "before": null,
-      "after": "514d9fc25a3a588133d992061d5d13593db26f86"
+      "after": "7774d136c0034f5fa50ed4d9bc1d73e5b57916b3"
     },
     {
       "path": "src/sic/choice-prefix-clarity.ts",
@@ -365,7 +365,7 @@
     {
       "path": "src/sic/ordered-contact.ts",
       "before": "6ed4d1b38fc348cf72acb9832b36fb7bab18f0cd",
-      "after": "2bb33233b4d68ab664c13b59420bb2cb804de83e"
+      "after": "03e1a29ff64301629d42e6b28e3e657c974597db"
     },
     {
       "path": "src/sic/ordered-replenishment.ts",
@@ -440,6 +440,8 @@
   "precedingSource": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
   "followupPaths": [
     "src/sic/choice-marker-placement-rationale.ts",
-    "src/sic/marker-coverage.ts"
+    "src/sic/choice-ordered-contact-rationale.ts",
+    "src/sic/marker-coverage.ts",
+    "src/sic/ordered-contact.ts"
   ]
 }
