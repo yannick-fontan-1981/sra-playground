@@ -49,6 +49,7 @@ def rebuild(g):
  return rows
 def verify():
  display=read(here/'viewer.json')
+ recheck=read(here/'recheck.json')
  totals=Counter()
  trees=set()
  for g,info in review.items():
@@ -70,6 +71,15 @@ def verify():
   assert [n for n in focus[g]]==sorted({v[1] for v in job['VISITS'][0] if v[0]==g and v[1] in focus[g]})
   bits=display['after'][g]['bits']
   assert len(bits)==len(rows)*3 and set(bits)<={'0','1'}
+  prior_bits=display['before'][g]['bits']
+  assert len(prior_bits)==len(bits) and set(prior_bits)<={'0','1'}
+  lost={(j//3+1,j%3) for j,(a,b) in enumerate(zip(prior_bits,bits)) if a=='1' and b=='0'}
+  edited={(n,k) for n,k,_ in changes[g]['edits']}
+  for key,part in [('textChanged',lost&edited),('sameText',lost-edited)]:
+   reported={(n,k) for k,col in enumerate(recheck.get(g,{}).get(key,[])) for n in col}
+   assert part==reported
+   totals[key]+=len(part)
+  totals['priorWhite']+=prior_bits.count('1')
   for game,n,local,visible in job['VISITS'][0]:
    if game==g:assert bits[3*n-3:3*n]==visible and rows[n-1][1]==local
   counted=job['COMPOSITION_COUNTS'][0][g]
@@ -92,6 +102,7 @@ def verify():
    add,drop=set(info['added'][k]),set(info['withdrawn'][k])
    assert not add&old and drop<=old and len(old)==info['prior'][k]
    keep=(old-drop)|add
+   assert all(n in keep for n,i in lost if i==k)
    assert len(keep)==info['proposed'][k]==len(rows)-info['orange'][k]
    assert sum(f==k for _,f,_ in changes[g]['edits'])==info['changed'][k]
    for n in keep:
@@ -103,9 +114,13 @@ def verify():
   totals['actions']+=len(rows)
   totals['white']+=bits.count('1')
  assert len(trees)==1 and totals['levels']==136 and totals['actions']==3882
- assert totals['registered']==4727
+ assert [totals[k] for k in ('reason','expectation','result')]==[2839,3684,2953]
+ assert [totals[k] for k in ('registered','priorWhite','white','textChanged','sameText')]==[4727,3674,3045,306,323]
+ sync=read(here/'sync.json')
+ assert sync['behind']==0 and sync['source']==source['sha']
  cont=read(here/'continuity.json')
  assert cont['source']==source['sha'] and cont['success']==cont['checks']==30
+ assert len(cont['timings'])==30 and all(x['conclusion']=='success' for x in cont['timings'])
  assert cont['byGame']==read(prior/'merged/continuity.json')['byGame']
  assert len(cont['byGame'])==27
  print('Verified one source, 21 paired matrices, full display and protected paths.',dict(totals))
