@@ -47,6 +47,13 @@ test('A relay click checks the marker and positions before the planned command',
   assert.equal(actorRelayFinding(captured, { ...receipt, clickPosition: [1, 1] }, false, boards), undefined);
   assert.equal(actorRelayFinding(captured, { ...receipt, nativeCheck: { ...receipt.nativeCheck!, observationRef: beforeRef } }, false, boards), undefined);
   assert.equal(actorRelayFinding(captured, { ...receipt, nativeCheck: undefined }, false, boards), undefined);
+  // Identical visible positions do not resolve an independently refuted forecast.
+  for (const matched of [false, null] as const)
+    assert.equal(actorRelayFinding(captured, { ...receipt, nativeCheck:{ ...receipt.nativeCheck!, matched } }, false, boards), undefined);
+  assert.equal(actorRelayFinding(captured, { ...receipt, sequence:2 }, false, boards), undefined);
+  const stale = 'session:epoch:1:revision:3:frame:b';
+  assert.equal(actorRelayFinding(captured, { ...receipt, nativeCheck:{ ...receipt.nativeCheck!, observationRef:stale,
+    observationFacts:{...proof, afterRef:stale} } }, false, boards), undefined);
   for (const changed of [start, landed, row(8, 2), row(8, 1)])
     assert.equal(measureRelayReturn(choose, grid, beforeRef, afterRef, { ...boards, after: changed, frames: [changed] }, false), undefined);
   const extra = row(8, 0);

@@ -1,10 +1,10 @@
 # Lot 5 · mesure avant correction
 
-Source native `7674863d`, identique en production à `f5880a64`. [Rejeu des actions](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48631086560) depuis le premier niveau avec un worker par groupe. Sur 134 niveaux et 3 889 gestes, les 21 reçus concordent avec F. Le registre installé et les preuves du nouveau rejeu sélectionnent 4 163 blancs et 7 504 orange. Le premier contrôle Chromium ne couvre que la première page de chaque niveau. Le second reprend les mêmes archives en parcourant chaque page.
+Source native `7674863d`, identique en production à `f5880a64`. [Rejeu des actions](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48631086560) depuis le premier niveau avec un worker par groupe. Sur 134 niveaux et 3 889 gestes, les 21 reçus concordent avec F. Le registre installé et les preuves du nouveau rejeu sélectionnent 4 163 blancs et 7 504 orange. Le [contrôle Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48633976353) a vérifié tous ces champs, texte et couleur, en parcourant chaque page des archives.
 
 Les triplets suivent Why, Check et Observed. La colonne « admis en revue » conserve les verdicts sur les composés actifs des sources historiques, hors propositions propres. Un tiret indique que la revue ne permet pas un total intégral. Les notes initiales restent celles de ces revues. Le pourcentage mesure le blanc sur les trois champs de chaque action.
 
-| Jeu | Note initiale → actuelle | Lecture historique | Niv. / gestes natifs | Produits | Admis en revue | Blancs au registre | Orange | Absents | % blanc | À relire |
+| Jeu | Note initiale → actuelle | Lecture historique | Niv. / gestes natifs | Produits | Admis en revue | Blancs Chromium | Orange | Absents | % blanc | À relire |
 |---|---|---|---:|---|---|---|---:|---:|---:|---|
 | RSWP | 1.5 → 1.5 | échantillon F, 2 | 6 / 110 | 110/0/110 | — | 0/0/0 | 330 | 0 | 0.0 | Réglage des panneaux, stocks et clignotements |
 | REWI | 2 → 2 | échantillon F, 2 | 6 / 31 | 31/0/31 | — | 0/0/0 | 93 | 0 | 0.0 | Fenêtre, clic et premier échec cité |

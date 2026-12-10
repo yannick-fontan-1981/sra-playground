@@ -1,5 +1,20 @@
 # Lot 5 — registre final des revues
 
+## Première série · comparaison et contrôles
+
+Le [contrôle des pages](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48633976353) ouvre dans Chromium chaque plage du panneau de production avec les reçus de `7674863d`. Il confirme les 4 163 blancs et 7 504 orange sans champ absent. Les 11 786 canevas et 35 911 liens sont dénombrés. Ce contrôle ne teste pas encore chaque destination. L’essai sans bloc jobs puis le sélecteur trop large sont consignés dans le registre.
+
+Sur `dfc77e8b`, le typage et les 698 tests passent, ainsi que la continuité sur les 26 archives de main. Les [119 tests ciblés et le rejeu GLOB](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48632506544) passent également. Les contrôles par groupe comparent les 28 parcours, commandes et observations publiques complètes aux archives de départ. Le rendu du premier essai sur cette révision échoue sur le sélecteur des pages.
+
+- GLOB A70 sépare « Space restored the earlier layout » de « Space left this layout unchanged on an earlier visit ». A14 et A32 ont maintenant une image. A31 montre les deux mouvements à l’image 32. Sur A79, l’image 55 précède l’arrivée et doit être remplacée par l’image 56.
+- LS20 A346 distingue le contact projeté à vingt pas de « The piece reached pixel (10, 36). The red motif stayed unchanged. The reserve changed from 15 moves to 14 moves. » La cible et la rotation antérieure restent à vérifier aux gestes d’acquisition.
+- RSWP A110 ne dit plus « ready stations » après le geste. Les images 18 et 20 ont la même signature lumineuse sur les trois récepteurs. La première version du lecteur ne la restitue pas. SS06 A104 reste sur « 2 pixels changed » dans le composé. Le mouvement prévu pour A105 ne doit pas apparaître comme acquis en A104.
+- Le changement de l’héritage des entrées immobiles et des faits de relais invalide des signatures, notamment les 342 champs blancs de SS07. La deuxième série limite les nouveaux faits aux choix concernés et partage le texte de repli avec le panneau. Recontrôler les huit motifs de TR87 après ajout des Check.
+
+[Deuxième série](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635255005) sur `2f0d331c`. Vérifier les dix gestes des trois parcours SS, les stocks et les palettes, la distinction entre la position et le coin, les consommateurs communs et les retours effectivement publiés. Relire les signatures avant activation.
+
+[Tableau des 21 jeux](lecture-21.md) · [Registre chiffré](lecture-21.json)
+
 ## Nouvelle campagne · référence synchronisée et première série
 
 Les 21 parcours sur `7674863d` retrouvent 3 889 commandes sur 134 niveaux dans les budgets F. Le registre donne 4 163 blancs et 7 504 orange. Le premier contrôle Chromium s’arrêtait à 40 gestes par niveau. Réutiliser ces ZIP pour vérifier les pages suivantes. GLOB a 157 blancs contre 190 dans la PR 319. Une preuve ou un texte modifié suffit à invalider une signature.

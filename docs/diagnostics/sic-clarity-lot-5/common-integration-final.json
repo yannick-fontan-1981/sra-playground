@@ -11926,6 +11926,171 @@
       "nextSource": "dfc77e8b8b95ae2b4e35d45f8c05b350ba16bd10",
       "nextRun": 48632506603,
       "newAdmissions": 0
+    },
+    {
+      "baselineSha": "7674863dd105f5b281389df3561dfa579904c443",
+      "baselineNativeRun": 48631086560,
+      "verification": "870ebbcd1f92bb24ab7a5b2bbcfe9008c6cb5526",
+      "baselineBrowserRun": 48633976353,
+      "baselineBrowserArtifacts": [
+        {
+          "name": "display-REGN,DC22-1",
+          "id": 16450968653,
+          "digest": "sha256:014c9a4ee40618aea4620049ba651255c39e8963307fd4c0b47ec36587ca2143"
+        },
+        {
+          "name": "display-RSWP,REWI,UPST,CATR-1",
+          "id": 16450447347,
+          "digest": "sha256:a4c03066ec15cb30670fe45fcd7583841b8c2370e0c2c635d6a2fc6b84785561"
+        },
+        {
+          "name": "display-GLOB,GMAP,TRIA,ONDE,DICO-1",
+          "id": 16450378363,
+          "digest": "sha256:a94e903f6d760f03778e44fe39d1dcc4820a8231bd82ef81fa21f836323656d3"
+        },
+        {
+          "name": "display-SS07-1",
+          "id": 16450274106,
+          "digest": "sha256:7a8c95e5be5ca2991c4e69543f60987dff659be4a805490cc485c71c432b4112"
+        },
+        {
+          "name": "display-SS08-1",
+          "id": 16450273249,
+          "digest": "sha256:ed3d373fc9f2f289ea2659028957312ef074b95bff34554b2b02a7e34b49a84b"
+        },
+        {
+          "name": "display-CASC,GRAV,KATA,TRCP,MOTO-1",
+          "id": 16450222318,
+          "digest": "sha256:155acfd4372c9266d0bd7880497e54ab2b3e57d47be52d700a703bef0c246c38"
+        },
+        {
+          "name": "display-LS20,LS19,TR87-1",
+          "id": 16450162080,
+          "digest": "sha256:780a8c1bdceb18319e263837f4d783dac265c757f7800d7c77f06c340fc6915a"
+        },
+        {
+          "name": "display-SS06-1",
+          "id": 16449558059,
+          "digest": "sha256:a5da589fb9c9a83d08d44a5da23591f4acc71b9b0710b2d7dc2893189e0356f1"
+        },
+        {
+          "name": "display-SS09-1",
+          "id": 16449353455,
+          "digest": "sha256:21d674f9a740691da691680ae5693396bbd175bac94d86970cbfafc15857caae"
+        },
+        {
+          "name": "display-VC33,TEQU,VALV,VOIS-1",
+          "id": 16448784263,
+          "digest": "sha256:27bbf7fe3ba4e978cde1386bd58b65ec7d96cfddb503e4830dc8799057b2a2b6"
+        },
+        {
+          "name": "display-WA30-1",
+          "id": 16448739162,
+          "digest": "sha256:06d998c9075e54607b6705814e6e243f20e51bfc67a973c74a77a9f4174db121"
+        }
+      ],
+      "actions": 3889,
+      "fields": 11667,
+      "mismatches": 0,
+      "imagesCounted": 11786,
+      "linksCounted": 35911,
+      "source": "dfc77e8b8b95ae2b4e35d45f8c05b350ba16bd10",
+      "run": 48632506603,
+      "artifacts": [
+        {
+          "name": "reader-WA30-1",
+          "id": 16451016272,
+          "digest": "sha256:580c092a4339d83c7b7f02755e90f019d0cc4f21c7692f7d228c316dfe6701b7"
+        },
+        {
+          "name": "reader-SS08-1",
+          "id": 16450951762,
+          "digest": "sha256:88228db51a0968ec24910b6cca70ae1e4b073ef13d4c89620ad27a9bb48e45c8"
+        },
+        {
+          "name": "reader-SS07-1",
+          "id": 16450806854,
+          "digest": "sha256:496bc622047f84c660991fcf47aff0b0a81d5717dae16045742987f9914751b1"
+        },
+        {
+          "name": "reader-RSWP,REWI,UPST,CATR-1",
+          "id": 16450591751,
+          "digest": "sha256:1e85bdfe4bc73cbeaa1bba5dcf291eda59394ff8c2c1a40bf1e4ed32ba648ae8"
+        },
+        {
+          "name": "reader-GLOB,GMAP,TRIA,ONDE,DICO-1",
+          "id": 16449771407,
+          "digest": "sha256:139375c62dfe2be538d1a74eab1a953e085f5f090d91377889940e75efb7efd5"
+        },
+        {
+          "name": "reader-SS06-1",
+          "id": 16449697069,
+          "digest": "sha256:cb19501ac55779f2f01e7c4206cc7195e9886c10c2e9e1c83c173a9d127788b6"
+        },
+        {
+          "name": "reader-SS09-1",
+          "id": 16449472981,
+          "digest": "sha256:6e7830238fc3f0e1679e1f2b4b8d82ceb41e300f1069a2e37daf43d6ef13af76"
+        },
+        {
+          "name": "reader-CASC,GRAV,KATA,TRCP,MOTO-1",
+          "id": 16449442850,
+          "digest": "sha256:43b16d9020978394d78610dadbc2e3eaa519b09bdf430a3b1311280c5c421e16"
+        },
+        {
+          "name": "reader-LS20,LS19,TR87-1",
+          "id": 16449188073,
+          "digest": "sha256:48fae8245bb75a44b8429453e89bb66fbc1bd5c02270fb9af5219b98aea4c639"
+        },
+        {
+          "name": "reader-VC33,TEQU,VALV,VOIS-1",
+          "id": 16449168030,
+          "digest": "sha256:15844d7054441e6d1bcee0f53e82fdf3f5a403f568fa5d609f1c16ac41c09039"
+        },
+        {
+          "name": "reader-REGN,DC22-1",
+          "id": 16449014176,
+          "digest": "sha256:cf287e3450825e84d2c72cc371467ed6a1b1cfa59eca0d94b221e12c2288fc72"
+        }
+      ],
+      "typecheck": true,
+      "tests": 698,
+      "continuity": {
+        "source": "8ba33093",
+        "run": 48585764293,
+        "cohorts": 26,
+        "replayed": false
+      },
+      "focused": {
+        "run": 48632506544,
+        "artifacts": [
+          {
+            "name": "shared-consumers-dfc77e8b8b95ae2b4e35d45f8c05b350ba16bd10-attempt-1",
+            "id": 16449523203,
+            "digest": "sha256:eb5afd59616f93e5e6155335dce7ade0d65a9dbe81ec7929cf5b032e79535f32"
+          },
+          {
+            "name": "sic-clarity-lot-5-dfc77e8b8b95ae2b4e35d45f8c05b350ba16bd10-attempt-1",
+            "id": 16449268662,
+            "digest": "sha256:984c12d18406eb034b77b2957e7b59df75cd2fb6005c3fc19d542008dad72c1d"
+          }
+        ],
+        "tests": 119
+      },
+      "superseded": [
+        {
+          "run": 48633108851,
+          "reason": "Invalid workflow nesting, no jobs"
+        },
+        {
+          "run": 48633247024,
+          "reason": "Range selector resolved to the level selector"
+        }
+      ],
+      "status": "Native receipts retained. First series browser failed on level selector. Baseline validated independently across all pages. No admissions yet.",
+      "nextSource": "2f0d331ce49965932b479a535c44eed9e647a24a",
+      "nextRun": 48635255005,
+      "newAdmissions": 0
     }
   ]
 }

@@ -62,7 +62,12 @@
       "orange": 7504,
       "absent": 0
     },
-    "browser": "First pages only. Pagination verification pending.",
+    "browser": {
+      "source": "870ebbcd1f92bb24ab7a5b2bbcfe9008c6cb5526",
+      "run": 48633976353,
+      "fields": 11667,
+      "mismatches": 0
+    },
     "nextSource": "dfc77e8b8b95ae2b4e35d45f8c05b350ba16bd10",
     "nextRun": 48632506603,
     "newAdmissions": 0
@@ -104,7 +109,14 @@
         ],
         "public": "5a44523dbaf595414b430bc0f6eeb56c706fffe12811106baa13c8f8103ac0af"
       },
-      "gap": "Réglage des panneaux, stocks et clignotements"
+      "gap": "Réglage des panneaux, stocks et clignotements",
+      "baselineBrowser": {
+        "actions": 110,
+        "rendered": 110,
+        "errors": 0,
+        "canvases": 327,
+        "links": 671
+      }
     },
     {
       "game": "REWI",
@@ -142,7 +154,14 @@
         ],
         "public": "3e8abdc8f85cb3bd7821249cd3597e79855947c1fa7a3a077ed22da441b6bf34"
       },
-      "gap": "Fenêtre, clic et premier échec cité"
+      "gap": "Fenêtre, clic et premier échec cité",
+      "baselineBrowser": {
+        "actions": 31,
+        "rendered": 31,
+        "errors": 0,
+        "canvases": 99,
+        "links": 88
+      }
     },
     {
       "game": "LS20",
@@ -180,7 +199,14 @@
         ],
         "public": "25419c7f30ad3554958362fdf98be4211d14b8aa84d93fae39a7443c20ebd05e"
       },
-      "gap": "Approche, rotation, réserve et arrivée"
+      "gap": "Approche, rotation, réserve et arrivée",
+      "baselineBrowser": {
+        "actions": 393,
+        "rendered": 393,
+        "errors": 0,
+        "canvases": 1179,
+        "links": 2838
+      }
     },
     {
       "game": "SS06",
@@ -218,7 +244,14 @@
         ],
         "public": "b4fc074d72459ddaa3d41de3b26fb48b557975ad7603eb16e7350319e3d1b8cf"
       },
-      "gap": "Sélection puis reflet, origine du dernier pas"
+      "gap": "Sélection puis reflet, origine du dernier pas",
+      "baselineBrowser": {
+        "actions": 405,
+        "rendered": 405,
+        "errors": 0,
+        "canvases": 1215,
+        "links": 5270
+      }
     },
     {
       "game": "SS09",
@@ -256,7 +289,14 @@
         ],
         "public": "2cb67d43c328fea006ce6f493873abf017338b4aa0ecc57f715e82013115ccf3"
       },
-      "gap": "Appui, changement de sélection et libération"
+      "gap": "Appui, changement de sélection et libération",
+      "baselineBrowser": {
+        "actions": 739,
+        "rendered": 739,
+        "errors": 0,
+        "canvases": 2224,
+        "links": 10105
+      }
     },
     {
       "game": "SS08",
@@ -294,7 +334,14 @@
         ],
         "public": "847f2438a5eb685e458733958a8845571e957ef7abaf6fee4dff9c7a5ee87c82"
       },
-      "gap": "Appui, sélection puis retrait des plateformes"
+      "gap": "Appui, sélection puis retrait des plateformes",
+      "baselineBrowser": {
+        "actions": 463,
+        "rendered": 463,
+        "errors": 0,
+        "canvases": 1377,
+        "links": 7015
+      }
     },
     {
       "game": "GMAP",
@@ -338,7 +385,14 @@
         ],
         "public": "1d92cf2991b70dba6547d7a6c610dcffb507e6d7e8865a6e4d4ab4068d44bb0c"
       },
-      "gap": "Écarter une correspondance, situer les deux témoins"
+      "gap": "Écarter une correspondance, situer les deux témoins",
+      "baselineBrowser": {
+        "actions": 69,
+        "rendered": 69,
+        "errors": 0,
+        "canvases": 267,
+        "links": 295
+      }
     },
     {
       "game": "TRIA",
@@ -382,7 +436,14 @@
         ],
         "public": "99495b142b0f5132e30ad6de76cea4ecf54eda751eb823d02de97ef92e0c6e85"
       },
-      "gap": "Effet partiel et remplissage"
+      "gap": "Effet partiel et remplissage",
+      "baselineBrowser": {
+        "actions": 119,
+        "rendered": 119,
+        "errors": 0,
+        "canvases": 357,
+        "links": 822
+      }
     },
     {
       "game": "ONDE",
@@ -426,7 +487,14 @@
         ],
         "public": "6e2b36766a23a75e8502ddb43c018bbadb539e5cd0fcf433a643f10a52a2dc25"
       },
-      "gap": "Distinguer motif et modification de jauge"
+      "gap": "Distinguer motif et modification de jauge",
+      "baselineBrowser": {
+        "actions": 44,
+        "rendered": 44,
+        "errors": 0,
+        "canvases": 132,
+        "links": 134
+      }
     },
     {
       "game": "DICO",
@@ -464,7 +532,14 @@
         ],
         "public": "832ab29978735bb73b2e51cdd2703ab0918d5ff83d8d697ad5bd59dfa9db9a58"
       },
-      "gap": "Navigation et réponse après soumission"
+      "gap": "Navigation et réponse après soumission",
+      "baselineBrowser": {
+        "actions": 71,
+        "rendered": 71,
+        "errors": 0,
+        "canvases": 213,
+        "links": 132
+      }
     },
     {
       "game": "CASC",
@@ -508,7 +583,14 @@
         ],
         "public": "ada151cffc4a23a003414b00fd7dc8c6c6a3785101d8eb667f23296dbb2b9c35"
       },
-      "gap": "Effets préparés et clôture du préfixe"
+      "gap": "Effets préparés et clôture du préfixe",
+      "baselineBrowser": {
+        "actions": 95,
+        "rendered": 95,
+        "errors": 0,
+        "canvases": 351,
+        "links": 354
+      }
     },
     {
       "game": "GRAV",
@@ -552,7 +634,14 @@
         ],
         "public": "3b8efed77c6008480bbf52204bc1ac8937f54e4c8ecf787f879f9949821bb7f1"
       },
-      "gap": "Essais de direction et motif de réexamen"
+      "gap": "Essais de direction et motif de réexamen",
+      "baselineBrowser": {
+        "actions": 80,
+        "rendered": 80,
+        "errors": 0,
+        "canvases": 240,
+        "links": 356
+      }
     },
     {
       "game": "KATA",
@@ -596,7 +685,14 @@
         ],
         "public": "cd5e69e9614569d226cf3e38cd984970cc7d22e05201ddfb5ec66252338a2995"
       },
-      "gap": "Publication différée des retours"
+      "gap": "Publication différée des retours",
+      "baselineBrowser": {
+        "actions": 144,
+        "rendered": 144,
+        "errors": 0,
+        "canvases": 432,
+        "links": 996
+      }
     },
     {
       "game": "TRCP",
@@ -640,7 +736,14 @@
         ],
         "public": "be62268001f311c07169f0bb39b8f5e5d60c3ea3c8337feea4d04b4bd757589b"
       },
-      "gap": "Sorties occupées, couleurs et preuve du transfert"
+      "gap": "Sorties occupées, couleurs et preuve du transfert",
+      "baselineBrowser": {
+        "actions": 240,
+        "rendered": 240,
+        "errors": 0,
+        "canvases": 720,
+        "links": 1295
+      }
     },
     {
       "game": "MOTO",
@@ -684,7 +787,14 @@
         ],
         "public": "39c929ab3f84a06a76f1631234bccd6f0cb0f65291086e695eb664c5406d839b"
       },
-      "gap": "Préserver la correspondance des 171 champs"
+      "gap": "Préserver la correspondance des 171 champs",
+      "baselineBrowser": {
+        "actions": 57,
+        "rendered": 57,
+        "errors": 0,
+        "canvases": 171,
+        "links": 247
+      }
     },
     {
       "game": "GLOB",
@@ -728,7 +838,14 @@
         ],
         "public": "9be9ecb638856bc942981093664f9deb70fea159e2338e9a5057b80bc3f6bace"
       },
-      "gap": "Configuration retrouvée, marque, déplacement final et cadrages"
+      "gap": "Configuration retrouvée, marque, déplacement final et cadrages",
+      "baselineBrowser": {
+        "actions": 79,
+        "rendered": 79,
+        "errors": 0,
+        "canvases": 233,
+        "links": 203
+      }
     },
     {
       "game": "VC33",
@@ -773,7 +890,14 @@
         ],
         "public": "730bd8ecdddbd67939e67d93f8e6ef39d1e88243b25509d78fe7ce1234e29641"
       },
-      "gap": "Lecture immédiate des transferts non terminaux"
+      "gap": "Lecture immédiate des transferts non terminaux",
+      "baselineBrowser": {
+        "actions": 192,
+        "rendered": 192,
+        "errors": 0,
+        "canvases": 576,
+        "links": 1162
+      }
     },
     {
       "game": "TEQU",
@@ -817,7 +941,14 @@
         ],
         "public": "c52b2ee412120b00b0e5365ac00d855cbcdf5af65073e0ebebe86906622172f8"
       },
-      "gap": "Geste de référence acquis au niveau précédent"
+      "gap": "Geste de référence acquis au niveau précédent",
+      "baselineBrowser": {
+        "actions": 106,
+        "rendered": 106,
+        "errors": 0,
+        "canvases": 317,
+        "links": 599
+      }
     },
     {
       "game": "TR87",
@@ -861,7 +992,14 @@
         ],
         "public": "24d4b172d6bea109ffd2671ba48dadc09f918226236fcfc0dcbe9b379ebedf7d"
       },
-      "gap": "Séparer essai couplé et prise de contrôle"
+      "gap": "Séparer essai couplé et prise de contrôle",
+      "baselineBrowser": {
+        "actions": 199,
+        "rendered": 199,
+        "errors": 0,
+        "canvases": 597,
+        "links": 1161
+      }
     },
     {
       "game": "VALV",
@@ -906,7 +1044,14 @@
         ],
         "public": "f7bdc8cc31d4b3d863ec1e265b5aff1776ceefd14df46cc550f7aaad57babbe1"
       },
-      "gap": "Réception et diminution du stock distinctes"
+      "gap": "Réception et diminution du stock distinctes",
+      "baselineBrowser": {
+        "actions": 57,
+        "rendered": 57,
+        "errors": 0,
+        "canvases": 171,
+        "links": 314
+      }
     },
     {
       "game": "VOIS",
@@ -951,7 +1096,14 @@
         ],
         "public": "382dead413f1c346b4792252efe6df5f5e5b35cce37cb04ac2f9b6b1a3699d93"
       },
-      "gap": "Sélection et publication pendant le préfixe"
+      "gap": "Sélection et publication pendant le préfixe",
+      "baselineBrowser": {
+        "actions": 196,
+        "rendered": 196,
+        "errors": 0,
+        "canvases": 588,
+        "links": 1854
+      }
     }
   ]
 }
