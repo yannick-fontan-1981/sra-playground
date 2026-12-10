@@ -1,5 +1,11 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Campagne 2 · Vérification puis correction des refus
+
+Les [deux modes contrôlés dans Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635180167) ont validé la première vague sur `826161c9`. Les catalogues et [résultats](campaign-2/series-01-results.json) sont poussés dans `aeea5b76`. 1 308 blancs, 92 triplets, 78 captures ciblées. Les six séries du [run 48634467602](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48634467602) sur `195f23c1` passent également. 191 tests par runner, 93 niveaux, 2 392 commandes.
+
+Une seule pièce immobile exige sa position et le singulier. Le passage que le garde réoccupe ne peut être promis libre. La surface copiée et le modèle doivent être situés séparément. Le clic qui sert de sujet requiert un article. Ces corrections visent respectivement SS04, TU93, CD82 et DC22. Rejouer ces quatre parcours, vérifier les nouveaux énoncés puis remplacer dans la synthèse les seuls verdicts dont le lien de preuve a changé. Les autres parcours gardent leur SHA propre. Voir aussi [la lecture des masques et des inventaires](campaign-2/KLOT-KEYD-SB26.md).
+
 ## 10 décembre · Campagne 2 · Revue des six premiers jeux
 
 Les décisions de la [première vague](campaign-2/decisions-01.json) sur `5fc2bedb` proposent 1 308 blancs au lieu de 774, dont 307 Observed sur 1 495 opérations. Le reset est explicitement revu après A130, avant A131, sur l’image cible d’entrée du niveau. Chaque réutilisation d’un verdict de campagne 1 vérifie le même texte, la même clause et les mêmes faits. Les entrées nouvelles sont limitées aux identifiants relus dans le catalogue scellé, sans décision du moteur fondée sur ces numéros. L’installation dans le viewer séparé exige un contrôle des deux modes. Accès au second jeu de catalogues par `?campaign=2`.

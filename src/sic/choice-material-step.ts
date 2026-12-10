@@ -133,13 +133,26 @@ export function materialStep(f: ConnectedMaterialFacts, evidence: readonly strin
         destination: { preposition: 'with', term: positions(step.alternatives) } })) };
   }
   if (f.mechanism.startsWith('diversion_') && 'passage' in step && valid(step.expected)) {
+    if (!valid(step.passage) || !valid(step.guard?.position) || same(step.expected, to)) return;
     const guard = noun('guard', { location: pixel(step.guard.position) });
     const pursuit = same(step.expected, step.guard.position) ? action('stay', { subject: guard, manner: 'in place' })
       : action('move', { subject: guard, destination: { preposition: 'to', term: pixel(step.expected) } });
     const passage = noun('passage', { location: pixel(step.passage) });
-    const goal = step.awakening ? action('move', { object: guard, origin: passage })
-      : step.trail.length ? action('keep', { object: passage, state: 'open' })
+    const startsOnPassage = same(step.guard.position, step.passage);
+    const endsOnPassage = same(step.expected, step.passage);
+    const entering = same(to, step.passage);
+    // Reoccupying a passage is compatible with having cleared it on the preceding turn.
+    // It is never evidence that the passage will stay open.
+    const projection = endsOnPassage
+      ? action(startsOnPassage ? 'occupy' : 'reach', {subject: guard, object: passage, tense:'should'})
+      : action('move', {subject: guard, origin: passage, destination:{preposition:'to',term:pixel(step.expected)}, tense:'should'});
+    const goal = entering ? action('enter',{object:passage})
+      : startsOnPassage && !endsOnPassage ? action('open',{object:passage})
       : action('prepare', { object: noun('route', { modifier: 'return' }), destination: { preposition: 'through', term: passage } });
-    return { why: { ...move, purpose: goal }, expected: sentences(arrival, check(pursuit)) };
+    const why = endsOnPassage ? sentences(move, projection)
+      : startsOnPassage ? sentences({ ...move, purpose: goal }, projection)
+      : entering ? relate('because',move,action('avoid',{subject:guard,object:passage,tense:'should'}))
+      : { ...move, purpose: step.trail.length ? action('keep',{object:passage,state:'open'}) : goal };
+    return { why, expected: sentences(arrival, check(pursuit)) };
   }
 }

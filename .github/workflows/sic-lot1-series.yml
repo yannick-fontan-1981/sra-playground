@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        series: [pursuit, support, surfaces, routes, masks, exposure]
+        series: [exchange, diversion, tool]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -32,6 +32,7 @@ jobs:
           node scripts/sic-clarity-lot-1-evidence.mjs prepare "$out/manifest.json"
           node scripts/sic-clarity-lot-1-evidence.mjs verify-code "$out/manifest.json" "$out/tests"
           tail -10 "$out/tests/targeted-tests.log"
+          git ls-tree HEAD src
       - name: Serial replay with one worker and chronological comparison
         run: |
           out="$RUNNER_TEMP/lot1"

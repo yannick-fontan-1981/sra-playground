@@ -54,3 +54,35 @@ test('Both measurements are necessary for the counter and the step',()=>{
     assert.equal(run(e),undefined);
   }
 });
+
+import { materialStep } from '../src/sic/choice-material-step.ts';
+import { renderSentence } from '../src/sic/reasoning-english.ts';
+import { physicalReturn } from '../src/sic/physical-returns/index.ts';
+test('a single stationary piece keeps its own location, never a collective statement',()=>{
+  const e=read('9cd99f85','SS04',52);
+  const run=()=>physicalReturn(e.choice,e.command,e.publicBefore,e.publicAfter);
+  const measured=run();
+  assert.equal(measured.facts.stationaryAt,'17,23');
+  assert.match(renderSentence(measured.clause),/The movable piece stayed at pixel \(18, 24\)/);
+  e.publicAfter.frames[0][23][17]=-1;
+  assert.ok(!run()?.facts.stationaryAt);
+});
+test('the controlled piece can clear the crossing before the guard returns',()=>{
+  const e=read('7deb0a6a','TU93',175), f=e.choice.facts;
+  const draft=step=>materialStep({...f,command:step.input,guardState:step},e.choice.evidence);
+  const before=structuredClone(f.guardState);
+  const result=draft(before);
+  assert.ok(result);
+  assert.match(renderSentence(result.why),/should reach the passage/);
+  assert.doesNotMatch(renderSentence(result.why),/keep .*open/);
+  assert.deepEqual(before,f.guardState);
+  assert.equal(draft({...before,expected:before.to}),undefined);
+  assert.equal(draft({...before,input:'ACTION2'}),undefined);
+});
+test('the copy and reference are separate locations with the same content',()=>{
+  const e=read('42e7cd34','CD82',21);
+  const text=resolutionSentence(run(e).clause,e.palette,e.choice);
+  assert.match(text,/surface at pixel \(32, 39\) matches the reference at pixel \(8, 8\) in all 100 pixels/);
+  e.publicBefore.frame[3][3]=-1;
+  assert.equal(run(e),undefined);
+});

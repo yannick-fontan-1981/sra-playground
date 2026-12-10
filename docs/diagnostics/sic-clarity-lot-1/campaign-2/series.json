@@ -1,6 +1,6 @@
 {
   "schema": "sic.clarity-lot-1-request.v1",
-  "requestId": "verified-roles-and-local-returns",
+  "requestId": "review-counterexamples",
   "branch": "codex/sic-clarity-lot-1",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
@@ -23,38 +23,22 @@
     "tests/sic-tracked-returns.test.mjs",
     "tests/sic-located-piece-return.test.mjs",
     "tests/sic-inventory-slot-return.test.mjs",
-    "tests/sic-verified-step-return.test.mjs"
+    "tests/sic-verified-step-return.test.mjs",
+    "tests/sic-lot1-coverage.test.mjs"
   ],
   "scope": "Native series from L1 with original budgets on a fixed tree. Review every changed field separately.",
   "nextAction": "Compare each changed statement in chronological order with the same command and the time at which its evidence became available.",
   "printChronologicalReading": false,
   "groups": {
-    "pursuit": [
-      "FUIT",
-      "KEYD",
-      "ISOS"
+    "exchange": [
+      "SS04"
     ],
-    "support": [
-      "DC22",
-      "REGN"
+    "diversion": [
+      "TU93",
+      "CD82"
     ],
-    "surfaces": [
-      "ETAG",
-      "GIGO",
-      "SB26"
-    ],
-    "routes": [
-      "G50T",
-      "GORI"
-    ],
-    "masks": [
-      "KLOT",
-      "CD82",
-      "HOLE"
-    ],
-    "exposure": [
-      "EVAS",
-      "FITE"
+    "tool": [
+      "DC22"
     ]
   }
 }

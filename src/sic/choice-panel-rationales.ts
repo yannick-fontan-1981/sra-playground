@@ -80,6 +80,8 @@ export function panelChoice(facts:PanelChoiceFacts,evidence:readonly string[]) {
     case 'reuse_terrain_change': cause=relate('so',action('change',{subject:control,object:noun('terrain',{location:where(target)}),tense:'past'}),
       requires(noun('route',{modifier:'projected'}),noun('terrain',{modifier:'same'})));break;
     case 'move_attached_support': {
+      const operation = control.kind==='input' && control.command===6 && control.point
+        ? noun('click',{article:'a',location:site(control.point[0]+1,control.point[1]+1,'pixel')}) : control;
       const motion = heldTransport(facts.source);
       const joint = pair(noun('tool'),noun('support'));
       const learned = action('move',{subject:joint,state:'together',tense:'past',
@@ -97,10 +99,10 @@ export function panelChoice(facts:PanelChoiceFacts,evidence:readonly string[]) {
         const final = goal.join() === next.support.join();
         cause=sentences(learned, action('require',{subject:noun('crossing',{modifier:'projected'}),
           object:noun('support',{location:panelCenter(goal)})}),
-          action('move',{subject:control,object:noun('support'),tense:'can',
+          action('move',{subject:operation,object:noun('support'),tense:'can',
             destination:{preposition:'to',term:noun('position',{article:final?'the':'a',
               modifier:final?'required':'intermediate',location:panelCenter(next.support)})}}));
-      } else cause=sentences(learned, action('test',{subject:control,
+      } else cause=sentences(learned, action('test',{subject:operation,
         object:noun('attachment',{location:panelCenter(start.support)})}));
       break;
     }

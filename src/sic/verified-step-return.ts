@@ -120,8 +120,8 @@ function read(choice:CapturedChoiceRationale, r:DirectionalReturn, a:Board,b:Boa
     const index=oldFrames(a,b).findIndex(rows=>rows.length && same(cut(rows,ref),goal) && same(cut(rows,work),goal));
     if(index<0)return;
     return {facts:{index,mismatch,work,ref,size:goal.length},clause:sentences(
-      during(index, action('match',{subject:count('pixel',goal.length,goal.length),
-        object:noun('reference',{location:pixel(center(ref))}),destination:{preposition:'in',term:noun('surface',{location:pixel(center(work))})}})),
+      during(index, action('match',{subject:noun('surface',{location:pixel(center(work))}),
+        object:noun('reference',{location:pixel(center(ref))}),destination:{preposition:'in',term:count('pixel',goal.length,goal.length)}})),
       action('disappear',{subject:count('mismatch',mismatch,undefined,'remaining'),tense:'past'}),complete(a.level))};
   }
   if(key.startsWith('facets.') && f.compound && Array.isArray(f.expectedColoredPixels) && f.expectedColoredPixels.length &&

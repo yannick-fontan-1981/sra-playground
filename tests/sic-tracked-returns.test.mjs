@@ -38,6 +38,7 @@ test('Measure tool and support on two successive returns with distinct immediate
   const a=sample(569),b=sample(570);
   const r=panelChoice(a.choice.facts,a.choice.evidence);
   assert.match(words(r.clause),/required|intermediate/);
+  assert.match(words(r.clause),/A click at pixel \(51, 33\) can move the support/);
   assert.match(words(r.expected),/move together from row 19, column 23 to row 15, column 23/);
   assert.match(words(read(a).clause),/moved together from row 19, column 23 to row 15, column 23/);
   assert.match(words(read(b).clause),/moved together from row 15, column 23 to row 11, column 23/);
