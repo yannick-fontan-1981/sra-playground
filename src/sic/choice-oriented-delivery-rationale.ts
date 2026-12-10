@@ -83,6 +83,13 @@ function attachmentApproach(f:DeliveryChoiceFacts,position:Cell,part:Cell):Claus
       purpose:action('prepare',{object:test})});
   if(same(f.pose,position)&&same([f.pose[0]+f.face[0],f.pose[1]+f.face[1]],part))
     return inFrontOf(piece,carrier);
+  const distance=([x,y]:Cell)=>Math.abs(x-position[0])+Math.abs(y-position[1]);
+  if(f.route&&same(f.route.end,position)&&f.prediction&&distance(f.prediction.pose)>distance(f.pose)) {
+    return sentences(action('move',{subject:carrier,state:'farther',origin:target('position',position)}),
+      action('reach',{subject:noun('leg',{modifier:'current'}),object:target('position',position),
+        destination:{preposition:'in',term:count('move',f.route.remaining)},
+        purpose:action('prepare',{object:noun('test',{of:noun('attachment',{of:piece})})})}));
+  }
   return action('approach',{subject:carrier,object:target('position',position),
     purpose:action('align',{object:noun('orientation'),destination:{preposition:'toward',term:piece},
       purpose:action('prepare',{object:test})})});
@@ -95,8 +102,28 @@ function waitingPart(f:DeliveryChoiceFacts):Term {
     ...(f.index>0?{with:noun('position',{modifier:'earlier',...(reserved.length>1?{plural:true as const}:{}),location:positions})}
       :{location:positions})});
 }
+// Being on the stance is not enough. A rotation in place can also have
+// a timed forecast, but does not spend the turn waiting for a carrier.
+function waitingOnContact(f:DeliveryChoiceFacts) {
+  const step=f.interceptApproach;
+  return f.selection?.mode==='timed' && f.command==='ACTION5' && f.intent==='motion'
+    && f.wait?.moves===false && !!step && (step.forecastTurns??0)>0 && same(step.stance,f.pose)
+    && !!f.goal && same([f.pose[0]+f.face[0],f.pose[1]+f.face[1]],f.goal);
+}
 function deliveryExpected(f:DeliveryChoiceFacts):Clause {
   const carrier=noun('carrier',{modifier:'controlled',location:at(f.pose)}),clauses:Clause[]=[];
+  if(f.rendezvous || waitingOnContact(f)) {
+    // These turns test the adjacent contact. A list of all unfilled
+    // receivers would bury that test, especially on a parallel route.
+    const peer=f.rendezvous, site=peer?.contact??f.goal!;
+    return sentences(
+      check(action(!peer&&f.interceptApproach!.forecastTurns!>1?'approach':'reach',{
+        subject:noun('carrier',{modifier:'other',...(peer?{location:at(peer.carrier)}:{})}),
+        object:noun('contact',{modifier:peer?'open':'predicted',location:at(site)}),
+        ...(!peer&&f.interceptApproach!.forecastTurns===1?{destination:{preposition:'on' as const,term:noun('turn',{modifier:'current'})}}:{})})),
+      check(action('stay',{subject:noun('carrier',{modifier:'controlled'}),location:at(f.pose)})),
+      check(action('keep',{subject:carrier,object:noun('orientation',{modifier:direction(f.face)})})));
+  }
   if(f.intercept) {
     clauses.push(check(action('leave',{subject:noun('carrier',{modifier:'other'}),object:target('contact',f.goal)})));
     clauses.push(check(action('stay',{subject:carrier,location:at(f.pose)})));
@@ -144,9 +171,14 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
   if(f.rendezvous){
     const peer=f.rendezvous; criterion='delivery.wait_for_front_contact';
     clauses.push(action('occupy',{subject:target('piece',peer.part),object:noun('site',{modifier:'shared'})}));
-    clauses.push(action('have',{subject:noun('carrier',{modifier:'other'}),object:count('cell',1),destination:{preposition:'before',term:target('contact',peer.contact)}}));
-    clauses.push(check(action('reach',{subject:noun('carrier',{modifier:'other'}),object:target('contact',peer.contact)})));
-    clauses.push(compareTerms(count('turn',peer.turn,undefined,'waiting'),'is at most',count('turn',peer.limit,undefined,'allowed')));
+    const other=noun('carrier',{modifier:'other',location:at(peer.carrier)});
+    clauses.push(action('be',{subject:other,object:count('cell',1),destination:{preposition:'from',term:target('contact',peer.contact)}}));
+    if(peer.turn===1||peer.turn===peer.limit)
+      clauses.push(action('be',{subject:noun('turn',{article:'this'}),object:noun('turn',{
+        modifier:peer.turn===peer.limit?'last':'first',of:count('turn',peer.limit,undefined,'waiting')})}));
+    else clauses.push(compareTerms(count('turn',peer.turn,undefined,'waiting'),'is at most',count('turn',peer.limit,undefined,'allowed')));
+    clauses.push(action('stay',{subject:noun('carrier',{modifier:'controlled'}),location:at(f.pose),
+      purpose:check(action('reach',{subject:noun('carrier',{modifier:'other'}),object:target('contact',peer.contact)}))}));
   }else if(f.interceptApproach){
     criterion='delivery.prepare_carrier_contact';
     const stance=f.interceptApproach.stance;
@@ -164,7 +196,10 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
     if(turnsInPlace(f)&&f.goal&&same([f.pose[0]+f.prediction!.face[0],f.pose[1]+f.prediction!.face[1]],f.goal))
       clauses.push(action('rotate',{subject:controlled(f),manner:'in place',destination:{preposition:'toward',term:target('contact',f.goal)},
         purpose:action('prepare',{object:noun('test',{of:noun('contact')})})}));
-    clauses.push(check(action('clear',{subject:noun('contact'),object:noun('route',{of:noun('delivery')})})));
+    if(waitingOnContact(f)) clauses.push(action('stay',{subject:noun('carrier',{modifier:'controlled'}),location:at(stance),
+      purpose:check(action(f.interceptApproach.forecastTurns!>1?'approach':'reach',{subject:noun('carrier',{modifier:'other'}),
+        object:target('contact',f.goal)}))}));
+    else clauses.push(check(action('clear',{subject:noun('contact'),object:noun('route',{of:noun('delivery')})})));
   }else if(f.intercept){
     criterion='delivery.test_interfering_carrier';
     if(f.goal&&same([f.pose[0]+f.face[0],f.pose[1]+f.face[1]],f.goal))
@@ -284,7 +319,12 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
     clauses.push(check(action(f.held?'preserve':'change',{subject:chosen,object:f.held?noun('offset',{of:held}):noun('orientation',{of:noun('carrier')})})));
     if(f.measured)clauses.push(action('move',{subject:chosen,object:noun('carrier'),tense:'past'}));
   }
-  if(f.ownTransport&&f.held)clauses.unshift(action('follow',{subject:held,object:noun('carrier'),tense:'past'}));
+  // ownTransportRef keeps the first observed shift. A different part
+  // may now be held, or the carrier may still be lining up for pickup.
+  if(f.intent==='motion'&&f.delivery&&f.index===0&&f.ownTransport&&evidence.includes(f.ownTransport))
+    clauses.unshift(action('show',{subject:noun('observation',{modifier:'earlier',evidenceActionRef:f.ownTransport}),
+      tense:'past',content:action('follow',{subject:noun('piece',{article:'a',modifier:'held'}),
+        object:noun('carrier',{modifier:'controlled'}),tense:'past'})}));
   if(f.revision)clauses.unshift(...revisionClauses(f,evidence));
   return choiceRationale(criterion,sentences(...clauses),{...f},evidence,{expected:deliveryExpected(f)});
 }

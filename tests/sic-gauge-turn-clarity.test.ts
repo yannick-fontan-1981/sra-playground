@@ -101,3 +101,56 @@ test('only a following extension of this bar proves the turn directs the next ex
   }
   assert.doesNotMatch(render(f).why, /direction of the .*extension/);
 });
+
+test('a fixed square is a center, the attached moving bar distinguishes the rotations', () => {
+  const center = { box: [48,32,50,34], pivot: [49,33] }, marker = [[19,7]];
+  const layout = (box: number[]) => ({ parts: [center, { box }], markers: marker });
+  const f: GaugeChoiceFacts = { ...turn(), selectedBody: 0, selectedControl: [49,18], colors: [11,9],
+    move: { body: 0, operation: 'turn' }, projectionModel: { segments: [{ fixedBox: center.box }, { parent: 0 }] },
+    before: layout([48,29,50,30]), expected: layout([45,32,46,34]),
+    markerDependency: { before: [19,7], after: [19,7], target: [19,43], without: [19,7], requiredShift: [0,36],
+      suppliedShift: [0,0], omission: 'obstacle', blockedAfter: 2, conditional: false, operation: 'turn' } };
+  const known = render(f);
+  assert.match(known.why, /blue bar at pixel \(49, 30\) around the yellow center at pixel \(50, 34\)/);
+  assert.match(known.why, /quarter turn can move the blue bar at pixel \(49, 30\) to pixel \(46, 33\)/);
+  assert.doesNotMatch(known.why, /orientation of the yellow bar/);
+  const orphan = render({ ...f, projectionModel: { segments: [{ fixedBox: center.box }, { parent: null }] } });
+  assert.doesNotMatch(orphan.why, /blue bar/);
+  assert.equal(orphan.check, known.check);
+  const probe = { ...f, directionKnown: false, markerDependency: undefined, before: layout([52,32,53,34]),
+    expected: layout([48,29,50,30]), opposite: layout([48,36,50,37]) };
+  assert.match(render(probe).why, /blue bar at pixel \(53, 33\).*yellow center.*direction of the rotation is unknown/);
+  assert.doesNotMatch(render({ ...probe, opposite: probe.expected }).why, /blue bar/);
+});
+
+test('a temporarily displaced mark has a different target from the beneficiary, with sparse clearance slots', () => {
+  const shift = (x: number) => ({ boxes: [[0,0,2,2],[12,19,14,21],[22,24,x+1,26]], markers: [null,[13,19],[x,25]] });
+  const f: GaugeChoiceFacts = { ...turn(), kind: 'clearance', selectedBody: 2, selectedControl: [51,57], colors: [9,14,10],
+    operation: 'retract', move: { body: 2, delta: -1 }, before: shift(34), expected: shift(31),
+    targets: [{ body: 1, at: [22,37] }, { body: 2, at: [37,25] }], target: { body: 2, at: [37,25] },
+    markerDependency: { before: [13,19], after: [13,19], target: [22,37], without: [16,19], requiredShift: [9,18],
+      suppliedShift: [0,0], omission: 'overlap', blockedAfter: 1, conditional: false } };
+  const second = render(f);
+  assert.match(second.why, /mark at pixel \(35, 26\) away from the marked target at pixel \(38, 26\) to pixel \(32, 26\)/);
+  assert.match(second.why, /mark at pixel \(14, 20\) to reach the marked target at pixel \(23, 38\)/);
+  assert.doesNotMatch(render({ ...f, targets: [] }).why, /away from/);
+  const release = render({ ...f, reopensTarget: true, before: shift(37), expected: shift(34), markerDependency: undefined });
+  assert.match(release.why, /from the marked target at pixel \(38, 26\) to pixel \(35, 26\).*temporarily/);
+  const restore = render({ ...f, operation: 'extend', move: { body: 2, delta: 1 }, restoresTarget: true, expected: shift(37), markerDependency: undefined });
+  assert.match(restore.why, /mark at pixel \(35, 26\) to the marked target at pixel \(38, 26\).*restores/);
+});
+
+test('turning aligns markers in target order, not in body order', () => {
+  const layout = (x: number) => ({ parts: [{ box: [25,21,27,23] }, { box: [x-1,6,38,8] }], markers: [[25,22],[x,7]] });
+  const f: GaugeChoiceFacts = { ...turn(), operation: 'retract', selectedBody: 1, colors: [12,10],
+    move: { body: 1, operation: 'retract' }, before: layout(25), expected: layout(28),
+    targets: [{ body: 0, target: [25,16] }, { body: 1, target: [22,7] }],
+    markerDependency: { before: [25,22], after: [25,22], target: [25,16], without: [25,22], requiredShift: [0,-6],
+      suppliedShift: [0,0], omission: 'overlap', blockedAfter: 1, conditional: false, operation: 'retract' } };
+  const order = (x: number) => ({ ...layout(x), markers: [[x,7],[25,22]] });
+  const original = render(f);
+  assert.match(original.why, /mark at pixel \(26, 8\).*away from.*pixel \(23, 8\).*pixel \(29, 8\)/);
+  const swapped = render({ ...f, before: order(25), expected: order(28),
+    targets: [{ body: 1, target: [22,7] }, { body: 0, target: [25,16] }] });
+  assert.equal(swapped.why, original.why);
+});

@@ -14,35 +14,59 @@ export interface SupportChoiceFacts {
   controlledInk?: number;
   requestMatch?: { request: Box; body: Box; shape: string };
   receiptRequests?: readonly Box[];
+  pendingRequests?: readonly Box[]; clearedRequests?: readonly Box[]; projectedOrigin?: boolean;
   timing?: { tick: number; activation: number; excluded: readonly { tick: number; site: Point; evidence?: string }[] };
 }
 export function supportChoiceRationale(f:SupportChoiceFacts,evidence:readonly string[]){
   const clauses:Clause[]=[];let criterion:string;const support=noun('support',{
-    ...(f.kind === 'activation' && (f.stage === 'route' || f.stage === 'hold') && f.activeColor !== undefined
+    ...((f.kind === 'activation' || f.kind === 'sequence') && (f.stage === 'route' || f.stage === 'hold') && f.activeColor !== undefined
       ? { ink: f.activeColor } : {}), location:px(f.target)});
   const controlled = noun('piece', { modifier: 'controlled', ...(f.controlledInk !== undefined ? { ink: f.controlledInk } : {}),
-    ...(f.from ? { location: px(f.from) } : {}) });
+    ...(f.from && !f.projectedOrigin ? { location: px(f.from) } : {}) });
+  const pending = f.kind === 'sequence' && f.pendingRequests?.length === f.remainingRequests ? f.pendingRequests : undefined;
+  const pendingChange = pending?.length ? pending.map(b => action('change', {
+    subject: noun('request', { location: px([b[0], b[1]]) }) })).reduce((a, b) => relate('or', a, b)) : undefined;
   const request = noun('request', { ...(f.requestMatch ? { location: px([f.requestMatch.request[0], f.requestMatch.request[1]]) } : { modifier: 'visible' as const }) });
   const contactMark = noun('mark', { modifier: 'enclosed', location: px(f.target) });
   if (f.kind === 'simple' && f.requestMatch && (f.stage === 'trial' || f.stage === 'recover')) clauses.push(action('match', {
     subject: noun('shape', { location: px([f.requestMatch.body[0], f.requestMatch.body[1]]) }), object: request }));
   if(f.failure)clauses.push(action('restore',{subject:noun('crossing',{modifier:'earlier'}),object:noun('arrangement',{modifier:'initial'}),tense:'past'}));
+  if (f.failure?.evidence && evidence.includes(f.failure.evidence)) for (const box of f.clearedRequests ?? []) {
+    clauses.push(action('remain', { subject: noun('change', { modifier: 'earlier', of: noun('request',
+      { location: px([box[0], box[1]]) }) }), state: 'visible', tense: 'past', negative: true }));
+  }
   if (f.stage !== 'hold' && f.timing?.excluded.length) clauses.push(action('avoid', { subject: noun('route', { modifier: 'selected' }),
     object: noun('timing', { of: noun('crossing', { modifier: 'earlier', plural: f.timing.excluded.length > 1 ? true : undefined,
       location: termList(...f.timing.excluded.map(failure => px(failure.site))) }) }) }));
   if(f.kind==='sequence'){
     criterion=f.stage==='hold'?'support.observe_outstanding_request':'support.shortest_unserved_receiver';
-    clauses.push(action('lack',{subject:count('request',f.remainingRequests!),object:noun('return',{modifier:'recorded'})}));
-    if(f.stage==='hold'){
-      clauses.push(action('occupy',{subject:controlled,object:support}));
-      clauses.push(check(action('change',{subject:noun('request'),destination:{preposition:'during',term:noun('occupancy',{of:support})}})));
-    }else{
-      clauses.push(action('lack',{subject:support,object:noun('receipt',{modifier:'recorded'})}));
-      clauses.push(action('minimize',{subject:noun('route',{of:count('command',f.distance!)}),object:noun('count',{of:noun('command',{plural:true})}),destination:{preposition:'among',term:noun('support',{modifier:'unserved',plural:true})}}));
-      if (f.from && f.to && f.from[0] === f.to[0] && f.from[1] === f.to[1]) clauses.push(action('stay', {
-        subject: controlled, location: px(f.to), purpose: action('change', { object: noun('timing', { of: noun('arrival') }) }) }));
+    if (pending?.length && pendingChange) {
+      if (f.projectedOrigin && f.from) clauses.push(action('remain', { subject: noun('position', {
+        modifier: 'projected', location: px(f.from) }), state: 'unconfirmed' }));
+      clauses.push(action('lack', { subject: count('request', pending.length), object: noun('change', { article: 'a', modifier: 'recorded' }) }));
+      if (f.stage === 'hold') {
+        clauses.push(action('stay', { subject: controlled, tense: 'should', destination: { preposition: 'on', term: support }, purpose: check(pendingChange) }));
+      } else {
+        clauses.push(action('lead', { subject: noun('route', { modifier: 'shortest', of: count('command', f.distance!) }),
+          destination: { preposition: 'to', term: noun('support', { modifier: 'unserved', ink: f.activeColor, location: px(f.target) }) } }));
+        if (f.from && f.to && f.from[0] === f.to[0] && f.from[1] === f.to[1]) clauses.push(action('stay', {
+          subject: controlled, location: px(f.to), purpose: action('change', { object: noun('timing', { of: noun('arrival') }) }) }));
+        clauses.push(action('occupy', { subject: controlled, object: noun('support'), tense: 'should', purpose: check(pendingChange) }));
+      }
+    } else {
+      // Sparse captures do not establish the locations of the outstanding requests.
+      clauses.push(action('lack',{subject:count('request',f.remainingRequests!),object:noun('return',{modifier:'recorded'})}));
+      if(f.stage==='hold'){
+        clauses.push(action('occupy',{subject:controlled,object:support}));
+        clauses.push(check(action('change',{subject:noun('request'),destination:{preposition:'during',term:noun('occupancy',{of:support})}})));
+      }else{
+        clauses.push(action('lack',{subject:support,object:noun('receipt',{modifier:'recorded'})}));
+        clauses.push(action('minimize',{subject:noun('route',{of:count('command',f.distance!)}),object:noun('count',{of:noun('command',{plural:true})}),destination:{preposition:'among',term:noun('support',{modifier:'unserved',plural:true})}}));
+        if (f.from && f.to && f.from[0] === f.to[0] && f.from[1] === f.to[1]) clauses.push(action('stay', {
+          subject: controlled, location: px(f.to), purpose: action('change', { object: noun('timing', { of: noun('arrival') }) }) }));
+      }
     }
-    if(f.receipts)clauses.push(action('preserve',{subject:noun('route',{modifier:'selected'}),object:count('receipt',f.receipts,undefined,'observed')}));
+    if(!pending?.length && f.receipts)clauses.push(action('preserve',{subject:noun('route',{modifier:'selected'}),object:count('receipt',f.receipts,undefined,'observed')}));
   }else if(f.kind==='activation'){
     criterion='support.'+f.stage+'_activation';
     if(f.stage==='approach'||f.stage==='contact'){
@@ -53,11 +77,21 @@ export function supportChoiceRationale(f:SupportChoiceFacts,evidence:readonly st
           destination: { preposition: 'to', term: noun('color', { ink: f.activeColor }) } }))));
       if(f.stage==='approach')clauses.push(action('approach',{subject:controlled,object:contactMark,
         purpose:action('test',{object:noun('activation',{of:noun('support',{article:'a',modifier:'candidate'})})})}));
-      else clauses.push(action('test', { subject: noun('contact', { of: contactMark }), object: noun('activation', { of: noun('support', { article: 'a', modifier: 'candidate' }) }) }));
+      else {
+        const delta = f.controls?.[f.command];
+        if (delta && f.from && f.to && Math.abs(delta[0]) + Math.abs(delta[1]) > 0
+          && f.from[0] + delta[0] === f.to[0] && f.from[1] + delta[1] === f.to[1]
+          && f.to[0] === f.target[0] && f.to[1] === f.target[1]) {
+          clauses.push(action('reach', { subject: controlled, object: contactMark, tense: 'can',
+            destination: { preposition: 'in', term: count('move', 1) } }));
+        } else clauses.push(action('test', { subject: noun('contact', { with: contactMark }), object: noun('activation', { of: noun('support', { article: 'a', modifier: 'candidate' }) }) }));
+      }
     }else{
       clauses.push(action('match',{subject:noun('mark',{of:support}),object:noun('mark',{modifier:'earlier',of:noun('support',{modifier:'successful'})}),...(f.activationEvidence?{tense:'past' as const}:{})}));
       if(f.stage==='hold')clauses.push(action('occupy',{subject:controlled,object:support}));
-      clauses.push(check(action('receive',{subject:support,object:noun('piece',{modifier:'moving'})})));
+      if (f.stage === 'route') clauses.push(action('reach', { subject: controlled, object: noun('support'), tense: 'should',
+        purpose: check(action('receive', { subject: noun('support'), object: noun('piece', { modifier: 'moving' }) })) }));
+      else clauses.push(check(action('receive',{subject:support,object:noun('piece',{modifier:'moving'})})));
       if (f.stage === 'route' && f.from && f.to && f.from[0] === f.to[0] && f.from[1] === f.to[1]) clauses.push(action('stay', {
         subject: controlled, location: px(f.to), purpose: action('change', { object: noun('timing', { of: noun('arrival') }) }) }));
     }
@@ -103,6 +137,7 @@ export function supportChoiceRationale(f:SupportChoiceFacts,evidence:readonly st
   } else if (f.to) {
     checks.push(check(f.from && f.from[0] === f.to[0] && f.from[1] === f.to[1]
       ? action('stay', { subject: controlled, location: px(f.to) })
+      : f.projectedOrigin ? action('reach', { subject: controlled, object: px(f.to) })
       : action('move', { subject: controlled, ...(f.from ? { origin: px(f.from) } : {}), destination: { preposition: 'to', term: px(f.to) } })));
   }
   if (f.kind === 'activation' && f.stage === 'contact') checks.push(check(relate('or', action('move', { subject: contactMark }),
@@ -111,7 +146,7 @@ export function supportChoiceRationale(f:SupportChoiceFacts,evidence:readonly st
   if (f.stage === 'hold') {
     checks.push(f.kind === 'activation'
       ? check(action('approach', { subject: noun('piece', { modifier: 'moving' }), object: support }))
-      : check(action('change', { subject: request })));
+      : check(pendingChange ?? action('change', { subject: request })));
   }
   for (const box of f.receiptRequests ?? []) checks.push(check(action('remain', {
     subject: noun('change', { modifier: 'earlier', of: noun('request', { location: px([box[0], box[1]]) }) }), state: 'visible' })));

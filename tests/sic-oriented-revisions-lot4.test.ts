@@ -58,3 +58,50 @@ test('identify the front piece only in the facing direction before the first att
   assert.match(why(f),/piece at row 10, column 9 is in front of the controlled carrier at row 11, column 9.*Check whether Space attaches/i);
   f.face=[1,0];assert.doesNotMatch(why(f),/in front of/);
 });
+
+function expected(f:DeliveryChoiceFacts) {
+  const c=deliveryChoiceRationale(f,[current]);assert.ok(c.expected);return renderSentence(c.expected);
+}
+test('locate the peer and distinguish the last wait at the shared site',()=>{
+  const f=trial('parts',4,4);delete f.revision;delete f.interceptApproach;
+  f.command='ACTION5';f.pose=[2,3];f.face=[1,0];f.goal=[3,3];
+  f.rendezvous={carrier:[3,4],contact:[3,3],part:[2,4],limit:2,turn:1};
+  assert.match(why(f),/other carrier at row 5, column 4 is 1 cell from the contact at row 4, column 4.*first turn of 2 waiting turns/);
+  assert.match(expected(f),/other carrier at row 5, column 4 reaches the open contact at row 4, column 4.*stays at row 4, column 3.*rightward orientation/);
+  f.rendezvous.turn=2;
+  assert.match(why(f),/last turn of 2 waiting turns.*stays at row 4, column 3 to check whether the other carrier reaches/);
+});
+test('separate an approach over two turns and a contact due now from a timed rotation',()=>{
+  const f=trial('parts',4,4);delete f.revision;f.command='ACTION5';f.pose=[9,11];
+  f.selection={kind:'interception',mode:'timed',rank:0,alternatives:[],tried:[]};
+  f.wait={moves:false,reserved:[],source:'parallel',waits:0,stalled:0};
+  f.interceptApproach!.forecastTurns=2;
+  assert.match(why(f),/stays at row 12, column 10 to check whether the other carrier approaches/);
+  assert.match(expected(f),/approaches the predicted contact at row 12, column 11/);
+  assert.doesNotMatch(why(f)+expected(f),/current turn|clears|tracked receivers/);
+  f.interceptApproach!.forecastTurns=1;
+  assert.match(expected(f),/reaches the predicted contact at row 12, column 11 on the current turn/);
+  f.face=[0,-1];assert.doesNotMatch(why(f),/stays/);
+  f.command='ACTION4';delete f.wait;f.prediction={pose:f.pose,face:[1,0],cargo:null};
+  assert.match(why(f),/rotates in place/);
+  assert.doesNotMatch(why(f),/stays/);
+});
+
+test('a retained transport witness does not prove that the new part has already followed',()=>{
+  const f=trial('parts',4,4);delete f.revision;delete f.interceptApproach;
+  f.delivery={part:[1,3],receiver:[7,4],approach:[2,3],actions:14,count:1,alternatives:[]};
+  f.ownTransport=stale;
+  assert.match(why(f),/earlier observation showed that a held piece followed the controlled carrier/i);
+  f.held=[1,3];
+  assert.match(why(f),/a held piece followed/);
+  assert.doesNotMatch(why(f,[current]),/followed/);
+  f.index=1;assert.doesNotMatch(why(f),/followed/);
+  f.index=0;f.intent='release';assert.doesNotMatch(why(f),/followed/);
+});
+test('distinguish a longer first step from the destination of the planned leg',()=>{
+  const f=trial('parts',4,4);delete f.revision;delete f.interceptApproach;
+  f.delivery={part:[1,3],receiver:[7,4],approach:[2,3],actions:14,count:1,alternatives:[]};
+  f.pose=[6,3];f.prediction={pose:[6,4],face:[0,1],cargo:null};f.route={end:[2,3],remaining:6,cargo:null};
+  assert.match(why(f),/moves farther from the position at row 4, column 3.*current leg reaches the position at row 4, column 3 in 6 moves.*attachment/);
+  f.prediction.pose=[5,3];assert.doesNotMatch(why(f),/farther/);
+});
