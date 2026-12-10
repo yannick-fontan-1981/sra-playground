@@ -136,3 +136,12 @@ FOGW distingue la marque à toucher du support distant ; GABA localise la charge
 Le dossier LS19 confirme un producteur partagé avec LS20, TR87 et quelques gestes WA30. À A315, stock actuel4, retour attendu3 et stock projeté19 à la station après six mouvements sont trois horizons distincts ; A317 effectue la recharge avant la rotation ultérieure. La correction et ses tests sont réservés à l’intégration commune.
 
 **Prochaine action exacte :** laisser démarrer le run `48474969792` de TICT/WA30/ZIPP, puis modifier `request.json` pour rejouer FOGW/GABA/HANO depuisL1 sur un SHA figé. Ne pas remplacer le run actuellement en attente dans le groupe GitHub.
+
+
+## Série 05 — reçu natif vérifié ; série 03 demandée
+
+**Source `e331b3a0f9923bc8ff1ec095373a72d1e0535d24`, run `48474765014`** : PORT6/6 en116 actions, S5I5 8/8 en252, SC25 6/6 en153. TypeScript et12 tests réussis. Les521 commandes, signatures de retours, préfixes par niveau et budgets correspondent à F ; aucune récupération. Archive `16367124541`, SHA256 `be75e1ad5c2df3f27bbda74ae4c5a93727d0b12b91ef8d580a986bbd99ef6ee4`. Reçu dans `series-05/native-receipt.json`. Revue éditoriale séparée en cours : aucune admission ni nouvelle note n’est déduite de la réussite native.
+
+Le run série07 `48474969792` a démarré sur `d6af95037f371627148990af41a02c7880a2aa41`. La requête du présent commit lance ensuite FOGW/GABA/HANO depuisL1 avec les six fichiers de tests, sans remplacer un autre run en attente.
+
+**Prochaine action exacte :** vérifier le run FOGW/GABA/HANO associé au SHA de ce commit et les reçus de série07, puis relire les trois canaux dans leurs portées documentées. Sauvegarder les jugements avec les empreintes des textes et leurs preuves avant de réviser les notes.
