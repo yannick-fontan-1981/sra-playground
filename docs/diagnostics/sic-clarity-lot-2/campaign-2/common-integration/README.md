@@ -11,7 +11,7 @@ Les 385 avis regroupent 383 nouvelles admissions et deux changements de phrase a
 ## Raccordements
 
 - Les producteurs qui alimentent le registre sont décrits dans les notes par jeu. Les retours d’un déplacement de grille encore ouvert passent par `resolutionObservation` du contrôle courant. L’enregistrement du trajet reste différé. Conserver la contre-épreuve [grid-prefix](grid-prefix.test.mjs). Réunir les lecteurs de résultats de `resolution-reasoning.ts` sans supprimer les variantes déjà retenues par les autres lots.
-- Les essais [acteurs](actor-obligations.ts), [réparations](repair-results.ts), [effets conjoints](coupled-effects.ts), [sites suivis](tracked-configuration.ts) et [quantité exacte](exact-symbol-count.patch) restent isolés. Rejouer les familles communes concernées avant activation. Les 92 Check de SS07 et 16 Why de CATL ne sont pas comptés. La composition ne doit pas identifier un jeu par son code.
+- Les essais [acteurs](actor-obligations.ts), [responsable du transfert](relay-subject.ts), [réparations](repair-results.ts), [effets conjoints](coupled-effects.ts), [sites suivis](tracked-configuration.ts) et [quantité exacte](exact-symbol-count.patch) restent isolés. Rejouer les familles communes concernées avant activation. Les 92 Check de SS07 et 16 Why de CATL ne sont pas comptés. La composition ne doit pas identifier un jeu par son code.
 - Le contrôle historique de la v382 attend l’orange sur les Why A42 et A44 de R11L. [Le contrôle de la branche](../live.mjs) exige leurs signatures exactes en blanc et les trois Observed inchangés. Réunir les deux jeux d’attentes selon le registre du déploiement concerné lors de la prochaine intégration.
 
 ## Reproduction à la racine du dépôt
