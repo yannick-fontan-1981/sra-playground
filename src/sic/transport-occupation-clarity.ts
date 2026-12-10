@@ -58,14 +58,21 @@ export function explainTransportOccupation(base: ChoiceRationale, leg: Leg, mark
   const why: Clause[] = push
     ? [action('push', { subject: noun('piece', { modifier: 'controlled', location: at(stance) }),
       object: block(from), destination, tense: 'should' })]
-    : [...(movesToPush > 1 ? [action('move', { subject: actor, origin: at(before[0]), tense: 'should',
-      destination: { preposition: 'to', term: at(predicted[0]) } })] : []),
-      action('reach', { subject: actor, object: noun('square', { location: at(stance),
-      relativeTo: { anchor: block(from), dx: stance[0] - from[0], dy: stance[1] - from[1], unit: 'square' } }), tense: 'must',
-      purpose: action('push', { object: noun('block', { article: 'this' }), destination }) }),
-      action('require', { subject: noun('approach', { article: 'this' }), object: count('move', movesToPush) })];
+    : movesToPush > 1
+      ? [action('move', { origin: at(before[0]), destination: { preposition: 'to', term: at(predicted[0]) } }),
+        action('reach', { object: noun('square', { location: at(stance), relativeTo: {
+          anchor: block(from), dx: stance[0] - from[0], dy: stance[1] - from[1], unit: 'square' } }),
+          destination: { preposition: 'in', term: count('move', movesToPush) },
+          purpose: action('push', { object: noun('block', { article: 'this' }), destination }) })]
+      : [action('reach', { subject: actor, object: noun('square', { location: at(stance),
+        relativeTo: { anchor: block(from), dx: stance[0] - from[0], dy: stance[1] - from[1], unit: 'square' } }), tense: 'must',
+        purpose: action('push', { object: noun('block', { article: 'this' }), destination }) }),
+        action('require', { subject: noun('approach', { article: 'this' }), object: count('move', movesToPush) })];
   const routed = point(futureSite) && has(marks, futureSite);
-  if (routed && !same(futureSite, to)) why.push(action('be', {
+  if (routed && !same(futureSite, to) && !push && movesToPush > 1) why.push(action('bring', {
+    subject: noun('route'), object: noun('block', { article: 'this' }), tense: 'should',
+    destination: { preposition: 'to', term: mark(futureSite) } }));
+  else if (routed && !same(futureSite, to)) why.push(action('be', {
     subject: noun('destination', { modifier: 'planned', of: noun('block', { article: 'this' }) }),
     object: mark(futureSite) }));
   if (push && has(marks, to)) why.push(action('be', {

@@ -482,7 +482,25 @@ export function previousPreviewContrast(learned: PreviewLearning | undefined, o:
     const context = contextKey(key, next.from, next.indicated);
     if (learned.seen[context] !== o.revision || entries.some(id => id !== context && id.startsWith('[' + JSON.stringify(key) + ','))) continue;
     const actor = prior.actor !== next.actor, mark = prior.indicator !== next.indicator;
-    if (actor || mark) return { actor, mark, previous: key, current: next.key, after: o.observation_ref };
+    if (actor || mark) {
+      // Both hypotheses must still have a visible referent at this centre.
+      // A different binding digest alone is not a perceptible distinction.
+      const contrast = (oldRole:string, newRole:string, center:XY) => {
+        if (!o.entities || oldRole === newRole) return;
+        const local = o.entities.filter(({bbox:[x,y,u,v]}) => x+u===center[0] && y+v===center[1]);
+        const old = local.filter(e=>poseRole(e)===oldRole), current = local.filter(e=>poseRole(e)===newRole);
+        if (old.length!==1 || current.length!==1) return;
+        const widths = [old[0]!,current[0]!].map(e=>e.bbox[2]-e.bbox[0]+1);
+        if (widths[0]!==widths[1]) return { previous:{widthPixels:widths[0]!}, current:{widthPixels:widths[1]!} };
+        const inks = [old[0]!.palette_value,current[0]!.palette_value];
+        if (o.palette?.[inks[0]!] && o.palette?.[inks[1]!] && o.palette[inks[0]!]!==o.palette[inks[1]!])
+          return { previous:{ink:inks[0]!}, current:{ink:inks[1]!} };
+      };
+      const body = contrast(prior.actor,next.actor,next.from);
+      const cue = contrast(prior.indicator,next.indicator,next.indicated);
+      const visible = (!actor || body) && (!mark || cue) ? { body, cue } : undefined;
+      return { actor, mark, previous: key, current: next.key, after: o.observation_ref, ...(visible ? { visible } : {}) };
+    }
   }
 }
 

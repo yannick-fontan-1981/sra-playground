@@ -74,7 +74,13 @@ export function explainPushRoute(base: ChoiceRationale, plan: PushAccessPlan, in
       purpose: action('reach', { object: side }) }));
     const shift = future.size === 1 ? action('push', { object: noun('block', { article: 'this' }),
       destination: destination(future.landing) }) : action('push', { object: count('block', future.size), manner: 'one cell' });
-    why.push(action('use', { subject: noun('plan'), object: keyTerm(push), purpose: shift }));
+    if (index > 0 && moves > 1 && future.size === 1 && before.bodies.includes(future.first)) {
+      // A continuing walk has already introduced the plan. Keep its next
+      // stance and displacement together. The Check locates this step.
+      why[0] = action('reach', { object: side, destination: { preposition: 'in', term: count('move', moves) },
+        purpose: action('push', { object: noun('block', { article: 'this' }),
+          destination: destination(future.landing), instrument: keyTerm(push) }) });
+    } else why.push(action('use', { subject: noun('plan'), object: keyTerm(push), purpose: shift }));
   } else if (contact) {
     const target = contact.foothold ? noun('foothold', { article: 'a', location: at(contact.landing) })
       : field.marks.includes(contact.landing) ? plate(contact.landing) : undefined;

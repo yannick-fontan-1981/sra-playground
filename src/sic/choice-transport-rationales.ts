@@ -90,15 +90,30 @@ export function coverageMovementChoice(steps: readonly CoverageMovementStep[], m
     : action('preserve',{subject:noun('movement',{modifier:'projected'}),object:count('mark',covered,marks.length,'held'),purpose:action('reach',{object:noun('exit')})});
   const source = before.find(at=>!after.includes(at));
   if (step.reading && moved && source) {
-    const motionPlan = action(motion,{object:noun('piece',{location:cell(source)}),destination:{preposition:'to',term:cell(moved)}});
+    const motionPlan = action(motion,{object:noun('piece',{location:cell(source)}),
+      destination:gained.length ? {preposition:'onto',term:noun('mark',{location:cell(moved)})} : {preposition:'to',term:cell(moved)}});
+    const samePiece = motion==='push' && next && nextBody===moved && nextLanding && nextLanding!==moved;
     why = gained.length
-      ? relate('so',motionPlan,action('hold',{subject:noun('piece',{modifier:'movable'}),object:noun('mark',{location:cell(moved)}),
-          tense:'can',destination:{preposition:'after',term:noun('departure',{of:controlled})}}))
-      : next && nextBody===moved ? sentences(motionPlan,required(noun(motion,{modifier:'next'}),noun('piece',{location:cell(moved)})))
+      ? relate('so',motionPlan,relate('while',
+          action('hold',{subject:noun('piece',{article:'this'}),object:noun('mark'),tense:'can'}),
+          action('move',{subject:controlled,manner:'away'})))
+      : samePiece && nextLanding
+        ? sentences(motionPlan,action('move',{subject:noun('push',{modifier:'next'}),object:noun('piece',{modifier:'same'}),
+            destination:marks.includes(nextLanding)
+              ? {preposition:'onto',term:noun('mark',{location:cell(nextLanding)})}
+              : {preposition:'to',term:cell(nextLanding)},tense:'would'}))
         : relate('to',motionPlan,action('prepare',{object:noun('placement',{modifier:'next'})}));
   } else if (step.reading && next && nextBody && nextLanding) {
     why=sentences(action('reach',{object:cell(next.before.actor),purpose:action(motion,{object:noun('piece',{location:cell(nextBody)})})}),
       action('remain',{subject:noun('landing',{location:cell(nextLanding)}),state:'empty',tense:'must'}));
+  } else if (step.reading?.layout?.exit && !next && !moved && marks.length && covered===marks.length
+    && before.length===after.length && before.every(at=>after.includes(at)) && step.before.actor!==step.after.actor) {
+    const exit=cell(step.reading.layout.exit);
+    why=sentences(relate('while',action('move',{destination:{preposition:'to',term:cell(step.after.actor)}}),
+      action('hold',{subject:noun('piece',{modifier:'placed',plural:true}),object:count('mark',covered,marks.length)})),
+      step.after.actor===step.reading.layout.exit
+        ? check(action('advance',{subject:noun('level'),destination:{preposition:'at',term:noun('exit',{location:exit})}}))
+        : action('lead',{subject:noun('route'),destination:{preposition:'to',term:noun('exit',{location:exit})}}));
   }
   return choiceRationale('coverage.'+(gained.length?'hold_new_mark':moved?'prepare_remaining_placement':next?'reach_interaction_stance':'preserve_coverage'),why,
     {step,motion,gained,moved:moved??null,next:next??null,nextBody:nextBody??null,nextLanding:nextLanding??null,marks,covered},evidence,
@@ -108,7 +123,7 @@ export function coverageMovementChoice(steps: readonly CoverageMovementStep[], m
 export function coveragePlanChoice(facts:{projection?:Placement;actor:string;bodyCount:number;held:number;marks:string[];motion:'push'|'pull';exit:string;
   verify:boolean;retained:boolean;routeCommands:number;command:string},evidence:readonly string[]) {
   const complete=facts.held===facts.marks.length;
-  const why=facts.verify?sentences(action('find',{subject:noun('search'),object:noun('placement',{modifier:'complete'}),negative:true,tense:'past'}),
+  let why=facts.verify?sentences(action('find',{subject:noun('search'),object:noun('placement',{modifier:'complete'}),negative:true,tense:'past'}),
     action('have',{subject:noun('passage',{modifier:'unverified'}),object:noun('test',{modifier:'remaining'})}))
     :complete?sentences(action('hold',{subject:count('piece',facts.bodyCount),object:count('mark',facts.held,facts.marks.length)}),
       action('have',{subject:noun('arrangement',{modifier:'current'}),object:noun('route',{modifier:'projected'}),destination:{preposition:'to',term:noun('exit',{location:cell(facts.exit)})}}),
@@ -117,6 +132,22 @@ export function coveragePlanChoice(facts:{projection?:Placement;actor:string;bod
       action('change',{subject:noun(facts.motion,{modifier:'measured'}),object:noun('occupancy'),tense:'can',destination:{preposition:'without',term:noun('actor',{modifier:'stationary'})}}),
       action('find',{subject:noun('search'),object:noun('placement',{modifier:'simultaneous',of:count('piece',facts.bodyCount)}),tense:'past',
         destination:{preposition:'within',term:count('command',facts.routeCommands)}}));
+  if(!facts.verify && !complete && facts.projection && facts.motion==='push'){
+    const {before,after}=facts.projection, start=before.arrangement.split(';'), end=after.arrangement.split(';');
+    const removed=start.filter(p=>!end.includes(p)), added=end.filter(p=>!start.includes(p));
+    if(removed.length===1 && added.length===1 && removed[0]===after.actor && before.actor===facts.actor
+      && start.length===facts.bodyCount && facts.held===facts.marks.filter(m=>start.includes(m)).length){
+      const target=added[0]!, held=facts.marks.filter(m=>end.includes(m)).length;
+      why=sentences(action('push',{object:noun('piece',{location:cell(removed[0]!)}),
+        destination:facts.marks.includes(target) ? {preposition:'onto',term:noun('mark',{location:cell(target)})}
+          : {preposition:'to',term:cell(target)}}),
+        action('occupy',{subject:noun('piece',{modifier:'movable',plural:true}),object:count('mark',held,facts.marks.length),
+          tense:'should',destination:{preposition:'after',term:noun('push',{article:'this'})}}),
+        action('use',{subject:noun('plan'),object:count('command',facts.routeCommands),
+          purpose:relate('and', action('cover',{object:count('mark',facts.marks.length,facts.marks.length)}),
+            action('reach',{object:noun('exit',{location:cell(facts.exit)})}))}));
+    }
+  }
   return choiceRationale('coverage.'+(facts.verify?'test_barrier_after_route_failure':complete?'test_exit_with_full_coverage':'prepare_simultaneous_coverage'),why,facts,evidence,
     {...(facts.projection ? {expected:placementCheck(facts.projection,facts.marks)} : {}), goal:action(complete?'reach':'cover',{object:complete?noun('exit',{location:cell(facts.exit)}):count('mark',facts.marks.length)})});
 }
@@ -342,12 +373,14 @@ export function travelChoice(phase:'unmapped_direction'|'switch_on_changed_surfa
     if (phase==='rank_contact') {
       expected=sentences(landing,check(action('change',{subject:noun('pattern',{location:cell(facts.target)})})));
       const a=facts.active!, b=facts.runner;
-      if (b && a.score<b.score && !a.switchBonus && a.cost+4*a.near===a.score) {
-        why=sentences(action('cost',{subject:noun('route',{modifier:'selected'}),object:count('point',a.cost)}),
-          action('be',{subject:noun('mark',{modifier:'nearest'}),object:count('cell',a.near),destination:{preposition:'from',term:cell(a.cell)}}),
+      if (b && a.cell===facts.target && a.cell!==b.cell && a.score<b.score && !a.switchBonus && a.cost+4*a.near===a.score) {
+        why=sentences(action(facts.landing===a.cell?'test':'approach',{object:noun('contact',{location:cell(a.cell)}),
+            destination:{preposition:'before',term:noun('contact',{location:cell(b.cell)})}}),
+          action('cost',{subject:noun('route',{modifier:'selected'}),object:count('point',a.cost)}),
+          action('be',{subject:noun('mark',{modifier:'nearest'}),object:count('cell',a.near),manner:'away'}),
           action('add',{subject:noun('cell',{article:'each'}),object:count('point',4)}),
-          relate('so',compareTerms(count('point',a.score),'is less than',count('point',b.score)),
-            action('rank',{subject:target,state:'first',destination:{preposition:'before',term:cell(b.cell)}})));
+          action('be',{subject:noun('score',{modifier:'total'}),object:count('point',a.score),
+            destination:{preposition:'against',term:count('point',b.score)}}));
       }
     } else if (phase==='approach_separation') expected=sentences(landing,
       check(action('stay',{subject:pattern,manner:'in place'})));
