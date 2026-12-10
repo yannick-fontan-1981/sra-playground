@@ -1,0 +1,20 @@
+name: Inspect lot 3 PR validation logs
+on:
+  push:
+    branches: [codex/sic-lot-3-review-17-diagnostics]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16449544167'
+          github-token: ${{ github.token }}
+          run-id: 48635441092
+          path: results
+      - name: Read test and validation failures
+        run: |
+          find results -name '*.log' -type f -print -exec tail -n 100 '{}' \;
