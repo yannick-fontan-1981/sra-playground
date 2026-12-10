@@ -3,15 +3,15 @@
 ## Point de reprise
 - Branche : `codex/sic-clarity-lot-2`.
 - Base imposée et vérifiée sur GitHub : `966661d1a2537918c5bb9be20f980efafdabd2ef` (main, PR #318).
-- Stade : 6 jeux vérifiés, 41 niveaux et 990 actions conformes à F. Priorités : parcours corrigés sur046ec049, R11L3,5/5 et CATR3,3/5 après revue des deltas ; UPST3,0/5 sur5c, delta046 terminé (trois champs proposés pour admission). AR25/BP35 : revues complètes874aeb06, notes3,0/5 et2,9/5. CATL : correction rejouée surdcbcd84b (6niveaux48actions conformes), delta éditorial en cours.
+- Stade : 6 jeux vérifiés, 41 niveaux et990actions conformes àF. Priorités corrigées sur046ec049 ; AR25/BP35 corrigés sur127b6c07, CATL corrigé surdcbcd84b. R11L3,5/5 sur046 ; UPST3,0/5 sur5c avec delta046 terminé ; CATR3,3/5 sur046 ; CATL3,9/5 surdcb. AR25/BP35 restent3,0/5 et2,9/5 sur874 jusqu'à revue de leurs nouveaux deltas. Série CGWL/COLM/COMB/CONN figée surc410d7e4, run48476486819 en cours.
 - Sources évaluées : priorités initiales `5c4e65977e91c78c68fa8b3ecca7304e4fb63659`, complément natif `046ec049d8e29055889336e6fa86f8b0a376edd1` ; AR25/BP35/CATL `874aeb063c4f63bbbe7b9abf35fe207809b4cccb`. Les notes F restent liées à `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`.
 - Intégration main, campagne complète et publication : différées jusqu'au rapprochement des cinq lots, conformément à la demande.
 
 ## Prochaine action à cette tête
-1. Lire le résultat du run48475960666 figé sur127b6c07 (AR25/BP35 depuis L1, correctifs JSON). CATL dcbcd84b est déjà conforme et n'est pas rejoué.
-2. Lire ensuite le run demandé par ce commit pour CGWL/COLM/COMB/CONN,4jeux en série. Le groupe précédent finit avant ce rejeu grâce à la file de la branche. Après succès, comparer intégralement les textes aux formulations héritées et regarder les preuves des moments décisifs. Les sources sont distinctes ; ne pas transférer une note ni un résultat au SHA suivant.
-3. Finir le delta CATLdcb ; récupérer les deltas AR25/BP35 du run127 s'il passe. UPST046 est terminé,3champs modifiés et213inchangés attestés.
-4. Préparer DNOI/M0R0 puis demander CWSE/DNOI/LOGI/M0R0. CWSE etLOGI ont des corrections propres testées mais pas encore de nouvelle preuve native. MEMO etSEQN restent préparés pour leurs groupes ultérieurs.
+1. Lire le résultat du run48476486819 surc410d7e48445083be6e8b3c3903ab8e19637667c pour CGWL/COLM/COMB/CONN. En cas de succès, extraire les reçus puis relire tous leurs champs et les preuves des moments décisifs.
+2. Revoir les seuls deltas AR25/BP35 entre874aeb06 et127b6c07, en réutilisant les revues intégrales déjà faites. Le run48475960666 a réussi17niveaux652actions ; trace et préfixesF identiques, tous les contrôles de provenance à0.
+3. Préparer la série CWSE/DNOI/LOGI/M0R0. DNOI etM0R0 utilisent des producteurs communs : leurs candidats et contre-exemples restent isolés ; le rejeu évaluera le texte réellement actif. SS07 suit la même règle pour la dernière série. Voir producer-boundary.json.
+4. Poursuivre MEMO/RE86/RECR/SELE puisSEQN/SK48/SNAR/SS07 en séries de quatre. Les notes restent liées aux textes effectivement relus, jamais au seul nouveau SHA.
 
 Les sections ci-dessous conservent l'historique ; cette section et le dernier reçu priment pour la reprise.
 
@@ -186,3 +186,14 @@ Parent publié : `127b6c07d7823b3e7a0ab589dd573d70110dbf76`. Le SHA exact à rej
 - Compléments préparés dans ce commit pour la série suivante : CWSE neuf contre-exemples (récepteur et délai du raccord, perte temporaire, comparaison de départs à suffixe fixé, cadrage physique) ; LOGI sept contre-exemples (configuration visée distincte du premier clic, score pondéré et coût, contrôle local séparé du terminal). Typage ciblé de ces fichiers0erreur. Pas de note nouvelle avant leur rejeu et leur lecture.
 
 UPST046 :72commandes,faits et cadres avant/après identiques ;213champs textuels inchangés. A28Check«reaches»→«can reach» ; A38/A39Why«smaller»→«other» puisque les tailles sont égales. Propositions cumulées Why50/72,Check59/72,Observed14/72. La note3,0/5 reste attachée à la revue complète5c. Voir upst-delta-046-review.md/json. Registre d'admission commun inchangé.
+
+
+## Série2 corrigée vérifiée — 127b6c07 et dcbcd84b
+
+AR25/BP35 : [run48475960666](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48475960666), source`127b6c07d7823b3e7a0ab589dd573d70110dbf76`, artefact16368601549, empreinte`sha256:5fa1c67485fa2fc7f6dcb5d8505058b00613a37ad9794746148731f7db1f49c5`. Typecheck complet et tests passent. AR25 termine8niveaux255actions ; BP359niveaux397actions. Traces globales et préfixes par niveau identiques àF, zéro récupération, zéro raison manquante, zéro certificat invalide ni preuve future/étrangère/non traçable. Registre commun inchangé, aucune admission inférée de cette réussite.
+
+CATL : delta du reçu`dcbcd84b` relu intégralement sur A33–40 avec les huit plateaux et preuves. Les40autresWhy,48Check et48Observed, faits et images sont identiques à874. Propositions cumulées : Why32/48,Check48/48,Observed0/48 ; note3,9/5 (4/4/3/3,5/5), moments29/29. Le cas A39 conserve le quantificateur existentiel : seule la couleur rouge est séparée. Voir catl-field-delta-dcbcd84b.json et catl-review.md.
+
+Frontière commune : le relevé des106reçusF disponibles rattache field-repair àDNOI/SYME/TRIA, coupled-route àM0R0 etplusieursjeux d'autreslots, observed-actor-composition àSS07/SS06/SS08/SS09. Ces producteurs restent intacts dans ce lot. Les corrections candidates seront livrées avec leurs faits/test, explicitement non raccordées ; aucune exception par code de jeu.
+
+Prochaine action exacte : exploiter le run48476486819 surc410d7e4, puis transmettre ses reçusCGWL/CONN àla revue principale,COLM etCOMB àleurs revues dédiées. Relire en parallèle les deltas AR25/BP35 de127. Journaux conservés exclusivement dans les artefacts.
