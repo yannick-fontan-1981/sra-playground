@@ -1,5 +1,13 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Campagne 2 · Quatre contre-exemples rejoués
+
+Les treize catalogues de la [deuxième installation](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48637507760) sont vérifiés à la tête `d0a420c6558e40b53ed812c382260ad7bf266dcf`. Les deux modes couvrent chacun 4 953 champs et 3 302 images. 152 actions ciblées, 52 liens et 2 019 champs blancs.
+
+Le [rejeu](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48637188301) de `a20d0eae5d7b6ad74a1a34e2c06bd32942b13164` a reproduit SS04, TU93, CD82 et DC22 depuis le L1. 200 tests par groupe. Les [verdicts exacts](campaign-2/decisions-03.json) sont prêts pour Chromium. SS04 et TU93 remplacent les deux verdicts du premier passage. Ne pas les recompter. [La revue de FUIT, DC22 et REGN](campaign-2/FUIT-DC22-REGN.md) porte sur les formulations de `195f23c1` qui ont motivé la correction.
+
+SS04 A95 reste orange car l’ouverture est omise. Le reset de SS04 a trois décisions distinctes, après la perte à A130. TU93 A175 rétablit le garde à l’entrée. Le contrôle est utile mais la raison reste incomplète. CD82 A21 distingue les deux surfaces et le moment de leur égalité. DC22 A569 prépare la ligne 15, A570 vise la ligne 11. La prochaine étape consolide les résultats du navigateur et les témoins protégés avant de vérifier la synchronisation finale avec main.
+
 ## 10 décembre · Campagne 2 · Deuxième installation
 
 Le gel correctif `a20d0eae` est en [rejeu séparé](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48637188301). La [revue des treize autres parcours](campaign-2/decisions-02.json) retient 2 019 blancs sous réserve du contrôle en navigateur. Les 191 tests et la comparaison des parcours du run 48634467602 sont réussis pour les six séries. Exemple de refus sur FUIT A174, la distance en anglais ne nomme plus la cible la plus proche. À A188 et A189 la prise et le transport sont étayés indépendamment. Sur G50T, seules les 29 marches qui conservent tous les détails de l’hérité sont ajoutées. La prochaine étape est la validation des quatre corrections et des tickets de continuité.
