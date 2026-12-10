@@ -1,5 +1,9 @@
 # SIC — clarté du lot 1
 
+## Contrôle protégé · 10 décembre
+
+SP80 vérifié et poussé sur `7573bac35999ab5ec5d77fbc6f54c2968c8b6e31`. Le contrôle local sur `1815b2d2` s’est interrompu au premier témoin WA30 avant le premier reçu. Aucun verdict de continuité sur cette tentative. La [demande isolée](continuity-request.json) fige les entrées du contrat. Vérifier le run du commit qui la porte. Le contrôle obligatoire est indépendant de la lecture des six jeux et de la campagne F.
+
 ## 10 décembre 2026 · Série 07, SP80
 
 Branche `codex/sic-clarity-lot-1`, reprise vérifiée sur `1815b2d2f92afdbfcd0662cadecf4dd9559d5af3`. La PR #319 sur `main` `8ba33093` a intégré un gel antérieur du lot, à `d81f95b7`. Aucun transfert automatique. [SP80](reviews-9cd99f85/SP80-review-9cd99f85.md), source `9cd99f85`, run 48573161532, 110 commandes et 330 verdicts. 53 Why et 84 Check blancs, 193 orange, note 3,5/5. Installé et audité. Le contrôle des deux modes reste à faire. Les 109 raccords et les 46 continuations concordent. Conserver les 12 contrôles de 03–06. Poursuivre avec SS03 depuis A1 jusqu’à la libération du premier appui à A343 puis l’arrivée à A491.
