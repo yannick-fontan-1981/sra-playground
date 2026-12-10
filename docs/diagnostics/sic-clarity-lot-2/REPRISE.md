@@ -3,9 +3,16 @@
 ## Point de reprise
 - Branche : `codex/sic-clarity-lot-2`.
 - Base imposée et vérifiée sur GitHub : `966661d1a2537918c5bb9be20f980efafdabd2ef` (main, PR #318).
-- Stade : 6 jeux rejoués avec succès, 41 niveaux et 990 actions conformes à F. Revue complète des trois priorités effectuée ; nouvelle correction de leurs preuves et de trois champs UPST en cours de validation.
-- Sources évaluées : priorités `5c4e65977e91c78c68fa8b3ecca7304e4fb63659` ; AR25/BP35/CATL `874aeb063c4f63bbbe7b9abf35fe207809b4cccb`. Les notes F restent liées à `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`.
+- Stade : 6 jeux rejoués avec succès, 41 niveaux et 990 actions conformes à F. Revue complète des trois priorités effectuée ; complément des preuves R11L/CATR et des trois champs UPST rejoué avec succès sur `046ec049`, delta éditorial en cours de revue.
+- Sources évaluées : priorités initiales `5c4e65977e91c78c68fa8b3ecca7304e4fb63659`, complément natif `046ec049d8e29055889336e6fa86f8b0a376edd1` ; AR25/BP35/CATL `874aeb063c4f63bbbe7b9abf35fe207809b4cccb`. Les notes F restent liées à `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`.
 - Intégration main, campagne complète et publication : différées jusqu'au rapprochement des cinq lots, conformément à la demande.
+
+## Prochaine action à cette tête
+1. Comparer uniquement les champs et preuves modifiés des priorités entre 5c4e6597 et 046ec049 ; conserver les revues intégrales déjà faites.
+2. Terminer les revues ordonnées AR25/BP35 sur 874aeb06 ; intégrer leurs corrections avec celle des groupes CATL, puis rejouer ces seuls jeux depuis L1.
+3. Préparer CGWL/COLM/COMB/CONN. CGWL et CWSE ont des contre-exemples locaux, sans nouvelle preuve native à ce stade.
+
+Les sections ci-dessous conservent l'historique ; cette section et le dernier reçu priment pour la reprise.
 
 ## Preuves réutilisées avant tout rejeu
 Les trois reçus de `docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/{R11L,UPST,CATR}.json` et les revues F existantes ont été relus.
@@ -110,3 +117,13 @@ La série AR25/BP35/CATL reste liée à `874aeb063c4f63bbbe7b9abf35fe207809b4ccc
 - Le présent changement de demande relance seulement R11L, UPST, CATR avec cette correction de test. Ne pas attribuer à69ece9b7 un succès natif qu'il n'a pas produit.
 
 Prochaine action exacte : lire la nouvelle exécution prioritaire, revoir A28 Check et A38/A39 Why UPST, le lien entre cadres CATR et les images R11L/CATR ; publier la revue R11L5c. Poursuivre la revue des 700 champs d'action de la série2 (2100 champs) ; ensuite intégrer la petite série CGWL/COLM/COMB/CONN. CGWL est préparé en blobs avec cinq contre-exemples, non encore rejoué.
+
+
+## Complément prioritaire vérifié et notes source 5c publiées
+
+- Source `046ec049d8e29055889336e6fa86f8b0a376edd1`, run [48470168870](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48470168870), job `148892089965` : succès. Typecheck et contre-exemples réussis ; 18 niveaux / 290 actions, traces et préfixes identiques à F, aucun certificat invalide ni témoin futur/étranger/intraçable.
+- Artefact `16365213889`, digest `sha256:b9bbbd6531efbaaeda8449283f4c4f64185340f293674cc0e4ff31c514e1bd54`. Le rapport synthétique est conservé dans `priority-046ec049-report.json`. Les journaux et comparaisons visuelles restent dans l'artefact.
+- R11L : revue 97 actions / 291 champs sur 5c, note **3,2/5** ; propositions Why41, Check85, Observed0. `r11l-review.md` précise les réserves milieu/moyenne et acquisition des couleurs. La note ne couvre pas encore les nouveaux crops046.
+- CATL : revue 48 actions / 144 champs sur 874, note **3,8/5** ; Why24 favorables sous réserve /24 orange, Check48 favorables, Observed48 orange. Le correctif groupes contigus A33–40 est préparé, non inclus dans cette note.
+- Exemple CATL A33 : l'ancien candidat dit que la séquence n'a pas de groupes séparés de même couleur ; le correctif proposé exprime directement que les symboles de chaque couleur occupent des positions consécutives. La négation garde une portée existentielle lorsqu'une seule couleur est séparée. Sept contre-exemples locaux passent ; rejeu requis après intégration.
+- Prochaine action exacte : revue delta046, puis gel du complément AR25/BP35/CATL, avec source et run propres ; aucun changement du registre commun d'admission.
