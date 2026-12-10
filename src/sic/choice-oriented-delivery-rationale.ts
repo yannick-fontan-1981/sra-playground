@@ -8,11 +8,34 @@ const cmd=(value:string)=>input(Number(value.replace('ACTION','')));
 const target=(name:'piece'|'receiver'|'control'|'contact'|'landing'|'support'|'site'|'position',cell?:Cell):Term=>noun(name,{...(cell?{location:at(cell)}:{})});
 const direction=([x,y]:Cell)=>x>0?'rightward' as const:x<0?'leftward' as const:y>0?'downward' as const:'upward' as const;
 const locatedPart=(f:DeliveryChoiceFacts,p:Cell)=>noun('piece',{location:at(p),...(f.currentPartInk===undefined?{}:{with:noun('border',{ink:f.currentPartInk})})});
+const same=(a:Cell,b:Cell)=>a[0]===b[0]&&a[1]===b[1];
+const controlled=(f:DeliveryChoiceFacts)=>noun('carrier',{modifier:'controlled',location:at(f.pose)});
+const turnsInPlace=(f:DeliveryChoiceFacts)=>!!f.prediction&&same(f.pose,f.prediction.pose)&&!same(f.face,f.prediction.face);
+function attachmentApproach(f:DeliveryChoiceFacts,position:Cell,part:Cell):Clause {
+  const carrier=controlled(f),piece=locatedPart(f,part),test=noun('test',{article:'a',of:noun('attachment',{article:undefined})});
+  if(turnsInPlace(f)&&same([f.pose[0]+f.prediction!.face[0],f.pose[1]+f.prediction!.face[1]],part))
+    return action('rotate',{subject:carrier,manner:'in place',destination:{preposition:'toward',term:piece},
+      purpose:action('prepare',{object:test})});
+  if(same(f.pose,position)&&same([f.pose[0]+f.face[0],f.pose[1]+f.face[1]],part))
+    return action('occupy',{subject:piece,object:noun('contact',{modifier:'facing',of:carrier})});
+  return action('approach',{subject:carrier,object:target('position',position),
+    purpose:action('align',{object:noun('orientation'),destination:{preposition:'toward',term:piece},
+      purpose:action('prepare',{object:test})})});
+}
+function waitingPart(f:DeliveryChoiceFacts):Term {
+  const reserved=f.wait!.reserved,positions=termList(...reserved.map(item=>at(item.box)));
+  // The caller freezes these external positions when it constructs the prefix.
+  // Later guarded steps remeasure the board, but do not refresh these facts.
+  return noun('piece',{modifier:'tracked',...(reserved.length>1?{plural:true as const}:{}),
+    ...(f.index>0?{with:noun('position',{modifier:'earlier',...(reserved.length>1?{plural:true as const}:{}),location:positions})}
+      :{location:positions})});
+}
 function deliveryExpected(f:DeliveryChoiceFacts):Clause {
   const carrier=noun('carrier',{modifier:'controlled',location:at(f.pose)}),clauses:Clause[]=[];
   if(f.intercept) {
-    clauses.push(check(action('disappear',{subject:noun('carrier',{modifier:'other',...(f.goal?{location:at(f.goal)}:{})})})));
+    clauses.push(check(action('leave',{subject:noun('carrier',{modifier:'other'}),object:target('contact',f.goal)})));
     clauses.push(check(action('stay',{subject:carrier,location:at(f.pose)})));
+    clauses.push(check(action('have',{subject:carrier,object:noun('orientation',{modifier:direction(f.face)})})));
   } else if(f.intent==='attach') {
     if(f.goal)clauses.push(check(action('change',{subject:noun('appearance',{of:locatedPart(f,f.goal)})})));
     clauses.push(check(action('stay',{subject:carrier,location:at(f.pose)})));
@@ -22,6 +45,7 @@ function deliveryExpected(f:DeliveryChoiceFacts):Clause {
     if(destination){clauses.push(check(action('stay',{subject:locatedPart(f,destination),location:at(destination),destination:{preposition:'after',term:noun('detachment')}})));
       clauses.push(check(action('have',{subject:locatedPart(f,destination),object:noun('appearance',{modifier:'resting'})})));}
     clauses.push(check(action('stay',{subject:carrier,location:at(f.pose)})));
+    clauses.push(check(action('have',{subject:carrier,object:noun('orientation',{modifier:direction(f.face)})})));
   } else if(f.prediction) {
     const p=f.prediction,same=p.pose[0]===f.pose[0]&&p.pose[1]===f.pose[1];
     clauses.push(check(same?action('stay',{subject:carrier,location:at(f.pose)}):action('reach',{subject:carrier,object:target('position',p.pose)})));
@@ -34,13 +58,18 @@ function deliveryExpected(f:DeliveryChoiceFacts):Clause {
     clauses.push(action('compare',{object:noun('position',{modifier:'returned',of:carrier}),destination:{preposition:'with',term:at(f.pose)}}));
     clauses.push(action('compare',{object:noun('orientation',{modifier:'returned',of:carrier}),destination:{preposition:'with',term:noun('orientation',{modifier:direction(f.face)})}}));
   }
-  if(f.withdrawnContact) clauses.push(check(action('have',{subject:target('piece',f.withdrawnContact),object:noun('appearance',{modifier:'resting'})})));
-  else if(f.partExpectation==='projected') clauses.push(check(action('match',{subject:noun('piece',{modifier:'tracked',plural:true}),object:pair(noun('position',{modifier:'projected',plural:true}),noun('border',{modifier:'projected',plural:true}))})));
-  else if(f.partExpectation==='unchanged') clauses.push(check(action('preserve',{subject:noun('piece',{modifier:'other',plural:true}),object:pair(noun('position',{plural:true}),noun('border',{plural:true}))})));
+  // Waiting uses a separate native guard which admits observed external transport.
+  // The generic walk flag must not simultaneously demand those parts stay still.
+  if(!f.wait) {
+    if(f.withdrawnContact) clauses.push(check(action('have',{subject:target('piece',f.withdrawnContact),object:noun('appearance',{modifier:'resting'})})));
+    else if(f.partExpectation==='projected') clauses.push(check(action('match',{subject:noun('piece',{modifier:'tracked',plural:true}),object:pair(noun('position',{modifier:'projected',plural:true}),noun('border',{modifier:'projected',plural:true}))})));
+    else if(f.partExpectation==='unchanged') clauses.push(check(action('preserve',{subject:noun('piece',{modifier:'other',plural:true}),object:pair(noun('position',{plural:true}),noun('border',{plural:true}))})));
+  }
   if(f.interceptApproach?.forecastTurns===1&&f.goal) clauses.push(check(action('appear',{subject:noun('carrier',{modifier:'other'}),location:at(f.goal),destination:{preposition:'on',term:noun('turn',{modifier:'current'})}})));
   if(f.wait) {
-    if(f.wait.reserved.length) clauses.push(check(action('move',{subject:noun('piece',{modifier:'tracked',plural:f.wait.reserved.length>1?true:undefined,location:termList(...f.wait.reserved.map(v=>at(v.box)))})})));
-    clauses.push(check(action('change',{subject:noun('occupancy',{of:noun('receiver',{modifier:'unfilled',plural:true,location:termList(...f.pending.map(at))})})})));
+    if(f.wait.reserved.length) clauses.push(check(action('move',{subject:waitingPart(f)})));
+    clauses.push(check(action('change',{subject:noun('presence',{of:noun('piece',{modifier:'resting',plural:true})}),
+      destination:{preposition:'among',term:noun('receiver',{modifier:'tracked',plural:true,location:termList(...f.pending.map(at))})}})));
   }
   return sentences(...clauses);
 }
@@ -55,9 +84,12 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
     clauses.push(compareTerms(count('turn',peer.turn,undefined,'waiting'),'is at most',count('turn',peer.limit,undefined,'allowed')));
   }else if(f.interceptApproach){
     criterion='delivery.prepare_carrier_contact';
-    clauses.push(action('require',{subject:noun('contact',{of:noun('carrier',{modifier:'other'})}),object:noun('alignment',{location:at(f.interceptApproach.stance)})}));
+    clauses.push(action('require',{subject:noun('contact',{of:noun('carrier',{modifier:'other'}),...(f.goal?{location:at(f.goal)}:{})}),object:noun('alignment',{location:at(f.interceptApproach.stance)})}));
     if(f.interceptApproach.forecastTurns!==undefined)clauses.push(action('predict',{subject:noun('return',{modifier:'earlier',plural:true}),
       object:noun('arrival',{of:noun('carrier',{modifier:'other'}),...(f.goal?{location:at(f.goal)}:{})}),destination:{preposition:'after',term:count('turn',f.interceptApproach.forecastTurns)}}));
+    if(turnsInPlace(f)&&f.goal&&same([f.pose[0]+f.prediction!.face[0],f.pose[1]+f.prediction!.face[1]],f.goal))
+      clauses.push(action('rotate',{subject:controlled(f),manner:'in place',destination:{preposition:'toward',term:target('contact',f.goal)},
+        purpose:action('prepare',{object:noun('test',{of:noun('contact')})})}));
     clauses.push(check(action('clear',{subject:noun('contact'),object:noun('route',{of:noun('delivery')})})));
   }else if(f.intercept){
     criterion='delivery.test_interfering_carrier';
@@ -73,6 +105,7 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
     if(f.intent==='release'){
       clauses.push(action('occupy',{subject:held,object:target('receiver',route.receiver)}));
       clauses.push(check(action('stay',{subject:part,location:at(route.receiver),destination:{preposition:'after',term:noun('detachment')}})));
+      clauses.push(check(action('have',{subject:part,object:noun('appearance',{modifier:'resting'})})));
     }else{
       if(f.intent==='attach') clauses.push(action('test',{subject:chosen,object:noun('attachment',{of:part}),purpose:action('deliver',{object:part,destination:{preposition:'to',term:target('receiver',route.receiver)}})}));
       else if(f.held) clauses.push(action('carry',{subject:noun('carrier',{modifier:'controlled',location:at(f.pose)}),object:part,destination:{preposition:'to',term:target('receiver',route.receiver)},tense:'should'}));
@@ -86,23 +119,34 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
           ?noun('boardOrder'):noun('order',{of:noun('orientation',{plural:true})}),object:noun('tie')}));
       }
       if(!f.held&&route.approach) {
-        const facing=f.pose[0]===route.approach[0]&&f.pose[1]===route.approach[1]
-          &&f.pose[0]+f.face[0]===route.part[0]&&f.pose[1]+f.face[1]===route.part[1];
-        clauses.push(facing?action('occupy',{subject:part,object:noun('contact',{modifier:'facing',of:noun('carrier',{modifier:'controlled',location:at(f.pose)})})})
-          :action('approach',{subject:noun('carrier',{modifier:'controlled',location:at(f.pose)}),object:target('contact',route.approach),purpose:action('prepare',{object:noun('contact',{of:part})})}));
+        clauses.push(attachmentApproach(f,route.approach,route.part));
       }else clauses.push(action('have',{subject:noun('route',{modifier:'selected'}),object:noun('clearance',{of:pair(noun('carrier'),held)})}));
     }
   }else if(f.transfer){
     const route=f.transfer; criterion=route.handoff?'delivery.prepare_shared_handoff':'delivery.transfer_to_receiver';
-    const part=locatedPart(f,f.held??route.part), landing=route.handoff?target('site',route.landing):target('receiver',route.landing);
-    if(f.intent==='release') clauses.push(check(action('stay',{subject:part,location:at(route.landing),destination:{preposition:'after',term:noun('detachment')}})));
+    const part=locatedPart(f,f.held??route.part), landing=route.handoff?noun('site',{modifier:'shared',location:at(route.landing)}):target('receiver',route.landing);
+    if(f.intent==='release') {
+      clauses.push(action('occupy',{subject:part,object:landing}));
+      clauses.push(check(action('stay',{subject:part,location:at(route.landing),destination:{preposition:'after',term:noun('detachment')}})));
+    }
     else if(f.intent==='attach') clauses.push(action('test',{subject:chosen,object:noun('attachment',{of:part}),purpose:action('carry',{object:part,destination:{preposition:'to',term:landing}})}));
-    else if(f.held) clauses.push(action('carry',{subject:noun('carrier',{modifier:'controlled',location:at(f.pose)}),object:part,destination:{preposition:'to',term:landing},tense:'should'}));
-    else clauses.push(action('approach',{subject:noun('carrier',{modifier:'controlled',location:at(f.pose)}),object:target('contact',route.contact),purpose:action('prepare',{object:noun('contact',{of:part})})}));
-    if(route.handoff) clauses.push(action('enable',{subject:noun('placement',{location:at(route.landing)}),object:noun('pickup',{of:part}),destination:{preposition:'by',term:noun('carrier',{modifier:'other'})}}));
+    else if(f.held) {
+      clauses.push(action('carry',{subject:controlled(f),object:part,destination:{preposition:'to',term:landing},tense:'should'}));
+      clauses.push(action('have',{subject:noun('route',{modifier:'selected'}),object:noun('space',{article:undefined}),
+        destination:{preposition:'for',term:pair(noun('carrier',{modifier:'controlled'}),part)}}));
+    } else {
+      clauses.push(attachmentApproach(f,route.contact,route.part));
+      clauses.push(action('be',{subject:noun('destination',{of:part}),object:landing}));
+    }
+    if(route.handoff) clauses.push(action('allow',{subject:noun('placement',{location:at(route.landing)}),object:noun('carrier',{modifier:'other'}),
+      purpose:action('test',{object:noun('pickup',{of:part})}),tense:'may'}));
     if(f.route) clauses.push(action('require',{subject:noun('leg',{modifier:'current'}),object:count('move',f.route.remaining,undefined,'remaining')}));
-    if(route.count>1&&f.index===0)clauses.push(action('minimize',{subject:noun('route',{modifier:'selected'}),object:noun('count',{of:noun('movement',{plural:true})}),
-      destination:{preposition:'among',term:count('route',route.count,undefined,'compared')}}));
+    if(route.count>1&&f.index===0) {
+      clauses.push(action('require',{subject:noun('route',{modifier:'selected'}),object:count('command',route.moves),
+        destination:{preposition:'for',term:noun('movement',{article:undefined})}}));
+      clauses.push(action('minimize',{subject:noun('route',{modifier:'selected'}),object:noun('count',{of:noun('command',{plural:true})}),
+        destination:{preposition:'among',term:count('route',route.count,undefined,'compared')}}));
+    }
   }else if(f.wait){
     const wait=f.wait;criterion=wait.moves?'delivery.clear_receiver_access':'delivery.observe_other_transport';
     if(wait.constraint){
@@ -117,9 +161,12 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
       
       if(condition.limit!==undefined)clauses.push(compareTerms(count('turn',wait.stalled,undefined,'unchanged'),'is less than',count('turn',condition.limit,undefined,'allowed')));
     }
-    if(wait.reserved.length)clauses.push(action('move',{subject:noun('carrier',{modifier:'other',plural:wait.reserved.length>1?true:undefined}),
-      object:noun('piece',{modifier:'tracked',plural:wait.reserved.length>1?true:undefined,location:termList(...wait.reserved.map(item=>at(item.box)))}),tense:'past'}));
-    else clauses.push(action('stay',{subject:count('receiver',f.pending.length,undefined,'unfilled'),state:'empty'}));
+    for(const item of wait.reserved) {
+      const ref=item.sources.at(-1),proof=noun('observation',{modifier:'earlier',...(ref&&evidence.includes(ref)?{evidenceActionRef:ref}:{})});
+      clauses.push(item.sources.length>=2?action('show',{subject:proof,tense:'past',content:action('move',{
+        subject:noun('carrier',{modifier:'other'}),object:noun('piece',{modifier:'tracked'}),destination:{preposition:'to',term:at(item.box)},tense:'past'})})
+        :action('show',{subject:proof,object:target('piece',item.box),tense:'past'}));
+    }
     if(wait.room&&f.index===0){
       clauses.push(action('maximize',{subject:noun('landing',{modifier:'selected'}),object:noun('distance',{of:noun('receiver',{plural:true})}),
         destination:{preposition:'among',term:count('option',wait.room.alternatives.length+1,undefined,'eligible')}}));
@@ -127,7 +174,9 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
     }else if(wait.moves)clauses.push(action('allow',{subject:noun('square',{modifier:'free'}),object:noun('clearance',{of:noun('delivery')})}));
     if(f.prediction) clauses.push(action('move',{subject:noun('carrier',{modifier:'controlled',location:at(f.pose)}),
       destination:{preposition:'to',term:target('landing',f.prediction.pose)},purpose:action('allow',{object:noun('clearance',{of:noun('delivery',{of:noun('carrier',{modifier:'other'})})})})}));
-    clauses.push(action('remain',{subject:count('receiver',f.pending.length,undefined,'unfilled'),state:'empty'}));
+    const remaining=action('need',{subject:count('receiver',f.pending.length,undefined,'unfilled'),object:noun('piece',{modifier:'resting',plural:true,article:undefined}),
+      ...(f.index>0?{tense:'past' as const}:{})});
+    clauses.push(f.index>0?action('show',{subject:noun('observation',{modifier:'earlier'}),content:remaining,tense:'past'}):remaining);
     clauses.push(check(action('advance',{subject:noun('carrier',{modifier:'other'}),object:noun('delivery')})));
   }else if(f.intent==='attach'){
     criterion='delivery.measure_attachment';

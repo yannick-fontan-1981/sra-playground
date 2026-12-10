@@ -85,7 +85,7 @@ test('delivery decrements the entire selected route, separately from the current
 test('handoff preparation names its part and recipient, without claiming a delivery',()=>{
   const r=sample('WA30',553), c=deliveryChoiceRationale(r.facts,r.evidence);
   assert.match(text(c,r.palette),/Space tests the attachment/);
-  assert.match(text(c,r.palette),/row 4, column 12/);assert.match(text(c,r.palette),/by the other carrier/);
+  assert.match(text(c,r.palette),/row 4, column 12/);assert.match(text(c,r.palette),/may allow the other carrier to test the pickup/);
   assert.match(text(c,r.palette,'expected'),/on the next move/);
   assert.doesNotMatch(text(c,r.palette),/delivered|completed/);
 });
@@ -93,10 +93,10 @@ test('release checks a resting part at the landing and a stationary controlled c
   const r=sample('WA30',556), c=deliveryChoiceRationale(r.facts,r.evidence), check=text(c,r.palette,'expected');
   assert.match(check,/row 4, column 12/);assert.match(check,/resting appearance/);assert.match(check,/row 5, column 12 stays/);
 });
-test('waiting tracks actual reserved pieces and receiver changes without requiring every receiver now',()=>{
+test('waiting distinguishes earlier tracked positions from the next receiver return',()=>{
   const r=sample('WA30',613), c=deliveryChoiceRationale(r.facts,r.evidence);
   assert.match(text(c,r.palette),/5 unfilled receivers/);assert.match(text(c,r.palette),/row 8, column 8/);
-  assert.match(text(c,r.palette,'expected'),/occupancy .* changes/);
+  assert.match(text(c,r.palette,'expected'),/presence of the resting pieces changes/);
   assert.doesNotMatch(text(c,r.palette,'expected'),/occupy 5|all receivers/);
   r.facts.wait.reserved[0].box=[2,3];assert.match(text(deliveryChoiceRationale(r.facts,r.evidence),r.palette),/row 4, column 3/);
 });

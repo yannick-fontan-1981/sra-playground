@@ -24,7 +24,7 @@ test('the actual contact chain names the enclosed mark separately from the later
     if (sequence > 44) assert.match(result.check, /mark.*moves or a candidate support changes to the blue color/);
   }
   const route = compose(row(47));
-  assert.match(route.why, /support at pixel \(50, 10\).*matched.*check whether.*receives/i);
+  assert.match(route.why, /blue support at pixel \(50, 10\).*matched.*check whether.*receives/i);
   assert.doesNotMatch(route.why, /received/);
 });
 
@@ -35,8 +35,8 @@ test('the actual waiting and holding commands preserve distinct purposes and che
   assert.doesNotMatch(moving.why, /stays|timing/);
   assert.match(moving.check, /from pixel \(46, 42\) to pixel \(46, 38\)/);
   const hold = compose(row(70));
-  assert.match(hold.why, /occupies the support at pixel \(50, 10\)/);
-  assert.match(hold.check, /moving piece approaches the support at pixel \(50, 10\)/);
+  assert.match(hold.why, /occupies the blue support at pixel \(50, 10\)/);
+  assert.match(hold.check, /moving piece approaches the blue support at pixel \(50, 10\)/);
   assert.doesNotMatch(hold.check, /request changes/);
   assert.doesNotMatch(hold.why + hold.check, /received|arrived|completed/);
   const oldTiming = compose(row(70), { timing: { tick: 16, activation: 3, excluded: [{ tick: 5, site: [46, 34] }] } });

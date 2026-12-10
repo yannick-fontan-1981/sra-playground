@@ -54,7 +54,7 @@ test('reception uses a measured route or a nominal experiment according to the k
   const experiment=rendered(supportChoiceRationale(support,evidence));
   const route=rendered(supportChoiceRationale({...support,stage:'route',controls:{ACTION4:[4,0]},routeLength:2,routeEnd:[9,4],knownTarget:true},evidence));
   const frontier=rendered(supportChoiceRationale({...support,stage:'route',controls:{ACTION4:[4,0]},routeLength:1,routeEnd:[5,4],knownTarget:false},evidence));
-  assert.match(experiment.text,/lacks the measured displacement.*nominal direction.*minimizes/);
+  assert.match(experiment.text,/lacks the measured displacement.*nominal direction.*ranks first among the unmeasured directions of Right and Up to minimize/);
   assert.match(route.text,/measured displacements support.*2 moves.*reception requires/);
   assert.doesNotMatch(route.text,/nominal|minimizes/);
   assert.match(frontier.text,/reachable position.*minimizes the distance/);

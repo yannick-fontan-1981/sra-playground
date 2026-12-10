@@ -203,3 +203,18 @@ Source TICT/ZIPP : `f12a6fb95fee7a6fc53da59ca81f8b7ea83c6def`, run48479074026. L
 PORT/S5I5/SC25 sur `b525faabad37ac45a63c6fc51a8fb4ca7983f799`, run [48479717980](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479717980) : TypeScript et17tests réussis ; 116+252+153 =521actions,20niveaux. Traces, effets, préfixes et budgets identiques à F, zéro récupération. Archive16370232344 :41 704 901octets, SHA256 `d0d6c31518310c6c00a5bb83743de938a3f5e7fa7f66a61d9510082eb0c82aa8`, téléchargement vérifié. Les9documents de revue e331 et de correction sont sauvegardés sans réattribuer leurs notes à b525. Prochaine action exacte : achever la relecture native b525 des mêmes39/61/62actions et publier leurs notes bornées.
 
 CN04/HPDL/MIND sur1bdb9353 est en cours. FOGW nécessite un dernier correctif privé repéré dans la revue745 : nommer le choix parmi les directions non mesurées, le repère d’activation bleu et la couleur actuelle du porteur A70–72. WA30 nécessite les corrections de transfert et de Check décrites dans sa revue d6af. Ces deux sources seront gelées et rejouées depuisL1 avant qualification. GABA/HANO conservent leur reçu745 tant que leur code ne change pas.
+
+
+## Dernier gel privé FOGW / WA30 — corrections issues de la revue native
+
+Parent `db2b0387ce5dc8c0ed4dd4fd1deb01cb10885f61`. Les revues précédentes restent attachées à leur source : FOGW/GABA/HANO sur745d9eb4, WA30 surd6af9503. Leurs documents sont archivés avec les preuves.
+
+FOGW corrige la couleur **actuelle** du porteur après A69 : blanche à A70–72, même si la mémoire de reconnaissance garde sa couleur initiale cyan. Le test traverse le vrai record et préserve la commande. Le Why nomme aussi les directions encore non mesurées, le repère bleu du support et la direction de la distance mesurée. Trois fichiers,30tests locaux, passent. Aucun producteur GABA/HANO modifié.
+
+WA30 distingue le coût de la route de celui de la portion, le lieu partagé et la reprise à tester, l’espace nécessaire aux deux objets et la rotation sur place. Check conserve l’orientation après libération/contact et n’impose plus l’immobilité des autres pièces pendant l’attente. Les positions et comptes figés au début du préfixe sont décrits comme antérieurs, jamais comme des mesures actuelles. Les Why A612–613 restent à revoir séparément. Le caller, les commandes, les gardes, les faits et les preuves sont inchangés. Douze nouveaux tests et quatorze existants passent ; les15tests série07 adaptés et le contrôle TypeScript ciblé passent également.
+
+La demande jointe rejoue FOGW et WA30 depuis L1, aux budgets F et avec un travailleur. Prochaine action exacte : vérifier173+613 =786actions, lire les deltas des47actions FOGW et70actions WA30, puis figer les notes et les trois décisions de champ sur ce nouveau SHA. Les images sont demandées aux étapes de couleur, d’activation, de transfert et d’attente.
+
+## CN04 / HPDL / MIND : nouveau reçu réussi
+
+Source `1bdb93530c95b7e3d682f3fb0fdefb2969759214`, run [48479980776](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48479980776), artefact16370501522. Archive26 679 452octets ; SHA256 `0adc71de7fcee063b7ba2ecdb0f97367deda4f5ff288506804f0b7a4698c85bd`, téléchargement vérifié. TypeScript, tests ciblés et natif réussissent. CN04 retrouve240actions/6niveaux ; HPDL54/6 ; MIND93/6. Traces, effets, préfixes et budgets identiques à F pour les trois, zéro récupération. Le blocage JSON CN04 est résolu par le nouveau test et le parcours intégral. Les revues natives68/18/32actions sont en cours ; les notes ne sont pas attribuées à un SHA non relu.

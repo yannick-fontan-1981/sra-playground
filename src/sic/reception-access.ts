@@ -196,6 +196,11 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
     if (!local) return null;
     const step = chooseReceptionActivation(local, rows, remembered, keys, remaining);
     if (!step) return null;
+    // The retained ink identifies the initial carrier. Its visible corner
+    // color can change on a support; narration must use the current match.
+    const carriers = receptionServiceCarriers(rows, local.layout);
+    const currentCarrier = local.visible && carriers.length === 1 && equal(carriers[0]!.anchor, local.at)
+      ? carriers[0] : undefined;
     const ref = observation.observation_ref, parent = 'G_official_completion';
     const evidence: [string, ...string[]] = [ref, ...local.evidence.filter(item => item !== ref)];
     const input = { input: step.input, expected: step.to, evidence };
@@ -260,7 +265,8 @@ export function createSicReceptionAccess(family = receptionAccessId): NativeFami
       steps: [{ action: command, expected_after: step.to, resolutionExplanation: { ...explanation,
         choice: supportChoiceRationale({ kind: 'activation', command: step.input, from: local.visible ? local.at : null,
           target: step.target, to: step.to, stage: step.stage, controls: remembered.controls,
-          controlledInk: local.carrierInk, timing: { tick: local.tick, activation: local.activation, excluded },
+          ...(currentCarrier ? { controlledInk: currentCarrier.color } : {}),
+          timing: { tick: local.tick, activation: local.activation, excluded },
           activeColor: remembered.supportInk, inactiveColor: local.inactiveInk,
           ...(activationSource ? { activationEvidence: activationSource } : {}),
           ...(failure?.observationRef && comingBack ? { failure: { evidence: failure.observationRef, site: failure.site, turn: failure.tick } } : {}) },

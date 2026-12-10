@@ -17,7 +17,9 @@ export interface SupportChoiceFacts {
   timing?: { tick: number; activation: number; excluded: readonly { tick: number; site: Point; evidence?: string }[] };
 }
 export function supportChoiceRationale(f:SupportChoiceFacts,evidence:readonly string[]){
-  const clauses:Clause[]=[];let criterion:string;const support=noun('support',{location:px(f.target)});
+  const clauses:Clause[]=[];let criterion:string;const support=noun('support',{
+    ...(f.kind === 'activation' && (f.stage === 'route' || f.stage === 'hold') && f.activeColor !== undefined
+      ? { ink: f.activeColor } : {}), location:px(f.target)});
   const controlled = noun('piece', { modifier: 'controlled', ...(f.controlledInk !== undefined ? { ink: f.controlledInk } : {}),
     ...(f.from ? { location: px(f.from) } : {}) });
   const request = noun('request', { ...(f.requestMatch ? { location: px([f.requestMatch.request[0], f.requestMatch.request[1]]) } : { modifier: 'visible' as const }) });
@@ -73,14 +75,22 @@ export function supportChoiceRationale(f:SupportChoiceFacts,evidence:readonly st
     criterion=f.knownTarget?'support.follow_complete_measured_route':'support.closest_measured_frontier';
     clauses.push(action('support',{subject:noun('displacement',{modifier:'measured',plural:true}),object:noun('route',{modifier:f.knownTarget?'shortest':'measured',of:count('move',f.routeLength!)})}));
     clauses.push(action('require',{subject:noun('test',{of:noun('reception')}),object:noun('occupancy',{of:support})}));
-    if(!f.knownTarget)clauses.push(action('minimize',{subject:noun('position',{modifier:'reachable',...(f.routeEnd?{location:px(f.routeEnd)}:{})}),object:noun('distance',{of:support})}));
+    if(!f.knownTarget)clauses.push(action('minimize',{subject:noun('position',{modifier:'reachable',...(f.routeEnd?{location:px(f.routeEnd)}:{})}),
+      object:noun('distance'),destination:{preposition:'to',term:support}}));
     if (!f.knownTarget) clauses.push(action('enable', { subject: noun('arrival', { ...(f.routeEnd ? { location: px(f.routeEnd) } : {}) }),
       object: noun('measurement', { of: noun('access', { of: support }) }) }));
   }else{
     criterion=f.from?'support.nominal_direction_toward_receiver':'support.first_unmeasured_direction';
     clauses.push(action('lack',{subject:command(f.command),object:noun('displacement',{modifier:'measured'})}));
-    if(f.from)clauses.push(action('minimize',{subject:noun('direction',{modifier:'nominal',of:command(f.command)}),
-      object:noun('distance',{of:controlled}),destination:{preposition:'to',term:support}}));
+    if(f.from){
+      const minimize=action('minimize',{object:noun('distance',{of:controlled}),destination:{preposition:'to',term:support}});
+      if(f.alternatives?.length)clauses.push(action('rank',{
+        subject:noun('direction',{modifier:'nominal',of:command(f.command)}),state:'first',
+        destination:{preposition:'among',term:noun('direction',{modifier:'unmeasured',
+          ...(f.alternatives.length>1?{plural:true as const}:{}),of:termList(...f.alternatives.map(option=>command(option.command)))})},
+        purpose:minimize}));
+      else clauses.push({...minimize,subject:noun('direction',{modifier:'nominal',of:command(f.command)})});
+    }
     else clauses.push(action('rank',{subject:command(f.command),state:'first',destination:{preposition:'among',term:noun('direction',{modifier:'untried',plural:true})}}));
     clauses.push(check(action('identify',{subject:noun('return'),object:noun('piece',{modifier:'controlled'})})));
   }
