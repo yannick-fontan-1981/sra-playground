@@ -8,6 +8,10 @@ import { checkLotTwoProjection, withLotTwoCampaigns } from './import-reviews.mjs
 const read = name => JSON.parse(readFileSync(new URL(name, import.meta.url)));
 const initial = readFieldReviews(), second = withLotTwoReviews(initial), joint = withLotTwoCampaigns(initial);
 const registry = read('../../../../../src/sic/exact-field-reviews.json');
+// Keep the third campaign frozen. A later renewal must name both
+// the exact previous certificate and its installed successor.
+const renewed = new Map(read('../../campaign-4/admissions.json').renewals.map(([game,n,channel,old,current])=>
+  [[game,n,channel].join('/'),{old,current}]));
 const receipts = read('./returned.json');
 const example = 'SELE/82/result';
 
@@ -21,7 +25,9 @@ test('Both campaigns preserve every reviewed address and the other lots', () => 
     if (!joint.lotTwoSignatures.has(key)) assert.equal(joint.records.get(key), rows, key);
   for (const [key, token] of joint.lotTwoSignatures) {
     const [game, action, field] = key.split('/');
-    assert.equal(registry[game][field][Number(action) - 1], token, key);
+    const replacement=renewed.get(key);
+    if(replacement)assert.equal(replacement.old,token,key);
+    assert.equal(registry[game][field][Number(action) - 1],replacement?.current??token,key);
   }
   assert.equal(Object.keys(receipts).length, 1918);
   for (const [key, after] of Object.entries(receipts)) {

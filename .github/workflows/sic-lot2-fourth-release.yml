@@ -1,0 +1,117 @@
+name: SIC lot 2 · Campaign 4 registry and Playground
+on:
+  push:
+    branches: [codex/sic-clarity-lot-2]
+    paths:
+      - .github/workflows/sic-lot2-fourth-release.yml
+      - docs/diagnostics/sic-clarity-lot-2/campaign-4/admissions.json
+permissions:
+  contents: read
+  actions: read
+env:
+  C: docs/diagnostics/sic-clarity-lot-2/campaign-4
+  P: /tmp/receipts
+  OUT: /tmp/lot2-release
+  PLAYWRIGHT_MODULE: /tmp/pw/node_modules/playwright/index.mjs
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install the existing runtime and Chromium
+        run: |
+          mkdir -p "$OUT"
+          git rev-parse HEAD > "$OUT/source.sha"
+          npm ci > "$OUT/npm.log" 2>&1
+          npm install --prefix /tmp/pw playwright@1.56.1 > "$OUT/playwright.log" 2>&1
+          /tmp/pw/node_modules/.bin/playwright install chromium >> "$OUT/playwright.log" 2>&1 || { tail -20 "$OUT/playwright.log"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: frozen-source
+          ref: 59d8700bc3d945bf59907c57efd8cf6580f050d9
+          sparse-checkout: src
+      - name: Check retained archives including the continuity witnesses
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p "$P/v382"
+          mv frozen-source /tmp/c3
+          node "$C/plan.mjs" "$C/sources.json" --all > "$P/all.json"
+          python "$C/../campaign-2/acquire.py" "$P" "$P/all.json" --continuity
+      - name: Verify the exact registry, command stream and all public returns
+        id: registry
+        run: |
+          node --max-old-space-size=6500 "$C/compare.mjs" "$P" "$OUT" "$C/sources.json" "$C/admissions.json"
+          cmp src/sic/exact-field-reviews.json "$OUT/field-reviews.json"
+          node "$C/account.mjs" "$OUT"
+          git diff --exit-code --stat -- "$C/remaining.json" "$C/account.json" "$C/review-index.json"
+      - name: Check SIC continuity and the common counterexamples
+        if: ${{ !cancelled() }}
+        run: |
+          npm run test:sic-continuity -- "$P"/continuity/*.jsonl > "$OUT/continuity.log" 2>&1 || { tail -c 850 "$OUT/continuity.log"; exit 1; }
+          tail -c 520 "$OUT/continuity.log"
+          node --test --test-concurrency=1 "$C"/common-integration/*.test.mjs "$C"/../campaign-3/common-integration/*.test.mjs tests/sic-clarity-transitions.test.ts tests/sic-clarity-interactions.test.ts tests/sic-choice-spatial-rationales.test.ts tests/sic-choice-recalled-rationales.test.ts tests/sic-carry-contact-return.test.ts tests/sic-choice-contact-step-check.test.ts tests/sic-choice-field-carry-step.test.ts tests/sic-choice-prepared-physical-step.test.ts tests/sic-measured-positions.test.ts tests/sic-prepared-physical-return.test.ts tests/sic-scoring-contact.test.ts tests/sic-priority-returns.test.mjs tests/sic-linked-clarity.test.ts tests/sic-compartment-growth-clarity.test.ts tests/sic-shared-relation-clarity.test.ts tests/sic-repeated-linear-clarity.test.ts tests/sic-reflection-clarity.test.ts tests/sic-gravity-clarity.test.ts tests/sic-labeled-rule-clarity.test.ts tests/sic-guarded-carry-clarity.test.ts tests/sic-sequential-carry-clarity.test.ts tests/sic-reception-clarity.test.ts tests/sic-occurrence-clarity.test.ts tests/sic-prefix-clarity.test.ts tests/sic-column-clarity.test.ts tests/sic-queued-clarity.test.ts tests/sic-display-coupling-clarity.test.ts tests/sic-visible-configuration-clarity.test.ts tests/sic-visible-configuration-coverage.test.ts tests/sic-choice-route-rationales.test.ts tests/sic-dnoi-field-candidate.test.ts tests/sic-coupled-clarity.test.ts tests/sic-observed-relay-clarity.test.ts tests/sic-replenishment-clarity.test.ts tests/sic-marker-placement-clarity.test.ts tests/sic-marker-layers.test.ts tests/sic-ordered-contact-clarity.test.ts tests/sic-support-selection-continuity.test.ts tests/sic-revealed-grid-clarity.test.ts tests/sic-navigate-revealed-grid.test.ts tests/sic-actor-composition-clarity-candidate.test.ts > "$OUT/controls.log" 2>&1 || { grep -A22 -E "✖|not ok" "$OUT/controls.log" | tail -160; exit 1; }
+          tail -8 "$OUT/controls.log"
+          node "$C/common-integration/check-framed-centres.mjs" "$P/fresh/CATR/native.jsonl.audit.jsonl.gz"
+          node "$C/common-integration/recheck-interactions.mjs" "$P/fresh" > "$OUT/measurements.log"
+      - name: Run a fresh Solve All on the built Playground
+        if: always() && steps.registry.outcome == 'success'
+        run: |
+          node scripts/prepare-python.mjs > "$OUT/prepare.log" 2>&1
+          npm run typecheck > "$OUT/types.log" 2>&1 || { tail -c 750 "$OUT/types.log"; exit 1; }
+          node_modules/.bin/vite build > "$OUT/build.log" 2>&1 || { tail -c 750 "$OUT/build.log"; exit 1; }
+          node "$C/../campaign-3/live.mjs" "$OUT/live"
+      - name: Check rendered explanations, colors, image pixels and evidence links
+        if: always() && steps.registry.outcome == 'success'
+        run: node --max-old-space-size=6000 "$C/playground.mjs" "$OUT" "$OUT/browser"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot2-c4-viewer-${{ github.sha }}
+          path: /tmp/lot2-release/
+          retention-days: 30
+
+  contact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Read PR 320's retained SS01, SS05, CASC and SC25 journals
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p "$OUT"
+          gh api "repos/{owner}/{repo}/actions/artifacts/16452227975/zip" > /tmp/contact.zip
+          echo "5ea024a20925d4d532ceed8b5fbb1a103e018be16a8c433f34929336eece0498  /tmp/contact.zip" | sha256sum -c -
+          unzip -q /tmp/contact.zip -d /tmp/combined
+          test -s /tmp/combined/report.json
+      - name: Recompute the lot 3 fields and verify the combined registry in Chromium
+        run: |
+          npm ci > "$OUT/npm.log" 2>&1
+          node scripts/prepare-python.mjs > "$OUT/prepare.log" 2>&1
+          node docs/diagnostics/sic-clarity-lot-3/verify-17-integration.mjs /tmp/combined
+          npm install --prefix /tmp/pw playwright@1.56.1 > "$OUT/playwright.log" 2>&1
+          /tmp/pw/node_modules/.bin/playwright install chromium >> "$OUT/playwright.log" 2>&1
+          node scripts/verify-sic-joint-viewer.mjs /tmp/combined/projection "$OUT/viewer" --physical
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lot2-merged-contacts-${{ github.sha }}
+          path: /tmp/lot2-release/
+          retention-days: 30

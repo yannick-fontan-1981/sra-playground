@@ -1,0 +1,1205 @@
+{
+  "registrySha256": "b5fcb64b8ecbd7cc147fed6cecdf683b5965d3dff3334a359cf36ff439ccc239",
+  "fields": [
+    "reason",
+    "expectation",
+    "result"
+  ],
+  "totals": {
+    "levels": 143,
+    "actions": 3888,
+    "newWhite": 1428,
+    "reworded": 243,
+    "rebound": 1269,
+    "before": {
+      "white": [
+        2661,
+        3489,
+        2271
+      ],
+      "orange": [
+        1227,
+        399,
+        1617
+      ],
+      "count": [
+        251,
+        373,
+        1744,
+        1520
+      ],
+      "totalWhite": 8421,
+      "totalOrange": 3243,
+      "coverage": 72.1965,
+      "mean": 4.0591
+    },
+    "after": {
+      "white": [
+        3333,
+        3683,
+        2833
+      ],
+      "orange": [
+        555,
+        205,
+        1055
+      ],
+      "count": [
+        108,
+        164,
+        1163,
+        2453
+      ],
+      "totalWhite": 9849,
+      "totalOrange": 1815,
+      "coverage": 84.4393,
+      "mean": 4.2318
+    }
+  },
+  "reports": [
+    {
+      "game": "BP35",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "221f0ab64efb9a54c86451417613c94e9be740e2f4479f25848ddd9811b2d9fb",
+      "fields": {
+        "reason": {
+          "before": 162,
+          "after": 337
+        },
+        "expectation": {
+          "before": 336,
+          "after": 336
+        },
+        "result": {
+          "before": 274,
+          "after": 274
+        }
+      },
+      "rebound": 349,
+      "reworded": 2,
+      "wallMs": 229259,
+      "times": [
+        [
+          5595,
+          15000
+        ],
+        [
+          18285,
+          46000
+        ],
+        [
+          13829,
+          28000
+        ],
+        [
+          6592,
+          15000
+        ],
+        [
+          13635,
+          25000
+        ],
+        [
+          17825,
+          24000
+        ],
+        [
+          46448,
+          61000
+        ],
+        [
+          30219,
+          48000
+        ],
+        [
+          73406,
+          93000
+        ]
+      ],
+      "prefixAndBudgetDigest": "d949ec3ff57708d3d7674e033be4286ad08b4f440b2b589d7774b760342ab08e",
+      "commandsAndPublicBoards": "3a6346bd130378900bf19e90e2a8f9a3b7b5640ef004951fbbe1647eef69046d"
+    },
+    {
+      "game": "SEQN",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "e276af31fc768d97e037c4c617f0d9fb92f95b72b9d89cf815bc890239e31bae",
+      "fields": {
+        "reason": {
+          "before": 46,
+          "after": 46
+        },
+        "expectation": {
+          "before": 46,
+          "after": 46
+        },
+        "result": {
+          "before": 46,
+          "after": 46
+        }
+      },
+      "rebound": 0,
+      "reworded": 42,
+      "wallMs": 12157,
+      "times": [
+        [
+          1459,
+          90000
+        ],
+        [
+          1380,
+          90000
+        ],
+        [
+          1498,
+          90000
+        ],
+        [
+          1961,
+          90000
+        ],
+        [
+          2559,
+          90000
+        ],
+        [
+          2153,
+          90000
+        ]
+      ],
+      "prefixAndBudgetDigest": "608d9b828d9adb78a149ae2f156de6547619fdf5389a89e96b407b2c199431a5",
+      "commandsAndPublicBoards": "c08761e23341b46e50bbc19b1df26cbd1893110d91946c986f3fd70ddb1c7ab6"
+    },
+    {
+      "game": "MEMO",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "e276af31fc768d97e037c4c617f0d9fb92f95b72b9d89cf815bc890239e31bae",
+      "fields": {
+        "reason": {
+          "before": 60,
+          "after": 60
+        },
+        "expectation": {
+          "before": 60,
+          "after": 60
+        },
+        "result": {
+          "before": 60,
+          "after": 60
+        }
+      },
+      "rebound": 0,
+      "reworded": 52,
+      "wallMs": 17189,
+      "times": [
+        [
+          2573,
+          12000
+        ],
+        [
+          2013,
+          11000
+        ],
+        [
+          2417,
+          12000
+        ],
+        [
+          2754,
+          13000
+        ],
+        [
+          3103,
+          13000
+        ],
+        [
+          3067,
+          12000
+        ]
+      ],
+      "prefixAndBudgetDigest": "cb2d8654c4c3a57b8c0cb959e49627ffb3d538cb6a01c8e3aa66b2d8a0896208",
+      "commandsAndPublicBoards": "1b6a6faeb0d9bd9bd203bef04b90b997560cfc2f805c15488c52cb5ce1a3d9f1"
+    },
+    {
+      "game": "SS07",
+      "source": "bfd8373355acf35ddb00ad0db7a2c67112d58462",
+      "continuous": "2b0c158637ad4cbaea4417c794cca2618257492fdd12dcc4f15506c949563906",
+      "fields": {
+        "reason": {
+          "before": 92,
+          "after": 283
+        },
+        "expectation": {
+          "before": 462,
+          "after": 486
+        },
+        "result": {
+          "before": 327,
+          "after": 448
+        }
+      },
+      "rebound": 867,
+      "reworded": 0,
+      "wallMs": 169071,
+      "times": [
+        [
+          11194,
+          120000
+        ],
+        [
+          11217,
+          120000
+        ],
+        [
+          6804,
+          59000
+        ],
+        [
+          17619,
+          191000
+        ],
+        [
+          29423,
+          156000
+        ],
+        [
+          13192,
+          104000
+        ],
+        [
+          24825,
+          179000
+        ],
+        [
+          44816,
+          276000
+        ]
+      ],
+      "prefixAndBudgetDigest": "f009dac9b47bfd6e495f25cfb6f0c6a2b32622fc85ab9f52bbc757f50489a353",
+      "commandsAndPublicBoards": "fd9fbd9628e4d9c7492400d4a30fcc770ac2a77ba57498bf114431570d454ece"
+    },
+    {
+      "game": "RE86",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "21d786c6972114d5f190b58e42fbe650f480801538312ea0775680763bef9f1b",
+      "fields": {
+        "reason": {
+          "before": 561,
+          "after": 561
+        },
+        "expectation": {
+          "before": 561,
+          "after": 561
+        },
+        "result": {
+          "before": 147,
+          "after": 258
+        }
+      },
+      "rebound": 0,
+      "reworded": 0,
+      "wallMs": 139887,
+      "times": [
+        [
+          4440,
+          14000
+        ],
+        [
+          6105,
+          16000
+        ],
+        [
+          8368,
+          20000
+        ],
+        [
+          18137,
+          42000
+        ],
+        [
+          35445,
+          81000
+        ],
+        [
+          7328,
+          16000
+        ],
+        [
+          21351,
+          29000
+        ],
+        [
+          32465,
+          48000
+        ]
+      ],
+      "prefixAndBudgetDigest": "c05996b07fc9d0b793f90bab941cc780de450f853451f4a1f0f38d2b4afabcd6",
+      "commandsAndPublicBoards": "89b4736bc13cd47e49dfe38db26e46907a7424417859c74a0754ea5ed61d070a"
+    },
+    {
+      "game": "COLM",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "791073c80234d176cb732e6b3e4853944c3634585f0d096a0e01fd484eeda768",
+      "fields": {
+        "reason": {
+          "before": 67,
+          "after": 94
+        },
+        "expectation": {
+          "before": 96,
+          "after": 96
+        },
+        "result": {
+          "before": 35,
+          "after": 35
+        }
+      },
+      "rebound": 0,
+      "reworded": 0,
+      "wallMs": 24863,
+      "times": [
+        [
+          4411,
+          20000
+        ],
+        [
+          3124,
+          24000
+        ],
+        [
+          4379,
+          43000
+        ],
+        [
+          4309,
+          19000
+        ],
+        [
+          1737,
+          43000
+        ],
+        [
+          3577,
+          13000
+        ]
+      ],
+      "prefixAndBudgetDigest": "a063fbc283b14d0c4dbb780d798d6f9523a2d0580da40a763b492fbced3e748f",
+      "commandsAndPublicBoards": "9d2dbcadf88d6b0a009db0564e04c86cba565769491f72616482dfc3633b4046"
+    },
+    {
+      "game": "R11L",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "e276af31fc768d97e037c4c617f0d9fb92f95b72b9d89cf815bc890239e31bae",
+      "fields": {
+        "reason": {
+          "before": 97,
+          "after": 97
+        },
+        "expectation": {
+          "before": 97,
+          "after": 97
+        },
+        "result": {
+          "before": 97,
+          "after": 97
+        }
+      },
+      "rebound": 0,
+      "reworded": 39,
+      "wallMs": 28890,
+      "times": [
+        [
+          1062,
+          8000
+        ],
+        [
+          2668,
+          12000
+        ],
+        [
+          5056,
+          18000
+        ],
+        [
+          4968,
+          17000
+        ],
+        [
+          5465,
+          18000
+        ],
+        [
+          7982,
+          18000
+        ]
+      ],
+      "prefixAndBudgetDigest": "7032ad97bfaab0df2b481a044d264759bdacc80b55951b7aa1ead3e02d9dd157",
+      "commandsAndPublicBoards": "2521ea5f8630feb4da70a2f86c9ce7a177e9ff0d2bdf193d196ce5ab47e0e74c"
+    },
+    {
+      "game": "LOGI",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "e276af31fc768d97e037c4c617f0d9fb92f95b72b9d89cf815bc890239e31bae",
+      "fields": {
+        "reason": {
+          "before": 30,
+          "after": 30
+        },
+        "expectation": {
+          "before": 30,
+          "after": 30
+        },
+        "result": {
+          "before": 30,
+          "after": 30
+        }
+      },
+      "rebound": 0,
+      "reworded": 19,
+      "wallMs": 16144,
+      "times": [
+        [
+          1225,
+          90000
+        ],
+        [
+          464,
+          90000
+        ],
+        [
+          899,
+          90000
+        ],
+        [
+          2906,
+          90000
+        ],
+        [
+          1852,
+          90000
+        ],
+        [
+          7737,
+          90000
+        ]
+      ],
+      "prefixAndBudgetDigest": "b064f78185e306a3aba77106b2b2952f326cf294cf093e86669fe930b8cc0823",
+      "commandsAndPublicBoards": "1654a10845402dbc4d03e90169e9216422ebf2a9ea76257c4a58daaebb54df49"
+    },
+    {
+      "game": "SELE",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "e276af31fc768d97e037c4c617f0d9fb92f95b72b9d89cf815bc890239e31bae",
+      "fields": {
+        "reason": {
+          "before": 88,
+          "after": 117
+        },
+        "expectation": {
+          "before": 93,
+          "after": 107
+        },
+        "result": {
+          "before": 111,
+          "after": 111
+        }
+      },
+      "rebound": 12,
+      "reworded": 5,
+      "wallMs": 49228,
+      "times": [
+        [
+          15868,
+          90000
+        ],
+        [
+          3222,
+          90000
+        ],
+        [
+          8051,
+          90000
+        ],
+        [
+          4579,
+          90000
+        ],
+        [
+          5949,
+          90000
+        ],
+        [
+          9112,
+          90000
+        ]
+      ],
+      "prefixAndBudgetDigest": "df51108fd50fa29c4f84accc22eda2600d8ad0bc69528d2f95a9463aa7aa8b63",
+      "commandsAndPublicBoards": "4ca53020f952af2de29808973074e18b46c3cd9fdd3c6a74816901fb1f42efc6"
+    },
+    {
+      "game": "CWSE",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "bc548810b574e7284af3900f322777728b7fa7cfefeee66bb3b0581d2c3e54d1",
+      "fields": {
+        "reason": {
+          "before": 180,
+          "after": 180
+        },
+        "expectation": {
+          "before": 193,
+          "after": 193
+        },
+        "result": {
+          "before": 176,
+          "after": 181
+        }
+      },
+      "rebound": 0,
+      "reworded": 0,
+      "wallMs": 113159,
+      "times": [
+        [
+          1760,
+          90000
+        ],
+        [
+          1694,
+          90000
+        ],
+        [
+          15870,
+          90000
+        ],
+        [
+          13631,
+          90000
+        ],
+        [
+          20632,
+          90000
+        ],
+        [
+          56236,
+          90000
+        ]
+      ],
+      "prefixAndBudgetDigest": "3dceaebf70c0b6cb3f7d75a2044f538d0587d5e768391f6b8350dc7dbab79da6",
+      "commandsAndPublicBoards": "a247333c88ac6bdb1796c95d7d703320418ed00424128ae6425d9fac9d19c57d"
+    },
+    {
+      "game": "M0R0",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "94b7ef2d621b71e3f8a32230ed72bf3fa01a456e3e666aafcd219244f71af35c",
+      "fields": {
+        "reason": {
+          "before": 16,
+          "after": 115
+        },
+        "expectation": {
+          "before": 52,
+          "after": 202
+        },
+        "result": {
+          "before": 103,
+          "after": 103
+        }
+      },
+      "rebound": 35,
+      "reworded": 0,
+      "wallMs": 66575,
+      "times": [
+        [
+          2648,
+          11000
+        ],
+        [
+          7412,
+          18000
+        ],
+        [
+          17211,
+          30000
+        ],
+        [
+          4407,
+          12000
+        ],
+        [
+          11510,
+          24000
+        ],
+        [
+          17866,
+          25000
+        ]
+      ],
+      "prefixAndBudgetDigest": "73e9027e230c22493f4c4d71a45d99a20eb9a433be8f9243d7d0cb2ce8aa86cf",
+      "commandsAndPublicBoards": "4367a0c474e599fc715ba4042cdf0b265eb17225b6d9adb6c291edb1d08589ec"
+    },
+    {
+      "game": "COMB",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "e276af31fc768d97e037c4c617f0d9fb92f95b72b9d89cf815bc890239e31bae",
+      "fields": {
+        "reason": {
+          "before": 86,
+          "after": 90
+        },
+        "expectation": {
+          "before": 86,
+          "after": 89
+        },
+        "result": {
+          "before": 82,
+          "after": 87
+        }
+      },
+      "rebound": 2,
+      "reworded": 4,
+      "wallMs": 23341,
+      "times": [
+        [
+          2844,
+          13000
+        ],
+        [
+          1162,
+          8000
+        ],
+        [
+          1925,
+          9000
+        ],
+        [
+          3211,
+          11000
+        ],
+        [
+          5294,
+          14000
+        ],
+        [
+          7277,
+          15000
+        ]
+      ],
+      "prefixAndBudgetDigest": "06405d8bba5446734488a7887f7aef1899013b0cab01d93758c210674ab1ca96",
+      "commandsAndPublicBoards": "68f126987df1efa6d3f303fb33a28f297278a0144003def42c85c9006a0f8ec9"
+    },
+    {
+      "game": "RECR",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "e276af31fc768d97e037c4c617f0d9fb92f95b72b9d89cf815bc890239e31bae",
+      "fields": {
+        "reason": {
+          "before": 107,
+          "after": 117
+        },
+        "expectation": {
+          "before": 121,
+          "after": 121
+        },
+        "result": {
+          "before": 99,
+          "after": 99
+        }
+      },
+      "rebound": 0,
+      "reworded": 69,
+      "wallMs": 117774,
+      "times": [
+        [
+          2240,
+          90000
+        ],
+        [
+          38003,
+          90000
+        ],
+        [
+          24790,
+          90000
+        ],
+        [
+          7010,
+          90000
+        ],
+        [
+          9755,
+          90000
+        ],
+        [
+          33600,
+          90000
+        ]
+      ],
+      "prefixAndBudgetDigest": "082e98ade189dc99d759c72ad6b9320e9e1c4f33dd48fbbfc9b1b90365975722",
+      "commandsAndPublicBoards": "c91132bd078dfe4fd3063d03ff550badab0c7e7b59e9c483f25bc52fa9d864a2"
+    },
+    {
+      "game": "CGWL",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "b40e32104c9d501d51abf4637e9e06e2066b5ce445258af62050a6c3aa143df4",
+      "fields": {
+        "reason": {
+          "before": 107,
+          "after": 107
+        },
+        "expectation": {
+          "before": 149,
+          "after": 149
+        },
+        "result": {
+          "before": 38,
+          "after": 75
+        }
+      },
+      "rebound": 0,
+      "reworded": 0,
+      "wallMs": 63763,
+      "times": [
+        [
+          3631,
+          12000
+        ],
+        [
+          4355,
+          12000
+        ],
+        [
+          4896,
+          12000
+        ],
+        [
+          6659,
+          14000
+        ],
+        [
+          20991,
+          45000
+        ],
+        [
+          20456,
+          30000
+        ]
+      ],
+      "prefixAndBudgetDigest": "96575031e024f00ed60f9ad3d714bbd5dc670316549b22b1d324f5636c1f3cb2",
+      "commandsAndPublicBoards": "a0fccdce6e45c162967f7303a695844cbf7db51ae3a96ccbc08e86ec1c644422"
+    },
+    {
+      "game": "DNOI",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "946e148e8161a5add91f059d0134f41a038bbcf7c4d7afa1855b3771a2f81fd2",
+      "fields": {
+        "reason": {
+          "before": 57,
+          "after": 59
+        },
+        "expectation": {
+          "before": 59,
+          "after": 59
+        },
+        "result": {
+          "before": 59,
+          "after": 59
+        }
+      },
+      "rebound": 4,
+      "reworded": 0,
+      "wallMs": 20772,
+      "times": [
+        [
+          1248,
+          90000
+        ],
+        [
+          1238,
+          90000
+        ],
+        [
+          2388,
+          90000
+        ],
+        [
+          3782,
+          90000
+        ],
+        [
+          6175,
+          90000
+        ],
+        [
+          4145,
+          90000
+        ]
+      ],
+      "prefixAndBudgetDigest": "5bf2e08f698ef6d029d52612c60cc13f3d907f02c6cb13af5e8b60e5db89efba",
+      "commandsAndPublicBoards": "131028228c61042112fdc5a91b2c5e380b8c8550b1d637c91dd63e8dbd688157"
+    },
+    {
+      "game": "SK48",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "63b406294c4e751314ff2c5064f0b21c59d872ea242605a5f1a8d7af77b0167e",
+      "fields": {
+        "reason": {
+          "before": 332,
+          "after": 332
+        },
+        "expectation": {
+          "before": 338,
+          "after": 338
+        },
+        "result": {
+          "before": 162,
+          "after": 242
+        }
+      },
+      "rebound": 0,
+      "reworded": 0,
+      "wallMs": 97855,
+      "times": [
+        [
+          5180,
+          15000
+        ],
+        [
+          6629,
+          15000
+        ],
+        [
+          6146,
+          15000
+        ],
+        [
+          6037,
+          15000
+        ],
+        [
+          8494,
+          19000
+        ],
+        [
+          17003,
+          34000
+        ],
+        [
+          24268,
+          43000
+        ],
+        [
+          12437,
+          17000
+        ]
+      ],
+      "prefixAndBudgetDigest": "293f1b4afa6a263c3eae8a52e4589e15be03f14cf224371be78d98f2f651f593",
+      "commandsAndPublicBoards": "bb0637794f26a6f19265f373a1506437369b6e8a6740469b43ad141d56bb87da"
+    },
+    {
+      "game": "SNAR",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "13c670b43a2912e2803e08d16547334474c76df03c359fccf46d6ed760351d66",
+      "fields": {
+        "reason": {
+          "before": 163,
+          "after": 163
+        },
+        "expectation": {
+          "before": 163,
+          "after": 163
+        },
+        "result": {
+          "before": 147,
+          "after": 163
+        }
+      },
+      "rebound": 0,
+      "reworded": 0,
+      "wallMs": 68066,
+      "times": [
+        [
+          5185,
+          16000
+        ],
+        [
+          6557,
+          24000
+        ],
+        [
+          7614,
+          15000
+        ],
+        [
+          14376,
+          24000
+        ],
+        [
+          17487,
+          28000
+        ],
+        [
+          12916,
+          17000
+        ]
+      ],
+      "prefixAndBudgetDigest": "6939994ac185dd0bf6c5c16aaf02b6343aefc7e8b4f5b13bff5f22c8a967d9c5",
+      "commandsAndPublicBoards": "ea76b1b390c9fa498f280cf10e4db10ab3ca3f42abb4fd04a5e5b60a908f9c3e"
+    },
+    {
+      "game": "UPST",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "e276af31fc768d97e037c4c617f0d9fb92f95b72b9d89cf815bc890239e31bae",
+      "fields": {
+        "reason": {
+          "before": 53,
+          "after": 72
+        },
+        "expectation": {
+          "before": 62,
+          "after": 65
+        },
+        "result": {
+          "before": 57,
+          "after": 58
+        }
+      },
+      "rebound": 0,
+      "reworded": 9,
+      "wallMs": 40332,
+      "times": [
+        [
+          8653,
+          38000
+        ],
+        [
+          2450,
+          11000
+        ],
+        [
+          5819,
+          21000
+        ],
+        [
+          3771,
+          14000
+        ],
+        [
+          7770,
+          24000
+        ],
+        [
+          9733,
+          19000
+        ]
+      ],
+      "prefixAndBudgetDigest": "9271075afa037613d1f5cf1e87a17aa44419f6db04761cb6088198c6b8648427",
+      "commandsAndPublicBoards": "4c509ceaf0bf91c7d4b388dcb211b5f8c9b121faa9f24f01f1aaf4252b7a39d7"
+    },
+    {
+      "game": "AR25",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "76289a064a46a21be0b80cc56e08002d14e12a72d2148fbc50f3001c7f49b4a4",
+      "fields": {
+        "reason": {
+          "before": 255,
+          "after": 255
+        },
+        "expectation": {
+          "before": 255,
+          "after": 255
+        },
+        "result": {
+          "before": 131,
+          "after": 208
+        }
+      },
+      "rebound": 0,
+      "reworded": 0,
+      "wallMs": 57955,
+      "times": [
+        [
+          2388,
+          11000
+        ],
+        [
+          1234,
+          8000
+        ],
+        [
+          8719,
+          20000
+        ],
+        [
+          5273,
+          15000
+        ],
+        [
+          5473,
+          15000
+        ],
+        [
+          9322,
+          15000
+        ],
+        [
+          8367,
+          15000
+        ],
+        [
+          11187,
+          17000
+        ]
+      ],
+      "prefixAndBudgetDigest": "957e28818f59a980fbe9eb3ef3fa7a9a84d8d58573756f1f90a198b787726fd1",
+      "commandsAndPublicBoards": "50776b2018c16b56a3a423a9f3ddcec2d1348f8552677769d7b0047f707912d7"
+    },
+    {
+      "game": "CATL",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "e276af31fc768d97e037c4c617f0d9fb92f95b72b9d89cf815bc890239e31bae",
+      "fields": {
+        "reason": {
+          "before": 48,
+          "after": 48
+        },
+        "expectation": {
+          "before": 48,
+          "after": 48
+        },
+        "result": {
+          "before": 0,
+          "after": 48
+        }
+      },
+      "rebound": 0,
+      "reworded": 0,
+      "wallMs": 20078,
+      "times": [
+        [
+          3512,
+          12000
+        ],
+        [
+          2823,
+          10000
+        ],
+        [
+          2730,
+          11000
+        ],
+        [
+          3046,
+          11000
+        ],
+        [
+          2863,
+          11000
+        ],
+        [
+          3383,
+          10000
+        ]
+      ],
+      "prefixAndBudgetDigest": "26e1eba94967fb4b2d25c5402711adeb351c6f994899f976314c27d100fbb58a",
+      "commandsAndPublicBoards": "a1ac585e68335b3c631ecbb3f061e6761ef36930ee2f6c3400410b47029e1a88"
+    },
+    {
+      "game": "CATR",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "e276af31fc768d97e037c4c617f0d9fb92f95b72b9d89cf815bc890239e31bae",
+      "fields": {
+        "reason": {
+          "before": 47,
+          "after": 109
+        },
+        "expectation": {
+          "before": 116,
+          "after": 116
+        },
+        "result": {
+          "before": 46,
+          "after": 107
+        }
+      },
+      "rebound": 0,
+      "reworded": 0,
+      "wallMs": 59236,
+      "times": [
+        [
+          10362,
+          90000
+        ],
+        [
+          856,
+          90000
+        ],
+        [
+          1341,
+          90000
+        ],
+        [
+          1656,
+          90000
+        ],
+        [
+          39653,
+          90000
+        ],
+        [
+          3115,
+          90000
+        ]
+      ],
+      "prefixAndBudgetDigest": "1e5bff7e8e769c2fb2dfe23c9372c173edb93342d7a9a03c6a7465abb8e4a7fd",
+      "commandsAndPublicBoards": "c824bf76f9b2c472f8384da306e1028f3cf699b322d6d57a926a3e851263956f"
+    },
+    {
+      "game": "CONN",
+      "source": "bdb3c184bbfdb9cd1a26e931571075f5c1c4da31",
+      "continuous": "e276af31fc768d97e037c4c617f0d9fb92f95b72b9d89cf815bc890239e31bae",
+      "fields": {
+        "reason": {
+          "before": 7,
+          "after": 61
+        },
+        "expectation": {
+          "before": 66,
+          "after": 66
+        },
+        "result": {
+          "before": 44,
+          "after": 44
+        }
+      },
+      "rebound": 0,
+      "reworded": 2,
+      "wallMs": 25842,
+      "times": [
+        [
+          12215,
+          90000
+        ],
+        [
+          2176,
+          90000
+        ],
+        [
+          3058,
+          90000
+        ],
+        [
+          1154,
+          90000
+        ],
+        [
+          2766,
+          90000
+        ],
+        [
+          3076,
+          90000
+        ]
+      ],
+      "prefixAndBudgetDigest": "758e6919bc0fa3eee63cafd97e71fab69a5bc392331b53f4c85bc32e5ee55a67",
+      "commandsAndPublicBoards": "7209b264043d09f88c854535308f3f9d57c34c09ed6d29438f0a8a0ff1fcd61c"
+    }
+  ]
+}
