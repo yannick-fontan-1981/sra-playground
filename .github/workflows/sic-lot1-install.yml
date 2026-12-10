@@ -9,7 +9,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     permissions:
       actions: read
       contents: write
@@ -43,6 +43,7 @@ jobs:
       - name: Install each independent field from its exact sealed evidence
         run: |
           node scripts/install-sic-lot1-campaign.mjs "$RUNNER_TEMP/receipts"
+          for file in "$RUNNER_TEMP"/receipts/*/native/execution.json; do echo "EXECUTION $(jq -c . "$file")"; done
           npm ci > "$RUNNER_TEMP/browser/install.log" 2>&1
           node node_modules/typescript/bin/tsc --noEmit
           node --test tests/sic-lot1-viewer-admission.test.mjs tests/sic-clarity-lot-1-recovery.test.mjs > "$RUNNER_TEMP/browser/tests.log"

@@ -1,5 +1,9 @@
 # SIC — clarté du lot 1
 
+## 10 décembre · Campagne 2 · Deuxième installation
+
+Le gel correctif `a20d0eae` est en [rejeu séparé](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48637188301). La [revue des treize autres parcours](campaign-2/decisions-02.json) retient 2 019 blancs sous réserve du contrôle en navigateur. Les 191 tests et la comparaison des parcours du run 48634467602 sont réussis pour les six séries. Exemple de refus sur FUIT A174, la distance en anglais ne nomme plus la cible la plus proche. À A188 et A189 la prise et le transport sont étayés indépendamment. Sur G50T, seules les 29 marches qui conservent tous les détails de l’hérité sont ajoutées. La prochaine étape est la validation des quatre corrections et des tickets de continuité.
+
 ## 10 décembre · Campagne 2 · Vérification puis correction des refus
 
 Les [deux modes contrôlés dans Chromium](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48635180167) ont validé la première vague sur `826161c9`. Les catalogues et [résultats](campaign-2/series-01-results.json) sont poussés dans `aeea5b76`. 1 308 blancs, 92 triplets, 78 captures ciblées. Les six séries du [run 48634467602](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48634467602) sur `195f23c1` passent également. 191 tests par runner, 93 niveaux, 2 392 commandes.
