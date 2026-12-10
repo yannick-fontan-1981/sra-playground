@@ -1,5 +1,5 @@
 import { choiceRationale } from './choice-rationale.ts';
-import { action, check, count, input, noun, pair, relate, sentences, site, termList, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, count, input, noun, pair, relate, sentences, site, such, termList, type Clause, type Term } from './reasoning-english.ts';
 import type { PortChoiceFacts } from './choice-route-rationales.ts';
 import type { GeometryControl } from './port-geometry-control.ts';
 import { placedPorts, type PortModel, type PortPose } from '../logos-engine/v6-port-assembly.ts';
@@ -10,6 +10,7 @@ import type { NativePoint } from '../logos-engine/v6-native-types.ts';
 export interface PortPairingChoiceFacts extends PortChoiceFacts {
   point?: NativePoint;
   pieceCell?: NativePoint;
+  comparisonCells?: readonly NativePoint[];
   piecePixel?: NativePoint;
   grid?: { unit: number; phase: NativePoint };
   pairingSites?: readonly NativePoint[];
@@ -22,16 +23,32 @@ export interface PortPairingChoiceFacts extends PortChoiceFacts {
 
 export function portPairingLandmarks(model: PortModel, poses: readonly PortPose[], part: number | null,
   goal: readonly PortPose[] | null, measuredTurn?: number) {
-  if (part === null) return {};
-  const [material, ports] = placedPorts(model, part, poses[part]!);
-  // The bounding origin may be an empty cell (CN04 A39). Locate a real solid
-  // cell as well; coordinates of that cell and of the bounding origin differ.
-  const pieceCell = material.difference(ports).sorted()[0] ?? material.sorted()[0];
+  // Use the current step, not the target pose. A solid cell of this piece
+  // can also be another piece's port during an overlap (CN04 A93).
+  const views = poses.map((pose, index) => placedPorts(model, index, pose));
+  const uniqueSolid = (index: number) => {
+    const [material, ports] = views[index]!;
+    return material.difference(ports).sorted().find(point =>
+      !views.some(([other], j) => j !== index && other.has(point)));
+  };
+  if (part === null) {
+    // Before identifying the responsive piece, locate every candidate or
+    // omit the list. A partial list could bias the comparison.
+    const comparisonCells: NativePoint[] = [];
+    for (let index = 0; index < poses.length; index++) {
+      const at = uniqueSolid(index);
+      if (!at) return {};
+      comparisonCells.push(at);
+    }
+    return comparisonCells.length ? { comparisonCells } : {};
+  }
+  // A bounding origin may be empty (CN04 A39), so use a separate visual cue.
+  const pieceCell = uniqueSolid(part);
   const piecePixel: NativePoint | undefined = pieceCell && [
     model.phase[0] + pieceCell[0] * model.unit + Math.floor(model.unit / 2),
     model.phase[1] + pieceCell[1] * model.unit + Math.floor(model.unit / 2),
   ];
-  return { pieceCell, piecePixel, grid: { unit: model.unit, phase: model.phase }, ...(goal ? {
+  return { ...(pieceCell && piecePixel ? { pieceCell, piecePixel } : {}), grid: { unit: model.unit, phase: model.phase }, ...(goal ? {
     pairingSites: placedPorts(model, part, goal[part]!)[1].sorted(),
     requiresOtherMoves: goal.some((pose, index) => index !== part
       && pose.some((value, axis) => value !== poses[index]![axis])),
@@ -53,7 +70,10 @@ const otherPositions = () => action('keep', { subject: noun('piece', { modifier:
 const pieceTerm = (facts: PortPairingChoiceFacts): Term => noun('piece', {
   ...(facts.pieceCell ? { containing: noun('cell', { modifier: 'solid', location: grid(facts.pieceCell) }) } : {}),
 });
-const footprintOrigin = (piece: Term) => noun('origin', { of: noun('footprint', { of: piece }) });
+// In portView the two coordinates are independent minima after rotation.
+// Their intersection need not be a cell of the piece (e.g. the L in A39).
+const bounds = (piece: Term): Term => pair(noun('row', { modifier: 'top', of: piece }),
+  noun('column', { article: 'its', modifier: 'leftmost' }));
 const measuredReturn = (ref: string) => noun('return', { of: noun('action', { modifier: 'earlier', evidenceActionRef: ref }) });
 const rotation = (turn: number): Term => noun('turn', { article: 'a', modifier: turn === 2 ? 'half' : 'quarter' });
 const turnClause = (piece: Term, turn: number, control?: string): Clause => action('rotate', { subject: piece,
@@ -73,8 +93,8 @@ function pairingPlan(facts: PortPairingChoiceFacts, piece: Term): Clause | undef
   const conditional = facts.requiresOtherMoves ? relate('when', fit,
     action('reach', { subject: noun('piece', { modifier: 'other', plural: true }),
       object: noun('position', { modifier: 'planned', plural: true }) })) : fit;
-  return sentences(conditional, action('need', { subject: footprintOrigin(noun('piece', { article: 'this' })),
-    purpose: action('reach', { object: position(target) }) }));
+  return sentences(conditional, action('meet', { subject: bounds(noun('piece', { article: 'this' })),
+    tense: 'must', location: position(target) }));
 }
 
 function motionWitness(facts: PortPairingChoiceFacts): Clause | undefined {
@@ -99,9 +119,13 @@ export function portPairingChoiceRationale(facts: PortPairingChoiceFacts, eviden
     const order = relate('so', action('be', { subject: noun('testOrder', { of: noun('command', { modifier: 'unmeasured', plural: true }) }),
       object: terms(facts.unknown.map(ref => command(ref))) }),
     action('rank', { subject: command(facts.input), state: 'first' }));
-    const purpose = action(facts.active === null ? 'identify' : 'measure', {
-      subject: noun('test'), tense: 'can', object: facts.active === null ? noun('piece', { modifier: 'controlled' })
-        : noun('effect', { of: command(facts.input), location: facts.piecePixel ? site(facts.piecePixel[0] + 1, facts.piecePixel[1] + 1, 'pixel') : undefined }),
+    const purpose = facts.active === null ? action('identify', {
+      subject: such('SIC'), tense: 'must', object: noun('piece', { modifier: 'controlled' }),
+      destination: { preposition: 'among', term: count('piece', facts.poses.length) },
+      purpose: action('align', { object: noun('connection', { plural: true }) }),
+    }) : action('measure', {
+      subject: noun('test'), tense: 'can',
+      object: noun('effect', { of: command(facts.input), location: facts.piecePixel ? site(facts.piecePixel[0] + 1, facts.piecePixel[1] + 1, 'pixel') : undefined }),
       purpose: action('prepare', { object: noun('pairing', { of: noun('connection', { plural: true }) }) }) });
     // A restored old snapshot may retain a measurement without its witness.
     // Never replace the missing historical return by the current observation.
@@ -109,10 +133,14 @@ export function portPairingChoiceRationale(facts: PortPairingChoiceFacts, eviden
     const prior = motionWitness(facts);
     if (facts.lastMotion?.proofRef) cited.push(facts.lastMotion.proofRef);
     clause = prior ? sentences(prior, order, purpose) : sentences(order, purpose);
-    if (facts.active === null) expected = action('compare', {
-      object: pair(noun('position', { of: noun('piece', { article: 'each' }) }),
-        noun('orientation', { of: noun('piece', { article: 'each' }) })) });
-    else {
+    if (facts.active === null) {
+      const cells = facts.comparisonCells;
+      const compare = action('compare', {
+        object: pair(noun('position', { of: noun('piece', { article: 'each' }) }),
+          noun('orientation', { of: noun('piece', { article: 'each' }) })) });
+      expected = cells?.length && cells.length === facts.poses.length ? sentences(
+        action('identify', { object: noun('piece', { plural: true, location: terms(cells.map(grid)) }) }), compare) : compare;
+    } else {
       const direction = ({ ACTION1: 'upward', ACTION2: 'downward', ACTION3: 'leftward', ACTION4: 'rightward' } as const)[facts.input as 'ACTION1'];
       const movement = check(action('move', { subject: piece,
         ...(direction ? { destination: { preposition: 'in', term: noun('direction', { modifier: direction }) } } : {}) }));
@@ -168,7 +196,7 @@ export function portPairingChoiceRationale(facts: PortPairingChoiceFacts, eviden
       cited.push(facts.rotationProofRef);
       clause = sentences(plan, orientationNeeded, action('show', { subject: measuredReturn(facts.rotationProofRef), tense: 'past',
         content: turnClause(noun('piece', { modifier: 'selected' }), facts.measuredTurn, facts.input) }),
-      ...(facts.rotationStepsLeft ? [action('require', { subject: noun('orientation', { modifier: 'required' }),
+      ...(facts.rotationStepsLeft ? [action('require', { subject: noun('rotation', { of: noun('piece', { article: 'this' }) }),
         object: count('press', facts.rotationStepsLeft, undefined, 'remaining'), instrument: command(facts.input) })] : []),
       action('repeat', { object: command(facts.input), purpose: action('reach', { object: noun('orientation', { modifier: 'required' }) }) }));
       expected = check(both(turnClause(piece, facts.measuredTurn), otherPositions()));
@@ -188,8 +216,12 @@ export function portPairingChoiceRationale(facts: PortPairingChoiceFacts, eviden
       facts.movesLeft === 1 ? action('be', { subject: noun('move', { article: 'this' }), object: noun('move', { modifier: 'last', of: noun('route') }) })
         : action('be', { subject: noun('move', { article: 'this' }), destination: { preposition: 'among', term: count('move', facts.movesLeft, undefined, 'remaining') } }));
     clause = sentences(plan, route);
-    expected = check(both(action('move', { subject: footprintOrigin(piece), origin: position(current),
-      destination: { preposition: 'to', term: position(to) } }), otherPositions()), 'that');
+    expected = sentences(...(facts.pieceCell ? [action('find', { object: piece })] : []),
+      action('meet', { subject: facts.pieceCell
+        ? pair(noun('row', { modifier: 'top', article: 'its' }), noun('column', { modifier: 'leftmost', article: 'its' }))
+        : bounds(noun('piece', { modifier: 'selected' })), location: position(current) }),
+      check(both(action('move', { subject: noun('point', { article: 'this' }),
+        destination: { preposition: 'to', term: position(to) } }), otherPositions()), 'that'));
   } else return undefined;
   return choiceRationale(criterion, clause, { ...facts }, cited, { expected });
 }
