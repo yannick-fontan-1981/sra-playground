@@ -583,6 +583,10 @@ function timedPassageReturn(proposal: Proposal, first: NativeRows, second: Nativ
   } else if (phase === 'feed_route') {
     const count = (rows: NativeRows) => readInhabitants(layout, rows).filter(sprite => sprite.color === proposal.food).length;
     const prior = count(first), current = count(second);
+    if (readMeter(first,meter)===turns && readMeter(second,meter)===turns-1
+      && openGates(layout,second).includes(gate)===expectedOpen)
+      resolutionObservation={schema:'sic.feed-count.v1',beforeRef:before.observation_ref,afterRef:after.observation_ref,
+        point:gate.point, opened:expectedOpen, turns, prior, current, ink:proposal.food};
     unresolved = prior === current;
     extra = prior === current ? ` The visible resource count stayed at ${prior}. Feeding remains unconfirmed.`
       : ` The visible resource count changed from ${prior} to ${current}.`;
@@ -668,7 +672,10 @@ export function observeResolvedCompartment(proposal: Pick<Proposal, 'local' | 'g
   };
   const witness = observedCompletionFrame(frames, bounds, frame => encounter(frame) === 'meeting')
     ?? observedCompletionFrame(frames, bounds, frame => encounter(frame) === 'growth');
+  const observed=(kind:string,frame:number)=>({schema:'sic.meeting.v1',kind,frame,gate:choice.gate.point,
+    beforeRef:before.observation_ref,afterRef:after.observation_ref,grower,reference:reference.color});
   if (witness) return { events: [], resolutionCompletion: witness,
+    resolutionObservation:observed(encounter(frames[witness.frameIndex]!)!,witness.frameIndex),
     reviewEvidence: encounter(frames[witness.frameIndex]!) === 'meeting'
       ? 'The winning animation shows the two pieces in the same compartment after the passage opens.'
       : 'The winning animation shows a larger piece of the growth color and the earlier reference piece is no longer visible in the connected area.' };
@@ -683,8 +690,10 @@ export function observeResolvedCompartment(proposal: Pick<Proposal, 'local' | 'g
   });
   const passage = `The passage at column ${gx + 1}, row ${gy + 1}`;
   if (opening) return { events: [], resolutionCompletion: { ...opening, effectOnly: true as const },
+    resolutionObservation:observed('access',opening.frameIndex),
     reviewEvidence: `${passage} opens in the animation while both tracked pieces are still visible. Their final contact remains unverified.` };
-  return { events: [], reviewEvidence: 'The available images leave the predicted contact unverified.' };
+  return { events: [], resolutionObservation:observed('unverified',-1),
+    reviewEvidence: 'The available images leave the predicted contact unverified.' };
 }
 
 function completedKnownEncounter(model: Reusable, layout: CompartmentLayout, gate: Gate,

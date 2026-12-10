@@ -83,3 +83,31 @@ test('A step into an unknown cell can establish entry. Staying still does not es
   failed.receipt.nativeCheck.observationFacts.current.position=5;
   assert.equal(render(failed),undefined);
 });
+
+test('Measure newly revealed terrain on a center-sampled grid independently of route uncertainty',()=>{
+  const grid={box:[0,0,11,8],pitch:3,size:12,columns:4,goal:3,actor:2,enemy:8,tint:4,base:0,charges:[[1,9]]};
+  const before=blank(12,10),after=blank(12,10);
+  before[4][1]=after[4][1]=2;
+  before[9][1]=8;
+  for(const x of [3,6])after[3][x]=after[3][x+1]=after[4][x+1]=4;
+  const prior={position:4,charges:1,obstacles:[],memory:{4:'free'}};
+  const current={...prior,charges:0,memory:{...prior.memory,5:'free',6:'free'}};
+  const facts={command:'ACTION5',kind:'pulse',from:[0,1],target:[1,1],entry:[1,1],exit:[3,0],charges:1,
+    reserveSites:[[1,9]],branch:'scan_before_unknown_step',unknown:1};
+  const probe=()=>{
+    const e=sample('sic_navigate_revealed_grid',5,'grid_detail.scan_before_unknown_step',facts,before,after,
+      'check_revealed_cells',true);
+    const c=e.receipt.nativeCheck;
+    c.observationFacts=gridRecord(grid,prior,current,5,e.choice.capturedAt.observationRef,c.observationRef);
+    return e;
+  };
+  assert.match(render(probe()),/Space revealed 2 new cells.*stayed.*row 2, column 1.*from 1 pulse to 0 pulses/);
+  current.memory[6]='wall';
+  assert.equal(render(probe()),undefined);
+  current.memory[6]='free';
+  after[7][1]=2;
+  assert.equal(render(probe()),undefined);
+  after[7][1]=0;
+  grid.actorPixels=[];
+  assert.equal(render(probe()),undefined);
+});

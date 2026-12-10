@@ -20,8 +20,9 @@ const change = (subject: Term, origin: Term, end: Term) => past('change',subject
 
 // Geometry and role colors come from the measured grid, never from a particular game.
 type Grid = { box: Box; pitch: number; size: number; columns: number; goal: number; actor: number; enemy: number;
-  actorPixels?: Point[]; charges: Point[]; mechanisms?: { doors: Record<number,number> } };
-type State = { position: number; charges: number; obstacles: number[]; closedDoors?: number[] };
+  actorPixels?: Point[]; tint?: number; base?: number; charges: Point[]; mechanisms?: { doors: Record<number,number> } };
+type State = { position: number; charges: number; obstacles: number[]; closedDoors?: number[];
+  memory?: Partial<Record<number,'wall'|'free'>> };
 function readGrid(g: Grid, frame: Rows) {
   const [l,t,r,b] = g.box, k=g.pitch;
   if (![l,t,r,b,g.size,g.goal,g.actor,g.enemy].every(Number.isSafeInteger) || !Number.isSafeInteger(k) || k<3 || !Number.isSafeInteger(g.columns) || g.columns<1
@@ -42,25 +43,35 @@ function readGrid(g: Grid, frame: Rows) {
 
 export function gridRecord(grid: Grid, previous: State, current: State, target: number,
   beforeObservationRef: string, afterObservationRef: string) {
-  if (!grid.actorPixels?.length) return;
-  const {box,pitch,size,columns,goal,actor,enemy,actorPixels,charges}=grid;
+  const {box,pitch,size,columns,goal,actor,enemy,tint,base,charges}=grid;
+  // Match the native reader. Single-obstacle grids without a sprite mask use the tile center.
+  const middle=Math.floor(pitch/2), centerOnly=grid.actorPixels===undefined;
+  if (centerOnly ? !Number.isInteger(tint)||!Number.isInteger(base)
+    ||previous.obstacles.length>1||current.obstacles.length>1 : !grid.actorPixels?.length) return;
+  const actorPixels:Point[]=grid.actorPixels??[[middle,middle]];
+  const revealed=previous.memory&&current.memory&&current.charges<previous.charges
+    &&tint!==undefined&&base!==undefined
+    ? {tint,base,cells:Object.keys(current.memory).map(Number).filter(i=>previous.memory![i]===undefined)
+      .map(i=>({index:i,terrain:current.memory![i]}))} : undefined;
   const take = ({position,charges,obstacles,closedDoors}: State)=>({position,charges,obstacles,closedDoors:closedDoors??[]});
   return { schema:'sic.grid-outcome.v1', beforeObservationRef, afterObservationRef, target,
     grid: {box,pitch,size,columns,goal,actor,enemy,actorPixels,charges,mechanisms:{doors:grid.mechanisms?.doors??{}}},
-    previous:take(previous), current:take(current) };
+    previous:take(previous), current:take(current),
+    ...(centerOnly?{centerOnly:true}:{}),...(revealed?.cells.length?{revealed}:{}) };
 }
 
 function gridOutcome(r: Receipt, choice: Decision, before: Rows, after: Rows, extended: boolean) {
   const check=r.nativeCheck!, f=check.observationFacts as ReturnType<typeof gridRecord>;
   const q=choice.facts as unknown as Walk;
-  if(f?.schema!=='sic.grid-outcome.v1'||f.beforeObservationRef!==choice.capturedAt.observationRef
+  if(f?.schema!=='sic.grid-outcome.v1'||!extended&&f.centerOnly||f.beforeObservationRef!==choice.capturedAt.observationRef
     ||f.afterObservationRef!==check.observationRef || choice.criterion!=='grid_detail.'+q.branch
     ||q.command!=='ACTION'+r.command || !same(q.target,q.entry) || !same(q.reserveSites,f.grid.charges)) return;
   const a=readGrid(f.grid,before), b=readGrid(f.grid,after), cols=f.grid.columns;
   const at=(i:number):Point=>[i%cols,Math.floor(i/cols)];
   if(!a||!b|| !same(a,f.previous)||!same(b,f.current)|| !same(at(a.position),q.from)
     || !same(at(f.target),q.target) || a.charges!==q.charges || !same(at(f.grid.goal),q.exit)
-    || Math.abs(q.from[0]-q.target[0])+Math.abs(q.from[1]-q.target[1])!==1) return;
+    || (Math.abs(q.from[0]-q.target[0])+Math.abs(q.from[1]-q.target[1])!==1
+      && !(extended&&q.kind==='pulse'&&a.position===f.target))) return;
   const opened=a.closedDoors.filter(i=>!b.closedDoors.includes(i));
   if (b.closedDoors.some(i=>!a.closedDoors.includes(i)) || opened.length>1) return;
   const piece=noun('piece',{modifier:'controlled'}), start=cell(q.from), end=cell(q.target);
@@ -86,6 +97,24 @@ function gridOutcome(r: Receipt, choice: Decision, before: Rows, after: Rows, ex
     if(check.reason==='grid_step_contradicted' && check.matched===false && !blocked && !occupied)
       return sentences(stayed,past('enter',piece,{object:noun('cell',{modifier:'targeted',location:end}),negative:true}),
         action('remain',{subject:noun('entry'),state:'unconfirmed'}));
+  }
+  if(extended && q.kind==='pulse' && f.revealed && r.command===5 && check.matched===true
+    && check.reason==='check_revealed_cells' && !opened.length && b.charges===a.charges-1) {
+    // Compare the new entries in the producer's terrain memory against the
+    // returned frame. Route uncertainty is not a count of newly visible cells.
+    const {cells,tint,base}=f.revealed, {pitch,box,size,enemy}=f.grid;
+    const terrain=(rows:Rows,i:number)=>{
+      const [x,y]=at(i), l=box[0]+pitch*x, t=box[1]+pitch*y;
+      const a=rows[t]?.[l], b=rows[t]?.[l+1], c=rows[t+1]?.[l+1];
+      if(a===enemy||a===base||a!==b)return;
+      if(a===tint&&a===c)return 'free';
+      if(a!==tint&&a!==c)return 'wall';
+    };
+    if(!cells.length||new Set(cells.map(x=>x.index)).size!==cells.length
+      ||!cells.every(({index:i,terrain:k})=>Number.isSafeInteger(i)&&i>=0&&i<size&&k!==undefined
+        &&terrain(after,i)===k&&terrain(before,i)!==k))return;
+    return sentences(past('reveal',input(r.command),{object:count('cell',cells.length,undefined,'new')}),
+      stayed,change(noun('reserve'),count('pulse',a.charges),count('pulse',b.charges)));
   }
   if(extended && q.kind==='pulse' && r.command===5 && check.matched===true && check.reason==='check_revealed_cells'
     && q.blocked && opened.length===1 && opened[0]===f.target && b.charges===a.charges-1){

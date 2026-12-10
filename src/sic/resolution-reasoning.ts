@@ -1,3 +1,6 @@
+import { routeObservation } from './route-observation.ts';
+import { observedDetailConfirmation } from './observed-detail-confirmations.ts';
+import { probeFinding } from './probe-findings.ts';
 import { observedRelayPose } from './observed-relay-pose.ts';
 import { transportPhysicalReturn } from './transport-physical-return.ts';
 import { indicatorFinding } from './indicator-finding.ts';
@@ -353,9 +356,11 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
   const inputFinding = inputReturn ? composeInputReturn(inputReturn) : undefined;
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
   const guard=receipt.nativeCheck ? {reason:receipt.nativeCheck.reason ?? null,matched:receipt.nativeCheck.matched ?? null} : undefined;
-  const measured = observedRelayPose(choice,guard,won) ?? observedReception(choice,guard,won)
+  const measured = observedDetailConfirmation(choice,guard,won) ?? observedRelayPose(choice,guard,won) ?? observedReception(choice,guard,won)
     ?? (boards && plan?.family === receipt.nativeCheck?.family ? transportPhysicalReturn(receipt,choice,won,boards) : undefined)
     ?? (boards && plan?.family === receipt.nativeCheck?.family ? displayPhysicalReturn(receipt,choice,won,boards) : undefined)
+    ?? (boards && !inputFinding && plan?.family === receipt.nativeCheck?.family ? probeFinding(receipt,choice,won,boards) : undefined)
+    ?? routeObservation(receipt,plan,won,boards)
     ?? measuredFinding(receipt, plan, won, boards)
     ?? (boards && plan?.family === receipt.nativeCheck?.family ? physicalResult(receipt, choice, won, boards) : undefined);
   const pattern = patternFinding(receipt, plan, won, boards) ?? indicatorFinding(receipt, plan, won, boards);

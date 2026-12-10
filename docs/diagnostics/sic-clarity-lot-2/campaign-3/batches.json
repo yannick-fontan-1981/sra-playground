@@ -1,52 +1,24 @@
 [
   {
-    "name": "fall",
+    "name": "inputs",
     "games": [
-      "BP35"
+      "SEQN",
+      "UPST",
+      "COMB",
+      "COLM"
     ]
   },
   {
-    "name": "indicators",
+    "name": "relays",
     "games": [
-      "LOGI",
-      "MEMO",
-      "R11L"
+      "RECR",
+      "SELE"
     ]
   },
   {
-    "name": "receivers",
+    "name": "grid",
     "games": [
-      "CWSE"
-    ]
-  },
-  {
-    "name": "motifs",
-    "games": [
-      "M0R0",
-      "DNOI",
-      "CATR"
-    ]
-  },
-  {
-    "name": "positions",
-    "games": [
-      "RE86",
-      "AR25",
       "SNAR"
-    ]
-  },
-  {
-    "name": "actors",
-    "games": [
-      "SS07"
-    ]
-  },
-  {
-    "name": "transport",
-    "games": [
-      "CGWL",
-      "SK48",
-      "CONN"
     ]
   }
 ]

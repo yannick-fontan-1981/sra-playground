@@ -1,3 +1,4 @@
+import { oppositeDirection } from './observed-command-frontier.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action, check, compareTerms, count, input, noun, pair, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
 import type { ObservedCommandChoice } from './observed-command-frontier.ts';
@@ -62,6 +63,35 @@ export function inputChoiceRationale(choice: ObservedCommandChoice, depth: numbe
       : action('rank', { subject: noun('testOrder'), object: probe, state: 'first' });
     criterion += nearer ? '.central_mark' : larger ? '.larger_shape' : '.input_order';
     rank = sentences(equal, tiebreak);
+  }
+  // The frontier defers the opposite of the last board-changing direction
+  // before comparing trial counts. That order explains why an unused command
+  // can still lose. Never infer a reversal from the name of the command.
+  const active = [choice.probe,...choice.nearestAlternatives.map(item=>item.action)];
+  if (!depth && !target?.shape && !peer?.shape && alternate && choice.otherInputs===3
+    && choice.witnessedReturns===0 && new Set(active).size===4 && active.every(key=>Object.hasOwn(oppositeDirection,key))
+    && ['encounter_order','fewer_returns'].includes(choice.criterion)) {
+    const previous=change && commandTerm(change.action);
+    const delayed=choice.nearestAlternatives.find(item=>item.deferred);
+    const opposite=delayed && commandTerm(delayed.action);
+    const extra:Clause[]=[];
+    if(previous && change && delayed && opposite && delayed.action===oppositeDirection[change.action] && evidence.includes(change.evidence))
+      extra.push(relate('so', action('change',{subject:previous,object:noun('board'),tense:'past'}),
+        action('defer',{subject:noun('search'),object:opposite,
+          destination:{preposition:'as',term:noun('direction',{modifier:'opposite'})}}),'comma'));
+    const compare=choice.criterion==='fewer_returns'
+      ? relate('but',action('have',{subject:alternate,object:count('test',choice.alternativeReturns,undefined,'recorded')}),
+        action('have',{subject:probe,object:noun('test',{article:'no',modifier:'recorded'})}),'comma')
+      : rank;
+    const purpose=check(action('move',{subject:probe,object:noun('shape',{article:'a',modifier:'visible'})}));
+    return choiceRationale(criterion,sentences(...extra,compare,purpose),
+      {comparison:choice,depth,target:target??null,peer:peer??null,previousChange:change??null},
+      [...evidence,...(choice.evidence??[]),...(change?[change.evidence]:[])],
+      {goal,expected:sentences(
+        action('compare',{object:pair(noun('position',{plural:true}),noun('appearance',{of:noun('shape',{modifier:'visible',plural:true})})),
+          destination:{preposition:'after',term:probe}}),
+        action('compare',{object:noun('animation'),destination:{preposition:'with',term:noun('board',{modifier:'settled'})}}),
+        check(action('change',{subject:noun('command',{plural:true,modifier:'available'})})))});
   }
   const expected = depth === 0 ? sentences(
     target?.shape && probe.kind === 'input' && probe.point
