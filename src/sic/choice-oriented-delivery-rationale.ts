@@ -2,7 +2,8 @@ import { choiceRationale } from './choice-rationale.ts';
 import type { DeliveryChoiceFacts as BaseFacts } from './choice-delivery-rationales.ts';
 import { action, check, compareTerms, count, input, noun, pair, sentences, site, termList, type Clause, type Term } from './reasoning-english.ts';
 type Cell=readonly [number,number];
-export type DeliveryChoiceFacts=BaseFacts & { currentPartInk?:number; partExpectation?:'projected'|'unchanged'; withdrawnContact?:Cell };
+export type DeliveryChoiceFacts=BaseFacts & { currentPartInk?:number; partExpectation?:'projected'|'unchanged'; withdrawnContact?:Cell;
+  transfer?:NonNullable<BaseFacts['transfer']> & { receivingContact?:Cell } };
 const at=(cell:Cell)=>site(cell[0]+1,cell[1]+1);
 const cmd=(value:string)=>input(Number(value.replace('ACTION','')));
 const target=(name:'piece'|'receiver'|'control'|'contact'|'landing'|'support'|'site'|'position',cell?:Cell):Term=>noun(name,{...(cell?{location:at(cell)}:{})});
@@ -84,7 +85,16 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
     clauses.push(compareTerms(count('turn',peer.turn,undefined,'waiting'),'is at most',count('turn',peer.limit,undefined,'allowed')));
   }else if(f.interceptApproach){
     criterion='delivery.prepare_carrier_contact';
-    clauses.push(action('require',{subject:noun('contact',{of:noun('carrier',{modifier:'other'}),...(f.goal?{location:at(f.goal)}:{})}),object:noun('alignment',{location:at(f.interceptApproach.stance)})}));
+    const stance=f.interceptApproach.stance;
+    const contactFace:Cell|undefined=f.goal?[f.goal[0]-stance[0],f.goal[1]-stance[1]]:undefined;
+    // The selected stance is adjacent to the contact. Describe the required
+    // facing there, not the carrier's current facing while it approaches.
+    if(contactFace&&Math.abs(contactFace[0])+Math.abs(contactFace[1])===1) {
+      clauses.push(action('have',{subject:noun('carrier',{modifier:'controlled'}),tense:'must',
+        object:noun('orientation',{modifier:direction(contactFace)}),location:at(stance),
+        purpose:action('prepare',{object:noun('contact',{modifier:'facing',
+          with:noun('carrier',{modifier:'other'}),location:at(f.goal!)})})}));
+    }else clauses.push(action('require',{subject:noun('contact',{of:noun('carrier',{modifier:'other'}),...(f.goal?{location:at(f.goal)}:{})}),object:noun('alignment',{location:at(stance)})}));
     if(f.interceptApproach.forecastTurns!==undefined)clauses.push(action('predict',{subject:noun('return',{modifier:'earlier',plural:true}),
       object:noun('arrival',{of:noun('carrier',{modifier:'other'}),...(f.goal?{location:at(f.goal)}:{})}),destination:{preposition:'after',term:count('turn',f.interceptApproach.forecastTurns)}}));
     if(turnsInPlace(f)&&f.goal&&same([f.pose[0]+f.prediction!.face[0],f.pose[1]+f.prediction!.face[1]],f.goal))
@@ -129,7 +139,11 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
       clauses.push(action('occupy',{subject:part,object:landing}));
       clauses.push(check(action('stay',{subject:part,location:at(route.landing),destination:{preposition:'after',term:noun('detachment')}})));
     }
-    else if(f.intent==='attach') clauses.push(action('test',{subject:chosen,object:noun('attachment',{of:part}),purpose:action('carry',{object:part,destination:{preposition:'to',term:landing}})}));
+    else if(f.intent==='attach') {
+      if(same([f.pose[0]+f.face[0],f.pose[1]+f.face[1]],route.part))
+        clauses.push(action('occupy',{subject:part,object:noun('contact',{modifier:'facing',of:controlled(f)})}));
+      clauses.push(action('test',{subject:chosen,object:noun('attachment',{of:part}),purpose:action('carry',{object:part,destination:{preposition:'to',term:landing}})}));
+    }
     else if(f.held) {
       clauses.push(action('carry',{subject:controlled(f),object:part,destination:{preposition:'to',term:landing},tense:'should'}));
       clauses.push(action('have',{subject:noun('route',{modifier:'selected'}),object:noun('space',{article:undefined}),
@@ -139,7 +153,10 @@ export function deliveryChoiceRationale(f:DeliveryChoiceFacts,evidence:readonly 
       clauses.push(action('be',{subject:noun('destination',{of:part}),object:landing}));
     }
     if(route.handoff) clauses.push(action('allow',{subject:noun('placement',{location:at(route.landing)}),object:noun('carrier',{modifier:'other'}),
-      purpose:action('test',{object:noun('pickup',{of:part})}),tense:'may'}));
+      // This is the receiving contact selected by the sector route, not an
+      // observed carrier position. Its use stays conditional on future pickup.
+      purpose:action('test',{object:noun('pickup',{of:part}),
+        ...(route.receivingContact?{origin:at(route.receivingContact)}:{})}),tense:'may'}));
     if(f.route) clauses.push(action('require',{subject:noun('leg',{modifier:'current'}),object:count('move',f.route.remaining,undefined,'remaining')}));
     if(route.count>1&&f.index===0) {
       clauses.push(action('require',{subject:noun('route',{modifier:'selected'}),object:count('command',route.moves),

@@ -87,8 +87,8 @@ test('release Why retains the resting condition and Check preserves the actual f
 
 test('interception retains both locations and the timed turn is linked to the predicted arrival',()=>{
   const route=sample(587);
-  assert.match(text(route),/contact of the other carrier at row 12, column 4/);
-  assert.match(text(route),/alignment at row 11, column 4/);
+  assert.match(text(route),/facing contact with the other carrier at row 12, column 4/);
+  assert.match(text(route),/must have the downward orientation at row 11, column 4/);
   route.facts.goal=[1,2];assert.match(text(route),/contact of the other carrier at row 3, column 2/);
   const timed=sample(595);
   assert.match(text(timed),/arrival of the other carrier at row 6, column 5 after 1 turn/);
@@ -151,4 +151,67 @@ test('a single coupling witness does not become a fabricated witnessed movement'
   assert.match(text(row),/earlier observation showed the piece at row 8, column 8/);
   assert.doesNotMatch(text(row),/other carrier moved the tracked piece/);
   reserved.box=[2,3];assert.match(text(row),/showed the piece at row 4, column 3/);
+});
+
+test('transferred attachment keeps the already-facing condition only when pose and face prove it',()=>{
+  for(const sequence of [553,563]){
+    const row=sample(sequence),before=structuredClone(row),why=text(row);
+    assert.match(why,/occupies the facing contact of the controlled carrier/);
+    assert.match(why,/Space tests the attachment/);
+    assert.deepEqual(row,before);
+    row.facts.face=[1,0];
+    assert.doesNotMatch(text(row),/occupies the facing contact/);
+    assert.match(text(row),/Space tests the attachment/);
+  }
+});
+
+test('interception facing belongs to the planned stance, not the current travelling orientation',()=>{
+  for(const [sequence,facing] of [[587,'downward'],[589,'leftward'],[594,'upward']] as const){
+    const row=sample(sequence),stance=row.facts.interceptApproach!.stance;
+    const expected='must have the '+facing+' orientation at row '+(stance[1]+1)+', column '+(stance[0]+1);
+    assert.ok(text(row).includes(expected));
+    const required:[number,number]=[row.facts.goal![0]-stance[0],row.facts.goal![1]-stance[1]];
+    row.facts.face=[-required[1],required[0]];
+    assert.ok(text(row).includes(expected));
+    assert.match(text(row),/prepare the facing contact with the other carrier/);
+    row.facts.goal=stance;
+    assert.doesNotMatch(text(row),/must have the .* orientation/);
+  }
+});
+
+test('a selected receiving contact locates a possible future pickup without inventing the peer location',()=>{
+  // The new field is injected for a causal boundary test. It is not claimed
+  // as a field from d6af; the L1 replay verifies its native sector capture.
+  const row=sample(550),transfer=row.facts.transfer!;
+  assert.equal(transfer.receivingContact,undefined);
+  assert.doesNotMatch(text(row),/pickup.* from row/);
+  transfer.receivingContact=[11,2];
+  const why=text(row);
+  assert.match(why,/may allow the other carrier to test the pickup.*from row 3, column 12/);
+  assert.doesNotMatch(why,/other carrier at row 3, column 12|other carrier occupies|other carrier will/);
+  transfer.receivingContact=[12,2];
+  assert.match(text(row),/pickup.*from row 3, column 13/);
+  transfer.handoff=false;
+  assert.doesNotMatch(text(row),/pickup.*from row|may allow the other carrier/);
+});
+
+test('the extra selected contact remains explicit native JSON and changes no command or prior fact',()=>{
+  const row=sample(550),prior=structuredClone(row),contact:[number,number]=[11,2];
+  row.facts.transfer!.receivingContact=contact;
+  const c=choice(row);
+  assert.doesNotThrow(()=>retainNativeJson(c));
+  assert.equal(isReasoningClause(c.clause,0,ref=>row.evidence.includes(ref)),true);
+  assert.equal(isReasoningClause(c.expected,0,ref=>row.evidence.includes(ref)),true);
+  assert.ok(captureChoiceRationale(c,row.capturedAt,row.continuation??undefined));
+  assert.equal(c.facts.command,prior.facts.command);
+  assert.deepEqual(c.evidence,[...new Set(prior.evidence)]);
+  const restored=structuredClone(c.facts) as DeliveryChoiceFacts;
+  assert.deepEqual(restored.transfer!.receivingContact,contact);
+  delete restored.transfer!.receivingContact;
+  assert.deepEqual(restored,prior.facts);
+  assert.deepEqual(row.facts.transfer!.receivingContact,contact);
+  const absent=sample(550);
+  assert.doesNotThrow(()=>retainNativeJson(choice(absent)));
+  const invalid={...choice(absent),facts:{...absent.facts,transfer:{...absent.facts.transfer!,receivingContact:undefined}}};
+  assert.throws(()=>retainNativeJson(invalid),/explicit JSON values/);
 });

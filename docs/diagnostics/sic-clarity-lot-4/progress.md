@@ -319,3 +319,12 @@ La projection en lecture seule a réussi : run `48485820610`, source de projecti
 Le connecteur n’a pas pu renvoyer son journal trop volumineux. Cette révision borne uniquement la sortie console : textes exacts, faits causaux, références et hashes sont conservés ; model/route et état acquis complets restent dans l’artefact avec hashes et offsets. Les faits de réserve courante, prochaine, de charge et de trajet restent imprimés. Le rendu et les vérifications des originaux sont inchangés.
 
 **Prochaine action exacte :** lire le journal borné du nouveau run, terminer les matrices AS66/LS19 et garder les deux reçus de projection distincts. Aucun score ni admission n’est déduit de la réussite technique de l’extraction.
+
+
+## WA30 : dernier correctif privé, porte native à passer
+
+Le producteur dispose déjà de la pose, de l’orientation et du point de contact ; ces faits permettent de rétablir l’orientation requise à l’interception sans supposer que c’est l’orientation actuelle pendant l’approche. Pour la reprise de charge, le trajet sectoriel sélectionne réellement un contact du côté récepteur. Deux lignes seulement changent dans `oriented-delivery.ts` : champ optionnel `receivingContact` du trajet, puis sa capture au retour de `planSectorRelay` depuis `add(stage.end.cargo, face)`. Recherche, tri, garde et commande restent inchangés dans ce diff.
+
+Les clauses décrivent une prise future possible depuis cette cellule ; elles ne lui attribuent pas une position actuelle de porteur. Quatre contre-épreuves supplémentaires couvrent fait absent, orientation actuelle différente, JSON natif explicite et préservation des commandes/faits antérieurs. Aucun test local n’est annoncé : l’exécuteur est hors ligne.
+
+**Prochaine action exacte :** vérifier TypeScript, les trois fichiers de tests et le rejeu WA30 depuis L1 (613 actions, 9 niveaux, budgets F). Relire les seuls champs réellement modifiés après identité des autres et conserver orange tout repère encore insuffisant, notamment si « facing contact » reste peu naturel. La source et la note finale de WA30 restent `d2bb9230` / 3,5 tant que cette porte et la revue ne sont pas terminées.

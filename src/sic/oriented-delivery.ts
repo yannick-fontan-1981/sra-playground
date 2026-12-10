@@ -42,7 +42,7 @@ type ParallelDelivery = { ink: number; ref: string; track?: NativePoint; returns
   probes: Record<string, string[]>; approach: Motion[]; waits: Record<string, number> };
 type Intent = 'motion' | 'attach' | 'release';
 type DeliveryRoute = { part: NativePoint; receiver: NativePoint; approach: NativePoint | null; actions: number };
-type TransferRoute = { part: NativePoint; contact: NativePoint; landing: NativePoint; handoff: boolean };
+type TransferRoute = { part: NativePoint; contact: NativePoint; landing: NativePoint; handoff: boolean; receivingContact?: NativePoint };
 type ComparedRoutes<Route> = Route & { count: number; alternatives: readonly Route[] };
 type Step = { input: string; intent: Intent; prediction: Move | null; target: NativePoint | null; waitForTransport?: true;
   choiceRoom?:NonNullable<DeliveryChoiceFacts['wait']>['room'];choiceSelection?:DeliveryChoiceFacts['selection'];choiceRoute?:DeliveryChoiceFacts['route'];
@@ -1185,7 +1185,7 @@ function planSectorRelay(local: State, scene: Scene, commands: Readonly<Record<s
       const step: Step = approach.step ?? (held ? stage.step ?? { input: 'ACTION5', intent: 'release', prediction: null, target: stage.end.cargo }
         : { input: 'ACTION5', intent: 'attach', prediction: null, target: part });
       return [{ step: { ...step, target: step.target ?? stage.end.cargo }, cost: approach.length + stage.length,
-        transfer: { part, contact: approach.end.pose, landing: stage.end.cargo, handoff: true } }];
+        transfer: { part, contact: approach.end.pose, landing: stage.end.cargo, handoff: true, receivingContact: add(stage.end.cargo, face) } }];
     });
   });
   choices.sort((a, b) => a.cost - b.cost || compare(a.transfer.part, b.transfer.part));
