@@ -1,0 +1,110 @@
+[
+  {
+    "game": "FT09",
+    "from": 63,
+    "label": "Open the earlier fitted alignment · action 1",
+    "expected": 1,
+    "observed": 1,
+    "passed": true
+  },
+  {
+    "game": "FT09",
+    "from": 64,
+    "label": "Read the original repair plan explanation · action 63",
+    "expected": 63,
+    "observed": 63,
+    "passed": true
+  },
+  {
+    "game": "FT09",
+    "from": 75,
+    "label": "Action 74",
+    "expected": 74,
+    "observed": 74,
+    "passed": true
+  },
+  {
+    "game": "SPOR",
+    "from": 23,
+    "label": "Action 22",
+    "expected": 22,
+    "observed": 22,
+    "passed": true
+  },
+  {
+    "game": "SPOR",
+    "from": 31,
+    "label": "Action 29",
+    "expected": 29,
+    "observed": 29,
+    "passed": true
+  },
+  {
+    "game": "SPOR",
+    "from": 48,
+    "label": "Level 3, action 45",
+    "expected": 45,
+    "observed": 45,
+    "passed": true,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": false,
+        "text": null
+      },
+      {
+        "label": "Completion animation",
+        "open": true,
+        "text": "Completion animation\nBefore the winning action\nAnimation frame 12 from the winning action"
+      }
+    ]
+  },
+  {
+    "game": "ESCT",
+    "from": 40,
+    "label": "Action 39",
+    "expected": 39,
+    "observed": 39,
+    "passed": true
+  },
+  {
+    "game": "ESCT",
+    "from": 81,
+    "label": "Action 80",
+    "expected": 80,
+    "observed": 80,
+    "passed": true
+  },
+  {
+    "game": "ESCT",
+    "from": 82,
+    "label": "Action 81",
+    "expected": 81,
+    "observed": 81,
+    "passed": true
+  },
+  {
+    "game": "ESCT",
+    "from": 83,
+    "label": "Action 82",
+    "expected": 82,
+    "observed": 82,
+    "passed": true
+  },
+  {
+    "game": "ESCT",
+    "from": 84,
+    "label": "Action 83",
+    "expected": 83,
+    "observed": 83,
+    "passed": true
+  },
+  {
+    "game": "ESCT",
+    "from": 115,
+    "label": "See the return that changed this plan · action 114",
+    "expected": 114,
+    "observed": 114,
+    "passed": true
+  }
+]

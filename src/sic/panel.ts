@@ -2613,8 +2613,11 @@ function nativeLabel(value: string): string {
   return labels[value] ?? value.replace(/_/g, ' ');
 }
 
-function renderResolutionSummary(panel: HTMLElement, levels: readonly ResolutionLevel[],
-  palette: readonly string[], gameCode?: string): void {
+export function renderResolutionSummary(panel: HTMLElement, levels: readonly ResolutionLevel[],
+  palette: readonly string[], gameCode?: string, reviewRevision?: string): void {
+  const reviewLink = (url: string): string => reviewRevision && /^[a-f0-9]{40}$/.test(reviewRevision)
+    ? url.replace('https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/',
+      `https://github.com/yannick-fontan-1981/sra-playground/blob/${reviewRevision}/`) : url;
   const host = panel.querySelector<HTMLElement>('#sic-summary-pane')!;
   const summary = host.querySelector<HTMLElement>('[data-sic-summary-content]')!;
   const selected = host.dataset.reviewLevel;
@@ -2638,7 +2641,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       + `The candidate ${quality.candidate} score remains attached to ${rating.sourceSha.slice(0, 8)} and its reviewed operations.`));
     for (const earlier of quality.earlier) {
       const line = document.createElement('p'), link = document.createElement('a');
-      link.href = earlier.rating.detailUrl; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      link.href = reviewLink(earlier.rating.detailUrl); link.target = '_blank'; link.rel = 'noopener noreferrer';
       link.textContent = `Earlier candidate ${earlier.candidate} review: ${earlier.rating.score.toFixed(1)}/5 · ${earlier.rating.sourceSha.slice(0, 8)}`;
       line.append(link, ` · ${earlier.rating.reviewCoverage.reviewedSamples} of ${earlier.rating.reviewCoverage.totalOperations} operations read. The samples may differ.`);
       detail.append(line);
@@ -2659,7 +2662,7 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
       body.append(row);
     }
     table.append(body);
-    const link = document.createElement('a'); link.href = rating.detailUrl;
+    const link = document.createElement('a'); link.href = reviewLink(rating.detailUrl);
     link.textContent = 'Open the calculation, reviewed actions and limitations'; link.target = '_blank'; link.rel = 'noopener noreferrer';
     detail.append(table, paragraph(rating.calculation), paragraph(rating.limitations), link);
     summary.append(detail);
@@ -3178,7 +3181,9 @@ function renderResolutionSummary(panel: HTMLElement, levels: readonly Resolution
           if (review?.reviewDocument && /^docs\/[a-zA-Z0-9_./-]+\.md$/.test(review.reviewDocument)
             && !review.reviewDocument.includes('..')) {
             const link = document.createElement('a');
-            link.href = 'https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/' + review.reviewDocument;
+            const sourceRef = reviewRevision && /^[a-f0-9]{40}$/.test(reviewRevision)
+              ? reviewRevision : 'codex/sic-choice-rationale-109';
+            link.href = `https://github.com/yannick-fontan-1981/sra-playground/blob/${sourceRef}/` + review.reviewDocument;
             link.textContent = 'Why this reference was selected · source and counterexample review';
             link.target = '_blank'; link.rel = 'noopener noreferrer'; proofLinks.append(link);
           }

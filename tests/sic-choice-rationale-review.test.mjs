@@ -78,7 +78,15 @@ test('registry compilation never refreshes an old source review or silently acce
     writeFileSync(location, JSON.stringify(catalogue));
     const first = compileReviewRegistry(root);
     assert.equal(first.counts.reviewedVariants, 1);
-    assert.equal(first.missingCatalogues.length, 8);
+    assert.deepEqual(first.catalogues.map(item => item.path), [
+      'docs/diagnostics/sic-choice-rationale-109/review-root.json',
+    ], 'the populated fixture catalogue is recognized');
+    assert.deepEqual(first.missingCatalogues, [
+      'review-architecture.json', 'review-audit.json', 'review-scope.json',
+      'review-prepared-audit.json', 'review-recovery.json', 'review-scope-b.json',
+      'review-ft09.json', 'review-spor.json', 'review-esct.json', 'review-architecture-b.json',
+    ].map(name => 'docs/diagnostics/sic-choice-rationale-109/' + name),
+    'each required but absent catalogue is reported by its path');
     assert.throws(() => compileReviewRegistry(root, { requireAll: true }), /All delegated review catalogues/);
     writeFileSync(join(root, path), 'export const changedAfterReview = true;\n');
     const stale = compileReviewRegistry(root);

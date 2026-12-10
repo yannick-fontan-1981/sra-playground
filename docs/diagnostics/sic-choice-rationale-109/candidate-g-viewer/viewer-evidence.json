@@ -1,0 +1,2262 @@
+[
+  {
+    "action": 63,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": false
+      },
+      {
+        "label": "Pattern, anchor and correspondences",
+        "open": true
+      },
+      {
+        "label": "Board evidence",
+        "open": false
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "reason",
+        "status": "composed_qualified",
+        "text": "SIC tests the yellow cell at pixel (48, 42) before the planned repair to verify the predicted change of 2 cells. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The white square directly above the green center of the small pattern at pixel (48, 50) requires the yellow cell at pixel (48, 42) directly above this pattern to match green. The gray square of the pattern at pixel (40, 26) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The effect of this click is unknown. The yellow cell directly above the selected cell would change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (48, 34) would restore this cell to yellow, while the selected cell would stay green. The predicted changes would leave 12 unmatched cells. The plan with 13 clicks can satisfy 22 requirements if tests confirm the predicted effects."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check whether the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "3",
+        "tag": "CANVAS",
+        "width": "3"
+      },
+      {
+        "height": "3",
+        "tag": "CANVAS",
+        "width": "3"
+      },
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "6",
+        "tag": "CANVAS",
+        "width": "6"
+      },
+      {
+        "height": "6",
+        "tag": "CANVAS",
+        "width": "6"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [
+          [
+            "data-sic-pattern-proof-action",
+            "63"
+          ]
+        ],
+        "text": "View pattern proof · action 63",
+        "title": null
+      },
+      {
+        "attributes": [
+          [
+            "href",
+            "https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/docs/diagnostics/sic-choice-rationale-109/ft09-g-editorial-review.md"
+          ]
+        ],
+        "text": "Why this reference was selected · source and counterexample review",
+        "title": null
+      },
+      {
+        "attributes": [],
+        "text": "Open the earlier fitted alignment · action 1",
+        "title": null
+      },
+      {
+        "attributes": [],
+        "text": "Level 5, action 62",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199"
+      },
+      {
+        "attributes": [],
+        "text": "Level 5, action 61",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988"
+      },
+      {
+        "attributes": [],
+        "text": "Level 4, action 41",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb"
+      },
+      {
+        "attributes": [],
+        "text": "Board before action 1 · level 1",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+      }
+    ],
+    "game": "FT09",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=FT09&action=63"
+  },
+  {
+    "action": 64,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": false
+      },
+      {
+        "label": "Pattern, anchor and correspondences",
+        "open": true
+      },
+      {
+        "label": "Board evidence",
+        "open": false
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "reason",
+        "status": "composed_qualified",
+        "text": "SIC continues the repair plan from action 63. The white square directly below the green center of the small pattern at pixel (24, 34) requires the yellow cell at pixel (24, 42) directly below this pattern to match green. The magenta mark points toward the position directly above the selected cell. The neighbor directly above the selected cell is a pattern, so this pattern should stay unchanged. Action 63 confirmed the effect of this type of control. This click should reduce the mismatches from 12 cells to 11 cells. 1 cell would remain unmatched without this click."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The selected yellow cell changed to green. The rest of the field stayed unchanged."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "3",
+        "tag": "CANVAS",
+        "width": "3"
+      },
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "6",
+        "tag": "CANVAS",
+        "width": "6"
+      },
+      {
+        "height": "6",
+        "tag": "CANVAS",
+        "width": "6"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [
+          [
+            "data-sic-original-explanation",
+            "63"
+          ]
+        ],
+        "text": "Read the original repair plan explanation · action 63",
+        "title": null
+      },
+      {
+        "attributes": [
+          [
+            "data-sic-pattern-proof-action",
+            "64"
+          ]
+        ],
+        "text": "View pattern proof · action 64",
+        "title": null
+      },
+      {
+        "attributes": [
+          [
+            "href",
+            "https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/docs/diagnostics/sic-choice-rationale-109/ft09-g-editorial-review.md"
+          ]
+        ],
+        "text": "Why this reference was selected · source and counterexample review",
+        "title": null
+      },
+      {
+        "attributes": [],
+        "text": "Open the earlier fitted alignment · action 1",
+        "title": null
+      },
+      {
+        "attributes": [],
+        "text": "Action 63",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:015f0b3aaeaddbad"
+      },
+      {
+        "attributes": [],
+        "text": "Level 5, action 62",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199"
+      },
+      {
+        "attributes": [],
+        "text": "Level 5, action 61",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988"
+      },
+      {
+        "attributes": [],
+        "text": "Level 4, action 41",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb"
+      },
+      {
+        "attributes": [],
+        "text": "Board before action 1 · level 1",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+      }
+    ],
+    "game": "FT09",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=FT09&action=64"
+  },
+  {
+    "action": 64,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": true
+      },
+      {
+        "label": "Pattern, anchor and correspondences",
+        "open": true
+      },
+      {
+        "label": "Board evidence",
+        "open": true
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "reason",
+        "status": "composed_qualified",
+        "text": "SIC continues the repair plan from action 63. The white square directly below the green center of the small pattern at pixel (24, 34) requires the yellow cell at pixel (24, 42) directly below this pattern to match green. The magenta mark points toward the position directly above the selected cell. The neighbor directly above the selected cell is a pattern, so this pattern should stay unchanged. Action 63 confirmed the effect of this type of control. This click should reduce the mismatches from 12 cells to 11 cells. 1 cell would remain unmatched without this click."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The selected yellow cell changed to green. The rest of the field stayed unchanged."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "3",
+        "tag": "CANVAS",
+        "width": "3"
+      },
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "6",
+        "tag": "CANVAS",
+        "width": "6"
+      },
+      {
+        "height": "6",
+        "tag": "CANVAS",
+        "width": "6"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [
+          [
+            "data-sic-original-explanation",
+            "63"
+          ]
+        ],
+        "text": "Read the original repair plan explanation · action 63",
+        "title": null
+      },
+      {
+        "attributes": [
+          [
+            "data-sic-pattern-proof-action",
+            "64"
+          ]
+        ],
+        "text": "View pattern proof · action 64",
+        "title": null
+      },
+      {
+        "attributes": [
+          [
+            "href",
+            "https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/docs/diagnostics/sic-choice-rationale-109/ft09-g-editorial-review.md"
+          ]
+        ],
+        "text": "Why this reference was selected · source and counterexample review",
+        "title": null
+      },
+      {
+        "attributes": [],
+        "text": "Open the earlier fitted alignment · action 1",
+        "title": null
+      },
+      {
+        "attributes": [],
+        "text": "Action 63",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:015f0b3aaeaddbad"
+      },
+      {
+        "attributes": [],
+        "text": "Level 5, action 62",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199"
+      },
+      {
+        "attributes": [],
+        "text": "Level 5, action 61",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988"
+      },
+      {
+        "attributes": [],
+        "text": "Level 4, action 41",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb"
+      },
+      {
+        "attributes": [],
+        "text": "Board before action 1 · level 1",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+      }
+    ],
+    "game": "FT09",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=FT09&action=64"
+  },
+  {
+    "action": 75,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": false
+      },
+      {
+        "label": "Pattern, anchor and correspondences",
+        "open": true
+      },
+      {
+        "label": "Completion animation",
+        "open": true
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "reason",
+        "status": "composed_qualified",
+        "text": "The return of action 74 supported the prediction. SIC continues the repair plan from the earlier explanation. The gray square directly to the left of the green center of the small pattern at pixel (16, 10) requires the green cell at pixel (8, 10) directly to the left of this pattern to differ from green. The magenta mark points toward the position directly above the selected cell. The position directly above the selected cell is outside the field. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 1 cell to 0 cells. 1 cell would remain unmatched without this click."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check that the selected green cell changes to yellow. Check that the rest of the field stays unchanged."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "Frame 1 shows that the selected green cell changed to yellow. The rest of the field stayed unchanged. SIC completed level 6."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "3",
+        "tag": "CANVAS",
+        "width": "3"
+      },
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "48",
+        "tag": "CANVAS",
+        "width": "56"
+      },
+      {
+        "height": "48",
+        "tag": "CANVAS",
+        "width": "56"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "See where this plan began · action 64",
+        "title": null
+      },
+      {
+        "attributes": [
+          [
+            "data-sic-original-explanation",
+            "63"
+          ]
+        ],
+        "text": "Read the original repair plan explanation · action 63",
+        "title": null
+      },
+      {
+        "attributes": [
+          [
+            "data-sic-pattern-proof-action",
+            "75"
+          ]
+        ],
+        "text": "View pattern proof · action 75",
+        "title": null
+      },
+      {
+        "attributes": [
+          [
+            "href",
+            "https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/docs/diagnostics/sic-choice-rationale-109/ft09-g-editorial-review.md"
+          ]
+        ],
+        "text": "Why this reference was selected · source and counterexample review",
+        "title": null
+      },
+      {
+        "attributes": [],
+        "text": "Open the earlier fitted alignment · action 1",
+        "title": null
+      },
+      {
+        "attributes": [],
+        "text": "Action 74",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:28459b08fc383253"
+      },
+      {
+        "attributes": [],
+        "text": "Action 63",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:015f0b3aaeaddbad"
+      },
+      {
+        "attributes": [],
+        "text": "Level 5, action 62",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199"
+      },
+      {
+        "attributes": [],
+        "text": "Level 5, action 61",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988"
+      },
+      {
+        "attributes": [],
+        "text": "Level 4, action 41",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb"
+      },
+      {
+        "attributes": [],
+        "text": "Board before action 1 · level 1",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+      }
+    ],
+    "game": "FT09",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=FT09&action=75"
+  },
+  {
+    "action": 75,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": true
+      },
+      {
+        "label": "Pattern, anchor and correspondences",
+        "open": true
+      },
+      {
+        "label": "Completion animation",
+        "open": true
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "reason",
+        "status": "composed_qualified",
+        "text": "The return of action 74 supported the prediction. SIC continues the repair plan from the earlier explanation. The gray square directly to the left of the green center of the small pattern at pixel (16, 10) requires the green cell at pixel (8, 10) directly to the left of this pattern to differ from green. The magenta mark points toward the position directly above the selected cell. The position directly above the selected cell is outside the field. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 1 cell to 0 cells. 1 cell would remain unmatched without this click."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check that the selected green cell changes to yellow. Check that the rest of the field stays unchanged."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "Frame 1 shows that the selected green cell changed to yellow. The rest of the field stayed unchanged. SIC completed level 6."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "3",
+        "tag": "CANVAS",
+        "width": "3"
+      },
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "48",
+        "tag": "CANVAS",
+        "width": "56"
+      },
+      {
+        "height": "48",
+        "tag": "CANVAS",
+        "width": "56"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "See where this plan began · action 64",
+        "title": null
+      },
+      {
+        "attributes": [
+          [
+            "data-sic-original-explanation",
+            "63"
+          ]
+        ],
+        "text": "Read the original repair plan explanation · action 63",
+        "title": null
+      },
+      {
+        "attributes": [
+          [
+            "data-sic-pattern-proof-action",
+            "75"
+          ]
+        ],
+        "text": "View pattern proof · action 75",
+        "title": null
+      },
+      {
+        "attributes": [
+          [
+            "href",
+            "https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/docs/diagnostics/sic-choice-rationale-109/ft09-g-editorial-review.md"
+          ]
+        ],
+        "text": "Why this reference was selected · source and counterexample review",
+        "title": null
+      },
+      {
+        "attributes": [],
+        "text": "Open the earlier fitted alignment · action 1",
+        "title": null
+      },
+      {
+        "attributes": [],
+        "text": "Action 74",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:28459b08fc383253"
+      },
+      {
+        "attributes": [],
+        "text": "Action 63",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:015f0b3aaeaddbad"
+      },
+      {
+        "attributes": [],
+        "text": "Level 5, action 62",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199"
+      },
+      {
+        "attributes": [],
+        "text": "Level 5, action 61",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988"
+      },
+      {
+        "attributes": [],
+        "text": "Level 4, action 41",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb"
+      },
+      {
+        "attributes": [],
+        "text": "Board before action 1 · level 1",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+      }
+    ],
+    "game": "FT09",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=FT09&action=75"
+  },
+  {
+    "action": 23,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": false
+      },
+      {
+        "label": "Observed comparison",
+        "open": false
+      },
+      {
+        "label": "Engine check",
+        "open": false
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(232, 149, 56)",
+        "field": "reason",
+        "status": "prewritten",
+        "text": "Prewritten explanation · SIC tries the marked control in the chamber at row 49, column 39 to see whether it changes the chamber or makes material available farther along."
+      },
+      {
+        "color": "rgb(232, 149, 56)",
+        "field": "expectation",
+        "status": "prewritten",
+        "text": "Prewritten explanation · Compare the material and marking of the chamber at row 49, column 39 before and after this command, and look for a response in the neighboring chambers."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The selected compartment at pixel (39, 49) stayed empty. Its white mark stayed visible. The black patch of the selected compartment at pixel (40, 53) changed to white over 4 pixels. This return did not confirm a transfer to a different compartment. The level did not advance."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "14",
+        "tag": "CANVAS",
+        "width": "12"
+      },
+      {
+        "height": "14",
+        "tag": "CANVAS",
+        "width": "12"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "Action 22",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:b5b4fc5500bdb452"
+      },
+      {
+        "attributes": [],
+        "text": "Action 15",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:a19e26ff84d813fe"
+      },
+      {
+        "attributes": [],
+        "text": "Level 1, action 14",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1"
+      },
+      {
+        "attributes": [],
+        "text": "Level 1, action 13",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30"
+      }
+    ],
+    "game": "SPOR",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=SPOR&action=23"
+  },
+  {
+    "action": 23,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": true
+      },
+      {
+        "label": "Observed comparison",
+        "open": true
+      },
+      {
+        "label": "Engine check",
+        "open": false
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(232, 149, 56)",
+        "field": "reason",
+        "status": "prewritten",
+        "text": "Prewritten explanation · SIC tries the marked control in the chamber at row 49, column 39 to see whether it changes the chamber or makes material available farther along."
+      },
+      {
+        "color": "rgb(232, 149, 56)",
+        "field": "expectation",
+        "status": "prewritten",
+        "text": "Prewritten explanation · Compare the material and marking of the chamber at row 49, column 39 before and after this command, and look for a response in the neighboring chambers."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The selected compartment at pixel (39, 49) stayed empty. Its white mark stayed visible. The black patch of the selected compartment at pixel (40, 53) changed to white over 4 pixels. This return did not confirm a transfer to a different compartment. The level did not advance."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "14",
+        "tag": "CANVAS",
+        "width": "12"
+      },
+      {
+        "height": "14",
+        "tag": "CANVAS",
+        "width": "12"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "Action 22",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:b5b4fc5500bdb452"
+      },
+      {
+        "attributes": [],
+        "text": "Action 15",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:a19e26ff84d813fe"
+      },
+      {
+        "attributes": [],
+        "text": "Level 1, action 14",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1"
+      },
+      {
+        "attributes": [],
+        "text": "Level 1, action 13",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30"
+      }
+    ],
+    "game": "SPOR",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=SPOR&action=23"
+  },
+  {
+    "action": 31,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": false
+      },
+      {
+        "label": "Observed comparison",
+        "open": false
+      },
+      {
+        "label": "Alternatives",
+        "open": false
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "reason",
+        "status": "composed_qualified",
+        "text": "The selected compartment at pixel (55, 22) contains gray material. SIC uses the control at pixel (56, 30) to check whether this material moves toward the confirmed outlet at pixel (60, 21). The selected compartment and the other compartment at pixel (8, 49) have the same priority. SIC uses the selected compartment first because it is farther along the horizontal axis toward the outlet at pixel (60, 21)."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check whether the material of the selected compartment changes or the mark of the selected compartment changes. Check whether the material of the outlet at pixel (60, 21) changes during the same turn."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The selected compartment at pixel (55, 22) became empty. It held 2 gray pixels before the command. Its white mark disappeared. The outlet at pixel (60, 21) filled with 30 green pixels. 2 gray pixels do not match 30 green pixels, so this return did not confirm a transfer to a different compartment. The level did not advance."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "24",
+        "tag": "CANVAS",
+        "width": "13"
+      },
+      {
+        "height": "21",
+        "tag": "CANVAS",
+        "width": "13"
+      },
+      {
+        "height": "21",
+        "tag": "CANVAS",
+        "width": "13"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "Action 29",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:475f306d2ff2fb4f"
+      },
+      {
+        "attributes": [],
+        "text": "Action 30",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:3a932be20abc9581"
+      },
+      {
+        "attributes": [],
+        "text": "Level 2, action 28",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987"
+      },
+      {
+        "attributes": [],
+        "text": "Level 2, action 27",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c"
+      },
+      {
+        "attributes": [],
+        "text": "Level 1, action 14",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1"
+      },
+      {
+        "attributes": [],
+        "text": "Level 1, action 13",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30"
+      }
+    ],
+    "game": "SPOR",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=SPOR&action=31"
+  },
+  {
+    "action": 31,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": true
+      },
+      {
+        "label": "Observed comparison",
+        "open": true
+      },
+      {
+        "label": "Alternatives",
+        "open": true
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "reason",
+        "status": "composed_qualified",
+        "text": "The selected compartment at pixel (55, 22) contains gray material. SIC uses the control at pixel (56, 30) to check whether this material moves toward the confirmed outlet at pixel (60, 21). The selected compartment and the other compartment at pixel (8, 49) have the same priority. SIC uses the selected compartment first because it is farther along the horizontal axis toward the outlet at pixel (60, 21)."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check whether the material of the selected compartment changes or the mark of the selected compartment changes. Check whether the material of the outlet at pixel (60, 21) changes during the same turn."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The selected compartment at pixel (55, 22) became empty. It held 2 gray pixels before the command. Its white mark disappeared. The outlet at pixel (60, 21) filled with 30 green pixels. 2 gray pixels do not match 30 green pixels, so this return did not confirm a transfer to a different compartment. The level did not advance."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "24",
+        "tag": "CANVAS",
+        "width": "13"
+      },
+      {
+        "height": "21",
+        "tag": "CANVAS",
+        "width": "13"
+      },
+      {
+        "height": "21",
+        "tag": "CANVAS",
+        "width": "13"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "Action 29",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:475f306d2ff2fb4f"
+      },
+      {
+        "attributes": [],
+        "text": "Action 30",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:3a932be20abc9581"
+      },
+      {
+        "attributes": [],
+        "text": "Level 2, action 28",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987"
+      },
+      {
+        "attributes": [],
+        "text": "Level 2, action 27",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c"
+      },
+      {
+        "attributes": [],
+        "text": "Level 1, action 14",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1"
+      },
+      {
+        "attributes": [],
+        "text": "Level 1, action 13",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30"
+      }
+    ],
+    "game": "SPOR",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=SPOR&action=31"
+  },
+  {
+    "action": 48,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": false
+      },
+      {
+        "label": "Observed comparison",
+        "open": false
+      },
+      {
+        "label": "Alternatives",
+        "open": false
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "reason",
+        "status": "composed_qualified",
+        "text": "The selected compartment at pixel (55, 22) contains gray material. SIC uses the control at pixel (56, 30) to check whether this material moves toward the confirmed outlet at pixel (60, 21). The selected compartment and the other compartment at pixel (8, 49) have the same priority. SIC uses the selected compartment first because it is farther along the horizontal axis toward the outlet at pixel (60, 21)."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check whether the material of the selected compartment changes or the mark of the selected compartment changes. Check whether the material of the outlet at pixel (60, 21) changes during the same turn."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The selected compartment at pixel (55, 22) became empty. It held 2 gray pixels before the command. Its white mark disappeared. The outlet at pixel (60, 21) filled with 30 green pixels. 2 gray pixels do not match 30 green pixels, so this return did not confirm a transfer to a different compartment. The level did not advance."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "24",
+        "tag": "CANVAS",
+        "width": "13"
+      },
+      {
+        "height": "21",
+        "tag": "CANVAS",
+        "width": "13"
+      },
+      {
+        "height": "21",
+        "tag": "CANVAS",
+        "width": "13"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "Level 3, action 45",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:54beb3d7559a8d9f"
+      },
+      {
+        "attributes": [],
+        "text": "Action 47",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:c41f1d47935da97c"
+      },
+      {
+        "attributes": [],
+        "text": "Level 3, action 44",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:45:frame:02d92b1747e8c9d9"
+      },
+      {
+        "attributes": [],
+        "text": "Level 2, action 28",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987"
+      },
+      {
+        "attributes": [],
+        "text": "Level 2, action 27",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c"
+      },
+      {
+        "attributes": [],
+        "text": "Level 1, action 14",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1"
+      },
+      {
+        "attributes": [],
+        "text": "Level 1, action 13",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30"
+      }
+    ],
+    "game": "SPOR",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=SPOR&action=48"
+  },
+  {
+    "action": 48,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": true
+      },
+      {
+        "label": "Observed comparison",
+        "open": true
+      },
+      {
+        "label": "Alternatives",
+        "open": false
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "reason",
+        "status": "composed_qualified",
+        "text": "The selected compartment at pixel (55, 22) contains gray material. SIC uses the control at pixel (56, 30) to check whether this material moves toward the confirmed outlet at pixel (60, 21). The selected compartment and the other compartment at pixel (8, 49) have the same priority. SIC uses the selected compartment first because it is farther along the horizontal axis toward the outlet at pixel (60, 21)."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check whether the material of the selected compartment changes or the mark of the selected compartment changes. Check whether the material of the outlet at pixel (60, 21) changes during the same turn."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The selected compartment at pixel (55, 22) became empty. It held 2 gray pixels before the command. Its white mark disappeared. The outlet at pixel (60, 21) filled with 30 green pixels. 2 gray pixels do not match 30 green pixels, so this return did not confirm a transfer to a different compartment. The level did not advance."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "24",
+        "tag": "CANVAS",
+        "width": "13"
+      },
+      {
+        "height": "21",
+        "tag": "CANVAS",
+        "width": "13"
+      },
+      {
+        "height": "21",
+        "tag": "CANVAS",
+        "width": "13"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "Level 3, action 45",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:54beb3d7559a8d9f"
+      },
+      {
+        "attributes": [],
+        "text": "Action 47",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:c41f1d47935da97c"
+      },
+      {
+        "attributes": [],
+        "text": "Level 3, action 44",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:45:frame:02d92b1747e8c9d9"
+      },
+      {
+        "attributes": [],
+        "text": "Level 2, action 28",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987"
+      },
+      {
+        "attributes": [],
+        "text": "Level 2, action 27",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c"
+      },
+      {
+        "attributes": [],
+        "text": "Level 1, action 14",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1"
+      },
+      {
+        "attributes": [],
+        "text": "Level 1, action 13",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30"
+      }
+    ],
+    "game": "SPOR",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=SPOR&action=48"
+  },
+  {
+    "action": 40,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": false
+      },
+      {
+        "label": "Board evidence",
+        "open": false
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(232, 149, 56)",
+        "field": "reason",
+        "status": "prewritten",
+        "text": "Prewritten explanation · The model lets the interfering piece enter the corridor here 5 turns before the marked piece passes. The cursor can reach the entrance in 7 moves in time to close it."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check whether the magenta cursor reaches row 3, column 5. Check whether the green marked piece at row 2, column 4 reaches row 2, column 5."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The magenta cursor reached row 3, column 5. The green marked piece reached the marked square at row 2, column 5. The small mark of the green marked piece points to row 3, column 5."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "7"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "7"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "Action 39",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:40:frame:dc92266b77279dda"
+      },
+      {
+        "attributes": [],
+        "text": "Action 38",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:39:frame:6bf3fd284b51fa7b"
+      },
+      {
+        "attributes": [],
+        "text": "Action 37",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:38:frame:4b24222ad2d3c311"
+      },
+      {
+        "attributes": [],
+        "text": "Action 36",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:b2fc9a34872f0c06"
+      },
+      {
+        "attributes": [],
+        "text": "Action 35",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:36:frame:220f436a3b2e79cf"
+      },
+      {
+        "attributes": [],
+        "text": "Action 34",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:35:frame:ec0441193bf0d447"
+      },
+      {
+        "attributes": [],
+        "text": "Level 2, action 33",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:3238e70436af0dfe"
+      }
+    ],
+    "game": "ESCT",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=40"
+  },
+  {
+    "action": 40,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": true
+      },
+      {
+        "label": "Board evidence",
+        "open": true
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(232, 149, 56)",
+        "field": "reason",
+        "status": "prewritten",
+        "text": "Prewritten explanation · The model lets the interfering piece enter the corridor here 5 turns before the marked piece passes. The cursor can reach the entrance in 7 moves in time to close it."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check whether the magenta cursor reaches row 3, column 5. Check whether the green marked piece at row 2, column 4 reaches row 2, column 5."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The magenta cursor reached row 3, column 5. The green marked piece reached the marked square at row 2, column 5. The small mark of the green marked piece points to row 3, column 5."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "7"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "7"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "Action 39",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:40:frame:dc92266b77279dda"
+      },
+      {
+        "attributes": [],
+        "text": "Action 38",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:39:frame:6bf3fd284b51fa7b"
+      },
+      {
+        "attributes": [],
+        "text": "Action 37",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:38:frame:4b24222ad2d3c311"
+      },
+      {
+        "attributes": [],
+        "text": "Action 36",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:b2fc9a34872f0c06"
+      },
+      {
+        "attributes": [],
+        "text": "Action 35",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:36:frame:220f436a3b2e79cf"
+      },
+      {
+        "attributes": [],
+        "text": "Action 34",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:35:frame:ec0441193bf0d447"
+      },
+      {
+        "attributes": [],
+        "text": "Level 2, action 33",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:3238e70436af0dfe"
+      }
+    ],
+    "game": "ESCT",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=40"
+  },
+  {
+    "action": 81,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": false
+      },
+      {
+        "label": "Observed animation",
+        "open": false
+      },
+      {
+        "label": "Engine check",
+        "open": false
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(232, 149, 56)",
+        "field": "reason",
+        "status": "prewritten",
+        "text": "Prewritten explanation · The rival’s next-position mark points to the marked piece. The cursor is already on that square and can try holding the marked piece while preparing another way out."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check whether the green marked piece at row 3, column 5 stays in place. Check whether the rivals do not enter the square at row 3, column 5."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The magenta cursor at row 3, column 5 stayed in place. The green marked piece at row 3, column 5 stayed in place. The rivals did not enter the square at row 3, column 5. The green marked piece covers the square at row 3, column 5, so the hold of the green marked piece remains unconfirmed. The small mark of the green marked piece points to row 3, column 6."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "4",
+        "tag": "CANVAS",
+        "width": "4"
+      },
+      {
+        "height": "4",
+        "tag": "CANVAS",
+        "width": "4"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "Action 80",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2"
+      },
+      {
+        "attributes": [],
+        "text": "Action 79",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc"
+      },
+      {
+        "attributes": [],
+        "text": "Action 78",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03"
+      },
+      {
+        "attributes": [],
+        "text": "Action 77",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122"
+      },
+      {
+        "attributes": [],
+        "text": "Level 4, action 76",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a"
+      },
+      {
+        "attributes": [],
+        "text": "Level 4, action 75",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:76:frame:e3436ceb3d4a1815"
+      },
+      {
+        "attributes": [],
+        "text": "Level 4, action 74",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:75:frame:3f148004c3ea55a8"
+      }
+    ],
+    "game": "ESCT",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=81"
+  },
+  {
+    "action": 81,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": true
+      },
+      {
+        "label": "Observed animation",
+        "open": true
+      },
+      {
+        "label": "Engine check",
+        "open": false
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(232, 149, 56)",
+        "field": "reason",
+        "status": "prewritten",
+        "text": "Prewritten explanation · The rival’s next-position mark points to the marked piece. The cursor is already on that square and can try holding the marked piece while preparing another way out."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check whether the green marked piece at row 3, column 5 stays in place. Check whether the rivals do not enter the square at row 3, column 5."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The magenta cursor at row 3, column 5 stayed in place. The green marked piece at row 3, column 5 stayed in place. The rivals did not enter the square at row 3, column 5. The green marked piece covers the square at row 3, column 5, so the hold of the green marked piece remains unconfirmed. The small mark of the green marked piece points to row 3, column 6."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "4",
+        "tag": "CANVAS",
+        "width": "4"
+      },
+      {
+        "height": "4",
+        "tag": "CANVAS",
+        "width": "4"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "Action 80",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2"
+      },
+      {
+        "attributes": [],
+        "text": "Action 79",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc"
+      },
+      {
+        "attributes": [],
+        "text": "Action 78",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03"
+      },
+      {
+        "attributes": [],
+        "text": "Action 77",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122"
+      },
+      {
+        "attributes": [],
+        "text": "Level 4, action 76",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a"
+      },
+      {
+        "attributes": [],
+        "text": "Level 4, action 75",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:76:frame:e3436ceb3d4a1815"
+      },
+      {
+        "attributes": [],
+        "text": "Level 4, action 74",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:75:frame:3f148004c3ea55a8"
+      }
+    ],
+    "game": "ESCT",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=81"
+  },
+  {
+    "action": 82,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": false
+      },
+      {
+        "label": "Board evidence",
+        "open": false
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(232, 149, 56)",
+        "field": "reason",
+        "status": "prewritten",
+        "text": "Prewritten explanation · The marked piece is held in place. Opening this neighboring square gives it the shortest route found that avoids the earlier path and the visible rival positions and markers."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check whether the magenta cursor reaches row 4, column 5. The plan requires that the gray inferred wall at row 3, column 5 remains closed. Check whether the green marked piece at row 3, column 5 stays in place."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The magenta cursor reached row 4, column 5. The green marked piece at row 3, column 5 stayed in place. The small mark of the green marked piece points to row 3, column 6."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "4"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "4"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "Action 81",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06"
+      },
+      {
+        "attributes": [],
+        "text": "Action 80",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2"
+      },
+      {
+        "attributes": [],
+        "text": "Action 79",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc"
+      },
+      {
+        "attributes": [],
+        "text": "Action 78",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03"
+      },
+      {
+        "attributes": [],
+        "text": "Action 77",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122"
+      },
+      {
+        "attributes": [],
+        "text": "Level 4, action 76",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a"
+      },
+      {
+        "attributes": [],
+        "text": "Level 4, action 75",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:76:frame:e3436ceb3d4a1815"
+      }
+    ],
+    "game": "ESCT",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=82"
+  },
+  {
+    "action": 82,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": true
+      },
+      {
+        "label": "Board evidence",
+        "open": true
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(232, 149, 56)",
+        "field": "reason",
+        "status": "prewritten",
+        "text": "Prewritten explanation · The marked piece is held in place. Opening this neighboring square gives it the shortest route found that avoids the earlier path and the visible rival positions and markers."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check whether the magenta cursor reaches row 4, column 5. The plan requires that the gray inferred wall at row 3, column 5 remains closed. Check whether the green marked piece at row 3, column 5 stays in place."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The magenta cursor reached row 4, column 5. The green marked piece at row 3, column 5 stayed in place. The small mark of the green marked piece points to row 3, column 6."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "4"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "4"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "Action 81",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06"
+      },
+      {
+        "attributes": [],
+        "text": "Action 80",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2"
+      },
+      {
+        "attributes": [],
+        "text": "Action 79",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc"
+      },
+      {
+        "attributes": [],
+        "text": "Action 78",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03"
+      },
+      {
+        "attributes": [],
+        "text": "Action 77",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122"
+      },
+      {
+        "attributes": [],
+        "text": "Level 4, action 76",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a"
+      },
+      {
+        "attributes": [],
+        "text": "Level 4, action 75",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:76:frame:e3436ceb3d4a1815"
+      }
+    ],
+    "game": "ESCT",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=82"
+  },
+  {
+    "action": 83,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": false
+      },
+      {
+        "label": "Observed animation",
+        "open": false
+      },
+      {
+        "label": "Engine check",
+        "open": false
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(232, 149, 56)",
+        "field": "reason",
+        "status": "prewritten",
+        "text": "Prewritten explanation · The marked piece is held in place. Opening this neighboring square gives it the shortest route found that avoids the earlier path and the visible rival positions and markers."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check whether the square at row 4, column 5 is open. The plan requires that the gray inferred wall at row 3, column 5 remains closed. Check whether the green marked piece at row 3, column 5 stays in place."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The magenta cursor at row 4, column 5 stayed in place. The green marked piece at row 3, column 5 stayed in place. The passage at row 4, column 5 opened. The small mark of the green marked piece points to row 3, column 6."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "4"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "4"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "Action 82",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:41be7d2ec491da1d"
+      },
+      {
+        "attributes": [],
+        "text": "Action 81",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06"
+      },
+      {
+        "attributes": [],
+        "text": "Action 80",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2"
+      },
+      {
+        "attributes": [],
+        "text": "Action 79",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc"
+      },
+      {
+        "attributes": [],
+        "text": "Action 78",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03"
+      },
+      {
+        "attributes": [],
+        "text": "Action 77",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122"
+      },
+      {
+        "attributes": [],
+        "text": "Level 4, action 76",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a"
+      }
+    ],
+    "game": "ESCT",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=83"
+  },
+  {
+    "action": 83,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": true
+      },
+      {
+        "label": "Observed animation",
+        "open": true
+      },
+      {
+        "label": "Engine check",
+        "open": false
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(232, 149, 56)",
+        "field": "reason",
+        "status": "prewritten",
+        "text": "Prewritten explanation · The marked piece is held in place. Opening this neighboring square gives it the shortest route found that avoids the earlier path and the visible rival positions and markers."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check whether the square at row 4, column 5 is open. The plan requires that the gray inferred wall at row 3, column 5 remains closed. Check whether the green marked piece at row 3, column 5 stays in place."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The magenta cursor at row 4, column 5 stayed in place. The green marked piece at row 3, column 5 stayed in place. The passage at row 4, column 5 opened. The small mark of the green marked piece points to row 3, column 6."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "4"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "4"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "Action 82",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:41be7d2ec491da1d"
+      },
+      {
+        "attributes": [],
+        "text": "Action 81",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06"
+      },
+      {
+        "attributes": [],
+        "text": "Action 80",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2"
+      },
+      {
+        "attributes": [],
+        "text": "Action 79",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc"
+      },
+      {
+        "attributes": [],
+        "text": "Action 78",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03"
+      },
+      {
+        "attributes": [],
+        "text": "Action 77",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122"
+      },
+      {
+        "attributes": [],
+        "text": "Level 4, action 76",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a"
+      }
+    ],
+    "game": "ESCT",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=83"
+  },
+  {
+    "action": 84,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": false
+      },
+      {
+        "label": "Board evidence",
+        "open": false
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "reason",
+        "status": "composed_qualified",
+        "text": "The new passage at row 4, column 5 is open beside the green marked piece at row 3, column 5. The magenta cursor must reach the square at row 3, column 5 to release the green marked piece at row 3, column 5."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check whether the magenta cursor reaches row 3, column 5. Check whether the green marked piece at row 3, column 5 stays in place."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The magenta cursor reached row 3, column 5. The green marked piece at row 3, column 5 stayed in place. The small mark of the green marked piece points to row 4, column 5."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "4"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "4"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "Action 83",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:0800ab4c52e29709"
+      },
+      {
+        "attributes": [],
+        "text": "Action 82",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:41be7d2ec491da1d"
+      },
+      {
+        "attributes": [],
+        "text": "Action 81",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06"
+      },
+      {
+        "attributes": [],
+        "text": "Action 80",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2"
+      },
+      {
+        "attributes": [],
+        "text": "Action 79",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc"
+      },
+      {
+        "attributes": [],
+        "text": "Action 78",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03"
+      },
+      {
+        "attributes": [],
+        "text": "Action 77",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122"
+      }
+    ],
+    "game": "ESCT",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=84"
+  },
+  {
+    "action": 84,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": true
+      },
+      {
+        "label": "Board evidence",
+        "open": true
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "reason",
+        "status": "composed_qualified",
+        "text": "The new passage at row 4, column 5 is open beside the green marked piece at row 3, column 5. The magenta cursor must reach the square at row 3, column 5 to release the green marked piece at row 3, column 5."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check whether the magenta cursor reaches row 3, column 5. Check whether the green marked piece at row 3, column 5 stays in place."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The magenta cursor reached row 3, column 5. The green marked piece at row 3, column 5 stayed in place. The small mark of the green marked piece points to row 4, column 5."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "4"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "4"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "Action 83",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:0800ab4c52e29709"
+      },
+      {
+        "attributes": [],
+        "text": "Action 82",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:41be7d2ec491da1d"
+      },
+      {
+        "attributes": [],
+        "text": "Action 81",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06"
+      },
+      {
+        "attributes": [],
+        "text": "Action 80",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2"
+      },
+      {
+        "attributes": [],
+        "text": "Action 79",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc"
+      },
+      {
+        "attributes": [],
+        "text": "Action 78",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03"
+      },
+      {
+        "attributes": [],
+        "text": "Action 77",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122"
+      }
+    ],
+    "game": "ESCT",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=84"
+  },
+  {
+    "action": 115,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": false
+      },
+      {
+        "label": "Observed animation",
+        "open": false
+      },
+      {
+        "label": "Engine check",
+        "open": false
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(232, 149, 56)",
+        "field": "reason",
+        "status": "prewritten",
+        "text": "Prewritten explanation · The cursor is at the square where the rival was contained. Reopening it now tests whether the rail can be restored with the rival gone."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check whether the passage at row 8, column 9 opens. Check whether the brown rival is not visible. Check whether the green marked piece at row 7, column 8 reaches row 8, column 8."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The magenta cursor at row 8, column 9 stayed in place. The green marked piece reached the marked square at row 8, column 8. The passage at row 8, column 9 opened. The brown rival was not visible at the square at row 8, column 9. The small mark of the green marked piece points to row 8, column 9."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "8"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "8"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "See the return that changed this plan · action 114",
+        "title": null
+      },
+      {
+        "attributes": [],
+        "text": "Action 113",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:114:frame:500938b1b1ff7270"
+      },
+      {
+        "attributes": [],
+        "text": "Action 112",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:113:frame:947652a7169efdd8"
+      },
+      {
+        "attributes": [],
+        "text": "Action 111",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:112:frame:7c4d01e77aa3abef"
+      },
+      {
+        "attributes": [],
+        "text": "Action 110",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:111:frame:57a4eb3bcc63848b"
+      },
+      {
+        "attributes": [],
+        "text": "Action 109",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:110:frame:a146c59f3925da45"
+      },
+      {
+        "attributes": [],
+        "text": "Action 108",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:109:frame:961a185a7ab46357"
+      }
+    ],
+    "game": "ESCT",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=115"
+  },
+  {
+    "action": 115,
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": true
+      },
+      {
+        "label": "Observed animation",
+        "open": true
+      },
+      {
+        "label": "Engine check",
+        "open": false
+      }
+    ],
+    "fields": [
+      {
+        "color": "rgb(232, 149, 56)",
+        "field": "reason",
+        "status": "prewritten",
+        "text": "Prewritten explanation · The cursor is at the square where the rival was contained. Reopening it now tests whether the rail can be restored with the rival gone."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "expectation",
+        "status": "composed_qualified",
+        "text": "Check whether the passage at row 8, column 9 opens. Check whether the brown rival is not visible. Check whether the green marked piece at row 7, column 8 reaches row 8, column 8."
+      },
+      {
+        "color": "rgb(227, 225, 223)",
+        "field": "result",
+        "status": "composed_qualified",
+        "text": "The magenta cursor at row 8, column 9 stayed in place. The green marked piece reached the marked square at row 8, column 8. The passage at row 8, column 9 opened. The brown rival was not visible at the square at row 8, column 9. The small mark of the green marked piece points to row 8, column 9."
+      }
+    ],
+    "graphics": [
+      {
+        "height": "64",
+        "tag": "CANVAS",
+        "width": "64"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "8"
+      },
+      {
+        "height": "8",
+        "tag": "CANVAS",
+        "width": "8"
+      }
+    ],
+    "links": [
+      {
+        "attributes": [],
+        "text": "See the return that changed this plan · action 114",
+        "title": null
+      },
+      {
+        "attributes": [],
+        "text": "Action 113",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:114:frame:500938b1b1ff7270"
+      },
+      {
+        "attributes": [],
+        "text": "Action 112",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:113:frame:947652a7169efdd8"
+      },
+      {
+        "attributes": [],
+        "text": "Action 111",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:112:frame:7c4d01e77aa3abef"
+      },
+      {
+        "attributes": [],
+        "text": "Action 110",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:111:frame:57a4eb3bcc63848b"
+      },
+      {
+        "attributes": [],
+        "text": "Action 109",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:110:frame:a146c59f3925da45"
+      },
+      {
+        "attributes": [],
+        "text": "Action 108",
+        "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:109:frame:961a185a7ab46357"
+      }
+    ],
+    "game": "ESCT",
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=115"
+  }
+]

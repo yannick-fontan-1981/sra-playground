@@ -1,0 +1,60 @@
+{
+  "admissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+  "provenance": "ESCT · 6 completed levels · 118 retained actions · 354 fields reviewed independently. The session started at level 1 with one worker.Every action and its recorded boards are preserved. The full timeline is shown by default. This page is a reading of the retained record, not a newly executed run.Open frozen source G · 81e97572Explanation admission is frozen at 0c827bf5528733f7d86d3bb5b19717768cae1de3. Each Why, Check and Observed is qualified independently.Open frozen admission registry · 0c827bf5Native receiptSHA-2566c26eb7d43587f77f87a57d42eb035e24707c20959f9341251ad6da2deb62391Native action archiveSHA-2565425595b2f185a35722c674b35b133e64193c0efa138741040b244260fcfa5edSource proofSHA-2563a23434f9eef32c1fa316aeac9cdfe8a739f5fe6896fa3e93e436d3e707b903eIndependent field comparisonsSHA-2563aa23ac7a65e3fe6688c13ab1d65e0f1e873bdc29d539482238d916c87b731a4Native checkpointSHA-256038b71b8d19bf66d6e13e437ac0502f51cf184d3283227673fc0b67200365c81Read the final review and remaining questionsEvery timeline entry is the exact retained row.summary. Phases also contain the full chronological timeline, without phase compression. Level counters are calculated from these recorded actions.",
+  "provenanceLinks": [
+    {
+      "href": "https://github.com/yannick-fontan-1981/sra-playground/tree/81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "label": "Open frozen source G · 81e97572"
+    },
+    {
+      "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/src/sic/choice-rationale-reviewed.json",
+      "label": "Open frozen admission registry · 0c827bf5"
+    },
+    {
+      "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/candidate-g-esct-native-quality-receipt.json",
+      "label": "Native receipt"
+    },
+    {
+      "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/candidate-g-native-traces/esct-g.audit.jsonl.gz",
+      "label": "Native action archive"
+    },
+    {
+      "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
+      "label": "Source proof"
+    },
+    {
+      "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
+      "label": "Independent field comparisons"
+    },
+    {
+      "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/candidate-g-local-native-checkpoint.json",
+      "label": "Native checkpoint"
+    },
+    {
+      "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/esct-g-final-review.md",
+      "label": "Read the final review and remaining questions"
+    }
+  ],
+  "rating": {
+    "links": [
+      {
+        "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/candidate-f-explainability.md#esct",
+        "label": "Earlier candidate F review: 3.3/5 · 4f9d2632"
+      },
+      {
+        "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/candidate-f-explainability.md#esct",
+        "label": "Earlier candidate F review: 3.3/5 · 4f9d2632"
+      },
+      {
+        "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/candidate-c-explainability.md#esct",
+        "label": "Earlier candidate C review: 2.2/5 · 71ad8b32"
+      },
+      {
+        "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/candidate-g-explainability.md#esct",
+        "label": "Open the calculation, reviewed actions and limitations"
+      }
+    ],
+    "text": "Dynamic explanation quality · 3.4/5 · provisional · candidate GNative review of composed wording · 81e97572 · 118 of 118 operations read. Session migration is counted separately below.Earlier candidate F review: 3.3/5 · 4f9d2632 · 118 of 118 operations read. The samples may differ.Earlier candidate F review: 3.3/5 · 4f9d2632 · 118 of 118 operations read. The samples may differ.Earlier candidate C review: 2.2/5 · 71ad8b32 · 2 of 118 operations read. The samples may differ.DimensionScore / 5ReviewClarity2.5Les 354 champs et les 118 décisions ont été relus dans leur ordre. Les points colorés, la case annoncée, le mur et la sortie sont localisables. Les 20 raisons d’escorte réévaluées corrigent des repères erronés de l’ancien texte. Plusieurs Why répètent toutefois les coordonnées et le plan à chaque déplacement. Les raisons 40, 81–83 et 115 laissent des questions précises. Le niveau 1 manque encore de Check composés.Fidelity to the decision3.5Les 101 choix de route sont reconstruits depuis leurs faits préalables et leurs 101 retours physiques. G distingue le maintien prévu et sa confirmation: aux actions69/81/114, la pièce masque la case et la fermeture reste explicitement non confirmée. L’action115 dit que le passage ouvre maintenant. La justification temporelle40 conserve toutefois un délai relatif insuffisant pour comprendre la marge absolue.Reasoning across actions3.0Les continuations37–39 et96–100 citent le retour immédiatement précédent. Les actions78–80 gardent le rendez-vous tout en faisant décroître le trajet restant;84–86 suivent ouverture observée, indice de sortie et fermeture derrière la pièce. Les déplacements d’accompagnement restent répétitifs et n’explicitent pas toujours le changement de priorité.Evidence4.0Chaque phrase est liée à sa capture préalable, son retour acquis et leurs positions et empreintes dans des journaux natifs G vérifiés. Les six niveaux respectent les plafonds de référence et le parcoursF. La preuve a été relue dans les données, sans prétendre que les118 panneaux ont déjà été ouverts dans le site livré.Decisive moments3.936/46 moments repérés disposent des trois textes composés, des faits source et d’une preuve préalable. Valeur = 5 × 36/46, arrondie à 0,1. Ce calcul mesure le contenu candidat disponible et ne vaut pas admission sémantique.(2.5 + 3.5 + 3 + 4 + 3.9) / 5 = 3.4Note G provisoire 3,4/5 = (2,5+3,5+3+4+3,9)/5 après arrondi. La couverture décisive 36/46 mesure la présence des trois canaux et de leurs preuves. ESCT reste moins facile à suivre que FT09 : répétitions, maintien masqué, échéance 40 et derniers gestes demandent du travail. Les 20 admissions supplémentaires d’escorte ne changent pas la note. Les textes orange ne sont pas certifiés exacts : certaines affirmations héritées de maintien restent trop fortes. Admission et contrôle du viewer sont documentés séparément.Open the calculation, reviewed actions and limitations"
+  },
+  "url": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=85"
+}

@@ -1,0 +1,3913 @@
+{
+  "schema": "sic.candidate-g-viewer-verification.v1",
+  "verifiedAtUtc": "2026-12-10T02:15:30.037017+00:00",
+  "nativeSourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+  "admissionSourceSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+  "initialCaptureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+  "status": "verified within explicit DOM, screenshot and principal-navigation scopes",
+  "scope": [
+    "La navigation du viewer a été effectuée et enregistrée par l’agent parent. L’auteur de ce rapport a relu les reçus DOM et a ouvert visuellement chacun des 16 JPG listés; il ne prétend pas avoir lui-même piloté le navigateur.",
+    "Les 23 relevés de viewer-evidence.json appartiennent au lot initial sous 6f7c4cda. Ils contiennent 69 lectures de champs, avec répétitions de panneaux, soit les 36 champs uniques des 12 priorités. Les 36 lignes de projection sont strictement inchangées sous 0c827bf5; cette égalité ne transforme pas les anciennes captures en nouvelles captures.",
+    "Le correctif ESCT 85 a un reçu DOM et deux captures propres sous 0c827bf5. Les nouvelles captures FT09 63/64 montrent les preuves locales après le gel correctif. viewer-final-metadata.json ancre les métadonnées finales sur ce gel.",
+    "La présence et les dimensions non nulles des canvas sont vérifiées dans les reçus DOM. La relecture des JPG vérifie les images effectivement visibles et leurs légendes. Un texte hors cadrage est contrôlé par DOM, sans être déclaré relu visuellement dans ce cadrage.",
+    "Douze renvois principaux ont réellement été suivis, un pour chaque priorité. Les autres renvois sont inventoriés, mais aucune réussite exhaustive de tous les liens n’est revendiquée. View pattern proof ouvre une preuve locale; il ne doit pas être évalué comme une navigation vers une autre action.",
+    "Les 12 entrées de liens de provenance/note ESCT dans les métadonnées finales (11 destinations uniques) sont vérifiées comme destinations statiques figées et comme objets Git existants. Ce contrôle ne vaut pas ouverture HTTP de chaque lien.",
+    "Les notes G existantes restent 4.5/5, 3.9/5 et 3.4/5 sur le source natif 81e97572 et leurs périmètres complets de 75, 121 et 118 actions. Aucune nouvelle note et aucune nouvelle campagne native ne sont produites par ce rapport.",
+    "Le rapport ne conclut pas sur la continuité native: celle-ci est documentée séparément dans candidate-g-continuity-verification.json/.md."
+  ],
+  "priorityCounts": {
+    "actions": 12,
+    "uniqueFields": 36,
+    "composed_qualified": 29,
+    "prewritten": 7,
+    "absent": 0,
+    "domSnapshots": 23,
+    "individualDomFieldReadingsIncludingRepeatedSnapshots": 69,
+    "allTextsStatusesAndColorsMatchFinalProjections": true,
+    "all36ProjectionRowsUnchangedBetweenAdmissions": true
+  },
+  "completeProjectionCounts": {
+    "composed_qualified": 758,
+    "prewritten": 184,
+    "absent": 0
+  },
+  "independentChannelCounts": {
+    "Why": {
+      "composed_qualified": 6,
+      "prewritten": 6
+    },
+    "Check": {
+      "composed_qualified": 11,
+      "prewritten": 1
+    },
+    "Observed": {
+      "composed_qualified": 12
+    }
+  },
+  "actions": [
+    {
+      "game": "FT09",
+      "level": 6,
+      "sequence": 63,
+      "localSequence": 1,
+      "nativeCommand": {
+        "id": 6,
+        "data": {
+          "x": 47,
+          "y": 41
+        }
+      },
+      "viewerUrl": "http://127.0.0.1:4173/sic-g-review.html?game=FT09&action=63",
+      "statuses": {
+        "Why": "composed_qualified",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "domReceiptRecordIndices": [
+        0
+      ],
+      "lastDomDetailsState": [
+        {
+          "label": "Board used to choose this move",
+          "open": false
+        },
+        {
+          "label": "Pattern, anchor and correspondences",
+          "open": true
+        },
+        {
+          "label": "Board evidence",
+          "open": false
+        }
+      ],
+      "domGraphics": [
+        {
+          "height": "64",
+          "tag": "CANVAS",
+          "width": "64"
+        },
+        {
+          "height": "3",
+          "tag": "CANVAS",
+          "width": "3"
+        },
+        {
+          "height": "3",
+          "tag": "CANVAS",
+          "width": "3"
+        },
+        {
+          "height": "64",
+          "tag": "CANVAS",
+          "width": "64"
+        },
+        {
+          "height": "6",
+          "tag": "CANVAS",
+          "width": "6"
+        },
+        {
+          "height": "6",
+          "tag": "CANVAS",
+          "width": "6"
+        }
+      ],
+      "domGraphicsHaveNonzeroDimensions": true,
+      "imageFiles": [
+        "candidate-g-viewer/ft09-63-before.jpg",
+        "candidate-g-viewer/ft09-63-evidence-final.jpg"
+      ],
+      "principalNavigation": {
+        "game": "FT09",
+        "from": 63,
+        "label": "Open the earlier fitted alignment · action 1",
+        "expected": 1,
+        "observed": 1,
+        "passed": true
+      },
+      "otherLinksRecordedButNotAllFollowed": [
+        {
+          "attributes": [
+            [
+              "data-sic-pattern-proof-action",
+              "63"
+            ]
+          ],
+          "text": "View pattern proof · action 63",
+          "title": null
+        },
+        {
+          "attributes": [
+            [
+              "href",
+              "https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/docs/diagnostics/sic-choice-rationale-109/ft09-g-editorial-review.md"
+            ]
+          ],
+          "text": "Why this reference was selected · source and counterexample review",
+          "title": null
+        },
+        {
+          "attributes": [],
+          "text": "Open the earlier fitted alignment · action 1",
+          "title": null
+        },
+        {
+          "attributes": [],
+          "text": "Level 5, action 62",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199"
+        },
+        {
+          "attributes": [],
+          "text": "Level 5, action 61",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988"
+        },
+        {
+          "attributes": [],
+          "text": "Level 4, action 41",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb"
+        },
+        {
+          "attributes": [],
+          "text": "Board before action 1 · level 1",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+        }
+      ]
+    },
+    {
+      "game": "FT09",
+      "level": 6,
+      "sequence": 64,
+      "localSequence": 2,
+      "nativeCommand": {
+        "id": 6,
+        "data": {
+          "x": 23,
+          "y": 41
+        }
+      },
+      "viewerUrl": "http://127.0.0.1:4173/sic-g-review.html?game=FT09&action=64",
+      "statuses": {
+        "Why": "composed_qualified",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "domReceiptRecordIndices": [
+        1,
+        2
+      ],
+      "lastDomDetailsState": [
+        {
+          "label": "Board used to choose this move",
+          "open": true
+        },
+        {
+          "label": "Pattern, anchor and correspondences",
+          "open": true
+        },
+        {
+          "label": "Board evidence",
+          "open": true
+        }
+      ],
+      "domGraphics": [
+        {
+          "height": "64",
+          "tag": "CANVAS",
+          "width": "64"
+        },
+        {
+          "height": "3",
+          "tag": "CANVAS",
+          "width": "3"
+        },
+        {
+          "height": "64",
+          "tag": "CANVAS",
+          "width": "64"
+        },
+        {
+          "height": "6",
+          "tag": "CANVAS",
+          "width": "6"
+        },
+        {
+          "height": "6",
+          "tag": "CANVAS",
+          "width": "6"
+        }
+      ],
+      "domGraphicsHaveNonzeroDimensions": true,
+      "imageFiles": [
+        "candidate-g-viewer/ft09-64.jpg",
+        "candidate-g-viewer/ft09-64-evidence-final.jpg"
+      ],
+      "principalNavigation": {
+        "game": "FT09",
+        "from": 64,
+        "label": "Read the original repair plan explanation · action 63",
+        "expected": 63,
+        "observed": 63,
+        "passed": true
+      },
+      "otherLinksRecordedButNotAllFollowed": [
+        {
+          "attributes": [
+            [
+              "data-sic-original-explanation",
+              "63"
+            ]
+          ],
+          "text": "Read the original repair plan explanation · action 63",
+          "title": null
+        },
+        {
+          "attributes": [
+            [
+              "data-sic-pattern-proof-action",
+              "64"
+            ]
+          ],
+          "text": "View pattern proof · action 64",
+          "title": null
+        },
+        {
+          "attributes": [
+            [
+              "href",
+              "https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/docs/diagnostics/sic-choice-rationale-109/ft09-g-editorial-review.md"
+            ]
+          ],
+          "text": "Why this reference was selected · source and counterexample review",
+          "title": null
+        },
+        {
+          "attributes": [],
+          "text": "Open the earlier fitted alignment · action 1",
+          "title": null
+        },
+        {
+          "attributes": [],
+          "text": "Action 63",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:015f0b3aaeaddbad"
+        },
+        {
+          "attributes": [],
+          "text": "Level 5, action 62",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199"
+        },
+        {
+          "attributes": [],
+          "text": "Level 5, action 61",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988"
+        },
+        {
+          "attributes": [],
+          "text": "Level 4, action 41",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb"
+        },
+        {
+          "attributes": [],
+          "text": "Board before action 1 · level 1",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+        }
+      ]
+    },
+    {
+      "game": "FT09",
+      "level": 6,
+      "sequence": 75,
+      "localSequence": 13,
+      "nativeCommand": {
+        "id": 6,
+        "data": {
+          "x": 7,
+          "y": 9
+        }
+      },
+      "viewerUrl": "http://127.0.0.1:4173/sic-g-review.html?game=FT09&action=75",
+      "statuses": {
+        "Why": "composed_qualified",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "domReceiptRecordIndices": [
+        3,
+        4
+      ],
+      "lastDomDetailsState": [
+        {
+          "label": "Board used to choose this move",
+          "open": true
+        },
+        {
+          "label": "Pattern, anchor and correspondences",
+          "open": true
+        },
+        {
+          "label": "Completion animation",
+          "open": true
+        }
+      ],
+      "domGraphics": [
+        {
+          "height": "64",
+          "tag": "CANVAS",
+          "width": "64"
+        },
+        {
+          "height": "3",
+          "tag": "CANVAS",
+          "width": "3"
+        },
+        {
+          "height": "64",
+          "tag": "CANVAS",
+          "width": "64"
+        },
+        {
+          "height": "48",
+          "tag": "CANVAS",
+          "width": "56"
+        },
+        {
+          "height": "48",
+          "tag": "CANVAS",
+          "width": "56"
+        }
+      ],
+      "domGraphicsHaveNonzeroDimensions": true,
+      "imageFiles": [
+        "candidate-g-viewer/ft09-75.jpg"
+      ],
+      "principalNavigation": {
+        "game": "FT09",
+        "from": 75,
+        "label": "Action 74",
+        "expected": 74,
+        "observed": 74,
+        "passed": true
+      },
+      "otherLinksRecordedButNotAllFollowed": [
+        {
+          "attributes": [],
+          "text": "See where this plan began · action 64",
+          "title": null
+        },
+        {
+          "attributes": [
+            [
+              "data-sic-original-explanation",
+              "63"
+            ]
+          ],
+          "text": "Read the original repair plan explanation · action 63",
+          "title": null
+        },
+        {
+          "attributes": [
+            [
+              "data-sic-pattern-proof-action",
+              "75"
+            ]
+          ],
+          "text": "View pattern proof · action 75",
+          "title": null
+        },
+        {
+          "attributes": [
+            [
+              "href",
+              "https://github.com/yannick-fontan-1981/sra-playground/blob/codex/sic-choice-rationale-109/docs/diagnostics/sic-choice-rationale-109/ft09-g-editorial-review.md"
+            ]
+          ],
+          "text": "Why this reference was selected · source and counterexample review",
+          "title": null
+        },
+        {
+          "attributes": [],
+          "text": "Open the earlier fitted alignment · action 1",
+          "title": null
+        },
+        {
+          "attributes": [],
+          "text": "Action 74",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:75:frame:28459b08fc383253"
+        },
+        {
+          "attributes": [],
+          "text": "Action 63",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:64:frame:015f0b3aaeaddbad"
+        },
+        {
+          "attributes": [],
+          "text": "Level 5, action 62",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:63:frame:f4ca1c017efff199"
+        },
+        {
+          "attributes": [],
+          "text": "Level 5, action 61",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:62:frame:e7fda5d2c54ee988"
+        },
+        {
+          "attributes": [],
+          "text": "Level 4, action 41",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:42:frame:77716da8d4ce63eb"
+        },
+        {
+          "attributes": [],
+          "text": "Board before action 1 · level 1",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:b537cde839031c14"
+        }
+      ]
+    },
+    {
+      "game": "SPOR",
+      "level": 2,
+      "sequence": 23,
+      "localSequence": 9,
+      "nativeCommand": {
+        "id": 6,
+        "data": {
+          "x": 39,
+          "y": 52
+        }
+      },
+      "viewerUrl": "http://127.0.0.1:4173/sic-g-review.html?game=SPOR&action=23",
+      "statuses": {
+        "Why": "prewritten",
+        "Check": "prewritten",
+        "Observed": "composed_qualified"
+      },
+      "domReceiptRecordIndices": [
+        5,
+        6
+      ],
+      "lastDomDetailsState": [
+        {
+          "label": "Board used to choose this move",
+          "open": true
+        },
+        {
+          "label": "Observed comparison",
+          "open": true
+        },
+        {
+          "label": "Engine check",
+          "open": false
+        }
+      ],
+      "domGraphics": [
+        {
+          "height": "64",
+          "tag": "CANVAS",
+          "width": "64"
+        },
+        {
+          "height": "14",
+          "tag": "CANVAS",
+          "width": "12"
+        },
+        {
+          "height": "14",
+          "tag": "CANVAS",
+          "width": "12"
+        }
+      ],
+      "domGraphicsHaveNonzeroDimensions": true,
+      "imageFiles": [
+        "candidate-g-viewer/spor-23.jpg"
+      ],
+      "principalNavigation": {
+        "game": "SPOR",
+        "from": 23,
+        "label": "Action 22",
+        "expected": 22,
+        "observed": 22,
+        "passed": true
+      },
+      "otherLinksRecordedButNotAllFollowed": [
+        {
+          "attributes": [],
+          "text": "Action 22",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:23:frame:b5b4fc5500bdb452"
+        },
+        {
+          "attributes": [],
+          "text": "Action 15",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:16:frame:a19e26ff84d813fe"
+        },
+        {
+          "attributes": [],
+          "text": "Level 1, action 14",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1"
+        },
+        {
+          "attributes": [],
+          "text": "Level 1, action 13",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30"
+        }
+      ]
+    },
+    {
+      "game": "SPOR",
+      "level": 3,
+      "sequence": 31,
+      "localSequence": 3,
+      "nativeCommand": {
+        "id": 6,
+        "data": {
+          "x": 55,
+          "y": 29
+        }
+      },
+      "viewerUrl": "http://127.0.0.1:4173/sic-g-review.html?game=SPOR&action=31",
+      "statuses": {
+        "Why": "composed_qualified",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "domReceiptRecordIndices": [
+        7,
+        8
+      ],
+      "lastDomDetailsState": [
+        {
+          "label": "Board used to choose this move",
+          "open": true
+        },
+        {
+          "label": "Observed comparison",
+          "open": true
+        },
+        {
+          "label": "Alternatives",
+          "open": true
+        }
+      ],
+      "domGraphics": [
+        {
+          "height": "24",
+          "tag": "CANVAS",
+          "width": "13"
+        },
+        {
+          "height": "21",
+          "tag": "CANVAS",
+          "width": "13"
+        },
+        {
+          "height": "21",
+          "tag": "CANVAS",
+          "width": "13"
+        }
+      ],
+      "domGraphicsHaveNonzeroDimensions": true,
+      "imageFiles": [
+        "candidate-g-viewer/spor-31.jpg"
+      ],
+      "principalNavigation": {
+        "game": "SPOR",
+        "from": 31,
+        "label": "Action 29",
+        "expected": 29,
+        "observed": 29,
+        "passed": true
+      },
+      "otherLinksRecordedButNotAllFollowed": [
+        {
+          "attributes": [],
+          "text": "Action 29",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:30:frame:475f306d2ff2fb4f"
+        },
+        {
+          "attributes": [],
+          "text": "Action 30",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:31:frame:3a932be20abc9581"
+        },
+        {
+          "attributes": [],
+          "text": "Level 2, action 28",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987"
+        },
+        {
+          "attributes": [],
+          "text": "Level 2, action 27",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c"
+        },
+        {
+          "attributes": [],
+          "text": "Level 1, action 14",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1"
+        },
+        {
+          "attributes": [],
+          "text": "Level 1, action 13",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30"
+        }
+      ]
+    },
+    {
+      "game": "SPOR",
+      "level": 4,
+      "sequence": 48,
+      "localSequence": 3,
+      "nativeCommand": {
+        "id": 6,
+        "data": {
+          "x": 55,
+          "y": 29
+        }
+      },
+      "viewerUrl": "http://127.0.0.1:4173/sic-g-review.html?game=SPOR&action=48",
+      "statuses": {
+        "Why": "composed_qualified",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "domReceiptRecordIndices": [
+        9,
+        10
+      ],
+      "lastDomDetailsState": [
+        {
+          "label": "Board used to choose this move",
+          "open": true
+        },
+        {
+          "label": "Observed comparison",
+          "open": true
+        },
+        {
+          "label": "Alternatives",
+          "open": false
+        }
+      ],
+      "domGraphics": [
+        {
+          "height": "24",
+          "tag": "CANVAS",
+          "width": "13"
+        },
+        {
+          "height": "21",
+          "tag": "CANVAS",
+          "width": "13"
+        },
+        {
+          "height": "21",
+          "tag": "CANVAS",
+          "width": "13"
+        }
+      ],
+      "domGraphicsHaveNonzeroDimensions": true,
+      "imageFiles": [
+        "candidate-g-viewer/spor-48.jpg"
+      ],
+      "principalNavigation": {
+        "game": "SPOR",
+        "from": 48,
+        "label": "Level 3, action 45",
+        "expected": 45,
+        "observed": 45,
+        "passed": true,
+        "details": [
+          {
+            "label": "Board used to choose this move",
+            "open": false,
+            "text": null
+          },
+          {
+            "label": "Completion animation",
+            "open": true,
+            "text": "Completion animation\nBefore the winning action\nAnimation frame 12 from the winning action"
+          }
+        ]
+      },
+      "otherLinksRecordedButNotAllFollowed": [
+        {
+          "attributes": [],
+          "text": "Level 3, action 45",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:46:frame:54beb3d7559a8d9f"
+        },
+        {
+          "attributes": [],
+          "text": "Action 47",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:48:frame:c41f1d47935da97c"
+        },
+        {
+          "attributes": [],
+          "text": "Level 3, action 44",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:45:frame:02d92b1747e8c9d9"
+        },
+        {
+          "attributes": [],
+          "text": "Level 2, action 28",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:29:frame:371fb35877829987"
+        },
+        {
+          "attributes": [],
+          "text": "Level 2, action 27",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:28:frame:19587ef702db407c"
+        },
+        {
+          "attributes": [],
+          "text": "Level 1, action 14",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:15:frame:145517c50e6f48b1"
+        },
+        {
+          "attributes": [],
+          "text": "Level 1, action 13",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:9c5cf1b142ceda30"
+        }
+      ]
+    },
+    {
+      "game": "ESCT",
+      "level": 3,
+      "sequence": 40,
+      "localSequence": 7,
+      "nativeCommand": {
+        "id": 2
+      },
+      "viewerUrl": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=40",
+      "statuses": {
+        "Why": "prewritten",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "domReceiptRecordIndices": [
+        11,
+        12
+      ],
+      "lastDomDetailsState": [
+        {
+          "label": "Board used to choose this move",
+          "open": true
+        },
+        {
+          "label": "Board evidence",
+          "open": true
+        }
+      ],
+      "domGraphics": [
+        {
+          "height": "64",
+          "tag": "CANVAS",
+          "width": "64"
+        },
+        {
+          "height": "8",
+          "tag": "CANVAS",
+          "width": "7"
+        },
+        {
+          "height": "8",
+          "tag": "CANVAS",
+          "width": "7"
+        }
+      ],
+      "domGraphicsHaveNonzeroDimensions": true,
+      "imageFiles": [
+        "candidate-g-viewer/esct-40.jpg"
+      ],
+      "principalNavigation": {
+        "game": "ESCT",
+        "from": 40,
+        "label": "Action 39",
+        "expected": 39,
+        "observed": 39,
+        "passed": true
+      },
+      "otherLinksRecordedButNotAllFollowed": [
+        {
+          "attributes": [],
+          "text": "Action 39",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:40:frame:dc92266b77279dda"
+        },
+        {
+          "attributes": [],
+          "text": "Action 38",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:39:frame:6bf3fd284b51fa7b"
+        },
+        {
+          "attributes": [],
+          "text": "Action 37",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:38:frame:4b24222ad2d3c311"
+        },
+        {
+          "attributes": [],
+          "text": "Action 36",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:37:frame:b2fc9a34872f0c06"
+        },
+        {
+          "attributes": [],
+          "text": "Action 35",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:36:frame:220f436a3b2e79cf"
+        },
+        {
+          "attributes": [],
+          "text": "Action 34",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:35:frame:ec0441193bf0d447"
+        },
+        {
+          "attributes": [],
+          "text": "Level 2, action 33",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:3:revision:34:frame:3238e70436af0dfe"
+        }
+      ]
+    },
+    {
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 81,
+      "localSequence": 5,
+      "nativeCommand": {
+        "id": 5
+      },
+      "viewerUrl": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=81",
+      "statuses": {
+        "Why": "prewritten",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "domReceiptRecordIndices": [
+        13,
+        14
+      ],
+      "lastDomDetailsState": [
+        {
+          "label": "Board used to choose this move",
+          "open": true
+        },
+        {
+          "label": "Observed animation",
+          "open": true
+        },
+        {
+          "label": "Engine check",
+          "open": false
+        }
+      ],
+      "domGraphics": [
+        {
+          "height": "64",
+          "tag": "CANVAS",
+          "width": "64"
+        },
+        {
+          "height": "4",
+          "tag": "CANVAS",
+          "width": "4"
+        },
+        {
+          "height": "4",
+          "tag": "CANVAS",
+          "width": "4"
+        }
+      ],
+      "domGraphicsHaveNonzeroDimensions": true,
+      "imageFiles": [
+        "candidate-g-viewer/esct-81.jpg"
+      ],
+      "principalNavigation": {
+        "game": "ESCT",
+        "from": 81,
+        "label": "Action 80",
+        "expected": 80,
+        "observed": 80,
+        "passed": true
+      },
+      "otherLinksRecordedButNotAllFollowed": [
+        {
+          "attributes": [],
+          "text": "Action 80",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2"
+        },
+        {
+          "attributes": [],
+          "text": "Action 79",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc"
+        },
+        {
+          "attributes": [],
+          "text": "Action 78",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03"
+        },
+        {
+          "attributes": [],
+          "text": "Action 77",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122"
+        },
+        {
+          "attributes": [],
+          "text": "Level 4, action 76",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a"
+        },
+        {
+          "attributes": [],
+          "text": "Level 4, action 75",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:76:frame:e3436ceb3d4a1815"
+        },
+        {
+          "attributes": [],
+          "text": "Level 4, action 74",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:75:frame:3f148004c3ea55a8"
+        }
+      ]
+    },
+    {
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 82,
+      "localSequence": 6,
+      "nativeCommand": {
+        "id": 2
+      },
+      "viewerUrl": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=82",
+      "statuses": {
+        "Why": "prewritten",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "domReceiptRecordIndices": [
+        15,
+        16
+      ],
+      "lastDomDetailsState": [
+        {
+          "label": "Board used to choose this move",
+          "open": true
+        },
+        {
+          "label": "Board evidence",
+          "open": true
+        }
+      ],
+      "domGraphics": [
+        {
+          "height": "64",
+          "tag": "CANVAS",
+          "width": "64"
+        },
+        {
+          "height": "8",
+          "tag": "CANVAS",
+          "width": "4"
+        },
+        {
+          "height": "8",
+          "tag": "CANVAS",
+          "width": "4"
+        }
+      ],
+      "domGraphicsHaveNonzeroDimensions": true,
+      "imageFiles": [
+        "candidate-g-viewer/esct-82.jpg"
+      ],
+      "principalNavigation": {
+        "game": "ESCT",
+        "from": 82,
+        "label": "Action 81",
+        "expected": 81,
+        "observed": 81,
+        "passed": true
+      },
+      "otherLinksRecordedButNotAllFollowed": [
+        {
+          "attributes": [],
+          "text": "Action 81",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06"
+        },
+        {
+          "attributes": [],
+          "text": "Action 80",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2"
+        },
+        {
+          "attributes": [],
+          "text": "Action 79",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc"
+        },
+        {
+          "attributes": [],
+          "text": "Action 78",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03"
+        },
+        {
+          "attributes": [],
+          "text": "Action 77",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122"
+        },
+        {
+          "attributes": [],
+          "text": "Level 4, action 76",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a"
+        },
+        {
+          "attributes": [],
+          "text": "Level 4, action 75",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:76:frame:e3436ceb3d4a1815"
+        }
+      ]
+    },
+    {
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 83,
+      "localSequence": 7,
+      "nativeCommand": {
+        "id": 5
+      },
+      "viewerUrl": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=83",
+      "statuses": {
+        "Why": "prewritten",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "domReceiptRecordIndices": [
+        17,
+        18
+      ],
+      "lastDomDetailsState": [
+        {
+          "label": "Board used to choose this move",
+          "open": true
+        },
+        {
+          "label": "Observed animation",
+          "open": true
+        },
+        {
+          "label": "Engine check",
+          "open": false
+        }
+      ],
+      "domGraphics": [
+        {
+          "height": "64",
+          "tag": "CANVAS",
+          "width": "64"
+        },
+        {
+          "height": "8",
+          "tag": "CANVAS",
+          "width": "4"
+        },
+        {
+          "height": "8",
+          "tag": "CANVAS",
+          "width": "4"
+        }
+      ],
+      "domGraphicsHaveNonzeroDimensions": true,
+      "imageFiles": [
+        "candidate-g-viewer/esct-83.jpg"
+      ],
+      "principalNavigation": {
+        "game": "ESCT",
+        "from": 83,
+        "label": "Action 82",
+        "expected": 82,
+        "observed": 82,
+        "passed": true
+      },
+      "otherLinksRecordedButNotAllFollowed": [
+        {
+          "attributes": [],
+          "text": "Action 82",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:41be7d2ec491da1d"
+        },
+        {
+          "attributes": [],
+          "text": "Action 81",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06"
+        },
+        {
+          "attributes": [],
+          "text": "Action 80",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2"
+        },
+        {
+          "attributes": [],
+          "text": "Action 79",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc"
+        },
+        {
+          "attributes": [],
+          "text": "Action 78",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03"
+        },
+        {
+          "attributes": [],
+          "text": "Action 77",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122"
+        },
+        {
+          "attributes": [],
+          "text": "Level 4, action 76",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:77:frame:bcce0f6d0e10c91a"
+        }
+      ]
+    },
+    {
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 84,
+      "localSequence": 8,
+      "nativeCommand": {
+        "id": 1
+      },
+      "viewerUrl": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=84",
+      "statuses": {
+        "Why": "composed_qualified",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "domReceiptRecordIndices": [
+        19,
+        20
+      ],
+      "lastDomDetailsState": [
+        {
+          "label": "Board used to choose this move",
+          "open": true
+        },
+        {
+          "label": "Board evidence",
+          "open": true
+        }
+      ],
+      "domGraphics": [
+        {
+          "height": "64",
+          "tag": "CANVAS",
+          "width": "64"
+        },
+        {
+          "height": "8",
+          "tag": "CANVAS",
+          "width": "4"
+        },
+        {
+          "height": "8",
+          "tag": "CANVAS",
+          "width": "4"
+        }
+      ],
+      "domGraphicsHaveNonzeroDimensions": true,
+      "imageFiles": [
+        "candidate-g-viewer/esct-84.jpg"
+      ],
+      "principalNavigation": {
+        "game": "ESCT",
+        "from": 84,
+        "label": "Action 83",
+        "expected": 83,
+        "observed": 83,
+        "passed": true
+      },
+      "otherLinksRecordedButNotAllFollowed": [
+        {
+          "attributes": [],
+          "text": "Action 83",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:84:frame:0800ab4c52e29709"
+        },
+        {
+          "attributes": [],
+          "text": "Action 82",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:83:frame:41be7d2ec491da1d"
+        },
+        {
+          "attributes": [],
+          "text": "Action 81",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:82:frame:843a4084a3a0ce06"
+        },
+        {
+          "attributes": [],
+          "text": "Action 80",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:81:frame:fd63d8e0a45d5ff2"
+        },
+        {
+          "attributes": [],
+          "text": "Action 79",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:80:frame:dbb6ed833c1581cc"
+        },
+        {
+          "attributes": [],
+          "text": "Action 78",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:79:frame:f8481c5996d14d03"
+        },
+        {
+          "attributes": [],
+          "text": "Action 77",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:78:frame:d1fe38c7f8c78122"
+        }
+      ]
+    },
+    {
+      "game": "ESCT",
+      "level": 6,
+      "sequence": 115,
+      "localSequence": 22,
+      "nativeCommand": {
+        "id": 5
+      },
+      "viewerUrl": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=115",
+      "statuses": {
+        "Why": "prewritten",
+        "Check": "composed_qualified",
+        "Observed": "composed_qualified"
+      },
+      "domReceiptRecordIndices": [
+        21,
+        22
+      ],
+      "lastDomDetailsState": [
+        {
+          "label": "Board used to choose this move",
+          "open": true
+        },
+        {
+          "label": "Observed animation",
+          "open": true
+        },
+        {
+          "label": "Engine check",
+          "open": false
+        }
+      ],
+      "domGraphics": [
+        {
+          "height": "64",
+          "tag": "CANVAS",
+          "width": "64"
+        },
+        {
+          "height": "8",
+          "tag": "CANVAS",
+          "width": "8"
+        },
+        {
+          "height": "8",
+          "tag": "CANVAS",
+          "width": "8"
+        }
+      ],
+      "domGraphicsHaveNonzeroDimensions": true,
+      "imageFiles": [
+        "candidate-g-viewer/esct-115.jpg"
+      ],
+      "principalNavigation": {
+        "game": "ESCT",
+        "from": 115,
+        "label": "See the return that changed this plan · action 114",
+        "expected": 114,
+        "observed": 114,
+        "passed": true
+      },
+      "otherLinksRecordedButNotAllFollowed": [
+        {
+          "attributes": [],
+          "text": "See the return that changed this plan · action 114",
+          "title": null
+        },
+        {
+          "attributes": [],
+          "text": "Action 113",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:114:frame:500938b1b1ff7270"
+        },
+        {
+          "attributes": [],
+          "text": "Action 112",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:113:frame:947652a7169efdd8"
+        },
+        {
+          "attributes": [],
+          "text": "Action 111",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:112:frame:7c4d01e77aa3abef"
+        },
+        {
+          "attributes": [],
+          "text": "Action 110",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:111:frame:57a4eb3bcc63848b"
+        },
+        {
+          "attributes": [],
+          "text": "Action 109",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:110:frame:a146c59f3925da45"
+        },
+        {
+          "attributes": [],
+          "text": "Action 108",
+          "title": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:109:frame:961a185a7ab46357"
+        }
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "id": "FT09:6:63:reason",
+      "game": "FT09",
+      "level": 6,
+      "sequence": 63,
+      "localSequence": 1,
+      "channel": "reason",
+      "label": "Why",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "SIC tests the yellow cell at pixel (48, 42) before the planned repair to verify the predicted change of 2 cells. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The white square directly above the green center of the small pattern at pixel (48, 50) requires the yellow cell at pixel (48, 42) directly above this pattern to match green. The gray square of the pattern at pixel (40, 26) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The effect of this click is unknown. The yellow cell directly above the selected cell would change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (48, 34) would restore this cell to yellow, while the selected cell would stay green. The predicted changes would leave 12 unmatched cells. The plan with 13 clicks can satisfy 22 requirements if tests confirm the predicted effects.",
+      "expectedProjectionText": "SIC tests the yellow cell at pixel (48, 42) before the planned repair to verify the predicted change of 2 cells. The earlier comparisons of the patterns gave the best fit when the center of each small pattern served as a color reference. The white square directly above the green center of the small pattern at pixel (48, 50) requires the yellow cell at pixel (48, 42) directly above this pattern to match green. The gray square of the pattern at pixel (40, 26) requires the yellow cell directly above the selected cell to differ from green. The magenta mark points toward the cell directly above the selected cell. The effect of this click is unknown. The yellow cell directly above the selected cell would change temporarily to green, although green does not satisfy the requirement of this cell. The planned click at pixel (48, 34) would restore this cell to yellow, while the selected cell would stay green. The predicted changes would leave 12 unmatched cells. The plan with 13 clicks can satisfy 22 requirements if tests confirm the predicted effects.",
+      "legacyText": "The marking at row 39, column 45 suggests a control. SIC needs to verify which cells it changes to decide whether it can make the field match the examples.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 0,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 19966390,
+          "bytes": 289072,
+          "sha256": "eceda21afd988e65909d7ec05611be24a2546eaed42715a19ef19b63fbffba96"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18506056,
+          "bytes": 177146,
+          "sha256": "bc49e04e812c14c5a0a177cb2d5ab62f391fb75b1b0d1cae280e2e2c96606167"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18683202,
+          "bytes": 90971,
+          "sha256": "c74ef6de2fde4500647e632b0c978726efab07919b25acba88a18d544f96ba61"
+        }
+      }
+    },
+    {
+      "id": "FT09:6:63:expectation",
+      "game": "FT09",
+      "level": 6,
+      "sequence": 63,
+      "localSequence": 1,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "Check whether the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged.",
+      "expectedProjectionText": "Check whether the yellow cell directly above the selected cell and the selected yellow cell change to green. Check that the rest of the field stays unchanged.",
+      "legacyText": "Check for predicted color changes at row 31, column 45 from yellow to green and row 39, column 45 from yellow to green. The rest of the field should stay as it was.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 0,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 19966390,
+          "bytes": 289072,
+          "sha256": "eceda21afd988e65909d7ec05611be24a2546eaed42715a19ef19b63fbffba96"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18506056,
+          "bytes": 177146,
+          "sha256": "bc49e04e812c14c5a0a177cb2d5ab62f391fb75b1b0d1cae280e2e2c96606167"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18683202,
+          "bytes": 90971,
+          "sha256": "c74ef6de2fde4500647e632b0c978726efab07919b25acba88a18d544f96ba61"
+        }
+      }
+    },
+    {
+      "id": "FT09:6:63:result",
+      "game": "FT09",
+      "level": 6,
+      "sequence": 63,
+      "localSequence": 1,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged.",
+      "expectedProjectionText": "The yellow cell directly above the selected cell and the selected yellow cell changed to green. The rest of the field stayed unchanged.",
+      "legacyText": "The predicted color changes appeared at row 31, column 45 from yellow to green and row 39, column 45 from yellow to green. The rest of the field stayed the same.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 0,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 19966390,
+          "bytes": 289072,
+          "sha256": "eceda21afd988e65909d7ec05611be24a2546eaed42715a19ef19b63fbffba96"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18506056,
+          "bytes": 177146,
+          "sha256": "bc49e04e812c14c5a0a177cb2d5ab62f391fb75b1b0d1cae280e2e2c96606167"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18683202,
+          "bytes": 90971,
+          "sha256": "c74ef6de2fde4500647e632b0c978726efab07919b25acba88a18d544f96ba61"
+        }
+      }
+    },
+    {
+      "id": "FT09:6:64:reason",
+      "game": "FT09",
+      "level": 6,
+      "sequence": 64,
+      "localSequence": 2,
+      "channel": "reason",
+      "label": "Why",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "SIC continues the repair plan from action 63. The white square directly below the green center of the small pattern at pixel (24, 34) requires the yellow cell at pixel (24, 42) directly below this pattern to match green. The magenta mark points toward the position directly above the selected cell. The neighbor directly above the selected cell is a pattern, so this pattern should stay unchanged. Action 63 confirmed the effect of this type of control. This click should reduce the mismatches from 12 cells to 11 cells. 1 cell would remain unmatched without this click.",
+      "expectedProjectionText": "SIC continues the repair plan from action 63. The white square directly below the green center of the small pattern at pixel (24, 34) requires the yellow cell at pixel (24, 42) directly below this pattern to match green. The magenta mark points toward the position directly above the selected cell. The neighbor directly above the selected cell is a pattern, so this pattern should stay unchanged. Action 63 confirmed the effect of this type of control. This click should reduce the mismatches from 12 cells to 11 cells. 1 cell would remain unmatched without this click.",
+      "legacyText": "The repair uses the measured effect of the control at row 39, column 21 to make the field match the examples.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 2,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 20255462,
+          "bytes": 459892,
+          "sha256": "db3f6543cde5892bbc5d3637c16fdeb602f079ae346dd1ac96943722a977d0de"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18774173,
+          "bytes": 347819,
+          "sha256": "b49e7f86faad02ad5b20574090cb4832e26190d3e278ef05dabd97b99c6eb1c6"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 19121992,
+          "bytes": 91695,
+          "sha256": "53e92e0579455810e92c1536921516fd6589e6eab3e7f5b17cec3716832412dd"
+        }
+      }
+    },
+    {
+      "id": "FT09:6:64:expectation",
+      "game": "FT09",
+      "level": 6,
+      "sequence": 64,
+      "localSequence": 2,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged.",
+      "expectedProjectionText": "Check that the selected yellow cell changes to green. Check that the rest of the field stays unchanged.",
+      "legacyText": "Check for predicted color changes at row 39, column 21 from yellow to green. The rest of the field should stay as it was.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 2,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 20255462,
+          "bytes": 459892,
+          "sha256": "db3f6543cde5892bbc5d3637c16fdeb602f079ae346dd1ac96943722a977d0de"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18774173,
+          "bytes": 347819,
+          "sha256": "b49e7f86faad02ad5b20574090cb4832e26190d3e278ef05dabd97b99c6eb1c6"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 19121992,
+          "bytes": 91695,
+          "sha256": "53e92e0579455810e92c1536921516fd6589e6eab3e7f5b17cec3716832412dd"
+        }
+      }
+    },
+    {
+      "id": "FT09:6:64:result",
+      "game": "FT09",
+      "level": 6,
+      "sequence": 64,
+      "localSequence": 2,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "The selected yellow cell changed to green. The rest of the field stayed unchanged.",
+      "expectedProjectionText": "The selected yellow cell changed to green. The rest of the field stayed unchanged.",
+      "legacyText": "The predicted color changes appeared at row 39, column 21 from yellow to green. The rest of the field stayed the same.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 2,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 20255462,
+          "bytes": 459892,
+          "sha256": "db3f6543cde5892bbc5d3637c16fdeb602f079ae346dd1ac96943722a977d0de"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 18774173,
+          "bytes": 347819,
+          "sha256": "b49e7f86faad02ad5b20574090cb4832e26190d3e278ef05dabd97b99c6eb1c6"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 19121992,
+          "bytes": 91695,
+          "sha256": "53e92e0579455810e92c1536921516fd6589e6eab3e7f5b17cec3716832412dd"
+        }
+      }
+    },
+    {
+      "id": "FT09:6:75:reason",
+      "game": "FT09",
+      "level": 6,
+      "sequence": 75,
+      "localSequence": 13,
+      "channel": "reason",
+      "label": "Why",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "The return of action 74 supported the prediction. SIC continues the repair plan from the earlier explanation. The gray square directly to the left of the green center of the small pattern at pixel (16, 10) requires the green cell at pixel (8, 10) directly to the left of this pattern to differ from green. The magenta mark points toward the position directly above the selected cell. The position directly above the selected cell is outside the field. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 1 cell to 0 cells. 1 cell would remain unmatched without this click.",
+      "expectedProjectionText": "The return of action 74 supported the prediction. SIC continues the repair plan from the earlier explanation. The gray square directly to the left of the green center of the small pattern at pixel (16, 10) requires the green cell at pixel (8, 10) directly to the left of this pattern to differ from green. The magenta mark points toward the position directly above the selected cell. The position directly above the selected cell is outside the field. The earlier test confirmed the effect of this type of control. This click should reduce the mismatches from 1 cell to 0 cells. 1 cell would remain unmatched without this click.",
+      "legacyText": "The repair uses the measured effect of the control at row 7, column 5 to make the field match the examples.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 4,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 25244864,
+          "bytes": 454176,
+          "sha256": "7fa18c405b2d46e5ef69cc2dc671f37e2f2b7532d794e6e13e87c910ff2a7ef5"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 23517629,
+          "bytes": 337969,
+          "sha256": "835aebbd3a2a89663a021ec7c437c6cb1802beaabb1028bb47dc8d0e99b3bc5a"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 23855598,
+          "bytes": 83370,
+          "sha256": "70aa5484f207b4c2d0b31925b3fbaf7e5e5245fe36321859b2b953ac161a4dfe"
+        }
+      }
+    },
+    {
+      "id": "FT09:6:75:expectation",
+      "game": "FT09",
+      "level": 6,
+      "sequence": 75,
+      "localSequence": 13,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "Check that the selected green cell changes to yellow. Check that the rest of the field stays unchanged.",
+      "expectedProjectionText": "Check that the selected green cell changes to yellow. Check that the rest of the field stays unchanged.",
+      "legacyText": "Check for predicted color changes at row 7, column 5 from green to yellow. The rest of the field should stay as it was.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 4,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 25244864,
+          "bytes": 454176,
+          "sha256": "7fa18c405b2d46e5ef69cc2dc671f37e2f2b7532d794e6e13e87c910ff2a7ef5"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 23517629,
+          "bytes": 337969,
+          "sha256": "835aebbd3a2a89663a021ec7c437c6cb1802beaabb1028bb47dc8d0e99b3bc5a"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 23855598,
+          "bytes": 83370,
+          "sha256": "70aa5484f207b4c2d0b31925b3fbaf7e5e5245fe36321859b2b953ac161a4dfe"
+        }
+      }
+    },
+    {
+      "id": "FT09:6:75:result",
+      "game": "FT09",
+      "level": 6,
+      "sequence": 75,
+      "localSequence": 13,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "Frame 1 shows that the selected green cell changed to yellow. The rest of the field stayed unchanged. SIC completed level 6.",
+      "expectedProjectionText": "Frame 1 shows that the selected green cell changed to yellow. The rest of the field stayed unchanged. SIC completed level 6.",
+      "legacyText": "The winning animation shows all the predicted field edits, with the other cells preserved. The game recorded another completed level.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 4,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit.jsonl",
+          "offset": 25244864,
+          "bytes": 454176,
+          "sha256": "7fa18c405b2d46e5ef69cc2dc671f37e2f2b7532d794e6e13e87c910ff2a7ef5"
+        },
+        "executed": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 23517629,
+          "bytes": 337969,
+          "sha256": "835aebbd3a2a89663a021ec7c437c6cb1802beaabb1028bb47dc8d0e99b3bc5a"
+        },
+        "acquired": {
+          "replay": "ft09-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "ft09-g.jsonl.audit-events.jsonl",
+          "offset": 23855598,
+          "bytes": 83370,
+          "sha256": "70aa5484f207b4c2d0b31925b3fbaf7e5e5245fe36321859b2b953ac161a4dfe"
+        }
+      }
+    },
+    {
+      "id": "SPOR:2:23:reason",
+      "game": "SPOR",
+      "level": 2,
+      "sequence": 23,
+      "localSequence": 9,
+      "channel": "reason",
+      "label": "Why",
+      "status": "prewritten",
+      "cssColor": "rgb(232, 149, 56)",
+      "observedDomText": "Prewritten explanation · SIC tries the marked control in the chamber at row 49, column 39 to see whether it changes the chamber or makes material available farther along.",
+      "expectedProjectionText": "SIC tries the marked control in the chamber at row 49, column 39 to see whether it changes the chamber or makes material available farther along.",
+      "legacyText": "SIC tries the marked control in the chamber at row 49, column 39 to see whether it changes the chamber or makes material available farther along.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 6,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 9352177,
+          "bytes": 589928,
+          "sha256": "a95da83e94402df333fb4132cbb6d9ba49450ab46d44ce096d4cc5937a66a52b"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 8917056,
+          "bytes": 481593,
+          "sha256": "df00aec5e2e59f32d966dd1d4c27faef249063a6d9c0b681551d7ea0a116e069"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 9398649,
+          "bytes": 89879,
+          "sha256": "e212cc6a10fab9398ceca5e4bdc19d1fe0a5cef39349ecb67510f8ac9af9a559"
+        }
+      }
+    },
+    {
+      "id": "SPOR:2:23:expectation",
+      "game": "SPOR",
+      "level": 2,
+      "sequence": 23,
+      "localSequence": 9,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "prewritten",
+      "cssColor": "rgb(232, 149, 56)",
+      "observedDomText": "Prewritten explanation · Compare the material and marking of the chamber at row 49, column 39 before and after this command, and look for a response in the neighboring chambers.",
+      "expectedProjectionText": "Compare the material and marking of the chamber at row 49, column 39 before and after this command, and look for a response in the neighboring chambers.",
+      "legacyText": "Compare the material and marking of the chamber at row 49, column 39 before and after this command, and look for a response in the neighboring chambers.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 6,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 9352177,
+          "bytes": 589928,
+          "sha256": "a95da83e94402df333fb4132cbb6d9ba49450ab46d44ce096d4cc5937a66a52b"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 8917056,
+          "bytes": 481593,
+          "sha256": "df00aec5e2e59f32d966dd1d4c27faef249063a6d9c0b681551d7ea0a116e069"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 9398649,
+          "bytes": 89879,
+          "sha256": "e212cc6a10fab9398ceca5e4bdc19d1fe0a5cef39349ecb67510f8ac9af9a559"
+        }
+      }
+    },
+    {
+      "id": "SPOR:2:23:result",
+      "game": "SPOR",
+      "level": 2,
+      "sequence": 23,
+      "localSequence": 9,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "The selected compartment at pixel (39, 49) stayed empty. Its white mark stayed visible. The black patch of the selected compartment at pixel (40, 53) changed to white over 4 pixels. This return did not confirm a transfer to a different compartment. The level did not advance.",
+      "expectedProjectionText": "The selected compartment at pixel (39, 49) stayed empty. Its white mark stayed visible. The black patch of the selected compartment at pixel (40, 53) changed to white over 4 pixels. This return did not confirm a transfer to a different compartment. The level did not advance.",
+      "legacyText": "The compartment still holds 0 visible material pixels. The measured amount of each color stayed the same. Transfer to another compartment remains unverified in this return.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 6,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 9352177,
+          "bytes": 589928,
+          "sha256": "a95da83e94402df333fb4132cbb6d9ba49450ab46d44ce096d4cc5937a66a52b"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 8917056,
+          "bytes": 481593,
+          "sha256": "df00aec5e2e59f32d966dd1d4c27faef249063a6d9c0b681551d7ea0a116e069"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 9398649,
+          "bytes": 89879,
+          "sha256": "e212cc6a10fab9398ceca5e4bdc19d1fe0a5cef39349ecb67510f8ac9af9a559"
+        }
+      }
+    },
+    {
+      "id": "SPOR:3:31:reason",
+      "game": "SPOR",
+      "level": 3,
+      "sequence": 31,
+      "localSequence": 3,
+      "channel": "reason",
+      "label": "Why",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "The selected compartment at pixel (55, 22) contains gray material. SIC uses the control at pixel (56, 30) to check whether this material moves toward the confirmed outlet at pixel (60, 21). The selected compartment and the other compartment at pixel (8, 49) have the same priority. SIC uses the selected compartment first because it is farther along the horizontal axis toward the outlet at pixel (60, 21).",
+      "expectedProjectionText": "The selected compartment at pixel (55, 22) contains gray material. SIC uses the control at pixel (56, 30) to check whether this material moves toward the confirmed outlet at pixel (60, 21). The selected compartment and the other compartment at pixel (8, 49) have the same priority. SIC uses the selected compartment first because it is farther along the horizontal axis toward the outlet at pixel (60, 21).",
+      "legacyText": "In the earlier winning animation, the outlet at row 21, column 60 emptied after a click on the separate control at row 24, column 51. SIC tests whether the control for the chamber at row 22, column 55 can send its 2 gray pixels toward the outlet at row 21, column 60. SIC also considered the chamber at row 49, column 8. Both controls have the same priority. SIC uses the one farther along the axis toward the outlet at row 21, column 60 first.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 8,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 14789309,
+          "bytes": 765074,
+          "sha256": "72d6f5f4b2475ba5ff9aeae6252b946523201c6a55a2e08c930da8574c8d842a"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14229383,
+          "bytes": 646051,
+          "sha256": "89276284980996a57018373862ac72eff95d416d75ceb473f6c5704916d1c243"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14875434,
+          "bytes": 105664,
+          "sha256": "d1faa7d9f3f9e33c9af01498b4a8ccbc230aa86d27a8d6ee83fd2f727512dd51"
+        }
+      }
+    },
+    {
+      "id": "SPOR:3:31:expectation",
+      "game": "SPOR",
+      "level": 3,
+      "sequence": 31,
+      "localSequence": 3,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "Check whether the material of the selected compartment changes or the mark of the selected compartment changes. Check whether the material of the outlet at pixel (60, 21) changes during the same turn.",
+      "expectedProjectionText": "Check whether the material of the selected compartment changes or the mark of the selected compartment changes. Check whether the material of the outlet at pixel (60, 21) changes during the same turn.",
+      "legacyText": "Compare the contents of the chamber at row 22, column 55 and the outlet at row 21, column 60 before the click and in the settled image.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 8,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 14789309,
+          "bytes": 765074,
+          "sha256": "72d6f5f4b2475ba5ff9aeae6252b946523201c6a55a2e08c930da8574c8d842a"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14229383,
+          "bytes": 646051,
+          "sha256": "89276284980996a57018373862ac72eff95d416d75ceb473f6c5704916d1c243"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14875434,
+          "bytes": 105664,
+          "sha256": "d1faa7d9f3f9e33c9af01498b4a8ccbc230aa86d27a8d6ee83fd2f727512dd51"
+        }
+      }
+    },
+    {
+      "id": "SPOR:3:31:result",
+      "game": "SPOR",
+      "level": 3,
+      "sequence": 31,
+      "localSequence": 3,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "The selected compartment at pixel (55, 22) became empty. It held 2 gray pixels before the command. Its white mark disappeared. The outlet at pixel (60, 21) filled with 30 green pixels. 2 gray pixels do not match 30 green pixels, so this return did not confirm a transfer to a different compartment. The level did not advance.",
+      "expectedProjectionText": "The selected compartment at pixel (55, 22) became empty. It held 2 gray pixels before the command. Its white mark disappeared. The outlet at pixel (60, 21) filled with 30 green pixels. 2 gray pixels do not match 30 green pixels, so this return did not confirm a transfer to a different compartment. The level did not advance.",
+      "legacyText": "The compartment held 2 visible gray pixels before the command and 0 after it. The outlet at row 21, column 60 held 0 visible green pixels before the command and 30 after it.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 8,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 14789309,
+          "bytes": 765074,
+          "sha256": "72d6f5f4b2475ba5ff9aeae6252b946523201c6a55a2e08c930da8574c8d842a"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14229383,
+          "bytes": 646051,
+          "sha256": "89276284980996a57018373862ac72eff95d416d75ceb473f6c5704916d1c243"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 14875434,
+          "bytes": 105664,
+          "sha256": "d1faa7d9f3f9e33c9af01498b4a8ccbc230aa86d27a8d6ee83fd2f727512dd51"
+        }
+      }
+    },
+    {
+      "id": "SPOR:4:48:reason",
+      "game": "SPOR",
+      "level": 4,
+      "sequence": 48,
+      "localSequence": 3,
+      "channel": "reason",
+      "label": "Why",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "The selected compartment at pixel (55, 22) contains gray material. SIC uses the control at pixel (56, 30) to check whether this material moves toward the confirmed outlet at pixel (60, 21). The selected compartment and the other compartment at pixel (8, 49) have the same priority. SIC uses the selected compartment first because it is farther along the horizontal axis toward the outlet at pixel (60, 21).",
+      "expectedProjectionText": "The selected compartment at pixel (55, 22) contains gray material. SIC uses the control at pixel (56, 30) to check whether this material moves toward the confirmed outlet at pixel (60, 21). The selected compartment and the other compartment at pixel (8, 49) have the same priority. SIC uses the selected compartment first because it is farther along the horizontal axis toward the outlet at pixel (60, 21).",
+      "legacyText": "In the earlier winning animation, the outlet at row 21, column 60 emptied after a click on the separate control at row 24, column 51. SIC tests whether the control for the chamber at row 22, column 55 can send its 2 gray pixels toward the outlet at row 21, column 60. SIC also considered the chamber at row 49, column 8. Both controls have the same priority. SIC uses the one farther along the axis toward the outlet at row 21, column 60 first.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 10,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 26735469,
+          "bytes": 744140,
+          "sha256": "6d98b058a11f9a54f19c4104d722baaff3063e2bee3462df648f3dde15ead223"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 25871827,
+          "bytes": 638755,
+          "sha256": "12f6ea3617938afdef5ed33a3665af1f288c2606237b68ec42cc1b95a5b0c5d2"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 26510582,
+          "bytes": 93141,
+          "sha256": "77aacbd23203013c2106b792d2dc9c4c8caca4fe41b9fe888cacf18365a2c80e"
+        }
+      }
+    },
+    {
+      "id": "SPOR:4:48:expectation",
+      "game": "SPOR",
+      "level": 4,
+      "sequence": 48,
+      "localSequence": 3,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "Check whether the material of the selected compartment changes or the mark of the selected compartment changes. Check whether the material of the outlet at pixel (60, 21) changes during the same turn.",
+      "expectedProjectionText": "Check whether the material of the selected compartment changes or the mark of the selected compartment changes. Check whether the material of the outlet at pixel (60, 21) changes during the same turn.",
+      "legacyText": "Compare the contents of the chamber at row 22, column 55 and the outlet at row 21, column 60 before the click and in the settled image.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 10,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 26735469,
+          "bytes": 744140,
+          "sha256": "6d98b058a11f9a54f19c4104d722baaff3063e2bee3462df648f3dde15ead223"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 25871827,
+          "bytes": 638755,
+          "sha256": "12f6ea3617938afdef5ed33a3665af1f288c2606237b68ec42cc1b95a5b0c5d2"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 26510582,
+          "bytes": 93141,
+          "sha256": "77aacbd23203013c2106b792d2dc9c4c8caca4fe41b9fe888cacf18365a2c80e"
+        }
+      }
+    },
+    {
+      "id": "SPOR:4:48:result",
+      "game": "SPOR",
+      "level": 4,
+      "sequence": 48,
+      "localSequence": 3,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "The selected compartment at pixel (55, 22) became empty. It held 2 gray pixels before the command. Its white mark disappeared. The outlet at pixel (60, 21) filled with 30 green pixels. 2 gray pixels do not match 30 green pixels, so this return did not confirm a transfer to a different compartment. The level did not advance.",
+      "expectedProjectionText": "The selected compartment at pixel (55, 22) became empty. It held 2 gray pixels before the command. Its white mark disappeared. The outlet at pixel (60, 21) filled with 30 green pixels. 2 gray pixels do not match 30 green pixels, so this return did not confirm a transfer to a different compartment. The level did not advance.",
+      "legacyText": "The compartment held 2 visible gray pixels before the command and 0 after it. The outlet at row 21, column 60 held 0 visible green pixels before the command and 30 after it.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 10,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit.jsonl",
+          "offset": 26735469,
+          "bytes": 744140,
+          "sha256": "6d98b058a11f9a54f19c4104d722baaff3063e2bee3462df648f3dde15ead223"
+        },
+        "executed": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 25871827,
+          "bytes": 638755,
+          "sha256": "12f6ea3617938afdef5ed33a3665af1f288c2606237b68ec42cc1b95a5b0c5d2"
+        },
+        "acquired": {
+          "replay": "spor-native-81e97572a31cb2b1592d21ab0f71e86de0d32066",
+          "member": "spor-g.jsonl.audit-events.jsonl",
+          "offset": 26510582,
+          "bytes": 93141,
+          "sha256": "77aacbd23203013c2106b792d2dc9c4c8caca4fe41b9fe888cacf18365a2c80e"
+        }
+      }
+    },
+    {
+      "id": "ESCT:3:40:reason",
+      "game": "ESCT",
+      "level": 3,
+      "sequence": 40,
+      "localSequence": 7,
+      "channel": "reason",
+      "label": "Why",
+      "status": "prewritten",
+      "cssColor": "rgb(232, 149, 56)",
+      "observedDomText": "Prewritten explanation · The model lets the interfering piece enter the corridor here 5 turns before the marked piece passes. The cursor can reach the entrance in 7 moves in time to close it.",
+      "expectedProjectionText": "The model lets the interfering piece enter the corridor here 5 turns before the marked piece passes. The cursor can reach the entrance in 7 moves in time to close it.",
+      "legacyText": "The model lets the interfering piece enter the corridor here 5 turns before the marked piece passes. The cursor can reach the entrance in 7 moves in time to close it.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 12,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 13319550,
+          "bytes": 501493,
+          "sha256": "c046f052162c0153370997c13c953aaefd61ceb43843920f48cb9e1ecf9015cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 12749528,
+          "bytes": 307300,
+          "sha256": "f9df1828385f69f18675ef599858e03a1b03d325b904657f7da5a7902923625a"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 13056828,
+          "bytes": 178108,
+          "sha256": "39e1e3504392d36a0c0720a6264862c3edeb6eac7de4d69aa66499bce40f9ad6"
+        }
+      }
+    },
+    {
+      "id": "ESCT:3:40:expectation",
+      "game": "ESCT",
+      "level": 3,
+      "sequence": 40,
+      "localSequence": 7,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "Check whether the magenta cursor reaches row 3, column 5. Check whether the green marked piece at row 2, column 4 reaches row 2, column 5.",
+      "expectedProjectionText": "Check whether the magenta cursor reaches row 3, column 5. Check whether the green marked piece at row 2, column 4 reaches row 2, column 5.",
+      "legacyText": "The cursor should reach row 3, column 5. The piece headed for the outline should advance to row 2, column 5.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 12,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 13319550,
+          "bytes": 501493,
+          "sha256": "c046f052162c0153370997c13c953aaefd61ceb43843920f48cb9e1ecf9015cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 12749528,
+          "bytes": 307300,
+          "sha256": "f9df1828385f69f18675ef599858e03a1b03d325b904657f7da5a7902923625a"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 13056828,
+          "bytes": 178108,
+          "sha256": "39e1e3504392d36a0c0720a6264862c3edeb6eac7de4d69aa66499bce40f9ad6"
+        }
+      }
+    },
+    {
+      "id": "ESCT:3:40:result",
+      "game": "ESCT",
+      "level": 3,
+      "sequence": 40,
+      "localSequence": 7,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "The magenta cursor reached row 3, column 5. The green marked piece reached the marked square at row 2, column 5. The small mark of the green marked piece points to row 3, column 5.",
+      "expectedProjectionText": "The magenta cursor reached row 3, column 5. The green marked piece reached the marked square at row 2, column 5. The small mark of the green marked piece points to row 3, column 5.",
+      "legacyText": "The cursor reached row 3, column 5. The piece headed for the outline moved to its announced square at row 2, column 5.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 12,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 13319550,
+          "bytes": 501493,
+          "sha256": "c046f052162c0153370997c13c953aaefd61ceb43843920f48cb9e1ecf9015cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 12749528,
+          "bytes": 307300,
+          "sha256": "f9df1828385f69f18675ef599858e03a1b03d325b904657f7da5a7902923625a"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 13056828,
+          "bytes": 178108,
+          "sha256": "39e1e3504392d36a0c0720a6264862c3edeb6eac7de4d69aa66499bce40f9ad6"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:81:reason",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 81,
+      "localSequence": 5,
+      "channel": "reason",
+      "label": "Why",
+      "status": "prewritten",
+      "cssColor": "rgb(232, 149, 56)",
+      "observedDomText": "Prewritten explanation · The rival’s next-position mark points to the marked piece. The cursor is already on that square and can try holding the marked piece while preparing another way out.",
+      "expectedProjectionText": "The rival’s next-position mark points to the marked piece. The cursor is already on that square and can try holding the marked piece while preparing another way out.",
+      "legacyText": "The rival’s next-position mark points to the marked piece. The cursor is already on that square and can try holding the marked piece while preparing another way out.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 14,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34028010,
+          "bytes": 504785,
+          "sha256": "95077e6241e704fbd1908fd707fbe2e8794a9a0590165bb1d08ef7a578852422"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 32957023,
+          "bytes": 313044,
+          "sha256": "27c9c5bc142401d7b6cb3a6772aed5ad80d5895ec05daa1c0538be691841d941"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33270067,
+          "bytes": 178578,
+          "sha256": "a20e5f8998907b8fdfc388febf2b8bddf3e7549da6c07624828a9fdbecbd0005"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:81:expectation",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 81,
+      "localSequence": 5,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "Check whether the green marked piece at row 3, column 5 stays in place. Check whether the rivals do not enter the square at row 3, column 5.",
+      "expectedProjectionText": "Check whether the green marked piece at row 3, column 5 stays in place. Check whether the rivals do not enter the square at row 3, column 5.",
+      "legacyText": "Check whether the marked piece stays and the rival is kept out.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 14,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34028010,
+          "bytes": 504785,
+          "sha256": "95077e6241e704fbd1908fd707fbe2e8794a9a0590165bb1d08ef7a578852422"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 32957023,
+          "bytes": 313044,
+          "sha256": "27c9c5bc142401d7b6cb3a6772aed5ad80d5895ec05daa1c0538be691841d941"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33270067,
+          "bytes": 178578,
+          "sha256": "a20e5f8998907b8fdfc388febf2b8bddf3e7549da6c07624828a9fdbecbd0005"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:81:result",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 81,
+      "localSequence": 5,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "The magenta cursor at row 3, column 5 stayed in place. The green marked piece at row 3, column 5 stayed in place. The rivals did not enter the square at row 3, column 5. The green marked piece covers the square at row 3, column 5, so the hold of the green marked piece remains unconfirmed. The small mark of the green marked piece points to row 3, column 6.",
+      "expectedProjectionText": "The magenta cursor at row 3, column 5 stayed in place. The green marked piece at row 3, column 5 stayed in place. The rivals did not enter the square at row 3, column 5. The green marked piece covers the square at row 3, column 5, so the hold of the green marked piece remains unconfirmed. The small mark of the green marked piece points to row 3, column 6.",
+      "legacyText": "The piece headed for the outline stayed in place. The rival did not enter the held square in this return.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 14,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34028010,
+          "bytes": 504785,
+          "sha256": "95077e6241e704fbd1908fd707fbe2e8794a9a0590165bb1d08ef7a578852422"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 32957023,
+          "bytes": 313044,
+          "sha256": "27c9c5bc142401d7b6cb3a6772aed5ad80d5895ec05daa1c0538be691841d941"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33270067,
+          "bytes": 178578,
+          "sha256": "a20e5f8998907b8fdfc388febf2b8bddf3e7549da6c07624828a9fdbecbd0005"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:82:reason",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 82,
+      "localSequence": 6,
+      "channel": "reason",
+      "label": "Why",
+      "status": "prewritten",
+      "cssColor": "rgb(232, 149, 56)",
+      "observedDomText": "Prewritten explanation · The marked piece is held in place. Opening this neighboring square gives it the shortest route found that avoids the earlier path and the visible rival positions and markers.",
+      "expectedProjectionText": "The marked piece is held in place. Opening this neighboring square gives it the shortest route found that avoids the earlier path and the visible rival positions and markers.",
+      "legacyText": "The marked piece is held in place. Opening this neighboring square gives it the shortest route found that avoids the earlier path and the visible rival positions and markers.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 16,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34532795,
+          "bytes": 504097,
+          "sha256": "cd72e3a0f9b847d14b950f4edd5687f80529d6dd54f4281c22a3f071ec7bc5cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33448645,
+          "bytes": 313149,
+          "sha256": "cc8496325d9d854dc3027f97f6a33d388dc1f4062d9fee82a9ec728ce5e6b4a6"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33761794,
+          "bytes": 178090,
+          "sha256": "f4cba413384c3dede9961d2d1b25a3ee8a93f533b1db4b51f0497a9e79a57f2c"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:82:expectation",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 82,
+      "localSequence": 6,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "Check whether the magenta cursor reaches row 4, column 5. The plan requires that the gray inferred wall at row 3, column 5 remains closed. Check whether the green marked piece at row 3, column 5 stays in place.",
+      "expectedProjectionText": "Check whether the magenta cursor reaches row 4, column 5. The plan requires that the gray inferred wall at row 3, column 5 remains closed. Check whether the green marked piece at row 3, column 5 stays in place.",
+      "legacyText": "The cursor should reach row 4, column 5. The piece headed for the outline should stay in place.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 16,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34532795,
+          "bytes": 504097,
+          "sha256": "cd72e3a0f9b847d14b950f4edd5687f80529d6dd54f4281c22a3f071ec7bc5cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33448645,
+          "bytes": 313149,
+          "sha256": "cc8496325d9d854dc3027f97f6a33d388dc1f4062d9fee82a9ec728ce5e6b4a6"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33761794,
+          "bytes": 178090,
+          "sha256": "f4cba413384c3dede9961d2d1b25a3ee8a93f533b1db4b51f0497a9e79a57f2c"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:82:result",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 82,
+      "localSequence": 6,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "The magenta cursor reached row 4, column 5. The green marked piece at row 3, column 5 stayed in place. The small mark of the green marked piece points to row 3, column 6.",
+      "expectedProjectionText": "The magenta cursor reached row 4, column 5. The green marked piece at row 3, column 5 stayed in place. The small mark of the green marked piece points to row 3, column 6.",
+      "legacyText": "The cursor reached row 4, column 5. The piece headed for the outline stayed in place.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 16,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 34532795,
+          "bytes": 504097,
+          "sha256": "cd72e3a0f9b847d14b950f4edd5687f80529d6dd54f4281c22a3f071ec7bc5cf"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33448645,
+          "bytes": 313149,
+          "sha256": "cc8496325d9d854dc3027f97f6a33d388dc1f4062d9fee82a9ec728ce5e6b4a6"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33761794,
+          "bytes": 178090,
+          "sha256": "f4cba413384c3dede9961d2d1b25a3ee8a93f533b1db4b51f0497a9e79a57f2c"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:83:reason",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 83,
+      "localSequence": 7,
+      "channel": "reason",
+      "label": "Why",
+      "status": "prewritten",
+      "cssColor": "rgb(232, 149, 56)",
+      "observedDomText": "Prewritten explanation · The marked piece is held in place. Opening this neighboring square gives it the shortest route found that avoids the earlier path and the visible rival positions and markers.",
+      "expectedProjectionText": "The marked piece is held in place. Opening this neighboring square gives it the shortest route found that avoids the earlier path and the visible rival positions and markers.",
+      "legacyText": "The marked piece is held in place. Opening this neighboring square gives it the shortest route found that avoids the earlier path and the visible rival positions and markers.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 18,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35036892,
+          "bytes": 502115,
+          "sha256": "b608c8c7fdeaa22719cd9c8be5aa2f48aaef666e6cd50a74d93c1701f6c22a7d"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33939884,
+          "bytes": 311744,
+          "sha256": "93147ebe64e812dabf44a38c1c4af202deeb5d91af8df6b2fec7092bf6647c44"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34251628,
+          "bytes": 177846,
+          "sha256": "0a80806b81e0e79522c6d8b7c2fe75613994e859088c26aa95b969cda90ab43e"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:83:expectation",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 83,
+      "localSequence": 7,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "Check whether the square at row 4, column 5 is open. The plan requires that the gray inferred wall at row 3, column 5 remains closed. Check whether the green marked piece at row 3, column 5 stays in place.",
+      "expectedProjectionText": "Check whether the square at row 4, column 5 is open. The plan requires that the gray inferred wall at row 3, column 5 remains closed. Check whether the green marked piece at row 3, column 5 stays in place.",
+      "legacyText": "Check whether the selected wall opens. The piece headed for the outline should stay in place.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 18,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35036892,
+          "bytes": 502115,
+          "sha256": "b608c8c7fdeaa22719cd9c8be5aa2f48aaef666e6cd50a74d93c1701f6c22a7d"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33939884,
+          "bytes": 311744,
+          "sha256": "93147ebe64e812dabf44a38c1c4af202deeb5d91af8df6b2fec7092bf6647c44"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34251628,
+          "bytes": 177846,
+          "sha256": "0a80806b81e0e79522c6d8b7c2fe75613994e859088c26aa95b969cda90ab43e"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:83:result",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 83,
+      "localSequence": 7,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "The magenta cursor at row 4, column 5 stayed in place. The green marked piece at row 3, column 5 stayed in place. The passage at row 4, column 5 opened. The small mark of the green marked piece points to row 3, column 6.",
+      "expectedProjectionText": "The magenta cursor at row 4, column 5 stayed in place. The green marked piece at row 3, column 5 stayed in place. The passage at row 4, column 5 opened. The small mark of the green marked piece points to row 3, column 6.",
+      "legacyText": "The target changed from a wall to an open square. The piece headed for the outline stayed in place.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 18,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35036892,
+          "bytes": 502115,
+          "sha256": "b608c8c7fdeaa22719cd9c8be5aa2f48aaef666e6cd50a74d93c1701f6c22a7d"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 33939884,
+          "bytes": 311744,
+          "sha256": "93147ebe64e812dabf44a38c1c4af202deeb5d91af8df6b2fec7092bf6647c44"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34251628,
+          "bytes": 177846,
+          "sha256": "0a80806b81e0e79522c6d8b7c2fe75613994e859088c26aa95b969cda90ab43e"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:84:reason",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 84,
+      "localSequence": 8,
+      "channel": "reason",
+      "label": "Why",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "The new passage at row 4, column 5 is open beside the green marked piece at row 3, column 5. The magenta cursor must reach the square at row 3, column 5 to release the green marked piece at row 3, column 5.",
+      "expectedProjectionText": "The new passage at row 4, column 5 is open beside the green marked piece at row 3, column 5. The magenta cursor must reach the square at row 3, column 5 to release the green marked piece at row 3, column 5.",
+      "legacyText": "The new passage is open. The cursor must reach the square holding the marked piece before it can release it.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 20,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35539007,
+          "bytes": 496359,
+          "sha256": "977143c61eb94dc965f8185ca81add48401e0f4fbfa5adc7dde1d7182ce1f326"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34429474,
+          "bytes": 308941,
+          "sha256": "19060291b205e8a7e8999f58d349e5f652a7edc88bffff280f7a3281e8ca50c8"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34738415,
+          "bytes": 177134,
+          "sha256": "b5aa1b6d0f2b11070490ea016491bf39753a1dc06a12af4b189d80750161111e"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:84:expectation",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 84,
+      "localSequence": 8,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "Check whether the magenta cursor reaches row 3, column 5. Check whether the green marked piece at row 3, column 5 stays in place.",
+      "expectedProjectionText": "Check whether the magenta cursor reaches row 3, column 5. Check whether the green marked piece at row 3, column 5 stays in place.",
+      "legacyText": "The cursor should reach row 3, column 5. The piece headed for the outline should stay in place.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 20,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35539007,
+          "bytes": 496359,
+          "sha256": "977143c61eb94dc965f8185ca81add48401e0f4fbfa5adc7dde1d7182ce1f326"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34429474,
+          "bytes": 308941,
+          "sha256": "19060291b205e8a7e8999f58d349e5f652a7edc88bffff280f7a3281e8ca50c8"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34738415,
+          "bytes": 177134,
+          "sha256": "b5aa1b6d0f2b11070490ea016491bf39753a1dc06a12af4b189d80750161111e"
+        }
+      }
+    },
+    {
+      "id": "ESCT:5:84:result",
+      "game": "ESCT",
+      "level": 5,
+      "sequence": 84,
+      "localSequence": 8,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "The magenta cursor reached row 3, column 5. The green marked piece at row 3, column 5 stayed in place. The small mark of the green marked piece points to row 4, column 5.",
+      "expectedProjectionText": "The magenta cursor reached row 3, column 5. The green marked piece at row 3, column 5 stayed in place. The small mark of the green marked piece points to row 4, column 5.",
+      "legacyText": "The cursor reached row 3, column 5. The piece headed for the outline stayed in place.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 20,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 35539007,
+          "bytes": 496359,
+          "sha256": "977143c61eb94dc965f8185ca81add48401e0f4fbfa5adc7dde1d7182ce1f326"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34429474,
+          "bytes": 308941,
+          "sha256": "19060291b205e8a7e8999f58d349e5f652a7edc88bffff280f7a3281e8ca50c8"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 34738415,
+          "bytes": 177134,
+          "sha256": "b5aa1b6d0f2b11070490ea016491bf39753a1dc06a12af4b189d80750161111e"
+        }
+      }
+    },
+    {
+      "id": "ESCT:6:115:reason",
+      "game": "ESCT",
+      "level": 6,
+      "sequence": 115,
+      "localSequence": 22,
+      "channel": "reason",
+      "label": "Why",
+      "status": "prewritten",
+      "cssColor": "rgb(232, 149, 56)",
+      "observedDomText": "Prewritten explanation · The cursor is at the square where the rival was contained. Reopening it now tests whether the rail can be restored with the rival gone.",
+      "expectedProjectionText": "The cursor is at the square where the rival was contained. Reopening it now tests whether the rail can be restored with the rival gone.",
+      "legacyText": "The cursor is at the square where the rival was contained. Reopening it now tests whether the rail can be restored with the rival gone.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 22,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 52087424,
+          "bytes": 554212,
+          "sha256": "e7816d5cd738f09fad36b8d1a0e38d17973b466449d2f838ceff7c936530542b"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50648059,
+          "bytes": 340657,
+          "sha256": "c6620fabe420694f50db7c14d0840a237b5b3539fba3579710d4d28efdf9abea"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50988716,
+          "bytes": 203990,
+          "sha256": "012b91d3ca9532df3080108f07d8ddb40b6c71d542ac09b9eeb187b19d59fd1a"
+        }
+      }
+    },
+    {
+      "id": "ESCT:6:115:expectation",
+      "game": "ESCT",
+      "level": 6,
+      "sequence": 115,
+      "localSequence": 22,
+      "channel": "expectation",
+      "label": "Check",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "Check whether the passage at row 8, column 9 opens. Check whether the brown rival is not visible. Check whether the green marked piece at row 7, column 8 reaches row 8, column 8.",
+      "expectedProjectionText": "Check whether the passage at row 8, column 9 opens. Check whether the brown rival is not visible. Check whether the green marked piece at row 7, column 8 reaches row 8, column 8.",
+      "legacyText": "Check whether the rail reopens and the rival is absent. The piece headed for the outline should advance to row 8, column 8.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 22,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 52087424,
+          "bytes": 554212,
+          "sha256": "e7816d5cd738f09fad36b8d1a0e38d17973b466449d2f838ceff7c936530542b"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50648059,
+          "bytes": 340657,
+          "sha256": "c6620fabe420694f50db7c14d0840a237b5b3539fba3579710d4d28efdf9abea"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50988716,
+          "bytes": 203990,
+          "sha256": "012b91d3ca9532df3080108f07d8ddb40b6c71d542ac09b9eeb187b19d59fd1a"
+        }
+      }
+    },
+    {
+      "id": "ESCT:6:115:result",
+      "game": "ESCT",
+      "level": 6,
+      "sequence": 115,
+      "localSequence": 22,
+      "channel": "result",
+      "label": "Observed",
+      "status": "composed_qualified",
+      "cssColor": "rgb(227, 225, 223)",
+      "observedDomText": "The magenta cursor at row 8, column 9 stayed in place. The green marked piece reached the marked square at row 8, column 8. The passage at row 8, column 9 opened. The brown rival was not visible at the square at row 8, column 9. The small mark of the green marked piece points to row 8, column 9.",
+      "expectedProjectionText": "The magenta cursor at row 8, column 9 stayed in place. The green marked piece reached the marked square at row 8, column 8. The passage at row 8, column 9 opened. The brown rival was not visible at the square at row 8, column 9. The small mark of the green marked piece points to row 8, column 9.",
+      "legacyText": "The rail reopened and the contained rival was no longer visible there. The piece headed for the outline moved to its announced square at row 8, column 8.",
+      "textMatchesAfterRemovingUiPrefix": true,
+      "statusMatches": true,
+      "colorMatches": true,
+      "unchangedBetweenAdmissions": true,
+      "domReceipt": "candidate-g-viewer/viewer-evidence.json",
+      "recordIndex": 22,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "verifiedAgainstAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "sourceLocations": {
+        "detail": {
+          "member": "esct-g.jsonl.audit.jsonl",
+          "offset": 52087424,
+          "bytes": 554212,
+          "sha256": "e7816d5cd738f09fad36b8d1a0e38d17973b466449d2f838ceff7c936530542b"
+        },
+        "executed": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50648059,
+          "bytes": 340657,
+          "sha256": "c6620fabe420694f50db7c14d0840a237b5b3539fba3579710d4d28efdf9abea"
+        },
+        "acquired": {
+          "member": "esct-g.jsonl.audit-events.jsonl",
+          "offset": 50988716,
+          "bytes": 203990,
+          "sha256": "012b91d3ca9532df3080108f07d8ddb40b6c71d542ac09b9eeb187b19d59fd1a"
+        }
+      }
+    }
+  ],
+  "snapshotChecks": [
+    {
+      "recordIndex": 0,
+      "game": "FT09",
+      "action": 63,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 1,
+      "game": "FT09",
+      "action": 64,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 2,
+      "game": "FT09",
+      "action": 64,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 3,
+      "game": "FT09",
+      "action": 75,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 4,
+      "game": "FT09",
+      "action": 75,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 5,
+      "game": "SPOR",
+      "action": 23,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 6,
+      "game": "SPOR",
+      "action": 23,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 7,
+      "game": "SPOR",
+      "action": 31,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 8,
+      "game": "SPOR",
+      "action": 31,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 9,
+      "game": "SPOR",
+      "action": 48,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 10,
+      "game": "SPOR",
+      "action": 48,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 11,
+      "game": "ESCT",
+      "action": 40,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 12,
+      "game": "ESCT",
+      "action": 40,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 13,
+      "game": "ESCT",
+      "action": 81,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 14,
+      "game": "ESCT",
+      "action": 81,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 15,
+      "game": "ESCT",
+      "action": 82,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 16,
+      "game": "ESCT",
+      "action": 82,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 17,
+      "game": "ESCT",
+      "action": 83,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 18,
+      "game": "ESCT",
+      "action": 83,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 19,
+      "game": "ESCT",
+      "action": 84,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 20,
+      "game": "ESCT",
+      "action": 84,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 21,
+      "game": "ESCT",
+      "action": 115,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    },
+    {
+      "recordIndex": 22,
+      "game": "ESCT",
+      "action": 115,
+      "fieldsCompared": 3,
+      "textStatusAndCssColorMatched": true
+    }
+  ],
+  "supplementaryEsct85": {
+    "level": 5,
+    "sequence": 85,
+    "localSequence": 9,
+    "admissionSourceSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+    "fields": [
+      {
+        "id": "ESCT:5:85:reason",
+        "label": "Why",
+        "status": "prewritten",
+        "cssColor": "rgb(232, 149, 56)",
+        "observedDomText": "Prewritten explanation · The next-position mark now points through the new opening. This is the cue SIC was waiting for before releasing the marked piece.",
+        "expectedProjectionText": "The next-position mark now points through the new opening. This is the cue SIC was waiting for before releasing the marked piece.",
+        "textMatchesAfterRemovingUiPrefix": true,
+        "statusMatches": true,
+        "colorMatches": true,
+        "sourceLocations": {
+          "detail": {
+            "member": "esct-g.jsonl.audit.jsonl",
+            "offset": 36035366,
+            "bytes": 496022,
+            "sha256": "ad81d5a0f36a62f688e341f1537a52f1e4ac9d9076204aeffbcda12f24bae3d9"
+          },
+          "executed": {
+            "member": "esct-g.jsonl.audit-events.jsonl",
+            "offset": 34915549,
+            "bytes": 308613,
+            "sha256": "cd20ccc4883ee830d0b40261c070042952e9d408833e62f0f569675894cbf931"
+          },
+          "acquired": {
+            "member": "esct-g.jsonl.audit-events.jsonl",
+            "offset": 35224162,
+            "bytes": 176612,
+            "sha256": "4e8356bef97c2aa0b95978e83a0afb932607d8b872370c59a2f2922909ad7342"
+          }
+        }
+      },
+      {
+        "id": "ESCT:5:85:expectation",
+        "label": "Check",
+        "status": "composed_qualified",
+        "cssColor": "rgb(227, 225, 223)",
+        "observedDomText": "Check whether the square at row 3, column 5 is open. Check whether the green marked piece at row 3, column 5 reaches row 4, column 5.",
+        "expectedProjectionText": "Check whether the square at row 3, column 5 is open. Check whether the green marked piece at row 3, column 5 reaches row 4, column 5.",
+        "textMatchesAfterRemovingUiPrefix": true,
+        "statusMatches": true,
+        "colorMatches": true,
+        "sourceLocations": {
+          "detail": {
+            "member": "esct-g.jsonl.audit.jsonl",
+            "offset": 36035366,
+            "bytes": 496022,
+            "sha256": "ad81d5a0f36a62f688e341f1537a52f1e4ac9d9076204aeffbcda12f24bae3d9"
+          },
+          "executed": {
+            "member": "esct-g.jsonl.audit-events.jsonl",
+            "offset": 34915549,
+            "bytes": 308613,
+            "sha256": "cd20ccc4883ee830d0b40261c070042952e9d408833e62f0f569675894cbf931"
+          },
+          "acquired": {
+            "member": "esct-g.jsonl.audit-events.jsonl",
+            "offset": 35224162,
+            "bytes": 176612,
+            "sha256": "4e8356bef97c2aa0b95978e83a0afb932607d8b872370c59a2f2922909ad7342"
+          }
+        }
+      },
+      {
+        "id": "ESCT:5:85:result",
+        "label": "Observed",
+        "status": "composed_qualified",
+        "cssColor": "rgb(227, 225, 223)",
+        "observedDomText": "The magenta cursor at row 3, column 5 stayed in place. The green marked piece reached the marked square at row 4, column 5. The passage at row 3, column 5 opened. The small mark of the green marked piece points to row 5, column 5.",
+        "expectedProjectionText": "The magenta cursor at row 3, column 5 stayed in place. The green marked piece reached the marked square at row 4, column 5. The passage at row 3, column 5 opened. The small mark of the green marked piece points to row 5, column 5.",
+        "textMatchesAfterRemovingUiPrefix": true,
+        "statusMatches": true,
+        "colorMatches": true,
+        "sourceLocations": {
+          "detail": {
+            "member": "esct-g.jsonl.audit.jsonl",
+            "offset": 36035366,
+            "bytes": 496022,
+            "sha256": "ad81d5a0f36a62f688e341f1537a52f1e4ac9d9076204aeffbcda12f24bae3d9"
+          },
+          "executed": {
+            "member": "esct-g.jsonl.audit-events.jsonl",
+            "offset": 34915549,
+            "bytes": 308613,
+            "sha256": "cd20ccc4883ee830d0b40261c070042952e9d408833e62f0f569675894cbf931"
+          },
+          "acquired": {
+            "member": "esct-g.jsonl.audit-events.jsonl",
+            "offset": 35224162,
+            "bytes": 176612,
+            "sha256": "4e8356bef97c2aa0b95978e83a0afb932607d8b872370c59a2f2922909ad7342"
+          }
+        }
+      }
+    ],
+    "canvases": [
+      {
+        "height": 64,
+        "label": "Board before the command",
+        "width": 64
+      },
+      {
+        "height": 8,
+        "label": "Before the tested action",
+        "width": 4
+      },
+      {
+        "height": 8,
+        "label": "Animation frame 5 from the tested action",
+        "width": 4
+      }
+    ],
+    "details": [
+      {
+        "label": "Board used to choose this move",
+        "open": true
+      },
+      {
+        "label": "Observed animation",
+        "open": true
+      },
+      {
+        "label": "Engine check",
+        "open": false
+      }
+    ],
+    "url": "http://127.0.0.1:4173/sic-g-review.html?game=ESCT&action=85",
+    "imageFiles": [
+      "candidate-g-viewer/esct-85-final.jpg",
+      "candidate-g-viewer/esct-85-why-final.jpg"
+    ],
+    "whyReopenedReview": "esct-g-action-85-reopened-review.json",
+    "outcome": "Why restored to exact clearer legacy in orange; Check and Observed remain qualified independently"
+  },
+  "principalNavigation": {
+    "tested": 12,
+    "passed": 12,
+    "failed": 0,
+    "receipt": "candidate-g-viewer/viewer-navigation.json",
+    "results": [
+      {
+        "game": "FT09",
+        "from": 63,
+        "label": "Open the earlier fitted alignment · action 1",
+        "expected": 1,
+        "observed": 1,
+        "passed": true
+      },
+      {
+        "game": "FT09",
+        "from": 64,
+        "label": "Read the original repair plan explanation · action 63",
+        "expected": 63,
+        "observed": 63,
+        "passed": true
+      },
+      {
+        "game": "FT09",
+        "from": 75,
+        "label": "Action 74",
+        "expected": 74,
+        "observed": 74,
+        "passed": true
+      },
+      {
+        "game": "SPOR",
+        "from": 23,
+        "label": "Action 22",
+        "expected": 22,
+        "observed": 22,
+        "passed": true
+      },
+      {
+        "game": "SPOR",
+        "from": 31,
+        "label": "Action 29",
+        "expected": 29,
+        "observed": 29,
+        "passed": true
+      },
+      {
+        "game": "SPOR",
+        "from": 48,
+        "label": "Level 3, action 45",
+        "expected": 45,
+        "observed": 45,
+        "passed": true,
+        "details": [
+          {
+            "label": "Board used to choose this move",
+            "open": false,
+            "text": null
+          },
+          {
+            "label": "Completion animation",
+            "open": true,
+            "text": "Completion animation\nBefore the winning action\nAnimation frame 12 from the winning action"
+          }
+        ]
+      },
+      {
+        "game": "ESCT",
+        "from": 40,
+        "label": "Action 39",
+        "expected": 39,
+        "observed": 39,
+        "passed": true
+      },
+      {
+        "game": "ESCT",
+        "from": 81,
+        "label": "Action 80",
+        "expected": 80,
+        "observed": 80,
+        "passed": true
+      },
+      {
+        "game": "ESCT",
+        "from": 82,
+        "label": "Action 81",
+        "expected": 81,
+        "observed": 81,
+        "passed": true
+      },
+      {
+        "game": "ESCT",
+        "from": 83,
+        "label": "Action 82",
+        "expected": 82,
+        "observed": 82,
+        "passed": true
+      },
+      {
+        "game": "ESCT",
+        "from": 84,
+        "label": "Action 83",
+        "expected": 83,
+        "observed": 83,
+        "passed": true
+      },
+      {
+        "game": "ESCT",
+        "from": 115,
+        "label": "See the return that changed this plan · action 114",
+        "expected": 114,
+        "observed": 114,
+        "passed": true
+      }
+    ],
+    "claimAllInternalLinksWereSuccessfullyFollowed": false
+  },
+  "finalStaticLinkDestinations": {
+    "scope": "ESCT metadata at action85",
+    "entries": 12,
+    "uniqueDestinations": 11,
+    "allFrozenRevisionAndGitObjectChecksPassed": true,
+    "links": [
+      {
+        "section": "provenance",
+        "href": "https://github.com/yannick-fontan-1981/sra-playground/tree/81e97572a31cb2b1592d21ab0f71e86de0d32066",
+        "label": "Open frozen source G · 81e97572",
+        "revision": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+        "frozenRevisionMatches": true,
+        "targetExistsInLocalGitObjectDatabase": true,
+        "httpDestinationOpenedByThisReport": false
+      },
+      {
+        "section": "provenance",
+        "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/src/sic/choice-rationale-reviewed.json",
+        "label": "Open frozen admission registry · 0c827bf5",
+        "revision": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+        "frozenRevisionMatches": true,
+        "targetExistsInLocalGitObjectDatabase": true,
+        "httpDestinationOpenedByThisReport": false
+      },
+      {
+        "section": "provenance",
+        "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/candidate-g-esct-native-quality-receipt.json",
+        "label": "Native receipt",
+        "revision": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+        "frozenRevisionMatches": true,
+        "targetExistsInLocalGitObjectDatabase": true,
+        "httpDestinationOpenedByThisReport": false
+      },
+      {
+        "section": "provenance",
+        "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/candidate-g-native-traces/esct-g.audit.jsonl.gz",
+        "label": "Native action archive",
+        "revision": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+        "frozenRevisionMatches": true,
+        "targetExistsInLocalGitObjectDatabase": true,
+        "httpDestinationOpenedByThisReport": false
+      },
+      {
+        "section": "provenance",
+        "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-source-proof.json.gz",
+        "label": "Source proof",
+        "revision": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+        "frozenRevisionMatches": true,
+        "targetExistsInLocalGitObjectDatabase": true,
+        "httpDestinationOpenedByThisReport": false
+      },
+      {
+        "section": "provenance",
+        "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/esct-g-editorial-comparisons.json",
+        "label": "Independent field comparisons",
+        "revision": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+        "frozenRevisionMatches": true,
+        "targetExistsInLocalGitObjectDatabase": true,
+        "httpDestinationOpenedByThisReport": false
+      },
+      {
+        "section": "provenance",
+        "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/candidate-g-local-native-checkpoint.json",
+        "label": "Native checkpoint",
+        "revision": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+        "frozenRevisionMatches": true,
+        "targetExistsInLocalGitObjectDatabase": true,
+        "httpDestinationOpenedByThisReport": false
+      },
+      {
+        "section": "provenance",
+        "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/esct-g-final-review.md",
+        "label": "Read the final review and remaining questions",
+        "revision": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+        "frozenRevisionMatches": true,
+        "targetExistsInLocalGitObjectDatabase": true,
+        "httpDestinationOpenedByThisReport": false
+      },
+      {
+        "section": "rating",
+        "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/candidate-f-explainability.md#esct",
+        "label": "Earlier candidate F review: 3.3/5 · 4f9d2632",
+        "revision": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+        "frozenRevisionMatches": true,
+        "targetExistsInLocalGitObjectDatabase": true,
+        "httpDestinationOpenedByThisReport": false
+      },
+      {
+        "section": "rating",
+        "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/candidate-f-explainability.md#esct",
+        "label": "Earlier candidate F review: 3.3/5 · 4f9d2632",
+        "revision": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+        "frozenRevisionMatches": true,
+        "targetExistsInLocalGitObjectDatabase": true,
+        "httpDestinationOpenedByThisReport": false
+      },
+      {
+        "section": "rating",
+        "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/candidate-c-explainability.md#esct",
+        "label": "Earlier candidate C review: 2.2/5 · 71ad8b32",
+        "revision": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+        "frozenRevisionMatches": true,
+        "targetExistsInLocalGitObjectDatabase": true,
+        "httpDestinationOpenedByThisReport": false
+      },
+      {
+        "section": "rating",
+        "href": "https://github.com/yannick-fontan-1981/sra-playground/blob/0c827bf5528733f7d86d3bb5b19717768cae1de3/docs/diagnostics/sic-choice-rationale-109/candidate-g-explainability.md#esct",
+        "label": "Open the calculation, reviewed actions and limitations",
+        "revision": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+        "frozenRevisionMatches": true,
+        "targetExistsInLocalGitObjectDatabase": true,
+        "httpDestinationOpenedByThisReport": false
+      }
+    ]
+  },
+  "images": [
+    {
+      "file": "candidate-g-viewer/ft09-63-before.jpg",
+      "game": "FT09",
+      "action": 63,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "captureAdmissionAttribution": "session capture batch; final metadata identifies corrective admission; original JPG does not itself embed a SHA",
+      "width": 1348,
+      "height": 926,
+      "visuallyInspectedByReportAuthor": true,
+      "fullyVisibleTargetFields": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "priorBoardOrAnnotatedBoardVisible": true,
+      "beforeAfterEvidenceVisible": false,
+      "observation": "Les trois champs de 63 sont lisibles en blanc. Le plateau avant est rendu et la section des correspondances est ouverte; les images locales avant/après sont hors cadrage."
+    },
+    {
+      "file": "candidate-g-viewer/ft09-64.jpg",
+      "game": "FT09",
+      "action": 64,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "captureAdmissionAttribution": "session capture batch; final metadata identifies corrective admission; original JPG does not itself embed a SHA",
+      "width": 1348,
+      "height": 926,
+      "visuallyInspectedByReportAuthor": true,
+      "fullyVisibleTargetFields": [],
+      "priorBoardOrAnnotatedBoardVisible": true,
+      "beforeAfterEvidenceVisible": false,
+      "observation": "Référence verte, ligne de correspondance et plateau annoté de 64 visibles. Le cadrage commence dans la preuve; il montre ensuite les textes de 65, pas ceux de 64."
+    },
+    {
+      "file": "candidate-g-viewer/ft09-75.jpg",
+      "game": "FT09",
+      "action": 75,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "captureAdmissionAttribution": "session capture batch; final metadata identifies corrective admission; original JPG does not itself embed a SHA",
+      "width": 1348,
+      "height": 926,
+      "visuallyInspectedByReportAuthor": true,
+      "fullyVisibleTargetFields": [],
+      "priorBoardOrAnnotatedBoardVisible": true,
+      "beforeAfterEvidenceVisible": true,
+      "observation": "Correspondance gray / Different from green et cellule verte encore en défaut visibles. Les deux images de Completion animation sont présentes; la cellule sélectionnée en haut à gauche passe du vert au jaune. Les trois champs de 75 sont hors cadrage."
+    },
+    {
+      "file": "candidate-g-viewer/spor-23.jpg",
+      "game": "SPOR",
+      "action": 23,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "captureAdmissionAttribution": "session capture batch; final metadata identifies corrective admission; original JPG does not itself embed a SHA",
+      "width": 1348,
+      "height": 926,
+      "visuallyInspectedByReportAuthor": true,
+      "fullyVisibleTargetFields": [
+        "Check",
+        "Observed"
+      ],
+      "priorBoardOrAnnotatedBoardVisible": true,
+      "beforeAfterEvidenceVisible": true,
+      "observation": "Check orange et Observed blanc lisibles, Why partiellement coupé. Plateau avant et paire locale visibles: la zone noire intérieure raccourcit au profit du blanc. Le comptage exact de quatre pixels est fourni par les données, pas déduit de la taille de cette capture."
+    },
+    {
+      "file": "candidate-g-viewer/spor-31.jpg",
+      "game": "SPOR",
+      "action": 31,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "captureAdmissionAttribution": "session capture batch; final metadata identifies corrective admission; original JPG does not itself embed a SHA",
+      "width": 1348,
+      "height": 926,
+      "visuallyInspectedByReportAuthor": true,
+      "fullyVisibleTargetFields": [],
+      "priorBoardOrAnnotatedBoardVisible": false,
+      "beforeAfterEvidenceVisible": true,
+      "observation": "La paire locale compare le compartiment choisi et la sortie à bordure jaune; du vert apparaît dans la sortie sur l’image après. Les champs de 31 sont hors cadrage et la carte suivante est 32. Cette vue ne prouve pas une identité du matériau transféré."
+    },
+    {
+      "file": "candidate-g-viewer/spor-48.jpg",
+      "game": "SPOR",
+      "action": 48,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "captureAdmissionAttribution": "session capture batch; final metadata identifies corrective admission; original JPG does not itself embed a SHA",
+      "width": 1348,
+      "height": 926,
+      "visuallyInspectedByReportAuthor": true,
+      "fullyVisibleTargetFields": [],
+      "priorBoardOrAnnotatedBoardVisible": true,
+      "beforeAfterEvidenceVisible": true,
+      "observation": "Le plateau local avant distingue le compartiment utilisé et la sortie surveillée; la paire Observed comparison montre ensuite du vert dans la sortie. Le lien vers Level 3, action 45 est visible. Les trois champs de 48 sont hors cadrage."
+    },
+    {
+      "file": "candidate-g-viewer/esct-40.jpg",
+      "game": "ESCT",
+      "action": 40,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "captureAdmissionAttribution": "session capture batch; final metadata identifies corrective admission; original JPG does not itself embed a SHA",
+      "width": 1348,
+      "height": 926,
+      "visuallyInspectedByReportAuthor": true,
+      "fullyVisibleTargetFields": [
+        "Check",
+        "Observed"
+      ],
+      "priorBoardOrAnnotatedBoardVisible": true,
+      "beforeAfterEvidenceVisible": true,
+      "observation": "Why orange apparaît au bord supérieur; Check et Observed blancs sont lisibles. Plateau avant et deux zones modifiées sont visibles: curseur magenta et pièce verte changent de place. Cette vue ne résout pas le calcul du délai annoncé dans le Why hérité."
+    },
+    {
+      "file": "candidate-g-viewer/esct-81.jpg",
+      "game": "ESCT",
+      "action": 81,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "captureAdmissionAttribution": "session capture batch; final metadata identifies corrective admission; original JPG does not itself embed a SHA",
+      "width": 1348,
+      "height": 926,
+      "visuallyInspectedByReportAuthor": true,
+      "fullyVisibleTargetFields": [
+        "Check",
+        "Observed"
+      ],
+      "priorBoardOrAnnotatedBoardVisible": true,
+      "beforeAfterEvidenceVisible": true,
+      "observation": "Check et Observed blancs lisibles; Why coupé au bord supérieur. Le texte dit explicitement que le maintien reste non confirmé, car la pièce couvre la case. Plateau avant et deux images locales sont visibles; l’immobilité apparente ne certifie pas le sol masqué."
+    },
+    {
+      "file": "candidate-g-viewer/esct-82.jpg",
+      "game": "ESCT",
+      "action": 82,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "captureAdmissionAttribution": "session capture batch; final metadata identifies corrective admission; original JPG does not itself embed a SHA",
+      "width": 1348,
+      "height": 926,
+      "visuallyInspectedByReportAuthor": true,
+      "fullyVisibleTargetFields": [
+        "Check",
+        "Observed"
+      ],
+      "priorBoardOrAnnotatedBoardVisible": true,
+      "beforeAfterEvidenceVisible": true,
+      "observation": "Why orange au bord supérieur, Check et Observed blancs lisibles. Plateau avant et comparaison locale visibles: le curseur magenta descend sous la pièce verte. Le début de 83 est visible plus bas."
+    },
+    {
+      "file": "candidate-g-viewer/esct-83.jpg",
+      "game": "ESCT",
+      "action": 83,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "captureAdmissionAttribution": "session capture batch; final metadata identifies corrective admission; original JPG does not itself embed a SHA",
+      "width": 1348,
+      "height": 926,
+      "visuallyInspectedByReportAuthor": true,
+      "fullyVisibleTargetFields": [
+        "Check",
+        "Observed"
+      ],
+      "priorBoardOrAnnotatedBoardVisible": true,
+      "beforeAfterEvidenceVisible": true,
+      "observation": "Why orange au bord supérieur, Check et Observed blancs lisibles. La paire locale montre l’ouverture sous le curseur magenta; la pièce verte reste au-dessus. Le texte complet de 84 est aussi visible plus bas."
+    },
+    {
+      "file": "candidate-g-viewer/esct-84.jpg",
+      "game": "ESCT",
+      "action": 84,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "captureAdmissionAttribution": "session capture batch; final metadata identifies corrective admission; original JPG does not itself embed a SHA",
+      "width": 1348,
+      "height": 926,
+      "visuallyInspectedByReportAuthor": true,
+      "fullyVisibleTargetFields": [
+        "Check",
+        "Observed"
+      ],
+      "priorBoardOrAnnotatedBoardVisible": true,
+      "beforeAfterEvidenceVisible": true,
+      "observation": "Check et Observed blancs lisibles, Why au bord supérieur. La comparaison montre le curseur revenant auprès de la pièce et le petit repère au-dessous. La carte suivante conserve le Why 85 blanc de l’ancien gel: ce passage est historique et a été remplacé après réouverture du jugement."
+    },
+    {
+      "file": "candidate-g-viewer/esct-115.jpg",
+      "game": "ESCT",
+      "action": 115,
+      "captureAdmissionSha": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc",
+      "captureAdmissionAttribution": "session capture batch; final metadata identifies corrective admission; original JPG does not itself embed a SHA",
+      "width": 1348,
+      "height": 926,
+      "visuallyInspectedByReportAuthor": true,
+      "fullyVisibleTargetFields": [
+        "Observed"
+      ],
+      "priorBoardOrAnnotatedBoardVisible": true,
+      "beforeAfterEvidenceVisible": true,
+      "observation": "Observed blanc lisible, Check en partie coupé, Why hors cadrage. Plateau avant et animation locale visibles: la pièce verte avance vers le bas et la zone sous le curseur change. L’absence locale du rival est une conclusion des données après action, pas une absence globale déduite de cette seule image."
+    },
+    {
+      "file": "candidate-g-viewer/esct-85-final.jpg",
+      "game": "ESCT",
+      "action": 85,
+      "captureAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "captureAdmissionAttribution": "session capture batch; final metadata identifies corrective admission; original JPG does not itself embed a SHA",
+      "width": 1348,
+      "height": 926,
+      "visuallyInspectedByReportAuthor": true,
+      "fullyVisibleTargetFields": [
+        "Check",
+        "Observed"
+      ],
+      "priorBoardOrAnnotatedBoardVisible": true,
+      "beforeAfterEvidenceVisible": true,
+      "observation": "Check et Observed blancs lisibles. Plateau avant et deux images locales visibles: la pièce quitte la case sous le curseur vers le bas. Why est au-dessus du cadrage; son affichage est couvert par la capture complémentaire esct-85-why-final.jpg."
+    },
+    {
+      "file": "candidate-g-viewer/ft09-63-evidence-final.jpg",
+      "game": "FT09",
+      "action": 63,
+      "captureAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "captureAdmissionAttribution": "session capture batch; final metadata identifies corrective admission; original JPG does not itself embed a SHA",
+      "width": 1348,
+      "height": 926,
+      "visuallyInspectedByReportAuthor": true,
+      "fullyVisibleTargetFields": [],
+      "priorBoardOrAnnotatedBoardVisible": true,
+      "beforeAfterEvidenceVisible": true,
+      "observation": "Les deux correspondances de 63, le plateau annoté et les deux images du contrôle cliqué sont visibles; la cellule sélectionnée passe du jaune au vert. Le Why complet de 64 est visible au-dessous et cite la confirmation obtenue à 63."
+    },
+    {
+      "file": "candidate-g-viewer/ft09-64-evidence-final.jpg",
+      "game": "FT09",
+      "action": 64,
+      "captureAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "captureAdmissionAttribution": "session capture batch; final metadata identifies corrective admission; original JPG does not itself embed a SHA",
+      "width": 1348,
+      "height": 926,
+      "visuallyInspectedByReportAuthor": true,
+      "fullyVisibleTargetFields": [],
+      "priorBoardOrAnnotatedBoardVisible": true,
+      "beforeAfterEvidenceVisible": true,
+      "observation": "La correspondance vers le vert, le plateau annoté et les deux images du contrôle cliqué sont visibles; la cellule sélectionnée passe du jaune au vert. Les textes visibles en bas appartiennent à 65, pas à 64."
+    },
+    {
+      "file": "candidate-g-viewer/esct-85-why-final.jpg",
+      "game": "ESCT",
+      "action": 85,
+      "captureAdmissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+      "captureAdmissionAttribution": "session capture batch; final metadata identifies corrective admission; original JPG does not itself embed a SHA",
+      "width": 1348,
+      "height": 926,
+      "visuallyInspectedByReportAuthor": true,
+      "fullyVisibleTargetFields": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "priorBoardOrAnnotatedBoardVisible": false,
+      "beforeAfterEvidenceVisible": false,
+      "observation": "Les trois champs de 85 sont intégralement visibles: ancienne explication orange avec préfixe Prewritten explanation, Check et Observed blancs. Les panneaux d’images sont fermés dans cette capture et sont couverts par esct-85-final.jpg."
+    }
+  ],
+  "retainedFiles": [
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/viewer-evidence.json",
+      "name": "viewer-evidence.json",
+      "bytes": 74307,
+      "sha256": "08616dbfc60346975a37544055ac941cda425213073d89828a8683c12d6e5161",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/viewer-navigation.json",
+      "name": "viewer-navigation.json",
+      "bytes": 2020,
+      "sha256": "bf63f5bc1e267642189abf6db852b5359b550e5432e775fd3d6c02399418d4c9",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/esct-85-final.json",
+      "name": "esct-85-final.json",
+      "bytes": 1605,
+      "sha256": "c408de54677fb216d950b3867fa7fcceba49e41ce6b7eb0070a4319049f2c1d2",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/viewer-final-metadata.json",
+      "name": "viewer-final-metadata.json",
+      "bytes": 7496,
+      "sha256": "b27cb5193bbbd2259568b9464bf77cb81f695649897222b4769e6e5b4027fa8f",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/ft09-63-before.jpg",
+      "name": "ft09-63-before.jpg",
+      "bytes": 163205,
+      "sha256": "c67f8fe56339533fc9658be7e6c8d017956c4f330c4532e04a4031584875d36b",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/ft09-64.jpg",
+      "name": "ft09-64.jpg",
+      "bytes": 124859,
+      "sha256": "dea55823db62fac3c3ffad8ddfceee09eb9fc545d5e589e6d07fbe741419da72",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/ft09-75.jpg",
+      "name": "ft09-75.jpg",
+      "bytes": 86712,
+      "sha256": "91acd8ea9d44154ef45129af6be1cd07fe9a1a00141a7d8954a81aed41bb7c94",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/spor-23.jpg",
+      "name": "spor-23.jpg",
+      "bytes": 98631,
+      "sha256": "46f295e3f36d29a7194c8f8645406449c8445c3766c7347b56b0478bf77b9412",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/spor-31.jpg",
+      "name": "spor-31.jpg",
+      "bytes": 113846,
+      "sha256": "924b7fb5fd1fff76d5cac39438cee82713ca0d07be03f3b704aae7da7b21e311",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/spor-48.jpg",
+      "name": "spor-48.jpg",
+      "bytes": 65122,
+      "sha256": "ed44aed0c30223f851b955b622ca709f6a07a4d804fde18995e99d9397f92c14",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/esct-40.jpg",
+      "name": "esct-40.jpg",
+      "bytes": 120121,
+      "sha256": "1af9821cf76d00bd2c8fe4a855a33a4e6d9e8a52905b86f9d292d9b6a2be2a9b",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/esct-81.jpg",
+      "name": "esct-81.jpg",
+      "bytes": 132476,
+      "sha256": "79d764f109d54372f11c809ac0b4134c2def3ddae9bbb1645c0b4b4e80b23465",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/esct-82.jpg",
+      "name": "esct-82.jpg",
+      "bytes": 137214,
+      "sha256": "0b72cfa7e2f33eba9dcd542c6e539e2f172ff7d3175a9c2929683635f874799f",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/esct-83.jpg",
+      "name": "esct-83.jpg",
+      "bytes": 129746,
+      "sha256": "117631a81ba97ba1f8e18eb5dd40b9e04b32234c79379b2a88d0a35faed118f0",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/esct-84.jpg",
+      "name": "esct-84.jpg",
+      "bytes": 126921,
+      "sha256": "2b6c904d41b776a88732c6385b05ebf8eb9003683537983e2dda69e8241ceb88",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/esct-115.jpg",
+      "name": "esct-115.jpg",
+      "bytes": 128478,
+      "sha256": "ffc75cb60b0f0aad0ae1005b0e2a48b2fd5dc4d775d194b3fa39e51d609a0c89",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/esct-85-final.jpg",
+      "name": "esct-85-final.jpg",
+      "bytes": 122829,
+      "sha256": "4b23a59f46a2ef5082b2a456e3d0e9b07e2eea805e5b4f11a3ab9256063776de",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/ft09-63-evidence-final.jpg",
+      "name": "ft09-63-evidence-final.jpg",
+      "bytes": 115618,
+      "sha256": "644a57c632905f87f36f22a017492982657323b7a38167ee4e645b8290d8f9d6",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/ft09-64-evidence-final.jpg",
+      "name": "ft09-64-evidence-final.jpg",
+      "bytes": 112012,
+      "sha256": "8d3c8550605d9693ab70f82ed5848a7ac78362facdf34c39091152ec7ece638d",
+      "copiedWithoutModification": true
+    },
+    {
+      "path": "docs/diagnostics/sic-choice-rationale-109/candidate-g-viewer/esct-85-why-final.jpg",
+      "name": "esct-85-why-final.jpg",
+      "bytes": 150661,
+      "sha256": "eeaab1d906f779f9bd82d62e0d308a1e7755ae4ac98641365a0b76cb418de3dc",
+      "copiedWithoutModification": true
+    }
+  ],
+  "excludedProvisionalReceipts": [
+    "viewer-navigation-early-read.json",
+    "viewer-final-navigation-partial.json"
+  ],
+  "exclusionReason": "The optional broad navigation probe sampled focus too early and included local proof openings; its provisional observations are not validated navigation failures and are not used in the final claim.",
+  "scoreProvenance": [
+    {
+      "game": "FT09",
+      "score": 4.5,
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "reviewedActions": 75,
+      "reviewedFields": 225,
+      "levels": [
+        1,
+        6
+      ],
+      "scope": "existing complete local G reading; this supplementary priority review does not rescore it"
+    },
+    {
+      "game": "SPOR",
+      "score": 3.9,
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "reviewedActions": 121,
+      "reviewedFields": 363,
+      "levels": [
+        1,
+        6
+      ],
+      "scope": "existing complete local G reading; this supplementary priority review does not rescore it"
+    },
+    {
+      "game": "ESCT",
+      "score": 3.4,
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "reviewedActions": 118,
+      "reviewedFields": 354,
+      "levels": [
+        1,
+        6
+      ],
+      "scope": "existing complete local G reading; this supplementary priority review does not rescore it"
+    }
+  ],
+  "presentationObservation": {
+    "scope": "viewer-final-metadata.json rating.text and rating.links",
+    "observation": "The historical F line, score3.3/5 source4f9d2632, occurs twice. G score3.4/5 source81e97572 and118/118 read scope are unchanged.",
+    "classification": "duplicate presentation of an earlier rating, not a change to G admission or score",
+    "modifiedByThisReport": false
+  },
+  "supportingReports": [
+    {
+      "path": "candidate-g-post-chronology-admission-freeze.json",
+      "sha256": "0c47399c72cd1ef82f68b9047cf89dd3f812592b1104440fc8781d14770133b2"
+    },
+    {
+      "path": "candidate-g-priority-chronological-review.json",
+      "sha256": "38b9e8554d1d8b4f55e15051fffcc8af2bb7a505c42d125f77d8e57c8563365e"
+    },
+    {
+      "path": "esct-g-action-85-reopened-review.json",
+      "sha256": "a92bd76bdaa8e71b26012b8b8d6325166364c2c204acc041afcdbe4081e995f5"
+    }
+  ],
+  "verificationCommandsScope": "Receipt comparison, SHA-256 copy verification, image viewing and local Git-object existence checks only. No replay, build, typecheck, code modification or commit by this report task."
+}

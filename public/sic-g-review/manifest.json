@@ -1,0 +1,47 @@
+{
+  "schema": "sic.retained-native-review-manifest.v1",
+  "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+  "admissionSha": "0c827bf5528733f7d86d3bb5b19717768cae1de3",
+  "nativeReplay": false,
+  "games": [
+    {
+      "code": "FT09",
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "levels": 6,
+      "actions": 75,
+      "fields": 225,
+      "archive": "ft09.json.gz",
+      "bytes": 148940,
+      "sha256": "ca79b19d5d4cf9eff6a14429841b6da0609c0d90c6a68e898dd5079ab9c59b09",
+      "uncompressedSha256": "e8bedc18d66e5eb997bc5ec311e09b5d14ad3be88c44996dc79ba0324b2b4264",
+      "retainedSummaryChecks": 75,
+      "exactFieldComparisons": 225
+    },
+    {
+      "code": "SPOR",
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "levels": 6,
+      "actions": 121,
+      "fields": 363,
+      "archive": "spor.json.gz",
+      "bytes": 301816,
+      "sha256": "413df2d5dc41d9dfdd603ce85f3e85f69e765bab832a2e904d5ac4c2fa816b21",
+      "uncompressedSha256": "3f716ad9546caecd81bfa4a0829a4a57aef7b4c99796c92339aed5afde805e08",
+      "retainedSummaryChecks": 121,
+      "exactFieldComparisons": 363
+    },
+    {
+      "code": "ESCT",
+      "sourceSha": "81e97572a31cb2b1592d21ab0f71e86de0d32066",
+      "levels": 6,
+      "actions": 118,
+      "fields": 354,
+      "archive": "esct.json.gz",
+      "bytes": 178560,
+      "sha256": "bfcfd077800ca163a8929d234149ec81d79a119539ddd007e3635c4f98d8a8fc",
+      "uncompressedSha256": "ab43f53d7c57357d83178380e2c0b8d44df6a42ef113c8ce45aa628211cd7651",
+      "retainedSummaryChecks": 118,
+      "exactFieldComparisons": 354
+    }
+  ]
+}
