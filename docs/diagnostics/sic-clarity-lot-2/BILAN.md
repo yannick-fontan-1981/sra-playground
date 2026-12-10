@@ -1,3 +1,13 @@
+# SIC · Lot 2 · Deuxième campagne
+
+La [PR 319](https://github.com/yannick-fontan-1981/sra-playground/pull/319) a livré la v382. La branche du lot a avancé de `e0069cdb` à `8ba33093` sans réécriture. Le registre de `68e774ac` et le rapport de [48573613590](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590) sur `fb3ba515` ont les empreintes publiées. Le [décompte reproductible](campaign-2/baseline.mjs) donne [5 676 admissions et 5 988 champs en attente](campaign-2/baseline.json) sur les 11 664 champs. Les notes du premier passage restent attachées à leur propre source.
+
+**Série 1** · 503 champs admis sur 870. Reprendre les 92 champs orange de R11L, 92 d’UPST et 183 de CATR à partir des lots de rejeu 12, 21 et 24. Préserver les Observed déjà intégrés et vérifier les trois signatures après une modification de la décision capturée. Ni publication ni campagne de 109 jeux sur cette branche.
+
+---
+
+## Archive du premier passage · consignes d’intégration déjà exécutées
+
 # SIC — lot 2 : ce que le lecteur peut vérifier
 
 **22 jeux, 143 niveaux, 3 888 actions et 11 664 champs.** Les parcours ont été contrôlés depuis L1 par petites séries sur les sources du tableau. Ils retrouvent les commandes, les images publiques, les retours officiels et les préfixes par niveau de [F](https://github.com/yannick-fontan-1981/sra-playground/commit/4f9d2632957dfafcb9752a870435ca91d6ac4bc4). Ce résultat n’est pas une campagne unique sur la dernière tête.

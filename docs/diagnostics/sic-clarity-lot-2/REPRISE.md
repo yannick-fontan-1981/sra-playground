@@ -1,3 +1,13 @@
+# SIC · Lot 2 · Deuxième campagne
+
+La [PR 319](https://github.com/yannick-fontan-1981/sra-playground/pull/319) a livré la v382. La branche du lot a avancé de `e0069cdb` à `8ba33093` sans réécriture. Le registre de `68e774ac` et le rapport de [48573613590](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573613590) sur `fb3ba515` ont les empreintes publiées. Le [décompte reproductible](campaign-2/baseline.mjs) donne [5 676 admissions et 5 988 champs en attente](campaign-2/baseline.json) sur les 11 664 champs. Les notes du premier passage restent attachées à leur propre source.
+
+**Série 1** · 503 champs admis sur 870. Reprendre les 92 champs orange de R11L, 92 d’UPST et 183 de CATR à partir des lots de rejeu 12, 21 et 24. Préserver les Observed déjà intégrés et vérifier les trois signatures après une modification de la décision capturée. Ni publication ni campagne de 109 jeux sur cette branche.
+
+---
+
+## Archive du premier passage · consignes d’intégration déjà exécutées
+
 # SIC — lot 2 | Point de reprise
 
 Branche `codex/sic-clarity-lot-2` issue de main PR #318 `966661d1a2537918c5bb9be20f980efafdabd2ef`. Dernière source de production `cb1edceabd04ab5cf431d932367d3a9a02271fd6`. Les revues 15–16 ont été déposées sur `f04b17260c1f50cb83cdcaf404ca70400a97dccc`, puis les preuves 17–18 sur `3d054e2ff4a8cf059086e526cb745acca6521e77`. Le présent assemblage améliore l’essai isolé de A43 et regroupe les liens. Les SHA des reçus restent distincts.
