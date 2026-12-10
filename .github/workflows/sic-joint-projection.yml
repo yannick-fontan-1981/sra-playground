@@ -1,0 +1,54 @@
+name: SIC joint browser review
+on:
+  push:
+    branches: [codex/sic-clarity-integration-109]
+    paths: ['docs/diagnostics/sic-clarity-integration/projection.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Verify active reviews and install Chromium
+        run: |
+          mkdir -p viewer qualification
+          npm ci > viewer/installation.log 2>&1
+          node scripts/build-sic-choice-rationale-registry.mjs > viewer/registry.log
+          git diff --exit-code --stat -- scripts/sic-choice-rationale-reviewed.json src/sic/choice-rationale-reviewed.json
+          node scripts/verify-sic-integration-retained.mjs >> viewer/registry.log
+          npm install --prefix "$RUNNER_TEMP/sic-browser" --no-save --package-lock=false playwright@1.56.1 >> viewer/installation.log 2>&1
+          "$RUNNER_TEMP/sic-browser/node_modules/.bin/playwright" install --with-deps chromium >> viewer/installation.log 2>&1
+      - name: Project the 26 archives for browser review only
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/preview-sic-joint-archives.mjs > viewer/projection.log 2>&1
+          cp qualification/field-reviews.json src/sic/exact-field-reviews.json
+          cp parts/archive-acquisition.json qualification/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sic-exact-candidates-${{ github.sha }}
+          path: qualification/
+          retention-days: 14
+      - name: Build and exercise the real renderer and live Solve All
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/sic-browser/node_modules/playwright/index.mjs
+        run: |
+          npm run build > viewer/build.log 2>&1
+          status=0
+          node scripts/verify-sic-static-solve.mjs viewer > viewer/static.log 2>&1 || status=1
+          node scripts/verify-sic-joint-viewer.mjs qualification viewer > viewer/retained.log 2>&1 || status=1
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sic-browser-${{ github.sha }}
+          path: viewer/
+          retention-days: 14

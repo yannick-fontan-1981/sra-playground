@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { artifactEntries, artifactLines, artifactJson, artifactDigest } from './sic-choice-rationale-artifact.mjs';
 import { address, hash, readFieldReviews } from './sic-exact-field-catalogue.mjs';
+import { controlHoldingClause } from '../src/sic/control-language-en.ts';
 import { resultClauses, resolutionSentence } from '../src/sic/resolution-language-en.ts';
 import { exactFieldDigest, exactFieldPresentation, explanationClauseShapeSha256,
   explanationPresentation } from '../src/sic/resolution-explanation-migration.ts';
@@ -44,16 +45,31 @@ function evidenceOf(step,known,actions) {
 }
 
 function variants(step,gameCode,palette,knownEvidence,field) {
-  const clauses=field==='result'?resultClauses(step):[field==='reason'?step.reasoning?.why:step.reasoning?.expected];
+  const clauses=field==='result'
+    ? (step.controlHoldingClaim ? [controlHoldingClause(step.controlHoldingClaim), ...resultClauses(step)] : resultClauses(step))
+    : [field==='reason'?step.reasoning?.why:step.reasoning?.expected];
   const legacy=field==='reason'?step.rationale:field==='expectation'?step.expected:step.result;
   return clauses.map(clause=>({gameCode,field,clause,choice:step.choice,legacy,palette,knownEvidence,
     returnedRef:step.reasoning?.evidenceRef}));
+}
+
+// The second lot hashed the public bitmap. Lots three and four hashed
+// the complete public observation, including animation frames and controls.
+// In both cases the native reference must independently name this bitmap.
+function matchesBoard(ref, observation, approvedHash, lot) {
+  const frameHash=digest(observation.frame);
+  if(!ref.endsWith(':frame:'+frameHash.slice(0,16)))return false;
+  if(!approvedHash)return true;
+  const seen=lot===3 || lot===4 ? digest(observation) : frameHash;
+  return approvedHash===seen;
 }
 
 function bound(row,step,r,field) {
   const choice=step.choice, native=row.receipt?.nativeCheck;
   if(!choice || row.projectionError || row.sourceDirty || row.audit?.invalidChoice || row.audit?.futureEvidence ||
     row.audit?.untraceableEvidence || row.audit?.foreignEvidence || row.audit?.missingChoice) return 'invalid certificate';
+  if(field==='reason' && (row.audit?.restatedPlan || row.audit?.missingWhy))return 'missing or repeated reason';
+  if(!row.receipt || !same(choice,row.decision?.resolutionEvidence?.choice))return 'missing or changed native choice';
   if(r.game!==row.code || r.sequence!==row.sequence || r.level!==row.level || step.action!==row.sequence
     || choice.capturedAt?.sequence!==row.sequence-1 || choice.capturedAt?.level!==row.level
     || row.receipt.sequence!==row.sequence || row.receipt.fromLevel!==row.level
@@ -64,15 +80,11 @@ function bound(row,step,r,field) {
     matches(ref,choice.continuation?.observationRef)||matches(ref,row.decisionRef)||
     (field==='result' && matches(ref,native?.observationRef))))return 'reviewed evidence';
   if(!row.publicBefore?.frame)return 'missing decision frame';
-  const before=digest(row.publicBefore.frame);
-  if(!row.decisionRef.endsWith(':frame:'+before.slice(0,16)) || (r.beforeHash && before!==r.beforeHash
-    && (r.lot!==4 || r.beforeHash!==digest(row.publicBefore))))return 'decision frame';
+  if(!matchesBoard(row.decisionRef,row.publicBefore,r.beforeHash,r.lot))return 'decision frame';
   if(field==='result') {
     if(!native?.observationRef || step.reasoning?.evidenceRef!==native.observationRef ||
       !matches(r.after,native.observationRef) || !row.publicAfter?.frame)return 'return identity';
-    const after=digest(row.publicAfter.frame);
-    if(!native.observationRef.endsWith(':frame:'+after.slice(0,16)) || (r.afterHash && after!==r.afterHash
-      && (r.lot!==4 || r.afterHash!==digest(row.publicAfter))))return 'return frame';
+    if(!matchesBoard(native.observationRef,row.publicAfter,r.afterHash,r.lot))return 'return frame';
   }
 }
 
@@ -111,9 +123,9 @@ export function createProjection(sourceSha,directory) {
     for(const field of fieldNames) {
       const reviews=catalogue.records.get(address(game,sequence,field));
       const options=variants(step,game,palette,memory.known,field);
-      // Explicit empty registry is not injected here. The initial campaign
-      // checkout carries only the historical admissions at this stage.
-      const old=options.map(x=>explanationPresentation(x));
+      // Suppress only the game-scoped exact path for the historical baseline,
+      // making reprojection deterministic after installing the new signatures.
+      const old=options.map(x=>explanationPresentation({...x,gameCode:undefined}));
       const active=old.find(x=>x.status==='composed_qualified');
       if(active)totals.historical[field]++;
       let extra;

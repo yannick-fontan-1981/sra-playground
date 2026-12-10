@@ -44,6 +44,8 @@ tests/sic-coupled-clarity.test.ts
 tests/sic-cue-competing-route.test.ts
 tests/sic-display-coupling-clarity.test.ts
 tests/sic-dnoi-field-candidate.test.ts
+tests/sic-esct-g-escort-admission.test.mjs
+tests/sic-exact-field-catalogue.test.mjs
 tests/sic-exact-field-reviews.test.mjs
 tests/sic-feedback-trial-clarity.test.ts
 tests/sic-field-isolation-clarity.test.ts

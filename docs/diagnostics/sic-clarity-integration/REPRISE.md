@@ -10,4 +10,6 @@ Dernier parent `82463b44cf662943fcefe6c7ef7b4debdaca761c`. Le lecteur commun sé
 
 Sur les anciens reçus recomposés, 503 champs concordent pour R11L, UPST et CATR, dont 110 nouveaux retours. R11L N4 A42 écarte (20,59), A43 repère le marqueur en (47,53) sans déplacement de la pièce, A44 relie les trajets au centre (25,44). [Comparaisons et preuves](../sic-clarity-integration-109/observed-comparisons.md). Les 770 mutations de preuve sont rejetées.
 
-Prochaine action, lire les 26 reçus et report.json, rapprocher les textes et preuves par champ sur les seuls parcours vérifiés, puis contrôler couleurs, images et liens dans Chromium. Ne pas modifier les notes des jeux non relus.
+[Contrôle commun](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48575318440) sur `519218374e543c05ce24fa2958628598591538a0`, typage et 1 088 tests réussis. Les 942 champs de FT09, SPOR et ESCT conservent exactement 758 blancs et 184 orange, les 15 champs de reprise conservent 11 blancs. Sur le rejeu commun, VOIS N1 A1 explique comment tester le mouvement après la sélection de la pièce en ligne 6, colonne 4. Les 11 écarts de texte détectés sur VC33 restent orange.
+
+Prochaine action, comparer la projection provisoire du navigateur au rapport officiel sur les 109 parcours. Vérifier l’identité des empreintes avant toute admission, les trois champs, images et liens dans le récapitulatif ainsi que R11L en direct. Aucun changement sur main ou sur le site à cette étape.
