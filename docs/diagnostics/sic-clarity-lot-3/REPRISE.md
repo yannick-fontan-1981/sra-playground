@@ -1,12 +1,24 @@
 # Reprise — SIC explicabilité, lot 3
 
+## Série 05 du 10 décembre 2026
+
+Source rejouée **`804e4edd7e6b09ebf88bf7788dabdab68be0bf8d`**, [run 48563648553](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48563648553), [rapport](evidence-804e4e/report.json) et [manifeste](evidence-804e4e/manifest.json) de l’artefact `16413573538`. Empreinte SHA-256 `a8f0921b689c6dea97fd21566da21fa7cd7f1c242ba60c1bbcc16c54cd6d9fa6`. Les trois reçus depuis L1 retrouvent les 20 niveaux, 774 actions, traces et budgets de F. Les 2 322 champs ont été confrontés aux résumés et aux empreintes des images avant et après le geste. La récupération autonome de SS01, comptée séparément, est conservée dans [reset.json.gz](evidence-804e4e/SS01/reset.json.gz). La revue LP85 04b a été sauvegardée au commit `83267da0ab7d4f746be781d45afb8211d2fcc8bd`.
+
+| Jeu | Niveaux | Gestes | Candidats Why / Check / Observed | Revue du producteur |
+| --- | ---: | ---: | ---: | --- |
+| SIGN | 6 | 271 | 271 / 158 / 271 | [Approche et préparation du contact](sign-source-review.json) |
+| SMLP | 6 | 59 | 59 / 38 / 59 | [Arrivées sur le récepteur](smlp-source-review.json) |
+| SS01 | 8 | 444 | 444 / 15 / 444 | [Producteur commun inchangé](ss01-source-review.json) |
+
+Le [prototype SS01](ss01-prepared-physical-step.patch) est réservé à l’intégration commune. Les tests du prototype ne qualifient aucun texte de ce rejeu.
+
+**Prochaine action exacte — terminer la lecture 05.** Reprendre les 29 actions SIGN, 59 SMLP et 44 SS01 de [la sélection](replay-request.json). Vérifier le témoin de préparation SIGN A270–271, les pas de mouvement SMLP A59 et les deux rôles distincts SS01 A444. Contrôler séparément le reset à A279 et le changement de direction à A308 à partir des [faits du plan](evidence-804e4e/SS01/frontier.json.gz). Aucun rejeu nécessaire pour ces opérations.
+
 ## Rejeu LP85 vérifié le 10 décembre 2026
 
 Source **`26a616e971b3258216a4489f9d7b485e8073df65`**, [run 48562912677](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48562912677). L’artefact `16414120510` donne 8 niveaux, 189 commandes et 189 paires d’observations identiques à la série 04. Les trois champs de A61, A182 et A189 restent identiques. A12 identifie maintenant le contrôle essayé en A10. A183 rattache la nouvelle mesure au gris clair de A182. A184 explique pourquoi une deuxième mesure est utile et A185 réemploie les deux contrôles sur le chemin de cinq clics. Sur 34 actions, 20 Why et 23 Check sont proposés, 59 champs dont tous les Observed restent hérités. Ce deuxième passage remplace la revue LP85 précédente pour ces actions. Dossier des 58 inchangé.
 
 [Revue 04b](lp85-native-review-26a616.json) et [index](series-04b-verification.json). La note sur les 34 actions est de **3,8/5**. Le contrôle hors ligne relie les [mesures](evidence-26a616/LP85/measurements.json.gz) et leurs empreintes aux paquets de chaque geste. Cinq Why et 29 Check sur les 189 gestes ont changé. Les deux mesures donnent chacune une seule permutation compatible. Le trajet retenu à A185 utilise (50,35) deux fois puis (50,30). A182 garde l’ancien Why en orange car l’hypothèse sans ce clic suppose la suite inchangée. A187 doit encore expliquer le maintien du jaune en (7,16) pendant le détour. Les 18 tests ciblés, TypeScript et 130 tests CI sont passés. [Manifeste du rejeu](evidence-26a616/manifest.json).
-
-**Prochaine action exacte — série 05.** Vérifier le run du gel `804e4edd7e6b09ebf88bf7788dabdab68be0bf8d` ([48563648553](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48563648553)) de SIGN, SMLP et SS01. Contrôler les trois reçus et la récupération de SS01 après A279 avant toute relance. Relire les 29 décisions SIGN, les 59 de SMLP et les 44 de SS01 énumérées dans `replay-request.json`. Vérifier le témoin de préparation SIGN A270–271, les pas du mouvement SMLP A59 et les deux rôles distincts SS01 A444. Le producteur partagé SS01 est inchangé.
 
 ## Archives du 10 décembre 2026 avant le rejeu LP85
 

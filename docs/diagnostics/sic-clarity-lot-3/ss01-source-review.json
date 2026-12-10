@@ -1,0 +1,266 @@
+{
+  "schema": "sic.clarity-lot-source-review.v1",
+  "lot": 3,
+  "game": "SS01",
+  "series": "05",
+  "reference": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "path": "docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts/SS01.json",
+    "sha256": "4fd7e02c1fc36d02dec82c1bd77f1dc8f04b3f7f557b3f80e27c33347089776e",
+    "startLevel": 1,
+    "completedLevels": 8,
+    "actions": 444,
+    "recoveries": {
+      "reset": 1,
+      "undo": 0
+    },
+    "trace": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044",
+    "eventTrace": "01e13f7ea2253b5708270286d56351e598289102c3a6df52667c66ee6a3df9ea",
+    "runId": 48395000648,
+    "referenceComparisons": "series-05-prereview.json",
+    "sameTraceAt": "81e97572a31cb2b1592d21ab0f71e86de0d32066"
+  },
+  "sourceReadAt": "26a616e971b3258216a4489f9d7b485e8073df65",
+  "sourceFiles": [
+    "src/sic/choice-prepared-rationale.ts",
+    "src/sic/marked-cursor-selection.ts",
+    "src/sic/test-prepared-effects.ts",
+    "src/sic/plan-witnessed-mechanism.ts",
+    "src/sic/reconfigure-local-mechanism.ts",
+    "src/sic/contact-frontier.ts",
+    "src/sic/relay-transport-plan.ts",
+    "src/sic/choice-recovery-rationale.ts",
+    "src/sic/recovery-return.ts",
+    "src/sic/choice-rationale-reviewed.json"
+  ],
+  "scope": "Relecture de quatre opérations F et des producteurs de décision, sans images ni rejeu du prototype. Une récupération et une action peuvent partager le numéro 279. Les repères en pixels et en cases des notes commencent à 1. Les numéros de cases internes commencent à 0.",
+  "currentBranchChanges": [],
+  "newAdmissions": 0,
+  "nativeReviewRequired": true,
+  "recovery": {
+    "criterion": "recovery.reset.transport_deadlock",
+    "registeredVariant": "recovery-f-ss01-279",
+    "registryMatchesPrereview": true,
+    "reasonReviewed": false,
+    "channels": [
+      "expectation",
+      "result"
+    ],
+    "editorialVerdicts": {
+      "reason": "rejected",
+      "expectation": "approved",
+      "result": "approved"
+    }
+  },
+  "examples": [
+    {
+      "id": "SS01:L1:action:1",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:1:frame:c62141ed0108269b",
+      "detailSha256": "c28481d43d73b9e3b1fc4b633b7980c3f5098ed02fe473776a44396e59af17cf",
+      "acquiredSha256": "0187f19f47521671c8af13939b67fed5b35869b16f7ec7edaef386547c48a4bc",
+      "fields": {
+        "Why": {
+          "legacy": "A distinctive mark singles out one of two similar pieces. Clicking the other piece can show whether the mark follows selection.",
+          "composedF": "The distinctive mark marks the piece so the click can test the role of the selection.",
+          "disposition": "hold_legacy",
+          "proof": [
+            "facts.cursor.source",
+            "facts.cursor.target",
+            "facts.cursor.point",
+            "facts.rule"
+          ],
+          "reading": "Le clic compare deux pièces de forme proche. La marque se trouve dans la première boîte, au décalage (1,0). Le clic vise la seconde pièce au pixel (13,40). Le rôle de la marque reste hypothétique."
+        },
+        "Check": {
+          "legacy": "Look for the mark to leave the first piece and appear on the other one.",
+          "composedF": null,
+          "disposition": "hold_legacy",
+          "proof": [
+            "facts.cursor.source",
+            "facts.cursor.target",
+            "facts.cursor.offsets",
+            "legacy.expectation"
+          ],
+          "reading": "Dans les coordonnées du lecteur, chercher la disparition au pixel (16,33) et l’apparition au pixel (13,39). Le point cliqué est un pixel plus bas. Vérifier le changement de contrôle séparément lors du geste suivant."
+        },
+        "Observed": {
+          "legacy": "The selection mark left the first piece and appeared on the clicked piece.",
+          "composedF": "2 pixels changed. The return supported the prediction after Click.",
+          "disposition": "hold_legacy",
+          "proof": [
+            "legacy.result",
+            "locations.acquired"
+          ],
+          "reading": "Les deux pixels modifiés ne prouvent pas seuls le transfert. recordCursorTrial compare le motif aux deux emplacements avant et après. Relire la réponse motrice A2 séparément."
+        }
+      }
+    },
+    {
+      "id": "SS01:L2:action:39",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:2:revision:39:frame:4355cbaaa3af4085",
+      "detailSha256": "81286dd01e80eb69dd5b68d0e6508aa28d93c7d7ce2736e70f3e4165d2b7860d",
+      "acquiredSha256": "c7fbd47b383def92122d38028ee526b289b25bed97c7767444af7aca94371e82",
+      "fields": {
+        "Why": {
+          "legacy": "Approach column 36.5, row 16 to test moving the part at column 33.5, row 15.5 to column 30.5, row 15.5. This is the first of 3 remaining approach moves before the test. The planned placement prepares an access test at column 24.5, row 31.",
+          "composedF": "The return of action 38 supported the prediction. The projected route did not reach the new region. The modeled relation of the actor and the reference predicts the arrival at pixel (24.5, 31) outside the current region. The planned displacement requires the contact with the piece. The planned contact requires the actor at pixel (36.5, 16) so the measured route prepares the position to check whether the placement of the piece changes the access. The projected arrival has 0 recorded visits. 190.1926450779424 selected scores equal 190.1926450779424 competing scores. The choice follows the order of the search.",
+          "disposition": "hold_legacy",
+          "proof": [
+            "facts.step",
+            "facts.nextTest",
+            "facts.arrival",
+            "facts.projectionBasis",
+            "facts.selection",
+            "legacy.reason"
+          ],
+          "reading": "Le préfixe commence par Up. Le geste courant est Right, vers le contact en (36,5 en colonne et 16 en ligne). Trois pas restent jusqu’au contact d’après l’hérité. La première poussée viserait la colonne 30,5 au lieu de 33,5, à la ligne 15,5. Le placement final projeté est à la colonne 24,5 de cette ligne. La symétrie ajustée suggère une arrivée à la colonne 24,5 et à la ligne 31. Le premier des trois meilleurs plans ex æquo est retenu dans l’ordre de recherche."
+        },
+        "Check": {
+          "legacy": "Check whether the controlled piece reaches the cell centered at column 33.5, row 13 and the part stays in its current cell.",
+          "composedF": null,
+          "disposition": "hold_legacy",
+          "proof": [
+            "facts.step.to",
+            "facts.step.placed",
+            "legacy.expectation"
+          ],
+          "reading": "Avant la poussée, chercher le sujet à la colonne 33,5 et à la ligne 13. La pièce reste à la colonne 33,5 et à la ligne 15,5. Un retour de marche ne valide ni la poussée ni l’arrivée distante."
+        },
+        "Observed": {
+          "legacy": "The controlled piece moved from column 31, row 13.5 to column 33.5, row 13.",
+          "composedF": "10 pixels changed. The return supported the prediction after Right.",
+          "disposition": "hold_legacy",
+          "proof": [
+            "legacy.result",
+            "locations.acquired"
+          ],
+          "reading": "Le déplacement de la pièce contrôlée précisé par l’hérité se perd dans le compte de dix pixels. Relire A38–42, le placement final, l’indicateur en A49 puis l’utilisation de l’arrivée en A50."
+        }
+      }
+    },
+    {
+      "id": "SS01:L6:reset:279",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:6:revision:280:frame:6627f61c15a42785",
+      "detailSha256": "0c629364db17b3e9fe506e17a58b47c5863a6e5ee643ee3b63a77d9b06e1e6fb",
+      "acquiredSha256": "18f484142f5a2a75ed93dac9eeb3c00a106bc80e35387293f108e25195e9cf72",
+      "fields": {
+        "Why": {
+          "legacy": "SIC reset the level to recover a movable piece that could no longer reach its destination.",
+          "composedF": "The last push left no room to push the movable piece. SIC did not find a route among 97 arrangements with the measured rules. The earlier arrangement had a predicted route. SIC resets level 6 to restore the initial arrangement because it cannot undo the last command.",
+          "disposition": "hold_legacy_existing_review",
+          "proof": [
+            "facts.cause.configurations",
+            "facts.cause.edge",
+            "facts.cause.previous",
+            "facts.cause.repair",
+            "facts.canUndo",
+            "knownCitedEvidence",
+            "recovery-f-editorial-comparisons.json SS01:6:279:recovery-reset:reason"
+          ],
+          "reading": "Récupération après A279, séparée de la poussée elle-même. L’arête 158/ACTION1/120/136 a laissé zéro direction de poussée sur quatre. La recherche a examiné 97 configurations dans le modèle mesuré. L’alternative de 53 commandes part de la situation précédente. L’annulation est indisponible. Le texte de F ne situe pas la pièce bloquée, et son refus éditorial reste acquis."
+        },
+        "Check": {
+          "legacy": null,
+          "composedF": "Check that the board matches the initial arrangement of level 6.",
+          "disposition": "preserve_existing_approval",
+          "proof": [
+            "recovery-f-editorial-comparisons.json SS01:6:279:recovery-reset:expectation",
+            "src/sic/choice-rationale-reviewed.json recovery-f-ss01-279 channels.expectation"
+          ],
+          "reading": "Le contrôle admis compare l’arrangement au début du niveau 6. Vérifier le retour complet et le maintien des cinq niveaux crédités. Le reset ne ramène pas directement à la situation d’avant la poussée."
+        },
+        "Observed": {
+          "legacy": null,
+          "composedF": "The reset restored the initial arrangement of level 6.",
+          "disposition": "preserve_existing_approval",
+          "proof": [
+            "recovery-f-editorial-comparisons.json SS01:6:279:recovery-reset:result",
+            "src/sic/choice-rationale-reviewed.json recovery-f-ss01-279 channels.result"
+          ],
+          "reading": "Le résultat admis porte sur la restitution de l’entrée de niveau. Les effets F montrent la même première commande A251 et A280, puis Down en A308 contre Up en A279. Vérifier l’identité des images après A278 et A307 et le champ afterReset.excludedPush avant d’attribuer le changement à l’exclusion mémorisée."
+        }
+      }
+    },
+    {
+      "id": "SS01:L8:action:444",
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:8:revision:445:frame:c3036dd84b91c39e",
+      "detailSha256": "ada0c81b7d4cd0d669596c759d65da24bc09817e71d3f8c6cc375b9aafc0be5d",
+      "acquiredSha256": "c05641c684c80f70b7bde5c61da1325581e53986e9b623c8865d32461f7b066f",
+      "fields": {
+        "Why": {
+          "legacy": "The route goes through row 7, column 17 to reach the mark at row 6, column 5.",
+          "composedF": "The return of action 443 supported the prediction. SIC completed an earlier level when the actor reached the matching mark. The projected route can reach row 6, column 5.",
+          "disposition": "hold_legacy",
+          "proof": [
+            "facts.step",
+            "facts.target",
+            "facts.width",
+            "facts.scoring",
+            "knownCitedEvidence"
+          ],
+          "reading": "Dans proposeRelayContact, project.site est design.remote. Le plan relayTransportPlan se termine par une marche vers design.local. La case 114, ligne 6 et colonne 5, est celle du pair immobile. Le sujet contrôlé doit aller de 147 à 148, ligne 7 et colonne 17. Les deux versions F orientent à tort la fin de marche vers le repère du pair. Confirmer design.local dans le paquet avant d’approuver une reformulation."
+        },
+        "Check": {
+          "legacy": "Check the controlled piece at row 7, column 17 before continuing.",
+          "composedF": null,
+          "disposition": "hold_legacy",
+          "proof": [
+            "facts.step.to",
+            "facts.target",
+            "facts.width",
+            "legacy.expectation"
+          ],
+          "reading": "Contrôler deux positions simultanément. Le pair doit rester en 114 et le sujet gagner 148. La présence simultanée est une condition à tester. Un crédit seul ne la vérifie pas."
+        },
+        "Observed": {
+          "legacy": "On the final board, a shape kept its outline and moved 3 pixels right. 7 pixels changed outside its old and new positions. The exact winning condition remains open. The game recorded another completed level.",
+          "composedF": "SIC completed level 8.",
+          "disposition": "hold_legacy",
+          "proof": [
+            "legacy.result",
+            "locations.acquired"
+          ],
+          "reading": "La fin de niveau ne prouve ni une règle de victoire ni le transfert de l’autre pièce. L’hérité distingue la translation de trois pixels, sept changements ailleurs et l’incertitude sur la cause. Relire le changement de pièce A434, le transfert A442 et les deux derniers retours."
+        }
+      }
+    }
+  ],
+  "integrationOnly": {
+    "file": "ss01-prepared-physical-step.patch",
+    "sha256": "4f1cff5ef99043ffe1fab92fbb1904f4aadcd7b9b6fc2b1877e6c077dfd40d23",
+    "appliedToBranch": false,
+    "replayed": false,
+    "baseGitBlob": "2d032dcc2527e3d1980a27b0ee2c462e795e9cd4",
+    "scope": "Le seul point d’appel des trois familles est le producteur commun choice-prepared-rationale.ts. Cette proposition isolée compose Why et Check. Elle ne change ni les commandes, ni Observed, ni les récupérations, ni les admissions. Les verdicts natifs de la série 05 portent sur la branche sans ce patch.",
+    "changes": [
+      "Distinguer le pixel cliqué des deux positions de la marque puis demander une confirmation motrice indépendante.",
+      "Distinguer la marche courante, la prochaine poussée, le placement final et la projection. Expliquer les égalités par l’ordre de recherche sans arrondir les comparaisons.",
+      "Séparer le but du pair et celui de la pièce contrôlée à la fin du relais. Garder la victoire comme hypothèse avant le retour."
+    ],
+    "validation": {
+      "environment": "Arborescence locale séparée avec trois fichiers du patch et dépendances du checkout de travail. Aucun rejeu natif.",
+      "node": "24.22.3",
+      "applyCheck": "git apply --check --whitespace=error",
+      "typeCheck": "node_modules/.bin/tsc --noEmit",
+      "tests": [
+        "tests/sic-choice-prepared-physical-step.test.ts",
+        "tests/sic-choice-prepared-rationale.test.ts",
+        "tests/sic-choice-prepared-physical-rationale.test.ts",
+        "tests/sic-recovery-return.test.ts",
+        "tests/sic-choice-recovery-rationale.test.ts",
+        "tests/sic-choice-recovery-causality.test.ts",
+        "tests/sic-marked-cursor-selection.test.ts",
+        "tests/sic-relay-transport.test.ts"
+      ],
+      "totalPassed": 83,
+      "dedicatedPassed": 6,
+      "failed": 0
+    },
+    "counterexamples": [
+      "Deux changements ailleurs, maintien de la marque initiale, commande ou référence contradictoire.",
+      "Rupture du parcours, projection hors de son domaine, concurrent mieux classé, placement futur incompatible.",
+      "Échange au lieu de la marche, pair déplacé, objectif distant modifié et arrivée locale incohérente."
+    ]
+  },
+  "reviewAfterReplay": "Relire les paquets de branche à A1–4, A36–42, A48–51, A250–252, A276–282 et la récupération, A306–310, A320, A366 et A433–444. Confronter séparément chaque formulation aux images, aux références de décision et au retour natif. Conserver les deux admissions existantes du reset. Pour intégrer ensuite le patch commun, vérifier aussi les autres jeux concernés."
+}
