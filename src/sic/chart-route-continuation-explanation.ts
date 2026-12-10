@@ -309,9 +309,18 @@ export function composeChartContinuationReturn(f: ChartContinuationReturn): Clau
     destination: { preposition: 'for', term: noun('route', { modifier: 'next' }) } }));
   const d = f.revelation;
   if (d && (d.addedRooms.length || d.addedConnections.length)) {
+    // Compact-chart adjacency can propose both directions of one unconfirmed connection.
+    // Count that undirected possibility once, separately from additions with measured link evidence.
+    const uncertain = new Set(d.links.filter(edge => d.unconfirmed.includes(chartEdgeKey(edge))).map(linkKey));
+    const possible = d.addedConnections.filter(edge => uncertain.has(linkKey(edge))).length;
+    const measured = d.addedConnections.length - possible;
+    const additions = [
+      ...(d.addedRooms.length ? [count('room', d.addedRooms.length, undefined, 'additional')] : []),
+      ...(measured ? [count('connection', measured, undefined, 'additional')] : []),
+    ];
     clauses.unshift(action('record', { subject: noun('game'), object: noun('completion', { of: reference('level', d.level) }), tense: 'past', negative: true }),
-      action('show', { subject: noun('map', { modifier: 'returned' }), object: pair(count('room', d.addedRooms.length, undefined, 'additional'),
-        count('connection', d.addedConnections.length, undefined, 'additional')), tense: 'past' }));
+      ...(additions.length ? [action('show', { subject: noun('map', { modifier: 'returned' }), object: termList(...additions), tense: 'past' })] : []),
+      ...(possible ? [action('remain', { subject: count('connection', possible, undefined, 'possible'), state: 'unconfirmed' })] : []));
     for (const probe of d.probes) {
       const mark = noun('mark', { ink: probe.ink, location: pixel(probe.mark) });
       clauses.push(action('match', { subject: noun('color', { of: mark }), object: noun('color', { of: noun('connection', { modifier: 'unverified' }) }) }),

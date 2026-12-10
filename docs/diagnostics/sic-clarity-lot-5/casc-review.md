@@ -108,3 +108,10 @@ No native CASC replay was started during this preparation. Raw local gate logs r
 - Decision reference: `sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:67:frame:3ba70988f3ac9155`.
 - Before raster SHA256: `55f4c531673d578dd2c2fa2237ae7032292de1f100071cf64dc272b5b20d7118`.
 
+
+
+## Reprise finale CASC — source 2d56bdb4
+
+Source `2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343`, run `48482008654`. **6 niveaux / 95 actions exacts F**, typage et **51/51 tests**. Delta de **32 Why** relu ; Why **93/95**, Check **93/95**, Observed affiché **0/95** ; **92 candidats immédiats + A2 différé** sont évalués séparément. Registre commun inchangé. Note affichée **3,7/5** sur **95 actions / 285 champs** ; hypothèse avec retours typés **4,4/5**, non attribuée au viewer. Les anciennes notes restent source liées.
+
+Voir `casc-2d56-review.json` et `casc-2d56-review.md` pour les comparaisons exactes, preuves, limites de reprise des rasters 7f et cadrages. Prochaine action : intégration commune des retours stricts/différés ; conserver A67–68 orange. Dans Playground, ouvrir L2 A7–18, L3 A33–38, L4 A43–55, L5 A63–68, L6 A74–95. Ne pas relancer CASC sans changement de source.

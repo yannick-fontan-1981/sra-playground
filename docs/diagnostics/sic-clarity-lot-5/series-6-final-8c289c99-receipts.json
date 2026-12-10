@@ -1,0 +1,107 @@
+{
+  "schema": "sic.lot5-comparison.v1",
+  "comparisons": [
+    {
+      "code": "TEQU",
+      "sourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+      "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "checks": {
+        "source": true,
+        "cleanSource": true,
+        "fromL1": true,
+        "completed": true,
+        "actions": true,
+        "publicEffects": true,
+        "levelPrefixes": true,
+        "budgets": true,
+        "auditComplete": true
+      },
+      "levels": 6,
+      "actions": 106,
+      "levelActions": [
+        8,
+        18,
+        23,
+        22,
+        15,
+        20
+      ],
+      "missingWhy": 0,
+      "invalidChoice": 0,
+      "futureEvidence": 0,
+      "foreignEvidence": 0,
+      "untraceableEvidence": 0,
+      "sourceTreeFingerprint": "627540a0a85b563e7c55542c8d04c48ed47a03859bddfb425131d082a469d148",
+      "trace": "de2b362c8144006f6f8b20bd60621e8280933e58c594c573ff6e5ebbbd7139b9",
+      "verified": true
+    },
+    {
+      "code": "TR87",
+      "sourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+      "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "checks": {
+        "source": true,
+        "cleanSource": true,
+        "fromL1": true,
+        "completed": true,
+        "actions": true,
+        "publicEffects": true,
+        "levelPrefixes": true,
+        "budgets": true,
+        "auditComplete": true
+      },
+      "levels": 6,
+      "actions": 199,
+      "levelActions": [
+        26,
+        37,
+        28,
+        30,
+        29,
+        49
+      ],
+      "missingWhy": 0,
+      "invalidChoice": 0,
+      "futureEvidence": 0,
+      "foreignEvidence": 0,
+      "untraceableEvidence": 0,
+      "sourceTreeFingerprint": "627540a0a85b563e7c55542c8d04c48ed47a03859bddfb425131d082a469d148",
+      "trace": "da1a1431f1d20b498106ee42a92a3aaef12ac2d2b10c1b90a8475209f4e27628",
+      "verified": true
+    },
+    {
+      "code": "TRCP",
+      "sourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+      "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+      "checks": {
+        "source": true,
+        "cleanSource": true,
+        "fromL1": true,
+        "completed": true,
+        "actions": true,
+        "publicEffects": true,
+        "levelPrefixes": true,
+        "budgets": true,
+        "auditComplete": true
+      },
+      "levels": 6,
+      "actions": 240,
+      "levelActions": [
+        24,
+        30,
+        37,
+        46,
+        54,
+        49
+      ],
+      "missingWhy": 0,
+      "invalidChoice": 0,
+      "futureEvidence": 0,
+      "foreignEvidence": 0,
+      "untraceableEvidence": 0,
+      "sourceTreeFingerprint": "627540a0a85b563e7c55542c8d04c48ed47a03859bddfb425131d082a469d148",
+      "trace": "b5a80210ff4c118daa17bc9c3135b033d3ffecd28aae393f4cbf982d01f41bac",
+      "verified": true
+    }
+  ]
+}

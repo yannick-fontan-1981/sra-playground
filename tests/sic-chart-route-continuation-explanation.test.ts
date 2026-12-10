@@ -116,7 +116,12 @@ test('the five native map revelations answer the unfinished-level question and e
     assert.equal(probe.route.length, expected.moves); assert.equal(probe.input, expected.command);
     assert.equal(probe.provisional, expected.action === 66);
     assert.match(r.text, new RegExp(`game did not record the completion of level ${r.s.level}`));
-    assert.match(r.text, new RegExp(`${expected.rooms} additional rooms and ${expected.connections} additional connections`));
+    const measured = expected.action === 66 ? 1 : expected.connections;
+    assert.match(r.text, new RegExp(`${expected.rooms} additional rooms and ${measured} additional connection${measured === 1 ? '' : 's'}`));
+    if (expected.action === 66) {
+      assert.match(r.text, /9 possible connections remain unconfirmed/);
+      assert.doesNotMatch(r.text, /10 additional connections|18 possible connections/);
+    } else assert.doesNotMatch(r.text, /possible connections remain unconfirmed/);
     assert.match(r.text, /visible slots do not contain/);
     assert.match(r.text, /can begin the route of \d moves? from the room.*to test the/);
     const nativeNext = await r.family.propose(r.after, r.s.after.frame, [], 100) as any;
@@ -124,6 +129,31 @@ test('the five native map revelations answer the unfinished-level question and e
     assert.equal(nativeNext.actions[0].action_ref, expected.command, 'The published possibility agrees with the actual next native choice, without importing future observations');
     if (expected.action === 66) assert.match(r.text, /route includes an unconfirmed connection/);
   }
+});
+
+test('A66 distinguishes one measured connection from nine undirected possibilities without changing facts or route', async () => {
+  const r = await record(66);
+  if (r.facts.kind !== 'registered_chart' || !r.facts.revelation) throw new Error('Missing native A66 revelation');
+  const d = r.facts.revelation, baseline = structuredClone(r.facts), state = structuredClone(r.family.state());
+  assert.equal(d.addedConnections.length, 10); assert.equal(d.unconfirmed.length, 18);
+  assert.match(r.text, /returned map showed 6 additional rooms and 1 additional connection/);
+  assert.match(r.text, /9 possible connections remain unconfirmed/);
+  assert.match(r.text, /keeps 2 open connections and 2 recorded visits/);
+  assert.match(r.text, /Up can begin the route of 1 move.*orange mark at pixel \(48, 16\)/);
+  assert.match(r.text, /route includes an unconfirmed connection/);
+  // Reverse every listed undirected addition and duplicate the directed uncertainty witnesses.
+  // A count of nine possibilities must not become eighteen, nor depend on link orientation.
+  const reversed = { ...r.facts, revelation: { ...d,
+    addedConnections: d.addedConnections.map(edge => ({ from: edge.to, to: edge.from })),
+    unconfirmed: [...d.unconfirmed].reverse().concat(d.unconfirmed) } };
+  const reread = readChartRouteReturn(reversed, r.before.observation_ref, r.after.observation_ref);
+  assert.ok(reread); assert.equal(renderSentence(composeChartRouteReturn(reread), r.s.before.palette), r.text);
+  // Erasing uncertainty cannot turn the compact -1 annotations into measured connections.
+  assert.equal(readChartRouteReturn({ ...r.facts, revelation: { ...d, unconfirmed: [] } }, r.before.observation_ref, r.after.observation_ref), undefined);
+  assert.deepEqual(r.facts, baseline); assert.deepEqual(r.family.state(), state);
+  const next = await r.family.propose(r.after, r.s.after.frame, [], 100) as any;
+  assert.ok(next); assert.equal(next.actions[0].action_ref, 'ACTION1');
+  assert.deepEqual(next.explanationTarget, { point: [47, 15], ink: 12 });
 });
 
 test('ordinary registered views retain their sites without inventing an extension or a new exploration', async () => {

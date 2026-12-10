@@ -154,3 +154,10 @@ test('a moving mark stays identifiable within its compartment, and every mark an
   assert.equal(readBandAlignmentReturn({ ...result, intent: { ...intent,
     followingUse: { afterCommands: 1, before: [6, 10], after: [8, 8] } } }, beforeRef, afterRef), undefined);
 });
+
+test('a progressing target does not hide the temporary sacrifice needed to supply the next transfer', () => {
+  const before = [8, 2, 4], projected = [6, 4, 4], targets = [{ band: 0, amount: 6 }, { band: 1, amount: 2 }];
+  assert.deepEqual(bandAlignmentFollowingUse(before, projected, [[6, 2, 6]], targets),
+    { afterCommands: 1, before: projected, after: [6, 2, 6] });
+  assert.equal(bandAlignmentFollowingUse(before, projected, [[6, 2, 6]], [{ band: 0, amount: 6 }]), undefined);
+});

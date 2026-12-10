@@ -112,7 +112,7 @@ export function populationClarityChoice(intent: PopulationPlacementIntent, evide
       action('remain', { subject: noun('response', { of: noun('color', { of: piece(unknown.cell) }) }), state: 'unconfirmed',
         destination: { preposition: 'with', term: unknown.neighbors.length ? noun('neighbor', { modifier: 'planned', plural: true, location: termList(...unknown.neighbors.map(at)) }) : count('neighbor', 0) } }));
     if (intent.phase !== 'select' && (intent.expected && equal(intent.expected, unknown.cell)
-      || intent.changedNeighbors.some(cell => equal(cell, unknown.cell)))) expected.push(action('compare', { object: noun('color', { of: piece(unknown.cell) }), destination: { preposition: 'with', term: color(unknown.appearance) } }));
+      || !equal(intent.cell, unknown.cell) && intent.changedNeighbors.some(cell => equal(cell, unknown.cell)))) expected.push(action('compare', { object: noun('color', { of: piece(unknown.cell) }), destination: { preposition: 'with', term: color(unknown.appearance) } }));
   }
   else if (intent.unknownMasks.length) why.push(action('remain', { subject: count('arrangement', intent.unknownMasks.length, undefined, 'neighboring'), state: 'unconfirmed' }));
   return choiceRationale('population-placement.selected-piece-motion-and-neighbor-color.v1', sentences(...why), { ...intent }, evidence, { expected: sentences(...expected) });

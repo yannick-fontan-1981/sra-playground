@@ -979,6 +979,326 @@
           "verified": true
         }
       ]
+    },
+    {
+      "sourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+      "runId": 48481924547,
+      "jobId": 148931358692,
+      "artifactId": 16369628862,
+      "archiveSha256": "727b9bc35dd96a7cb2488bebfa83f708d0280e37b6a2d8bf55ce4848b1e531b9",
+      "tests": {
+        "tests": 30,
+        "pass": 30,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "TEQU",
+          "sourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 106,
+          "levelActions": [
+            8,
+            18,
+            23,
+            22,
+            15,
+            20
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "627540a0a85b563e7c55542c8d04c48ed47a03859bddfb425131d082a469d148",
+          "trace": "de2b362c8144006f6f8b20bd60621e8280933e58c594c573ff6e5ebbbd7139b9",
+          "verified": true
+        },
+        {
+          "code": "TR87",
+          "sourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 199,
+          "levelActions": [
+            26,
+            37,
+            28,
+            30,
+            29,
+            49
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "627540a0a85b563e7c55542c8d04c48ed47a03859bddfb425131d082a469d148",
+          "trace": "da1a1431f1d20b498106ee42a92a3aaef12ac2d2b10c1b90a8475209f4e27628",
+          "verified": true
+        },
+        {
+          "code": "TRCP",
+          "sourceSha": "8c289c99fb7b31258f3e5cf169e4ba15d622db12",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 240,
+          "levelActions": [
+            24,
+            30,
+            37,
+            46,
+            54,
+            49
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "627540a0a85b563e7c55542c8d04c48ed47a03859bddfb425131d082a469d148",
+          "trace": "b5a80210ff4c118daa17bc9c3135b033d3ffecd28aae393f4cbf982d01f41bac",
+          "verified": true
+        }
+      ],
+      "note": "Actual native source; later documentation does not reattribute these results."
+    },
+    {
+      "sourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+      "runId": 48482008654,
+      "jobId": 148933783795,
+      "artifactId": 16371312545,
+      "archiveSha256": "64f8d357fedad5b656ce0229ff1d500877df8b42ddf2850fe3c500171f6b5639",
+      "tests": {
+        "tests": 51,
+        "pass": 51,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "KATA",
+          "sourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 144,
+          "levelActions": [
+            8,
+            11,
+            17,
+            33,
+            34,
+            41
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "627540a0a85b563e7c55542c8d04c48ed47a03859bddfb425131d082a469d148",
+          "trace": "3051eefe0e4d0e49933a6b78fa99a43d3872fb20b931fedb3e4652db6c2cc101",
+          "verified": true
+        },
+        {
+          "code": "CASC",
+          "sourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 95,
+          "levelActions": [
+            6,
+            14,
+            22,
+            20,
+            11,
+            22
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "627540a0a85b563e7c55542c8d04c48ed47a03859bddfb425131d082a469d148",
+          "trace": "d760eeb17cd88c742dcb734046aa5be55463a407446f777ad0d33f4e61c03814",
+          "verified": true
+        },
+        {
+          "code": "GMAP",
+          "sourceSha": "2d56bdb4a55e144d15b8ce7b8aa3588c0d9d1343",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 69,
+          "levelActions": [
+            5,
+            7,
+            17,
+            9,
+            14,
+            17
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "627540a0a85b563e7c55542c8d04c48ed47a03859bddfb425131d082a469d148",
+          "trace": "cea526e2d85a7b93147a0de7ade55c55814344b4a069ca0921edb143ee4683f2",
+          "verified": true
+        }
+      ],
+      "note": "Actual native source; later documentation does not reattribute these results."
+    },
+    {
+      "sourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+      "runId": 48485082391,
+      "jobId": 148941852540,
+      "artifactId": 16372366772,
+      "archiveSha256": "cfdcfe1a01c2b5d4d08c85507d1092e47113e0b614dc90f55b9baf5670e8c067",
+      "tests": {
+        "tests": 29,
+        "pass": 29,
+        "fail": 0
+      },
+      "typecheck": true,
+      "comparisons": [
+        {
+          "code": "ONDE",
+          "sourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 44,
+          "levelActions": [
+            7,
+            16,
+            3,
+            6,
+            6,
+            6
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "d216feb8769f4d45902d5519ae3bc88343c857e54c7aa3fdd1a60f9bac824282",
+          "trace": "4726ae331e4ae3dfb7a0e084d8b4577e2754384724a1f191fa507b56b79afc59",
+          "verified": true
+        },
+        {
+          "code": "TRIA",
+          "sourceSha": "72ce3f1fafd481640a036b3a843b289280abccb0",
+          "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+          "checks": {
+            "source": true,
+            "cleanSource": true,
+            "fromL1": true,
+            "completed": true,
+            "actions": true,
+            "publicEffects": true,
+            "levelPrefixes": true,
+            "budgets": true,
+            "auditComplete": true
+          },
+          "levels": 6,
+          "actions": 119,
+          "levelActions": [
+            15,
+            14,
+            4,
+            31,
+            23,
+            32
+          ],
+          "missingWhy": 0,
+          "invalidChoice": 0,
+          "futureEvidence": 0,
+          "foreignEvidence": 0,
+          "untraceableEvidence": 0,
+          "sourceTreeFingerprint": "d216feb8769f4d45902d5519ae3bc88343c857e54c7aa3fdd1a60f9bac824282",
+          "trace": "a9caf95fb7ff83ca12b79cd6cec12221b434193de9fbbe1c3106a6c144f145b6",
+          "verified": true
+        }
+      ],
+      "note": "Actual native source; later documentation does not reattribute these results."
     }
   ],
   "typeFailuresBeforeReplay": [
@@ -996,6 +1316,20 @@
       "sha": "2ab03fcaa225ba44df3294f9805445248602b683",
       "run": 48478551000,
       "cause": "Inherited the same GRAV type failure."
+    },
+    {
+      "sha": "33769703f14a066685ea052e31763f8829fb5f9b",
+      "run": 48480323188,
+      "job": 148926020036,
+      "phase": "test-path guard after successful typecheck",
+      "cause": "Wrong test filename sic-chart-route-clarity.test.ts; no native replay."
+    },
+    {
+      "sha": "2d8988713d4fcee5ed7ddcdd08f516218a7a9848",
+      "run": 48480673712,
+      "job": 148927194794,
+      "phase": "typecheck before native",
+      "cause": "TRCP proof expression could return an empty string; no native replay."
     }
   ]
 }

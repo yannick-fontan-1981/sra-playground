@@ -97,3 +97,12 @@ Les séries finales sont vérifiées : 8c289c99 / run48481924547, TEQU/TR87/TRCP
 Ce gel conserve les corrections testées avant l'interruption : ONDE huit tests (condition A43, quatre images terminales) ; TRIA dix-huit tests avec104cycles natifs/split-hydrate (sélections, marqueurs, dix-sept départages) ; VC33/VOIS dix-huit tests (seuil de passage, réapprovisionnement, couleurs et cadrages). Les tentatives locales de typage ont été tuées avec137sansdiagnostic ; le typage global CI reste obligatoire. Les six fichiers VC33/VOIS ont été reconstruits depuis les blobs9b et les patches exacts ; CI doit les vérifier avant tout nouveau résultat.
 
 Prochaine action exacte : suivre le rejeu ONDE/TRIA depuisL1 sur le SHA de ce gel, puis lancer VC33/VOIS avec les mêmes producteurs. Terminer les deltas CASC/GMAP/KATA et les revues des quatre derniers jeux, en conservant explicitement les contrôles d'image interrompus. Ne pas fusionner main, lancer la campagne109 ou publier le site.
+
+
+## Checkpoint final des séries 4/7, puis 7b
+
+Source `72ce3f1fafd481640a036b3a843b289280abccb0`, run48485082391, job148941852540 : typage +29/29tests réussis ; ONDE6/44 et TRIA6/119 exactsF, neuf contrôles vrais chacun. ONDE A43 exprime la condition d'inversion commune aux trois jauges ; A26/32/38/44 nomment Frame1. Les autres faits et les textes actifs sont inchangés. TRIA est en revue de delta.
+
+CASC2d est relu intégralement par identité des95 reçus et revue des32Why modifiés : note3,7/5 ;93Why/93Check candidats, aucun Observed actif admis. KATA2d144actions relues : note3,8/5,144Why/144Check et144retours proposés ; comparaison des144 paires d'images efef→2d à terminer. GMAP2d reste2,9/5 : A66 comptait à tort dix connexions comme révélées, dont neuf seulement possibles. Le correctif de ce gel dit «1 additional connection.9 possible connections remain unconfirmed.» Les faits, la mémoire et le prochain geste restent identiques.
+
+**Prochaine action exacte :** suivre le CI de ce gel VC33/VOIS/GMAP depuisL1 (19niveaux/457actions attendus ;41tests familiaux/export attendus). Il vérifie aussi les deux derniers garde-fous VC33/VOIS et le correctif GMAPA66. Après les parcours, récupérer et comparer les preuves archivées KATA/CASC/GMAP/ONDE/TRIA/VC33/VOIS, puis relire les seuls changements et sauvegarder le registre final et les repères Playground. Les images et les résultats TEQU/TR87 déjà relus seront reconstitués depuis les mêmes octets archivés, sans nouveau rejeu.

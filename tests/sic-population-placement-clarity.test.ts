@@ -162,3 +162,11 @@ test('the proof includes every changed neighbor, all stationary pieces during se
   assert.equal(complete.length, 7);
   assert.deepEqual(populationPlacementReturnFocus({ ...result, after: null }), []);
 });
+
+test('a prior neighbor change does not ask for a piece color in the cell the current move vacates', () => {
+  const value = { ...intent, changedNeighbors: [[1, 1] as const], neighborEffectRef: beforeRef, unknownMasks: [11],
+    unconfirmedColors: [{ cell: [1, 1] as const, appearance: 4, neighbors: [[0, 1] as const, [2, 1] as const, [1, 2] as const] }] };
+  const text = renderSentence(populationClarityChoice(value, [beforeRef]).expected!, palette);
+  assert.match(text, /Compare the color of the piece at row 2, column 3/);
+  assert.doesNotMatch(text, /Compare the color of the piece at row 2, column 2/);
+});

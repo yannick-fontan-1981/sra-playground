@@ -70,10 +70,13 @@ const targetClauses = (intent: BandAlignmentIntent) => intent.targets.map(target
         ? { purpose: action('preserve', { object: noun('alignment') }) } : {}) }));
 
 /** The later withdrawal is taken from the selected route, never inferred from
- * a desired target. It is useful only when this move does not advance a target. */
+ * a desired target. Explain refills and temporarily sacrificed target amounts. */
 export function bandAlignmentFollowingUse(before: readonly number[], projected: readonly number[] | null,
   following: readonly (readonly number[])[], targets: BandAlignmentIntent['targets']): BandAlignmentIntent['followingUse'] {
-  if (!projected || targets.some(({ band, amount }) => Math.abs(projected[band]! - amount) < Math.abs(before[band]! - amount))) return;
+  if (!projected) return;
+  const advances = targets.some(({ band, amount }) => Math.abs(projected[band]! - amount) < Math.abs(before[band]! - amount));
+  const sacrifices = targets.some(({ band, amount }) => Math.abs(projected[band]! - amount) > Math.abs(before[band]! - amount));
+  if (advances && !sacrifices) return;
   const effect = transfer(before, projected);
   if (!effect) return;
   for (let index = 0; index < following.length; index++) {
