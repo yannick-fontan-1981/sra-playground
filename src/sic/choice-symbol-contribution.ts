@@ -72,28 +72,37 @@ export function symbolContributionChoiceRationale(facts: SymbolContributionChoic
   const value = facts.valueSource === 'unavailable'
     || facts.valueSource === 'selected_outline' && (!facts.selected || !evidence.includes(facts.selected.observationRef))
     ? undefined : facts.value;
-  const symbol = noun('symbol', { ...(value === undefined ? {} : { ink: value }) });
+  const symbol = noun('symbol', { ...(value === undefined ? {} : { ink: value }),
+    ...(facts.valueSource === 'pointed_solid' ? { modifier: 'solid' as const } : {}) });
   const selected = noun('symbol', { modifier: 'selected', ...(value === undefined ? {} : { ink: value }),
     ...(facts.selected ? { location: pixel(facts.selected.point) } : {}) });
   const target = pixel(facts.target), recipe = noun('recipe', { modifier: 'visible' });
   const slot = noun('slot', { of: noun('operand'), location: target });
-  const request = noun('request', { modifier: 'open', location: target });
+  const measured = facts.measuredDiagram && typeof facts.measuredDiagram === 'object'
+    ? facts.measuredDiagram as Record<string, unknown> : undefined;
+  const hollowMatchesSelected = !facts.transferred && measured?.diagram_point_hollow_matches_tight_value_count === 1;
+  const request = noun('request', { modifier: 'open', location: target,
+    ...(hollowMatchesSelected ? { with: noun('outline', { ...(value === undefined ? {} : { ink: value }) }) } : {}) });
   const outline = noun('outline', { modifier: 'selection' });
   let clause: Clause, goal: Clause, expected: Clause;
   switch (facts.instruction) {
     case 'select_indicated_symbol':
       goal = action('select', { object: symbol, instrument: input(6, facts.target) });
-      clause = facts.transferred ? action('need', { subject: noun(facts.recipeInput ? 'recipe' : 'request'), object: symbol,
-        destination: { preposition: 'from', term: noun('stock') } })
+      clause = facts.transferred ? sentences(
+        action('be', { subject: noun('symbol', { ...(value === undefined ? {} : { ink: value }), location: target }),
+          destination: { preposition: 'in', term: noun('stock') } }),
+        action('need', { subject: facts.recipeInput ? recipe : noun('request', { modifier: 'open', ...(facts.demand ? {
+          location: pixel([(facts.demand.box[0]+facts.demand.box[2])/2,(facts.demand.box[1]+facts.demand.box[3])/2]) } : {}) }),
+          object: noun('symbol', { article: 'this' }) }))
         : sentences(action('mark', { subject: noun('guide'), object: symbol, location: target }),
-          action('require', { subject: noun('operation'), object: noun('selection'), destination: { preposition: 'before', term: noun('test') } }));
+          action('require', { subject: noun('test'), object: noun('selection', { article: 'a' }) }));
       expected = check(action('appear', { subject: noun('outline', { modifier: 'selection', of: symbol }), location: target }));
       break;
     case 'load_indicated_operand':
       goal = action('fill', { object: slot, instrument: selected });
       clause = facts.transferred
         ? sentences(action('match', { subject: selected, object: noun('inputValue', { modifier: 'next', of: recipe }) }),
-          action('stay', { subject: slot, state: 'empty' }))
+          action('be', { subject: slot, state: 'empty' }))
         : action('require', { subject: slot, object: selected,
           purpose: action('test', { object: noun('operation', { modifier: 'indicated' }) }) });
       expected = sentences(check(action('appear', { subject: symbol, destination: { preposition: 'in', term: slot } })),
@@ -111,14 +120,16 @@ export function symbolContributionChoiceRationale(facts: SymbolContributionChoic
         of: noun('inputValue', { ...(facts.recipe?.left_values.length === 1 ? {} : { plural: true }) }),
         ...(facts.recipe?.left_values.length === 1 ? {} : { plural: true }) }) })),
         facts.recipe ? check(action('appear', { subject: products, destination: { preposition: 'in', term: noun('stock') } }))
-          : action('compare', { object: pair(noun('symbol', { modifier: 'returned', plural: true }), noun('product', { of: recipe, plural: true })) }));
+          : action('compare', { object: pair(noun('symbol', { modifier: 'returned', plural: true, location: noun('stock') }), noun('product', { of: recipe, plural: true })) }));
       break;
     }
     case 'deliver_matching_symbol':
       goal = action('fill', { object: request, instrument: selected });
-      clause = relate('so', action('match', { subject: selected, object: request }),
+      clause = facts.transferred ? relate('so', action('match', { subject: selected, object: request }),
         action('satisfy', { subject: noun('symbol', { article: 'this' }), object: noun('request'), tense: 'can',
-          destination: { preposition: 'without', term: noun('operation', { article: 'a', modifier: 'additional' }) } }));
+          destination: { preposition: 'without', term: noun('operation', { article: 'a', modifier: 'additional' }) } }))
+        : sentences(action('match', { subject: selected, object: request }),
+          action('test', { subject: input(6, facts.target), object: noun('delivery', { of: noun('symbol', { article: 'this' }) }) }));
       expected = sentences(check(action('fill', { subject: symbol, object: request })),
         check(action('disappear', { subject: outline })), check(action('advance', { subject: noun('game') })));
       break;

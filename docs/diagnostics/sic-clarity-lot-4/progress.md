@@ -227,3 +227,16 @@ Source `1bdb93530c95b7e3d682f3fb0fdefb2969759214`, run [48479980776](https://git
 **PORT/S5I5/SC25**, sourceb525faab,162actions/486champs :315proposés blancs et171orange. PORT :**3,8/5 sur39actions**, Why33/6, Check39/0, Observed0/39. S5I5 :**4,0/5 sur61actions**, Why61/0, Check61/0, Observed1/60. SC25 :**3,7/5 sur62actions**, Why60/2, Check60/2, Observed0/62. Les140champs modifiés ont été relus ;345jugements identiques réutilisés ; SC25 CheckA111 reçoit un erratum explicite après relecture de son héritage, distinct du maintien demandé àA39. Les521transitions, faits et héritages sont identiques àe331. Les documents et le dossier de raccordement série05 sont sauvegardés. Les travaux dépendant du retour commun (pairePORT, géométrieS5I5, démonstration/volSC25) restent ouverts et ne sont pas présentés comme terminés.
 
 Prochaine action exacte : finir le reçu et la revue FOGW/WA30 surd2bb, puis geler/rejouer les deux derniers petits correctifs CRAF/MIND. CRAF doit dire que l’emplacement **est vide avant le geste**, sans demander qu’il reste vide pendant son remplissage. MIND doit limiter le minimum aux **essais comparés**, même quand leur nombre n’est pas retenu. Les autres notes et reçus restent sur leurs sources vérifiées. L’identité des modules privés et de la frontière commune est contrôlée séparément ; aucune campagne sur un SHA unique n’est revendiquée.
+
+
+## Dernier gel CRAF / MIND — corrections finales
+
+Parent documentaire : `23ff62a20c4c6615c46c1bfba1c0505095acf29e`. Le SHA de ce commit est la source du prochain reçu natif ; aucun résultat anticipé ne lui est attribué.
+
+CRAF : la case est vide avant le chargement (`is empty`), elle ne doit pas rester vide après. Les noms du stock et du symbole solide sont conservés, et le premier essai de livraison s'appuie sur le contour réellement mesuré. La revue sur `57a94cee` couvre 63 actions : 3,2/5, avec 15 Why, 62 Check et aucun Observed éligible.
+
+MIND : la minimisation est explicitement limitée aux essais comparés, y compris dans la continuation du même essai. Aucun choix ni ordre de commande ne change. Les tests de rétention native et les témoins de retour restent requis.
+
+Le run FOGW / WA30 `48481898597` sur `d2bb9230ca263f06a019e71bf52acae5dee4c097` a réussi ; archive 16370568883, SHA-256 `9321dd90b47bfc7819ac9b1a42384d5c4abc09a29ef0eca0faec6c68c366147a`, 57 022 893 octets. Revue du delta en cours avant nouvelle note.
+
+**Prochaine action exacte :** contrôler TypeScript et les quatre fichiers de tests du run déclenché par `series-02-04-craf-mind-final`, puis vérifier CRAF 106 actions / 6 niveaux et MIND 93 / 6, depuis le niveau 1 et contre F ; relire uniquement les textes modifiés après contrôle de l'identité des faits, commandes, retours et textes conservés. Terminer CN04 / HPDL et les deltas FOGW / WA30, puis figer la remise des 21 jeux. Aucun registre d'admission ni site n'a été publié.

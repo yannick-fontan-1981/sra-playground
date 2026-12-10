@@ -57,6 +57,22 @@ test('52 evaluated candidates are described as comparisons; a missing submission
   assert.doesNotMatch(renderSentence(absent.clause), /produced|completed/);
 });
 
+test('actual retained and renewed trials keep the comparison boundary without inventing an evaluation count', async () => {
+  for (const sequence of [71, 76]) {
+    const entry = row(sequence), family = await familyFrom(entry), { before } = await observations(entry);
+    const proposal = await family.propose(before, entry.before.frame, [], entry.remaining); assert.ok(proposal, `A${sequence}`);
+    assert.deepEqual(proposal.actions, entry.proposal.actions, `A${sequence} commands`);
+    const raw = proposal.steps[0]!.resolutionExplanation!.choice!;
+    assert.equal(raw.facts.evaluatedTrials, undefined, `A${sequence} has no retained comparison count`);
+    const words = renderSentence(raw.clause, entry.before.palette);
+    assert.match(words, /minimizes the worst-case count of the answers among the compared trials/);
+    assert.doesNotMatch(words, /among 52|tested trials/);
+    const withoutBound = { ...raw.facts }; delete withoutBound.worstResidual;
+    assert.doesNotMatch(renderSentence(feedbackChoiceRationale(withoutBound as any, raw.evidence)!.clause), /minimizes|at most/,
+      'the comparison claim still requires the actual planner bound');
+  }
+});
+
 test('the real accepted L5 trial remains the submission proof after L6 entries evict its before-frame from recent evidence', async () => {
   const accepted = row(69), family = await familyFrom(accepted), observed = await observations(accepted);
   const unrelated = await familyFrom(accepted), alteredBefore = structuredClone(accepted.before.frame);

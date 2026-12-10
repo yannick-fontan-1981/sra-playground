@@ -63,7 +63,8 @@ export function feedbackChoiceRationale(facts: FeedbackChoiceFacts, evidence: re
         action('contradict', { subject: noun('feedback', { modifier: 'positional' }), object: noun('trial', { modifier: 'complete' }),
           destination: { preposition: 'after', term: noun('submission') } })));
       clauses.push(action('minimize', { subject: noun('trial', { modifier: 'selected' }), object: noun('count', { modifier: 'worst-case', of: noun('answer', { plural: true }) }),
-        ...(facts.evaluatedTrials === undefined ? {} : { destination: { preposition: 'among' as const, term: count('trial', facts.evaluatedTrials, undefined, 'compared') } }) }));
+        destination: { preposition: 'among', term: facts.evaluatedTrials === undefined
+          ? noun('trial', { modifier: 'compared', plural: true }) : count('trial', facts.evaluatedTrials, undefined, 'compared') } }));
     }
     checks.push(check(action('appear', { subject: noun('tile', { ink: facts.value }), destination: { preposition: 'in', term: slot } })));
     if (facts.prefix.length) checks.push(check(action('stay', { subject: prefix, state: 'unchanged' })));
