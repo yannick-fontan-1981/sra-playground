@@ -2,15 +2,15 @@
 
 Branche : `codex/sic-clarity-lot-4`. Base main / PR #318 : `966661d1a2537918c5bb9be20f980efafdabd2ef`.
 
+## Point vérifié du 10 décembre, série 08
+
+[Source et preuves](series-08/README.md) au SHA `16bdfeec90922c1fd5196987584369201e865e00`. GABA et MIND ont terminé leurs douze niveaux en 540 actions. Quatre comparaisons avec F concordent pour chacun. Les 52 tests passent. En GABA A30, la destination seule est remplacée par le lien entre la tuile à gauche du pion et sa future case de dépôt. Les notes antérieures restent datées jusqu'à consolidation.
+
+**Prochaine action** — rattacher le retour partiel GABA A356 au nouveau plan d'A357, vérifier HANO A13–16 et A51–52 et HPDL A39–45, rejouer les trois depuis L1. Le regroupement des réponses de MIND A13 et A37 suivra.
+
+## État historique du palier précédent
+
 **Dernier code vérifié : `d34b1d497de7a9d7ef388d6a1b864c5b6aaaa1da`.** Les notes et les reçus des autres jeux gardent leurs sources individuelles dans [review-index.json](review-index.json). Le [bilan de remise](delivery.md) contient les exemples avant/après, les preuves, les limites et les artefacts. L'[historique complet](history-20261210.md) conserve les points de sauvegarde des séries.
-
-## Reprise en cours du palier suivant
-
-Série 08, départ vérifié `cb6c65ca8f88bec80da1af0dec2e308d607628fa`. Les résultats consolidés ci-dessous restent attribués aux anciennes sources jusqu'à la revue des nouveaux reçus.
-
-Le ZIP GABA `745d9eb4` est vérifié. A15–47 ont été lus dans l'ordre. A30 perd le rôle du déplacement de la tuile unique par rapport au pion. Le producteur lie désormais la case après rotation à la case de dépôt par le même décalage, uniquement pour la même tuile sans rotation intermédiaire. Les cinq contre-épreuves locales passent. Le composé d'A39 remplace « 1 of 1 tiles » par « The held tile occupies the receiving cell at row 3, column 2 ». MIND conserve le nombre de règles compatibles quand il recalcule le choix et distingue les commandes de saisie et de validation. L'ancienne matrice de chaque jeu reste historique.
-
-**Prochaine action exacte** — Vérifier le SHA du présent gel et le reçu GABA/MIND depuis L1, vérifier les quatre comparaisons à F et les preuves, puis relire les champs modifiés et mettre à jour les notes dans les seules portées relues. En parallèle, la revue des reçus HANO et HPDL se poursuit.
 
 ## Résultat vérifié
 

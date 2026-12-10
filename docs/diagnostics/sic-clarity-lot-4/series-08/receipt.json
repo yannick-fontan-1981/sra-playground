@@ -1,0 +1,576 @@
+{
+  "schema": "sic.clarity-lot-4.series.v1",
+  "sourceSha": "16bdfeec90922c1fd5196987584369201e865e00",
+  "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
+  "runId": "48549299005",
+  "series": "series-08-cargo-feedback",
+  "games": [
+    "GABA",
+    "MIND"
+  ],
+  "request": {
+    "series": "series-08-cargo-feedback",
+    "games": [
+      "GABA",
+      "MIND"
+    ],
+    "replay": true,
+    "tests": [
+      "tests/sic-pivot-cargo-single-clarity.test.ts",
+      "tests/sic-cargo-expectation.test.ts",
+      "tests/sic-choice-route-rationales.test.ts",
+      "tests/sic-feedback-trial-clarity.test.ts"
+    ],
+    "focus": {
+      "GABA": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        14,
+        15,
+        22,
+        23,
+        24,
+        29,
+        30,
+        31,
+        38,
+        39,
+        40,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        51,
+        61,
+        76,
+        78,
+        84,
+        89,
+        152,
+        166,
+        174,
+        175,
+        249,
+        250,
+        251,
+        356,
+        357,
+        409,
+        447
+      ],
+      "MIND": [
+        1,
+        4,
+        8,
+        9,
+        12,
+        13,
+        16,
+        17,
+        21,
+        22,
+        26,
+        27,
+        30,
+        31,
+        32,
+        36,
+        37,
+        39,
+        40,
+        41,
+        42,
+        46,
+        47,
+        50,
+        51,
+        52,
+        57,
+        58,
+        63,
+        64,
+        68,
+        69,
+        70,
+        72,
+        75,
+        76,
+        81,
+        82,
+        87,
+        88,
+        93
+      ]
+    }
+  },
+  "baseline": {
+    "sourceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+    "runId": 48395000648
+  },
+  "startedAt": "2026-12-10T12:49:00.651Z",
+  "validation": {
+    "typecheck": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "targeted-tests": {
+      "exitCode": 0,
+      "signal": null
+    },
+    "native-replay": {
+      "exitCode": 0,
+      "signal": null
+    }
+  },
+  "results": [
+    {
+      "game": "GABA",
+      "sourceSha": "16bdfeec90922c1fd5196987584369201e865e00",
+      "sourceDirty": false,
+      "startLevel": 1,
+      "workers": 1,
+      "actions": 447,
+      "levels": 6,
+      "target": 6,
+      "reason": "target_levels_completed",
+      "trace": "6e150708fd23daf07480d4e310a4fe9855659861132d179b26a9a9822cc412cc",
+      "sameTrace": true,
+      "sameEffects": true,
+      "sameLevelPrefixes": true,
+      "sameBudgets": true,
+      "nativeCounts": {
+        "actions": 447,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 447,
+        "qualified": 0,
+        "gaps": 447,
+        "operations": 447,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 447,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 47,
+            "timeline": 47,
+            "completedAt": 47
+          },
+          {
+            "level": 2,
+            "actions": 37,
+            "timeline": 37,
+            "completedAt": 84
+          },
+          {
+            "level": 3,
+            "actions": 67,
+            "timeline": 67,
+            "completedAt": 151
+          },
+          {
+            "level": 4,
+            "actions": 88,
+            "timeline": 88,
+            "completedAt": 239
+          },
+          {
+            "level": 5,
+            "actions": 106,
+            "timeline": 106,
+            "completedAt": 345
+          },
+          {
+            "level": 6,
+            "actions": 102,
+            "timeline": 102,
+            "completedAt": 447
+          }
+        ]
+      },
+      "perLevel": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 47,
+          "activeMs": 6113,
+          "prefixHash": "0d8e377ccf65a5dba2b576f1d917a66478ccc0d59a03c6be1ae81550d1ea9a7d"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 37,
+          "activeMs": 4172,
+          "prefixHash": "d8e84441f18b906b07106f0e72ad42f49a461e36cdb53e6e462dc31bbec2baa6"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 67,
+          "activeMs": 8511,
+          "prefixHash": "a0627f59c092de0e16b6e6e10bb8de142ed57cf265c8da6d49bfc4375225e16c"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 88,
+          "activeMs": 13323,
+          "prefixHash": "7caac7d46109ffbf5b01b2c8379443abafeb7a7133588dee28aba778cac70377"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 106,
+          "activeMs": 17806,
+          "prefixHash": "865b551d1c70fe9086b7762930e160f85039918bd397876d352d576127adaba2"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 102,
+          "activeMs": 20133,
+          "prefixHash": "6e150708fd23daf07480d4e310a4fe9855659861132d179b26a9a9822cc412cc"
+        }
+      ]
+    },
+    {
+      "game": "MIND",
+      "sourceSha": "16bdfeec90922c1fd5196987584369201e865e00",
+      "sourceDirty": false,
+      "startLevel": 1,
+      "workers": 1,
+      "actions": 93,
+      "levels": 6,
+      "target": 6,
+      "reason": "target_levels_completed",
+      "trace": "7a9cac0f1e17d2904152b04479b45764a0834dff75c3426db1e90333f2785001",
+      "sameTrace": true,
+      "sameEffects": true,
+      "sameLevelPrefixes": true,
+      "sameBudgets": true,
+      "nativeCounts": {
+        "actions": 93,
+        "unavailable": 0,
+        "missingWhy": 0,
+        "restatedPlan": 0,
+        "missingChoice": 0,
+        "invalidChoice": 0,
+        "untraceableEvidence": 0,
+        "futureEvidence": 0,
+        "foreignEvidence": 0,
+        "unreviewed": 93,
+        "qualified": 0,
+        "gaps": 93,
+        "operations": 93,
+        "recoveryEvents": 0,
+        "recoveryGaps": 0,
+        "timelineActions": 93,
+        "coverageComplete": true,
+        "levelCoverage": [
+          {
+            "level": 1,
+            "actions": 8,
+            "timeline": 8,
+            "completedAt": 8
+          },
+          {
+            "level": 2,
+            "actions": 8,
+            "timeline": 8,
+            "completedAt": 16
+          },
+          {
+            "level": 3,
+            "actions": 15,
+            "timeline": 15,
+            "completedAt": 31
+          },
+          {
+            "level": 4,
+            "actions": 20,
+            "timeline": 20,
+            "completedAt": 51
+          },
+          {
+            "level": 5,
+            "actions": 18,
+            "timeline": 18,
+            "completedAt": 69
+          },
+          {
+            "level": 6,
+            "actions": 24,
+            "timeline": 24,
+            "completedAt": 93
+          }
+        ]
+      },
+      "perLevel": [
+        {
+          "level": 1,
+          "won": true,
+          "actions": 8,
+          "activeMs": 2083,
+          "prefixHash": "d2af6be8e55804dace772b7227f902dc86056bea5dedae2a4b1532f3c0c87a50"
+        },
+        {
+          "level": 2,
+          "won": true,
+          "actions": 8,
+          "activeMs": 1152,
+          "prefixHash": "9f38a5c35f0a01e49e2ba5e2d938847a32885c6318e0ecc8a1aa5b6f5dce854e"
+        },
+        {
+          "level": 3,
+          "won": true,
+          "actions": 15,
+          "activeMs": 2875,
+          "prefixHash": "87c9e8ea28823f9739418f2da13069e3bf4d7328efbb01da1b368d85dd55962f"
+        },
+        {
+          "level": 4,
+          "won": true,
+          "actions": 20,
+          "activeMs": 4076,
+          "prefixHash": "a274d547bfcbce2b2f800fd747dfa6e290203a4a76354e31b4050f3ce089efdf"
+        },
+        {
+          "level": 5,
+          "won": true,
+          "actions": 18,
+          "activeMs": 3930,
+          "prefixHash": "92f4417e31aab2a43dd3f53313cd204c6a36b2f19d5f231a9643c8b80bb47a26"
+        },
+        {
+          "level": 6,
+          "won": true,
+          "actions": 24,
+          "activeMs": 5589,
+          "prefixHash": "7a9cac0f1e17d2904152b04479b45764a0834dff75c3426db1e90333f2785001"
+        }
+      ]
+    }
+  ],
+  "qualification": "No automatic editorial admission or rating.",
+  "source": {
+    "sourceSha": "16bdfeec90922c1fd5196987584369201e865e00",
+    "sourceTreeFingerprint": "86a1a492498ca1d68c02d2a9b79386ccc9f3b8251979fbc4c4145c2bce9b695f",
+    "files": 1785,
+    "paths": [
+      "src",
+      "scripts",
+      "package.json",
+      "package-lock.json"
+    ]
+  },
+  "compositionCounts": {
+    "GABA": {
+      "actions": 447,
+      "reason": 447,
+      "expectation": 447,
+      "result": 447,
+      "decisiveCoverage": {
+        "moments": [
+          1,
+          2,
+          3,
+          4,
+          9,
+          10,
+          11,
+          14,
+          15,
+          16,
+          23,
+          24,
+          30,
+          31,
+          32,
+          39,
+          44,
+          47,
+          48,
+          65,
+          76,
+          78,
+          84,
+          85,
+          89,
+          101,
+          133,
+          151,
+          152,
+          166,
+          168,
+          184,
+          186,
+          200,
+          239,
+          240,
+          256,
+          281,
+          336,
+          345,
+          346,
+          348,
+          349,
+          356,
+          357,
+          389,
+          447
+        ],
+        "complete": [
+          1,
+          2,
+          3,
+          4,
+          9,
+          10,
+          11,
+          14,
+          15,
+          16,
+          23,
+          24,
+          30,
+          31,
+          32,
+          39,
+          44,
+          47,
+          48,
+          65,
+          76,
+          78,
+          84,
+          85,
+          89,
+          101,
+          133,
+          151,
+          152,
+          166,
+          168,
+          184,
+          186,
+          200,
+          239,
+          240,
+          256,
+          281,
+          336,
+          345,
+          346,
+          348,
+          349,
+          356,
+          357,
+          389,
+          447
+        ],
+        "score": 5,
+        "qualification": "Mechanical content coverage only; no channel admission or human quality inferred."
+      }
+    },
+    "MIND": {
+      "actions": 93,
+      "reason": 93,
+      "expectation": 93,
+      "result": 93,
+      "decisiveCoverage": {
+        "moments": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          16,
+          17,
+          20,
+          25,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          38,
+          39,
+          40,
+          47,
+          51,
+          52,
+          56,
+          62,
+          68,
+          69,
+          70,
+          82,
+          93
+        ],
+        "complete": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          16,
+          17,
+          20,
+          25,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          38,
+          39,
+          40,
+          47,
+          51,
+          52,
+          56,
+          62,
+          68,
+          69,
+          70,
+          82,
+          93
+        ],
+        "score": 5,
+        "qualification": "Mechanical content coverage only; no channel admission or human quality inferred."
+      }
+    }
+  },
+  "finishedAt": "2026-12-10T12:51:29.904Z",
+  "validationPassed": true
+}
