@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { splitNativeState } from '../src/logos-engine/v6-native-state-graph.ts';
 import { captureChoiceRationale, type ChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { markedEditChoice, markedProgramChoice } from '../src/sic/choice-marked-collection-step.ts';
 import { observedProgramChoiceRationale, type ProgramChoice, type ProgramWitness } from '../src/sic/observed-program-continuation.ts';
@@ -63,6 +64,16 @@ test('the click inserts a move but only a run moves the stack', () => {
   assert.equal(program(edit, [[4, -2]], [ref]).expected, undefined);
   assert.doesNotMatch(read(program(edit, [[4, -2], [-4, 2]]))[0]!, /rightward/);
   assert.doesNotMatch(read(program({ ...edit, searchCost: { edits: 4, runs: 2, deadlineReached: true } }))[0]!, /fewest/);
+});
+
+test('an interaction edit keeps the original rationale and persists its display check as explicit JSON', () => {
+  const interaction: ProgramChoice = { ...edit, word: [8, 14, 9, 9], sceneMembers: Array(3).fill([1, 1, 8, 5]),
+    region: [42, 54, 50, 58], action: click(46, 56) };
+  const choice = program(interaction);
+  assert.equal(choice.facts.interaction, true);
+  assert.match(read(choice)[1]!, /4 layers after the edit/);
+  assert.doesNotThrow(() => splitNativeState(choice, 'choice'));
+  assert.doesNotThrow(() => splitNativeState(program(edit, [[4, -2], [-4, 2]]), 'choice'));
 });
 
 test('the round compares the other stacks only and checks the return to the editing site', () => {

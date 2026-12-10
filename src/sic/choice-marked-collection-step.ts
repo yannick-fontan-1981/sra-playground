@@ -105,7 +105,9 @@ export function markedProgramChoice(p: ProgramChoice, base: ChoiceRationale) {
   if (!insert || !cost || cost.deadlineReached || !natural(cost.edits) || !natural(cost.runs) || !cost.edits || !cost.runs
     || !p.affected.length || !p.searchAlternatives?.length || p.searchAlternatives.some(o => !o.checked || o.cost && o.cost.edits + o.cost.runs <= cost.edits + cost.runs)
     || !Array.isArray(vector) || vector.length !== 2 || !vector.every(Number.isSafeInteger) || !vector[0] || !vector[1]
-    || facts.interaction || p.prepareReturnProbe || p.roundBase || p.markedTerrain) return { ...base, facts: withSite, expected };
+    || facts.interaction || p.prepareReturnProbe || p.roundBase || p.markedTerrain) {
+    return choiceRationale(base.criterion, base.clause, withSite, evidence, { goal: base.goal, expected });
+  }
   const why: Clause[] = [action('insert', { object: instruction, purpose: action('prepare', { object: noun('run', { modifier: 'next' }) }) }),
     action('combine', { subject: noun('move', { modifier: 'measured' }),
       object: noun('motion', { article: undefined, modifier: vector[1] < 0 ? 'upward' : 'downward' }),

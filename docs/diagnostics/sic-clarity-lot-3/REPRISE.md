@@ -1,5 +1,13 @@
 # Reprise — SIC explicabilité, lot 3
 
+## Série 06 partielle et reprise de STCK
+
+Les neuf contrôles du [run 48573279281](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573279281), source `8618ee8cb0427c2986d7b9effb312e741e1f1416`, passent séparément sur SS05 (8 niveaux, 393 actions) et SU15 (9 niveaux, 122 actions). Le run global a échoué. STCK s’arrête en A7 au niveau 2. Le contrôle de l’insertion contenait des valeurs optionnelles impossibles à enregistrer. La régression a été reproduite avec splitNativeState et les 24 tests ciblés passent après correction.
+
+Le [run SMLP 48573726440](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48573726440) sur `538305d500f6e0f4f757068039165e404a072e50` retrouve les 59 gestes et les images. Les Why reprennent les deux effets du clic précédent mais la dernière phrase des réglages apparaît deux fois. **Suspendre les propositions des Why de réglage de 05b et 05c**. Leurs Check sont indépendants.
+
+**Prochaine action exacte — vérifier le rejeu 06b de STCK seul** sur le commit qui porte cette demande. Comparer ses 52 commandes aux six niveaux de F et relire l’insertion de A7 puis les exécutions. Pour SMLP, vérifier la composition après ajout de l’objectif dans le résumé natif et supprimer la répétition dans le producteur dédié.
+
 ## Rejeu de SMLP et gel de la série 06
 
 SMLP seul, source **`4d16327db5508217552d2a59dbca68219190baf4`**, [run 48572394877](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48572394877), artefact `16418700838`. Les six niveaux et les 59 actions retrouvent la trace F et les images de 05. Les 21 Check auparavant absents sont composés. La reconstitution sur les images confirme les 20 clics, dont les doubles bascules A42, A48 et A56. À A37, huit des douze ordres prévoient une arrivée commune au pas 18. Aucun réglage testé ne fait mieux. La couverture mécanique des champs est distincte de leur admission.
