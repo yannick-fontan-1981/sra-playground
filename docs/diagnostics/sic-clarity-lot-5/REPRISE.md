@@ -1,5 +1,13 @@
 # SIC — lot 5 — reprise
 
+## Reprise après le gel `10c2cfb8`
+
+La [lecture croisée des cinq lots](rapprochement-5-lots.md) conserve les cinq SHA consultés et les cas des autres consommateurs. Les lots 1 et 3 poursuivent leurs séries. Les répartitions des retours de VC33 et de VOIS sont rattachées à leurs reçus effectifs dans le registre commun.
+
+Deux corrections propres sont en préparation. Pour VALV A25, regrouper les mesures identiques tout en montrant que le seuil autorise seulement un essai. Pour VOIS A180–196, vérifier quand la réponse violette de la pièce entourée en haut, en bas et à droite devient connue. L’ancien texte la déclare encore inconnue après A180. Conserver le parcours et les publications de chaque preuve.
+
+**Prochaine action** — figer les deux producteurs et les tests ciblés, puis les rejouer depuis L1. Comparer VALV aux 57 actions de `8c8add9f` et VOIS aux 196 actions de `db100123`. Les notes ci-dessous conservent leur périmètre précédent en attendant les nouveaux reçus.
+
 ## État du chantier au 10 décembre 2026
 
 Branche **`codex/sic-clarity-lot-5`**, issue du main contenant la PR #318, base **`966661d1a2537918c5bb9be20f980efafdabd2ef`**. Référence des parcours : F **`4f9d2632957dfafcb9752a870435ca91d6ac4bc4`**, run `48395000648`.
@@ -10,7 +18,7 @@ Dernière source native exécutée : **`8c8add9f485006b1a4569ab78b6042096802424a
 
 Les **28 fichiers propres livrés** (producteur et module de retour pour chacun des 14 jeux) sont identiques aux fichiers de leur dernier natif respectif. Le [registre de provenance](own-return-module-provenance-d135edab.json) donne les blobs et les SHA complets.
 
-## Prochaine action exacte : rapprochement des cinq lots
+## Suite prévue pour le rapprochement des cinq lots
 
 1. Reprendre [common-integration-final.json](common-integration-final.json) avec les quatre autres remises, puis figer un seul SHA d'intégration. Ses 14 entrées `ownReturnRegistry` donnent les modules courants, la source native, le producteur et les preuves.
 2. Commencer par **T01–T08** : transport réel propose→record, observation immédiate, première publication différée, identité et conflits, séparation prédiction/mesure, preuve visible, qualification indépendante des trois champs et couverture exacte des **1 443 retours propres**. Ces contrats communs sont proposés ; les tests propres déjà exécutés ne les remplacent pas.

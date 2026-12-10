@@ -73,7 +73,7 @@ Tous les fichiers ci-dessous sont sous `src/sic/`. Les schémas et les SHA exact
 | VC33 | 192 | `band-alignment-clarity.ts` | `readBandAlignmentReturn` / `composeBandAlignmentReturn` |
 | VOIS | 196 | `population-placement-clarity.ts` | `readPopulationPlacementReturn` / `composePopulationPlacementReturn` |
 
-Les découpages immédiat/différé vérifiés incluent CASC **92+1**, GRAV **17+15**, KATA **52+92**, TEQU **102+0**, TR87 **92+95** et TRCP **186+0**. VC33 **54+138** et VOIS **66+130** sont les découpages du reçu historique 9b ; le reçu final doit confirmer son propre découpage. Leurs déficits éditoriaux historiques ne valent pas verdict final.
+Les découpages immédiat/différé vérifiés incluent CASC **92+1**, GRAV **17+15**, KATA **52+92**, TEQU **102+0**, TR87 **92+95** et TRCP **186+0**. Les revues [VC33](vc33-8c8add9f-field-review.md) et [VOIS](vois-db100123-review.md) confirment respectivement **54+138** sur `8c8add9f` et **66+130** sur `db100123`. Le [rapprochement des cinq lots](rapprochement-5-lots.md) situe les cas partagés et les réserves de publication.
 
 Le gate actuel du report qui exige seulement **au moins un** retour propre doit devenir un contrôle du **nombre exact attendu par famille**, avec compteurs séparés immédiats, différés, absents, malformés, conflictuels et étrangers. Les 54 actions communes initiales de TRCP ne doivent pas être absorbées par ses 186 retours propres ; le même principe vaut pour les actions communes de GLOB, GMAP, GRAV, ONDE, TEQU, TR87 et TRIA.
 
