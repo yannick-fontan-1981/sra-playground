@@ -33,6 +33,7 @@ export type CoverageMovementStep = {
   landing: string;
   substrate: string;
   changed: NativeBox[];
+  reading?: { grid: ObservedTravel['grid']; body: string; layout: Layout };
   nextContact?: { before: CoveragePose; after: CoveragePose; input: string };
 };
 export type CoveragePullSeries = { steps: CoverageMovementStep[]; gates: { cell: string; pixels: string }[] };
@@ -51,7 +52,7 @@ const refusalKey = (actor: string, arrangement: string, input: string) => `${act
 const pullAnchor = (actor: string, arrangement: string, layout: Layout, cells: Cells) =>
   refusalKey(actor, arrangement, layout.gate.map(gate => stamp(cells.get(gate))).join(';'));
 
-function bodiesAt(cells: Cells, pattern: string, layout?: Layout): string[] {
+export function bodiesAt(cells: Cells, pattern: string, layout?: Layout): string[] {
   const bodies = bySignature(cells, pattern);
   if (!layout) return bodies;
   const shape = pattern.split(',').map(Number), center = Math.floor(shape.length / 2);
@@ -675,7 +676,15 @@ export function chooseCoverage(local: CoverageLearning | undefined, travel: Obse
     ? bindPullSeries(route, start.actor, bodies, cells, layout, travel.grid.pitch, remaining) : undefined;
   const verify = input || motion === 'pull' ? undefined : measureBarrier(local, layout, cells, ground, travel.actor, bodies, moves, travel.grid.floor);
   const evidence = [...new Set([...local.refs, ...moves.map(move => travel.moves[move.input]!.ref)])];
-  return input || verify ? { choice: coveragePlanChoice({ actor: travel.actor, bodyCount: bodies.size, held: layout.marks.filter(mark => bodies.has(mark)).length, marks: layout.marks, motion, exit: layout.exit, verify: !!verify, retained: !!retained?.length, routeCommands: route?.length ?? pushed.length, command: (input ?? verify)! }, evidence), command: { action_ref: (input ?? verify)!, data: {} }, motion, marks: layout.marks, exit: layout.exit,
+  // Bind the same learned signatures to the immediate prediction and each
+  // committed leg. Neither a projected stop nor a held mark proves an opening.
+  const reading = { grid: travel.grid, body: local.body, layout };
+  for (const leg of pushSeries ?? pullSeries?.steps ?? []) leg.reading = reading;
+  const first = pushed[0]?.to;
+  const after = first ? { actor: first.actor, arrangement: arrangementOf(first.bodies) } : route?.[0];
+  const projection = after && input ? { reading, before: { actor: travel.actor, arrangement: arrangementOf(bodies) },
+    after: { actor: after.actor, arrangement: after.arrangement } } : undefined;
+  return input || verify ? { choice: coveragePlanChoice({ projection, actor: travel.actor, bodyCount: bodies.size, held: layout.marks.filter(mark => bodies.has(mark)).length, marks: layout.marks, motion, exit: layout.exit, verify: !!verify, retained: !!retained?.length, routeCommands: route?.length ?? pushed.length, command: (input ?? verify)! }, evidence), command: { action_ref: (input ?? verify)!, data: {} }, motion, marks: layout.marks, exit: layout.exit,
     evidence: [...new Set([...local.refs, ...moves.map(move => travel.moves[move.input]!.ref)])],
     covered: layout.marks.every(mark => bodies.has(mark)), ...(verify ? { verifyBarrier: true } : {}),
     ...(route?.length ? { pullRoute: route } : {}), ...(pushSeries ? { pushSeries } : {}), ...(pullSeries ? { pullSeries } : {}) } : undefined;

@@ -1,12 +1,9 @@
 {
-  "series": "42",
+  "series": "43",
   "groups": [
     [
-      "AS66",
-      "LS19"
-    ],
-    [
-      "LS20"
+      "SS02",
+      "SKBN"
     ]
   ],
   "tests": [
@@ -20,9 +17,8 @@
     "tests/sic-choice-prepared-rationale.test.ts",
     "tests/sic-selector-evidence.test.ts",
     "tests/sic-lot4-groups.test.ts",
-    "tests/sic-framed-step-clarity.test.ts",
-    "tests/sic-slide-projection-clarity.test.ts",
-    "tests/sic-lot4-rotation-pass4.test.ts",
-    "tests/sic-lot4-actors-pass4.test.ts"
+    "tests/sic-choice-transport-rationales.test.ts",
+    "tests/sic-push-access-clarity.test.ts",
+    "tests/sic-lot4-coverage-pass4.test.ts"
   ]
 }

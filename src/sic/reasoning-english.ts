@@ -102,6 +102,7 @@ const nouns = {
 } as const;
 
 const verbs = {
+  cost: ['cost','costs','cost'], add: ['add','adds','added'],
   accept: ['accept','accepts','accepted'],
   roundDown: ['round down', 'rounds down', 'rounded down'],
   be: ['be', 'is', 'was'],

@@ -2,7 +2,7 @@
 
 [Suivi](pass-4/README.md) · [Point de départ](pass-3/merged/README.md)
 
-Les 21 jeux conservent la référence de 9 267 propositions et 4 727 admissions. Première série en préparation avec SS02 L1 A6 à A40, AS66 et LS19. Aucun changement du registre.
+Référence de 9 267 propositions, 4 727 admissions. [AS66 et LS19, témoin LS20](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48652801121) sur `545cb239d9068d1d1150166acdb54aedb7213afe`. Les tests locaux de séparation, couverture et poussée réussissent (43). Pour SS02, contrôler que les 35 attentes existent et que la réfutation de A8 identifie la case libérée. Conserver les statuts jusqu’au rejeu combiné. Le registre reste inchangé.
 
 # SIC · lot 4 · troisième campagne et synchronisation
 

@@ -82,6 +82,9 @@ export function explainPushRoute(base: ChoiceRationale, plan: PushAccessPlan, in
       ? action('push', { subject: keyTerm(step), object: block(contact.first), destination: destination(contact.landing), tense: 'can' })
       : action('push', { subject: keyTerm(step), object: count('block', contact.size), manner: 'one cell',
           location: at(contact.first), tense: 'can' });
+    if (selection.initialWalkingAccess === false && moves === 0)
+      why.push(action('reach',{subject:actor,object:goal,tense:'can',negative:true,
+        destination:{preposition:'without',term:noun('push',{article:'a'})}}));
     why.push(push);
     if (contact.foothold) why.push(action('form', { subject: noun('block', { location: at(contact.last) }),
       object: target, tense: 'can', destination: { preposition: 'on', term: noun('water') } }));
