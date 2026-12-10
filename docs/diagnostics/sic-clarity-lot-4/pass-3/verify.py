@@ -150,7 +150,55 @@ assert len(protected['byGame'])==27
 protectedRows=[r for rows in protected['byGame'].values() for r in rows]
 assert [len(protectedRows),sum(r[1] for r in protectedRows),sum(r[2] for r in protectedRows)]==[175,8551,4945]
 source=json.loads((here/'sync.json').read_text())['ref']
-assert source['behind']==0 and source['main']==changes['publishedRef']
+previous=json.loads((here/'sync-before-320.json').read_text())['ref']
+assert previous['behind']==0 and previous['main']==changes['publishedRef']
+assert source['behind']==0
+merged=json.loads((here/'merged/replays.json').read_text())
+assert merged['main']==source['main'] and merged['source']==source['head']
+assert set(merged['games'])==set(index['games'])
+refs={}
+for file in sorted((here/'merged').glob('refs-*.json')):
+    data=json.loads(file.read_text())
+    assert not set(refs).intersection(data)
+    refs.update(data)
+assert set(refs)==set(merged['games'])
+channels=json.loads((here/'merged/registry.json').read_text())
+assert channels['sameLot4'] and set(channels['changedGames'])=={'SS01','SS05'}
+assert channels['totals']==[2126,2578,23]
+regfile=here.parents[3]/'src/sic/exact-field-reviews.json'
+if regfile.is_file():
+    registry=json.loads(regfile.read_text())
+    for game,v in changes['games'].items():
+        assert [sum(bool(item) for item in registry.get(game,{}).get(name,[])) for name in ['reason','expectation','result']]==v['v382']
+mergedChanges=[]
+for game,result in merged['games'].items():
+    info=index['games'][game]
+    old=info['receipt']
+    received=result['receipt']
+    assert received['sourceSha']==merged['source']
+    assert not received['sourceDirty'] and received['workers']==received['startLevel']==1
+    assert all(received[k] for k in ['sameTrace','samePhysicalEffects','sameLevelPrefixes','sameBudgets'])
+    assert all(received[k]==old[k] for k in ['game','actions','levels','trace','target','proofCountsChanged'])
+    assert [(x['level'],x['actions'],x['prefixHash']) for x in received['perLevel']]==[(x['level'],x['actions'],x['prefixHash']) for x in old['perLevel']]
+    assert not any(received['nativeCounts'][key] for key in ['missingChoice','foreignEvidence','untraceableEvidence','futureEvidence'])
+    job=merged['jobs'][str(result['job'])]
+    assert all(check['exitCode']==0 for check in job['checks'])
+    assert job['viewer']['source']==job['viewer']['viewer']==merged['source'] and not job['viewer']['errors']
+    assert [r for r in job['visits'] if r[0]==game]==[r for r in viewer['groups'][str(info['job'])]['visits'] if r[0]==game]
+    rows=matrix(game)
+    assert len(refs[game])==64*len(rows)
+    for i,row in enumerate(rows):
+        row[5]=refs[game][64*i:64*i+64]
+        assert re.fullmatch('[0-9a-f]{64}',row[5])
+    for n,part,k,wording in result['changes']:
+        assert part==3 and n not in info['candidates'][k]
+        assert wording!=rows[n-1][part][k][1]
+        rows[n-1][part][k][1]=wording
+        mergedChanges.append((game,n,k))
+    rebuilt=json.dumps(rows,ensure_ascii=False,separators=(',',':')).encode()
+    assert sha256(rebuilt).hexdigest()==result['hash'],game
+assert sorted(mergedChanges)==[('GABA',346,0),('GABA',347,0)]
+print('21 merged matrices reconstructed from 3882 new audit hashes. Two orange texts changed, no changed admission.')
 import os
 if os.environ.get('GITHUB_STEP_SUMMARY'):
     import subprocess

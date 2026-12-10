@@ -20,4 +20,5 @@ jobs:
           sparse-checkout: |
             docs/diagnostics/sic-clarity-lot-4
             docs/diagnostics/sic-choice-rationale-109/candidate-f-native-receipts
+            src/sic
       - run: python3 docs/diagnostics/sic-clarity-lot-4/pass-3/verify.py

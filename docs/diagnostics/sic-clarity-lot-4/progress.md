@@ -1,5 +1,7 @@
 # SIC · lot 4 · état de reprise
 
+**Après fusion de la PR #320.** [Les neuf groupes sur la source combinée](pass-3/merged/README.md) ont réussi. Les 3 882 gestes et 310 ouvertures distinctes concordent. GABA L6 A346/1 et A347/2 gagnent le rappel de Up, mais la seconde tentative reste inexpliquée. Les deux raisons restent orange. Vérifier les 21 matrices reconstruites et le rapprochement final de continuité sur `fd9dba0f098b5098c097f22a7dc8438ed3ffcbc2`.
+
 **Mise à jour de main · PR #320.** La tête distante a avancé de quatre commits au dernier contrôle. L’état de synchronisation ci-dessous est historique. Intégration de `1e48ce6c03513fe87ef14be3f751fe5031a7fd01` sur `dfe180317f5005bf891e5ac0a1ce306610aceac9`. Quatre fichiers communs rapprochés, tous les autres fichiers de main repris par leur empreinte Git, y compris les registres. Recontrôler les 21 parcours et la continuité sur cette source combinée. Les résultats éditoriaux restent attachés à leurs sources précédentes jusqu’à cette comparaison.
 
 [**Bilan de la troisième campagne**](pass-3/README.md) · [Lecture des 21 jeux](pass-3/review.md) · [310 gestes dans Playground](pass-3/playground.md) · [Avant et après](pass-3/examples.md) · [Remise commune](common-integration.md) · [Journal](history-pass-3.md)
@@ -12,7 +14,7 @@ La comparaison du 2026-12-10 20:42:48 UTC donne [`7478138f2982176d478f6eb3f34685
 
 Aucune fusion vers main ni publication. À la reprise, comparer à nouveau les têtes distantes et relire les [raccords communs](common-integration.md) avant de toucher une famille partagée.
 
-## Derniers contrôles de la deuxième passe
+## Derniers contrôles de la deuxième passe de la deuxième passe
 
 - Dernier code vérifié [`e80fcf39bcfdd0e734c670d9c0bf31547b832eef`](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48641289155). S5I5 L2 A26/13 et A42/29 distinguent l’endroit où se trouve le repère et celui où il finirait si l’appui était omis. 62 formulations révisées sans changer les commandes.
 - [Vérification des 21 matrices](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48642295843) sur `6b36d4bb86d86144e9d445bab7417cfd5c18aa80`. Les 3 571 candidats modifiés conservent les 11 646 champs hérités à titre de comparaison. Les préfixes, budgets et effets publics sont identiques. Les [séries](pass-3/series.md) décrivent le dépassement initial de WA30 puis son rejeu complet dans les limites initiales.
