@@ -95,3 +95,54 @@ test('a disputed, ambiguous, unlinked or edited forecast cannot receive the unan
   fallback(forecast, timed, [measured]);
   fallback({ ...forecast, edited: true, ready: false, edits: 1 }, { ...timed, edit: [3, 4] });
 });
+
+type TimingProof = NonNullable<Parameters<typeof sharedArrivalStepChoice>[3]>;
+const gate: Scene = { ...timed, edit: [8, 7], editRef: null, launchRef: observationRef };
+const selection: Facts = { ...forecast, orders: 12, ready: false, edits: 2, edited: true, baselineMatching: 0 };
+const gates: TimingProof = {
+  start: gate.actors, receiver: gate.receiver, orderCount: 12,
+  gates: [{ point: [8, 7], open: true }, { point: [11, 7], open: false }, { point: [15, 7], open: true }],
+  plan: [{ point: [8, 7], toggles: [[8, 7]] }, { point: [11, 7], toggles: [[11, 7]] }],
+  options: [{ first: '8,7', edits: 2, matches: 8 }, { first: '11,7', edits: 1, matches: 6 }],
+};
+function interpret(f: Facts, s: Scene, p: TimingProof) {
+  const c = captureChoiceRationale(sharedArrivalStepChoice(f, refs, s, p), {
+    observationRef, level: 2, sequence: 9, stepIndex: 0 });
+  assert.ok(c?.expected && c.goal && hasBoundWording(c.clause) && hasBoundWording(c.expected));
+  return [renderSentence(c.clause), renderSentence(c.expected)] as const;
+}
+test('a measured timing comparison identifies the passage, remaining edits and fixed pieces', () => {
+  const [why, check] = interpret(selection, gate, gates);
+  assert.match(why, /No compatible model predicts a shared arrival.*8 of 12 compatible models predict a shared arrival at step 24 after 2 changes/);
+  assert.match(why, /click at pixel \(9, 8\).*synchronize all 5 pieces at the receiver at pixel \(13, 16\)/);
+  assert.match(check, /passage at pixel \(9, 8\) closes while all 5 pieces stay at pixel \(2, 4\).*pixel \(6, 3\)/);
+  const both = { ...gates, plan: [{ point: [8, 7], toggles: [[15, 7], [8, 7]] }, gates.plan[1]!] } as const;
+  assert.match(interpret(selection, gate, both)[1], /\(9, 8\) closes and the passage at pixel \(16, 8\) closes/);
+});
+
+test('a neighboring click, shifted actor, absent return, mixed steps or stronger alternative cancels the refinement', () => {
+  const decline = (f: Facts, scene: Scene, p: TimingProof, evidence = refs) =>
+    assert.deepEqual(sharedArrivalStepChoice(f, evidence, scene, p), sharedArrivalChoice(f, evidence));
+  decline(selection, { ...gate, edit: [11, 7] }, gates);
+  decline(selection, { ...gate, actors: [[5, 1, 4], ...gate.actors.slice(1)] }, gates);
+  decline(selection, gate, gates, [measured]);
+  decline(selection, gate, { ...gates, options: [{ first: '8,7', edits: 2, matches: 9 }] });
+  decline({ ...selection, ticks: [24, 25] }, gate, gates);
+  decline({ ...selection, orders: 8 }, gate, gates);
+  decline(selection, gate, { ...gates, plan: [{ point: [8, 7], toggles: [[11, 7]] }, gates.plan[1]!] });
+});
+
+test('launch with partial support only when the latest change is established and another edit cannot improve it', () => {
+  const f = { ...selection, edits: 0, edited: false, baselineMatching: 8, launchTie: true };
+  const p = { ...gates, plan: [], previous: { ref: observationRef, changes: [gates.gates[1]!] } };
+  const [why, check] = interpret(f, timed, p);
+  assert.match(why, /Action 9 closed the passage at pixel \(12, 8\).*8 of 12 compatible models.*current settings/);
+  assert.match(why, /Other settings give the same support.*Use Space to test/);
+  assert.match(check, /step 24.*together.*advances/);
+  assert.doesNotMatch(why, /all 12|completed/i);
+  for (const altered of [{ ...p, previous: undefined }, { ...p, previous: { ...p.previous, ref: measured } },
+    { ...p, previous: { ...p.previous, changes: [{ ...gates.gates[1]!, open: true }] } },
+    { ...p, options: p.options.slice(1) }]) {
+    assert.deepEqual(sharedArrivalStepChoice(f, refs, timed, altered), sharedArrivalChoice(f, refs));
+  }
+});
