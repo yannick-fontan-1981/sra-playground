@@ -1,6 +1,6 @@
 # Reprendre le chantier de généralisation à partir des explications
 
-**Lot actif 01 · LOGI · prêt à commencer.** Mise à jour du 10 décembre 2026. Le travail de préparation est poussé au [commit d3fb0cc7](https://github.com/yannick-fontan-1981/sra-playground/commit/d3fb0cc737a67ec330ffb5e8294b4629e8f6dd59). Le bilan comparatif reste à écrire.
+**Lot actif 02 · LP85 · prêt à commencer.** 10 décembre 2026. [Lot 01 · LOGI clos](lots/01-logi/BILAN.md) sur les [preuves](lots/01-logi/PREUVES.md) de la branche vérifiée à `7da4e508`.
 
 ## Prompt à copier dans une nouvelle conversation
 
@@ -16,14 +16,13 @@ pousse sur la branche de travail et vérifie le commit distant.
 Termine par le résultat, ses limites et le prompt suivant. Arrête-toi après ce lot.
 ```
 
-## Travail ouvert · 01
+## Travail ouvert · 02 · LP85 A181–185
 
-**Pourquoi SIC continue-t-il vers 22 au niveau 4, puis change-t-il de cible en cours de plan au niveau 5 ?** Ouvrir [la fiche du lot 01](lots/01-logi/LOT.md), puis [ses preuves](lots/01-logi/PREUVES.md). La [feuille de route](README.md) sert à choisir la suite. Les anciens rapports restent disponibles pour une question précise.
+**Quelle prévision le retour dément-il, et que peut encore utiliser SIC ?** Vérifier d’abord s’il y a bien contradiction. Dans [LOGI](lots/01-logi/BILAN.md), une autre cible devient préférable alors que la précédente demeure accessible. Ce résultat local ne qualifie aucun transfert.
 
-- **Périmètre** · LOGI A14–16 et A20–21. Lire en premier les cinq extraits de `donnees.json` indiqués par `selection`. Comparer ce que l’agent savait avant le geste et ce qu’il apprend après.
-- **Déjà vérifié** · cinq choix de L5 reproduits. À A21, huit combinaisons de filtrage, mêmes 27 options. Le premier filtre peut dégrader l’ancienne cible et les deux autres peuvent améliorer la nouvelle. La preuve est locale. Aucun transfert qualifié.
-- **À produire** · `lots/01-logi/BILAN.md` avec les deux séquences, les conditions de la décision, deux lectures anglaises et une prédiction réfutable. Conserver les inconnues. Laisser inchangés moteur, admissions et site.
-- **Suite envisagée** · 02, [LP85 A181–185][lp]. Tester la différence entre une route encore possible mais moins intéressante et une route dont une prévision est contredite. Aucune paire n’est acquise.
+1. Lire la [phase A](README.md) et le [bilan 01](lots/01-logi/BILAN.md), puis extraire uniquement A181–185 de la [revue native LP85 figée sur `1e48ce6c`][lp]. Partir de l’attente d’A181, retour masqué. Réutiliser les preuves avant d’envisager un rejeu.
+2. Séparer but, route, geste, prédiction observable et retour. Localiser le premier écart, les faits encore valides, le premier essai qui départage les possibilités et la reprise éventuelle. Dire à quelle condition l’ancienne route reste défendable. Distinguer *Why*, *Check*, *Observed* et toute proposition humaine.
+3. **Arrêt** · Consigner dans `lots/02-lp85/BILAN.md` le verdict étayé ou la preuve précise qui manque, avec les références. Signaler les lacunes de formulation. Garder la comparaison interjeux pour 04. Actualiser cette fiche avec la prochaine unité de la feuille de route, pousser et relire les deux documents sur GitHub. Ne modifier ni moteur, ni admissions, ni site. Ne pas commencer l’unité suivante.
 
 ## Comment garder chaque conversation courte
 
