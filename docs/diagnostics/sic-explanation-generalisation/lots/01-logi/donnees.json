@@ -1,0 +1,835 @@
+{
+  "description": "LOGI. Choix, Why et Check de la revue a988. Observed de la revue 0142. Rapprochement par action, niveau, commande, référence, empreinte des faits et image finale. Les deux exécutions restent distinctes.",
+  "selection": [
+    14,
+    15,
+    16,
+    20,
+    21
+  ],
+  "native": {
+    "path": "docs/diagnostics/sic-clarity-lot-2/logi-field-review-a988df13.json",
+    "ref": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+    "blob": "3b9bd6e4d967203fc88fa5c9e9d61466d17c55dd",
+    "source": "a988df137c8d010bb5db96f8a6dd5ba161234eb3",
+    "run": 48483478029
+  },
+  "observed": {
+    "path": "docs/diagnostics/sic-clarity-lot-2/campaign-3/reviews/LOGI.json",
+    "ref": "7576efdb6a6cf08755e43a14c8e11c0f26736b0a",
+    "blob": "6637c6bf631d0bd31488213050f027376b9a536f",
+    "source": "01422dd5ed8c7e87e0ef563bdb7ff3dad43adfad",
+    "run": 48634502982
+  },
+  "reconstruction": {
+    "path": "docs/diagnostics/sic-explanation-generalisation/analyses/contraintes/logi-l5-source-fixtures.json",
+    "ref": "fbc0faacb6a9825eff2bccf17803ef7c64a556b9",
+    "blob": "796426675f221e3418db804fd28ce3c4f9166738",
+    "source": "6f7c4cda8648ab2e91ac9b6a4273764de80da0fc"
+  },
+  "engineRef": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+  "blobs": {
+    "src/logos-engine/v6-operations.ts": "50ac22ce01fa42fec6ddba6b2b55dcb51c42f573",
+    "src/logos-engine/canonical.ts": "c8da3a57a8aef9c201e80aa40968ef776c63d502",
+    "src/logos-engine/bounded-weak-cache.ts": "e88949110bd30370b3792409c4c883485ecbb582",
+    "src/logos-engine/sharded-weak-set.ts": "80c6557963f1cc1a3026b57c01d19aa68b826309",
+    "src/logos-engine/v6-coupled-displays.ts": "b33b34b3bd6055d7e47711c3f8e06059ba3c74c4",
+    "src/logos-engine/v6-native-observer.ts": "d0badb403b1d1a9d42383a0f5045b685f9d8493d",
+    "src/sic/logic-cascade.ts": "4176c2103610a21783d294ef54088abedbfb46be"
+  },
+  "actions": [
+    {
+      "sequence": 14,
+      "level": 4,
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:14:frame:835daf53a5ab1212",
+      "factsSha256": "342276e77d4458ad8b4b07b1905c989e3d3ea2479389d01a892377357b5077ef",
+      "choiceSha256": "93122646b3a6ddde8bb3f3993a5e1523850e9fea457abdae166ce5b31363d503",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 5,
+          "y": 50
+        }
+      },
+      "beforeSha256": "835daf53a5ab1212d7bd253391a06ea92cc41379d65f2ef3fcb42b44fd9c38c0",
+      "afterSha256": "b23830b80a23c5d4e36c32136799a9329dac48cd38fc0406c5f61a039912ffa2",
+      "reading": {
+        "setting": 63,
+        "active": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "ports": [
+          [
+            11,
+            12,
+            11
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            10,
+            7,
+            12
+          ],
+          [
+            12,
+            10
+          ],
+          [
+            11,
+            8,
+            10
+          ],
+          [
+            9,
+            6
+          ]
+        ],
+        "lamp": 3,
+        "controlInks": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ]
+      },
+      "previousChoice": {
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:13:frame:222f0fde9d1f18d5",
+        "distance": 1,
+        "goalSetting": 63,
+        "hypotheses": 9,
+        "nextSetting": 63,
+        "returnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:14:frame:835daf53a5ab1212",
+        "sampleCount": 6
+      },
+      "choice": {
+        "index": 0,
+        "setting": 62,
+        "distance": 3,
+        "hypotheses": 3,
+        "settingsCompared": 57,
+        "predictedActivation": 0.7383527454242927,
+        "seen": false,
+        "ranking": {
+          "goalSetting": 22,
+          "score": 0.49835274542429275,
+          "preparationCost": 0.24,
+          "skippedInaccessible": 0,
+          "runner": {
+            "setting": 54,
+            "distance": 2,
+            "predictedActivation": 0.28196676425366995,
+            "score": 0.16196676425366996
+          },
+          "nextClicks": [
+            {
+              "index": 0,
+              "setting": 62,
+              "seen": false
+            },
+            {
+              "index": 3,
+              "setting": 55,
+              "seen": false
+            },
+            {
+              "index": 5,
+              "setting": 31,
+              "seen": false
+            }
+          ]
+        }
+      },
+      "why": "The earlier click reached the planned setting. The final indicator at pixel (11, 6) remained gray. This observation reduced the count of the compatible hypotheses from 9 hypotheses to 3 hypotheses. 3 hypotheses fit all 7 recorded observations. SIC compared 57 untested settings. 3 compatible hypotheses project the activation of the final indicator at pixel (11, 6) for the planned setting with an internal score of 74 of 100 points. The cost of 2 additional clicks reduces this internal score by 24 points. The comparison ranks the planned setting first with the higher score of the comparison. The plan returns the control at pixel (6, 51), the control at pixel (32, 51), and the control at pixel (50, 51) to gray. The planned setting requires 3 clicks. The rightward order of the controls ranks the control at pixel (6, 51) first among 3 available clicks. This click can reach a new setting to prepare the planned setting. The activation of the final indicator at pixel (11, 6) remains unconfirmed for the planned setting.",
+      "check": "Check whether the control at pixel (6, 51) changes from green to gray. The other controls should keep the current colors. Compare the intermediate signals with their earlier values. Compare the final indicator at pixel (11, 6) with its earlier color.",
+      "observedFromLot2": "The control at pixel (6, 51) changed from green to gray. The inputs at pixel (8, 33), pixel (23, 33), and pixel (54, 33) changed. The final indicator at pixel (11, 6) remained gray."
+    },
+    {
+      "sequence": 15,
+      "level": 4,
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:15:frame:b23830b80a23c5d4",
+      "factsSha256": "6b6f3209b8e794d102ad79c99ebc9dbf3637a03753baf5fdd2b98f52ea397082",
+      "choiceSha256": "437eb906c38ca18a24c8a37ff3ad83a6511c66442884af2a593793c378b2cce0",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 31,
+          "y": 50
+        }
+      },
+      "beforeSha256": "b23830b80a23c5d4e36c32136799a9329dac48cd38fc0406c5f61a039912ffa2",
+      "afterSha256": "9040cbe5520d8eec2b802d273414b817df6e5303c56cfd1d313ae901380fc809",
+      "reading": {
+        "setting": 62,
+        "active": [
+          true,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "ports": [
+          [
+            14,
+            12,
+            11
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            10,
+            7,
+            12
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            11,
+            8,
+            10
+          ],
+          [
+            9,
+            6
+          ]
+        ],
+        "lamp": 3,
+        "controlInks": [
+          3,
+          14,
+          14,
+          14,
+          14,
+          14
+        ]
+      },
+      "previousChoice": {
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:14:frame:835daf53a5ab1212",
+        "distance": 3,
+        "goalSetting": 22,
+        "hypotheses": 3,
+        "nextSetting": 62,
+        "returnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:15:frame:b23830b80a23c5d4",
+        "sampleCount": 7
+      },
+      "choice": {
+        "index": 3,
+        "setting": 54,
+        "distance": 2,
+        "hypotheses": 2,
+        "settingsCompared": 56,
+        "predictedActivation": 1,
+        "seen": false,
+        "ranking": {
+          "goalSetting": 22,
+          "score": 0.88,
+          "preparationCost": 0.12,
+          "skippedInaccessible": 0,
+          "runner": {
+            "setting": 54,
+            "distance": 1,
+            "predictedActivation": 0.3818862542342663,
+            "score": 0.3818862542342663
+          },
+          "nextClicks": [
+            {
+              "index": 3,
+              "setting": 54,
+              "seen": false
+            },
+            {
+              "index": 5,
+              "setting": 30,
+              "seen": false
+            }
+          ]
+        }
+      },
+      "why": "2 hypotheses fit all 8 recorded observations. SIC compared 56 untested settings. 2 compatible hypotheses project the activation of the final indicator at pixel (11, 6) for the planned setting with an internal score of all 100 points. The cost of 1 additional click reduces this internal score by 12 points. The comparison ranks the planned setting first with the higher score of the comparison. The plan returns the control at pixel (32, 51) and the control at pixel (50, 51) to gray. The planned setting requires 2 clicks. The rightward order of the controls ranks the control at pixel (32, 51) first among 2 available clicks. This click can reach a new setting to prepare the planned setting. The activation of the final indicator at pixel (11, 6) remains unconfirmed for the planned setting.",
+      "check": "Check whether the control at pixel (32, 51) changes from green to gray. The other controls should keep the current colors. Compare the intermediate signals with their earlier values. Compare the final indicator at pixel (11, 6) with its earlier color.",
+      "observedFromLot2": "The control at pixel (32, 51) changed from green to gray. The intermediate signals at pixel (25, 31) and pixel (10, 21) changed. The final indicator at pixel (11, 6) remained gray."
+    },
+    {
+      "sequence": 16,
+      "level": 4,
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:16:frame:9040cbe5520d8eec",
+      "factsSha256": "a8d2388f264880fb906f25fd16ce1d5c63fb4925cdd230d771eb2ea33b42d24f",
+      "choiceSha256": "ee9a77f25d371eed06f03465987c2c20c623c2df71f1a7bac10a23d2137ac7e0",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 49,
+          "y": 50
+        }
+      },
+      "beforeSha256": "9040cbe5520d8eec2b802d273414b817df6e5303c56cfd1d313ae901380fc809",
+      "afterSha256": "7be51eeba4ae9e012a860e86c61f590e8cff01b2dada67defa8962bc4f9a96da",
+      "reading": {
+        "setting": 54,
+        "active": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "ports": [
+          [
+            14,
+            12,
+            11
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            10,
+            7,
+            12
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            11,
+            12,
+            10
+          ],
+          [
+            10,
+            6
+          ]
+        ],
+        "lamp": 3,
+        "controlInks": [
+          3,
+          14,
+          14,
+          3,
+          14,
+          14
+        ]
+      },
+      "previousChoice": {
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:15:frame:b23830b80a23c5d4",
+        "distance": 2,
+        "goalSetting": 22,
+        "hypotheses": 2,
+        "nextSetting": 54,
+        "returnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:4:revision:16:frame:9040cbe5520d8eec",
+        "sampleCount": 8
+      },
+      "choice": {
+        "index": 5,
+        "setting": 22,
+        "distance": 1,
+        "hypotheses": 1,
+        "settingsCompared": 55,
+        "predictedActivation": 1,
+        "seen": false,
+        "ranking": {
+          "goalSetting": 22,
+          "score": 1,
+          "preparationCost": 0,
+          "skippedInaccessible": 0,
+          "runner": {
+            "setting": 38,
+            "distance": 1,
+            "predictedActivation": 0,
+            "score": 0
+          },
+          "nextClicks": [
+            {
+              "index": 5,
+              "setting": 22,
+              "seen": false
+            }
+          ]
+        }
+      },
+      "why": "1 hypothesis fits all 9 recorded observations. SIC compared 55 untested settings. 1 compatible hypothesis projects the activation of the final indicator at pixel (11, 6) for the planned setting with an internal score of all 100 points. The comparison ranks the planned setting first with the higher score of the comparison. The plan returns the control at pixel (50, 51) to gray. The planned setting requires 1 click. This click can reach the planned setting. The activation of the final indicator at pixel (11, 6) remains unconfirmed for the planned setting.",
+      "check": "Check whether the control at pixel (50, 51) changes from green to gray. The other controls should keep the current colors. Compare the intermediate signals with their earlier values. Compare the final indicator at pixel (11, 6) with its earlier color. Check whether this setting activates the final indicator at pixel (11, 6).",
+      "observedFromLot2": "Frame 2 showed that the control at pixel (50, 51) changed from green to gray. The final indicator at pixel (11, 6) was active. SIC completed level 4."
+    },
+    {
+      "sequence": 17,
+      "level": 5,
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:17:frame:7be51eeba4ae9e01",
+      "factsSha256": "7ba45b9dbd28a5396da020f1c08adbc19fcae0878020647ba248341c1c8ae916",
+      "choiceSha256": "126173dd40cfc98f1f01693c3c384b618c30b6b87b35e9d31515823d84b9c5cd",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 27,
+          "y": 50
+        }
+      },
+      "beforeSha256": "7be51eeba4ae9e012a860e86c61f590e8cff01b2dada67defa8962bc4f9a96da",
+      "afterSha256": "da4d124341f3b93e7c16b8c3a89faa793373b50f53183911f1454559be6b11f5",
+      "reading": {
+        "setting": 0,
+        "active": [
+          false,
+          false,
+          false
+        ],
+        "ports": [
+          [
+            14,
+            9,
+            8
+          ],
+          [
+            14,
+            9,
+            14
+          ],
+          [
+            8,
+            6
+          ]
+        ],
+        "lamp": 3,
+        "lamps": [
+          3,
+          3,
+          3
+        ],
+        "controlInks": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "previousChoice": null,
+      "choice": {
+        "index": 2,
+        "setting": 4,
+        "distance": 1,
+        "hypotheses": 170,
+        "settingsCompared": 31,
+        "predictedActivation": 0.04429817368211411,
+        "seen": false,
+        "ranking": {
+          "goalSetting": 4,
+          "score": 0.04429817368211411,
+          "preparationCost": 0,
+          "skippedInaccessible": 0,
+          "runner": {
+            "setting": 20,
+            "distance": 2,
+            "predictedActivation": 0.16030518694404963,
+            "score": 0.04030518694404964
+          },
+          "nextClicks": [
+            {
+              "index": 2,
+              "setting": 4,
+              "seen": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 18,
+      "level": 5,
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:18:frame:da4d124341f3b93e",
+      "factsSha256": "db1bc80b218208a6ff030f0b66e4f5edd38ef21bb6e70e0f5121711aef1d757e",
+      "choiceSha256": "7274dfdad66e9e091589550915fe389881c5473f0501af2b11242a3ab4a13789",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 49,
+          "y": 50
+        }
+      },
+      "beforeSha256": "da4d124341f3b93e7c16b8c3a89faa793373b50f53183911f1454559be6b11f5",
+      "afterSha256": "409432c77deec61b6d5e2b444f14bfe4ffd3ccb0bbab8a8de0b03096148d1057",
+      "reading": {
+        "setting": 4,
+        "active": [
+          false,
+          true,
+          false
+        ],
+        "ports": [
+          [
+            14,
+            9,
+            8
+          ],
+          [
+            14,
+            10,
+            14
+          ],
+          [
+            8,
+            6
+          ]
+        ],
+        "lamp": 3,
+        "lamps": [
+          3,
+          11,
+          3
+        ],
+        "controlInks": [
+          3,
+          3,
+          14,
+          3,
+          3
+        ]
+      },
+      "previousChoice": {
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:17:frame:7be51eeba4ae9e01",
+        "distance": 1,
+        "goalSetting": 4,
+        "hypotheses": 170,
+        "nextSetting": 4,
+        "returnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:18:frame:da4d124341f3b93e",
+        "sampleCount": 1
+      },
+      "choice": {
+        "index": 4,
+        "setting": 20,
+        "distance": 1,
+        "hypotheses": 70,
+        "settingsCompared": 30,
+        "predictedActivation": 0.14325978312880228,
+        "seen": false,
+        "ranking": {
+          "goalSetting": 20,
+          "score": 0.14325978312880228,
+          "preparationCost": 0,
+          "skippedInaccessible": 0,
+          "runner": {
+            "setting": 12,
+            "distance": 1,
+            "predictedActivation": 0.09745387265479473,
+            "score": 0.09745387265479473
+          },
+          "nextClicks": [
+            {
+              "index": 4,
+              "setting": 20,
+              "seen": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 19,
+      "level": 5,
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:19:frame:409432c77deec61b",
+      "factsSha256": "d285ba1861dc2b7b7875295950ccacea823c55683ea73c154ae890f49d18795f",
+      "choiceSha256": "a09d26d63d32d89efae4066879c6095cd102a2ba457fc2482426975de59812bf",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 38,
+          "y": 50
+        }
+      },
+      "beforeSha256": "409432c77deec61b6d5e2b444f14bfe4ffd3ccb0bbab8a8de0b03096148d1057",
+      "afterSha256": "a96df89b0ba8a1033b6a8a7103643e07057c1900929a1155c7e82b2c12b7517d",
+      "reading": {
+        "setting": 20,
+        "active": [
+          false,
+          true,
+          false
+        ],
+        "ports": [
+          [
+            14,
+            9,
+            8
+          ],
+          [
+            14,
+            10,
+            14
+          ],
+          [
+            8,
+            7
+          ]
+        ],
+        "lamp": 3,
+        "lamps": [
+          3,
+          11,
+          3
+        ],
+        "controlInks": [
+          3,
+          3,
+          14,
+          3,
+          14
+        ]
+      },
+      "previousChoice": {
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:18:frame:da4d124341f3b93e",
+        "distance": 1,
+        "goalSetting": 20,
+        "hypotheses": 70,
+        "nextSetting": 20,
+        "returnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:19:frame:409432c77deec61b",
+        "sampleCount": 2
+      },
+      "choice": {
+        "index": 3,
+        "setting": 28,
+        "distance": 1,
+        "hypotheses": 22,
+        "settingsCompared": 29,
+        "predictedActivation": 0.1593893979680782,
+        "seen": false,
+        "ranking": {
+          "goalSetting": 28,
+          "score": 0.1593893979680782,
+          "preparationCost": 0,
+          "skippedInaccessible": 0,
+          "runner": {
+            "setting": 22,
+            "distance": 1,
+            "predictedActivation": 0.11308433938203058,
+            "score": 0.11308433938203058
+          },
+          "nextClicks": [
+            {
+              "index": 3,
+              "setting": 28,
+              "seen": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sequence": 20,
+      "level": 5,
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:20:frame:a96df89b0ba8a103",
+      "factsSha256": "e237b4e0149b7096c00ad04b2f4900fa9b2ab3c45b7cf01a70f877f292d06794",
+      "choiceSha256": "4371ab13d19ff15ea0dbfa6c0d4853c8581f1a905b4892beac5563efe62793c4",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 5,
+          "y": 50
+        }
+      },
+      "beforeSha256": "a96df89b0ba8a1033b6a8a7103643e07057c1900929a1155c7e82b2c12b7517d",
+      "afterSha256": "8be2fa44da256f06db12e40086220b8642f02b57a19e2af64d4aacfb4a524543",
+      "reading": {
+        "setting": 28,
+        "active": [
+          true,
+          false,
+          false
+        ],
+        "ports": [
+          [
+            14,
+            9,
+            12
+          ],
+          [
+            14,
+            10,
+            11
+          ],
+          [
+            8,
+            7
+          ]
+        ],
+        "lamp": 11,
+        "lamps": [
+          11,
+          3,
+          3
+        ],
+        "controlInks": [
+          3,
+          3,
+          14,
+          14,
+          14
+        ]
+      },
+      "previousChoice": {
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:19:frame:409432c77deec61b",
+        "distance": 1,
+        "goalSetting": 28,
+        "hypotheses": 22,
+        "nextSetting": 28,
+        "returnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:20:frame:a96df89b0ba8a103",
+        "sampleCount": 3
+      },
+      "choice": {
+        "index": 0,
+        "setting": 29,
+        "distance": 4,
+        "hypotheses": 10,
+        "settingsCompared": 28,
+        "predictedActivation": 0.5,
+        "seen": false,
+        "ranking": {
+          "goalSetting": 19,
+          "score": 0.14,
+          "preparationCost": 0.36,
+          "skippedInaccessible": 0,
+          "runner": {
+            "setting": 21,
+            "distance": 2,
+            "predictedActivation": 0.25744565637812333,
+            "score": 0.13744565637812334
+          },
+          "nextClicks": [
+            {
+              "index": 0,
+              "setting": 29,
+              "seen": false
+            },
+            {
+              "index": 1,
+              "setting": 30,
+              "seen": false
+            },
+            {
+              "index": 2,
+              "setting": 24,
+              "seen": false
+            },
+            {
+              "index": 3,
+              "setting": 20,
+              "seen": true
+            }
+          ]
+        }
+      },
+      "why": "The earlier click reached the planned setting. The final indicator at pixel (33, 6) and the final indicator at pixel (55, 6) remained gray. This observation reduced the count of the compatible hypotheses from 22 hypotheses to 10 hypotheses. 10 hypotheses fit all 4 recorded observations. SIC compared 28 untested settings. 10 compatible hypotheses project the activation of the final indicator at pixel (11, 6), the final indicator at pixel (33, 6), and the final indicator at pixel (55, 6) for the planned setting with an internal score of 50 of 100 points. The cost of 3 additional clicks reduces this internal score by 36 points. The comparison ranks the planned setting first with the higher score of the comparison. The plan activates the control at pixel (6, 51) and the control at pixel (17, 51). The plan returns the control at pixel (28, 51) and the control at pixel (39, 51) to gray. The planned setting requires 4 clicks. The rightward order of the controls ranks the control at pixel (6, 51) first among 4 available clicks. This click can reach a new setting to prepare the planned setting. The activation of the final indicator at pixel (11, 6), the final indicator at pixel (33, 6), and the final indicator at pixel (55, 6) remains unconfirmed for the planned setting.",
+      "check": "Check whether the control at pixel (6, 51) changes from gray to green. The other controls should keep the current colors. Compare the intermediate signals with their earlier values. Compare the final indicator at pixel (11, 6), the final indicator at pixel (33, 6), and the final indicator at pixel (55, 6) with their earlier colors.",
+      "observedFromLot2": "The control at pixel (6, 51) changed from gray to green. The intermediate signals at pixel (10, 31) and pixel (56, 31) changed. The final indicator at pixel (11, 6) changed from yellow to gray. The final indicator at pixel (55, 6) changed from gray to yellow."
+    },
+    {
+      "sequence": 21,
+      "level": 5,
+      "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:21:frame:8be2fa44da256f06",
+      "factsSha256": "cbb1950e24771696690890890a10b596b8b1112270e69eea301ebe1f4ac5c728",
+      "choiceSha256": "09584a1b71dda8b7aa26706b80ee6bea69752a765f16d52ccde8ce5fc0d8e9f4",
+      "command": {
+        "id": 6,
+        "data": {
+          "x": 38,
+          "y": 50
+        }
+      },
+      "beforeSha256": "8be2fa44da256f06db12e40086220b8642f02b57a19e2af64d4aacfb4a524543",
+      "afterSha256": "411ce5aebeed8858c14d08506f1be71a8183a3c7595fd5023a891ad966263eea",
+      "reading": {
+        "setting": 29,
+        "active": [
+          false,
+          false,
+          true
+        ],
+        "ports": [
+          [
+            11,
+            9,
+            12
+          ],
+          [
+            14,
+            10,
+            11
+          ],
+          [
+            12,
+            7
+          ]
+        ],
+        "lamp": 3,
+        "lamps": [
+          3,
+          3,
+          11
+        ],
+        "controlInks": [
+          14,
+          3,
+          14,
+          14,
+          14
+        ]
+      },
+      "previousChoice": {
+        "decisionRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:20:frame:a96df89b0ba8a103",
+        "distance": 4,
+        "goalSetting": 19,
+        "hypotheses": 10,
+        "nextSetting": 29,
+        "returnRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:5:revision:21:frame:8be2fa44da256f06",
+        "sampleCount": 4
+      },
+      "choice": {
+        "index": 3,
+        "setting": 21,
+        "distance": 1,
+        "hypotheses": 5,
+        "settingsCompared": 27,
+        "predictedActivation": 1,
+        "seen": false,
+        "ranking": {
+          "goalSetting": 21,
+          "score": 1,
+          "preparationCost": 0,
+          "skippedInaccessible": 0,
+          "runner": {
+            "setting": 31,
+            "distance": 1,
+            "predictedActivation": 0.25,
+            "score": 0.25
+          },
+          "nextClicks": [
+            {
+              "index": 3,
+              "setting": 21,
+              "seen": false
+            }
+          ]
+        }
+      },
+      "why": "This observation reduced the count of the compatible hypotheses from 10 hypotheses to 5 hypotheses. This comparison selects a different setting. 5 hypotheses fit all 5 recorded observations. SIC compared 27 untested settings. 5 compatible hypotheses project the activation of the final indicator at pixel (11, 6), the final indicator at pixel (33, 6), and the final indicator at pixel (55, 6) for the planned setting with an internal score of all 100 points. The comparison ranks the planned setting first with the higher score of the comparison. The plan returns the control at pixel (39, 51) to gray. The planned setting requires 1 click. This click can reach the planned setting. The activation of the final indicator at pixel (11, 6), the final indicator at pixel (33, 6), and the final indicator at pixel (55, 6) remains unconfirmed for the planned setting.",
+      "check": "Check whether the control at pixel (39, 51) changes from green to gray. The other controls should keep the current colors. Compare the intermediate signals with their earlier values. Compare the final indicator at pixel (11, 6), the final indicator at pixel (33, 6), and the final indicator at pixel (55, 6) with their earlier colors. Check whether this setting activates the final indicator at pixel (11, 6), the final indicator at pixel (33, 6), and the final indicator at pixel (55, 6).",
+      "observedFromLot2": "Frame 2 showed that the control at pixel (39, 51) changed from green to gray. All 3 final indicators were active. SIC completed level 5."
+    }
+  ]
+}

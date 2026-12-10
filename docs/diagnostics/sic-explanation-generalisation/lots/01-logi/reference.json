@@ -1,0 +1,167 @@
+{
+  "scope": "LOGI L5 · choix isolé sur cinq images reconstruites, budget analytique 80 − indice",
+  "engineBlob": "4176c2103610a21783d294ef54088abedbfb46be",
+  "decisions": [
+    {
+      "action": 17,
+      "frameSha256": "7be51eeba4ae9e012a860e86c61f590e8cff01b2dada67defa8962bc4f9a96da",
+      "current": 0,
+      "compared": 31,
+      "normal": {
+        "goal": 4,
+        "next": 4,
+        "hypotheses": 170
+      },
+      "withoutLatest": null
+    },
+    {
+      "action": 18,
+      "frameSha256": "da4d124341f3b93e7c16b8c3a89faa793373b50f53183911f1454559be6b11f5",
+      "current": 4,
+      "compared": 30,
+      "normal": {
+        "goal": 20,
+        "next": 20,
+        "hypotheses": 70
+      },
+      "withoutLatest": {
+        "goal": 20,
+        "next": 20,
+        "hypotheses": 170
+      }
+    },
+    {
+      "action": 19,
+      "frameSha256": "409432c77deec61b6d5e2b444f14bfe4ffd3ccb0bbab8a8de0b03096148d1057",
+      "current": 20,
+      "compared": 29,
+      "normal": {
+        "goal": 28,
+        "next": 28,
+        "hypotheses": 22
+      },
+      "withoutLatest": {
+        "goal": 21,
+        "next": 21,
+        "hypotheses": 70
+      }
+    },
+    {
+      "action": 20,
+      "frameSha256": "a96df89b0ba8a1033b6a8a7103643e07057c1900929a1155c7e82b2c12b7517d",
+      "current": 28,
+      "compared": 28,
+      "normal": {
+        "goal": 19,
+        "next": 29,
+        "hypotheses": 10
+      },
+      "withoutLatest": {
+        "goal": 26,
+        "next": 30,
+        "hypotheses": 22
+      }
+    },
+    {
+      "action": 21,
+      "frameSha256": "8be2fa44da256f06db12e40086220b8642f02b57a19e2af64d4aacfb4a524543",
+      "current": 29,
+      "compared": 27,
+      "normal": {
+        "goal": 21,
+        "next": 21,
+        "hypotheses": 5
+      },
+      "withoutLatest": {
+        "goal": 19,
+        "next": 31,
+        "hypotheses": 10
+      }
+    }
+  ],
+  "filtersA21": [
+    {
+      "models": [],
+      "goal": 19,
+      "next": 31,
+      "hypotheses": 10,
+      "score19": 0.26,
+      "score21": 0.25744565637812333
+    },
+    {
+      "models": [
+        1
+      ],
+      "goal": 21,
+      "next": 21,
+      "hypotheses": 8,
+      "score19": -0.24,
+      "score21": 0.25744565637812333
+    },
+    {
+      "models": [
+        2
+      ],
+      "goal": 21,
+      "next": 21,
+      "hypotheses": 8,
+      "score19": 0.26,
+      "score21": 0.46043165467625896
+    },
+    {
+      "models": [
+        1,
+        2
+      ],
+      "goal": 21,
+      "next": 21,
+      "hypotheses": 6,
+      "score19": -0.24,
+      "score21": 0.46043165467625896
+    },
+    {
+      "models": [
+        3
+      ],
+      "goal": 21,
+      "next": 21,
+      "hypotheses": 9,
+      "score19": 0.26,
+      "score21": 0.5591397849462366
+    },
+    {
+      "models": [
+        1,
+        3
+      ],
+      "goal": 21,
+      "next": 21,
+      "hypotheses": 7,
+      "score19": -0.24,
+      "score21": 0.5591397849462366
+    },
+    {
+      "models": [
+        2,
+        3
+      ],
+      "goal": 21,
+      "next": 21,
+      "hypotheses": 7,
+      "score19": 0.26,
+      "score21": 1
+    },
+    {
+      "models": [
+        1,
+        2,
+        3
+      ],
+      "goal": 21,
+      "next": 21,
+      "hypotheses": 5,
+      "score19": -0.24,
+      "score21": 1
+    }
+  ]
+}
