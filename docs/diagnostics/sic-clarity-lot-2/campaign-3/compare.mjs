@@ -19,6 +19,22 @@ const bytes = readFileSync(join(root,'c2.json'));
 assert.equal(hash(bytes),base.registrySha256);
 const original=JSON.parse(bytes), registry=JSON.parse(bytes);
 const plan=read(manifest), fields=baseline.fields, cases=[], reports=[], projected=[], delta=[], unresolved=[], proposed=[];
+// Keep the C2 positions for our own review, then import only the other scopes
+// from the signed main registry. A common edit to our scope requires a new review.
+if(decisions){
+  const shared=read(join(root,'main.json'));
+  const ancestor=read(join(root,'v382','field-reviews.json'));
+  const own=new Set(Object.keys(retained.sources));
+  for(const game of new Set([...Object.keys(ancestor),...Object.keys(shared)])){
+    if(own.has(game)){
+      assert.deepEqual(shared[game],ancestor[game],game+' was also edited by main');
+    }else{
+      assert.deepEqual(original[game],ancestor[game],game+' unexpected local edit outside this lot');
+      if(game in shared)registry[game]=shared[game];
+      else delete registry[game];
+    }
+  }
+}
 const support=join(out,'field-review-viewer');
 mkdirSync(support,{recursive:true});
 const save=(file,data)=>writeFileSync(join(out,file),JSON.stringify(data)+'\n');
