@@ -2,9 +2,39 @@
 
 ## Série 17 · SS01 et SS05
 
+### Intégration vérifiée le 10 décembre 2026
+
+La [PR #320](https://github.com/yannick-fontan-1981/sra-playground/pull/320) est fusionnée sur `main`. **SHA intégré et vérifié sur `origin/main`** [`1e48ce6c03513fe87ef14be3f751fe5031a7fd01`](https://github.com/yannick-fontan-1981/sra-playground/commit/1e48ce6c03513fe87ef14be3f751fe5031a7fd01). Le lot partait de [`56452b6f`](https://github.com/yannick-fontan-1981/sra-playground/commit/56452b6fe0c7ea15c71497c0ac756c7b3a5910a7) sur `codex/sic-clarity-lot-3`. La branche `codex/integrate-sic-lot-3-series-17` a été fusionnée à [`b23d7e73974d577a6a9069e29f4b590316a0f34f`](https://github.com/yannick-fontan-1981/sra-playground/commit/b23d7e73974d577a6a9069e29f4b590316a0f34f) sur la base `8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65`. La PR porte sur la série 17 et préserve les autres travaux du lot sur sa branche.
+
+La fusion reprend les 117 fichiers de la PR. Le contenu Git du commit intégré est identique à celui de la tête et de l’assemblage testé `8f783f6d5dddce2c398541338e0bac25ed01ac51`. Le [registre intégré](https://github.com/yannick-fontan-1981/sra-playground/blob/1e48ce6c03513fe87ef14be3f751fe5031a7fd01/src/sic/exact-field-reviews.json) est le même que dans le contrôle Chromium. La vérification des 33 champs à partir des signatures et de la revue retrouve les 29 admissions de la campagne et les deux champs blancs du témoin.
+
+| Contrôle sur la PR | Résultat |
+| --- | --- |
+| [Continuité 48639982180](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48639982180) · [réconciliation finale](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48639982180/job/149497285429) | 30 tâches réussies sur 30. Les 26 cohortes couvrent 27 jeux et 175 niveaux, avec 8 551 gestes dont 4 945 en continuation dans 866 séries. SS08 et SS09 ajoutent 16 niveaux et 1 202 gestes comptés séparément. |
+| [Budgets d’origine 48639982189](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48639982189) | 10 jeux depuis L1, 69 niveaux et 3 308 commandes. Chaque parcours respecte ses plafonds. |
+| [Rejeu ciblé et Chromium 48639982190](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48639982190) · [artefact 16452064637](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48639982190/artifacts/16452064637) | 40 tests ciblés et 130 tests du producteur réussis. SS01, SS05, CASC et SC25 conservent leurs parcours, 28 niveaux et 1 085 commandes. Le navigateur vérifie 33 champs, 33 images et 73 liens sur 11 actions. |
+
+Du premier démarrage à la fin de la réconciliation, la continuité a pris 1 042,70 s. Les étapes de rejeu des 26 cohortes cumulent 2 759,22 s avec un pic de 8. En incluant les deux campagnes supplémentaires et leurs vérifications, le cumul atteint 3 216,12 s avec un pic de 9. Les dix rejeux stricts cumulent 1 412,81 s avec un pic de 5 sur 523,66 s de temps mural. Aucun contrôle de la PR n’a dû être relancé à la reprise.
+
+### Où lire les preuves
+
+Dans **Resolution Summary**, choisir le niveau, saisir le numéro global sans la lettre A dans **Action number**, puis cliquer sur **Go to action**. Ouvrir les renvois de la chronologie pour retrouver l’image ou l’action citée. [Comparaisons et preuves de la version intégrée](https://github.com/yannick-fontan-1981/sra-playground/blob/1e48ce6c03513fe87ef14be3f751fe5031a7fd01/docs/diagnostics/sic-clarity-lot-3/series-17.md).
+
+| Jeu et niveau | Actions | Ce que le lecteur peut vérifier |
+| --- | --- | --- |
+| SS01 L2 | 37, 41 et 56 | A37 garde son Why orange et ses deux autres champs blancs. À A41 et A56, comparer le centre mesuré à la case prévue et vérifier que l’objet reste en place. |
+| SS01 L7 | 376 | La silhouette entière réapparaît en ligne 11, colonne 13. Le Why reste orange car la formulation composée omet la marque observée à un niveau antérieur. Check et Observed sont blancs. |
+| SS01 L8 | 434, puis 438 à 440 | La sélection change à A434. Suivre les deux destinations en colonne 14 et la pièce restée en ligne 15, colonne 14. |
+| SS05 L2 | 90 | Les deux pièces se déplacent ensemble. La case libérée en ligne 11, colonne 13 est aussitôt réoccupée. |
+| SS05 L3 | 139 puis 140 | Le contact est essayé à A139. Le trajet de treize commandes est calculé à A140, après le retour. |
+
+La prochaine revue peut reprendre le Why de SS01 A376 en conservant le précédent de la marque et l’appui immédiat. Aucune publication du site dans cette étape.
+
+### Campagne du lot avant intégration
+
 Source rejouée [`ccbfd53b4b0bb89a143d19b712c9a47145eea5d0`](https://github.com/yannick-fontan-1981/sra-playground/commit/ccbfd53b4b0bb89a143d19b712c9a47145eea5d0), [exécution 48633893947](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48633893947), [artefact 16450288775](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48633893947/artifacts/16450288775). Les [comparaisons](series-17-review.json) lient les phrases et les positions aux [dix décisions de la série 16](series-17-before.json).
 
-Les 837 gestes et les 1 817 images correspondent aux observations de la série 16. Les deux parcours retrouvent les commandes, plafonds, traces et récupérations de F. Les deux jeux ont chacun huit niveaux. Les 29 champs retenus sur les 30 relus attendent le contrôle du registre et du rendu combinés. Les autres propositions de la série 16 restent séparées. [Lecture action par action](series-17.md).
+Les 837 gestes et les 1 817 images correspondent aux observations de la série 16. Les deux parcours retrouvent les commandes, plafonds, traces et récupérations de F. Les deux jeux ont chacun huit niveaux. Le registre et le rendu combinés confirment 29 champs blancs sur 30, soit 9 Why, 10 Check et 10 Observed. Les autres propositions de la série 16 restent séparées. [Lecture action par action](series-17.md).
 
 ## 10 décembre 2026 · Point de reprise après la série 16
 
