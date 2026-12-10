@@ -1,12 +1,24 @@
 {
-  "series": "29",
+  "series": "30",
   "groups": [
     [
-      "SKBN",
-      "SK48"
+      "AS66",
+      "LS19"
+    ],
+    [
+      "SS02"
+    ],
+    [
+      "WA30"
+    ],
+    [
+      "LS20",
+      "TR87"
     ]
   ],
   "tests": [
-    "tests/sic-transport-occupation-clarity.test.ts"
+    "tests/sic-slide-projection-clarity.test.ts",
+    "tests/sic-framed-step-clarity.test.ts",
+    "tests/sic-push-access-clarity.test.ts"
   ]
 }

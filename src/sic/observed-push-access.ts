@@ -1,3 +1,4 @@
+import { explainPushRoute } from './push-access-clarity.ts';
 import { pushAccessChoice } from './choice-transport-rationales.ts';
 import type { NativeBox, NativeCommand, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
 import { encloseReturnRegions } from '../logos-engine/v6-public-return-visuals.ts';
@@ -38,6 +39,7 @@ export type PushAccessPlan = {
   evidence: string[];
   selection: { commands: number; firstPush: number; basis: 'regular' | 'support_guided' | 'retained'; initialWalkingAccess?: boolean };
   plannedSupport?: Cell;
+  projectedContact?: { stance: Cell; step: Step };
   blocked?: GateProof;
   guidedRoute?: Step[];
 };
@@ -453,6 +455,7 @@ export function choosePushAccess(knowledge: PushAccessKnowledge | undefined, tra
     ?.after.supports.find(cell => !pose.supports.includes(cell));
   return { start: pose, steps, goal, template: transfer.exitPattern, field, ...(blocked ? { blocked } : {}),
     selection: { commands: route.length, firstPush, basis: resumed ? 'retained' : standard?.route ? 'regular' : 'support_guided', ...(standard?.initialWalkingAccess !== undefined ? { initialWalkingAccess: standard.initialWalkingAccess } : {}) },
+    ...(firstPush > 0 ? { projectedContact: { stance: route[firstPush - 1]!.after.actor, step: route[firstPush]! } } : {}),
     ...(plannedSupport ? { plannedSupport } : {}),
     ...(guidedRoute ? { guidedRoute } : {}),
     evidence: [transfer.ref, knowledge.push.ref, knowledge.wall.ref, ...moves.map(move => travel.moves[move.command.action_ref]!.ref),
@@ -475,6 +478,30 @@ export function pushAccessBindingAfter(plan: PushAccessPlan, index: number): Pus
 export function matchesPushAccess(knowledge: PushAccessKnowledge, travel: ObservedTravel, rows: NativeRows, plan: PushAccessPlan, expected: Pose) {
   const scene = readScene(knowledge, travel, rows, plan.template, { field: plan.field, supports: expected.supports });
   return !!scene && samePose(scene.pose, expected);
+}
+
+/** Decode both boards with the roles bound at selection. The forecast can
+ * locate an occluded tile but cannot establish a new foothold or an opening. */
+export function measurePushAccessReturn(plan: PushAccessPlan & { roles: PushAccessKnowledge; travel: ObservedTravel },
+  index: number, beforeRef: string, afterRef: string, first: NativeRows, second: NativeRows) {
+  const { field, roles, travel, template } = plan;
+  const { before, step, newSupport } = pushStep(plan, index);
+  const binding = { field, supports: before.supports };
+  const left = readScene(roles, travel, first, template, binding);
+  const right = readScene(roles, travel, second, template, binding);
+  if (!left || !right || !samePose(left.pose, before) || !samePose(right.pose, step.after)) return;
+  const delta = travel.moves[step.command.action_ref]?.delta;
+  if (!delta || plus(left.pose.actor, delta) !== right.pose.actor) return;
+  const sample = (rows: NativeRows, cell: Cell) => stamp(readTravelCell(rows, travel.grid, point(cell)));
+  const crossing = roles.conversion, pressure = roles.pressure;
+  if (newSupport && (!crossing?.crossingRef || sample(first, newSupport) !== crossing.water
+    || sample(second, newSupport) !== crossing.support)) return;
+  const gates = field.gates.map(at => ({ at, before: sample(first, at), after: sample(second, at) }));
+  return { schema: 'sic.push-access.return.v1', family: 'sic_public_input_exploration', beforeRef, afterRef,
+    before: left.pose, after: right.pose, delta, marks: field.marks, gates,
+    ...(newSupport && crossing ? { foothold: { at: newSupport, water: crossing.water, support: crossing.support,
+      ref: crossing.ref, crossingRef: crossing.crossingRef } } : {}),
+    ...(pressure && gates.length ? { pressure } : {}) };
 }
 
 function pushStep(plan: PushAccessPlan, index: number) {
@@ -516,7 +543,7 @@ export function explainPushAccessStep(plan: PushAccessPlan, index: number, evide
     : firstPush < 0 ? 'SIC can reach it in ' + commands + (commands === 1 ? ' measured move.' : ' measured moves.')
     : 'The planner found a feasible route of ' + commands + ' commands using the measured walks and pushes.';
   return { purpose, why: why + (index === 0 ? ' ' + routeBasis : ''),
-    choice: pushAccessChoice(plan, index, { newSupport, newMark }, evidence),
+    choice: explainPushRoute(pushAccessChoice(plan, index, { newSupport, newMark }, evidence), plan, index),
     expected: newSupport ? 'Check that the contacted piece creates the predicted foothold and the controlled piece advances.'
       : newMark ? 'Check that the piece remains on the pressure mark and look for the barrier’s response.'
       : step.pushed ? 'Check both the controlled piece’s advance and the displacement of the contacted piece or group.'

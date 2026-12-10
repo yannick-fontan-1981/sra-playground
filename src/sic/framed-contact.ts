@@ -961,16 +961,20 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
           && pixelsAt(second, walk.from, body.pitch).some((pixel, i) => pixel !== prior[i]);
         return { matched, seal_prefix: !matched, reason: matched ? 'declared_bfs_translation_confirmed' : 'declared_bfs_translation_diverged' };
       }
+      // Bind each reading to its own pair of boards, including the middle
+      // of a prefix. A later record() must never backfill an earlier step.
+      const resolutionObservation = { schema: 'sic.framed-step.v1', family,
+        beforeRef: before.observation_ref, afterRef: after.observation_ref, input: proposal.actions[index]!.action_ref };
       if (proposal.fogGlyph && !scored) {
         const { local, step } = proposal.fogGlyph;
         const observed = observeFogGlyphStep(second, local, step, after.observation_ref);
-        return { matched: observed?.matched ?? false, seal_prefix: true, reason: observed?.evidence ?? 'partial_map_landing_unresolved' };
+        return { resolutionObservation, matched: observed?.matched ?? false, seal_prefix: true, reason: observed?.evidence ?? 'partial_map_landing_unresolved' };
       }
       if (proposal.glyphRoute && !scored) {
         const { local, step } = proposal.glyphRoute;
         const from = step.walk?.[index - 1]?.step;
         const result = observeGlyphRoute(first, second, from ? { ...local, at: from } : local, cycleLeg(step, index), after.observation_ref);
-        return { matched: result?.matched ?? false, seal_prefix: complete || result?.matched !== true, reason: result?.reason ?? 'glyph_or_landing_unresolved' };
+        return { resolutionObservation, matched: result?.matched ?? false, seal_prefix: complete || result?.matched !== true, reason: result?.reason ?? 'glyph_or_landing_unresolved' };
       }
       if (proposal.glyphWorkshop && !scored) {
         const { local, step } = proposal.glyphWorkshop;
@@ -984,19 +988,19 @@ export function createSicFramedContact(family = framedContactId): NativeFamily<P
         workshopReturns.set(proposal, [...returns.slice(0, index), {
           beforeRef: before.observation_ref, afterRef: after.observation_ref, result,
         }]);
-        return { matched: result?.matched ?? false, seal_prefix: complete || result?.matched !== true,
+        return { resolutionObservation, matched: result?.matched ?? false, seal_prefix: complete || result?.matched !== true,
           reason: result?.reason ?? 'glyph_or_landing_unresolved' };
       }
       if (proposal.composite && !scored) {
         const { local, step } = proposal.composite;
         const leg = cycleLeg(step, index);
         const observed = hasOrientation(local) ? observeOrientedCycleStep(first, second, local, leg) : observeCompositeCycleStep(first, second, local, leg);
-        return { matched: !!observed, seal_prefix: complete || !observed, reason: observed?.reason ?? 'glyph_or_reserve_prediction_contradicted' };
+        return { resolutionObservation, matched: !!observed, seal_prefix: complete || !observed, reason: observed?.reason ?? 'glyph_or_reserve_prediction_contradicted' };
       }
       if (proposal.cycle && !scored) {
         const { local, step } = proposal.cycle;
         const observed = observeCycleStep(second, first, local, cycleLeg(step, index));
-        return { matched: !!observed, seal_prefix: complete || !observed, reason: observed?.reason ?? 'cycle_or_reserve_prediction_contradicted' };
+        return { resolutionObservation, matched: !!observed, seal_prefix: complete || !observed, reason: observed?.reason ?? 'cycle_or_reserve_prediction_contradicted' };
       }
       const body = fallback ? proposal.adoptedBody : state.body;
       const moved = !scored && proposal.plan && body ? sameLanding(first, second, body, proposal.plan.landing, state.beneath) : null;

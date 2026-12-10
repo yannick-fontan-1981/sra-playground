@@ -1,3 +1,4 @@
+import { framedStepChoice } from './framed-step-clarity.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action, check, compareTerms, count, input, noun, pair, reference, relate, sentences, site, type Clause } from './reasoning-english.ts';
 import type { NativePoint } from '../logos-engine/v6-native-types.ts';
@@ -581,8 +582,7 @@ export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readon
       action('reveal', { subject: noun('landing', { modifier: 'selected' }), object: count('tile', facts.revealEstimate ?? 0, undefined, 'unmapped'), tense: 'may' }));
   } else if (purpose === 'recharge') {
     criterion = 'frames.refill_before_required_contacts';
-    clause = relate('so', action('require', { subject: noun('route', { modifier: 'remaining' }), object: noun('reserve', { modifier: 'additional' }) }),
-      action('restore', { subject: noun('refill', { modifier: 'reachable' }), object: noun('reserve'), tense: 'may', purpose: action('complete', { object: noun('contact', { modifier: 'remaining', plural: true }) }) }));
+    clause = action('restore', { subject: noun('refill', { modifier: 'planned' }), object: noun('reserve'), tense: 'may' });
   } else if (['shape', 'color', 'rotation'].includes(purpose)) {
     const property = purpose === 'rotation' ? 'orientation' : purpose === 'shape' ? 'shape' : 'color';
     const known = facts.known[purpose as 'shape' | 'color' | 'rotation'];
@@ -609,6 +609,8 @@ export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readon
       : relate('so', action('differ', { subject: noun('surface', { modifier: 'selected' }), destination: { preposition: 'from', term: noun('floor', { modifier: 'observed' }) } }),
         check(action('change', { subject: noun('contact'), object: noun('motif'), tense: 'may' })));
   }
+  const step = framedStepChoice(facts);
+  if (step?.why) return choiceRationale(criterion, step.why, { ...facts }, evidence, { expected: step.expected });
   if (facts.reserve !== undefined && facts.distance !== undefined) {
     const needed = Math.max(0, (facts.budget?.nextSteps ?? facts.distance) - facts.index), available = Math.max(0, facts.reserve - facts.index);
     clause = relate('and', clause, needed <= available
@@ -616,7 +618,7 @@ export function framedChoiceRationale(facts: FramedChoiceFacts, evidence: readon
       : relate('so', compareTerms(count('move', needed, undefined, 'required'), 'exceeds', count('move', available, undefined, 'available')),
         action('require', { subject: noun('route', { modifier: 'complete' }), object: noun('refill') })));
   }
-  return choiceRationale(criterion, clause, { ...facts }, evidence);
+  return choiceRationale(criterion, clause, { ...facts }, evidence, { expected: step?.expected });
 }
 
 export { replayChoiceRationale, type ReplayChoiceFacts } from './choice-replay-rationale.ts';

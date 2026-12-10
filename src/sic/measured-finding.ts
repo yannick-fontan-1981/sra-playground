@@ -1,3 +1,6 @@
+import { slideFinding } from './slide-projection-clarity.ts';
+import { framedStepFinding } from './framed-step-clarity.ts';
+import { pushAccessFinding } from './push-access-clarity.ts';
 import { linkedCueFinding } from './linked-cue-return.ts';
 import { extensionFinding } from './extension-return.ts';
 import { portPairingFinding } from './port-pairing-return.ts';
@@ -103,6 +106,9 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
       : check.family === 'sic_follow_visible_rail_transfers' ? boards && railFinding(receipt,choice,won,boards)
       : check.family === 'sic_framed_reception' || check.family === 'sic_follow_observed_framed_transfer'
         ? boards && framedFinding(receipt,choice,won,boards)
+      : check.family === 'sic_cavity_access' ? !won && boards && slideFinding(receipt, choice, boards)
+      : check.family === 'sic_framed_contact' || check.family === 'sic_verify_coupled_route' ? !won && boards && framedStepFinding(receipt, choice, boards)
+      : check.family === 'sic_public_input_exploration' && choice.criterion.startsWith('push.') ? !won && pushAccessFinding(receipt,choice)
       : check.family === 'sic_transport_contact' || check.family === 'sic_learn_transport_access' ? !won && transportOccupationFinding(receipt,choice)
       : check.family === 'sic_verify_oriented_delivery' ? !won && deliveryWalkFinding(receipt,choice)
       : check.family === 'sic_paired_passage' ? boards && passageFinding(receipt,choice,won,boards)

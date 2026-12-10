@@ -1,0 +1,235 @@
+import type { NativeBox, NativePoint, NativeRows } from '../logos-engine/v6-native-types.ts';
+import { measureCoupledPairs } from '../logos-engine/v6-coupled-pair-observation.ts';
+import type { FramedChoiceFacts } from './choice-route-rationales.ts';
+import type { CapturedChoiceRationale } from './choice-rationale.ts';
+import type { DirectionalReturn } from './directional-return.ts';
+import type { CycleGauge } from './inset-cycle-route.ts';
+import type { FramedReserve, ManagedRouteBudget } from './managed-framed-access.ts';
+import { action, check, count, input, noun, pair, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
+
+type Step = {
+  step?: NativePoint; to?: NativePoint; landing?: NativePoint; walk?: {step: NativePoint}[];
+  target?: NativePoint; effect?: string | null; units?: number; wait?: boolean;
+  refills?: NativePoint[]; budget?: ManagedRouteBudget;
+};
+type Display = { point: NativePoint; side: number; scale: number };
+type Layout = {
+  pitch: number; body?: number[]; actor?: number[]; gauge?: CycleGauge; reserve?: FramedReserve;
+  display?: Display; symbol?: Display;
+};
+type Model = {
+  at?: NativePoint; layout?: Layout;
+  carry?: { memory: Layout; display: { box: NativeBox }; oriented?: { dots: number[] } };
+  inset?: { body: NativeBox; target: NativeBox }; pair?: { sites: NativeBox[] };
+};
+
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+const xy = (at: readonly number[]) => site(at[0]! + 1, at[1]! + 1, 'pixel');
+const moves = (n: number) => count('move', n);
+const reserve = noun('reserve');
+const piece = noun('piece');
+const motif = noun('motif', { modifier: 'displayed' });
+const route = noun('route', { modifier: 'planned' });
+const to = (term: Term) => ({ preposition: 'to' as const, term });
+const inMoves = (n: number) => ({ preposition: 'in' as const, term: moves(n) });
+const positional = (at: NativePoint) => check(action('reach', { subject: piece, object: xy(at) }));
+const control = (f: FramedChoiceFacts) => input(Number(f.input.slice(6)));
+
+function leg(f: FramedChoiceFacts) {
+  const step = f.step as Step | null, model = f.model as Model;
+  if (!step) return;
+  const from = f.index ? step.walk?.[f.index - 1]?.step : model.at;
+  const at = f.kind === 'cycle' ? step.walk?.[f.index]?.step ?? step.step : step.to ?? step.landing;
+  const target = f.kind === 'fog' ? step.target : f.kind === 'cycle' ? f.target as NativePoint : (f.route as Step)?.target;
+  if (!at || !target) return;
+  const contact = same(at, target);
+  const effect = f.kind === 'fog' ? step.effect : contact ? f.purpose.replace(/^test_/, '') : null;
+  return { at, target, from, effect: effect === 'recharge' ? 'charge' : effect, step, model };
+}
+
+/** Index is relative to the start of this walk. A later arrival forecast
+ * never supplies the reserve for the current landing. */
+export function framedStepChoice(f: FramedChoiceFacts) {
+  if (f.purpose === 'control') {
+    const { inset, pair: shapes } = f.model as Model;
+    const sites = inset ? [inset.body, inset.target] : shapes?.sites;
+    if (!sites || sites.length !== 2) return;
+    const a = noun('pattern', { location: xy(sites[0]!) }), b = noun('pattern', { location: xy(sites[1]!) });
+    return { why: sentences(action('remain', { subject: noun('control', { of: piece }), state: 'unclear' }),
+      action('test', { object: control(f), purpose: action('identify', { object: noun('piece', { modifier: 'moving' }) }) })),
+      expected: sentences(action('compare', { object: pair(a,b) }), check(action('move', { subject: a })),
+        check(action('move', { subject: b }))) };
+  }
+  const l = leg(f);
+  if (!l || f.band || f.tracking || l.step.wait) return;
+  const { at, target, step, effect } = l;
+  const arrival = positional(at);
+  if (f.kind === 'initial') return { expected: sentences(arrival, same(at,target)
+    ? check(action('change', { subject: noun('contact'), object: pair(motif, noun('access')) }))
+    : check(action('remain', { subject: route, state: 'open' }))) };
+  const why: Clause[] = [], tests: Clause[] = [arrival];
+  const purpose = f.purpose.replace(/^test_/, '');
+  const distance = (f.distance ?? 0) - f.index;
+  const available = (f.reserve ?? 0) - f.index;
+  if (distance < 1 || available < 0 || f.reserve === undefined) return;
+  const budget = step.budget ?? f.budget as ManagedRouteBudget | undefined;
+  const next = (budget?.nextSteps ?? f.distance!) - f.index;
+  if (next < 1 || next > distance) return;
+  const goal = purpose === 'exit' ? noun('exit', { location: xy(target) })
+    : purpose === 'recharge' ? noun('refill', { location: xy(target) })
+    : noun('contact', { modifier: 'projected', location: xy(target) });
+  const property = purpose === 'rotation' ? 'orientation' : purpose === 'shape' ? 'shape' : purpose === 'color' ? 'color' : null;
+  if (effect === 'charge' && purpose !== 'recharge') why.push(action('reach', { subject: piece, object: noun('refill', { location: xy(at) }),
+    tense: 'can', purpose: action('restore', { object: reserve }) }));
+  if (property) {
+    const role = noun(property, { of: motif });
+    why.push(action('change', { subject: role, tense: 'must', purpose: action('match', { object: noun('exit') }) }));
+    if (f.rotationContacts) why.push(relate('if',
+      action('align', { subject: count('contact', f.rotationContacts), object: motif, tense: 'would' }),
+      action('repeat', { subject: noun('station'), object: noun('turn', { modifier: 'observed' }) })));
+  } else if (purpose === 'exit') why.push(action('match', { subject: motif, object: noun('exit') }));
+  if (purpose === 'recharge' || property || purpose === 'exit') {
+    why.push(action('reach', { subject: route, object: goal, destination: inMoves(next) }));
+    if (next !== distance) why.push(action('reach', { subject: route, object: budget?.endAt
+      ? noun(budget.end === 'exit' ? 'exit' : 'station', { location: xy(budget.endAt) }) : noun('destination', { modifier: 'final' }),
+      destination: inMoves(distance) }));
+    why.push(action('cover', { subject: reserve, object: moves(available) }));
+    for (const refill of budget?.refills ?? []) {
+      if (refill.steps <= f.index || !refill.at) continue;
+      const stop = noun('refill', { location: xy(refill.at) });
+      if (refill.steps !== budget?.nextSteps || !same(refill.at, target))
+        why.push(action('reach', { subject: route, object: stop, destination: inMoves(refill.steps - f.index) }));
+      why.push(action('increase', { subject: reserve, origin: moves(refill.before), destination: to(moves(refill.after)),
+        location: same(refill.at, target) ? noun('contact') : stop, tense: 'should' }));
+    }
+    for (const point of step.refills ?? []) if (!same(point, at))
+      why.push(action('include', { subject: route, object: noun('refill', { location: xy(point) }) }));
+    if (distance > available) why.push(action('need', { subject: route, object: count('move', distance - available, undefined, 'additional') }));
+    if (f.kind === 'fog' && step.units !== undefined) why.push(action('predict', { subject: noun('plan'),
+      object: count('move',step.units,undefined,'remaining'), destination: { preposition: 'on', term: noun('arrival', { location: xy(target) }) } }));
+  }
+  if (effect === 'charge') {
+    tests.push(check(action('increase', { subject: reserve })), check(action('stay', { subject: motif, state: 'unchanged' })));
+    if (f.kind === 'fog') tests.push(check(action('disappear', { subject: noun('refill', { location: xy(at) }) })));
+  } else if (effect === 'rotation' || effect === 'color' || effect === 'shape') {
+    tests.push(check(effect === 'rotation' ? action('rotate', { subject: motif })
+      : action('change', { subject: noun(effect, { of: motif }) })));
+    const retained = effect === 'rotation' ? pair(noun('shape'), noun('color')) : noun(effect === 'color' ? 'shape' : 'color');
+    tests.push(check(action('remain', { subject: retained, state: 'unchanged' })));
+  } else if (effect === 'exit') tests.push(check(action('complete', { subject: noun('contact'), object: noun('level') })));
+  else if (!effect) {
+    tests.push(check(action('remain', { subject: motif, state: 'unchanged' })), action('compare', { object: reserve,
+      destination: { preposition: 'with', term: moves(Math.max(0, available - 1)) } }));
+    if (f.kind === 'fog') tests.push(action('compare', { object: noun('map'), destination: { preposition: 'with', term: noun('view', { modifier: 'new' }) } }));
+  }
+  return { why: why.length && (purpose === 'recharge' || property || purpose === 'exit') ? sentences(...why) : undefined,
+    expected: sentences(...tests) };
+}
+
+function patch(rows: NativeRows, at: NativePoint, side: number) {
+  const [x,y] = at;
+  if (![x,y,side].every(Number.isSafeInteger) || x < 0 || y < 0 || side < 1 || side > rows.length) return;
+  const data = rows.slice(y,y+side).flatMap(row => row.slice(x,x+side));
+  return data.length === side ** 2 ? data : undefined;
+}
+const position = ([y,x]: readonly number[]): NativePoint => [x!,y!];
+const stayed = (subject: Term) => action('stay', { subject, manner: 'in place', tense: 'past' });
+const moved = (subject: Term, from: NativePoint, at: NativePoint) => action('move',
+  { subject, origin: xy(from), destination: to(xy(at)), tense: 'past' });
+
+/** Require a single correspondence of the complete changed square. Do
+ * not assign motion to an unchanged member of a same-colour pair. */
+export function pairProbeFinding(previous: unknown, before: NativeRows, after: NativeRows): Clause | undefined {
+  const initial = measureCoupledPairs(before).find(p => same(p.boxes, previous));
+  if (!initial) return;
+  const { boxes, size, value } = initial;
+  const a = position(boxes[0]!), b = position(boxes[1]!);
+  const fixed = (at: NativePoint) => patch(after, at, size)?.every(c => c === value);
+  const at = (point: NativePoint) => noun('piece', {location: xy(point)});
+  const stationary = [a,b].filter(fixed);
+  if (stationary.length === 1) {
+    const returned = measureCoupledPairs(after).find(p => p.size === size && p.value === value);
+    if (!returned || !returned.boxes.some(box => same(position(box), stationary[0]))) return;
+    const target = returned.boxes.map(position).find(point => !same(point,stationary[0]));
+    const from = fixed(a) ? b : a;
+    if (!target || same(target,from) || (from[0] !== target[0] && from[1] !== target[1])) return;
+    if (patch(before,target,size)?.some(c => c === value) || patch(after,from,size)?.some(c => c === value)) return;
+    return sentences(stayed(at(stationary[0]!)), moved(noun('piece', {modifier:'other'}),from,target));
+  }
+  if (stationary.length !== 2) return;
+  const copies = new Map<string,number>();
+  const candidates: { from: NativePoint; target: NativePoint }[] = [];
+  const changed: { point: NativePoint; old: number[]; now: number[] }[] = [];
+  for (let y = a[1] % size; y <= before.length - size; y += size)
+    for (let x = a[0] % size; x <= before[0]!.length - size; x += size) {
+      const point: NativePoint = [x,y];
+      const old = patch(before,point,size), now = patch(after,point,size);
+      if (now) copies.set(now.join(','), (copies.get(now.join(',')) ?? 0) + 1);
+      if (old && now && !same(old,now)) changed.push({point,old,now});
+    }
+  for (const src of changed) for (const dst of changed) {
+    if (src === dst || !same(src.old,dst.now) || copies.get(src.old.join(',')) !== 1) continue;
+    // A revealed floor can match the old destination in reverse. Only
+    // attribute the pattern whose departure uncovered a uniform tile.
+    if (new Set(src.now).size !== 1 || src.old.includes(src.now[0]!)) continue;
+    const [x,y] = src.point, [u,v] = dst.point;
+    if (Math.abs(u-x) + Math.abs(v-y) !== size) continue;
+    candidates.push({from:src.point,target:dst.point});
+  }
+  if (candidates.length !== 1) return;
+  return sentences(stayed(pair(at(a),at(b))), moved(noun('pattern', { article:'a',modifier:'different' }),
+    candidates[0]!.from,candidates[0]!.target));
+}
+
+function gauge(rows: NativeRows, layout: Layout, oriented?: number[]) {
+  const band = layout.reserve, dial = layout.gauge;
+  const active = dial?.active ?? band?.active, spent = dial?.depleted ?? band?.depleted;
+  const cost = dial?.perMove ?? band?.cost, y = dial?.line ?? band?.row;
+  if (!cost || cost <= 0 || active === undefined || spent === undefined || active === spent || y === undefined) return;
+  const row = rows[y];
+  if (!row) return;
+  const dots = dial?.dots ?? oriented;
+  const pixels = dots ? dots.map(x => row[x]) : band && row.slice(band.left,band.right);
+  if (!pixels?.length || pixels.some(p => p !== active && p !== spent)) return;
+  return Math.floor(pixels.filter(p => p === active).length / cost);
+}
+
+export function framedStepFinding(receipt: DirectionalReturn, choice: CapturedChoiceRationale,
+  { before,after }: {before: NativeRows; after: NativeRows}): Clause | undefined {
+  const check = receipt.nativeCheck, proof = check?.observationFacts;
+  if (!check || proof?.schema !== 'sic.framed-step.v1' || proof.beforeRef !== choice.capturedAt.observationRef
+    || proof.afterRef !== check.observationRef || proof.input !== 'ACTION' + receipt.command
+    || proof.input !== choice.facts.input || proof.family !== check.family || check.matched === false) return;
+  if (check.family === 'sic_verify_coupled_route') return choice.facts.kind === 'probe'
+    && choice.criterion === 'coupled_clarity.measure_direction' ? pairProbeFinding(choice.facts.previous,before,after) : undefined;
+  if (check.family !== 'sic_framed_contact' || !choice.criterion.startsWith('frames.') || check.matched !== true) return;
+  const f = choice.facts as unknown as FramedChoiceFacts;
+  if (f.kind !== 'cycle' && f.kind !== 'fog') return;
+  const l = leg(f);
+  if (!l?.from || same(l.from,l.at) || f.band || f.tracking) return;
+  const {from,at,model} = l;
+  const layout = model.carry?.memory ?? model.layout, body = layout?.actor ?? layout?.body;
+  if (!layout || !body || !same(patch(before,from,layout.pitch),body) || !same(patch(after,at,layout.pitch),body)
+    || same(patch(before,at,layout.pitch),body) || same(patch(after,from,layout.pitch),body)) return;
+  const display = layout.display ?? layout.symbol, box = model.carry?.display.box;
+  const origin = display?.point ?? (box && [box[0],box[1]] as NativePoint);
+  const side = display ? display.side * display.scale : box ? box[2] - box[0] + 1 : 0;
+  if (!origin || box && side !== box[3] - box[1] + 1) return;
+  const first = patch(before,origin,side), last = patch(after,origin,side);
+  if (!first || !last) return;
+  const dots = model.carry?.oriented?.dots;
+  const start = gauge(before,layout,dots), end = gauge(after,layout,dots);
+  if (start === undefined || end === undefined || f.reserve === undefined || start !== f.reserve - f.index) return;
+  const findings: Clause[] = [moved(piece,from,at)];
+  if (same(first,last)) findings.push(action('remain', {subject:motif, state:'unchanged', tense:'past'}));
+  else if (check.reason === 'fog_rotation_contact_measured' || check.reason === 'rotation_preserved_shape_and_color') {
+    findings.push(action('rotate', {subject:motif, tense:'past'}),
+      action('stay',{subject:pair(noun('shape'),noun('color')), state:'unchanged',tense:'past'}));
+  } else if (check.reason === 'shape_preserved_color_and_orientation' || check.reason === 'color_preserved_shape_and_orientation') {
+    const color = check.reason === 'color_preserved_shape_and_orientation';
+    findings.push(action('change',{subject:noun(color ? 'color' : 'shape',{of:motif}),tense:'past'}),
+      action('stay',{subject:pair(noun(color ? 'shape' : 'color'),noun('orientation')),state:'unchanged',tense:'past'}));
+  } else findings.push(action('change',{subject:motif,tense:'past'}));
+  findings.push(action('change',{subject:reserve,origin:moves(start),destination:to(moves(end)),tense:'past'}));
+  return sentences(...findings);
+}

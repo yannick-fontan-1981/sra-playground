@@ -1,3 +1,4 @@
+import { explainSlide, measureSlide } from './slide-projection-clarity.ts';
 import { cavityAccessChoice, jointSlideChoice } from './choice-motion-rationales.ts';
 import { inputChoiceRationale } from './choice-input-rationale.ts';
 import { measureOpenCavityStopGeometry, rectangularOpenComplements } from '../logos-engine/v6-cavity-measurements.ts';
@@ -489,14 +490,14 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
         return { status: 'proposed', kind: cavityAccessId, actions,
           steps: [{ action: jointAction, expected_after: jointStep.next,
             resolutionExplanation: { ...explainJointSlide(shared, jointStep, observedSeam, local.rejectedSlotContactRef),
-              choice: jointSlideChoice({ goal: jointStep.goal, multiple, vacates: !!jointStep.temporarilyVacatesSeat,
+              choice: explainSlide(jointSlideChoice({ goal: jointStep.goal, multiple, vacates: !!jointStep.temporarilyVacatesSeat,
                 crossesSeam: !!jointStep.crossedSeam, seamEvidence: observedSeam ?? null,
                 ...projectedSlideChange(shared, jointStep), distance: jointStep.distance,
                 beforeOccupied: occupiedSlideOpenings(shared.world, shared.board).length,
                 afterOccupied: occupiedSlideOpenings(jointStep.next, shared.board).length,
                 obstacleCount: shared.world.patrols.length, rejectedContact: local.rejectedSlotContactRef ?? null,
                 nextPlacement: jointStep.nextPlacement ?? null, before: shared.world, projected: jointStep.next,
-                model: { board: shared.board, rules: shared.rules, inputs: shared.inputs } }, proof) } }], joint: { local: shared, step: jointStep },
+                model: { board: shared.board, rules: shared.rules, inputs: shared.inputs } }, proof), shared, jointStep, rows) } }], joint: { local: shared, step: jointStep },
           key: observation.frame_hash + ':' + jointAction.action_ref, needId: need.id,
           binding: { observation_ref: ref, level_epoch: observation.level_epoch },
           sicSituationCard: { strategy, need: multiple ? 'Bring both pieces to their compatible seats on the same return' : 'Bring the piece to its matching slot',
@@ -674,14 +675,15 @@ export function createSicCavityAccess(): NativeFamily<Proposal> {
       const admitted = index === 0 && proposal.binding?.observation_ref === observation.observation_ref;
       return { admitted, reason: admitted ? 'current_cavity_scope_bound' : 'cavity_scope_changed' };
     },
-    after(proposal, _index, before, after, _first, second) {
+    after(proposal, _index, before, after, first, second, frames) {
       const scored = after.levels_completed > before.levels_completed;
       if (proposal.joint) {
         const { local, step } = proposal.joint;
         const matched = scored || before.level_epoch === after.level_epoch && !!observeJointSlide(second, local, step, after);
         return { matched, seal_prefix: true, reason: scored ? 'official_boundary'
           : matched ? 'slide_projection_confirmed' : 'slide_projection_refuted',
-          ...(!scored ? { observed: matched ? observedJointStop(local, step)
+          ...(!scored ? { resolutionObservation: measureSlide(local, step, before.observation_ref, after.observation_ref, first, second, frames),
+            observed: matched ? observedJointStop(local, step)
             : 'The return differs from the predicted resting positions or obstacle phase. SIC ended this route to reassess the board.' } : {}),
           ...(scored ? { sic_need: { id: proposal.needId, status: 'satisfied' } } : {}) };
       }
