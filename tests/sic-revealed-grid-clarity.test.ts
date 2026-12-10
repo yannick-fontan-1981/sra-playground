@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
-import { revealedGridChoiceRationale, type RevealedGridChoiceFacts } from '../src/sic/choice-revealed-grid-rationale.ts';
+import { revealedGridChoiceRationale, type RevealedGridChoiceFacts, type GridObstacleGate } from '../src/sic/choice-revealed-grid-rationale.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
 const ref = 'grid-clarity:epoch:6:revision:163:frame:abcdef63';
 const earlier = 'grid-clarity:epoch:6:revision:162:frame:abcdef62';
@@ -12,7 +12,7 @@ function base(): RevealedGridChoiceFacts {
     currentSafe: true, waits: 0, riskCells: 3, patrolCells: 0, failedEntrances: 0,
     targetKnown: true, entryKnown: true, stepIndex: 0,
     remainingRoute: [{ target: [1, 4], known: true, cost: 1 }, { target: [2, 4], known: false, cost: 4 }], remainingUnknown: 1,
-    reserveSites: [[55, 1]], markerDirection: null, holdingWall: null, obstacles: [[5, 3]], nextHazards: [[6, 3]],
+    readingRef: ref, patrols: [], reserveSites: [[55, 1]], markerDirection: null, holdingWall: null, obstacles: [[5, 3]], nextHazards: [[6, 3]],
     destinationClosed: false, pulseContext: null, remainingHold: null };
 }
 function render(f: RevealedGridChoiceFacts) {
@@ -40,7 +40,8 @@ test('known immediate entry remains distinct from uncertainty farther along the 
   const { why, check } = render(base());
   assert.match(why, /cell at row 5, column 2 is a measured opening/);
   assert.match(why, /remaining route contains 1 unverified cell/);
-  assert.match(why, /This move reduces the distance of the marked exit/);
+  assert.match(why, /Up brings the controlled piece toward the marked exit/);
+  assert.match(check, /following cells of the route remain open/);
   assert.match(check, /piece reaches the cell at row 5, column 2/);
   assert.doesNotMatch(check, /game completes/);
 });
@@ -60,7 +61,7 @@ test('a pulse names the unknown entrance and reserve without promising a reveal 
 
 test('a closed passage changes the reason and check from a map scan to an opening experiment', () => {
   const { why, check } = render({ ...base(), branch: 'pulse_closed_passage', command: 'ACTION5', kind: 'pulse', blocked: true, uncertain: true });
-  assert.match(why, /closed passage at row 5, column 2 blocks the approach/);
+  assert.match(why, /closed passage at row 5, column 2 blocks the next crossing/);
   assert.match(why, /Space can open the closed passage/);
   assert.match(check, /Check whether Space opens the passage/);
   assert.doesNotMatch(check, /reveals/);
@@ -73,7 +74,7 @@ test('a wait into a measured wall preserves the reserve, while an exhausted Spac
   const { why, check } = render(waiting);
   assert.match(why, /direction of Up points toward the known wall at row 5, column 2/);
   assert.match(why, /Up should preserve/);
-  assert.match(why, /period of 4 turns/);
+  assert.match(why, /retained timing uses 4 turns between the movements of the obstacle/);
   assert.match(why, /planned pause requires 3 remaining commands/);
   assert.match(check, /piece remains at row 6, column 2/);
   assert.match(check, /reserve.*has 1 pulse/);
@@ -88,7 +89,7 @@ test('an unknown marker landing keeps both staying and redirection open; a measu
   const unknown = render(marker);
   assert.match(unknown.why, /mark at row 5, column 2 points in the rightward direction/);
   assert.match(unknown.why, /Up tests the landing/);
-  assert.match(unknown.check, /piece remains at row 5, column 2/);
+  assert.match(unknown.check, /piece remains at row 5, column 2 or the controlled piece continues/);
   assert.match(unknown.check, /piece continues in the indicated direction/);
   const known = render({ ...marker, uncertain: false, knownLanding: [3, 4], target: [3, 4] });
   assert.match(known.why, /delivered the controlled piece to row 5, column 4/);
@@ -96,15 +97,18 @@ test('an unknown marker landing keeps both staying and redirection open; a measu
   assert.doesNotMatch(known.check, /remains at row 5, column 2/);
 });
 
-test('a continued detour attributes the avoided threat to its initial move and keeps the current landing concrete', () => {
+test('a continued detour attributes observed occupancy to its initial move, not a new forecast or current safety', () => {
   const { why, check } = render({ ...base(), branch: 'continue_guarded_route', stepIndex: 1,
     from: [10, 4], target: [10, 3], entry: [10, 3], destination: [14, 1], exit: [14, 1],
-    currentSafe: false, avoided: { target: [11, 3], blocked: false, threatened: true } });
-  assert.match(why, /projected obstacle threatened the earlier landing at row 4, column 12/);
-  assert.match(why, /initial move of the selected route avoids the projected hazard/);
+    currentSafe: false, obstacles: [[11, 3]], nextHazards: [[11, 4]],
+    avoided: { target: [11, 3], blocked: false, threatened: true },
+    avoidedGate: { mode: 'timed', capturedRef: ref, checked: [[11, 3]], occupied: [[11, 3]], patrol: [], projected: [],
+      approaching: false, neighborRequired: true, motions: [] } });
+  assert.match(why, /observed obstacle occupied the earlier crossing at row 4, column 12/);
+  assert.match(why, /initial move of the selected route avoids the earlier landing/);
   assert.match(why, /cell at row 4, column 11 is a measured opening/);
   assert.match(check, /piece reaches the cell at row 4, column 11/);
-  assert.doesNotMatch(why, /current position.*safe/);
+  assert.doesNotMatch(why, /projected obstacle|current position.*safe/);
 });
 
 test('an unverified approach to a closed destination explains retaining an available pulse', () => {
@@ -123,4 +127,84 @@ test('missing source support cannot turn an unknown cell into a measured opening
   const f = base(); const { raw, why } = render(f);
   (f.from as number[])[0] = 8;
   assert.deepEqual(raw.facts.from, [1, 5]); assert.equal(renderSentence(raw.clause), why);
+});
+
+test('same obstacle position produces approaching or departed reasoning only from the retained earlier movement', () => {
+  const gate: GridObstacleGate = { mode: 'classic', capturedRef: ref, checked: [[4, 2]], occupied: [], patrol: [], projected: [],
+    approaching: true, neighborRequired: true, motions: [{ from: [4, 4], at: [4, 3], beforeRef: earlier, afterRef: ref }] };
+  const f: RevealedGridChoiceFacts = { ...base(), kind: 'wait', branch: 'wait_approaching_obstacle', command: 'ACTION5',
+    from: [3, 2], target: [4, 2], entry: [4, 2], charges: 0, obstacles: [[4, 3]], nextHazards: [], obstacleGate: gate };
+  const approaching = render(f);
+  assert.match(approaching.why, /tracked obstacle moved from row 5, column 5 to row 4, column 5/);
+  assert.match(approaching.why, /retained motion projects the obstacle onto the next crossing at row 3, column 5/);
+  const departed = render({ ...f, kind: 'move', command: 'ACTION4', branch: 'weighted_route', waits: 3,
+    obstacleGate: { ...gate, approaching: false, motions: [{ ...gate.motions[0]!, from: [4, 2] }] } });
+  assert.match(departed.why, /tracked obstacle moved from row 3, column 5 to row 4, column 5/);
+  assert.match(departed.why, /retained motion does not project the obstacle onto the next crossing/);
+  assert.match(departed.why, /No observed obstacle occupies the next crossing/);
+  assert.ok(departed.raw.evidence.includes(earlier));
+  assert.equal(revealedGridChoiceRationale({ ...f, obstacleGate: { ...gate, approaching: false } }, evidence), undefined);
+  assert.equal(revealedGridChoiceRationale({ ...f, obstacleGate: { ...gate,
+    motions: [{ ...gate.motions[0]!, beforeRef: 'uncaptured-motion' }] } }, evidence), undefined);
+});
+
+test('current obstacle, current patrol and forecast occupancy remain different reasons even under the same branch', () => {
+  const gate: GridObstacleGate = { mode: 'timed', capturedRef: ref, checked: [[5, 6]], occupied: [[5, 6]], patrol: [], projected: [],
+    approaching: false, neighborRequired: true, motions: [] };
+  const f: RevealedGridChoiceFacts = { ...base(), kind: 'wait', command: 'ACTION5', branch: 'wait_predicted_hazard',
+    from: [5, 7], target: [5, 6], entry: [5, 6], obstacles: [[5, 6]], nextHazards: [], obstacleGate: gate };
+  const occupied = render(f);
+  assert.match(occupied.why, /observed obstacle occupies the next crossing at row 7, column 6/);
+  assert.doesNotMatch(occupied.why, /projected obstacle threatens/);
+  const patrol = render({ ...f, obstacles: [], patrols: [[5, 6]], obstacleGate: { ...gate, occupied: [], patrol: [[5, 6]] } });
+  assert.match(patrol.why, /observed patrol occupies the next crossing/);
+  assert.doesNotMatch(patrol.why, /projected obstacle threatens/);
+  const projected = render({ ...f, obstacles: [], nextHazards: [[5, 6]],
+    obstacleGate: { ...gate, occupied: [], projected: [[5, 6]] } });
+  assert.match(projected.why, /projected obstacle threatens the next crossing/);
+  assert.doesNotMatch(projected.why, /observed obstacle occupies/);
+  assert.equal(revealedGridChoiceRationale({ ...f, obstacleGate: { ...gate, occupied: [], projected: [[5, 6]] } }, evidence), undefined);
+});
+
+test('an immediate refused entry changes the next route only with its actual return, origin and model exclusion', () => {
+  const rejected = { from: [5, 1] as const, target: [4, 1] as const, command: 'ACTION3',
+    beforeRef: earlier, afterRef: ref, mapValue: 'wall' as const };
+  const f: RevealedGridChoiceFacts = { ...base(), from: [5, 1], target: [5, 2], entry: [5, 2], entryRejection: rejected };
+  const { why, raw } = render(f);
+  assert.match(why, /controlled piece did not enter the cell at row 2, column 5 with Left/);
+  assert.match(why, /recorded map excludes the entry at row 2, column 5 from the selected route/);
+  assert.doesNotMatch(why, /permanent|impassable|is a wall/);
+  assert.ok(raw.evidence.includes(earlier));
+  for (const entryRejection of [{ ...rejected, afterRef: earlier }, { ...rejected, beforeRef: 'not-captured' },
+    { ...rejected, from: [3, 1] as const }, { ...rejected, target: f.entry }]) {
+    assert.equal(revealedGridChoiceRationale({ ...f, entryRejection }, evidence), undefined);
+  }
+  assert.equal(revealedGridChoiceRationale({ ...f, stepIndex: 1 }, evidence), undefined);
+});
+
+test('a map pulse prepares the next retained entry, not its current-position sentinel', () => {
+  const { why, raw } = render({ ...base(), branch: 'reveal_unmapped_route', kind: 'pulse', command: 'ACTION5',
+    from: [8, 7], target: [8, 7], entry: [8, 7], charges: 2, uncertain: true,
+    remainingRoute: [{ target: [9, 7], known: false }, { target: [9, 6], known: true }], remainingUnknown: 1,
+    pulseContext: { crossed: 1, nearbyScans: 0, unknownNextFive: 1, atRecordedRisk: false, currentThreatened: false } });
+  assert.match(why, /next cells of the route include 1 unverified cell/);
+  assert.match(why, /nearby layout of the piece at row 8, column 9/);
+  assert.match(why, /to prepare the entry of the cell at row 8, column 10/);
+  assert.doesNotMatch(why, /prepare the entry of the cell at row 8, column 9/);
+  assert.deepEqual(raw.facts.target, [8, 7], 'the narrative never rewrites the chosen pulse target');
+});
+
+test('a Space wait with a positive reserve must not claim pulse preservation', () => {
+  const { why, check } = render({ ...base(), kind: 'wait', branch: 'wait_approaching_obstacle', command: 'ACTION5', charges: 2 });
+  assert.match(why, /reserve.*has 2 pulses/);
+  assert.match(check, /Count the remaining pulses/);
+  assert.doesNotMatch(why, /preserve/);
+});
+
+test('a later held command does not reassert the initial obstacle position as current', () => {
+  const { why } = render({ ...base(), kind: 'wait', branch: 'hold_observed_period', stepIndex: 1,
+    holdingWall: [1, 4], hold: { period: 3, count: 3, proof: earlier }, remainingHold: 2 });
+  assert.match(why, /retained timing uses 3 turns between the movements of the obstacle/);
+  assert.match(why, /planned pause requires 2 remaining commands/);
+  assert.doesNotMatch(why, /threatens|occupies the next crossing|has the period/);
 });

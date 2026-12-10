@@ -66,3 +66,21 @@ test('a displacement after a blocked move does not make the attempted cell passa
   await family.record(before, after, proposal.actions[0]!, first, landing, proposal, 0, [first, contact, landing]);
   assert.equal(state().state.last.memory[1], 'free');
 });
+
+test('a rejected entry retains only its actual before/after evidence and is cleared by the next acquired move', async () => {
+  const family = createSicNavigateRevealedGrid(), proposal = fixture('move');
+  proposal.local.grid.mechanisms!.pads = {};
+  const first = rowsAt(0, true), landed = rowsAt(1, true);
+  const before = await observe(first, 1), refused = await observe(first, 2), after = await observe(landed, 3);
+  await family.record(before, refused, proposal.actions[0]!, first, first, proposal, 0, [first]);
+  const returned = (family.state() as { state: Proposal['local'] }).state;
+  assert.equal(returned.last.memory[1], 'wall');
+  assert.deepEqual(returned.entryRejection, { from: 0, target: 1, command: 'ACTION4',
+    beforeRef: before.observation_ref, afterRef: refused.observation_ref });
+  assert.equal(returned.readingRef, refused.observation_ref);
+  const nextProposal: Proposal = { ...proposal, local: returned };
+  await family.record(refused, after, proposal.actions[0]!, first, landed, nextProposal, 0, [first, landed]);
+  const next = (family.state() as { state: Proposal['local'] }).state;
+  assert.equal(next.entryRejection, undefined);
+  assert.equal(next.last.position, 1);
+});

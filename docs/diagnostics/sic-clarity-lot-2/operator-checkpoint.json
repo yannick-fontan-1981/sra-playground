@@ -1,7 +1,7 @@
 {
   "repo": "yannick-fontan-1981/sra-playground",
   "branch": "codex/sic-clarity-lot-2",
-  "head": "3c2eb27fe0d14d11e3a36ac82033c3293d8f9257",
+  "head": "53d7ef9286288f522c180c844cbf6327f64ea053",
   "base": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineF": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "priority": {
@@ -4175,5 +4175,296 @@
       "mode": "100644",
       "type": "blob"
     }
-  ]
+  ],
+  "evidenceExport6": {
+    "source": "53d7ef9286288f522c180c844cbf6327f64ea053",
+    "status": "success",
+    "run": 48494800991,
+    "job": 148974313808,
+    "priorJob": 148974313276,
+    "artifacts": [
+      {
+        "id": 16375958522,
+        "name": "sic-lot2-evidence-series10-53d7ef9286288f522c180c844cbf6327f64ea053-attempt-1",
+        "size_in_bytes": 308338,
+        "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16375958522",
+        "archive_download_url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16375958522/zip",
+        "expired": false,
+        "created_at": "2026-12-10T07:22:29Z",
+        "expires_at": "2027-01-09T07:22:27Z",
+        "updated_at": "2026-12-10T07:22:29Z",
+        "digest": "sha256:82a12200427d0121a255ce6a11b2bc980bb472f5dacaebaec41a6b5e15b24f0b",
+        "workflow_run": {
+          "id": 48494800991,
+          "repository_id": 1431480970,
+          "head_repository_id": 1431480970,
+          "head_branch": "codex/sic-clarity-lot-2",
+          "head_sha": "53d7ef9286288f522c180c844cbf6327f64ea053"
+        }
+      },
+      {
+        "id": 16375883323,
+        "name": "sic-lot2-prior-reviews-53d7ef9286288f522c180c844cbf6327f64ea053",
+        "size_in_bytes": 711543,
+        "url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16375883323",
+        "archive_download_url": "https://api.github.com/repos/yannick-fontan-1981/sra-playground/actions/artifacts/16375883323/zip",
+        "expired": false,
+        "created_at": "2026-12-10T07:21:32Z",
+        "expires_at": "2027-01-09T07:21:31Z",
+        "updated_at": "2026-12-10T07:21:32Z",
+        "digest": "sha256:5b3c650ee7c6746208aadbb8eced0f11e08d0cf82a621bcd2d0dfd68a3d3f881",
+        "workflow_run": {
+          "id": 48494800991,
+          "repository_id": 1431480970,
+          "head_repository_id": 1431480970,
+          "head_branch": "codex/sic-clarity-lot-2",
+          "head_sha": "53d7ef9286288f522c180c844cbf6327f64ea053"
+        }
+      }
+    ]
+  },
+  "snarCorrectionEntries": [
+    {
+      "path": "src/sic/choice-revealed-grid-rationale.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91ba5d12e3cb5612405f83493f4db7fde76b1961"
+    },
+    {
+      "path": "src/sic/navigate-revealed-grid.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ba40830df6a6df65edd12b4d3aa7421eb46cdb4"
+    },
+    {
+      "path": "tests/sic-revealed-grid-clarity.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "025930a5df1e762bc25a4f63f16b9c41c553af2a"
+    },
+    {
+      "path": "tests/sic-navigate-revealed-grid.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e9854824156b138b025eed920a0c2f44a2763ca"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/snar-correction-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d2a191b2a57858e8e36c9bb39d78fe05e6d3b2e0"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/snar-correction-examples.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a42360c7c339189cd9ffa5d74452213950ab19c"
+    }
+  ],
+  "colmFinalEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/colm-delta-c410d7e4-eac52f90.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c7743f28e763d7c845442550d5c449f2f9684dc"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/colm-delta-c410d7e4-eac52f90.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35b965595afca775012897d4effd05cb847a3401"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/colm-eac-A1-18.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b937ecd436fff14128fd0b9505a7542ae7c92b2"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/colm-eac-A20-43.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "689d21aa430e70c06a89245320eeede6df4349f9"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/colm-eac-A73-103.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "921d1f6907d2a0d0156ed7a255334e295ca847b3"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/colm-eac-A42-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07c9ea3d37f564503ba62a571a13b63edf4686fe"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/colm-eac-A103-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81c192cf7cb15a85f54bfc0eb4bcb55dfc017e11"
+    }
+  ],
+  "ss07FinalEntries": [
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-review-level-1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b4dd6a2abb4825efd5e68200ddcfb1e9780d785"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-review-level-2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8797612d587cfc673f3bbcb733782acf990c1948"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-review-level-3.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81450a21bd90a85d7c03e408bda92b0bf8fc3ed3"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-review-level-4.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0dc4e4680abbc2a775884f4df47396825492e280"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-review-level-5.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ed1d6eb3e76261992a57770746046fa6f517a98"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-review-level-6.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba8895453f2aafa2c3c25964a3d29b9e65f741d6"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-review-level-7.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eea60dc48ef40c1a6c833dd53e7b4c031b9ec8cd"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-review-level-8.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b86d3c85c20b3fc693606f68c07d5472bd6ebf02"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-visuals/SS07-A1-7.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2afe8b4e2daf6b919ed9930ac2bd69d16687cb5"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-visuals/SS07-A54-114.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a4f7141d26171b62cd14ddb538ce9a7f3e3e0a6"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-visuals/SS07-A141-215.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85c75faabd530d1b8a778a6df8cd99fd65577163"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-visuals/SS07-A221-328.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95a712a5a24b8c15bf1b82a3a98ff2ef38f94550"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-visuals/SS07-A415-549.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "477dd49597d5fbd488a60378bdb0ad8a4745cb88"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-visuals/SS07-A347-498.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3751d8ad14a70f33564c66a8f492291a427ca5d4"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-visuals/SS07-A5-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1ea19365773767236c88b86707cbf865cc9561d"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-visuals/SS07-A7-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34c4e33b5ab3625fc5e17c55b81bbbf1c69b77cf"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-visuals/SS07-A221-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70603d79e59520e336a1bea0e95895600676dd9b"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-visuals/SS07-A416-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e1106378745c1ec7214158bf738db6e514b15c9"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-visuals/SS07-A417-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "167cda7a697b067ca691c1bfec359403ea589797"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-visuals/SS07-A549-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9d536b439f0e192da11bed5168ed50c3f28061d"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-visuals/SS07-A347-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f212bff163efca942ff3364a3a46c3e8459d82b"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-visuals/SS07-A498-animation-0.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7dc5410018e3141ace867acd0ac14a3f9d8e7b2"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd166428decd65e6d59d5e54beded5c18c684c9c"
+    },
+    {
+      "path": "docs/diagnostics/sic-clarity-lot-2/ss07-actions-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12836f112f86025ea124e40815e083c8bb44779c"
+    }
+  ],
+  "series11": {
+    "status": "requested",
+    "games": [
+      "SNAR"
+    ],
+    "expected": {
+      "levels": 6,
+      "actions": 163
+    },
+    "previousNativeSource": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+    "correctionLocalTests": {
+      "clarity": 15,
+      "choiceBodiesUnchanged": 9,
+      "ciPending": true
+    }
+  }
 }

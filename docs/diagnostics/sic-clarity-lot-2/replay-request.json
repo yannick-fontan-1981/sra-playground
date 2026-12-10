@@ -1,23 +1,18 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "series-10-marker-choice-and-physical-proof",
+  "series": "series-11-revealed-grid-timing-and-refutation",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "RE86"
+    "SNAR"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
-  "revision": 2,
+  "revision": 1,
   "previousRun": {
-    "sourceSha": "d693e56307b373918d39644c2491a4cbe6c23afd",
-    "runId": 48482544000,
-    "conclusion": "native_verified_561_actions_complete_text_and_selected_image_review"
+    "sourceSha": "a7382ae96a4e05159326c5b18dd4a37d1b59ea7c",
+    "runId": 48487009279,
+    "conclusion": "native_verified_163_actions_complete_text_and_selected_image_review"
   },
-  "notes": "Own marker family only: explain acquisition and tie breaks, contact versus projected center, shape changes, out-of-view predictions and actual cyan-green revision; preserve native return witnesses and include distant targets. Full typecheck and 23 marker clarity plus six layer tests, then RE86 L1-L8 with original budgets and F prefixes. Correct local types and use the existing compareTerms grammar export; no shared file change.",
-  "previousAttempt": {
-    "sourceSha": "13df4fea8d86d11c1f330995c41a70b48159f66c",
-    "runId": 48492818047,
-    "status": "typecheck_failed_before_any_game"
-  }
+  "notes": "Own revealed-grid family only. Capture the actually used previous motion and last rejected probe; distinguish observed occupancy from prediction; explain waiting versus crossing and the immediate next segment. Fifteen clarity tests passed locally with exact dependencies. Full typecheck and four family acquisition tests plus lot tests in CI, then SNAR L1-L6 with unchanged original budgets and all F level prefixes. No shared grammar, renderer, registry, main integration or site publication."
 }
