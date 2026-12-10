@@ -162,7 +162,7 @@ const verbs = {
 } as const;
 
 const nounPlurals: Partial<Record<keyof typeof nouns, string>> = {
-  batch: 'batches',
+  batch: 'batches', switch: 'switches',
   reply: 'replies', match: 'matches', hypothesis: 'hypotheses', access: 'accesses', search: 'searches',
   capacity: 'capacities', activity: 'activities', delivery: 'deliveries', swatch: 'swatches',
   mismatch: 'mismatches', launch: 'launches', prefix: 'prefixes', suffix: 'suffixes', branch: 'branches', approach: 'approaches', axis: 'axes', press: 'presses', push: 'pushes',

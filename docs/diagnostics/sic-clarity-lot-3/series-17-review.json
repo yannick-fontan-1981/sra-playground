@@ -1,0 +1,878 @@
+{
+  "schema": "sic.lot3.positions.v1",
+  "source": "ccbfd53b4b0bb89a143d19b712c9a47145eea5d0",
+  "run": 48633893947,
+  "job": 149464876786,
+  "artifact": 16450288775,
+  "sha256": "44a9957cbe921e37bd6e617dfb01b2605aed29451962f09e415fcbc17d48867b",
+  "reference": "series-17-before.json",
+  "status": "Review decisions. Only the combined projection, installed signatures and rendered fields establish admission.",
+  "tests": 40,
+  "stats": [
+    {
+      "code": "SS01",
+      "trace": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044",
+      "actions": 444,
+      "recoveries": {
+        "reset": 1,
+        "undo": 0
+      },
+      "levels": [
+        [
+          36,
+          10858,
+          44,
+          73000
+        ],
+        [
+          32,
+          6616,
+          39,
+          65000
+        ],
+        [
+          42,
+          10581,
+          51,
+          86000
+        ],
+        [
+          79,
+          17394,
+          95,
+          160000
+        ],
+        [
+          61,
+          26790,
+          75,
+          126000
+        ],
+        [
+          116,
+          43514,
+          140,
+          235000
+        ],
+        [
+          37,
+          11617,
+          45,
+          75000
+        ],
+        [
+          41,
+          11890,
+          50,
+          84000
+        ]
+      ],
+      "changed": [
+        5,
+        1,
+        13
+      ],
+      "frames": 600,
+      "verifiedLinks": 39,
+      "levelColumns": [
+        "actions",
+        "scoredMs",
+        "actionCap",
+        "activeMsCap"
+      ],
+      "changedColumns": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "comparison": {
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "referenceTrace": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044",
+        "actualTrace": "fa0a9473ed9bc3257f157ef41ff5e5bd9399cdc5d74807407fca0530c0498044",
+        "checks": {
+          "completed": true,
+          "actions": true,
+          "counts": true,
+          "trajectory": true,
+          "recoveries": true,
+          "budgets": true,
+          "withinBudgets": true,
+          "source": true,
+          "timeline": true
+        }
+      },
+      "startedAt": "2026-12-10T19:58:02.064Z",
+      "finishedAt": "2026-12-10T20:00:37.286Z"
+    },
+    {
+      "code": "SS05",
+      "trace": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7",
+      "actions": 393,
+      "recoveries": {
+        "reset": 0,
+        "undo": 0
+      },
+      "levels": [
+        [
+          36,
+          7708,
+          44,
+          73000
+        ],
+        [
+          65,
+          7052,
+          78,
+          132000
+        ],
+        [
+          51,
+          4961,
+          62,
+          104000
+        ],
+        [
+          87,
+          9495,
+          105,
+          177000
+        ],
+        [
+          31,
+          3334,
+          38,
+          63000
+        ],
+        [
+          26,
+          2563,
+          32,
+          53000
+        ],
+        [
+          59,
+          11020,
+          71,
+          120000
+        ],
+        [
+          38,
+          7246,
+          46,
+          77000
+        ]
+      ],
+      "changed": [
+        2,
+        0,
+        2
+      ],
+      "frames": 1217,
+      "verifiedLinks": 25,
+      "levelColumns": [
+        "actions",
+        "scoredMs",
+        "actionCap",
+        "activeMsCap"
+      ],
+      "changedColumns": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "comparison": {
+        "referenceSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
+        "referenceTrace": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7",
+        "actualTrace": "abc0ae249bc5b543b5b608f8c4fad4c3ec85050825580fd5eae64045ca5c0aa7",
+        "checks": {
+          "completed": true,
+          "actions": true,
+          "counts": true,
+          "trajectory": true,
+          "recoveries": true,
+          "budgets": true,
+          "withinBudgets": true,
+          "source": true,
+          "timeline": true
+        }
+      },
+      "startedAt": "2026-12-10T20:00:37.287Z",
+      "finishedAt": "2026-12-10T20:01:48.701Z"
+    }
+  ],
+  "decisions": [
+    {
+      "game": "SS01",
+      "action": 41,
+      "level": 2,
+      "text": {
+        "Why": "The return of action 40 supported the prediction. Use Down to approach the next contact at pixel (36.5, 16). 1 move remains before the push. This push may move the movable piece from pixel (33.5, 15.5) to pixel (30.5, 15.5). The plan requires the movable piece at pixel (24.5, 15.5) before Space. The projected route may reach pixel (24.5, 31) outside the current region. The search order resolves the tie among 3 routes.",
+        "Check": "Check whether Down brings the center of the controlled piece into the planned cell at pixel (36.5, 16) while the movable piece stays at pixel (33.5, 15.5).",
+        "Observed": "The controlled piece moved from pixel (36.5, 13) to pixel (37, 15.5). The measured center was within the planned cell at pixel (36.5, 16). The movable piece stayed at pixel (33.5, 15.5)."
+      },
+      "signatures": {
+        "Why": "5f46b4257bf2d609331ce2e223f71e5d615b16fe5df75b476bae0e7c661d6b17",
+        "Check": "2397d17e61421ed6b59816e8d0223f714556539e3e7a8b75fd9db95d1bac1451",
+        "Observed": "35169f783fb41d8b20539f7a4e87d1e76d67e24b079f7b2beff6affc9a08ff82"
+      },
+      "status": {},
+      "criteria": "prepared.approach_mechanism_test",
+      "decision": ":epoch:2:revision:41:frame:d1ecc4b1735a2617",
+      "links": [
+        ":epoch:2:revision:41:frame:d1ecc4b1735a2617",
+        ":epoch:2:revision:38:frame:db2a683b59e5eae4",
+        ":epoch:1:revision:14:frame:46a45d5b71d2775a",
+        ":epoch:1:revision:15:frame:0851411e5d51cca8",
+        ":epoch:1:revision:26:frame:d549b91a3f42aa23",
+        ":epoch:1:revision:27:frame:3a983706f16c22e3",
+        ":epoch:1:revision:28:frame:4d8a3595832824f0",
+        ":epoch:1:revision:29:frame:441a1442d99d06ac"
+      ],
+      "returned": ":epoch:2:revision:42:frame:3e9303b395120a97",
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 9730078,
+        "bytes": 406225,
+        "summarySha256": "bf71179dced10cdb5561773639c5b883665f584e3e6afbc737efd294f6b96594",
+        "beforeSha256": "8a52b835a78eed9237b09bd330febe3f538019a06078a238a2709459774cc74c",
+        "afterSha256": "3b9bab85733a07047f4a5a88ec5d4283598a343f29f9ad5c614e22f6e6e7531e",
+        "sourceSha": "ccbfd53b4b0bb89a143d19b712c9a47145eea5d0"
+      },
+      "criterion": "prepared.approach_mechanism_test",
+      "decisionRef": ":epoch:2:revision:41:frame:d1ecc4b1735a2617",
+      "afterRef": ":epoch:2:revision:42:frame:3e9303b395120a97",
+      "legacy": {
+        "Why": "Approach column 36.5, row 16 to test moving the part at column 33.5, row 15.5 to column 30.5, row 15.5. This is the first of 1 remaining approach move before the test. The planned placement prepares an access test at column 24.5, row 31.",
+        "Check": "Check whether the controlled piece reaches the cell centered at column 36.5, row 16 and the part stays in its current cell.",
+        "Observed": "The controlled piece moved from column 36.5, row 13 to column 37, row 15.5. Its measured center is within the planned cell centered at column 36.5, row 16."
+      },
+      "proposed": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "approved": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "sha256": {
+        "Why": "d26b53e99cc25b88e96a36da01e69f5e26ff45585ee06bf560a47390955d1c84",
+        "Check": "4199443e7e0c0ea1a454ebfc52b55ac3bf04ae9a41076999254c68b7bd359c99",
+        "Observed": "002382f5298b43a8e43c2a1b0f4b0cd9ea081bfbf7e0a7cefbe1875a42f860d3"
+      },
+      "notes": {
+        "Why": "La dernière descente place la pièce à droite de l’objet. L’essai vers la gauche et la position requise avant Space restent des projections.",
+        "Check": "Vérifier l’entrée du centre dans la case, ainsi que la position de l’objet à (33.5, 15.5).",
+        "Observed": "Le centre (37, 15.5) est dans la case centrée en (36.5, 16). La garde de marche a interrompu la série. Les silhouettes et le verdict de l’expérience justifient séparément l’essai de poussée A42."
+      }
+    },
+    {
+      "game": "SS01",
+      "action": 56,
+      "level": 2,
+      "text": {
+        "Why": "The return of action 55 supported the prediction. Use Left to approach the next contact at pixel (21.5, 43). 1 move remains before the push. This push may move the movable piece from pixel (21.5, 39.5) to pixel (21.5, 36.5). The plan requires the movable piece at pixel (21.5, 27.5) before Space. The projected route may reach pixel (39.5, 28) outside the current region.",
+        "Check": "Check whether Left brings the center of the controlled piece into the planned cell at pixel (21.5, 43) while the movable piece stays at pixel (21.5, 39.5).",
+        "Observed": "The controlled piece moved from pixel (25.5, 43) to pixel (22.5, 43). The leftward movement covered 3 pixels. The measured center was within the planned cell at pixel (21.5, 43). The movable piece stayed at pixel (21.5, 39.5)."
+      },
+      "signatures": {
+        "Why": "9d5b95e7685b92411dbe8913cde1d239a3b61fd6ecc7cafe9bea4bd685ddef62",
+        "Check": "5fa6cdabf6ed1725dd477cd6fc310937bdb916d852f0f896a8e9504dabe0f50f",
+        "Observed": "ab25829d746a65f8f9c28975ab06ca406a84fda7b2bf1ed6a504aed7c032891d"
+      },
+      "status": {},
+      "criteria": "prepared.approach_mechanism_test",
+      "decision": ":epoch:2:revision:56:frame:90f2992ec61a07fa",
+      "links": [
+        ":epoch:2:revision:56:frame:90f2992ec61a07fa",
+        ":epoch:2:revision:51:frame:7f142231c2e6dde7",
+        ":epoch:2:revision:49:frame:3d0a991a8d6e6bb6",
+        ":epoch:2:revision:50:frame:e124a5454022ff41",
+        ":epoch:2:revision:45:frame:53e6bfc0d59af613",
+        ":epoch:1:revision:14:frame:46a45d5b71d2775a",
+        ":epoch:1:revision:15:frame:0851411e5d51cca8",
+        ":epoch:1:revision:26:frame:d549b91a3f42aa23",
+        ":epoch:1:revision:27:frame:3a983706f16c22e3",
+        ":epoch:2:revision:42:frame:3e9303b395120a97",
+        ":epoch:2:revision:43:frame:34529fcb1b42f6fa",
+        ":epoch:2:revision:44:frame:4e1d08ff612197da"
+      ],
+      "returned": ":epoch:2:revision:57:frame:eea977ea3404c8b9",
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 19891611,
+        "bytes": 963454,
+        "summarySha256": "c899ce86aadeaabb42879342e3f590424cee9f9ff42729dd0514e501b7d9718f",
+        "beforeSha256": "4cd541aeb0bd17efd142aa4d4eb1a32111a14be969b27f6210ec7bae96a8844a",
+        "afterSha256": "215b995f4bce0fba6685043780af8d2b011985d26d43d10bbded7c8e244dc049",
+        "sourceSha": "ccbfd53b4b0bb89a143d19b712c9a47145eea5d0"
+      },
+      "criterion": "prepared.approach_mechanism_test",
+      "decisionRef": ":epoch:2:revision:56:frame:90f2992ec61a07fa",
+      "afterRef": ":epoch:2:revision:57:frame:eea977ea3404c8b9",
+      "legacy": {
+        "Why": "Approach column 21.5, row 43 to test moving the part at column 21.5, row 39.5 to column 21.5, row 36.5. This is the first of 1 remaining approach move before the test. The planned placement prepares an access test at column 39.5, row 28.",
+        "Check": "Check whether the controlled piece reaches the cell centered at column 21.5, row 43 and the part stays in its current cell.",
+        "Observed": "The controlled piece moved 3 pixels left to column 22.5, row 43. Its measured center is within the planned cell centered at column 21.5, row 43."
+      },
+      "proposed": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "approved": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "sha256": {
+        "Why": "b06301ceff78e5b2b391e74b42d41b0006fc9c530c9f020f5f35f94b6f85ae75",
+        "Check": "4077a80c401b1b1ef0fe73e3220591f3ba9a588c6424b40fe5b7260c11802f6b",
+        "Observed": "9679a5cd979559ef77045d9b1bb8f6d777d626545e4a51b5e29522f2441f1261"
+      },
+      "notes": {
+        "Why": "Le dernier pas à gauche prépare une poussée vers le haut, puis un placement plus lointain avant Space.",
+        "Check": "La question situe la case et l’objet à (21.5, 39.5) sans imposer une égalité des centres.",
+        "Observed": "Le déplacement mesuré de trois pixels place le centre en (22.5, 43), dans la case prévue en (21.5, 43). L’objet immobile peut être poussé à A57."
+      }
+    },
+    {
+      "game": "SS01",
+      "action": 376,
+      "level": 7,
+      "text": {
+        "Why": "The board shows 1 orange pixel at row 11, column 14. The next push requires the controlled piece at row 11, column 13 to move the object at row 10, column 13 to row 9, column 13.",
+        "Check": "Check whether Left reveals the complete outline of the controlled piece at row 11, column 13 while the object stays at row 10, column 13.",
+        "Observed": "The initial cell at row 11, column 14 showed 1 orange pixel. The complete outline of the controlled piece appeared at row 11, column 13."
+      },
+      "signatures": {
+        "Why": "9712bdef2413f044a7f9e2c0c72092d947283da33ac9596d830fe7d459ad21bd",
+        "Check": "2da0be07ddacc235623f503141e535d0c5ce105305ed0e74be48f788c994528e",
+        "Observed": "9579ee2da71d2c3ab1d510143588388dee378020636d4e5195aacc908cf690a3"
+      },
+      "status": {},
+      "criteria": "prepared.reach_contact_stance",
+      "decision": ":epoch:7:revision:377:frame:7a40bba97c81a37f",
+      "links": [
+        ":epoch:7:revision:377:frame:7a40bba97c81a37f",
+        ":epoch:2:revision:44:frame:4e1d08ff612197da",
+        ":epoch:5:revision:248:frame:484c042e4397b45f",
+        ":epoch:6:revision:341:frame:89e925f49d1b7ad4",
+        ":epoch:7:revision:368:frame:ee7ec920d55d775a"
+      ],
+      "returned": ":epoch:7:revision:378:frame:55a5099292097131",
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 131118287,
+        "bytes": 225273,
+        "summarySha256": "35cf8890ff3342352cb3d272007a733833038a8f33453e9441dc674753992786",
+        "beforeSha256": "43d354829bbbc263eeec7919d8d02cdac1a85d7169466bb5cdf2fb938c94f774",
+        "afterSha256": "5cf95741dddf636befec0c21b7b320f8f363f0c392a0e572ffa4d06baec414dc",
+        "sourceSha": "ccbfd53b4b0bb89a143d19b712c9a47145eea5d0"
+      },
+      "criterion": "prepared.reach_contact_stance",
+      "decisionRef": ":epoch:7:revision:377:frame:7a40bba97c81a37f",
+      "afterRef": ":epoch:7:revision:378:frame:55a5099292097131",
+      "legacy": {
+        "Why": "An earlier level advanced after a move aimed at a matching mark. The next push needs the controlled piece at row 10, column 15, on the opposite side of the object from its projected displacement.",
+        "Check": "Check that the controlled piece reaches row 11, column 13 and the object stays in place for this step.",
+        "Observed": "The controlled piece reached the predicted position at row 11, column 13."
+      },
+      "proposed": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "approved": [
+        "Check",
+        "Observed"
+      ],
+      "sha256": {
+        "Why": "3d5467e3d25eb414421ed3b902c49df23bb74a5cfe56cb4167fb014dd9b72d94",
+        "Check": "f3d884e9e90a1f194025996b27136068474e29f9c4517180070697ba4d6bc4f1",
+        "Observed": "015356c2b4143555027173c55c16ff6e4135c27ef1b0d39c61ed81030cbc796b"
+      },
+      "notes": {
+        "Why": "Réserve. La composition explique l’appui immédiat en ligne 11, colonne 13, mais perd le précédent de la marque qui avait fait avancer un niveau. L’hérité reste orange. Sa mention de la ligne 10, colonne 15 ne correspond pas à l’appui immédiat de A377.",
+        "Check": "Chercher une silhouette entière à gauche et surveiller l’objet en ligne 10, colonne 13. Le départ complet reste incertain.",
+        "Observed": "La forme réapparaît en ligne 11, colonne 13. Son départ n’est pas établi par le pixel isolé. La position retrouvée permet l’essai de A377 vers la ligne 9."
+      }
+    },
+    {
+      "game": "SS01",
+      "action": 434,
+      "level": 8,
+      "text": {
+        "Why": "The piece at row 15, column 14 must stay in place to prepare the transfer to row 6, column 5. Select the piece at row 9, column 16 to reach row 10, column 14. This piece can push the object from row 9, column 14 to row 8, column 14.",
+        "Check": "Check whether the selection moves from row 15, column 14 to row 9, column 16 while both pieces stay in place.",
+        "Observed": "The white selection mark moved from row 15, column 14 to row 9, column 16. Both pieces stayed in place."
+      },
+      "signatures": {
+        "Why": "2f0b63aa358cbf6e4107d56380d5d1f32a43e37a9533745bdc358bf6db6e6ec2",
+        "Check": "0f154114e7e7fa26db3ff957e9f418232c19950395fe4a4a3e4609ab9b4fc2da",
+        "Observed": "1f18dd25432088c7caa4812165f54761cb09d4e862056ac0a0a366409bd14d90"
+      },
+      "status": {},
+      "criteria": "prepared.reach_contact_stance",
+      "decision": ":epoch:8:revision:435:frame:52ad4bca25aba0ac",
+      "links": [
+        ":epoch:8:revision:435:frame:52ad4bca25aba0ac",
+        ":epoch:1:revision:25:frame:b96330a83661a638"
+      ],
+      "returned": ":epoch:8:revision:436:frame:82494f6f69556845",
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 146693406,
+        "bytes": 243719,
+        "summarySha256": "f9226d6d8afad5611442e1d11183c17ae5aca7593d13281281ebf553345d11ef",
+        "beforeSha256": "7db9b5c6bff3595a0554216d23098e90354fdc6460fa405f6d03dc07377acdfa",
+        "afterSha256": "9af815624816d53d9671b7f44bf05cbcaa2d85ef5f84b91de1ebdba343e458d0",
+        "sourceSha": "ccbfd53b4b0bb89a143d19b712c9a47145eea5d0"
+      },
+      "criterion": "prepared.reach_contact_stance",
+      "decisionRef": ":epoch:8:revision:435:frame:52ad4bca25aba0ac",
+      "afterRef": ":epoch:8:revision:436:frame:82494f6f69556845",
+      "legacy": {
+        "Why": "The plan switches control to the piece at row 9, column 16 so it can continue the route toward row 6, column 5.",
+        "Check": "Look for the selection to move to row 9, column 16 while both pieces stay in place.",
+        "Observed": "The new controlled piece was identified at row 9, column 16, with the other piece at row 15, column 14."
+      },
+      "proposed": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "approved": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "sha256": {
+        "Why": "f23039af114ee3f20a6b7068540c2bc8b5790bea9a5da031a85f2bcb21918ac1",
+        "Check": "968fd96c21ed15cf97c3cb88db1965e0016125225cddd34363f6805faee0c0e0",
+        "Observed": "6e0ff0e54e8ab2934dac3b6f5e4a56c71e0c15636d647c8734cd592776e89133"
+      },
+      "notes": {
+        "Why": "Maintenir la pièce en ligne 15 pour le transfert futur et sélectionner celle de la ligne 9 pour préparer une poussée depuis la ligne 10.",
+        "Check": "Vérifier les deux emplacements de la marque et la stabilité des deux pièces.",
+        "Observed": "La marque blanche change de pièce. Les deux emplacements restent occupés. A435 teste ensuite le déplacement de la nouvelle sélection."
+      }
+    },
+    {
+      "game": "SS01",
+      "action": 438,
+      "level": 8,
+      "text": {
+        "Why": "The return of action 437 supported the prediction. Up can push the object from row 9, column 14 to row 8, column 14. This push frees row 9, column 14 for the controlled piece at row 10, column 14. Use this cell to prepare the next push to row 7, column 14.",
+        "Check": "Check whether Up moves the object at row 9, column 14 to row 8, column 14 and the controlled piece reaches row 9, column 14. Check whether the piece at row 15, column 14 stays in place.",
+        "Observed": "The object moved from row 9, column 14 to row 8, column 14. The controlled piece entered the vacated cell at row 9, column 14. The other piece stayed at row 15, column 14."
+      },
+      "signatures": {
+        "Why": "efe5b69c7411322ea6e917bf3fd81472cf40da2cc1886233b62b15cc2c4d7346",
+        "Check": "3ce6289cd5a2402a68ba7299697a7930a00b54147717100a7db2dc49687738ba",
+        "Observed": "075b0df198abfb4d938bf7d71e2c8dd0e9f73a4cf7fd35e9850a5c60a7cebd02"
+      },
+      "status": {},
+      "criteria": "prepared.prepare_object_displacement",
+      "decision": ":epoch:8:revision:439:frame:bcc3392ddd84242f",
+      "links": [
+        ":epoch:8:revision:439:frame:bcc3392ddd84242f",
+        ":epoch:8:revision:436:frame:82494f6f69556845",
+        ":epoch:1:revision:25:frame:b96330a83661a638"
+      ],
+      "returned": ":epoch:8:revision:440:frame:9dec157bd4196378",
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 147636836,
+        "bytes": 233362,
+        "summarySha256": "6099b108e17858a815bfeae3778b3ba11038550a232993079546ac4f34032c42",
+        "beforeSha256": "30df6b53298a99490a9c989fc2cb8a33073e32d1f3da8ad014cc0d104dc8b641",
+        "afterSha256": "413c2c361a1aa8400f718ca3b6eca7308c12ea575229716b6c32001049bb55f6",
+        "sourceSha": "ccbfd53b4b0bb89a143d19b712c9a47145eea5d0"
+      },
+      "criterion": "prepared.prepare_object_displacement",
+      "decisionRef": ":epoch:8:revision:439:frame:bcc3392ddd84242f",
+      "afterRef": ":epoch:8:revision:440:frame:9dec157bd4196378",
+      "legacy": {
+        "Why": "The route projects a push from row 10, column 14. Moving the object to row 8, column 14 makes the current object position available to the controlled piece.",
+        "Check": "Check the controlled piece at row 9, column 14 and the moved object at row 8, column 14.",
+        "Observed": "The controlled piece was observed at row 9, column 14. The projected part was matched at row 8, column 14."
+      },
+      "proposed": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "approved": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "sha256": {
+        "Why": "e8f4724b205a6c68a3d69dd372097ca1cd7f94f24255a4317d61b7d4825154d6",
+        "Check": "c7682777f9bde6203e9f3f5e241d0420809ce2c70f154a2511d7be67131c6e93",
+        "Observed": "019ce851c3a8170e514b16692019cc297c55981427b5dcebff549694ea8f15f4"
+      },
+      "notes": {
+        "Why": "Depuis la ligne 10, dégager la ligne 9 pour poursuivre la poussée en colonne 14.",
+        "Check": "Surveiller l’objet en ligne 8, la pièce contrôlée en ligne 9 et l’autre pièce en ligne 15.",
+        "Observed": "Les trois positions sont confirmées. La pièce contrôlée est maintenant en position pour pousser de 8 vers 7 à A439."
+      }
+    },
+    {
+      "game": "SS01",
+      "action": 439,
+      "level": 8,
+      "text": {
+        "Why": "The return of action 438 supported the prediction. Up can push the object from row 8, column 14 to row 7, column 14. This push frees row 8, column 14 for the controlled piece at row 9, column 14. Use this cell to prepare the next push to row 6, column 14.",
+        "Check": "Check whether Up moves the object at row 8, column 14 to row 7, column 14 and the controlled piece reaches row 8, column 14. Check whether the piece at row 15, column 14 stays in place.",
+        "Observed": "The object moved from row 8, column 14 to row 7, column 14. The controlled piece entered the vacated cell at row 8, column 14. The other piece stayed at row 15, column 14."
+      },
+      "signatures": {
+        "Why": "0663b76670f42ae9cf556d5260fd25a2812aabe4eb40a2d3617481280d751d3c",
+        "Check": "a268431fdd23f2e4ef41cc68b336de74eddb2a638055470dc9070e5767d6bb35",
+        "Observed": "89d47795042d2bb2ce50f72c1d7fad8a5eb55808c4a58ab27d1755a6b147ec65"
+      },
+      "status": {},
+      "criteria": "prepared.prepare_object_displacement",
+      "decision": ":epoch:8:revision:440:frame:9dec157bd4196378",
+      "links": [
+        ":epoch:8:revision:440:frame:9dec157bd4196378",
+        ":epoch:8:revision:436:frame:82494f6f69556845",
+        ":epoch:1:revision:25:frame:b96330a83661a638"
+      ],
+      "returned": ":epoch:8:revision:441:frame:3d63318be215f939",
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 147870198,
+        "bytes": 233401,
+        "summarySha256": "ebbe969e3a76b68efa5ce7a1471df8a0fa9cc6799da139a6f809d1c07129d19e",
+        "beforeSha256": "413c2c361a1aa8400f718ca3b6eca7308c12ea575229716b6c32001049bb55f6",
+        "afterSha256": "a4117b53be5f1508f31b8890fd0a46cf34fe24ec4e07c0013a74a0b36e18e7ad",
+        "sourceSha": "ccbfd53b4b0bb89a143d19b712c9a47145eea5d0"
+      },
+      "criterion": "prepared.prepare_object_displacement",
+      "decisionRef": ":epoch:8:revision:440:frame:9dec157bd4196378",
+      "afterRef": ":epoch:8:revision:441:frame:3d63318be215f939",
+      "legacy": {
+        "Why": "The route projects a push from row 9, column 14. Moving the object to row 7, column 14 makes the current object position available to the controlled piece.",
+        "Check": "Check the controlled piece at row 8, column 14 and the moved object at row 7, column 14.",
+        "Observed": "The controlled piece was observed at row 8, column 14. The projected part was matched at row 7, column 14."
+      },
+      "proposed": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "approved": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "sha256": {
+        "Why": "1f79d296853bc42c00b64f8b1232cf4d71107ed370b0f90227d9864797fddc6d",
+        "Check": "5fdfc01b5883771d1ccd7c04ad1c06d72936cf1acbf736f8ee039306e300f680",
+        "Observed": "a38aaed74338dfc165c9d40f4627841f8262287bad3f6efbf7f4514486f7ace7"
+      },
+      "notes": {
+        "Why": "La poussée précédente permet de dégager la ligne 8 avant d’avancer vers la ligne 6.",
+        "Check": "Distinguer les arrivées en lignes 7 et 8 de la pièce stationnée en ligne 15.",
+        "Observed": "L’objet atteint la ligne 7 et la pièce contrôlée entre en ligne 8. Une nouvelle poussée vers la ligne 6 devient possible."
+      }
+    },
+    {
+      "game": "SS01",
+      "action": 440,
+      "level": 8,
+      "text": {
+        "Why": "The return of action 439 supported the prediction. Up can push the object from row 7, column 14 to row 6, column 14. This push frees row 7, column 14 for the controlled piece at row 8, column 14. Use this cell to reach the position at row 7, column 15 to transfer the piece at row 15, column 14 to row 6, column 5.",
+        "Check": "Check whether Up moves the object at row 7, column 14 to row 6, column 14 and the controlled piece reaches row 7, column 14. Check whether the piece at row 15, column 14 stays in place.",
+        "Observed": "The object moved from row 7, column 14 to row 6, column 14. The controlled piece entered the vacated cell at row 7, column 14. The other piece stayed at row 15, column 14."
+      },
+      "signatures": {
+        "Why": "9a831bb8c5c388be1ae161153e79f28584fc205462daed8f1bd035f7819d2718",
+        "Check": "4f470d432d1ab8641925f603d87f0b40005589916c09edb431952cb76d103edc",
+        "Observed": "361328f26df06261edb37b3d30e5526d04451883229aa50e9cefc8bf15bda894"
+      },
+      "status": {},
+      "criteria": "prepared.prepare_object_displacement",
+      "decision": ":epoch:8:revision:441:frame:3d63318be215f939",
+      "links": [
+        ":epoch:8:revision:441:frame:3d63318be215f939",
+        ":epoch:8:revision:436:frame:82494f6f69556845",
+        ":epoch:1:revision:25:frame:b96330a83661a638"
+      ],
+      "returned": ":epoch:8:revision:442:frame:7749cd34a3b09d3c",
+      "proof": {
+        "file": "SS01/native.jsonl.audit.jsonl",
+        "byteOffset": 148103599,
+        "bytes": 233513,
+        "summarySha256": "a48f3ccab7785f73d3e18a72fffd726ce928f864885d71948b527af315c5df71",
+        "beforeSha256": "a4117b53be5f1508f31b8890fd0a46cf34fe24ec4e07c0013a74a0b36e18e7ad",
+        "afterSha256": "a9f3c49469608c67275d8a0fd49ee7f08ac3026be20548009c2d3920fd73ba7d",
+        "sourceSha": "ccbfd53b4b0bb89a143d19b712c9a47145eea5d0"
+      },
+      "criterion": "prepared.prepare_object_displacement",
+      "decisionRef": ":epoch:8:revision:441:frame:3d63318be215f939",
+      "afterRef": ":epoch:8:revision:442:frame:7749cd34a3b09d3c",
+      "legacy": {
+        "Why": "The route projects a push from row 8, column 14. Moving the object to row 6, column 14 makes the current object position available to the controlled piece.",
+        "Check": "Check the controlled piece at row 7, column 14 and the moved object at row 6, column 14.",
+        "Observed": "The controlled piece was observed at row 7, column 14. The projected part was matched at row 6, column 14."
+      },
+      "proposed": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "approved": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "sha256": {
+        "Why": "223d7f760b7254c321d0bd9940544d913e45f8a98577a553bd368070f1f28ef3",
+        "Check": "c56596146a68d49e29e13897892445511ace8ab378196e5d9a6c06a6365d789e",
+        "Observed": "3cd62e0378e3bc4692f704fcf03f2dc2f2924454ac6bcbf006880937a4f2698e"
+      },
+      "notes": {
+        "Why": "La ligne 7 libérée donne accès à la colonne 15 qui prépare le transfert de la pièce restée en ligne 15.",
+        "Check": "Distinguer les destinations en lignes 6 et 7 de la pièce encore en ligne 15.",
+        "Observed": "Aucune téléportation à cette étape. A441 décale la pièce contrôlée en colonne 15. Space transfère l’autre pièce à A442 vers la ligne 6, colonne 5."
+      }
+    },
+    {
+      "game": "SS05",
+      "action": 90,
+      "level": 2,
+      "text": {
+        "Why": "The return of action 89 supported the prediction. The pieces at row 11, column 13 and row 12, column 13 are in the outline so Up should carry them together. SIC found a route of 17 commands to the exit at row 11, column 5. Up would move the piece with the outline to row 12, column 15.",
+        "Check": "Check whether the piece with the outline moves from row 13, column 15 to row 12, column 15. Check whether the movable piece at row 11, column 13 reaches row 10, column 13. Check whether the movable piece at row 12, column 13 reaches row 11, column 13.",
+        "Observed": "The piece with the outline moved from row 13, column 15 to row 12, column 15. The movable piece moved from row 11, column 13 to row 10, column 13. The movable piece moved from row 12, column 13 to row 11, column 13."
+      },
+      "signatures": {
+        "Why": "22115ff672f61669b87aac1ad0d46b0e33dc9412afa65af720431b02a327bd5a",
+        "Check": "7dfaa696560773b3da89b3918cd72c3905d5639d9179e1c07e12d097194770e7",
+        "Observed": "420639664d9f4ad32385e2688b239399dd42f42308c334b28ff3ca2d0205d732"
+      },
+      "status": {},
+      "criteria": "carry.reuse_feasible_carry_route",
+      "decision": ":epoch:2:revision:90:frame:aa57556c1f24f781",
+      "links": [
+        ":epoch:2:revision:90:frame:aa57556c1f24f781",
+        ":epoch:2:revision:85:frame:e93f8e4c18efa378",
+        ":epoch:2:revision:79:frame:f85b82235c97ac14",
+        ":epoch:2:revision:78:frame:dbb65c9db36c5864",
+        ":epoch:2:revision:84:frame:d214903c23c24fd6",
+        ":epoch:1:revision:2:frame:0cc7625d2b5899e5",
+        ":epoch:1:revision:19:frame:10149467d4bb9f31",
+        ":epoch:1:revision:33:frame:b942f433fa90fe47"
+      ],
+      "returned": ":epoch:2:revision:91:frame:f81409a29146100c",
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 26603989,
+        "bytes": 363308,
+        "summarySha256": "91155e705394d97e1b92d57f762b1fb7194286cbc93caae3a03eca06c78e2f2c",
+        "beforeSha256": "a332f8f21860721ee9abc95f4899387ae9c639b57f6162e0ef070c6963066896",
+        "afterSha256": "fd60089ae7d14a754d24404a069eb169e1d6f0cb9e2fadd0387f2192e731f685",
+        "sourceSha": "ccbfd53b4b0bb89a143d19b712c9a47145eea5d0"
+      },
+      "criterion": "carry.reuse_feasible_carry_route",
+      "decisionRef": ":epoch:2:revision:90:frame:aa57556c1f24f781",
+      "afterRef": ":epoch:2:revision:91:frame:f81409a29146100c",
+      "legacy": {
+        "Why": "The measured local movements give the outlined piece a route to the exit. A piece within the outline moves with the controlled piece in this step.",
+        "Check": "Check the outlined piece at row 12, column 15 and the moved piece at row 10, column 13.",
+        "Observed": "The outlined piece reached row 12, column 15. A movable piece left row 12, column 13 and appeared at row 10, column 13."
+      },
+      "proposed": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "approved": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "sha256": {
+        "Why": "da6dc67ac133ae6040c4c67c8d41f6944c08f146c4d6973824c424ced253d2f7",
+        "Check": "1e80393e1474fb2918c243a99148305960ce8abe5a7919fff8420289e5955909",
+        "Observed": "a74895c2dc3db6136d560b718b499a87eb4259dfd1de7b85b3155cbf3c613bc0"
+      },
+      "notes": {
+        "Why": "Les deux pièces se trouvent dans le contour. La commande Up fait partie du trajet calculé vers la sortie.",
+        "Check": "Vérifier le déplacement de la pièce au contour, puis les deux trajets qui se partagent une case.",
+        "Observed": "Les trois images établissent deux déplacements d’une case en colonne 13, de 11 à 10 et de 12 à 11. La suite peut conserver ce modèle de transport."
+      }
+    },
+    {
+      "game": "SS05",
+      "action": 139,
+      "level": 3,
+      "text": {
+        "Why": "The return of action 138 supported the prediction. SIC found no route to the exit. Up would move the outline to row 9, column 16. Up may bring 2 pieces into contact at row 7, column 15 and row 7, column 16. The effect of this contact remains unknown.",
+        "Check": "Check whether the outline reaches row 9, column 16. Check whether the pieces at row 7, column 15 and row 7, column 16 change. Check whether the board changes elsewhere.",
+        "Observed": "The piece with the outline reached row 9, column 16. The pattern moved from row 8, column 16 to row 7, column 16. The matching patterns touched in frame 3 at row 7, column 15 and row 7, column 16. Both patterns disappeared from these cells by frame 8."
+      },
+      "signatures": {
+        "Why": "9d71dd16cfce2e187a958a0222f5676d3b7faec28f3ad725d36fc7149cb1d2a9",
+        "Check": "42e2b28ccc333980d596f1f32ca7db7d97956a01be0e2d161bd4adefae1f7524",
+        "Observed": "b2f1ff9d5484d1b04c34724afde553b8b9223394854782b939f7056497cf631f"
+      },
+      "status": {},
+      "criteria": "carry.test_joint_effect",
+      "decision": ":epoch:3:revision:139:frame:8a2f60cf645379e5",
+      "links": [
+        ":epoch:3:revision:139:frame:8a2f60cf645379e5",
+        ":epoch:3:revision:134:frame:6f4765bc7dc8d523",
+        ":epoch:3:revision:123:frame:6cdc74f694c69a41",
+        ":epoch:3:revision:132:frame:304bab0d3810a9f7",
+        ":epoch:3:revision:121:frame:e73c73638e55b254",
+        ":epoch:1:revision:2:frame:0cc7625d2b5899e5",
+        ":epoch:1:revision:19:frame:10149467d4bb9f31",
+        ":epoch:1:revision:33:frame:b942f433fa90fe47",
+        ":epoch:3:revision:108:frame:b96e7f3fd32e891c"
+      ],
+      "returned": ":epoch:3:revision:140:frame:4f2411f567b38c9d",
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 44355858,
+        "bytes": 365579,
+        "summarySha256": "37f95d1cbdf71ec2da2c92874044e57d6e2f96b64f35d201bd6a40eee855a9de",
+        "beforeSha256": "45b39c5d13aa3d819d33c61c19a8340d79b99638550165e69a5ff81853ae9658",
+        "afterSha256": "44f7fe662a8d679930d3089fa113827360a03dcee8ef8e238010a6361a05619b",
+        "sourceSha": "ccbfd53b4b0bb89a143d19b712c9a47145eea5d0"
+      },
+      "criterion": "carry.test_joint_effect",
+      "decisionRef": ":epoch:3:revision:139:frame:8a2f60cf645379e5",
+      "afterRef": ":epoch:3:revision:140:frame:4f2411f567b38c9d",
+      "legacy": {
+        "Why": "Earlier moves put these two pieces in contact range. This step tests whether combining them has a joint effect.",
+        "Check": "Compare both pieces and the surrounding board for a change caused by the interaction.",
+        "Observed": "After contact, the two pieces were no longer visible as separate pieces in the tested arrangement."
+      },
+      "proposed": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "approved": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "sha256": {
+        "Why": "332755a4e78875d7b084ec0508c16bdc273b2cd32ca3a6ebba46ab6a6113c06b",
+        "Check": "db0618b60f8cac10187ad1039f7002231a4b65a9a94a91a04b3bc5b6acfffd21",
+        "Observed": "58aa3af4f90152aa52f7c1f723072a55c8c13a717d22fea59b3a01ede61ca538"
+      },
+      "notes": {
+        "Why": "La recherche n’a pas trouvé de chemin vers la sortie. L’expérience essaie le contact des deux motifs, dont l’effet reste inconnu.",
+        "Check": "Contrôler le contour, les deux cases de contact et le reste de la scène.",
+        "Observed": "Les motifs se touchent à l’image 3 et ont disparu des cases à l’image 8. Aucune conclusion générale sur une destruction. Ce retour fournit la situation initiale de A140."
+      }
+    },
+    {
+      "game": "SS05",
+      "action": 140,
+      "level": 3,
+      "text": {
+        "Why": "SIC found no movable pieces after action 139. SIC found a route of 13 commands to the exit at row 7, column 5. Up would move the piece with the outline to row 8, column 16.",
+        "Check": "Check whether the piece with the outline moves from row 9, column 16 to row 8, column 16.",
+        "Observed": "The piece with the outline moved from row 9, column 16 to row 8, column 16."
+      },
+      "signatures": {
+        "Why": "93adb97d9759ca8d42897b4f4f24341ec66809c7613740a09cc5b0f05663beaa",
+        "Check": "927a768aac432bc7f5683aab925235036a816ec6c32c88ec208d8eeefe910acc",
+        "Observed": "9bc68168c9a1f4cbf6885f2f9d0f26c69135b2fa5288b3d150bd4e36ece33133"
+      },
+      "status": {},
+      "criteria": "carry.reuse_feasible_carry_route",
+      "decision": ":epoch:3:revision:140:frame:4f2411f567b38c9d",
+      "links": [
+        ":epoch:3:revision:140:frame:4f2411f567b38c9d",
+        ":epoch:3:revision:132:frame:304bab0d3810a9f7",
+        ":epoch:3:revision:121:frame:e73c73638e55b254",
+        ":epoch:3:revision:135:frame:4c1a80c9a18e3112",
+        ":epoch:1:revision:2:frame:0cc7625d2b5899e5",
+        ":epoch:1:revision:19:frame:10149467d4bb9f31",
+        ":epoch:1:revision:33:frame:b942f433fa90fe47",
+        ":epoch:3:revision:108:frame:b96e7f3fd32e891c"
+      ],
+      "returned": ":epoch:3:revision:141:frame:ef20a341e720b942",
+      "proof": {
+        "file": "SS05/native.jsonl.audit.jsonl",
+        "byteOffset": 44721437,
+        "bytes": 389862,
+        "summarySha256": "0187442885ef91ea78cb38eee9adee1324a319ba0c5e37fcff1449bc6b2f5c3a",
+        "beforeSha256": "44f7fe662a8d679930d3089fa113827360a03dcee8ef8e238010a6361a05619b",
+        "afterSha256": "21837255d736f69b70329ecb8960d05c3cf7ab07808a0fdd5384fd27d8f995cc",
+        "sourceSha": "ccbfd53b4b0bb89a143d19b712c9a47145eea5d0"
+      },
+      "criterion": "carry.reuse_feasible_carry_route",
+      "decisionRef": ":epoch:3:revision:140:frame:4f2411f567b38c9d",
+      "afterRef": ":epoch:3:revision:141:frame:ef20a341e720b942",
+      "legacy": {
+        "Why": "The measured local movements give the outlined piece a route to the exit. SIC found 13 commands to reach this objective.",
+        "Check": "Check that the outlined piece reaches row 8, column 16 and the movable pieces keep their positions.",
+        "Observed": "The outlined piece reached row 8, column 16. The movable pieces kept their positions."
+      },
+      "proposed": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "approved": [
+        "Why",
+        "Check",
+        "Observed"
+      ],
+      "sha256": {
+        "Why": "bc9e4393fa007c7aa1c1ca72ba6865e023c7e83ecee68d8286edc1206c6f9426",
+        "Check": "43a414070b2c6d8f5e31e7d61189644d3c1f910fcb5c8994cf95fbfd613ff692",
+        "Observed": "e36c91e8945b8941294a816d06e7aae2fd4d47d6debe3e5d25c67f376499291e"
+      },
+      "notes": {
+        "Why": "Le retour de A139 ne montre plus de pièce à transporter. Le nouveau calcul trouve treize commandes vers la sortie. Il n’établit pas que le contact était indispensable.",
+        "Check": "Vérifier le trajet du contour de la ligne 9 à la ligne 8. Aucune autre pièce n’est repérée à maintenir.",
+        "Observed": "Le contour arrive en ligne 8, colonne 16. Seul le premier pas de la route est confirmé. A141 peut poursuivre."
+      }
+    }
+  ],
+  "witness": {
+    "game": "SS01",
+    "action": 37,
+    "level": 2,
+    "text": {
+      "Why": "The matching indicator predicted an arrival in an earlier level. The current indicator marks pixel (43, 31). Right can test the observed rule at the current arrangement.",
+      "Check": "Check whether the piece at pixel (28, 16.5) covers pixel (43, 31).",
+      "Observed": "The tracked piece at pixel (28, 16.5) moved to pixel (30.5, 16). It did not cover the indicated position at pixel (43, 31)."
+    },
+    "signatures": {
+      "Why": "5b08e9970a349bf8176857fa34ec0f6c101a2049ad02599b1ca4fba6eb8779c5",
+      "Check": "2a8fbde0e94dfa528e2f6b659dff6a214b8d989c790bd7f7c61916b7b72974d8",
+      "Observed": "cefda86e4a3de3dfbd2720bc3186af9ef4326ef1a696da7163b038d0812d8ea3"
+    },
+    "status": {},
+    "criteria": "prepared.recheck_witnessed_preview",
+    "decision": ":epoch:2:revision:37:frame:b03a285600cc3e33",
+    "links": [
+      ":epoch:2:revision:37:frame:b03a285600cc3e33",
+      ":epoch:1:revision:22:frame:bb7508920ec07044",
+      ":epoch:1:revision:23:frame:98d6b90a7d691037"
+    ],
+    "returned": ":epoch:2:revision:38:frame:db2a683b59e5eae4",
+    "proof": {
+      "file": "SS01/native.jsonl.audit.jsonl",
+      "byteOffset": 8376049,
+      "bytes": 251545,
+      "summarySha256": "a6802ecd850616bc5eec49ff97e2a0a20addb34ac6f0211dd3f262bb5606fde7",
+      "beforeSha256": "678d08bdb3c846ed5fc227f4ad49011842b3d9333fce5fb89fa91060dc08183a",
+      "afterSha256": "64d19d6cbcfef4593024be01b96d53a42a42a5d7e9cceda2fc3f313b29f60e68",
+      "sourceSha": "ccbfd53b4b0bb89a143d19b712c9a47145eea5d0"
+    }
+  }
+}

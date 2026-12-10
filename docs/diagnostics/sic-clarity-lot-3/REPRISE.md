@@ -1,5 +1,13 @@
 # Reprise — SIC explicabilité, lot 3
 
+## Série 17 · SS01 et SS05
+
+Source rejouée [`ccbfd53b4b0bb89a143d19b712c9a47145eea5d0`](https://github.com/yannick-fontan-1981/sra-playground/commit/ccbfd53b4b0bb89a143d19b712c9a47145eea5d0), [exécution 48633893947](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48633893947), [artefact 16450288775](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48633893947/artifacts/16450288775). Les [comparaisons](series-17-review.json) lient les phrases et les positions aux [dix décisions de la série 16](series-17-before.json).
+
+Les 837 gestes et les 1 817 images correspondent aux observations de la série 16. Les deux parcours retrouvent les commandes, plafonds, traces et récupérations de F. Les deux jeux ont chacun huit niveaux. Les 29 champs retenus sur les 30 relus attendent le contrôle du registre et du rendu combinés. Les autres propositions de la série 16 restent séparées. [Lecture action par action](series-17.md).
+
+Les 29 signatures sont installées dans cette branche. [Contrôle de la projection et du rendu](verify-17-integration.mjs). Le bilan du code combiné figure dans les contrôles de la PR. [Archives intermédiaires du lot](https://github.com/yannick-fontan-1981/sra-playground/tree/ccbfd53b4b0bb89a143d19b712c9a47145eea5d0/docs/diagnostics/sic-clarity-lot-3).
+
 ## Série 05 du 10 décembre 2026
 
 Source rejouée **`804e4edd7e6b09ebf88bf7788dabdab68be0bf8d`**, [run 48563648553](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48563648553), [rapport](evidence-804e4e/report.json) et [manifeste](evidence-804e4e/manifest.json) de l’artefact `16413573538`. Empreinte SHA-256 `a8f0921b689c6dea97fd21566da21fa7cd7f1c242ba60c1bbcc16c54cd6d9fa6`. Les trois reçus depuis L1 retrouvent les 20 niveaux, 774 actions, traces et budgets de F. Les 2 322 champs ont été confrontés aux résumés et aux empreintes des images avant et après le geste. La récupération autonome de SS01, comptée séparément, est conservée dans [reset.json.gz](evidence-804e4e/SS01/reset.json.gz). La revue LP85 04b a été sauvegardée au commit `83267da0ab7d4f746be781d45afb8211d2fcc8bd`.
