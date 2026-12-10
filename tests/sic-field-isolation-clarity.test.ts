@@ -312,7 +312,7 @@ test('a release retry cites the immediately preceding unresolved return and surv
   const { board, layout } = supplyFixture(), second = structuredClone(board);
   setStorage(board, 9); setStorage(second, 9); setStock(second, 4);
   const choice: SupplyChoice = { kind: 'test_release', target };
-  const calibrationRef = 'clarity:epoch:0:revision:8:frame:0011223344556677';
+  const calibrationRef = 'clarity:epoch:0:revision:0:frame:0011223344556677';
   const relayBasis = { extent: [9, 2] as const, calibrationRef };
   const producer = createSicFieldIsolation(), prior = { epoch: 1, layout, refs: [beforeRef, calibrationRef], stopped: false, relayBasis };
   producer.restore!({ state: null, supply: { relay: [9, 2], receiver: [3, 3], stock: [8, 1], pump: [3, 3],
@@ -383,7 +383,7 @@ test('inlet appearance and paired branch states are read again from the return, 
   assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(primed)), /Material moved/);
   const missingChange = structuredClone(opened); setStock(missingChange, 4);
   const unresolved = measureSupplyReturn({ kind: 'charge_storage', target }, buffered, opened, missingChange, beforeRef, afterRef, 'upstream_relay_primed_before_storage')!;
-  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(unresolved)), /incoming relay.*changed/);
+  assert.doesNotMatch(renderSentence(composeFieldIsolationReturn(unresolved)), /appearance of the incoming relay[^.]* changed/);
   assert.equal(readFieldIsolationReturn({ ...primed, inlet: { ...primed.inlet!, changed: false } }, beforeRef, afterRef), undefined);
   const focus = fieldSupplyReturnFocus(returned, inlet.gate.bbox);
   assert.ok(focus.some(item => JSON.stringify(item.box) === JSON.stringify(inlet.peers[0]!.bbox)));
@@ -437,7 +437,7 @@ test('relay calibration retains its actual earlier return across the level bound
   const { board, layout, stock, relay, receiver1, receiver2 } = supplyFixture(false);
   const calibrationBefore = 'clarity:epoch:1:revision:7:frame:0123456789abcdef';
   const calibrationAfter = 'clarity:epoch:1:revision:8:frame:fedcba9876543210';
-  const boundary = 'clarity:epoch:2:revision:0:frame:0011223344556677';
+  const boundary = 'clarity:epoch:2:revision:9:frame:0011223344556677';
   const calibration = { basins: [relay, receiver1, receiver2], stock, relay: relay.box, receivers: [receiver1.box],
     openOrientation: 'horizontal', refs: [calibrationBefore, calibrationAfter] };
   const producer = createSicFieldIsolation();
@@ -453,6 +453,7 @@ test('relay calibration retains its actual earlier return across the level bound
   const facts = supplyChoiceFacts(board, layout, { kind: 'open_relay', target: relay.gate },
     { relayBasis: (restored.state!() as any).supply.relayBasis });
   const why = fieldSupplyChoice(facts, [boundary, calibrationBefore, calibrationAfter])!;
+  assert.ok(captureChoiceRationale(why, { ...capturedAt, observationRef: boundary, level: 2, sequence: 9 }));
   assert.match(renderSentence(why.clause), /earlier return supported the role of the relay/);
   const serialized = JSON.stringify(why.clause);
   assert.ok(serialized.includes(calibrationAfter));

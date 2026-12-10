@@ -1467,5 +1467,23 @@
       "testsRun": 0,
       "nativeActions": 0
     }
+  ],
+  "testFailuresBeforeReplay": [
+    {
+      "sha": "447ef93cf42dd33a4373c5c26a45170f744a35e4",
+      "run": 48493607838,
+      "job": 148970313031,
+      "phase": "unit tests after successful typecheck; before native replay",
+      "typecheck": true,
+      "tests": {
+        "tests": 31,
+        "pass": 29,
+        "fail": 2
+      },
+      "nativeActions": 0,
+      "cause": "Two test fixture errors: calibration witness revision8 was future to observation revision1 and correctly rejected; inlet regex crossed into a later source-change sentence. Tests corrected; production code unchanged.",
+      "artifact": 16376475587,
+      "archiveSha256": "5de949e04ff457967f4e3c1f7cf34b8aeb8396355cea1fe528b1053475a95707"
+    }
   ]
 }

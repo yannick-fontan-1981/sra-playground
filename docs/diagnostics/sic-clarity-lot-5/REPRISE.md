@@ -96,3 +96,10 @@ Ouvertures prioritaires actuelles, en démarrant SIC depuisL1 :
 Le run48493219026, job148969005016, s'est arrêté avant les tests et les jeux : sept diagnostics TS18048 sur deux retours facultatifs du composeur VALV. L'artefact16375856739 conserve ce contrôle, SHA256 `afc21e4cd2fc5dedbcbb76d753086b0c49a8bf487b8b37aaea26e219cc1b2d8c`.
 
 Le correctif du présent commit ajoute deux alias locaux et leurs gardes d'existence, sans changer les phrases ni les décisions. Prochaine action exacte : vérifier le nouveau CI lié à ce gel, avec les mêmes31tests et le même parcours VC33/VALV depuisL1 (13niveaux/249actions attendus), puis relire les textes et les preuves. Aucun résultat natif n'est attribué au SHA4c297f14.
+
+
+## Contrôle 447ef93c — tests corrigés avant le premier rejeu
+
+Le run48493607838, job148970313031, passe le typage mais s'arrête à29/31tests, avant tout natif. La fixture du test de reprise plaçait sa preuve de calibration dans le futur ; son rejet était correct. Une regex du test du relais entrant traversait la phrase suivante sur la source. Seul le fichier de test est corrigé dans ce commit, avec des références chronologiques et une assertion limitée à la bonne phrase.
+
+Prochaine action exacte : vérifier les31tests puis le premier rejeu VC33/VALV de ce correctif. La source de production reste celle447ef ; le résultat natif devra garder le SHA du nouveau run qui l'exécute effectivement. Les deux arrêts antérieurs n'attestent aucun parcours.
