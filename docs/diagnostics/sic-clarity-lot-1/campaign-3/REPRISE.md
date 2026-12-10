@@ -31,3 +31,7 @@ Source initiale `41bb2fe5`. GIGO replace l’ouverture dans la salle mobile. EVA
 ### Série 5 · temps, danger et coût du trajet
 
 Source précédente `6348bbed`. A175 et A190–197 de TU93 séparent le prochain passage du garde et une superposition. FITE A34, A43 et A61 comparent les issues réellement ouvertes. SWCH conserve notamment les descriptions héritées si le critère de recharge manque. 544 nouveaux champs de ces producteurs proposés, 8 tests réussis. La comparaison des clics de même surface distingue les ex æquo des préférences de taille. Vérifier les mesures et les comptages.
+
+### Série 6 · mesures et conclusions
+
+Source précédente `7ef45f16`. GORI relie le point mesuré au second essai. Pour CD82, recompter les différences sur les deux images et réserver les retours exigeant un nombre de modèles non établi. THER conserve la distinction entre le dernier essai et le quota. Avec les couleurs de HOLE, 202 nouveaux champs de ces familles et 5 tests de mesure. Prochaine action : rapprocher les plages des sept séries, leurs sources et les lecteurs.
