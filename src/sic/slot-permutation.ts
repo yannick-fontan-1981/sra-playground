@@ -9,7 +9,7 @@ import { diagonalSlotContours, fitDisjointSlotCycles, measureBentSlotCycles, pro
 import { observedCompletionFrame, observedTrackedRegions } from './completion-evidence.ts';
 import { colorName } from './contact-discoveries.ts';
 import type { SlotChoiceFacts } from './choice-family-rationales.ts';
-import { slotStepChoice } from './choice-slot-step.ts';
+import { slotStepChoice, type SlotRevision } from './choice-slot-step.ts';
 
 export const slotPermutationId = 'sic_slot_permutation';
 export const verifySlotPermutationId = 'sic_verify_slot_permutation';
@@ -21,7 +21,7 @@ export const slotPermutationStrategies = {
 } as const;
 
 type Model = { key: NativePoint; permutations: number[][]; evidence: string; tried: string[] };
-type State = { layout: string; models: Record<string, Model>; count: number };
+type State = { layout: string; models: Record<string, Model>; count: number; revision?: SlotRevision };
 type Board = { positions: NativePoint[]; size: number; targetSlots: number[]; targetValues: [number, number][] };
 type Track = { across: 0 | 1; lanes: number[]; indices: number[]; alternating: number[] };
 type Geometry = { layout: string; tracks: Track[]; rings?: number[][]; radial?: number[][]; bent?: number[][]; diagonals?: number[][] };
@@ -35,6 +35,39 @@ const layoutKey = (epoch: number, scene: OrbitField) =>
 const predict = (permutation: readonly number[], values: readonly number[]) => permutation.map(i => values[i]!);
 const maxProjectedStates = 32 ** 3;
 const maxMeasuredSlots = 128;
+
+// This history only explains the next choice. It never supplies an operator,
+// a search priority or an observation to the planner.
+export function recordSlotRevision(local: State, leg: SlotLeg, positions: NativePoint[],
+  actual: number[], model: Model): SlotRevision | undefined {
+  const { control, prediction, values } = leg;
+  const prior = local.models[key(control)];
+  if (!model.evidence || key(control) !== key(model.key) || !actual.length || actual.length !== positions.length
+    || values.length !== actual.length) return;
+  if (prediction) {
+    const i = prediction.findIndex((ink, index) => actual[index] !== ink);
+    if (i < 0 || prediction.length !== actual.length || model.permutations.length || !prior?.evidence
+      || prior.evidence === model.evidence || key(prior.key) !== key(control) || prior.permutations.length !== 1
+      || key(predict(prior.permutations[0]!, values)) !== key(prediction)) return;
+    return { layout: local.layout, control, point: positions[i]!, predicted: prediction[i]!, observed: actual[i]!,
+      remaining: model.permutations.length, returnRef: model.evidence, measurements: [] };
+  }
+  const revision = local.revision;
+  if (!revision || prior || revision.layout !== local.layout || model.permutations.length !== 1
+    || key(predict(model.permutations[0]!, values)) !== key(actual)) return;
+  return { ...revision, measurements: [...revision.measurements, { control, returnRef: model.evidence }] };
+}
+
+export function slotRevisionForChoice(local: State, ref: string, path: readonly NativePoint[] | null) {
+  const r = local.revision;
+  if (!r || r.layout !== local.layout || !ref || (r.measurements.at(-1) ?? r).returnRef !== ref) return;
+  const matches = (control: NativePoint, source: string, remaining: number) => {
+    const model = local.models[key(control)];
+    return model && key(model.key) === key(control) && model.evidence === source && model.permutations.length === remaining;
+  };
+  if (!matches(r.control, r.returnRef, 0) || !r.measurements.every(m => matches(m.control, m.returnRef, 1))) return;
+  return { ...r, path: path ?? [] };
+}
 
 export function nextSlotMatch(values: readonly number[], targets: ReadonlyMap<number, number>,
   permutations: readonly (readonly number[])[]) {
@@ -89,7 +122,8 @@ function explainMeasuredOpenings(openings: readonly OrbitOpening[], targetCount:
 function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, positions: readonly NativePoint[],
   size: number, palette: readonly string[], route: readonly number[][], model?: Model, trialReason?: string,
   choices: readonly SlotAlternative[] = [], rationaleEvidence: readonly string[] = [],
-  selection?: SlotChoiceFacts['selection'], projected = false, openings?: readonly OrbitOpening[]) {
+  selection?: SlotChoiceFacts['selection'], projected = false, openings?: readonly OrbitOpening[],
+  revision?: ReturnType<typeof slotRevisionForChoice>) {
   const { values, prediction } = leg;
   const at = (slot: number) => slotLocation(positions, slot);
   const color = (ink: number) => colorName(ink, palette);
@@ -118,7 +152,7 @@ function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, pos
     return {
       ...evidence,
       ...comparison,
-      choice: slotStepChoice({ ...captured, phase: 'measure', target: positions[target]!, targetInk: ink }, rationaleEvidence),
+      choice: slotStepChoice({ ...captured, phase: 'measure', target: positions[target]!, targetInk: ink }, rationaleEvidence, undefined, undefined, revision),
       why: `The mark at ${at(target)} needs ${color(ink)}. ${trialReason ?? 'SIC needs to measure what this control does on the current layout.'} Testing it can reveal a way to move colors toward their marks.`,
       expected: 'Compare the position of each color before and after the click.',
       boardFocus: [focus(target, 'Marked destination')],
@@ -157,7 +191,7 @@ function explainSlotMove(leg: SlotLeg, targets: ReadonlyMap<number, number>, pos
       focus: { point: positions[comparisonSlot]!, before: values[comparisonSlot]!, predicted: prediction[comparisonSlot]! },
       marks: [...targets].map(([i, wanted]) => ({ point: positions[i]!, wanted, before: values[i]!, predicted: prediction[i]! })),
       milestone: { point: positions[match.target]!, wanted: match.ink, clicks: match.clicks },
-    } : undefined),
+    } : undefined, revision),
     why: `${progress}${finish}${intermediate}${consequence}${matched < previously
       ? ` The route temporarily reduces the number of matches from ${previously} to ${matched}.` : ''}`,
     expected: `${comparisonSlot === undefined ? '' : `Check for ${color(prediction[comparisonSlot]!)} at ${at(comparisonSlot)}. `}SIC expects ${matched} of ${targets.size} target colors in place after this click.`,
@@ -341,7 +375,8 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
       const operators = new Map(Object.entries(local.models).flatMap(([ref, model]) =>
         model.permutations.length === 1 ? [[ref, { key: model.key, permutation: model.permutations[0]! }] as const] : []));
       const openings: OrbitOpening[] = [];
-      const path = !extended || projectionWithinLimit(targets, operators.values(), maxProjectedStates)
+      const searched = !extended || projectionWithinLimit(targets, operators.values(), maxProjectedStates);
+      const path = searched
         ? orbitRoute(values, targets, operators, Math.min(remaining, 32 - local.count), openings) : null;
       const next = path?.length ? scene.controls.get(key(path[0])) : null;
       if (learns && !recalled && !next) return null;
@@ -380,7 +415,8 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
       const steps = [{ action: command, expected_after: prediction, point_binding: pointBinding,
         resolutionExplanation: explainSlotMove(route[0]!, targets, positions, size, palette, permutations,
           local.models[key(control.key)], phase === 'test_slot_permutation' ? unmeasured?.reason : undefined, choices,
-          evidence, phase === 'test_slot_permutation' ? unmeasured?.selection : undefined, false, openings) }];
+          evidence, phase === 'test_slot_permutation' ? unmeasured?.selection : undefined, false, openings,
+          searched ? slotRevisionForChoice(local, ref, path) : undefined) }];
       if (strategy === 'P07') for (const target of path!.slice(1, maximumCommittedActions)) {
         const next = operators.get(key(target)), previous = route.at(-1)!.prediction;
         if (!next || !previous) break;
@@ -480,7 +516,9 @@ export function createSicVerifySlotPermutation(family = verifySlotPermutationId,
         permutations = prior ? possible.filter(option => prior.permutations.some(previous => key(previous) === key(option))) : possible;
       }
       const model = { key: control, permutations, evidence: after.observation_ref, tried: [...(prior?.tried ?? []), key(values)] };
-      state = { ...local, models: { ...local.models, [key(control)]: model }, count: local.count + 1 };
+      const revision = recordSlotRevision(local, proposal.route[index]!, positions, actual, model);
+      state = { layout: local.layout, models: { ...local.models, [key(control)]: model }, count: local.count + 1,
+        ...(revision ? { revision } : {}) };
       if (result.resolutionCompletion || !actual.length) return result;
       const changedSlots = actual.flatMap((ink, i) => values[i] !== ink ? [i] : []);
       const changed = changedSlots.length;

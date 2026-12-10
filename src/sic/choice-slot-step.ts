@@ -15,7 +15,33 @@ const point = (p: NativePoint | undefined): p is NativePoint => !!p && p.length 
 const at = ([x, y]: NativePoint) => site(x + 1, y + 1, 'pixel');
 const same = (a: NativePoint, b: NativePoint) => a[0] === b[0] && a[1] === b[1];
 
-function trial(f: SlotChoiceFacts, evidence: readonly string[]) {
+export type SlotRevision = {
+  layout: string;
+  control: NativePoint;
+  point: NativePoint;
+  predicted: number;
+  observed: number;
+  remaining: number;
+  returnRef: string;
+  measurements: { control: NativePoint; returnRef: string }[];
+};
+type RevisionContext = SlotRevision & { path: readonly NativePoint[] };
+
+function priorRevision(f: SlotChoiceFacts, evidence: readonly string[], r?: RevisionContext) {
+  if (!r || f.projected || !r.layout || r.remaining !== 0 || !point(r.control) || !point(r.point)
+    || !integer(r.predicted) || !integer(r.observed) || r.predicted === r.observed
+    || !evidence.includes(r.returnRef) || (r.measurements.at(-1) ?? r).returnRef !== evidence[0]
+    || same(r.control, f.control) || r.measurements.some(m => !point(m.control) || !evidence.includes(m.returnRef))
+    || new Set([r, ...r.measurements].map(m => m.returnRef)).size !== 1 + r.measurements.length
+    || new Set([r, ...r.measurements].map(m => m.control.join(','))).size !== 1 + r.measurements.length) return;
+  if (f.phase === 'measure' && !r.path.length && r.measurements.every(m => !same(m.control, f.control))) return r;
+  if (f.phase === 'route' && r.path.length && r.path.length === f.routeLength && r.path.every(point) && same(r.path[0]!, f.control)
+    && r.measurements.length && r.measurements.every(m => r.path.some(c => same(c, m.control)))
+    && !r.path.some(c => same(c, r.control))) return r;
+}
+
+const controlAt = (p: NativePoint) => noun('control', { location: at(p) });
+function trial(f: SlotChoiceFacts, evidence: readonly string[], revision?: RevisionContext) {
   const s = f.selection;
   if (!s || f.projected !== false || f.alternatives !== 0 || !point(f.target) || !integer(f.targetInk)
     || s.order !== 'left_then_top' || s.unmeasured !== s.alternatives.length + 1
@@ -26,7 +52,18 @@ function trial(f: SlotChoiceFacts, evidence: readonly string[]) {
   if (eligible.some(({ point: [x, y] }) => x < f.control[0] || x === f.control[0] && y < f.control[1])) return;
   const tie = eligible.some(a => a.point[0] === f.control[0]);
   const control = noun('control', { location: at(f.control) });
-  const why: Clause[] = [action('need', { subject: noun('mark', { location: at(f.target) }), object: color(f.targetInk) })];
+  const why: Clause[] = [];
+  if (revision) {
+    const last = revision.measurements.at(-1);
+    if (!last) why.push(relate('but',
+      action('predict', { subject: noun('model', { of: controlAt(revision.control) }), tense: 'past',
+        object: color(revision.predicted), location: at(revision.point) }),
+      action('show', { subject: noun('slot'), tense: 'past', object: color(revision.observed) }), 'comma'));
+    else why.push(action('measure', { subject: such('SIC'), tense: 'past', object: noun('effect', { of: controlAt(last.control) }) }));
+    why.push(action('find', { subject: such('SIC'), tense: 'past', object: noun('route', { article: 'no' }),
+      destination: { preposition: 'without', term: noun('model', { modifier: 'refuted', of: controlAt(revision.control) }) } }));
+  }
+  why.push(action('need', { subject: noun('mark', { location: at(f.target) }), object: color(f.targetInk) }));
   if (s.novelAlignment) why.push(action('align', { subject: control, destination: { preposition: 'with',
     term: noun(s.axis === 0 ? 'column' : 'row', { article: 'a', modifier: 'untested', of: noun('slot', { plural: true }) }) } }));
   else if (s.unmeasured === 1) why.push(action('be', { subject: control, object: noun('control', { modifier: 'last' }),
@@ -39,8 +76,9 @@ function trial(f: SlotChoiceFacts, evidence: readonly string[]) {
   const goal = action('test', { object: noun('control', { article: 'this' }),
     purpose: action('measure', { object: noun('movement', { of: noun('color', { plural: true }) }) }) });
   const expected = action('compare', { object: noun('position', { of: noun('color', { article: 'each' }) }),
-    destination: { preposition: 'after', term: noun('click', { location: at(f.control) }) }, instrument: noun('position', { article: 'its', modifier: 'initial' }) });
-  return choiceRationale('slots.measure', sentences(...why, goal), { ...f }, evidence, { goal, expected });
+    destination: { preposition: 'after', term: noun('click', { location: at(f.control) }) },
+    instrument: noun('position', { article: 'its', modifier: 'earlier' }) });
+  return choiceRationale('slots.measure', sentences(...why, goal), { ...f, revision }, evidence, { goal, expected });
 }
 
 function distinguish(f: SlotChoiceFacts, evidence: readonly string[], modelRef: string | undefined) {
@@ -51,7 +89,8 @@ function distinguish(f: SlotChoiceFacts, evidence: readonly string[], modelRef: 
   const slot = noun('slot', { location: at(d.position) });
   const goal = action('test', { object: noun('control', { location: at(f.control) }),
     purpose: action('distinguish', { object: noun('arrangement', { plural: true }) }) });
-  const why = sentences(action('fit', { subject: count('arrangement', f.alternatives), object: noun('return', { modifier: 'earlier' }) }),
+  const why = sentences(action('fit', { subject: count('arrangement', f.alternatives), object: noun('return', { modifier: 'earlier' }),
+    destination: { preposition: 'from', term: controlAt(f.control) } }),
     action('predict', { subject: noun('arrangement', { plural: true }), object: count('color', d.colors.length, undefined, 'different'),
       location: at(d.position) }), goal);
   return choiceRationale('slots.distinguish', why, { ...f, modelRef }, evidence, { goal,
@@ -61,7 +100,7 @@ function distinguish(f: SlotChoiceFacts, evidence: readonly string[], modelRef: 
 
 /** The focus is the immediate projected change. A milestone can be several
  * clicks away, and a necessary shift can serve a different mark entirely. */
-function route(f: SlotChoiceFacts, evidence: readonly string[], p: Projection) {
+function route(f: SlotChoiceFacts, evidence: readonly string[], p: Projection, revision?: RevisionContext) {
   const { focus, marks, milestone, modelRef } = p;
   const { routeLength, matchesBefore, matchesAfter, targetCount, movement, necessary } = f;
   if (!modelRef || !evidence.includes(modelRef) || f.alternatives !== 1 || !integer(routeLength) || !routeLength
@@ -81,10 +120,13 @@ function route(f: SlotChoiceFacts, evidence: readonly string[], p: Projection) {
   const why: Clause[] = [action('match', { subject: noun('route', { modifier: 'shortest',
     with: noun('control', { modifier: 'measured', plural: true }) }), object: count('mark', targetCount, targetCount > 1 ? targetCount : undefined),
     tense: 'can', destination: { preposition: 'in', term: count('click', routeLength) } })];
+  if (revision) why.unshift(action('use', { subject: noun('route', { modifier: 'new' }),
+    object: noun('control', { plural: revision.measurements.length > 1 ? true : undefined, modifier: 'measured',
+      location: termList(...revision.measurements.map(m => at(m.control))) }) }));
   if (f.compared?.length) {
     const tied = f.compared.filter(o => o.clicks === routeLength).length;
-    why.push(tied ? action('find', { subject: noun('search'), object: noun('route', { article: 'this' }), tense: 'past', state: 'first',
-      destination: { preposition: 'among', term: count('route', tied + 1, undefined, 'tied') } })
+    why.push(tied ? action('find', { subject: noun('search'), object: noun('opening', { article: 'this' }), tense: 'past', state: 'first',
+      destination: { preposition: 'among', term: count('opening', tied + 1, undefined, 'tied') } })
       : action('find', { subject: noun('search'), object: noun('route', { article: 'no' }), tense: 'past',
         destination: { preposition: 'within', term: count('click', routeLength) }, instrument: count('opening', f.compared.length, undefined, 'other') }));
   }
@@ -120,14 +162,16 @@ function route(f: SlotChoiceFacts, evidence: readonly string[], p: Projection) {
       : sentences(immediate, action('expect', { subject: such('SIC'), object: count('match', matchesAfter),
         destination: { preposition: 'among', term: count('slot', targetCount, undefined, 'marked') } }));
   const goal = action('match', { object: noun('mark', { location: at(milestone.point) }), instrument: color(milestone.wanted) });
-  return choiceRationale('slots.route', sentences(...why), { ...f, projection: p }, evidence, { goal, expected });
+  return choiceRationale('slots.route', sentences(...why), { ...f, projection: p, revision }, evidence, { goal, expected });
 }
 
-export function slotStepChoice(facts: SlotChoiceFacts, evidence: readonly string[], modelRef?: string, projection?: Projection) {
+export function slotStepChoice(facts: SlotChoiceFacts, evidence: readonly string[], modelRef?: string, projection?: Projection,
+  context?: RevisionContext) {
   if (point(facts.control) && evidence.length && evidence.every(Boolean)) {
-    const step = facts.phase === 'measure' ? trial(facts, evidence)
+    const revision = priorRevision(facts, evidence, context);
+    const step = facts.phase === 'measure' ? trial(facts, evidence, revision)
       : facts.phase === 'distinguish' ? distinguish(facts, evidence, modelRef)
-        : projection && modelRef === projection.modelRef && route(facts, evidence, projection);
+        : projection && modelRef === projection.modelRef && route(facts, evidence, projection, revision);
     if (step) return step;
   }
   return slotChoiceRationale(facts, evidence);

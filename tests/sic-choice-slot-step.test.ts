@@ -3,6 +3,7 @@ import test from 'node:test';
 import { captureChoiceRationale, type ChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { slotChoiceRationale, type SlotChoiceFacts } from '../src/sic/choice-family-rationales.ts';
 import { slotStepChoice } from '../src/sic/choice-slot-step.ts';
+import { recordSlotRevision, slotRevisionForChoice } from '../src/sic/slot-permutation.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
 
 const palette = ['#FFFFFF','#CCCCCC','#999999','#666666','#333333','#000000','#E53AA3','#FF7BCC',
@@ -34,7 +35,7 @@ test('an untested control measures an effect before any route can use it', () =>
   assert.match(why, /control at pixel \(5, 33\).*2 untested controls.*leftmost/);
   assert.match(why, /Test this control to measure/);
   assert.doesNotMatch(why, /projected|measured|uppermost/);
-  assert.match(check, /position of each color after the click at pixel \(5, 33\) with its initial position/);
+  assert.match(check, /position of each color after the click at pixel \(5, 33\) with its earlier position/);
 });
 
 test('resolve a real tie, prefer a novel axis, and reject an inconsistent order', () => {
@@ -52,7 +53,7 @@ test('the ambiguous control keeps both colors open at the discriminating slot', 
   const f = { phase: 'distinguish', control: [48, 26], alternatives: 2, projected: false,
     distinguishing: { position: [17, 26], colors: [1, 2] } } as const;
   const { why, check } = read(slotStepChoice(f, refs, measured));
-  assert.match(why, /2 arrangements.*2 different colors.*pixel \(18, 27\).*pixel \(49, 27\)/);
+  assert.match(why, /2 arrangements fit the earlier return from the control at pixel \(49, 27\).*2 different colors.*pixel \(18, 27\).*pixel \(49, 27\)/);
   assert.match(check, /light gray or it contains gray/);
   assert.deepEqual(slotStepChoice(f, refs), slotChoiceRationale(f, refs));
   assert.equal(slotStepChoice({ ...f, distinguishing: { position: [17, 26], colors: [1, 1] } }, refs, measured).expected, undefined);
@@ -95,4 +96,55 @@ test('a missing witness, incompatible source, or one wrong projected color remov
     assert.deepEqual(slotStepChoice(finish, refs, measured, p), slotChoiceRationale(finish, refs));
   }
   assert.deepEqual(slotStepChoice(finish, [observationRef], measured, proof), slotChoiceRationale(finish, [observationRef]));
+});
+
+test('only a witnessed rejection of a unique operator explains the next trial', () => {
+  const control = [49, 24] as const;
+  const leg = { control, values: [1, 11], prediction: [11, 1] };
+  const positions = [[18, 18] as const, [24, 18] as const];
+  const prior = { key: control, evidence: measured, tried: [], permutations: [[1, 0]] };
+  const local = { layout: 'same', count: 1, models: { '[49,24]': prior } };
+  const model = { ...prior, permutations: [], evidence: observationRef };
+  const revision = recordSlotRevision(local, leg, positions, [1, 11], model);
+  assert.ok(revision);
+  assert.deepEqual(revision.point, [18, 18]);
+  const state = { ...local, revision, models: { '[49,24]': model } };
+  const context = slotRevisionForChoice(state, observationRef, null);
+  assert.ok(context);
+  const explain = (r = context, evidence = refs) => read(slotStepChoice(trial, evidence, undefined, undefined, r)).why;
+  assert.match(explain(), /control at pixel \(50, 25\) predicted yellow at pixel \(19, 19\), but the slot showed light gray.*found no route.*Test this control/);
+  assert.deepEqual(leg.prediction, [11, 1]);
+  for (const changed of [prior, { ...model, evidence: '' }, { ...model, key: trial.control }]) {
+    assert.equal(recordSlotRevision(local, leg, positions, [1, 11], changed), undefined);
+  }
+  assert.equal(recordSlotRevision(local, leg, positions, [11, 1], model), undefined);
+  assert.equal(recordSlotRevision(local, leg, positions, [1], model), undefined);
+  assert.equal(recordSlotRevision(local, { ...leg, prediction: [11, 11] }, positions, [1, 11], model), undefined);
+  assert.equal(slotRevisionForChoice({ ...state, layout: 'different' }, observationRef, null), undefined);
+  assert.equal(slotRevisionForChoice({ ...state, models: local.models }, observationRef, null), undefined);
+  assert.equal(slotRevisionForChoice(state, measured, null), undefined);
+  for (const r of [{ ...context, remaining: 1 }, { ...context, predicted: 1 }, { ...context, control: trial.control },
+    { ...context, returnRef: '' }, { ...context, path: [control] }]) assert.doesNotMatch(explain(r), /refuted/);
+  assert.doesNotMatch(explain(context, [measured]), /refuted/);
+});
+
+test('a new path must actually use the fresh measurement and exclude the rejected operator', () => {
+  const revision = { layout: 'board', control: [49, 24] as const, point: [18, 18] as const,
+    predicted: 11, observed: 1, remaining: 0, returnRef: measured, measurements: [] };
+  const model = { key: revision.control, evidence: measured, tried: [], permutations: [] };
+  const local = { layout: 'board', count: 1, revision, models: { '[49,24]': model } };
+  const fresh = { key: finish.control, evidence: observationRef, tried: [], permutations: [[1, 0]] };
+  const next = recordSlotRevision(local, { control: finish.control, values: [1, 11], prediction: null },
+    [[18, 18], [24, 18]], [11, 1], fresh);
+  const state = { ...local, revision: next, models: { ...local.models, '[31,57]': fresh } };
+  const r = slotRevisionForChoice(state, observationRef, [finish.control]);
+  assert.ok(r);
+  assert.match(read(slotStepChoice(trial, refs, undefined, undefined, { ...r, path: [] })).why,
+    /measured the effect.*\(32, 58\).*found no route.*\(50, 25\)/);
+  const latest = { ...proof, modelRef: observationRef };
+  assert.match(read(slotStepChoice({ ...finish, projected: false }, refs, observationRef, latest, r)).why, /new route uses the measured control at pixel \(32, 58\)/);
+  for (const context of [{ ...r, path: [revision.control] }, { ...r, path: [] },
+    { ...r, measurements: [{ control: trial.control, returnRef: observationRef }] }]) {
+    assert.doesNotMatch(read(slotStepChoice({ ...finish, projected: false }, refs, observationRef, latest, context)).why, /new route/);
+  }
 });
