@@ -1093,7 +1093,13 @@ export function createSicNavigateRevealedGrid(): NativeFamily<Proposal> {
       const holdChanged = proposal.hold && (!next.obstacles.includes(proposal.hold.target)
         || next.nextHazards?.includes(next.position)
         || acquired?.state.timing?.clock?.rails[proposal.hold.rail]?.period !== proposal.hold.period);
-      return { matched, seal_prefix: !matched || !!terrainContradicted || !!routeChanged || !!exitChanged || !!holdChanged || index + 1 >= proposal.actions.length, reason: choice.kind === 'pulse' ? 'check_revealed_cells' : choice.kind === 'move'
+      const seal = !matched || !!terrainContradicted || !!routeChanged || !!exitChanged || !!holdChanged || index + 1 >= proposal.actions.length;
+      // The runtime defers record() until the prefix closes. Capture the
+      // intermediate public return here without advancing the acquired state.
+      const intermediate = !seal && proposal.walk && choice.kind === 'move'
+        ? gridRecord(local.grid, prior, next, choice.target, before.observation_ref, after.observation_ref)
+        : undefined;
+      return { matched, seal_prefix: seal, ...(intermediate ? { resolutionObservation: intermediate } : {}), reason: choice.kind === 'pulse' ? 'check_revealed_cells' : choice.kind === 'move'
         ? probeLanding ? 'check_directional_marker_landing' : matched ? 'observed_grid_step' : 'grid_step_contradicted' : proposal.hold ? 'verify_stationary_control_return' : 'observe_obstacle_phase' };
     },
     record(before, after, _action, first, second, proposal, index, frames) {

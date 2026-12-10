@@ -1,20 +1,20 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "campaign-2-series-04-grouped-paint",
+  "series": "campaign-2-series-05-observe-open-prefix",
   "baseSha": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "R11L"
+    "SNAR"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
   "revision": 1,
   "previousRuns": [
     {
-      "game": "R11L",
-      "sourceSha": "11e9a7be13ab3a55491920873054c519ef4bf556",
-      "runId": 48603060246
+      "game": "SNAR",
+      "runId": 48603492783,
+      "sourceSha": "b0598931d974533f90cbb2d4e8cd3d3b5aecb833"
     }
   ],
-  "notes": "Capture and verify the changed evidence and wording. Match all F prefixes, original budgets, commands and public frames from L1. Registry changes follow the comparison."
+  "notes": "A106 and A158 lacked an intermediate grid measurement before record(). Compare all 163 commands, budgets and returns with the earlier receipts."
 }
