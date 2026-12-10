@@ -231,6 +231,25 @@ function explainCargoStep(local: Memory, move: Move, index: number) {
   }
 }
 
+// Use the selected path only. A lateral step may increase the distance to
+// the stance. Check the later input *here* with the search's clearance rule.
+function cargoDetour(local: Memory, at: Position, index: number, nextIndex: number, stance: NativePoint) {
+  const move = local.steps[index]!;
+  const distance = ([x, y]: NativePoint) => Math.abs(x - stance[0]) + Math.abs(y - stance[1]);
+  if (distance(move.next.actor) <= distance(at.actor)) return;
+  let bend = index + 1;
+  while (bend < nextIndex && local.steps[bend]!.input === move.input) bend++;
+  if (bend >= nextIndex) return;
+  const input = local.steps[bend]!.input, start = local.steps[bend - 1]!.next.actor;
+  const direction = directions.find(([key]) => key === input);
+  if (!direction || distance(local.steps[bend]!.next.actor) >= distance(start)) return;
+  const [, dx, dy] = direction, floor = new Set(local.layout.floor), free = cargoClearance(floor, at);
+  const occupied = [at.actor, ...(at.held < 0 ? [] : at.cargo[at.held]!)];
+  const origin = occupied.find(p => !free(shift(p, dx, dy)));
+  const blocked = origin && shift(origin, dx, dy);
+  return { input, start, ...(blocked && origin ? { conflict: { origin, blocked, occupied: floor.has(key(blocked)) } } : {}) };
+}
+
 function explainCargoChoice(local: Memory, move: Move, index: number, evidence: readonly string[]) {
   const at = local.steps[index - 1]?.next ?? local.at;
   const nextIndex = local.steps.findIndex((step, i) => i > index && step.intent !== 'move');
@@ -244,6 +263,7 @@ function explainCargoChoice(local: Memory, move: Move, index: number, evidence: 
   const known = move.intent === 'move' ? local.moves : local.interactions.includes(move.intent);
   const approach = nextIndex > index ? nextIndex - index : null;
   const stance = next ? local.steps[nextIndex - 1]!.next.actor : undefined;
+  const detour = move.intent === 'move' && stance ? cargoDetour(local, at, index, nextIndex, stance) : undefined;
   const comparison = move.intent === 'move' && index === 0 && stance && approach
     ? compareCargoApproaches(local.layout, at, move.input, stance, approach)?.facts : undefined;
   const deliveries = index === 0 && local.plan?.length === local.steps.length ? local.steps.filter(step => step.intent === 'drop') : [];
@@ -251,6 +271,7 @@ function explainCargoChoice(local: Memory, move: Move, index: number, evidence: 
   const remainingGroups = new Set(deliveries.slice(1).filter(step => step.subject !== firstDelivery?.subject).map(step => step.subject)).size;
   const choice = cargoChoiceRationale({ intent: move.intent, input: move.input, subject: move.subject,
     known, at, next: move.next,
+    ...(detour ? { detour } : {}),
     ...(index === 0 && local.recentSplit && local.recentSplit.afterRef === evidence[0]
       ? { recentSplit: local.recentSplit } : {}),
     ...(release && remainingTurns.length && remainingTurns.every(step => step.intent === 'turn' && step.subject === subject)

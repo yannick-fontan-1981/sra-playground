@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { cargoExpectedClause, type CargoStepForecast } from '../src/sic/choice-cargo-expectation.ts';
 import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { cargoChoiceRationale, type CargoChoiceFacts } from '../src/sic/choice-pivot-cargo-rationale.ts';
 import { isReasoningClause, renderSentence } from '../src/sic/reasoning-english.ts';
@@ -141,4 +142,35 @@ test('a matching footprint can still be on the opposite side of the actor at rel
     const changed = structuredClone(f); change(changed);
     assert.doesNotMatch(explain(changed), /additional rotations|directly to the left/);
   }
+});
+
+test('a lateral approach names the blocked tile and the later input without ruling out the other side', () => {
+  const f: CargoChoiceFacts = { ...rotation(), intent: 'move', input: 'ACTION3',
+    at: { actor: [1,0], held: 0, delivered: 0, cargo: [[[1,1]],[[1,2],[1,3],[1,4]]] },
+    next: { actor: [0,0], held: 0, delivered: 0, cargo: [[[0,1]],[[1,2],[1,3],[1,4]]] },
+    nextInteraction: { intent: 'drop', actor: [1,7], subject: 0, cargo: [[[1,8]],[[1,2],[1,3],[1,4]]] },
+    floor: ['1,0','0,0','1,1','0,1','1,2','1,3','1,4','1,7','1,8'],
+    detour: { input: 'ACTION2', start: [0,0], conflict: { origin: [1,1], blocked: [1,2], occupied: true } },
+    approachComparison: { plannedMoves: 9, stance: [1,7], shortestAlternative: 9, otherInputs: ['ACTION4'] } };
+  assert.match(explain(f), /held tile at row 2, column 2 cannot enter the occupied cell at row 3, column 2 with Down.*Left should move.*plan uses Down from row 1, column 1.*9 moves.*Right/i);
+  f.at.cargo[1]!.shift();
+  assert.doesNotMatch(explain(f), /cannot enter/);
+  f.detour!.conflict!.occupied = false;
+  assert.doesNotMatch(explain(f), /cannot enter/);
+  f.floor = f.floor.filter(p => p !== '1,2');
+  assert.match(explain(f), /cannot enter the blocked cell at row 3, column 2/);
+  delete f.detour;
+  assert.doesNotMatch(explain(f), /cannot enter|plan uses Down/);
+});
+
+
+test('a bent group lists all three sites once, while a straight group keeps both end points', () => {
+  const text = (points: [number,number][]) => {
+    const forecast: CargoStepForecast = { guard: 'cargo_pose', basis: 'measured_operation', intent: 'attach', input: 'ACTION5',
+      heldBefore: -1, heldAfter: 0, subject: 0, actor: { before: [0,6], after: [0,6], ink: 10 },
+      grid: { origin: [7,6], pitch: 5, core: 0 }, receivingCells: [], groups: [{ before: points, after: points, freeInk: 11 }] };
+    return renderSentence(cargoExpectedClause(forecast)!);
+  };
+  assert.match(text([[1,8],[0,8],[0,7]]), /at row 9, column 2, row 9, column 1, and row 8, column 1/);
+  assert.match(text([[0,9],[0,8],[0,7]]), /between row 8, column 1 and row 10, column 1/);
 });

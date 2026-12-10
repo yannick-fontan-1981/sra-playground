@@ -11,6 +11,51 @@ export interface TraceCoverageFacts {
 const at=(point:readonly number[])=>site(point[0]!+1,point[1]!+1);
 const cell=(point:readonly number[],modifier?:'selected'|'remaining'|'unvisited'):Term=>noun('cell',{location:at(point),...(modifier?{modifier}:{})});
 
+type Point = readonly number[];
+const record = (value: unknown) => value !== null && typeof value === 'object' && !Array.isArray(value)
+  ? value as Record<string, unknown> : undefined;
+const point = (value: unknown): value is Point => Array.isArray(value) && value.length === 2 && value.every(Number.isInteger);
+const same = (a: Point, b: Point) => a[0] === b[0] && a[1] === b[1];
+const edge = (value: unknown): value is [Point, Point] => Array.isArray(value) && value.length === 2 && value.every(point);
+
+/** Propagation removes a link when either end has its full quota of fixed
+ * links. Use only earlier rounds of the retained search, including on a
+ * continued prefix. An eventual route is not evidence of what forced it. */
+function exclusionWitness(f: TraceCoverageFacts, neighbor: Point, evidence: readonly string[]) {
+  const receipt = record(record(f.searchReceipt)?.receipt);
+  const scope = record(receipt?.scope), values = record(receipt?.values);
+  if (receipt?.operation_ref !== 'mechanics.coverage_partition.single_visit_residual' || receipt.mode_ref !== 'PROPAGATE'
+    || receipt.status !== 'COMPLETE' || receipt.cause !== 'RESIDUAL_CONSTRAINTS_CALCULATED'
+    || !values || !Array.isArray(values.contradiction_certificates) || values.contradiction_certificates.length
+    || typeof scope?.evidence_revision_ref !== 'string' || !evidence.includes(scope.evidence_revision_ref)) return;
+  const degrees = record(values.degree_requirements), rounds = values.reduction_witnesses;
+  const { allowedEdges } = f, head = f.path[f.covered - 1];
+  if (!degrees || !head || !Array.isArray(allowedEdges) || !allowedEdges.every(edge) || !Array.isArray(rounds)
+    || !Array.isArray(values.forced_edge_refs) || !Array.isArray(values.forbidden_edge_refs)) return;
+  const index = allowedEdges.findIndex(pair => pair.some(p => same(p, head)) && pair.some(p => same(p, neighbor)));
+  const blocked = 'e:' + index;
+  if (index < 0 || !f.forbiddenEdges.includes(blocked) || !values.forbidden_edge_refs.includes(blocked)) return;
+  const fixed = new Set<string>();
+  for (const [round, raw] of rounds.entries()) {
+    const step = record(raw);
+    if (!step || step.round !== round || !Array.isArray(step.removed_edges) || !Array.isArray(step.forced_edges)) return;
+    if (step.removed_edges.includes(blocked)) {
+      for (const anchor of [head, neighbor]) {
+        const required = degrees['cell:' + anchor[0] + ':' + anchor[1]];
+        if (required !== 1 && required !== 2) continue;
+        const others = allowedEdges.flatMap(([a, b], i) => !fixed.has('e:' + i) ? []
+          : same(a, anchor) ? [b] : same(b, anchor) ? [a] : []);
+        if (others.length === required) return { anchor, others, required };
+      }
+      return;
+    }
+    for (const ref of step.forced_edges) {
+      if (typeof ref !== 'string' || !values.forced_edge_refs.includes(ref) || f.forbiddenEdges.includes(ref)) return;
+      fixed.add(ref);
+    }
+  }
+}
+
 /** Coordinates and residual witnesses come from the search that chose this
  * step. The requested single-visit experiment remains a hypothesis. */
 export function traceCoverageChoice(f:TraceCoverageFacts,evidence:readonly string[]) {
@@ -42,7 +87,21 @@ export function traceCoverageChoice(f:TraceCoverageFacts,evidence:readonly strin
       destination:{preposition:'with',term:count('cell',first.remaining??remaining-1,undefined,'unvisited')},tense:'would'}));
     else if(first.reason==='visited') clauses.push(action('repeat',{subject:noun('step',{of:options}),object:noun('visit',{modifier:'earlier'}),tense:'would'}));
     else if(first.reason==='closed') clauses.push(action('exclude',{subject:noun('model',{modifier:'current'}),object:options,instrument:noun('separator',{modifier:'wider'})}));
-    else if(first.reason==='forced') clauses.push(action('conflict',{subject:noun('step',{of:options}),destination:{preposition:'with',term:noun('connection',{modifier:'required',of:noun('model',{modifier:'current'})})},tense:'would'}));
+    else if (first.reason === 'forced') {
+      for (const other of alternatives) {
+        const witness = exclusionWitness(f, other.point, evidence);
+        const click = noun('click', { article: 'a', location: at(other.point) });
+        if (!witness) {
+          clauses.push(action('exclude', { subject: noun('model', { modifier: 'current' }), object: click }));
+          continue;
+        }
+        clauses.push(action('require', { subject: noun('model', { modifier: 'current' }),
+          object: count('connection', witness.required, undefined, witness.required === 1 ? 'remaining' : undefined),
+          origin: at(witness.anchor), destination: { preposition: 'to', term: termList(...witness.others.map(at)) } }));
+        clauses.push(action('require', { subject: click, object: noun('connection', { article: 'a', modifier: 'additional' }),
+          tense: 'would' }));
+      }
+    }
     else {
       clauses.push(action('remain',{subject:options,destination:{preposition:'among',term:noun('option',{modifier:'possible',plural:true})}}));
       clauses.push(action('find',{subject:noun('search'),object:noun('route',{modifier:'complete'}),state:'first',

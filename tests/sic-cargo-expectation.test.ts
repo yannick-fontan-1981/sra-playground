@@ -153,6 +153,7 @@ test('a measured attachment can refute the predicted grouping and retain the ori
   assert.ok(reason);
   const why = renderSentence(reason.clause, last.after.palette);
   assert.ok(why.includes('Action ' + last.sequence + ' showed that 1 of 4 tiles changed color, so SIC revised the plan.'));
+  assert.match(why, /held tile at row 2, column 2 cannot enter the occupied cell at row 3, column 2 with Down.*plan uses Down from row 1, column 1/i);
   assert.match(why, /held tile at row 2, column 2.*9 moves.*Left.*9 moves.*Right.*complete route of 91 commands uses the fewest commands among the compared routes/);
   for (const step of revised.steps.slice(1)) assert.equal(step.resolutionExplanation?.choice?.facts.recentSplit, undefined);
   assert.equal(resolutionSentence(captured.expected, row.before.palette, captured), text);

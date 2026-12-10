@@ -16,6 +16,7 @@ export interface CargoChoiceFacts {
   deliveryOrder?: { firstPlacement: NativePoint[]; remainingGroups: number };
   recentSplit?: { subject: number; changed: NativePoint[]; resting: NativePoint[]; beforeRef: string; afterRef: string };
   turnPath?: { releaseActor: NativePoint; pivots: NativePoint[] };
+  detour?: { input: string; start: NativePoint; conflict?: { origin: NativePoint; blocked: NativePoint; occupied: boolean } };
 }
 const cells = (points: readonly NativePoint[]) => termList(...points.map(cell));
 const receivers = (points?: readonly NativePoint[]) => noun('cell', { modifier: 'receiving', ...(points?.length === 1 ? {} : { plural: true as const }),
@@ -117,6 +118,21 @@ export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly
       content: action('change', { tense: 'past', subject: count('tile', group.length, group.length + split.resting.length),
         object: { kind: 'noun', head: 'color' } }) }),
       action('revise', { subject: such('SIC'), tense: 'past', object: noun('plan') }), 'comma'));
+  }
+  if (facts.intent === 'move' && facts.detour && next && facts.approach && facts.approach > 1) {
+    const { input, start, conflict } = facts.detour;
+    if (conflict) {
+      const { origin, blocked, occupied } = conflict;
+      const held = facts.at.cargo[facts.at.held]?.some(p => samePoint(p, origin));
+      const fixed = facts.at.cargo.some((g, j) => j !== facts.at.held && g.some(p => samePoint(p, blocked)));
+      if ((held || samePoint(origin, facts.at.actor)) && (occupied ? fixed : !facts.floor.includes(blocked.join(',')))) {
+        clauses.push(action('enter', { subject: held ? heldTile(origin) : actor, tense: 'can', negative: true,
+          object: noun('cell', { modifier: occupied ? 'occupied' : 'blocked', location: cell(blocked) }), instrument: command(input) }));
+      }
+    }
+    clauses.push(relate('and', action('move', { subject: command(facts.input), object: noun('piece', { modifier: 'controlled' }),
+      tense: 'should', destination: { preposition: 'toward', term: cell(start) } }),
+      action('use', { subject: noun('plan'), object: command(input), origin: cell(start) }), 'comma'));
   }
   if (facts.intent === 'attach') {
     const load = noun(single ? 'tile' : 'group', { modifier: 'adjacent', location: cells(group) });

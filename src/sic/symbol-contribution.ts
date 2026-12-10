@@ -152,7 +152,7 @@ export function projectRecalledInstruction(memory: SymbolAcquisition, observatio
   const { learned } = memory;
   if (!learned || memory.epoch !== observation.level_epoch - 1) return null;
   const grid = new FrameGrid(rows), transaction = prior ?? optionalDiagram(() => rebindSymbolWorkspace(grid, learned));
-  const step = transaction && optionalDiagram(() => nextSymbolStep(grid, transaction));
+  const step = transaction && optionalDiagram(() => nextSymbolStep(grid, transaction, observation.observation_ref));
   return transaction && step ? { step, transaction, learned,
     rationale: symbolContributionChoiceRationale(transferredSymbolChoiceFacts(step, transaction),
       [observation.observation_ref, ...learned.proof]) } : null;
@@ -182,7 +182,7 @@ export function createSicSymbolContribution(): NativeFamily<Proposal> {
       const frame = new FrameGrid(rows), guide = local.transaction ? null : optionalDiagram(() => guideAt(frame, observation, local.appearance));
       const learned = local.learned;
       const transaction = guide || !learned ? null : local.transaction ?? optionalDiagram(() => rebindSymbolWorkspace(frame, learned));
-      const step = transaction ? optionalDiagram(() => nextSymbolStep(frame, transaction)) : null;
+      const step = transaction ? optionalDiagram(() => nextSymbolStep(frame, transaction, observation.observation_ref)) : null;
       const transfer = transaction && learned && step ? { transaction, learned, step } : null;
       if (!guide && !transfer) return null;
       const [x, y] = guide ? [guide.center[1], guide.center[0]] : transfer!.step.point;

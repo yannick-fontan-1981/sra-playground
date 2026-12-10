@@ -1,5 +1,5 @@
 import { choiceRationale, type ChoiceRationale } from './choice-rationale.ts';
-import { action, check, count, noun, pair, relate, sentences, site, type Clause, type Term } from './reasoning-english.ts';
+import { action, check, count, noun, pair, relate, sentences, site, termList, type Clause, type Term } from './reasoning-english.ts';
 import type { CargoOperationReceipt } from './cargo-operation-evidence.ts';
 
 type Cell = readonly [number, number];
@@ -29,7 +29,8 @@ const same = (a: Cell, b: Cell) => a[0] === b[0] && a[1] === b[1];
 const sameCells = (a: readonly Cell[], b: readonly Cell[]) => a.length === b.length && a.every(cell => b.some(other => same(cell, other)));
 const validCell = (cell: Cell) => cell.length === 2 && cell.every(value => Number.isSafeInteger(value) && value >= 0);
 const validInk = (ink: number) => Number.isSafeInteger(ink) && ink >= 0;
-const sites = (cells: readonly Cell[]): Term => cells.slice(1).reduce((joined, cell) => pair(joined, at(cell)), at(cells[0]!));
+const sites = (cells: readonly Cell[]): Term => cells.length > 2 ? termList(...cells.map(at))
+  : cells.length === 2 ? pair(at(cells[0]!), at(cells[1]!)) : at(cells[0]!);
 const tiles = (number: number) => number === 1 ? noun('tile') : count('tile', number, number);
 const bareColor: Term = { kind: 'noun', head: 'color' };
 

@@ -4,6 +4,6 @@ Branche `codex/sic-clarity-lot-4` depuis `966661d1a2537918c5bb9be20f980efafdabd2
 
 [HPDL](series-09/HPDL-native-review-10fd60d6.md) 54/54, 3,8/5, 35/38/0 éligibles. [HANO historique](series-09/HANO-review-10fd60d6.md) 60/60, 3,8/5, 50/60/0 sur 10fd. [MIND historique](series-08/MIND-full-16bdfeec.md) 93/93, 4,1/5 sur 16bd. [Série 09](series-09/README.md) et [série 08](series-08/README.md). L'index du palier précédent reste associé à ses propres sources jusqu'à consolidation des matrices.
 
-**Prochaine action** — GABA A357, vérifier la tuile qui interdit Down avant le déplacement latéral. CRAF A91, rattacher les deux verts à la recette consommatrice. ZIPP A1, justifier la liaison verticale écartée. Tester les trois producteurs et rejouer depuis L1. PORT ensuite.
+**Série 11 soumise** — GABA A357, vérifier la tuile qui interdit Down avant le déplacement latéral. CRAF A91, rattacher les deux verts à la recette consommatrice. ZIPP A1, justifier la liaison verticale écartée. **Prochaine action** — lire les trois reçus L1 sur le SHA du push, comparer les champs modifiés aux textes hérités et vérifier les images. PORT ensuite.
 
 Les [priorités](playground-actions.md) et les [réserves communes](common-integration.md) restent en vigueur. Aucun raccordement au registre commun, aucune campagne globale ou publication.

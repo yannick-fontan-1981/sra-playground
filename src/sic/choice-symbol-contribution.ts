@@ -1,7 +1,7 @@
 import { FrameGrid, measureConcentricFrames } from '../logos-engine/v5-concentric-frames.ts';
-import type { DiagramRow } from '../logos-engine/v5-symbolic-diagrams.ts';
+import { measureDiagramRows, measureEqualRowPairs, type DiagramRow } from '../logos-engine/v5-symbolic-diagrams.ts';
 import type { NativeBox, NativePoint } from '../logos-engine/v6-native-types.ts';
-import type { SymbolStep, SymbolTransaction } from './observed-symbol-transactions.ts';
+import type { SymbolConsumer, SymbolStep, SymbolTransaction } from './observed-symbol-transactions.ts';
 import type { VisibleInstruction } from './visible-instruction-card.ts';
 import { choiceRationale } from './choice-rationale.ts';
 import { action, check, count, input, noun, pair, relate, sentences, site, termList, type Clause, type Term } from './reasoning-english.ts';
@@ -17,6 +17,9 @@ export interface SymbolContributionChoiceFacts {
   recipeInput?: boolean;
   intermediate?: boolean;
   recipe?: DiagramRow;
+  guidedRecipeRef?: string;
+  consumer?: SymbolConsumer;
+  outputRequest?: SymbolStep['outputRequest'];
   demand?: { value: number; box: NativeBox };
   measuredDiagram?: unknown;
 }
@@ -38,7 +41,20 @@ export function guidedSymbolChoiceFacts(instruction: VisibleInstruction, frame: 
   } : undefined;
   const pointed = instruction === 'select_indicated_symbol' && measuredDiagram.diagram_point_full_symbol_count === 1;
   const consumes = instruction === 'load_indicated_operand' || instruction === 'deliver_matching_symbol';
+  // Retain the same measured operand pair used by the guided instruction.
+  // A button color alone does not identify a recipe or any of its products.
+  const matching: DiagramRow[] = [];
+  if (instruction === 'apply_indicated_transformation' && measuredDiagram.diagram_point_branch_value_square_count === 1
+    && measuredDiagram.diagram_equal_pair_matches_left_group_count === 1) {
+    const rows = measureDiagramRows(frame);
+    for (const pair of measureEqualRowPairs(frame)) {
+      const values = pair.map(entry => frame.rows[entry.center[0]]?.[entry.center[1]]);
+      for (const row of rows) if (row.branch_value === clickedValue && row.left_values.length === values.length
+        && row.left_values.every((ink, i) => ink === values[i])) matching.push(row);
+    }
+  }
   return { instruction, transferred: false, target, clickedValue, measuredDiagram, ...(selected ? { selected } : {}),
+    ...(matching.length === 1 ? { recipe: matching[0], guidedRecipeRef: observationRef } : {}),
     ...(pointed && clickedValue !== undefined ? { value: clickedValue, valueSource: 'pointed_solid' as const }
       : consumes && selected ? { value: selected.value, valueSource: 'selected_outline' as const }
       : { valueSource: 'unavailable' as const }) };
@@ -57,6 +73,8 @@ export function transferredSymbolChoiceFacts(step: SymbolStep, transaction: Symb
   const validValue = !consumes || transaction.held === step.value;
   return { instruction: transferredInstructions[step.kind], transferred: true, target: step.point,
     ...(validValue ? { value: step.value, valueSource: 'transaction_step' as const } : { valueSource: 'unavailable' as const }),
+    ...(step.outputRequest ? { outputRequest: step.outputRequest } : {}),
+    ...('recipe' in step.job && step.job.consumer ? { consumer: step.job.consumer } : {}),
     recipeInput: !!recipe, intermediate: step.intermediate, ...(recipe ? { recipe } : {}), ...(demand ? { demand } : {}) };
 }
 
@@ -77,6 +95,25 @@ export function symbolContributionChoiceRationale(facts: SymbolContributionChoic
   const selected = noun('symbol', { modifier: 'selected', ...(value === undefined ? {} : { ink: value }),
     ...(facts.selected ? { location: pixel(facts.selected.point) } : {}) });
   const target = pixel(facts.target), recipe = noun('recipe', { modifier: 'visible' });
+  const row = facts.transferred || facts.guidedRecipeRef && evidence.includes(facts.guidedRecipeRef) ? facts.recipe : undefined;
+  const consumer = facts.consumer;
+  const later: Clause[] = [];
+  const out = facts.outputRequest;
+  if (facts.transferred && row && out && evidence.includes(out.observationRef) && row.right_values.includes(out.value)) {
+    const box = out.box;
+    later.push(action('need', { subject: noun('request', { modifier: 'open',
+      location: pixel([(box[0] + box[2]) / 2, (box[1] + box[3]) / 2]) }),
+      object: noun('symbol', { article: 'a', ink: out.value }) }));
+  }
+  if (facts.transferred && row && consumer && evidence.includes(consumer.observationRef)
+    && Number.isSafeInteger(consumer.alternativeCopies) && consumer.alternativeCopies >= 0
+    && consumer.required === consumer.recipe.left_values.filter(ink => ink === consumer.value).length
+    && consumer.required > consumer.alternativeCopies
+    && consumer.required - consumer.alternativeCopies <= row.right_values.filter(ink => ink === consumer.value).length
+    && consumer.recipe.right_values.length) {
+    later.push(action('need', { subject: noun('recipe', { article: 'a', modifier: 'later' }),
+      object: quantities(consumer.recipe.left_values), purpose: action('produce', { object: quantities(consumer.recipe.right_values) }) }));
+  }
   const slot = noun('slot', { of: noun('operand'), location: target });
   const measured = facts.measuredDiagram && typeof facts.measuredDiagram === 'object'
     ? facts.measuredDiagram as Record<string, unknown> : undefined;
@@ -91,9 +128,11 @@ export function symbolContributionChoiceRationale(facts: SymbolContributionChoic
       clause = facts.transferred ? sentences(
         action('be', { subject: noun('symbol', { ...(value === undefined ? {} : { ink: value }), location: target }),
           destination: { preposition: 'in', term: noun('stock') } }),
-        action('need', { subject: facts.recipeInput ? recipe : noun('request', { modifier: 'open', ...(facts.demand ? {
+        ...(facts.recipeInput && row?.left_values.length && row.right_values.length && value !== undefined && row.left_values.includes(value)
+          ? [action('need', { subject: recipe, object: quantities(row.left_values), purpose: action('produce', { object: quantities(row.right_values) }) }), ...later]
+          : [action('need', { subject: facts.recipeInput ? recipe : noun('request', { modifier: 'open', ...(facts.demand ? {
           location: pixel([(facts.demand.box[0]+facts.demand.box[2])/2,(facts.demand.box[1]+facts.demand.box[3])/2]) } : {}) }),
-          object: noun('symbol', { article: 'this' }) }))
+          object: noun('symbol', { article: 'this' }) })]))
         : sentences(action('mark', { subject: noun('guide'), object: symbol, location: target }),
           action('require', { subject: noun('test'), object: noun('selection', { article: 'a' }) }));
       expected = check(action('appear', { subject: noun('outline', { modifier: 'selection', of: symbol }), location: target }));
@@ -109,17 +148,17 @@ export function symbolContributionChoiceRationale(facts: SymbolContributionChoic
         check(action('disappear', { subject: outline })));
       break;
     case 'apply_indicated_transformation': {
-      const products = facts.recipe?.right_values.length ? quantities(facts.recipe.right_values) : noun('symbol', { modifier: 'predicted', plural: true });
-      const loaded = facts.recipe?.left_values.length ? quantities(facts.recipe.left_values) : noun('inputValue', { modifier: 'loaded', plural: true });
+      const products = row?.right_values.length ? quantities(row.right_values) : noun('symbol', { modifier: 'predicted', plural: true });
+      const loaded = row?.left_values.length ? quantities(row.left_values) : noun('inputValue', { modifier: 'loaded', plural: true });
       clause = sentences(action('match', { subject: loaded, object: noun('inputValue', { of: recipe,
-        ...(facts.recipe?.left_values.length === 1 ? {} : { plural: true }) }) }),
+        ...(row?.left_values.length === 1 ? {} : { plural: true }) }) }),
         action('produce', { subject: noun('operation', { location: target }), object: products, tense: 'may' }),
-        ...(facts.intermediate ? [action('match', { subject: products, object: noun('request', { modifier: 'open', plural: true }), negative: true })] : []));
+        ...(later.length ? later : facts.intermediate ? [action('match', { subject: products, object: noun('request', { modifier: 'open', plural: true }), negative: true })] : []));
       goal = check(action('produce', { subject: recipe, object: products, tense: 'can' }));
       expected = sentences(check(action('clear', { subject: noun('operation', { location: target }), object: noun('slot', {
-        of: noun('inputValue', { ...(facts.recipe?.left_values.length === 1 ? {} : { plural: true }) }),
-        ...(facts.recipe?.left_values.length === 1 ? {} : { plural: true }) }) })),
-        facts.recipe ? check(action('appear', { subject: products, destination: { preposition: 'in', term: noun('stock') } }))
+        of: noun('inputValue', { ...(row?.left_values.length === 1 ? {} : { plural: true }) }),
+        ...(row?.left_values.length === 1 ? {} : { plural: true }) }) })),
+        row ? check(action('appear', { subject: products, destination: { preposition: 'in', term: noun('stock') } }))
           : action('compare', { object: pair(noun('symbol', { modifier: 'returned', plural: true, location: noun('stock') }), noun('product', { of: recipe, plural: true })) }));
       break;
     }
