@@ -1,3 +1,5 @@
+import { observedRelayPose } from './observed-relay-pose.ts';
+import { transportPhysicalReturn } from './transport-physical-return.ts';
 import { indicatorFinding } from './indicator-finding.ts';
 import { observedReception } from './reception-obligations.ts';
 import { displayPhysicalReturn } from './display-physical-return.ts';
@@ -350,7 +352,9 @@ export function projectResolutionReasoning(receipt: DirectionalReturn, plan: Nat
     choice.capturedAt.observationRef, receipt.nativeCheck?.observationRef ?? '');
   const inputFinding = inputReturn ? composeInputReturn(inputReturn) : undefined;
   const fieldFinding = observedFieldReturn(plan, receipt, won, boards);
-  const measured = observedReception(choice, receipt.nativeCheck ? {reason:receipt.nativeCheck.reason ?? null,matched:receipt.nativeCheck.matched ?? null} : undefined, won)
+  const guard=receipt.nativeCheck ? {reason:receipt.nativeCheck.reason ?? null,matched:receipt.nativeCheck.matched ?? null} : undefined;
+  const measured = observedRelayPose(choice,guard,won) ?? observedReception(choice,guard,won)
+    ?? (boards && plan?.family === receipt.nativeCheck?.family ? transportPhysicalReturn(receipt,choice,won,boards) : undefined)
     ?? (boards && plan?.family === receipt.nativeCheck?.family ? displayPhysicalReturn(receipt,choice,won,boards) : undefined)
     ?? measuredFinding(receipt, plan, won, boards)
     ?? (boards && plan?.family === receipt.nativeCheck?.family ? physicalResult(receipt, choice, won, boards) : undefined);

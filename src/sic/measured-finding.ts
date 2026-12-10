@@ -1,3 +1,4 @@
+import { observedDrop } from './drop-turn.ts';
 import { alignedFall } from './aligned-fall.ts';
 import { linkedFinish } from './linked-finish.ts';
 import { symbolRowFinding } from './symbol-row-return.ts';
@@ -90,6 +91,8 @@ export function measuredFinding(receipt: DirectionalReturn, plan: NativeResoluti
   if (!previous || !next || Number(previous[1]) + 1 !== Number(next[1])
     || (check.boardFingerprint && check.boardFingerprint !== next[2])) return;
   try {
+    if (check.family === 'sic_defend_or_complete_observed_line' && facts.schema==='sic.drop-turn.v1')
+      return observedDrop(facts,choice,after,won);
     if (!won && check.family === 'sic_protect_gravity_route' && facts.schema === 'sic.aligned-fall.v1')
       return alignedFall(facts, choice, after, check.reason ?? '', check.matched);
     if (won && boards && facts.schema === 'sic.linked-finish.v1'

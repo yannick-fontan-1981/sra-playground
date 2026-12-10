@@ -43,13 +43,14 @@ function text(facts: CoupledClarityFacts, row: { sequence: number; level: number
 
 test('the isolated first probe identifies both visible pieces and tests two displacements without assuming motion', () => {
   const { row, facts } = pairFixture(1), out = text(facts, row);
-  assert.match(out.why, /first piece at pixel \(20, 50\)/);
-  assert.match(out.why, /second piece at pixel \(40, 50\)/);
-  assert.match(out.why, /Up.*Down.*Left.*Right/);
-  assert.match(out.check, /Check whether the first piece.*moves/);
-  assert.match(out.check, /Check whether the second piece.*moves/);
-  assert.match(out.check, /Measure the displacement/);
-  assert.match(out.check, /Compare the direction/);
+  assert.match(out.why, /^Both pieces at pixel \(20, 50\) and pixel \(40, 50\) share the same appearance/);
+  assert.deepEqual((out.choice.facts.sites as CoupledClarityFacts['sites']).pieces, [[19,49],[39,49]]);
+  assert.match(out.why, /remaining test order is Up, Down, Left, and Right/);
+  assert.match(out.why, /Test Up to measure the movement of each piece/);
+  assert.match(out.why, /SIC needs these measurements to predict a meeting/);
+  assert.match(out.check, /^Check whether both pieces at pixel \(20, 50\) and pixel \(40, 50\) move\./);
+  assert.match(out.check, /Measure the displacement of each piece\. Compare their directions\./);
+  assert.doesNotMatch(out.check, /moved|will move|same direction|opposite directions/);
   assert.doesNotMatch(out.why, /moves to|will move/);
 });
 

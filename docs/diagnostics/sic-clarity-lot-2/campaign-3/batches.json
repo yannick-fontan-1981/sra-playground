@@ -40,5 +40,13 @@
     "games": [
       "SS07"
     ]
+  },
+  {
+    "name": "transport",
+    "games": [
+      "CGWL",
+      "SK48",
+      "CONN"
+    ]
   }
 ]

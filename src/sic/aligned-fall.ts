@@ -26,7 +26,7 @@ export function alignedFall(f: Readonly<Record<string,unknown>>, choice: Capture
   const result:Clause[]=[];
   const tile=noun('tile',{location:cell(selected)});
   const opened=action('open',{subject:tile,tense:'past'});
-  const spread=action('appear',{subject:noun('support',{article:supports.length>1?undefined:'a',plural:supports.length>1,
+  const spread=action('appear',{subject:noun('support',{article:supports.length>1?undefined:'a',plural:supports.length>1?true:undefined,
     modifier:'new',location:termList(...supports.map(cell))}),tense:'past'});
   if (f.spreadInstead) {
     if (reason!=='support_propagation_observed_instead_of_inversion' || matched!==false || edit!=='invert'
