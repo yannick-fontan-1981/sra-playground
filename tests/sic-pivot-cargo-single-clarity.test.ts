@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { cargoChoiceRationale, type CargoChoiceFacts } from '../src/sic/choice-pivot-cargo-rationale.ts';
 import { isReasoningClause, renderSentence } from '../src/sic/reasoning-english.ts';
 
@@ -96,4 +97,27 @@ test('equally long approaches name both starts without inventing a strict advant
   const why = explain(f);
   assert.match(why, /7 moves when the route begins with Down.*7 moves.*when the route begins with Left/);
   assert.doesNotMatch(why, /no other direction|fewer moves/i);
+});
+
+test('only a fresh, evidenced split of the held group explains the revised plan', () => {
+  const before = 'session:epoch:2:revision:9:frame:abcd', after = 'session:epoch:2:revision:10:frame:dead';
+  const f = rotation();
+  f.at.cargo.push([[8,2],[8,3]]);
+  f.index = 0; f.plan = { length: f.totalSteps, method: 'compare_placements' };
+  f.recentSplit = { beforeRef: before, afterRef: after, subject: 0, changed: [[8,1]], resting: [[8,2],[8,3]] };
+  const why = (g: CargoChoiceFacts, evidence = [after, before]) => {
+    const raw = cargoChoiceRationale(g, evidence);
+    const bound = captureChoiceRationale(raw, { observationRef: after, sequence: 8, level: 2, stepIndex: 0 });
+    assert.ok(bound);
+    return renderSentence(bound.clause);
+  };
+  assert.match(why(f), /Action 8 showed that 1 of 3 tiles changed color, so SIC revised the plan.*18 commands among the compared routes/);
+  assert.doesNotMatch(why(f, [after]), /revised/);
+  assert.doesNotMatch(why(f, [before, after]), /revised/);
+  assert.doesNotMatch(why({ ...f, index: 1 }), /revised|compared routes/);
+  assert.doesNotMatch(why({ ...f, totalSteps: 17 }), /revised|compared routes/);
+  for (const patch of [{ subject: 1 }, { beforeRef: after }, { changed: [[8,2]] as [number,number][] },
+    { resting: [[8,1],[8,3]] as [number,number][] }, { resting: [[1,3]] as [number,number][] }]) {
+    assert.doesNotMatch(why({ ...f, recentSplit: { ...f.recentSplit, ...patch } }), /revised/);
+  }
 });

@@ -70,7 +70,7 @@ test('ordered supports explain selection as a prerequisite and empty versus wide
   const f: SupportChoiceFacts = { selection: true, source: 0, destination: 1, target: 2, extent: 5, receiving: null, nextExposed: 7,
     configuration: [[9, 7, 5], [], []], expected: [[9, 7], [5], []], route: [1, 2, 3], traversalOrder: 0,
     traversalOrders: [[0, 1, 2]], stateBound: 2048, depthBound: 8, known: false };
-  contrasts(supportChoiceRationale, f, { ...f, receiving: 9, selection: false }, /receiving support remains empty.*selection.*enables.*next transfer/, /exposed width of 5 pixels is less than the receiving width of 9 pixels.*placement moves.*preserve.*widths/);
+  contrasts(supportChoiceRationale, f, { ...f, receiving: 9, selection: false }, /receiving support is empty.*selects.*top piece.*transfer it/, /width of 5 pixels can fit on the wider piece with a width of 9 pixels.*move the selected piece.*preserve.*widths/);
   contrasts(supportChoiceRationale, f, { ...f, nextExposed: 9 }, /exposes.*7 pixels/, /exposes.*9 pixels/);
   rendered(supportChoiceRationale({ ...f, nextExposed: null }, evidence));
 });

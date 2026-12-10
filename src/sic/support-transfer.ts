@@ -98,6 +98,7 @@ export function createSicSupportTransfer(policy: OrderedSupportPolicy): NativeFa
         action, expected_after: index === 0 ? { selection: 'visible_member_selected' } : { configuration: expected },
         resolutionExplanation: {
           choice: supportChoiceRationale({ selection: index === 0, source, destination, target: scene.target, extent: width,
+            memberInk: member.value,
             supportPoints: scene.geometry.supports.map(support => [support.point[1], support.point[0]] as const),
             receiving: receiving ?? null, nextExposed: nextTransfer?.source_support_index === source ? nextTransfer.extent : null,
             configuration: scene.configuration, expected, route: transfers,

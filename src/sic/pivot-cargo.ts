@@ -1,4 +1,4 @@
-import { cargoChoiceRationale } from './choice-pivot-cargo-rationale.ts';
+import { cargoChoiceRationale, type CargoChoiceFacts } from './choice-pivot-cargo-rationale.ts';
 import { withCargoExpectation } from './choice-cargo-expectation.ts';
 import { cargoOperationReceipt, linkedCargoOperation, retainCargoOperation, type CargoOperationEvidence, type CargoOperationReceipt } from './cargo-operation-evidence.ts';
 import { geometricComponents } from '../logos-engine/v6-native-observer.ts';
@@ -23,6 +23,7 @@ type Intent = 'move' | 'attach' | 'turn' | 'drop';
 type Move = { input: string; intent: Intent; next: Position; subject: number };
 type CargoPlan = { length: number; method: 'shorter_sequences_first' | 'compare_placements' };
 type Memory = { epoch: number; layout: Layout; at: Position; steps: Move[]; plan?: CargoPlan;
+  recentSplit?: CargoChoiceFacts['recentSplit'];
   refs: string[]; moves: boolean; interactions: Intent[]; failed: boolean; operationEvidence?: CargoOperationEvidence };
 type Landing = { point: NativePoint; pixels?: number[] };
 type Proposal = NativeProposal & { local: Memory; move: Move; needId: string; landings?: Landing[][]; floorSamples?: string[] };
@@ -247,6 +248,8 @@ function explainCargoChoice(local: Memory, move: Move, index: number, evidence: 
   const remainingGroups = new Set(deliveries.slice(1).filter(step => step.subject !== firstDelivery?.subject).map(step => step.subject)).size;
   const choice = cargoChoiceRationale({ intent: move.intent, input: move.input, subject: move.subject,
     known, at, next: move.next,
+    ...(index === 0 && local.recentSplit && local.recentSplit.afterRef === evidence[0]
+      ? { recentSplit: local.recentSplit } : {}),
     ...(next ? { nextInteraction: { intent: next.intent, subject: next.subject, actor: next.next.actor, cargo: next.next.cargo } } : {}),
     approach, placement, ...(comparison ? { approachComparison: comparison } : {}),
     ...(firstDelivery && remainingGroups ? { deliveryOrder: { firstPlacement: firstDelivery.next.cargo[firstDelivery.subject]!, remainingGroups } } : {}),
@@ -763,6 +766,10 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
           length: steps.length, method: direct ? 'shorter_sequences_first' : 'compare_placements',
         } : undefined;
         state = { ...local, layout: split.layout, at: split.next, steps: steps ?? [], plan, failed: !steps,
+          // The first measured attachment may be older. Keep the return that
+          // actually changed this grouping for the first revised choice only.
+          recentSplit: { subject: move.subject, changed: split.changed, resting: split.resting,
+            beforeRef: before.observation_ref, afterRef: after.observation_ref },
           operationEvidence: local.operationEvidence?.attach ? local.operationEvidence : retainCargoOperation(local.operationEvidence,
             acquiredCargoOperation(local, move, before.observation_ref, after.observation_ref, 'attachment_subset',
               { refinement: { attached: split.changed, resting: split.resting, wholeGroupPrediction: 'refuted' } })),
@@ -783,6 +790,7 @@ export function createSicPivotCargo(family = pivotCargoId, transferObservedMotio
         moves: local.moves || matched && move.intent === 'move',
         interactions: matched && !local.interactions.includes(move.intent) ? [...local.interactions, move.intent] : local.interactions,
         refs: matched ? [...local.refs.slice(-5), after.observation_ref] : local.refs };
+      delete state.recentSplit;
       const cite = matched && (move.intent !== 'move' || !local.moves);
       if (!cite) return { events: [] };
       const { layout } = local;

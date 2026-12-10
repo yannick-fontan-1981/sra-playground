@@ -6,7 +6,7 @@ Branche : `codex/sic-clarity-lot-4`. Base main / PR #318 : `966661d1a2537918c5bb
 
 [Source et preuves](series-08/README.md) au SHA `16bdfeec90922c1fd5196987584369201e865e00`. GABA et MIND ont terminé leurs douze niveaux en 540 actions. Quatre comparaisons avec F concordent pour chacun. Les 52 tests passent. En GABA A30, la destination seule est remplacée par le lien entre la tuile à gauche du pion et sa future case de dépôt. Les notes antérieures restent datées jusqu'à consolidation.
 
-**Prochaine action** — rattacher le retour partiel GABA A356 au nouveau plan d'A357, vérifier HANO A13–16 et A51–52 et HPDL A39–45, rejouer les trois depuis L1. Le regroupement des réponses de MIND A13 et A37 suivra.
+**Série 09 soumise** — rattacher le retour partiel GABA A356 au nouveau plan d'A357, vérifier HANO A13–16 et A51–52 et HPDL A39–45, rejouer les trois depuis L1. **Prochaine action** — lire les trois reçus et vérifier les jonctions A356–357, A51–52 et A44–45 sur le SHA du push. Le regroupement des réponses de MIND A13 et A37 suivra.
 
 ## État historique du palier précédent
 

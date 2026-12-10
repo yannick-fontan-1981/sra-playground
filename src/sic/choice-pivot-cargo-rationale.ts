@@ -14,6 +14,7 @@ export interface CargoChoiceFacts {
   floor: string[]; destinations: string[][]; pivot: string[];
   approachComparison?: { plannedMoves: number; stance: NativePoint; shortestAlternative: number | null; otherInputs: string[] };
   deliveryOrder?: { firstPlacement: NativePoint[]; remainingGroups: number };
+  recentSplit?: { subject: number; changed: NativePoint[]; resting: NativePoint[]; beforeRef: string; afterRef: string };
 }
 const cells = (points: readonly NativePoint[]) => termList(...points.map(cell));
 const receivers = (points?: readonly NativePoint[]) => noun('cell', { modifier: 'receiving', ...(points?.length === 1 ? {} : { plural: true as const }),
@@ -73,6 +74,19 @@ export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly
   const actor = noun('piece', { modifier: 'controlled', location: cell(facts.at.actor) });
   const next = facts.nextInteraction;
   const clauses: Clause[] = [];
+  const split = facts.recentSplit;
+  if (split && facts.index === 0 && facts.plan?.length === facts.totalSteps && facts.totalSteps > 0
+    && split.beforeRef !== split.afterRef && evidence[0] === split.afterRef && evidence.includes(split.beforeRef)
+    && subject === split.subject && subject === facts.at.held && group.length > 0 && split.resting.length > 0
+    && group.length === split.changed.length && group.every((p, i) => samePoint(p, split.changed[i]!))
+    && new Set([...group, ...split.resting].map(p => p.join(','))).size === group.length + split.resting.length
+    && split.resting.every(p => facts.at.cargo.some((other, i) => i !== subject && other.some(q => samePoint(p, q))))) {
+    clauses.push(relate('so', action('show', { tense: 'past',
+      subject: noun('action', { modifier: 'earlier', evidenceActionRef: split.afterRef }),
+      content: action('change', { tense: 'past', subject: count('tile', group.length, group.length + split.resting.length),
+        object: { kind: 'noun', head: 'color' } }) }),
+      action('revise', { subject: such('SIC'), tense: 'past', object: noun('plan') }), 'comma'));
+  }
   if (facts.intent === 'attach') {
     const load = noun(single ? 'tile' : 'group', { modifier: 'adjacent', location: cells(group) });
     if (soleUnplacedNeighbor(facts)) {
@@ -174,7 +188,7 @@ export function cargoChoiceRationale(facts: CargoChoiceFacts, evidence: readonly
         destination: { preposition: 'before', term: noun('sequence', { modifier: 'longer', plural: true }) } }),
       action('rank', { subject: noun('route', { modifier: 'complete', of: count('command', facts.plan.length) }), state: 'first',
         destination: { preposition: 'among', term: noun('sequence', { modifier: 'compared', plural: true }) } }));
-    else clauses.push(action('minimize', { subject: noun('route', { modifier: 'selected' }), object: noun('count', { of: noun('command', { plural: true }) }),
+    else clauses.push(action('require', { subject: noun('route', { modifier: 'shortest' }), object: count('command', facts.plan.length),
       destination: { preposition: 'among', term: noun('route', { modifier: 'compared', plural: true }) } }));
     if (facts.deliveryOrder) clauses.push(action('preserve', {
       subject: facts.intent === 'attach' && facts.placement?.length === facts.deliveryOrder.firstPlacement.length

@@ -144,6 +144,17 @@ test('a measured attachment can refute the predicted grouping and retain the ori
   assert.equal(record.resolutionFinding.verdict, 'refuted');
   assert.match(record.resolutionFinding.observed, /Only \d+ of the 4 touching tiles took on the attachment color/);
   assert.ok(family.state().state.layout.initial.cargo.length > row.rawChoice.facts.next.cargo.length);
+  const last = row.prefixReturns.at(-1);
+  const current = await measure(last.after, last.sequence + 1, session);
+  const revised = await family.propose(current, last.after.frame, [], 96);
+  assert.ok(revised);
+  const reason = captureChoiceRationale(revised.steps[0]!.resolutionExplanation!.choice!,
+    { observationRef: current.observation_ref, sequence: last.sequence, level: row.level, stepIndex: 0 });
+  assert.ok(reason);
+  const why = renderSentence(reason.clause, last.after.palette);
+  assert.ok(why.includes('Action ' + last.sequence + ' showed that 1 of 4 tiles changed color, so SIC revised the plan.'));
+  assert.match(why, /held tile at row 2, column 2.*9 moves.*Left.*9 moves.*Right.*91 commands among the compared routes/);
+  for (const step of revised.steps.slice(1)) assert.equal(step.resolutionExplanation?.choice?.facts.recentSplit, undefined);
   assert.equal(resolutionSentence(captured.expected, row.before.palette, captured), text);
 });
 

@@ -3,7 +3,8 @@ import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { createSicWindowCoverage } from '../src/sic/window-coverage.ts';
-import { windowCoverageChoice } from '../src/sic/choice-window-coverage-rationale.ts';
+import { windowCoverageChoice, type WindowCoverageFacts } from '../src/sic/choice-window-coverage-rationale.ts';
+import { captureChoiceRationale } from '../src/sic/choice-rationale.ts';
 import { measureNativeObservation, publicFrameHash } from '../src/logos-engine/v6-native-observer.ts';
 import { renderSentence } from '../src/sic/reasoning-english.ts';
 
@@ -36,11 +37,11 @@ test('the two public clicks on receiver six retain different immediate colors an
   assert.equal(first.raw.facts.edit.desired, 14);
   assert.equal(first.raw.facts.edit.remainingAfter, 1);
   assert.equal(last.raw.facts.edit.remainingAfter, 0);
-  assert.match(first.why, /light gray color from the selected receiver at pixel/);
-  assert.match(first.why, /color at pixel \(59, 29\) from the cyan color to the red color/);
+  assert.match(first.why, /selected receiver at pixel \(54, 30\) to produce light gray/);
+  assert.match(first.why, /planned recoloring at pixel \(59, 29\) from cyan to red/);
   assert.match(first.why, /1 remaining change after Click/);
-  assert.match(first.check, /from the cyan color to the red color/);
-  assert.match(last.check, /from the red color to the light gray color/);
+  assert.match(first.check, /planned recoloring at pixel \(59, 29\) changes from cyan to red/);
+  assert.match(last.check, /planned recoloring at pixel \(59, 29\) changes from red to light gray/);
   assert.match(last.why, /next change should reach the planned setting/);
   assert.match(first.why, /route of 3 commands includes 1 launch/);
   assert.match(first.check, /sequence.*other settings stay unchanged/);
@@ -56,10 +57,47 @@ test('changing a retained color or location changes only the corresponding words
   const entry = row(32), source = await propose(entry);
   const changed = windowCoverageChoice({ ...source.raw.facts, edit: { ...source.raw.facts.edit, expected: 15, point: [15, 13] } } as any, source.raw.evidence);
   const check = renderSentence(changed.expected!, entry.before.palette);
-  assert.match(check, /pixel \(15, 13\).*cyan color to the purple color/);
+  assert.match(check, /pixel \(15, 13\).*cyan to purple/);
   assert.equal(changed.facts.edit.desired, source.raw.facts.edit.desired);
   assert.notEqual(check, source.check);
-  const launch = windowCoverageChoice({ ...source.raw.facts, edit: null, cost: 1 } as any, source.raw.evidence);
+  const launch = windowCoverageChoice({ ...source.raw.facts, command: 'ACTION5', edit: null, cost: 1, eligibleCosts: [1] } as any, source.raw.evidence);
   assert.match(renderSentence(launch.expected!, entry.before.palette), /receivers process all 13 pieces.*level advances/);
   assert.doesNotMatch(renderSentence(launch.expected!, entry.before.palette), /changed|processed|completed/);
+});
+
+test('the field determines output versus filter, while the final target does not determine this click', async () => {
+  const entry = row(32), { raw, why, check } = await propose(entry);
+  const facts = raw.facts as unknown as WindowCoverageFacts;
+  const asFilter = windowCoverageChoice({ ...facts, edit: { ...facts.edit!, field: 'filter' } }, raw.evidence);
+  const filterWhy = renderSentence(asFilter.clause, entry.before.palette);
+  assert.match(filterWhy, /light gray filter.*filter at pixel \(59, 29\) from cyan to red/);
+  assert.doesNotMatch(filterWhy, /produce|planned recoloring/);
+  assert.match(renderSentence(asFilter.expected!, entry.before.palette), /filter at pixel \(59, 29\) changes from cyan to red/);
+  const earlierGoal = windowCoverageChoice({ ...facts, edit: { ...facts.edit!, desired: 8, remainingAfter: 0 } }, raw.evidence);
+  assert.match(renderSentence(earlierGoal.clause, entry.before.palette), /to produce red.*should reach the planned setting/);
+  assert.equal(renderSentence(earlierGoal.expected!, entry.before.palette), check);
+  assert.doesNotMatch(why, /minimizes/);
+  for (const costs of [[3, 4], [2, 3], []]) {
+    const alternative = windowCoverageChoice({ ...facts, eligibleCosts: costs }, raw.evidence);
+    assert.equal(renderSentence(alternative.clause, entry.before.palette).includes('minimizes the cost among 2 compatible arrangements'),
+      costs[0] === facts.cost);
+  }
+});
+
+test('a launch tests the configured prediction and keeps processing separate from official progress', async () => {
+  for (const [sequence, prediction] of [[3, '2 captures for all 4 pieces'], [54, '6 captures and 2 recolorings for all 18 pieces']] as const) {
+    const entry = row(sequence), { raw, why, check } = await propose(entry);
+    assert.equal(raw.facts.edit, null);
+    assert.equal(raw.facts.command, 'ACTION5');
+    assert.equal(why, 'The current settings match the modeled arrangement. The model predicts ' + prediction
+      + '. The launch with Space tests the prediction.');
+    assert.match(check, /receivers process all .* pieces.*level advances/);
+    assert.doesNotMatch(why + check, /changed|processed|completed|0 changes|minimizes/);
+    const copied = JSON.parse(JSON.stringify(raw));
+    assert.deepEqual(copied, raw);
+    const captured = captureChoiceRationale(copied, { observationRef: entry.decisionRef, sequence: sequence - 1,
+      level: entry.before.level, stepIndex: 0 });
+    assert.deepEqual(captured?.facts, raw.facts);
+    assert.deepEqual(captured?.evidence, raw.evidence);
+  }
 });
