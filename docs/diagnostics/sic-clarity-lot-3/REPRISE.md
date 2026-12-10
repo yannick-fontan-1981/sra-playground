@@ -2,9 +2,7 @@
 
 ## Série 18 · SS01 et SS05
 
-Départ du lot `b1a4c322`, dernier `main` vérifié `1e48ce6c` (PR #320). Sur main, 22 champs retenus pour SS01 et 9 pour SS05. Les propositions de la série 16 ne sont pas des admissions. Le dossier de la série 17 garde les textes de départ.
-
-Les producteurs distinguent l’appui avant la prochaine poussée du but final et le trajet avant une réflexion de son essai. SS01 A376 conserve le précédent de la marque, la silhouette partielle et la position requise par A377. SS05 A19 à A33 séparent l’approche, le test et le trajet vers la sortie. Producteurs et tests poussés sur `f920936d`. Le rejeu série 18 conserve le contrôle des témoins de la série 17. Le [premier rejeu](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48653411447) sur `7488c7ce` retrouve 837 gestes et 1 817 images. Les images montrent une réorientation de la pièce sur SS01 et un échange de position avec la marque à SS05 A32. Le deuxième rejeu teste ces retours et fournit les comparaisons complètes avec `audit-18.mjs`. Prochaine étape, statuer par champ puis synchroniser depuis main. Aucune publication.
+La [campagne](series-18.md) sur `4e150e33` retrouve les 16 niveaux, 837 gestes et 1 817 images. [Rejeu et archive](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48654841378). Les [notes](SCORES.md) passent à 3,5 pour SS01 et 3,6 pour SS05. Sur les preuves rejouées, la projection fournit 400 et 491 champs recevables, y compris les 31 acquis de main et le Why de SS01 A376. La [revue](series-18-review.json) sépare les trois champs. Étape suivante, synchroniser main vers le lot, vérifier les signatures installées, la continuité et Chromium. Aucune publication.
 
 ## Série 17 · SS01 et SS05
 

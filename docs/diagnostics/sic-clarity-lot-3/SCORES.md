@@ -2,7 +2,7 @@
 
 Les notes évaluent l’anglais composé. Le lien du jeu ouvre sa revue et le SHA désigne la source rejouée. Les quatre premiers axes portent sur les gestes relus. Une moyenne entre jeux mélangerait des périmètres différents. Aucun score ne vaut admission en blanc.
 
-Le [barème](../sic-choice-rationale-109/explainability-rubric.md) donne le même poids aux cinq axes. Dans la colonne « Périmètre », le rapport indique les moments disposant des trois champs, des faits et d’une preuve déjà connue parmi les moments décisifs du rejeu complet. Les neuf séries actualisées utilisent le [calcul vérifiable](decisive-coverage.json) fondé sur les événements d’exécution. L’entrée, la fin, les variantes nouvelles, les contradictions et les reprises y sont recherchées sur le parcours entier, y compris hors de la revue humaine. La simple présence d’un texte lui permet de compter dans cet indicateur. Elle ne dit rien de sa qualité.
+Le [barème](../sic-choice-rationale-109/explainability-rubric.md) donne le même poids aux cinq axes. Dans la colonne « Périmètre », le rapport indique les moments disposant des trois champs, des faits et d’une preuve déjà connue parmi les moments décisifs du rejeu complet. Les lignes antérieures à la série 18 utilisent, lorsqu’il est disponible, le [calcul vérifiable](decisive-coverage.json) fondé sur les événements d’exécution. L’entrée, la fin, les variantes nouvelles, les contradictions et les reprises y sont recherchées sur le parcours entier, y compris hors de la revue humaine. La simple présence d’un texte lui permet de compter dans cet indicateur. Elle ne dit rien de sa qualité.
 
 | Jeu | SHA | Périmètre | Clarté | Fidélité | Enchaînement | Preuves | Couverture | Note sur 5 |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -20,19 +20,30 @@ Le [barème](../sic-choice-rationale-109/explainability-rubric.md) donne le mêm
 | [PRTL](prtl-native-review-ff9333.json) | `ff9333` | A8–25 | 3,0 | 4,0 | 2,0 | 3,0 | 5,0 | **3,4** |
 | [SIGN](sign-native-review-804e4e.json) | `804e4e` | 29 gestes | 3,5 | 3,5 | 3,0 | 3,0 | 3,4 | **3,3** |
 | [SMLP](series-14-SMLP-review.json) | `1249f740` | 59 gestes, 27/27 moments | 4,0 | 4,5 | 4,0 | 4,5 | 5,0 | **4,4** |
-| [SS01](series-16-SS01-review.json) | `a6e4699b` | 444 gestes, 47/82 moments | 3,0 | 3,5 | 2,5 | 3,6 | 2,9 | **3,1** |
-| [SS05](series-16-SS05-review.json) | `a6e4699b` | 393 gestes, 19/30 moments | 3,1 | 3,2 | 2,5 | 3,0 | 3,2 | **3,0** |
+| [SS01](series-18.md) | `4e150e33` | 444 gestes, 61/88 moments | 3,4 | 3,8 | 3,0 | 3,9 | 3,5 | **3,5** |
+| [SS05](series-18.md) | `4e150e33` | 393 gestes, 26/36 moments | 3,6 | 3,8 | 3,2 | 3,8 | 3,6 | **3,6** |
 | [STCK](series-11-STCK-review.json) | `0d2bc0fc` | 52 gestes, 20/30 moments | 3,5 | 4,0 | 3,0 | 3,5 | 3,3 | **3,5** |
 | [SU15](series-15-SU15-review.json) | `e8319a47` | 122 gestes, 49/49 moments | 3,0 | 3,3 | 2,7 | 3,0 | 5,0 | **3,4** |
 | [SYME](series-13-SYME-review.json) | `e3ecfceb` | 78 gestes, 29/29 moments | 4,2 | 4,7 | 4,3 | 4,8 | 5,0 | **4,6** |
 | [TN36](series-16-TN36-review.json) | `a6e4699b` | 138 gestes, 45/53 moments | 3,5 | 4,1 | 3,3 | 3,9 | 4,2 | **3,8** |
 | [WEAV](series-08-WEAV-review.json) | `6b8cfd8d` | 50 gestes, 38/38 moments | 4,0 | 4,5 | 4,0 | 4,5 | 5,0 | **4,4** |
 
+## Série 18
+
+Les [deux revues intégrales](series-18.md) remplacent les deux notes de la série 16. La série 17 avait retenu 29 champs sur 30 sans modifier ces notes. Les couleurs de départ correspondent au registre intégré sur `1e48ce6c`, témoin A37 compris. Le nombre de champs en blanc n’entre dans aucun axe.
+
+| Jeu | Why | Check | Observed | Blancs avant → après | Orange avant → après |
+|---|---:|---:|---:|---:|---:|
+| SS01 | 84 | 274 | 42 | 22 (1,7 %) → 400 (30,0 %) | 1310 (98,3 %) → 932 (70,0 %) |
+| SS05 | 104 | 287 | 100 | 9 (0,8 %) → 491 (41,6 %) | 1170 (99,2 %) → 688 (58,4 %) |
+
+Le calcul des [moments décisifs](series-18-coverage.json) emploie le même sélecteur sur les événements d’exécution de la série 18. Extraire son artefact et exécuter `node docs/diagnostics/sic-clarity-lot-3/audit-18.mjs <dossier-extrait>`. Comparer le fichier produit à `series-18-coverage.json`. Les deux lignes correspondantes du calcul historique demeurent celles de la série 16.
+
 ## Limites et vérification
 
 Pour les douze revues plus anciennes, la couverture est celle du périmètre documenté par la revue. Les cinq axes d’ELAS figurent dans [la reprise de la série 03](REPRISE.md). Pour CLRS, la note historique de 3,4 sur quatre axes reste dans la revue. La note à cinq axes ajoute 5 pour la présence des trois candidats, des faits et des références de décision et de preuve sur 84 gestes sur 84. Les événements bruts de cette série n’ont pas été réindexés pour cette mesure.
 
-Pour reproduire le calcul complet des neuf jeux actualisés, télécharger les artefacts indiqués dans les manifestes de série actifs, les nommer selon le numéro de la série (par exemple `08.zip`) et les réunir dans un même dossier. Exécuter les commandes depuis la racine du dépôt avec Node 24 et `unzip`.
+Pour reproduire le calcul historique des neuf jeux, télécharger les artefacts indiqués dans les manifestes de série actifs, les nommer selon le numéro de la série (par exemple `08.zip`) et les réunir dans un même dossier. Exécuter les commandes depuis la racine du dépôt avec Node 24 et `unzip`.
 
 ```bash
 d=docs/diagnostics/sic-clarity-lot-3
