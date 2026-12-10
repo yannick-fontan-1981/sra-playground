@@ -238,3 +238,22 @@ test('a later held command does not reassert the initial obstacle position as cu
   assert.match(why, /planned pause requires 2 remaining commands/);
   assert.doesNotMatch(why, /threatens|occupies the next crossing|has the period/);
 });
+
+test('a newly open passage explains a change of crossing after waiting without inventing a rejected step', () => {
+  const f: RevealedGridChoiceFacts = { ...base(), branch: 'timed_route', waits: 1, obstacles: [[2, 5]],
+    waitOpening: { from: [1, 5], crossing: [2, 5], opened: [1, 4], command: 'ACTION5',
+      beforeRef: earlier, afterRef: ref } };
+  const { why, check } = render(f);
+  assert.match(why, /earlier crossing at row 6, column 3 remains occupied, but the passage at row 5, column 2 opened after Space/);
+  assert.match(why, /route with the lowest cost begins with Up/);
+  assert.doesNotMatch(why, /excluded|avoided|cheaper|rejected/);
+  const { waitOpening, ...without } = f;
+  assert.equal(check, render(without).check);
+  assert.doesNotMatch(render(without).why, /opened after Space/);
+  assert.equal(revealedGridChoiceRationale(f, [ref]), undefined);
+  assert.equal(revealedGridChoiceRationale({ ...f, stepIndex: 1 }, evidence), undefined);
+  assert.equal(revealedGridChoiceRationale({ ...f, obstacles: [] }, evidence), undefined);
+  assert.equal(revealedGridChoiceRationale({ ...f, blocked: true }, evidence), undefined);
+  assert.equal(revealedGridChoiceRationale({ ...f, waitOpening: { ...waitOpening!, crossing: f.target } }, evidence), undefined);
+  assert.equal(revealedGridChoiceRationale({ ...f, waitOpening: { ...waitOpening!, afterRef: earlier } }, evidence), undefined);
+});

@@ -30,6 +30,8 @@ export interface RevealedGridChoiceFacts extends GridChoiceFacts {
   readonly patrols?: readonly Point[];
   readonly obstacleGate?: GridObstacleGate | null;
   readonly avoidedGate?: GridObstacleGate | null;
+  readonly waitOpening?: { readonly from: Point; readonly crossing: Point; readonly opened: Point;
+    readonly command: string; readonly beforeRef: string; readonly afterRef: string };
   readonly entryRejection?: null | { readonly from: Point; readonly target: Point; readonly command: string;
     readonly beforeRef: string; readonly afterRef: string; readonly mapValue: 'wall' };
 
@@ -93,6 +95,15 @@ export function revealedGridChoiceRationale(f: RevealedGridChoiceFacts, evidence
     || f.kind === 'move' && !f.uncertain && !f.targetKnown
     || f.kind === 'pulse' && f.charges === 0 || f.hold && !evidence.includes(f.hold.proof)) return;
   if (f.obstacleGate && !validGate(f.obstacleGate, f, evidence) || f.avoidedGate && !validGate(f.avoidedGate, f, evidence)) return;
+  const opening = f.waitOpening;
+  if (opening && (f.kind !== 'move' || f.branch !== 'timed_route' || f.stepIndex !== 0 || f.waits < 1
+    || f.avoided || f.blocked || f.uncertain || f.predictedDanger || !same(opening.from, f.from)
+    || !same(opening.opened, f.entry) || !same(f.entry, f.target) || same(opening.crossing, f.entry)
+    || !includes(f.obstacles, opening.crossing) || includes(f.obstacles, f.entry)
+    || includes(f.patrols ?? [], f.entry) || includes(f.nextHazards, f.entry)
+    || !f.remainingRoute?.length || !same(f.remainingRoute[0]!.target, f.target)
+    || opening.command !== 'ACTION5' || opening.afterRef !== f.readingRef || opening.beforeRef === opening.afterRef
+    || !evidence.includes(opening.beforeRef) || !evidence.includes(opening.afterRef))) return;
   const rejected = f.entryRejection;
   if (rejected && (f.kind !== 'move' || f.stepIndex !== 0 || rejected.afterRef !== f.readingRef
     || !evidence.includes(rejected.beforeRef) || !evidence.includes(rejected.afterRef) || rejected.beforeRef === rejected.afterRef
@@ -161,6 +172,12 @@ export function revealedGridChoiceRationale(f: RevealedGridChoiceFacts, evidence
       ...(f.holdingWall ? [check(action('have', { subject: reserve, object: count('pulse', f.charges) }))]
         : [action('count', { object: noun('pulse', { modifier: 'remaining', plural: true }), destination: { preposition: 'in', term: reserve } })]));
   } else {
+    if (opening) clauses.push(
+      relate('but', action('remain', { subject: noun('crossing', { modifier: 'earlier', location: at(opening.crossing) }), state: 'occupied' }),
+        action('open', { subject: noun('passage', { location: at(opening.opened) }), tense: 'past',
+          destination: { preposition: 'after', term: cmd(opening.command) } }), 'comma'),
+      action('begin', { subject: noun('route', { with: noun('cost', { modifier: 'lowest' }) }),
+        destination: { preposition: 'with', term: command } }));
     if (rejected) clauses.push(action('show', { subject: noun('return', { of: noun('action', { modifier: 'earlier', evidenceActionRef: rejected.afterRef }) }), tense: 'past',
       content: action('enter', { subject: piece, object: noun('cell', { location: at(rejected.target) }), tense: 'past', negative: true, instrument: cmd(rejected.command) }) }),
       action('exclude', { subject: noun('map', { modifier: 'recorded' }), object: noun('entry', { location: at(rejected.target) }),

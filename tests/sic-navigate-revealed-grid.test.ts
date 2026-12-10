@@ -136,3 +136,33 @@ test('a retained obstacle movement keeps its actual before/after references acro
     'the recalled acquisition path must retain the same movement witness');
   assert.doesNotThrow(() => canonical(recalled.local));
 });
+
+test('a stationary wait retains only a measured opening beside a still occupied crossing for one decision', async () => {
+  const acquire = async (opens: boolean, stays: boolean) => {
+    const family = createSicNavigateRevealedGrid(), p = fixture('pulse');
+    p.choice = { ...p.choice, kind: 'wait', target: 3, selectedBy: 'wait_predicted_hazard' };
+    p.local.last.obstacles = [3];
+    p.local.last.obstacle = 3;
+    p.local.last.risk = [3];
+    const first = rowsAt(0, true), second = rowsAt(0, false, opens);
+    first[4]![0] = 10;
+    if (stays) second[4]![0] = 10;
+    const before = await observe(first, 1), after = await observe(second, 2);
+    await family.record(before, after, p.actions[0]!, first, second, p, 0, [first, second]);
+    const state = () => (family.state() as { state: Proposal['local'] }).state;
+    assert.doesNotThrow(() => canonical(family.state()));
+    const witness = state().waitOpening;
+    if (witness) {
+      assert.deepEqual(witness, { from: 0, crossing: 3, doors: [1], command: 'ACTION5',
+        beforeRef: before.observation_ref, afterRef: after.observation_ref });
+      await family.record(after, await observe(second, 3), p.actions[0]!, second, second,
+        { ...p, local: state() }, 0, [second]);
+      assert.equal(state().waitOpening, null, 'a later stationary return cannot claim the earlier opening');
+      assert.doesNotThrow(() => canonical(family.state()));
+    }
+    return !!witness;
+  };
+  assert.equal(await acquire(true, true), true);
+  assert.equal(await acquire(false, true), false, 'free-terrain memory is not evidence of an opening');
+  assert.equal(await acquire(true, false), false, 'the earlier obstacle has left the crossing');
+});

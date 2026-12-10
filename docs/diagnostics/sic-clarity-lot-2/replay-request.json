@@ -1,20 +1,20 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "series-14-ordered-contact-direction-and-stationarity",
+  "series": "series-15-explain-the-crossing-change-after-waiting",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "SK48"
+    "SNAR"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
   "revision": 1,
   "previousRuns": [
     {
-      "game": "SK48",
+      "game": "SNAR",
       "sourceSha": "65c45cd3bc8b6a6478d74b39f79c4425c78a0988",
       "runId": 48503388745
     }
   ],
-  "notes": "Only the lot-specific ordered-contact producer and tests. Retain pre-contact support and planned command to expose extension, withdrawal or shift in the selected route. Keep present movement distinct from later operation and name predicted stationary pieces only where supported. SK48 L1-L8, same budgets, all F prefix hashes, compare with the reviewed 65c45cd3."
+  "notes": "Read the chosen waiting target and the observed opening on the next return. Do not confuse a new route with a rejected attempt. Retain the earlier evidence only while valid. Verify A103–105 against A114–115, A123 and A149 with the original budgets and every F prefix."
 }

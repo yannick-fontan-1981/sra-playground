@@ -1,5 +1,12 @@
 # SIC — lot 2 | Point de reprise
 
+## Série 15 en vérification
+
+Parent publié `170e1c1844b428b1ef33c0727fc898b3ef061dea`. À SNAR L5 A105, le texte de 65c45cd3 ne donnait pas le lien entre l’attente et le nouveau passage. L’ancienne cible est toujours occupée. La case [6, 7], fermée à A104, est ouverte au retour d’Espace. Le nouveau texte doit nommer ce changement sans prétendre que SIC a essayé la commande du haut. À A114→115 la cible demeure la même. Comparer aussi A123 et A149. Le reçu de départ du run 48503388745 a été téléchargé et contrôlé.
+
+**Prochaine action**  Relever le run du dernier changement de replay-request.json. Vérifier les tests et les préfixes F depuis L1 pour SNAR. Comparer chaque texte modifié au dernier reçu et à l’hérité avec les preuves avant et après. Les avis et les notes du bilan restent liés aux sources précédentes en attendant le contrôle.
+
+
 Branche `codex/sic-clarity-lot-2` · base main / PR #318 `966661d1a2537918c5bb9be20f980efafdabd2ef` · dernière source de code `24cb204382dd0c488c9b8b882632b2e168dcea8f`. Le SHA du commit d’assemblage se lit dans l’historique de ce fichier ; il ne se substitue pas aux SHA des reçus.
 
 **[Bilan par jeu et par champ](BILAN.md) · [320 actions à ouvrir](PLAYGROUND.md) · [Preuves et SHA](review-index.json) · [Remise commune](common-integration.md) · [Historique initial](HISTORIQUE.md) · [État opérateur](operator-checkpoint.json)**
@@ -31,7 +38,7 @@ Le dernier run (job 149012998133, ZIP 16384746059, SHA-256 `bd662cb11cbef17247d0
 
 ## Prochaine action exacte — rapprochement des cinq lots
 
-1. Prendre [les 17 groupes de cas et les 14 sous-cas SS07](common-integration.md), puis rapprocher en premier `common-observed-physical-result` des autres lots. Ouvrir R11L L4 A42–44, UPST L3 A28 et CATR L5 A111. Pour chaque action, comparer les alternatives Observed une à une, sans perdre le motif absent, l’accès créé ou l’inversion des échantillons.
+1. Prendre [les 17 groupes de cas et les 14 sous-cas SS07](common-integration.md), puis rapprocher en premier `common-observed-physical-result` des autres lots. Ouvrir R11L L4 A42–44, UPST L3 A28 et CATR L5 A111. Pour chaque action, comparer les alternatives Observed une à une, sans perdre le motif absent, l’accès créé ou l’écartement des échantillons sans permutation des couleurs.
 2. Confronter les candidats isolés DNOI / M0R0 / SS07 aux producteurs partagés avant branchement. Pour la suite propre au lot, conserver à SNAR A103→105 la cible avant attente et la raison réellement consommée au changement de trajet ; opposer A114→115 où la cible ne change pas. Pour RE86 A411 exiger un sous-but prouvé, pas la seule réussite finale.
 3. Après rapprochement uniquement : valider champ par champ le registre commun sur les bonnes sources, contrôler les liens et les animations dans le viewer. La fusion sur main, la campagne complète et le site restent à coordonner.
 

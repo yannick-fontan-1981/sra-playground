@@ -24,6 +24,7 @@ type Reading = { position: number; obstacle: number | null; obstacles: number[];
   memory: Partial<Record<number, Cell>>; charges: number; sentries?: number[]; sentryRisk?: number[];
   closedDoors?: number[]; landings?: Record<number, number>; failedEntrances?: number[]; nextHazards?: number[] };
 type Motion = { from: number; at: number; beforeRef?: string; afterRef?: string };
+type WaitOpening = { from: number; crossing: number; doors: number[]; command: string; beforeRef: string; afterRef: string };
 type EntryRejection = { from: number; target: number; command: string; beforeRef: string; afterRef: string };
 type RailTrack = { at: number; shifted: number[]; period?: number };
 type RailClock = { turn: number; rails: Record<string, RailTrack>; crossed: number[]; visits: number[]; scans: number[];
@@ -34,7 +35,7 @@ type StationaryControl = { input: string; at: number; wall: number; before: stri
 type GuardedHold = { role: StationaryControl; rail: string; period: number; count: number; target: number };
 type CompletedNavigation = { epoch: number; score: number; before: string; after: string; actor: number; tint: number; inputs: string[] };
 type State = { epoch: number; score?: number; grid: Grid; last: Reading; previousObstacle: number | null; motions?: Motion[]; refs: string[]; consecutiveWaits: number; timing?: Timing; completed?: CompletedNavigation; stationary?: StationaryControl;
-  openingSources?: Partial<Record<number, string>>; readingRef?: string; previousObstacleRef?: string | null; previousObstacleAfterRef?: string | null; entryRejection?: EntryRejection | null };
+  openingSources?: Partial<Record<number, string>>; readingRef?: string; previousObstacleRef?: string | null; previousObstacleAfterRef?: string | null; entryRejection?: EntryRejection | null; waitOpening?: WaitOpening | null };
 type Choice = { action: NativeCommand; kind: 'pulse' | 'wait' | 'move'; target: number; uncertain: boolean; entry?: number; selectedBy?: string;
   avoided?: { target:number; blocked:boolean; threatened:boolean } };
 type Walk = { action: string; target: number; entry?: number; cost?:number };
@@ -598,7 +599,17 @@ function acquireNavigationStep(local: State, choice: Choice, after: NativeObserv
     && local.last.memory[heldWall] === 'wall' && visibleStaticWall(second, local.grid, heldWall)
     ? { input: choice.action.action_ref, at: next.position, wall: heldWall,
       before: beforeRef, after: after.observation_ref } : local.stationary;
-  const state: State = { ...local, ...noteMeasuredOpenings(local, next, after.observation_ref), ...(stationary ? { stationary } : {}), score: after.levels_completed, last: next, readingRef: after.observation_ref, entryRejection,
+  // A door is stored as free terrain even while closed. Only its measured
+  // closed-to-open edge can explain a new first step after a stationary wait.
+  const openedDoors = !reset && choice.kind === 'wait' && choice.action.action_ref === 'ACTION5' && next.position === local.last.position
+    && local.last.obstacles.includes(contact) && next.obstacles.includes(contact)
+    ? local.last.closedDoors?.filter(cell => cell !== contact && local.grid.mechanisms?.doors[cell] !== undefined
+      && next.closedDoors && !next.closedDoors.includes(cell)) : undefined;
+  const waitOpening: WaitOpening | null = openedDoors?.length ? {
+    from: local.last.position, crossing: contact, doors: openedDoors, command: choice.action.action_ref,
+    beforeRef, afterRef: after.observation_ref,
+  } : null;
+  const state: State = { ...local, ...(waitOpening || local.waitOpening ? { waitOpening } : {}), ...noteMeasuredOpenings(local, next, after.observation_ref), ...(stationary ? { stationary } : {}), score: after.levels_completed, last: next, readingRef: after.observation_ref, entryRejection,
     previousObstacle: next.obstacle !== local.last.obstacle ? local.last.obstacle : local.previousObstacle,
     previousObstacleRef: (next.obstacle !== local.last.obstacle ? beforeRef : local.previousObstacleRef) ?? null,
     previousObstacleAfterRef: (next.obstacle !== local.last.obstacle ? after.observation_ref : local.previousObstacleAfterRef) ?? null,
@@ -812,12 +823,21 @@ function detailedNavigationChoice(facts: GridChoiceFacts, local: State, path: re
   const entryRejection = facts.kind === 'move' && stepIndex === 0 && rejected && rejected.afterRef === local.readingRef
     && rejected.from === from && rejected.target !== entry && last.memory[rejected.target] === 'wall'
     ? { ...rejected, from: coordinate(rejected.from, grid), target: coordinate(rejected.target, grid), mapValue: 'wall' as const } : null;
+  const previous = local.waitOpening;
+  const waitOpening = previous && previous.afterRef === local.readingRef && previous.from === from && facts.waits > 0
+    && facts.kind === 'move' && facts.branch === 'timed_route' && !facts.avoided && stepIndex === 0
+    && first?.target === target && first.action === facts.command && entry === target && previous.doors.includes(entry)
+    && last.closedDoors && !last.closedDoors.includes(entry) && last.obstacles.includes(previous.crossing)
+    && !hazardOnNextMove(last, entry)
+    ? { from: facts.from, crossing: coordinate(previous.crossing, grid), opened: coordinate(entry, grid),
+      command: previous.command, beforeRef: previous.beforeRef, afterRef: previous.afterRef } : null;
   const factsEvidence = [...new Set([...evidence,
+    ...(waitOpening ? [waitOpening.beforeRef, waitOpening.afterRef] : []),
     ...[obstacleGate, avoidedGate].flatMap(gate => gate ? [gate.capturedRef, ...gate.motions.flatMap(motion => [motion.beforeRef, motion.afterRef])] : []),
     ...(entryRejection ? [entryRejection.beforeRef, entryRejection.afterRef] : [])])];
   const clock = timing?.clock;
   return revealedGridChoiceRationale({ ...facts, exit: coordinate(grid.goal, grid), entry: coordinate(entry, grid),
-    readingRef: local.readingRef, obstacleGate, avoidedGate, entryRejection,
+    readingRef: local.readingRef, obstacleGate, avoidedGate, entryRejection, ...(waitOpening ? { waitOpening } : {}),
     targetKnown: last.memory[target] === 'free', entryKnown: last.memory[entry] === 'free', stepIndex,
     remainingRoute, remainingUnknown: remainingRoute?.filter(leg => !leg.known).length ?? Number(!last.memory[target]),
     reserveSites: grid.charges, markerDirection: grid.mechanisms?.pads[entry] ?? null, holdingWall,
