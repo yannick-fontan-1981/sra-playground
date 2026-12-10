@@ -12711,6 +12711,78 @@
       "next": "Check merge 7baa1590 from level 1 and compare the regenerated catalogue and rendered fields.",
       "nextMain": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
       "nextStep": "Check merge 7baa1590 from level 1 and compare the regenerated catalogue and rendered fields."
+    },
+    {
+      "phase": "PR320-merge",
+      "main": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+      "parents": [
+        "9de51c1d471b8c0039d1faf4896a30b86dd625c3",
+        "1e48ce6c03513fe87ef14be3f751fe5031a7fd01"
+      ],
+      "firstMerge": "7baa15902b37fdeee8e9c5ef8189b3582b82e1dd",
+      "invalidRuns": [
+        48645027465,
+        48645027883,
+        48645577655
+      ],
+      "error": "Initial merge used the post-synchronization change list. The check failed on missing recheck-response.ts. These runs cannot serve as evidence.",
+      "correction": "Checked all differences back to the true common base. Restored the 53 distinct earlier changes. test-prepared-effects.ts was identical on both parents.",
+      "tree": {
+        "branchSource": "9de51c1d471b8c0039d1faf4896a30b86dd625c3",
+        "mainSource": "1e48ce6c03513fe87ef14be3f751fe5031a7fd01",
+        "sharedBase": "8ba33093ab9a5df17b87dfc1e78ff1cf37d76a65",
+        "merge": "7baa15902b37fdeee8e9c5ef8189b3582b82e1dd",
+        "complete": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+        "lotFiles": 119,
+        "mainFiles": 117,
+        "intersect": [
+          "src/sic/choice-prepared-rationale.ts",
+          "src/sic/exact-field-reviews.json",
+          "src/sic/reasoning-english.ts",
+          "src/sic/resolution-reasoning.ts",
+          "src/sic/test-prepared-effects.ts"
+        ],
+        "lostFromLot": [],
+        "lostFromMain": [],
+        "otherLotEdits": [
+          ".github/workflows/sic-lot5-reader.yml",
+          "docs/diagnostics/sic-clarity-lot-5/REPRISE.md",
+          "docs/diagnostics/sic-clarity-lot-5/REVIEW-REGISTER.md",
+          "docs/diagnostics/sic-clarity-lot-5/common-integration-final.json",
+          "docs/diagnostics/sic-clarity-lot-5/common-integration-final.md",
+          "docs/diagnostics/sic-clarity-lot-5/lecture-21.json",
+          "docs/diagnostics/sic-clarity-lot-5/lecture-21.md",
+          "docs/diagnostics/sic-clarity-lot-5/reader-admissions.json",
+          "docs/diagnostics/sic-clarity-lot-5/review-register.json",
+          "docs/diagnostics/sic-clarity-lot-5/validation-runs.json",
+          "scripts/sic-lot5-inspect.mjs"
+        ],
+        "otherMainEdits": [
+          "scripts/build-sic-exact-field-reviews.mjs",
+          "scripts/sic-exact-field-catalogue.mjs"
+        ],
+        "removed": []
+      },
+      "actual": "794863722c106153cb72ec2b82d3593aeeb1bf1a",
+      "run": 48645959230,
+      "targeted": 48645959206,
+      "catalogue": "f4a3fc38532d6eb80636ff38e0c2abac5e28f0bb",
+      "comparison": 48646033981,
+      "negativeControl": "Catalogue requires the approved exact-field digest in addition to matching game, level, action, wording, and legal evidence.",
+      "preExisting": 11,
+      "sharedTests": 33,
+      "archiveCheck": {
+        "source": "05dd20616edcbfe01aa7544df89a5c10cb199839",
+        "run": 48645959257,
+        "artifacts": [
+          {
+            "id": 16456156802,
+            "name": "lot5-glob-05dd2061-proof",
+            "digest": "sha256:20af16200a8346061170a708916d737353257ae51c9c48b9eeca0a2c4efb7bfe",
+            "expires_at": "2027-03-10T20:58:08Z"
+          }
+        ]
+      }
     }
   ],
   "beforeReaderCampaign": {

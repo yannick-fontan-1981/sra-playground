@@ -1,4 +1,4 @@
-# Lot 5 · ce que le lecteur voit dans Playground
+# Lot 5 · rendu de référence avant la PR 320
 
 Le panneau affiche **4421 champs blancs sur 11667** (37,89 %), 7246 orange et 0 absents. La référence synchronisée en affichait 4 163 en blanc (35,68 %). Le gain net de **258 champs** représente 3,44 % des 7 504 phrases orange du départ. Les signatures renouvelées ne gonflent pas ce gain.
 
@@ -313,3 +313,11 @@ Le [rejeu initial](https://github.com/yannick-fontan-1981/sra-playground/actions
 **Nouvel état de main** — La [PR 320](https://github.com/yannick-fontan-1981/sra-playground/pull/320) est arrivée pendant le dernier contrôle. Les quatre commits jusqu’à `1e48ce6c` ont été fusionnés dans le lot 5 par `7baa1590`. Le bilan chiffré de cette section concerne le panneau vérifié avant cette fusion. [Rejeu sur la fusion](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645027465) et [comparaison du catalogue commun](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645577655) en cours.
 
 Les douze groupes natifs retenus avec témoins représentent environ 2509 s cumulées, avec un pic de 5 rejeux simultanés. Les fenêtres de mesure vont de la préparation Python terminée au début de l’étape suivante. Le contrôle final a pris 347 s du premier démarrage au dernier journal, installation et téléversement compris. Le temps écoulé entre le premier groupe retenu et ce dernier contrôle atteint 2523 s et inclut les revues intermédiaires. Les contrôles ciblés parallèles et les essais remplacés sont exclus du cumul des rejeux.
+
+## Rapprochement avec la PR 320
+
+La [PR 320](https://github.com/yannick-fontan-1981/sra-playground/pull/320) apporte les mesures de position et de contact de SS01 et SS05. Les deux parents du merge `7baa1590` sont `9de51c1d` puis `1e48ce6c`. Le premier assemblage a repris le différentiel depuis `f5880a64` au lieu du différentiel complet depuis `8ba33093`. Le typage a détecté l’absence de `recheck-response.ts`. Écarter les runs 48645027465, 48645027883 et 48645577655.
+
+L’inventaire complet compte 119 chemins du lot et 117 de main. Sur les 54 chemins antérieurs à la campagne omis de la première liste, 53 ont été restaurés dans `79486372`. Le dernier, `test-prepared-effects.ts`, était identique sur les deux parents. Les deux comparaisons distantes ne montrent aucun chemin perdu. Dans `choice-prepared-rationale.ts`, la marque ponctuelle et le trait mesuré conservent leurs propres conditions. Dans `resolution-reasoning.ts`, les observations de contact et de portage coexistent avec les lectures directes du lot 5. La grammaire commune conserve les deux contributions. Les 29 changements de signature de main et les 326 du lot ne se chevauchent pas.
+
+Le générateur du catalogue demande maintenant la signature relue en plus des contrôles de texte, de décision et de preuve. Le [rejeu complet sur la source restaurée](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48645959230) et la [régénération des champs](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48646033981) remplacent les premiers essais de fusion. Les mesures de départ restent disponibles ci-dessous.
