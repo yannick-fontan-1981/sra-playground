@@ -5200,7 +5200,20 @@
         "T04",
         "T08"
       ],
-      "open": "CASC A2→A3; GRAV A66→A70; KATA A6→A8; TR87 A14→A26."
+      "open": "CASC A2→A3; GRAV A66→A70; KATA A6→A8; TR87 A14→A26.",
+      "offlineControl": {
+        "game": "CASC",
+        "actions": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "test": "scripts/sic-clarity-lot-5-casc-timeline.mjs",
+        "result": "casc-timeline-2d56bdb4.json",
+        "status": "offline_only",
+        "publication": "A3 /acquiredState/trace/14/facts for A2"
+      }
     },
     {
       "id": "C02",
@@ -8383,7 +8396,13 @@
         "T07",
         "T09"
       ],
-      "open": "GLOB L6 A73→74→75→76; include REGN."
+      "open": "GLOB L6 A73→74→75→76; include REGN.",
+      "offlineControl": {
+        "test": "verify-glob-rechecks.py",
+        "result": "glob-rechecks-7f8293b2.json",
+        "review": "GLOB-RECHECKS.md",
+        "status": "comparator_not_captured"
+      }
     },
     {
       "id": "C14",
@@ -10946,7 +10965,7 @@
         "beforeRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:14:frame:f3f1f539d9c0c82c",
         "afterRef": "sra-v6-98d555fa-6cf9-42fc-b483-9225bfc834d9:epoch:1:revision:15:frame:9a865fc670f2fd3d"
       },
-      "evidenceStatus": "Current action anchor supplied by TRIA reviewer; combined-comparison publication pointer remains unlocated.",
+      "evidenceStatus": "Located in the native acquired trace at A14. The live result adapter still has no paired observation.",
       "commonActions": {
         "fieldRepair": [
           1
@@ -10977,7 +10996,20 @@
         "T04",
         "T06"
       ],
-      "open": "TRIA L1 A13→14→15; recover raw event publication of both-trial comparison."
+      "open": "TRIA L1 A12–15. Bind both measured trials after publication and distinguish absolute positions from relative motion.",
+      "firstPublication": {
+        "action": 14,
+        "file": "series-47-final.jsonl.audit-events.jsonl",
+        "line": 162,
+        "pointer": "/acquiredState/trace/96",
+        "finding": "/acquiredState/trace/97",
+        "visibleAtNextChoice": 15
+      },
+      "offlineControl": {
+        "test": "verify-tria-a14.py",
+        "result": "tria-a14.json",
+        "image": "images/tria-a14.png"
+      }
     },
     {
       "id": "C21",
@@ -11362,10 +11394,6 @@
     {
       "case": "C11",
       "request": "TR87 pair appearance and successful correspondence typed capture."
-    },
-    {
-      "case": "C20",
-      "request": "TRIA A14 exact combined-comparison publication pointer."
     }
   ],
   "validation": {
@@ -11545,5 +11573,12 @@
     "checkedLocators": 471,
     "withheldBeforePublication": 471,
     "firstAvailableAtPublication": 471
-  }
+  },
+  "resolvedNativeRequests": [
+    {
+      "case": "C20",
+      "request": "TRIA A14 exact combined-comparison publication pointer.",
+      "proof": "tria-a14.json"
+    }
+  ]
 }

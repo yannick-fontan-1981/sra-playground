@@ -1,5 +1,13 @@
 # SIC — lot 5 — reprise du 10 décembre 2026
 
+## Série de vérification des preuves communes
+
+Depuis `efb0a8cc8a22522ebf59327ff88bbba0e93785c7`, relecture des archives CASC `2d56bdb4`, GLOB `7f8293b2` et TRIA `72ce3f1f`. [Trois contrôles reproductibles](common-integration-final.md#trois-contrôles-hors-ligne-avant-le-raccord-commun) ont réussi. Aucune nouvelle admission ni renotation. TRIA L1 A14 passe de « 36 pixels changed » à une comparaison vérifiable des deux Right, chacun de trois colonnes. Le témoin est publié à A14 dans la trace acquise, entrées 96–97. La phrase attend le raccord commun. Dans GLOB L6 A74–76, le même total masque deux changements inverses. Dans CASC L1 A2–3 le résultat détaillé reste différé jusqu’à A3.
+
+**Prochaine action du lot** — reprendre le producteur des départs de GLOB L1 A1–4, L2 A5–6 et L3 A7–10. Relier les mesures d’A2 au choix d’A3, vérifier la sélection du point d’essai puis rejouer depuis L1 et comparer les 79 actions.
+
+## Palier antérieur VALV et VOIS
+
 Branche `codex/sic-clarity-lot-5`, base `966661d1a2537918c5bb9be20f980efafdabd2ef` avec la PR #318. Dernière source native **`a59347e0cfd97cff345e0896a72583728bb5d618`**. [Rejeu 48553580133](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48553580133) depuis le niveau 1. Les deux jeux ont terminé les 12 niveaux et les 253 actions attendus. Les commandes, les retours publics et les préfixes par niveau concordent avec F `4f9d2632`. Typage et 48 tests ciblés réussis. Aucun témoin futur, étranger ou introuvable.
 
 **Prochaine action commune** — après rapprochement et gel d’un SHA commun, commencer par CASC L1 A2 puis A3. Refuser la lecture du résultat à A2. À A3, vérifier que `/acquiredState/trace/14/facts` conserve les deux références d’A2 et n’altère ni son Why ni son Check. Exécuter ensuite T01–T08 pour les 14 lecteurs, vérifier les preuves dans le viewer et reprendre les deux raisons communes de GLOB L6 g43–44 / A74–75. Les [cas et tests communs](common-integration-final.md) et la [lecture croisée des cinq lots](rapprochement-5-lots.md) identifient les dépendances.

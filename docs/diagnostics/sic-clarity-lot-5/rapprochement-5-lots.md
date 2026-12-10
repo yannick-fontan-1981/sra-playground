@@ -1,5 +1,17 @@
 # Rapprochement des cinq lots côté lot 5
 
+## Photographie complémentaire du 10 décembre
+
+Lecture des fichiers de reprise, sans fusion ni validation croisée des moteurs. Main reste sur `966661d1a2537918c5bb9be20f980efafdabd2ef`.
+
+- [Lot 1 · 2970dd2b](https://github.com/yannick-fontan-1981/sra-playground/tree/2970dd2b71ed13e90cc41b329c9404150cc1e11f/docs/diagnostics/sic-clarity-lot-1) — G50T, GIGO et HOLE relus. Vérification du viewer en attente.
+- [Lot 2 · e0069cdb](https://github.com/yannick-fontan-1981/sra-playground/tree/e0069cdb01bdfbedd999ff8f7d8d0f9e23201cb7/docs/diagnostics/sic-clarity-lot-2) — 22 jeux documentés. Les trois priorités passent de 139 raisons absentes à zéro.
+- [Lot 3 · c9ab3ba6](https://github.com/yannick-fontan-1981/sra-playground/tree/c9ab3ba6f2f300d064a95804bbc2853acc4e00d2/docs/diagnostics/sic-clarity-lot-3) — Série 04, 351 champs examinés. Reprendre les limites de LP85.
+- [Lot 4 · 836a0495](https://github.com/yannick-fontan-1981/sra-playground/tree/836a0495cd28ce7a155f970cf273d0b0b763217d/docs/diagnostics/sic-clarity-lot-4) — WA30, 613 gestes rejoués. La relecture annoncée porte sur 70 cas.
+- [Lot 5 · efb0a8cc](https://github.com/yannick-fontan-1981/sra-playground/tree/efb0a8cc8a22522ebf59327ff88bbba0e93785c7/docs/diagnostics/sic-clarity-lot-5) — Contrôles supplémentaires CASC, TRIA et GLOB à partir des archives existantes.
+
+## Première lecture
+
 Lecture GitHub du 10 décembre 2026, sans test ni rejeu. Les états ci-dessous décrivent les dossiers publiés aux SHA indiqués. Les lots 1 et 3 sont encore en cours d’après leurs fichiers de reprise.
 
 | Lot | Tête consultée | État documenté |

@@ -37,7 +37,7 @@ Le report fait deux passes sur tout l’audit pour la **relecture rétrospective
 
 Un résultat tardif peut donc être relié à son action d’origine dans une vue de revue, en indiquant **où et quand il a été publié**. Il ne doit jamais changer rétroactivement les faits du choix, sa question attendue ou ses références disponibles.
 
-TRIA A14 demande un contrôle supplémentaire : son Observed hérité décrit déjà deux essais comparés, tandis que son reçu actuel a `observationFacts=null` et `deferredObserved=null`. Le fait de posséder les nombres de références 13 et 14 ne prouve pas le moment où les deux retours sont devenus comparables. Le pointeur du comparatif reste à retrouver dans le journal brut ; ce cas ne doit pas être assimilé automatiquement aux retours propres différés du tableau.
+Pour TRIA A14 la comparaison apparaît dans la trace acquise, avant le choix A15. Le reçu par action n’en fait toujours pas un Observed typé.
 
 ### Qualification séparée — C02
 
@@ -75,7 +75,7 @@ Tous les fichiers ci-dessous sont sous `src/sic/`. Les schémas et les SHA exact
 
 Le [contrôle sur les archives authentifiées](archive-return-audit-a59347e0.json) retrouve 972 publications immédiates et 471 différées. Le lecteur ne reçoit aucun des 471 résultats avant la première publication. Le texte, les faits, le schéma et les références concordent pour les 1 443 résultats. VALV en compte 57 immédiats, VOIS 66 immédiats et 130 différés. Le contrôle du viewer commun reste à réaliser.
 
-Le gate actuel du report qui exige seulement **au moins un** retour propre doit devenir un contrôle du **nombre exact attendu par famille**, avec compteurs séparés immédiats, différés, absents, malformés, conflictuels et étrangers. Les 54 actions communes initiales de TRCP ne doivent pas être absorbées par ses 186 retours propres ; le même principe vaut pour les actions communes de GLOB, GMAP, GRAV, ONDE, TEQU, TR87 et TRIA.
+Le rapport contrôle les effectifs attendus par famille. Conserver cette exigence et vérifier séparément référence, identité de partie et moment de disponibilité au raccord commun.
 
 ### Matrice de tests proposée
 
@@ -213,7 +213,7 @@ Les huit essais framed-contact ont encore `current/target/step=null`. La questio
 | C16 GRAV | A18 est déclenché après les deux clics calmes A16/A17, selon le vrai garde. Les changements locaux et distants A32/A35/A41 ont des lieux distincts. La victoire A43 ne donne pas une cause physique certaine. | L1 A1 ; L2 A12/A16–18/A32/A35/A41/A43 |
 | C17 TRCP | Le fallback possède déjà layout/threads/tile et mesure matchesChannelOpening, mais ses54 résultats restent du texte hérité. Capturer la vraie ouverture ou le mélange sans changer la famille native. | L1 A1 ; L2 A37/A54 |
 | C18 KATA | Le vecteur d’un sous-motif n’identifie pas l’outline sélectionné ; garder son ancre entière et les inconnues. | L4 A45–46/A68 ; L5 A75/A80 |
-| C20 TRIA | Deux essais comparés exigent leur vraie publication ; la seule référence13/14 ne la prouve pas. A15 garde la cause de victoire inconnue. | L1 A13→14→15 |
+| C20 TRIA | La comparaison est publiée à A14. Le raccord doit séparer positions et déplacements. A15 garde la cause de victoire inconnue. | L1 A12→15 |
 
 ### KATA A68 : même déplacement, objet différent
 
@@ -227,13 +227,11 @@ Le candidat propre final `2d56bdb4` dit :
 
 Le premier énonce un vrai déplacement de sous-motif ; il ne répond pas à la question posée sur l’outline entier. Le raccord commun doit choisir le résultat propre fidèle à cet objet et garder `otherPiecesPreserved=null`. A45/A46/A75 gardent aussi `learnedEffect=null` quand plusieurs transformations expliquent le retour.
 
-### TRIA A14 : une preuve de comparaison manque encore
+### Trois contrôles hors ligne avant le raccord commun
 
-Le reçu `72ce3f1f` contient `phase=control`, `a=ACTION3`, `b=ACTION4`, `rule=5|ACTION3|ACTION4`, `refs=[13,14]`, sans `expected` ni `prepEffect`. L’hérité Observed affirme :
-
-> The two recorded trials showed different effects for the same command after changing the preparation.
-
-Cette phrase peut être correcte comme comparaison finale des essais ; elle ne peut pas être qualifiée comme observation immédiate de Right seul avant d’avoir retrouvé les deux mesures et leur publication. Le localisateur de la ligne A14 est conservé ; le pointeur du comparatif reste explicitement ouvert.
+- [CASC A1–4](casc-timeline-2d56bdb4.json) — lancer `node scripts/sic-clarity-lot-5-casc-timeline.mjs artifact-16371312545.zip`. Le passage en (17,14) concorde avec l’avancée prévue à A2. Le geste suivant du préfixe peut partir. Le détail du retour n’est publié qu’à A3 dans `/acquiredState/trace/14/facts`. À A4, « 71 pixels changed » ne situe ni les quatre cases de la branche ni la cible (49,18) encore à vérifier.
+- [GLOB A72–76](GLOB-RECHECKS.md) — A74 et A76 modifient 312 pixels dans des sens opposés. En A75 le clic en (3,45) laisse l’image et les trois commandes intactes. Il faut encore capturer l’ordre du comparateur au choix. Un clignotement antérieur ne prouve pas pourquoi le clic a été choisi.
+- [TRIA A12–15](tria-a14.json) — [voir les trois positions](images/tria-a14.png). Exécuter `python3 verify-tria-a14.py artifact-16372366772.zip` dans ce dossier. Le premier témoin commun des essais 13 et 14 est le retour acquis d’A14, ligne 162 des événements, entrées 96 et 97 de la trace. A15 peut le lire. A14 n’en dispose pas au choix. Pour le résultat « 36 pixels changed. », tester « On row 24, Right moved the blue mark from column 26 to 29 after Left, and from 29 to 32 on its own. Both moves covered three columns. » Deux points d’arrivée différents ne démontrent ni une règle de déplacement différente ni la cause du gain. Refuser la comparaison si une référence ou une mesure manque. Garder l’orange tant que le raccord des deux essais manque.
 
 ## 7. Palette et grammaire — C19
 
@@ -282,7 +280,7 @@ Le dossier [f-family-ownership.json](https://github.com/yannick-fontan-1981/sra-
 2. Implémenter **T01–T08** sur les14 adaptateurs et vérifier les nombres exacts de retours. Contrôler immédiatement les quatre exemples de publication différée.
 3. Raccorder le résultat propre avec identité et preuve complètes ; maintenir les trois décisions éditoriales séparées.
 4. Corriger les producteurs communs à la source du fait : commencer par les patches différés **DICO/REWI**, puis les fixtures **TEQU A27/28/50/51** et **TR87 A1–4/A27–30/A161/163/165/166**.
-5. Garder **RSWP A110** et **TRIA A14** réservés tant que leur témoin physique ou leur publication manque ; compléter LS20 à partir des lignes brutes indiquées.
+5. Garder RSWP A110 en attente de mesure. Pour TRIA A14, raccorder les deux essais publiés ensemble, puis vérifier LS20 sur les lignes brutes indiquées.
 6. Rejouer depuis L1 les consommateurs touchés, vérifier parcours/budgets/trace et relire les actions modifiées dans l’ordre.
 7. Qualifier les textes exacts par champ seulement après cette revue. Actualiser la note uniquement pour le périmètre effectivement relu, puis sauvegarder SHA, résultat, preuves et prochaine action.
 8. Réserver l’intégration main, la campagne complète et la publication du site au rapprochement collectif.
