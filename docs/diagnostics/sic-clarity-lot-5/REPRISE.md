@@ -1,4 +1,13 @@
 # SIC — lot 5 — reprise du 10 décembre 2026
+## GLOB A1–10 — vérification avant correction
+
+Base distante `c1c976eda146b3fc4b3c3f4b1f26e56594c28038`. Les dix couples du [rejeu 7f8293b2](glob-7f8293b2-review.md) ont été rouverts. Les deux nœuds centraux d’A1 sont à égalité. Le tri stable garde le premier, à gauche. A2 mesure douze positions. A3 n’a qu’un départ admissible, mais deux premiers pas possibles. A7 a deux départs compatibles selon les anciennes règles, donc il faut encore mesurer. A8 ne livre que quatre positions sur cinq.
+
+**Exemple de correction visée, à vérifier après rejeu** — « 1 untested node satisfies all rules. » → « From (32, 13), either first move can lead to the target. » Il faut aussi montrer le retour aux deux nœuds possibles après dix pas et la convergence finale. Ne pas utiliser le trajet d’A4 pour justifier A3.
+
+Les contrôles archivés CASC, TRIA, GLOB et les douze relais de [VALV et VOIS](placement-links-a59347e0.json) ont été reproduits. Le run `48553580133` conserve 253 gestes et 130 retours différés. Aucun rejeu ni changement de couleur à ce stade.
+
+**Prochaine action** — instrumenter la projection de `originFor` et le relevé de `learnPorts` pour expliquer le choix avant exécution. Corriger les trois départs, tester puis rejouer GLOB seul depuis L1.
 
 ## Série de vérification des preuves communes
 
