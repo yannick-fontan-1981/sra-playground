@@ -64,10 +64,12 @@ test('the same control is explained as unmeasured or as a contrast to a witnesse
 test('submission retains the distinction between a sole possible control and observed feedback', () => {
   const facts = { command: 'ACTION5', value: null, slots: 4, prefix: [1, 2, 3, 1], candidates: null,
     active: true, knownSubmission: false };
-  const trial = feedbackChoiceRationale(facts, [current]);
+  const trial = feedbackChoiceRationale({ ...facts, submissionControls: ['ACTION6', 'ACTION5'] }, [current]);
+  const unknown = feedbackChoiceRationale(facts, [current]);
   const reused = feedbackChoiceRationale({ ...facts, knownSubmission: true,
     submissionEvidence: { command: 'ACTION5', beforeRef: earlier, afterRef: current, values: facts.prefix, outcome: 'feedback' } }, evidence);
-  assert.match(sentence(trial), /unaddressed command.*can test the submission/);
+  assert.match(sentence(trial), /eligible commands are Click and Space\. Click selects tiles, so Space can test the submission/);
+  assert.doesNotMatch(sentence(unknown), /eligible commands|produced the positional feedback/);
   assert.doesNotMatch(sentence(trial), /produced/);
   assert.match(sentence(reused), /produced the positional feedback/);
   assert.notEqual(trial.criterion, reused.criterion);

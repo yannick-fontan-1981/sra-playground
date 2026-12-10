@@ -2764,8 +2764,8 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
     line.append(name, ' ', value);
     row.append(line);
   };
-  const explain = (field: ExplanationField, clause: Clause | undefined, legacy: string | undefined, choice?: ResolutionStep['choice']) =>
-    explanationPresentation({ field, clause, legacy, choice, palette, knownEvidence: knownExplanationEvidence });
+  const explain = (field: ExplanationField, clause: Clause | undefined, legacy: string | undefined, choice?: ResolutionStep['choice'], returnedRef?: string) =>
+    explanationPresentation({ field, clause, legacy, choice, palette, knownEvidence: knownExplanationEvidence, gameCode, returnedRef });
   const appendExplanation = (row: HTMLElement, caption: string, value: ReturnType<typeof explain>, field: ExplanationField) => {
     const span = document.createElement('span');
     span.dataset.sicExplanation = value.status;
@@ -2796,7 +2796,7 @@ export function renderResolutionSummary(panel: HTMLElement, levels: readonly Res
   const findingPresentation = (step: ResolutionStep) => {
     const candidates = step.controlHoldingClaim
       ? [controlHoldingClause(step.controlHoldingClaim), ...resultClauses(step)] : resultClauses(step);
-    const presentations = candidates.map(clause => explain('result', clause, step.result, step.choice));
+    const presentations = candidates.map(clause => explain('result', clause, step.result, step.choice, step.reasoning?.evidenceRef));
     return presentations.find(item => item.status === 'composed_qualified')
       ?? presentations[0] ?? explain('result', undefined, step.result, step.choice);
   };

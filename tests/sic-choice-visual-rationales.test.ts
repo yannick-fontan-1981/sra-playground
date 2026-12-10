@@ -35,7 +35,10 @@ test('coverage: a pending capacity enables a covering model; the same prepared m
   assert.match(text(prepare), /requires 2 slots.*from 1 slot to 2 slots.*model predicts.*all 4 pieces.*minimizes.*2 commands/);
   assert.match(text(prepare), /route of 2 commands includes 1 launch/);
   assert.match(text(prepare), /earlier return supported/);
-  assert.match(text(launch), /observed setting matches.*check whether/i);
+  assert.match(text(launch), /current settings match the modeled arrangement.*4 captures for all 4 pieces.*launch tests the prediction/i);
+  const checkLaunch = resolutionSentence(launch.expected, palette);
+  assert.match(checkLaunch, /check whether the receivers process all 4 pieces.*check whether the level advances/i);
+  assert.doesNotMatch(text(launch), /level advanced|captured all/i);
   assert.notEqual(text(prepare), text(launch));
   assertSource(prepare); assertSource(launch);
 });

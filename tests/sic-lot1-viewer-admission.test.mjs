@@ -9,7 +9,7 @@ const read = path => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
 const gzip = path => JSON.parse(gunzipSync(readFileSync(new URL(path, root))));
 const native = gzip('docs/diagnostics/sic-clarity-lot-1/native-0ebd49b4/KLOT-source-proof.json.gz');
 const review = read('docs/diagnostics/sic-clarity-lot-1/reviews-0ebd49b4/KLOT-editorial-0ebd49b4.json');
-const payload = gzip('public/sic-lot-1-review/viewer/klot.json.gz');
+const payload = gzip('tests/fixtures/sic-klot-retained-viewer.json.gz');
 
 test('the retained viewer installs each independently judged channel without approving the others', () => {
   const result = applyExactReview(payload, native, review);
