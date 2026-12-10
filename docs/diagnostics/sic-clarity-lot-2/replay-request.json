@@ -1,21 +1,21 @@
 {
   "schema": "sic.clarity-lot-2-request.v1",
-  "series": "series-3-cgwl-colm-comb-conn",
+  "series": "series-4-cwse-dnoi-logi-m0r0",
   "baseSha": "966661d1a2537918c5bb9be20f980efafdabd2ef",
   "baselineSha": "4f9d2632957dfafcb9752a870435ca91d6ac4bc4",
   "games": [
-    "CGWL",
-    "COLM",
-    "COMB",
-    "CONN"
+    "CWSE",
+    "DNOI",
+    "LOGI",
+    "M0R0"
   ],
   "requestedFromLevel": 1,
   "parallelWorkers": 1,
   "previousRun": {
-    "sourceSha": "127b6c07d7823b3e7a0ab589dd573d70110dbf76",
-    "runId": 48475960666,
-    "conclusion": "in_progress_no_result_transferred"
+    "sourceSha": "c410d7e48445083be6e8b3c3903ab8e19637667c",
+    "runId": 48476486819,
+    "conclusion": "verified_24_levels_426_actions"
   },
-  "notes": "First modified-family replay for these four games. Full and per-level F trace gates; compare Why/Check/Observed independently after success. CWSE/LOGI prepared only. No registry admission.",
+  "notes": "CWSE and LOGI family-only explanation/proof changes; DNOI and M0R0 active shared producers unchanged, reviewed on this source. Isolated common-integration candidates must not be credited to these native texts.",
   "revision": 1
 }

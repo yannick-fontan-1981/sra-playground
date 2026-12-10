@@ -3,15 +3,15 @@
 ## Point de reprise
 - Branche : `codex/sic-clarity-lot-2`.
 - Base imposée et vérifiée sur GitHub : `966661d1a2537918c5bb9be20f980efafdabd2ef` (main, PR #318).
-- Stade : 6 jeux vérifiés, 41 niveaux et990actions conformes àF. Priorités corrigées sur046ec049 ; AR25/BP35 corrigés sur127b6c07, CATL corrigé surdcbcd84b. R11L3,5/5 sur046 ; UPST3,0/5 sur5c avec delta046 terminé ; CATR3,3/5 sur046 ; CATL3,9/5 surdcb. AR25/BP35 restent3,0/5 et2,9/5 sur874 jusqu'à revue de leurs nouveaux deltas. Série CGWL/COLM/COMB/CONN figée surc410d7e4, run48476486819 en cours.
+- Stade : 10 jeux vérifiés, 65 niveaux et 1 416 actions conformes à F. Priorités corrigées sur046ec049 ; AR25/BP35 sur127b6c07 ; CATL surdcbcd84b ; CGWL/COLM/COMB/CONN surc410d7e4. Les quatre derniers jeux sont en revue éditoriale intégrale. Notes : R11L3,5/5 sur046 ; UPST3,0/5 sur5c avec delta046 terminé ; CATR3,3/5 sur046 ; CATL3,9/5 surdcb ; AR25/BP35 restent3,0/5 et2,9/5 sur874 jusqu'à leurs deltas.
 - Sources évaluées : priorités initiales `5c4e65977e91c78c68fa8b3ecca7304e4fb63659`, complément natif `046ec049d8e29055889336e6fa86f8b0a376edd1` ; AR25/BP35/CATL `874aeb063c4f63bbbe7b9abf35fe207809b4cccb`. Les notes F restent liées à `4f9d2632957dfafcb9752a870435ca91d6ac4bc4`.
 - Intégration main, campagne complète et publication : différées jusqu'au rapprochement des cinq lots, conformément à la demande.
 
 ## Prochaine action à cette tête
-1. Lire le résultat du run48476486819 surc410d7e48445083be6e8b3c3903ab8e19637667c pour CGWL/COLM/COMB/CONN. En cas de succès, extraire les reçus puis relire tous leurs champs et les preuves des moments décisifs.
-2. Revoir les seuls deltas AR25/BP35 entre874aeb06 et127b6c07, en réutilisant les revues intégrales déjà faites. Le run48475960666 a réussi17niveaux652actions ; trace et préfixesF identiques, tous les contrôles de provenance à0.
-3. Préparer la série CWSE/DNOI/LOGI/M0R0. DNOI etM0R0 utilisent des producteurs communs : leurs candidats et contre-exemples restent isolés ; le rejeu évaluera le texte réellement actif. SS07 suit la même règle pour la dernière série. Voir producer-boundary.json.
-4. Poursuivre MEMO/RE86/RECR/SELE puisSEQN/SK48/SNAR/SS07 en séries de quatre. Les notes restent liées aux textes effectivement relus, jamais au seul nouveau SHA.
+1. Exploiter les reçus vérifiés de c410d7e4 : relire CGWL/CONN dans la revue principale, COLM/COMB dans les revues dédiées. Comparer les 1 278 champs séparément et inspecter les images des moments décisifs. Régler tout défaut propre constaté avant une éventuelle admission.
+2. Lire le run demandé par ce commit pour CWSE/DNOI/LOGI/M0R0 depuis L1. CWSE et LOGI sont corrigés et typés ; DNOI/M0R0 gardent leurs producteurs partagés actifs. Les candidats isolés destinés à l'intégration commune ne sont pas crédités à ce rejeu.
+3. Achever les deltas AR25/BP35 sur127b6c07 en réutilisant leurs revues874. CATL dcb et UPST046 sont terminés.
+4. Préparer MEMO/RE86/RECR/SELE puis SEQN/SK48/SNAR/SS07. Toutes les notes restent liées aux textes et preuves effectivement relus.
 
 Les sections ci-dessous conservent l'historique ; cette section et le dernier reçu priment pour la reprise.
 
@@ -197,3 +197,23 @@ CATL : delta du reçu`dcbcd84b` relu intégralement sur A33–40 avec les huit p
 Frontière commune : le relevé des106reçusF disponibles rattache field-repair àDNOI/SYME/TRIA, coupled-route àM0R0 etplusieursjeux d'autreslots, observed-actor-composition àSS07/SS06/SS08/SS09. Ces producteurs restent intacts dans ce lot. Les corrections candidates seront livrées avec leurs faits/test, explicitement non raccordées ; aucune exception par code de jeu.
 
 Prochaine action exacte : exploiter le run48476486819 surc410d7e4, puis transmettre ses reçusCGWL/CONN àla revue principale,COLM etCOMB àleurs revues dédiées. Relire en parallèle les deltas AR25/BP35 de127. Journaux conservés exclusivement dans les artefacts.
+
+
+## Série3 vérifiée — c410d7e4
+
+Source `c410d7e48445083be6e8b3c3903ab8e19637667c`, [run48476486819](https://github.com/yannick-fontan-1981/sra-playground/actions/runs/48476486819), artefact16368138820, empreinte `sha256:db2b74fef99bf113a16daa0f10798531e2b12518185709abf834b58ff644d969`.
+
+| Jeu | Niveaux | Actions | Préfixes par niveau |
+| --- | ---: | ---: | --- |
+| CGWL | 6 | 167 | 15,16,15,18,61,42 |
+| COLM | 6 | 103 | 17,17,20,23,10,16 |
+| COMB | 6 | 90 | 8,7,11,15,23,26 |
+| CONN | 6 | 66 | 29,5,10,4,9,9 |
+
+Les quatre traces et tous leurs préfixes correspondent à F. Typecheck et tests passent. Zéro raison manquante, certificat invalide, référence future/étrangère/non traçable ni récupération. Les champs restent sous revue ; aucune admission automatique.
+
+Exemple natif CONN A66, L6a9 : hérité « The drop in column6 fills the remaining cell in a line of4pieces of the same color. » ; composé « The yellow pieces occupy row4,column6,row5,column6,androw6,column6. The drop at row3,column6 can complete the line of4yellowpieces. » Le Check nomme la cellule, les quatre pièces de la ligne et le compteur officiel. Observed ne conserve que la victoire ; il perd la ligne constatée dans l'animation et doit rester orange.
+
+Exemple natif CGWL A125, L5a61 : le dernier dépôt explique que les trois objets occupent les récepteurs après la libération de l'objet gris clair. Le Check situe le récepteur au pixel(53,29), demande le porteur vide et les trois appariements avant la fin officielle. Le détail de sécurité et son cadrage restent à relire avant de proposer le champ.
+
+La série4 demandée couvre CWSE195,DNOI59,LOGI30,M0R0210, soit24niveaux494actions attendus. Aucun changement de budget, choix ou producteur commun. Lecture préalable DNOI des59triplets F terminée : tous les Check sont absents et les raisons perdent la cellule/source ; le paquet commun doit aussi expliciter la portée réelle des interventions réutilisables.
