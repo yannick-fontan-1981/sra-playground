@@ -328,3 +328,12 @@ Le producteur dispose déjà de la pose, de l’orientation et du point de conta
 Les clauses décrivent une prise future possible depuis cette cellule ; elles ne lui attribuent pas une position actuelle de porteur. Quatre contre-épreuves supplémentaires couvrent fait absent, orientation actuelle différente, JSON natif explicite et préservation des commandes/faits antérieurs. Aucun test local n’est annoncé : l’exécuteur est hors ligne.
 
 **Prochaine action exacte :** vérifier TypeScript, les trois fichiers de tests et le rejeu WA30 depuis L1 (613 actions, 9 niveaux, budgets F). Relire les seuls champs réellement modifiés après identité des autres et conserver orange tout repère encore insuffisant, notamment si « facing contact » reste peu naturel. La source et la note finale de WA30 restent `d2bb9230` / 3,5 tant que cette porte et la revue ne sont pas terminées.
+
+
+## WA30 dernier correctif : validation native réussie
+
+Source `1d433334430e6531bba4949b8f08673cb2d48821`, run `48487371366`, job `148949497168` : TypeScript, les tests ciblés et le rejeu depuis L1 réussissent. WA30 termine 9 niveaux en 613 actions, sans récupération ; trace, effets, préfixes et budgets sont identiques à F. Le journal complet contient les 613 lignes de revue et le reçu final `SIC_SERIES`.
+
+Artefact `16374740258`, 44 080 982 octets, digest déclaré par GitHub `2fc147fb9642023ce20b58b30dbde342f37e4690308298e8466d440391edd504`. Limite d’intégrité explicitement conservée : pas de nouveau téléchargement/hash indépendant de ce ZIP après l’arrêt local ; reçu et métadonnées sont lus dans GitHub. La revue du delta éditorial est en cours, sans lui attribuer encore une nouvelle note.
+
+**Prochaine action exacte :** fermer les verdicts des seuls champs WA30 modifiés et les matrices AS66/LS19 F déjà relues, puis sauvegarder index, addendum d’identité des deux sources WA30, actions Playground et dossier commun. Plus aucun rejeu prévu sans autre défaut concret.
