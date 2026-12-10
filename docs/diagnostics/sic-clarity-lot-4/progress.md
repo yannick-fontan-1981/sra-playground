@@ -301,3 +301,12 @@ Les coûts de portion et de trajet complet, l’espace partagé, la rotation sur
 L’exécuteur local hors ligne ne permet plus de lire les originaux. Une projection GHA en lecture seule est préparée pour les 25 actions AS66 et 59 actions LS19 déjà bornées. Elle télécharge exclusivement les artefacts F `16333265704` et `16333041245`, vérifie leurs SHA-256 et les trois journaux originaux, conserve offsets et octets, puis rend les clauses avec le code F immuable. Aucun moteur de jeu ni agent n’est exécuté ; aucune preuve nouvelle n’est acquise.
 
 Les fichiers `matrix-source-request.json`, `project-f-matrix.mjs` et le workflow dédié rendent cette opération reproductible. La projection ne crée ni note ni admission. **Prochaine action exacte :** vérifier son reçu, puis relire/formaliser les 252 champs sur ces textes et preuves exacts. Ne pas lui attribuer le SHA de la branche comme source native : celle-ci reste F `4f9d2632` / run `48395000648`.
+
+
+## CRAF : revue finale sauvegardée
+
+Source `78666b5195d8e41e6f8d094ecdf0677781bf1d03`, run `48482958716`, 106 actions / 6 niveaux vérifiés. La revue des 63 actions / 189 champs donne **3,6/5**, 44 Why et 63 Check éligibles, aucun Observed. Les 43 Why et 7 Check modifiés ont été relus ; les 139 champs identiques gardent leurs verdicts. Quatorze images sont identiques à la source précédente ; sept inspections antérieures sont réutilisées et A14/A15/A27 ont été ouvertes sur le natif final.
+
+Les « is empty » décrivent maintenant l’état avant chargement et restent compatibles avec le remplissage attendu. Quatorze sélections de recette et quatre opérations intermédiaires gardent leurs questions de plan ouvertes : valeurs disponibles, repère absent ou consommateur futur non retenu restent distingués. La note précise sa limite de vérification : les localisateurs/hash du runner sont conservés, mais les 63 hashes finaux n’ont pas été recalculés indépendamment après la panne locale.
+
+**Prochaine action exacte :** borner et corriger la perte privée « facing » de WA30, puis relire ce delta sur un reçu depuis L1. Clore AS66/LS19 après l’extraction F en lecture seule, puis terminer la remise des 21 jeux.
